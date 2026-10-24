@@ -1,0 +1,180 @@
+[
+  {
+    "id": "EX-K036-D-01",
+    "skill_id": "K036",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le diagramme montre le goûter préféré des élèves. Combien d'élèves préfèrent la compote ?",
+    "image": "figures/EX-K036-D-01",
+    "answer": {
+      "value": 8,
+      "accepted": [
+        "8 élèves",
+        "huit",
+        "huit élèves"
+      ]
+    },
+    "solution_steps": [
+      "On trouve la barre « compote », puis on suit son haut, de gauche à droite, jusqu'à l'axe des nombres.",
+      "Le haut de la barre arrive sur la graduation 8 : 8 élèves préfèrent la compote.",
+      "On vérifie en comptant les graduations depuis 0 : on ne lit ni celle du dessus (9), ni celle du dessous (7)."
+    ],
+    "hint": "Suis le haut de la barre « compote » jusqu'à l'axe des nombres.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K036-D-02",
+    "skill_id": "K036",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le diagramme montre l'animal préféré des élèves. Quel animal a été le moins choisi ?",
+    "image": "figures/EX-K036-D-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "le chien",
+        "misconception": "L'élève confond « le moins » et « le plus » : le chien a la barre la plus haute, c'est l'animal le plus choisi."
+      },
+      {
+        "key": "b",
+        "text": "le lapin",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "le poisson",
+        "misconception": "L'élève s'arrête sur une barre basse sans la comparer à toutes les autres : le poisson a 5 élèves, le lapin n'en a que 4."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "L'animal le moins choisi est celui dont la barre est la plus basse.",
+      "On lit chaque barre : chien 10, chat 7, lapin 4, poisson 5.",
+      "La barre la plus basse est celle du lapin, avec 4 élèves : le lapin a été le moins choisi.",
+      "Le chien, avec la barre la plus haute, est au contraire le plus choisi."
+    ],
+    "hint": "Cherche la barre la plus basse, puis vérifie avec les graduations.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K036-E-01",
+    "skill_id": "K036",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le diagramme montre le jeu préféré des élèves. Combien d'élèves de plus ont choisi le ballon que les billes ?",
+    "image": "figures/EX-K036-E-01",
+    "answer": {
+      "value": 5,
+      "accepted": [
+        "5 élèves",
+        "5 élèves de plus",
+        "cinq",
+        "cinq élèves",
+        "5 de plus",
+        "cinq de plus"
+      ]
+    },
+    "solution_steps": [
+      "Ballon : le haut de la barre arrive à 9. Billes : il arrive à 4.",
+      "« Combien de plus » demande l'écart entre les deux barres : on calcule $9 - 4 = 5$.",
+      "5 élèves de plus ont choisi le ballon. Vérification : $4 + 5 = 9$.",
+      "Additionner les deux barres compterait les élèves qui ont choisi le ballon ou les billes : ce n'est pas l'écart."
+    ],
+    "hint": "Lis les deux barres, puis cherche ce qu'il faut ajouter à la plus petite pour arriver à la plus grande.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K036-E-02",
+    "skill_id": "K036",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Fleurs plantées : Sami dit que Nina en a planté 3 de plus que Hugo. A-t-il raison ?",
+    "image": "figures/EX-K036-E-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Nina : la barre s'arrête à 9. Hugo : elle s'arrête à 7.",
+      "$9 - 7 = 2$ : Nina a planté 2 fleurs de plus que Hugo, pas 3.",
+      "Sami a tort. Il a sans doute lu une graduation voisine : 10 pour Nina, ou 6 pour Hugo."
+    ],
+    "hint": "Lis la barre de Nina et celle de Hugo, puis calcule l'écart.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K036-M-01",
+    "skill_id": "K036",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Le diagramme montre le dessert préféré des élèves. Quel dessert a 2 élèves de moins que la glace ?",
+    "image": "figures/EX-K036-M-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "la tarte",
+        "misconception": "L'élève compte les barres au lieu de lire leur hauteur : la tarte est deux barres avant la glace, mais elle a 2 élèves, soit 5 de moins que la glace."
+      },
+      {
+        "key": "b",
+        "text": "le flan",
+        "misconception": "L'élève ajoute au lieu d'enlever : il lit « 2 de plus », $7 + 2 = 9$, la barre du flan."
+      },
+      {
+        "key": "c",
+        "text": "la crêpe",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On lit d'abord la barre de la glace : 7 élèves.",
+      "2 élèves de moins que la glace : $7 - 2 = 5$.",
+      "La barre qui s'arrête à 5 est celle de la crêpe.",
+      "Vérification : $5 + 2 = 7$, la crêpe a bien 2 élèves de moins que la glace."
+    ],
+    "hint": "Lis la barre de la glace, puis cherche la barre qui a 2 élèves de moins.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K036-M-02",
+    "skill_id": "K036",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le diagramme montre les livres lus par chaque enfant. Combien de livres Jade doit-elle encore lire pour en avoir lu autant qu'Emma ?",
+    "image": "figures/EX-K036-M-02",
+    "answer": {
+      "value": 6,
+      "accepted": [
+        "6 livres",
+        "6 livres de plus",
+        "6 de plus",
+        "six",
+        "six livres"
+      ]
+    },
+    "solution_steps": [
+      "Jade : la barre s'arrête sur 2. Emma : elle s'arrête sur 8.",
+      "Pour en avoir lu autant qu'Emma, Jade doit passer de 2 à 8 livres : on cherche ce qui manque, $8 - 2 = 6$.",
+      "Jade doit encore lire 6 livres. Vérification : $2 + 6 = 8$.",
+      "Ajouter les deux barres, $8 + 2 = 10$, ne répond pas : on cherche ce qu'il manque à Jade, pas le total."
+    ],
+    "hint": "Lis la barre de Jade et celle d'Emma : combien faut-il ajouter au nombre de Jade pour arriver à celui d'Emma ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+  }
+]

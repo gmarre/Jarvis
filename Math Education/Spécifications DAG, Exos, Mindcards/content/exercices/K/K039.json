@@ -1,0 +1,163 @@
+[
+  {
+    "id": "EX-K039-D-01",
+    "skill_id": "K039",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le diagramme donne la masse de quatre chats. Combien pèse Mina, en kilogrammes ?",
+    "image": "figures/EX-K039-D-01",
+    "answer": {
+      "value": 3.5,
+      "unit": "kg",
+      "accepted": [
+        "3,50 kg"
+      ]
+    },
+    "solution_steps": [
+      "On suit le haut de la barre de Mina jusqu'à l'axe : il arrive sur la graduation 3,5.",
+      "Mina pèse 3,5 kg.",
+      "L'axe va de 0,5 en 0,5 : entre 3 et 4, il y a la graduation 3,5. Lire 3 ou 4, c'est prendre une graduation voisine."
+    ],
+    "hint": "Lis les nombres écrits le long de l'axe : de combien augmentent-ils d'une graduation à la suivante ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+  },
+  {
+    "id": "EX-K039-D-02",
+    "skill_id": "K039",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le tableau donne les temps de quatre nageurs sur 25 m.\n\n$$\\begin{array}{|l|c|} \\hline \\text{nageur} & \\text{temps (s)} \\\\ \\hline \\text{Léa} & 19{,}6 \\\\ \\hline \\text{Malo} & 18{,}75 \\\\ \\hline \\text{Zoé} & 19{,}08 \\\\ \\hline \\text{Inès} & 18{,}8 \\\\ \\hline \\end{array}$$\n\nQui a nagé le plus vite ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Léa",
+        "misconception": "L'élève croit que le plus grand nombre désigne le meilleur : 19,6 s est le temps le plus long, Léa est la plus lente."
+      },
+      {
+        "key": "b",
+        "text": "Malo",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Inès",
+        "misconception": "L'élève compare 75 et 8 comme des entiers et croit 18,75 plus grand que 18,8 ; or 18,8 = 18,80, qui est plus grand que 18,75."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Le plus rapide est celui qui met le moins de temps : on cherche le plus petit nombre.",
+      "On compare d'abord les parties entières : 18 est plus petit que 19, donc le plus rapide est Malo ou Inès.",
+      "Malo : 18,75 s. Inès : 18,8 s, c'est-à-dire 18,80 s. On compare 75 centièmes et 80 centièmes : $18{,}75 < 18{,}80$.",
+      "Malo a nagé le plus vite."
+    ],
+    "hint": "Le plus rapide met le moins de temps. Pour comparer, écris tous les temps avec deux chiffres après la virgule.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+  },
+  {
+    "id": "EX-K039-E-01",
+    "skill_id": "K039",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "En une semaine, deux classes ont trié leurs déchets. Le tableau donne les masses triées, en kg.\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{Cèdres} & \\text{Saules} \\\\ \\hline \\text{papier} & 12{,}5 & 14 \\\\ \\hline \\text{plastique} & 4{,}75 & 3{,}9 \\\\ \\hline \\text{verre} & 8 & 6{,}2 \\\\ \\hline \\end{array}$$\n\nQuelle masse de déchets la classe des Cèdres a-t-elle triée de plus que celle des Saules ?",
+    "image": null,
+    "answer": {
+      "value": 1.15,
+      "unit": "kg",
+      "accepted": [
+        "1,15 kg"
+      ]
+    },
+    "solution_steps": [
+      "Il faut d'abord la masse totale de chaque classe.",
+      "Cèdres : $12{,}5 + 4{,}75 + 8 = 25{,}25$ kg. Saules : $14 + 3{,}9 + 6{,}2 = 24{,}1$ kg.",
+      "Écart : $25{,}25 - 24{,}1 = 1{,}15$ kg. On pose la soustraction en alignant les virgules : $25{,}25 - 24{,}10$.",
+      "La classe des Cèdres a trié 1,15 kg de plus. Comparer seulement le papier (14 et 12,5) donnerait l'avantage aux Saules : il faut tout le tableau."
+    ],
+    "hint": "Calcule d'abord le total de chaque colonne.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Résoudre des problèmes en une ou plusieurs étapes en utilisant les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+  },
+  {
+    "id": "EX-K039-E-02",
+    "skill_id": "K039",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Le diagramme donne le nombre de frères et sœurs des élèves d'une classe. Léna dit : « 14 élèves ont au moins 2 frères et sœurs. » A-t-elle raison ?",
+    "image": "figures/EX-K039-E-02",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "« Au moins 2 », c'est 2, 3 ou 4 frères et sœurs : il faut réunir trois barres.",
+      "On lit : 2 frères et sœurs, 8 élèves ; 3, 4 élèves ; 4, 2 élèves.",
+      "$8 + 4 + 2 = 14$ : Léna a raison.",
+      "Ne prendre que la barre « 2 » donnerait 8 élèves : « au moins 2 » compte aussi ceux qui en ont plus."
+    ],
+    "hint": "« Au moins 2 » : quelles barres faut-il prendre ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+  },
+  {
+    "id": "EX-K039-M-01",
+    "skill_id": "K039",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le tableau donne les sauts en longueur de six élèves. Pour être qualifié, il faut sauter plus loin que 3,2 m.\n\n$$\\begin{array}{|l|c|} \\hline \\text{élève} & \\text{saut (m)} \\\\ \\hline \\text{Lou} & 3{,}25 \\\\ \\hline \\text{Nils} & 3{,}08 \\\\ \\hline \\text{Rayan} & 3{,}3 \\\\ \\hline \\text{Tim} & 3{,}19 \\\\ \\hline \\text{Sara} & 3{,}35 \\\\ \\hline \\text{Adam} & 2{,}95 \\\\ \\hline \\end{array}$$\n\nCombien d'élèves sont qualifiés ?",
+    "image": null,
+    "answer": {
+      "value": 3,
+      "accepted": [
+        "3 élèves",
+        "trois",
+        "trois élèves"
+      ]
+    },
+    "solution_steps": [
+      "On compare chaque saut à 3,2 m, en écrivant tout avec deux chiffres après la virgule : 3,2 = 3,20.",
+      "Lou 3,25 ; Rayan 3,30 ; Sara 3,35 sont plus grands que 3,20 : qualifiés.",
+      "Tim 3,19 et Nils 3,08 sont plus petits que 3,20 : 19 centièmes et 8 centièmes, c'est moins que 20 centièmes. Adam 2,95 est sous 3.",
+      "3 élèves sont qualifiés. Croire que 3,19 et 3,08 dépassent 3,2 parce que « 19 > 2 » et « 8 > 2 » en compterait 5."
+    ],
+    "hint": "Écris 3,2 avec deux chiffres après la virgule avant de comparer.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+  },
+  {
+    "id": "EX-K039-M-02",
+    "skill_id": "K039",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le diagramme donne la masse de pommes cueillies par quatre enfants. Ils remplissent des cagettes de 6 kg. Combien de cagettes pleines peuvent-ils remplir ?",
+    "image": "figures/EX-K039-M-02",
+    "answer": {
+      "value": 5,
+      "accepted": [
+        "5 cagettes",
+        "cinq",
+        "cinq cagettes",
+        "5 cagettes pleines"
+      ]
+    },
+    "solution_steps": [
+      "On lit les barres : Inès 7 kg (à mi-chemin entre 6 et 8), Paul 9 kg, Léo 6 kg, Ana 12 kg.",
+      "En tout : $7 + 9 + 6 + 12 = 34$ kg de pommes.",
+      "On cherche le nombre de cagettes de 6 kg dans 34 kg : $34 = 6 \\times 5 + 4$.",
+      "Ils remplissent 5 cagettes pleines, et il reste 4 kg. Répondre 6, c'est compter une cagette qui n'est pas pleine."
+    ],
+    "hint": "Calcule d'abord la masse totale, puis partage-la en cagettes de 6 kg.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Résoudre des problèmes en une ou plusieurs étapes en utilisant les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+  }
+]
