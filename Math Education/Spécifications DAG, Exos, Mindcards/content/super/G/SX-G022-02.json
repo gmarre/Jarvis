@@ -1,0 +1,109 @@
+{
+  "id": "SX-G022-02",
+  "skill_id": "G022",
+  "skill_ids": [
+    "G022",
+    "C004",
+    "B039"
+  ],
+  "school_level": "CM2",
+  "title": "L'horloge de la classe",
+  "contexte": "L'horloge de la classe de CM2 a un cadran rond. Seuls les nombres 12, 3, 6 et 9 sont écrits, mais 12 grands traits partagent le tour du cadran en 12 parties égales.\n\nLa grande aiguille fait un tour complet en **une heure**. Quand elle passe du 12 au 3, elle fait un quart de tour : elle tourne d'un angle droit.\n\nChaque matin, la classe commence par une dictée qui dure **le tiers d'une heure**. Le dessin montre l'horloge à l'heure où le gardien ouvre l'école. Le maître a acheté cette horloge au marché pour 24 €.",
+  "image": "figures/SX-G022-02",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "C004",
+      "statement": "Combien de minutes la dictée dure-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 20,
+        "unit": "min",
+        "accepted": [
+          "20 min",
+          "20 minutes",
+          "vingt minutes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une heure dure 60 minutes.",
+        "Le tiers de 60 : on partage 60 en 3 parts égales, $60 \\div 3 = 20$.",
+        "La dictée dure **20 minutes**."
+      ],
+      "hint": "Combien de minutes y a-t-il dans une heure ? Prends-en le tiers."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B039",
+      "statement": "Combien de minutes la grande aiguille met-elle pour passer d'un grand trait du cadran au suivant ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5,
+        "unit": "min",
+        "accepted": [
+          "5 min",
+          "5 minutes",
+          "cinq minutes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le tour dure une heure, soit 60 minutes, et il est partagé en 12 parties égales.",
+        "On partage 60 en 12 : $60 \\div 12 = 5$, car $12 \\times 5 = 60$ ($10 \\times 5 = 50$ et $2 \\times 5 = 10$).",
+        "Elle met **5 minutes** pour passer d'un grand trait au suivant."
+      ],
+      "hint": "Le tour d'une heure est partagé en combien de parties égales ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "G022",
+      "statement": "Pendant la récréation, la grande aiguille part du 9 et s'arrête sur le grand trait qui suit le 12. De combien de degrés a-t-elle tourné ?",
+      "type": "numerique",
+      "answer": {
+        "value": 120,
+        "unit": "°",
+        "accepted": [
+          "120°",
+          "120 °",
+          "120 degrés"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Du 9 au 12, la grande aiguille fait un quart de tour : elle tourne d'un angle droit, qui mesure 90°.",
+        "Ce quart de tour compte 3 parties du cadran : une partie vaut $90 \\div 3 = 30$ degrés.",
+        "Du 9 au grand trait qui suit le 12, il y a $3 + 1 = 4$ parties : $4 \\times 30 = 120$.",
+        "Pendant la récréation, la grande aiguille a tourné de **120°**."
+      ],
+      "hint": "Combien de parties du cadran y a-t-il dans un quart de tour ? Combien de degrés vaut une partie ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "G022",
+      "statement": "Sur le dessin, il est 7 h. Quelle est la mesure de l'angle saillant formé par les deux aiguilles, l'angle qui est plus petit qu'un demi-tour ?",
+      "type": "numerique",
+      "answer": {
+        "value": 150,
+        "unit": "°",
+        "accepted": [
+          "150°",
+          "150 °",
+          "150 degrés"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "À 7 h, la grande aiguille montre le 12 et la petite aiguille est sur le grand trait qui suit le 6.",
+        "Par le côté le plus court, de la petite aiguille au 12 en passant par le 9 : 2 parties jusqu'au 9, puis 3 parties du 9 au 12, soit 5 parties.",
+        "Une partie vaut 30° : $5 \\times 30 = 150$.",
+        "Par l'autre côté, en passant par le 6 et le 3, il y aurait 7 parties, soit $7 \\times 30 = 210$ degrés : plus qu'un demi-tour, ce n'est pas l'angle saillant.",
+        "L'angle saillant des aiguilles mesure **150°**."
+      ],
+      "hint": "Compte les parties du cadran entre les deux aiguilles, par le côté le plus court."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Grandeurs et mesures, Les angles : « Construire un angle égal à la somme de deux angles donnés ou un angle multiple d'un angle donné »"
+}

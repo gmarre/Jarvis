@@ -1,0 +1,122 @@
+{
+  "id": "SX-K041-02",
+  "skill_id": "K041",
+  "skill_ids": [
+    "K041",
+    "G009",
+    "A013"
+  ],
+  "school_level": "CM2",
+  "title": "Le vote pour la sortie",
+  "contexte": "Les 160 élèves de l'école des Platanes ont voté pour choisir la sortie de fin d'année : chacun a donné une seule réponse. Le diagramme circulaire montre la répartition des votes. Les traits du cercle le partagent en 8 parts égales.\n\nLe vote a eu lieu le lundi 4 mai, dans le hall de l'école : chaque élève a glissé un bulletin dans l'urne, puis les délégués de CM2 ont compté les bulletins et construit le diagramme. La directrice annoncera le résultat vendredi, et la sortie aura lieu en juin, en car.",
+  "image": "figures/SX-K041-02",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A013",
+      "statement": "Pour le jour du vote, la directrice veut répartir les 160 élèves en groupes de même taille, sans reste. Lequel de ces nombres est un diviseur de 160 ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "6",
+          "misconception": "160 est pair, mais ce n'est pas un multiple de 6 : $6 \\times 26 = 156$ et $6 \\times 27 = 162$."
+        },
+        {
+          "key": "b",
+          "text": "15",
+          "misconception": "160 se termine par 0, mais ce n'est pas un multiple de 15 : $15 \\times 10 = 150$ et $15 \\times 11 = 165$."
+        },
+        {
+          "key": "c",
+          "text": "32",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "12",
+          "misconception": "160 est pair, mais ce n'est pas un multiple de 12 : $12 \\times 13 = 156$ et $12 \\times 14 = 168$."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "$32 \\times 5 = 160$ : 32 est un diviseur de 160, on peut faire 5 groupes de 32 élèves.",
+        "160 n'est pas un multiple de 6 ($6 \\times 26 = 156$), ni de 12 ($12 \\times 13 = 156$), ni de 15 ($15 \\times 10 = 150$, $15 \\times 11 = 165$).",
+        "**32** est un diviseur de 160."
+      ],
+      "hint": "Cherche si 160 est dans la table de chaque nombre."
+    },
+    {
+      "key": "q2",
+      "skill_id": "G009",
+      "statement": "Combien de secteurs du diagramme ont un angle aigu au centre du disque ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "unit": "secteurs",
+        "accepted": [
+          "3 secteurs",
+          "trois",
+          "trois secteurs"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Un angle droit au centre découpe le quart du disque, c'est-à-dire 2 des 8 parts égales. Un angle aigu est plus petit : il découpe moins de 2 parts.",
+        "Le château, le parc et le cinéma occupent chacun 1 part : leur angle au centre est aigu. La mer occupe 2 parts : son angle est droit, pas aigu. Le zoo occupe 3 parts : son angle est obtus.",
+        "**3 secteurs** ont un angle aigu au centre."
+      ],
+      "hint": "Combien de parts du disque fait un angle droit ? Un angle aigu en fait-il plus ou moins ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "K041",
+      "statement": "Combien d'élèves de plus ont voté pour le zoo que pour la mer ?",
+      "type": "numerique",
+      "answer": {
+        "value": 20,
+        "unit": "élèves",
+        "accepted": [
+          "20 élèves",
+          "20 de plus",
+          "vingt"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Une part du disque est le huitième des élèves : $160 \\div 8 = 20$ élèves.",
+        "Le zoo occupe 3 parts : $3 \\times 20 = 60$ élèves. La mer occupe 2 parts, le quart du disque : $2 \\times 20 = 40$ élèves.",
+        "$60 - 40 = 20$ : **20 élèves** de plus ont voté pour le zoo que pour la mer. Le secteur du zoo a une part de plus que celui de la mer : cette part compte 20 élèves, pas un seul."
+      ],
+      "hint": "Calcule d'abord le nombre d'élèves d'une part du disque."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K041",
+      "statement": "La directrice retient la sortie qui a reçu le plus de votes. Combien d'élèves n'avaient pas voté pour cette sortie ?",
+      "type": "numerique",
+      "answer": {
+        "value": 100,
+        "unit": "élèves",
+        "accepted": [
+          "100 élèves",
+          "cent"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "La sortie la plus demandée a le plus grand secteur : le zoo, avec 3 parts sur 8, soit 60 élèves.",
+        "Les autres élèves ont voté pour une autre sortie : $160 - 60 = 100$.",
+        "Contrôle par les parts : $8 - 3 = 5$ parts, et $5 \\times 20 = 100$.",
+        "**100 élèves** n'avaient pas voté pour le zoo. Ce n'est pas le nombre d'élèves d'un autre secteur : il faut réunir la mer, le château, le parc et le cinéma."
+      ],
+      "hint": "Quel secteur est le plus grand ? Combien d'élèves ne sont pas dans ce secteur ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Organisation et gestion de données : « Lire et interpréter les données d'un tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe »"
+}

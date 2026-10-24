@@ -1,0 +1,137 @@
+{
+  "id": "SX-K041-03",
+  "skill_id": "K041",
+  "skill_ids": [
+    "K041",
+    "L036",
+    "P011"
+  ],
+  "school_level": "CM2",
+  "title": "Les ateliers du vendredi",
+  "contexte": "Le vendredi après-midi, chaque élève du cycle 3 de l'école Pasteur choisit un seul atelier : théâtre, musique, cuisine ou jardin. Le diagramme circulaire montre la répartition des élèves. Les traits du cercle le partagent en 12 parts égales.\n\n**11 élèves** ont choisi le jardin. Chacun d'eux reçoit un sac de terreau de 1 250 g pour ses plantations.\n\nLes ateliers durent de 14 h à 16 h. Les élèves de cuisine préparent le goûter de l'école, ceux de musique répètent des chansons, et le théâtre présentera son spectacle en juin, dans la salle des fêtes de la ville.",
+  "image": "figures/SX-K041-03",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "L036",
+      "statement": "Pour couper le ruban du spectacle, on tire au sort le nom d'un des élèves inscrits aux ateliers. Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il est certain que l'élève tiré soit inscrit au théâtre.",
+          "misconception": "Ce n'est pas certain : les autres ateliers ont aussi des inscrits, et l'élève tiré peut être l'un d'eux."
+        },
+        {
+          "key": "b",
+          "text": "Il est impossible que l'élève tiré soit inscrit à la musique.",
+          "misconception": "La musique a des inscrits : elle occupe 2 parts du disque. Il est possible de tirer l'un d'eux."
+        },
+        {
+          "key": "c",
+          "text": "Il est peu probable que l'élève tiré soit inscrit au jardin.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Il est plus probable de tirer un élève de musique qu'un élève de cuisine.",
+          "misconception": "La musique occupe 2 parts et la cuisine 3 : un élève de cuisine a plus de chances d'être tiré."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Chaque élève a la même chance d'être tiré.",
+        "Le jardin n'occupe qu'une des 12 parts du disque : très peu d'élèves l'ont choisi.",
+        "Il est donc **peu probable** que l'élève tiré soit inscrit au jardin."
+      ],
+      "hint": "Quelle part du disque chaque atelier occupe-t-il ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P011",
+      "statement": "Quelle masse de terreau faut-il pour les 11 élèves du jardin ? Donne-la en kilogrammes et grammes.",
+      "type": "texte",
+      "answer": {
+        "value": "13 kg 750 g",
+        "accepted": [
+          "13kg750g",
+          "13 kg 750",
+          "13 kg et 750 g",
+          "13 kilogrammes 750 grammes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "$11 \\times 1\\,250 = 13\\,750$ : il faut 13 750 g de terreau.",
+        "1 kg = 1 000 g : 13 750 g, c'est 13 000 g et 750 g, soit **13 kg 750 g**."
+      ],
+      "hint": "Calcule d'abord la masse en grammes."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K041",
+      "statement": "Quel atelier a été choisi par le quart des élèves ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "le jardin",
+          "misconception": "Le jardin est le quatrième secteur du disque, en tournant à partir du haut, mais il n'occupe qu'une part sur 12 : l'élève confond le quart avec le quatrième secteur."
+        },
+        {
+          "key": "b",
+          "text": "la cuisine",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "la musique",
+          "misconception": "La musique occupe 2 parts sur 12, le sixième du disque : un quart en compterait 3."
+        },
+        {
+          "key": "d",
+          "text": "le théâtre",
+          "misconception": "Le théâtre occupe 6 parts sur 12 : c'est la moitié du disque, pas le quart."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le quart du disque, c'est 3 des 12 parts égales.",
+        "Le secteur de la cuisine occupe 3 parts : c'est le quart du disque.",
+        "Le quart des élèves ont choisi **la cuisine**."
+      ],
+      "hint": "Combien de parts égales fait le quart de 12 parts ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "K041",
+      "statement": "Pour le spectacle, chaque élève de l'atelier de théâtre a besoin d'un costume. 45 costumes sont prêts. Combien de costumes manque-t-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 21,
+        "unit": "costumes",
+        "accepted": [
+          "21 costumes",
+          "vingt et un"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le jardin occupe 1 part sur 12, et 11 élèves l'ont choisi : une part du disque représente 11 élèves, pas un seul.",
+        "Le théâtre occupe 6 parts : $6 \\times 11 = 66$ élèves de théâtre.",
+        "Contrôle : il y a $12 \\times 11 = 132$ élèves en tout, et le théâtre en réunit la moitié, 66.",
+        "$66 - 45 = 21$ : il manque **21 costumes**."
+      ],
+      "hint": "Combien d'élèves représente une part du disque ? Combien d'élèves de théâtre faut-il habiller ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Organisation et gestion de données : « Lire et interpréter les données d'un tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe »"
+}

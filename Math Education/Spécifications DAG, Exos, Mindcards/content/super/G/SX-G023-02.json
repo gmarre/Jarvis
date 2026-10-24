@@ -1,0 +1,123 @@
+{
+  "id": "SX-G023-02",
+  "skill_id": "G023",
+  "skill_ids": [
+    "G023",
+    "K039",
+    "P017"
+  ],
+  "school_level": "CM2",
+  "title": "Les parcelles du jardin",
+  "contexte": "Le jardin de l'école est partagé en cinq parcelles, numérotées de 1 à 5. Le plan du jardin est tracé sur un quadrillage aux carreaux tous égaux, et les angles droits y sont codés.\n\nLe tableau donne la plante cultivée dans chaque parcelle et le nombre de plants.\n\n$$\\begin{array}{|c|l|c|} \\hline \\text{Parcelle} & \\text{Plante} & \\text{Plants} \\\\ \\hline 1 & \\text{tomates} & 27 \\\\ \\hline 2 & \\text{salades} & 38 \\\\ \\hline 3 & \\text{fraises} & 19 \\\\ \\hline 4 & \\text{radis} & 53 \\\\ \\hline 5 & \\text{courgettes} & 16 \\\\ \\hline \\end{array}$$\n\nLe jardinier de la mairie vient le mardi. Cette semaine, il arrose seulement les parcelles qui sont des trapèzes, trapèzes rectangles compris, et il laisse les autres aux élèves. Les élèves ont semé les graines en avril, et la récolte aura lieu avant les vacances d'été.",
+  "image": "figures/SX-G023-02",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "D'après le tableau, combien de plants de radis y a-t-il de plus que de plants de tomates ?",
+      "type": "numerique",
+      "answer": {
+        "value": 26,
+        "unit": "plants",
+        "accepted": [
+          "26 plants",
+          "26 de plus",
+          "vingt-six"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le tableau donne 53 plants de radis et 27 plants de tomates.",
+        "$53 - 27 = 26$.",
+        "Il y a **26 plants** de radis de plus."
+      ],
+      "hint": "Cherche les deux nombres dans la colonne des plants."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P017",
+      "statement": "Combien de carreaux du quadrillage la parcelle 3 recouvre-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6,
+        "unit": "carreaux",
+        "accepted": [
+          "6 carreaux",
+          "six"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La parcelle 3 se partage en un carré de 2 carreaux sur 2, à gauche, et un triangle, à droite.",
+        "Le carré recouvre $2 \\times 2 = 4$ carreaux.",
+        "Le triangle est la moitié d'un carré de 2 carreaux sur 2 : il recouvre $4 \\div 2 = 2$ carreaux.",
+        "$4 + 2 = 6$ : la parcelle 3 recouvre **6 carreaux**."
+      ],
+      "hint": "Partage la parcelle en un carré et un triangle."
+    },
+    {
+      "key": "q3",
+      "skill_id": "G023",
+      "statement": "Quelle phrase décrit la parcelle 1 ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "C'est un trapèze rectangle : il a deux angles droits.",
+          "misconception": "Les côtés de la parcelle 1 qui ne sont pas parallèles penchent : elle n'a aucun angle droit."
+        },
+        {
+          "key": "b",
+          "text": "C'est un losange : ses quatre côtés ont la même longueur.",
+          "misconception": "Le côté du haut de la parcelle 1 est plus long que celui du bas."
+        },
+        {
+          "key": "c",
+          "text": "C'est un trapèze : deux de ses côtés opposés sont parallèles.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "C'est un pentagone : il a cinq côtés.",
+          "misconception": "La parcelle 1 n'en a que quatre : c'est un quadrilatère."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Sur le quadrillage, les côtés du haut et du bas de la parcelle 1 suivent des lignes du quadrillage : ils sont parallèles.",
+        "Les deux autres côtés penchent l'un vers l'autre : ils ne sont pas parallèles, et la parcelle n'a pas d'angle droit.",
+        "La parcelle 1 a quatre côtés, dont deux côtés opposés parallèles : **c'est un trapèze**, qui n'est pas rectangle."
+      ],
+      "hint": "Regarde quels côtés suivent les lignes du quadrillage."
+    },
+    {
+      "key": "q4",
+      "skill_id": "G023",
+      "statement": "Combien de plants le jardinier arrose-t-il cette semaine ?",
+      "type": "numerique",
+      "answer": {
+        "value": 46,
+        "unit": "plants",
+        "accepted": [
+          "46 plants",
+          "quarante-six"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Un trapèze est un quadrilatère qui a deux côtés opposés parallèles.",
+        "Parcelle 1 : quatre côtés, ceux du haut et du bas sont parallèles : c'est un trapèze. Parcelle 3 : quatre côtés, ceux du haut et du bas sont parallèles, avec deux angles droits : c'est un trapèze rectangle, donc aussi un trapèze.",
+        "Parcelle 2 : cinq côtés, c'est un pentagone. Parcelle 5 : six côtés, c'est un hexagone. Parcelle 4 : quatre côtés, mais aucun côté parallèle à un autre : ce n'est pas un trapèze.",
+        "Le jardinier arrose les parcelles 1 et 3 : $27 + 19 = 46$.",
+        "Il arrose **46 plants**."
+      ],
+      "hint": "Pour chaque parcelle, compte les côtés, puis cherche deux côtés opposés parallèles."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Espace et géométrie, La géométrie plane : « Reconnaître et nommer les figures suivantes en s'appuyant sur leur définition : triangle, triangle rectangle, triangle isocèle, triangle équilatéral, quadrilatère, carré, rectangle, losange, trapèze, trapèze rectangle, pentagone et hexagone »"
+}
