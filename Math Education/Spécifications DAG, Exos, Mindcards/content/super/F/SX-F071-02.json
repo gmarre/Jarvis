@@ -1,0 +1,117 @@
+{
+  "id": "SX-F071-02",
+  "skill_id": "F071",
+  "skill_ids": [
+    "F071",
+    "K039",
+    "B041"
+  ],
+  "school_level": "CM2",
+  "title": "Le serpent du jeu vidéo",
+  "contexte": "Au club d'informatique, Inès a programmé un jeu de serpent avec des blocs. Le serpent se déplace sur un quadrillage, et chaque partie de son corps occupe un carreau.\n\nLe dessin montre le serpent aux niveaux 1, 2 et 3 : il occupe 10 carreaux au niveau 1, 13 carreaux au niveau 2 et 16 carreaux au niveau 3. D'un niveau au suivant, le corps s'allonge, mais la tête et la langue ne changent pas.\n\nChaque partie gagnée rapporte 60 points. Le tableau donne les résultats de trois élèves du club.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Élève} & \\text{Meilleur niveau} & \\text{Parties gagnées} \\\\ \\hline \\text{Inès} & 38 & 5 \\\\ \\hline \\text{Malo} & 22 & 8 \\\\ \\hline \\text{Zoé} & 41 & 9 \\\\ \\hline \\end{array}$$\n\nOn dirige le serpent avec les flèches du clavier.",
+  "image": "figures/SX-F071-02",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Dans le tableau, combien de parties Malo a-t-il gagnées ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "accepted": [
+          "8 parties"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On cherche la ligne « Malo », puis la colonne « Parties gagnées ».",
+        "La case où elles se croisent contient **8**."
+      ],
+      "hint": "Pose un doigt sur la ligne de Malo et un autre sur la colonne des parties gagnées."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B041",
+      "statement": "Combien de points Malo a-t-il obtenus avec ses parties gagnées ?",
+      "type": "numerique",
+      "answer": {
+        "value": 480,
+        "unit": "points",
+        "accepted": [
+          "480 points"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Malo a gagné 8 parties (tableau), et chaque partie gagnée rapporte 60 points.",
+        "8 × 60 : 60, c'est 6 dizaines, et 8 × 6 = 48 : 48 dizaines.",
+        "Malo a obtenu **480 points**."
+      ],
+      "hint": "60, c'est combien de dizaines ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "F071",
+      "statement": "Quel calcul donne le nombre de carreaux occupés par le serpent au meilleur niveau d'Inès ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "10 × 38",
+          "misconception": "L'élève croit le serpent proportionnel au niveau : 10 carreaux au niveau 1, donc 10 fois le numéro. Au niveau 2, ce calcul donne 10 × 2 = 20 au lieu de 13, car la tête et la langue ne grandissent pas."
+        },
+        {
+          "key": "b",
+          "text": "3 × 38 + 7",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "3 × 38 + 10",
+          "misconception": "L'élève ajoute les 10 carreaux du niveau 1 au lieu des 7 carreaux qui ne changent pas : au niveau 1, ce calcul donne 3 × 1 + 10 = 13 au lieu de 10."
+        },
+        {
+          "key": "d",
+          "text": "7 × 38 + 3",
+          "misconception": "L'élève échange les deux nombres : au niveau 1, le calcul 7 × 1 + 3 = 10 marche, mais au niveau 2, il donne 7 × 2 + 3 = 17 au lieu de 13."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Au niveau 1, le corps occupe 3 carreaux ; la tête et la langue en occupent 7, car 10 − 3 = 7. Chaque niveau ajoute 3 carreaux au corps.",
+        "Le corps a 3 carreaux par niveau, plus les 7 de la tête et de la langue. Au niveau 2 : 3 × 2 + 7 = 13 ; au niveau 3 : 3 × 3 + 7 = 16. Ça marche.",
+        "Le meilleur niveau d'Inès est 38 (tableau) : le calcul est 3 × 38 + 7. Réponse **b**.",
+        "Les autres calculs ne marchent pas pour les premiers niveaux : 10 × 2 = 20 au lieu de 13 ; 3 × 1 + 10 = 13 au lieu de 10 ; 7 × 2 + 3 = 17 au lieu de 13."
+      ],
+      "hint": "Essaie chaque calcul avec les niveaux 1 et 2 du dessin."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F071",
+      "statement": "Au niveau 30, le serpent occupe 97 carreaux. Lucas en déduit qu'au niveau 90, le serpent occupera trois fois plus de carreaux. Combien de carreaux le serpent occupera-t-il au niveau 90 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 277,
+        "unit": "carreaux",
+        "accepted": [
+          "277 carreaux",
+          "277 carreau"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "La tête et la langue occupent 7 carreaux à tous les niveaux. Le corps occupe 3 carreaux par niveau.",
+        "Au niveau 90, le corps occupe 3 × 90 = 270 carreaux. 90, c'est 9 dizaines, et 3 × 9 = 27 : 27 dizaines.",
+        "Avec la tête et la langue : 270 + 7 = 277. Le serpent occupera **277 carreaux**.",
+        "Lucas se trompe : 3 × 97 = 291 compterait trois têtes et trois langues. Seul le corps devient trois fois plus long."
+      ],
+      "hint": "Qu'est-ce qui grandit d'un niveau au suivant, et qu'est-ce qui ne change pas ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Algèbre : « amenés à identifier et à généraliser des structures, notamment dans le cadre de suites de motifs ou de suites de nombres ou de symboles en exprimant la relation entre deux éléments consécutifs ou entre le rang d'un élément et la valeur associée. »"
+}

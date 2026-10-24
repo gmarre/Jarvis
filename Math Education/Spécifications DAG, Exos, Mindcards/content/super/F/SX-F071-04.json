@@ -1,0 +1,108 @@
+{
+  "id": "SX-F071-04",
+  "skill_id": "F071",
+  "skill_ids": [
+    "F071",
+    "K039",
+    "D021"
+  ],
+  "school_level": "CM2",
+  "title": "Les mosaïques du couloir",
+  "contexte": "Pour décorer le couloir de l'école, Malia et Noah collent des carreaux de mousse sur des panneaux. Chacun invente une mosaïque qui grandit d'étape en étape.\n\nLe dessin montre la mosaïque de Malia aux étapes 1, 2 et 3 : elle compte 17 carreaux, puis 19, puis 21. Noah n'a pas dessiné la sienne, mais il a noté ses nombres de carreaux : 15 à l'étape 1, 20 à l'étape 2 et 25 à l'étape 3. Sa mosaïque gagne le même nombre de carreaux à chaque étape.\n\nLa maîtresse a commandé les carreaux en paquets de 25 carreaux. Le tableau donne sa commande et le prix d'un paquet, en euros :\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Couleur} & \\text{Paquets} & \\text{Prix d'un paquet} \\\\ \\hline \\text{Rouge} & 5 & 3{,}40 \\\\ \\hline \\text{Bleu} & 6 & 2{,}85 \\\\ \\hline \\text{Jaune} & 2 & 3{,}65 \\\\ \\hline \\end{array}$$",
+  "image": "figures/SX-F071-04",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Dans le tableau, quel est le prix d'un paquet de carreaux bleus ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2.85,
+        "unit": "€",
+        "accepted": [
+          "2,85 €",
+          "2,85 euros",
+          "2,85",
+          "2 € 85"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On cherche la ligne « Bleu », puis la colonne « Prix d'un paquet ».",
+        "La case où elles se croisent contient 2,85 : un paquet de carreaux bleus coûte **2,85 €**."
+      ],
+      "hint": "Pose un doigt sur la ligne des carreaux bleus et un autre sur la colonne des prix."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D021",
+      "statement": "Combien la maîtresse a-t-elle payé pour les paquets de carreaux bleus ?",
+      "type": "numerique",
+      "answer": {
+        "value": 17.1,
+        "unit": "€",
+        "accepted": [
+          "17,10 €",
+          "17,10 euros",
+          "17,10",
+          "17,1",
+          "17 € 10"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La maîtresse a commandé 6 paquets bleus (tableau), à 2,85 € le paquet.",
+        "On pose la multiplication : 285 × 6 = 1 710 centièmes, c'est-à-dire 17,10.",
+        "Elle a payé **17,10 €**."
+      ],
+      "hint": "Pose la multiplication du prix d'un paquet bleu par le nombre de paquets bleus."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F071",
+      "statement": "Combien de carreaux la mosaïque de Noah aura-t-elle à l'étape 45 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 235,
+        "unit": "carreaux",
+        "accepted": [
+          "235 carreaux",
+          "235 carreau"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La mosaïque de Noah gagne 5 carreaux à chaque étape : 20 − 15 = 5 et 25 − 20 = 5.",
+        "À l'étape 1, elle a 15 carreaux, dont 5 qui s'ajoutent à chaque étape : il y a 15 − 5 = 10 carreaux qui ne changent pas.",
+        "À l'étape 45 : 5 × 45 = 225 carreaux, plus les 10 qui ne changent pas : 225 + 10 = 235.",
+        "La mosaïque de Noah aura **235 carreaux**. Attention : 15 × 45 = 675 serait faux, les 10 carreaux qui ne changent pas ne se multiplient pas."
+      ],
+      "hint": "Combien de carreaux la mosaïque gagne-t-elle d'une étape à la suivante ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "F071",
+      "statement": "À l'étape 70, quel est l'écart entre les nombres de carreaux des deux mosaïques ?",
+      "type": "numerique",
+      "answer": {
+        "value": 205,
+        "unit": "carreaux",
+        "accepted": [
+          "205 carreaux",
+          "205 carreau"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Mosaïque de Malia : un rectangle de 15 carreaux qui ne change pas, et une colonne qui gagne un carreau en haut et un en bas à chaque étape, soit 2 carreaux par étape. À l'étape 70 : 2 × 70 + 15 = 155 carreaux.",
+        "Mosaïque de Noah : 5 carreaux par étape, plus 10 qui ne changent pas. À l'étape 70 : 5 × 70 + 10 = 360 carreaux.",
+        "L'écart : 360 − 155 = 205. À l'étape 70, l'écart est de **205 carreaux** (c'est Noah qui en a le plus).",
+        "Attention : l'écart ne reste pas le même d'une étape à l'autre. À l'étape 1, Malia a 2 carreaux de plus que Noah, mais la mosaïque de Noah grandit plus vite : 3 carreaux de plus que celle de Malia à chaque étape."
+      ],
+      "hint": "Calcule le nombre de carreaux de chaque mosaïque à l'étape 70."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Algèbre : « Trouver le nombre d'éléments pour une étape donnée dans une suite de motifs évolutive »"
+}

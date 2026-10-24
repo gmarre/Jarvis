@@ -1,0 +1,112 @@
+{
+  "id": "SX-F071-03",
+  "skill_id": "F071",
+  "skill_ids": [
+    "F071",
+    "E027",
+    "P011"
+  ],
+  "school_level": "CM2",
+  "title": "Les trains de briques",
+  "contexte": "Léo construit des trains avec des briques de jeu, toutes de la même taille. Un train est fait d'une locomotive et de wagons accrochés derrière elle.\n\nLe dessin montre ses trains des étapes 1, 2 et 3 : le train de l'étape 1 compte 11 briques, celui de l'étape 2 en compte 17 et celui de l'étape 3 en compte 23. À chaque étape, Léo accroche un wagon de plus, et la locomotive ne change pas.\n\nLéo a 260 briques. Il les a achetées en sachets de 65 briques, à 4,15 € le sachet. Une brique pèse 14 g. Léo range ses briques dans une boîte en bois, et il joue avec son petit frère le mercredi.",
+  "image": "figures/SX-F071-03",
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E027",
+      "statement": "Combien Léo a-t-il payé ses 260 briques ?",
+      "type": "numerique",
+      "answer": {
+        "value": 16.6,
+        "unit": "€",
+        "accepted": [
+          "16,60 €",
+          "16,60 euros",
+          "16,60",
+          "16,6",
+          "16 € 60"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "260 briques, c'est 4 fois plus que 65 briques, car 4 × 65 = 260.",
+        "4 fois plus de briques, donc 4 fois plus cher : 4 × 4,15 = 16,60.",
+        "Léo a payé **16,60 €**."
+      ],
+      "hint": "Combien de sachets de 65 briques faut-il pour avoir 260 briques ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P011",
+      "statement": "Quelle est la masse des 260 briques de Léo ? Donne-la en kilogrammes et grammes.",
+      "type": "texte",
+      "answer": {
+        "value": "3 kg 640 g",
+        "accepted": [
+          "3 kg et 640 g",
+          "3kg 640g",
+          "3 kg 640",
+          "3 kilogrammes 640 grammes",
+          "3 kilogrammes et 640 grammes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une brique pèse 14 g. 260 briques pèsent 260 × 14 grammes.",
+        "260 × 14 = 260 × 10 + 260 × 4 = 2 600 + 1 040 = 3 640. Les briques pèsent 3 640 g.",
+        "1 kg = 1 000 g, donc 3 640 g = 3 000 g + 640 g = **3 kg 640 g**."
+      ],
+      "hint": "Calcule la masse en grammes, puis regroupe les milliers de grammes."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F071",
+      "statement": "Combien de briques faut-il pour construire le train de l'étape 30 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 185,
+        "unit": "briques",
+        "accepted": [
+          "185 briques",
+          "185 brique"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "D'une étape à la suivante, le train gagne 6 briques : 17 − 11 = 6 et 23 − 17 = 6. Un wagon compte 6 briques.",
+        "À l'étape 1, il y a un wagon de 6 briques : la locomotive compte 11 − 6 = 5 briques.",
+        "Le train de l'étape 30 a 30 wagons : 6 × 30 = 180 briques. 30, c'est 3 dizaines, et 6 × 3 = 18 : 18 dizaines.",
+        "Avec la locomotive : 180 + 5 = 185. Il faut **185 briques**.",
+        "Attention : 11 × 30 = 330 serait faux, la locomotive n'est pas répétée 30 fois."
+      ],
+      "hint": "Combien de briques compte un wagon ? Et la locomotive ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "F071",
+      "statement": "Avec ses 260 briques, Léo construit en même temps deux trains : celui de l'étape 15 et celui de l'étape 25. Combien de briques lui reste-t-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 10,
+        "unit": "briques",
+        "accepted": [
+          "10 briques",
+          "10 brique",
+          "dix",
+          "dix briques"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Un wagon compte 6 briques et la locomotive 5 briques : le train de l'étape n a n wagons et une locomotive.",
+        "Train de l'étape 15 : 6 × 15 = 90 briques de wagons, plus 5 : 95 briques. Train de l'étape 25 : 6 × 25 = 150, plus 5 : 155 briques.",
+        "Les deux trains utilisent 95 + 155 = 250 briques. Il reste 260 − 250 = **10 briques**.",
+        "Attention : chaque train a sa locomotive. Compter un seul train de 40 wagons (6 × 40 + 5 = 245 briques) oublierait la deuxième locomotive et donnerait 15."
+      ],
+      "hint": "Calcule séparément le nombre de briques de chacun des deux trains."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Algèbre : « Trouver le nombre d'éléments pour une étape donnée dans une suite de motifs évolutive »"
+}

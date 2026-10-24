@@ -1,0 +1,106 @@
+{
+  "id": "SX-F071-05",
+  "skill_id": "F071",
+  "skill_ids": [
+    "F071",
+    "P012",
+    "B007"
+  ],
+  "school_level": "CM2",
+  "title": "Le château de sable",
+  "contexte": "Sur la plage, Sami et Lou construisent la muraille d'un château de sable. Chaque bloc de la muraille est moulé avec le même seau, rempli de 4 L de sable mouillé. Pour remplir le seau, Lou utilise une pelle qui contient 25 cL de sable.\n\nAvant de commencer, ils dessinent leur projet sur un carnet quadrillé : un carreau colorié représente un bloc. Le dessin montre la muraille aux étapes 1, 2 et 3 : elle compte 8 blocs, puis 13 blocs, puis 18 blocs. D'une étape à la suivante, la muraille s'allonge et gagne un créneau.\n\nSami et Lou décoreront ensuite la muraille avec des coquillages ramassés sur la plage.",
+  "image": "figures/SX-F071-05",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P012",
+      "statement": "Combien de pelletées de sable faut-il pour remplir le seau ?",
+      "type": "numerique",
+      "answer": {
+        "value": 16,
+        "unit": "pelletées",
+        "accepted": [
+          "16 pelletées",
+          "16 pelletée"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le seau contient 4 L, et 1 L = 100 cL : 4 L = 400 cL.",
+        "Une pelletée, c'est 25 cL. Dans 100 cL, il y a 4 pelletées, car 4 × 25 = 100.",
+        "Dans 400 cL, il y a 4 × 4 = 16 pelletées. Il faut **16 pelletées**."
+      ],
+      "hint": "Écris la contenance du seau en centilitres."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B007",
+      "statement": "Combien de litres de sable mouillé faut-il pour construire la muraille de l'étape 3 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 72,
+        "unit": "L",
+        "accepted": [
+          "72 L",
+          "72 litres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La muraille de l'étape 3 compte 18 blocs, et chaque bloc est moulé avec un seau de 4 L.",
+        "18 × 4 = 10 × 4 + 8 × 4 = 40 + 32 = 72.",
+        "Il faut **72 L** de sable mouillé."
+      ],
+      "hint": "Chaque bloc demande un seau plein."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F071",
+      "statement": "Combien de créneaux la muraille de l'étape 40 aura-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 41,
+        "unit": "créneaux",
+        "accepted": [
+          "41 créneaux",
+          "41 créneau",
+          "quarante et un"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Sur le dessin, la muraille de l'étape 1 a 2 créneaux, celle de l'étape 2 en a 3, celle de l'étape 3 en a 4.",
+        "À chaque étape, il y a un créneau de plus que le numéro de l'étape : le premier créneau, au bout de la muraille, est là dès l'étape 1.",
+        "À l'étape 40 : 40 + 1 = 41. La muraille aura **41 créneaux**.",
+        "Attention : 40 oublierait le premier créneau, et 2 × 40 = 80 croirait les créneaux proportionnels au numéro."
+      ],
+      "hint": "Compare le nombre de créneaux de chaque étape à son numéro."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F071",
+      "statement": "Sami et Lou ont construit la muraille de l'étape 20. Ils veulent l'agrandir pour obtenir la muraille de l'étape 50. Combien de blocs doivent-ils ajouter ?",
+      "type": "numerique",
+      "answer": {
+        "value": 150,
+        "unit": "blocs",
+        "accepted": [
+          "150 blocs",
+          "150 bloc"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "À chaque étape, la muraille gagne 5 blocs. Les 3 blocs qui ne changent pas sont déjà construits.",
+        "De l'étape 20 à l'étape 50, la muraille gagne 50 − 20 = 30 étapes de 5 blocs.",
+        "5 × 30 = 150. Ils doivent ajouter **150 blocs**.",
+        "On vérifie. À l'étape 20 : 5 × 20 + 3 = 103 blocs ; à l'étape 50 : 5 × 50 + 3 = 253 blocs ; 253 − 103 = 150.",
+        "Attention : la muraille de l'étape 30 (5 × 30 + 3 = 153 blocs) n'est pas ce qu'il faut ajouter, car les 3 blocs qui ne changent pas sont déjà là."
+      ],
+      "hint": "Combien de blocs la muraille gagne-t-elle à chaque étape ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Algèbre : « Trouver le nombre d'éléments pour une étape donnée dans une suite de motifs évolutive »"
+}
