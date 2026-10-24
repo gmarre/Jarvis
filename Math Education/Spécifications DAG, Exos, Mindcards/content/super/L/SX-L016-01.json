@@ -1,0 +1,139 @@
+{
+  "id": "SX-L016-01",
+  "skill_id": "L016",
+  "skill_ids": [
+    "L016",
+    "K037",
+    "L010"
+  ],
+  "school_level": "CM2",
+  "title": "Le jeu « Carte et jeton »",
+  "contexte": "Pendant l'après-midi jeux de la classe de CM2, Malo et ses amis jouent à « Carte et jeton ». Une partie dure 35 minutes et chaque joueur joue 5 fois.\n\nÀ chaque essai, on tire au hasard une carte parmi 7 cartes de même taille, numérotées de 1 à 7. Puis on tire au hasard un jeton dans une boîte qui contient trois jetons de même taille : un jeton 1, un jeton 2 et un jeton 4. On note la carte et le jeton, puis on les remet à leur place.\n\nOn marque le nombre de la carte plus le nombre du jeton. Le tableau donne les points marqués : une ligne pour chaque carte, une colonne pour chaque jeton.\n\n$$\\begin{array}{|c|c|c|c|} \\hline \\text{carte / jeton} & 1 & 2 & 4 \\\\ \\hline 1 & 2 & 3 & 5 \\\\ \\hline 2 & 3 & 4 & 6 \\\\ \\hline 3 & 4 & 5 & 7 \\\\ \\hline 4 & 5 & 6 & 8 \\\\ \\hline 5 & 6 & 7 & 9 \\\\ \\hline 6 & 7 & 8 & 10 \\\\ \\hline 7 & 8 & 9 & 11 \\\\ \\hline \\end{array}$$\n\nPour savoir qui commence, chaque joueur tire d'abord au hasard une seule carte, sans tirer de jeton, puis la remet avec les autres.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K037",
+      "statement": "D'après le tableau, combien de points marque-t-on avec la carte 6 et le jeton 2 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "accepted": [
+          "8 points"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On cherche la ligne de la carte 6 et la colonne du jeton 2.",
+        "La case où elles se croisent contient 8 : on marque **8 points**.",
+        "On peut le vérifier : $6 + 2 = 8$."
+      ],
+      "hint": "Cherche la ligne de la carte 6, puis la colonne du jeton 2."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L016",
+      "statement": "Combien d'issues l'expérience « tirer une carte, puis tirer un jeton » a-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 21,
+        "accepted": [
+          "21 issues",
+          "vingt et un",
+          "vingt-et-un"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une issue est une carte suivie d'un jeton. Dans le tableau, chaque case de points est une issue.",
+        "Il y a 7 lignes pour les cartes et 3 colonnes pour les jetons : $7 \\times 3 = 21$ cases.",
+        "L'expérience a **21 issues**, toutes équiprobables : la carte et le jeton sont tirés au hasard.",
+        "Piège : $7 + 3 = 10$ additionne les résultats des deux étapes, et les 10 nombres de points différents, de 2 à 11, ne sont pas des issues."
+      ],
+      "hint": "Compte les cases du tableau qui contiennent des points."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L010",
+      "statement": "Pour savoir qui commence, Malo tire une seule carte parmi les 7. Complète : il a ... chances sur 7 d'obtenir un nombre plus grand que 2. Quel nombre manque ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5,
+        "accepted": [
+          "5 chances",
+          "5 chances sur 7",
+          "cinq"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les 7 cartes ont la même chance d'être tirées : 7 issues équiprobables, de 1 à 7.",
+        "Les nombres plus grands que 2 sont 3, 4, 5, 6 et 7 : 5 issues réalisent l'évènement.",
+        "Malo a **5** chances sur 7 d'obtenir un nombre plus grand que 2."
+      ],
+      "hint": "Écris les sept numéros des cartes, puis entoure ceux qui conviennent."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L016",
+      "statement": "Combien d'issues font marquer au moins 9 points ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4,
+        "accepted": [
+          "4 issues",
+          "quatre"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "« Au moins 9 points », c'est 9, 10 ou 11 points.",
+        "Dans le tableau : 9 points avec la carte 7 et le jeton 2, et avec la carte 5 et le jeton 4 ; 10 points avec la carte 6 et le jeton 4 ; 11 points avec la carte 7 et le jeton 4.",
+        "**4 issues** font marquer au moins 9 points."
+      ],
+      "hint": "Repère dans le tableau toutes les cases qui contiennent 9, 10 ou 11."
+    },
+    {
+      "key": "q5",
+      "skill_id": "L016",
+      "statement": "Malo dit : « Avec la carte et le jeton, on peut marquer de 2 à 11 points. Cela fait 10 résultats, donc il y a une chance sur 10 de marquer 7 points. » Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Malo a raison : chacun des 10 nombres de points a la même chance.",
+          "misconception": "L'élève croit que les nombres de points sont des issues équiprobables. Or 2 points ne sort que dans une case du tableau, alors que 7 points sort dans trois cases."
+        },
+        {
+          "key": "b",
+          "text": "Malo se trompe : il y a 3 chances sur 10, car 7 points s'obtient de 3 façons.",
+          "misconception": "L'élève compte bien les 3 façons de marquer 7 points, mais il les rapporte aux 10 nombres de points. Il faut les rapporter aux 21 issues, qui ont toutes la même chance."
+        },
+        {
+          "key": "c",
+          "text": "Malo se trompe : les 10 nombres de points n'ont pas tous la même chance ; 7 points sort dans 3 cases du tableau, 2 points dans une seule.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Malo se trompe : on ne peut pas prévoir les points, donc on ne peut rien dire des chances.",
+          "misconception": "On ne peut pas prévoir le résultat d'un essai, mais on peut compter les issues : 7 points se réalise avec 3 des 21 issues équiprobables."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les issues équiprobables sont les 21 cases du tableau : une carte avec un jeton.",
+        "Les nombres de points ne sont pas des issues équiprobables : 2 points n'est que dans une case, carte 1 et jeton 1.",
+        "7 points est dans 3 cases : carte 6 et jeton 1, carte 5 et jeton 2, carte 3 et jeton 4. Il y a donc 3 chances sur 21 de marquer 7 points, et non une chance sur 10.",
+        "La phrase juste : **les 10 nombres de points n'ont pas tous la même chance**."
+      ],
+      "hint": "Compte les cases du tableau qui donnent 7 points, puis celles qui donnent 2 points."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+}

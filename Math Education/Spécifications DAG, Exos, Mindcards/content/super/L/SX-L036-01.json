@@ -1,0 +1,189 @@
+{
+  "id": "SX-L036-01",
+  "skill_id": "L036",
+  "skill_ids": [
+    "L036",
+    "L001",
+    "A006"
+  ],
+  "school_level": "CM1",
+  "title": "Les jeux de la fête de fin d'année",
+  "contexte": "Pour la fête de fin d'année, la classe de CM1 de Mme Roux prépare des jeux. Mardi, les élèves ont vendu 145 tickets ; mercredi, ils en ont vendu 154. Une partie coûte un ticket.\n\n**La roue.** Ses secteurs ont tous la même taille (dessin ci-dessous). On la fait tourner : on gagne un cadeau si elle s'arrête sur un secteur « cadeau ».\n\n**Les trois sacs.** Dans chaque sac, les billes ont toutes la même taille. On tire une bille au hasard, sans regarder, puis on la remet dans le sac. On gagne si l'on tire une bille gagnante.\n\nSac bleu : 9 billes gagnantes et 9 billes perdantes.\n\nSac rouge : 12 billes gagnantes et 20 billes perdantes.\n\nSac vert : 11 billes gagnantes et 7 billes perdantes.\n\n**La pioche des lots.** Une boîte contient 16 cartes « crayon » et 3 cartes « gomme », et aucune autre carte. On tire une carte au hasard et on gagne l'objet écrit dessus, puis on remet la carte dans la boîte pour le joueur suivant.",
+  "image": "figures/SX-L036-01",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "L001",
+      "statement": "Combien d'issues a l'expérience « faire tourner la roue et noter le mot du secteur obtenu » ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2,
+        "accepted": [
+          "2 issues",
+          "deux",
+          "deux issues"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une issue est un résultat possible : le mot écrit sur le secteur où la roue s'arrête.",
+        "La roue a 8 secteurs, mais on n'y lit que deux mots différents : « cadeau » et « perdu ».",
+        "L'expérience a **2 issues**."
+      ],
+      "hint": "Compte les mots différents écrits sur la roue, pas les secteurs."
+    },
+    {
+      "key": "q2",
+      "skill_id": "A006",
+      "statement": "Quelle écriture compare juste le nombre de tickets vendus mardi et le nombre de tickets vendus mercredi ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$145 > 154$",
+          "misconception": "L'élève compare les chiffres des unités : 5 est plus grand que 4. Mais il faut comparer en commençant par la gauche : même centaine, puis 4 dizaines contre 5 dizaines."
+        },
+        {
+          "key": "b",
+          "text": "$145 = 154$",
+          "misconception": "Les deux nombres s'écrivent avec les mêmes chiffres, mais pas au même rang : ils ne sont pas égaux."
+        },
+        {
+          "key": "c",
+          "text": "$145 < 154$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 1,
+      "solution_steps": [
+        "Les deux nombres ont 1 centaine.",
+        "On compare les dizaines : 4 dizaines pour 145, 5 dizaines pour 154.",
+        "Donc **$145 < 154$** : on a vendu plus de tickets mercredi."
+      ],
+      "hint": "Compare les chiffres de même rang, en commençant par la gauche."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L036",
+      "statement": "À la pioche des lots, tirer une carte « gomme » est :",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "impossible",
+          "misconception": "Il y a 3 cartes « gomme » dans la boîte : tirer une gomme peut arriver. Ce n'est pas impossible."
+        },
+        {
+          "key": "b",
+          "text": "peu probable",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "une chance sur deux",
+          "misconception": "Il n'y a que deux objets, crayon ou gomme, mais ils n'ont pas la même chance : 3 cartes « gomme » contre 16 cartes « crayon »."
+        },
+        {
+          "key": "d",
+          "text": "probable",
+          "misconception": "L'élève pense aux cartes « crayon », les plus nombreuses. C'est tirer un crayon qui est probable ; la gomme n'est que sur 3 cartes."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Il y a 3 cartes « gomme » : tirer une gomme est possible.",
+        "Il y a 16 cartes « crayon », et $3 < 16$ : il y a beaucoup moins de cartes « gomme » que de cartes « crayon ».",
+        "Tirer une carte « gomme » est **peu probable**."
+      ],
+      "hint": "Compare le nombre de cartes « gomme » au nombre des autres cartes."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L036",
+      "statement": "À la pioche des lots, gagner un objet est :",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "certain",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "probable",
+          "misconception": "L'élève pense seulement aux 16 cartes « crayon ». Mais une carte « gomme » fait aussi gagner un objet : chaque carte de la boîte en fait gagner un."
+        },
+        {
+          "key": "c",
+          "text": "une chance sur deux",
+          "misconception": "L'élève voit deux issues, crayon ou gomme, et croit qu'on gagne une fois sur deux. Or les deux issues font gagner un objet."
+        },
+        {
+          "key": "d",
+          "text": "peu probable",
+          "misconception": "L'élève confond avec « tirer une gomme ». Ici, n'importe quelle carte fait gagner un objet."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Chaque carte de la boîte porte un objet : « crayon » ou « gomme ». Il n'y a aucune autre carte.",
+        "Quelle que soit la carte tirée, on gagne un objet : toutes les issues réalisent l'évènement.",
+        "Gagner un objet est **certain**."
+      ],
+      "hint": "Y a-t-il dans la boîte une carte qui ne fait rien gagner ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "L036",
+      "statement": "Lina hésite entre la roue et les trois sacs. Lequel de ces quatre jeux lui donne le plus de chances de gagner ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "la roue",
+          "misconception": "L'élève voit deux issues, « cadeau » et « perdu », et croit à une chance sur deux. Mais il y a 2 secteurs « cadeau » contre 6 secteurs « perdu » : gagner est peu probable."
+        },
+        {
+          "key": "b",
+          "text": "le sac bleu",
+          "misconception": "Avec 9 gagnantes et 9 perdantes, on a une chance sur deux. Le sac vert fait mieux : il a plus de billes gagnantes que de billes perdantes."
+        },
+        {
+          "key": "c",
+          "text": "le sac rouge",
+          "misconception": "Le sac rouge a le plus de billes gagnantes, 12, mais il a encore plus de billes perdantes, 20 : gagner y est peu probable."
+        },
+        {
+          "key": "d",
+          "text": "le sac vert",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Pour chaque jeu, on compare ce qui fait gagner à ce qui fait perdre.",
+        "La roue : 2 secteurs « cadeau » et 6 secteurs « perdu ». Comme $2 < 6$, gagner est peu probable.",
+        "Le sac bleu : 9 billes gagnantes et 9 billes perdantes, autant : une chance sur deux.",
+        "Le sac rouge : 12 billes gagnantes et 20 billes perdantes. Comme $12 < 20$, gagner est peu probable, même si c'est le sac qui a le plus de billes gagnantes.",
+        "Le sac vert : 11 billes gagnantes et 7 billes perdantes. Comme $11 > 7$, gagner est probable : c'est le seul jeu où l'on a plus d'une chance sur deux.",
+        "Lina doit choisir **le sac vert**."
+      ],
+      "hint": "Pour chaque jeu, compare ce qui fait gagner à ce qui fait perdre, puis situe le jeu entre « impossible » et « certain »."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen première année, Les probabilités : « Comprendre et utiliser le vocabulaire approprié : « impossible », « possible », « certain », « probable », « peu probable », « une chance sur deux » »"
+}

@@ -1,0 +1,148 @@
+{
+  "id": "SX-L037-01",
+  "skill_id": "L037",
+  "skill_ids": [
+    "L037",
+    "L006",
+    "D009"
+  ],
+  "school_level": "6e",
+  "title": "Le dé de la classe de 6e C",
+  "contexte": "En classe de 6e C, M. Diallo propose une expérience sur le hasard. Chaque élève lance plusieurs fois un dé à six faces, numérotées de 1 à 6, et compte combien de fois il obtient 6. Les dés sont en bois et pèsent 12 g chacun ; la séance dure 55 minutes.\n\nM. Diallo rappelle que, pour un dé équilibré, la probabilité d'obtenir 6 est $\\dfrac{1}{6}$. Sa calculatrice affiche 0,1666666 pour $1 \\div 6$.\n\nVoici les résultats de quatre élèves.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Élève} & \\text{Lancers} & \\text{Nombre de 6} \\\\ \\hline \\text{Lina} & 50 & 11 \\\\ \\hline \\text{Tom} & 20 & 1 \\\\ \\hline \\text{Inès} & 25 & 4 \\\\ \\hline \\text{Yanis} & 50 & 7 \\\\ \\hline \\end{array}$$\n\nTom a commencé en retard : il n'a eu le temps de faire que 20 lancers.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "L006",
+      "statement": "Quelle est la probabilité d'obtenir un nombre au moins égal à 3 avec un dé équilibré à six faces ? Donne-la sous la forme d'une fraction.",
+      "type": "numerique",
+      "answer": {
+        "value": "4/6"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le dé est équilibré : ses 6 faces ont la même chance de sortir.",
+        "Les nombres au moins égaux à 3 sont 3, 4, 5 et 6 : 4 issues réalisent l'évènement.",
+        "La probabilité est **$\\dfrac{4}{6}$**, le nombre d'issues qui conviennent divisé par le nombre total d'issues."
+      ],
+      "hint": "Écris les faces qui conviennent, sans oublier le 3."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D009",
+      "statement": "Quel est l'arrondi au centième du nombre 0,1666666 affiché par la calculatrice ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "0,16",
+          "misconception": "L'élève coupe le nombre après les centièmes sans regarder le chiffre suivant. Le chiffre des millièmes est 6, donc on arrondit au centième supérieur : 0,17."
+        },
+        {
+          "key": "b",
+          "text": "0,2",
+          "misconception": "0,2 est l'arrondi au dixième, pas au centième."
+        },
+        {
+          "key": "c",
+          "text": "0,17",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "0,167",
+          "misconception": "0,167 est l'arrondi au millième : il a trois chiffres après la virgule, et non deux."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "0,1666666 est compris entre 0,16 et 0,17.",
+        "Le chiffre des millièmes est 6, au moins 5 : le nombre est plus proche de 0,17 que de 0,16.",
+        "L'arrondi au centième est **0,17**."
+      ],
+      "hint": "Encadre le nombre entre deux nombres qui ont deux chiffres après la virgule."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L037",
+      "statement": "Quelle est la fréquence de sortie du 6 dans les lancers de Lina ? Donne-la en pourcentage.",
+      "type": "numerique",
+      "answer": {
+        "value": 22,
+        "unit": "%",
+        "accepted": [
+          "22 pour cent"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Lina a obtenu 11 fois le 6 en 50 lancers : la fréquence de sortie du 6 est $\\dfrac{11}{50}$.",
+        "Pour l'écrire sur 100, on multiplie le numérateur et le dénominateur par 2 : $\\dfrac{11}{50} = \\dfrac{22}{100}$.",
+        "La fréquence de sortie du 6 chez Lina est **22 %**."
+      ],
+      "hint": "Divise le nombre de 6 obtenus par le nombre total de lancers de Lina."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L037",
+      "statement": "Tom affirme : « Je n'ai obtenu 6 qu'une seule fois : mon dé est truqué. » Vrai ou faux : les résultats de Tom prouvent que son dé est truqué.",
+      "type": "vrai_faux",
+      "answer": {
+        "value": false
+      },
+      "points": 2,
+      "solution_steps": [
+        "La fréquence de sortie du 6 chez Tom est $\\dfrac{1}{20} = \\dfrac{5}{100}$, soit 5 % : elle est loin de la probabilité $\\dfrac{1}{6}$, qui vaut environ 17 %.",
+        "Mais Tom n'a fait que 20 lancers. Sur si peu de lancers, la fréquence peut être loin de la probabilité, même avec un dé équilibré.",
+        "Une fréquence observée change d'une série de lancers à l'autre. C'est **faux** : les résultats de Tom ne prouvent pas que son dé est truqué."
+      ],
+      "hint": "Une fréquence observée est-elle toujours égale à la probabilité ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "L037",
+      "statement": "Quel élève a obtenu la fréquence de sortie du 6 la plus proche de la probabilité $\\dfrac{1}{6}$ ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Lina",
+          "misconception": "L'élève choisit l'élève qui a obtenu le plus de 6, 11. Mais sa fréquence, 22 %, est plus loin de 17 % que celle d'Inès, 16 %."
+        },
+        {
+          "key": "b",
+          "text": "Tom",
+          "misconception": "L'élève rapproche le nombre de 6 obtenus par Tom, 1, du numérateur de $\\dfrac{1}{6}$. Il faut comparer des fréquences : $\\dfrac{1}{20}$, soit 5 %, est très loin de 17 %."
+        },
+        {
+          "key": "c",
+          "text": "Yanis",
+          "misconception": "L'élève pense que 50 lancers donnent forcément une fréquence plus proche que 25 lancers. Avec ces résultats, la fréquence de Yanis, 14 %, est plus loin de 17 % que celle d'Inès, 16 %."
+        },
+        {
+          "key": "d",
+          "text": "Inès",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 4,
+      "solution_steps": [
+        "La probabilité $\\dfrac{1}{6}$ vaut environ 0,17, soit 17 %.",
+        "Lina : $\\dfrac{11}{50} = \\dfrac{22}{100}$, soit 22 %. Tom : $\\dfrac{1}{20} = \\dfrac{5}{100}$, soit 5 %.",
+        "Inès : $\\dfrac{4}{25} = \\dfrac{16}{100}$, soit 16 %. Yanis : $\\dfrac{7}{50} = \\dfrac{14}{100}$, soit 14 %.",
+        "Écarts avec 17 % : 5 points pour Lina, 12 pour Tom, 1 pour Inès, 3 pour Yanis.",
+        "La fréquence la plus proche de la probabilité est celle d'**Inès**."
+      ],
+      "hint": "Écris la fréquence de chaque élève en pourcentage, puis compare-la à environ 17 %."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+}

@@ -1,0 +1,168 @@
+{
+  "id": "SX-L001-01",
+  "skill_id": "L001",
+  "skill_ids": [
+    "L001",
+    "A003"
+  ],
+  "school_level": "CM1",
+  "title": "Les jeux de la kermesse",
+  "contexte": "Samedi, l'école des Tilleuls organise sa kermesse, de 14 h à 18 h. Un ticket de jeu coûte 2 €.\n\nTous les objets des jeux sont bien fabriqués : les faces d'un dé ont toutes la même chance de sortir, et les secteurs d'une roue ont tous la même taille.\n\n**La roue des lots.** On fait tourner la roue dessinée ci-dessous. On gagne le lot écrit sur le secteur où elle s'arrête.\n\n**Le dé à bonbons.** Les six faces du dé portent les nombres 3, 3, 3, 3, 5 et 10. On lance le dé une fois et on gagne autant de bonbons que le nombre obtenu.\n\n**Le sac à jetons.** Un sac contient 4 jetons verts, 4 jetons jaunes et 1 jeton rouge, tous de la même taille. On tire un jeton au hasard, sans regarder, puis on le remet dans le sac pour le joueur suivant. Le jeton rouge fait gagner une peluche.\n\n**Le bocal.** Les joueurs devinent combien de billes contient un grand bocal. À 18 h, la directrice compte les billes une à une devant tout le monde.\n\nEn fin de journée, la roue des lots a vendu 316 tickets, le dé à bonbons 361 tickets et le sac à jetons 299 tickets.",
+  "image": "figures/SX-L001-01",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A003",
+      "statement": "Quel jeu a vendu le plus de tickets ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "la roue des lots",
+          "misconception": "L'élève compare les chiffres des unités : 6 est plus grand que 1. Mais 316 et 361 ont tous deux 3 centaines ; on compare alors les dizaines : 1 dizaine pour 316, 6 dizaines pour 361."
+        },
+        {
+          "key": "b",
+          "text": "le dé à bonbons",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "le sac à jetons",
+          "misconception": "L'élève est attiré par les deux chiffres 9 de 299. Mais 299 n'a que 2 centaines, alors que 316 et 361 en ont 3 : 299 est le plus petit des trois nombres."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 1,
+      "solution_steps": [
+        "On compare d'abord les centaines : 316 et 361 ont 3 centaines, 299 n'en a que 2. C'est donc 299 le plus petit.",
+        "Entre 316 et 361, on compare les dizaines : 1 dizaine pour 316, 6 dizaines pour 361. C'est 361 le plus grand.",
+        "Le jeu qui a vendu le plus de tickets est **le dé à bonbons**, avec 361 tickets."
+      ],
+      "hint": "Compare d'abord les chiffres des centaines, puis ceux des dizaines."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L001",
+      "statement": "Laquelle de ces actions n'est pas une expérience aléatoire ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "faire tourner la roue des lots",
+          "misconception": "On ne peut pas savoir à l'avance sur quel secteur la roue va s'arrêter : c'est une expérience aléatoire."
+        },
+        {
+          "key": "b",
+          "text": "lancer le dé à bonbons",
+          "misconception": "On ne peut pas prévoir la face du dessus avant de lancer le dé : c'est une expérience aléatoire."
+        },
+        {
+          "key": "c",
+          "text": "compter une à une les billes du bocal",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "tirer un jeton dans le sac",
+          "misconception": "Le jeton est tiré au hasard, sans regarder : on ne peut pas prévoir sa couleur. C'est une expérience aléatoire."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une expérience est aléatoire quand on ne peut pas prévoir son résultat avant de la faire.",
+        "La roue, le dé et le sac peuvent donner plusieurs résultats, et on ne sait pas lequel va sortir.",
+        "Quand on compte les billes du bocal sans se tromper, on trouve toujours le même nombre : le résultat ne dépend pas du hasard.",
+        "L'action qui n'est pas une expérience aléatoire est **compter une à une les billes du bocal**."
+      ],
+      "hint": "Pour chaque action, demande-toi si l'on peut connaître le résultat avant de la faire."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L001",
+      "statement": "Combien d'issues a l'expérience « faire tourner la roue des lots et noter le lot gagné » ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "accepted": [
+          "3 issues",
+          "3 lots",
+          "trois",
+          "trois issues"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une issue est un résultat possible : ici, le lot écrit sur le secteur où la roue s'arrête.",
+        "La roue a 6 secteurs, mais on n'y lit que trois lots différents : ballon, crayon et yoyo.",
+        "Un lot écrit sur plusieurs secteurs ne donne qu'une issue. L'expérience a **3 issues**."
+      ],
+      "hint": "Compte les lots différents écrits sur la roue, pas les secteurs."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L001",
+      "statement": "Écris toutes les issues du lancer du dé à bonbons, séparées par des points-virgules.",
+      "type": "texte",
+      "answer": {
+        "value": "3 ; 5 ; 10",
+        "forme": "solutions"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une issue est un nombre que l'on peut lire sur la face du dessus du dé.",
+        "Les faces portent trois nombres différents : 3, 5 et 10. Le 3, écrit sur quatre faces, ne donne qu'une seule issue.",
+        "Les issues sont **3 ; 5 ; 10**, dans n'importe quel ordre."
+      ],
+      "hint": "Combien de nombres différents peut-on lire sur les faces du dé ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "L001",
+      "statement": "Dans quel jeu les issues sont-elles équiprobables, c'est-à-dire ont-elles toutes la même chance de sortir ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "la roue des lots",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "le dé à bonbons",
+          "misconception": "Les six faces ont la même chance, mais les issues sont 3, 5 et 10 : le 3 est sur quatre faces, le 5 et le 10 sur une seule. Le 3 a plus de chances de sortir."
+        },
+        {
+          "key": "c",
+          "text": "le sac à jetons",
+          "misconception": "Les jetons verts et les jetons jaunes sont aussi nombreux, mais il n'y a qu'un jeton rouge : le rouge a moins de chances de sortir que le vert ou le jaune."
+        },
+        {
+          "key": "d",
+          "text": "les trois jeux",
+          "misconception": "L'élève croit que des objets bien fabriqués donnent toujours des issues équiprobables. Il faut regarder la place de chaque issue : seule la roue donne la même place à chaque lot."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Des issues sont équiprobables quand elles ont toutes la même place : autant de secteurs, de faces ou de jetons.",
+        "La roue : ballon, crayon et yoyo occupent chacun 2 secteurs de même taille. Les trois lots ont la même chance.",
+        "Le dé : le 3 est sur quatre faces, le 5 et le 10 sur une seule face chacun. Ses issues ne sont pas équiprobables.",
+        "Le sac : 4 jetons verts, 4 jetons jaunes, mais 1 seul jeton rouge. Ses issues ne sont pas équiprobables.",
+        "Seule **la roue des lots** a des issues équiprobables."
+      ],
+      "hint": "Pour chaque jeu, regarde sur combien de secteurs, de faces ou de jetons se trouve chaque issue."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen première année, Les probabilités : « Identifier des expériences aléatoires »"
+}

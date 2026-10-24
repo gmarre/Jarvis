@@ -1,0 +1,131 @@
+{
+  "id": "SX-L006-01",
+  "skill_id": "L006",
+  "skill_ids": [
+    "L006",
+    "L010",
+    "E033"
+  ],
+  "school_level": "6e",
+  "title": "Le jeu « Pioche couleur »",
+  "contexte": "Au club de jeux du collège, Mme Petit a préparé deux sacs pour le jeu « Pioche couleur ». Le club compte 23 membres et se réunit le vendredi. Chaque sac a coûté 4,50 €.\n\nLe **sac A** contient 50 jetons : 27 rouges, 6 bleus, 13 verts et 4 jaunes.\n\nLe **sac B** contient 25 jetons : 14 rouges, 5 bleus, 4 verts et 2 jaunes.\n\nTous les jetons ont la même forme et la même taille. À chaque tour, le joueur choisit un sac, mélange les jetons, en tire un au hasard sans regarder, note sa couleur, puis le remet dans le sac.\n\nLa règle du jeu dit : « Un jeton rouge fait gagner un point bonus. Un jeton vert ou un jeton jaune fait rejouer. Un jeton bleu ne rapporte rien. »",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "L010",
+      "statement": "Complète : dans le sac A, il y a ... chances sur 50 de tirer un jeton bleu. Quel nombre manque ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6,
+        "accepted": [
+          "6 chances",
+          "6 chances sur 50",
+          "six"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "Les 50 jetons du sac A ont la même chance d'être tirés : 50 issues équiprobables.",
+        "6 jetons sont bleus : 6 issues réalisent l'évènement.",
+        "Il y a **6** chances sur 50 de tirer un jeton bleu."
+      ],
+      "hint": "Combien de jetons du sac A sont bleus ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E033",
+      "statement": "Quel pourcentage des jetons du sac A sont verts ?",
+      "type": "numerique",
+      "answer": {
+        "value": 26,
+        "unit": "%",
+        "accepted": [
+          "26 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Dans le sac A, 13 jetons sur 50 sont verts : la proportion est $\\dfrac{13}{50}$.",
+        "Pour l'écrire sur 100, on multiplie le numérateur et le dénominateur par 2 : $\\dfrac{13}{50} = \\dfrac{26}{100}$.",
+        "**26 %** des jetons du sac A sont verts."
+      ],
+      "hint": "Écris la proportion de jetons verts sous la forme d'une fraction, puis cherche une fraction égale de dénominateur 100."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L006",
+      "statement": "Quelle est la probabilité de tirer un jeton noir dans le sac A ? Donne-la sous la forme d'un nombre.",
+      "type": "numerique",
+      "answer": {
+        "value": 0,
+        "accepted": [
+          "0 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le sac A ne contient aucun jeton noir : aucune issue ne réalise l'évènement, il est impossible.",
+        "La probabilité d'un évènement impossible est **0**."
+      ],
+      "hint": "Combien de jetons noirs le sac A contient-il ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "L006",
+      "statement": "Quelle est la probabilité de tirer, dans le sac B, un jeton qui fait rejouer ?",
+      "type": "numerique",
+      "answer": {
+        "value": "6/25",
+        "accepted": [
+          "24 %",
+          "24%"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "D'après la règle, un jeton vert ou un jeton jaune fait rejouer.",
+        "Le sac B contient 4 jetons verts et 2 jetons jaunes : $4 + 2 = 6$ jetons font rejouer.",
+        "Les 25 jetons du sac B ont la même chance d'être tirés.",
+        "La probabilité est **$\\dfrac{6}{25}$**, soit $\\dfrac{24}{100}$, c'est-à-dire 0,24 ou 24 %."
+      ],
+      "hint": "Relis la règle du jeu pour savoir quelles couleurs font rejouer."
+    },
+    {
+      "key": "q5",
+      "skill_id": "L006",
+      "statement": "Pour gagner un point bonus, quel sac donne la plus grande probabilité de tirer un jeton rouge ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "le sac A",
+          "misconception": "L'élève compare les nombres de jetons rouges : 27 contre 14. Mais le sac A contient aussi deux fois plus de jetons en tout ; il faut comparer les probabilités $\\dfrac{27}{50} = 0{,}54$ et $\\dfrac{14}{25} = 0{,}56$."
+        },
+        {
+          "key": "b",
+          "text": "le sac B",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "on ne peut pas comparer, car les deux sacs n'ont pas le même nombre de jetons",
+          "misconception": "Deux probabilités sont deux nombres entre 0 et 1 : on peut toujours les comparer, par exemple en les écrivant sur 100."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Sac A : 27 jetons rouges sur 50. La probabilité est $\\dfrac{27}{50} = \\dfrac{54}{100} = 0{,}54$.",
+        "Sac B : 14 jetons rouges sur 25. La probabilité est $\\dfrac{14}{25} = \\dfrac{56}{100} = 0{,}56$.",
+        "Comme $0{,}56 > 0{,}54$, c'est **le sac B** qui donne la plus grande probabilité, même s'il contient moins de jetons rouges."
+      ],
+      "hint": "Écris chaque probabilité sous la forme d'une fraction, puis avec le même dénominateur 100."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Savoir que la probabilité d'un évènement est un nombre compris entre 0 et 1 »"
+}

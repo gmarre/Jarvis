@@ -1,0 +1,148 @@
+{
+  "id": "SX-L002-01",
+  "skill_id": "L002",
+  "skill_ids": [
+    "L002",
+    "A012",
+    "L006"
+  ],
+  "school_level": "5e",
+  "title": "Le jeu « Défi des nombres »",
+  "contexte": "Au club de mathématiques, Hugo a inventé le jeu de cartes « Défi des nombres ». Le club se réunit le jeudi de 12 h 30 à 13 h 20 et compte 14 élèves.\n\nLe paquet contient 48 cartes identiques au dos, numérotées de 1 à 48. À chaque tour, le joueur mélange le paquet, tire une carte au hasard, lit son numéro, puis remet la carte dans le paquet.\n\nHugo a nommé trois évènements.\n\n**Bonus** : obtenir un multiple de 9.\n\n**Piège** : obtenir un nombre à un chiffre plus grand que 5.\n\n**Gros lot** : obtenir un multiple de 4 ou un multiple de 7.\n\nUne partie se joue en 10 tours, et le joueur qui a le plus de points à la fin gagne.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A012",
+      "statement": "Quels numéros du paquet sont des multiples de 9 ? Écris-les, séparés par des points-virgules.",
+      "type": "texte",
+      "answer": {
+        "value": "9 ; 18 ; 27 ; 36 ; 45",
+        "forme": "solutions"
+      },
+      "points": 1,
+      "solution_steps": [
+        "Les multiples de 9 sont les résultats de la table de 9 : 9, 18, 27, 36, 45, 54…",
+        "Les cartes vont de 1 à 48 : on s'arrête à 45, car 54 dépasse 48.",
+        "Les multiples de 9 du paquet sont **9 ; 18 ; 27 ; 36 ; 45**."
+      ],
+      "hint": "Récite la table de 9 et arrête-toi avant de dépasser 48."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L002",
+      "statement": "Lequel de ces évènements est réalisé par une seule issue ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "« obtenir un multiple de 10 »",
+          "misconception": "L'élève pense seulement à 10. Mais 20, 30 et 40 sont aussi des multiples de 10 : l'évènement est réalisé par 4 issues, 10, 20, 30 et 40."
+        },
+        {
+          "key": "b",
+          "text": "« obtenir un nombre plus grand que 47 »",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "« obtenir un nombre pair »",
+          "misconception": "L'élève lit « un nombre » comme une seule issue. Or cet évènement est réalisé par 24 issues : 2, 4, 6, …, 48."
+        },
+        {
+          "key": "d",
+          "text": "« obtenir un nombre plus grand que 46 »",
+          "misconception": "L'élève pense seulement à 47. Mais 48 est aussi plus grand que 46 : l'évènement est réalisé par deux issues, 47 et 48."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une issue est un numéro de carte ; un évènement est réalisé par une ou plusieurs issues.",
+        "Multiples de 10 : 10, 20, 30 et 40. Nombres pairs : 24 issues. Nombres plus grands que 46 : 47 et 48.",
+        "Le seul numéro plus grand que 47 est 48 : **« obtenir un nombre plus grand que 47 »** est réalisé par une seule issue."
+      ],
+      "hint": "Pour chaque évènement, écris toutes les cartes qui le réalisent."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L002",
+      "statement": "Lequel de ces évènements est certain ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "« obtenir un nombre plus petit que 48 »",
+          "misconception": "La carte 48 ne réalise pas cet évènement : 48 n'est pas plus petit que 48. L'évènement n'est donc pas certain."
+        },
+        {
+          "key": "b",
+          "text": "« obtenir un nombre de deux chiffres »",
+          "misconception": "Les cartes 1 à 9 n'ont qu'un chiffre : elles ne réalisent pas cet évènement."
+        },
+        {
+          "key": "c",
+          "text": "« obtenir un nombre plus petit que 49 »",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "« obtenir un nombre pair ou un multiple de 3 »",
+          "misconception": "Les cartes 1, 5, 7, 11 et d'autres encore ne sont ni paires ni multiples de 3 : elles ne réalisent pas cet évènement."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Un évènement est certain quand toutes les issues le réalisent.",
+        "Les numéros vont de 1 à 48, et tous sont plus petits que 49.",
+        "L'évènement certain est **« obtenir un nombre plus petit que 49 »**."
+      ],
+      "hint": "Vérifie chaque évènement avec la plus petite et la plus grande carte du paquet."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L006",
+      "statement": "Quelle est la probabilité de l'évènement « Piège » ?",
+      "type": "numerique",
+      "answer": {
+        "value": "4/48"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les 48 cartes ont la même chance d'être tirées : il y a 48 issues équiprobables.",
+        "Les nombres à un chiffre plus grands que 5 sont 6, 7, 8 et 9 : 4 issues réalisent « Piège ».",
+        "La probabilité de l'évènement « Piège » est **$\\dfrac{4}{48}$**."
+      ],
+      "hint": "Écris les nombres à un chiffre, puis garde ceux qui sont plus grands que 5."
+    },
+    {
+      "key": "q5",
+      "skill_id": "L002",
+      "statement": "Combien d'issues réalisent l'évènement « Gros lot » ?",
+      "type": "numerique",
+      "answer": {
+        "value": 17,
+        "accepted": [
+          "17 issues",
+          "dix-sept"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les multiples de 4 du paquet sont 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44 et 48 : 12 cartes.",
+        "Les multiples de 7 du paquet sont 7, 14, 21, 28, 35 et 42 : 6 cartes.",
+        "La carte 28 est dans les deux listes : c'est une seule issue, qu'on ne compte qu'une fois.",
+        "Les issues qui réalisent « Gros lot » sont 4, 7, 8, 12, 14, 16, 20, 21, 24, 28, 32, 35, 36, 40, 42, 44 et 48 : il y en a **17**."
+      ],
+      "hint": "Écris les deux listes de multiples, puis regroupe-les sans écrire deux fois la même carte."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement. »"
+}
