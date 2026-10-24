@@ -4,7 +4,7 @@
 
 ## 1. Contenu
 
-**331 compétences, 2 002 exercices, 78 cartes mentales, 1 801 cartes défi, 328 super exercices**, tous en `relu_agent` (relus par agents), en attente de la recette de Marius. **En ligne** (publication du 24 octobre 2026, commit 84ef8b0, vérifiée en base) : tout ce contenu.
+**331 compétences, 2 002 exercices, 78 cartes mentales, 1 801 cartes défi, 478 super exercices**, tous en `relu_agent` (relus par agents), en attente de la recette de Marius. **En ligne** (publication du 24 octobre 2026, commit 84ef8b0, vérifiée en base) : tout, sauf les 150 super exercices de l'étape 11 (commit 8b1b03c, publication en attente de Gauthier : `publier.py --apply` refusé par le classifieur le 25/10).
 
 | Domaine | Compétences | Classes couvertes |
 |---|---|---|
