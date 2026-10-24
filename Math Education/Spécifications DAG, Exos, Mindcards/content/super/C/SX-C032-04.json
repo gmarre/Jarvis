@@ -1,0 +1,128 @@
+{
+  "id": "SX-C032-04",
+  "skill_id": "C032",
+  "skill_ids": [
+    "C032",
+    "P015",
+    "D024"
+  ],
+  "school_level": "6e",
+  "title": "Le stand de limonade",
+  "contexte": "À la fête du collège, les élèves de 6e C tiennent un stand de limonade maison. Ils ont préparé **9 L** de limonade, qu'ils versent à parts égales dans 8 carafes identiques.\n\nEn fin d'après-midi, il leur reste 5 L de jus d'orange, qu'ils versent à parts égales dans 12 petites carafes, vendues 1,35 € l'une.\n\nChaque carafe est posée sur une table, à côté d'une pile de gobelets. Les citrons viennent du marché du samedi. Le stand ouvre à 14 h, et l'argent gagné servira à acheter des livres pour le CDI.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "C032",
+      "statement": "Quelle quantité de limonade, en litres, y a-t-il dans chaque carafe ? Écris-la sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "9/8",
+        "accepted": [
+          "9 / 8",
+          "18/16",
+          "27/24",
+          "9/8 L",
+          "9/8 de litre",
+          "9/8 litre",
+          "9 huitièmes",
+          "neuf huitièmes"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On partage 9 L en 8 carafes : chaque carafe contient le quotient $9 \\div 8$, en litres.",
+        "Ce quotient s'écrit $\\frac{9}{8}$. On vérifie : $8 \\times \\frac{9}{8} = 9$.",
+        "Chaque carafe contient $\\frac{9}{8}$ L, un peu plus d'un litre."
+      ],
+      "hint": "Quel nombre faut-il diviser, et par quel nombre ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P015",
+      "statement": "Combien de centilitres de limonade les élèves ont-ils préparés ?",
+      "type": "numerique",
+      "answer": {
+        "value": 900,
+        "unit": "cL",
+        "accepted": [
+          "900 cL",
+          "900 cl",
+          "900 centilitres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1 L = 100 cL.",
+        "9 L = $9 \\times 100$ cL = 900 cL.",
+        "Les élèves ont préparé **900 cL** de limonade."
+      ],
+      "hint": "Combien de centilitres y a-t-il dans 1 litre ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "D024",
+      "statement": "Les élèves vendent les 12 petites carafes de jus d'orange. Combien d'argent rapportent-elles ?",
+      "type": "numerique",
+      "answer": {
+        "value": 16.2,
+        "unit": "€",
+        "accepted": [
+          "16,20 €",
+          "16,2 €",
+          "16 € 20",
+          "16,20 euros",
+          "16 euros 20"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On calcule $1{,}35 \\times 12$. On pose $135 \\times 12$ : $135 \\times 2 = 270$ et $135 \\times 10 = 1\\,350$, donc $135 \\times 12 = 1\\,620$.",
+        "1,35 a deux chiffres après la virgule, le résultat aussi : 16,20.",
+        "Les 12 petites carafes rapportent **16,20 €**."
+      ],
+      "hint": "Pose la multiplication sans la virgule, puis place la virgule."
+    },
+    {
+      "key": "q4",
+      "skill_id": "C032",
+      "statement": "Les élèves disent que chaque petite carafe de jus d'orange contient $\\frac{5}{12}$ L. Quelle phrase le justifie ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "5 carafes de $\\frac{5}{12}$ L contiennent en tout 12 L.",
+          "misconception": "L'élève échange les rôles de 5 et de 12. Or $5 \\times \\frac{5}{12} = \\frac{25}{12}$, pas 12 : il y a 12 carafes et 5 L de jus."
+        },
+        {
+          "key": "b",
+          "text": "Chaque carafe contient $\\frac{12}{5}$ L, car on divise 12 par 5.",
+          "misconception": "L'élève renverse la fraction. On partage les 5 L entre les 12 carafes : c'est 5 qu'on divise par 12."
+        },
+        {
+          "key": "c",
+          "text": "12 carafes de $\\frac{5}{12}$ L contiennent en tout $12 \\times \\frac{5}{12} = 5$ L.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Chaque carafe contient 0,42 L, car 5 divisé par 12 donne 0,42.",
+          "misconception": "0,42 n'est qu'une valeur approchée : 5 divisé par 12 donne 0,4166…, et 12 carafes de 0,42 L contiendraient 5,04 L, pas 5 L."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les 5 L de jus sont partagés en 12 carafes : chaque carafe contient le nombre qui, multiplié par 12, donne 5.",
+        "Ce nombre est $\\frac{5}{12}$, car $12 \\times \\frac{5}{12} = 5$.",
+        "La phrase juste est : **12 carafes de $\\frac{5}{12}$ L contiennent en tout 5 L**."
+      ],
+      "hint": "Que doivent contenir les 12 carafes, toutes ensemble ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les fractions : « En classe de 6e, la fraction acquiert un nouveau sens : celui de quotient. »"
+}

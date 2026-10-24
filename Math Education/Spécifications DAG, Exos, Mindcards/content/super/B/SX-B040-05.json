@@ -1,0 +1,105 @@
+{
+  "id": "SX-B040-05",
+  "skill_id": "B040",
+  "skill_ids": [
+    "B040",
+    "L010",
+    "C004"
+  ],
+  "school_level": "6e",
+  "title": "La tombola du club de théâtre",
+  "contexte": "Pour financer son voyage à Avignon, le club de théâtre du collège organise une tombola. Il fait imprimer **1 000 tickets**, numérotés de 1 à 1 000 et vendus 2 € l'un. Les tickets sont regroupés en carnets de 24 ; ceux qui ne forment pas un carnet complet sont vendus à l'unité.\n\nLe quart des tickets est réservé aux élèves de 6e, qui les proposeront à leurs familles.\n\nLe 20 juin, on tirera au hasard un seul ticket parmi les 1 000 : son numéro gagnera le gros lot, une console de jeux.\n\nLes tickets sont rangés dans l'ordre de leurs numéros : le premier carnet contient les tickets 1 à 24, le deuxième les tickets 25 à 48, et ainsi de suite.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "L010",
+      "statement": "Mila achète un carnet complet et 5 tickets à l'unité. Complète : elle a ... chances sur 1 000 de gagner le gros lot. Quel nombre manque ?",
+      "type": "numerique",
+      "answer": {
+        "value": 29,
+        "accepted": [
+          "29 chances"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Chaque ticket a la même chance d'être tiré : il y a 1 000 issues.",
+        "Les tickets de Mila sont favorables : un carnet de 24 tickets et 5 tickets, $24 + 5 = 29$.",
+        "Mila a **29** chances sur 1 000 de gagner le gros lot."
+      ],
+      "hint": "Combien de tickets Mila a-t-elle en tout ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "C004",
+      "statement": "Combien de tickets sont réservés aux élèves de 6e ?",
+      "type": "numerique",
+      "answer": {
+        "value": 250,
+        "unit": "tickets",
+        "accepted": [
+          "250 tickets"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le quart des 1 000 tickets : on partage 1 000 en 4 parts égales.",
+        "$1\\,000 \\div 4 = 250$, car $4 \\times 250 = 1\\,000$.",
+        "**250 tickets** sont réservés aux élèves de 6e."
+      ],
+      "hint": "Prendre le quart, c'est partager en combien de parts égales ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "B040",
+      "statement": "Combien de tickets sont vendus à l'unité ?",
+      "type": "numerique",
+      "answer": {
+        "value": 16,
+        "unit": "tickets",
+        "accepted": [
+          "16 tickets",
+          "seize"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On range 1 000 tickets en carnets de 24 : c'est la division euclidienne de 1 000 par 24.",
+        "Dans 100 dizaines, 24 va 4 fois : $4 \\times 24 = 96$, il reste 4 dizaines. On abaisse le 0 : dans 40, 24 va 1 fois, il reste 16.",
+        "$1\\,000 = 24 \\times 41 + 16$ : on forme 41 carnets complets, et il reste 16 tickets.",
+        "**16 tickets** sont vendus à l'unité."
+      ],
+      "hint": "Pose la division euclidienne de 1 000 par 24 : que représente le reste ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "B040",
+      "statement": "Dans quel carnet se trouve le ticket numéro 650 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 28,
+        "accepted": [
+          "le carnet 28",
+          "carnet 28",
+          "le carnet numéro 28",
+          "le 28e carnet",
+          "28e carnet",
+          "le vingt-huitième carnet",
+          "vingt-huitième"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Chaque carnet contient 24 tickets, rangés dans l'ordre : on pose la division euclidienne de 650 par 24.",
+        "Dans 65 dizaines, 24 va 2 fois : $2 \\times 24 = 48$, il reste 17 dizaines. On abaisse le 0 : dans 170, 24 va 7 fois, car $7 \\times 24 = 168$, il reste 2.",
+        "$650 = 24 \\times 27 + 2$ : les 27 premiers carnets contiennent les tickets 1 à 648.",
+        "Le ticket 650 est le 2e ticket du carnet suivant : il est dans le **carnet 28**."
+      ],
+      "hint": "Que représentent le quotient et le reste de la division de 650 par 24 ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Résoudre des problèmes mettant en jeu des divisions euclidiennes »"
+}

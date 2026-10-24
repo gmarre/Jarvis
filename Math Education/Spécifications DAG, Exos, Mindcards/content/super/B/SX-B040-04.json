@@ -1,0 +1,111 @@
+{
+  "id": "SX-B040-04",
+  "skill_id": "B040",
+  "skill_ids": [
+    "B040",
+    "D024",
+    "P020"
+  ],
+  "school_level": "6e",
+  "title": "Le journal du collège",
+  "contexte": "Le club journal du collège Jean-Jaurès prépare son numéro de printemps, un journal de 12 pages tiré à **875 exemplaires**. L'imprimeur de la ville demande 0,28 € par exemplaire. Le club a essayé la photocopieuse du collège : elle sort un journal complet toutes les 4 secondes.\n\nLes journaux seront distribués dans les 28 classes du collège. Chaque classe recevra le même nombre de journaux, le plus grand possible, et les journaux qui restent iront au CDI.\n\nPour les transporter jusqu'aux classes, on les range dans des cartons de 45 journaux.\n\nLe club journal a été créé en 2009.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "D024",
+      "statement": "Combien l'imprimeur demande-t-il pour les 875 exemplaires ?",
+      "type": "numerique",
+      "answer": {
+        "value": 245,
+        "unit": "€",
+        "accepted": [
+          "245 €",
+          "245,00 €",
+          "245 euros",
+          "245€"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On calcule $0{,}28 \\times 875$. On pose $28 \\times 875$ : $8 \\times 875 = 7\\,000$ et $20 \\times 875 = 17\\,500$, donc $28 \\times 875 = 24\\,500$.",
+        "0,28 a deux chiffres après la virgule, le résultat aussi : 245,00.",
+        "L'imprimeur demande **245 €**."
+      ],
+      "hint": "Pose la multiplication sans la virgule, puis place la virgule."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P020",
+      "statement": "Avec la photocopieuse, combien de temps faudrait-il pour sortir les 875 journaux ? Donne la durée en minutes et secondes.",
+      "type": "texte",
+      "answer": {
+        "value": "58 min 20 s",
+        "accepted": [
+          "58min20s",
+          "58 min 20",
+          "58 minutes 20 secondes",
+          "58 min et 20 s",
+          "58 minutes et 20 secondes",
+          "58 min 20 sec"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Un journal toutes les 4 secondes : $875 \\times 4 = 3\\,500$ secondes.",
+        "1 min = 60 s. $58 \\times 60 = 3\\,480$, et $3\\,500 - 3\\,480 = 20$.",
+        "Il faudrait **58 min 20 s**."
+      ],
+      "hint": "Calcule d'abord la durée en secondes, puis compte les minutes entières."
+    },
+    {
+      "key": "q3",
+      "skill_id": "B040",
+      "statement": "Combien de journaux chaque classe recevra-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 31,
+        "unit": "journaux",
+        "accepted": [
+          "31 journaux",
+          "trente et un"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On partage 875 journaux entre 28 classes : c'est la division euclidienne de 875 par 28.",
+        "Dans 87 dizaines, 28 va 3 fois : $3 \\times 28 = 84$, il reste 3 dizaines. On abaisse le 5 : dans 35, 28 va 1 fois, il reste 7.",
+        "$875 = 28 \\times 31 + 7$ : le quotient est 31 et le reste 7, plus petit que 28.",
+        "Chaque classe reçoit **31 journaux** ; les 7 qui restent vont au CDI."
+      ],
+      "hint": "Pose la division euclidienne de 875 par 28."
+    },
+    {
+      "key": "q4",
+      "skill_id": "B040",
+      "statement": "On range les journaux dans les cartons de 45, les uns après les autres : tous les cartons sont pleins, sauf le dernier. Combien de journaux faudrait-il tirer en plus pour que le dernier carton soit plein, lui aussi ?",
+      "type": "numerique",
+      "answer": {
+        "value": 25,
+        "unit": "journaux",
+        "accepted": [
+          "25 journaux",
+          "vingt-cinq",
+          "25 de plus",
+          "25 journaux de plus"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On pose la division euclidienne de 875 par 45 : dans 87 dizaines, 45 va 1 fois, il reste 42 dizaines. On abaisse le 5 : dans 425, 45 va 9 fois, car $9 \\times 45 = 405$, il reste 20.",
+        "$875 = 45 \\times 19 + 20$ : 19 cartons sont pleins, et le dernier ne contient que 20 journaux.",
+        "Pour le remplir, il manque $45 - 20 = 25$ journaux.",
+        "Il faudrait tirer **25 journaux** de plus."
+      ],
+      "hint": "Combien de journaux y a-t-il dans le dernier carton ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Résoudre des problèmes mettant en jeu des divisions euclidiennes »"
+}

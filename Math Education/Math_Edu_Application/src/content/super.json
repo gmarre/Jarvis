@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 391
+    "total_super": 400
   },
   "super": [
     {
@@ -7758,6 +7758,222 @@
       "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Résoudre des problèmes mettant en jeu des divisions euclidiennes »"
     },
     {
+      "id": "SX-B040-04",
+      "skill_id": "B040",
+      "skill_ids": [
+        "B040",
+        "D024",
+        "P020"
+      ],
+      "school_level": "6e",
+      "title": "Le journal du collège",
+      "contexte": "Le club journal du collège Jean-Jaurès prépare son numéro de printemps, un journal de 12 pages tiré à **875 exemplaires**. L'imprimeur de la ville demande 0,28 € par exemplaire. Le club a essayé la photocopieuse du collège : elle sort un journal complet toutes les 4 secondes.\n\nLes journaux seront distribués dans les 28 classes du collège. Chaque classe recevra le même nombre de journaux, le plus grand possible, et les journaux qui restent iront au CDI.\n\nPour les transporter jusqu'aux classes, on les range dans des cartons de 45 journaux.\n\nLe club journal a été créé en 2009.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "D024",
+          "statement": "Combien l'imprimeur demande-t-il pour les 875 exemplaires ?",
+          "type": "numerique",
+          "answer": {
+            "value": 245,
+            "unit": "€",
+            "accepted": [
+              "245 €",
+              "245,00 €",
+              "245 euros",
+              "245€"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On calcule $0{,}28 \\times 875$. On pose $28 \\times 875$ : $8 \\times 875 = 7\\,000$ et $20 \\times 875 = 17\\,500$, donc $28 \\times 875 = 24\\,500$.",
+            "0,28 a deux chiffres après la virgule, le résultat aussi : 245,00.",
+            "L'imprimeur demande **245 €**."
+          ],
+          "hint": "Pose la multiplication sans la virgule, puis place la virgule."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P020",
+          "statement": "Avec la photocopieuse, combien de temps faudrait-il pour sortir les 875 journaux ? Donne la durée en minutes et secondes.",
+          "type": "texte",
+          "answer": {
+            "value": "58 min 20 s",
+            "accepted": [
+              "58min20s",
+              "58 min 20",
+              "58 minutes 20 secondes",
+              "58 min et 20 s",
+              "58 minutes et 20 secondes",
+              "58 min 20 sec"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Un journal toutes les 4 secondes : $875 \\times 4 = 3\\,500$ secondes.",
+            "1 min = 60 s. $58 \\times 60 = 3\\,480$, et $3\\,500 - 3\\,480 = 20$.",
+            "Il faudrait **58 min 20 s**."
+          ],
+          "hint": "Calcule d'abord la durée en secondes, puis compte les minutes entières."
+        },
+        {
+          "key": "q3",
+          "skill_id": "B040",
+          "statement": "Combien de journaux chaque classe recevra-t-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 31,
+            "unit": "journaux",
+            "accepted": [
+              "31 journaux",
+              "trente et un"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On partage 875 journaux entre 28 classes : c'est la division euclidienne de 875 par 28.",
+            "Dans 87 dizaines, 28 va 3 fois : $3 \\times 28 = 84$, il reste 3 dizaines. On abaisse le 5 : dans 35, 28 va 1 fois, il reste 7.",
+            "$875 = 28 \\times 31 + 7$ : le quotient est 31 et le reste 7, plus petit que 28.",
+            "Chaque classe reçoit **31 journaux** ; les 7 qui restent vont au CDI."
+          ],
+          "hint": "Pose la division euclidienne de 875 par 28."
+        },
+        {
+          "key": "q4",
+          "skill_id": "B040",
+          "statement": "On range les journaux dans les cartons de 45, les uns après les autres : tous les cartons sont pleins, sauf le dernier. Combien de journaux faudrait-il tirer en plus pour que le dernier carton soit plein, lui aussi ?",
+          "type": "numerique",
+          "answer": {
+            "value": 25,
+            "unit": "journaux",
+            "accepted": [
+              "25 journaux",
+              "vingt-cinq",
+              "25 de plus",
+              "25 journaux de plus"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On pose la division euclidienne de 875 par 45 : dans 87 dizaines, 45 va 1 fois, il reste 42 dizaines. On abaisse le 5 : dans 425, 45 va 9 fois, car $9 \\times 45 = 405$, il reste 20.",
+            "$875 = 45 \\times 19 + 20$ : 19 cartons sont pleins, et le dernier ne contient que 20 journaux.",
+            "Pour le remplir, il manque $45 - 20 = 25$ journaux.",
+            "Il faudrait tirer **25 journaux** de plus."
+          ],
+          "hint": "Combien de journaux y a-t-il dans le dernier carton ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Résoudre des problèmes mettant en jeu des divisions euclidiennes »"
+    },
+    {
+      "id": "SX-B040-05",
+      "skill_id": "B040",
+      "skill_ids": [
+        "B040",
+        "L010",
+        "C004"
+      ],
+      "school_level": "6e",
+      "title": "La tombola du club de théâtre",
+      "contexte": "Pour financer son voyage à Avignon, le club de théâtre du collège organise une tombola. Il fait imprimer **1 000 tickets**, numérotés de 1 à 1 000 et vendus 2 € l'un. Les tickets sont regroupés en carnets de 24 ; ceux qui ne forment pas un carnet complet sont vendus à l'unité.\n\nLe quart des tickets est réservé aux élèves de 6e, qui les proposeront à leurs familles.\n\nLe 20 juin, on tirera au hasard un seul ticket parmi les 1 000 : son numéro gagnera le gros lot, une console de jeux.\n\nLes tickets sont rangés dans l'ordre de leurs numéros : le premier carnet contient les tickets 1 à 24, le deuxième les tickets 25 à 48, et ainsi de suite.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "L010",
+          "statement": "Mila achète un carnet complet et 5 tickets à l'unité. Complète : elle a ... chances sur 1 000 de gagner le gros lot. Quel nombre manque ?",
+          "type": "numerique",
+          "answer": {
+            "value": 29,
+            "accepted": [
+              "29 chances"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Chaque ticket a la même chance d'être tiré : il y a 1 000 issues.",
+            "Les tickets de Mila sont favorables : un carnet de 24 tickets et 5 tickets, $24 + 5 = 29$.",
+            "Mila a **29** chances sur 1 000 de gagner le gros lot."
+          ],
+          "hint": "Combien de tickets Mila a-t-elle en tout ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "C004",
+          "statement": "Combien de tickets sont réservés aux élèves de 6e ?",
+          "type": "numerique",
+          "answer": {
+            "value": 250,
+            "unit": "tickets",
+            "accepted": [
+              "250 tickets"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le quart des 1 000 tickets : on partage 1 000 en 4 parts égales.",
+            "$1\\,000 \\div 4 = 250$, car $4 \\times 250 = 1\\,000$.",
+            "**250 tickets** sont réservés aux élèves de 6e."
+          ],
+          "hint": "Prendre le quart, c'est partager en combien de parts égales ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "B040",
+          "statement": "Combien de tickets sont vendus à l'unité ?",
+          "type": "numerique",
+          "answer": {
+            "value": 16,
+            "unit": "tickets",
+            "accepted": [
+              "16 tickets",
+              "seize"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On range 1 000 tickets en carnets de 24 : c'est la division euclidienne de 1 000 par 24.",
+            "Dans 100 dizaines, 24 va 4 fois : $4 \\times 24 = 96$, il reste 4 dizaines. On abaisse le 0 : dans 40, 24 va 1 fois, il reste 16.",
+            "$1\\,000 = 24 \\times 41 + 16$ : on forme 41 carnets complets, et il reste 16 tickets.",
+            "**16 tickets** sont vendus à l'unité."
+          ],
+          "hint": "Pose la division euclidienne de 1 000 par 24 : que représente le reste ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "B040",
+          "statement": "Dans quel carnet se trouve le ticket numéro 650 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 28,
+            "accepted": [
+              "le carnet 28",
+              "carnet 28",
+              "le carnet numéro 28",
+              "le 28e carnet",
+              "28e carnet",
+              "le vingt-huitième carnet",
+              "vingt-huitième"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Chaque carnet contient 24 tickets, rangés dans l'ordre : on pose la division euclidienne de 650 par 24.",
+            "Dans 65 dizaines, 24 va 2 fois : $2 \\times 24 = 48$, il reste 17 dizaines. On abaisse le 0 : dans 170, 24 va 7 fois, car $7 \\times 24 = 168$, il reste 2.",
+            "$650 = 24 \\times 27 + 2$ : les 27 premiers carnets contiennent les tickets 1 à 648.",
+            "Le ticket 650 est le 2e ticket du carnet suivant : il est dans le **carnet 28**."
+          ],
+          "hint": "Que représentent le quotient et le reste de la division de 650 par 24 ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Résoudre des problèmes mettant en jeu des divisions euclidiennes »"
+    },
+    {
       "id": "SX-B041-01",
       "skill_id": "B041",
       "skill_ids": [
@@ -13104,6 +13320,502 @@
       "programme_ref": "Cycle 3, classe de 6e, Les fractions : « En classe de 6e, la fraction acquiert un nouveau sens : celui de quotient. »"
     },
     {
+      "id": "SX-C032-02",
+      "skill_id": "C032",
+      "skill_ids": [
+        "C032",
+        "P019",
+        "E029"
+      ],
+      "school_level": "6e",
+      "title": "Les bancs de la cour",
+      "contexte": "Pour la cour du collège, M. Diallo, l'agent d'entretien, fabrique des bancs avec les élèves de l'atelier bois. Il achète des planches de chêne de **7 m** de long et 30 cm de large. Au magasin, ce bois se vend au mètre : 3 m de planche coûtent 13,50 €.\n\nPour l'assise d'un banc, il coupe une planche de 7 m en 4 morceaux de même longueur. Pour le dossier, il coupe 5 m de planche en 6 lattes de même longueur, sans chute.\n\nLes bancs seront peints en vert. L'atelier bois a lieu le jeudi, de 13 h à 15 h.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P019",
+          "statement": "Quelle est l'aire d'une face d'une planche de 7 m de long et 30 cm de large, en dm² ?",
+          "type": "numerique",
+          "answer": {
+            "value": 210,
+            "unit": "dm²",
+            "accepted": [
+              "210 dm²",
+              "210 dm2",
+              "210 décimètres carrés"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On écrit les deux dimensions dans la même unité, le décimètre : 7 m = 70 dm et 30 cm = 3 dm.",
+            "La face est recouverte par 3 rangées de 70 carrés de 1 dm de côté : $3 \\times 70 = 210$.",
+            "L'aire d'une face est **210 dm²**."
+          ],
+          "hint": "Écris la longueur et la largeur en décimètres."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E029",
+          "statement": "Combien coûte une planche de 7 m ?",
+          "type": "numerique",
+          "answer": {
+            "value": 31.5,
+            "unit": "€",
+            "accepted": [
+              "31,50 €",
+              "31,5 €",
+              "31 € 50",
+              "31,50 euros",
+              "31 euros 50"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "3 m coûtent 13,50 €. 1 m, c'est 3 fois moins : $13{,}50 \\div 3 = 4{,}50$ €.",
+            "7 m, c'est 7 fois 1 m : $7 \\times 4{,}50 = 31{,}50$.",
+            "Une planche de 7 m coûte **31,50 €**."
+          ],
+          "hint": "Cherche d'abord le prix de 1 m."
+        },
+        {
+          "key": "q3",
+          "skill_id": "C032",
+          "statement": "Quelle est la longueur exacte d'un morceau de l'assise, en mètres ? Écris-la sous la forme numérateur/dénominateur.",
+          "type": "texte",
+          "answer": {
+            "value": "7/4",
+            "accepted": [
+              "7 / 4",
+              "14/8",
+              "21/12",
+              "28/16",
+              "7/4 m",
+              "7/4 mètres",
+              "7 quarts"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On partage 7 m en 4 morceaux de même longueur : la longueur d'un morceau est le quotient $7 \\div 4$.",
+            "Ce quotient s'écrit avec une fraction : $7 \\div 4 = \\frac{7}{4}$. On vérifie : $4 \\times \\frac{7}{4} = 7$.",
+            "Un morceau mesure $\\frac{7}{4}$ m."
+          ],
+          "hint": "Le quotient de 7 par 4 s'écrit avec une fraction."
+        },
+        {
+          "key": "q4",
+          "skill_id": "C032",
+          "statement": "M. Diallo veut que chaque latte du dossier mesure plus de 80 cm. Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Oui : une latte mesure $\\frac{5}{6}$ m, et $5 \\div 6 = 0{,}833\\ldots$, plus que 0,80.",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "Non : une latte mesure $\\frac{5}{6}$ m, moins de 1 m, donc moins de 80 cm.",
+              "misconception": "Moins de 1 m ne veut pas dire moins de 80 cm : $5 \\div 6 = 0{,}833\\ldots$, et une latte mesure plus de 83 cm."
+            },
+            {
+              "key": "c",
+              "text": "Non : la division de 5 par 6 donne 0,8, et il reste 0,2 : une latte mesure juste 80 cm.",
+              "misconception": "La division s'arrête trop tôt : le reste 0,2, c'est 20 centièmes, qu'on partage encore. On trouve 0,833…, pas 0,8."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 4,
+          "solution_steps": [
+            "On partage 5 m en 6 lattes : une latte mesure $5 \\div 6 = \\frac{5}{6}$ m.",
+            "On pose la division décimale : $5 \\div 6 = 0{,}833\\ldots$ ; le chiffre 3 se répète sans fin.",
+            "0,833… m, c'est plus de 0,80 m, c'est-à-dire plus de 80 cm.",
+            "**Oui** : une latte mesure $\\frac{5}{6}$ m, plus de 80 cm."
+          ],
+          "hint": "Pose la division de 5 par 6 et poursuis-la après la virgule."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les fractions : « En classe de 6e, la fraction acquiert un nouveau sens : celui de quotient. »"
+    },
+    {
+      "id": "SX-C032-03",
+      "skill_id": "C032",
+      "skill_ids": [
+        "C032",
+        "K039",
+        "B008"
+      ],
+      "school_level": "6e",
+      "title": "Le pique-nique des 6e",
+      "contexte": "Pour fêter la fin de l'année, les 26 élèves de 6e A pique-niquent au parc. Ils forment quatre groupes. Le tableau donne, pour chaque groupe, le nombre d'élèves et le nombre de tartes aux pommes qu'il a apportées. Toutes les tartes ont la même taille.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Groupe} & \\text{Élèves} & \\text{Tartes} \\\\ \\hline \\text{Rouge} & 4 & 2 \\\\ \\hline \\text{Bleu} & 6 & 5 \\\\ \\hline \\text{Vert} & 9 & 7 \\\\ \\hline \\text{Jaune} & 7 & 4 \\\\ \\hline \\end{array}$$\n\nDans chaque groupe, les tartes du groupe sont partagées équitablement entre ses élèves.\n\nPour le dessert, la professeure a apporté 87 abricots. Elle les partage équitablement entre les quatre groupes, et elle garde ceux qui restent.\n\nLe parc ouvre à 9 h ; la classe repart à 16 h 30.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "Combien de tartes les quatre groupes ont-ils apportées en tout ?",
+          "type": "numerique",
+          "answer": {
+            "value": 18,
+            "unit": "tartes",
+            "accepted": [
+              "18 tartes",
+              "dix-huit"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On lit la colonne « Tartes » du tableau : 2, 5, 7 et 4.",
+            "$2 + 5 + 7 + 4 = 18$.",
+            "Les groupes ont apporté **18 tartes**."
+          ],
+          "hint": "Additionne les nombres de la colonne des tartes."
+        },
+        {
+          "key": "q2",
+          "skill_id": "C032",
+          "statement": "Quelle part de tarte reçoit chaque élève du groupe Jaune ? Écris-la sous la forme numérateur/dénominateur.",
+          "type": "texte",
+          "answer": {
+            "value": "4/7",
+            "accepted": [
+              "4 / 7",
+              "8/14",
+              "12/21",
+              "16/28",
+              "4/7 de tarte",
+              "4 septièmes",
+              "quatre septièmes"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le groupe Jaune partage 4 tartes entre 7 élèves : chaque élève reçoit le quotient $4 \\div 7$.",
+            "Ce quotient s'écrit $\\frac{4}{7}$. On vérifie : 7 parts de $\\frac{4}{7}$ de tarte font $7 \\times \\frac{4}{7} = 4$ tartes.",
+            "Chaque élève du groupe Jaune reçoit $\\frac{4}{7}$ de tarte."
+          ],
+          "hint": "Combien de tartes le groupe Jaune partage-t-il, et entre combien d'élèves ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "B008",
+          "statement": "Combien d'abricots chaque groupe reçoit-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 21,
+            "unit": "abricots",
+            "accepted": [
+              "21 abricots",
+              "vingt et un"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On partage 87 abricots entre 4 groupes : c'est la division euclidienne de 87 par 4.",
+            "$4 \\times 21 = 84$ et $87 - 84 = 3$ : $87 = 4 \\times 21 + 3$.",
+            "Chaque groupe reçoit **21 abricots** ; la professeure en garde 3."
+          ],
+          "hint": "Pose la division euclidienne de 87 par 4."
+        },
+        {
+          "key": "q4",
+          "skill_id": "C032",
+          "statement": "Dans quel groupe chaque élève reçoit-il la plus grande part de tarte ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Dans le groupe Vert",
+              "misconception": "L'élève choisit le groupe qui a le plus de tartes. Mais ce groupe a aussi le plus d'élèves : $7 \\div 9 = 0{,}77\\ldots$, moins que $5 \\div 6 = 0{,}83\\ldots$"
+            },
+            {
+              "key": "b",
+              "text": "Dans le groupe Bleu",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Dans le groupe Rouge",
+              "misconception": "L'élève choisit le groupe qui a le moins d'élèves. Mais ce groupe a aussi le moins de tartes : $2 \\div 4 = 0{,}5$, la plus petite part."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Dans chaque groupe, la part d'un élève est le quotient du nombre de tartes par le nombre d'élèves.",
+            "Rouge : $2 \\div 4 = 0{,}5$. Bleu : $5 \\div 6 = 0{,}83\\ldots$ Vert : $7 \\div 9 = 0{,}77\\ldots$ Jaune : $4 \\div 7 = 0{,}57\\ldots$",
+            "La plus grande part est celle du groupe Bleu, un peu plus de 0,83 tarte : c'est **dans le groupe Bleu**."
+          ],
+          "hint": "Calcule la part d'un élève dans chaque groupe, avec une division."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les fractions : « En classe de 6e, la fraction acquiert un nouveau sens : celui de quotient. »"
+    },
+    {
+      "id": "SX-C032-04",
+      "skill_id": "C032",
+      "skill_ids": [
+        "C032",
+        "P015",
+        "D024"
+      ],
+      "school_level": "6e",
+      "title": "Le stand de limonade",
+      "contexte": "À la fête du collège, les élèves de 6e C tiennent un stand de limonade maison. Ils ont préparé **9 L** de limonade, qu'ils versent à parts égales dans 8 carafes identiques.\n\nEn fin d'après-midi, il leur reste 5 L de jus d'orange, qu'ils versent à parts égales dans 12 petites carafes, vendues 1,35 € l'une.\n\nChaque carafe est posée sur une table, à côté d'une pile de gobelets. Les citrons viennent du marché du samedi. Le stand ouvre à 14 h, et l'argent gagné servira à acheter des livres pour le CDI.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "C032",
+          "statement": "Quelle quantité de limonade, en litres, y a-t-il dans chaque carafe ? Écris-la sous la forme numérateur/dénominateur.",
+          "type": "texte",
+          "answer": {
+            "value": "9/8",
+            "accepted": [
+              "9 / 8",
+              "18/16",
+              "27/24",
+              "9/8 L",
+              "9/8 de litre",
+              "9/8 litre",
+              "9 huitièmes",
+              "neuf huitièmes"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On partage 9 L en 8 carafes : chaque carafe contient le quotient $9 \\div 8$, en litres.",
+            "Ce quotient s'écrit $\\frac{9}{8}$. On vérifie : $8 \\times \\frac{9}{8} = 9$.",
+            "Chaque carafe contient $\\frac{9}{8}$ L, un peu plus d'un litre."
+          ],
+          "hint": "Quel nombre faut-il diviser, et par quel nombre ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "P015",
+          "statement": "Combien de centilitres de limonade les élèves ont-ils préparés ?",
+          "type": "numerique",
+          "answer": {
+            "value": 900,
+            "unit": "cL",
+            "accepted": [
+              "900 cL",
+              "900 cl",
+              "900 centilitres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "1 L = 100 cL.",
+            "9 L = $9 \\times 100$ cL = 900 cL.",
+            "Les élèves ont préparé **900 cL** de limonade."
+          ],
+          "hint": "Combien de centilitres y a-t-il dans 1 litre ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "D024",
+          "statement": "Les élèves vendent les 12 petites carafes de jus d'orange. Combien d'argent rapportent-elles ?",
+          "type": "numerique",
+          "answer": {
+            "value": 16.2,
+            "unit": "€",
+            "accepted": [
+              "16,20 €",
+              "16,2 €",
+              "16 € 20",
+              "16,20 euros",
+              "16 euros 20"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On calcule $1{,}35 \\times 12$. On pose $135 \\times 12$ : $135 \\times 2 = 270$ et $135 \\times 10 = 1\\,350$, donc $135 \\times 12 = 1\\,620$.",
+            "1,35 a deux chiffres après la virgule, le résultat aussi : 16,20.",
+            "Les 12 petites carafes rapportent **16,20 €**."
+          ],
+          "hint": "Pose la multiplication sans la virgule, puis place la virgule."
+        },
+        {
+          "key": "q4",
+          "skill_id": "C032",
+          "statement": "Les élèves disent que chaque petite carafe de jus d'orange contient $\\frac{5}{12}$ L. Quelle phrase le justifie ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "5 carafes de $\\frac{5}{12}$ L contiennent en tout 12 L.",
+              "misconception": "L'élève échange les rôles de 5 et de 12. Or $5 \\times \\frac{5}{12} = \\frac{25}{12}$, pas 12 : il y a 12 carafes et 5 L de jus."
+            },
+            {
+              "key": "b",
+              "text": "Chaque carafe contient $\\frac{12}{5}$ L, car on divise 12 par 5.",
+              "misconception": "L'élève renverse la fraction. On partage les 5 L entre les 12 carafes : c'est 5 qu'on divise par 12."
+            },
+            {
+              "key": "c",
+              "text": "12 carafes de $\\frac{5}{12}$ L contiennent en tout $12 \\times \\frac{5}{12} = 5$ L.",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Chaque carafe contient 0,42 L, car 5 divisé par 12 donne 0,42.",
+              "misconception": "0,42 n'est qu'une valeur approchée : 5 divisé par 12 donne 0,4166…, et 12 carafes de 0,42 L contiendraient 5,04 L, pas 5 L."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Les 5 L de jus sont partagés en 12 carafes : chaque carafe contient le nombre qui, multiplié par 12, donne 5.",
+            "Ce nombre est $\\frac{5}{12}$, car $12 \\times \\frac{5}{12} = 5$.",
+            "La phrase juste est : **12 carafes de $\\frac{5}{12}$ L contiennent en tout 5 L**."
+          ],
+          "hint": "Que doivent contenir les 12 carafes, toutes ensemble ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les fractions : « En classe de 6e, la fraction acquiert un nouveau sens : celui de quotient. »"
+    },
+    {
+      "id": "SX-C032-05",
+      "skill_id": "C032",
+      "skill_ids": [
+        "C032",
+        "E029",
+        "D024"
+      ],
+      "school_level": "6e",
+      "title": "Le stage de cirque",
+      "contexte": "Pendant les vacances de printemps, **22 enfants** suivent un stage de cirque. Chaque jour, ils ont 5 heures d'ateliers, partagées en 3 ateliers de même durée : le jonglage, l'équilibre et le trapèze.\n\nLe stage coûte 47,50 € par enfant. Pour l'atelier d'équilibre, il faut 10 assiettes chinoises pour 4 enfants.\n\nLe stage a lieu du lundi au vendredi, dans le gymnase de la commune ; les enfants, de 8 à 12 ans, sont encadrés par deux moniteurs. Le chapiteau peut accueillir 120 spectateurs pour le spectacle de fin de stage.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E029",
+          "statement": "Combien d'assiettes chinoises faut-il pour que les 22 enfants fassent l'atelier d'équilibre en même temps ?",
+          "type": "numerique",
+          "answer": {
+            "value": 55,
+            "unit": "assiettes",
+            "accepted": [
+              "55 assiettes",
+              "cinquante-cinq"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "10 assiettes pour 4 enfants. Pour 2 enfants, 2 fois moins : 5 assiettes.",
+            "22 enfants, c'est 11 fois 2 enfants : il faut 11 fois 5 assiettes, $11 \\times 5 = 55$.",
+            "Il faut **55 assiettes**."
+          ],
+          "hint": "Cherche d'abord le nombre d'assiettes pour 2 enfants."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D024",
+          "statement": "Combien les familles paient-elles en tout pour le stage des 22 enfants ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1045,
+            "unit": "€",
+            "accepted": [
+              "1 045 €",
+              "1045 €",
+              "1 045,00 €",
+              "1045 euros",
+              "1 045 euros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On calcule $47{,}50 \\times 22$. On pose $4\\,750 \\times 22$ : $4\\,750 \\times 2 = 9\\,500$ et $4\\,750 \\times 20 = 95\\,000$, donc $4\\,750 \\times 22 = 104\\,500$.",
+            "47,50 a deux chiffres après la virgule, le résultat aussi : 1 045,00.",
+            "Les familles paient **1 045 €** en tout."
+          ],
+          "hint": "Pose la multiplication sans la virgule, puis place la virgule."
+        },
+        {
+          "key": "q3",
+          "skill_id": "C032",
+          "statement": "Quelle est la durée d'un atelier, en heures ? Écris-la sous la forme numérateur/dénominateur.",
+          "type": "texte",
+          "answer": {
+            "value": "5/3",
+            "accepted": [
+              "5 / 3",
+              "10/6",
+              "15/9",
+              "20/12",
+              "5/3 h",
+              "5/3 d'heure",
+              "5 tiers",
+              "cinq tiers"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On partage 5 heures en 3 ateliers de même durée : un atelier dure le quotient $5 \\div 3$, en heures.",
+            "Ce quotient s'écrit $\\frac{5}{3}$. On vérifie : $3 \\times \\frac{5}{3} = 5$.",
+            "Un atelier dure $\\frac{5}{3}$ h."
+          ],
+          "hint": "On partage combien d'heures, en combien d'ateliers ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "C032",
+          "statement": "La monitrice veut afficher la durée d'un atelier en heures et minutes. Quelle durée doit-elle afficher ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "1 h 66 min",
+              "misconception": "L'élève calcule $5 \\div 3 = 1{,}66\\ldots$ et lit les chiffres après la virgule comme des minutes. Or 0,66… h n'est pas 66 minutes : une heure n'a que 60 minutes."
+            },
+            {
+              "key": "b",
+              "text": "1 h 6 min",
+              "misconception": "L'élève calcule $5 \\div 3 = 1{,}6\\ldots$ et prend le 6 des dixièmes pour 6 minutes. Or 0,6 h, c'est 6 dixièmes de 60 minutes, soit 36 minutes, et le quotient continue : un atelier dure 1 h 40 min."
+            },
+            {
+              "key": "c",
+              "text": "36 min",
+              "misconception": "L'élève renverse la fraction : $\\frac{3}{5}$ h = 36 min. On partage 5 heures en 3, donc on divise 5 par 3 ; trois ateliers de 36 min ne feraient pas 5 heures."
+            },
+            {
+              "key": "d",
+              "text": "1 h 40 min",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Un atelier dure $\\frac{5}{3}$ h : c'est le nombre qui, multiplié par 3, donne 5 h, c'est-à-dire 300 minutes.",
+            "Ce nombre est 100 minutes, car $3 \\times 100 = 300$. 100 minutes, c'est 60 min + 40 min, soit 1 h 40 min.",
+            "La monitrice affiche **1 h 40 min**."
+          ],
+          "hint": "Combien de minutes durent les 5 heures d'ateliers ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les fractions : « En classe de 6e, la fraction acquiert un nouveau sens : celui de quotient. »"
+    },
+    {
       "id": "SX-C033-01",
       "skill_id": "C033",
       "skill_ids": [
@@ -14291,6 +15003,134 @@
       "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Calculer le produit de deux nombres décimaux »"
     },
     {
+      "id": "SX-D006-02",
+      "skill_id": "D006",
+      "skill_ids": [
+        "D006",
+        "K039",
+        "E028"
+      ],
+      "school_level": "6e",
+      "title": "Le marché du samedi",
+      "contexte": "Samedi, Lou fait le marché avec son grand-père. Le tableau donne les prix affichés au stand de M. Petit.\n\n$$\\begin{array}{|l|c|} \\hline \\text{Produit} & \\text{Prix d'un kg (euros)} \\\\ \\hline \\text{Comté} & 18{,}40 \\\\ \\hline \\text{Pommes} & 2{,}35 \\\\ \\hline \\text{Noix} & 12{,}60 \\\\ \\hline \\text{Cerises} & 7{,}80 \\\\ \\hline \\end{array}$$\n\nLa balance du stand affiche les masses en kilogrammes. Pour aller plus vite, M. Petit a préparé des sachets de noix au prix du tableau : un sachet de 0,4 kg coûte 5,04 €, et un sachet de 0,3 kg coûte 3,78 €.\n\nLou porte le panier, et son grand-père paie. M. Petit vend des œufs à l'unité sur un autre étal, et sa fille tient la caisse du stand. Le marché ferme à 13 h. Le grand-père de Lou y vient depuis 1987.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "D'après le tableau, combien 1 kg de comté coûte-t-il de plus que 1 kg de noix ?",
+          "type": "numerique",
+          "answer": {
+            "value": 5.8,
+            "unit": "€",
+            "accepted": [
+              "5,80 €",
+              "5,8 €",
+              "5 € 80",
+              "5,80 euros",
+              "5 euros 80"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le tableau donne 18,40 € pour le comté et 12,60 € pour les noix.",
+            "On pose la soustraction : $18{,}40 - 12{,}60 = 5{,}80$.",
+            "1 kg de comté coûte **5,80 €** de plus."
+          ],
+          "hint": "Cherche les deux prix dans le tableau, puis calcule l'écart."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E028",
+          "statement": "Combien coûterait un sachet de 0,7 kg de noix ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8.82,
+            "unit": "€",
+            "accepted": [
+              "8,82 €",
+              "8 € 82",
+              "8,82 euros",
+              "8 euros 82"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "0,7 kg, c'est 0,4 kg et 0,3 kg.",
+            "Le prix est proportionnel à la masse : un sachet de 0,7 kg coûterait $5{,}04 + 3{,}78 = 8{,}82$ €.",
+            "Un sachet de 0,7 kg de noix coûterait **8,82 €**."
+          ],
+          "hint": "Écris 0,7 kg comme la somme de deux masses dont tu connais le prix."
+        },
+        {
+          "key": "q3",
+          "skill_id": "D006",
+          "statement": "Lou achète 0,35 kg de comté. Combien paie-t-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6.44,
+            "unit": "€",
+            "accepted": [
+              "6,44 €",
+              "6 € 44",
+              "6,44 euros",
+              "6 euros 44"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On calcule $18{,}40 \\times 0{,}35$. Ordre de grandeur : $18 \\times 0{,}35$ est proche de $20 \\times 0{,}3 = 6$.",
+            "On pose $1\\,840 \\times 35$ : $1\\,840 \\times 5 = 9\\,200$ et $1\\,840 \\times 30 = 55\\,200$, donc $1\\,840 \\times 35 = 64\\,400$.",
+            "Il y a 2 chiffres après la virgule dans 18,40 et 2 dans 0,35 : on en met 4 dans le produit, 6,4400, soit 6,44.",
+            "Le résultat est proche de l'ordre de grandeur 6. Lou paie **6,44 €**."
+          ],
+          "hint": "Commence par un ordre de grandeur, puis pose la multiplication sans les virgules."
+        },
+        {
+          "key": "q4",
+          "skill_id": "D006",
+          "statement": "Le grand-père prend 2,4 kg de pommes et dit : « Le billet de 5 € que j'ai en poche suffira. » Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Il a raison : $2{,}35 \\times 2{,}4$ est proche de $2 \\times 2 = 4$, moins que 5.",
+              "misconception": "L'élève arrondit les deux nombres vers le bas : l'ordre de grandeur est trop petit. Le prix exact est 5,64 €, plus que 5 €."
+            },
+            {
+              "key": "b",
+              "text": "Il se trompe : les pommes coûtent 5,64 €, il manque 0,64 €.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Il a raison : le produit de 2,35 par 2,4 vaut 0,564, à peine plus de 50 centimes.",
+              "misconception": "L'élève place mal la virgule : 2 chiffres après la virgule dans 2,35 et 1 dans 2,4 font 3 chiffres dans le produit, 5,640. Le contrôle par l'ordre de grandeur (environ 5) le montre."
+            },
+            {
+              "key": "d",
+              "text": "Il a raison : le produit de 2,35 par 2,4 vaut 1,41.",
+              "misconception": "L'élève additionne 940 et 470 sans décaler le second produit d'un rang : $235 \\times 20 = 4\\,700$, pas 470. Le produit vaut 5,64."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "On calcule $2{,}35 \\times 2{,}4$. Ordre de grandeur : $2{,}35 \\times 2{,}4$ est proche de $2{,}5 \\times 2 = 5$, il faut calculer exactement.",
+            "On pose $235 \\times 24$ : $235 \\times 4 = 940$ et $235 \\times 20 = 4\\,700$, donc $235 \\times 24 = 5\\,640$.",
+            "2 chiffres après la virgule dans 2,35 et 1 dans 2,4 : on en met 3 dans le produit, 5,640.",
+            "Les pommes coûtent 5,64 €, plus que 5 € : $5{,}64 - 5 = 0{,}64$. **Il se trompe, il manque 0,64 €.**"
+          ],
+          "hint": "Un ordre de grandeur proche de 5 ne suffit pas : calcule le prix exact."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Calculer le produit de deux nombres décimaux »"
+    },
+    {
       "id": "SX-D007-01",
       "skill_id": "D007",
       "skill_ids": [
@@ -14701,6 +15541,114 @@
             "Attention : arrondi au dixième, le temps de Sofia est 9,3 s ; arrondi au centième, c'est 9,35 s. On arrondit toujours le nombre de départ, jamais un arrondi."
           ],
           "hint": "Encadre le temps de Sofia entre deux nombres à deux chiffres après la virgule qui se suivent."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Donner la valeur arrondie à l'unité, au dixième ou au centième, d'un nombre décimal »"
+    },
+    {
+      "id": "SX-D009-02",
+      "skill_id": "D009",
+      "skill_ids": [
+        "D009",
+        "K039",
+        "P009"
+      ],
+      "school_level": "6e",
+      "title": "Les plants de haricots",
+      "contexte": "En sciences, les élèves de 6e C font pousser des haricots, semés le 2 avril. Le 15 mai, ils mesurent la hauteur de leur plant avec un instrument électronique, qui donne la hauteur en centimètres avec deux chiffres après la virgule.\n\n$$\\begin{array}{|l|c|} \\hline \\text{Élève} & \\text{Hauteur (cm)} \\\\ \\hline \\text{Noa} & 14{,}37 \\\\ \\hline \\text{Lou} & 13{,}82 \\\\ \\hline \\text{Rayan} & 14{,}04 \\\\ \\hline \\text{Mila} & 13{,}96 \\\\ \\hline \\text{Ilan} & 14{,}46 \\\\ \\hline \\end{array}$$\n\nAu tableau, le professeur affiche les hauteurs arrondies au dixième de centimètre. Chaque élève recopie la hauteur de son plant dans un carnet d'observation, avec la date et la couleur des feuilles. Les plants, arrosés deux fois par semaine, poussent près de la fenêtre de la classe.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "D'après le tableau, combien de plants mesurent plus de 14 cm ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3,
+            "unit": "plants",
+            "accepted": [
+              "3 plants",
+              "trois",
+              "trois plants"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Une hauteur dépasse 14 cm si sa partie entière est 14 et qu'elle a des chiffres non nuls après la virgule.",
+            "Noa (14,37), Rayan (14,04) et Ilan (14,46) dépassent 14 cm ; Lou (13,82) et Mila (13,96) mesurent moins de 14 cm.",
+            "**3 plants** mesurent plus de 14 cm."
+          ],
+          "hint": "Regarde d'abord la partie entière de chaque hauteur."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P009",
+          "statement": "Entre le 8 et le 15 mai, le plant de Noa a poussé de 2 cm et 8 mm. De combien de millimètres a-t-il poussé ?",
+          "type": "numerique",
+          "answer": {
+            "value": 28,
+            "unit": "mm",
+            "accepted": [
+              "28 mm",
+              "28 millimètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "1 cm = 10 mm, donc 2 cm = 20 mm.",
+            "$20 + 8 = 28$.",
+            "Le plant de Noa a poussé de **28 mm**."
+          ],
+          "hint": "Combien de millimètres y a-t-il dans 1 cm ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "D009",
+          "statement": "Quelle hauteur le professeur affiche-t-il pour le plant de Mila ?",
+          "type": "numerique",
+          "answer": {
+            "value": 14,
+            "unit": "cm",
+            "accepted": [
+              "14,0",
+              "14,0 cm",
+              "14 cm",
+              "14,0 centimètres"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Au dixième, 13,96 est entre 13,9 et 14,0.",
+            "Le chiffre des centièmes est 6, plus que 5 : 13,96 est plus proche de 14,0 que de 13,9.",
+            "Le professeur affiche **14,0 cm**."
+          ],
+          "hint": "Encadre 13,96 entre deux nombres qui n'ont qu'un chiffre après la virgule."
+        },
+        {
+          "key": "q4",
+          "skill_id": "D009",
+          "statement": "Quelle est, en centimètres, la différence entre la plus grande et la plus petite des hauteurs affichées par le professeur ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.7,
+            "unit": "cm",
+            "accepted": [
+              "0,7 cm",
+              "0,7",
+              "0,70 cm",
+              "0,7 centimètre"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "La plus grande hauteur est celle d'Ilan, 14,46 cm : au dixième, le chiffre des centièmes est 6, elle s'affiche 14,5 cm.",
+            "La plus petite est celle de Lou, 13,82 cm : le chiffre des centièmes est 2, elle s'affiche 13,8 cm.",
+            "Différence des hauteurs affichées : $14{,}5 - 13{,}8 = 0{,}7$.",
+            "La différence est **0,7 cm** (avec les hauteurs du tableau, on trouverait 0,64 cm : ce n'est pas ce qu'on demande)."
+          ],
+          "hint": "Arrondis d'abord les deux hauteurs, puis fais la soustraction."
         }
       ],
       "review_status": "relu_agent",
@@ -41170,6 +42118,132 @@
             "La principale choisit **Le Belvédère**."
           ],
           "hint": "Barre d'abord chaque centre qui ne respecte pas l'un des deux critères."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+    },
+    {
+      "id": "SX-K042-02",
+      "skill_id": "K042",
+      "skill_ids": [
+        "K042",
+        "P014",
+        "E029"
+      ],
+      "school_level": "6e",
+      "title": "Le spectacle du centre de loisirs",
+      "contexte": "Le centre de loisirs accueille 24 enfants de 5 à 10 ans. La directrice choisit un spectacle pour mercredi. Le tableau décrit les cinq spectacles du festival.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Spectacle} & \\text{min} & \\text{euros} & \\text{âge} \\\\ \\hline \\text{Les Clowns} & 75 & 6{,}50 & 4 \\\\ \\hline \\text{La Magie} & 105 & 7{,}80 & 6 \\\\ \\hline \\text{Les Marionnettes} & 55 & 5{,}20 & 3 \\\\ \\hline \\text{Le Cirque} & 85 & 8{,}40 & 5 \\\\ \\hline \\text{Le Conte} & 80 & 7{,}10 & 5 \\\\ \\hline \\end{array}$$\n\nColonne « min » : la durée du spectacle, en minutes. Colonne « euros » : le prix d'une place pour un enfant. Colonne « âge » : l'âge minimum, en années.\n\nLe spectacle choisi doit durer moins de 1 h 20 min, coûter moins de 7,50 € par enfant et accepter tous les enfants du groupe : son âge minimum doit être de 5 ans au plus. Parmi les spectacles qui conviennent, la directrice prendra le plus long. Le car du centre part à 13 h 30.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P014",
+          "statement": "Le spectacle « La Magie » commence à 13 h 55. À quelle heure finit-il ?",
+          "type": "texte",
+          "answer": {
+            "value": "15 h 40",
+            "accepted": [
+              "15h40",
+              "15:40",
+              "15 h 40 min",
+              "15 heures 40",
+              "15 heures 40 minutes",
+              "à 15 h 40"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le tableau donne 105 minutes, c'est-à-dire 1 h 45 min.",
+            "13 h 55 + 1 h = 14 h 55 ; puis 14 h 55 + 5 min = 15 h, et encore 40 min : 15 h 40.",
+            "Le spectacle finit à **15 h 40**."
+          ],
+          "hint": "Écris d'abord la durée en heures et minutes."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E029",
+          "statement": "Le Cirque propose un tarif de groupe : 16 places pour 104 €. Combien coûteraient les places des 24 enfants à ce tarif ?",
+          "type": "numerique",
+          "answer": {
+            "value": 156,
+            "unit": "€",
+            "accepted": [
+              "156 €",
+              "156 euros",
+              "156€"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "8 places, c'est 2 fois moins que 16 places : elles coûtent $104 \\div 2 = 52$ €.",
+            "24 places, c'est 3 fois 8 places : elles coûtent $3 \\times 52 = 156$ €.",
+            "Les places des 24 enfants coûteraient **156 €**."
+          ],
+          "hint": "Cherche d'abord le prix d'un nombre de places qui permet d'arriver à 24."
+        },
+        {
+          "key": "q3",
+          "skill_id": "K042",
+          "statement": "Parmi les cinq spectacles du tableau, combien respectent les trois conditions de la directrice ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2,
+            "unit": "spectacles",
+            "accepted": [
+              "2 spectacles",
+              "deux",
+              "deux spectacles"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "1 h 20 min = 80 min. Durée de moins de 80 min : les Clowns (75), les Marionnettes (55). Le Conte dure 80 min : ce n'est pas moins de 80 min.",
+            "Prix de moins de 7,50 € : les Clowns (6,50 €) et les Marionnettes (5,20 €) conviennent.",
+            "Âge minimum de 5 ans au plus : les Clowns (4 ans) et les Marionnettes (3 ans) conviennent.",
+            "**2 spectacles** respectent les trois conditions."
+          ],
+          "hint": "Écris 1 h 20 min en minutes, puis barre les lignes qui ne respectent pas une condition."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K042",
+          "statement": "Le festival ajoute un sixième spectacle, « Les Acrobates » : il dure 78 min, une place coûte 7,20 € et l'âge minimum est 4 ans. La directrice change-t-elle son choix ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Oui : Les Acrobates respectent les trois conditions et durent plus longtemps que le spectacle qu'elle avait choisi.",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "Non : Les Acrobates coûtent plus cher que Les Clowns.",
+              "misconception": "Le prix n'est qu'une condition : il doit être de moins de 7,50 €, et 7,20 € convient. Parmi les spectacles qui conviennent, la directrice prend le plus long, pas le moins cher."
+            },
+            {
+              "key": "c",
+              "text": "Non : La Magie dure plus longtemps que Les Acrobates.",
+              "misconception": "La Magie dure 105 min, plus que 1 h 20 min, c'est-à-dire 80 min : elle ne convient pas, on ne la compare pas aux autres."
+            },
+            {
+              "key": "d",
+              "text": "Oui : Les Acrobates sont le moins cher des spectacles qui conviennent.",
+              "misconception": "La raison est fausse : les Marionnettes (5,20 €) et les Clowns (6,50 €) coûtent moins cher. La directrice change de choix parce que Les Acrobates sont le plus long des spectacles qui conviennent."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Dans le tableau, seuls les Clowns (75 min) et les Marionnettes (55 min) respectent les trois conditions : la directrice avait choisi le plus long, les Clowns.",
+            "Les Acrobates durent 78 min, moins de 80 min ; une place coûte 7,20 €, moins de 7,50 € ; l'âge minimum, 4 ans, ne dépasse pas 5 ans : ils respectent les trois conditions.",
+            "78 min, c'est plus que les 75 min des Clowns : Les Acrobates deviennent le plus long des spectacles qui conviennent.",
+            "**Oui** : la directrice choisit maintenant Les Acrobates."
+          ],
+          "hint": "Vérifie les trois conditions pour Les Acrobates, puis compare leur durée à celle des spectacles qui conviennent."
         }
       ],
       "review_status": "relu_agent",

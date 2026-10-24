@@ -1,0 +1,128 @@
+{
+  "id": "SX-D006-02",
+  "skill_id": "D006",
+  "skill_ids": [
+    "D006",
+    "K039",
+    "E028"
+  ],
+  "school_level": "6e",
+  "title": "Le marché du samedi",
+  "contexte": "Samedi, Lou fait le marché avec son grand-père. Le tableau donne les prix affichés au stand de M. Petit.\n\n$$\\begin{array}{|l|c|} \\hline \\text{Produit} & \\text{Prix d'un kg (euros)} \\\\ \\hline \\text{Comté} & 18{,}40 \\\\ \\hline \\text{Pommes} & 2{,}35 \\\\ \\hline \\text{Noix} & 12{,}60 \\\\ \\hline \\text{Cerises} & 7{,}80 \\\\ \\hline \\end{array}$$\n\nLa balance du stand affiche les masses en kilogrammes. Pour aller plus vite, M. Petit a préparé des sachets de noix au prix du tableau : un sachet de 0,4 kg coûte 5,04 €, et un sachet de 0,3 kg coûte 3,78 €.\n\nLou porte le panier, et son grand-père paie. M. Petit vend des œufs à l'unité sur un autre étal, et sa fille tient la caisse du stand. Le marché ferme à 13 h. Le grand-père de Lou y vient depuis 1987.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "D'après le tableau, combien 1 kg de comté coûte-t-il de plus que 1 kg de noix ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5.8,
+        "unit": "€",
+        "accepted": [
+          "5,80 €",
+          "5,8 €",
+          "5 € 80",
+          "5,80 euros",
+          "5 euros 80"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le tableau donne 18,40 € pour le comté et 12,60 € pour les noix.",
+        "On pose la soustraction : $18{,}40 - 12{,}60 = 5{,}80$.",
+        "1 kg de comté coûte **5,80 €** de plus."
+      ],
+      "hint": "Cherche les deux prix dans le tableau, puis calcule l'écart."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E028",
+      "statement": "Combien coûterait un sachet de 0,7 kg de noix ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8.82,
+        "unit": "€",
+        "accepted": [
+          "8,82 €",
+          "8 € 82",
+          "8,82 euros",
+          "8 euros 82"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "0,7 kg, c'est 0,4 kg et 0,3 kg.",
+        "Le prix est proportionnel à la masse : un sachet de 0,7 kg coûterait $5{,}04 + 3{,}78 = 8{,}82$ €.",
+        "Un sachet de 0,7 kg de noix coûterait **8,82 €**."
+      ],
+      "hint": "Écris 0,7 kg comme la somme de deux masses dont tu connais le prix."
+    },
+    {
+      "key": "q3",
+      "skill_id": "D006",
+      "statement": "Lou achète 0,35 kg de comté. Combien paie-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6.44,
+        "unit": "€",
+        "accepted": [
+          "6,44 €",
+          "6 € 44",
+          "6,44 euros",
+          "6 euros 44"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On calcule $18{,}40 \\times 0{,}35$. Ordre de grandeur : $18 \\times 0{,}35$ est proche de $20 \\times 0{,}3 = 6$.",
+        "On pose $1\\,840 \\times 35$ : $1\\,840 \\times 5 = 9\\,200$ et $1\\,840 \\times 30 = 55\\,200$, donc $1\\,840 \\times 35 = 64\\,400$.",
+        "Il y a 2 chiffres après la virgule dans 18,40 et 2 dans 0,35 : on en met 4 dans le produit, 6,4400, soit 6,44.",
+        "Le résultat est proche de l'ordre de grandeur 6. Lou paie **6,44 €**."
+      ],
+      "hint": "Commence par un ordre de grandeur, puis pose la multiplication sans les virgules."
+    },
+    {
+      "key": "q4",
+      "skill_id": "D006",
+      "statement": "Le grand-père prend 2,4 kg de pommes et dit : « Le billet de 5 € que j'ai en poche suffira. » Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il a raison : $2{,}35 \\times 2{,}4$ est proche de $2 \\times 2 = 4$, moins que 5.",
+          "misconception": "L'élève arrondit les deux nombres vers le bas : l'ordre de grandeur est trop petit. Le prix exact est 5,64 €, plus que 5 €."
+        },
+        {
+          "key": "b",
+          "text": "Il se trompe : les pommes coûtent 5,64 €, il manque 0,64 €.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Il a raison : le produit de 2,35 par 2,4 vaut 0,564, à peine plus de 50 centimes.",
+          "misconception": "L'élève place mal la virgule : 2 chiffres après la virgule dans 2,35 et 1 dans 2,4 font 3 chiffres dans le produit, 5,640. Le contrôle par l'ordre de grandeur (environ 5) le montre."
+        },
+        {
+          "key": "d",
+          "text": "Il a raison : le produit de 2,35 par 2,4 vaut 1,41.",
+          "misconception": "L'élève additionne 940 et 470 sans décaler le second produit d'un rang : $235 \\times 20 = 4\\,700$, pas 470. Le produit vaut 5,64."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "On calcule $2{,}35 \\times 2{,}4$. Ordre de grandeur : $2{,}35 \\times 2{,}4$ est proche de $2{,}5 \\times 2 = 5$, il faut calculer exactement.",
+        "On pose $235 \\times 24$ : $235 \\times 4 = 940$ et $235 \\times 20 = 4\\,700$, donc $235 \\times 24 = 5\\,640$.",
+        "2 chiffres après la virgule dans 2,35 et 1 dans 2,4 : on en met 3 dans le produit, 5,640.",
+        "Les pommes coûtent 5,64 €, plus que 5 € : $5{,}64 - 5 = 0{,}64$. **Il se trompe, il manque 0,64 €.**"
+      ],
+      "hint": "Un ordre de grandeur proche de 5 ne suffit pas : calcule le prix exact."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Calculer le produit de deux nombres décimaux »"
+}

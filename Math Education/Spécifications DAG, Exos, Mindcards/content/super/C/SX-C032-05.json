@@ -1,0 +1,127 @@
+{
+  "id": "SX-C032-05",
+  "skill_id": "C032",
+  "skill_ids": [
+    "C032",
+    "E029",
+    "D024"
+  ],
+  "school_level": "6e",
+  "title": "Le stage de cirque",
+  "contexte": "Pendant les vacances de printemps, **22 enfants** suivent un stage de cirque. Chaque jour, ils ont 5 heures d'ateliers, partagées en 3 ateliers de même durée : le jonglage, l'équilibre et le trapèze.\n\nLe stage coûte 47,50 € par enfant. Pour l'atelier d'équilibre, il faut 10 assiettes chinoises pour 4 enfants.\n\nLe stage a lieu du lundi au vendredi, dans le gymnase de la commune ; les enfants, de 8 à 12 ans, sont encadrés par deux moniteurs. Le chapiteau peut accueillir 120 spectateurs pour le spectacle de fin de stage.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E029",
+      "statement": "Combien d'assiettes chinoises faut-il pour que les 22 enfants fassent l'atelier d'équilibre en même temps ?",
+      "type": "numerique",
+      "answer": {
+        "value": 55,
+        "unit": "assiettes",
+        "accepted": [
+          "55 assiettes",
+          "cinquante-cinq"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "10 assiettes pour 4 enfants. Pour 2 enfants, 2 fois moins : 5 assiettes.",
+        "22 enfants, c'est 11 fois 2 enfants : il faut 11 fois 5 assiettes, $11 \\times 5 = 55$.",
+        "Il faut **55 assiettes**."
+      ],
+      "hint": "Cherche d'abord le nombre d'assiettes pour 2 enfants."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D024",
+      "statement": "Combien les familles paient-elles en tout pour le stage des 22 enfants ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1045,
+        "unit": "€",
+        "accepted": [
+          "1 045 €",
+          "1045 €",
+          "1 045,00 €",
+          "1045 euros",
+          "1 045 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On calcule $47{,}50 \\times 22$. On pose $4\\,750 \\times 22$ : $4\\,750 \\times 2 = 9\\,500$ et $4\\,750 \\times 20 = 95\\,000$, donc $4\\,750 \\times 22 = 104\\,500$.",
+        "47,50 a deux chiffres après la virgule, le résultat aussi : 1 045,00.",
+        "Les familles paient **1 045 €** en tout."
+      ],
+      "hint": "Pose la multiplication sans la virgule, puis place la virgule."
+    },
+    {
+      "key": "q3",
+      "skill_id": "C032",
+      "statement": "Quelle est la durée d'un atelier, en heures ? Écris-la sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "5/3",
+        "accepted": [
+          "5 / 3",
+          "10/6",
+          "15/9",
+          "20/12",
+          "5/3 h",
+          "5/3 d'heure",
+          "5 tiers",
+          "cinq tiers"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On partage 5 heures en 3 ateliers de même durée : un atelier dure le quotient $5 \\div 3$, en heures.",
+        "Ce quotient s'écrit $\\frac{5}{3}$. On vérifie : $3 \\times \\frac{5}{3} = 5$.",
+        "Un atelier dure $\\frac{5}{3}$ h."
+      ],
+      "hint": "On partage combien d'heures, en combien d'ateliers ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "C032",
+      "statement": "La monitrice veut afficher la durée d'un atelier en heures et minutes. Quelle durée doit-elle afficher ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "1 h 66 min",
+          "misconception": "L'élève calcule $5 \\div 3 = 1{,}66\\ldots$ et lit les chiffres après la virgule comme des minutes. Or 0,66… h n'est pas 66 minutes : une heure n'a que 60 minutes."
+        },
+        {
+          "key": "b",
+          "text": "1 h 6 min",
+          "misconception": "L'élève calcule $5 \\div 3 = 1{,}6\\ldots$ et prend le 6 des dixièmes pour 6 minutes. Or 0,6 h, c'est 6 dixièmes de 60 minutes, soit 36 minutes, et le quotient continue : un atelier dure 1 h 40 min."
+        },
+        {
+          "key": "c",
+          "text": "36 min",
+          "misconception": "L'élève renverse la fraction : $\\frac{3}{5}$ h = 36 min. On partage 5 heures en 3, donc on divise 5 par 3 ; trois ateliers de 36 min ne feraient pas 5 heures."
+        },
+        {
+          "key": "d",
+          "text": "1 h 40 min",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Un atelier dure $\\frac{5}{3}$ h : c'est le nombre qui, multiplié par 3, donne 5 h, c'est-à-dire 300 minutes.",
+        "Ce nombre est 100 minutes, car $3 \\times 100 = 300$. 100 minutes, c'est 60 min + 40 min, soit 1 h 40 min.",
+        "La monitrice affiche **1 h 40 min**."
+      ],
+      "hint": "Combien de minutes durent les 5 heures d'ateliers ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les fractions : « En classe de 6e, la fraction acquiert un nouveau sens : celui de quotient. »"
+}

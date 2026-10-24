@@ -1,0 +1,118 @@
+{
+  "id": "SX-C032-03",
+  "skill_id": "C032",
+  "skill_ids": [
+    "C032",
+    "K039",
+    "B008"
+  ],
+  "school_level": "6e",
+  "title": "Le pique-nique des 6e",
+  "contexte": "Pour fêter la fin de l'année, les 26 élèves de 6e A pique-niquent au parc. Ils forment quatre groupes. Le tableau donne, pour chaque groupe, le nombre d'élèves et le nombre de tartes aux pommes qu'il a apportées. Toutes les tartes ont la même taille.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Groupe} & \\text{Élèves} & \\text{Tartes} \\\\ \\hline \\text{Rouge} & 4 & 2 \\\\ \\hline \\text{Bleu} & 6 & 5 \\\\ \\hline \\text{Vert} & 9 & 7 \\\\ \\hline \\text{Jaune} & 7 & 4 \\\\ \\hline \\end{array}$$\n\nDans chaque groupe, les tartes du groupe sont partagées équitablement entre ses élèves.\n\nPour le dessert, la professeure a apporté 87 abricots. Elle les partage équitablement entre les quatre groupes, et elle garde ceux qui restent.\n\nLe parc ouvre à 9 h ; la classe repart à 16 h 30.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Combien de tartes les quatre groupes ont-ils apportées en tout ?",
+      "type": "numerique",
+      "answer": {
+        "value": 18,
+        "unit": "tartes",
+        "accepted": [
+          "18 tartes",
+          "dix-huit"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On lit la colonne « Tartes » du tableau : 2, 5, 7 et 4.",
+        "$2 + 5 + 7 + 4 = 18$.",
+        "Les groupes ont apporté **18 tartes**."
+      ],
+      "hint": "Additionne les nombres de la colonne des tartes."
+    },
+    {
+      "key": "q2",
+      "skill_id": "C032",
+      "statement": "Quelle part de tarte reçoit chaque élève du groupe Jaune ? Écris-la sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "4/7",
+        "accepted": [
+          "4 / 7",
+          "8/14",
+          "12/21",
+          "16/28",
+          "4/7 de tarte",
+          "4 septièmes",
+          "quatre septièmes"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le groupe Jaune partage 4 tartes entre 7 élèves : chaque élève reçoit le quotient $4 \\div 7$.",
+        "Ce quotient s'écrit $\\frac{4}{7}$. On vérifie : 7 parts de $\\frac{4}{7}$ de tarte font $7 \\times \\frac{4}{7} = 4$ tartes.",
+        "Chaque élève du groupe Jaune reçoit $\\frac{4}{7}$ de tarte."
+      ],
+      "hint": "Combien de tartes le groupe Jaune partage-t-il, et entre combien d'élèves ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "B008",
+      "statement": "Combien d'abricots chaque groupe reçoit-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 21,
+        "unit": "abricots",
+        "accepted": [
+          "21 abricots",
+          "vingt et un"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On partage 87 abricots entre 4 groupes : c'est la division euclidienne de 87 par 4.",
+        "$4 \\times 21 = 84$ et $87 - 84 = 3$ : $87 = 4 \\times 21 + 3$.",
+        "Chaque groupe reçoit **21 abricots** ; la professeure en garde 3."
+      ],
+      "hint": "Pose la division euclidienne de 87 par 4."
+    },
+    {
+      "key": "q4",
+      "skill_id": "C032",
+      "statement": "Dans quel groupe chaque élève reçoit-il la plus grande part de tarte ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Dans le groupe Vert",
+          "misconception": "L'élève choisit le groupe qui a le plus de tartes. Mais ce groupe a aussi le plus d'élèves : $7 \\div 9 = 0{,}77\\ldots$, moins que $5 \\div 6 = 0{,}83\\ldots$"
+        },
+        {
+          "key": "b",
+          "text": "Dans le groupe Bleu",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Dans le groupe Rouge",
+          "misconception": "L'élève choisit le groupe qui a le moins d'élèves. Mais ce groupe a aussi le moins de tartes : $2 \\div 4 = 0{,}5$, la plus petite part."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Dans chaque groupe, la part d'un élève est le quotient du nombre de tartes par le nombre d'élèves.",
+        "Rouge : $2 \\div 4 = 0{,}5$. Bleu : $5 \\div 6 = 0{,}83\\ldots$ Vert : $7 \\div 9 = 0{,}77\\ldots$ Jaune : $4 \\div 7 = 0{,}57\\ldots$",
+        "La plus grande part est celle du groupe Bleu, un peu plus de 0,83 tarte : c'est **dans le groupe Bleu**."
+      ],
+      "hint": "Calcule la part d'un élève dans chaque groupe, avec une division."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les fractions : « En classe de 6e, la fraction acquiert un nouveau sens : celui de quotient. »"
+}

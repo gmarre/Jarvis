@@ -1,0 +1,126 @@
+{
+  "id": "SX-K042-02",
+  "skill_id": "K042",
+  "skill_ids": [
+    "K042",
+    "P014",
+    "E029"
+  ],
+  "school_level": "6e",
+  "title": "Le spectacle du centre de loisirs",
+  "contexte": "Le centre de loisirs accueille 24 enfants de 5 à 10 ans. La directrice choisit un spectacle pour mercredi. Le tableau décrit les cinq spectacles du festival.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Spectacle} & \\text{min} & \\text{euros} & \\text{âge} \\\\ \\hline \\text{Les Clowns} & 75 & 6{,}50 & 4 \\\\ \\hline \\text{La Magie} & 105 & 7{,}80 & 6 \\\\ \\hline \\text{Les Marionnettes} & 55 & 5{,}20 & 3 \\\\ \\hline \\text{Le Cirque} & 85 & 8{,}40 & 5 \\\\ \\hline \\text{Le Conte} & 80 & 7{,}10 & 5 \\\\ \\hline \\end{array}$$\n\nColonne « min » : la durée du spectacle, en minutes. Colonne « euros » : le prix d'une place pour un enfant. Colonne « âge » : l'âge minimum, en années.\n\nLe spectacle choisi doit durer moins de 1 h 20 min, coûter moins de 7,50 € par enfant et accepter tous les enfants du groupe : son âge minimum doit être de 5 ans au plus. Parmi les spectacles qui conviennent, la directrice prendra le plus long. Le car du centre part à 13 h 30.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P014",
+      "statement": "Le spectacle « La Magie » commence à 13 h 55. À quelle heure finit-il ?",
+      "type": "texte",
+      "answer": {
+        "value": "15 h 40",
+        "accepted": [
+          "15h40",
+          "15:40",
+          "15 h 40 min",
+          "15 heures 40",
+          "15 heures 40 minutes",
+          "à 15 h 40"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le tableau donne 105 minutes, c'est-à-dire 1 h 45 min.",
+        "13 h 55 + 1 h = 14 h 55 ; puis 14 h 55 + 5 min = 15 h, et encore 40 min : 15 h 40.",
+        "Le spectacle finit à **15 h 40**."
+      ],
+      "hint": "Écris d'abord la durée en heures et minutes."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E029",
+      "statement": "Le Cirque propose un tarif de groupe : 16 places pour 104 €. Combien coûteraient les places des 24 enfants à ce tarif ?",
+      "type": "numerique",
+      "answer": {
+        "value": 156,
+        "unit": "€",
+        "accepted": [
+          "156 €",
+          "156 euros",
+          "156€"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "8 places, c'est 2 fois moins que 16 places : elles coûtent $104 \\div 2 = 52$ €.",
+        "24 places, c'est 3 fois 8 places : elles coûtent $3 \\times 52 = 156$ €.",
+        "Les places des 24 enfants coûteraient **156 €**."
+      ],
+      "hint": "Cherche d'abord le prix d'un nombre de places qui permet d'arriver à 24."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K042",
+      "statement": "Parmi les cinq spectacles du tableau, combien respectent les trois conditions de la directrice ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2,
+        "unit": "spectacles",
+        "accepted": [
+          "2 spectacles",
+          "deux",
+          "deux spectacles"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "1 h 20 min = 80 min. Durée de moins de 80 min : les Clowns (75), les Marionnettes (55). Le Conte dure 80 min : ce n'est pas moins de 80 min.",
+        "Prix de moins de 7,50 € : les Clowns (6,50 €) et les Marionnettes (5,20 €) conviennent.",
+        "Âge minimum de 5 ans au plus : les Clowns (4 ans) et les Marionnettes (3 ans) conviennent.",
+        "**2 spectacles** respectent les trois conditions."
+      ],
+      "hint": "Écris 1 h 20 min en minutes, puis barre les lignes qui ne respectent pas une condition."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K042",
+      "statement": "Le festival ajoute un sixième spectacle, « Les Acrobates » : il dure 78 min, une place coûte 7,20 € et l'âge minimum est 4 ans. La directrice change-t-elle son choix ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Oui : Les Acrobates respectent les trois conditions et durent plus longtemps que le spectacle qu'elle avait choisi.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Non : Les Acrobates coûtent plus cher que Les Clowns.",
+          "misconception": "Le prix n'est qu'une condition : il doit être de moins de 7,50 €, et 7,20 € convient. Parmi les spectacles qui conviennent, la directrice prend le plus long, pas le moins cher."
+        },
+        {
+          "key": "c",
+          "text": "Non : La Magie dure plus longtemps que Les Acrobates.",
+          "misconception": "La Magie dure 105 min, plus que 1 h 20 min, c'est-à-dire 80 min : elle ne convient pas, on ne la compare pas aux autres."
+        },
+        {
+          "key": "d",
+          "text": "Oui : Les Acrobates sont le moins cher des spectacles qui conviennent.",
+          "misconception": "La raison est fausse : les Marionnettes (5,20 €) et les Clowns (6,50 €) coûtent moins cher. La directrice change de choix parce que Les Acrobates sont le plus long des spectacles qui conviennent."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Dans le tableau, seuls les Clowns (75 min) et les Marionnettes (55 min) respectent les trois conditions : la directrice avait choisi le plus long, les Clowns.",
+        "Les Acrobates durent 78 min, moins de 80 min ; une place coûte 7,20 €, moins de 7,50 € ; l'âge minimum, 4 ans, ne dépasse pas 5 ans : ils respectent les trois conditions.",
+        "78 min, c'est plus que les 75 min des Clowns : Les Acrobates deviennent le plus long des spectacles qui conviennent.",
+        "**Oui** : la directrice choisit maintenant Les Acrobates."
+      ],
+      "hint": "Vérifie les trois conditions pour Les Acrobates, puis compare leur durée à celle des spectacles qui conviennent."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+}

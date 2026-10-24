@@ -1,0 +1,108 @@
+{
+  "id": "SX-D009-02",
+  "skill_id": "D009",
+  "skill_ids": [
+    "D009",
+    "K039",
+    "P009"
+  ],
+  "school_level": "6e",
+  "title": "Les plants de haricots",
+  "contexte": "En sciences, les élèves de 6e C font pousser des haricots, semés le 2 avril. Le 15 mai, ils mesurent la hauteur de leur plant avec un instrument électronique, qui donne la hauteur en centimètres avec deux chiffres après la virgule.\n\n$$\\begin{array}{|l|c|} \\hline \\text{Élève} & \\text{Hauteur (cm)} \\\\ \\hline \\text{Noa} & 14{,}37 \\\\ \\hline \\text{Lou} & 13{,}82 \\\\ \\hline \\text{Rayan} & 14{,}04 \\\\ \\hline \\text{Mila} & 13{,}96 \\\\ \\hline \\text{Ilan} & 14{,}46 \\\\ \\hline \\end{array}$$\n\nAu tableau, le professeur affiche les hauteurs arrondies au dixième de centimètre. Chaque élève recopie la hauteur de son plant dans un carnet d'observation, avec la date et la couleur des feuilles. Les plants, arrosés deux fois par semaine, poussent près de la fenêtre de la classe.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "D'après le tableau, combien de plants mesurent plus de 14 cm ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "unit": "plants",
+        "accepted": [
+          "3 plants",
+          "trois",
+          "trois plants"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une hauteur dépasse 14 cm si sa partie entière est 14 et qu'elle a des chiffres non nuls après la virgule.",
+        "Noa (14,37), Rayan (14,04) et Ilan (14,46) dépassent 14 cm ; Lou (13,82) et Mila (13,96) mesurent moins de 14 cm.",
+        "**3 plants** mesurent plus de 14 cm."
+      ],
+      "hint": "Regarde d'abord la partie entière de chaque hauteur."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P009",
+      "statement": "Entre le 8 et le 15 mai, le plant de Noa a poussé de 2 cm et 8 mm. De combien de millimètres a-t-il poussé ?",
+      "type": "numerique",
+      "answer": {
+        "value": 28,
+        "unit": "mm",
+        "accepted": [
+          "28 mm",
+          "28 millimètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1 cm = 10 mm, donc 2 cm = 20 mm.",
+        "$20 + 8 = 28$.",
+        "Le plant de Noa a poussé de **28 mm**."
+      ],
+      "hint": "Combien de millimètres y a-t-il dans 1 cm ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "D009",
+      "statement": "Quelle hauteur le professeur affiche-t-il pour le plant de Mila ?",
+      "type": "numerique",
+      "answer": {
+        "value": 14,
+        "unit": "cm",
+        "accepted": [
+          "14,0",
+          "14,0 cm",
+          "14 cm",
+          "14,0 centimètres"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Au dixième, 13,96 est entre 13,9 et 14,0.",
+        "Le chiffre des centièmes est 6, plus que 5 : 13,96 est plus proche de 14,0 que de 13,9.",
+        "Le professeur affiche **14,0 cm**."
+      ],
+      "hint": "Encadre 13,96 entre deux nombres qui n'ont qu'un chiffre après la virgule."
+    },
+    {
+      "key": "q4",
+      "skill_id": "D009",
+      "statement": "Quelle est, en centimètres, la différence entre la plus grande et la plus petite des hauteurs affichées par le professeur ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.7,
+        "unit": "cm",
+        "accepted": [
+          "0,7 cm",
+          "0,7",
+          "0,70 cm",
+          "0,7 centimètre"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "La plus grande hauteur est celle d'Ilan, 14,46 cm : au dixième, le chiffre des centièmes est 6, elle s'affiche 14,5 cm.",
+        "La plus petite est celle de Lou, 13,82 cm : le chiffre des centièmes est 2, elle s'affiche 13,8 cm.",
+        "Différence des hauteurs affichées : $14{,}5 - 13{,}8 = 0{,}7$.",
+        "La différence est **0,7 cm** (avec les hauteurs du tableau, on trouverait 0,64 cm : ce n'est pas ce qu'on demande)."
+      ],
+      "hint": "Arrondis d'abord les deux hauteurs, puis fais la soustraction."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Donner la valeur arrondie à l'unité, au dixième ou au centième, d'un nombre décimal »"
+}

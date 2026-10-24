@@ -1,0 +1,123 @@
+{
+  "id": "SX-C032-02",
+  "skill_id": "C032",
+  "skill_ids": [
+    "C032",
+    "P019",
+    "E029"
+  ],
+  "school_level": "6e",
+  "title": "Les bancs de la cour",
+  "contexte": "Pour la cour du collège, M. Diallo, l'agent d'entretien, fabrique des bancs avec les élèves de l'atelier bois. Il achète des planches de chêne de **7 m** de long et 30 cm de large. Au magasin, ce bois se vend au mètre : 3 m de planche coûtent 13,50 €.\n\nPour l'assise d'un banc, il coupe une planche de 7 m en 4 morceaux de même longueur. Pour le dossier, il coupe 5 m de planche en 6 lattes de même longueur, sans chute.\n\nLes bancs seront peints en vert. L'atelier bois a lieu le jeudi, de 13 h à 15 h.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P019",
+      "statement": "Quelle est l'aire d'une face d'une planche de 7 m de long et 30 cm de large, en dm² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 210,
+        "unit": "dm²",
+        "accepted": [
+          "210 dm²",
+          "210 dm2",
+          "210 décimètres carrés"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On écrit les deux dimensions dans la même unité, le décimètre : 7 m = 70 dm et 30 cm = 3 dm.",
+        "La face est recouverte par 3 rangées de 70 carrés de 1 dm de côté : $3 \\times 70 = 210$.",
+        "L'aire d'une face est **210 dm²**."
+      ],
+      "hint": "Écris la longueur et la largeur en décimètres."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E029",
+      "statement": "Combien coûte une planche de 7 m ?",
+      "type": "numerique",
+      "answer": {
+        "value": 31.5,
+        "unit": "€",
+        "accepted": [
+          "31,50 €",
+          "31,5 €",
+          "31 € 50",
+          "31,50 euros",
+          "31 euros 50"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "3 m coûtent 13,50 €. 1 m, c'est 3 fois moins : $13{,}50 \\div 3 = 4{,}50$ €.",
+        "7 m, c'est 7 fois 1 m : $7 \\times 4{,}50 = 31{,}50$.",
+        "Une planche de 7 m coûte **31,50 €**."
+      ],
+      "hint": "Cherche d'abord le prix de 1 m."
+    },
+    {
+      "key": "q3",
+      "skill_id": "C032",
+      "statement": "Quelle est la longueur exacte d'un morceau de l'assise, en mètres ? Écris-la sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "7/4",
+        "accepted": [
+          "7 / 4",
+          "14/8",
+          "21/12",
+          "28/16",
+          "7/4 m",
+          "7/4 mètres",
+          "7 quarts"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On partage 7 m en 4 morceaux de même longueur : la longueur d'un morceau est le quotient $7 \\div 4$.",
+        "Ce quotient s'écrit avec une fraction : $7 \\div 4 = \\frac{7}{4}$. On vérifie : $4 \\times \\frac{7}{4} = 7$.",
+        "Un morceau mesure $\\frac{7}{4}$ m."
+      ],
+      "hint": "Le quotient de 7 par 4 s'écrit avec une fraction."
+    },
+    {
+      "key": "q4",
+      "skill_id": "C032",
+      "statement": "M. Diallo veut que chaque latte du dossier mesure plus de 80 cm. Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Oui : une latte mesure $\\frac{5}{6}$ m, et $5 \\div 6 = 0{,}833\\ldots$, plus que 0,80.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Non : une latte mesure $\\frac{5}{6}$ m, moins de 1 m, donc moins de 80 cm.",
+          "misconception": "Moins de 1 m ne veut pas dire moins de 80 cm : $5 \\div 6 = 0{,}833\\ldots$, et une latte mesure plus de 83 cm."
+        },
+        {
+          "key": "c",
+          "text": "Non : la division de 5 par 6 donne 0,8, et il reste 0,2 : une latte mesure juste 80 cm.",
+          "misconception": "La division s'arrête trop tôt : le reste 0,2, c'est 20 centièmes, qu'on partage encore. On trouve 0,833…, pas 0,8."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "On partage 5 m en 6 lattes : une latte mesure $5 \\div 6 = \\frac{5}{6}$ m.",
+        "On pose la division décimale : $5 \\div 6 = 0{,}833\\ldots$ ; le chiffre 3 se répète sans fin.",
+        "0,833… m, c'est plus de 0,80 m, c'est-à-dire plus de 80 cm.",
+        "**Oui** : une latte mesure $\\frac{5}{6}$ m, plus de 80 cm."
+      ],
+      "hint": "Pose la division de 5 par 6 et poursuis-la après la virgule."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les fractions : « En classe de 6e, la fraction acquiert un nouveau sens : celui de quotient. »"
+}
