@@ -1,0 +1,171 @@
+[
+  {
+    "id": "EX-L016-D-01",
+    "skill_id": "L016",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On lance une pièce (P ou F), puis on tourne une roue à 5 secteurs égaux numérotés de 1 à 5.\n\nD'après l'arbre, combien y a-t-il d'issues ?",
+    "image": "figures/EX-L016-D-01",
+    "answer": {
+      "value": 10,
+      "accepted": [
+        "10 issues",
+        "dix",
+        "dix issues"
+      ]
+    },
+    "solution_steps": [
+      "Une issue est un chemin complet de l'arbre : un résultat de la pièce, puis un résultat de la roue, par exemple P3.",
+      "Après P, la roue donne 5 branches ; après F, elle en donne 5 autres.",
+      "En tout : $2 \\times 5 = 10$ issues, de P1 à P5 et de F1 à F5.",
+      "Piège : 2 + 5 = 7 compte les branches de chaque étape, pas les chemins complets."
+    ],
+    "hint": "Compte les bouts de branches tout à droite de l'arbre.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+  },
+  {
+    "id": "EX-L016-D-02",
+    "skill_id": "L016",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On tourne une roue à secteurs égaux (R, V, B), puis on lance un dé équilibré à 4 faces.\n\nCombien de chances sur 12 a-t-on d'obtenir R ou V ?",
+    "image": "figures/EX-L016-D-02",
+    "answer": {
+      "value": 8,
+      "accepted": [
+        "8 chances",
+        "8 chances sur 12",
+        "huit"
+      ]
+    },
+    "solution_steps": [
+      "L'arbre a 12 issues équiprobables : la roue donne R, V ou B avec la même chance, puis le dé donne 1, 2, 3 ou 4 avec la même chance.",
+      "Les issues qui conviennent commencent par R ou par V : R1, R2, R3, R4, V1, V2, V3, V4.",
+      "8 issues conviennent : il y a **8 chances sur 12**.",
+      "Contrôle : le dé ne change rien à la couleur. R ou V, c'est 2 secteurs sur 3, et chaque secteur arrive avec les 4 faces du dé : $2 \\times 4 = 8$ issues sur $3 \\times 4 = 12$.",
+      "Piège : répondre 2, en comptant R et V sur la roue seulement ; sur 12 issues, chaque couleur arrive avec les 4 faces du dé."
+    ],
+    "hint": "Compte les issues de l'arbre qui commencent par R ou par V.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+  },
+  {
+    "id": "EX-L016-E-01",
+    "skill_id": "L016",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Inès lance un dé équilibré à six faces et vient d'obtenir 5 deux lancers de suite. Elle relance le dé.\n\nQuelle phrase est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le 5 a moins de chances de sortir, puisqu'il vient de sortir.",
+        "misconception": "L'élève pense que le dé « se souvient » des lancers et équilibre les résultats ; chaque lancer est une expérience nouvelle."
+      },
+      {
+        "key": "b",
+        "text": "Le 5 a plus de chances de sortir, car il est « en série ».",
+        "misconception": "L'élève croit qu'une série va continuer ; le dé n'a pas de mémoire."
+      },
+      {
+        "key": "c",
+        "text": "Le 5 a autant de chances de sortir que chacune des autres faces.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Le 5 ne peut plus sortir.",
+        "misconception": "L'élève croit qu'un résultat déjà obtenu deux lancers de suite devient impossible ; le 5 est toujours sur le dé."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le dé ne se souvient pas des lancers déjà faits : il est le même avant chaque lancer.",
+      "Au nouveau lancer, les six faces ont toutes la même chance : le 5 a autant de chances de sortir que le 1, le 2 ou n'importe quelle autre face.",
+      "La phrase juste est la **c**."
+    ],
+    "hint": "Le dé a-t-il changé depuis son premier lancer ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Comprendre la notion d'indépendance lors de la répétition de la même expérience aléatoire »"
+  },
+  {
+    "id": "EX-L016-E-02",
+    "skill_id": "L016",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "On lance deux dés équilibrés à 4 faces ; le tableau donne leur somme.\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline + & 1 & 2 & 3 & 4 \\\\ \\hline 1 & 2 & 3 & 4 & 5 \\\\ \\hline 2 & 3 & 4 & 5 & 6 \\\\ \\hline 3 & 4 & 5 & 6 & 7 \\\\ \\hline 4 & 5 & 6 & 7 & 8 \\\\ \\hline \\end{array}$$\n\nComplète : il y a ... chances sur 16 d'obtenir une somme plus grande que 5.",
+    "image": null,
+    "answer": {
+      "value": 6,
+      "accepted": [
+        "6 chances",
+        "6 chances sur 16",
+        "six"
+      ]
+    },
+    "solution_steps": [
+      "Chaque case du tableau est une issue : $4 \\times 4 = 16$ issues équiprobables.",
+      "Sommes plus grandes que 5 : 6, 7 ou 8. Ligne du 2 : une case (6). Ligne du 3 : deux cases (6, 7). Ligne du 4 : trois cases (6, 7, 8). Ligne du 1 : aucune.",
+      "1 + 2 + 3 = 6 : il y a **6 chances sur 16**.",
+      "Piège : la somme 5 n'est pas plus grande que 5, elle ne compte pas."
+    ],
+    "hint": "Repère dans le tableau les cases dont la somme dépasse 5.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+  },
+  {
+    "id": "EX-L016-M-01",
+    "skill_id": "L016",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "On tire au hasard un jeton parmi 2, 3 et 5, on le remet, on en tire encore un et on additionne.\n\nCombien de chances sur 9 a-t-on d'avoir une somme paire ?",
+    "image": "figures/EX-L016-M-01",
+    "answer": {
+      "value": 5,
+      "accepted": [
+        "5 chances",
+        "5 chances sur 9",
+        "cinq"
+      ]
+    },
+    "solution_steps": [
+      "Le jeton est remis : chaque tirage a 3 issues équiprobables, et l'arbre a $3 \\times 3 = 9$ chemins équiprobables.",
+      "Sommes au bout des chemins : 2 + 2 = 4 ; 2 + 3 = 5 ; 2 + 5 = 7 ; 3 + 2 = 5 ; 3 + 3 = 6 ; 3 + 5 = 8 ; 5 + 2 = 7 ; 5 + 3 = 8 ; 5 + 5 = 10.",
+      "Sommes paires : 4, 6, 8, 8 et 10, soit 5 chemins.",
+      "Il y a **5 chances sur 9** d'obtenir une somme paire.",
+      "Piège : compter les sommes différentes (4, 5, 6, 7, 8, 10) au lieu des chemins ; la somme 8 arrive par deux chemins, 3 puis 5 et 5 puis 3."
+    ],
+    "hint": "Écris la somme au bout de chaque chemin de l'arbre, puis compte les sommes paires.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+  },
+  {
+    "id": "EX-L016-M-02",
+    "skill_id": "L016",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Hugo lance deux pièces équilibrées : « Un pile et un face, c'est 1 chance sur 3, car il y a trois issues. »\n\nVrai ou faux : Hugo a raison.",
+    "image": "figures/EX-L016-M-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "L'arbre montre 4 issues équiprobables : PP, PF, FP et FF.",
+      "« Un pile et un face » se réalise de deux façons : PF (pile puis face) et FP (face puis pile).",
+      "Il y a donc 2 chances sur 4, une chance sur deux, et non 1 chance sur 3.",
+      "Les trois issues de Hugo sont « deux piles », « deux faces » et « un pile et un face » : il a compté PF et FP comme une seule issue, et ses trois issues ne sont pas équiprobables. L'affirmation est **fausse**."
+    ],
+    "hint": "Sur l'arbre, combien de chemins donnent un pile et un face ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+  }
+]
