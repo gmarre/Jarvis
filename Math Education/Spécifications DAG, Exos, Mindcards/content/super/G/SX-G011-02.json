@@ -1,0 +1,132 @@
+{
+  "id": "SX-G011-02",
+  "skill_id": "G011",
+  "skill_ids": [
+    "G011",
+    "B005",
+    "C001"
+  ],
+  "school_level": "CE2",
+  "title": "Les boîtes à bijoux",
+  "contexte": "Pour la fête des mères, Lou fabrique des boîtes à bijoux en forme de cube, en carton. Chaque boîte a 6 faces : 6 carrés de carton de même taille.\n\nPour une boîte, Lou découpe un assemblage de carrés, puis elle le plie et colle les bords. Sur le quadrillage, elle a dessiné quatre assemblages : A, B, C et D. L'assemblage D n'a que 5 carrés : Lou veut lui ajouter un carré sur une des cases numérotées 1, 2 ou 3.\n\nLou veut fabriquer 4 boîtes. Sur chaque boîte, elle peindra 2 faces en doré et les autres en bleu. Elle a acheté un tube de colle et une paire de ciseaux neufs.",
+  "image": "figures/SX-G011-02",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "B005",
+      "statement": "Combien de carrés de carton Lou doit-elle découper pour ses 4 boîtes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 24,
+        "unit": "carrés",
+        "accepted": [
+          "24 carrés",
+          "vingt-quatre",
+          "vingt-quatre carrés",
+          "24 carres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Chaque boîte a 6 faces, donc 6 carrés de carton.",
+        "Pour 4 boîtes : $4 \\times 6 = 24$. Lou doit découper **24 carrés**."
+      ],
+      "hint": "Combien de carrés faut-il pour une boîte ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "C001",
+      "statement": "Quelle fraction des faces d'une boîte sera dorée ? Écris-la sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "2/6",
+        "accepted": [
+          "2 / 6",
+          "2 sixièmes",
+          "deux sixièmes",
+          "2/6 des faces",
+          "1/3",
+          "1 / 3",
+          "un tiers"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une boîte a 6 faces : chaque face est $\\frac{1}{6}$ de toutes les faces.",
+        "2 faces sont dorées : c'est $\\frac{2}{6}$ des faces."
+      ],
+      "hint": "Combien la boîte a-t-elle de faces en tout ? Combien sont dorées ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "G011",
+      "statement": "Parmi les assemblages A, B et C, lequel est un patron de cube ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "L'assemblage A",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "L'assemblage B",
+          "misconception": "B a bien 6 carrés, mais les deux carrés placés sous la ligne sont côte à côte : au pliage, ils se superposent, et une face du cube reste ouverte."
+        },
+        {
+          "key": "c",
+          "text": "L'assemblage C",
+          "misconception": "C a bien 6 carrés, mais 5 sont sur une même ligne : en les enroulant, le 5e carré revient sur le 1er."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les trois assemblages ont 6 carrés : il faut regarder où sont les carrés.",
+        "C a 5 carrés sur une même ligne : en pliant, la 5e face retombe sur la 1re.",
+        "B a deux carrés côte à côte sous sa ligne de 4 : au pliage, ils viennent tous les deux sur la même face.",
+        "A se plie sans que deux carrés se superposent : c'est **le patron A**."
+      ],
+      "hint": "Imagine le pliage : deux carrés ne doivent pas arriver au même endroit."
+    },
+    {
+      "key": "q4",
+      "skill_id": "G011",
+      "statement": "Sur quelle case numérotée Lou doit-elle ajouter un carré pour que l'assemblage D devienne un patron de cube ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La case 1",
+          "misconception": "Avec la case 1, le carré du dessus et le nouveau carré se touchent au-dessus de la ligne : au pliage, ils arrivent sur la même face du cube."
+        },
+        {
+          "key": "b",
+          "text": "La case 2",
+          "misconception": "Avec la case 2, on obtient 5 carrés sur une même ligne : en les enroulant, le 5e revient sur le 1er."
+        },
+        {
+          "key": "c",
+          "text": "La case 3",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "D a une ligne de 4 carrés et un carré au-dessus : il manque une face, celle qui fermera le dessous de la boîte.",
+        "Case 2 : on aurait 5 carrés sur une même ligne, et le 5e retomberait sur le 1er au pliage.",
+        "Case 1 : le nouveau carré toucherait le carré du dessus et la ligne ; au pliage, il arriverait sur une face déjà prise.",
+        "Case 3 : un carré sous la ligne, de l'autre côté du carré du dessus : on obtient un patron. La réponse est **la case 3**."
+      ],
+      "hint": "Le nouveau carré doit fermer la face qui manque, sans arriver sur une face déjà couverte."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours élémentaire deuxième année, Espace et géométrie, Les solides : « L'élève sait dire si un assemblage de polygones est ou non un patron d'un cube en argumentant sur le nombre de faces, la nature des faces et la position des faces les unes par rapport aux autres. »"
+}

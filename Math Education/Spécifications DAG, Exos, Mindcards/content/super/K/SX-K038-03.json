@@ -1,0 +1,105 @@
+{
+  "id": "SX-K038-03",
+  "skill_id": "K038",
+  "skill_ids": [
+    "K038",
+    "B005",
+    "D016"
+  ],
+  "school_level": "CE2",
+  "title": "La vente de gâteaux",
+  "contexte": "Pour financer une sortie, les CE2 vendent des parts de gâteau devant l'école, le matin et l'après-midi. Une part de gâteau au chocolat coûte 2 €, une part de tarte au citron 1 € et 35 centimes, et une part de gâteau aux pommes 1 €.\n\nLe tableau donne le nombre de parts vendues. Une case a été effacée : elle est marquée d'un point d'interrogation.\n\n$$\\begin{array}{|l|c|c|c|} \\hline & \\text{matin} & \\text{après-midi} & \\text{total} \\\\ \\hline \\text{chocolat} & 9 & 16 & 25 \\\\ \\hline \\text{citron} & 12 & 8 & 20 \\\\ \\hline \\text{pommes} & 7 & ? & 24 \\\\ \\hline \\end{array}$$\n\nLes gâteaux ont été préparés par les parents. Il faisait beau, et la vente a duré toute la journée.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K038",
+      "statement": "Combien de parts de gâteau ont été vendues le matin, en tout ?",
+      "type": "numerique",
+      "answer": {
+        "value": 28,
+        "unit": "parts",
+        "accepted": [
+          "28 parts",
+          "vingt-huit",
+          "vingt-huit parts"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Dans la colonne « matin » : 9 parts au chocolat, 12 au citron et 7 aux pommes.",
+        "9 + 12 + 7 = 28 : **28 parts** ont été vendues le matin."
+      ],
+      "hint": "Ajoute toutes les cases de la colonne du matin."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B005",
+      "statement": "Combien d'euros ont rapporté les parts de gâteau au chocolat vendues le matin ?",
+      "type": "numerique",
+      "answer": {
+        "value": 18,
+        "unit": "€",
+        "accepted": [
+          "18 €",
+          "18 euros",
+          "dix-huit euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le matin, 9 parts au chocolat ont été vendues, à 2 € la part.",
+        "$9 \\times 2 = 18$ : elles ont rapporté **18 €**."
+      ],
+      "hint": "Combien de parts au chocolat ont été vendues le matin ? À quel prix ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "D016",
+      "statement": "Écris le prix d'une part de tarte au citron en euros, avec une virgule.",
+      "type": "numerique",
+      "answer": {
+        "value": 1.35,
+        "unit": "€",
+        "accepted": [
+          "1,35 €",
+          "1,35 euro",
+          "1,35 euros",
+          "1,35€",
+          "1 € 35"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une part coûte 1 € et 35 centimes.",
+        "Avec une virgule : les euros à gauche, les centimes à droite : **1,35 €**."
+      ],
+      "hint": "À gauche de la virgule, les euros ; à droite, les centimes."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K038",
+      "statement": "Combien de parts de gâteau aux pommes ont été vendues l'après-midi ?",
+      "type": "numerique",
+      "answer": {
+        "value": 17,
+        "unit": "parts",
+        "accepted": [
+          "17 parts",
+          "dix-sept",
+          "dix-sept parts"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Dans la ligne « pommes », le total des deux moments est 24 parts, dont 7 le matin.",
+        "L'après-midi : 24 − 7 = 17.",
+        "**17 parts** de gâteau aux pommes ont été vendues l'après-midi."
+      ],
+      "hint": "Le total de la ligne est fait du matin et de l'après-midi."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours élémentaire deuxième année, Organisation et gestion de données : « Résoudre des problèmes en utilisant les données d'un tableau à double entrée ou d'un diagramme en barre. »"
+}

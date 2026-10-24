@@ -1,0 +1,107 @@
+{
+  "id": "SX-D017-04",
+  "skill_id": "D017",
+  "skill_ids": [
+    "D017",
+    "C001",
+    "B036"
+  ],
+  "school_level": "CE2",
+  "title": "Le dîner à la pizzeria",
+  "contexte": "Samedi soir, Hugo, sa sœur, leurs deux cousins et le papa de Hugo dînent à la pizzeria Napoli. Voici les prix de la carte :\npizza margherita : 9,50 € ;\npizza quatre fromages : 12,80 € ;\njus de fruits : 2,35 € ;\nglace : 3,60 €.\n\nLe cuisinier coupe chaque pizza en 8 parts égales. Sur l'image, la pizza margherita est dessinée : Hugo a mangé les parts coloriées.\n\nLes 8 parts de la pizza quatre fromages sont partagées entre les 4 enfants, autant pour chacun. La pizzeria ferme à 23 heures, et le four à bois chauffe toute la soirée.",
+  "image": "figures/SX-D017-04",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "C001",
+      "statement": "Quelle fraction de la pizza margherita Hugo a-t-il mangée ? Écris-la sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "3/8",
+        "accepted": [
+          "3 / 8",
+          "3 huitièmes",
+          "trois huitièmes",
+          "3/8 de la pizza"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La pizza est partagée en 8 parts égales : chaque part est $\\frac{1}{8}$ de la pizza.",
+        "Hugo a mangé 3 parts : il a mangé $\\frac{3}{8}$ de la pizza."
+      ],
+      "hint": "Compte toutes les parts, puis les parts coloriées."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B036",
+      "statement": "Combien de parts de pizza quatre fromages chaque enfant reçoit-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2,
+        "unit": "parts",
+        "accepted": [
+          "2 parts",
+          "deux",
+          "deux parts"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On distribue les 8 parts une à une aux 4 enfants : un tour donne 4 parts, deux tours en donnent 8.",
+        "Chaque enfant reçoit **2 parts**."
+      ],
+      "hint": "Distribue les parts une à une aux enfants."
+    },
+    {
+      "key": "q3",
+      "skill_id": "D017",
+      "statement": "Combien coûtent les deux pizzas ensemble ?",
+      "type": "numerique",
+      "answer": {
+        "value": 22.3,
+        "unit": "€",
+        "accepted": [
+          "22,30 €",
+          "22,30 euros",
+          "22,30€",
+          "22 € 30"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On pose l'addition en alignant les virgules : 9,50 + 12,80.",
+        "Centimes : 50 + 80 = 130, on écrit 30 et on retient 1 €. Euros : 9 + 12 + 1 = 22.",
+        "Les deux pizzas coûtent **22,30 €**."
+      ],
+      "hint": "Pose l'addition : virgule sous virgule."
+    },
+    {
+      "key": "q4",
+      "skill_id": "D017",
+      "statement": "Hugo et sa sœur veulent chacun une glace. Il reste au papa 4 € et 90 centimes dans son porte-monnaie. Combien d'argent lui manque-t-il pour payer les deux glaces ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2.3,
+        "unit": "€",
+        "accepted": [
+          "2,30 €",
+          "2,30 euros",
+          "2,30€",
+          "2 € 30"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Deux glaces : 3,60 + 3,60. Centimes : 60 + 60 = 120, on écrit 20 et on retient 1 € ; euros : 3 + 3 + 1 = 7. Les deux glaces coûtent 7,20 €.",
+        "Le papa a 4 € et 90 centimes, c'est-à-dire 4,90 €.",
+        "Il manque 7,20 − 4,90. On casse un euro : 120 − 90 = 30 centimes, puis 6 − 4 = 2 €.",
+        "Il manque **2,30 €** au papa."
+      ],
+      "hint": "Calcule d'abord le prix des deux glaces."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours élémentaire deuxième année, La monnaie : « Les techniques posées rencontrées au CE1 pour l'addition et la soustraction des nombres entiers sont étendues au CE2 aux montants en euro utilisant l'écriture à virgule. »"
+}

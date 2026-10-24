@@ -1,0 +1,112 @@
+{
+  "id": "SX-D017-03",
+  "skill_id": "D017",
+  "skill_ids": [
+    "D017",
+    "P008",
+    "B005"
+  ],
+  "school_level": "CE2",
+  "title": "La sortie au cinéma",
+  "contexte": "Mercredi, Mme Petit emmène ses trois enfants, Léo, Jade et Noé, au cinéma du quartier. Voici les tarifs affichés à l'entrée. Le prix d'une place dépend de l'heure où la séance commence.\nPlace enfant, séance qui commence avant 18 heures : 5,80 € ;\nplace enfant, séance qui commence à 18 heures ou après : 6,90 € ;\nplace adulte : 9,40 € ;\ncornet de pop-corn : 4 €.\n\nLa séance commence à 16 h 45, et le film dure 1 h 30. La salle compte 120 fauteuils rouges. Chaque enfant prend un cornet de pop-corn, et Mme Petit en prend un aussi.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P008",
+      "statement": "À quelle heure le film se termine-t-il ?",
+      "type": "texte",
+      "answer": {
+        "value": "18 h 15",
+        "accepted": [
+          "18h15",
+          "18 h 15 min",
+          "18:15",
+          "18 heures 15",
+          "18 heures 15 minutes",
+          "à 18 h 15",
+          "18 heures et quart",
+          "6 h 15 du soir"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le film commence à 16 h 45. Une heure plus tard, il est 17 h 45.",
+        "Encore une demi-heure : 17 h 45 + 30 min = 18 h 15.",
+        "Le film se termine à **18 h 15**."
+      ],
+      "hint": "Ajoute d'abord une heure, puis une demi-heure."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B005",
+      "statement": "Combien coûtent les cornets de pop-corn des trois enfants ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12,
+        "unit": "€",
+        "accepted": [
+          "12 €",
+          "12 euros",
+          "douze euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Chaque cornet coûte 4 €, et il y a 3 enfants.",
+        "$3 \\times 4 = 12$ : les trois cornets coûtent **12 €**."
+      ],
+      "hint": "Combien de cornets les enfants prennent-ils ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "D017",
+      "statement": "Combien Mme Petit paie-t-elle pour les places de ses trois enfants ?",
+      "type": "numerique",
+      "answer": {
+        "value": 17.4,
+        "unit": "€",
+        "accepted": [
+          "17,40 €",
+          "17,40 euros",
+          "17,40€",
+          "17 € 40"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La séance commence à 16 h 45, avant 18 heures : une place enfant coûte 5,80 €.",
+        "On pose l'addition 5,80 + 5,80 + 5,80 : 80 + 80 + 80 = 240 centimes, on écrit 40 et on retient 2 € ; 5 + 5 + 5 + 2 = 17 €.",
+        "Les trois places coûtent **17,40 €**."
+      ],
+      "hint": "Regarde à quelle heure la séance commence pour choisir le bon tarif."
+    },
+    {
+      "key": "q4",
+      "skill_id": "D017",
+      "statement": "Si la séance avait commencé à 18 h 30, combien Mme Petit aurait-elle payé de plus pour les places de ses trois enfants ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3.3,
+        "unit": "€",
+        "accepted": [
+          "3,30 €",
+          "3,30 euros",
+          "3,30€",
+          "3 € 30"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "À 18 h 30, la séance commencerait après 18 heures : une place enfant coûterait 6,90 € au lieu de 5,80 €.",
+        "Pour une place : 6,90 − 5,80. On pose la soustraction : 90 − 80 = 10 centimes, puis 6 − 5 = 1 €. Une place coûterait 1,10 € de plus.",
+        "Pour les trois places : 1,10 + 1,10 + 1,10 = 3,30.",
+        "Mme Petit aurait payé **3,30 €** de plus."
+      ],
+      "hint": "Cherche d'abord de combien le prix d'une place enfant change."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours élémentaire deuxième année, La monnaie : « Les techniques posées rencontrées au CE1 pour l'addition et la soustraction des nombres entiers sont étendues au CE2 aux montants en euro utilisant l'écriture à virgule. »"
+}
