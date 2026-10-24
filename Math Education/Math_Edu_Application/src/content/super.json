@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 321
+    "total_super": 328
   },
   "super": [
     {
@@ -35490,6 +35490,253 @@
       "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement. »"
     },
     {
+      "id": "SX-L003-01",
+      "skill_id": "L003",
+      "skill_ids": [
+        "L003",
+        "L001",
+        "L038",
+        "C013",
+        "L004"
+      ],
+      "school_level": "4e",
+      "title": "La roue de Lucie",
+      "contexte": "À la fête du village, Lucie tient le stand de la roue. Sa roue, de 60 cm de diamètre, est partagée en secteurs de quatre couleurs, qui n'ont pas tous la même taille. Une partie coûte 2 €, et Lucie en a vendu 150 l'an dernier.\n\nLe joueur fait tourner la roue une seule fois. La probabilité d'obtenir une couleur est la part de la roue qu'occupe cette couleur. Sur son affiche, Lucie a indiqué :\n\nrouge (on gagne un ballon) : probabilité 0,15 ;\n\njaune (on gagne un porte-clés) : probabilité $\\dfrac{1}{6}$ ;\n\nvert (on gagne un bonbon) : probabilité 30 % ;\n\nbleu (perdu) : le reste de la roue.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "L001",
+          "statement": "Vrai ou faux : sur cette roue, les quatre couleurs ont la même probabilité de sortir.",
+          "type": "vrai_faux",
+          "answer": {
+            "value": false
+          },
+          "points": 1,
+          "solution_steps": [
+            "Les secteurs n'ont pas tous la même taille, et l'affiche donne des probabilités différentes : 0,15 pour le rouge, 30 % pour le vert.",
+            "Les quatre couleurs ne sont pas équiprobables : c'est **faux**."
+          ],
+          "hint": "Compare les probabilités écrites sur l'affiche."
+        },
+        {
+          "key": "q2",
+          "skill_id": "L038",
+          "statement": "Parmi les trois couleurs qui font gagner un lot, laquelle a la plus petite probabilité de sortir ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "le rouge",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "le jaune",
+              "misconception": "L'élève croit que $\\dfrac{1}{6}$ est le plus petit nombre parce que son numérateur est 1. Or $\\dfrac{1}{6} = 0{,}166\\ldots$, plus grand que 0,15."
+            },
+            {
+              "key": "c",
+              "text": "le vert",
+              "misconception": "L'élève lit 30 % comme 0,03. Or 30 % = 0,3, le double de 0,15."
+            },
+            {
+              "key": "d",
+              "text": "aucune : les trois couleurs ont la même probabilité",
+              "misconception": "L'élève ne compare pas les nombres écrits sur l'affiche : 0,15, $\\dfrac{1}{6}$ et 30 % sont trois probabilités différentes."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 2,
+          "solution_steps": [
+            "On écrit les trois probabilités sous forme décimale : rouge 0,15 ; jaune $\\dfrac{1}{6} = 1 \\div 6 = 0{,}166\\ldots$ ; vert 30 % = 0,3.",
+            "0,15 < 0,166… < 0,3 : la couleur la moins probable est le **rouge**."
+          ],
+          "hint": "Écris les trois probabilités sous la même forme avant de les comparer."
+        },
+        {
+          "key": "q3",
+          "skill_id": "C013",
+          "statement": "Quelle fraction de la roue les secteurs rouge et jaune occupent-ils ensemble ? Donne-la sous forme d'une fraction.",
+          "type": "numerique",
+          "answer": {
+            "value": "95/300",
+            "accepted": [
+              "95/300 de la roue",
+              "19/60",
+              "19/60 de la roue"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le rouge occupe $0{,}15 = \\dfrac{15}{100}$ de la roue, le jaune $\\dfrac{1}{6}$.",
+            "On réduit au même dénominateur : 300 est un multiple de 100 et de 6.",
+            "$\\dfrac{15}{100} + \\dfrac{1}{6} = \\dfrac{45}{300} + \\dfrac{50}{300} = \\dfrac{95}{300}$.",
+            "Ensemble, ils occupent **$\\dfrac{95}{300}$** de la roue. Toute fraction égale convient."
+          ],
+          "hint": "Écris 0,15 sous forme de fraction, puis cherche un dénominateur commun."
+        },
+        {
+          "key": "q4",
+          "skill_id": "L004",
+          "statement": "Lucie affirme : « L'évènement contraire de “tomber sur bleu”, c'est “gagner un lot”. » Vrai ou faux ?",
+          "type": "vrai_faux",
+          "answer": {
+            "value": true
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le contraire de « tomber sur bleu » est réalisé par toutes les autres couleurs : rouge, jaune ou vert.",
+            "Chacune de ces trois couleurs fait gagner un lot, et le bleu n'en fait gagner aucun.",
+            "Lucie a raison : c'est **vrai**."
+          ],
+          "hint": "Quelles couleurs réalisent le contraire de « tomber sur bleu » ?"
+        },
+        {
+          "key": "q5",
+          "skill_id": "L003",
+          "statement": "Quelle est la probabilité de tomber sur bleu ? Donne-la sous forme d'une fraction.",
+          "type": "numerique",
+          "answer": {
+            "value": "115/300",
+            "accepted": [
+              "23/60"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La somme des probabilités des quatre couleurs vaut 1 : la probabilité du bleu est 1 moins celles des trois autres couleurs.",
+            "On écrit tout avec le dénominateur 300 : $0{,}15 = \\dfrac{15}{100} = \\dfrac{45}{300}$ ; $\\dfrac{1}{6} = \\dfrac{50}{300}$ ; $30\\ \\% = \\dfrac{30}{100} = \\dfrac{90}{300}$.",
+            "$1 - \\dfrac{45}{300} - \\dfrac{50}{300} - \\dfrac{90}{300} = \\dfrac{300}{300} - \\dfrac{185}{300} = \\dfrac{115}{300}$.",
+            "La probabilité de tomber sur bleu est **$\\dfrac{115}{300}$**. Toute fraction égale convient."
+          ],
+          "hint": "Que vaut la somme des probabilités des quatre couleurs ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+    },
+    {
+      "id": "SX-L004-01",
+      "skill_id": "L004",
+      "skill_ids": [
+        "L004",
+        "A012",
+        "L002",
+        "L038"
+      ],
+      "school_level": "4e",
+      "title": "Les casiers du gymnase",
+      "contexte": "Au gymnase de la ville, les 25 casiers des vestiaires sont numérotés de 1 à 25. Les casiers 1 à 15 sont au rez-de-chaussée, les casiers 16 à 25 à l'étage. Chaque casier ferme avec un cadenas à code, et la location coûte 3 € par mois.\n\nCe lundi, tous les casiers sont libres. Le gardien attribue un casier à Inès au hasard : chacun des 25 numéros a la même probabilité d'être choisi.\n\nLes casiers dont le numéro est un multiple de 4 sont les plus grands. Ceux dont le numéro est au moins égal à 18 sont juste à côté des douches. On considère les évènements :\n\nA : « le numéro du casier est un multiple de 4 » ;\n\nB : « le numéro du casier est au moins égal à 18 ».",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "A012",
+          "statement": "Combien de casiers ont un numéro qui est un multiple de 4 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6,
+            "accepted": [
+              "6 casiers",
+              "six",
+              "six casiers"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "Les multiples de 4 sont 4, 8, 12, 16, 20, 24, 28… On garde ceux qui sont au plus 25.",
+            "4, 8, 12, 16, 20 et 24 : il y a **6 casiers**."
+          ],
+          "hint": "Récite la table de 4 et arrête-toi au dernier casier."
+        },
+        {
+          "key": "q2",
+          "skill_id": "L002",
+          "statement": "Combien d'issues réalisent l'évènement B ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8,
+            "accepted": [
+              "8 issues",
+              "8 casiers",
+              "huit"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "« Au moins égal à 18 » veut dire 18 ou plus : le casier 18 réalise B.",
+            "B est réalisé par 18, 19, 20, 21, 22, 23, 24 et 25 : **8 issues**."
+          ],
+          "hint": "Le casier 18 réalise-t-il l'évènement B ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "L004",
+          "statement": "Quelles issues réalisent l'évènement $A \\cap B$ ?",
+          "type": "texte",
+          "answer": {
+            "value": "20 ; 24",
+            "forme": "solutions"
+          },
+          "points": 2,
+          "solution_steps": [
+            "$A \\cap B$, c'est « A et B » : les numéros multiples de 4 **et** au moins égaux à 18.",
+            "A est réalisé par 4, 8, 12, 16, 20, 24 ; parmi eux, seuls 20 et 24 sont au moins égaux à 18.",
+            "$A \\cap B = \\{20 ; 24\\}$ : les issues sont **20 et 24**."
+          ],
+          "hint": "Parmi les issues qui réalisent A, garde celles qui réalisent aussi B."
+        },
+        {
+          "key": "q4",
+          "skill_id": "L038",
+          "statement": "Quelle est, en pourcentage, la probabilité que le casier d'Inès soit à l'étage ?",
+          "type": "numerique",
+          "answer": {
+            "value": 40,
+            "unit": "%",
+            "accepted": [
+              "40 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les casiers 16 à 25 sont à l'étage : il y en a 25 − 15 = 10.",
+            "La probabilité est $\\dfrac{10}{25} = \\dfrac{40}{100}$, en multipliant le numérateur et le dénominateur par 4.",
+            "La probabilité est **40 %**."
+          ],
+          "hint": "Compte les casiers de l'étage, puis écris la probabilité avec le dénominateur 100."
+        },
+        {
+          "key": "q5",
+          "skill_id": "L004",
+          "statement": "Combien d'issues réalisent l'évènement contraire de $A \\cup B$ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 13,
+            "accepted": [
+              "13 issues",
+              "13 casiers",
+              "treize"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "$A \\cup B$, c'est « A ou B » : les numéros qui réalisent A, ou B, ou les deux.",
+            "$A \\cup B = \\{4 ; 8 ; 12 ; 16 ; 18 ; 19 ; 20 ; 21 ; 22 ; 23 ; 24 ; 25\\}$ : 20 et 24, communs à A et à B, ne s'écrivent qu'une fois. Cela fait 12 issues.",
+            "Le contraire de $A \\cup B$ est réalisé par toutes les autres issues : 25 − 12 = **13 issues**."
+          ],
+          "hint": "Écris d'abord toutes les issues de A ou B, chacune une seule fois."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire et les notations ensemblistes pour décrire une expérience aléatoire dans des cas simples et définir la notion d'évènement. »"
+    },
+    {
       "id": "SX-L006-01",
       "skill_id": "L006",
       "skill_ids": [
@@ -35619,6 +35866,140 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Savoir que la probabilité d'un évènement est un nombre compris entre 0 et 1 »"
+    },
+    {
+      "id": "SX-L008-01",
+      "skill_id": "L008",
+      "skill_ids": [
+        "L008",
+        "L038",
+        "E036",
+        "L004",
+        "L003"
+      ],
+      "school_level": "3e",
+      "title": "Natation et escalade au club",
+      "contexte": "Le club omnisports de la ville compte **250 adhérents**. Il propose de la natation et de l'escalade, mais aussi du football et du judo. La cotisation annuelle est de 85 €, et le club emploie 12 entraîneurs.\n\nLa secrétaire a compté : 145 adhérents pratiquent la natation, 85 pratiquent l'escalade, et 190 pratiquent au moins l'un de ces deux sports.\n\nPour un reportage, une journaliste choisit un adhérent au hasard : chacun des 250 adhérents a la même probabilité d'être choisi. On note N l'évènement « l'adhérent pratique la natation » et E l'évènement « l'adhérent pratique l'escalade ».",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "L038",
+          "statement": "Quelle est la probabilité de l'évènement N ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.58,
+            "accepted": [
+              "58 %"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "145 adhérents sur 250 pratiquent la natation : $P(N) = \\dfrac{145}{250}$.",
+            "$\\dfrac{145}{250} = \\dfrac{580}{1000} = 0{,}58$, en multipliant le numérateur et le dénominateur par 4.",
+            "$P(N) = 0{,}58$."
+          ],
+          "hint": "Divise le nombre de nageurs par le nombre total d'adhérents."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E036",
+          "statement": "Quel pourcentage des adhérents pratique l'escalade ?",
+          "type": "numerique",
+          "answer": {
+            "value": 34,
+            "unit": "%",
+            "accepted": [
+              "34 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "85 adhérents sur 250 pratiquent l'escalade : 85 ÷ 250 = 0,34.",
+            "0,34 × 100 = 34 : **34 %** des adhérents pratiquent l'escalade."
+          ],
+          "hint": "Divise le nombre de grimpeurs par le nombre total d'adhérents, puis exprime le résultat en pourcentage."
+        },
+        {
+          "key": "q3",
+          "skill_id": "L004",
+          "statement": "Comment note-t-on l'évènement « l'adhérent ne pratique ni la natation ni l'escalade » ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$\\overline{N \\cap E}$",
+              "misconception": "L'élève prend le contraire de « les deux sports à la fois » ; $\\overline{N \\cap E}$ contient aussi les adhérents qui ne font qu'un des deux sports."
+            },
+            {
+              "key": "b",
+              "text": "$N \\cap E$",
+              "misconception": "L'élève confond « ni l'un ni l'autre » avec « l'un et l'autre »."
+            },
+            {
+              "key": "c",
+              "text": "$\\overline{N \\cup E}$",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "$N \\cup E$",
+              "misconception": "L'élève oublie la négation : $N \\cup E$ veut dire « natation ou escalade »."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 2,
+          "solution_steps": [
+            "« L'adhérent pratique la natation ou l'escalade » est l'évènement $N \\cup E$.",
+            "Ne pratiquer ni l'un ni l'autre, c'est ne pas réaliser $N \\cup E$ : c'est son contraire, **$\\overline{N \\cup E}$**."
+          ],
+          "hint": "Commence par écrire l'évènement « l'adhérent pratique la natation ou l'escalade »."
+        },
+        {
+          "key": "q4",
+          "skill_id": "L003",
+          "statement": "Quelle est la probabilité que l'adhérent choisi ne pratique ni la natation ni l'escalade ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.24,
+            "accepted": [
+              "24 %"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "190 adhérents sur 250 pratiquent au moins l'un des deux sports : $P(N \\cup E) = \\dfrac{190}{250} = \\dfrac{760}{1000} = 0{,}76$.",
+            "Ne pratiquer aucun des deux est l'évènement contraire : $1 - 0{,}76 = 0{,}24$.",
+            "La probabilité est **0,24**."
+          ],
+          "hint": "Ne pratiquer aucun des deux sports, c'est le contraire de quel évènement ?"
+        },
+        {
+          "key": "q5",
+          "skill_id": "L008",
+          "statement": "On admet que $P(N) = 0{,}58$ et $P(E) = 0{,}34$. Calcule la probabilité que l'adhérent choisi pratique les deux sports.",
+          "type": "numerique",
+          "answer": {
+            "value": 0.16,
+            "accepted": [
+              "16 %"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On cherche $P(N \\cap E)$. On connaît $P(N \\cup E) = \\dfrac{190}{250} = 0{,}76$.",
+            "La relation $P(N \\cup E) + P(N \\cap E) = P(N) + P(E)$ donne $0{,}76 + P(N \\cap E) = 0{,}58 + 0{,}34 = 0{,}92$.",
+            "$P(N \\cap E) = 0{,}92 - 0{,}76 = 0{,}16$.",
+            "La probabilité que l'adhérent pratique les deux sports est **0,16**, soit 40 adhérents sur 250."
+          ],
+          "hint": "Écris la relation entre les probabilités de N, de E, de « N ou E » et de « N et E »."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
     },
     {
       "id": "SX-L010-01",
@@ -35892,6 +36273,138 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, Cours moyen deuxième année, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+    },
+    {
+      "id": "SX-L024-01",
+      "skill_id": "L024",
+      "skill_ids": [
+        "L024",
+        "J040",
+        "K004",
+        "L040"
+      ],
+      "school_level": "3e",
+      "title": "La brique qui tombe",
+      "contexte": "Au club de sciences, Maëlle et ses camarades étudient une petite brique de jeu de construction, longue de 3,2 cm. Lâchée sur une table, elle peut tomber de trois façons : picots en haut, picots en bas ou sur le côté.\n\nEn quatre séances, le club a lancé la brique 2 000 fois. Au fil des lancers, Maëlle a calculé la fréquence de l'issue « picots en haut » depuis le premier lancer.\n\nLe graphique ci-dessous donne cette fréquence en fonction du nombre de lancers déjà faits. Le dernier point correspond aux 2 000 lancers.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 318 368\" width=\"318\" height=\"368\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère du plan d'origine O ; en abscisse : nombre de lancers, en ordonnée : fréquence, avec la courbe</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"59.0\" y1=\"334.0\" x2=\"59.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"84.0\" y1=\"334.0\" x2=\"84.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"109.0\" y1=\"334.0\" x2=\"109.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"334.0\" x2=\"134.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"159.0\" y1=\"334.0\" x2=\"159.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"184.0\" y1=\"334.0\" x2=\"184.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"209.0\" y1=\"334.0\" x2=\"209.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"334.0\" x2=\"234.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"259.0\" y1=\"334.0\" x2=\"259.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"284.0\" y1=\"334.0\" x2=\"284.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"284.0\" y2=\"334.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"309.0\" x2=\"284.0\" y2=\"309.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"284.0\" x2=\"284.0\" y2=\"284.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"259.0\" x2=\"284.0\" y2=\"259.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"234.0\" x2=\"284.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"209.0\" x2=\"284.0\" y2=\"209.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"184.0\" x2=\"284.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"159.0\" x2=\"284.0\" y2=\"159.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"134.0\" x2=\"284.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"109.0\" x2=\"284.0\" y2=\"109.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"84.0\" x2=\"284.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"59.0\" x2=\"284.0\" y2=\"59.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"284.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.5\" y1=\"334.0\" x2=\"296.5\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M302.5,334.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"346.5\" x2=\"34.0\" y2=\"21.5\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,15.5 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"330.0\" x2=\"34.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"59.0\" y1=\"330.0\" x2=\"59.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"84.0\" y1=\"330.0\" x2=\"84.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"84.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">400</text><line x1=\"109.0\" y1=\"330.0\" x2=\"109.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"330.0\" x2=\"134.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"134.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">800</text><line x1=\"159.0\" y1=\"330.0\" x2=\"159.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"184.0\" y1=\"330.0\" x2=\"184.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"184.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1 200</text><line x1=\"209.0\" y1=\"330.0\" x2=\"209.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"330.0\" x2=\"234.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"234.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1 600</text><line x1=\"259.0\" y1=\"330.0\" x2=\"259.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"284.0\" y1=\"330.0\" x2=\"284.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"284.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">2 000</text><line x1=\"30.0\" y1=\"334.0\" x2=\"38.0\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"309.0\" x2=\"38.0\" y2=\"309.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"284.0\" x2=\"38.0\" y2=\"284.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"288.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,1</text><line x1=\"30.0\" y1=\"259.0\" x2=\"38.0\" y2=\"259.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"234.0\" x2=\"38.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"238.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,2</text><line x1=\"30.0\" y1=\"209.0\" x2=\"38.0\" y2=\"209.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"184.0\" x2=\"38.0\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"188.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,3</text><line x1=\"30.0\" y1=\"159.0\" x2=\"38.0\" y2=\"159.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"134.0\" x2=\"38.0\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"138.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,4</text><line x1=\"30.0\" y1=\"109.0\" x2=\"38.0\" y2=\"109.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"84.0\" x2=\"38.0\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"88.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,5</text><line x1=\"30.0\" y1=\"59.0\" x2=\"38.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,6</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"302.5\" y=\"365.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">nombre de lancers</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"19.5\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">fréquence</text><path d=\"M46.5,259.0 L59.0,146.5 L71.5,134.0 L84.0,109.0 L109.0,134.0 L134.0,121.5 L159.0,121.5 L184.0,121.5 L209.0,134.0 L234.0,121.5 L259.0,121.5 L284.0,121.5\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"42.5\" y1=\"255.0\" x2=\"50.5\" y2=\"263.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"42.5\" y1=\"263.0\" x2=\"50.5\" y2=\"255.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"55.0\" y1=\"142.5\" x2=\"63.0\" y2=\"150.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"55.0\" y1=\"150.5\" x2=\"63.0\" y2=\"142.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"67.5\" y1=\"130.0\" x2=\"75.5\" y2=\"138.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"67.5\" y1=\"138.0\" x2=\"75.5\" y2=\"130.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"105.0\" x2=\"88.0\" y2=\"113.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"113.0\" x2=\"88.0\" y2=\"105.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"130.0\" x2=\"113.0\" y2=\"138.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"138.0\" x2=\"113.0\" y2=\"130.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"130.0\" y1=\"117.5\" x2=\"138.0\" y2=\"125.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"130.0\" y1=\"125.5\" x2=\"138.0\" y2=\"117.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"155.0\" y1=\"117.5\" x2=\"163.0\" y2=\"125.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"155.0\" y1=\"125.5\" x2=\"163.0\" y2=\"117.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"117.5\" x2=\"188.0\" y2=\"125.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"125.5\" x2=\"188.0\" y2=\"117.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"205.0\" y1=\"130.0\" x2=\"213.0\" y2=\"138.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"205.0\" y1=\"138.0\" x2=\"213.0\" y2=\"130.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"230.0\" y1=\"117.5\" x2=\"238.0\" y2=\"125.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"230.0\" y1=\"125.5\" x2=\"238.0\" y2=\"117.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"255.0\" y1=\"117.5\" x2=\"263.0\" y2=\"125.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"255.0\" y1=\"125.5\" x2=\"263.0\" y2=\"117.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"280.0\" y1=\"117.5\" x2=\"288.0\" y2=\"125.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"280.0\" y1=\"125.5\" x2=\"288.0\" y2=\"117.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"328.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "J040",
+          "statement": "D'après le graphique, quelle était la fréquence de l'issue « picots en haut » après 200 lancers ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.375,
+            "accepted": [
+              "37,5 %"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "Sur l'axe vertical, une graduation vaut 0,05. Sur l'axe horizontal, une graduation vaut 200 lancers.",
+            "Le point d'abscisse 200 est au milieu entre les graduations 0,35 et 0,4.",
+            "Après 200 lancers, la fréquence était **0,375**."
+          ],
+          "hint": "Repère le point d'abscisse 200, puis lis son ordonnée en tenant compte de ce que vaut une graduation."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K004",
+          "statement": "Sur les 2 000 lancers, la brique est tombée 230 fois sur le côté. Quelle est la fréquence de l'issue « sur le côté » ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.115,
+            "accepted": [
+              "11,5 %"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La fréquence est le nombre de fois divisé par le nombre total de lancers : $\\dfrac{230}{2\\,000}$.",
+            "$230 \\div 2\\,000 = 0{,}23 \\div 2 = 0{,}115$, en divisant d'abord par 1 000, puis par 2.",
+            "La fréquence de l'issue « sur le côté » est **0,115**."
+          ],
+          "hint": "Divise le nombre de fois par le nombre total de lancers."
+        },
+        {
+          "key": "q3",
+          "skill_id": "L040",
+          "statement": "Lors d'une autre séance, Noé a lancé la même brique 100 fois : elle est tombée 31 fois picots en haut. Vrai ou faux : Noé s'est forcément trompé, puisque le club avait obtenu une fréquence de 0,15 après ses 100 premiers lancers.",
+          "type": "vrai_faux",
+          "answer": {
+            "value": false
+          },
+          "points": 2,
+          "solution_steps": [
+            "Noé obtient la fréquence 31 ÷ 100 = 0,31, et le club 0,15 après ses 100 premiers lancers.",
+            "Pour un même nombre de lancers, les fréquences changent d'une série à l'autre : c'est la fluctuation, importante sur seulement 100 lancers.",
+            "Noé ne s'est pas forcément trompé : c'est **faux**."
+          ],
+          "hint": "Deux séries de 100 lancers donnent-elles toujours la même fréquence ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "L024",
+          "statement": "Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Après 2 000 lancers, la fréquence est exactement égale à la probabilité de « picots en haut ».",
+              "misconception": "L'élève prend la fréquence observée pour la probabilité exacte : elle n'en donne qu'une estimation."
+            },
+            {
+              "key": "b",
+              "text": "Après 100 lancers, on connaissait déjà assez bien cette probabilité.",
+              "misconception": "L'élève juge sur un petit nombre de lancers : la fréquence a encore beaucoup varié après 100 lancers."
+            },
+            {
+              "key": "c",
+              "text": "Plus le nombre de lancers augmente, moins la fréquence varie : elle se stabilise.",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "La brique peut tomber de trois façons, donc la probabilité de « picots en haut » est $\\dfrac{1}{3}$.",
+              "misconception": "L'élève suppose les trois issues équiprobables, alors que la brique n'est pas symétrique : rien ne le justifie, et la fréquence se stabilise loin de 0,33."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Au début, la fréquence varie beaucoup : 0,15 après 100 lancers, 0,375 après 200.",
+            "Ensuite, la ligne devient presque horizontale : la fréquence se stabilise quand le nombre de lancers augmente, autour de la probabilité de l'issue.",
+            "La phrase juste est la **c**."
+          ],
+          "hint": "Regarde comment la ligne du graphique évolue quand le nombre de lancers augmente."
+        },
+        {
+          "key": "q5",
+          "skill_id": "L024",
+          "statement": "Le club va lancer la brique 600 fois de plus. D'après le graphique, combien de fois peut-on s'attendre à voir la brique tomber picots en haut ?",
+          "type": "numerique",
+          "answer": {
+            "value": 255,
+            "accepted": [
+              "255 fois",
+              "environ 255"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La fréquence se stabilise quand le nombre de lancers augmente : on estime la probabilité par la fréquence obtenue sur le plus grand nombre de lancers, et non par une fréquence du début, qui varie encore beaucoup.",
+            "Le dernier point, d'abscisse 2 000, est au milieu entre les graduations 0,4 et 0,45 : la fréquence après 2 000 lancers est 0,425. On estime donc la probabilité de « picots en haut » à 0,425.",
+            "Sur 600 lancers, on peut s'attendre à environ 600 × 0,425 = 255 fois.",
+            "On peut s'attendre à voir la brique tomber **255 fois** picots en haut, environ."
+          ],
+          "hint": "Quelle fréquence du graphique donne la meilleure estimation de la probabilité ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
     },
     {
       "id": "SX-L036-01",
@@ -36229,6 +36742,367 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+    },
+    {
+      "id": "SX-L038-01",
+      "skill_id": "L038",
+      "skill_ids": [
+        "L038",
+        "L002",
+        "L006",
+        "E036"
+      ],
+      "school_level": "5e",
+      "title": "La tombola de la fête du collège",
+      "contexte": "Pour la fête du collège, les élèves de 5e B organisent une tombola. Dans une urne, Inès a placé **25 enveloppes fermées**, toutes identiques.\n\nUne seule enveloppe contient un bon pour le grand lot, une trottinette. Six enveloppes contiennent un bon pour un petit lot, un livre. Les 18 autres enveloppes sont perdantes.\n\nUn ticket coûte 2 €. Le premier joueur de la journée tire une enveloppe au hasard parmi les 25 : chaque enveloppe a la même probabilité d'être tirée.\n\nSamedi, 160 personnes sont venues à la fête, et 52 d'entre elles ont acheté au moins un ticket de tombola. La classe espère récolter 150 € pour payer une sortie au musée.\n\nHugo prépare une affiche avec une échelle de probabilité, graduée de 0 à 1, sur laquelle il a placé quatre points A, B, C et D.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 96\" width=\"380\" height=\"96\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Demi-droite graduée de 0 à 1, avec les points A, B, C, D</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"28.0\" y1=\"54.0\" x2=\"352.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M352.0,54.0 l-9,-5 v10 z\" fill=\"#334155\"/><line x1=\"28.0\" y1=\"45.0\" x2=\"28.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"34.2\" y1=\"49.0\" x2=\"34.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"40.4\" y1=\"49.0\" x2=\"40.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"46.6\" y1=\"49.0\" x2=\"46.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"52.8\" y1=\"49.0\" x2=\"52.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"59.0\" y1=\"45.0\" x2=\"59.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"65.2\" y1=\"49.0\" x2=\"65.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"71.4\" y1=\"49.0\" x2=\"71.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"77.6\" y1=\"49.0\" x2=\"77.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"83.8\" y1=\"49.0\" x2=\"83.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"90.0\" y1=\"45.0\" x2=\"90.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"96.2\" y1=\"49.0\" x2=\"96.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"102.4\" y1=\"49.0\" x2=\"102.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"108.6\" y1=\"49.0\" x2=\"108.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"114.8\" y1=\"49.0\" x2=\"114.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"121.0\" y1=\"45.0\" x2=\"121.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"127.2\" y1=\"49.0\" x2=\"127.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"133.4\" y1=\"49.0\" x2=\"133.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"139.6\" y1=\"49.0\" x2=\"139.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"145.8\" y1=\"49.0\" x2=\"145.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"152.0\" y1=\"45.0\" x2=\"152.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"158.2\" y1=\"49.0\" x2=\"158.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"164.4\" y1=\"49.0\" x2=\"164.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"170.6\" y1=\"49.0\" x2=\"170.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"176.8\" y1=\"49.0\" x2=\"176.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"183.0\" y1=\"45.0\" x2=\"183.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"189.2\" y1=\"49.0\" x2=\"189.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"195.4\" y1=\"49.0\" x2=\"195.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"201.6\" y1=\"49.0\" x2=\"201.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"207.8\" y1=\"49.0\" x2=\"207.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"214.0\" y1=\"45.0\" x2=\"214.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"220.2\" y1=\"49.0\" x2=\"220.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"226.4\" y1=\"49.0\" x2=\"226.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"232.6\" y1=\"49.0\" x2=\"232.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"238.8\" y1=\"49.0\" x2=\"238.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"245.0\" y1=\"45.0\" x2=\"245.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"251.2\" y1=\"49.0\" x2=\"251.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"257.4\" y1=\"49.0\" x2=\"257.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"263.6\" y1=\"49.0\" x2=\"263.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"269.8\" y1=\"49.0\" x2=\"269.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"276.0\" y1=\"45.0\" x2=\"276.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"282.2\" y1=\"49.0\" x2=\"282.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"288.4\" y1=\"49.0\" x2=\"288.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"294.6\" y1=\"49.0\" x2=\"294.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"300.8\" y1=\"49.0\" x2=\"300.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"307.0\" y1=\"45.0\" x2=\"307.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"313.2\" y1=\"49.0\" x2=\"313.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"319.4\" y1=\"49.0\" x2=\"319.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"325.6\" y1=\"49.0\" x2=\"325.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"331.8\" y1=\"49.0\" x2=\"331.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"338.0\" y1=\"45.0\" x2=\"338.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0</text><text x=\"59.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,1</text><text x=\"90.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,2</text><text x=\"121.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,3</text><text x=\"152.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,4</text><text x=\"183.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,5</text><text x=\"214.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,6</text><text x=\"245.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,7</text><text x=\"276.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,8</text><text x=\"307.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,9</text><text x=\"338.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">1</text><circle cx=\"83.8\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"83.8\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">A</text><circle cx=\"114.8\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"114.8\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">B</text><circle cx=\"251.2\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"251.2\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">C</text><circle cx=\"263.6\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"263.6\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">D</text></svg>",
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "L002",
+          "statement": "Combien d'issues réalisent l'évènement « le premier joueur gagne un lot » ?",
+          "type": "numerique",
+          "answer": {
+            "value": 7,
+            "accepted": [
+              "7 issues",
+              "7 enveloppes",
+              "sept"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "Les issues sont les 25 enveloppes, qui ont toutes la même probabilité d'être tirées.",
+            "Gagner un lot, c'est tirer le grand lot ou un petit lot : 1 + 6 = 7 enveloppes.",
+            "L'évènement est réalisé par **7 issues**."
+          ],
+          "hint": "Compte les enveloppes qui ne sont pas perdantes."
+        },
+        {
+          "key": "q2",
+          "skill_id": "L006",
+          "statement": "Quelle est la probabilité que le premier joueur tire un bon pour un livre ?",
+          "type": "numerique",
+          "answer": {
+            "value": "6/25",
+            "accepted": [
+              "24 %"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les 25 enveloppes sont équiprobables, et 6 d'entre elles contiennent un bon pour un livre.",
+            "La probabilité est le nombre d'issues qui conviennent divisé par le nombre total d'issues : $\\dfrac{6}{25}$.",
+            "La probabilité est **$\\dfrac{6}{25}$**, soit 0,24."
+          ],
+          "hint": "Divise le nombre d'enveloppes qui conviennent par le nombre total d'enveloppes."
+        },
+        {
+          "key": "q3",
+          "skill_id": "E036",
+          "statement": "Quel pourcentage des personnes venues samedi a acheté au moins un ticket de tombola ?",
+          "type": "numerique",
+          "answer": {
+            "value": 32.5,
+            "unit": "%",
+            "accepted": [
+              "32,5 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On cherche la part de 52 personnes dans un total de 160 personnes.",
+            "52 ÷ 160 = 0,325.",
+            "0,325 × 100 = 32,5 : **32,5 %** des personnes venues ont acheté un ticket."
+          ],
+          "hint": "Divise le nombre d'acheteurs par le nombre de personnes venues, puis exprime le résultat en pourcentage."
+        },
+        {
+          "key": "q4",
+          "skill_id": "L038",
+          "statement": "Sur l'échelle de probabilité de Hugo, quel point correspond à l'évènement « le premier joueur tire une enveloppe perdante » ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "le point A",
+              "misconception": "L'élève recopie le numérateur après la virgule et lit $\\dfrac{18}{25}$ comme 0,18. Or $\\dfrac{18}{25} = \\dfrac{72}{100} = 0{,}72$."
+            },
+            {
+              "key": "b",
+              "text": "le point B",
+              "misconception": "L'élève place la probabilité de gagner un lot, $\\dfrac{7}{25} = 0{,}28$, au lieu de celle de tirer une enveloppe perdante."
+            },
+            {
+              "key": "c",
+              "text": "le point C",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "le point D",
+              "misconception": "L'élève compte aussi l'enveloppe de la trottinette parmi celles qui ne donnent pas de livre : $\\dfrac{19}{25} = 0{,}76$. Or la trottinette est un lot : seules 18 enveloppes sont perdantes."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 4,
+          "solution_steps": [
+            "18 enveloppes sur 25 sont perdantes : la probabilité est $\\dfrac{18}{25}$.",
+            "$\\dfrac{18}{25} = \\dfrac{72}{100} = 0{,}72$, en multipliant le numérateur et le dénominateur par 4.",
+            "Sur l'échelle, une graduation vaut 0,1 et un petit trait 0,02 : 0,72 est un petit trait après 0,7. Le point D, deux petits traits plus loin, est à 0,76.",
+            "C'est le point **C**."
+          ],
+          "hint": "Écris la probabilité sous forme décimale, puis cherche ce nombre sur l'échelle."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Attribuer des probabilités dans des cas simples (équiprobabilité). »"
+    },
+    {
+      "id": "SX-L039-01",
+      "skill_id": "L039",
+      "skill_ids": [
+        "L039",
+        "K037",
+        "L002"
+      ],
+      "school_level": "4e",
+      "title": "Deux tours de roue",
+      "contexte": "À la kermesse, Malik tient un stand de roue. Sa roue est partagée en quatre secteurs de même taille : rouge (R), bleu (B), vert (V) et jaune (J). Pour 1,50 €, le joueur fait tourner la roue deux fois de suite et note les deux couleurs obtenues, dans l'ordre.\n\nLe joueur gagne un lot s'il obtient au moins une fois le jaune, ou s'il obtient deux fois la même couleur. Malik a préparé 40 lots.\n\nPour vérifier ses chances, Malik a écrit toutes les issues dans un tableau : chaque ligne donne la couleur du premier tour, chaque colonne celle du second tour.\n\n$$\\begin{array}{|c|c|c|c|c|}\\hline & \\text{R} & \\text{B} & \\text{V} & \\text{J} \\\\ \\hline \\text{R} & \\text{RR} & \\text{RB} & \\text{RV} & \\text{RJ} \\\\ \\hline \\text{B} & \\text{BR} & \\text{BB} & \\text{BV} & \\text{BJ} \\\\ \\hline \\text{V} & \\text{VR} & \\text{VB} & \\text{VV} & \\text{VJ} \\\\ \\hline \\text{J} & \\text{JR} & \\text{JB} & \\text{JV} & \\text{JJ} \\\\ \\hline\\end{array}$$",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K037",
+          "statement": "Dans le tableau, que veut dire la case située sur la ligne V et dans la colonne J ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "jaune au premier tour, puis vert au second tour",
+              "misconception": "L'élève inverse la ligne et la colonne : la ligne donne le premier tour, la colonne le second."
+            },
+            {
+              "key": "b",
+              "text": "vert au premier tour, puis jaune au second tour",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "vert et jaune, dans n'importe quel ordre",
+              "misconception": "L'élève oublie que l'ordre compte : jaune puis vert est une autre case, celle de la ligne J et de la colonne V."
+            },
+            {
+              "key": "d",
+              "text": "vert aux deux tours",
+              "misconception": "L'élève ne lit que la ligne. La case de la ligne V et de la colonne V correspond à vert aux deux tours."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 1,
+          "solution_steps": [
+            "La ligne donne la couleur du premier tour, la colonne celle du second tour.",
+            "La case de la ligne V et de la colonne J correspond à **vert au premier tour, puis jaune au second tour**."
+          ],
+          "hint": "Relis ce que donnent les lignes et les colonnes du tableau."
+        },
+        {
+          "key": "q2",
+          "skill_id": "L002",
+          "statement": "Combien d'issues réalisent l'évènement « obtenir deux fois la même couleur » ?",
+          "type": "numerique",
+          "answer": {
+            "value": 4,
+            "accepted": [
+              "4 issues",
+              "4 cases",
+              "quatre"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Deux fois la même couleur : RR, BB, VV et JJ, les cases de la diagonale du tableau.",
+            "L'évènement est réalisé par **4 issues**."
+          ],
+          "hint": "Cherche les cases où les deux lettres sont les mêmes."
+        },
+        {
+          "key": "q3",
+          "skill_id": "L039",
+          "statement": "Quelle est la probabilité d'obtenir le rouge à un tour et le bleu à l'autre tour, dans n'importe quel ordre ?",
+          "type": "numerique",
+          "answer": {
+            "value": "2/16",
+            "accepted": [
+              "12,5 %"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les quatre secteurs ont la même taille : les 4 × 4 = 16 issues du tableau sont équiprobables.",
+            "Rouge puis bleu, c'est la case RB ; bleu puis rouge, c'est la case BR. Ce sont deux issues différentes, car l'ordre compte.",
+            "La probabilité est **$\\dfrac{2}{16}$**."
+          ],
+          "hint": "Cherche dans le tableau toutes les cases qui contiennent un R et un B."
+        },
+        {
+          "key": "q4",
+          "skill_id": "L039",
+          "statement": "Quelle est la probabilité que le joueur gagne un lot ?",
+          "type": "numerique",
+          "answer": {
+            "value": "10/16",
+            "accepted": [
+              "62,5 %"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Les 16 issues du tableau sont équiprobables : on compte celles qui font gagner.",
+            "Au moins une fois le jaune : la ligne J et la colonne J, soit 4 + 4 − 1 = 7 issues, car JJ est dans les deux.",
+            "Deux fois la même couleur : RR, BB, VV et JJ ; JJ est déjà compté, il reste 3 nouvelles issues.",
+            "7 + 3 = 10 issues font gagner : la probabilité est **$\\dfrac{10}{16}$**.",
+            "Vérification par le contraire : on perd avec 6 issues (RB, RV, BR, BV, VR, VB), et $1 - \\dfrac{6}{16} = \\dfrac{10}{16}$."
+          ],
+          "hint": "Compte d'abord les cases avec au moins un J, puis ajoute celles qui manquent pour la règle des couleurs."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+    },
+    {
+      "id": "SX-L040-01",
+      "skill_id": "L040",
+      "skill_ids": [
+        "L040",
+        "K039",
+        "K003",
+        "K004",
+        "K012"
+      ],
+      "school_level": "4e",
+      "title": "Cent vingt lancers de dé",
+      "contexte": "Le club de jeux du collège vient d'acheter un dé à six faces. Avant de s'en servir, les élèves de 4e C le testent, en deux groupes de quatre élèves.\n\nLe groupe de Yanis a lancé le dé 120 fois, en 25 minutes. Il a représenté le nombre de sorties de chaque face par le diagramme en bâtons ci-dessous. En recopiant le diagramme, Yanis a oublié le bâton de la face 2 : un point d'interrogation le remplace.\n\nLe groupe d'Inès a lancé le même dé 120 fois, lui aussi. Le 6 est sorti 15 fois.\n\nLes élèves se demandent si ce dé est truqué.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre de sorties selon face (1, 2, 3, 4, 5, 6)</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"217.3\" x2=\"346.0\" y2=\"217.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"200.7\" x2=\"346.0\" y2=\"200.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"200.7\" x2=\"33.3\" y2=\"200.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"204.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"167.3\" x2=\"33.3\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"150.7\" x2=\"346.0\" y2=\"150.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"134.0\" x2=\"33.3\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">12</text><line x1=\"33.3\" y1=\"117.3\" x2=\"346.0\" y2=\"117.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"100.7\" x2=\"33.3\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">16</text><line x1=\"33.3\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"67.3\" x2=\"346.0\" y2=\"67.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"67.3\" x2=\"33.3\" y2=\"67.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"71.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">20</text><line x1=\"33.3\" y1=\"50.7\" x2=\"346.0\" y2=\"50.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">24</text><text x=\"59.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><rect x=\"55.4\" y=\"42.3\" width=\"8.0\" height=\"191.7\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"111.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><text x=\"111.5\" y=\"224.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">?</text><text x=\"163.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"159.6\" y=\"67.3\" width=\"8.0\" height=\"166.7\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"215.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"211.7\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"267.8\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><rect x=\"263.8\" y=\"117.3\" width=\"8.0\" height=\"116.7\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"319.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><rect x=\"315.9\" y=\"50.7\" width=\"8.0\" height=\"183.3\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre de sorties</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">face</text></svg>",
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "Combien de fois la face 1 est-elle sortie dans le groupe de Yanis ?",
+          "type": "numerique",
+          "answer": {
+            "value": 23,
+            "accepted": [
+              "23 fois"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "Sur l'axe vertical, les nombres vont de 4 en 4 : chaque graduation vaut 2.",
+            "Le bâton de la face 1 s'arrête au milieu entre les graduations 22 et 24 : la face 1 est sortie **23 fois**."
+          ],
+          "hint": "Regarde ce que vaut une graduation de l'axe vertical."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K003",
+          "statement": "Combien de fois la face 2 est-elle sortie dans le groupe de Yanis ?",
+          "type": "numerique",
+          "answer": {
+            "value": 17,
+            "accepted": [
+              "17 fois"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On lit les autres bâtons : face 1, 23 ; face 3, 20 ; face 4, 24 ; face 5, 14 ; face 6, 22.",
+            "23 + 20 + 24 + 14 + 22 = 103.",
+            "L'effectif total est 120 : 120 − 103 = 17. La face 2 est sortie **17 fois**."
+          ],
+          "hint": "L'effectif total est le nombre de lancers."
+        },
+        {
+          "key": "q3",
+          "skill_id": "K004",
+          "statement": "Quelle est la fréquence de sortie du 6 dans le groupe de Yanis ? Donne-la sous forme d'une fraction.",
+          "type": "numerique",
+          "answer": {
+            "value": "22/120"
+          },
+          "points": 2,
+          "solution_steps": [
+            "La fréquence est le nombre de sorties du 6 divisé par le nombre total de lancers.",
+            "Le 6 est sorti 22 fois sur 120 lancers : la fréquence est **$\\dfrac{22}{120}$**."
+          ],
+          "hint": "Divise le nombre de sorties du 6 par le nombre total de lancers."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K012",
+          "statement": "Yanis veut aussi représenter ses résultats par un diagramme circulaire. Quel angle doit mesurer le secteur de la face 5 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 42,
+            "unit": "°"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les 120 lancers se partagent les 360° du disque : 360 ÷ 120 = 3, soit 3° par lancer.",
+            "La face 5 est sortie 14 fois : 14 × 3 = 42.",
+            "Le secteur de la face 5 mesure **42°**."
+          ],
+          "hint": "Combien de degrés représente un seul lancer ?"
+        },
+        {
+          "key": "q5",
+          "skill_id": "L040",
+          "statement": "On rappelle que, si le dé est équilibré, la probabilité d'obtenir 6 est $\\dfrac{1}{6}$. D'après les résultats des deux groupes, quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Chez Yanis, la fréquence du 6 dépasse $\\dfrac{1}{6}$ : ce dé favorise donc le 6.",
+              "misconception": "L'élève conclut sur une seule série : chez Inès, la fréquence du 6 est en dessous de la probabilité. Une fréquence fluctue autour de la probabilité sans lui être égale."
+            },
+            {
+              "key": "b",
+              "text": "Les deux groupes ont lancé le même dé autant de fois : l'un d'eux a forcément mal compté.",
+              "misconception": "L'élève croit que deux séries de même taille donnent les mêmes résultats. Or les fréquences fluctuent d'une série à l'autre."
+            },
+            {
+              "key": "c",
+              "text": "Chez Inès, la fréquence du 6 vaut 0,15 : c'est presque exactement $\\dfrac{1}{6}$.",
+              "misconception": "L'élève divise 15 par 100 au lieu de 120. La fréquence est 15 ÷ 120 = 0,125."
+            },
+            {
+              "key": "d",
+              "text": "Chez Inès, la fréquence du 6 est sous $\\dfrac{1}{6}$, chez Yanis au-dessus : c'est la fluctuation.",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Sur 120 lancers, $\\dfrac{1}{6}$ correspond à $\\dfrac{20}{120}$, car 120 ÷ 6 = 20.",
+            "Groupe de Yanis : le 6 est sorti 22 fois sur 120, fréquence $\\dfrac{22}{120}$, un peu au-dessus de $\\dfrac{20}{120}$.",
+            "Groupe d'Inès : 15 fois sur 120, fréquence $\\dfrac{15}{120}$, un peu en dessous.",
+            "Pour un même nombre de lancers, les fréquences changent d'une série à l'autre : c'est la fluctuation. Deux séries de 120 lancers ne permettent pas de dire que le dé est truqué. La phrase juste est la **d**."
+          ],
+          "hint": "Compare la fréquence du 6 de chaque groupe à la probabilité, avec le même dénominateur."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la fluctuation des fréquences pour un nombre de répétitions fixé de l'expérience aléatoire. »"
     },
     {
       "id": "SX-P001-01",

@@ -1,0 +1,130 @@
+{
+  "id": "SX-L003-01",
+  "skill_id": "L003",
+  "skill_ids": [
+    "L003",
+    "L001",
+    "L038",
+    "C013",
+    "L004"
+  ],
+  "school_level": "4e",
+  "title": "La roue de Lucie",
+  "contexte": "À la fête du village, Lucie tient le stand de la roue. Sa roue, de 60 cm de diamètre, est partagée en secteurs de quatre couleurs, qui n'ont pas tous la même taille. Une partie coûte 2 €, et Lucie en a vendu 150 l'an dernier.\n\nLe joueur fait tourner la roue une seule fois. La probabilité d'obtenir une couleur est la part de la roue qu'occupe cette couleur. Sur son affiche, Lucie a indiqué :\n\nrouge (on gagne un ballon) : probabilité 0,15 ;\n\njaune (on gagne un porte-clés) : probabilité $\\dfrac{1}{6}$ ;\n\nvert (on gagne un bonbon) : probabilité 30 % ;\n\nbleu (perdu) : le reste de la roue.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "L001",
+      "statement": "Vrai ou faux : sur cette roue, les quatre couleurs ont la même probabilité de sortir.",
+      "type": "vrai_faux",
+      "answer": {
+        "value": false
+      },
+      "points": 1,
+      "solution_steps": [
+        "Les secteurs n'ont pas tous la même taille, et l'affiche donne des probabilités différentes : 0,15 pour le rouge, 30 % pour le vert.",
+        "Les quatre couleurs ne sont pas équiprobables : c'est **faux**."
+      ],
+      "hint": "Compare les probabilités écrites sur l'affiche."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L038",
+      "statement": "Parmi les trois couleurs qui font gagner un lot, laquelle a la plus petite probabilité de sortir ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "le rouge",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "le jaune",
+          "misconception": "L'élève croit que $\\dfrac{1}{6}$ est le plus petit nombre parce que son numérateur est 1. Or $\\dfrac{1}{6} = 0{,}166\\ldots$, plus grand que 0,15."
+        },
+        {
+          "key": "c",
+          "text": "le vert",
+          "misconception": "L'élève lit 30 % comme 0,03. Or 30 % = 0,3, le double de 0,15."
+        },
+        {
+          "key": "d",
+          "text": "aucune : les trois couleurs ont la même probabilité",
+          "misconception": "L'élève ne compare pas les nombres écrits sur l'affiche : 0,15, $\\dfrac{1}{6}$ et 30 % sont trois probabilités différentes."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 2,
+      "solution_steps": [
+        "On écrit les trois probabilités sous forme décimale : rouge 0,15 ; jaune $\\dfrac{1}{6} = 1 \\div 6 = 0{,}166\\ldots$ ; vert 30 % = 0,3.",
+        "0,15 < 0,166… < 0,3 : la couleur la moins probable est le **rouge**."
+      ],
+      "hint": "Écris les trois probabilités sous la même forme avant de les comparer."
+    },
+    {
+      "key": "q3",
+      "skill_id": "C013",
+      "statement": "Quelle fraction de la roue les secteurs rouge et jaune occupent-ils ensemble ? Donne-la sous forme d'une fraction.",
+      "type": "numerique",
+      "answer": {
+        "value": "95/300",
+        "accepted": [
+          "95/300 de la roue",
+          "19/60",
+          "19/60 de la roue"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le rouge occupe $0{,}15 = \\dfrac{15}{100}$ de la roue, le jaune $\\dfrac{1}{6}$.",
+        "On réduit au même dénominateur : 300 est un multiple de 100 et de 6.",
+        "$\\dfrac{15}{100} + \\dfrac{1}{6} = \\dfrac{45}{300} + \\dfrac{50}{300} = \\dfrac{95}{300}$.",
+        "Ensemble, ils occupent **$\\dfrac{95}{300}$** de la roue. Toute fraction égale convient."
+      ],
+      "hint": "Écris 0,15 sous forme de fraction, puis cherche un dénominateur commun."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L004",
+      "statement": "Lucie affirme : « L'évènement contraire de “tomber sur bleu”, c'est “gagner un lot”. » Vrai ou faux ?",
+      "type": "vrai_faux",
+      "answer": {
+        "value": true
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le contraire de « tomber sur bleu » est réalisé par toutes les autres couleurs : rouge, jaune ou vert.",
+        "Chacune de ces trois couleurs fait gagner un lot, et le bleu n'en fait gagner aucun.",
+        "Lucie a raison : c'est **vrai**."
+      ],
+      "hint": "Quelles couleurs réalisent le contraire de « tomber sur bleu » ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "L003",
+      "statement": "Quelle est la probabilité de tomber sur bleu ? Donne-la sous forme d'une fraction.",
+      "type": "numerique",
+      "answer": {
+        "value": "115/300",
+        "accepted": [
+          "23/60"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La somme des probabilités des quatre couleurs vaut 1 : la probabilité du bleu est 1 moins celles des trois autres couleurs.",
+        "On écrit tout avec le dénominateur 300 : $0{,}15 = \\dfrac{15}{100} = \\dfrac{45}{300}$ ; $\\dfrac{1}{6} = \\dfrac{50}{300}$ ; $30\\ \\% = \\dfrac{30}{100} = \\dfrac{90}{300}$.",
+        "$1 - \\dfrac{45}{300} - \\dfrac{50}{300} - \\dfrac{90}{300} = \\dfrac{300}{300} - \\dfrac{185}{300} = \\dfrac{115}{300}$.",
+        "La probabilité de tomber sur bleu est **$\\dfrac{115}{300}$**. Toute fraction égale convient."
+      ],
+      "hint": "Que vaut la somme des probabilités des quatre couleurs ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+}

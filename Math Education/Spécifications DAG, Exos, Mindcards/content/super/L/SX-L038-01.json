@@ -1,0 +1,118 @@
+{
+  "id": "SX-L038-01",
+  "skill_id": "L038",
+  "skill_ids": [
+    "L038",
+    "L002",
+    "L006",
+    "E036"
+  ],
+  "school_level": "5e",
+  "title": "La tombola de la fête du collège",
+  "contexte": "Pour la fête du collège, les élèves de 5e B organisent une tombola. Dans une urne, Inès a placé **25 enveloppes fermées**, toutes identiques.\n\nUne seule enveloppe contient un bon pour le grand lot, une trottinette. Six enveloppes contiennent un bon pour un petit lot, un livre. Les 18 autres enveloppes sont perdantes.\n\nUn ticket coûte 2 €. Le premier joueur de la journée tire une enveloppe au hasard parmi les 25 : chaque enveloppe a la même probabilité d'être tirée.\n\nSamedi, 160 personnes sont venues à la fête, et 52 d'entre elles ont acheté au moins un ticket de tombola. La classe espère récolter 150 € pour payer une sortie au musée.\n\nHugo prépare une affiche avec une échelle de probabilité, graduée de 0 à 1, sur laquelle il a placé quatre points A, B, C et D.",
+  "image": "figures/SX-L038-01",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "L002",
+      "statement": "Combien d'issues réalisent l'évènement « le premier joueur gagne un lot » ?",
+      "type": "numerique",
+      "answer": {
+        "value": 7,
+        "accepted": [
+          "7 issues",
+          "7 enveloppes",
+          "sept"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "Les issues sont les 25 enveloppes, qui ont toutes la même probabilité d'être tirées.",
+        "Gagner un lot, c'est tirer le grand lot ou un petit lot : 1 + 6 = 7 enveloppes.",
+        "L'évènement est réalisé par **7 issues**."
+      ],
+      "hint": "Compte les enveloppes qui ne sont pas perdantes."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L006",
+      "statement": "Quelle est la probabilité que le premier joueur tire un bon pour un livre ?",
+      "type": "numerique",
+      "answer": {
+        "value": "6/25",
+        "accepted": [
+          "24 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les 25 enveloppes sont équiprobables, et 6 d'entre elles contiennent un bon pour un livre.",
+        "La probabilité est le nombre d'issues qui conviennent divisé par le nombre total d'issues : $\\dfrac{6}{25}$.",
+        "La probabilité est **$\\dfrac{6}{25}$**, soit 0,24."
+      ],
+      "hint": "Divise le nombre d'enveloppes qui conviennent par le nombre total d'enveloppes."
+    },
+    {
+      "key": "q3",
+      "skill_id": "E036",
+      "statement": "Quel pourcentage des personnes venues samedi a acheté au moins un ticket de tombola ?",
+      "type": "numerique",
+      "answer": {
+        "value": 32.5,
+        "unit": "%",
+        "accepted": [
+          "32,5 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On cherche la part de 52 personnes dans un total de 160 personnes.",
+        "52 ÷ 160 = 0,325.",
+        "0,325 × 100 = 32,5 : **32,5 %** des personnes venues ont acheté un ticket."
+      ],
+      "hint": "Divise le nombre d'acheteurs par le nombre de personnes venues, puis exprime le résultat en pourcentage."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L038",
+      "statement": "Sur l'échelle de probabilité de Hugo, quel point correspond à l'évènement « le premier joueur tire une enveloppe perdante » ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "le point A",
+          "misconception": "L'élève recopie le numérateur après la virgule et lit $\\dfrac{18}{25}$ comme 0,18. Or $\\dfrac{18}{25} = \\dfrac{72}{100} = 0{,}72$."
+        },
+        {
+          "key": "b",
+          "text": "le point B",
+          "misconception": "L'élève place la probabilité de gagner un lot, $\\dfrac{7}{25} = 0{,}28$, au lieu de celle de tirer une enveloppe perdante."
+        },
+        {
+          "key": "c",
+          "text": "le point C",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "le point D",
+          "misconception": "L'élève compte aussi l'enveloppe de la trottinette parmi celles qui ne donnent pas de livre : $\\dfrac{19}{25} = 0{,}76$. Or la trottinette est un lot : seules 18 enveloppes sont perdantes."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "18 enveloppes sur 25 sont perdantes : la probabilité est $\\dfrac{18}{25}$.",
+        "$\\dfrac{18}{25} = \\dfrac{72}{100} = 0{,}72$, en multipliant le numérateur et le dénominateur par 4.",
+        "Sur l'échelle, une graduation vaut 0,1 et un petit trait 0,02 : 0,72 est un petit trait après 0,7. Le point D, deux petits traits plus loin, est à 0,76.",
+        "C'est le point **C**."
+      ],
+      "hint": "Écris la probabilité sous forme décimale, puis cherche ce nombre sur l'échelle."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Attribuer des probabilités dans des cas simples (équiprobabilité). »"
+}

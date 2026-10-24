@@ -1,0 +1,117 @@
+{
+  "id": "SX-L004-01",
+  "skill_id": "L004",
+  "skill_ids": [
+    "L004",
+    "A012",
+    "L002",
+    "L038"
+  ],
+  "school_level": "4e",
+  "title": "Les casiers du gymnase",
+  "contexte": "Au gymnase de la ville, les 25 casiers des vestiaires sont numérotés de 1 à 25. Les casiers 1 à 15 sont au rez-de-chaussée, les casiers 16 à 25 à l'étage. Chaque casier ferme avec un cadenas à code, et la location coûte 3 € par mois.\n\nCe lundi, tous les casiers sont libres. Le gardien attribue un casier à Inès au hasard : chacun des 25 numéros a la même probabilité d'être choisi.\n\nLes casiers dont le numéro est un multiple de 4 sont les plus grands. Ceux dont le numéro est au moins égal à 18 sont juste à côté des douches. On considère les évènements :\n\nA : « le numéro du casier est un multiple de 4 » ;\n\nB : « le numéro du casier est au moins égal à 18 ».",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A012",
+      "statement": "Combien de casiers ont un numéro qui est un multiple de 4 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6,
+        "accepted": [
+          "6 casiers",
+          "six",
+          "six casiers"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "Les multiples de 4 sont 4, 8, 12, 16, 20, 24, 28… On garde ceux qui sont au plus 25.",
+        "4, 8, 12, 16, 20 et 24 : il y a **6 casiers**."
+      ],
+      "hint": "Récite la table de 4 et arrête-toi au dernier casier."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L002",
+      "statement": "Combien d'issues réalisent l'évènement B ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "accepted": [
+          "8 issues",
+          "8 casiers",
+          "huit"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "« Au moins égal à 18 » veut dire 18 ou plus : le casier 18 réalise B.",
+        "B est réalisé par 18, 19, 20, 21, 22, 23, 24 et 25 : **8 issues**."
+      ],
+      "hint": "Le casier 18 réalise-t-il l'évènement B ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "L004",
+      "statement": "Quelles issues réalisent l'évènement $A \\cap B$ ?",
+      "type": "texte",
+      "answer": {
+        "value": "20 ; 24",
+        "forme": "solutions"
+      },
+      "points": 2,
+      "solution_steps": [
+        "$A \\cap B$, c'est « A et B » : les numéros multiples de 4 **et** au moins égaux à 18.",
+        "A est réalisé par 4, 8, 12, 16, 20, 24 ; parmi eux, seuls 20 et 24 sont au moins égaux à 18.",
+        "$A \\cap B = \\{20 ; 24\\}$ : les issues sont **20 et 24**."
+      ],
+      "hint": "Parmi les issues qui réalisent A, garde celles qui réalisent aussi B."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L038",
+      "statement": "Quelle est, en pourcentage, la probabilité que le casier d'Inès soit à l'étage ?",
+      "type": "numerique",
+      "answer": {
+        "value": 40,
+        "unit": "%",
+        "accepted": [
+          "40 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les casiers 16 à 25 sont à l'étage : il y en a 25 − 15 = 10.",
+        "La probabilité est $\\dfrac{10}{25} = \\dfrac{40}{100}$, en multipliant le numérateur et le dénominateur par 4.",
+        "La probabilité est **40 %**."
+      ],
+      "hint": "Compte les casiers de l'étage, puis écris la probabilité avec le dénominateur 100."
+    },
+    {
+      "key": "q5",
+      "skill_id": "L004",
+      "statement": "Combien d'issues réalisent l'évènement contraire de $A \\cup B$ ?",
+      "type": "numerique",
+      "answer": {
+        "value": 13,
+        "accepted": [
+          "13 issues",
+          "13 casiers",
+          "treize"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "$A \\cup B$, c'est « A ou B » : les numéros qui réalisent A, ou B, ou les deux.",
+        "$A \\cup B = \\{4 ; 8 ; 12 ; 16 ; 18 ; 19 ; 20 ; 21 ; 22 ; 23 ; 24 ; 25\\}$ : 20 et 24, communs à A et à B, ne s'écrivent qu'une fois. Cela fait 12 issues.",
+        "Le contraire de $A \\cup B$ est réalisé par toutes les autres issues : 25 − 12 = **13 issues**."
+      ],
+      "hint": "Écris d'abord toutes les issues de A ou B, chacune une seule fois."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire et les notations ensemblistes pour décrire une expérience aléatoire dans des cas simples et définir la notion d'évènement. »"
+}

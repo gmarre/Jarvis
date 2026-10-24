@@ -1,0 +1,134 @@
+{
+  "id": "SX-L008-01",
+  "skill_id": "L008",
+  "skill_ids": [
+    "L008",
+    "L038",
+    "E036",
+    "L004",
+    "L003"
+  ],
+  "school_level": "3e",
+  "title": "Natation et escalade au club",
+  "contexte": "Le club omnisports de la ville compte **250 adhérents**. Il propose de la natation et de l'escalade, mais aussi du football et du judo. La cotisation annuelle est de 85 €, et le club emploie 12 entraîneurs.\n\nLa secrétaire a compté : 145 adhérents pratiquent la natation, 85 pratiquent l'escalade, et 190 pratiquent au moins l'un de ces deux sports.\n\nPour un reportage, une journaliste choisit un adhérent au hasard : chacun des 250 adhérents a la même probabilité d'être choisi. On note N l'évènement « l'adhérent pratique la natation » et E l'évènement « l'adhérent pratique l'escalade ».",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "L038",
+      "statement": "Quelle est la probabilité de l'évènement N ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.58,
+        "accepted": [
+          "58 %"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "145 adhérents sur 250 pratiquent la natation : $P(N) = \\dfrac{145}{250}$.",
+        "$\\dfrac{145}{250} = \\dfrac{580}{1000} = 0{,}58$, en multipliant le numérateur et le dénominateur par 4.",
+        "$P(N) = 0{,}58$."
+      ],
+      "hint": "Divise le nombre de nageurs par le nombre total d'adhérents."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E036",
+      "statement": "Quel pourcentage des adhérents pratique l'escalade ?",
+      "type": "numerique",
+      "answer": {
+        "value": 34,
+        "unit": "%",
+        "accepted": [
+          "34 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "85 adhérents sur 250 pratiquent l'escalade : 85 ÷ 250 = 0,34.",
+        "0,34 × 100 = 34 : **34 %** des adhérents pratiquent l'escalade."
+      ],
+      "hint": "Divise le nombre de grimpeurs par le nombre total d'adhérents, puis exprime le résultat en pourcentage."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L004",
+      "statement": "Comment note-t-on l'évènement « l'adhérent ne pratique ni la natation ni l'escalade » ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\overline{N \\cap E}$",
+          "misconception": "L'élève prend le contraire de « les deux sports à la fois » ; $\\overline{N \\cap E}$ contient aussi les adhérents qui ne font qu'un des deux sports."
+        },
+        {
+          "key": "b",
+          "text": "$N \\cap E$",
+          "misconception": "L'élève confond « ni l'un ni l'autre » avec « l'un et l'autre »."
+        },
+        {
+          "key": "c",
+          "text": "$\\overline{N \\cup E}$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$N \\cup E$",
+          "misconception": "L'élève oublie la négation : $N \\cup E$ veut dire « natation ou escalade »."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "« L'adhérent pratique la natation ou l'escalade » est l'évènement $N \\cup E$.",
+        "Ne pratiquer ni l'un ni l'autre, c'est ne pas réaliser $N \\cup E$ : c'est son contraire, **$\\overline{N \\cup E}$**."
+      ],
+      "hint": "Commence par écrire l'évènement « l'adhérent pratique la natation ou l'escalade »."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L003",
+      "statement": "Quelle est la probabilité que l'adhérent choisi ne pratique ni la natation ni l'escalade ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.24,
+        "accepted": [
+          "24 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "190 adhérents sur 250 pratiquent au moins l'un des deux sports : $P(N \\cup E) = \\dfrac{190}{250} = \\dfrac{760}{1000} = 0{,}76$.",
+        "Ne pratiquer aucun des deux est l'évènement contraire : $1 - 0{,}76 = 0{,}24$.",
+        "La probabilité est **0,24**."
+      ],
+      "hint": "Ne pratiquer aucun des deux sports, c'est le contraire de quel évènement ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "L008",
+      "statement": "On admet que $P(N) = 0{,}58$ et $P(E) = 0{,}34$. Calcule la probabilité que l'adhérent choisi pratique les deux sports.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.16,
+        "accepted": [
+          "16 %"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On cherche $P(N \\cap E)$. On connaît $P(N \\cup E) = \\dfrac{190}{250} = 0{,}76$.",
+        "La relation $P(N \\cup E) + P(N \\cap E) = P(N) + P(E)$ donne $0{,}76 + P(N \\cap E) = 0{,}58 + 0{,}34 = 0{,}92$.",
+        "$P(N \\cap E) = 0{,}92 - 0{,}76 = 0{,}16$.",
+        "La probabilité que l'adhérent pratique les deux sports est **0,16**, soit 40 adhérents sur 250."
+      ],
+      "hint": "Écris la relation entre les probabilités de N, de E, de « N ou E » et de « N et E »."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+}

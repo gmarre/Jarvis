@@ -1,0 +1,128 @@
+{
+  "id": "SX-L040-01",
+  "skill_id": "L040",
+  "skill_ids": [
+    "L040",
+    "K039",
+    "K003",
+    "K004",
+    "K012"
+  ],
+  "school_level": "4e",
+  "title": "Cent vingt lancers de dé",
+  "contexte": "Le club de jeux du collège vient d'acheter un dé à six faces. Avant de s'en servir, les élèves de 4e C le testent, en deux groupes de quatre élèves.\n\nLe groupe de Yanis a lancé le dé 120 fois, en 25 minutes. Il a représenté le nombre de sorties de chaque face par le diagramme en bâtons ci-dessous. En recopiant le diagramme, Yanis a oublié le bâton de la face 2 : un point d'interrogation le remplace.\n\nLe groupe d'Inès a lancé le même dé 120 fois, lui aussi. Le 6 est sorti 15 fois.\n\nLes élèves se demandent si ce dé est truqué.",
+  "image": "figures/SX-L040-01",
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Combien de fois la face 1 est-elle sortie dans le groupe de Yanis ?",
+      "type": "numerique",
+      "answer": {
+        "value": 23,
+        "accepted": [
+          "23 fois"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "Sur l'axe vertical, les nombres vont de 4 en 4 : chaque graduation vaut 2.",
+        "Le bâton de la face 1 s'arrête au milieu entre les graduations 22 et 24 : la face 1 est sortie **23 fois**."
+      ],
+      "hint": "Regarde ce que vaut une graduation de l'axe vertical."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K003",
+      "statement": "Combien de fois la face 2 est-elle sortie dans le groupe de Yanis ?",
+      "type": "numerique",
+      "answer": {
+        "value": 17,
+        "accepted": [
+          "17 fois"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On lit les autres bâtons : face 1, 23 ; face 3, 20 ; face 4, 24 ; face 5, 14 ; face 6, 22.",
+        "23 + 20 + 24 + 14 + 22 = 103.",
+        "L'effectif total est 120 : 120 − 103 = 17. La face 2 est sortie **17 fois**."
+      ],
+      "hint": "L'effectif total est le nombre de lancers."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K004",
+      "statement": "Quelle est la fréquence de sortie du 6 dans le groupe de Yanis ? Donne-la sous forme d'une fraction.",
+      "type": "numerique",
+      "answer": {
+        "value": "22/120"
+      },
+      "points": 2,
+      "solution_steps": [
+        "La fréquence est le nombre de sorties du 6 divisé par le nombre total de lancers.",
+        "Le 6 est sorti 22 fois sur 120 lancers : la fréquence est **$\\dfrac{22}{120}$**."
+      ],
+      "hint": "Divise le nombre de sorties du 6 par le nombre total de lancers."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K012",
+      "statement": "Yanis veut aussi représenter ses résultats par un diagramme circulaire. Quel angle doit mesurer le secteur de la face 5 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 42,
+        "unit": "°"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les 120 lancers se partagent les 360° du disque : 360 ÷ 120 = 3, soit 3° par lancer.",
+        "La face 5 est sortie 14 fois : 14 × 3 = 42.",
+        "Le secteur de la face 5 mesure **42°**."
+      ],
+      "hint": "Combien de degrés représente un seul lancer ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "L040",
+      "statement": "On rappelle que, si le dé est équilibré, la probabilité d'obtenir 6 est $\\dfrac{1}{6}$. D'après les résultats des deux groupes, quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Chez Yanis, la fréquence du 6 dépasse $\\dfrac{1}{6}$ : ce dé favorise donc le 6.",
+          "misconception": "L'élève conclut sur une seule série : chez Inès, la fréquence du 6 est en dessous de la probabilité. Une fréquence fluctue autour de la probabilité sans lui être égale."
+        },
+        {
+          "key": "b",
+          "text": "Les deux groupes ont lancé le même dé autant de fois : l'un d'eux a forcément mal compté.",
+          "misconception": "L'élève croit que deux séries de même taille donnent les mêmes résultats. Or les fréquences fluctuent d'une série à l'autre."
+        },
+        {
+          "key": "c",
+          "text": "Chez Inès, la fréquence du 6 vaut 0,15 : c'est presque exactement $\\dfrac{1}{6}$.",
+          "misconception": "L'élève divise 15 par 100 au lieu de 120. La fréquence est 15 ÷ 120 = 0,125."
+        },
+        {
+          "key": "d",
+          "text": "Chez Inès, la fréquence du 6 est sous $\\dfrac{1}{6}$, chez Yanis au-dessus : c'est la fluctuation.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Sur 120 lancers, $\\dfrac{1}{6}$ correspond à $\\dfrac{20}{120}$, car 120 ÷ 6 = 20.",
+        "Groupe de Yanis : le 6 est sorti 22 fois sur 120, fréquence $\\dfrac{22}{120}$, un peu au-dessus de $\\dfrac{20}{120}$.",
+        "Groupe d'Inès : 15 fois sur 120, fréquence $\\dfrac{15}{120}$, un peu en dessous.",
+        "Pour un même nombre de lancers, les fréquences changent d'une série à l'autre : c'est la fluctuation. Deux séries de 120 lancers ne permettent pas de dire que le dé est truqué. La phrase juste est la **d**."
+      ],
+      "hint": "Compare la fréquence du 6 de chaque groupe à la probabilité, avec le même dénominateur."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la fluctuation des fréquences pour un nombre de répétitions fixé de l'expérience aléatoire. »"
+}

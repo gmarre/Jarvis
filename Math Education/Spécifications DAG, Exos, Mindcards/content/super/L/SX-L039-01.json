@@ -1,0 +1,115 @@
+{
+  "id": "SX-L039-01",
+  "skill_id": "L039",
+  "skill_ids": [
+    "L039",
+    "K037",
+    "L002"
+  ],
+  "school_level": "4e",
+  "title": "Deux tours de roue",
+  "contexte": "À la kermesse, Malik tient un stand de roue. Sa roue est partagée en quatre secteurs de même taille : rouge (R), bleu (B), vert (V) et jaune (J). Pour 1,50 €, le joueur fait tourner la roue deux fois de suite et note les deux couleurs obtenues, dans l'ordre.\n\nLe joueur gagne un lot s'il obtient au moins une fois le jaune, ou s'il obtient deux fois la même couleur. Malik a préparé 40 lots.\n\nPour vérifier ses chances, Malik a écrit toutes les issues dans un tableau : chaque ligne donne la couleur du premier tour, chaque colonne celle du second tour.\n\n$$\\begin{array}{|c|c|c|c|c|}\\hline & \\text{R} & \\text{B} & \\text{V} & \\text{J} \\\\ \\hline \\text{R} & \\text{RR} & \\text{RB} & \\text{RV} & \\text{RJ} \\\\ \\hline \\text{B} & \\text{BR} & \\text{BB} & \\text{BV} & \\text{BJ} \\\\ \\hline \\text{V} & \\text{VR} & \\text{VB} & \\text{VV} & \\text{VJ} \\\\ \\hline \\text{J} & \\text{JR} & \\text{JB} & \\text{JV} & \\text{JJ} \\\\ \\hline\\end{array}$$",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K037",
+      "statement": "Dans le tableau, que veut dire la case située sur la ligne V et dans la colonne J ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "jaune au premier tour, puis vert au second tour",
+          "misconception": "L'élève inverse la ligne et la colonne : la ligne donne le premier tour, la colonne le second."
+        },
+        {
+          "key": "b",
+          "text": "vert au premier tour, puis jaune au second tour",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "vert et jaune, dans n'importe quel ordre",
+          "misconception": "L'élève oublie que l'ordre compte : jaune puis vert est une autre case, celle de la ligne J et de la colonne V."
+        },
+        {
+          "key": "d",
+          "text": "vert aux deux tours",
+          "misconception": "L'élève ne lit que la ligne. La case de la ligne V et de la colonne V correspond à vert aux deux tours."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 1,
+      "solution_steps": [
+        "La ligne donne la couleur du premier tour, la colonne celle du second tour.",
+        "La case de la ligne V et de la colonne J correspond à **vert au premier tour, puis jaune au second tour**."
+      ],
+      "hint": "Relis ce que donnent les lignes et les colonnes du tableau."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L002",
+      "statement": "Combien d'issues réalisent l'évènement « obtenir deux fois la même couleur » ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4,
+        "accepted": [
+          "4 issues",
+          "4 cases",
+          "quatre"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Deux fois la même couleur : RR, BB, VV et JJ, les cases de la diagonale du tableau.",
+        "L'évènement est réalisé par **4 issues**."
+      ],
+      "hint": "Cherche les cases où les deux lettres sont les mêmes."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L039",
+      "statement": "Quelle est la probabilité d'obtenir le rouge à un tour et le bleu à l'autre tour, dans n'importe quel ordre ?",
+      "type": "numerique",
+      "answer": {
+        "value": "2/16",
+        "accepted": [
+          "12,5 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les quatre secteurs ont la même taille : les 4 × 4 = 16 issues du tableau sont équiprobables.",
+        "Rouge puis bleu, c'est la case RB ; bleu puis rouge, c'est la case BR. Ce sont deux issues différentes, car l'ordre compte.",
+        "La probabilité est **$\\dfrac{2}{16}$**."
+      ],
+      "hint": "Cherche dans le tableau toutes les cases qui contiennent un R et un B."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L039",
+      "statement": "Quelle est la probabilité que le joueur gagne un lot ?",
+      "type": "numerique",
+      "answer": {
+        "value": "10/16",
+        "accepted": [
+          "62,5 %"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les 16 issues du tableau sont équiprobables : on compte celles qui font gagner.",
+        "Au moins une fois le jaune : la ligne J et la colonne J, soit 4 + 4 − 1 = 7 issues, car JJ est dans les deux.",
+        "Deux fois la même couleur : RR, BB, VV et JJ ; JJ est déjà compté, il reste 3 nouvelles issues.",
+        "7 + 3 = 10 issues font gagner : la probabilité est **$\\dfrac{10}{16}$**.",
+        "Vérification par le contraire : on perd avec 6 issues (RB, RV, BR, BV, VR, VB), et $1 - \\dfrac{6}{16} = \\dfrac{10}{16}$."
+      ],
+      "hint": "Compte d'abord les cases avec au moins un J, puis ajoute celles qui manquent pour la règle des couleurs."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+}
