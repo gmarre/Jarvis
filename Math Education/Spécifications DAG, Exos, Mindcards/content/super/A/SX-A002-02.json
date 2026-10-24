@@ -1,0 +1,93 @@
+{
+  "id": "SX-A002-02",
+  "skill_id": "A002",
+  "skill_ids": [
+    "A002",
+    "A001"
+  ],
+  "school_level": "CP",
+  "title": "La course de la kermesse",
+  "contexte": "À la kermesse de l'école, les enfants font une course autour de la cour. Chaque coureur porte un dossard avec un numéro.\n\nLéo a le dossard 47.\nInès a le dossard 74.\nSami a le dossard 52.\n\nLes coureurs partent par groupes. Voici le premier groupe, un rond pour chaque enfant :\n● ● ● ● ● ● ● ●\n\nLe maître donne le départ avec un sifflet. Il fait beau, et toute l'école est dans la cour. La course dure 10 minutes. À l'arrivée, chaque coureur reçoit une médaille. Les parents applaudissent derrière une corde.",
+  "image": null,
+  "duree_estimee_min": 8,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A001",
+      "statement": "Combien d'enfants partent dans le premier groupe ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "unit": "enfants",
+        "accepted": [
+          "8 enfants",
+          "huit",
+          "huit enfants"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On compte les ronds un par un, sans en oublier et sans compter deux fois le même.",
+        "On compte : 1, 2, 3, 4, 5, 6, 7, 8. **8 enfants** partent dans le premier groupe."
+      ],
+      "hint": "Touche chaque rond du doigt en comptant."
+    },
+    {
+      "key": "q2",
+      "skill_id": "A002",
+      "statement": "Les enfants du premier groupe ont des dossards qui se suivent. Le premier enfant du groupe est Léo, avec le dossard 47. Quel est le dossard du dernier enfant du groupe ?",
+      "type": "numerique",
+      "answer": {
+        "value": 54,
+        "accepted": [
+          "le dossard 54",
+          "dossard 54",
+          "le 54",
+          "cinquante-quatre"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On dit un numéro pour chaque enfant du groupe, donc pour chaque rond, en commençant par celui de Léo, 47.",
+        "47, 48, 49, 50, 51, 52, 53, 54 : après 49, on passe à la dizaine suivante, 50.",
+        "On a dit 8 numéros, un pour chaque enfant. Le dernier enfant a le dossard **54**."
+      ],
+      "hint": "Touche chaque rond du doigt en disant un numéro, en commençant par celui de Léo."
+    },
+    {
+      "key": "q3",
+      "skill_id": "A002",
+      "statement": "Noé a un dossard dont le numéro est plus grand que celui de Sami et plus petit que celui d'Inès. Quel peut être le numéro de Noé ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "49",
+          "misconception": "49 n'a que 4 dizaines : il est plus petit que 52, le numéro de Sami."
+        },
+        {
+          "key": "b",
+          "text": "80",
+          "misconception": "80 a 8 dizaines : il est plus grand que 74, le numéro d'Inès."
+        },
+        {
+          "key": "c",
+          "text": "61",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le numéro de Noé est plus grand que 52 et plus petit que 74.",
+        "61 a 6 dizaines : c'est plus que les 5 dizaines de 52, et moins que les 7 dizaines de 74.",
+        "Le numéro de Noé peut être **61**."
+      ],
+      "hint": "Cherche un nombre qui se place entre le numéro de Sami et le numéro d'Inès."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours préparatoire, Les nombres entiers : « Les connaissances et les savoir-faire attendus concernent les nombres entiers jusqu'à cent. »"
+}

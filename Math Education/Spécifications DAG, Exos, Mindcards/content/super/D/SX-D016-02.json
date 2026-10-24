@@ -1,0 +1,119 @@
+{
+  "id": "SX-D016-02",
+  "skill_id": "D016",
+  "skill_ids": [
+    "D016",
+    "B013",
+    "P003"
+  ],
+  "school_level": "CE1",
+  "title": "La boutique du quartier",
+  "contexte": "À la sortie de l'école, Sami et sa sœur Inès passent à la petite boutique du quartier. Le marchand a écrit ses prix sur une affiche :\nun sachet de bonbons : 45 centimes ;\nune sucette : 30 centimes ;\nun ballon : 4 € et 5 centimes ;\nun yoyo : 4,50 € ;\nune bande dessinée : 6 €.\n\nSami a deux billets de 5 €. Inès a une tirelire en forme de cochon, mais elle l'a laissée à la maison. La boutique ferme à 19 heures. Le marchand connaît bien les enfants du quartier.\n\nRappel : 100 centimes font 1 €.",
+  "image": null,
+  "duree_estimee_min": 10,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "D016",
+      "statement": "Écris le prix du sachet de bonbons en euros, avec une virgule.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.45,
+        "unit": "€",
+        "accepted": [
+          "0,45 €",
+          "0,45 euro",
+          "0,45 euros",
+          "0,45€"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le sachet coûte 45 centimes : 0 euro et 45 centimes.",
+        "Avec une virgule, on écrit les euros à gauche et les centimes à droite : 0,45.",
+        "Le sachet de bonbons coûte **0,45 €**."
+      ],
+      "hint": "Combien d'euros entiers y a-t-il dans 45 centimes ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "B013",
+      "statement": "Inès achète un sachet de bonbons et une sucette. Combien de centimes paie-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 75,
+        "unit": "centimes",
+        "accepted": [
+          "75 centimes",
+          "75 c",
+          "soixante-quinze centimes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On ajoute les deux prix : 45 + 30.",
+        "45 + 30 : on ajoute 3 dizaines, 45, 55, 65, 75.",
+        "Inès paie **75 centimes**."
+      ],
+      "hint": "Ajoute les dizaines de 30 à 45."
+    },
+    {
+      "key": "q3",
+      "skill_id": "P003",
+      "statement": "Sami paie la bande dessinée avec ses deux billets de 5 €. Combien d'euros le marchand lui rend-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4,
+        "unit": "€",
+        "accepted": [
+          "4 €",
+          "4 euros",
+          "quatre euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Deux billets de 5 €, c'est 5 € + 5 € = 10 €.",
+        "La bande dessinée coûte 6 €. De 6 jusqu'à 10, on avance de 4.",
+        "Le marchand rend **4 €** à Sami."
+      ],
+      "hint": "Combien d'euros Sami donne-t-il en tout ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "D016",
+      "statement": "Lequel de ces trois objets est le moins cher : le ballon, le yoyo ou la bande dessinée ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le ballon",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Le yoyo",
+          "misconception": "L'élève ne compare que les euros : le yoyo et le ballon coûtent tous les deux 4 € et quelque chose. Il faut aussi comparer les centimes : le yoyo coûte 4 € et 50 centimes, le ballon 4 € et 5 centimes."
+        },
+        {
+          "key": "c",
+          "text": "La bande dessinée",
+          "misconception": "6 € s'écrit sans centimes, mais ce n'est pas un petit prix : 6 €, c'est plus que 4 € et des centimes."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le ballon coûte 4 € et 5 centimes, c'est-à-dire 4,05 €. Le yoyo coûte 4,50 €, c'est-à-dire 4 € et 50 centimes. La bande dessinée coûte 6 €.",
+        "La bande dessinée est la plus chère : 6 €, c'est plus que 4 € et quelques centimes.",
+        "Le ballon et le yoyo coûtent tous les deux 4 € et des centimes : 5 centimes, c'est moins que 50 centimes.",
+        "Le moins cher est **le ballon**."
+      ],
+      "hint": "Écris les trois prix de la même façon, en euros et en centimes."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours élémentaire première année, La monnaie : « L'élève sait ordonner quatre prix dans l'ordre croissant ou décroissant, quelles que soient les écritures de ces prix. »"
+}

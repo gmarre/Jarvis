@@ -1,0 +1,134 @@
+{
+  "id": "SX-D016-04",
+  "skill_id": "D016",
+  "skill_ids": [
+    "D016",
+    "G001",
+    "P003"
+  ],
+  "school_level": "CE1",
+  "title": "Les stands de la kermesse",
+  "contexte": "Pour la kermesse, les stands sont installés dans la cour de l'école. L'image montre le plan de la cour, vu de dessus.\n\nVoici les prix affichés sur les stands :\nun ticket de pêche à la ligne : 2 € ;\nune crêpe : 1,20 € ;\nun jus de pomme, à la buvette : 80 centimes ;\nun maquillage : 1 € et 50 centimes ;\nun livre d'occasion : 3 €.\n\nMalo a un billet de 10 €. La kermesse dure tout l'après-midi, et un orchestre joue à 5 heures.\n\nRappel : 100 centimes font 1 €.",
+  "image": "figures/SX-D016-04",
+  "duree_estimee_min": 10,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G001",
+      "statement": "Sur le plan, quel stand est juste en dessous de la pêche à la ligne ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La buvette",
+          "misconception": "La buvette est à droite de la pêche à la ligne, pas en dessous."
+        },
+        {
+          "key": "b",
+          "text": "Les livres",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Le maquillage",
+          "misconception": "Le maquillage est en dessous de la buvette, pas de la pêche à la ligne."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "On trouve la pêche à la ligne sur le plan, puis on descend.",
+        "Juste en dessous de la pêche à la ligne, il y a le stand de **livres**."
+      ],
+      "hint": "Pose ton doigt sur la pêche à la ligne, puis descends sur le plan."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P003",
+      "statement": "Malo achète 3 tickets de pêche à la ligne. Il paie avec son billet de 10 €. Combien d'euros lui rend-on ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4,
+        "unit": "€",
+        "accepted": [
+          "4 €",
+          "4 euros",
+          "quatre euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "3 tickets à 2 € : 2 € + 2 € + 2 € = 6 €.",
+        "Malo donne 10 €. De 6 jusqu'à 10, on avance de 4.",
+        "On lui rend **4 €**."
+      ],
+      "hint": "Calcule d'abord le prix des 3 tickets."
+    },
+    {
+      "key": "q3",
+      "skill_id": "D016",
+      "statement": "Écris le prix d'un maquillage en euros, avec une virgule.",
+      "type": "numerique",
+      "answer": {
+        "value": 1.5,
+        "unit": "€",
+        "accepted": [
+          "1,50 €",
+          "1,50 euro",
+          "1,50 euros",
+          "1,5 €",
+          "1,50€"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Un maquillage coûte 1 € et 50 centimes.",
+        "Avec une virgule : les euros à gauche, les centimes à droite. 50 centimes s'écrivent 50.",
+        "Un maquillage coûte **1,50 €**."
+      ],
+      "hint": "À gauche de la virgule, les euros ; à droite, les centimes."
+    },
+    {
+      "key": "q4",
+      "skill_id": "D016",
+      "statement": "Qu'est-ce qui coûte le plus cher : un ticket de pêche, une crêpe, un jus de pomme ou un maquillage ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Un jus de pomme",
+          "misconception": "L'élève voit le nombre 80, plus grand que 2. Mais 80 compte des centimes : le jus coûte moins de 1 €."
+        },
+        {
+          "key": "b",
+          "text": "Un ticket de pêche",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Un maquillage",
+          "misconception": "L'élève voit 1 € et 50 centimes et pense à 150, plus grand que 2. Mais 1 € et 50 centimes, c'est moins que 2 €."
+        },
+        {
+          "key": "d",
+          "text": "Une crêpe",
+          "misconception": "L'élève lit 1,20 et pense à 120. Mais 1,20 €, c'est 1 € et 20 centimes : moins que 2 €."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "On écrit les quatre prix en euros et en centimes : ticket 2 € ; crêpe 1 € et 20 centimes ; jus 0 € et 80 centimes ; maquillage 1 € et 50 centimes.",
+        "On compare d'abord les euros : le ticket coûte 2 €, les autres coûtent 1 € et quelques centimes, ou moins de 1 €.",
+        "Le plus cher est **le ticket de pêche**."
+      ],
+      "hint": "Compare d'abord les euros, puis les centimes."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours élémentaire première année, La monnaie : « Connaitre le sens de l'écriture à virgule d'une somme d'argent. »"
+}

@@ -1,0 +1,106 @@
+{
+  "id": "SX-P001-02",
+  "skill_id": "P001",
+  "skill_ids": [
+    "P001",
+    "A002"
+  ],
+  "school_level": "CP",
+  "title": "Les haricots de la classe",
+  "contexte": "En classe, les CP font pousser des haricots dans neuf pots, sur le rebord de la fenêtre.\n\nAu bout de trois semaines, les élèves mesurent la tige de leur haricot.\nLa tige du haricot de Lina mesure 12 cm.\nLa tige du haricot de Noé mesure 21 cm.\n\nSur l'image, la tige du haricot de Tom est le segment AB. Tom l'a posée sur sa règle.\n\nLes haricots sont arrosés le lundi et le jeudi. Dans un mois, les élèves les planteront dans le jardin.",
+  "image": "figures/SX-P001-02",
+  "duree_estimee_min": 8,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A002",
+      "statement": "Qui a la tige la plus longue : Lina ou Noé ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Lina",
+          "misconception": "L'élève compare les unités : 2 est plus grand que 1. Mais on compare d'abord les dizaines : 21 a 2 dizaines, 12 n'en a qu'une."
+        },
+        {
+          "key": "b",
+          "text": "Noé",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Leurs tiges ont la même longueur.",
+          "misconception": "12 et 21 s'écrivent avec les mêmes chiffres, mais pas à la même place : ce ne sont pas les mêmes longueurs."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "La tige de Lina mesure 12 cm : 1 dizaine et 2 unités. Celle de Noé mesure 21 cm : 2 dizaines et 1 unité.",
+        "On compare d'abord les dizaines : 2 dizaines, c'est plus que 1 dizaine.",
+        "21 est plus grand que 12 : c'est **Noé** qui a la tige la plus longue."
+      ],
+      "hint": "Compare d'abord le chiffre des dizaines."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P001",
+      "statement": "La tige du haricot de Lina tiendrait-elle tout entière sur la règle de Tom ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Non : la règle s'arrête en face du 11, au bout B de la tige de Tom.",
+          "misconception": "L'élève prend le bout de la tige de Tom pour le bout de la règle. La règle continue après B : ses graduations vont de 0 à 13."
+        },
+        {
+          "key": "b",
+          "text": "Oui : la règle de Tom mesure 13 cm, plus que les 12 cm de la tige de Lina.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Non : la règle mesure 12 cm, la tige de Lina dépasserait.",
+          "misconception": "L'élève compte les nombres écrits après le 0 sans regarder le dernier : la règle va jusqu'à 13. Une tige de 12 cm tient dessus."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Sur l'image, les graduations de la règle vont de 0 à 13 : la règle mesure 13 cm.",
+        "La tige de Lina mesure 12 cm, et 12 est plus petit que 13.",
+        "La tige de Lina tiendrait tout entière sur la règle : la réponse juste est **oui**."
+      ],
+      "hint": "Regarde le dernier nombre écrit sur la règle."
+    },
+    {
+      "key": "q3",
+      "skill_id": "P001",
+      "statement": "Combien de centimètres mesure la tige de Tom ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "unit": "cm",
+        "accepted": [
+          "8 cm",
+          "8 centimètres",
+          "huit",
+          "huit centimètres"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le bout A n'est pas en face du 0 de la règle : il est en face du 3. Le bout B est en face du 11.",
+        "On compte les espaces d'un centimètre entre A et B : de 3 à 4, de 4 à 5… jusqu'à 11. Il y en a 8.",
+        "La tige de Tom mesure **8 cm**. Lire 11 serait une erreur : la règle n'est pas posée avec son 0 sur le bout A."
+      ],
+      "hint": "Regarde en face de quel nombre se trouve chaque bout de la tige."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours préparatoire, Grandeurs et mesures, Les longueurs : « Savoir mesurer la longueur d'un segment en utilisant une règle graduée. »"
+}
