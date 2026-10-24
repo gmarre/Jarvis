@@ -877,8 +877,11 @@ function algebreJuste(forme: FormeAttendue, attendu: string, raw: string, variab
   if (forme === 'solutions') {
     // « 2, 4, 6 » : une virgule suivie d'une espace separe des issues (etape
     // 10) ; sans espace, « 2,5 » reste un decimal. Lue avant texteAlgebrique,
-    // qui retire les espaces.
-    const enListe = (t: string) => texteAlgebrique(t.replace(/,\s+/g, ' ; '))
+    // qui retire les espaces. « 1,2,3 » sans espace est aussi une liste : aucun
+    // decimal n'a deux virgules (releve par la relecture de l'etape 10).
+    const entiersAccoles = /^[\s{]*[-−]?\d+(?:,[-−]?\d+){2,}[\s}]*$/
+    const enListe = (t: string) =>
+      texteAlgebrique(entiersAccoles.test(t) ? t.replace(/,/g, ' ; ') : t.replace(/,\s+/g, ' ; '))
     const a = lireSolutions(enListe(raw))
     const b = lireSolutions(enListe(attendu))
     return a !== null && b !== null && a.length === b.length && a.every((v, k) => egaux(v, b[k], tolerance))

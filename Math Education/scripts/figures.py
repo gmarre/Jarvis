@@ -3743,10 +3743,15 @@ def _arbre(p: dict) -> tuple[str, str]:
     haut = 30 if titres else 12
     x_racine = 14.0
     w_issues = 0.0
+    marge = 18.0
     if issues:
         w_issues = max(_largeur_texte("".join(noeuds[i][1] for i in _chemin_vers(noeuds, f)), 12)
                        for f in feuilles) + 14
-    col = (L - x_racine - 18 - w_issues) / D
+    else:
+        # Sans colonne d'issues, la derniere epreuve est centree pres du bord : un nom
+        # de 6 caracteres (« Yaourt ») y depassait les 360 px sans refus.
+        marge = max(marge, max(_largeur_texte(noeuds[f][1], taille) for f in feuilles) / 2 + 4)
+    col = (L - x_racine - marge - w_issues) / D
     X = {}
     Ypos = {}
     for rang, f in enumerate(feuilles):

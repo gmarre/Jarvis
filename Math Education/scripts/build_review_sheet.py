@@ -64,7 +64,7 @@ def court(t: str, n: int) -> str:
 def mots(t: str) -> int:
     # Les rangees de ● ou ○ sont une figure (collection a denombrer), pas du texte
     # a lire : chaque point comptait pour un mot et gonflait la charge de lecture.
-    t = re.sub(r"[●○]", " ", re.sub(r"\$[^$]*\$", " X ", t))
+    t = re.sub(r"[●○]", " ", re.sub(r"\$\$.*?\$\$|\$[^$]*\$", " X ", t, flags=re.S))
     return len(re.findall(r"\S+", t))
 
 

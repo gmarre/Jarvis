@@ -1073,7 +1073,9 @@ PLAFOND_MOTS = {"CP": 15, "CE1": 20, "CE2": 25, "CM1": 30, "CM2": 30}
 
 
 def _mots(texte: str) -> int:
-    t = re.sub(r"[●○]", " ", re.sub(r"\$[^$]*\$", " X ", texte))
+    # Un bloc $$...$$ (tableau) est une formule : sans cette alternative, chaque
+    # case du tableau comptait pour un mot.
+    t = re.sub(r"[●○]", " ", re.sub(r"\$\$.*?\$\$|\$[^$]*\$", " X ", texte, flags=re.S))
     return len(re.findall(r"\S+", t))
 
 
