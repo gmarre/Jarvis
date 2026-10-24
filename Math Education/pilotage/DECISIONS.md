@@ -160,6 +160,8 @@
   3. Le compteur de mots du validateur compte un bloc `$$…$$` (tableau) pour un mot ; les tableaux s'écrivent en `$$\begin{array}…$$`.
   4. Taux de bloquants de 8,3 % (au-dessus de 5 %) : la consigne reçoit les leçons des relectures (données comparées simplifiées et par valeurs dérivées, courbes de fréquences réalisables, forme d'écriture en QCM) avant les cartes, les défis et les super exercices ; les lots déjà écrits sont corrigés par leurs relecteurs, sans réécriture.
   6. Données reprises (cartes, défis, super exercices) : le critère est qu'aucune série, aucun couple de même rôle (2 ou 3 données d'une même phrase, ligne de tableau ou calcul, comparés simplifiés et dans les deux ordres) ni aucune valeur dérivée ne permette de répondre à un exercice ou à un test ; les paires de petits entiers isolés ne comptent pas. Nombres écrits en lettres, très grands nombres ou exemples artificiels pour esquiver la règle : refusés (les rédacteurs des cartes l'avaient sur-appliquée).
+  7. Cartes défi : les règles centrales qui tranchent seules un exercice ou un test restent aux cartes mentales (K004, K006, K042, K043, K045, L004, L016, L024, L037, L040), comme à l'étape 9 ; la liste « fréquences simples, angles multiples de 30° ou 45° » du brief des défis guide le calcul de tête sans être limitative (une fréquence observée de L037, L040, L024 n'est pas simple par nature).
+  8. Lien L036 ← A011 (pair, impair), relevé par le rédacteur des défis D10c.
   5. `diagramme_circulaire` sans option de couleur par secteur : les roues portent des noms (fruits, animaux) ; option à ajouter si les cartes ou les super exercices en ont besoin.
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
