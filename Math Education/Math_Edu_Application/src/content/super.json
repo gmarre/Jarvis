@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 443
+    "total_super": 452
   },
   "super": [
     {
@@ -4402,6 +4402,147 @@
             "Les diviseurs communs sont 1 et 3. La plus grande longueur est **3 dm** : 4 morceaux dans la bande de 12 dm, 9 dans celle de 27 dm."
           ],
           "hint": "Cherche les diviseurs de chaque longueur, puis ceux qu'elles ont en commun."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Les nombres entiers : « Déterminer les diviseurs communs à deux nombres entiers inférieurs ou égaux à 30 »"
+    },
+    {
+      "id": "SX-A027-03",
+      "skill_id": "A027",
+      "skill_ids": [
+        "A027",
+        "K039",
+        "C004"
+      ],
+      "school_level": "CM2",
+      "title": "Les olympiades des CM2",
+      "contexte": "Le vendredi 26 juin, l'école Jean-Moulin organise ses olympiades de fin d'année pour ses deux classes de CM2. Les élèves passent la matinée au stade et l'après-midi au gymnase ; la journée se termine par une remise de médailles et un spectacle de la chorale, devant les familles.\n\n**Document 1 : les inscriptions.** Le tableau donne, pour chaque épreuve, le nombre d'élèves inscrits dans chaque classe. Tous les élèves courent le relais.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Épreuve} & \\text{CM2 A} & \\text{CM2 B} \\\\ \\hline \\text{Relais} & 28 & 24 \\\\ \\hline \\text{Lancer} & 17 & 12 \\\\ \\hline \\text{Saut} & 10 & 15 \\\\ \\hline \\text{Course} & 21 & 14 \\\\ \\hline \\end{array}$$\n\n**Document 2 : la chorale.** Le quart des élèves du CM2 A chantent dans la chorale.\n\n**Document 3 : les équipes de relais.** La maîtresse veut former des équipes qui ont toutes la même composition : le même nombre d'élèves du CM2 A et le même nombre d'élèves du CM2 B. Chaque élève est dans une équipe, et il y a au moins deux équipes.\n\n**Document 4 : les entraînements de juin.** L'atelier de relais a lieu tous les 4 jours et l'atelier de lancer tous les 6 jours. Les deux ateliers ont eu lieu ensemble le lundi 1er juin. L'école a acheté 60 médailles, et la remise commence à 16 h 15.",
+      "image": null,
+      "duree_estimee_min": 20,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "D'après le document 1, combien d'élèves du CM2 B courent le relais ?",
+          "type": "numerique",
+          "answer": {
+            "value": 24,
+            "unit": "élèves",
+            "accepted": [
+              "24 élèves",
+              "vingt-quatre"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On lit la ligne « Relais » et la colonne « CM2 B ».",
+            "La case contient **24** : 24 élèves du CM2 B courent le relais."
+          ],
+          "hint": "Pose un doigt sur la ligne du relais et un autre sur la colonne du CM2 B."
+        },
+        {
+          "key": "q2",
+          "skill_id": "C004",
+          "statement": "Combien d'élèves du CM2 A chantent dans la chorale ?",
+          "type": "numerique",
+          "answer": {
+            "value": 7,
+            "unit": "élèves",
+            "accepted": [
+              "7 élèves",
+              "sept"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Tous les élèves courent le relais : le CM2 A compte donc 28 élèves (document 1).",
+            "Le quart de 28 : on partage 28 en 4 parts égales, $28 \\div 4 = 7$.",
+            "**7 élèves** du CM2 A chantent dans la chorale."
+          ],
+          "hint": "Combien d'élèves le CM2 A compte-t-il ? Prends-en le quart."
+        },
+        {
+          "key": "q3",
+          "skill_id": "K039",
+          "statement": "Combien d'élèves du CM2 A ne sont pas inscrits au saut ?",
+          "type": "numerique",
+          "answer": {
+            "value": 18,
+            "unit": "élèves",
+            "accepted": [
+              "18 élèves",
+              "dix-huit"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le CM2 A compte 28 élèves (ligne du relais), et 10 sont inscrits au saut.",
+            "$28 - 10 = 18$.",
+            "**18 élèves** du CM2 A ne sont pas inscrits au saut."
+          ],
+          "hint": "Combien d'élèves compte le CM2 A, et combien sont inscrits au saut ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "A027",
+          "statement": "Après le 1er juin, quel est le premier jour de juin où les deux ateliers ont de nouveau lieu ensemble ?",
+          "type": "numerique",
+          "answer": {
+            "value": 13,
+            "unit": "juin",
+            "accepted": [
+              "13 juin",
+              "le 13 juin",
+              "le 13",
+              "13"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Les deux ateliers ont de nouveau lieu ensemble après un nombre de jours qui est à la fois un multiple de 4 et un multiple de 6.",
+            "Multiples de 4 : 4, 8, 12, 16… Multiples de 6 : 6, 12, 18… Le premier multiple commun est 12.",
+            "12 jours après le 1er juin : $1 + 12 = 13$. Les ateliers ont de nouveau lieu ensemble le **13 juin**."
+          ],
+          "hint": "Écris les premiers multiples de 4 et de 6 : lequel est dans les deux listes ?"
+        },
+        {
+          "key": "q5",
+          "skill_id": "A027",
+          "statement": "Quelle liste donne tous les nombres d'équipes de relais possibles ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "2 ; 4",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "2 ; 3 ; 4 ; 6 ; 8 ; 12 ; 24",
+              "misconception": "L'élève prend tous les diviseurs de 24, sauf 1, sans regarder le CM2 A. Or avec 3, 6, 8, 12 ou 24 équipes, les 28 élèves du CM2 A ne se partagent pas également : 28 n'est un multiple ni de 3 ni de 8."
+            },
+            {
+              "key": "c",
+              "text": "1 ; 2 ; 4",
+              "misconception": "Ce sont bien les diviseurs communs de 28 et de 24, mais la maîtresse veut au moins deux équipes : une seule équipe ne convient pas."
+            },
+            {
+              "key": "d",
+              "text": "4",
+              "misconception": "4 est le plus grand nombre d'équipes possible, mais pas le seul : avec 2 équipes, elles ont aussi toutes la même composition."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Pour que toutes les équipes aient la même composition, le nombre d'équipes doit partager les 28 élèves du CM2 A et les 24 élèves du CM2 B sans reste : c'est un diviseur commun de 28 et de 24.",
+            "Diviseurs de 28 : 1, 2, 4, 7, 14, 28. Diviseurs de 24 : 1, 2, 3, 4, 6, 8, 12, 24. Diviseurs communs : 1, 2 et 4.",
+            "Il faut au moins deux équipes : on écarte 1. Les nombres d'équipes possibles sont **2 ; 4**."
+          ],
+          "hint": "Le nombre d'équipes doit diviser le nombre d'élèves de chaque classe."
         }
       ],
       "review_status": "relu_agent",
@@ -11479,6 +11620,168 @@
             "Le programme est **« multiplier par 4, puis multiplier par 2, puis ajouter 8 »**."
           ],
           "hint": "Que faut-il doubler, et qu'est-ce qui n'est compté qu'une fois ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Algèbre : « Exécuter ou produire un programme de calcul »"
+    },
+    {
+      "id": "SX-B058-03",
+      "skill_id": "B058",
+      "skill_ids": [
+        "B058",
+        "K039",
+        "P014"
+      ],
+      "school_level": "CM2",
+      "title": "Les canoës de la rivière",
+      "contexte": "Pendant leur séjour de fin d'année, les 24 élèves de CM2 de Mme Royer descendent la rivière en canoë, deux élèves par canoë. Ils dorment trois nuits dans un gîte près du village, et la descente en canoë est le grand moment du séjour. Mme Royer compare les deux bases nautiques qui louent des canoës au bord de la rivière.\n\n**Document 1 : la base des Aulnes.** « Location d'un canoë : 6 € par heure, et 4 € pour les deux gilets de sauvetage, quel que soit le nombre d'heures. »\n\n**Document 2 : la base des Saules.** Elle n'affiche pas son tarif, mais elle montre ce qu'ont payé des clients pour un canoë, selon la durée de la location.\n\n$$\\begin{array}{|l|c|c|c|c|} \\hline \\text{Heures} & 1 & 2 & 3 & 5 \\\\ \\hline \\text{Prix (euros)} & 11 & 14 & 17 & 23 \\\\ \\hline \\end{array}$$\n\n**Document 3 : le programme de la journée.** Le car arrive à la base à 9 h 15. Les élèves mettent leur gilet et embarquent 25 minutes plus tard. Les canoës sont loués pour 3 heures. Entre les deux bases, la rivière fait 14 km, et le pique-nique aura lieu sur une plage de galets, à mi-chemin. Un moniteur diplômé accompagne le groupe sur l'eau, et chaque élève sait nager.",
+      "image": null,
+      "duree_estimee_min": 20,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "D'après le document 2, combien coûte une location de 5 heures à la base des Saules ?",
+          "type": "numerique",
+          "answer": {
+            "value": 23,
+            "unit": "€",
+            "accepted": [
+              "23 €",
+              "23 euros",
+              "23€"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On lit la colonne « 5 » du tableau.",
+            "La case du prix contient **23** : 5 heures coûtent 23 €."
+          ],
+          "hint": "Cherche la colonne des 5 heures."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P014",
+          "statement": "À quelle heure les élèves doivent-ils rendre les canoës ?",
+          "type": "texte",
+          "answer": {
+            "value": "12 h 40",
+            "accepted": [
+              "12h40",
+              "12:40",
+              "12 h 40 min",
+              "12 heures 40",
+              "12 heures 40 minutes",
+              "à 12 h 40"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les élèves embarquent 25 minutes après 9 h 15 : 9 h 15 + 25 min = 9 h 40.",
+            "Les canoës sont loués pour 3 heures : 9 h 40 + 3 h = 12 h 40.",
+            "Ils doivent rendre les canoës à **12 h 40**."
+          ],
+          "hint": "Calcule d'abord l'heure du départ sur l'eau."
+        },
+        {
+          "key": "q3",
+          "skill_id": "B058",
+          "statement": "Quel programme donne le prix, en euros, d'une location à la base des Aulnes, à partir du nombre d'heures ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Ajouter 4 au nombre d'heures, puis multiplier le résultat par 6.",
+              "misconception": "Les instructions sont dans le mauvais ordre : ce programme fait payer les gilets 6 fois. Pour 1 heure, il donne 30 € au lieu de 10 €."
+            },
+            {
+              "key": "b",
+              "text": "Multiplier le nombre d'heures par 10.",
+              "misconception": "L'élève ajoute 6 et 4 et compte 10 € par heure. Or les 4 € des gilets ne se paient qu'une fois : 2 heures coûtent 16 €, pas 20 €."
+            },
+            {
+              "key": "c",
+              "text": "Multiplier le nombre d'heures par 6, puis ajouter 4.",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Multiplier le nombre d'heures par 6.",
+              "misconception": "L'élève oublie les gilets, qui coûtent 4 € pour chaque location."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Chaque heure coûte 6 € : on multiplie le nombre d'heures par 6.",
+            "Les gilets coûtent 4 € une seule fois, quel que soit le nombre d'heures : on ajoute 4 à la fin.",
+            "Le programme est : **multiplier le nombre d'heures par 6, puis ajouter 4**."
+          ],
+          "hint": "Que paie-t-on pour chaque heure, et que paie-t-on une seule fois ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "B058",
+          "statement": "Combien coûte un canoë pour les 3 heures de location, à la base des Aulnes ?",
+          "type": "numerique",
+          "answer": {
+            "value": 22,
+            "unit": "€",
+            "accepted": [
+              "22 €",
+              "22 euros",
+              "22€"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On multiplie le nombre d'heures par 6 : $3 \\times 6 = 18$.",
+            "On ajoute 4 pour les gilets : $18 + 4 = 22$.",
+            "Un canoë coûte **22 €** aux Aulnes pour 3 heures."
+          ],
+          "hint": "Applique le tarif du document 1 au nombre d'heures du document 3."
+        },
+        {
+          "key": "q5",
+          "skill_id": "B058",
+          "statement": "Quel programme donne le prix d'une location à la base des Saules, pour toutes les durées du tableau ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Multiplier le nombre d'heures par 6, puis ajouter 5.",
+              "misconception": "L'élève vérifie le programme sur la première colonne seulement : 1 heure donne bien 11 €. Mais 2 heures donneraient 17 €, et le tableau indique 14 €."
+            },
+            {
+              "key": "b",
+              "text": "Multiplier le nombre d'heures par 3, puis ajouter 8.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Ajouter 10 au nombre d'heures.",
+              "misconception": "Ce programme ne marche que pour 1 heure : 2 heures donneraient 12 €, et le tableau indique 14 €."
+            },
+            {
+              "key": "d",
+              "text": "Ajouter 8 au nombre d'heures, puis multiplier le résultat par 3.",
+              "misconception": "Les instructions sont dans le mauvais ordre : pour 1 heure, ce programme donne 27 €, pas 11 €."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "On teste chaque programme sur toutes les colonnes du tableau, pas sur une seule.",
+            "« Multiplier par 3, puis ajouter 8 » : $1 \\times 3 + 8 = 11$ ; $2 \\times 3 + 8 = 14$ ; $3 \\times 3 + 8 = 17$ ; $5 \\times 3 + 8 = 23$. Les quatre prix sont justes.",
+            "« Multiplier par 6, puis ajouter 5 » donne bien 11 pour 1 heure, mais $2 \\times 6 + 5 = 17$, pas 14.",
+            "Le programme des Saules est : **multiplier le nombre d'heures par 3, puis ajouter 8**."
+          ],
+          "hint": "Vérifie chaque programme sur toutes les colonnes du tableau."
         }
       ],
       "review_status": "relu_agent",
@@ -45966,6 +46269,379 @@
       "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
     },
     {
+      "id": "SX-K042-03",
+      "skill_id": "K042",
+      "skill_ids": [
+        "K042",
+        "A013",
+        "D003"
+      ],
+      "school_level": "6e",
+      "title": "Les tentes du camp scout",
+      "contexte": "Le groupe scout de la ville part camper en juillet avec **28 scouts**. Le chef choisit de nouvelles tentes dans le catalogue d'un magasin de sport. Le tableau donne, pour chacun des cinq modèles, le nombre de places, la masse en kilogrammes et le prix en euros.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Tente} & \\text{places} & \\text{kg} & \\text{euros} \\\\ \\hline \\text{Aventure} & 4 & 6{,}8 & 129 \\\\ \\hline \\text{Bivouac} & 2 & 4{,}35 & 89 \\\\ \\hline \\text{Cocon} & 4 & 5{,}9 & 145 \\\\ \\hline \\text{Dune} & 5 & 7{,}2 & 159 \\\\ \\hline \\text{Étoile} & 4 & 5{,}25 & 112 \\\\ \\hline \\end{array}$$\n\nLes scouts portent les tentes dans leur sac pendant les randonnées : le chef veut des tentes de 4 places au moins, qui pèsent moins de 6 kg. Toutes les tentes achetées seront du même modèle, et toutes seront pleines. Le camp durera douze jours, au bord d'un lac.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "A013",
+          "statement": "Les 28 scouts dorment dans des tentes du même modèle, toutes pleines. Lequel de ces nombres de places ne convient pas ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "2 places",
+              "misconception": "$28 = 2 \\times 14$ : 14 tentes de 2 places logent exactement les 28 scouts."
+            },
+            {
+              "key": "b",
+              "text": "4 places",
+              "misconception": "$28 = 4 \\times 7$ : 7 tentes de 4 places logent exactement les 28 scouts."
+            },
+            {
+              "key": "c",
+              "text": "5 places",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les tentes sont toutes pleines : le nombre de places d'une tente doit être un diviseur de 28.",
+            "$28 = 2 \\times 14$ et $28 = 4 \\times 7$ : 2 et 4 sont des diviseurs de 28.",
+            "28 n'est pas dans la table de 5 : 5 n'est pas un diviseur de 28. **5 places** ne convient pas."
+          ],
+          "hint": "Le nombre de places doit-il diviser 28 ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "D003",
+          "statement": "Quelle tente est la plus légère ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Étoile",
+              "misconception": "L'élève compare les chiffres après la virgule comme des entiers : 25 est plus petit que 35. Or 5,25 a 5 unités et 4,35 n'en a que 4 : 4,35 est plus petit."
+            },
+            {
+              "key": "b",
+              "text": "Bivouac",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Cocon",
+              "misconception": "L'élève croit qu'un nombre avec un seul chiffre après la virgule est plus petit. Or 5,9 a 5 unités, plus que 4,35."
+            },
+            {
+              "key": "d",
+              "text": "Aventure",
+              "misconception": "L'élève confond la plus légère avec la moins chère ou se trompe de colonne : Aventure pèse 6,8 kg."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 2,
+          "solution_steps": [
+            "On compare les masses : 6,8 ; 4,35 ; 5,9 ; 7,2 ; 5,25. On regarde d'abord la partie entière.",
+            "Une seule masse a 4 pour partie entière : 4,35 kg, c'est la plus petite.",
+            "La tente la plus légère est **Bivouac**."
+          ],
+          "hint": "Compare d'abord les parties entières des masses."
+        },
+        {
+          "key": "q3",
+          "skill_id": "K042",
+          "statement": "Combien de modèles pèsent moins de 6 kg ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3,
+            "unit": "modèles",
+            "accepted": [
+              "3 modèles",
+              "trois",
+              "3 tentes"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On garde les lignes dont la masse est plus petite que 6 : partie entière 4 ou 5.",
+            "Bivouac (4,35 kg), Cocon (5,9 kg) et Étoile (5,25 kg) pèsent moins de 6 kg ; Aventure (6,8 kg) et Dune (7,2 kg) pèsent plus.",
+            "**3 modèles** pèsent moins de 6 kg."
+          ],
+          "hint": "Barre les lignes dont la masse dépasse 6 kg."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K042",
+          "statement": "Parmi les tentes qui respectent les deux conditions du chef, il achète la moins chère, en nombre juste suffisant pour loger les 28 scouts. Combien paie-t-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 784,
+            "unit": "€",
+            "accepted": [
+              "784 €",
+              "784 euros",
+              "784€"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Condition 1 : au moins 4 places. Bivouac (2 places) est écarté.",
+            "Condition 2 : moins de 6 kg. Aventure et Dune sont écartés. Il reste Cocon (145 €) et Étoile (112 €).",
+            "La moins chère est Étoile, une tente de 4 places. Pour 28 scouts : $28 \\div 4 = 7$ tentes.",
+            "$7 \\times 112 = 784$. Le chef paie **784 €**."
+          ],
+          "hint": "Garde d'abord les lignes qui respectent les deux conditions."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+    },
+    {
+      "id": "SX-K042-04",
+      "skill_id": "K042",
+      "skill_ids": [
+        "K042",
+        "B008",
+        "E029"
+      ],
+      "school_level": "6e",
+      "title": "La salle de la boum",
+      "contexte": "Pour la boum de fin d'année, les **118 élèves** de 6e et leurs 6 professeurs principaux ont besoin d'une salle pendant 3 heures. Le tableau compare les cinq salles de la ville.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Salle} & \\text{Places} & \\text{Prix (euros)} & \\text{km} \\\\ \\hline \\text{Arc-en-ciel} & 110 & 285 & 1{,}5 \\\\ \\hline \\text{Horizon} & 150 & 396 & 3{,}2 \\\\ \\hline \\text{Lumière} & 120 & 476 & 1{,}8 \\\\ \\hline \\text{Phare} & 180 & 342 & 5 \\\\ \\hline \\text{Tilleuls} & 130 & 438 & 4{,}7 \\\\ \\hline \\end{array}$$\n\nLa colonne « Prix » donne le prix de la location pour 3 heures ; la colonne « km », la distance entre la salle et le collège.\n\nLa salle doit avoir assez de places pour tous les élèves et les professeurs, et se trouver à moins de 5 km du collège. Le prix sera partagé à parts égales entre les 4 classes de 6e. La boum aura lieu un vendredi soir de juin.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "B008",
+          "statement": "Si les 4 classes louent la salle Horizon, combien chaque classe paie-t-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 99,
+            "unit": "€",
+            "accepted": [
+              "99 €",
+              "99 euros",
+              "99€"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La salle Horizon coûte 396 € (tableau). On partage 396 en 4 parts égales.",
+            "On pose la division de 396 par 4 : $396 = 4 \\times 99$.",
+            "Chaque classe paie **99 €**."
+          ],
+          "hint": "Pose la division du prix de la salle Horizon par 4."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E029",
+          "statement": "Le prix de la salle Horizon est proportionnel à la durée. Combien coûterait-elle pour 4 heures ?",
+          "type": "numerique",
+          "answer": {
+            "value": 528,
+            "unit": "€",
+            "accepted": [
+              "528 €",
+              "528 euros",
+              "528€"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "3 heures coûtent 396 €. 1 heure, c'est 3 fois moins : $396 \\div 3 = 132$ €.",
+            "4 heures, c'est 4 fois 1 heure : $4 \\times 132 = 528$ €.",
+            "Pour 4 heures, la salle Horizon coûterait **528 €**."
+          ],
+          "hint": "Cherche d'abord le prix d'une heure."
+        },
+        {
+          "key": "q3",
+          "skill_id": "K042",
+          "statement": "La salle Arc-en-ciel est la moins chère du tableau. Respecte-t-elle les deux conditions ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Oui : elle respecte les deux conditions.",
+              "misconception": "L'élève ne compte que les élèves, ou oublie de vérifier les places : il faut 118 + 6 = 124 places, et la salle n'en a que 110."
+            },
+            {
+              "key": "b",
+              "text": "Non : elle est assez proche du collège, mais elle n'a pas assez de places.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Non : elle n'a pas assez de places, et elle est trop loin du collège.",
+              "misconception": "L'élève suppose que la salle échoue aux deux conditions. Or 1,5 km, c'est moins que 5 km : seule la condition des places n'est pas respectée."
+            },
+            {
+              "key": "d",
+              "text": "Non : elle a assez de places, mais elle est trop loin du collège.",
+              "misconception": "L'élève inverse les deux conditions : 1,5 km, c'est moins que 5 km, mais 110 places, c'est moins que les 124 personnes."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Il faut des places pour $118 + 6 = 124$ personnes : la salle Arc-en-ciel n'a que 110 places, la condition des places n'est pas respectée.",
+            "Elle est à 1,5 km du collège, moins de 5 km : la condition de distance est respectée.",
+            "**Non** : elle est assez proche, mais elle n'a pas assez de places."
+          ],
+          "hint": "Vérifie les deux conditions, l'une après l'autre, pour la salle Arc-en-ciel."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K042",
+          "statement": "Combien de salles du tableau respectent les deux conditions ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2,
+            "unit": "salles",
+            "accepted": [
+              "2 salles",
+              "deux",
+              "deux salles"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Il faut des places pour $118 + 6 = 124$ personnes : Arc-en-ciel (110 places) et Lumière (120 places) sont écartées.",
+            "Il faut moins de 5 km : Phare, à 5 km exactement, est écartée ; Horizon (3,2 km) et Tilleuls (4,7 km) conviennent.",
+            "Horizon et Tilleuls respectent les deux conditions : **2 salles**."
+          ],
+          "hint": "Calcule d'abord le nombre de personnes, puis barre les lignes qui ne conviennent pas, sans oublier les valeurs limites."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+    },
+    {
+      "id": "SX-K042-05",
+      "skill_id": "K042",
+      "skill_ids": [
+        "K042",
+        "L010",
+        "C004"
+      ],
+      "school_level": "6e",
+      "title": "Les paquets de cartes",
+      "contexte": "Au club de jeux du collège, Sami veut acheter un paquet de cartes à collectionner. Le tableau décrit les cinq paquets du magasin. Pour chaque paquet, le tableau donne le nombre de cartes, le nombre de cartes brillantes, toutes de même taille que les autres, et le prix en euros.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Paquet} & \\text{cartes} & \\text{brillantes} & \\text{euros} \\\\ \\hline \\text{Étoile} & 24 & 7 & 4{,}90 \\\\ \\hline \\text{Galaxie} & 34 & 9 & 6{,}20 \\\\ \\hline \\text{Comète} & 18 & 4 & 3{,}80 \\\\ \\hline \\text{Planète} & 20 & 2 & 5{,}60 \\\\ \\hline \\text{Nébuleuse} & 25 & 4 & 5{,}95 \\\\ \\hline \\end{array}$$\n\nSami veut un paquet d'au moins 20 cartes, qui coûte moins de 6 €. Le club se réunit le mardi, de 12 h 30 à 13 h 20, dans la salle du foyer.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "L010",
+          "statement": "Sami mélange les cartes du paquet Étoile et en tire une au hasard. Complète : il a ... chances sur 24 de tirer une carte qui n'est pas brillante. Quel nombre manque ?",
+          "type": "numerique",
+          "answer": {
+            "value": 17,
+            "accepted": [
+              "17 chances"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les 24 cartes du paquet Étoile ont la même chance d'être tirées.",
+            "7 cartes sont brillantes : $24 - 7 = 17$ cartes ne le sont pas.",
+            "Il a **17** chances sur 24 de tirer une carte qui n'est pas brillante."
+          ],
+          "hint": "Combien de cartes du paquet Étoile ne sont pas brillantes ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "C004",
+          "statement": "Le cinquième des cartes du paquet Nébuleuse sont des jokers. Combien y a-t-il de jokers dans ce paquet ?",
+          "type": "numerique",
+          "answer": {
+            "value": 5,
+            "unit": "jokers",
+            "accepted": [
+              "5 jokers",
+              "cinq"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le paquet Nébuleuse contient 25 cartes (tableau).",
+            "Le cinquième de 25 : $25 \\div 5 = 5$.",
+            "Il y a **5 jokers**."
+          ],
+          "hint": "Combien de cartes contient le paquet Nébuleuse ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "K042",
+          "statement": "Combien de paquets contiennent au moins 7 cartes brillantes ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2,
+            "unit": "paquets",
+            "accepted": [
+              "2 paquets",
+              "deux"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On garde les lignes où la colonne « brillantes » vaut 7 ou plus.",
+            "Étoile (7) et Galaxie (9) conviennent ; Comète (4), Planète (2) et Nébuleuse (4) non. Le paquet Étoile, avec exactement 7, convient : « au moins 7 » comprend 7.",
+            "**2 paquets** contiennent au moins 7 cartes brillantes."
+          ],
+          "hint": "« Au moins 7 » : 7 convient-il ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "K042",
+          "statement": "Sami a filtré le tableau avec ses deux conditions et n'a gardé que les paquets Étoile et Nébuleuse. Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Sami ne s'est pas trompé.",
+              "misconception": "Le paquet Planète a 20 cartes : « au moins 20 » comprend 20. Il respecte aussi le prix, 5,60 € : il fallait le garder."
+            },
+            {
+              "key": "b",
+              "text": "Sami a gardé à tort le paquet Nébuleuse, qui coûte plus de 6 €.",
+              "misconception": "5,95 € est moins que 6 € : 5,95 a 5 unités. Le paquet Nébuleuse respecte la condition du prix."
+            },
+            {
+              "key": "c",
+              "text": "Sami a oublié le paquet Galaxie.",
+              "misconception": "Galaxie coûte 6,20 €, plus que 6 € : il ne respecte pas la condition du prix."
+            },
+            {
+              "key": "d",
+              "text": "Sami a écarté à tort le paquet Planète.",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Condition 1 : au moins 20 cartes. Comète (18 cartes) est écarté ; Planète, avec 20 cartes, convient.",
+            "Condition 2 : moins de 6 €. Galaxie (6,20 €) est écarté ; Nébuleuse (25 cartes, 5,95 €) convient.",
+            "Il fallait garder Étoile, Planète et Nébuleuse : **Sami a écarté Planète à tort**."
+          ],
+          "hint": "Vérifie les deux conditions pour chaque paquet, en faisant attention aux valeurs limites."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+    },
+    {
       "id": "SX-K043-01",
       "skill_id": "K043",
       "skill_ids": [
@@ -48099,6 +48775,221 @@
       "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Savoir que la probabilité d'un évènement est un nombre compris entre 0 et 1 »"
     },
     {
+      "id": "SX-L006-02",
+      "skill_id": "L006",
+      "skill_ids": [
+        "L006",
+        "K039",
+        "C004"
+      ],
+      "school_level": "6e",
+      "title": "La boîte de chocolats",
+      "contexte": "Pour Noël, Léa reçoit une boîte de **40 chocolats**, tous emballés dans le même papier doré : on ne peut pas savoir lequel on prend avant de l'ouvrir. Le tableau donne le nombre de chocolats de chaque sorte.\n\n$$\\begin{array}{|l|c|c|c|c|} \\hline \\text{Sorte} & \\text{Lait} & \\text{Noir} & \\text{Blanc} & \\text{Praliné} \\\\ \\hline \\text{Nombre} & 15 & 11 & 6 & 8 \\\\ \\hline \\end{array}$$\n\nLe quart des chocolats de la boîte contiennent une noisette entière. La boîte pèse 400 g et vient d'une chocolaterie de Lyon ; Léa la partage avec son petit frère pendant les vacances.\n\nChaque fois qu'on prend un chocolat, on le prend au hasard dans la boîte.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "C004",
+          "statement": "Combien de chocolats de la boîte contiennent une noisette entière ?",
+          "type": "numerique",
+          "answer": {
+            "value": 10,
+            "unit": "chocolats",
+            "accepted": [
+              "10 chocolats",
+              "dix"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La boîte contient 40 chocolats.",
+            "Le quart de 40 : $40 \\div 4 = 10$.",
+            "**10 chocolats** contiennent une noisette entière."
+          ],
+          "hint": "Prendre le quart, c'est partager en combien de parts égales ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "K039",
+          "statement": "D'après le tableau, combien de chocolats ne sont pas au lait ?",
+          "type": "numerique",
+          "answer": {
+            "value": 25,
+            "unit": "chocolats",
+            "accepted": [
+              "25 chocolats",
+              "vingt-cinq"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La boîte contient 40 chocolats, dont 15 au lait (tableau).",
+            "$40 - 15 = 25$. On vérifie : $11 + 6 + 8 = 25$.",
+            "**25 chocolats** ne sont pas au lait."
+          ],
+          "hint": "Retire les chocolats au lait du nombre total."
+        },
+        {
+          "key": "q3",
+          "skill_id": "L006",
+          "statement": "Léa prend un chocolat dans la boîte pleine. Quelle est la probabilité qu'il soit praliné ? Donne-la sous la forme d'un nombre.",
+          "type": "numerique",
+          "answer": {
+            "value": "1/5",
+            "accepted": [
+              "8/40",
+              "0,2",
+              "2/10",
+              "20 %",
+              "4/20"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Les 40 chocolats ont la même chance d'être pris : il y a 40 issues.",
+            "8 chocolats sont pralinés (tableau) : 8 issues réalisent l'évènement.",
+            "La probabilité est $\\frac{8}{40}$, c'est-à-dire $\\frac{1}{5}$, ou 0,2."
+          ],
+          "hint": "Combien de chocolats sont pralinés, et combien y en a-t-il en tout ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "L006",
+          "statement": "Le soir, Léa a déjà mangé 3 chocolats au lait et 1 chocolat noir. Son frère prend alors un chocolat dans la boîte. Quelle est la probabilité qu'il soit au lait ?",
+          "type": "numerique",
+          "answer": {
+            "value": "1/3",
+            "accepted": [
+              "12/36",
+              "4/12",
+              "2/6",
+              "6/18",
+              "3/9"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Il reste $40 - 4 = 36$ chocolats dans la boîte : il y a 36 issues.",
+            "Il reste $15 - 3 = 12$ chocolats au lait.",
+            "La probabilité est $\\frac{12}{36}$, c'est-à-dire $\\frac{1}{3}$."
+          ],
+          "hint": "Combien de chocolats reste-t-il dans la boîte, et combien sont au lait ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"
+    },
+    {
+      "id": "SX-L006-03",
+      "skill_id": "L006",
+      "skill_ids": [
+        "L006",
+        "E033",
+        "D024"
+      ],
+      "school_level": "6e",
+      "title": "Le distributeur de balles",
+      "contexte": "À l'entrée du parc d'attractions, un distributeur vend des balles rebondissantes, toutes de la même taille. Pour 2,30 €, on tourne la poignée et une balle tombe au hasard. Une balle dorée donne droit à un tour gratuit de grande roue.\n\nChaque matin, avant l'ouverture, le gérant remplit le distributeur avec **30 balles** bien mélangées : 11 rouges, 8 bleues, 4 vertes et 7 dorées. Il le recharge ensuite dès qu'il se vide.\n\nSamedi, le parc a accueilli 3 000 visiteurs, et 630 d'entre eux ont joué une fois au distributeur. Le parc ouvre à 10 h, et les enfants font souvent la queue devant le distributeur avant d'aller au manège.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E033",
+          "statement": "Samedi, quel pourcentage des visiteurs du parc ont joué au distributeur ?",
+          "type": "numerique",
+          "answer": {
+            "value": 21,
+            "unit": "%",
+            "accepted": [
+              "21 %",
+              "21%",
+              "21 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "630 visiteurs sur 3 000 ont joué : la proportion est $\\frac{630}{3\\,000}$.",
+            "$\\frac{630}{3\\,000} = \\frac{21}{100}$, en divisant le numérateur et le dénominateur par 30.",
+            "**21 %** des visiteurs ont joué au distributeur."
+          ],
+          "hint": "Écris la proportion de joueurs avec 100 au dénominateur."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D024",
+          "statement": "Combien d'argent le distributeur a-t-il rapporté samedi ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1449,
+            "unit": "€",
+            "accepted": [
+              "1 449 €",
+              "1449 €",
+              "1 449,00 €",
+              "1449 euros",
+              "1 449 euros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "630 parties à 2,30 € : on calcule $2{,}30 \\times 630$.",
+            "On pose $23 \\times 63$ : $23 \\times 3 = 69$ et $23 \\times 60 = 1\\,380$, donc $23 \\times 63 = 1\\,449$.",
+            "$2{,}30 \\times 630 = 2{,}3 \\times 63 \\times 10 = 144{,}9 \\times 10 = 1\\,449$.",
+            "Le distributeur a rapporté **1 449 €**."
+          ],
+          "hint": "Combien de parties ont été jouées, et combien coûte une partie ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "L006",
+          "statement": "Le matin, le premier visiteur tourne la poignée. Quelle est la probabilité qu'il obtienne une balle dorée ? Donne-la sous la forme d'une fraction.",
+          "type": "numerique",
+          "answer": {
+            "value": "7/30",
+            "accepted": [
+              "14/60",
+              "7 / 30",
+              "21/90"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le matin, le distributeur contient 30 balles, qui ont toutes la même chance de tomber : il y a 30 issues.",
+            "7 balles sont dorées : 7 issues réalisent l'évènement.",
+            "La probabilité est $\\frac{7}{30}$."
+          ],
+          "hint": "Combien de balles sont dorées, sur combien ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "L006",
+          "statement": "Le gérant veut que, le matin, la probabilité d'obtenir une balle dorée soit $\\frac{1}{3}$, avec toujours 30 balles. Il remplace des balles rouges par des balles dorées. Combien de balles rouges doit-il remplacer ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3,
+            "unit": "balles",
+            "accepted": [
+              "3 balles",
+              "trois",
+              "3 balles rouges"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Avec 30 balles, une probabilité de $\\frac{1}{3}$, c'est $\\frac{10}{30}$ : il faut 10 balles dorées.",
+            "Il y en a 7 : il en faut $10 - 7 = 3$ de plus, à la place de 3 balles rouges.",
+            "On vérifie : 8 rouges, 8 bleues, 4 vertes et 10 dorées font 30 balles, et $\\frac{10}{30} = \\frac{1}{3}$.",
+            "Le gérant doit remplacer **3 balles rouges**."
+          ],
+          "hint": "Combien de balles dorées faut-il sur 30 pour une probabilité de un tiers ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"
+    },
+    {
       "id": "SX-L008-01",
       "skill_id": "L008",
       "skill_ids": [
@@ -49697,6 +50588,113 @@
             "La fréquence la plus proche de la probabilité est celle d'**Inès**."
           ],
           "hint": "Écris la fréquence de chaque élève en pourcentage, puis compare-la à environ 17 %."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+    },
+    {
+      "id": "SX-L037-02",
+      "skill_id": "L037",
+      "skill_ids": [
+        "L037",
+        "K039",
+        "E033"
+      ],
+      "school_level": "6e",
+      "title": "Le dé à huit faces",
+      "contexte": "En classe de 6e D, M. Garnier distribue des dés équilibrés à huit faces, numérotées de 1 à 8. Un lancer est réussi quand le dé montre 7 ou 8 : sur les 8 faces, 2 conviennent, et la probabilité d'un lancer réussi est $\\frac{2}{8} = \\frac{1}{4}$, soit 25 %.\n\nQuatre groupes lancent un dé plusieurs fois et notent le nombre de lancers réussis. En tout, la classe a fait 200 lancers.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Groupe} & \\text{Lancers} & \\text{Réussis} \\\\ \\hline \\text{A} & 40 & 14 \\\\ \\hline \\text{B} & 60 & 15 \\\\ \\hline \\text{C} & 80 & 24 \\\\ \\hline \\text{D} & 20 & 3 \\\\ \\hline \\end{array}$$\n\nLes dés sont en plastique, rangés dans une boîte de 30, et la séance a lieu le jeudi après-midi.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "Combien de lancers réussis le groupe C a-t-il de plus que le groupe B ?",
+          "type": "numerique",
+          "answer": {
+            "value": 9,
+            "unit": "lancers",
+            "accepted": [
+              "9 lancers",
+              "9 lancers réussis",
+              "9 de plus",
+              "neuf"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le tableau donne 24 lancers réussis pour le groupe C et 15 pour le groupe B.",
+            "$24 - 15 = 9$.",
+            "Le groupe C a **9 lancers réussis** de plus."
+          ],
+          "hint": "Cherche les deux nombres de la colonne « Réussis », puis calcule l'écart."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E033",
+          "statement": "Quel pourcentage des 200 lancers de la classe le groupe D a-t-il faits ?",
+          "type": "numerique",
+          "answer": {
+            "value": 10,
+            "unit": "%",
+            "accepted": [
+              "10 %",
+              "10%",
+              "10 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le groupe D a fait 20 lancers sur 200 : la proportion est $\\frac{20}{200}$.",
+            "$\\frac{20}{200} = \\frac{10}{100}$, en divisant par 2 le numérateur et le dénominateur.",
+            "Le groupe D a fait **10 %** des lancers."
+          ],
+          "hint": "Écris la proportion avec 100 au dénominateur."
+        },
+        {
+          "key": "q3",
+          "skill_id": "L037",
+          "statement": "Quelle est la fréquence des lancers réussis dans le groupe A, en pourcentage ?",
+          "type": "numerique",
+          "answer": {
+            "value": 35,
+            "unit": "%",
+            "accepted": [
+              "35 %",
+              "35%",
+              "35 pour cent"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le groupe A a réussi 14 lancers sur 40 : la fréquence est $\\frac{14}{40}$.",
+            "$\\frac{14}{40} = \\frac{7}{20} = \\frac{35}{100}$ : on divise le numérateur et le dénominateur par 2, puis on les multiplie par 5.",
+            "La fréquence des lancers réussis dans le groupe A est **35 %**, plus que la probabilité 25 %."
+          ],
+          "hint": "Combien de lancers réussis, sur combien de lancers ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "L037",
+          "statement": "Les groupes C et D mettent leurs résultats en commun. Lina dit : « Pour trouver leur fréquence de lancers réussis, il suffit de prendre le nombre qui est au milieu des fréquences des deux groupes. » Quelle est, en pourcentage, la fréquence des lancers réussis sur l'ensemble des lancers des groupes C et D ?",
+          "type": "numerique",
+          "answer": {
+            "value": 27,
+            "unit": "%",
+            "accepted": [
+              "27 %",
+              "27%",
+              "27 pour cent"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Ensemble, les groupes C et D ont fait $80 + 20 = 100$ lancers, dont $24 + 3 = 27$ lancers réussis.",
+            "La fréquence est $\\frac{27}{100}$, soit **27 %**, proche de la probabilité 25 % sans lui être égale.",
+            "La méthode de Lina ne convient pas : le groupe C a fait 4 fois plus de lancers que le groupe D, il compte davantage. Leurs fréquences sont $\\frac{24}{80} = \\frac{30}{100}$ et $\\frac{3}{20} = \\frac{15}{100}$ : le nombre au milieu de 30 % et de 15 %, 22,5 %, n'est pas la fréquence des 100 lancers."
+          ],
+          "hint": "Compte tous les lancers des deux groupes, et tous leurs lancers réussis."
         }
       ],
       "review_status": "relu_agent",
@@ -53165,6 +54163,151 @@
             "La musique s'arrête à **18 h 24 min 3 s**."
           ],
           "hint": "Ajoute d'abord les secondes, puis les minutes, puis les heures, en faisant les échanges."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Grandeurs et mesures, Le repérage dans le temps et les durées : « Résoudre des problèmes à une ou plusieurs étapes impliquant des durées »"
+    },
+    {
+      "id": "SX-P020-02",
+      "skill_id": "P020",
+      "skill_ids": [
+        "P020",
+        "K039",
+        "B007"
+      ],
+      "school_level": "CM2",
+      "title": "La course d'orientation",
+      "contexte": "Au parc de la Vallée, quatre équipes de CM2 font une course d'orientation. Les équipes partent l'une après l'autre et cherchent les mêmes 10 balises.\n\n**Document 1 : les relevés de l'arbitre.**\nRenards : départ à 9 h 05 min 00 s, arrivée à 9 h 47 min 35 s, 9 balises trouvées ;\nHiboux : départ à 9 h 08 min 30 s, arrivée à 9 h 49 min 10 s, 10 balises trouvées ;\nLoups : départ à 9 h 12 min 00 s, arrivée à 9 h 54 min 45 s, 10 balises trouvées ;\nLynx : départ à 9 h 15 min 30 s, arrivée à 9 h 56 min 05 s, 8 balises trouvées.\n\n**Document 2 : le règlement.** Le temps d'une équipe est la durée entre son départ et son arrivée. Chaque balise non trouvée ajoute une pénalité de 3 min 10 s à ce temps. L'équipe qui a le plus petit temps, pénalités comprises, gagne.\n\n**Document 3 : le classement des écoles.** Chaque balise trouvée rapporte 45 points à l'école. Le record du parcours, établi en 2019, est de 2 445 secondes. La remise des prix aura lieu à la buvette du parc.",
+      "image": null,
+      "duree_estimee_min": 20,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "D'après le document 1, combien de balises l'équipe des Lynx a-t-elle trouvées ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8,
+            "unit": "balises",
+            "accepted": [
+              "8 balises",
+              "huit"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On lit la ligne des Lynx dans le document 1.",
+            "Elle indique **8** balises trouvées."
+          ],
+          "hint": "Cherche la ligne des Lynx."
+        },
+        {
+          "key": "q2",
+          "skill_id": "B007",
+          "statement": "Combien de points l'équipe des Renards rapporte-t-elle à son école ?",
+          "type": "numerique",
+          "answer": {
+            "value": 405,
+            "unit": "points",
+            "accepted": [
+              "405 points"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les Renards ont trouvé 9 balises (document 1), et chaque balise rapporte 45 points.",
+            "$9 \\times 45 = 405$ : $9 \\times 40 = 360$ et $9 \\times 5 = 45$, puis $360 + 45 = 405$.",
+            "Les Renards rapportent **405 points**."
+          ],
+          "hint": "Combien de balises les Renards ont-ils trouvées ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "P020",
+          "statement": "Écris le record du parcours en minutes et secondes.",
+          "type": "texte",
+          "answer": {
+            "value": "40 min 45 s",
+            "accepted": [
+              "40min45s",
+              "40 min 45",
+              "40 minutes 45 secondes",
+              "40 min et 45 s",
+              "40 minutes et 45 secondes",
+              "40 min 45 sec"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "1 min = 60 s. $40 \\times 60 = 2\\,400$, et $2\\,445 - 2\\,400 = 45$.",
+            "2 445 s, c'est 40 minutes et 45 secondes : **40 min 45 s**."
+          ],
+          "hint": "Combien de fois 60 secondes y a-t-il dans 2 445 secondes ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "P020",
+          "statement": "La remise des prix commence 25 min 50 s après l'arrivée des Lynx. À quelle heure commence-t-elle ?",
+          "type": "texte",
+          "answer": {
+            "value": "10 h 21 min 55 s",
+            "accepted": [
+              "10h21min55s",
+              "10 h 21 min 55",
+              "10 h 21 min et 55 s",
+              "10 heures 21 minutes 55 secondes",
+              "10:21:55"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Les Lynx arrivent à 9 h 56 min 05 s (document 1).",
+            "On ajoute les secondes : 05 s + 50 s = 55 s.",
+            "On ajoute les minutes : 56 min + 25 min = 81 min, c'est-à-dire 1 h 21 min. Il est donc 10 h 21 min.",
+            "La remise des prix commence à **10 h 21 min 55 s**."
+          ],
+          "hint": "Ajoute séparément les secondes et les minutes, puis vérifie qu'il n'y a pas plus de 60 minutes."
+        },
+        {
+          "key": "q5",
+          "skill_id": "P020",
+          "statement": "Quelle équipe gagne la course, pénalités comprises ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Les Renards",
+              "misconception": "L'élève regarde seulement l'heure d'arrivée : les Renards arrivent les premiers, mais ils sont aussi partis les premiers. Leur temps, pénalité comprise, est 45 min 45 s."
+            },
+            {
+              "key": "b",
+              "text": "Les Lynx",
+              "misconception": "Les Lynx ont le plus petit temps sans pénalité, 40 min 35 s, mais l'élève oublie leurs 2 balises manquantes : 6 min 20 s de pénalité donnent 46 min 55 s."
+            },
+            {
+              "key": "c",
+              "text": "Les Hiboux",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Les Hiboux et les Loups, à égalité, car ils ont trouvé les 10 balises",
+              "misconception": "Trouver toutes les balises évite les pénalités, mais on compare ensuite les temps : 40 min 40 s pour les Hiboux, 42 min 45 s pour les Loups."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Renards : de 9 h 05 min 00 s à 9 h 47 min 35 s, 42 min 35 s ; 1 balise manquante, + 3 min 10 s : 45 min 45 s.",
+            "Hiboux : de 9 h 08 min 30 s à 9 h 49 min 10 s, 40 min 40 s ; aucune pénalité : 40 min 40 s.",
+            "Loups : de 9 h 12 min 00 s à 9 h 54 min 45 s, 42 min 45 s ; aucune pénalité : 42 min 45 s.",
+            "Lynx : de 9 h 15 min 30 s à 9 h 56 min 05 s, 40 min 35 s ; 2 balises manquantes, + 6 min 20 s : 46 min 55 s.",
+            "Le plus petit temps est 40 min 40 s : **les Hiboux** gagnent."
+          ],
+          "hint": "Calcule le temps de chaque équipe, puis ajoute les pénalités."
         }
       ],
       "review_status": "relu_agent",

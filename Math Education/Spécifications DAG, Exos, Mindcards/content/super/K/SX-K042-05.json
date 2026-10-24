@@ -1,0 +1,117 @@
+{
+  "id": "SX-K042-05",
+  "skill_id": "K042",
+  "skill_ids": [
+    "K042",
+    "L010",
+    "C004"
+  ],
+  "school_level": "6e",
+  "title": "Les paquets de cartes",
+  "contexte": "Au club de jeux du collège, Sami veut acheter un paquet de cartes à collectionner. Le tableau décrit les cinq paquets du magasin. Pour chaque paquet, le tableau donne le nombre de cartes, le nombre de cartes brillantes, toutes de même taille que les autres, et le prix en euros.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Paquet} & \\text{cartes} & \\text{brillantes} & \\text{euros} \\\\ \\hline \\text{Étoile} & 24 & 7 & 4{,}90 \\\\ \\hline \\text{Galaxie} & 34 & 9 & 6{,}20 \\\\ \\hline \\text{Comète} & 18 & 4 & 3{,}80 \\\\ \\hline \\text{Planète} & 20 & 2 & 5{,}60 \\\\ \\hline \\text{Nébuleuse} & 25 & 4 & 5{,}95 \\\\ \\hline \\end{array}$$\n\nSami veut un paquet d'au moins 20 cartes, qui coûte moins de 6 €. Le club se réunit le mardi, de 12 h 30 à 13 h 20, dans la salle du foyer.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "L010",
+      "statement": "Sami mélange les cartes du paquet Étoile et en tire une au hasard. Complète : il a ... chances sur 24 de tirer une carte qui n'est pas brillante. Quel nombre manque ?",
+      "type": "numerique",
+      "answer": {
+        "value": 17,
+        "accepted": [
+          "17 chances"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les 24 cartes du paquet Étoile ont la même chance d'être tirées.",
+        "7 cartes sont brillantes : $24 - 7 = 17$ cartes ne le sont pas.",
+        "Il a **17** chances sur 24 de tirer une carte qui n'est pas brillante."
+      ],
+      "hint": "Combien de cartes du paquet Étoile ne sont pas brillantes ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "C004",
+      "statement": "Le cinquième des cartes du paquet Nébuleuse sont des jokers. Combien y a-t-il de jokers dans ce paquet ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5,
+        "unit": "jokers",
+        "accepted": [
+          "5 jokers",
+          "cinq"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le paquet Nébuleuse contient 25 cartes (tableau).",
+        "Le cinquième de 25 : $25 \\div 5 = 5$.",
+        "Il y a **5 jokers**."
+      ],
+      "hint": "Combien de cartes contient le paquet Nébuleuse ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "K042",
+      "statement": "Combien de paquets contiennent au moins 7 cartes brillantes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2,
+        "unit": "paquets",
+        "accepted": [
+          "2 paquets",
+          "deux"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On garde les lignes où la colonne « brillantes » vaut 7 ou plus.",
+        "Étoile (7) et Galaxie (9) conviennent ; Comète (4), Planète (2) et Nébuleuse (4) non. Le paquet Étoile, avec exactement 7, convient : « au moins 7 » comprend 7.",
+        "**2 paquets** contiennent au moins 7 cartes brillantes."
+      ],
+      "hint": "« Au moins 7 » : 7 convient-il ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "K042",
+      "statement": "Sami a filtré le tableau avec ses deux conditions et n'a gardé que les paquets Étoile et Nébuleuse. Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Sami ne s'est pas trompé.",
+          "misconception": "Le paquet Planète a 20 cartes : « au moins 20 » comprend 20. Il respecte aussi le prix, 5,60 € : il fallait le garder."
+        },
+        {
+          "key": "b",
+          "text": "Sami a gardé à tort le paquet Nébuleuse, qui coûte plus de 6 €.",
+          "misconception": "5,95 € est moins que 6 € : 5,95 a 5 unités. Le paquet Nébuleuse respecte la condition du prix."
+        },
+        {
+          "key": "c",
+          "text": "Sami a oublié le paquet Galaxie.",
+          "misconception": "Galaxie coûte 6,20 €, plus que 6 € : il ne respecte pas la condition du prix."
+        },
+        {
+          "key": "d",
+          "text": "Sami a écarté à tort le paquet Planète.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Condition 1 : au moins 20 cartes. Comète (18 cartes) est écarté ; Planète, avec 20 cartes, convient.",
+        "Condition 2 : moins de 6 €. Galaxie (6,20 €) est écarté ; Nébuleuse (25 cartes, 5,95 €) convient.",
+        "Il fallait garder Étoile, Planète et Nébuleuse : **Sami a écarté Planète à tort**."
+      ],
+      "hint": "Vérifie les deux conditions pour chaque paquet, en faisant attention aux valeurs limites."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+}

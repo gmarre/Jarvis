@@ -1,0 +1,134 @@
+{
+  "id": "SX-K042-03",
+  "skill_id": "K042",
+  "skill_ids": [
+    "K042",
+    "A013",
+    "D003"
+  ],
+  "school_level": "6e",
+  "title": "Les tentes du camp scout",
+  "contexte": "Le groupe scout de la ville part camper en juillet avec **28 scouts**. Le chef choisit de nouvelles tentes dans le catalogue d'un magasin de sport. Le tableau donne, pour chacun des cinq modèles, le nombre de places, la masse en kilogrammes et le prix en euros.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Tente} & \\text{places} & \\text{kg} & \\text{euros} \\\\ \\hline \\text{Aventure} & 4 & 6{,}8 & 129 \\\\ \\hline \\text{Bivouac} & 2 & 4{,}35 & 89 \\\\ \\hline \\text{Cocon} & 4 & 5{,}9 & 145 \\\\ \\hline \\text{Dune} & 5 & 7{,}2 & 159 \\\\ \\hline \\text{Étoile} & 4 & 5{,}25 & 112 \\\\ \\hline \\end{array}$$\n\nLes scouts portent les tentes dans leur sac pendant les randonnées : le chef veut des tentes de 4 places au moins, qui pèsent moins de 6 kg. Toutes les tentes achetées seront du même modèle, et toutes seront pleines. Le camp durera douze jours, au bord d'un lac.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A013",
+      "statement": "Les 28 scouts dorment dans des tentes du même modèle, toutes pleines. Lequel de ces nombres de places ne convient pas ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "2 places",
+          "misconception": "$28 = 2 \\times 14$ : 14 tentes de 2 places logent exactement les 28 scouts."
+        },
+        {
+          "key": "b",
+          "text": "4 places",
+          "misconception": "$28 = 4 \\times 7$ : 7 tentes de 4 places logent exactement les 28 scouts."
+        },
+        {
+          "key": "c",
+          "text": "5 places",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les tentes sont toutes pleines : le nombre de places d'une tente doit être un diviseur de 28.",
+        "$28 = 2 \\times 14$ et $28 = 4 \\times 7$ : 2 et 4 sont des diviseurs de 28.",
+        "28 n'est pas dans la table de 5 : 5 n'est pas un diviseur de 28. **5 places** ne convient pas."
+      ],
+      "hint": "Le nombre de places doit-il diviser 28 ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "D003",
+      "statement": "Quelle tente est la plus légère ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Étoile",
+          "misconception": "L'élève compare les chiffres après la virgule comme des entiers : 25 est plus petit que 35. Or 5,25 a 5 unités et 4,35 n'en a que 4 : 4,35 est plus petit."
+        },
+        {
+          "key": "b",
+          "text": "Bivouac",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Cocon",
+          "misconception": "L'élève croit qu'un nombre avec un seul chiffre après la virgule est plus petit. Or 5,9 a 5 unités, plus que 4,35."
+        },
+        {
+          "key": "d",
+          "text": "Aventure",
+          "misconception": "L'élève confond la plus légère avec la moins chère ou se trompe de colonne : Aventure pèse 6,8 kg."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "On compare les masses : 6,8 ; 4,35 ; 5,9 ; 7,2 ; 5,25. On regarde d'abord la partie entière.",
+        "Une seule masse a 4 pour partie entière : 4,35 kg, c'est la plus petite.",
+        "La tente la plus légère est **Bivouac**."
+      ],
+      "hint": "Compare d'abord les parties entières des masses."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K042",
+      "statement": "Combien de modèles pèsent moins de 6 kg ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "unit": "modèles",
+        "accepted": [
+          "3 modèles",
+          "trois",
+          "3 tentes"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On garde les lignes dont la masse est plus petite que 6 : partie entière 4 ou 5.",
+        "Bivouac (4,35 kg), Cocon (5,9 kg) et Étoile (5,25 kg) pèsent moins de 6 kg ; Aventure (6,8 kg) et Dune (7,2 kg) pèsent plus.",
+        "**3 modèles** pèsent moins de 6 kg."
+      ],
+      "hint": "Barre les lignes dont la masse dépasse 6 kg."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K042",
+      "statement": "Parmi les tentes qui respectent les deux conditions du chef, il achète la moins chère, en nombre juste suffisant pour loger les 28 scouts. Combien paie-t-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 784,
+        "unit": "€",
+        "accepted": [
+          "784 €",
+          "784 euros",
+          "784€"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Condition 1 : au moins 4 places. Bivouac (2 places) est écarté.",
+        "Condition 2 : moins de 6 kg. Aventure et Dune sont écartés. Il reste Cocon (145 €) et Étoile (112 €).",
+        "La moins chère est Étoile, une tente de 4 places. Pour 28 scouts : $28 \\div 4 = 7$ tentes.",
+        "$7 \\times 112 = 784$. Le chef paie **784 €**."
+      ],
+      "hint": "Garde d'abord les lignes qui respectent les deux conditions."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+}

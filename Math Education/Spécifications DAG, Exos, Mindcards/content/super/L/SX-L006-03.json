@@ -1,0 +1,109 @@
+{
+  "id": "SX-L006-03",
+  "skill_id": "L006",
+  "skill_ids": [
+    "L006",
+    "E033",
+    "D024"
+  ],
+  "school_level": "6e",
+  "title": "Le distributeur de balles",
+  "contexte": "À l'entrée du parc d'attractions, un distributeur vend des balles rebondissantes, toutes de la même taille. Pour 2,30 €, on tourne la poignée et une balle tombe au hasard. Une balle dorée donne droit à un tour gratuit de grande roue.\n\nChaque matin, avant l'ouverture, le gérant remplit le distributeur avec **30 balles** bien mélangées : 11 rouges, 8 bleues, 4 vertes et 7 dorées. Il le recharge ensuite dès qu'il se vide.\n\nSamedi, le parc a accueilli 3 000 visiteurs, et 630 d'entre eux ont joué une fois au distributeur. Le parc ouvre à 10 h, et les enfants font souvent la queue devant le distributeur avant d'aller au manège.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E033",
+      "statement": "Samedi, quel pourcentage des visiteurs du parc ont joué au distributeur ?",
+      "type": "numerique",
+      "answer": {
+        "value": 21,
+        "unit": "%",
+        "accepted": [
+          "21 %",
+          "21%",
+          "21 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "630 visiteurs sur 3 000 ont joué : la proportion est $\\frac{630}{3\\,000}$.",
+        "$\\frac{630}{3\\,000} = \\frac{21}{100}$, en divisant le numérateur et le dénominateur par 30.",
+        "**21 %** des visiteurs ont joué au distributeur."
+      ],
+      "hint": "Écris la proportion de joueurs avec 100 au dénominateur."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D024",
+      "statement": "Combien d'argent le distributeur a-t-il rapporté samedi ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1449,
+        "unit": "€",
+        "accepted": [
+          "1 449 €",
+          "1449 €",
+          "1 449,00 €",
+          "1449 euros",
+          "1 449 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "630 parties à 2,30 € : on calcule $2{,}30 \\times 630$.",
+        "On pose $23 \\times 63$ : $23 \\times 3 = 69$ et $23 \\times 60 = 1\\,380$, donc $23 \\times 63 = 1\\,449$.",
+        "$2{,}30 \\times 630 = 2{,}3 \\times 63 \\times 10 = 144{,}9 \\times 10 = 1\\,449$.",
+        "Le distributeur a rapporté **1 449 €**."
+      ],
+      "hint": "Combien de parties ont été jouées, et combien coûte une partie ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "L006",
+      "statement": "Le matin, le premier visiteur tourne la poignée. Quelle est la probabilité qu'il obtienne une balle dorée ? Donne-la sous la forme d'une fraction.",
+      "type": "numerique",
+      "answer": {
+        "value": "7/30",
+        "accepted": [
+          "14/60",
+          "7 / 30",
+          "21/90"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le matin, le distributeur contient 30 balles, qui ont toutes la même chance de tomber : il y a 30 issues.",
+        "7 balles sont dorées : 7 issues réalisent l'évènement.",
+        "La probabilité est $\\frac{7}{30}$."
+      ],
+      "hint": "Combien de balles sont dorées, sur combien ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "L006",
+      "statement": "Le gérant veut que, le matin, la probabilité d'obtenir une balle dorée soit $\\frac{1}{3}$, avec toujours 30 balles. Il remplace des balles rouges par des balles dorées. Combien de balles rouges doit-il remplacer ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "unit": "balles",
+        "accepted": [
+          "3 balles",
+          "trois",
+          "3 balles rouges"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Avec 30 balles, une probabilité de $\\frac{1}{3}$, c'est $\\frac{10}{30}$ : il faut 10 balles dorées.",
+        "Il y en a 7 : il en faut $10 - 7 = 3$ de plus, à la place de 3 balles rouges.",
+        "On vérifie : 8 rouges, 8 bleues, 4 vertes et 10 dorées font 30 balles, et $\\frac{10}{30} = \\frac{1}{3}$.",
+        "Le gérant doit remplacer **3 balles rouges**."
+      ],
+      "hint": "Combien de balles dorées faut-il sur 30 pour une probabilité de un tiers ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"
+}

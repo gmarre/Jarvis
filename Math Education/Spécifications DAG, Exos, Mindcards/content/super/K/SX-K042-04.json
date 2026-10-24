@@ -1,0 +1,122 @@
+{
+  "id": "SX-K042-04",
+  "skill_id": "K042",
+  "skill_ids": [
+    "K042",
+    "B008",
+    "E029"
+  ],
+  "school_level": "6e",
+  "title": "La salle de la boum",
+  "contexte": "Pour la boum de fin d'année, les **118 élèves** de 6e et leurs 6 professeurs principaux ont besoin d'une salle pendant 3 heures. Le tableau compare les cinq salles de la ville.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Salle} & \\text{Places} & \\text{Prix (euros)} & \\text{km} \\\\ \\hline \\text{Arc-en-ciel} & 110 & 285 & 1{,}5 \\\\ \\hline \\text{Horizon} & 150 & 396 & 3{,}2 \\\\ \\hline \\text{Lumière} & 120 & 476 & 1{,}8 \\\\ \\hline \\text{Phare} & 180 & 342 & 5 \\\\ \\hline \\text{Tilleuls} & 130 & 438 & 4{,}7 \\\\ \\hline \\end{array}$$\n\nLa colonne « Prix » donne le prix de la location pour 3 heures ; la colonne « km », la distance entre la salle et le collège.\n\nLa salle doit avoir assez de places pour tous les élèves et les professeurs, et se trouver à moins de 5 km du collège. Le prix sera partagé à parts égales entre les 4 classes de 6e. La boum aura lieu un vendredi soir de juin.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "B008",
+      "statement": "Si les 4 classes louent la salle Horizon, combien chaque classe paie-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 99,
+        "unit": "€",
+        "accepted": [
+          "99 €",
+          "99 euros",
+          "99€"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La salle Horizon coûte 396 € (tableau). On partage 396 en 4 parts égales.",
+        "On pose la division de 396 par 4 : $396 = 4 \\times 99$.",
+        "Chaque classe paie **99 €**."
+      ],
+      "hint": "Pose la division du prix de la salle Horizon par 4."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E029",
+      "statement": "Le prix de la salle Horizon est proportionnel à la durée. Combien coûterait-elle pour 4 heures ?",
+      "type": "numerique",
+      "answer": {
+        "value": 528,
+        "unit": "€",
+        "accepted": [
+          "528 €",
+          "528 euros",
+          "528€"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "3 heures coûtent 396 €. 1 heure, c'est 3 fois moins : $396 \\div 3 = 132$ €.",
+        "4 heures, c'est 4 fois 1 heure : $4 \\times 132 = 528$ €.",
+        "Pour 4 heures, la salle Horizon coûterait **528 €**."
+      ],
+      "hint": "Cherche d'abord le prix d'une heure."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K042",
+      "statement": "La salle Arc-en-ciel est la moins chère du tableau. Respecte-t-elle les deux conditions ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Oui : elle respecte les deux conditions.",
+          "misconception": "L'élève ne compte que les élèves, ou oublie de vérifier les places : il faut 118 + 6 = 124 places, et la salle n'en a que 110."
+        },
+        {
+          "key": "b",
+          "text": "Non : elle est assez proche du collège, mais elle n'a pas assez de places.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Non : elle n'a pas assez de places, et elle est trop loin du collège.",
+          "misconception": "L'élève suppose que la salle échoue aux deux conditions. Or 1,5 km, c'est moins que 5 km : seule la condition des places n'est pas respectée."
+        },
+        {
+          "key": "d",
+          "text": "Non : elle a assez de places, mais elle est trop loin du collège.",
+          "misconception": "L'élève inverse les deux conditions : 1,5 km, c'est moins que 5 km, mais 110 places, c'est moins que les 124 personnes."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Il faut des places pour $118 + 6 = 124$ personnes : la salle Arc-en-ciel n'a que 110 places, la condition des places n'est pas respectée.",
+        "Elle est à 1,5 km du collège, moins de 5 km : la condition de distance est respectée.",
+        "**Non** : elle est assez proche, mais elle n'a pas assez de places."
+      ],
+      "hint": "Vérifie les deux conditions, l'une après l'autre, pour la salle Arc-en-ciel."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K042",
+      "statement": "Combien de salles du tableau respectent les deux conditions ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2,
+        "unit": "salles",
+        "accepted": [
+          "2 salles",
+          "deux",
+          "deux salles"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Il faut des places pour $118 + 6 = 124$ personnes : Arc-en-ciel (110 places) et Lumière (120 places) sont écartées.",
+        "Il faut moins de 5 km : Phare, à 5 km exactement, est écartée ; Horizon (3,2 km) et Tilleuls (4,7 km) conviennent.",
+        "Horizon et Tilleuls respectent les deux conditions : **2 salles**."
+      ],
+      "hint": "Calcule d'abord le nombre de personnes, puis barre les lignes qui ne conviennent pas, sans oublier les valeurs limites."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+}

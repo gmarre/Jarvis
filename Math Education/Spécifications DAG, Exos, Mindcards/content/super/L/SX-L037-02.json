@@ -1,0 +1,107 @@
+{
+  "id": "SX-L037-02",
+  "skill_id": "L037",
+  "skill_ids": [
+    "L037",
+    "K039",
+    "E033"
+  ],
+  "school_level": "6e",
+  "title": "Le dé à huit faces",
+  "contexte": "En classe de 6e D, M. Garnier distribue des dés équilibrés à huit faces, numérotées de 1 à 8. Un lancer est réussi quand le dé montre 7 ou 8 : sur les 8 faces, 2 conviennent, et la probabilité d'un lancer réussi est $\\frac{2}{8} = \\frac{1}{4}$, soit 25 %.\n\nQuatre groupes lancent un dé plusieurs fois et notent le nombre de lancers réussis. En tout, la classe a fait 200 lancers.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Groupe} & \\text{Lancers} & \\text{Réussis} \\\\ \\hline \\text{A} & 40 & 14 \\\\ \\hline \\text{B} & 60 & 15 \\\\ \\hline \\text{C} & 80 & 24 \\\\ \\hline \\text{D} & 20 & 3 \\\\ \\hline \\end{array}$$\n\nLes dés sont en plastique, rangés dans une boîte de 30, et la séance a lieu le jeudi après-midi.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Combien de lancers réussis le groupe C a-t-il de plus que le groupe B ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9,
+        "unit": "lancers",
+        "accepted": [
+          "9 lancers",
+          "9 lancers réussis",
+          "9 de plus",
+          "neuf"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le tableau donne 24 lancers réussis pour le groupe C et 15 pour le groupe B.",
+        "$24 - 15 = 9$.",
+        "Le groupe C a **9 lancers réussis** de plus."
+      ],
+      "hint": "Cherche les deux nombres de la colonne « Réussis », puis calcule l'écart."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E033",
+      "statement": "Quel pourcentage des 200 lancers de la classe le groupe D a-t-il faits ?",
+      "type": "numerique",
+      "answer": {
+        "value": 10,
+        "unit": "%",
+        "accepted": [
+          "10 %",
+          "10%",
+          "10 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le groupe D a fait 20 lancers sur 200 : la proportion est $\\frac{20}{200}$.",
+        "$\\frac{20}{200} = \\frac{10}{100}$, en divisant par 2 le numérateur et le dénominateur.",
+        "Le groupe D a fait **10 %** des lancers."
+      ],
+      "hint": "Écris la proportion avec 100 au dénominateur."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L037",
+      "statement": "Quelle est la fréquence des lancers réussis dans le groupe A, en pourcentage ?",
+      "type": "numerique",
+      "answer": {
+        "value": 35,
+        "unit": "%",
+        "accepted": [
+          "35 %",
+          "35%",
+          "35 pour cent"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le groupe A a réussi 14 lancers sur 40 : la fréquence est $\\frac{14}{40}$.",
+        "$\\frac{14}{40} = \\frac{7}{20} = \\frac{35}{100}$ : on divise le numérateur et le dénominateur par 2, puis on les multiplie par 5.",
+        "La fréquence des lancers réussis dans le groupe A est **35 %**, plus que la probabilité 25 %."
+      ],
+      "hint": "Combien de lancers réussis, sur combien de lancers ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "L037",
+      "statement": "Les groupes C et D mettent leurs résultats en commun. Lina dit : « Pour trouver leur fréquence de lancers réussis, il suffit de prendre le nombre qui est au milieu des fréquences des deux groupes. » Quelle est, en pourcentage, la fréquence des lancers réussis sur l'ensemble des lancers des groupes C et D ?",
+      "type": "numerique",
+      "answer": {
+        "value": 27,
+        "unit": "%",
+        "accepted": [
+          "27 %",
+          "27%",
+          "27 pour cent"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Ensemble, les groupes C et D ont fait $80 + 20 = 100$ lancers, dont $24 + 3 = 27$ lancers réussis.",
+        "La fréquence est $\\frac{27}{100}$, soit **27 %**, proche de la probabilité 25 % sans lui être égale.",
+        "La méthode de Lina ne convient pas : le groupe C a fait 4 fois plus de lancers que le groupe D, il compte davantage. Leurs fréquences sont $\\frac{24}{80} = \\frac{30}{100}$ et $\\frac{3}{20} = \\frac{15}{100}$ : le nombre au milieu de 30 % et de 15 %, 22,5 %, n'est pas la fréquence des 100 lancers."
+      ],
+      "hint": "Compte tous les lancers des deux groupes, et tous leurs lancers réussis."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+}

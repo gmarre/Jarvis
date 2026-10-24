@@ -1,0 +1,141 @@
+{
+  "id": "SX-A027-03",
+  "skill_id": "A027",
+  "skill_ids": [
+    "A027",
+    "K039",
+    "C004"
+  ],
+  "school_level": "CM2",
+  "title": "Les olympiades des CM2",
+  "contexte": "Le vendredi 26 juin, l'école Jean-Moulin organise ses olympiades de fin d'année pour ses deux classes de CM2. Les élèves passent la matinée au stade et l'après-midi au gymnase ; la journée se termine par une remise de médailles et un spectacle de la chorale, devant les familles.\n\n**Document 1 : les inscriptions.** Le tableau donne, pour chaque épreuve, le nombre d'élèves inscrits dans chaque classe. Tous les élèves courent le relais.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Épreuve} & \\text{CM2 A} & \\text{CM2 B} \\\\ \\hline \\text{Relais} & 28 & 24 \\\\ \\hline \\text{Lancer} & 17 & 12 \\\\ \\hline \\text{Saut} & 10 & 15 \\\\ \\hline \\text{Course} & 21 & 14 \\\\ \\hline \\end{array}$$\n\n**Document 2 : la chorale.** Le quart des élèves du CM2 A chantent dans la chorale.\n\n**Document 3 : les équipes de relais.** La maîtresse veut former des équipes qui ont toutes la même composition : le même nombre d'élèves du CM2 A et le même nombre d'élèves du CM2 B. Chaque élève est dans une équipe, et il y a au moins deux équipes.\n\n**Document 4 : les entraînements de juin.** L'atelier de relais a lieu tous les 4 jours et l'atelier de lancer tous les 6 jours. Les deux ateliers ont eu lieu ensemble le lundi 1er juin. L'école a acheté 60 médailles, et la remise commence à 16 h 15.",
+  "image": null,
+  "duree_estimee_min": 20,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "D'après le document 1, combien d'élèves du CM2 B courent le relais ?",
+      "type": "numerique",
+      "answer": {
+        "value": 24,
+        "unit": "élèves",
+        "accepted": [
+          "24 élèves",
+          "vingt-quatre"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On lit la ligne « Relais » et la colonne « CM2 B ».",
+        "La case contient **24** : 24 élèves du CM2 B courent le relais."
+      ],
+      "hint": "Pose un doigt sur la ligne du relais et un autre sur la colonne du CM2 B."
+    },
+    {
+      "key": "q2",
+      "skill_id": "C004",
+      "statement": "Combien d'élèves du CM2 A chantent dans la chorale ?",
+      "type": "numerique",
+      "answer": {
+        "value": 7,
+        "unit": "élèves",
+        "accepted": [
+          "7 élèves",
+          "sept"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Tous les élèves courent le relais : le CM2 A compte donc 28 élèves (document 1).",
+        "Le quart de 28 : on partage 28 en 4 parts égales, $28 \\div 4 = 7$.",
+        "**7 élèves** du CM2 A chantent dans la chorale."
+      ],
+      "hint": "Combien d'élèves le CM2 A compte-t-il ? Prends-en le quart."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K039",
+      "statement": "Combien d'élèves du CM2 A ne sont pas inscrits au saut ?",
+      "type": "numerique",
+      "answer": {
+        "value": 18,
+        "unit": "élèves",
+        "accepted": [
+          "18 élèves",
+          "dix-huit"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le CM2 A compte 28 élèves (ligne du relais), et 10 sont inscrits au saut.",
+        "$28 - 10 = 18$.",
+        "**18 élèves** du CM2 A ne sont pas inscrits au saut."
+      ],
+      "hint": "Combien d'élèves compte le CM2 A, et combien sont inscrits au saut ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "A027",
+      "statement": "Après le 1er juin, quel est le premier jour de juin où les deux ateliers ont de nouveau lieu ensemble ?",
+      "type": "numerique",
+      "answer": {
+        "value": 13,
+        "unit": "juin",
+        "accepted": [
+          "13 juin",
+          "le 13 juin",
+          "le 13",
+          "13"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les deux ateliers ont de nouveau lieu ensemble après un nombre de jours qui est à la fois un multiple de 4 et un multiple de 6.",
+        "Multiples de 4 : 4, 8, 12, 16… Multiples de 6 : 6, 12, 18… Le premier multiple commun est 12.",
+        "12 jours après le 1er juin : $1 + 12 = 13$. Les ateliers ont de nouveau lieu ensemble le **13 juin**."
+      ],
+      "hint": "Écris les premiers multiples de 4 et de 6 : lequel est dans les deux listes ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "A027",
+      "statement": "Quelle liste donne tous les nombres d'équipes de relais possibles ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "2 ; 4",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "2 ; 3 ; 4 ; 6 ; 8 ; 12 ; 24",
+          "misconception": "L'élève prend tous les diviseurs de 24, sauf 1, sans regarder le CM2 A. Or avec 3, 6, 8, 12 ou 24 équipes, les 28 élèves du CM2 A ne se partagent pas également : 28 n'est un multiple ni de 3 ni de 8."
+        },
+        {
+          "key": "c",
+          "text": "1 ; 2 ; 4",
+          "misconception": "Ce sont bien les diviseurs communs de 28 et de 24, mais la maîtresse veut au moins deux équipes : une seule équipe ne convient pas."
+        },
+        {
+          "key": "d",
+          "text": "4",
+          "misconception": "4 est le plus grand nombre d'équipes possible, mais pas le seul : avec 2 équipes, elles ont aussi toutes la même composition."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Pour que toutes les équipes aient la même composition, le nombre d'équipes doit partager les 28 élèves du CM2 A et les 24 élèves du CM2 B sans reste : c'est un diviseur commun de 28 et de 24.",
+        "Diviseurs de 28 : 1, 2, 4, 7, 14, 28. Diviseurs de 24 : 1, 2, 3, 4, 6, 8, 12, 24. Diviseurs communs : 1, 2 et 4.",
+        "Il faut au moins deux équipes : on écarte 1. Les nombres d'équipes possibles sont **2 ; 4**."
+      ],
+      "hint": "Le nombre d'équipes doit diviser le nombre d'élèves de chaque classe."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Les nombres entiers : « Déterminer les diviseurs communs à deux nombres entiers inférieurs ou égaux à 30 »"
+}

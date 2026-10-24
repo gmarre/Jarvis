@@ -1,0 +1,145 @@
+{
+  "id": "SX-P020-02",
+  "skill_id": "P020",
+  "skill_ids": [
+    "P020",
+    "K039",
+    "B007"
+  ],
+  "school_level": "CM2",
+  "title": "La course d'orientation",
+  "contexte": "Au parc de la Vallée, quatre équipes de CM2 font une course d'orientation. Les équipes partent l'une après l'autre et cherchent les mêmes 10 balises.\n\n**Document 1 : les relevés de l'arbitre.**\nRenards : départ à 9 h 05 min 00 s, arrivée à 9 h 47 min 35 s, 9 balises trouvées ;\nHiboux : départ à 9 h 08 min 30 s, arrivée à 9 h 49 min 10 s, 10 balises trouvées ;\nLoups : départ à 9 h 12 min 00 s, arrivée à 9 h 54 min 45 s, 10 balises trouvées ;\nLynx : départ à 9 h 15 min 30 s, arrivée à 9 h 56 min 05 s, 8 balises trouvées.\n\n**Document 2 : le règlement.** Le temps d'une équipe est la durée entre son départ et son arrivée. Chaque balise non trouvée ajoute une pénalité de 3 min 10 s à ce temps. L'équipe qui a le plus petit temps, pénalités comprises, gagne.\n\n**Document 3 : le classement des écoles.** Chaque balise trouvée rapporte 45 points à l'école. Le record du parcours, établi en 2019, est de 2 445 secondes. La remise des prix aura lieu à la buvette du parc.",
+  "image": null,
+  "duree_estimee_min": 20,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "D'après le document 1, combien de balises l'équipe des Lynx a-t-elle trouvées ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "unit": "balises",
+        "accepted": [
+          "8 balises",
+          "huit"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On lit la ligne des Lynx dans le document 1.",
+        "Elle indique **8** balises trouvées."
+      ],
+      "hint": "Cherche la ligne des Lynx."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B007",
+      "statement": "Combien de points l'équipe des Renards rapporte-t-elle à son école ?",
+      "type": "numerique",
+      "answer": {
+        "value": 405,
+        "unit": "points",
+        "accepted": [
+          "405 points"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les Renards ont trouvé 9 balises (document 1), et chaque balise rapporte 45 points.",
+        "$9 \\times 45 = 405$ : $9 \\times 40 = 360$ et $9 \\times 5 = 45$, puis $360 + 45 = 405$.",
+        "Les Renards rapportent **405 points**."
+      ],
+      "hint": "Combien de balises les Renards ont-ils trouvées ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "P020",
+      "statement": "Écris le record du parcours en minutes et secondes.",
+      "type": "texte",
+      "answer": {
+        "value": "40 min 45 s",
+        "accepted": [
+          "40min45s",
+          "40 min 45",
+          "40 minutes 45 secondes",
+          "40 min et 45 s",
+          "40 minutes et 45 secondes",
+          "40 min 45 sec"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1 min = 60 s. $40 \\times 60 = 2\\,400$, et $2\\,445 - 2\\,400 = 45$.",
+        "2 445 s, c'est 40 minutes et 45 secondes : **40 min 45 s**."
+      ],
+      "hint": "Combien de fois 60 secondes y a-t-il dans 2 445 secondes ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "P020",
+      "statement": "La remise des prix commence 25 min 50 s après l'arrivée des Lynx. À quelle heure commence-t-elle ?",
+      "type": "texte",
+      "answer": {
+        "value": "10 h 21 min 55 s",
+        "accepted": [
+          "10h21min55s",
+          "10 h 21 min 55",
+          "10 h 21 min et 55 s",
+          "10 heures 21 minutes 55 secondes",
+          "10:21:55"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les Lynx arrivent à 9 h 56 min 05 s (document 1).",
+        "On ajoute les secondes : 05 s + 50 s = 55 s.",
+        "On ajoute les minutes : 56 min + 25 min = 81 min, c'est-à-dire 1 h 21 min. Il est donc 10 h 21 min.",
+        "La remise des prix commence à **10 h 21 min 55 s**."
+      ],
+      "hint": "Ajoute séparément les secondes et les minutes, puis vérifie qu'il n'y a pas plus de 60 minutes."
+    },
+    {
+      "key": "q5",
+      "skill_id": "P020",
+      "statement": "Quelle équipe gagne la course, pénalités comprises ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Les Renards",
+          "misconception": "L'élève regarde seulement l'heure d'arrivée : les Renards arrivent les premiers, mais ils sont aussi partis les premiers. Leur temps, pénalité comprise, est 45 min 45 s."
+        },
+        {
+          "key": "b",
+          "text": "Les Lynx",
+          "misconception": "Les Lynx ont le plus petit temps sans pénalité, 40 min 35 s, mais l'élève oublie leurs 2 balises manquantes : 6 min 20 s de pénalité donnent 46 min 55 s."
+        },
+        {
+          "key": "c",
+          "text": "Les Hiboux",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Les Hiboux et les Loups, à égalité, car ils ont trouvé les 10 balises",
+          "misconception": "Trouver toutes les balises évite les pénalités, mais on compare ensuite les temps : 40 min 40 s pour les Hiboux, 42 min 45 s pour les Loups."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Renards : de 9 h 05 min 00 s à 9 h 47 min 35 s, 42 min 35 s ; 1 balise manquante, + 3 min 10 s : 45 min 45 s.",
+        "Hiboux : de 9 h 08 min 30 s à 9 h 49 min 10 s, 40 min 40 s ; aucune pénalité : 40 min 40 s.",
+        "Loups : de 9 h 12 min 00 s à 9 h 54 min 45 s, 42 min 45 s ; aucune pénalité : 42 min 45 s.",
+        "Lynx : de 9 h 15 min 30 s à 9 h 56 min 05 s, 40 min 35 s ; 2 balises manquantes, + 6 min 20 s : 46 min 55 s.",
+        "Le plus petit temps est 40 min 40 s : **les Hiboux** gagnent."
+      ],
+      "hint": "Calcule le temps de chaque équipe, puis ajoute les pénalités."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Grandeurs et mesures, Le repérage dans le temps et les durées : « Résoudre des problèmes à une ou plusieurs étapes impliquant des durées »"
+}
