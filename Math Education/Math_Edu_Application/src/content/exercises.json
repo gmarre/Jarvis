@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 1942,
+    "total_exercises": 1972,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -46381,6 +46381,378 @@
       "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
     },
     {
+      "id": "EX-K006-D-01",
+      "skill_id": "K006",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Temps de trajet de neuf élèves, en minutes : 25 ; 7 ; 14 ; 30 ; 12 ; 18 ; 5 ; 22 ; 16.\n\nRange ces temps dans l'ordre croissant, puis donne le temps médian.",
+      "image": null,
+      "answer": {
+        "value": 16,
+        "unit": "min",
+        "accepted": [
+          "16 min",
+          "16 minutes"
+        ]
+      },
+      "solution_steps": [
+        "La médiane se lit sur la série **rangée**. On range d'abord les neuf temps dans l'ordre croissant : 5 ; 7 ; 12 ; 14 ; 16 ; 18 ; 22 ; 25 ; 30.",
+        "Il y a 9 valeurs, un nombre impair : la médiane est la valeur du milieu, celle qui a autant de valeurs avant elle qu'après elle. Avec 4 valeurs de chaque côté, c'est la 5e : $(9 + 1) \\div 2 = 5$.",
+        "La 5e valeur de la série rangée est 16 : le temps médian est **16 minutes**.",
+        "Interprétation : au moins la moitié des élèves (5 sur 9) mettent 16 minutes ou moins, et au moins la moitié mettent 16 minutes ou plus.",
+        "Attention : la 5e valeur de la liste **non rangée** est 12. Ce n'est pas la médiane, car la place d'un nombre dans une liste non rangée ne dit rien."
+      ],
+      "hint": "Range les neuf temps du plus petit au plus grand, puis cherche celui qui en a autant avant lui qu'après lui.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+    },
+    {
+      "id": "EX-K006-D-02",
+      "skill_id": "K006",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Notes sur 20 de Sami : 11 ; 15 ; 8 ; 13 ; 17 ; 9.\n\nLe nombre de notes est pair : la médiane est la moyenne des deux notes du milieu de la série rangée. Quelle est-elle ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "10,5",
+          "misconception": "L'élève prend les deux notes du milieu de la liste telle qu'elle est écrite, 8 et 13, sans la ranger : $(8 + 13) \\div 2 = 10{,}5$."
+        },
+        {
+          "key": "b",
+          "text": "11",
+          "misconception": "L'élève range bien la série, mais prend la 3e note ($6 \\div 2 = 3$), 11, au lieu de la moyenne des deux notes du milieu, la 3e et la 4e."
+        },
+        {
+          "key": "c",
+          "text": "12",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "12,5",
+          "misconception": "L'élève prend le milieu entre la plus petite et la plus grande note : $(8 + 17) \\div 2 = 12{,}5$. Ce nombre ne dépend que des deux notes extrêmes, pas des autres."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "On range les six notes dans l'ordre croissant : 8 ; 9 ; 11 ; 13 ; 15 ; 17.",
+        "Avec 6 notes, aucune note n'est seule au milieu : les deux notes du milieu sont la 3e et la 4e, 11 et 13, qui ont chacune 2 notes de leur côté.",
+        "Par convention, la médiane est la moyenne de ces deux notes : $(11 + 13) \\div 2 = 24 \\div 2 = 12$. La bonne réponse est c.",
+        "Contrôle : 3 notes sont inférieures à 12 (8, 9 et 11) et 3 lui sont supérieures (13, 15 et 17). La médiane partage bien la série en deux moitiés, même si Sami n'a jamais eu 12."
+      ],
+      "hint": "Range les notes : lesquelles sont au milieu ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+    },
+    {
+      "id": "EX-K006-E-01",
+      "skill_id": "K006",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Températures à midi pendant huit jours d'hiver, en °C :\n\n4,5 ; −1,5 ; 2 ; 6,5 ; −3 ; 3,5 ; 0,5 ; 7.\n\nQuelle est la température médiane, en °C, en prenant la moyenne des deux valeurs du milieu ?",
+      "image": null,
+      "answer": {
+        "value": 2.75,
+        "unit": "°C",
+        "accepted": [
+          "2,75 °C",
+          "2,75°C",
+          "2,75 degrés"
+        ]
+      },
+      "solution_steps": [
+        "On range les huit températures dans l'ordre croissant. Les négatives d'abord : −3 est plus petit que −1,5, car il est plus loin de zéro du côté des négatifs. On obtient : −3 ; −1,5 ; 0,5 ; 2 ; 3,5 ; 4,5 ; 6,5 ; 7.",
+        "Avec 8 valeurs, les deux valeurs du milieu sont la 4e et la 5e, qui ont chacune 3 valeurs de leur côté : 2 et 3,5.",
+        "Médiane : $(2 + 3{,}5) \\div 2 = 5{,}5 \\div 2 = 2{,}75$. La température médiane est **2,75 °C**.",
+        "Interprétation : 4 jours sur 8, il faisait moins de 2,75 °C à midi ; les 4 autres jours, plus de 2,75 °C.",
+        "Les deux valeurs du milieu de la liste non rangée, 6,5 et −3, ne sont pas les bonnes : ranger d'abord est indispensable."
+      ],
+      "hint": "Range les températures en commençant par les négatives : laquelle est la plus petite, −3 ou −1,5 ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+    },
+    {
+      "id": "EX-K006-E-02",
+      "skill_id": "K006",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Durées de sept appels, en minutes : 6 ; 19 ; 4 ; 3 ; 11 ; 8 ; 2.\n\nNoé : « La médiane est 3 minutes, car 3 est au milieu de la liste. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "3 est bien la 4e valeur de la liste écrite, mais cette liste n'est pas rangée : la place d'un nombre n'y veut rien dire.",
+        "On range : 2 ; 3 ; 4 ; 6 ; 8 ; 11 ; 19. Avec 7 valeurs, la médiane est la 4e : 6 minutes.",
+        "Noé a tort : la durée médiane est 6 minutes. Contrôle : 3 appels durent moins de 6 minutes (2, 3 et 4), 3 durent plus (8, 11 et 19).",
+        "Avec la valeur 3 de Noé, il n'y aurait qu'un appel plus court et 5 plus longs : 3 ne partage pas la série en deux moitiés."
+      ],
+      "hint": "La liste est-elle rangée ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+    },
+    {
+      "id": "EX-K006-M-01",
+      "skill_id": "K006",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Six notes rangées dans l'ordre croissant : 6 ; 8 ; 10 ; ? ; 16 ; 19. La quatrième est effacée.\n\nLeur médiane, moyenne des deux notes du milieu, vaut 11,5. Quelle est la note effacée ?",
+      "image": null,
+      "answer": {
+        "value": 13
+      },
+      "solution_steps": [
+        "Avec 6 notes, la médiane est la moyenne des deux notes du milieu, la 3e et la 4e. La 3e est 10 ; la 4e est la note effacée.",
+        "La moyenne de 10 et de la note effacée vaut 11,5 : la somme de ces deux notes vaut donc $11{,}5 + 11{,}5 = 23$.",
+        "La note effacée vaut $23 - 10 = 13$.",
+        "Contrôle : la série 6 ; 8 ; 10 ; 13 ; 16 ; 19 est bien rangée (13 est entre 10 et 16), et $(10 + 13) \\div 2 = 11{,}5$."
+      ],
+      "hint": "Si la moyenne de deux nombres vaut 11,5, que vaut leur somme ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+    },
+    {
+      "id": "EX-K006-M-02",
+      "skill_id": "K006",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Quand le nombre de valeurs est pair, la médiane est la moyenne des deux valeurs du milieu de la série rangée.\n\nQuelle série a pour médiane 14 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "12 ; 18 ; 14 ; 20 ; 22",
+          "misconception": "14 est au milieu de la liste écrite, mais la série n'est pas rangée : rangée, elle donne 12 ; 14 ; 18 ; 20 ; 22, de médiane 18."
+        },
+        {
+          "key": "b",
+          "text": "15 ; 7 ; 22 ; 13 ; 10 ; 18",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "10 ; 11 ; 12 ; 13 ; 24",
+          "misconception": "La moyenne de cette série vaut 14 ($70 \\div 5 = 14$), mais sa médiane est la valeur du milieu, 12 : l'élève confond médiane et moyenne."
+        },
+        {
+          "key": "d",
+          "text": "8 ; 14 ; 17 ; 9 ; 19 ; 21",
+          "misconception": "Rangée, la série donne 8 ; 9 ; 14 ; 17 ; 19 ; 21. 14 est la 3e valeur ($6 \\div 2 = 3$), mais la médiane est la moyenne de la 3e et de la 4e : $(14 + 17) \\div 2 = 15{,}5$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Pour chaque série, on range les valeurs avant de chercher le milieu.",
+        "a : rangée, 12 ; 14 ; 18 ; 20 ; 22. Avec 5 valeurs, la médiane est la 3e : 18.",
+        "b : rangée, 7 ; 10 ; 13 ; 15 ; 18 ; 22. Avec 6 valeurs, la médiane est $(13 + 15) \\div 2 = 14$. La bonne réponse est b.",
+        "c : déjà rangée, sa médiane est la 3e valeur, 12. C'est sa moyenne qui vaut 14.",
+        "d : rangée, 8 ; 9 ; 14 ; 17 ; 19 ; 21. Sa médiane est $(14 + 17) \\div 2 = 15{,}5$.",
+        "La série b ne contient pas 14 : avec un nombre pair de valeurs, la médiane n'est pas forcément une valeur de la série."
+      ],
+      "hint": "Range chaque série avant de chercher sa médiane.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+    },
+    {
+      "id": "EX-K009-D-01",
+      "skill_id": "K009",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Masses de six valises, en kg : 18,5 ; 23 ; 12 ; 20,5 ; 9,5 ; 16.\n\nL'étendue est l'écart entre la plus grande et la plus petite valeur. Quelle est l'étendue de ces masses, en kg ?",
+      "image": null,
+      "answer": {
+        "value": 13.5,
+        "unit": "kg",
+        "accepted": [
+          "13,5 kg"
+        ]
+      },
+      "solution_steps": [
+        "On repère la plus grande masse, 23 kg, et la plus petite, 9,5 kg. Inutile de ranger toute la série : seules ces deux valeurs comptent.",
+        "Étendue : $23 - 9{,}5 = 13{,}5$. L'étendue des masses est **13,5 kg**.",
+        "Interprétation : entre la valise la plus légère et la plus lourde, il y a 13,5 kg d'écart. Plus l'étendue est grande, plus les valeurs sont dispersées."
+      ],
+      "hint": "Quelle est la valise la plus lourde ? la plus légère ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
+    },
+    {
+      "id": "EX-K009-D-02",
+      "skill_id": "K009",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Le diagramme donne le nombre de livres lus pendant l'été par les élèves d'une classe.\n\nQuelle est l'étendue du nombre de livres lus ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre d'élèves selon le nombre de livres lus</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"234.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"26.6\" y1=\"211.8\" x2=\"346.0\" y2=\"211.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"211.8\" x2=\"26.6\" y2=\"211.8\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"215.8\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"26.6\" y1=\"189.6\" x2=\"346.0\" y2=\"189.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"189.6\" x2=\"26.6\" y2=\"189.6\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"193.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"26.6\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"167.3\" x2=\"26.6\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"26.6\" y1=\"145.1\" x2=\"346.0\" y2=\"145.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"145.1\" x2=\"26.6\" y2=\"145.1\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"149.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"26.6\" y1=\"122.9\" x2=\"346.0\" y2=\"122.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"122.9\" x2=\"26.6\" y2=\"122.9\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"126.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"26.6\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"100.7\" x2=\"26.6\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"26.6\" y1=\"78.4\" x2=\"346.0\" y2=\"78.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"78.4\" x2=\"26.6\" y2=\"78.4\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"82.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"26.6\" y1=\"56.2\" x2=\"346.0\" y2=\"56.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"56.2\" x2=\"26.6\" y2=\"56.2\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"60.2\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"26.6\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"34.0\" x2=\"26.6\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">9</text><text x=\"53.3\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><rect x=\"49.3\" y=\"167.3\" width=\"8.0\" height=\"66.7\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"106.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><rect x=\"102.5\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"159.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"155.7\" y=\"100.7\" width=\"8.0\" height=\"133.3\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"212.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"208.9\" y=\"145.1\" width=\"8.0\" height=\"88.9\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"266.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><rect x=\"262.2\" y=\"189.6\" width=\"8.0\" height=\"44.4\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"319.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><rect x=\"315.4\" y=\"211.8\" width=\"8.0\" height=\"22.2\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"26.6\" y1=\"28.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"22.6\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">nombre de livres</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "9",
+          "misconception": "L'élève lit la hauteur du plus grand bâton, 9 élèves : c'est un effectif, pas un nombre de livres."
+        },
+        {
+          "key": "b",
+          "text": "8",
+          "misconception": "L'élève calcule l'écart entre le plus grand et le plus petit effectif, $9 - 1 = 8$ : il travaille sur les nombres d'élèves au lieu des nombres de livres."
+        },
+        {
+          "key": "c",
+          "text": "6",
+          "misconception": "L'élève donne le plus grand nombre de livres lus, 6, sans lui soustraire le plus petit, 1."
+        },
+        {
+          "key": "d",
+          "text": "5",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "La série étudiée est le nombre de livres lus : ses valeurs sont écrites sous l'axe horizontal. La hauteur d'un bâton est un effectif, le nombre d'élèves qui ont lu ce nombre de livres.",
+        "Chaque valeur de 1 à 6 a un bâton : au moins un élève a lu 1 livre, au moins un en a lu 6. La plus petite valeur est 1, la plus grande 6.",
+        "Étendue : $6 - 1 = 5$ livres. La bonne réponse est d.",
+        "Les hauteurs des bâtons ne changent pas l'étendue : seules comptent la plus petite et la plus grande valeur présentes."
+      ],
+      "hint": "Que représente l'axe horizontal ? Et la hauteur d'un bâton ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
+    },
+    {
+      "id": "EX-K009-E-01",
+      "skill_id": "K009",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Températures minimales d'une semaine de janvier à Strasbourg, en °C :\n\n−4 ; 1 ; −7 ; 2,5 ; 0 ; −1,5 ; 3.\n\nQuelle est leur étendue, en °C ?",
+      "image": null,
+      "answer": {
+        "value": 10,
+        "unit": "°C",
+        "accepted": [
+          "10 °C",
+          "10°C",
+          "10 degrés"
+        ]
+      },
+      "solution_steps": [
+        "La plus grande température est 3 °C. La plus petite est −7 °C : parmi les négatives, c'est la plus éloignée de zéro.",
+        "Étendue : $3 - (-7) = 3 + 7 = 10$. Soustraire un nombre, c'est ajouter son opposé.",
+        "L'étendue est **10 °C** : entre la nuit la plus froide et la plus douce, il y a 10 degrés d'écart.",
+        "Calculer $3 - 7 = -4$ serait faux : on aurait oublié le signe de la plus petite valeur. Une étendue n'est jamais négative."
+      ],
+      "hint": "Quelle est la température la plus basse ? Attention au signe dans la soustraction.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
+    },
+    {
+      "id": "EX-K009-E-02",
+      "skill_id": "K009",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Notes d'un contrôle : de 4 à 17 en 4e A, de 7 à 19 en 4e B.\n\nSarah : « Les notes de la 4e B sont plus dispersées, car sa meilleure note est plus haute. » A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "La dispersion se mesure par l'étendue, l'écart entre la plus grande et la plus petite note, pas par la meilleure note seule.",
+        "4e A : $17 - 4 = 13$ points. 4e B : $19 - 7 = 12$ points.",
+        "L'étendue de la 4e A est la plus grande : ce sont ses notes qui sont les plus dispersées. Sarah a tort.",
+        "La 4e B a la meilleure note, mais sa plus petite note est bien plus haute que celle de la 4e A : ses notes sont plus resserrées."
+      ],
+      "hint": "Calcule l'écart entre la meilleure et la moins bonne note de chaque classe.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
+    },
+    {
+      "id": "EX-K009-M-01",
+      "skill_id": "K009",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "En montagne, la température la plus haute d'une journée a été 8 °C, et l'étendue des températures 12,5 °C.\n\nQuelle a été la plus basse, en °C ?",
+      "image": null,
+      "answer": {
+        "value": -4.5,
+        "unit": "°C",
+        "accepted": [
+          "-4,5 °C",
+          "−4,5 °C",
+          "-4,5°C",
+          "-4,5 degrés"
+        ]
+      },
+      "solution_steps": [
+        "L'étendue est l'écart entre la plus haute et la plus basse température : la plus basse est 12,5 degrés en dessous de la plus haute.",
+        "Plus basse : $8 - 12{,}5 = -4{,}5$. Comme 12,5 est plus grand que 8, on passe sous zéro.",
+        "La température la plus basse a été **−4,5 °C**.",
+        "Contrôle : $8 - (-4{,}5) = 8 + 4{,}5 = 12{,}5$, on retrouve l'étendue.",
+        "Répondre 4,5 °C, c'est oublier le signe : entre 4,5 °C et 8 °C, l'écart n'est que de 3,5 degrés."
+      ],
+      "hint": "Pars de 8 °C sur un thermomètre et descends de 12,5 degrés.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
+    },
+    {
+      "id": "EX-K009-M-02",
+      "skill_id": "K009",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Le diagramme donne le nombre de paniers à trois points réussis par une basketteuse à chaque match d'une saison.\n\nQuelle est l'étendue du nombre de paniers à trois points par match ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre de matchs selon le nombre de paniers à trois points réussis</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"234.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"26.6\" y1=\"209.0\" x2=\"346.0\" y2=\"209.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"209.0\" x2=\"26.6\" y2=\"209.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"213.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"26.6\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"184.0\" x2=\"26.6\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"188.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"26.6\" y1=\"159.0\" x2=\"346.0\" y2=\"159.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"159.0\" x2=\"26.6\" y2=\"159.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"163.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"26.6\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"134.0\" x2=\"26.6\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"26.6\" y1=\"109.0\" x2=\"346.0\" y2=\"109.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"109.0\" x2=\"26.6\" y2=\"109.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"113.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"26.6\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"84.0\" x2=\"26.6\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"88.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"26.6\" y1=\"59.0\" x2=\"346.0\" y2=\"59.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"59.0\" x2=\"26.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"63.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"26.6\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"34.0\" x2=\"26.6\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><text x=\"46.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">0</text><text x=\"86.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><text x=\"126.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><rect x=\"122.4\" y=\"159.0\" width=\"8.0\" height=\"75.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"166.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"162.4\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"206.3\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"202.3\" y=\"84.0\" width=\"8.0\" height=\"150.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"246.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><text x=\"286.1\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><rect x=\"282.1\" y=\"134.0\" width=\"8.0\" height=\"100.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"326.0\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">7</text><line x1=\"26.6\" y1=\"28.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"22.6\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre de matchs</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">paniers par match</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "4",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "6",
+          "misconception": "L'élève donne le plus grand nombre de paniers réussis en un match, 6, sans lui soustraire le plus petit, 2."
+        },
+        {
+          "key": "c",
+          "text": "7",
+          "misconception": "L'élève lit les deux extrémités de l'axe, 0 et 7, sans voir qu'aucun match ne s'est fini avec 0 ou 7 paniers : ces valeurs ont un effectif nul, elles ne sont pas dans la série."
+        },
+        {
+          "key": "d",
+          "text": "8",
+          "misconception": "L'élève calcule l'écart entre le plus grand effectif, 8 matchs, et le plus petit, 0 : il travaille sur les nombres de matchs au lieu des nombres de paniers."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Les valeurs de la série sont les nombres de paniers, sous l'axe horizontal ; la hauteur d'un bâton est un nombre de matchs.",
+        "Au-dessus de 0, de 1, de 5 et de 7, il n'y a pas de bâton : elle n'a jamais fini un match avec 0, 1, 5 ou 7 paniers à trois points. Ces valeurs ne font pas partie de la série.",
+        "La plus petite valeur présente est 2 paniers, la plus grande 6 paniers. Étendue : $6 - 2 = 4$ paniers. La bonne réponse est a.",
+        "Le trou au milieu (aucun match à 5 paniers) ne change rien : seules comptent les deux valeurs extrêmes présentes."
+      ],
+      "hint": "Au-dessus de quelles valeurs y a-t-il vraiment un bâton ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
+    },
+    {
       "id": "EX-K012-D-01",
       "skill_id": "K012",
       "level": "decouverte",
@@ -47982,6 +48354,555 @@
       "estimated_duration_s": 150,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, Organisation et gestion de données et probabilités, présentation commune aux trois classes : « Ce travail permet de développer leur esprit critique, de les éclairer pour prendre des décisions et de les mettre en garde sur des manipulations par des présentations trompeuses. »"
+    },
+    {
+      "id": "EX-K044-D-01",
+      "skill_id": "K044",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Notes sur 10 d'une interrogation dans une classe de vingt élèves :\n\n$\\begin{array}{|c|c|} \\hline \\text{Note} & \\text{Effectif} \\\\ \\hline 5 & 4 \\\\ \\hline 6 & 3 \\\\ \\hline 7 & 6 \\\\ \\hline 8 & 5 \\\\ \\hline 9 & 2 \\\\ \\hline \\end{array}$\n\nCalcule la somme des notes de la classe, puis la note moyenne.",
+      "image": null,
+      "answer": {
+        "value": 6.9,
+        "accepted": [
+          "6,9 sur 10",
+          "6,9/10"
+        ]
+      },
+      "solution_steps": [
+        "Les 4 élèves qui ont eu 5 apportent ensemble $5 \\times 4 = 20$ points. De même : $6 \\times 3 = 18$ ; $7 \\times 6 = 42$ ; $8 \\times 5 = 40$ ; $9 \\times 2 = 18$.",
+        "Somme des 20 notes : $20 + 18 + 42 + 40 + 18 = 138$.",
+        "Moyenne : on divise par l'effectif total, 20 élèves : $138 \\div 20 = 6{,}9$. La note moyenne est **6,9**.",
+        "Contrôle : 6,9 est bien entre la plus petite note (5) et la plus grande (9).",
+        "La moyenne des seules notes écrites, $(5 + 6 + 7 + 8 + 9) \\div 5 = 7$, ferait comme si chaque note n'avait été obtenue que par un élève."
+      ],
+      "hint": "Combien de points apportent, ensemble, les 6 élèves qui ont eu 7 ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+    },
+    {
+      "id": "EX-K044-D-02",
+      "skill_id": "K044",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Lina a eu 10 à un devoir de coefficient 3 et 18 à une interrogation de coefficient 1.\n\nUne note de coefficient 3 compte comme trois notes. Quelle est la moyenne de Lina ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "14",
+          "misconception": "L'élève fait la moyenne des deux notes sans les coefficients, $(10 + 18) \\div 2 = 14$, comme si les deux épreuves comptaient autant."
+        },
+        {
+          "key": "b",
+          "text": "12",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "24",
+          "misconception": "L'élève calcule bien $10 \\times 3 + 18 \\times 1 = 48$, mais divise par le nombre de notes, 2, au lieu de la somme des coefficients, 4. Une moyenne de 24 dépasse la meilleure note : c'est impossible."
+        },
+        {
+          "key": "d",
+          "text": "16",
+          "misconception": "L'élève échange les coefficients : $(10 \\times 1 + 18 \\times 3) \\div 4 = 64 \\div 4 = 16$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Le devoir compte comme trois notes : c'est comme si Lina avait les notes 10 ; 10 ; 10 ; 18.",
+        "Somme : $10 \\times 3 + 18 \\times 1 = 30 + 18 = 48$. Nombre de notes comptées : $3 + 1 = 4$, la somme des coefficients.",
+        "Moyenne : $48 \\div 4 = 12$. La bonne réponse est b.",
+        "La moyenne est plus près de 10 que de 18 : la note du devoir, qui compte trois fois plus, la tire vers elle."
+      ],
+      "hint": "Écris la liste des notes comme si le devoir comptait pour trois notes.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+    },
+    {
+      "id": "EX-K044-E-01",
+      "skill_id": "K044",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le diagramme donne le nombre de séances de sport par semaine des élèves d'une classe.\n\nQuel est le nombre moyen de séances par élève ? Arrondis au dixième.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre d'élèves selon le nombre de séances de sport par semaine</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"234.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"26.6\" y1=\"211.8\" x2=\"346.0\" y2=\"211.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"211.8\" x2=\"26.6\" y2=\"211.8\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"215.8\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"26.6\" y1=\"189.6\" x2=\"346.0\" y2=\"189.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"189.6\" x2=\"26.6\" y2=\"189.6\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"193.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"26.6\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"167.3\" x2=\"26.6\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"26.6\" y1=\"145.1\" x2=\"346.0\" y2=\"145.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"145.1\" x2=\"26.6\" y2=\"145.1\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"149.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"26.6\" y1=\"122.9\" x2=\"346.0\" y2=\"122.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"122.9\" x2=\"26.6\" y2=\"122.9\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"126.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"26.6\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"100.7\" x2=\"26.6\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"26.6\" y1=\"78.4\" x2=\"346.0\" y2=\"78.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"78.4\" x2=\"26.6\" y2=\"78.4\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"82.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"26.6\" y1=\"56.2\" x2=\"346.0\" y2=\"56.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"56.2\" x2=\"26.6\" y2=\"56.2\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"60.2\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"26.6\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"34.0\" x2=\"26.6\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">9</text><text x=\"53.3\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">0</text><rect x=\"49.3\" y=\"189.6\" width=\"8.0\" height=\"44.4\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"106.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><rect x=\"102.5\" y=\"145.1\" width=\"8.0\" height=\"88.9\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"159.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><rect x=\"155.7\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"212.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"208.9\" y=\"78.4\" width=\"8.0\" height=\"155.6\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"266.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"262.2\" y=\"122.9\" width=\"8.0\" height=\"111.1\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"319.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><rect x=\"315.4\" y=\"211.8\" width=\"8.0\" height=\"22.2\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"26.6\" y1=\"28.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"22.6\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">séances par semaine</text></svg>",
+      "answer": {
+        "value": 2.4,
+        "tolerance": 0.05,
+        "accepted": [
+          "2,4 séances"
+        ]
+      },
+      "solution_steps": [
+        "On lit les effectifs sur le diagramme : 2 élèves font 0 séance, 4 en font 1, 9 en font 2, 7 en font 3, 5 en font 4 et 1 en fait 5.",
+        "Effectif total : $2 + 4 + 9 + 7 + 5 + 1 = 28$ élèves. Les 2 élèves qui ne font pas de sport comptent : ils font partie de la classe.",
+        "Nombre total de séances : $0 \\times 2 + 1 \\times 4 + 2 \\times 9 + 3 \\times 7 + 4 \\times 5 + 5 \\times 1 = 0 + 4 + 18 + 21 + 20 + 5 = 68$.",
+        "Moyenne : $68 \\div 28 \\approx 2{,}43$, soit **2,4** séances par élève, au dixième près.",
+        "En oubliant les 2 élèves à 0 séance, on diviserait par 26 et on trouverait environ 2,6 : trop haut."
+      ],
+      "hint": "Les élèves qui font 0 séance font-ils partie de l'effectif total ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+    },
+    {
+      "id": "EX-K044-E-02",
+      "skill_id": "K044",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Lucas a eu 9 à un contrôle de coefficient 1 et 18 à un contrôle de coefficient 2.\n\nIl affirme : « Ma moyenne est 15. »\n\nLucas a-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Le contrôle de coefficient 2 compte comme deux notes : c'est comme si Lucas avait les notes 9 ; 18 ; 18.",
+        "Somme : $9 \\times 1 + 18 \\times 2 = 9 + 36 = 45$ ; somme des coefficients : $1 + 2 = 3$.",
+        "Moyenne : $45 \\div 3 = 15$. Lucas a raison.",
+        "Sans les coefficients, on aurait trouvé $(9 + 18) \\div 2 = 13{,}5$ : le coefficient 2 tire la moyenne vers 18."
+      ],
+      "hint": "Pour combien de notes le contrôle de coefficient 2 compte-t-il ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+    },
+    {
+      "id": "EX-K044-M-01",
+      "skill_id": "K044",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Au contrôle de mathématiques, les 14 élèves du groupe A ont une moyenne de 13, et les 21 élèves du groupe B une moyenne de 9.\n\nQuelle est la moyenne des 35 élèves ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "11",
+          "misconception": "L'élève fait la moyenne des deux moyennes, $(13 + 9) \\div 2 = 11$, comme si les deux groupes avaient le même nombre d'élèves. Le groupe B, plus nombreux, doit peser davantage."
+        },
+        {
+          "key": "b",
+          "text": "On ne peut pas la calculer sans connaître les 35 notes.",
+          "misconception": "L'élève ne voit pas que la moyenne d'un groupe donne la somme de ses notes : moyenne × nombre d'élèves."
+        },
+        {
+          "key": "c",
+          "text": "11,4",
+          "misconception": "L'élève échange les effectifs : $(13 \\times 21 + 9 \\times 14) \\div 35 = 399 \\div 35 = 11{,}4$."
+        },
+        {
+          "key": "d",
+          "text": "10,6",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Une moyenne, c'est la somme des notes divisée par le nombre d'élèves. La somme des notes d'un groupe, c'est donc sa moyenne multipliée par son effectif.",
+        "Groupe A : $13 \\times 14 = 182$ points. Groupe B : $9 \\times 21 = 189$ points. Les 35 élèves : $182 + 189 = 371$ points.",
+        "Moyenne des 35 élèves : $371 \\div 35 = 10{,}6$. La bonne réponse est d.",
+        "10,6 est plus près de 9 que de 13 : le groupe B, plus nombreux, pèse plus lourd. C'est une moyenne pondérée par les effectifs 14 et 21."
+      ],
+      "hint": "Combien de points ont obtenu, en tout, les 14 élèves du groupe A ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+    },
+    {
+      "id": "EX-K044-M-02",
+      "skill_id": "K044",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Le diagramme donne les notes sur 20 obtenues par les élèves d'une classe à un contrôle.\n\nCalcule la note moyenne de la classe, arrondie au dixième.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre d'élèves selon la note obtenue</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"194.0\" x2=\"346.0\" y2=\"194.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"194.0\" x2=\"33.3\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"198.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"154.0\" x2=\"346.0\" y2=\"154.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"154.0\" x2=\"33.3\" y2=\"154.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"158.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"114.0\" x2=\"346.0\" y2=\"114.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"114.0\" x2=\"33.3\" y2=\"114.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"118.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"74.0\" x2=\"346.0\" y2=\"74.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"74.0\" x2=\"33.3\" y2=\"74.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"78.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><text x=\"64.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">8</text><rect x=\"60.6\" y=\"174.0\" width=\"8.0\" height=\"60.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"127.1\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">10</text><rect x=\"123.1\" y=\"114.0\" width=\"8.0\" height=\"120.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"189.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">12</text><rect x=\"185.6\" y=\"54.0\" width=\"8.0\" height=\"180.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"252.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">14</text><rect x=\"248.2\" y=\"134.0\" width=\"8.0\" height=\"100.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"314.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">16</text><rect x=\"310.7\" y=\"214.0\" width=\"8.0\" height=\"20.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">note</text></svg>",
+      "answer": {
+        "value": 11.6,
+        "tolerance": 0.05
+      },
+      "solution_steps": [
+        "On lit les effectifs. L'axe vertical est gradué de 2 en 2 : un bâton qui s'arrête au milieu de deux traits vaut le nombre impair compris entre eux. 3 élèves ont eu 8 ; 6 ont eu 10 ; 9 ont eu 12 ; 5 ont eu 14 ; 1 a eu 16.",
+        "Effectif total : $3 + 6 + 9 + 5 + 1 = 24$ élèves.",
+        "Somme des notes : $8 \\times 3 + 10 \\times 6 + 12 \\times 9 + 14 \\times 5 + 16 \\times 1 = 24 + 60 + 108 + 70 + 16 = 278$.",
+        "Moyenne : $278 \\div 24 \\approx 11{,}58$, soit **11,6** au dixième près.",
+        "La moyenne des cinq notes écrites sous l'axe, $(8 + 10 + 12 + 14 + 16) \\div 5 = 12$, ne tient pas compte du nombre d'élèves qui ont eu chaque note."
+      ],
+      "hint": "Lis d'abord le nombre d'élèves pour chaque note : l'axe vertical va de 2 en 2.",
+      "estimated_duration_s": 180,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+    },
+    {
+      "id": "EX-K045-D-01",
+      "skill_id": "K045",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Prix de cinq sandwichs, en € : 4 ; 5 ; 3,5 ; 4,5 ; 5,5. Leur moyenne est 4,5 €.\n\nOn ajoute un sandwich de luxe à 16,5 €. Quel est le nouveau prix moyen, en € ?",
+      "image": null,
+      "answer": {
+        "value": 6.5,
+        "unit": "€",
+        "accepted": [
+          "6,5 €",
+          "6,50 €",
+          "6,5 euros"
+        ]
+      },
+      "solution_steps": [
+        "Somme des cinq premiers prix : $4 + 5 + 3{,}5 + 4{,}5 + 5{,}5 = 22{,}5$ € (on retrouve bien $22{,}5 \\div 5 = 4{,}5$).",
+        "Avec le sandwich de luxe : $22{,}5 + 16{,}5 = 39$ € pour 6 sandwichs.",
+        "Nouveau prix moyen : $39 \\div 6 = 6{,}5$. Il passe de 4,5 € à **6,5 €** : un seul prix très élevé fait monter la moyenne de 2 €.",
+        "La médiane, elle, bouge peu : rangés, les six prix sont 3,5 ; 4 ; 4,5 ; 5 ; 5,5 ; 16,5, et la médiane passe de 4,5 € à $(4{,}5 + 5) \\div 2 = 4{,}75$ €.",
+        "Diviser 39 par 5, l'ancien nombre de sandwichs, donnerait 7,8 € : il y a désormais 6 prix."
+      ],
+      "hint": "Calcule la somme des six prix. Par combien faut-il la diviser ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+    },
+    {
+      "id": "EX-K045-D-02",
+      "skill_id": "K045",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Trajets en bus d'Inès, en minutes : 21 ; 15 ; 24 ; 17 ; 18, puis 65 un jour de panne.\n\nQuelle est la médiane de ces six durées (moyenne des deux valeurs du milieu) ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "19,5",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "18",
+          "misconception": "L'élève prend la 3e valeur de la série rangée ($6 \\div 2 = 3$) au lieu de la moyenne de la 3e et de la 4e. C'est l'ancienne médiane, comme si la durée de 65 minutes ne comptait pas."
+        },
+        {
+          "key": "c",
+          "text": "20,5",
+          "misconception": "L'élève prend les deux valeurs du milieu de la liste sans la ranger, 24 et 17 : $(24 + 17) \\div 2 = 20{,}5$."
+        },
+        {
+          "key": "d",
+          "text": "environ 26,7",
+          "misconception": "L'élève calcule la moyenne, $160 \\div 6 \\approx 26{,}7$, au lieu de la médiane. C'est elle que la panne fait bondir."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On range les six durées, la panne comprise : 15 ; 17 ; 18 ; 21 ; 24 ; 65.",
+        "Les deux valeurs du milieu sont la 3e et la 4e, 18 et 21. Médiane : $(18 + 21) \\div 2 = 19{,}5$ minutes. La bonne réponse est a.",
+        "Avant la panne, la médiane des cinq durées rangées (15 ; 17 ; 18 ; 21 ; 24) était 18 minutes : elle n'augmente que de 1,5 minute.",
+        "La moyenne, elle, passe de $95 \\div 5 = 19$ minutes à $160 \\div 6 \\approx 26{,}7$ minutes : la valeur extrême de 65 la fait bondir de plus de 7 minutes."
+      ],
+      "hint": "Range les six durées, la panne comprise.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+    },
+    {
+      "id": "EX-K045-E-01",
+      "skill_id": "K045",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Yanis révise 40 ; 35 ; 45 ; 50 ; 30 minutes du lundi au vendredi, puis 4 minutes le samedi.\n\nAvec le samedi, de combien de minutes sa durée moyenne de révision baisse-t-elle ?",
+      "image": null,
+      "answer": {
+        "value": 6,
+        "unit": "min",
+        "accepted": [
+          "6 min",
+          "6 minutes",
+          "-6",
+          "−6",
+          "-6 min",
+          "−6 min",
+          "-6 minutes",
+          "−6 minutes"
+        ]
+      },
+      "solution_steps": [
+        "Moyenne des cinq premiers jours : $(40 + 35 + 45 + 50 + 30) \\div 5 = 200 \\div 5 = 40$ minutes.",
+        "Avec le samedi : $200 + 4 = 204$ minutes pour 6 jours, soit $204 \\div 6 = 34$ minutes en moyenne.",
+        "La moyenne baisse de $40 - 34 = 6$ minutes.",
+        "La médiane baisse moins : rangées, les cinq premières durées (30 ; 35 ; 40 ; 45 ; 50) ont pour médiane 40 ; avec le samedi, les six durées (4 ; 30 ; 35 ; 40 ; 45 ; 50) ont pour médiane $(35 + 40) \\div 2 = 37{,}5$ minutes, soit une baisse de 2,5 minutes seulement.",
+        "Une seule valeur très petite tire la moyenne vers le bas bien plus que la médiane."
+      ],
+      "hint": "Calcule la moyenne avant le samedi, puis la moyenne des six jours.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+    },
+    {
+      "id": "EX-K045-E-02",
+      "skill_id": "K045",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Sept températures relevées, en °C : 26 ; 29 ; 27 ; 31 ; 28 ; 25 ; 30. Par erreur, 31 est saisi 310.\n\nAmir : « Cette erreur change la médiane autant que la moyenne. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Médiane des vraies valeurs : rangées, 25 ; 26 ; 27 ; 28 ; 29 ; 30 ; 31, la 4e valeur est 28 °C.",
+        "Avec l'erreur, la série rangée devient 25 ; 26 ; 27 ; 28 ; 29 ; 30 ; 310 : la 4e valeur est toujours 28 °C. La médiane ne change pas : seule la plus grande valeur a bougé, et elle reste la plus grande.",
+        "La moyenne passe de $196 \\div 7 = 28$ °C à $475 \\div 7 \\approx 67{,}9$ °C : une seule valeur fausse suffit à la rendre absurde.",
+        "Amir a tort : la moyenne est très sensible à une valeur extrême, la médiane très peu."
+      ],
+      "hint": "Range les sept valeurs saisies : laquelle est au milieu ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+    },
+    {
+      "id": "EX-K045-M-01",
+      "skill_id": "K045",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Prix de sept maisons d'un village, en milliers d'euros : 180 ; 210 ; 195 ; 220 ; 205 ; 190 ; 1 400 (un château).\n\nQuel nombre décrit le mieux le prix d'une maison ordinaire ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "La moyenne, environ 371 milliers d'euros",
+          "misconception": "La moyenne vaut $2\\,600 \\div 7 \\approx 371$, plus que le prix de six maisons sur sept : le château, valeur extrême, la tire vers le haut. Elle ne décrit pas une maison ordinaire."
+        },
+        {
+          "key": "b",
+          "text": "Le milieu entre le prix le plus bas et le plus haut, 790 milliers d'euros",
+          "misconception": "L'élève prend $(180 + 1\\,400) \\div 2 = 790$ : ce nombre ne dépend que des deux prix extrêmes, il est encore plus faussé par le château que la moyenne."
+        },
+        {
+          "key": "c",
+          "text": "La médiane, 205 milliers d'euros",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Rangés : 180 ; 190 ; 195 ; 205 ; 210 ; 220 ; 1 400. La médiane est la 4e valeur : 205 milliers d'euros.",
+        "Moyenne : $(180 + 210 + 195 + 220 + 205 + 190 + 1\\,400) \\div 7 = 2\\,600 \\div 7 \\approx 371$ milliers d'euros.",
+        "Six maisons sur sept coûtent entre 180 et 220 milliers d'euros : la médiane, 205, est au cœur de ces prix ; la moyenne, environ 371, ne ressemble au prix d'aucune maison.",
+        "Quand une série contient une valeur extrême, la médiane décrit mieux une valeur ordinaire que la moyenne. La bonne réponse est c."
+      ],
+      "hint": "Calcule la moyenne et la médiane : laquelle ressemble au prix des six maisons ordinaires ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+    },
+    {
+      "id": "EX-K045-M-02",
+      "skill_id": "K045",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Un coureur a fait neuf sorties en 16 minutes en moyenne. Blessé, il fait la dixième en 46 minutes.\n\nQuel est son temps moyen sur les dix sorties, en minutes ?",
+      "image": null,
+      "answer": {
+        "value": 19,
+        "unit": "min",
+        "accepted": [
+          "19 min",
+          "19 minutes"
+        ]
+      },
+      "solution_steps": [
+        "On ne connaît pas les neuf temps, mais leur somme : une moyenne de 16 minutes sur 9 sorties, c'est $16 \\times 9 = 144$ minutes en tout.",
+        "Avec la dixième sortie : $144 + 46 = 190$ minutes pour 10 sorties.",
+        "Nouveau temps moyen : $190 \\div 10 = 19$ minutes. Une seule sortie très lente fait monter la moyenne de 3 minutes.",
+        "Faire la moyenne de 16 et de 46, $(16 + 46) \\div 2 = 31$ minutes, serait faux : 16 représente neuf sorties, 46 une seule."
+      ],
+      "hint": "Quelle est la durée totale des neuf premières sorties ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+    },
+    {
+      "id": "EX-K046-D-01",
+      "skill_id": "K046",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Un cycliste vise 42 km par jour en moyenne sur quatre jours. Il a fait 38 km, 47 km et 40 km.\n\nCombien de kilomètres doit-il faire le quatrième jour ?",
+      "image": null,
+      "answer": {
+        "value": 43,
+        "unit": "km",
+        "accepted": [
+          "43 km",
+          "43 kilomètres"
+        ]
+      },
+      "solution_steps": [
+        "Une moyenne de 42 km sur 4 jours, c'est une distance totale de $42 \\times 4 = 168$ km.",
+        "Les trois premiers jours : $38 + 47 + 40 = 125$ km.",
+        "Il reste $168 - 125 = 43$ km à parcourir le quatrième jour.",
+        "Contrôle : $(38 + 47 + 40 + 43) \\div 4 = 168 \\div 4 = 42$ km.",
+        "Diviser 42 par 4 ne mène à rien : il faut d'abord retrouver la distance totale que demande la moyenne."
+      ],
+      "hint": "Quelle distance totale faut-il parcourir en quatre jours pour avoir 42 km de moyenne ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes faisant intervenir les différents indicateurs. »"
+    },
+    {
+      "id": "EX-K046-D-02",
+      "skill_id": "K046",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Points marqués par deux joueuses de fléchettes en cinq parties :\n\n$\\begin{array}{|c|c|c|} \\hline \\text{Partie} & \\text{Emma} & \\text{Zoé} \\\\ \\hline 1 & 51 & 45 \\\\ \\hline 2 & 53 & 57 \\\\ \\hline 3 & 50 & 49 \\\\ \\hline 4 & 51 & 55 \\\\ \\hline 5 & 50 & 49 \\\\ \\hline \\end{array}$\n\nElles ont toutes deux 51 points de moyenne. Laquelle a les résultats les plus réguliers ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Zoé, car elle a réussi la meilleure partie",
+          "misconception": "L'élève juge sur une seule valeur, la plus grande. Une bonne partie isolée ne dit rien de la régularité."
+        },
+        {
+          "key": "b",
+          "text": "Emma, car l'étendue de ses points est plus petite",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Elles sont aussi régulières l'une que l'autre, car elles ont la même moyenne",
+          "misconception": "L'élève conclut sur un seul indicateur. La moyenne dit le niveau, pas la régularité : deux séries de même moyenne peuvent être très différemment dispersées."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "La moyenne est la même : elle ne permet pas de départager les joueuses. Pour la régularité, on regarde la dispersion, mesurée par l'étendue.",
+        "Emma : $53 - 50 = 3$ points d'écart entre sa meilleure et sa moins bonne partie. Zoé : $57 - 45 = 12$ points.",
+        "Les points d'Emma sont bien plus resserrés : Emma est la plus régulière. La bonne réponse est b.",
+        "Zoé réussit la meilleure partie, mais aussi la moins bonne : ses résultats varient beaucoup."
+      ],
+      "hint": "Pour chaque joueuse, calcule l'écart entre sa meilleure et sa moins bonne partie.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
+    },
+    {
+      "id": "EX-K046-E-01",
+      "skill_id": "K046",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Après quatre contrôles, Jade a 12,5 de moyenne. Elle voudrait 13 de moyenne après le cinquième.\n\nQuelle note doit-elle obtenir au cinquième contrôle ?",
+      "image": null,
+      "answer": {
+        "value": 15,
+        "accepted": [
+          "15 sur 20",
+          "15/20"
+        ]
+      },
+      "solution_steps": [
+        "Une moyenne de 12,5 sur 4 contrôles correspond à un total de $12{,}5 \\times 4 = 50$ points.",
+        "Une moyenne de 13 sur 5 contrôles demande un total de $13 \\times 5 = 65$ points.",
+        "Il manque $65 - 50 = 15$ points : Jade doit obtenir **15** au cinquième contrôle.",
+        "Contrôle : $(50 + 15) \\div 5 = 65 \\div 5 = 13$.",
+        "Obtenir 13, la moyenne visée, ne suffirait pas : la moyenne ne serait que de $(50 + 13) \\div 5 = 63 \\div 5 = 12{,}6$."
+      ],
+      "hint": "Combien de points en tout faut-il sur cinq contrôles pour avoir 13 de moyenne ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes faisant intervenir les différents indicateurs. »"
+    },
+    {
+      "id": "EX-K046-E-02",
+      "skill_id": "K046",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Le diagramme donne les sorties au cinéma d'un mois en 4e B (20 élèves). En 4e A : moyenne 1,5, étendue 6.\n\nVrai ou faux : la 4e B sort plus en moyenne, et ses sorties sont moins dispersées.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre d'élèves selon le nombre de sorties au cinéma</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"234.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"26.6\" y1=\"205.4\" x2=\"346.0\" y2=\"205.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"205.4\" x2=\"26.6\" y2=\"205.4\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"209.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"26.6\" y1=\"176.9\" x2=\"346.0\" y2=\"176.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"176.9\" x2=\"26.6\" y2=\"176.9\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"180.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"26.6\" y1=\"148.3\" x2=\"346.0\" y2=\"148.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"148.3\" x2=\"26.6\" y2=\"148.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"152.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"26.6\" y1=\"119.7\" x2=\"346.0\" y2=\"119.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"119.7\" x2=\"26.6\" y2=\"119.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"123.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"26.6\" y1=\"91.1\" x2=\"346.0\" y2=\"91.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"91.1\" x2=\"26.6\" y2=\"91.1\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"95.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"26.6\" y1=\"62.6\" x2=\"346.0\" y2=\"62.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"62.6\" x2=\"26.6\" y2=\"62.6\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"66.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"26.6\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"34.0\" x2=\"26.6\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><text x=\"53.3\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">0</text><rect x=\"49.3\" y=\"148.3\" width=\"8.0\" height=\"85.7\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"106.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><rect x=\"102.5\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"159.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><rect x=\"155.7\" y=\"62.6\" width=\"8.0\" height=\"171.4\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"212.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"208.9\" y=\"176.9\" width=\"8.0\" height=\"57.1\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"266.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"262.2\" y=\"205.4\" width=\"8.0\" height=\"28.6\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"319.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><rect x=\"315.4\" y=\"205.4\" width=\"8.0\" height=\"28.6\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"26.6\" y1=\"28.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"22.6\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">sorties au cinéma</text></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Lecture : 3 élèves n'ont fait aucune sortie, 7 en ont fait 1, 6 en ont fait 2, 2 en ont fait 3, 1 en a fait 4 et 1 en a fait 5. On retrouve bien $3 + 7 + 6 + 2 + 1 + 1 = 20$ élèves.",
+        "Moyenne de la 4e B : $(0 \\times 3 + 1 \\times 7 + 2 \\times 6 + 3 \\times 2 + 4 \\times 1 + 5 \\times 1) \\div 20 = 34 \\div 20 = 1{,}7$ sortie. C'est plus que 1,5 en 4e A.",
+        "Étendue de la 4e B : $5 - 0 = 5$ sorties, moins que 6 en 4e A : les nombres de sorties sont moins dispersés en 4e B.",
+        "Les deux parties de la phrase sont justes : elle est vraie."
+      ],
+      "hint": "Calcule la moyenne et l'étendue de la 4e B, puis compare-les à celles de la 4e A.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
+    },
+    {
+      "id": "EX-K046-M-01",
+      "skill_id": "K046",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "La 4e C (25 élèves) a 12 de moyenne en anglais. Avec la 4e D (20 élèves), la moyenne des 45 élèves est 12,8.\n\nQuelle est la moyenne de la 4e D ?",
+      "image": null,
+      "answer": {
+        "value": 13.8
+      },
+      "solution_steps": [
+        "Somme des notes des 45 élèves : $12{,}8 \\times 45 = 576$.",
+        "Somme des notes de la 4e C : $12 \\times 25 = 300$.",
+        "Somme des notes de la 4e D : $576 - 300 = 276$, pour 20 élèves.",
+        "Moyenne de la 4e D : $276 \\div 20 = 13{,}8$.",
+        "Contrôle : la moyenne des 45 élèves, 12,8, est entre 12 et 13,8, plus près de 12, car la 4e C est la plus nombreuse.",
+        "Calculer $12{,}8 + 0{,}8 = 13{,}6$, comme si les deux classes avaient le même effectif, serait faux."
+      ],
+      "hint": "Quelle est la somme des notes des 45 élèves ?",
+      "estimated_duration_s": 180,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes faisant intervenir les différents indicateurs. »"
+    },
+    {
+      "id": "EX-K046-M-02",
+      "skill_id": "K046",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "L'entraîneur choisit le joueur le plus régulier parmi ceux qui marquent en moyenne au moins 20 points par match. Points de ses cinq derniers matchs, un par ligne :\n\n$\\begin{array}{|c|c|c|c|} \\hline \\text{Léo} & \\text{Tim} & \\text{Éva} & \\text{Ana} \\\\ \\hline 18 & 21 & 19 & 29 \\\\ \\hline 30 & 22 & 18 & 15 \\\\ \\hline 21 & 20 & 19 & 27 \\\\ \\hline 17 & 21 & 20 & 24 \\\\ \\hline 19 & 23 & 19 & 15 \\\\ \\hline \\end{array}$\n\nQui choisit-il ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Léo",
+          "misconception": "L'élève choisit le joueur qui a réussi le meilleur match, 30 points : une valeur isolée ne dit rien de la régularité."
+        },
+        {
+          "key": "b",
+          "text": "Éva",
+          "misconception": "Éva est la plus régulière (étendue de 2 points), mais sa moyenne, 19 points, est sous le seuil de 20 : l'élève oublie la première condition."
+        },
+        {
+          "key": "c",
+          "text": "Ana",
+          "misconception": "Ana a la meilleure moyenne, 22 points, mais c'est la moins régulière (étendue de 14 points) : l'élève ne regarde qu'un indicateur."
+        },
+        {
+          "key": "d",
+          "text": "Tim",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Première condition, la moyenne : Léo $105 \\div 5 = 21$ ; Tim $107 \\div 5 = 21{,}4$ ; Éva $95 \\div 5 = 19$ ; Ana $110 \\div 5 = 22$. Éva, sous 20 points, est éliminée.",
+        "Régularité, par l'étendue : Léo $30 - 17 = 13$ ; Tim $23 - 20 = 3$ ; Ana $29 - 15 = 14$.",
+        "Parmi les joueurs qui restent, Tim a la plus petite étendue : c'est le plus régulier. La bonne réponse est d.",
+        "Il fallait croiser deux indicateurs : la moyenne pour le niveau, l'étendue pour la régularité."
+      ],
+      "hint": "Calcule d'abord la moyenne de chaque joueur, puis l'étendue de ceux qui restent.",
+      "estimated_duration_s": 180,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
     },
     {
       "id": "EX-L001-D-01",

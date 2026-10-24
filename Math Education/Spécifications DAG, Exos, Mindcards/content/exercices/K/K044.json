@@ -1,0 +1,184 @@
+[
+  {
+    "id": "EX-K044-D-01",
+    "skill_id": "K044",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Notes sur 10 d'une interrogation dans une classe de vingt élèves :\n\n$\\begin{array}{|c|c|} \\hline \\text{Note} & \\text{Effectif} \\\\ \\hline 5 & 4 \\\\ \\hline 6 & 3 \\\\ \\hline 7 & 6 \\\\ \\hline 8 & 5 \\\\ \\hline 9 & 2 \\\\ \\hline \\end{array}$\n\nCalcule la somme des notes de la classe, puis la note moyenne.",
+    "image": null,
+    "answer": {
+      "value": 6.9,
+      "accepted": [
+        "6,9 sur 10",
+        "6,9/10"
+      ]
+    },
+    "solution_steps": [
+      "Les 4 élèves qui ont eu 5 apportent ensemble $5 \\times 4 = 20$ points. De même : $6 \\times 3 = 18$ ; $7 \\times 6 = 42$ ; $8 \\times 5 = 40$ ; $9 \\times 2 = 18$.",
+      "Somme des 20 notes : $20 + 18 + 42 + 40 + 18 = 138$.",
+      "Moyenne : on divise par l'effectif total, 20 élèves : $138 \\div 20 = 6{,}9$. La note moyenne est **6,9**.",
+      "Contrôle : 6,9 est bien entre la plus petite note (5) et la plus grande (9).",
+      "La moyenne des seules notes écrites, $(5 + 6 + 7 + 8 + 9) \\div 5 = 7$, ferait comme si chaque note n'avait été obtenue que par un élève."
+    ],
+    "hint": "Combien de points apportent, ensemble, les 6 élèves qui ont eu 7 ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K044-D-02",
+    "skill_id": "K044",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Lina a eu 10 à un devoir de coefficient 3 et 18 à une interrogation de coefficient 1.\n\nUne note de coefficient 3 compte comme trois notes. Quelle est la moyenne de Lina ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "14",
+        "misconception": "L'élève fait la moyenne des deux notes sans les coefficients, $(10 + 18) \\div 2 = 14$, comme si les deux épreuves comptaient autant."
+      },
+      {
+        "key": "b",
+        "text": "12",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "24",
+        "misconception": "L'élève calcule bien $10 \\times 3 + 18 \\times 1 = 48$, mais divise par le nombre de notes, 2, au lieu de la somme des coefficients, 4. Une moyenne de 24 dépasse la meilleure note : c'est impossible."
+      },
+      {
+        "key": "d",
+        "text": "16",
+        "misconception": "L'élève échange les coefficients : $(10 \\times 1 + 18 \\times 3) \\div 4 = 64 \\div 4 = 16$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Le devoir compte comme trois notes : c'est comme si Lina avait les notes 10 ; 10 ; 10 ; 18.",
+      "Somme : $10 \\times 3 + 18 \\times 1 = 30 + 18 = 48$. Nombre de notes comptées : $3 + 1 = 4$, la somme des coefficients.",
+      "Moyenne : $48 \\div 4 = 12$. La bonne réponse est b.",
+      "La moyenne est plus près de 10 que de 18 : la note du devoir, qui compte trois fois plus, la tire vers elle."
+    ],
+    "hint": "Écris la liste des notes comme si le devoir comptait pour trois notes.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K044-E-01",
+    "skill_id": "K044",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le diagramme donne le nombre de séances de sport par semaine des élèves d'une classe.\n\nQuel est le nombre moyen de séances par élève ? Arrondis au dixième.",
+    "image": "figures/EX-K044-E-01",
+    "answer": {
+      "value": 2.4,
+      "tolerance": 0.05,
+      "accepted": [
+        "2,4 séances"
+      ]
+    },
+    "solution_steps": [
+      "On lit les effectifs sur le diagramme : 2 élèves font 0 séance, 4 en font 1, 9 en font 2, 7 en font 3, 5 en font 4 et 1 en fait 5.",
+      "Effectif total : $2 + 4 + 9 + 7 + 5 + 1 = 28$ élèves. Les 2 élèves qui ne font pas de sport comptent : ils font partie de la classe.",
+      "Nombre total de séances : $0 \\times 2 + 1 \\times 4 + 2 \\times 9 + 3 \\times 7 + 4 \\times 5 + 5 \\times 1 = 0 + 4 + 18 + 21 + 20 + 5 = 68$.",
+      "Moyenne : $68 \\div 28 \\approx 2{,}43$, soit **2,4** séances par élève, au dixième près.",
+      "En oubliant les 2 élèves à 0 séance, on diviserait par 26 et on trouverait environ 2,6 : trop haut."
+    ],
+    "hint": "Les élèves qui font 0 séance font-ils partie de l'effectif total ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K044-E-02",
+    "skill_id": "K044",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Lucas a eu 9 à un contrôle de coefficient 1 et 18 à un contrôle de coefficient 2.\n\nIl affirme : « Ma moyenne est 15. »\n\nLucas a-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le contrôle de coefficient 2 compte comme deux notes : c'est comme si Lucas avait les notes 9 ; 18 ; 18.",
+      "Somme : $9 \\times 1 + 18 \\times 2 = 9 + 36 = 45$ ; somme des coefficients : $1 + 2 = 3$.",
+      "Moyenne : $45 \\div 3 = 15$. Lucas a raison.",
+      "Sans les coefficients, on aurait trouvé $(9 + 18) \\div 2 = 13{,}5$ : le coefficient 2 tire la moyenne vers 18."
+    ],
+    "hint": "Pour combien de notes le contrôle de coefficient 2 compte-t-il ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K044-M-01",
+    "skill_id": "K044",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Au contrôle de mathématiques, les 14 élèves du groupe A ont une moyenne de 13, et les 21 élèves du groupe B une moyenne de 9.\n\nQuelle est la moyenne des 35 élèves ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "11",
+        "misconception": "L'élève fait la moyenne des deux moyennes, $(13 + 9) \\div 2 = 11$, comme si les deux groupes avaient le même nombre d'élèves. Le groupe B, plus nombreux, doit peser davantage."
+      },
+      {
+        "key": "b",
+        "text": "On ne peut pas la calculer sans connaître les 35 notes.",
+        "misconception": "L'élève ne voit pas que la moyenne d'un groupe donne la somme de ses notes : moyenne × nombre d'élèves."
+      },
+      {
+        "key": "c",
+        "text": "11,4",
+        "misconception": "L'élève échange les effectifs : $(13 \\times 21 + 9 \\times 14) \\div 35 = 399 \\div 35 = 11{,}4$."
+      },
+      {
+        "key": "d",
+        "text": "10,6",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Une moyenne, c'est la somme des notes divisée par le nombre d'élèves. La somme des notes d'un groupe, c'est donc sa moyenne multipliée par son effectif.",
+      "Groupe A : $13 \\times 14 = 182$ points. Groupe B : $9 \\times 21 = 189$ points. Les 35 élèves : $182 + 189 = 371$ points.",
+      "Moyenne des 35 élèves : $371 \\div 35 = 10{,}6$. La bonne réponse est d.",
+      "10,6 est plus près de 9 que de 13 : le groupe B, plus nombreux, pèse plus lourd. C'est une moyenne pondérée par les effectifs 14 et 21."
+    ],
+    "hint": "Combien de points ont obtenu, en tout, les 14 élèves du groupe A ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K044-M-02",
+    "skill_id": "K044",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le diagramme donne les notes sur 20 obtenues par les élèves d'une classe à un contrôle.\n\nCalcule la note moyenne de la classe, arrondie au dixième.",
+    "image": "figures/EX-K044-M-02",
+    "answer": {
+      "value": 11.6,
+      "tolerance": 0.05
+    },
+    "solution_steps": [
+      "On lit les effectifs. L'axe vertical est gradué de 2 en 2 : un bâton qui s'arrête au milieu de deux traits vaut le nombre impair compris entre eux. 3 élèves ont eu 8 ; 6 ont eu 10 ; 9 ont eu 12 ; 5 ont eu 14 ; 1 a eu 16.",
+      "Effectif total : $3 + 6 + 9 + 5 + 1 = 24$ élèves.",
+      "Somme des notes : $8 \\times 3 + 10 \\times 6 + 12 \\times 9 + 14 \\times 5 + 16 \\times 1 = 24 + 60 + 108 + 70 + 16 = 278$.",
+      "Moyenne : $278 \\div 24 \\approx 11{,}58$, soit **11,6** au dixième près.",
+      "La moyenne des cinq notes écrites sous l'axe, $(8 + 10 + 12 + 14 + 16) \\div 5 = 12$, ne tient pas compte du nombre d'élèves qui ont eu chaque note."
+    ],
+    "hint": "Lis d'abord le nombre d'élèves pour chaque note : l'axe vertical va de 2 en 2.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+  }
+]

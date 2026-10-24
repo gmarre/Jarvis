@@ -1,0 +1,180 @@
+[
+  {
+    "id": "EX-K046-D-01",
+    "skill_id": "K046",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un cycliste vise 42 km par jour en moyenne sur quatre jours. Il a fait 38 km, 47 km et 40 km.\n\nCombien de kilomètres doit-il faire le quatrième jour ?",
+    "image": null,
+    "answer": {
+      "value": 43,
+      "unit": "km",
+      "accepted": [
+        "43 km",
+        "43 kilomètres"
+      ]
+    },
+    "solution_steps": [
+      "Une moyenne de 42 km sur 4 jours, c'est une distance totale de $42 \\times 4 = 168$ km.",
+      "Les trois premiers jours : $38 + 47 + 40 = 125$ km.",
+      "Il reste $168 - 125 = 43$ km à parcourir le quatrième jour.",
+      "Contrôle : $(38 + 47 + 40 + 43) \\div 4 = 168 \\div 4 = 42$ km.",
+      "Diviser 42 par 4 ne mène à rien : il faut d'abord retrouver la distance totale que demande la moyenne."
+    ],
+    "hint": "Quelle distance totale faut-il parcourir en quatre jours pour avoir 42 km de moyenne ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes faisant intervenir les différents indicateurs. »"
+  },
+  {
+    "id": "EX-K046-D-02",
+    "skill_id": "K046",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Points marqués par deux joueuses de fléchettes en cinq parties :\n\n$\\begin{array}{|c|c|c|} \\hline \\text{Partie} & \\text{Emma} & \\text{Zoé} \\\\ \\hline 1 & 51 & 45 \\\\ \\hline 2 & 53 & 57 \\\\ \\hline 3 & 50 & 49 \\\\ \\hline 4 & 51 & 55 \\\\ \\hline 5 & 50 & 49 \\\\ \\hline \\end{array}$\n\nElles ont toutes deux 51 points de moyenne. Laquelle a les résultats les plus réguliers ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Zoé, car elle a réussi la meilleure partie",
+        "misconception": "L'élève juge sur une seule valeur, la plus grande. Une bonne partie isolée ne dit rien de la régularité."
+      },
+      {
+        "key": "b",
+        "text": "Emma, car l'étendue de ses points est plus petite",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Elles sont aussi régulières l'une que l'autre, car elles ont la même moyenne",
+        "misconception": "L'élève conclut sur un seul indicateur. La moyenne dit le niveau, pas la régularité : deux séries de même moyenne peuvent être très différemment dispersées."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "La moyenne est la même : elle ne permet pas de départager les joueuses. Pour la régularité, on regarde la dispersion, mesurée par l'étendue.",
+      "Emma : $53 - 50 = 3$ points d'écart entre sa meilleure et sa moins bonne partie. Zoé : $57 - 45 = 12$ points.",
+      "Les points d'Emma sont bien plus resserrés : Emma est la plus régulière. La bonne réponse est b.",
+      "Zoé réussit la meilleure partie, mais aussi la moins bonne : ses résultats varient beaucoup."
+    ],
+    "hint": "Pour chaque joueuse, calcule l'écart entre sa meilleure et sa moins bonne partie.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
+  },
+  {
+    "id": "EX-K046-E-01",
+    "skill_id": "K046",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Après quatre contrôles, Jade a 12,5 de moyenne. Elle voudrait 13 de moyenne après le cinquième.\n\nQuelle note doit-elle obtenir au cinquième contrôle ?",
+    "image": null,
+    "answer": {
+      "value": 15,
+      "accepted": [
+        "15 sur 20",
+        "15/20"
+      ]
+    },
+    "solution_steps": [
+      "Une moyenne de 12,5 sur 4 contrôles correspond à un total de $12{,}5 \\times 4 = 50$ points.",
+      "Une moyenne de 13 sur 5 contrôles demande un total de $13 \\times 5 = 65$ points.",
+      "Il manque $65 - 50 = 15$ points : Jade doit obtenir **15** au cinquième contrôle.",
+      "Contrôle : $(50 + 15) \\div 5 = 65 \\div 5 = 13$.",
+      "Obtenir 13, la moyenne visée, ne suffirait pas : la moyenne ne serait que de $(50 + 13) \\div 5 = 63 \\div 5 = 12{,}6$."
+    ],
+    "hint": "Combien de points en tout faut-il sur cinq contrôles pour avoir 13 de moyenne ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes faisant intervenir les différents indicateurs. »"
+  },
+  {
+    "id": "EX-K046-E-02",
+    "skill_id": "K046",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Le diagramme donne les sorties au cinéma d'un mois en 4e B (20 élèves). En 4e A : moyenne 1,5, étendue 6.\n\nVrai ou faux : la 4e B sort plus en moyenne, et ses sorties sont moins dispersées.",
+    "image": "figures/EX-K046-E-02",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Lecture : 3 élèves n'ont fait aucune sortie, 7 en ont fait 1, 6 en ont fait 2, 2 en ont fait 3, 1 en a fait 4 et 1 en a fait 5. On retrouve bien $3 + 7 + 6 + 2 + 1 + 1 = 20$ élèves.",
+      "Moyenne de la 4e B : $(0 \\times 3 + 1 \\times 7 + 2 \\times 6 + 3 \\times 2 + 4 \\times 1 + 5 \\times 1) \\div 20 = 34 \\div 20 = 1{,}7$ sortie. C'est plus que 1,5 en 4e A.",
+      "Étendue de la 4e B : $5 - 0 = 5$ sorties, moins que 6 en 4e A : les nombres de sorties sont moins dispersés en 4e B.",
+      "Les deux parties de la phrase sont justes : elle est vraie."
+    ],
+    "hint": "Calcule la moyenne et l'étendue de la 4e B, puis compare-les à celles de la 4e A.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
+  },
+  {
+    "id": "EX-K046-M-01",
+    "skill_id": "K046",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "La 4e C (25 élèves) a 12 de moyenne en anglais. Avec la 4e D (20 élèves), la moyenne des 45 élèves est 12,8.\n\nQuelle est la moyenne de la 4e D ?",
+    "image": null,
+    "answer": {
+      "value": 13.8
+    },
+    "solution_steps": [
+      "Somme des notes des 45 élèves : $12{,}8 \\times 45 = 576$.",
+      "Somme des notes de la 4e C : $12 \\times 25 = 300$.",
+      "Somme des notes de la 4e D : $576 - 300 = 276$, pour 20 élèves.",
+      "Moyenne de la 4e D : $276 \\div 20 = 13{,}8$.",
+      "Contrôle : la moyenne des 45 élèves, 12,8, est entre 12 et 13,8, plus près de 12, car la 4e C est la plus nombreuse.",
+      "Calculer $12{,}8 + 0{,}8 = 13{,}6$, comme si les deux classes avaient le même effectif, serait faux."
+    ],
+    "hint": "Quelle est la somme des notes des 45 élèves ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes faisant intervenir les différents indicateurs. »"
+  },
+  {
+    "id": "EX-K046-M-02",
+    "skill_id": "K046",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "L'entraîneur choisit le joueur le plus régulier parmi ceux qui marquent en moyenne au moins 20 points par match. Points de ses cinq derniers matchs, un par ligne :\n\n$\\begin{array}{|c|c|c|c|} \\hline \\text{Léo} & \\text{Tim} & \\text{Éva} & \\text{Ana} \\\\ \\hline 18 & 21 & 19 & 29 \\\\ \\hline 30 & 22 & 18 & 15 \\\\ \\hline 21 & 20 & 19 & 27 \\\\ \\hline 17 & 21 & 20 & 24 \\\\ \\hline 19 & 23 & 19 & 15 \\\\ \\hline \\end{array}$\n\nQui choisit-il ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Léo",
+        "misconception": "L'élève choisit le joueur qui a réussi le meilleur match, 30 points : une valeur isolée ne dit rien de la régularité."
+      },
+      {
+        "key": "b",
+        "text": "Éva",
+        "misconception": "Éva est la plus régulière (étendue de 2 points), mais sa moyenne, 19 points, est sous le seuil de 20 : l'élève oublie la première condition."
+      },
+      {
+        "key": "c",
+        "text": "Ana",
+        "misconception": "Ana a la meilleure moyenne, 22 points, mais c'est la moins régulière (étendue de 14 points) : l'élève ne regarde qu'un indicateur."
+      },
+      {
+        "key": "d",
+        "text": "Tim",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Première condition, la moyenne : Léo $105 \\div 5 = 21$ ; Tim $107 \\div 5 = 21{,}4$ ; Éva $95 \\div 5 = 19$ ; Ana $110 \\div 5 = 22$. Éva, sous 20 points, est éliminée.",
+      "Régularité, par l'étendue : Léo $30 - 17 = 13$ ; Tim $23 - 20 = 3$ ; Ana $29 - 15 = 14$.",
+      "Parmi les joueurs qui restent, Tim a la plus petite étendue : c'est le plus régulier. La bonne réponse est d.",
+      "Il fallait croiser deux indicateurs : la moyenne pour le niveau, l'étendue pour la régularité."
+    ],
+    "hint": "Calcule d'abord la moyenne de chaque joueur, puis l'étendue de ceux qui restent.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
+  }
+]

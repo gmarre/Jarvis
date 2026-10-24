@@ -1,0 +1,187 @@
+[
+  {
+    "id": "EX-K006-D-01",
+    "skill_id": "K006",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Temps de trajet de neuf élèves, en minutes : 25 ; 7 ; 14 ; 30 ; 12 ; 18 ; 5 ; 22 ; 16.\n\nRange ces temps dans l'ordre croissant, puis donne le temps médian.",
+    "image": null,
+    "answer": {
+      "value": 16,
+      "unit": "min",
+      "accepted": [
+        "16 min",
+        "16 minutes"
+      ]
+    },
+    "solution_steps": [
+      "La médiane se lit sur la série **rangée**. On range d'abord les neuf temps dans l'ordre croissant : 5 ; 7 ; 12 ; 14 ; 16 ; 18 ; 22 ; 25 ; 30.",
+      "Il y a 9 valeurs, un nombre impair : la médiane est la valeur du milieu, celle qui a autant de valeurs avant elle qu'après elle. Avec 4 valeurs de chaque côté, c'est la 5e : $(9 + 1) \\div 2 = 5$.",
+      "La 5e valeur de la série rangée est 16 : le temps médian est **16 minutes**.",
+      "Interprétation : au moins la moitié des élèves (5 sur 9) mettent 16 minutes ou moins, et au moins la moitié mettent 16 minutes ou plus.",
+      "Attention : la 5e valeur de la liste **non rangée** est 12. Ce n'est pas la médiane, car la place d'un nombre dans une liste non rangée ne dit rien."
+    ],
+    "hint": "Range les neuf temps du plus petit au plus grand, puis cherche celui qui en a autant avant lui qu'après lui.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+  },
+  {
+    "id": "EX-K006-D-02",
+    "skill_id": "K006",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Notes sur 20 de Sami : 11 ; 15 ; 8 ; 13 ; 17 ; 9.\n\nLe nombre de notes est pair : la médiane est la moyenne des deux notes du milieu de la série rangée. Quelle est-elle ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "10,5",
+        "misconception": "L'élève prend les deux notes du milieu de la liste telle qu'elle est écrite, 8 et 13, sans la ranger : $(8 + 13) \\div 2 = 10{,}5$."
+      },
+      {
+        "key": "b",
+        "text": "11",
+        "misconception": "L'élève range bien la série, mais prend la 3e note ($6 \\div 2 = 3$), 11, au lieu de la moyenne des deux notes du milieu, la 3e et la 4e."
+      },
+      {
+        "key": "c",
+        "text": "12",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "12,5",
+        "misconception": "L'élève prend le milieu entre la plus petite et la plus grande note : $(8 + 17) \\div 2 = 12{,}5$. Ce nombre ne dépend que des deux notes extrêmes, pas des autres."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On range les six notes dans l'ordre croissant : 8 ; 9 ; 11 ; 13 ; 15 ; 17.",
+      "Avec 6 notes, aucune note n'est seule au milieu : les deux notes du milieu sont la 3e et la 4e, 11 et 13, qui ont chacune 2 notes de leur côté.",
+      "Par convention, la médiane est la moyenne de ces deux notes : $(11 + 13) \\div 2 = 24 \\div 2 = 12$. La bonne réponse est c.",
+      "Contrôle : 3 notes sont inférieures à 12 (8, 9 et 11) et 3 lui sont supérieures (13, 15 et 17). La médiane partage bien la série en deux moitiés, même si Sami n'a jamais eu 12."
+    ],
+    "hint": "Range les notes : lesquelles sont au milieu ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+  },
+  {
+    "id": "EX-K006-E-01",
+    "skill_id": "K006",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Températures à midi pendant huit jours d'hiver, en °C :\n\n4,5 ; −1,5 ; 2 ; 6,5 ; −3 ; 3,5 ; 0,5 ; 7.\n\nQuelle est la température médiane, en °C, en prenant la moyenne des deux valeurs du milieu ?",
+    "image": null,
+    "answer": {
+      "value": 2.75,
+      "unit": "°C",
+      "accepted": [
+        "2,75 °C",
+        "2,75°C",
+        "2,75 degrés"
+      ]
+    },
+    "solution_steps": [
+      "On range les huit températures dans l'ordre croissant. Les négatives d'abord : −3 est plus petit que −1,5, car il est plus loin de zéro du côté des négatifs. On obtient : −3 ; −1,5 ; 0,5 ; 2 ; 3,5 ; 4,5 ; 6,5 ; 7.",
+      "Avec 8 valeurs, les deux valeurs du milieu sont la 4e et la 5e, qui ont chacune 3 valeurs de leur côté : 2 et 3,5.",
+      "Médiane : $(2 + 3{,}5) \\div 2 = 5{,}5 \\div 2 = 2{,}75$. La température médiane est **2,75 °C**.",
+      "Interprétation : 4 jours sur 8, il faisait moins de 2,75 °C à midi ; les 4 autres jours, plus de 2,75 °C.",
+      "Les deux valeurs du milieu de la liste non rangée, 6,5 et −3, ne sont pas les bonnes : ranger d'abord est indispensable."
+    ],
+    "hint": "Range les températures en commençant par les négatives : laquelle est la plus petite, −3 ou −1,5 ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+  },
+  {
+    "id": "EX-K006-E-02",
+    "skill_id": "K006",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Durées de sept appels, en minutes : 6 ; 19 ; 4 ; 3 ; 11 ; 8 ; 2.\n\nNoé : « La médiane est 3 minutes, car 3 est au milieu de la liste. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "3 est bien la 4e valeur de la liste écrite, mais cette liste n'est pas rangée : la place d'un nombre n'y veut rien dire.",
+      "On range : 2 ; 3 ; 4 ; 6 ; 8 ; 11 ; 19. Avec 7 valeurs, la médiane est la 4e : 6 minutes.",
+      "Noé a tort : la durée médiane est 6 minutes. Contrôle : 3 appels durent moins de 6 minutes (2, 3 et 4), 3 durent plus (8, 11 et 19).",
+      "Avec la valeur 3 de Noé, il n'y aurait qu'un appel plus court et 5 plus longs : 3 ne partage pas la série en deux moitiés."
+    ],
+    "hint": "La liste est-elle rangée ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+  },
+  {
+    "id": "EX-K006-M-01",
+    "skill_id": "K006",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Six notes rangées dans l'ordre croissant : 6 ; 8 ; 10 ; ? ; 16 ; 19. La quatrième est effacée.\n\nLeur médiane, moyenne des deux notes du milieu, vaut 11,5. Quelle est la note effacée ?",
+    "image": null,
+    "answer": {
+      "value": 13
+    },
+    "solution_steps": [
+      "Avec 6 notes, la médiane est la moyenne des deux notes du milieu, la 3e et la 4e. La 3e est 10 ; la 4e est la note effacée.",
+      "La moyenne de 10 et de la note effacée vaut 11,5 : la somme de ces deux notes vaut donc $11{,}5 + 11{,}5 = 23$.",
+      "La note effacée vaut $23 - 10 = 13$.",
+      "Contrôle : la série 6 ; 8 ; 10 ; 13 ; 16 ; 19 est bien rangée (13 est entre 10 et 16), et $(10 + 13) \\div 2 = 11{,}5$."
+    ],
+    "hint": "Si la moyenne de deux nombres vaut 11,5, que vaut leur somme ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+  },
+  {
+    "id": "EX-K006-M-02",
+    "skill_id": "K006",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Quand le nombre de valeurs est pair, la médiane est la moyenne des deux valeurs du milieu de la série rangée.\n\nQuelle série a pour médiane 14 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "12 ; 18 ; 14 ; 20 ; 22",
+        "misconception": "14 est au milieu de la liste écrite, mais la série n'est pas rangée : rangée, elle donne 12 ; 14 ; 18 ; 20 ; 22, de médiane 18."
+      },
+      {
+        "key": "b",
+        "text": "15 ; 7 ; 22 ; 13 ; 10 ; 18",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "10 ; 11 ; 12 ; 13 ; 24",
+        "misconception": "La moyenne de cette série vaut 14 ($70 \\div 5 = 14$), mais sa médiane est la valeur du milieu, 12 : l'élève confond médiane et moyenne."
+      },
+      {
+        "key": "d",
+        "text": "8 ; 14 ; 17 ; 9 ; 19 ; 21",
+        "misconception": "Rangée, la série donne 8 ; 9 ; 14 ; 17 ; 19 ; 21. 14 est la 3e valeur ($6 \\div 2 = 3$), mais la médiane est la moyenne de la 3e et de la 4e : $(14 + 17) \\div 2 = 15{,}5$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Pour chaque série, on range les valeurs avant de chercher le milieu.",
+      "a : rangée, 12 ; 14 ; 18 ; 20 ; 22. Avec 5 valeurs, la médiane est la 3e : 18.",
+      "b : rangée, 7 ; 10 ; 13 ; 15 ; 18 ; 22. Avec 6 valeurs, la médiane est $(13 + 15) \\div 2 = 14$. La bonne réponse est b.",
+      "c : déjà rangée, sa médiane est la 3e valeur, 12. C'est sa moyenne qui vaut 14.",
+      "d : rangée, 8 ; 9 ; 14 ; 17 ; 19 ; 21. Sa médiane est $(14 + 17) \\div 2 = 15{,}5$.",
+      "La série b ne contient pas 14 : avec un nombre pair de valeurs, la médiane n'est pas forcément une valeur de la série."
+    ],
+    "hint": "Range chaque série avant de chercher sa médiane.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+  }
+]

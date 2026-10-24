@@ -1,0 +1,191 @@
+[
+  {
+    "id": "EX-K045-D-01",
+    "skill_id": "K045",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Prix de cinq sandwichs, en € : 4 ; 5 ; 3,5 ; 4,5 ; 5,5. Leur moyenne est 4,5 €.\n\nOn ajoute un sandwich de luxe à 16,5 €. Quel est le nouveau prix moyen, en € ?",
+    "image": null,
+    "answer": {
+      "value": 6.5,
+      "unit": "€",
+      "accepted": [
+        "6,5 €",
+        "6,50 €",
+        "6,5 euros"
+      ]
+    },
+    "solution_steps": [
+      "Somme des cinq premiers prix : $4 + 5 + 3{,}5 + 4{,}5 + 5{,}5 = 22{,}5$ € (on retrouve bien $22{,}5 \\div 5 = 4{,}5$).",
+      "Avec le sandwich de luxe : $22{,}5 + 16{,}5 = 39$ € pour 6 sandwichs.",
+      "Nouveau prix moyen : $39 \\div 6 = 6{,}5$. Il passe de 4,5 € à **6,5 €** : un seul prix très élevé fait monter la moyenne de 2 €.",
+      "La médiane, elle, bouge peu : rangés, les six prix sont 3,5 ; 4 ; 4,5 ; 5 ; 5,5 ; 16,5, et la médiane passe de 4,5 € à $(4{,}5 + 5) \\div 2 = 4{,}75$ €.",
+      "Diviser 39 par 5, l'ancien nombre de sandwichs, donnerait 7,8 € : il y a désormais 6 prix."
+    ],
+    "hint": "Calcule la somme des six prix. Par combien faut-il la diviser ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+  },
+  {
+    "id": "EX-K045-D-02",
+    "skill_id": "K045",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Trajets en bus d'Inès, en minutes : 21 ; 15 ; 24 ; 17 ; 18, puis 65 un jour de panne.\n\nQuelle est la médiane de ces six durées (moyenne des deux valeurs du milieu) ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "19,5",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "18",
+        "misconception": "L'élève prend la 3e valeur de la série rangée ($6 \\div 2 = 3$) au lieu de la moyenne de la 3e et de la 4e. C'est l'ancienne médiane, comme si la durée de 65 minutes ne comptait pas."
+      },
+      {
+        "key": "c",
+        "text": "20,5",
+        "misconception": "L'élève prend les deux valeurs du milieu de la liste sans la ranger, 24 et 17 : $(24 + 17) \\div 2 = 20{,}5$."
+      },
+      {
+        "key": "d",
+        "text": "environ 26,7",
+        "misconception": "L'élève calcule la moyenne, $160 \\div 6 \\approx 26{,}7$, au lieu de la médiane. C'est elle que la panne fait bondir."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On range les six durées, la panne comprise : 15 ; 17 ; 18 ; 21 ; 24 ; 65.",
+      "Les deux valeurs du milieu sont la 3e et la 4e, 18 et 21. Médiane : $(18 + 21) \\div 2 = 19{,}5$ minutes. La bonne réponse est a.",
+      "Avant la panne, la médiane des cinq durées rangées (15 ; 17 ; 18 ; 21 ; 24) était 18 minutes : elle n'augmente que de 1,5 minute.",
+      "La moyenne, elle, passe de $95 \\div 5 = 19$ minutes à $160 \\div 6 \\approx 26{,}7$ minutes : la valeur extrême de 65 la fait bondir de plus de 7 minutes."
+    ],
+    "hint": "Range les six durées, la panne comprise.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+  },
+  {
+    "id": "EX-K045-E-01",
+    "skill_id": "K045",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Yanis révise 40 ; 35 ; 45 ; 50 ; 30 minutes du lundi au vendredi, puis 4 minutes le samedi.\n\nAvec le samedi, de combien de minutes sa durée moyenne de révision baisse-t-elle ?",
+    "image": null,
+    "answer": {
+      "value": 6,
+      "unit": "min",
+      "accepted": [
+        "6 min",
+        "6 minutes",
+        "-6",
+        "−6",
+        "-6 min",
+        "−6 min",
+        "-6 minutes",
+        "−6 minutes"
+      ]
+    },
+    "solution_steps": [
+      "Moyenne des cinq premiers jours : $(40 + 35 + 45 + 50 + 30) \\div 5 = 200 \\div 5 = 40$ minutes.",
+      "Avec le samedi : $200 + 4 = 204$ minutes pour 6 jours, soit $204 \\div 6 = 34$ minutes en moyenne.",
+      "La moyenne baisse de $40 - 34 = 6$ minutes.",
+      "La médiane baisse moins : rangées, les cinq premières durées (30 ; 35 ; 40 ; 45 ; 50) ont pour médiane 40 ; avec le samedi, les six durées (4 ; 30 ; 35 ; 40 ; 45 ; 50) ont pour médiane $(35 + 40) \\div 2 = 37{,}5$ minutes, soit une baisse de 2,5 minutes seulement.",
+      "Une seule valeur très petite tire la moyenne vers le bas bien plus que la médiane."
+    ],
+    "hint": "Calcule la moyenne avant le samedi, puis la moyenne des six jours.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+  },
+  {
+    "id": "EX-K045-E-02",
+    "skill_id": "K045",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Sept températures relevées, en °C : 26 ; 29 ; 27 ; 31 ; 28 ; 25 ; 30. Par erreur, 31 est saisi 310.\n\nAmir : « Cette erreur change la médiane autant que la moyenne. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Médiane des vraies valeurs : rangées, 25 ; 26 ; 27 ; 28 ; 29 ; 30 ; 31, la 4e valeur est 28 °C.",
+      "Avec l'erreur, la série rangée devient 25 ; 26 ; 27 ; 28 ; 29 ; 30 ; 310 : la 4e valeur est toujours 28 °C. La médiane ne change pas : seule la plus grande valeur a bougé, et elle reste la plus grande.",
+      "La moyenne passe de $196 \\div 7 = 28$ °C à $475 \\div 7 \\approx 67{,}9$ °C : une seule valeur fausse suffit à la rendre absurde.",
+      "Amir a tort : la moyenne est très sensible à une valeur extrême, la médiane très peu."
+    ],
+    "hint": "Range les sept valeurs saisies : laquelle est au milieu ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+  },
+  {
+    "id": "EX-K045-M-01",
+    "skill_id": "K045",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Prix de sept maisons d'un village, en milliers d'euros : 180 ; 210 ; 195 ; 220 ; 205 ; 190 ; 1 400 (un château).\n\nQuel nombre décrit le mieux le prix d'une maison ordinaire ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "La moyenne, environ 371 milliers d'euros",
+        "misconception": "La moyenne vaut $2\\,600 \\div 7 \\approx 371$, plus que le prix de six maisons sur sept : le château, valeur extrême, la tire vers le haut. Elle ne décrit pas une maison ordinaire."
+      },
+      {
+        "key": "b",
+        "text": "Le milieu entre le prix le plus bas et le plus haut, 790 milliers d'euros",
+        "misconception": "L'élève prend $(180 + 1\\,400) \\div 2 = 790$ : ce nombre ne dépend que des deux prix extrêmes, il est encore plus faussé par le château que la moyenne."
+      },
+      {
+        "key": "c",
+        "text": "La médiane, 205 milliers d'euros",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Rangés : 180 ; 190 ; 195 ; 205 ; 210 ; 220 ; 1 400. La médiane est la 4e valeur : 205 milliers d'euros.",
+      "Moyenne : $(180 + 210 + 195 + 220 + 205 + 190 + 1\\,400) \\div 7 = 2\\,600 \\div 7 \\approx 371$ milliers d'euros.",
+      "Six maisons sur sept coûtent entre 180 et 220 milliers d'euros : la médiane, 205, est au cœur de ces prix ; la moyenne, environ 371, ne ressemble au prix d'aucune maison.",
+      "Quand une série contient une valeur extrême, la médiane décrit mieux une valeur ordinaire que la moyenne. La bonne réponse est c."
+    ],
+    "hint": "Calcule la moyenne et la médiane : laquelle ressemble au prix des six maisons ordinaires ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+  },
+  {
+    "id": "EX-K045-M-02",
+    "skill_id": "K045",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un coureur a fait neuf sorties en 16 minutes en moyenne. Blessé, il fait la dixième en 46 minutes.\n\nQuel est son temps moyen sur les dix sorties, en minutes ?",
+    "image": null,
+    "answer": {
+      "value": 19,
+      "unit": "min",
+      "accepted": [
+        "19 min",
+        "19 minutes"
+      ]
+    },
+    "solution_steps": [
+      "On ne connaît pas les neuf temps, mais leur somme : une moyenne de 16 minutes sur 9 sorties, c'est $16 \\times 9 = 144$ minutes en tout.",
+      "Avec la dixième sortie : $144 + 46 = 190$ minutes pour 10 sorties.",
+      "Nouveau temps moyen : $190 \\div 10 = 19$ minutes. Une seule sortie très lente fait monter la moyenne de 3 minutes.",
+      "Faire la moyenne de 16 et de 46, $(16 + 46) \\div 2 = 31$ minutes, serait faux : 16 représente neuf sorties, 46 une seule."
+    ],
+    "hint": "Quelle est la durée totale des neuf premières sorties ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+  }
+]
