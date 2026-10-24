@@ -21,3 +21,4 @@
 | `qualite/08_etape8_geometrie_grandeurs.md` | Étape 8 : géométrie et grandeurs du cycle 4 |
 | `qualite/09_etape9_proportionnalite_fonctions.md` | Étape 9 : proportionnalité du cycle 4 et fonctions |
 | `qualite/10_etape10_statistiques_probabilites.md` | Étape 10 : statistiques et probabilités, CE1 à 3e |
+| `qualite/11_etape11_super_exercices_convergence.md` | Étape 11 : 150 super exercices de convergence (3 à 4 domaines), CP à 3e |
