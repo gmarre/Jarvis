@@ -1,0 +1,181 @@
+[
+  {
+    "id": "EX-L039-D-01",
+    "skill_id": "L039",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Au self, Léo choisit au hasard une entrée puis un dessert (voir l'arbre). Quelle est la probabilité qu'il prenne une salade et un fruit ?",
+    "image": "figures/EX-L039-D-01",
+    "answer": {
+      "value": "1/10",
+      "accepted": [
+        "10 %"
+      ]
+    },
+    "solution_steps": [
+      "L'arbre a 2 branches pour l'entrée (salade, soupe) et, au bout de chacune, 5 branches pour le dessert (fruit, tarte, flan, crème, glace).",
+      "Il y a donc $2 \\times 5 = 10$ menus possibles, un au bout de chaque chemin. Léo choisit au hasard : les 10 menus ont la même chance, ils sont équiprobables.",
+      "Un seul chemin donne salade puis fruit. La probabilité est **$\\frac{1}{10}$**.",
+      "Erreur à éviter : compter les 7 mots écrits sur l'arbre (2 entrées et 5 desserts) et répondre $\\frac{2}{7}$ ; les issues sont les chemins complets, pas les plats."
+    ],
+    "hint": "Compte les chemins de l'arbre : chacun est un menu complet.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+  },
+  {
+    "id": "EX-L039-D-02",
+    "skill_id": "L039",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On lance deux dés équilibrés à quatre faces. Le tableau donne le produit des nombres obtenus.\n\n$\\begin{array}{c|cccc} \\times & 1 & 2 & 3 & 4 \\\\ \\hline 1 & 1 & 2 & 3 & 4 \\\\ 2 & 2 & 4 & 6 & 8 \\\\ 3 & 3 & 6 & 9 & 12 \\\\ 4 & 4 & 8 & 12 & 16 \\end{array}$\n\nQuelle est la probabilité que le produit soit 4 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{3}{16}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{1}{9}$",
+        "misconception": "L'élève prend pour issues les 9 produits possibles (1, 2, 3, 4, 6, 8, 9, 12, 16), comme s'ils avaient tous la même chance ; or ils ne sont pas équiprobables."
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{2}{16}$",
+        "misconception": "L'élève compte (1 ; 4) et (4 ; 1) comme une seule issue, alors que ce sont deux cases différentes du tableau."
+      },
+      {
+        "key": "d",
+        "text": "$\\frac{2}{10}$",
+        "misconception": "L'élève ne tient pas compte de l'ordre des dés : il compte 10 paires de nombres, dont 2 de produit 4 ({1 ; 4} et {2 ; 2})."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Chaque case du tableau est une issue : un résultat pour le premier dé, un pour le second. Il y a $4 \\times 4 = 16$ cases, et elles sont équiprobables car les dés sont équilibrés.",
+      "Le produit 4 apparaît dans 3 cases : (1 ; 4), (2 ; 2) et (4 ; 1). Les cases (1 ; 4) et (4 ; 1) sont différentes : 1 sur le premier dé, ou 1 sur le second.",
+      "La probabilité est $\\frac{3}{16}$. La bonne réponse est a.",
+      "Erreur à éviter : prendre les 9 produits 1, 2, 3, 4, 6, 8, 9, 12, 16 pour des issues et répondre $\\frac{1}{9}$. Ces produits ne sont pas équiprobables : 4 apparaît dans 3 cases, 16 dans une seule."
+    ],
+    "hint": "Compte les cases du tableau où le produit vaut 4, puis le nombre total de cases.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+  },
+  {
+    "id": "EX-L039-E-01",
+    "skill_id": "L039",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Quatre jetons portent les chiffres 1 à 4. On en tire deux au hasard, sans remise : le premier donne les dizaines, le second les unités. Quelle est la probabilité que le nombre contienne un 4 ?",
+    "image": null,
+    "answer": {
+      "value": "6/12",
+      "accepted": [
+        "50 %"
+      ]
+    },
+    "solution_steps": [
+      "Premier tirage : 4 jetons possibles. Le jeton tiré n'est pas remis, il en reste 3 au second tirage. Il y a $4 \\times 3 = 12$ nombres possibles, tous équiprobables.",
+      "Le 4 aux dizaines : 41, 42, 43 (3 nombres). Le 4 aux unités : 14, 24, 34 (3 nombres). 44 est impossible, le jeton 4 ne peut pas sortir deux fois.",
+      "6 nombres sur 12 contiennent le chiffre 4 : la probabilité est **$\\frac{6}{12}$**, soit 50 %.",
+      "Erreur à éviter : faire comme si le jeton était remis. On aurait $4 \\times 4 = 16$ nombres, dont 7 avec un 4 (44 compris) : $\\frac{7}{16}$ ne décrit pas ce tirage sans remise."
+    ],
+    "hint": "Combien de jetons restent dans le sac au second tirage ? Compte à part les nombres qui ont un 4 aux dizaines et ceux qui en ont un aux unités.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+  },
+  {
+    "id": "EX-L039-E-02",
+    "skill_id": "L039",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On fait tourner deux fois une roue à trois secteurs égaux, numérotés 1, 2, 3 (voir l'arbre). Quelle est la probabilité d'obtenir au moins une fois le 3 ?",
+    "image": "figures/EX-L039-E-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{6}{9}$",
+        "misconception": "L'élève ajoute les 3 chemins où le 3 sort au premier tour et les 3 où il sort au second : le chemin (3 ; 3) est compté deux fois."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{5}{9}$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{4}{9}$",
+        "misconception": "L'élève calcule la probabilité de l'évènement contraire, « ne jamais obtenir le 3 », et oublie de la retirer de 1."
+      },
+      {
+        "key": "d",
+        "text": "$\\frac{3}{9}$",
+        "misconception": "L'élève ne regarde qu'un des deux tours (une chance sur trois pour le 3) ou ne compte que les chemins qui commencent par 3."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "L'arbre a $3 \\times 3 = 9$ chemins, tous équiprobables : la roue a trois secteurs égaux et le second tour ne dépend pas du premier.",
+      "« Au moins une fois le 3 » a pour contraire « aucun 3 » : 1 ou 2 au premier tour, puis 1 ou 2 au second, soit $2 \\times 2 = 4$ chemins. Sa probabilité est $\\frac{4}{9}$.",
+      "La probabilité cherchée est $1 - \\frac{4}{9} = \\frac{5}{9}$. Contrôle sur l'arbre : (1 ; 3), (2 ; 3), (3 ; 1), (3 ; 2), (3 ; 3), 5 chemins. La bonne réponse est b.",
+      "Erreur à éviter : ajouter 3 chemins (3 au premier tour) et 3 chemins (3 au second) : on compte deux fois le chemin (3 ; 3), d'où $\\frac{6}{9}$."
+    ],
+    "hint": "Il est plus simple de compter les chemins où le 3 ne sort jamais.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+  },
+  {
+    "id": "EX-L039-M-01",
+    "skill_id": "L039",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une boîte contient 6 stylos, bleus (B) ou noirs (N). On en tire deux au hasard, sans remise. Quelle probabilité remplace le « ? » de l'arbre ?",
+    "image": "figures/EX-L039-M-01",
+    "answer": {
+      "value": "1/5",
+      "accepted": [
+        "20 %"
+      ]
+    },
+    "solution_steps": [
+      "Premier tirage : l'arbre donne $\\frac{4}{6}$ pour bleu et $\\frac{2}{6}$ pour noir. La boîte contient donc 4 stylos bleus et 2 noirs.",
+      "Le « ? » est sur le chemin noir puis noir : un stylo noir a déjà été tiré et gardé. Il reste 5 stylos : 4 bleus et 1 noir.",
+      "La probabilité de tirer un noir au second tirage est alors **$\\frac{1}{5}$**. Contrôle : sur cette branche, bleu a $\\frac{4}{5}$, et $\\frac{4}{5} + \\frac{1}{5} = 1$.",
+      "Erreurs à éviter : $\\frac{2}{6}$, comme si le premier stylo était remis ; $\\frac{2}{5}$, qui retire le stylo du total mais pas des noirs ; $\\frac{1}{6}$, qui le retire des noirs mais pas du total."
+    ],
+    "hint": "Lis le premier tirage pour retrouver ce que contient la boîte. Que reste-t-il après avoir tiré un stylo noir ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+  },
+  {
+    "id": "EX-L039-M-02",
+    "skill_id": "L039",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "On lance une pièce puis un dé, équilibrés (voir l'arbre). Léa : « Pile ou 6 : 6 issues avec pile plus 2 avec un 6, soit $\\frac{8}{12}$. » A-t-elle raison ?",
+    "image": "figures/EX-L039-M-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "L'arbre a $2 \\times 6 = 12$ issues équiprobables, de P1 à F6.",
+      "« Pile ou un 6 » est réalisé quand on obtient pile, ou un 6, ou les deux : P1, P2, P3, P4, P5, P6 (pile), et F6 (un 6 avec face). Cela fait 7 issues.",
+      "Léa compte P6 deux fois : une fois parmi les 6 issues avec pile, une fois parmi les 2 issues avec un 6 (P6 et F6). Or P6 est une seule issue.",
+      "La probabilité est $\\frac{7}{12}$, pas $\\frac{8}{12}$ : Léa a **tort**. À ne pas confondre non plus avec « pile et un 6 », réalisé par P6 seul."
+    ],
+    "hint": "Entoure sur l'arbre les issues avec pile, puis celles avec un 6. Une issue entourée deux fois ne compte qu'une fois.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+  }
+]

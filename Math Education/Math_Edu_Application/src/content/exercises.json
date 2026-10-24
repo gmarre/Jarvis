@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 1798,
+    "total_exercises": 1822,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -45870,6 +45870,661 @@
       "estimated_duration_s": 100,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Relier la représentation graphique d'une situation de proportionnalité avec le théorème de Thalès. »"
+    },
+    {
+      "id": "EX-L003-D-01",
+      "skill_id": "L003",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Une trousse contient 2 stylos rouges, 3 noirs et 4 bleus. On en prend un au hasard. Quelle est la probabilité de ne pas prendre un bleu ?",
+      "image": null,
+      "answer": {
+        "value": "5/9"
+      },
+      "solution_steps": [
+        "Les 9 stylos ont la même chance d'être pris : les issues sont équiprobables. Il y a 4 stylos bleus, donc la probabilité de prendre un bleu est $\\frac{4}{9}$.",
+        "« Ne pas prendre un stylo bleu » est l'évènement contraire de « prendre un stylo bleu ». Sa probabilité est $1 - \\frac{4}{9} = \\frac{9}{9} - \\frac{4}{9} = \\frac{5}{9}$.",
+        "Contrôle en comptant : les stylos qui ne sont pas bleus sont les 2 rouges et les 3 noirs, soit 5 stylos sur 9. La probabilité est **$\\frac{5}{9}$**.",
+        "Erreurs à éviter : $\\frac{4}{9}$ est la probabilité de prendre un bleu ; $\\frac{5}{4}$ compare les autres stylos aux bleus et dépasse 1, ce n'est pas une probabilité."
+      ],
+      "hint": "Calcule d'abord la probabilité de prendre un stylo bleu.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+    },
+    {
+      "id": "EX-L003-D-02",
+      "skill_id": "L003",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Au basket, la probabilité que Nina réussisse un lancer franc est 0,64. Quelle est la probabilité qu'elle rate son lancer franc ?",
+      "image": null,
+      "answer": {
+        "value": 0.36,
+        "accepted": [
+          "36 %"
+        ]
+      },
+      "solution_steps": [
+        "Pour un lancer franc, il n'y a que deux issues : Nina le réussit ou elle le rate. « Rater » est l'évènement contraire de « réussir ».",
+        "La probabilité de l'évènement contraire est 1 moins la probabilité de l'évènement : $1 - 0{,}64 = 0{,}36$.",
+        "La probabilité que Nina rate est **0,36**, soit 36 %.",
+        "Contrôle : 0,64 + 0,36 = 1. Les deux évènements contraires se partagent toutes les issues, leurs probabilités font 1."
+      ],
+      "hint": "Réussir et rater sont deux évènements contraires : que vaut la somme de leurs probabilités ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+    },
+    {
+      "id": "EX-L003-E-01",
+      "skill_id": "L003",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une roue a trois couleurs : rouge, bleu, vert. La probabilité d'obtenir rouge est 0,42, celle d'obtenir bleu 0,3. Quelle est, en pourcentage, la probabilité d'obtenir vert ?",
+      "image": null,
+      "answer": {
+        "value": 28,
+        "unit": "%"
+      },
+      "solution_steps": [
+        "Les secteurs ne sont pas forcément égaux : les trois couleurs n'ont pas la même probabilité. Mais la somme des probabilités de toutes les issues vaut toujours 1.",
+        "Rouge ou bleu : $0{,}42 + 0{,}3 = 0{,}72$ (on aligne les virgules : 0,42 + 0,30).",
+        "Obtenir vert est le contraire de « obtenir rouge ou bleu » : $1 - 0{,}72 = 0{,}28$.",
+        "0,28 = 28 centièmes : la probabilité d'obtenir vert est **28 %**. Erreur à éviter : 0,42 + 0,3 = 0,45, en ajoutant 3 aux centièmes au lieu des dixièmes, ce qui donnerait 55 %."
+      ],
+      "hint": "La somme des probabilités des trois couleurs vaut 1.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+    },
+    {
+      "id": "EX-L003-E-02",
+      "skill_id": "L003",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Une urne contient 40 boules numérotées de 1 à 40. On en tire une au hasard. Quelle est la probabilité que son numéro ne soit pas un multiple de 5 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{8}{40}$",
+          "misconception": "L'élève calcule la probabilité de tirer un multiple de 5 et oublie de passer à l'évènement contraire."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{32}{8}$",
+          "misconception": "L'élève divise le nombre d'issues qui conviennent par le nombre de celles qui ne conviennent pas ; le résultat dépasse 1, ce n'est pas une probabilité."
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{31}{40}$",
+          "misconception": "L'élève compte 9 multiples de 5 en ajoutant 0, qui n'est sur aucune boule : 40 − 9 = 31."
+        },
+        {
+          "key": "d",
+          "text": "$\\frac{32}{40}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Il est plus simple de compter l'évènement contraire, « tirer un multiple de 5 » : 5, 10, 15, 20, 25, 30, 35 et 40, soit 8 boules.",
+        "La probabilité de tirer un multiple de 5 est $\\frac{8}{40}$, car les 40 boules ont la même chance d'être tirées.",
+        "Celle de ne pas tirer un multiple de 5 est $1 - \\frac{8}{40} = \\frac{40}{40} - \\frac{8}{40} = \\frac{32}{40}$. La bonne réponse est d.",
+        "Contrôle : 40 − 8 = 32 boules ne portent pas un multiple de 5, sur 40 boules. Une probabilité est toujours comprise entre 0 et 1 : $\\frac{32}{8}$ est impossible."
+      ],
+      "hint": "Compte d'abord les multiples de 5 entre 1 et 40.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+    },
+    {
+      "id": "EX-L003-M-01",
+      "skill_id": "L003",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Un dé truqué à six faces donne 6 avec la probabilité 0,3 ; les cinq autres faces ont la même probabilité. Marc : « Obtenir 1 a pour probabilité 0,14. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "La probabilité de ne pas obtenir 6 est celle de l'évènement contraire : $1 - 0{,}3 = 0{,}7$.",
+        "Ce 0,7 se partage également entre les cinq faces 1, 2, 3, 4 et 5 : chacune a pour probabilité $0{,}7 \\div 5 = 0{,}14$.",
+        "Contrôle : $5 \\times 0{,}14 + 0{,}3 = 0{,}7 + 0{,}3 = 1$. Marc a **raison**.",
+        "Erreurs à éviter : répondre $\\frac{1}{6}$, comme pour un dé équilibré, alors que le 6 sort plus souvent ; ou partager 0,7 entre six faces au lieu de cinq."
+      ],
+      "hint": "Commence par la probabilité de ne pas obtenir 6.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+    },
+    {
+      "id": "EX-L003-M-02",
+      "skill_id": "L003",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Dans un sac de billes, la probabilité de tirer une bille qui n'est pas verte est 0,9. Le sac contient 7 billes vertes. Combien de billes contient-il en tout ?",
+      "image": null,
+      "answer": {
+        "value": 70
+      },
+      "solution_steps": [
+        "Tirer une bille verte est l'évènement contraire de « tirer une bille qui n'est pas verte » : sa probabilité est $1 - 0{,}9 = 0{,}1$.",
+        "$0{,}1 = \\frac{1}{10}$ (un dixième) : une bille sur dix est verte. Le nombre total de billes est donc 10 fois le nombre de billes vertes.",
+        "$7 \\times 10 = 70$ : le sac contient **70 billes**.",
+        "Contrôle : $\\frac{7}{70} = \\frac{1}{10} = 0{,}1$ et 63 billes ne sont pas vertes, $\\frac{63}{70} = \\frac{9}{10} = 0{,}9$. Erreur à éviter : répondre 63, le nombre de billes qui ne sont pas vertes."
+      ],
+      "hint": "Quelle est la probabilité de tirer une bille verte ? Écris-la sous forme de fraction.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+    },
+    {
+      "id": "EX-L004-D-01",
+      "skill_id": "L004",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "On tire au hasard une boule numérotée de 1 à 9. A : « obtenir au moins 7 ».\n\nQuelles issues réalisent l'évènement contraire de A ?",
+      "image": null,
+      "answer": {
+        "value": "1 ; 2 ; 3 ; 4 ; 5 ; 6",
+        "forme": "solutions"
+      },
+      "solution_steps": [
+        "Les issues de l'expérience sont les neuf numéros : 1, 2, 3, 4, 5, 6, 7, 8 et 9.",
+        "L'évènement contraire de A, noté $\\overline{A}$ ou « non A », est réalisé par toutes les issues qui ne réalisent pas A. On retire donc 7, 8 et 9.",
+        "Il reste 1, 2, 3, 4, 5 et 6 : $\\overline{A} = \\{1 ; 2 ; 3 ; 4 ; 5 ; 6\\}$. C'est l'évènement « obtenir au plus 6 ».",
+        "Contrôle : A a 3 issues, son contraire en a 6, et 3 + 6 = 9, toutes les issues. Erreur à éviter : prendre « obtenir au plus 7 » pour contraire ; le 7 réalise déjà A, il ne peut pas réaliser aussi son contraire."
+      ],
+      "hint": "Écris toutes les issues possibles, puis enlève celles qui réalisent A.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Définir : complémentaire, réunion, intersection, ensemble vide (évènement impossible). »"
+    },
+    {
+      "id": "EX-L004-D-02",
+      "skill_id": "L004",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "On lance un dé à huit faces (1 à 8). A : « obtenir un nombre pair » ; B : « obtenir au plus 5 ». Quelles issues réalisent $A \\cap B$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "1, 2, 3, 4, 5, 6 et 8",
+          "misconception": "L'élève prend la réunion « A ou B » pour l'intersection « A et B » : il réunit les deux listes au lieu de garder les issues communes."
+        },
+        {
+          "key": "b",
+          "text": "6 et 8",
+          "misconception": "L'élève garde les issues paires qui ne réalisent pas B : 6 et 8 sont pairs mais plus grands que 5."
+        },
+        {
+          "key": "c",
+          "text": "2 et 4",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "1, 3 et 5",
+          "misconception": "L'élève garde les issues de B qui ne réalisent pas A : 1, 3 et 5 sont au plus 5, mais ils sont impairs."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "On écrit les issues de chaque évènement : A est réalisé par 2, 4, 6 et 8 ; B est réalisé par 1, 2, 3, 4 et 5.",
+        "$A \\cap B$ (lire « A inter B », ou « A et B ») est réalisé par les issues qui réalisent **à la fois** A et B : celles qui sont dans les deux listes.",
+        "Seuls 2 et 4 sont pairs et au plus égaux à 5 : $A \\cap B = \\{2 ; 4\\}$. La bonne réponse est c.",
+        "À ne pas confondre : la réunion $A \\cup B$ (« A ou B ») est réalisée par 1, 2, 3, 4, 5, 6 et 8, les issues qui réalisent au moins l'un des deux."
+      ],
+      "hint": "Écris la liste des issues de A, puis celle de B. Lesquelles sont dans les deux listes ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Définir : complémentaire, réunion, intersection, ensemble vide (évènement impossible). »"
+    },
+    {
+      "id": "EX-L004-E-01",
+      "skill_id": "L004",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une roue porte les nombres de 11 à 22. A : « obtenir un nombre pair » ; B : « obtenir un multiple de 5 ». Combien d'issues réalisent $A \\cup B$ ?",
+      "image": null,
+      "answer": {
+        "value": 7
+      },
+      "solution_steps": [
+        "A est réalisé par 12, 14, 16, 18, 20 et 22 : 6 issues. B est réalisé par 15 et 20 : 2 issues.",
+        "$A \\cup B$ (« A ou B ») est réalisé par les issues qui réalisent A, ou B, ou les deux : 12, 14, 15, 16, 18, 20 et 22.",
+        "Le 20 est pair et multiple de 5 : il réalise A et B, mais c'est une seule issue, on ne le compte qu'une fois.",
+        "$A \\cup B$ est réalisé par **7** issues. Erreur à éviter : 6 + 2 = 8, qui compte le 20 deux fois ; il faut retirer l'issue commune, 6 + 2 − 1 = 7."
+      ],
+      "hint": "Écris la liste des issues de A et celle de B, puis réunis-les sans écrire deux fois le même nombre.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Définir : complémentaire, réunion, intersection, ensemble vide (évènement impossible). »"
+    },
+    {
+      "id": "EX-L004-E-02",
+      "skill_id": "L004",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "On tire un ticket numéroté de 1 à 15. A : « obtenir plus de 9 ». Inès : « Son contraire, c'est obtenir moins de 9. » A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "A est réalisé par 10, 11, 12, 13, 14 et 15. Le contraire de A est réalisé par toutes les autres issues : 1, 2, 3, 4, 5, 6, 7, 8 et 9.",
+        "L'évènement proposé par Inès, « obtenir un nombre plus petit que 9 », est réalisé par 1, 2, 3, 4, 5, 6, 7 et 8 seulement : il oublie le 9.",
+        "Le 9 ne réalise ni A ni l'évènement d'Inès. Or chaque issue réalise soit A, soit son contraire.",
+        "Inès a **tort**. Le contraire de « plus grand que 9 » est « au plus 9 » (9 compris)."
+      ],
+      "hint": "Cherche une issue qui ne réalise ni A, ni l'évènement proposé par Inès.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Définir : complémentaire, réunion, intersection, ensemble vide (évènement impossible). »"
+    },
+    {
+      "id": "EX-L004-M-01",
+      "skill_id": "L004",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "On tire au hasard une carte parmi 20 cartes numérotées de 1 à 20. Quels deux évènements sont incompatibles, c'est-à-dire ne peuvent pas se réaliser en même temps ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "« obtenir un nombre pair » et « obtenir un multiple de 5 »",
+          "misconception": "L'élève pense aux multiples de 5 qui finissent par 5 (5, 15) et oublie 10 et 20, qui sont pairs et multiples de 5."
+        },
+        {
+          "key": "b",
+          "text": "« obtenir un multiple de 4 » et « obtenir un nombre impair »",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "« obtenir au moins 14 » et « obtenir un multiple de 7 »",
+          "misconception": "L'élève oublie que « au moins 14 » contient 14, qui est aussi un multiple de 7 (7 × 2)."
+        },
+        {
+          "key": "d",
+          "text": "« obtenir un multiple de 3 » et « obtenir un multiple de 4 »",
+          "misconception": "L'élève croit que les multiples de 3 et ceux de 4 sont toujours différents ; or 12 est dans les deux tables."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Deux évènements sont incompatibles quand aucune issue ne les réalise tous les deux : leur intersection est l'ensemble vide, $\\emptyset$.",
+        "a : 10 et 20 sont pairs et multiples de 5. c : 14 est au moins 14 et multiple de 7. d : 12 est multiple de 3 et de 4. Dans chacun de ces cas, une issue au moins réalise les deux évènements.",
+        "b : un multiple de 4 est pair (4, 8, 12, 16, 20), donc jamais impair. Aucune issue ne réalise les deux : ils sont incompatibles.",
+        "La bonne réponse est b. Pour montrer que deux évènements ne sont pas incompatibles, une seule issue commune suffit."
+      ],
+      "hint": "Pour chaque proposition, cherche une carte qui réalise les deux évènements.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Définir : complémentaire, réunion, intersection, ensemble vide (évènement impossible). »"
+    },
+    {
+      "id": "EX-L004-M-02",
+      "skill_id": "L004",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "On tire un jeton numéroté de 1 à 12. B : « obtenir au moins 8 ». On sait que $A \\cap B = \\{9 ; 12\\}$ et $A \\cup B = \\{3 ; 6 ; 8 ; 9 ; 10 ; 11 ; 12\\}$. Quelles issues réalisent A ?",
+      "image": null,
+      "answer": {
+        "value": "3 ; 6 ; 9 ; 12",
+        "forme": "solutions"
+      },
+      "solution_steps": [
+        "B est réalisé par 8, 9, 10, 11 et 12. Les issues de $A \\cup B$ qui ne réalisent pas B réalisent forcément A : ce sont 3 et 6.",
+        "Les issues de B qui réalisent A sont celles de $A \\cap B$ : 9 et 12. Les autres issues de B (8, 10, 11) ne réalisent pas A.",
+        "A est donc réalisé par 3, 6, 9 et 12 : c'est l'évènement « obtenir un multiple de 3 ». Contrôle : avec ce A, on retrouve bien $A \\cap B = \\{9 ; 12\\}$ et la réunion de l'énoncé.",
+        "Erreurs à éviter : répondre 3 ; 6, en oubliant les issues de A qui réalisent aussi B, ou 9 ; 12, qui n'est que l'intersection."
+      ],
+      "hint": "Commence par les issues de la réunion qui ne réalisent pas B : réalisent-elles A ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire et les notations ensemblistes pour décrire une expérience aléatoire dans des cas simples et définir la notion d'évènement. »"
+    },
+    {
+      "id": "EX-L039-D-01",
+      "skill_id": "L039",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Au self, Léo choisit au hasard une entrée puis un dessert (voir l'arbre). Quelle est la probabilité qu'il prenne une salade et un fruit ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 338\" width=\"360\" height=\"338\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Arbre de deux épreuves : entrée puis dessert</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"14.0\" cy=\"180.0\" r=\"3\" fill=\"#334155\"/><line x1=\"18.0\" y1=\"180.0\" x2=\"149.4\" y2=\"105.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"176.0\" y=\"110.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Salade</text><line x1=\"202.6\" y1=\"105.0\" x2=\"315.0\" y2=\"45.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"338.0\" y=\"50.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Fruit</text><line x1=\"202.6\" y1=\"105.0\" x2=\"315.0\" y2=\"75.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"338.0\" y=\"80.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Tarte</text><line x1=\"202.6\" y1=\"105.0\" x2=\"318.6\" y2=\"105.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"338.0\" y=\"110.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Flan</text><line x1=\"202.6\" y1=\"105.0\" x2=\"315.0\" y2=\"135.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"338.0\" y=\"140.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Crème</text><line x1=\"202.6\" y1=\"105.0\" x2=\"315.0\" y2=\"165.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"338.0\" y=\"170.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Glace</text><line x1=\"18.0\" y1=\"180.0\" x2=\"153.0\" y2=\"255.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"176.0\" y=\"260.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Soupe</text><line x1=\"199.0\" y1=\"255.0\" x2=\"315.0\" y2=\"195.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"338.0\" y=\"200.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Fruit</text><line x1=\"199.0\" y1=\"255.0\" x2=\"315.0\" y2=\"225.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"338.0\" y=\"230.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Tarte</text><line x1=\"199.0\" y1=\"255.0\" x2=\"318.6\" y2=\"255.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"338.0\" y=\"260.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Flan</text><line x1=\"199.0\" y1=\"255.0\" x2=\"315.0\" y2=\"285.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"338.0\" y=\"290.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Crème</text><line x1=\"199.0\" y1=\"255.0\" x2=\"315.0\" y2=\"315.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"338.0\" y=\"320.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Glace</text><text x=\"176.0\" y=\"16.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#94a3b8\">Entrée</text><text x=\"334.7\" y=\"16.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#94a3b8\">Dessert</text></svg>",
+      "answer": {
+        "value": "1/10",
+        "accepted": [
+          "10 %"
+        ]
+      },
+      "solution_steps": [
+        "L'arbre a 2 branches pour l'entrée (salade, soupe) et, au bout de chacune, 5 branches pour le dessert (fruit, tarte, flan, crème, glace).",
+        "Il y a donc $2 \\times 5 = 10$ menus possibles, un au bout de chaque chemin. Léo choisit au hasard : les 10 menus ont la même chance, ils sont équiprobables.",
+        "Un seul chemin donne salade puis fruit. La probabilité est **$\\frac{1}{10}$**.",
+        "Erreur à éviter : compter les 7 mots écrits sur l'arbre (2 entrées et 5 desserts) et répondre $\\frac{2}{7}$ ; les issues sont les chemins complets, pas les plats."
+      ],
+      "hint": "Compte les chemins de l'arbre : chacun est un menu complet.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+    },
+    {
+      "id": "EX-L039-D-02",
+      "skill_id": "L039",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "On lance deux dés équilibrés à quatre faces. Le tableau donne le produit des nombres obtenus.\n\n$\\begin{array}{c|cccc} \\times & 1 & 2 & 3 & 4 \\\\ \\hline 1 & 1 & 2 & 3 & 4 \\\\ 2 & 2 & 4 & 6 & 8 \\\\ 3 & 3 & 6 & 9 & 12 \\\\ 4 & 4 & 8 & 12 & 16 \\end{array}$\n\nQuelle est la probabilité que le produit soit 4 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{3}{16}$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{1}{9}$",
+          "misconception": "L'élève prend pour issues les 9 produits possibles (1, 2, 3, 4, 6, 8, 9, 12, 16), comme s'ils avaient tous la même chance ; or ils ne sont pas équiprobables."
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{2}{16}$",
+          "misconception": "L'élève compte (1 ; 4) et (4 ; 1) comme une seule issue, alors que ce sont deux cases différentes du tableau."
+        },
+        {
+          "key": "d",
+          "text": "$\\frac{2}{10}$",
+          "misconception": "L'élève ne tient pas compte de l'ordre des dés : il compte 10 paires de nombres, dont 2 de produit 4 ({1 ; 4} et {2 ; 2})."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Chaque case du tableau est une issue : un résultat pour le premier dé, un pour le second. Il y a $4 \\times 4 = 16$ cases, et elles sont équiprobables car les dés sont équilibrés.",
+        "Le produit 4 apparaît dans 3 cases : (1 ; 4), (2 ; 2) et (4 ; 1). Les cases (1 ; 4) et (4 ; 1) sont différentes : 1 sur le premier dé, ou 1 sur le second.",
+        "La probabilité est $\\frac{3}{16}$. La bonne réponse est a.",
+        "Erreur à éviter : prendre les 9 produits 1, 2, 3, 4, 6, 8, 9, 12, 16 pour des issues et répondre $\\frac{1}{9}$. Ces produits ne sont pas équiprobables : 4 apparaît dans 3 cases, 16 dans une seule."
+      ],
+      "hint": "Compte les cases du tableau où le produit vaut 4, puis le nombre total de cases.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+    },
+    {
+      "id": "EX-L039-E-01",
+      "skill_id": "L039",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Quatre jetons portent les chiffres 1 à 4. On en tire deux au hasard, sans remise : le premier donne les dizaines, le second les unités. Quelle est la probabilité que le nombre contienne un 4 ?",
+      "image": null,
+      "answer": {
+        "value": "6/12",
+        "accepted": [
+          "50 %"
+        ]
+      },
+      "solution_steps": [
+        "Premier tirage : 4 jetons possibles. Le jeton tiré n'est pas remis, il en reste 3 au second tirage. Il y a $4 \\times 3 = 12$ nombres possibles, tous équiprobables.",
+        "Le 4 aux dizaines : 41, 42, 43 (3 nombres). Le 4 aux unités : 14, 24, 34 (3 nombres). 44 est impossible, le jeton 4 ne peut pas sortir deux fois.",
+        "6 nombres sur 12 contiennent le chiffre 4 : la probabilité est **$\\frac{6}{12}$**, soit 50 %.",
+        "Erreur à éviter : faire comme si le jeton était remis. On aurait $4 \\times 4 = 16$ nombres, dont 7 avec un 4 (44 compris) : $\\frac{7}{16}$ ne décrit pas ce tirage sans remise."
+      ],
+      "hint": "Combien de jetons restent dans le sac au second tirage ? Compte à part les nombres qui ont un 4 aux dizaines et ceux qui en ont un aux unités.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+    },
+    {
+      "id": "EX-L039-E-02",
+      "skill_id": "L039",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "On fait tourner deux fois une roue à trois secteurs égaux, numérotés 1, 2, 3 (voir l'arbre). Quelle est la probabilité d'obtenir au moins une fois le 3 ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 308\" width=\"360\" height=\"308\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Arbre de deux épreuves : premier tour puis second tour</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"14.0\" cy=\"165.0\" r=\"3\" fill=\"#334155\"/><line x1=\"18.0\" y1=\"165.0\" x2=\"169.4\" y2=\"75.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"178.0\" y=\"80.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><line x1=\"186.6\" y1=\"75.0\" x2=\"333.4\" y2=\"45.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"50.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><line x1=\"186.6\" y1=\"75.0\" x2=\"333.4\" y2=\"75.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"80.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><line x1=\"186.6\" y1=\"75.0\" x2=\"333.4\" y2=\"105.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"110.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><line x1=\"18.0\" y1=\"165.0\" x2=\"169.4\" y2=\"165.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"178.0\" y=\"170.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><line x1=\"186.6\" y1=\"165.0\" x2=\"333.4\" y2=\"135.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"140.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><line x1=\"186.6\" y1=\"165.0\" x2=\"333.4\" y2=\"165.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"170.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><line x1=\"186.6\" y1=\"165.0\" x2=\"333.4\" y2=\"195.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"200.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><line x1=\"18.0\" y1=\"165.0\" x2=\"169.4\" y2=\"255.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"178.0\" y=\"260.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><line x1=\"186.6\" y1=\"255.0\" x2=\"333.4\" y2=\"225.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"230.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><line x1=\"186.6\" y1=\"255.0\" x2=\"333.4\" y2=\"255.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"260.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><line x1=\"186.6\" y1=\"255.0\" x2=\"333.4\" y2=\"285.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"290.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><text x=\"178.0\" y=\"16.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#94a3b8\">1er tour</text><text x=\"334.7\" y=\"16.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#94a3b8\">2e tour</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{6}{9}$",
+          "misconception": "L'élève ajoute les 3 chemins où le 3 sort au premier tour et les 3 où il sort au second : le chemin (3 ; 3) est compté deux fois."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{5}{9}$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{4}{9}$",
+          "misconception": "L'élève calcule la probabilité de l'évènement contraire, « ne jamais obtenir le 3 », et oublie de la retirer de 1."
+        },
+        {
+          "key": "d",
+          "text": "$\\frac{3}{9}$",
+          "misconception": "L'élève ne regarde qu'un des deux tours (une chance sur trois pour le 3) ou ne compte que les chemins qui commencent par 3."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "L'arbre a $3 \\times 3 = 9$ chemins, tous équiprobables : la roue a trois secteurs égaux et le second tour ne dépend pas du premier.",
+        "« Au moins une fois le 3 » a pour contraire « aucun 3 » : 1 ou 2 au premier tour, puis 1 ou 2 au second, soit $2 \\times 2 = 4$ chemins. Sa probabilité est $\\frac{4}{9}$.",
+        "La probabilité cherchée est $1 - \\frac{4}{9} = \\frac{5}{9}$. Contrôle sur l'arbre : (1 ; 3), (2 ; 3), (3 ; 1), (3 ; 2), (3 ; 3), 5 chemins. La bonne réponse est b.",
+        "Erreur à éviter : ajouter 3 chemins (3 au premier tour) et 3 chemins (3 au second) : on compte deux fois le chemin (3 ; 3), d'où $\\frac{6}{9}$."
+      ],
+      "hint": "Il est plus simple de compter les chemins où le 3 ne sort jamais.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+    },
+    {
+      "id": "EX-L039-M-01",
+      "skill_id": "L039",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une boîte contient 6 stylos, bleus (B) ou noirs (N). On en tire deux au hasard, sans remise. Quelle probabilité remplace le « ? » de l'arbre ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 158\" width=\"360\" height=\"158\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Arbre de deux épreuves avec des probabilités sur les branches</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"14.0\" cy=\"90.0\" r=\"3\" fill=\"#334155\"/><line x1=\"18.0\" y1=\"90.0\" x2=\"169.4\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"178.0\" y=\"65.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"111.9\" y=\"66.4\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4/6</text><line x1=\"186.6\" y1=\"60.0\" x2=\"333.4\" y2=\"45.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"50.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"277.6\" y=\"45.7\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3/5</text><line x1=\"186.6\" y1=\"60.0\" x2=\"333.4\" y2=\"75.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"80.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">N</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"277.6\" y=\"83.3\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2/5</text><line x1=\"18.0\" y1=\"90.0\" x2=\"169.4\" y2=\"120.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"178.0\" y=\"125.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">N</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"111.9\" y=\"122.6\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2/6</text><line x1=\"186.6\" y1=\"120.0\" x2=\"333.4\" y2=\"105.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"110.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"186.6\" y1=\"120.0\" x2=\"333.4\" y2=\"135.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"342.0\" y=\"140.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">N</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"277.6\" y=\"143.3\" font-size=\"12\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">?</text><text x=\"178.0\" y=\"16.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#94a3b8\">1er stylo</text><text x=\"331.4\" y=\"16.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#94a3b8\">2e stylo</text></svg>",
+      "answer": {
+        "value": "1/5",
+        "accepted": [
+          "20 %"
+        ]
+      },
+      "solution_steps": [
+        "Premier tirage : l'arbre donne $\\frac{4}{6}$ pour bleu et $\\frac{2}{6}$ pour noir. La boîte contient donc 4 stylos bleus et 2 noirs.",
+        "Le « ? » est sur le chemin noir puis noir : un stylo noir a déjà été tiré et gardé. Il reste 5 stylos : 4 bleus et 1 noir.",
+        "La probabilité de tirer un noir au second tirage est alors **$\\frac{1}{5}$**. Contrôle : sur cette branche, bleu a $\\frac{4}{5}$, et $\\frac{4}{5} + \\frac{1}{5} = 1$.",
+        "Erreurs à éviter : $\\frac{2}{6}$, comme si le premier stylo était remis ; $\\frac{2}{5}$, qui retire le stylo du total mais pas des noirs ; $\\frac{1}{6}$, qui le retire des noirs mais pas du total."
+      ],
+      "hint": "Lis le premier tirage pour retrouver ce que contient la boîte. Que reste-t-il après avoir tiré un stylo noir ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+    },
+    {
+      "id": "EX-L039-M-02",
+      "skill_id": "L039",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "On lance une pièce puis un dé, équilibrés (voir l'arbre). Léa : « Pile ou 6 : 6 issues avec pile plus 2 avec un 6, soit $\\frac{8}{12}$. » A-t-elle raison ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 398\" width=\"360\" height=\"398\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Arbre de deux épreuves : pièce puis dé</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"14.0\" cy=\"210.0\" r=\"3\" fill=\"#334155\"/><line x1=\"18.0\" y1=\"210.0\" x2=\"155.8\" y2=\"120.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"164.4\" y=\"125.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">P</text><line x1=\"173.0\" y1=\"120.0\" x2=\"306.1\" y2=\"45.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"50.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><line x1=\"173.0\" y1=\"120.0\" x2=\"306.1\" y2=\"75.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"80.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><line x1=\"173.0\" y1=\"120.0\" x2=\"306.1\" y2=\"105.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"110.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><line x1=\"173.0\" y1=\"120.0\" x2=\"306.1\" y2=\"135.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"140.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">4</text><line x1=\"173.0\" y1=\"120.0\" x2=\"306.1\" y2=\"165.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"170.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">5</text><line x1=\"173.0\" y1=\"120.0\" x2=\"306.1\" y2=\"195.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"200.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">6</text><line x1=\"18.0\" y1=\"210.0\" x2=\"155.8\" y2=\"300.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"164.4\" y=\"305.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">F</text><line x1=\"173.0\" y1=\"300.0\" x2=\"306.1\" y2=\"225.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"230.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><line x1=\"173.0\" y1=\"300.0\" x2=\"306.1\" y2=\"255.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"260.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><line x1=\"173.0\" y1=\"300.0\" x2=\"306.1\" y2=\"285.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"290.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><line x1=\"173.0\" y1=\"300.0\" x2=\"306.1\" y2=\"315.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"320.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">4</text><line x1=\"173.0\" y1=\"300.0\" x2=\"306.1\" y2=\"345.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"350.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">5</text><line x1=\"173.0\" y1=\"300.0\" x2=\"306.1\" y2=\"375.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"380.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">6</text><text x=\"332.3\" y=\"50.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">P1</text><text x=\"332.3\" y=\"80.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">P2</text><text x=\"332.3\" y=\"110.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">P3</text><text x=\"332.3\" y=\"140.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">P4</text><text x=\"332.3\" y=\"170.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">P5</text><text x=\"332.3\" y=\"200.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">P6</text><text x=\"332.3\" y=\"230.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">F1</text><text x=\"332.3\" y=\"260.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">F2</text><text x=\"332.3\" y=\"290.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">F3</text><text x=\"332.3\" y=\"320.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">F4</text><text x=\"332.3\" y=\"350.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">F5</text><text x=\"332.3\" y=\"380.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">F6</text><text x=\"164.4\" y=\"16.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#94a3b8\">pièce</text><text x=\"314.7\" y=\"16.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#94a3b8\">dé</text></svg>",
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "L'arbre a $2 \\times 6 = 12$ issues équiprobables, de P1 à F6.",
+        "« Pile ou un 6 » est réalisé quand on obtient pile, ou un 6, ou les deux : P1, P2, P3, P4, P5, P6 (pile), et F6 (un 6 avec face). Cela fait 7 issues.",
+        "Léa compte P6 deux fois : une fois parmi les 6 issues avec pile, une fois parmi les 2 issues avec un 6 (P6 et F6). Or P6 est une seule issue.",
+        "La probabilité est $\\frac{7}{12}$, pas $\\frac{8}{12}$ : Léa a **tort**. À ne pas confondre non plus avec « pile et un 6 », réalisé par P6 seul."
+      ],
+      "hint": "Entoure sur l'arbre les issues avec pile, puis celles avec un 6. Une issue entourée deux fois ne compte qu'une fois.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+    },
+    {
+      "id": "EX-L040-D-01",
+      "skill_id": "L040",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "On a lancé 80 fois un dé équilibré à six faces. Le diagramme donne le nombre de sorties de chaque face. Quelle est la fréquence de sortie du 2 ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre de sorties de chaque face du dé</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"209.0\" x2=\"346.0\" y2=\"209.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"209.0\" x2=\"33.3\" y2=\"209.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"213.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"184.0\" x2=\"33.3\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"188.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"159.0\" x2=\"346.0\" y2=\"159.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"159.0\" x2=\"33.3\" y2=\"159.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"163.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"134.0\" x2=\"33.3\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"109.0\" x2=\"346.0\" y2=\"109.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"109.0\" x2=\"33.3\" y2=\"109.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"113.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"33.3\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"84.0\" x2=\"33.3\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"88.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">12</text><line x1=\"33.3\" y1=\"59.0\" x2=\"346.0\" y2=\"59.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"59.0\" x2=\"33.3\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"63.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">14</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">16</text><text x=\"59.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><rect x=\"55.4\" y=\"46.5\" width=\"8.0\" height=\"187.5\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"111.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><rect x=\"107.5\" y=\"84.0\" width=\"8.0\" height=\"150.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"163.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"159.6\" y=\"96.5\" width=\"8.0\" height=\"137.5\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"215.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"211.7\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"267.8\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><rect x=\"263.8\" y=\"71.5\" width=\"8.0\" height=\"162.5\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"319.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><rect x=\"315.9\" y=\"71.5\" width=\"8.0\" height=\"162.5\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre de sorties</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">face</text></svg>",
+      "answer": {
+        "value": "12/80",
+        "accepted": [
+          "15 %"
+        ]
+      },
+      "solution_steps": [
+        "Le 2 est sorti 12 fois : le haut de son bâton est sur la graduation 12 (l'axe vertical est gradué de 2 en 2).",
+        "La fréquence du 2 est le nombre de sorties du 2 divisé par le nombre total de lancers : $\\frac{12}{80}$.",
+        "$12 \\div 80 = 0{,}15$ : la fréquence de sortie du 2 est **0,15**, soit 15 %.",
+        "Elle est proche de la probabilité $\\frac{1}{6}$ (environ 0,17) sans lui être égale, ce qui est normal. Erreurs à éviter : diviser par 6, le nombre de faces ; lire 13, la hauteur des bâtons du 5 et du 6."
+      ],
+      "hint": "Lis combien de fois le 2 est sorti, puis divise par le nombre total de lancers.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « À partir de la répétition d'une expérience aléatoire, réalisée matériellement ou simulée, comparer des graphiques de distributions (fréquentielle et probabiliste). »"
+    },
+    {
+      "id": "EX-L040-D-02",
+      "skill_id": "L040",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Zoé et Malik lancent chacun 30 fois la même pièce. Zoé obtient 18 piles, Malik 13. Malik : « L'un de nous s'est trompé, la fréquence devrait être la même. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Fréquence de pile pour Zoé : $\\frac{18}{30} = 0{,}6$. Pour Malik : $\\frac{13}{30}$, environ 0,43.",
+        "Les deux fréquences sont différentes, et pourtant personne ne s'est trompé : d'une série de lancers à l'autre, les résultats changent. C'est la fluctuation des fréquences.",
+        "Même avec la même pièce et le même nombre de lancers, deux séries donnent en général des fréquences différentes, plus ou moins proches de la probabilité 0,5.",
+        "Malik a **tort**."
+      ],
+      "hint": "Deux séries de 30 lancers d'une même pièce donnent-elles forcément le même nombre de piles ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la fluctuation des fréquences pour un nombre de répétitions fixé de l'expérience aléatoire. »"
+    },
+    {
+      "id": "EX-L040-E-01",
+      "skill_id": "L040",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "On a lancé 200 fois un dé équilibré à six faces. Le diagramme donne le nombre de sorties de chaque face. Quelle est, en pourcentage, la fréquence des nombres pairs ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre de sorties de chaque face du dé</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"214.0\" x2=\"346.0\" y2=\"214.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"214.0\" x2=\"33.3\" y2=\"214.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"218.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"194.0\" x2=\"346.0\" y2=\"194.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"194.0\" x2=\"33.3\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"198.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"174.0\" x2=\"346.0\" y2=\"174.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"174.0\" x2=\"33.3\" y2=\"174.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"178.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">12</text><line x1=\"33.3\" y1=\"154.0\" x2=\"346.0\" y2=\"154.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"154.0\" x2=\"33.3\" y2=\"154.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"158.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">16</text><line x1=\"33.3\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"134.0\" x2=\"33.3\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">20</text><line x1=\"33.3\" y1=\"114.0\" x2=\"346.0\" y2=\"114.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"114.0\" x2=\"33.3\" y2=\"114.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"118.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">24</text><line x1=\"33.3\" y1=\"94.0\" x2=\"346.0\" y2=\"94.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"94.0\" x2=\"33.3\" y2=\"94.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"98.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">28</text><line x1=\"33.3\" y1=\"74.0\" x2=\"346.0\" y2=\"74.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"74.0\" x2=\"33.3\" y2=\"74.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"78.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">32</text><line x1=\"33.3\" y1=\"54.0\" x2=\"346.0\" y2=\"54.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"54.0\" x2=\"33.3\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"58.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">36</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">40</text><text x=\"59.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><rect x=\"55.4\" y=\"84.0\" width=\"8.0\" height=\"150.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"111.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><rect x=\"107.5\" y=\"54.0\" width=\"8.0\" height=\"180.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"163.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"159.6\" y=\"64.0\" width=\"8.0\" height=\"170.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"215.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"211.7\" y=\"94.0\" width=\"8.0\" height=\"140.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"267.8\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><rect x=\"263.8\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"319.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><rect x=\"315.9\" y=\"74.0\" width=\"8.0\" height=\"160.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre de sorties</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">face</text></svg>",
+      "answer": {
+        "value": 48,
+        "unit": "%"
+      },
+      "solution_steps": [
+        "L'axe vertical est gradué de 4 en 4. Le 2 est sorti 36 fois, le 4 est sorti 28 fois, le 6 est sorti 32 fois.",
+        "Un nombre pair est sorti 36 + 28 + 32 = 96 fois sur 200 lancers.",
+        "Fréquence : $\\frac{96}{200} = \\frac{48}{100}$, soit **48 %**.",
+        "La probabilité d'obtenir un nombre pair est $\\frac{3}{6}$, soit 50 % : la fréquence en est proche, l'écart est une fluctuation normale. Erreur à éviter : 52 %, la fréquence des nombres impairs (30 + 34 + 40 = 104 sorties)."
+      ],
+      "hint": "Additionne les sorties du 2, du 4 et du 6, puis divise par le nombre de lancers.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « À partir de la répétition d'une expérience aléatoire, réalisée matériellement ou simulée, comparer des graphiques de distributions (fréquentielle et probabiliste). »"
+    },
+    {
+      "id": "EX-L040-E-02",
+      "skill_id": "L040",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Lina lance 60 fois un dé à six faces. Le 1 sort 15 fois. Quelle phrase est juste ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le dé est truqué, car la fréquence du 1 n'est pas égale à $\\frac{1}{6}$.",
+          "misconception": "L'élève croit que la fréquence doit être égale à la probabilité et conclut sur une seule série, sans tenir compte de la fluctuation."
+        },
+        {
+          "key": "b",
+          "text": "La fréquence du 1 est plus grande que $\\frac{1}{6}$, mais 60 lancers ne permettent pas de dire que le dé est truqué.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Le 1 est sorti souvent : au lancer suivant, il a moins de chances de sortir.",
+          "misconception": "L'élève croit que le dé « se souvient » et compense ; les lancers sont indépendants, la chance d'obtenir 1 ne dépend pas des lancers précédents."
+        },
+        {
+          "key": "d",
+          "text": "Avec ce dé, la probabilité d'obtenir 1 est 0,25.",
+          "misconception": "L'élève prend la fréquence d'une seule série de 60 lancers pour la probabilité ; une série aussi courte ne permet pas de la connaître."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Fréquence du 1 : $\\frac{15}{60} = 0{,}25$. Avec un dé équilibré, la probabilité d'obtenir 1 serait $\\frac{1}{6}$, environ 0,17 : la fréquence est plus grande.",
+        "Sur une seule série de 60 lancers, un tel écart peut arriver avec un dé équilibré : les fréquences fluctuent d'une série à l'autre. On ne peut pas conclure que le dé est truqué, ni que la probabilité vaut 0,25.",
+        "Le dé ne se souvient pas des lancers passés : au lancer suivant, la chance d'obtenir 1 est la même qu'avant.",
+        "La bonne réponse est b."
+      ],
+      "hint": "Calcule la fréquence du 1. Une seule série de 60 lancers permet-elle de connaître la probabilité ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la fluctuation des fréquences pour un nombre de répétitions fixé de l'expérience aléatoire. »"
+    },
+    {
+      "id": "EX-L040-M-01",
+      "skill_id": "L040",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une roue a quatre secteurs égaux. On l'a fait tourner 400 fois ; le diagramme donne la fréquence de chaque couleur. Combien de fois est-on tombé sur vert ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres : fréquence de chaque couleur de la roue</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"46.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.6\" y1=\"234.0\" x2=\"46.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"39.6\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"46.6\" y1=\"200.7\" x2=\"346.0\" y2=\"200.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.6\" y1=\"200.7\" x2=\"46.6\" y2=\"200.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"39.6\" y=\"204.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0,05</text><line x1=\"46.6\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.6\" y1=\"167.3\" x2=\"46.6\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"39.6\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0,1</text><line x1=\"46.6\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.6\" y1=\"134.0\" x2=\"46.6\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"39.6\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0,15</text><line x1=\"46.6\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.6\" y1=\"100.7\" x2=\"46.6\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"39.6\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0,2</text><line x1=\"46.6\" y1=\"67.3\" x2=\"346.0\" y2=\"67.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.6\" y1=\"67.3\" x2=\"46.6\" y2=\"67.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"39.6\" y=\"71.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0,25</text><line x1=\"46.6\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.6\" y1=\"34.0\" x2=\"46.6\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"39.6\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0,3</text><text x=\"84.0\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">rouge</text><rect x=\"61.6\" y=\"84.0\" width=\"44.9\" height=\"150.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"158.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">vert</text><rect x=\"136.4\" y=\"50.7\" width=\"44.9\" height=\"183.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"233.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">bleu</text><rect x=\"211.3\" y=\"67.3\" width=\"44.9\" height=\"166.7\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"308.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">jaune</text><rect x=\"286.1\" y=\"67.3\" width=\"44.9\" height=\"166.7\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"46.6\" y1=\"28.0\" x2=\"46.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"46.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"42.6\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">fréquence</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">couleur</text></svg>",
+      "answer": {
+        "value": 110
+      },
+      "solution_steps": [
+        "L'axe vertical est gradué de 0,05 en 0,05. La barre du vert s'arrête au milieu entre 0,25 et 0,3 : la fréquence du vert est 0,275.",
+        "Fréquence = nombre de fois où le vert est sorti ÷ 400. Donc ce nombre vaut $0{,}275 \\times 400 = 110$.",
+        "La roue s'est arrêtée **110 fois** sur le vert.",
+        "Erreurs à éviter : 100, qui prend la probabilité $\\frac{1}{4}$ au lieu de la fréquence observée ; 120, qui lit 0,3 au lieu de 0,275. Contrôle : $0{,}225 \\times 400 + 110 + 100 + 100 = 90 + 310 = 400$."
+      ],
+      "hint": "Lis la fréquence du vert, puis cherche le nombre de tours qui donne cette fréquence sur 400.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « À partir de la répétition d'une expérience aléatoire, réalisée matériellement ou simulée, comparer des graphiques de distributions (fréquentielle et probabiliste). »"
+    },
+    {
+      "id": "EX-L040-M-02",
+      "skill_id": "L040",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Cinq élèves lancent chacun 40 fois la même pièce équilibrée. Ils obtiennent 17, 26, 21, 19 et 25 piles. Combien d'élèves ont une fréquence de pile comprise entre 0,45 et 0,55 ?",
+      "image": null,
+      "answer": {
+        "value": 2
+      },
+      "solution_steps": [
+        "La fréquence de pile d'un élève est son nombre de piles divisé par 40 : $\\frac{17}{40} = 0{,}425$ ; $\\frac{26}{40} = 0{,}65$ ; $\\frac{21}{40} = 0{,}525$ ; $\\frac{19}{40} = 0{,}475$ ; $\\frac{25}{40} = 0{,}625$.",
+        "Seules 0,525 et 0,475 sont comprises entre 0,45 et 0,55 : **2 élèves**.",
+        "Contrôle : $0{,}45 \\times 40 = 18$ et $0{,}55 \\times 40 = 22$ ; seuls 21 et 19 piles sont entre 18 et 22.",
+        "Même pièce, même nombre de lancers, et pourtant des fréquences de 0,425 à 0,65 : c'est la fluctuation. Erreur à éviter : comparer les nombres de piles à 0,45 et 0,55 sans les diviser par 40."
+      ],
+      "hint": "Calcule la fréquence de pile de chaque élève, ou cherche combien de piles donnent 0,45 et 0,55 sur 40 lancers.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la fluctuation des fréquences pour un nombre de répétitions fixé de l'expérience aléatoire. »"
     },
     {
       "id": "EX-P001-D-01",

@@ -1,0 +1,154 @@
+[
+  {
+    "id": "EX-L040-D-01",
+    "skill_id": "L040",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On a lancé 80 fois un dé équilibré à six faces. Le diagramme donne le nombre de sorties de chaque face. Quelle est la fréquence de sortie du 2 ?",
+    "image": "figures/EX-L040-D-01",
+    "answer": {
+      "value": "12/80",
+      "accepted": [
+        "15 %"
+      ]
+    },
+    "solution_steps": [
+      "Le 2 est sorti 12 fois : le haut de son bâton est sur la graduation 12 (l'axe vertical est gradué de 2 en 2).",
+      "La fréquence du 2 est le nombre de sorties du 2 divisé par le nombre total de lancers : $\\frac{12}{80}$.",
+      "$12 \\div 80 = 0{,}15$ : la fréquence de sortie du 2 est **0,15**, soit 15 %.",
+      "Elle est proche de la probabilité $\\frac{1}{6}$ (environ 0,17) sans lui être égale, ce qui est normal. Erreurs à éviter : diviser par 6, le nombre de faces ; lire 13, la hauteur des bâtons du 5 et du 6."
+    ],
+    "hint": "Lis combien de fois le 2 est sorti, puis divise par le nombre total de lancers.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « À partir de la répétition d'une expérience aléatoire, réalisée matériellement ou simulée, comparer des graphiques de distributions (fréquentielle et probabiliste). »"
+  },
+  {
+    "id": "EX-L040-D-02",
+    "skill_id": "L040",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Zoé et Malik lancent chacun 30 fois la même pièce. Zoé obtient 18 piles, Malik 13. Malik : « L'un de nous s'est trompé, la fréquence devrait être la même. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Fréquence de pile pour Zoé : $\\frac{18}{30} = 0{,}6$. Pour Malik : $\\frac{13}{30}$, environ 0,43.",
+      "Les deux fréquences sont différentes, et pourtant personne ne s'est trompé : d'une série de lancers à l'autre, les résultats changent. C'est la fluctuation des fréquences.",
+      "Même avec la même pièce et le même nombre de lancers, deux séries donnent en général des fréquences différentes, plus ou moins proches de la probabilité 0,5.",
+      "Malik a **tort**."
+    ],
+    "hint": "Deux séries de 30 lancers d'une même pièce donnent-elles forcément le même nombre de piles ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la fluctuation des fréquences pour un nombre de répétitions fixé de l'expérience aléatoire. »"
+  },
+  {
+    "id": "EX-L040-E-01",
+    "skill_id": "L040",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "On a lancé 200 fois un dé équilibré à six faces. Le diagramme donne le nombre de sorties de chaque face. Quelle est, en pourcentage, la fréquence des nombres pairs ?",
+    "image": "figures/EX-L040-E-01",
+    "answer": {
+      "value": 48,
+      "unit": "%"
+    },
+    "solution_steps": [
+      "L'axe vertical est gradué de 4 en 4. Le 2 est sorti 36 fois, le 4 est sorti 28 fois, le 6 est sorti 32 fois.",
+      "Un nombre pair est sorti 36 + 28 + 32 = 96 fois sur 200 lancers.",
+      "Fréquence : $\\frac{96}{200} = \\frac{48}{100}$, soit **48 %**.",
+      "La probabilité d'obtenir un nombre pair est $\\frac{3}{6}$, soit 50 % : la fréquence en est proche, l'écart est une fluctuation normale. Erreur à éviter : 52 %, la fréquence des nombres impairs (30 + 34 + 40 = 104 sorties)."
+    ],
+    "hint": "Additionne les sorties du 2, du 4 et du 6, puis divise par le nombre de lancers.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « À partir de la répétition d'une expérience aléatoire, réalisée matériellement ou simulée, comparer des graphiques de distributions (fréquentielle et probabiliste). »"
+  },
+  {
+    "id": "EX-L040-E-02",
+    "skill_id": "L040",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Lina lance 60 fois un dé à six faces. Le 1 sort 15 fois. Quelle phrase est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le dé est truqué, car la fréquence du 1 n'est pas égale à $\\frac{1}{6}$.",
+        "misconception": "L'élève croit que la fréquence doit être égale à la probabilité et conclut sur une seule série, sans tenir compte de la fluctuation."
+      },
+      {
+        "key": "b",
+        "text": "La fréquence du 1 est plus grande que $\\frac{1}{6}$, mais 60 lancers ne permettent pas de dire que le dé est truqué.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Le 1 est sorti souvent : au lancer suivant, il a moins de chances de sortir.",
+        "misconception": "L'élève croit que le dé « se souvient » et compense ; les lancers sont indépendants, la chance d'obtenir 1 ne dépend pas des lancers précédents."
+      },
+      {
+        "key": "d",
+        "text": "Avec ce dé, la probabilité d'obtenir 1 est 0,25.",
+        "misconception": "L'élève prend la fréquence d'une seule série de 60 lancers pour la probabilité ; une série aussi courte ne permet pas de la connaître."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Fréquence du 1 : $\\frac{15}{60} = 0{,}25$. Avec un dé équilibré, la probabilité d'obtenir 1 serait $\\frac{1}{6}$, environ 0,17 : la fréquence est plus grande.",
+      "Sur une seule série de 60 lancers, un tel écart peut arriver avec un dé équilibré : les fréquences fluctuent d'une série à l'autre. On ne peut pas conclure que le dé est truqué, ni que la probabilité vaut 0,25.",
+      "Le dé ne se souvient pas des lancers passés : au lancer suivant, la chance d'obtenir 1 est la même qu'avant.",
+      "La bonne réponse est b."
+    ],
+    "hint": "Calcule la fréquence du 1. Une seule série de 60 lancers permet-elle de connaître la probabilité ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la fluctuation des fréquences pour un nombre de répétitions fixé de l'expérience aléatoire. »"
+  },
+  {
+    "id": "EX-L040-M-01",
+    "skill_id": "L040",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une roue a quatre secteurs égaux. On l'a fait tourner 400 fois ; le diagramme donne la fréquence de chaque couleur. Combien de fois est-on tombé sur vert ?",
+    "image": "figures/EX-L040-M-01",
+    "answer": {
+      "value": 110
+    },
+    "solution_steps": [
+      "L'axe vertical est gradué de 0,05 en 0,05. La barre du vert s'arrête au milieu entre 0,25 et 0,3 : la fréquence du vert est 0,275.",
+      "Fréquence = nombre de fois où le vert est sorti ÷ 400. Donc ce nombre vaut $0{,}275 \\times 400 = 110$.",
+      "La roue s'est arrêtée **110 fois** sur le vert.",
+      "Erreurs à éviter : 100, qui prend la probabilité $\\frac{1}{4}$ au lieu de la fréquence observée ; 120, qui lit 0,3 au lieu de 0,275. Contrôle : $0{,}225 \\times 400 + 110 + 100 + 100 = 90 + 310 = 400$."
+    ],
+    "hint": "Lis la fréquence du vert, puis cherche le nombre de tours qui donne cette fréquence sur 400.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « À partir de la répétition d'une expérience aléatoire, réalisée matériellement ou simulée, comparer des graphiques de distributions (fréquentielle et probabiliste). »"
+  },
+  {
+    "id": "EX-L040-M-02",
+    "skill_id": "L040",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Cinq élèves lancent chacun 40 fois la même pièce équilibrée. Ils obtiennent 17, 26, 21, 19 et 25 piles. Combien d'élèves ont une fréquence de pile comprise entre 0,45 et 0,55 ?",
+    "image": null,
+    "answer": {
+      "value": 2
+    },
+    "solution_steps": [
+      "La fréquence de pile d'un élève est son nombre de piles divisé par 40 : $\\frac{17}{40} = 0{,}425$ ; $\\frac{26}{40} = 0{,}65$ ; $\\frac{21}{40} = 0{,}525$ ; $\\frac{19}{40} = 0{,}475$ ; $\\frac{25}{40} = 0{,}625$.",
+      "Seules 0,525 et 0,475 sont comprises entre 0,45 et 0,55 : **2 élèves**.",
+      "Contrôle : $0{,}45 \\times 40 = 18$ et $0{,}55 \\times 40 = 22$ ; seuls 21 et 19 piles sont entre 18 et 22.",
+      "Même pièce, même nombre de lancers, et pourtant des fréquences de 0,425 à 0,65 : c'est la fluctuation. Erreur à éviter : comparer les nombres de piles à 0,45 et 0,55 sans les diviser par 40."
+    ],
+    "hint": "Calcule la fréquence de pile de chaque élève, ou cherche combien de piles donnent 0,45 et 0,55 sur 40 lancers.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la fluctuation des fréquences pour un nombre de répétitions fixé de l'expérience aléatoire. »"
+  }
+]

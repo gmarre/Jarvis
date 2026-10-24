@@ -1,0 +1,154 @@
+[
+  {
+    "id": "EX-L003-D-01",
+    "skill_id": "L003",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Une trousse contient 2 stylos rouges, 3 noirs et 4 bleus. On en prend un au hasard. Quelle est la probabilité de ne pas prendre un bleu ?",
+    "image": null,
+    "answer": {
+      "value": "5/9"
+    },
+    "solution_steps": [
+      "Les 9 stylos ont la même chance d'être pris : les issues sont équiprobables. Il y a 4 stylos bleus, donc la probabilité de prendre un bleu est $\\frac{4}{9}$.",
+      "« Ne pas prendre un stylo bleu » est l'évènement contraire de « prendre un stylo bleu ». Sa probabilité est $1 - \\frac{4}{9} = \\frac{9}{9} - \\frac{4}{9} = \\frac{5}{9}$.",
+      "Contrôle en comptant : les stylos qui ne sont pas bleus sont les 2 rouges et les 3 noirs, soit 5 stylos sur 9. La probabilité est **$\\frac{5}{9}$**.",
+      "Erreurs à éviter : $\\frac{4}{9}$ est la probabilité de prendre un bleu ; $\\frac{5}{4}$ compare les autres stylos aux bleus et dépasse 1, ce n'est pas une probabilité."
+    ],
+    "hint": "Calcule d'abord la probabilité de prendre un stylo bleu.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+  },
+  {
+    "id": "EX-L003-D-02",
+    "skill_id": "L003",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Au basket, la probabilité que Nina réussisse un lancer franc est 0,64. Quelle est la probabilité qu'elle rate son lancer franc ?",
+    "image": null,
+    "answer": {
+      "value": 0.36,
+      "accepted": [
+        "36 %"
+      ]
+    },
+    "solution_steps": [
+      "Pour un lancer franc, il n'y a que deux issues : Nina le réussit ou elle le rate. « Rater » est l'évènement contraire de « réussir ».",
+      "La probabilité de l'évènement contraire est 1 moins la probabilité de l'évènement : $1 - 0{,}64 = 0{,}36$.",
+      "La probabilité que Nina rate est **0,36**, soit 36 %.",
+      "Contrôle : 0,64 + 0,36 = 1. Les deux évènements contraires se partagent toutes les issues, leurs probabilités font 1."
+    ],
+    "hint": "Réussir et rater sont deux évènements contraires : que vaut la somme de leurs probabilités ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+  },
+  {
+    "id": "EX-L003-E-01",
+    "skill_id": "L003",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une roue a trois couleurs : rouge, bleu, vert. La probabilité d'obtenir rouge est 0,42, celle d'obtenir bleu 0,3. Quelle est, en pourcentage, la probabilité d'obtenir vert ?",
+    "image": null,
+    "answer": {
+      "value": 28,
+      "unit": "%"
+    },
+    "solution_steps": [
+      "Les secteurs ne sont pas forcément égaux : les trois couleurs n'ont pas la même probabilité. Mais la somme des probabilités de toutes les issues vaut toujours 1.",
+      "Rouge ou bleu : $0{,}42 + 0{,}3 = 0{,}72$ (on aligne les virgules : 0,42 + 0,30).",
+      "Obtenir vert est le contraire de « obtenir rouge ou bleu » : $1 - 0{,}72 = 0{,}28$.",
+      "0,28 = 28 centièmes : la probabilité d'obtenir vert est **28 %**. Erreur à éviter : 0,42 + 0,3 = 0,45, en ajoutant 3 aux centièmes au lieu des dixièmes, ce qui donnerait 55 %."
+    ],
+    "hint": "La somme des probabilités des trois couleurs vaut 1.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+  },
+  {
+    "id": "EX-L003-E-02",
+    "skill_id": "L003",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Une urne contient 40 boules numérotées de 1 à 40. On en tire une au hasard. Quelle est la probabilité que son numéro ne soit pas un multiple de 5 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{8}{40}$",
+        "misconception": "L'élève calcule la probabilité de tirer un multiple de 5 et oublie de passer à l'évènement contraire."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{32}{8}$",
+        "misconception": "L'élève divise le nombre d'issues qui conviennent par le nombre de celles qui ne conviennent pas ; le résultat dépasse 1, ce n'est pas une probabilité."
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{31}{40}$",
+        "misconception": "L'élève compte 9 multiples de 5 en ajoutant 0, qui n'est sur aucune boule : 40 − 9 = 31."
+      },
+      {
+        "key": "d",
+        "text": "$\\frac{32}{40}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Il est plus simple de compter l'évènement contraire, « tirer un multiple de 5 » : 5, 10, 15, 20, 25, 30, 35 et 40, soit 8 boules.",
+      "La probabilité de tirer un multiple de 5 est $\\frac{8}{40}$, car les 40 boules ont la même chance d'être tirées.",
+      "Celle de ne pas tirer un multiple de 5 est $1 - \\frac{8}{40} = \\frac{40}{40} - \\frac{8}{40} = \\frac{32}{40}$. La bonne réponse est d.",
+      "Contrôle : 40 − 8 = 32 boules ne portent pas un multiple de 5, sur 40 boules. Une probabilité est toujours comprise entre 0 et 1 : $\\frac{32}{8}$ est impossible."
+    ],
+    "hint": "Compte d'abord les multiples de 5 entre 1 et 40.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+  },
+  {
+    "id": "EX-L003-M-01",
+    "skill_id": "L003",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Un dé truqué à six faces donne 6 avec la probabilité 0,3 ; les cinq autres faces ont la même probabilité. Marc : « Obtenir 1 a pour probabilité 0,14. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La probabilité de ne pas obtenir 6 est celle de l'évènement contraire : $1 - 0{,}3 = 0{,}7$.",
+      "Ce 0,7 se partage également entre les cinq faces 1, 2, 3, 4 et 5 : chacune a pour probabilité $0{,}7 \\div 5 = 0{,}14$.",
+      "Contrôle : $5 \\times 0{,}14 + 0{,}3 = 0{,}7 + 0{,}3 = 1$. Marc a **raison**.",
+      "Erreurs à éviter : répondre $\\frac{1}{6}$, comme pour un dé équilibré, alors que le 6 sort plus souvent ; ou partager 0,7 entre six faces au lieu de cinq."
+    ],
+    "hint": "Commence par la probabilité de ne pas obtenir 6.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+  },
+  {
+    "id": "EX-L003-M-02",
+    "skill_id": "L003",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans un sac de billes, la probabilité de tirer une bille qui n'est pas verte est 0,9. Le sac contient 7 billes vertes. Combien de billes contient-il en tout ?",
+    "image": null,
+    "answer": {
+      "value": 70
+    },
+    "solution_steps": [
+      "Tirer une bille verte est l'évènement contraire de « tirer une bille qui n'est pas verte » : sa probabilité est $1 - 0{,}9 = 0{,}1$.",
+      "$0{,}1 = \\frac{1}{10}$ (un dixième) : une bille sur dix est verte. Le nombre total de billes est donc 10 fois le nombre de billes vertes.",
+      "$7 \\times 10 = 70$ : le sac contient **70 billes**.",
+      "Contrôle : $\\frac{7}{70} = \\frac{1}{10} = 0{,}1$ et 63 billes ne sont pas vertes, $\\frac{63}{70} = \\frac{9}{10} = 0{,}9$. Erreur à éviter : répondre 63, le nombre de billes qui ne sont pas vertes."
+    ],
+    "hint": "Quelle est la probabilité de tirer une bille verte ? Écris-la sous forme de fraction.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+  }
+]
