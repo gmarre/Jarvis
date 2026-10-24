@@ -11,8 +11,10 @@
 - [x] Générateurs dans `scripts/figures.py` : `diagramme_barres`, `diagramme_circulaire`, `arbre` ; 13 cas de refus vérifiés ; 643 figures existantes identiques (24/10).
 - [x] Brief et cartographe (`_travail/etape10_dag_KL.*`, 34 compétences), arbitrages en délégation, fusion du DAG, vocabulaire au validateur (24/10).
 - [x] Avant la rédaction de K013 et K043 (24/10) : générateurs de boîte à moustaches et d'axe tronqué volontaire ; texte alternatif de l'arbre sans nombre d'issues ; 12 bâtons (arbitrage 10).
-- [ ] Rédaction, relecture et fusion des exercices, cartes mentales, cartes défi, super exercices.
-- [ ] Correctifs de la correction s'il y en a, déploiement vérifié (comparaison au code local). Déjà codé, **pas encore déployé** : « 2, 4, 6 » lu comme une liste dans la forme `solutions` ; `corriger` et `rendre-super` à redéployer avant la publication.
+- [x] Exercices : 7 lots (R1 à R7), 204 exercices rédigés, relus, fusionnés, `relu_agent` (24/10) ; 17 bloquants (8,3 %), surtout des données reprises, leçons ajoutées au brief.
+- [x] Cartes mentales : MM-K-01 à MM-K-04, MM-L-01 à MM-L-03 rédigées, relues (1 bloquant), fusionnées (24/10).
+- [ ] Cartes défi (D10a à D10c) ; super exercices (S10a à S10e).
+- [ ] Déploiement vérifié de `corriger` et `rendre-super` (comparaison au code local). Codé, **pas encore déployé** : « 2, 4, 6 » et « 1,2,3 » lus comme des listes dans la forme `solutions`.
 - [ ] Publication, bilan `qualite/10_etape10_statistiques_probabilites.md`, briefs en modèles, `_travail/` archivé.
 
 ## Questions ouvertes pour Gauthier

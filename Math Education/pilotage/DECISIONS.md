@@ -154,5 +154,12 @@
   14. Lien hors étape G061 ← G053 ajouté à la fusion (médiane issue de l'angle droit dans MM-G-11).
   15. Vocabulaire de la §6 ajouté au validateur avant la rédaction ; « médiane » permise dans les descendants de K006 ou de G053.
   16. Cartes MM-K-01 à MM-K-04 et MM-L-01 à MM-L-03 acceptées (MM-K-04 à 7 compétences, sections titrées par classe).
+- 24/10/2026, étape 10, rédaction (délégation). CP :
+  1. Sept lots d'exercices (R1 à R7, 204 exercices), un rédacteur et un relecteur indépendant par lot ; les rédacteurs écrivent ensuite les cartes mentales de leurs compétences.
+  2. Forme `solutions` : « 1,2,3 » (au moins deux virgules sans espace entre entiers) lu comme une liste, puisqu'aucun décimal n'a deux virgules ; une seule virgule reste décimale (« 2,5 »).
+  3. Le compteur de mots du validateur compte un bloc `$$…$$` (tableau) pour un mot ; les tableaux s'écrivent en `$$\begin{array}…$$`.
+  4. Taux de bloquants de 8,3 % (au-dessus de 5 %) : la consigne reçoit les leçons des relectures (données comparées simplifiées et par valeurs dérivées, courbes de fréquences réalisables, forme d'écriture en QCM) avant les cartes, les défis et les super exercices ; les lots déjà écrits sont corrigés par leurs relecteurs, sans réécriture.
+  6. Données reprises (cartes, défis, super exercices) : le critère est qu'aucune série, aucun couple de même rôle (2 ou 3 données d'une même phrase, ligne de tableau ou calcul, comparés simplifiés et dans les deux ordres) ni aucune valeur dérivée ne permette de répondre à un exercice ou à un test ; les paires de petits entiers isolés ne comptent pas. Nombres écrits en lettres, très grands nombres ou exemples artificiels pour esquiver la règle : refusés (les rédacteurs des cartes l'avaient sur-appliquée).
+  5. `diagramme_circulaire` sans option de couleur par secteur : les roues portent des noms (fruits, animaux) ; option à ajouter si les cartes ou les super exercices en ont besoin.
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
