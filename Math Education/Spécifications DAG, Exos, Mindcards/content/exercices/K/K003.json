@@ -1,0 +1,184 @@
+[
+  {
+    "id": "EX-K003-D-01",
+    "skill_id": "K003",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On a demandé à 25 élèves combien ils ont de frères et sœurs. Voici leurs réponses :\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline 1 & 0 & 2 & 1 & 3 \\\\ \\hline 0 & 1 & 1 & 2 & 0 \\\\ \\hline 2 & 0 & 1 & 0 & 1 \\\\ \\hline 1 & 2 & 0 & 3 & 1 \\\\ \\hline 0 & 1 & 2 & 0 & 2 \\\\ \\hline \\end{array}$$\n\nQuel est l'effectif de la valeur 1, c'est-à-dire le nombre d'élèves qui ont répondu 1 ?",
+    "image": null,
+    "answer": {
+      "value": 9,
+      "accepted": [
+        "9 élèves"
+      ],
+      "unit": null
+    },
+    "solution_steps": [
+      "La série compte 25 valeurs, une par élève. La valeur, c'est la réponse (le nombre de frères et sœurs) ; l'effectif d'une valeur, c'est le nombre d'élèves qui ont donné cette réponse.",
+      "On parcourt le tableau ligne par ligne en comptant les 1 : 2 dans chacune des quatre premières lignes, 1 dans la cinquième.",
+      "2 + 2 + 2 + 2 + 1 = 9 : l'effectif de la valeur 1 est **9**. Neuf élèves ont exactement un frère ou une sœur.",
+      "Contrôle : la valeur 0 a pour effectif 8, la valeur 2 a pour effectif 6, la valeur 3 a pour effectif 2. Et 9 + 8 + 6 + 2 = 25 : on retrouve les 25 élèves, aucune réponse n'est oubliée ni comptée deux fois."
+    ],
+    "hint": "Barre chaque 1 au fur et à mesure que tu le comptes. Ne confonds pas la valeur (1) et son effectif (le nombre de 1).",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Recueillir et organiser des données. »"
+  },
+  {
+    "id": "EX-K003-D-02",
+    "skill_id": "K003",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Ce tableau d'effectifs donne la pointure des élèves d'une classe.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Pointure} & \\text{Effectif} \\\\ \\hline 36 & 3 \\\\ \\hline 37 & 8 \\\\ \\hline 38 & 5 \\\\ \\hline 39 & 4 \\\\ \\hline 40 & 2 \\\\ \\hline \\end{array}$$\n\nQuelle pointure est portée par le plus grand nombre d'élèves ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "8",
+        "misconception": "L'élève confond la valeur et son effectif : 8 est le plus grand effectif, c'est-à-dire un nombre d'élèves, pas une pointure."
+      },
+      {
+        "key": "b",
+        "text": "37",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "40",
+        "misconception": "L'élève cherche la plus grande valeur de la série au lieu de la valeur qui a le plus grand effectif."
+      },
+      {
+        "key": "d",
+        "text": "38",
+        "misconception": "L'élève prend la valeur placée au milieu du tableau, sans regarder les effectifs."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Dans un tableau d'effectifs, la colonne de gauche donne les valeurs (ici les pointures), celle de droite les effectifs : le nombre d'élèves qui ont chaque pointure.",
+      "On cherche le plus grand effectif : c'est 8.",
+      "Cet effectif est sur la ligne de la pointure 37 : 8 élèves chaussent du 37. La pointure portée par le plus grand nombre d'élèves est **37**. Bonne réponse : b.",
+      "Attention : 8 n'est pas une pointure, c'est un nombre d'élèves ; et 40 est la plus grande pointure, portée par 2 élèves seulement."
+    ],
+    "hint": "Cherche d'abord le plus grand nombre dans la colonne des effectifs, puis lis la pointure sur la même ligne.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Recueillir et organiser des données. »"
+  },
+  {
+    "id": "EX-K003-E-01",
+    "skill_id": "K003",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Les 29 élèves d'une classe ont dit combien de livres ils ont lus cet été. Il manque un effectif.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Livres lus} & \\text{Effectif} \\\\ \\hline 0 & 3 \\\\ \\hline 1 & 6 \\\\ \\hline 2 & ? \\\\ \\hline 3 & 6 \\\\ \\hline 4 & 3 \\\\ \\hline \\end{array}$$\n\nCombien d'élèves ont lu 2 livres ?",
+    "image": null,
+    "answer": {
+      "value": 11,
+      "accepted": [
+        "11 élèves"
+      ],
+      "unit": null
+    },
+    "solution_steps": [
+      "L'effectif total est le nombre de données : ici 29, une par élève. La somme de tous les effectifs doit donc faire 29.",
+      "Somme des effectifs connus : 3 + 6 + 6 + 3 = 18.",
+      "Il manque 29 − 18 = 11 élèves : ce sont ceux qui ont lu 2 livres. L'effectif de la valeur 2 est **11**.",
+      "Contrôle : 3 + 6 + 11 + 6 + 3 = 29. Il ne faut pas additionner les valeurs 0, 1, 3 et 4 : ce sont des nombres de livres, pas des nombres d'élèves."
+    ],
+    "hint": "Tous les effectifs ensemble doivent redonner le nombre d'élèves de la classe.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+  },
+  {
+    "id": "EX-K003-E-02",
+    "skill_id": "K003",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Léa a relevé le nombre de passagers de 16 voitures :\n\n$$\\begin{array}{|c|c|c|c|} \\hline 2 & 1 & 2 & 3 \\\\ \\hline 2 & 4 & 2 & 1 \\\\ \\hline 3 & 2 & 5 & 2 \\\\ \\hline 1 & 2 & 3 & 2 \\\\ \\hline \\end{array}$$\n\nElle en tire ce tableau d'effectifs :\n\n$$\\begin{array}{|c|c|} \\hline \\text{Passagers} & \\text{Effectif} \\\\ \\hline 1 & 3 \\\\ \\hline 2 & 9 \\\\ \\hline 3 & 3 \\\\ \\hline 4 & 1 \\\\ \\hline 5 & 1 \\\\ \\hline \\end{array}$$\n\nLéa affirme : « Mon tableau est juste. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Premier contrôle, sans tout recompter : l'effectif total du tableau de Léa est 3 + 9 + 3 + 1 + 1 = 17. Or il y a 16 voitures : une donnée a été comptée deux fois, le tableau ne peut pas être juste.",
+      "On recompte les 2 dans le relevé : il y en a 2 dans chacune des quatre lignes, soit 8 et non 9.",
+      "Les autres effectifs sont justes : 3 voitures avec 1 passager, 3 avec 3 passagers, 1 avec 4, 1 avec 5. Le bon tableau donne 3 + 8 + 3 + 1 + 1 = 16.",
+      "Léa a **tort**. Réflexe à garder : la somme des effectifs doit toujours redonner le nombre de données."
+    ],
+    "hint": "Additionne les effectifs de Léa et compare au nombre de voitures.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Recueillir et organiser des données. »"
+  },
+  {
+    "id": "EX-K003-M-01",
+    "skill_id": "K003",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "On a noté le nombre d'heures de sport par semaine de 30 élèves. L'effectif de la valeur 1 est le double de celui de la valeur 0.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Heures de sport} & \\text{Effectif} \\\\ \\hline 0 & ? \\\\ \\hline 1 & ? \\\\ \\hline 2 & 10 \\\\ \\hline 3 & 4 \\\\ \\hline 4 & 4 \\\\ \\hline \\end{array}$$\n\nQuel est l'effectif de la valeur 1 ?",
+    "image": null,
+    "answer": {
+      "value": 8,
+      "accepted": [
+        "8 élèves"
+      ],
+      "unit": null
+    },
+    "solution_steps": [
+      "L'effectif total est 30. Les effectifs connus font 10 + 4 + 4 = 18, donc les valeurs 0 et 1 regroupent 30 − 18 = 12 élèves.",
+      "L'effectif de la valeur 1 est le double de celui de la valeur 0 : une part pour la valeur 0, deux parts pour la valeur 1, soit 3 parts égales en tout.",
+      "12 ÷ 3 = 4 : une part vaut 4 élèves. La valeur 0 a pour effectif 4 et la valeur 1 a pour effectif 2 × 4 = **8**.",
+      "Contrôle : 4 + 8 + 10 + 4 + 4 = 30, et 8 est bien le double de 4. Partager les 12 élèves en deux moitiés (6 et 6) oublierait que les deux effectifs ne sont pas égaux."
+    ],
+    "hint": "Trouve d'abord combien d'élèves ont répondu 0 ou 1 en tout, puis partage ce nombre en tenant compte du double.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+  },
+  {
+    "id": "EX-K003-M-02",
+    "skill_id": "K003",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Voici les notes sur 10 obtenues par une classe à un contrôle.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Note} & \\text{Effectif} \\\\ \\hline 5 & 3 \\\\ \\hline 6 & 5 \\\\ \\hline 7 & 6 \\\\ \\hline 8 & 4 \\\\ \\hline 9 & 3 \\\\ \\hline \\end{array}$$\n\nCombien d'élèves ont eu au moins 7 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "24",
+        "misconception": "L'élève additionne les notes 7 + 8 + 9 au lieu de leurs effectifs : il confond la valeur et le nombre d'élèves qui l'ont obtenue."
+      },
+      {
+        "key": "b",
+        "text": "7",
+        "misconception": "L'élève lit « au moins 7 » comme « plus de 7 » : il oublie les 6 élèves qui ont eu exactement 7 et ne garde que 4 + 3 = 7."
+      },
+      {
+        "key": "c",
+        "text": "3",
+        "misconception": "L'élève compte les notes concernées (7, 8 et 9) au lieu de compter les élèves."
+      },
+      {
+        "key": "d",
+        "text": "13",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "« Au moins 7 » veut dire 7 ou plus : les notes 7, 8 et 9.",
+      "On additionne les effectifs de ces notes (des nombres d'élèves), pas les notes elles-mêmes : 6 + 4 + 3 = 13.",
+      "**13** élèves ont eu au moins 7. Bonne réponse : d.",
+      "Contrôle avec l'effectif total : 3 + 5 + 6 + 4 + 3 = 21 élèves, dont 3 + 5 = 8 ont moins de 7 ; et 8 + 13 = 21."
+    ],
+    "hint": "« Au moins 7 », c'est 7, 8 ou 9. Additionne les effectifs de ces lignes.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+  }
+]

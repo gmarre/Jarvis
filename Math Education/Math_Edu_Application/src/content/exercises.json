@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 1912,
+    "total_exercises": 1942,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -45872,6 +45872,694 @@
       "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Relier la représentation graphique d'une situation de proportionnalité avec le théorème de Thalès. »"
     },
     {
+      "id": "EX-K003-D-01",
+      "skill_id": "K003",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "On a demandé à 25 élèves combien ils ont de frères et sœurs. Voici leurs réponses :\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline 1 & 0 & 2 & 1 & 3 \\\\ \\hline 0 & 1 & 1 & 2 & 0 \\\\ \\hline 2 & 0 & 1 & 0 & 1 \\\\ \\hline 1 & 2 & 0 & 3 & 1 \\\\ \\hline 0 & 1 & 2 & 0 & 2 \\\\ \\hline \\end{array}$$\n\nQuel est l'effectif de la valeur 1, c'est-à-dire le nombre d'élèves qui ont répondu 1 ?",
+      "image": null,
+      "answer": {
+        "value": 9,
+        "accepted": [
+          "9 élèves"
+        ],
+        "unit": null
+      },
+      "solution_steps": [
+        "La série compte 25 valeurs, une par élève. La valeur, c'est la réponse (le nombre de frères et sœurs) ; l'effectif d'une valeur, c'est le nombre d'élèves qui ont donné cette réponse.",
+        "On parcourt le tableau ligne par ligne en comptant les 1 : 2 dans chacune des quatre premières lignes, 1 dans la cinquième.",
+        "2 + 2 + 2 + 2 + 1 = 9 : l'effectif de la valeur 1 est **9**. Neuf élèves ont exactement un frère ou une sœur.",
+        "Contrôle : la valeur 0 a pour effectif 8, la valeur 2 a pour effectif 6, la valeur 3 a pour effectif 2. Et 9 + 8 + 6 + 2 = 25 : on retrouve les 25 élèves, aucune réponse n'est oubliée ni comptée deux fois."
+      ],
+      "hint": "Barre chaque 1 au fur et à mesure que tu le comptes. Ne confonds pas la valeur (1) et son effectif (le nombre de 1).",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Recueillir et organiser des données. »"
+    },
+    {
+      "id": "EX-K003-D-02",
+      "skill_id": "K003",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Ce tableau d'effectifs donne la pointure des élèves d'une classe.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Pointure} & \\text{Effectif} \\\\ \\hline 36 & 3 \\\\ \\hline 37 & 8 \\\\ \\hline 38 & 5 \\\\ \\hline 39 & 4 \\\\ \\hline 40 & 2 \\\\ \\hline \\end{array}$$\n\nQuelle pointure est portée par le plus grand nombre d'élèves ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "8",
+          "misconception": "L'élève confond la valeur et son effectif : 8 est le plus grand effectif, c'est-à-dire un nombre d'élèves, pas une pointure."
+        },
+        {
+          "key": "b",
+          "text": "37",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "40",
+          "misconception": "L'élève cherche la plus grande valeur de la série au lieu de la valeur qui a le plus grand effectif."
+        },
+        {
+          "key": "d",
+          "text": "38",
+          "misconception": "L'élève prend la valeur placée au milieu du tableau, sans regarder les effectifs."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Dans un tableau d'effectifs, la colonne de gauche donne les valeurs (ici les pointures), celle de droite les effectifs : le nombre d'élèves qui ont chaque pointure.",
+        "On cherche le plus grand effectif : c'est 8.",
+        "Cet effectif est sur la ligne de la pointure 37 : 8 élèves chaussent du 37. La pointure portée par le plus grand nombre d'élèves est **37**. Bonne réponse : b.",
+        "Attention : 8 n'est pas une pointure, c'est un nombre d'élèves ; et 40 est la plus grande pointure, portée par 2 élèves seulement."
+      ],
+      "hint": "Cherche d'abord le plus grand nombre dans la colonne des effectifs, puis lis la pointure sur la même ligne.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Recueillir et organiser des données. »"
+    },
+    {
+      "id": "EX-K003-E-01",
+      "skill_id": "K003",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Les 29 élèves d'une classe ont dit combien de livres ils ont lus cet été. Il manque un effectif.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Livres lus} & \\text{Effectif} \\\\ \\hline 0 & 3 \\\\ \\hline 1 & 6 \\\\ \\hline 2 & ? \\\\ \\hline 3 & 6 \\\\ \\hline 4 & 3 \\\\ \\hline \\end{array}$$\n\nCombien d'élèves ont lu 2 livres ?",
+      "image": null,
+      "answer": {
+        "value": 11,
+        "accepted": [
+          "11 élèves"
+        ],
+        "unit": null
+      },
+      "solution_steps": [
+        "L'effectif total est le nombre de données : ici 29, une par élève. La somme de tous les effectifs doit donc faire 29.",
+        "Somme des effectifs connus : 3 + 6 + 6 + 3 = 18.",
+        "Il manque 29 − 18 = 11 élèves : ce sont ceux qui ont lu 2 livres. L'effectif de la valeur 2 est **11**.",
+        "Contrôle : 3 + 6 + 11 + 6 + 3 = 29. Il ne faut pas additionner les valeurs 0, 1, 3 et 4 : ce sont des nombres de livres, pas des nombres d'élèves."
+      ],
+      "hint": "Tous les effectifs ensemble doivent redonner le nombre d'élèves de la classe.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+    },
+    {
+      "id": "EX-K003-E-02",
+      "skill_id": "K003",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Léa a relevé le nombre de passagers de 16 voitures :\n\n$$\\begin{array}{|c|c|c|c|} \\hline 2 & 1 & 2 & 3 \\\\ \\hline 2 & 4 & 2 & 1 \\\\ \\hline 3 & 2 & 5 & 2 \\\\ \\hline 1 & 2 & 3 & 2 \\\\ \\hline \\end{array}$$\n\nElle en tire ce tableau d'effectifs :\n\n$$\\begin{array}{|c|c|} \\hline \\text{Passagers} & \\text{Effectif} \\\\ \\hline 1 & 3 \\\\ \\hline 2 & 9 \\\\ \\hline 3 & 3 \\\\ \\hline 4 & 1 \\\\ \\hline 5 & 1 \\\\ \\hline \\end{array}$$\n\nLéa affirme : « Mon tableau est juste. » A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Premier contrôle, sans tout recompter : l'effectif total du tableau de Léa est 3 + 9 + 3 + 1 + 1 = 17. Or il y a 16 voitures : une donnée a été comptée deux fois, le tableau ne peut pas être juste.",
+        "On recompte les 2 dans le relevé : il y en a 2 dans chacune des quatre lignes, soit 8 et non 9.",
+        "Les autres effectifs sont justes : 3 voitures avec 1 passager, 3 avec 3 passagers, 1 avec 4, 1 avec 5. Le bon tableau donne 3 + 8 + 3 + 1 + 1 = 16.",
+        "Léa a **tort**. Réflexe à garder : la somme des effectifs doit toujours redonner le nombre de données."
+      ],
+      "hint": "Additionne les effectifs de Léa et compare au nombre de voitures.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Recueillir et organiser des données. »"
+    },
+    {
+      "id": "EX-K003-M-01",
+      "skill_id": "K003",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "On a noté le nombre d'heures de sport par semaine de 30 élèves. L'effectif de la valeur 1 est le double de celui de la valeur 0.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Heures de sport} & \\text{Effectif} \\\\ \\hline 0 & ? \\\\ \\hline 1 & ? \\\\ \\hline 2 & 10 \\\\ \\hline 3 & 4 \\\\ \\hline 4 & 4 \\\\ \\hline \\end{array}$$\n\nQuel est l'effectif de la valeur 1 ?",
+      "image": null,
+      "answer": {
+        "value": 8,
+        "accepted": [
+          "8 élèves"
+        ],
+        "unit": null
+      },
+      "solution_steps": [
+        "L'effectif total est 30. Les effectifs connus font 10 + 4 + 4 = 18, donc les valeurs 0 et 1 regroupent 30 − 18 = 12 élèves.",
+        "L'effectif de la valeur 1 est le double de celui de la valeur 0 : une part pour la valeur 0, deux parts pour la valeur 1, soit 3 parts égales en tout.",
+        "12 ÷ 3 = 4 : une part vaut 4 élèves. La valeur 0 a pour effectif 4 et la valeur 1 a pour effectif 2 × 4 = **8**.",
+        "Contrôle : 4 + 8 + 10 + 4 + 4 = 30, et 8 est bien le double de 4. Partager les 12 élèves en deux moitiés (6 et 6) oublierait que les deux effectifs ne sont pas égaux."
+      ],
+      "hint": "Trouve d'abord combien d'élèves ont répondu 0 ou 1 en tout, puis partage ce nombre en tenant compte du double.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+    },
+    {
+      "id": "EX-K003-M-02",
+      "skill_id": "K003",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Voici les notes sur 10 obtenues par une classe à un contrôle.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Note} & \\text{Effectif} \\\\ \\hline 5 & 3 \\\\ \\hline 6 & 5 \\\\ \\hline 7 & 6 \\\\ \\hline 8 & 4 \\\\ \\hline 9 & 3 \\\\ \\hline \\end{array}$$\n\nCombien d'élèves ont eu au moins 7 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "24",
+          "misconception": "L'élève additionne les notes 7 + 8 + 9 au lieu de leurs effectifs : il confond la valeur et le nombre d'élèves qui l'ont obtenue."
+        },
+        {
+          "key": "b",
+          "text": "7",
+          "misconception": "L'élève lit « au moins 7 » comme « plus de 7 » : il oublie les 6 élèves qui ont eu exactement 7 et ne garde que 4 + 3 = 7."
+        },
+        {
+          "key": "c",
+          "text": "3",
+          "misconception": "L'élève compte les notes concernées (7, 8 et 9) au lieu de compter les élèves."
+        },
+        {
+          "key": "d",
+          "text": "13",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "« Au moins 7 » veut dire 7 ou plus : les notes 7, 8 et 9.",
+        "On additionne les effectifs de ces notes (des nombres d'élèves), pas les notes elles-mêmes : 6 + 4 + 3 = 13.",
+        "**13** élèves ont eu au moins 7. Bonne réponse : d.",
+        "Contrôle avec l'effectif total : 3 + 5 + 6 + 4 + 3 = 21 élèves, dont 3 + 5 = 8 ont moins de 7 ; et 8 + 13 = 21."
+      ],
+      "hint": "« Au moins 7 », c'est 7, 8 ou 9. Additionne les effectifs de ces lignes.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+    },
+    {
+      "id": "EX-K004-D-01",
+      "skill_id": "K004",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Au club de natation, 11 des 25 nageurs préfèrent le crawl. Quelle est la fréquence des nageurs qui préfèrent le crawl ? Donne une fraction ou un nombre décimal.",
+      "image": null,
+      "answer": {
+        "value": "11/25",
+        "accepted": [
+          "44 %"
+        ],
+        "unit": null
+      },
+      "solution_steps": [
+        "La fréquence d'une valeur, c'est son effectif divisé par l'effectif total. Ici, l'effectif est 11 (les nageurs qui préfèrent le crawl) et l'effectif total est 25 (tous les nageurs du club).",
+        "Fréquence : $\\frac{11}{25}$. En écriture décimale : $11 \\div 25 = 0{,}44$.",
+        "La fréquence est **$\\frac{11}{25}$**, soit 0,44, c'est-à-dire 44 % : 44 nageurs sur 100.",
+        "L'ordre compte : $\\frac{25}{11}$ est plus grand que 1, alors qu'une fréquence est toujours comprise entre 0 et 1 (la partie ne dépasse jamais le tout)."
+      ],
+      "hint": "Fréquence = effectif ÷ effectif total. Qui est la partie, qui est le tout ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+    },
+    {
+      "id": "EX-K004-D-02",
+      "skill_id": "K004",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "18 des 50 élèves interrogés jouent d'un instrument. Inès calcule $18 \\div 50 = 0{,}36$ et conclut : « 0,36 % des élèves jouent d'un instrument. » A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Le calcul d'Inès est juste : la fréquence des musiciens est $\\frac{18}{50} = 0{,}36$.",
+        "Mais 0,36 n'est pas un pourcentage. Un pourcentage compte sur 100 : $0{,}36 = \\frac{36}{100}$, c'est-à-dire 36 %.",
+        "Pour passer de l'écriture décimale au pourcentage, on multiplie par 100 : 0,36 × 100 = 36. La conclusion juste est « 36 % des élèves jouent d'un instrument ».",
+        "Inès a **tort** : 0,36 % ferait moins d'un élève sur 100, alors que 18 élèves sur 50, c'est plus d'un élève sur trois."
+      ],
+      "hint": "Que veut dire « pour cent » ? Écris 0,36 comme une fraction de dénominateur 100.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+    },
+    {
+      "id": "EX-K004-E-01",
+      "skill_id": "K004",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Dans un sondage, 19 des 35 habitants interrogés prennent les transports en commun chaque jour. Quelle est la fréquence de ces habitants, en écriture décimale arrondie au centième ?",
+      "image": null,
+      "answer": {
+        "value": 0.54,
+        "tolerance": 0.005,
+        "accepted": [
+          "54 %"
+        ],
+        "unit": null
+      },
+      "solution_steps": [
+        "Effectif : 19 ; effectif total : 35. La fréquence est $\\frac{19}{35}$.",
+        "On pose la division : 19 ÷ 35 = 0,5428… Elle ne tombe pas juste.",
+        "Arrondi au centième : le chiffre des millièmes est 2, inférieur à 5, on garde 0,54. La fréquence est environ **0,54**, soit environ 54 %.",
+        "Un peu plus de la moitié des habitants interrogés prennent les transports en commun (0,54 > 0,5). Diviser 35 par 19 donnerait 1,84…, impossible pour une fréquence."
+      ],
+      "hint": "Divise l'effectif par l'effectif total, puis regarde le chiffre des millièmes pour arrondir.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+    },
+    {
+      "id": "EX-K004-E-02",
+      "skill_id": "K004",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Club Molière : 18 des 45 élèves font du théâtre. Club Racine : 11 des 24 élèves. On compare la part des élèves qui font du théâtre. Quelle phrase est juste ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle est plus grande dans le club Molière, car 18 > 11.",
+          "misconception": "L'élève compare les effectifs au lieu des fréquences : 18 > 11, mais les deux clubs n'ont pas le même nombre d'élèves."
+        },
+        {
+          "key": "b",
+          "text": "Elle est plus grande dans le club Racine, car $\\frac{11}{24} > \\frac{18}{45}$.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Elle est plus grande dans le club Molière, car $\\frac{45}{18} > \\frac{24}{11}$.",
+          "misconception": "L'élève divise l'effectif total par l'effectif : le plus grand de ces quotients correspond à la plus petite part."
+        },
+        {
+          "key": "d",
+          "text": "Elle est plus grande dans le club Racine, car il compte moins d'élèves.",
+          "misconception": "L'élève croit qu'un petit groupe a forcément une plus grande part : un club de 24 élèves dont 2 font du théâtre aurait une part bien plus petite."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Les deux clubs n'ont pas le même effectif total : comparer 18 et 11 ne suffit pas. On compare les fréquences.",
+        "Club Molière : $\\frac{18}{45} = 18 \\div 45 = 0{,}4$. Club Racine : $\\frac{11}{24} = 11 \\div 24 \\approx 0{,}46$.",
+        "0,46 > 0,4 : la part des élèves qui font du théâtre est plus grande dans le club Racine (environ 46 % contre 40 %), bien qu'ils y soient moins nombreux. Bonne réponse : b.",
+        "La phrase d est fausse : elle donne le bon club, mais pour une mauvaise raison. La taille d'un club ne dit rien de la part ; seule la fréquence permet de comparer."
+      ],
+      "hint": "Calcule la fréquence des élèves qui font du théâtre dans chaque club.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+    },
+    {
+      "id": "EX-K004-M-01",
+      "skill_id": "K004",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Dans un collège, 72 élèves font de l'escalade. La fréquence des grimpeurs parmi les élèves du collège est 0,18. Combien d'élèves compte ce collège ?",
+      "image": null,
+      "answer": {
+        "value": 400,
+        "accepted": [
+          "400 élèves"
+        ],
+        "unit": null
+      },
+      "solution_steps": [
+        "Une fréquence de 0,18, c'est $\\frac{18}{100}$ : 18 grimpeurs pour 100 élèves.",
+        "72 grimpeurs, c'est 4 fois 18 grimpeurs (72 ÷ 18 = 4). Il y a donc 4 fois 100 élèves : le collège compte **400** élèves.",
+        "Autre façon : fréquence = effectif ÷ effectif total, donc l'effectif total s'obtient en divisant l'effectif par la fréquence : $72 \\div 0{,}18 = 7\\,200 \\div 18 = 400$.",
+        "Contrôle : $\\frac{72}{400} = 0{,}18$. Multiplier 72 par 0,18 donnerait moins de 72 élèves en tout, moins que les seuls grimpeurs : impossible."
+      ],
+      "hint": "0,18, c'est 18 grimpeurs pour 100 élèves. Combien de fois 18 y a-t-il dans 72 ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+    },
+    {
+      "id": "EX-K004-M-02",
+      "skill_id": "K004",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Activité préférée des élèves d'un collège (chacun en a donné une seule) :\n\n$$\\begin{array}{|l|c|} \\hline \\text{Activité} & \\text{Fréquence} \\\\ \\hline \\text{Sport} & 0{,}38 \\\\ \\hline \\text{Lecture} & 15\\,\\% \\\\ \\hline \\text{Jeux vidéo} & \\frac{1}{5} \\\\ \\hline \\text{Musique} & ? \\\\ \\hline \\end{array}$$\n\nQuelle est la fréquence de la musique, en pourcentage ?",
+      "image": null,
+      "answer": {
+        "value": 27,
+        "unit": "%"
+      },
+      "solution_steps": [
+        "Chaque élève a donné une seule activité : les quatre fréquences ensemble font 1, c'est-à-dire 100 %.",
+        "On écrit tout en pourcentage : 0,38 = 38 % ; la lecture fait 15 % ; $\\frac{1}{5} = 1 \\div 5 = 0{,}2$, soit 20 %.",
+        "38 + 15 + 20 = 73, donc la musique représente 100 − 73 = **27 %** des élèves.",
+        "Additionner 0,38, 15 et $\\frac{1}{5}$ sans les convertir mélange trois écritures : on les met d'abord sous la même forme."
+      ],
+      "hint": "Toutes les fréquences ensemble font 100 %. Écris d'abord les trois fréquences connues en pourcentage.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+    },
+    {
+      "id": "EX-K005-D-01",
+      "skill_id": "K005",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Voici les notes sur 20 de Malik ce trimestre : 14 ; 17 ; 12 ; 9 ; 18. Quelle est la moyenne de ses notes ?",
+      "image": null,
+      "answer": {
+        "value": 14,
+        "accepted": [
+          "14/20",
+          "14 sur 20"
+        ],
+        "unit": null
+      },
+      "solution_steps": [
+        "La moyenne d'une série, c'est la somme des valeurs divisée par le nombre de valeurs.",
+        "Somme des notes : 14 + 17 + 12 + 9 + 18 = 70.",
+        "Il y a 5 notes : 70 ÷ 5 = 14. La moyenne de Malik est **14** sur 20.",
+        "Contrôle : 14 est bien compris entre la plus petite note (9) et la plus grande (18). La note écrite au milieu de la liste (12) n'est pas la moyenne."
+      ],
+      "hint": "Additionne toutes les notes, puis divise par le nombre de notes.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+    },
+    {
+      "id": "EX-K005-D-02",
+      "skill_id": "K005",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Températures relevées à midi pendant 5 jours, en °C :\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline \\text{lun.} & \\text{mar.} & \\text{mer.} & \\text{jeu.} & \\text{ven.} \\\\ \\hline 17 & 22 & 19 & 24 & 18 \\\\ \\hline \\end{array}$$\n\nHugo : « La moyenne est 20 °C, donc il a fait 20 °C un jour. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "On vérifie d'abord la moyenne : 17 + 22 + 19 + 24 + 18 = 100 et 100 ÷ 5 = 20. La moyenne est bien 20 °C : le calcul d'Hugo est juste.",
+        "Mais aucune des cinq températures relevées n'est 20 °C : la liste contient 17, 22, 19, 24 et 18.",
+        "Une moyenne n'est pas forcément une valeur de la série : c'est la température qu'il aurait fait chaque jour si le total (100) avait été réparti également entre les 5 jours.",
+        "Hugo a **tort** : sa moyenne est juste, sa conclusion est fausse."
+      ],
+      "hint": "Calcule la moyenne, puis relis la liste : y trouves-tu 20 °C ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+    },
+    {
+      "id": "EX-K005-E-01",
+      "skill_id": "K005",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Durées du trajet maison-collège de 7 élèves, en minutes : 12 ; 24 ; 8 ; 15 ; 30 ; 10 ; 18. Quelle est la durée moyenne, arrondie au dixième ?",
+      "image": null,
+      "answer": {
+        "value": 16.7,
+        "tolerance": 0.05,
+        "unit": "min"
+      },
+      "solution_steps": [
+        "Somme des durées : 12 + 24 + 8 + 15 + 30 + 10 + 18 = 117 min.",
+        "Il y a 7 élèves : on divise par 7. 117 ÷ 7 = 16,71… La division ne tombe pas juste.",
+        "Arrondi au dixième : le chiffre des centièmes est 1, on garde 16,7. La durée moyenne est d'environ **16,7 min**.",
+        "Contrôle : 16,7 est entre la plus petite durée (8 min) et la plus grande (30 min). Diviser la somme par 6 au lieu de 7 donnerait 19,5 : on compte les valeurs avant de diviser."
+      ],
+      "hint": "Compte bien le nombre de durées avant de diviser, puis arrondis au dixième.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+    },
+    {
+      "id": "EX-K005-E-02",
+      "skill_id": "K005",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Buts d'Inès à ses derniers matchs de football : 2 ; 0 ; 3 ; 1 ; 0 ; 3. Combien marque-t-elle de buts par match, en moyenne ?",
+      "image": null,
+      "answer": {
+        "value": 1.5,
+        "accepted": [
+          "1,5 but",
+          "1,5 buts"
+        ],
+        "unit": null
+      },
+      "solution_steps": [
+        "Somme des buts : 2 + 0 + 3 + 1 + 0 + 3 = 9.",
+        "Inès a joué 6 matchs, y compris les 2 matchs sans but : ils comptent dans le nombre de valeurs.",
+        "9 ÷ 6 = 1,5. Inès marque en moyenne **1,5** but par match.",
+        "En oubliant les matchs à 0 but, on diviserait par 4 et on trouverait 2,25 : une moyenne trop forte, qui fait comme si ces matchs n'avaient pas été joués."
+      ],
+      "hint": "Un match sans but est une valeur de la série : il compte dans le nombre de matchs.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+    },
+    {
+      "id": "EX-K005-M-01",
+      "skill_id": "K005",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Après 4 contrôles, la moyenne de Sami est 12 sur 20. Quelle note doit-il obtenir au cinquième contrôle pour que la moyenne de ses 5 notes soit 13 ?",
+      "image": null,
+      "answer": {
+        "value": 17,
+        "accepted": [
+          "17/20",
+          "17 sur 20"
+        ],
+        "unit": null
+      },
+      "solution_steps": [
+        "Une moyenne de 12 sur 4 notes veut dire que la somme des 4 notes est 4 × 12 = 48 : réparties également, elles vaudraient 12 chacune.",
+        "Pour une moyenne de 13 avec 5 notes, il faut une somme de 5 × 13 = 65.",
+        "La cinquième note doit apporter 65 − 48 = **17**.",
+        "Contrôle : (48 + 17) ÷ 5 = 65 ÷ 5 = 13. Une note de 14 ne suffirait pas : (48 + 14) ÷ 5 = 12,4. Pour faire monter la moyenne d'un point, la nouvelle note doit compenser sur les 5 contrôles."
+      ],
+      "hint": "Retrouve d'abord la somme des 4 premières notes, puis la somme qu'il faut atteindre avec 5 notes.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+    },
+    {
+      "id": "EX-K005-M-02",
+      "skill_id": "K005",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Lou a lu 6, 14, 9 puis 15 pages les quatre premiers jours. Combien de pages doit-elle lire le cinquième jour pour que sa moyenne par jour ne change pas ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "0 page",
+          "misconception": "L'élève croit qu'ajouter 0 ne change rien, comme dans une somme ; mais il faut alors diviser par 5 au lieu de 4, et la moyenne baisse."
+        },
+        {
+          "key": "b",
+          "text": "10,5 pages",
+          "misconception": "L'élève prend le milieu entre la plus petite et la plus grande valeur, (6 + 15) ÷ 2 = 10,5, au lieu de la moyenne."
+        },
+        {
+          "key": "c",
+          "text": "11 pages",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "8,8 pages",
+          "misconception": "L'élève divise la somme des quatre jours par 5 (44 ÷ 5 = 8,8) et prend ce quotient pour la valeur à ajouter."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Moyenne des quatre premiers jours : 6 + 14 + 9 + 15 = 44, et 44 ÷ 4 = 11 pages par jour.",
+        "Si Lou lit 11 pages le cinquième jour, la somme devient 55 et 55 ÷ 5 = 11 : la moyenne ne change pas.",
+        "Une valeur plus petite que 11 ferait baisser la moyenne, une valeur plus grande la ferait monter : il faut ajouter la moyenne elle-même, **11 pages**. Bonne réponse : c.",
+        "Vérification des autres propositions : avec 0 page, 44 ÷ 5 = 8,8 ; avec 10,5 pages, 54,5 ÷ 5 = 10,9 ; avec 8,8 pages, 52,8 ÷ 5 = 10,56. La moyenne change chaque fois."
+      ],
+      "hint": "Calcule la moyenne actuelle. Puis essaie une proposition : refais le calcul avec cinq jours.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+    },
+    {
+      "id": "EX-K012-D-01",
+      "skill_id": "K012",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Un club de 60 adhérents : 18 font de la natation, 14 du tennis, 16 du judo et 12 de l'escalade. Dans un diagramme circulaire, quel angle mesure le secteur « Natation » ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "18°",
+          "misconception": "L'élève prend l'effectif pour la mesure de l'angle : 18 adhérents n'occupent pas 18°."
+        },
+        {
+          "key": "b",
+          "text": "30°",
+          "misconception": "L'élève calcule le pourcentage des nageurs (18 sur 60, soit 30 %) et le prend pour l'angle : le tour complet fait 360°, pas 100."
+        },
+        {
+          "key": "c",
+          "text": "6°",
+          "misconception": "L'élève s'arrête à l'angle d'un seul adhérent (360 ÷ 60 = 6) sans le multiplier par les 18 nageurs."
+        },
+        {
+          "key": "d",
+          "text": "108°",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Le disque entier, 360°, représente les 60 adhérents. Un adhérent occupe donc 360° ÷ 60 = 6°.",
+        "Les 18 nageurs occupent 18 × 6° = 108°.",
+        "Le secteur « Natation » mesure **108°**. Bonne réponse : d.",
+        "Contrôle : tennis 14 × 6° = 84°, judo 16 × 6° = 96°, escalade 12 × 6° = 72°, et 108 + 84 + 96 + 72 = 360. L'angle d'un secteur est proportionnel à l'effectif."
+      ],
+      "hint": "Le tour complet, 360°, représente les 60 adhérents. Combien de degrés pour un adhérent ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Représenter, sur papier ou à l'aide d'un tableur-grapheur, des données sous la forme d'un tableau, d'un diagramme (diagramme en barres, diagramme circulaire) ou d'un graphique cartésien. »"
+    },
+    {
+      "id": "EX-K012-D-02",
+      "skill_id": "K012",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Ce diagramme circulaire répartit les élèves d'une classe selon leur moyen de transport. Lina affirme : « Le secteur Marche mesure 105°. » A-t-elle raison ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" width=\"360\" height=\"252\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme circulaire en 4 secteurs : Bus, Voiture, Marche, Vélo</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><path d=\"M180.0,126.0 L180.00,46.00 A80.0,80.0 0 0 1 231.42,187.28 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"255.2\" y1=\"98.6\" x2=\"262.7\" y2=\"95.9\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"266.5\" y=\"91.5\" font-size=\"13\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">Bus</text><text x=\"266.5\" y=\"106.5\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">140°</text><path d=\"M180.0,126.0 L231.42,187.28 A80.0,80.0 0 0 1 134.11,191.53 Z\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"183.5\" y1=\"205.9\" x2=\"183.8\" y2=\"213.9\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"184.0\" y=\"231.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Voiture</text><text x=\"184.0\" y=\"246.9\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">75°</text><path d=\"M180.0,126.0 L134.11,191.53 A80.0,80.0 0 0 1 128.58,64.72 Z\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"100.1\" y1=\"129.5\" x2=\"92.1\" y2=\"129.8\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"88.1\" y=\"134.5\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">Marche</text><path d=\"M180.0,126.0 L128.58,64.72 A80.0,80.0 0 0 1 180.00,46.00 Z\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"152.6\" y1=\"50.8\" x2=\"149.9\" y2=\"43.3\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"148.5\" y=\"25.5\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">Vélo</text><text x=\"148.5\" y=\"40.5\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">40°</text></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On ne mesure pas un secteur à l'œil, on le calcule : les angles de tous les secteurs font 360° en tout, le tour complet.",
+        "Angles écrits sur le diagramme : 140° + 75° + 40° = 255°.",
+        "Secteur « Marche » : 360° − 255° = 105°. Lina a **raison**.",
+        "Contrôle : 140 + 75 + 105 + 40 = 360. Un angle ne s'estime pas à l'œil : sur un dessin, 100° et 105° se ressemblent, seul le calcul tranche."
+      ],
+      "hint": "Que vaut la somme de tous les angles d'un diagramme circulaire ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Représenter, sur papier ou à l'aide d'un tableur-grapheur, des données sous la forme d'un tableau, d'un diagramme (diagramme en barres, diagramme circulaire) ou d'un graphique cartésien. »"
+    },
+    {
+      "id": "EX-K012-E-01",
+      "skill_id": "K012",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Ce diagramme circulaire montre comment un club répartit son budget. Quel angle mesure le secteur « Matériel » ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" width=\"360\" height=\"252\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme circulaire en 4 secteurs : Matériel, Trajets, Fêtes, Divers</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><path d=\"M180.0,126.0 L180.00,46.00 A80.0,80.0 0 0 1 204.72,202.08 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"259.0\" y1=\"113.5\" x2=\"266.9\" y2=\"112.2\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"270.9\" y=\"116.1\" font-size=\"13\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">Matériel</text><path d=\"M180.0,126.0 L204.72,202.08 A80.0,80.0 0 0 1 103.92,101.28 Z\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"123.4\" y1=\"182.6\" x2=\"117.8\" y2=\"188.2\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"114.9\" y=\"205.1\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">Trajets</text><text x=\"114.9\" y=\"220.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">35 %</text><path d=\"M180.0,126.0 L103.92,101.28 A80.0,80.0 0 0 1 155.28,49.92 Z\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"123.4\" y1=\"69.4\" x2=\"117.8\" y2=\"63.8\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"114.9\" y=\"46.9\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">Fêtes</text><text x=\"114.9\" y=\"61.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">15 %</text><path d=\"M180.0,126.0 L155.28,49.92 A80.0,80.0 0 0 1 180.00,46.00 Z\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"167.5\" y1=\"47.0\" x2=\"166.2\" y2=\"39.1\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"165.6\" y=\"21.1\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Divers</text><text x=\"165.6\" y=\"36.1\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5 %</text></svg>",
+      "answer": {
+        "value": 162,
+        "unit": "°"
+      },
+      "solution_steps": [
+        "Les parts de tout le budget font 100 % : Matériel = 100 % − (35 % + 15 % + 5 %) = 100 % − 55 % = 45 %.",
+        "Le disque entier, 360°, représente 100 % du budget. 45 % de 360°, c'est 0,45 × 360° = 162°.",
+        "Le secteur « Matériel » mesure **162°**.",
+        "Erreur à éviter : un secteur de 45° ne serait que 45 sur 360, soit un huitième du disque (12,5 % du budget). Les pourcentages se rapportent à 100, les angles à 360°."
+      ],
+      "hint": "Trouve d'abord le pourcentage du matériel, puis prends ce pourcentage de 360°.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Représenter, sur papier ou à l'aide d'un tableur-grapheur, des données sous la forme d'un tableau, d'un diagramme (diagramme en barres, diagramme circulaire) ou d'un graphique cartésien. »"
+    },
+    {
+      "id": "EX-K012-E-02",
+      "skill_id": "K012",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Couleur préférée des 25 élèves d'une classe : rouge 6, bleu 9, vert 7, noir 3. Malo représente les fréquences, en %, par ce diagramme. Quelle barre est fausse ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres : fréquence en pourcentage selon la couleur (Rouge, Bleu, Vert, Noir)</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"211.8\" x2=\"346.0\" y2=\"211.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"211.8\" x2=\"33.3\" y2=\"211.8\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"215.8\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"189.6\" x2=\"346.0\" y2=\"189.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"189.6\" x2=\"33.3\" y2=\"189.6\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"193.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"167.3\" x2=\"33.3\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">12</text><line x1=\"33.3\" y1=\"145.1\" x2=\"346.0\" y2=\"145.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"145.1\" x2=\"33.3\" y2=\"145.1\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"149.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">16</text><line x1=\"33.3\" y1=\"122.9\" x2=\"346.0\" y2=\"122.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"122.9\" x2=\"33.3\" y2=\"122.9\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"126.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">20</text><line x1=\"33.3\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"100.7\" x2=\"33.3\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">24</text><line x1=\"33.3\" y1=\"78.4\" x2=\"346.0\" y2=\"78.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"78.4\" x2=\"33.3\" y2=\"78.4\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"82.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">28</text><line x1=\"33.3\" y1=\"56.2\" x2=\"346.0\" y2=\"56.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"56.2\" x2=\"33.3\" y2=\"56.2\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"60.2\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">32</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">36</text><text x=\"72.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Rouge</text><rect x=\"48.9\" y=\"100.7\" width=\"46.9\" height=\"133.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"150.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Bleu</text><rect x=\"127.1\" y=\"34.0\" width=\"46.9\" height=\"200.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"228.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Vert</text><rect x=\"205.3\" y=\"156.2\" width=\"46.9\" height=\"77.8\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"306.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Noir</text><rect x=\"283.5\" y=\"167.3\" width=\"46.9\" height=\"66.7\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">fréquence (%)</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">couleur</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Rouge",
+          "misconception": "L'élève attend des barres à la hauteur des effectifs (6 pour le rouge) : il confond effectif et fréquence en %, et croit fausse la barre à 24."
+        },
+        {
+          "key": "b",
+          "text": "Bleu",
+          "misconception": "L'élève lit la graduation voisine (32 au lieu de 36) et croit la barre bleue trop haute."
+        },
+        {
+          "key": "c",
+          "text": "Vert",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Noir",
+          "misconception": "L'élève trouve la barre de 12 trop haute pour seulement 3 élèves, sans calculer 3 sur 25, qui fait bien 12 %."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Fréquence en % : effectif ÷ 25 × 100. Comme 100 = 4 × 25, il suffit de multiplier chaque effectif par 4.",
+        "Rouge : 6 × 4 = 24 % ; bleu : 9 × 4 = 36 % ; vert : 7 × 4 = 28 % ; noir : 3 × 4 = 12 %.",
+        "On lit le diagramme : les barres rouge (24), bleue (36) et noire (12) sont justes ; la barre verte s'arrête à 14 au lieu de 28.",
+        "La barre fausse est la barre **verte** : Malo a multiplié 7 par 2 au lieu de 4. Bonne réponse : c. Contrôle : 24 + 36 + 28 + 12 = 100."
+      ],
+      "hint": "Calcule la fréquence en % de chaque couleur, puis compare avec la hauteur de chaque barre.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Représenter, sur papier ou à l'aide d'un tableur-grapheur, des données sous la forme d'un tableau, d'un diagramme (diagramme en barres, diagramme circulaire) ou d'un graphique cartésien. »"
+    },
+    {
+      "id": "EX-K012-M-01",
+      "skill_id": "K012",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Ce diagramme circulaire représente les réponses de 45 personnes à un sondage. Combien de personnes ont répondu « Non » ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" width=\"360\" height=\"252\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme circulaire en 3 secteurs : Oui, Non, Sans avis</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><path d=\"M180.0,126.0 L180.00,46.00 A80.0,80.0 0 0 1 207.36,201.18 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"258.8\" y1=\"112.1\" x2=\"266.7\" y2=\"110.7\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"270.6\" y=\"107.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">Oui</text><text x=\"270.6\" y=\"122.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">160°</text><path d=\"M180.0,126.0 L207.36,201.18 A80.0,80.0 0 0 1 100.05,123.21 Z\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"133.0\" y1=\"190.7\" x2=\"128.3\" y2=\"197.2\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"125.9\" y=\"214.4\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">Non</text><text x=\"125.9\" y=\"229.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">112°</text><path d=\"M180.0,126.0 L100.05,123.21 A80.0,80.0 0 0 1 180.00,46.00 Z\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"124.4\" y1=\"68.5\" x2=\"118.9\" y2=\"62.7\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"116.1\" y=\"45.8\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">Sans avis</text><text x=\"116.1\" y=\"60.8\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">88°</text></svg>",
+      "answer": {
+        "value": 14,
+        "accepted": [
+          "14 personnes"
+        ],
+        "unit": null
+      },
+      "solution_steps": [
+        "Le disque entier, 360°, représente les 45 personnes. Une personne occupe 360° ÷ 45 = 8°.",
+        "Le secteur « Non » mesure 112°. Il contient autant de personnes qu'il y a de fois 8° dans 112° : 112 ÷ 8 = 14.",
+        "**14** personnes ont répondu « Non ».",
+        "Contrôle : « Oui » 160 ÷ 8 = 20, « Sans avis » 88 ÷ 8 = 11, et 20 + 14 + 11 = 45. Lire 112 comme un nombre de personnes ou un pourcentage n'a pas de sens : un angle se rapporte au tour complet de 360°."
+      ],
+      "hint": "Combien de degrés occupe une seule personne dans le disque ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Représenter, sur papier ou à l'aide d'un tableur-grapheur, des données sous la forme d'un tableau, d'un diagramme (diagramme en barres, diagramme circulaire) ou d'un graphique cartésien. »"
+    },
+    {
+      "id": "EX-K012-M-02",
+      "skill_id": "K012",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Ce diagramme donne le nombre d'élèves d'une école de musique par instrument ; la barre du violon manque. Dans le diagramme circulaire de cette série, le secteur « Violon » mesure 60°. Combien d'élèves jouent du violon ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres : nombre d'élèves selon l'instrument (Guitare, Piano, Batterie, Violon), une barre manquante</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"205.4\" x2=\"346.0\" y2=\"205.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"205.4\" x2=\"33.3\" y2=\"205.4\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"209.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"176.9\" x2=\"346.0\" y2=\"176.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"176.9\" x2=\"33.3\" y2=\"176.9\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"180.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"148.3\" x2=\"346.0\" y2=\"148.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"148.3\" x2=\"33.3\" y2=\"148.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"152.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"119.7\" x2=\"346.0\" y2=\"119.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"119.7\" x2=\"33.3\" y2=\"119.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"123.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"91.1\" x2=\"346.0\" y2=\"91.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"91.1\" x2=\"33.3\" y2=\"91.1\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"95.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"33.3\" y1=\"62.6\" x2=\"346.0\" y2=\"62.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"62.6\" x2=\"33.3\" y2=\"62.6\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"66.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">12</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">14</text><text x=\"72.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Guitare</text><rect x=\"48.9\" y=\"48.3\" width=\"46.9\" height=\"185.7\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"150.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Piano</text><rect x=\"127.1\" y=\"105.4\" width=\"46.9\" height=\"128.6\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"228.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Batterie</text><rect x=\"205.3\" y=\"119.7\" width=\"46.9\" height=\"114.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"306.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Violon</text><text x=\"306.9\" y=\"224.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">?</text><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">instrument</text></svg>",
+      "answer": {
+        "value": 6,
+        "accepted": [
+          "6 élèves"
+        ],
+        "unit": null
+      },
+      "solution_steps": [
+        "60° est le sixième du disque : 360 ÷ 60 = 6. Les violonistes sont donc le sixième de tous les élèves de l'école.",
+        "Les trois autres instruments regroupent les cinq sixièmes restants. On lit le diagramme : 13 + 9 + 8 = 30 élèves.",
+        "Cinq sixièmes valent 30 élèves, donc un sixième vaut 30 ÷ 5 = 6 élèves : **6** élèves jouent du violon.",
+        "Contrôle : 30 + 6 = 36 élèves en tout ; 360° ÷ 36 = 10° par élève et 6 × 10° = 60°. Diviser 30 par 6 (5 élèves) oublierait que ces 30 élèves ne font que cinq sixièmes du total."
+      ],
+      "hint": "Quelle fraction du disque représente un secteur de 60° ? Quelle fraction reste pour les autres instruments ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Représenter, sur papier ou à l'aide d'un tableur-grapheur, des données sous la forme d'un tableau, d'un diagramme (diagramme en barres, diagramme circulaire) ou d'un graphique cartésien. »"
+    },
+    {
       "id": "EX-K036-D-01",
       "skill_id": "K036",
       "level": "decouverte",
@@ -47094,6 +47782,206 @@
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+    },
+    {
+      "id": "EX-K043-D-01",
+      "skill_id": "K043",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Ce diagramme compare le nombre de spectateurs de deux cinémas un samedi. Paul : « Le Rex a eu deux fois plus de spectateurs que le Lux. » A-t-il raison ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres : spectateurs selon le cinéma (Rex, Lux)</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"39.9\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"234.0\" x2=\"39.9\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">400</text><line x1=\"39.9\" y1=\"200.7\" x2=\"346.0\" y2=\"200.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"200.7\" x2=\"39.9\" y2=\"200.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"204.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">410</text><line x1=\"39.9\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"167.3\" x2=\"39.9\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">420</text><line x1=\"39.9\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"134.0\" x2=\"39.9\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">430</text><line x1=\"39.9\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"100.7\" x2=\"39.9\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">440</text><line x1=\"39.9\" y1=\"67.3\" x2=\"346.0\" y2=\"67.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"67.3\" x2=\"39.9\" y2=\"67.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"71.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">450</text><line x1=\"39.9\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"34.0\" x2=\"39.9\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">460</text><text x=\"116.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Rex</text><rect x=\"92.5\" y=\"34.0\" width=\"48.0\" height=\"200.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"269.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Lux</text><rect x=\"245.5\" y=\"134.0\" width=\"48.0\" height=\"100.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"39.9\" y1=\"28.0\" x2=\"39.9\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"39.9\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"35.9\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">spectateurs</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">cinéma</text></svg>",
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "On lit les graduations, pas les hauteurs : le Rex a eu 460 spectateurs, le Lux 430.",
+        "Deux fois 430, c'est 860 : le Rex est loin d'avoir deux fois plus de spectateurs. Il en a seulement 460 − 430 = 30 de plus.",
+        "La barre du Rex paraît deux fois plus haute parce que l'axe vertical commence à 400, et non à 0 : on ne voit que le haut des barres.",
+        "Paul a **tort** : ce diagramme est trompeur, il grossit un petit écart."
+      ],
+      "hint": "Regarde le nombre écrit en bas de l'axe vertical, puis lis la valeur de chaque barre.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, Organisation et gestion de données et probabilités, présentation commune aux trois classes : « Ce travail permet de développer leur esprit critique, de les éclairer pour prendre des décisions et de les mettre en garde sur des manipulations par des présentations trompeuses. »"
+    },
+    {
+      "id": "EX-K043-D-02",
+      "skill_id": "K043",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Chaque semaine, Zoé mesure la hauteur de son tournesol. Pour montrer comment cette hauteur évolue au fil des semaines, quel graphique doit-elle choisir ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Un diagramme circulaire, avec un secteur par semaine.",
+          "misconception": "L'élève croit qu'un diagramme circulaire convient à toutes les données ; il montre les parts d'un tout, or les hauteurs des différentes semaines ne s'additionnent pas pour former un tout."
+        },
+        {
+          "key": "b",
+          "text": "Un graphique cartésien : les semaines en abscisse, la hauteur en ordonnée.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Un diagramme en barres avec deux barres : la hauteur de la première semaine et celle de la dernière.",
+          "misconception": "L'élève ne compare que le début et la fin : on voit de combien le tournesol a grandi en tout, mais pas comment sa hauteur change d'une semaine à l'autre."
+        },
+        {
+          "key": "d",
+          "text": "Un diagramme en barres avec une seule barre : la hauteur moyenne.",
+          "misconception": "L'élève résume la série par un seul nombre : une moyenne ne montre pas comment la hauteur change d'une semaine à l'autre."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On veut montrer une évolution dans le temps : comment la hauteur change d'une semaine à l'autre.",
+        "Le graphique cartésien est fait pour cela : chaque mesure est un point (semaine ; hauteur), et la suite des points montre la croissance du tournesol, semaine après semaine. Bonne réponse : b.",
+        "Deux barres, la première et la dernière semaine, ne montrent pas les semaines du milieu ; une seule barre, la moyenne, ne montre aucun changement.",
+        "Le diagramme circulaire montre la part de chaque catégorie dans un total (un budget, des votes) : il ne convient pas pour une hauteur qui change."
+      ],
+      "hint": "Que veut-on voir : les parts d'un tout, ou un changement au fil du temps ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Choisir une représentation adaptée à ce qu'il convient de mettre en avant. »"
+    },
+    {
+      "id": "EX-K043-E-01",
+      "skill_id": "K043",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Ce diagramme compare le nombre de licenciés de deux clubs de judo. En lisant les graduations, combien de fois plus de licenciés le club Nord a-t-il que le club Sud ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres : licenciés selon le club (Nord, Sud)</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">56</text><line x1=\"33.3\" y1=\"209.0\" x2=\"346.0\" y2=\"209.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"209.0\" x2=\"33.3\" y2=\"209.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"213.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">58</text><line x1=\"33.3\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"184.0\" x2=\"33.3\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"188.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">60</text><line x1=\"33.3\" y1=\"159.0\" x2=\"346.0\" y2=\"159.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"159.0\" x2=\"33.3\" y2=\"159.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"163.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">62</text><line x1=\"33.3\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"134.0\" x2=\"33.3\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">64</text><line x1=\"33.3\" y1=\"109.0\" x2=\"346.0\" y2=\"109.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"109.0\" x2=\"33.3\" y2=\"109.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"113.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">66</text><line x1=\"33.3\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"84.0\" x2=\"33.3\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"88.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">68</text><line x1=\"33.3\" y1=\"59.0\" x2=\"346.0\" y2=\"59.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"59.0\" x2=\"33.3\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"63.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">70</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">72</text><text x=\"111.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Nord</text><rect x=\"87.5\" y=\"34.0\" width=\"48.0\" height=\"200.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"267.8\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Sud</text><rect x=\"243.8\" y=\"184.0\" width=\"48.0\" height=\"50.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">licenciés</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">club</text></svg>",
+      "answer": {
+        "value": 1.2,
+        "accepted": [
+          "1,2 fois"
+        ],
+        "unit": null
+      },
+      "solution_steps": [
+        "On lit les graduations : le club Nord a 72 licenciés, le club Sud 60. L'axe vertical commence à 56, pas à 0.",
+        "« Combien de fois plus » se calcule par une division : 72 ÷ 60 = 1,2.",
+        "Sur le dessin, la barre Nord paraît 4 fois plus haute : elle dépasse 56 de 16, la barre Sud de 4 seulement, et 16 ÷ 4 = 4. Ce rapport des hauteurs dessinées ne dit rien des vrais effectifs.",
+        "Le club Nord a **1,2** fois plus de licenciés que le club Sud, soit 12 licenciés de plus pour 60."
+      ],
+      "hint": "Lis les deux valeurs sur l'axe vertical, puis divise la plus grande par la plus petite.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, Organisation et gestion de données et probabilités, présentation commune aux trois classes : « Ce travail permet de développer leur esprit critique, de les éclairer pour prendre des décisions et de les mettre en garde sur des manipulations par des présentations trompeuses. »"
+    },
+    {
+      "id": "EX-K043-E-02",
+      "skill_id": "K043",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Une affiche annonce : « 80 % de clients satisfaits ! » En tout petit, on lit : « 5 clients interrogés ». Que peut-on affirmer ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "80 % de tous les clients du magasin sont satisfaits.",
+          "misconception": "L'élève étend à tous les clients un résultat obtenu auprès de 5 personnes seulement : 5 réponses ne suffisent pas à connaître l'avis de tous."
+        },
+        {
+          "key": "b",
+          "text": "80 clients se sont dits satisfaits.",
+          "misconception": "L'élève prend le pourcentage pour un effectif : 80 % de 5 clients, ce n'est pas 80 clients."
+        },
+        {
+          "key": "c",
+          "text": "Ce magasin satisfait mieux ses clients qu'un magasin à 75 % sur 1 000 clients interrogés.",
+          "misconception": "L'élève compare des pourcentages sans regarder les effectifs : 4 avis sur 5 pèsent bien moins que 750 avis sur 1 000."
+        },
+        {
+          "key": "d",
+          "text": "Seulement 4 clients se sont dits satisfaits.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Un pourcentage seul ne dit pas sur combien de personnes il porte : il faut lire l'effectif total, ici 5 clients.",
+        "80 % de 5 clients : 0,8 × 5 = 4 clients.",
+        "L'affiche repose sur 4 avis : c'est trop peu pour parler de tous les clients du magasin, ou pour se comparer à un sondage de 1 000 personnes. Bonne réponse : d.",
+        "C'est une présentation trompeuse : « 80 % » écrit en grand et l'effectif en tout petit font croire à un résultat solide."
+      ],
+      "hint": "Calcule 80 % de 5. Sur combien d'avis l'affiche repose-t-elle ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, Organisation et gestion de données et probabilités, présentation commune aux trois classes : « Ce travail permet de développer leur esprit critique, de les éclairer pour prendre des décisions et de les mettre en garde sur des manipulations par des présentations trompeuses. »"
+    },
+    {
+      "id": "EX-K043-M-01",
+      "skill_id": "K043",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Ce diagramme montre les ventes de vélos d'un magasin de janvier à avril. Quelle phrase est juste ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres : vélos vendus selon le mois (janvier, février, mars, avril)</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">50</text><line x1=\"33.3\" y1=\"217.3\" x2=\"346.0\" y2=\"217.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"217.3\" x2=\"33.3\" y2=\"217.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"221.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">52</text><line x1=\"33.3\" y1=\"200.7\" x2=\"346.0\" y2=\"200.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"200.7\" x2=\"33.3\" y2=\"200.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"204.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">54</text><line x1=\"33.3\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"184.0\" x2=\"33.3\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"188.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">56</text><line x1=\"33.3\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"167.3\" x2=\"33.3\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">58</text><line x1=\"33.3\" y1=\"150.7\" x2=\"346.0\" y2=\"150.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"150.7\" x2=\"33.3\" y2=\"150.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"154.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">60</text><line x1=\"33.3\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"134.0\" x2=\"33.3\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">62</text><line x1=\"33.3\" y1=\"117.3\" x2=\"346.0\" y2=\"117.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"117.3\" x2=\"33.3\" y2=\"117.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"121.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">64</text><line x1=\"33.3\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"100.7\" x2=\"33.3\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">66</text><line x1=\"33.3\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"84.0\" x2=\"33.3\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"88.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">68</text><line x1=\"33.3\" y1=\"67.3\" x2=\"346.0\" y2=\"67.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"67.3\" x2=\"33.3\" y2=\"67.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"71.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">70</text><line x1=\"33.3\" y1=\"50.7\" x2=\"346.0\" y2=\"50.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"50.7\" x2=\"33.3\" y2=\"50.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"54.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">72</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">74</text><text x=\"72.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">janv.</text><rect x=\"48.9\" y=\"200.7\" width=\"46.9\" height=\"33.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"150.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">févr.</text><rect x=\"127.1\" y=\"134.0\" width=\"46.9\" height=\"100.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"228.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">mars</text><rect x=\"205.3\" y=\"100.7\" width=\"46.9\" height=\"133.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"306.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">avril</text><rect x=\"283.5\" y=\"34.0\" width=\"46.9\" height=\"200.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">vélos vendus</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">mois</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "En avril, le magasin a vendu 20 vélos de plus qu'en janvier.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "En avril, le magasin a vendu 6 fois plus de vélos qu'en janvier.",
+          "misconception": "L'élève compare les hauteurs dessinées : au-dessus de 50, la barre d'avril (24) fait 6 fois celle de janvier (4). Les vraies ventes, 74 et 54, ne sont pas dans ce rapport."
+        },
+        {
+          "key": "c",
+          "text": "De février à avril, les ventes ont doublé.",
+          "misconception": "L'élève compare les hauteurs (12 puis 24) au lieu des valeurs lues : passer de 62 à 74 vélos, ce n'est pas doubler."
+        },
+        {
+          "key": "d",
+          "text": "De janvier à avril, les ventes ont augmenté de 24 vélos.",
+          "misconception": "L'élève prend la hauteur de la barre d'avril au-dessus du bas de l'axe (74 − 50 = 24) pour l'augmentation depuis janvier."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "L'axe vertical commence à 50 : les hauteurs dessinées ne sont pas proportionnelles aux ventes. On lit les valeurs : janvier 54, février 62, mars 66, avril 74.",
+        "Avril moins janvier : 74 − 54 = 20 vélos de plus. La phrase a est juste. Bonne réponse : a.",
+        "Six fois 54, c'est 324 : la phrase b est fausse. Le double de 62 est 124, pas 74 : la phrase c est fausse.",
+        "L'augmentation de janvier à avril est de 20 vélos, pas de 24 : 24 est la hauteur de la barre d'avril au-dessus de 50. Un axe tronqué grossit les écarts."
+      ],
+      "hint": "Ne compare pas les hauteurs : lis la valeur de chaque barre sur l'axe vertical.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Lire et interpréter des informations présentées sous forme de tableaux, de diagrammes et de graphiques. »"
+    },
+    {
+      "id": "EX-K043-M-02",
+      "skill_id": "K043",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Un journal dessine deux barres : 340 abonnés en 2024 et 380 en 2025. Comme l'axe vertical ne part pas de 0, la barre de 2025 est 5 fois plus haute que l'autre. À quelle valeur cet axe commence-t-il ?",
+      "image": null,
+      "answer": {
+        "value": 330,
+        "accepted": [
+          "330 abonnés"
+        ],
+        "unit": null
+      },
+      "solution_steps": [
+        "Chaque barre ne dessine que la partie qui dépasse le bas de l'axe : appelons-la sa hauteur.",
+        "La barre de 2025 dépasse celle de 2024 de 380 − 340 = 40 abonnés. Or sa hauteur vaut 5 fois celle de 2024 : la différence des deux hauteurs vaut donc 4 fois la hauteur de 2024.",
+        "4 fois la hauteur de 2024 font 40 abonnés, donc la hauteur de 2024 vaut 40 ÷ 4 = 10 abonnés. L'axe commence 10 abonnés sous 340 : à **330**.",
+        "Contrôle : au-dessus de 330, les barres mesurent 10 et 50, et 50 = 5 × 10. Le nombre d'abonnés n'a pourtant été multiplié que par 380 ÷ 340, un peu plus de 1,1."
+      ],
+      "hint": "La barre de 2025 dépasse celle de 2024 de 40 abonnés. Combien de « hauteurs de 2024 » cela représente-t-il ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, Organisation et gestion de données et probabilités, présentation commune aux trois classes : « Ce travail permet de développer leur esprit critique, de les éclairer pour prendre des décisions et de les mettre en garde sur des manipulations par des présentations trompeuses. »"
     },
     {
       "id": "EX-L001-D-01",

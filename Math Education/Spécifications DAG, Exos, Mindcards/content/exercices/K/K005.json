@@ -1,0 +1,167 @@
+[
+  {
+    "id": "EX-K005-D-01",
+    "skill_id": "K005",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Voici les notes sur 20 de Malik ce trimestre : 14 ; 17 ; 12 ; 9 ; 18. Quelle est la moyenne de ses notes ?",
+    "image": null,
+    "answer": {
+      "value": 14,
+      "accepted": [
+        "14/20",
+        "14 sur 20"
+      ],
+      "unit": null
+    },
+    "solution_steps": [
+      "La moyenne d'une série, c'est la somme des valeurs divisée par le nombre de valeurs.",
+      "Somme des notes : 14 + 17 + 12 + 9 + 18 = 70.",
+      "Il y a 5 notes : 70 ÷ 5 = 14. La moyenne de Malik est **14** sur 20.",
+      "Contrôle : 14 est bien compris entre la plus petite note (9) et la plus grande (18). La note écrite au milieu de la liste (12) n'est pas la moyenne."
+    ],
+    "hint": "Additionne toutes les notes, puis divise par le nombre de notes.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+  },
+  {
+    "id": "EX-K005-D-02",
+    "skill_id": "K005",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Températures relevées à midi pendant 5 jours, en °C :\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline \\text{lun.} & \\text{mar.} & \\text{mer.} & \\text{jeu.} & \\text{ven.} \\\\ \\hline 17 & 22 & 19 & 24 & 18 \\\\ \\hline \\end{array}$$\n\nHugo : « La moyenne est 20 °C, donc il a fait 20 °C un jour. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On vérifie d'abord la moyenne : 17 + 22 + 19 + 24 + 18 = 100 et 100 ÷ 5 = 20. La moyenne est bien 20 °C : le calcul d'Hugo est juste.",
+      "Mais aucune des cinq températures relevées n'est 20 °C : la liste contient 17, 22, 19, 24 et 18.",
+      "Une moyenne n'est pas forcément une valeur de la série : c'est la température qu'il aurait fait chaque jour si le total (100) avait été réparti également entre les 5 jours.",
+      "Hugo a **tort** : sa moyenne est juste, sa conclusion est fausse."
+    ],
+    "hint": "Calcule la moyenne, puis relis la liste : y trouves-tu 20 °C ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+  },
+  {
+    "id": "EX-K005-E-01",
+    "skill_id": "K005",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Durées du trajet maison-collège de 7 élèves, en minutes : 12 ; 24 ; 8 ; 15 ; 30 ; 10 ; 18. Quelle est la durée moyenne, arrondie au dixième ?",
+    "image": null,
+    "answer": {
+      "value": 16.7,
+      "tolerance": 0.05,
+      "unit": "min"
+    },
+    "solution_steps": [
+      "Somme des durées : 12 + 24 + 8 + 15 + 30 + 10 + 18 = 117 min.",
+      "Il y a 7 élèves : on divise par 7. 117 ÷ 7 = 16,71… La division ne tombe pas juste.",
+      "Arrondi au dixième : le chiffre des centièmes est 1, on garde 16,7. La durée moyenne est d'environ **16,7 min**.",
+      "Contrôle : 16,7 est entre la plus petite durée (8 min) et la plus grande (30 min). Diviser la somme par 6 au lieu de 7 donnerait 19,5 : on compte les valeurs avant de diviser."
+    ],
+    "hint": "Compte bien le nombre de durées avant de diviser, puis arrondis au dixième.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+  },
+  {
+    "id": "EX-K005-E-02",
+    "skill_id": "K005",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Buts d'Inès à ses derniers matchs de football : 2 ; 0 ; 3 ; 1 ; 0 ; 3. Combien marque-t-elle de buts par match, en moyenne ?",
+    "image": null,
+    "answer": {
+      "value": 1.5,
+      "accepted": [
+        "1,5 but",
+        "1,5 buts"
+      ],
+      "unit": null
+    },
+    "solution_steps": [
+      "Somme des buts : 2 + 0 + 3 + 1 + 0 + 3 = 9.",
+      "Inès a joué 6 matchs, y compris les 2 matchs sans but : ils comptent dans le nombre de valeurs.",
+      "9 ÷ 6 = 1,5. Inès marque en moyenne **1,5** but par match.",
+      "En oubliant les matchs à 0 but, on diviserait par 4 et on trouverait 2,25 : une moyenne trop forte, qui fait comme si ces matchs n'avaient pas été joués."
+    ],
+    "hint": "Un match sans but est une valeur de la série : il compte dans le nombre de matchs.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+  },
+  {
+    "id": "EX-K005-M-01",
+    "skill_id": "K005",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Après 4 contrôles, la moyenne de Sami est 12 sur 20. Quelle note doit-il obtenir au cinquième contrôle pour que la moyenne de ses 5 notes soit 13 ?",
+    "image": null,
+    "answer": {
+      "value": 17,
+      "accepted": [
+        "17/20",
+        "17 sur 20"
+      ],
+      "unit": null
+    },
+    "solution_steps": [
+      "Une moyenne de 12 sur 4 notes veut dire que la somme des 4 notes est 4 × 12 = 48 : réparties également, elles vaudraient 12 chacune.",
+      "Pour une moyenne de 13 avec 5 notes, il faut une somme de 5 × 13 = 65.",
+      "La cinquième note doit apporter 65 − 48 = **17**.",
+      "Contrôle : (48 + 17) ÷ 5 = 65 ÷ 5 = 13. Une note de 14 ne suffirait pas : (48 + 14) ÷ 5 = 12,4. Pour faire monter la moyenne d'un point, la nouvelle note doit compenser sur les 5 contrôles."
+    ],
+    "hint": "Retrouve d'abord la somme des 4 premières notes, puis la somme qu'il faut atteindre avec 5 notes.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+  },
+  {
+    "id": "EX-K005-M-02",
+    "skill_id": "K005",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Lou a lu 6, 14, 9 puis 15 pages les quatre premiers jours. Combien de pages doit-elle lire le cinquième jour pour que sa moyenne par jour ne change pas ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "0 page",
+        "misconception": "L'élève croit qu'ajouter 0 ne change rien, comme dans une somme ; mais il faut alors diviser par 5 au lieu de 4, et la moyenne baisse."
+      },
+      {
+        "key": "b",
+        "text": "10,5 pages",
+        "misconception": "L'élève prend le milieu entre la plus petite et la plus grande valeur, (6 + 15) ÷ 2 = 10,5, au lieu de la moyenne."
+      },
+      {
+        "key": "c",
+        "text": "11 pages",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "8,8 pages",
+        "misconception": "L'élève divise la somme des quatre jours par 5 (44 ÷ 5 = 8,8) et prend ce quotient pour la valeur à ajouter."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Moyenne des quatre premiers jours : 6 + 14 + 9 + 15 = 44, et 44 ÷ 4 = 11 pages par jour.",
+      "Si Lou lit 11 pages le cinquième jour, la somme devient 55 et 55 ÷ 5 = 11 : la moyenne ne change pas.",
+      "Une valeur plus petite que 11 ferait baisser la moyenne, une valeur plus grande la ferait monter : il faut ajouter la moyenne elle-même, **11 pages**. Bonne réponse : c.",
+      "Vérification des autres propositions : avec 0 page, 44 ÷ 5 = 8,8 ; avec 10,5 pages, 54,5 ÷ 5 = 10,9 ; avec 8,8 pages, 52,8 ÷ 5 = 10,56. La moyenne change chaque fois."
+    ],
+    "hint": "Calcule la moyenne actuelle. Puis essaie une proposition : refais le calcul avec cinq jours.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+  }
+]
