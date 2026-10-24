@@ -1,0 +1,177 @@
+[
+  {
+    "id": "EX-K013-D-01",
+    "skill_id": "K013",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "La boîte à moustaches résume les temps d'attente au self des élèves d'un collège, un midi. Quelle est la médiane de ces temps d'attente ?",
+    "image": "figures/EX-K013-D-01",
+    "answer": {
+      "value": 8,
+      "unit": "min"
+    },
+    "solution_steps": [
+      "Dans une boîte à moustaches, le trait à l'intérieur de la boîte marque la médiane ; les bords de la boîte sont Q1 et Q3, les bouts des moustaches le minimum et le maximum.",
+      "Une graduation vaut 2 min. Le trait intérieur est sur la graduation 8 : la médiane est **8 min**.",
+      "La médiane n'est pas forcément au milieu de la boîte : ici la boîte va de 6 à 11 min, et son milieu serait 8,5 min.",
+      "Interprétation : au moins la moitié des élèves ont attendu 8 min ou moins."
+    ],
+    "hint": "Repère le trait à l'intérieur de la boîte, puis lis sa position sur l'axe.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
+  },
+  {
+    "id": "EX-K013-D-02",
+    "skill_id": "K013",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "La boîte à moustaches résume les tailles des joueurs d'un club de basket. Quelle est l'étendue de ces tailles ?",
+    "image": "figures/EX-K013-D-02",
+    "answer": {
+      "value": 36,
+      "unit": "cm"
+    },
+    "solution_steps": [
+      "L'étendue est l'écart entre la plus grande et la plus petite valeur, maximum − minimum. Sur la boîte, ce sont les bouts des moustaches.",
+      "Une graduation vaut 4 cm. Le bout gauche est à 168 cm, le bout droit à 204 cm.",
+      "Étendue : 204 − 168 = **36 cm**.",
+      "Ne pas confondre avec la largeur de la boîte, Q3 − Q1 = 190 − 178 = 12 cm, qui ne concerne que les tailles situées entre les deux quartiles."
+    ],
+    "hint": "L'étendue se lit avec les deux bouts des moustaches.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
+  },
+  {
+    "id": "EX-K013-E-01",
+    "skill_id": "K013",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Voici les distances, en km, des 11 sorties d'un club de randonnée : 13 ; 8 ; 17 ; 6 ; 15 ; 10 ; 19 ; 9 ; 14 ; 12 ; 10. Quelles valeurs faut-il placer pour construire leur boîte à moustaches ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "min 6 ; Q1 = 9 ; médiane 12 ; Q3 = 15 ; max 19",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "min 6 ; Q1 = 8 ; médiane 12 ; Q3 = 14 ; max 19",
+        "misconception": "L'élève arrondit les rangs 2,75 et 8,25 au-dessous (2e et 8e valeurs) : il n'a alors pas le quart des valeurs sous Q1."
+      },
+      {
+        "key": "c",
+        "text": "min 6 ; Q1 = 9 ; médiane 10 ; Q3 = 15 ; max 19",
+        "misconception": "L'élève prend pour médiane la 6e valeur de la liste sans l'avoir rangée."
+      },
+      {
+        "key": "d",
+        "text": "min 6 ; Q1 = 8 ; médiane 10 ; Q3 = 14 ; max 19",
+        "misconception": "L'élève ne range pas la série pour la médiane et arrondit les rangs des quartiles au-dessous."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On range la série : 6 ; 8 ; 9 ; 10 ; 10 ; 12 ; 13 ; 14 ; 15 ; 17 ; 19. Minimum 6 km, maximum 19 km.",
+      "11 est impair : la médiane est la 6e valeur de la série rangée, 12 km. La 6e valeur de la liste non rangée, 10, n'est pas la médiane.",
+      "Q1 : le quart de 11 est 2,75 ; il faut au moins 3 valeurs inférieures ou égales à Q1, c'est la 3e valeur, 9 km. Q3 : les trois quarts de 11 font 8,25 ; c'est la 9e valeur, 15 km.",
+      "Bonne réponse : a. Arrondir les rangs 2,75 et 8,25 au-dessous donnerait 8 et 14 : or 2 valeurs sur 11, c'est moins du quart."
+    ],
+    "hint": "Range d'abord la série. Pour Q1 et Q3, calcule le quart et les trois quarts de 11, puis prends le rang entier juste au-dessus.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
+  },
+  {
+    "id": "EX-K013-E-02",
+    "skill_id": "K013",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "La boîte à moustaches résume les temps des coureurs d'une course de 10 km. Vrai ou faux : au moins un quart des coureurs ont mis 52 min ou plus.",
+    "image": "figures/EX-K013-E-02",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On lit la boîte : minimum 38 min, Q1 = 44 min, médiane 48 min, Q3 = 52 min, maximum 70 min. 52 min est donc le troisième quartile.",
+      "Q3 est la plus petite valeur telle qu'au moins les trois quarts des temps lui soient inférieurs ou égaux : les temps strictement inférieurs à 52 min sont donc moins des trois quarts.",
+      "Les autres, ceux de 52 min ou plus, sont donc plus d'un quart des coureurs : l'affirmation est **vraie**.",
+      "La longue moustache de droite, de 52 à 70 min, ne veut pas dire qu'elle contient beaucoup de coureurs : elle montre que les temps les plus lents sont très étalés."
+    ],
+    "hint": "Que représente 52 min sur la boîte ? Rappelle-toi la définition du troisième quartile.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
+  },
+  {
+    "id": "EX-K013-M-01",
+    "skill_id": "K013",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Les deux boîtes résument les notes sur 20 d'un contrôle commun passé dans deux collèges. Quelle phrase est juste ?",
+    "image": "figures/EX-K013-M-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Au collège Pasteur, la moustache de droite est la plus longue : c'est donc elle qui contient le plus de notes.",
+        "misconception": "L'élève croit que la longueur d'une moustache mesure le nombre de notes : elle mesure leur étalement."
+      },
+      {
+        "key": "b",
+        "text": "La médiane des notes est plus grande au collège Pasteur qu'au collège Curie.",
+        "misconception": "L'élève compare les maximums (19 contre 16) au lieu des médianes (11 contre 12)."
+      },
+      {
+        "key": "c",
+        "text": "Au collège Curie, au moins les trois quarts des élèves ont obtenu 10 ou plus.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Les notes sont plus étalées au collège Curie qu'au collège Pasteur.",
+        "misconception": "L'élève confond « étalées » et « élevées » : la boîte de Curie est plus à droite, mais plus courte, et son étendue est plus petite."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On lit les boîtes. Pasteur : minimum 3, Q1 = 8, médiane 11, Q3 = 13, maximum 19. Curie : minimum 6, Q1 = 10, médiane 12, Q3 = 14, maximum 16.",
+      "Au collège Curie, Q1 = 10 : les notes strictement inférieures à 10 sont moins d'un quart (sinon Q1 serait plus petit), donc les notes de 10 ou plus sont plus des trois quarts. La phrase c est juste.",
+      "La phrase b est fausse : 11 est plus petit que 12. La phrase d est fausse : l'étendue vaut 19 − 3 = 16 points à Pasteur et 16 − 6 = 10 points à Curie, et la boîte de Pasteur est la plus large (5 points contre 4).",
+      "La phrase a est fausse : chaque moustache regroupe environ un quart des notes ; une moustache longue montre des notes étalées, pas nombreuses. Bonne réponse : c."
+    ],
+    "hint": "Que garantit le premier quartile ? Pour les autres phrases, compare les médianes et les étendues.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre et interpréter des données statistiques. »"
+  },
+  {
+    "id": "EX-K013-M-02",
+    "skill_id": "K013",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "La boîte à moustaches résume les durées de trajet des 26 salariés d'une entreprise. Au moins combien de salariés ont un trajet de 15 min ou moins ?",
+    "image": "figures/EX-K013-M-02",
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "7 salariés"
+      ]
+    },
+    "solution_steps": [
+      "Sur la boîte, 15 min est le bord gauche de la boîte : c'est le premier quartile Q1.",
+      "Par définition, au moins un quart des durées sont inférieures ou égales à Q1. Le quart de 26 est 26 ÷ 4 = 6,5.",
+      "Un nombre de salariés est entier : au moins 6,5 salariés, c'est au moins **7** salariés.",
+      "Répondre 6 serait faux : 6 salariés, c'est moins du quart de 26. Répondre 13 confond Q1 avec la médiane (20 min), qui concerne la moitié des salariés."
+    ],
+    "hint": "Quel indicateur vaut 15 min ? Que dit sa définition sur le nombre de valeurs qui lui sont inférieures ou égales ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre et interpréter des données statistiques. »"
+  }
+]

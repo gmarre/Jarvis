@@ -1,0 +1,181 @@
+[
+  {
+    "id": "EX-L024-D-01",
+    "skill_id": "L024",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On lance un gobelet. Le graphique donne la fréquence de l'issue « sur le côté » selon le nombre de lancers. Que vaut cette fréquence après 1 000 lancers ?",
+    "image": "figures/EX-L024-D-01",
+    "answer": {
+      "value": 0.65,
+      "accepted": [
+        "65 %"
+      ]
+    },
+    "solution_steps": [
+      "Sur l'axe horizontal, une graduation vaut 200 lancers : 1 000 lancers est la 5e graduation, au milieu entre 800 et 1 200. Sur l'axe vertical, une graduation vaut 0,05.",
+      "Au-dessus de 1 000, la courbe passe sur la ligne située à mi-chemin entre 0,6 et 0,7 : la fréquence vaut **0,65**.",
+      "Cela veut dire que sur les 1 000 premiers lancers, le gobelet est tombé sur le côté 0,65 × 1 000 = 650 fois.",
+      "Ensuite, la courbe ne bouge presque plus : la fréquence se stabilise autour de 0,65. C'est la stabilisation des fréquences."
+    ],
+    "hint": "Repère 1 000 sur l'axe horizontal, monte jusqu'à la courbe, puis lis la valeur sur l'axe vertical.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
+  },
+  {
+    "id": "EX-L024-D-02",
+    "skill_id": "L024",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On lance un dé qu'on pense truqué et on note la fréquence du 6. Quelle valeur choisir pour estimer la probabilité d'obtenir 6 ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Lancers} & \\text{Fréquence} \\\\ \\hline 10 & 0{,}3 \\\\ \\hline 100 & 0{,}22 \\\\ \\hline 1\\,000 & 0{,}261 \\\\ \\hline 10\\,000 & 0{,}2493 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "0,3",
+        "misconception": "L'élève se fie aux 10 premiers lancers : sur si peu de lancers, la fréquence varie beaucoup."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{1}{6}$, car le dé a six faces",
+        "misconception": "L'élève suppose les six faces équiprobables alors que le dé est peut-être truqué : seule l'expérience permet alors d'estimer la probabilité."
+      },
+      {
+        "key": "c",
+        "text": "0,22",
+        "misconception": "L'élève pense que 100 lancers suffisent : la fréquence fluctue encore nettement ensuite (0,261 après 1 000 lancers)."
+      },
+      {
+        "key": "d",
+        "text": "0,2493",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le dé est peut-être truqué : on ne peut pas supposer que ses six faces ont la même chance. On estime la probabilité par une fréquence observée.",
+      "Plus le nombre de lancers est grand, plus la fréquence se stabilise près de la probabilité : la meilleure estimation est celle des 10 000 lancers, 0,2493.",
+      "Les fréquences sur 10 et sur 100 lancers fluctuent encore trop pour estimer la probabilité.",
+      "Bonne réponse : d. Comme $\\frac{1}{6} \\approx 0{,}17$ est loin de 0,2493, le dé semble bien truqué : le 6 sort plus souvent qu'avec un dé équilibré."
+    ],
+    "hint": "Quelle fréquence a été obtenue avec le plus grand nombre de lancers ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
+  },
+  {
+    "id": "EX-L024-E-01",
+    "skill_id": "L024",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un fabricant a testé 1 500 ampoules : 36 étaient défectueuses. Environ combien d'ampoules défectueuses peut-il prévoir dans un lot de 5 000 ampoules ?",
+    "image": null,
+    "answer": {
+      "value": 120,
+      "accepted": [
+        "120 ampoules"
+      ]
+    },
+    "solution_steps": [
+      "Sur un grand nombre d'ampoules, la fréquence observée estime la probabilité qu'une ampoule soit défectueuse : 36 ÷ 1 500 = 0,024.",
+      "Dans un lot de 5 000 ampoules, on prévoit donc environ 5 000 × 0,024 = 120 ampoules défectueuses.",
+      "C'est une prévision, pas une certitude : le nombre réel fluctuera autour de **120**.",
+      "Erreurs à éviter : garder 36, qui vaut pour 1 500 ampoules et non pour 5 000 ; ou donner la fréquence 0,024 au lieu d'un nombre d'ampoules."
+    ],
+    "hint": "Calcule d'abord la fréquence des ampoules défectueuses, puis applique-la aux 5 000 ampoules.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
+  },
+  {
+    "id": "EX-L024-E-02",
+    "skill_id": "L024",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Le graphique donne la fréquence de l'issue « debout » d'un bouchon selon le nombre de lancers. Vrai ou faux : à partir de 1 000 lancers, cette fréquence ne change plus.",
+    "image": "figures/EX-L024-E-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On lit la courbe : après 1 000, 1 200 et 1 400 lancers, la fréquence vaut 0,35 ; après 1 600 lancers, elle vaut 0,325, à mi-chemin entre 0,3 et 0,35.",
+      "La fréquence change donc encore après 1 000 lancers, même si c'est peu : l'affirmation est **fausse**.",
+      "Ce qui change avec le nombre de lancers, c'est l'ampleur des variations : de 0,2 à 0,35 au début, seulement de 0,325 à 0,35 après 1 000 lancers. La fréquence se stabilise autour d'une valeur sans jamais se figer.",
+      "C'est pour cela qu'une fréquence observée, même sur beaucoup de lancers, donne une estimation de la probabilité, pas sa valeur exacte."
+    ],
+    "hint": "Lis la fréquence après 1 000 lancers, puis plus loin sur la courbe.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
+  },
+  {
+    "id": "EX-L024-M-01",
+    "skill_id": "L024",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Trois groupes ont lancé la même capsule ; chaque ligne du tableau donne les résultats d'un groupe. Quelle est la fréquence de l'issue « à l'endroit » sur l'ensemble des lancers ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Lancers} & \\text{Fréquence} \\\\ \\hline 200 & 0{,}32 \\\\ \\hline 300 & 0{,}3 \\\\ \\hline 500 & 0{,}29 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 0.299,
+      "accepted": [
+        "29,9 %"
+      ]
+    },
+    "solution_steps": [
+      "Les groupes n'ont pas fait le même nombre de lancers : on ne fait pas la moyenne des trois fréquences, on revient aux nombres de lancers « à l'endroit ».",
+      "Lancers « à l'endroit » de chaque groupe : 200 × 0,32 = 64 ; 300 × 0,3 = 90 ; 500 × 0,29 = 145.",
+      "Au total, 64 + 90 + 145 = 299 lancers « à l'endroit » sur 200 + 300 + 500 = 1 000 lancers. Fréquence : 299 ÷ 1 000 = **0,299**.",
+      "La moyenne des trois fréquences, (0,32 + 0,3 + 0,29) ÷ 3 ≈ 0,303, donne autant de poids au petit groupe qu'au grand. Sur 1 000 lancers, 0,299 est la meilleure estimation de la probabilité."
+    ],
+    "hint": "Combien de lancers « à l'endroit » chaque groupe a-t-il obtenus ? Et combien de lancers en tout ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
+  },
+  {
+    "id": "EX-L024-M-02",
+    "skill_id": "L024",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Le graphique donne la fréquence de pile obtenue en lançant une même pièce, selon le nombre de lancers. Quelle phrase est juste ?",
+    "image": "figures/EX-L024-M-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "La pièce est équilibrée : après 200 lancers, la fréquence de pile valait 0,5.",
+        "misconception": "L'élève juge sur les 200 premiers lancers : la fréquence fluctue encore beaucoup, puis se stabilise loin de 0,5."
+      },
+      {
+        "key": "b",
+        "text": "On peut estimer à environ 0,6 la probabilité d'obtenir pile : la pièce semble déséquilibrée.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "La probabilité d'obtenir pile est exactement 0,6.",
+        "misconception": "L'élève prend la fréquence observée pour la probabilité exacte : elle n'en donne qu'une estimation."
+      },
+      {
+        "key": "d",
+        "text": "Au lancer suivant, face est plus probable, pour compenser tous les piles déjà obtenus.",
+        "misconception": "L'élève croit que la pièce « se souvient » des lancers précédents : chaque lancer est indépendant des autres."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On lit la courbe : la fréquence de pile varie au début (0,5 après 200 lancers, 0,625 après 800), puis se stabilise : elle vaut 0,6 de 1 000 à 2 000 lancers.",
+      "Sur un grand nombre de lancers, la fréquence se stabilise autour de la probabilité : on estime la probabilité d'obtenir pile à environ 0,6. Pour une pièce équilibrée, elle vaudrait 0,5 : la pièce semble déséquilibrée. Bonne réponse : b.",
+      "La phrase a juge la pièce sur 200 lancers seulement ; la phrase c prend une fréquence observée pour la probabilité exacte, alors qu'on n'en obtient qu'une estimation.",
+      "La phrase d est fausse : la pièce ne se souvient pas des lancers précédents ; le lancer suivant a les mêmes chances que les autres de donner pile."
+    ],
+    "hint": "Autour de quelle valeur la fréquence se stabilise-t-elle ? Que dit cette valeur sur la pièce ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
+  }
+]

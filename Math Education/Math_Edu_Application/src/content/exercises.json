@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 1972,
+    "total_exercises": 2002,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -46566,6 +46566,155 @@
       "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
     },
     {
+      "id": "EX-K008-D-01",
+      "skill_id": "K008",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le tableau donne les effectifs cumulés croissants des pointures des 24 élèves d'une classe. Quel est le premier quartile Q1 des pointures ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Pointure} & \\text{Cumul} \\\\ \\hline 36 & 3 \\\\ \\hline 37 & 8 \\\\ \\hline 38 & 15 \\\\ \\hline 39 & 20 \\\\ \\hline 40 & 23 \\\\ \\hline 41 & 24 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": 37
+      },
+      "solution_steps": [
+        "Q1 est la plus petite pointure telle qu'au moins un quart des élèves aient cette pointure ou moins.",
+        "Le quart de 24 est 24 ÷ 4 = 6 : Q1 est la 6e pointure quand on les range dans l'ordre croissant.",
+        "D'après la colonne des cumuls, les 3 premières pointures sont 36 et celles de rang 4 à 8 sont 37. La 6e est 37 : **Q1 = 37**.",
+        "Attention : 6 est un rang, pas une pointure. Vérification : 8 élèves sur 24, au moins le quart, chaussent du 37 ou moins, alors que seulement 3, moins du quart, chaussent du 36."
+      ],
+      "hint": "Calcule le quart de l'effectif total, puis cherche la première ligne dont le cumul atteint ce nombre.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+    },
+    {
+      "id": "EX-K008-D-02",
+      "skill_id": "K008",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Les joueurs d'un club de basket ont tenté chacun 6 lancers francs. Le diagramme donne le nombre de lancers réussis par joueur. Quelle est la médiane de cette série ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre de joueurs selon le nombre de lancers réussis</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"234.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"26.6\" y1=\"209.0\" x2=\"346.0\" y2=\"209.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"209.0\" x2=\"26.6\" y2=\"209.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"213.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"26.6\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"184.0\" x2=\"26.6\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"188.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"26.6\" y1=\"159.0\" x2=\"346.0\" y2=\"159.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"159.0\" x2=\"26.6\" y2=\"159.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"163.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"26.6\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"134.0\" x2=\"26.6\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"26.6\" y1=\"109.0\" x2=\"346.0\" y2=\"109.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"109.0\" x2=\"26.6\" y2=\"109.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"113.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"26.6\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"84.0\" x2=\"26.6\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"88.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"26.6\" y1=\"59.0\" x2=\"346.0\" y2=\"59.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"59.0\" x2=\"26.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"63.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"26.6\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"34.0\" x2=\"26.6\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><text x=\"53.3\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><rect x=\"49.3\" y=\"184.0\" width=\"8.0\" height=\"50.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"106.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><rect x=\"102.5\" y=\"109.0\" width=\"8.0\" height=\"125.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"159.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"155.7\" y=\"109.0\" width=\"8.0\" height=\"125.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"212.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"208.9\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"266.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><rect x=\"262.2\" y=\"159.0\" width=\"8.0\" height=\"75.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"319.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><rect x=\"315.4\" y=\"184.0\" width=\"8.0\" height=\"50.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"26.6\" y1=\"28.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"22.6\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre de joueurs</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">lancers réussis</text></svg>",
+      "answer": {
+        "value": 4
+      },
+      "solution_steps": [
+        "On lit les effectifs : 2 ; 5 ; 5 ; 8 ; 3 ; 2. L'effectif total est 2 + 5 + 5 + 8 + 3 + 2 = 25 joueurs.",
+        "25 est impair : la médiane est la valeur du milieu, de rang (25 + 1) ÷ 2 = 13. Il y a 12 valeurs avant elle et 12 après.",
+        "Effectifs cumulés croissants : 2 ; 7 ; 12 ; 20 ; 23 ; 25. Les rangs 8 à 12 valent 3 lancers réussis, les rangs 13 à 20 valent 4. La 13e valeur est 4 : **la médiane est 4**.",
+        "Prendre la 12e valeur (rang 25 ÷ 2 = 12,5) donnerait 3, et le milieu entre 1 et 6 donnerait 3,5 : ni l'un ni l'autre n'est la valeur du milieu de la série rangée."
+      ],
+      "hint": "Calcule l'effectif total, puis le rang de la valeur du milieu.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+    },
+    {
+      "id": "EX-K008-E-01",
+      "skill_id": "K008",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le tableau donne l'âge des participants d'un stage de voile. Quel est le troisième quartile Q3 de ces âges ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Âge (ans)} & \\text{Effectif} \\\\ \\hline 11 & 3 \\\\ \\hline 12 & 7 \\\\ \\hline 13 & 9 \\\\ \\hline 14 & 4 \\\\ \\hline 15 & 2 \\\\ \\hline 16 & 1 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": 14,
+        "unit": "ans"
+      },
+      "solution_steps": [
+        "Effectif total : 3 + 7 + 9 + 4 + 2 + 1 = 26 participants.",
+        "Q3 est la plus petite valeur telle qu'au moins les trois quarts des âges lui soient inférieurs ou égaux. Les trois quarts de 26 : 26 × 3 ÷ 4 = 19,5. Il faut au moins 19,5 valeurs, donc 20 : Q3 est la 20e valeur.",
+        "Effectifs cumulés croissants : 3 ; 10 ; 19 ; 23 ; 25 ; 26. Les rangs 11 à 19 valent 13 ans, les rangs 20 à 23 valent 14 ans : **Q3 = 14 ans**.",
+        "Arrondir 19,5 à 19 donnerait 13 ans : or 19 âges sur 26, c'est moins des trois quarts. On prend le rang entier juste au-dessus."
+      ],
+      "hint": "Calcule les trois quarts de l'effectif total. Si ce n'est pas un nombre entier, prends le rang entier juste au-dessus.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+    },
+    {
+      "id": "EX-K008-E-02",
+      "skill_id": "K008",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Des élèves ont noté leur temps de sommeil de la nuit dernière, arrondi à l'heure. Quelle est la médiane ? On prend la moyenne des deux valeurs du milieu.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre d'élèves selon le nombre d'heures de sommeil</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"234.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"26.6\" y1=\"200.7\" x2=\"346.0\" y2=\"200.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"200.7\" x2=\"26.6\" y2=\"200.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"204.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"26.6\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"167.3\" x2=\"26.6\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"26.6\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"134.0\" x2=\"26.6\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"26.6\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"100.7\" x2=\"26.6\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"26.6\" y1=\"67.3\" x2=\"346.0\" y2=\"67.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"67.3\" x2=\"26.6\" y2=\"67.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"71.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"26.6\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"34.0\" x2=\"26.6\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><text x=\"58.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><rect x=\"54.6\" y=\"134.0\" width=\"8.0\" height=\"100.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"122.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">7</text><rect x=\"118.5\" y=\"67.3\" width=\"8.0\" height=\"166.7\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"186.3\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">8</text><rect x=\"182.3\" y=\"167.3\" width=\"8.0\" height=\"66.7\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"250.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">9</text><rect x=\"246.2\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"314.1\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">10</text><rect x=\"310.1\" y=\"100.7\" width=\"8.0\" height=\"133.3\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"26.6\" y1=\"28.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"22.6\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">heures de sommeil</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "8 h",
+          "misconception": "L'élève ne prend que la 10e valeur (rang 20 ÷ 2) au lieu de la moyenne des 10e et 11e valeurs."
+        },
+        {
+          "key": "b",
+          "text": "8,5 h",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "9 h",
+          "misconception": "L'élève ne prend que la 11e valeur, au lieu de la moyenne des deux valeurs du milieu."
+        },
+        {
+          "key": "d",
+          "text": "8,15 h",
+          "misconception": "L'élève calcule la moyenne de la série (163 ÷ 20) : la médiane est la valeur du milieu, pas la moyenne."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On lit les effectifs : 3 ; 5 ; 2 ; 6 ; 4, soit 20 élèves.",
+        "20 est pair : les deux valeurs du milieu sont la 10e et la 11e. Effectifs cumulés croissants : 3 ; 8 ; 10 ; 16 ; 20.",
+        "Les rangs 9 et 10 valent 8 h, les rangs 11 à 16 valent 9 h : la 10e valeur est 8 h, la 11e est 9 h.",
+        "Médiane : (8 + 9) ÷ 2 = 8,5. Bonne réponse : b, **8,5 h**. La moitié des élèves ont dormi 8,5 h ou moins, l'autre moitié 8,5 h ou plus."
+      ],
+      "hint": "Avec 20 valeurs, quelles sont les deux valeurs du milieu ? Leurs rangs se repèrent avec les effectifs cumulés.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+    },
+    {
+      "id": "EX-K008-M-01",
+      "skill_id": "K008",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Le tableau donne les notes sur 20 obtenues par une classe à un contrôle. Vrai ou faux : au moins la moitié des élèves ont obtenu 13 ou plus.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Note} & \\text{Effectif} \\\\ \\hline 7 & 2 \\\\ \\hline 9 & 5 \\\\ \\hline 11 & 6 \\\\ \\hline 13 & 7 \\\\ \\hline 14 & 5 \\\\ \\hline 16 & 2 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Effectif total : 2 + 5 + 6 + 7 + 5 + 2 = 27 élèves. La moitié de 27 est 13,5.",
+        "Élèves qui ont obtenu 13 ou plus : 7 + 5 + 2 = 14. Or 14 dépasse 13,5 : c'est bien au moins la moitié.",
+        "On le voit aussi avec la médiane : 27 est impair, la médiane est la 14e valeur. Effectifs cumulés croissants : 2 ; 7 ; 13 ; 20 ; 25 ; 27, donc la 14e note est 13, et au moins la moitié des notes sont supérieures ou égales à la médiane.",
+        "L'affirmation est **vraie**. Faire la moyenne des 13e et 14e notes, (11 + 13) ÷ 2 = 12, ferait croire à tort que la médiane est sous 13 : avec un effectif impair, la médiane est une seule valeur, celle du milieu."
+      ],
+      "hint": "Combien d'élèves ont obtenu 13 ou plus ? Compare ce nombre à la moitié de l'effectif total.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+    },
+    {
+      "id": "EX-K008-M-02",
+      "skill_id": "K008",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Le diagramme donne le nombre de livres empruntés au CDI en un mois par les élèves de 3e d'un collège. Quel est le premier quartile Q1 de cette série ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre d'élèves selon le nombre de livres empruntés</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"234.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"26.6\" y1=\"209.0\" x2=\"346.0\" y2=\"209.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"209.0\" x2=\"26.6\" y2=\"209.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"213.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"26.6\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"184.0\" x2=\"26.6\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"188.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"26.6\" y1=\"159.0\" x2=\"346.0\" y2=\"159.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"159.0\" x2=\"26.6\" y2=\"159.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"163.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"26.6\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"134.0\" x2=\"26.6\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"26.6\" y1=\"109.0\" x2=\"346.0\" y2=\"109.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"109.0\" x2=\"26.6\" y2=\"109.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"113.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"26.6\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"84.0\" x2=\"26.6\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"88.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"26.6\" y1=\"59.0\" x2=\"346.0\" y2=\"59.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"59.0\" x2=\"26.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"63.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"26.6\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"34.0\" x2=\"26.6\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><text x=\"49.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">0</text><rect x=\"45.5\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"95.1\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><rect x=\"91.1\" y=\"84.0\" width=\"8.0\" height=\"150.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"140.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><rect x=\"136.7\" y=\"84.0\" width=\"8.0\" height=\"150.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"186.3\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"182.3\" y=\"134.0\" width=\"8.0\" height=\"100.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"231.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"227.9\" y=\"59.0\" width=\"8.0\" height=\"175.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"277.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><rect x=\"273.6\" y=\"184.0\" width=\"8.0\" height=\"50.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"323.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><rect x=\"319.2\" y=\"209.0\" width=\"8.0\" height=\"25.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"26.6\" y1=\"28.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"22.6\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">livres empruntés</text></svg>",
+      "answer": {
+        "value": 1
+      },
+      "solution_steps": [
+        "On lit les effectifs : 8 ; 6 ; 6 ; 4 ; 7 ; 2 ; 1. Effectif total : 34 élèves.",
+        "Le quart de 34 est 34 ÷ 4 = 8,5. Q1 est la plus petite valeur telle qu'au moins le quart des valeurs, soit 8,5, lui soient inférieures ou égales : il en faut donc au moins 9, et Q1 est la 9e valeur de la série rangée.",
+        "Effectifs cumulés croissants : 8 ; 14 ; 20 ; 24 ; 31 ; 33 ; 34. Les rangs 1 à 8 valent 0, les rangs 9 à 14 valent 1 : **Q1 = 1**.",
+        "Prendre la 8e valeur donnerait 0 : mais 8 élèves sur 34, c'est moins du quart. Le rang se prend à l'entier juste au-dessus quand le quart n'est pas entier."
+      ],
+      "hint": "Le quart de l'effectif total n'est pas un nombre entier : quel rang faut-il prendre ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+    },
+    {
       "id": "EX-K009-D-01",
       "skill_id": "K009",
       "level": "decouverte",
@@ -46930,6 +47079,181 @@
       "estimated_duration_s": 150,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Représenter, sur papier ou à l'aide d'un tableur-grapheur, des données sous la forme d'un tableau, d'un diagramme (diagramme en barres, diagramme circulaire) ou d'un graphique cartésien. »"
+    },
+    {
+      "id": "EX-K013-D-01",
+      "skill_id": "K013",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "La boîte à moustaches résume les temps d'attente au self des élèves d'un collège, un midi. Quelle est la médiane de ces temps d'attente ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 88\" width=\"360\" height=\"88\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Boîte à moustaches sur un axe gradué en minutes</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"70.3\" y1=\"24.0\" x2=\"118.7\" y2=\"24.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"199.3\" y1=\"24.0\" x2=\"279.8\" y2=\"24.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"70.3\" y1=\"16.0\" x2=\"70.3\" y2=\"32.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"279.8\" y1=\"16.0\" x2=\"279.8\" y2=\"32.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"118.7\" y=\"10.0\" width=\"80.6\" height=\"28\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\"/><line x1=\"150.9\" y1=\"10.0\" x2=\"150.9\" y2=\"38.0\" stroke=\"#2563eb\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"60.0\" x2=\"316.1\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"56.0\" x2=\"22.0\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"22.0\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">0</text><line x1=\"54.2\" y1=\"56.0\" x2=\"54.2\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"54.2\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"86.5\" y1=\"56.0\" x2=\"86.5\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"86.5\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"118.7\" y1=\"56.0\" x2=\"118.7\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"118.7\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"150.9\" y1=\"56.0\" x2=\"150.9\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"150.9\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">8</text><line x1=\"183.1\" y1=\"56.0\" x2=\"183.1\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"183.1\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">10</text><line x1=\"215.4\" y1=\"56.0\" x2=\"215.4\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"215.4\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">12</text><line x1=\"247.6\" y1=\"56.0\" x2=\"247.6\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"247.6\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">14</text><line x1=\"279.8\" y1=\"56.0\" x2=\"279.8\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"279.8\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">16</text><line x1=\"312.1\" y1=\"56.0\" x2=\"312.1\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"312.1\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">18</text><text x=\"322.1\" y=\"64.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">min</text></svg>",
+      "answer": {
+        "value": 8,
+        "unit": "min"
+      },
+      "solution_steps": [
+        "Dans une boîte à moustaches, le trait à l'intérieur de la boîte marque la médiane ; les bords de la boîte sont Q1 et Q3, les bouts des moustaches le minimum et le maximum.",
+        "Une graduation vaut 2 min. Le trait intérieur est sur la graduation 8 : la médiane est **8 min**.",
+        "La médiane n'est pas forcément au milieu de la boîte : ici la boîte va de 6 à 11 min, et son milieu serait 8,5 min.",
+        "Interprétation : au moins la moitié des élèves ont attendu 8 min ou moins."
+      ],
+      "hint": "Repère le trait à l'intérieur de la boîte, puis lis sa position sur l'axe.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
+    },
+    {
+      "id": "EX-K013-D-02",
+      "skill_id": "K013",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "La boîte à moustaches résume les tailles des joueurs d'un club de basket. Quelle est l'étendue de ces tailles ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 88\" width=\"360\" height=\"88\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Boîte à moustaches sur un axe gradué en centimètres</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"71.5\" y1=\"24.0\" x2=\"133.3\" y2=\"24.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"207.4\" y1=\"24.0\" x2=\"294.0\" y2=\"24.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"71.5\" y1=\"16.0\" x2=\"71.5\" y2=\"32.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"294.0\" y1=\"16.0\" x2=\"294.0\" y2=\"32.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"133.3\" y=\"10.0\" width=\"74.2\" height=\"28\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\"/><line x1=\"170.4\" y1=\"10.0\" x2=\"170.4\" y2=\"38.0\" stroke=\"#2563eb\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"60.0\" x2=\"322.7\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"56.0\" x2=\"22.0\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"22.0\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">160</text><line x1=\"46.7\" y1=\"56.0\" x2=\"46.7\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"71.5\" y1=\"56.0\" x2=\"71.5\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"71.5\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">168</text><line x1=\"96.2\" y1=\"56.0\" x2=\"96.2\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"120.9\" y1=\"56.0\" x2=\"120.9\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"120.9\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">176</text><line x1=\"145.6\" y1=\"56.0\" x2=\"145.6\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"170.4\" y1=\"56.0\" x2=\"170.4\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"170.4\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">184</text><line x1=\"195.1\" y1=\"56.0\" x2=\"195.1\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"219.8\" y1=\"56.0\" x2=\"219.8\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"219.8\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">192</text><line x1=\"244.5\" y1=\"56.0\" x2=\"244.5\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"269.3\" y1=\"56.0\" x2=\"269.3\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"269.3\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">200</text><line x1=\"294.0\" y1=\"56.0\" x2=\"294.0\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"318.7\" y1=\"56.0\" x2=\"318.7\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"318.7\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">208</text><text x=\"328.7\" y=\"64.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">cm</text></svg>",
+      "answer": {
+        "value": 36,
+        "unit": "cm"
+      },
+      "solution_steps": [
+        "L'étendue est l'écart entre la plus grande et la plus petite valeur, maximum − minimum. Sur la boîte, ce sont les bouts des moustaches.",
+        "Une graduation vaut 4 cm. Le bout gauche est à 168 cm, le bout droit à 204 cm.",
+        "Étendue : 204 − 168 = **36 cm**.",
+        "Ne pas confondre avec la largeur de la boîte, Q3 − Q1 = 190 − 178 = 12 cm, qui ne concerne que les tailles situées entre les deux quartiles."
+      ],
+      "hint": "L'étendue se lit avec les deux bouts des moustaches.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
+    },
+    {
+      "id": "EX-K013-E-01",
+      "skill_id": "K013",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Voici les distances, en km, des 11 sorties d'un club de randonnée : 13 ; 8 ; 17 ; 6 ; 15 ; 10 ; 19 ; 9 ; 14 ; 12 ; 10. Quelles valeurs faut-il placer pour construire leur boîte à moustaches ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "min 6 ; Q1 = 9 ; médiane 12 ; Q3 = 15 ; max 19",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "min 6 ; Q1 = 8 ; médiane 12 ; Q3 = 14 ; max 19",
+          "misconception": "L'élève arrondit les rangs 2,75 et 8,25 au-dessous (2e et 8e valeurs) : il n'a alors pas le quart des valeurs sous Q1."
+        },
+        {
+          "key": "c",
+          "text": "min 6 ; Q1 = 9 ; médiane 10 ; Q3 = 15 ; max 19",
+          "misconception": "L'élève prend pour médiane la 6e valeur de la liste sans l'avoir rangée."
+        },
+        {
+          "key": "d",
+          "text": "min 6 ; Q1 = 8 ; médiane 10 ; Q3 = 14 ; max 19",
+          "misconception": "L'élève ne range pas la série pour la médiane et arrondit les rangs des quartiles au-dessous."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On range la série : 6 ; 8 ; 9 ; 10 ; 10 ; 12 ; 13 ; 14 ; 15 ; 17 ; 19. Minimum 6 km, maximum 19 km.",
+        "11 est impair : la médiane est la 6e valeur de la série rangée, 12 km. La 6e valeur de la liste non rangée, 10, n'est pas la médiane.",
+        "Q1 : le quart de 11 est 2,75 ; il faut au moins 3 valeurs inférieures ou égales à Q1, c'est la 3e valeur, 9 km. Q3 : les trois quarts de 11 font 8,25 ; c'est la 9e valeur, 15 km.",
+        "Bonne réponse : a. Arrondir les rangs 2,75 et 8,25 au-dessous donnerait 8 et 14 : or 2 valeurs sur 11, c'est moins du quart."
+      ],
+      "hint": "Range d'abord la série. Pour Q1 et Q3, calcule le quart et les trois quarts de 11, puis prends le rang entier juste au-dessus.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
+    },
+    {
+      "id": "EX-K013-E-02",
+      "skill_id": "K013",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "La boîte à moustaches résume les temps des coureurs d'une course de 10 km. Vrai ou faux : au moins un quart des coureurs ont mis 52 min ou plus.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 88\" width=\"360\" height=\"88\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Boîte à moustaches sur un axe gradué en minutes</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"38.1\" y1=\"24.0\" x2=\"86.5\" y2=\"24.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"150.9\" y1=\"24.0\" x2=\"295.9\" y2=\"24.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"38.1\" y1=\"16.0\" x2=\"38.1\" y2=\"32.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"295.9\" y1=\"16.0\" x2=\"295.9\" y2=\"32.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"86.5\" y=\"10.0\" width=\"64.5\" height=\"28\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\"/><line x1=\"118.7\" y1=\"10.0\" x2=\"118.7\" y2=\"38.0\" stroke=\"#2563eb\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"60.0\" x2=\"316.1\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"56.0\" x2=\"22.0\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"22.0\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">36</text><line x1=\"54.2\" y1=\"56.0\" x2=\"54.2\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"54.2\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">40</text><line x1=\"86.5\" y1=\"56.0\" x2=\"86.5\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"86.5\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">44</text><line x1=\"118.7\" y1=\"56.0\" x2=\"118.7\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"118.7\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">48</text><line x1=\"150.9\" y1=\"56.0\" x2=\"150.9\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"150.9\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">52</text><line x1=\"183.1\" y1=\"56.0\" x2=\"183.1\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"183.1\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">56</text><line x1=\"215.4\" y1=\"56.0\" x2=\"215.4\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"215.4\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">60</text><line x1=\"247.6\" y1=\"56.0\" x2=\"247.6\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"247.6\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">64</text><line x1=\"279.8\" y1=\"56.0\" x2=\"279.8\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"279.8\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">68</text><line x1=\"312.1\" y1=\"56.0\" x2=\"312.1\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"312.1\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">72</text><text x=\"322.1\" y=\"64.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">min</text></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On lit la boîte : minimum 38 min, Q1 = 44 min, médiane 48 min, Q3 = 52 min, maximum 70 min. 52 min est donc le troisième quartile.",
+        "Q3 est la plus petite valeur telle qu'au moins les trois quarts des temps lui soient inférieurs ou égaux : les temps strictement inférieurs à 52 min sont donc moins des trois quarts.",
+        "Les autres, ceux de 52 min ou plus, sont donc plus d'un quart des coureurs : l'affirmation est **vraie**.",
+        "La longue moustache de droite, de 52 à 70 min, ne veut pas dire qu'elle contient beaucoup de coureurs : elle montre que les temps les plus lents sont très étalés."
+      ],
+      "hint": "Que représente 52 min sur la boîte ? Rappelle-toi la définition du troisième quartile.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
+    },
+    {
+      "id": "EX-K013-M-01",
+      "skill_id": "K013",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Les deux boîtes résument les notes sur 20 d'un contrôle commun passé dans deux collèges. Quelle phrase est juste ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 170\" width=\"360\" height=\"170\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Deux boîtes à moustaches sur un même axe gradué : collège Pasteur et collège Curie</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><text x=\"22.0\" y=\"20.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">Collège Pasteur</text><line x1=\"62.5\" y1=\"42.0\" x2=\"130.0\" y2=\"42.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"197.6\" y1=\"42.0\" x2=\"278.6\" y2=\"42.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"62.5\" y1=\"34.0\" x2=\"62.5\" y2=\"50.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"278.6\" y1=\"34.0\" x2=\"278.6\" y2=\"50.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"130.0\" y=\"28.0\" width=\"67.5\" height=\"28\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\"/><line x1=\"170.6\" y1=\"28.0\" x2=\"170.6\" y2=\"56.0\" stroke=\"#2563eb\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><text x=\"22.0\" y=\"84.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">Collège Curie</text><line x1=\"103.0\" y1=\"106.0\" x2=\"157.1\" y2=\"106.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"211.1\" y1=\"106.0\" x2=\"238.1\" y2=\"106.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"103.0\" y1=\"98.0\" x2=\"103.0\" y2=\"114.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"238.1\" y1=\"98.0\" x2=\"238.1\" y2=\"114.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"157.1\" y=\"92.0\" width=\"54.0\" height=\"28\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\"/><line x1=\"184.1\" y1=\"92.0\" x2=\"184.1\" y2=\"120.0\" stroke=\"#2563eb\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"142.0\" x2=\"296.1\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"138.0\" x2=\"22.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"22.0\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">0</text><line x1=\"49.0\" y1=\"138.0\" x2=\"49.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"49.0\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"76.0\" y1=\"138.0\" x2=\"76.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"76.0\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"103.0\" y1=\"138.0\" x2=\"103.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"103.0\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"130.0\" y1=\"138.0\" x2=\"130.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"130.0\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">8</text><line x1=\"157.1\" y1=\"138.0\" x2=\"157.1\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"157.1\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">10</text><line x1=\"184.1\" y1=\"138.0\" x2=\"184.1\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"184.1\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">12</text><line x1=\"211.1\" y1=\"138.0\" x2=\"211.1\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"211.1\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">14</text><line x1=\"238.1\" y1=\"138.0\" x2=\"238.1\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"238.1\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">16</text><line x1=\"265.1\" y1=\"138.0\" x2=\"265.1\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"265.1\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">18</text><line x1=\"292.1\" y1=\"138.0\" x2=\"292.1\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"292.1\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">20</text><text x=\"302.1\" y=\"146.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">points</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Au collège Pasteur, la moustache de droite est la plus longue : c'est donc elle qui contient le plus de notes.",
+          "misconception": "L'élève croit que la longueur d'une moustache mesure le nombre de notes : elle mesure leur étalement."
+        },
+        {
+          "key": "b",
+          "text": "La médiane des notes est plus grande au collège Pasteur qu'au collège Curie.",
+          "misconception": "L'élève compare les maximums (19 contre 16) au lieu des médianes (11 contre 12)."
+        },
+        {
+          "key": "c",
+          "text": "Au collège Curie, au moins les trois quarts des élèves ont obtenu 10 ou plus.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Les notes sont plus étalées au collège Curie qu'au collège Pasteur.",
+          "misconception": "L'élève confond « étalées » et « élevées » : la boîte de Curie est plus à droite, mais plus courte, et son étendue est plus petite."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "On lit les boîtes. Pasteur : minimum 3, Q1 = 8, médiane 11, Q3 = 13, maximum 19. Curie : minimum 6, Q1 = 10, médiane 12, Q3 = 14, maximum 16.",
+        "Au collège Curie, Q1 = 10 : les notes strictement inférieures à 10 sont moins d'un quart (sinon Q1 serait plus petit), donc les notes de 10 ou plus sont plus des trois quarts. La phrase c est juste.",
+        "La phrase b est fausse : 11 est plus petit que 12. La phrase d est fausse : l'étendue vaut 19 − 3 = 16 points à Pasteur et 16 − 6 = 10 points à Curie, et la boîte de Pasteur est la plus large (5 points contre 4).",
+        "La phrase a est fausse : chaque moustache regroupe environ un quart des notes ; une moustache longue montre des notes étalées, pas nombreuses. Bonne réponse : c."
+      ],
+      "hint": "Que garantit le premier quartile ? Pour les autres phrases, compare les médianes et les étendues.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre et interpréter des données statistiques. »"
+    },
+    {
+      "id": "EX-K013-M-02",
+      "skill_id": "K013",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "La boîte à moustaches résume les durées de trajet des 26 salariés d'une entreprise. Au moins combien de salariés ont un trajet de 15 min ou moins ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 88\" width=\"360\" height=\"88\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Boîte à moustaches sur un axe gradué en minutes</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"54.2\" y1=\"24.0\" x2=\"118.7\" y2=\"24.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"215.4\" y1=\"24.0\" x2=\"312.1\" y2=\"24.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"54.2\" y1=\"16.0\" x2=\"54.2\" y2=\"32.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"312.1\" y1=\"16.0\" x2=\"312.1\" y2=\"32.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"118.7\" y=\"10.0\" width=\"96.7\" height=\"28\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\"/><line x1=\"150.9\" y1=\"10.0\" x2=\"150.9\" y2=\"38.0\" stroke=\"#2563eb\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"60.0\" x2=\"316.1\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"56.0\" x2=\"22.0\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"22.0\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">0</text><line x1=\"54.2\" y1=\"56.0\" x2=\"54.2\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"54.2\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"86.5\" y1=\"56.0\" x2=\"86.5\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"86.5\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">10</text><line x1=\"118.7\" y1=\"56.0\" x2=\"118.7\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"118.7\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">15</text><line x1=\"150.9\" y1=\"56.0\" x2=\"150.9\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"150.9\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">20</text><line x1=\"183.1\" y1=\"56.0\" x2=\"183.1\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"183.1\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">25</text><line x1=\"215.4\" y1=\"56.0\" x2=\"215.4\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"215.4\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">30</text><line x1=\"247.6\" y1=\"56.0\" x2=\"247.6\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"247.6\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">35</text><line x1=\"279.8\" y1=\"56.0\" x2=\"279.8\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"279.8\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">40</text><line x1=\"312.1\" y1=\"56.0\" x2=\"312.1\" y2=\"64.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"312.1\" y=\"78.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">45</text><text x=\"322.1\" y=\"64.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">min</text></svg>",
+      "answer": {
+        "value": 7,
+        "accepted": [
+          "7 salariés"
+        ]
+      },
+      "solution_steps": [
+        "Sur la boîte, 15 min est le bord gauche de la boîte : c'est le premier quartile Q1.",
+        "Par définition, au moins un quart des durées sont inférieures ou égales à Q1. Le quart de 26 est 26 ÷ 4 = 6,5.",
+        "Un nombre de salariés est entier : au moins 6,5 salariés, c'est au moins **7** salariés.",
+        "Répondre 6 serait faux : 6 salariés, c'est moins du quart de 26. Répondre 13 confond Q1 avec la médiane (20 min), qui concerne la moitié des salariés."
+      ],
+      "hint": "Quel indicateur vaut 15 min ? Que dit sa définition sur le nombre de valeurs qui lui sont inférieures ou égales ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre et interpréter des données statistiques. »"
     },
     {
       "id": "EX-K036-D-01",
@@ -48905,6 +49229,185 @@
       "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
     },
     {
+      "id": "EX-K047-D-01",
+      "skill_id": "K047",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le diagramme donne le nombre de livres lus cet été par les élèves d'une classe. Combien d'élèves ont lu au plus 2 livres (effectif cumulé croissant de la valeur 2) ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre d'élèves selon le nombre de livres lus</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"234.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"26.6\" y1=\"209.0\" x2=\"346.0\" y2=\"209.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"209.0\" x2=\"26.6\" y2=\"209.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"213.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"26.6\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"184.0\" x2=\"26.6\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"188.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"26.6\" y1=\"159.0\" x2=\"346.0\" y2=\"159.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"159.0\" x2=\"26.6\" y2=\"159.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"163.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"26.6\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"134.0\" x2=\"26.6\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"26.6\" y1=\"109.0\" x2=\"346.0\" y2=\"109.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"109.0\" x2=\"26.6\" y2=\"109.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"113.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"26.6\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"84.0\" x2=\"26.6\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"88.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"26.6\" y1=\"59.0\" x2=\"346.0\" y2=\"59.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"59.0\" x2=\"26.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"63.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"26.6\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"34.0\" x2=\"26.6\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><text x=\"58.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">0</text><rect x=\"54.6\" y=\"159.0\" width=\"8.0\" height=\"75.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"122.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><rect x=\"118.5\" y=\"84.0\" width=\"8.0\" height=\"150.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"186.3\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><rect x=\"182.3\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"250.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"246.2\" y=\"109.0\" width=\"8.0\" height=\"125.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"314.1\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"310.1\" y=\"184.0\" width=\"8.0\" height=\"50.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"26.6\" y1=\"28.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"22.6\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">livres lus</text></svg>",
+      "answer": {
+        "value": 17,
+        "accepted": [
+          "17 élèves"
+        ]
+      },
+      "solution_steps": [
+        "On lit la hauteur de chaque bâton : 3 élèves ont lu 0 livre, 6 en ont lu 1, 8 en ont lu 2.",
+        "« Au plus 2 livres » veut dire 0, 1 ou 2 livres : on additionne les effectifs de ces trois valeurs, en partant de la plus petite.",
+        "3 + 6 + 8 = 17. L'effectif cumulé croissant de la valeur 2 est **17** : 17 élèves ont lu au plus 2 livres.",
+        "Attention : 8 est l'effectif de la valeur 2 seule (les élèves qui ont lu exactement 2 livres), pas l'effectif cumulé."
+      ],
+      "hint": "Additionne les effectifs de toutes les valeurs inférieures ou égales à 2.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+    },
+    {
+      "id": "EX-K047-D-02",
+      "skill_id": "K047",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Le tableau donne le temps de trajet entre la maison et le collège pour les élèves d'une classe. Quel est l'effectif cumulé croissant de la valeur 15 min ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Temps (min)} & \\text{Effectif} \\\\ \\hline 5 & 4 \\\\ \\hline 10 & 8 \\\\ \\hline 15 & 9 \\\\ \\hline 20 & 6 \\\\ \\hline 25 & 2 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "9",
+          "misconception": "L'élève donne l'effectif de la valeur 15 min seule : il oublie d'ajouter les élèves dont le trajet est plus court."
+        },
+        {
+          "key": "b",
+          "text": "30",
+          "misconception": "L'élève additionne les valeurs (5 + 10 + 15) au lieu des effectifs."
+        },
+        {
+          "key": "c",
+          "text": "21",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "17",
+          "misconception": "L'élève cumule à partir de la plus grande valeur (2 + 6 + 9) : il compte les trajets de 15 min ou plus."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "L'effectif cumulé croissant de 15 min compte les élèves dont le trajet dure 15 min ou moins : ceux de 5 min, de 10 min et de 15 min.",
+        "On additionne leurs effectifs : 4 + 8 + 9 = 21.",
+        "Bonne réponse : c, **21** élèves. On additionne les effectifs (deuxième colonne), pas les temps (première colonne) : 5 + 10 + 15 = 30 n'a pas de sens ici.",
+        "On cumule en partant de la plus petite valeur : 9 + 6 + 2 = 17 compte les élèves dont le trajet dure 15 min ou plus, ce n'est pas l'effectif cumulé croissant."
+      ],
+      "hint": "Quels élèves ont un trajet de 15 min ou moins ? Additionne leurs effectifs.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+    },
+    {
+      "id": "EX-K047-E-01",
+      "skill_id": "K047",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "À un péage, on a compté le nombre de personnes à bord de chaque voiture. Combien de voitures transportaient au plus 3 personnes ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre de voitures selon le nombre de personnes à bord</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"205.4\" x2=\"346.0\" y2=\"205.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"205.4\" x2=\"33.3\" y2=\"205.4\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"209.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"176.9\" x2=\"346.0\" y2=\"176.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"176.9\" x2=\"33.3\" y2=\"176.9\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"180.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"148.3\" x2=\"346.0\" y2=\"148.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"148.3\" x2=\"33.3\" y2=\"148.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"152.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"119.7\" x2=\"346.0\" y2=\"119.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"119.7\" x2=\"33.3\" y2=\"119.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"123.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"91.1\" x2=\"346.0\" y2=\"91.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"91.1\" x2=\"33.3\" y2=\"91.1\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"95.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"33.3\" y1=\"62.6\" x2=\"346.0\" y2=\"62.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"62.6\" x2=\"33.3\" y2=\"62.6\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"66.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">12</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">14</text><text x=\"64.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><rect x=\"60.6\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"127.1\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><rect x=\"123.1\" y=\"105.4\" width=\"8.0\" height=\"128.6\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"189.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"185.6\" y=\"148.3\" width=\"8.0\" height=\"85.7\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"252.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"248.2\" y=\"134.0\" width=\"8.0\" height=\"100.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"314.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><rect x=\"310.7\" y=\"205.4\" width=\"8.0\" height=\"28.6\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre de voitures</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">personnes par voiture</text></svg>",
+      "answer": {
+        "value": 29,
+        "accepted": [
+          "29 voitures"
+        ]
+      },
+      "solution_steps": [
+        "Une graduation vaut 2 : un bâton qui s'arrête à mi-chemin entre deux graduations vaut un nombre impair. On lit 14 voitures avec 1 personne, 9 avec 2 personnes, 6 avec 3 personnes.",
+        "« Au plus 3 personnes » : 1, 2 ou 3 personnes. On cherche l'effectif cumulé croissant de la valeur 3.",
+        "14 + 9 + 6 = 29 : **29** voitures transportaient au plus 3 personnes.",
+        "Contrôle : avec les 7 voitures à 4 personnes et les 2 voitures à 5 personnes, on retrouve l'effectif total, 29 + 7 + 2 = 38 voitures."
+      ],
+      "hint": "Regarde bien la graduation de l'axe vertical, puis additionne les effectifs des valeurs 1, 2 et 3.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+    },
+    {
+      "id": "EX-K047-E-02",
+      "skill_id": "K047",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Le tableau donne la température maximale, en °C, de chaque jour d'avril dans une ville. Vrai ou faux : elle a été de 18 °C ou moins pendant 9 jours.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Température} & \\text{Jours} \\\\ \\hline 14 & 3 \\\\ \\hline 16 & 5 \\\\ \\hline 18 & 9 \\\\ \\hline 20 & 8 \\\\ \\hline 22 & 5 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "« 18 °C ou moins » regroupe les jours à 14 °C, à 16 °C et à 18 °C : c'est l'effectif cumulé croissant de la valeur 18 °C.",
+        "3 + 5 + 9 = 17 : la température maximale a été de 18 °C ou moins pendant 17 jours.",
+        "9 est le nombre de jours à exactement 18 °C : c'est l'effectif de la valeur, pas l'effectif cumulé. L'affirmation est **fausse**.",
+        "Contrôle : les effectifs cumulés croissants sont 3 ; 8 ; 17 ; 25 ; 30, et le dernier est bien le nombre de jours d'avril."
+      ],
+      "hint": "Quels jours comptent dans « 18 °C ou moins » ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+    },
+    {
+      "id": "EX-K047-M-01",
+      "skill_id": "K047",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour les élèves d'une classe, la colonne « Cumul » donne les effectifs cumulés croissants du nombre d'heures de sport par semaine. Combien d'élèves font exactement 3 h de sport par semaine ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Heures} & \\text{Cumul} \\\\ \\hline 1 & 3 \\\\ \\hline 2 & 10 \\\\ \\hline 3 & 19 \\\\ \\hline 4 & 25 \\\\ \\hline 5 & 28 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": 9,
+        "accepted": [
+          "9 élèves"
+        ]
+      },
+      "solution_steps": [
+        "L'effectif cumulé de 3 h, 19, compte les élèves qui font 3 h de sport ou moins ; celui de 2 h, 10, compte ceux qui font 2 h ou moins.",
+        "Les élèves qui font exactement 3 h sont dans le premier groupe mais pas dans le second : 19 − 10 = 9.",
+        "**9** élèves font exactement 3 h de sport par semaine.",
+        "Répondre 19 confond l'effectif cumulé et l'effectif. On retrouve tous les effectifs de la même façon : 3 ; 7 ; 9 ; 6 ; 3, dont la somme fait bien 28."
+      ],
+      "hint": "Que compte 19 ? Que compte 10 ? Quelle différence y a-t-il entre ces deux groupes d'élèves ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+    },
+    {
+      "id": "EX-K047-M-02",
+      "skill_id": "K047",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Le diagramme donne le nombre de jours d'absence des élèves d'une classe au premier trimestre. Combien d'élèves ont été absents au moins 3 jours ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre d'élèves selon le nombre de jours d'absence</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"217.3\" x2=\"346.0\" y2=\"217.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"217.3\" x2=\"33.3\" y2=\"217.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"221.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"33.3\" y1=\"200.7\" x2=\"346.0\" y2=\"200.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"200.7\" x2=\"33.3\" y2=\"200.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"204.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"184.0\" x2=\"33.3\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"188.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"33.3\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"167.3\" x2=\"33.3\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"150.7\" x2=\"346.0\" y2=\"150.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"150.7\" x2=\"33.3\" y2=\"150.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"154.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"33.3\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"134.0\" x2=\"33.3\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"117.3\" x2=\"346.0\" y2=\"117.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"117.3\" x2=\"33.3\" y2=\"117.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"121.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"33.3\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"100.7\" x2=\"33.3\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"84.0\" x2=\"33.3\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"88.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">9</text><line x1=\"33.3\" y1=\"67.3\" x2=\"346.0\" y2=\"67.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"67.3\" x2=\"33.3\" y2=\"67.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"71.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"33.3\" y1=\"50.7\" x2=\"346.0\" y2=\"50.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"50.7\" x2=\"33.3\" y2=\"50.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"54.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">11</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">12</text><text x=\"64.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">0</text><rect x=\"60.6\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"127.1\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><rect x=\"123.1\" y=\"100.7\" width=\"8.0\" height=\"133.3\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"189.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><rect x=\"185.6\" y=\"150.7\" width=\"8.0\" height=\"83.3\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"252.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"248.2\" y=\"200.7\" width=\"8.0\" height=\"33.3\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"314.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"310.7\" y=\"184.0\" width=\"8.0\" height=\"50.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">jours d'absence</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "25",
+          "misconception": "L'élève donne l'effectif cumulé croissant de la valeur 2 : ce sont les élèves absents au plus 2 jours, le contraire de ce qui est demandé."
+        },
+        {
+          "key": "b",
+          "text": "5",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "2",
+          "misconception": "L'élève ne compte que les élèves absents exactement 3 jours et oublie ceux qui ont été absents 4 jours."
+        },
+        {
+          "key": "d",
+          "text": "3",
+          "misconception": "L'élève calcule 30 − 27 avec l'effectif cumulé de la valeur 3 : il retire aussi les élèves absents exactement 3 jours, alors que « au moins 3 » les comprend."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On lit les effectifs : 12 ; 8 ; 5 ; 2 ; 3, soit 30 élèves en tout.",
+        "L'effectif cumulé croissant de la valeur 2 est 12 + 8 + 5 = 25 : 25 élèves ont été absents au plus 2 jours.",
+        "Tous les autres ont été absents au moins 3 jours : 30 − 25 = 5. Contrôle direct : 2 + 3 = 5.",
+        "Bonne réponse : b, **5** élèves. « Au moins 3 » comprend 3 : il ne faut pas retirer aussi les 2 élèves absents exactement 3 jours."
+      ],
+      "hint": "Combien d'élèves ont été absents au plus 2 jours ? Et combien d'élèves y a-t-il en tout ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+    },
+    {
       "id": "EX-L001-D-01",
       "skill_id": "L001",
       "level": "decouverte",
@@ -49751,6 +50254,163 @@
       "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"
     },
     {
+      "id": "EX-L008-D-01",
+      "skill_id": "L008",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Un élève est choisi au hasard. $A$ : « il fait un sport » ; $B$ : « il joue d'un instrument ». $P(A) = 0{,}42$, $P(B) = 0{,}25$, $P(A \\cap B) = 0{,}12$. Calcule $P(A \\cup B)$.",
+      "image": null,
+      "answer": {
+        "value": 0.55,
+        "accepted": [
+          "55 %"
+        ]
+      },
+      "solution_steps": [
+        "$A \\cap B$ : l'élève fait un sport **et** joue d'un instrument. $A \\cup B$ : il fait au moins l'une des deux activités.",
+        "Relation : $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$, donc $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+        "$P(A \\cup B) = 0{,}42 + 0{,}25 - 0{,}12 = 0{,}55$.",
+        "On retire 0,12 parce qu'en additionnant P(A) et P(B), les élèves qui font les deux sont comptés deux fois : 0,42 + 0,25 = 0,67 les compte en double."
+      ],
+      "hint": "Écris la relation entre les quatre probabilités, puis cherche le terme manquant.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+    },
+    {
+      "id": "EX-L008-D-02",
+      "skill_id": "L008",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "On tire au hasard une boule dans un sac de 3 boules rouges, 5 vertes et 4 bleues. Quelle est la probabilité qu'elle soit rouge ou verte ? Réponds en fraction.",
+      "image": null,
+      "answer": {
+        "value": "8/12"
+      },
+      "solution_steps": [
+        "On note $A$ « la boule est rouge » et $B$ « la boule est verte » : on cherche $P(A \\cup B)$. Il y a 3 + 5 + 4 = 12 boules, qui ont toutes la même chance d'être tirées : $P(A) = \\frac{3}{12}$ et $P(B) = \\frac{5}{12}$.",
+        "Une boule ne peut pas être à la fois rouge et verte : A et B sont incompatibles, $A \\cap B$ est impossible et $P(A \\cap B) = 0$.",
+        "Donc $P(A \\cup B) = \\frac{3}{12} + \\frac{5}{12} - 0 = \\frac{8}{12}$.",
+        "Contrôle par comptage : 8 boules sur 12 sont rouges ou vertes. Additionner aussi les dénominateurs donnerait $\\frac{8}{24}$, plus petit que $P(B)$ seul : c'est impossible, puisque B fait partie de $A \\cup B$."
+      ],
+      "hint": "Une boule peut-elle être rouge et verte à la fois ? Calcule la probabilité de chaque couleur, puis réfléchis à ce qu'il faut retirer.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+    },
+    {
+      "id": "EX-L008-E-01",
+      "skill_id": "L008",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Pour un client choisi au hasard, la probabilité d'acheter du pain est 0,62 ; des fruits, 0,35 ; du pain ou des fruits, 0,82. Quelle est celle d'acheter les deux ?",
+      "image": null,
+      "answer": {
+        "value": 0.15,
+        "accepted": [
+          "15 %"
+        ]
+      },
+      "solution_steps": [
+        "On note A « il achète du pain » et B « il achète des fruits » : $P(A) = 0{,}62$, $P(B) = 0{,}35$, $P(A \\cup B) = 0{,}82$. On cherche $P(A \\cap B)$.",
+        "Relation : $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$, soit $0{,}82 + P(A \\cap B) = 0{,}62 + 0{,}35 = 0{,}97$.",
+        "$P(A \\cap B) = 0{,}97 - 0{,}82 = 0{,}15$.",
+        "Contrôle : 0,15 est plus petit que P(A) et que P(B), comme il se doit : acheter les deux est plus rare qu'acheter l'un des deux."
+      ],
+      "hint": "Remplace dans la relation les trois probabilités connues : il reste un terme manquant dans une addition.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+    },
+    {
+      "id": "EX-L008-E-02",
+      "skill_id": "L008",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "On tire au hasard un des 15 jetons numérotés de 1 à 15. $A$ : « multiple de 3 » ; $B$ : « pair ». Que vaut $P(A \\cup B)$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{12}{15}$",
+          "misconception": "L'élève additionne P(A) et P(B) sans retirer P(A ∩ B) : 6 et 12 sont comptés deux fois."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{2}{15}$",
+          "misconception": "L'élève donne P(A ∩ B), la probabilité de « A et B », au lieu de celle de « A ou B »."
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{10}{15}$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$\\frac{8}{15}$",
+          "misconception": "L'élève retire deux fois P(A ∩ B) : il compte « A ou B, mais pas les deux », alors que 6 et 12 réalisent A ou B."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "A est réalisé par 3, 6, 9, 12, 15 : $P(A) = \\frac{5}{15}$. B est réalisé par 2, 4, 6, 8, 10, 12, 14 : $P(B) = \\frac{7}{15}$.",
+        "6 et 12 sont à la fois multiples de 3 et pairs : $P(A \\cap B) = \\frac{2}{15}$.",
+        "$P(A \\cup B) = \\frac{5}{15} + \\frac{7}{15} - \\frac{2}{15} = \\frac{10}{15}$. Contrôle par comptage : 2, 3, 4, 6, 8, 9, 10, 12, 14, 15, soit 10 numéros.",
+        "Bonne réponse : c. $\\frac{12}{15}$ compte deux fois 6 et 12 ; $\\frac{8}{15}$ les retire complètement, alors que « A ou B » les contient."
+      ],
+      "hint": "Écris les numéros qui réalisent A, puis ceux qui réalisent B. Lesquels sont dans les deux listes ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+    },
+    {
+      "id": "EX-L008-M-01",
+      "skill_id": "L008",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "La probabilité qu'il pleuve samedi est 0,38 ; dimanche, 0,3 ; les deux jours, 0,12. Quelle est la probabilité qu'il ne pleuve ni samedi ni dimanche ?",
+      "image": null,
+      "answer": {
+        "value": 0.44,
+        "accepted": [
+          "44 %"
+        ]
+      },
+      "solution_steps": [
+        "On note A « il pleut samedi » et B « il pleut dimanche ». $A \\cup B$ : il pleut au moins un des deux jours.",
+        "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = 0{,}38 + 0{,}3 - 0{,}12 = 0{,}56$.",
+        "« Il ne pleut ni samedi ni dimanche » est l'évènement contraire de $A \\cup B$ : sa probabilité est $1 - 0{,}56 = 0{,}44$.",
+        "Erreurs à éviter : s'arrêter à 0,56, qui est la probabilité qu'il pleuve au moins un jour ; ou calculer 1 − 0,38 − 0,3 = 0,32, qui retire deux fois les week-ends pluvieux les deux jours."
+      ],
+      "hint": "Calcule d'abord la probabilité qu'il pleuve au moins un des deux jours.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+    },
+    {
+      "id": "EX-L008-M-02",
+      "skill_id": "L008",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Pour un élève pris au hasard, la probabilité d'avoir un vélo est 0,7 ; une trottinette, 0,48. Vrai ou faux : il se peut qu'aucun élève n'ait les deux.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "On note A « il a un vélo » et B « il a une trottinette ». Si aucun élève n'avait les deux, on aurait $P(A \\cap B) = 0$.",
+        "La relation donnerait alors $P(A \\cup B) = 0{,}7 + 0{,}48 - 0 = 1{,}18$.",
+        "Une probabilité ne dépasse jamais 1 : c'est impossible. L'affirmation est **fausse**.",
+        "On peut même aller plus loin : $P(A \\cup B)$ vaut au plus 1, donc $P(A \\cap B) = 1{,}18 - P(A \\cup B)$ vaut au moins 0,18. Au moins 18 % des élèves ont un vélo et une trottinette."
+      ],
+      "hint": "Suppose que personne n'a les deux. Que vaudrait alors $P(A \\cup B)$ ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+    },
+    {
       "id": "EX-L010-D-01",
       "skill_id": "L010",
       "level": "decouverte",
@@ -50119,6 +50779,185 @@
       "estimated_duration_s": 70,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+    },
+    {
+      "id": "EX-L024-D-01",
+      "skill_id": "L024",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "On lance un gobelet. Le graphique donne la fréquence de l'issue « sur le côté » selon le nombre de lancers. Que vaut cette fréquence après 1 000 lancers ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 282.286 368\" width=\"282.286\" height=\"368\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère : fréquence d'une issue selon le nombre de lancers, en ligne brisée</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"55.4\" y1=\"334.0\" x2=\"55.4\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"76.9\" y1=\"334.0\" x2=\"76.9\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"98.3\" y1=\"334.0\" x2=\"98.3\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"119.7\" y1=\"334.0\" x2=\"119.7\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"141.1\" y1=\"334.0\" x2=\"141.1\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"162.6\" y1=\"334.0\" x2=\"162.6\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"184.0\" y1=\"334.0\" x2=\"184.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"205.4\" y1=\"334.0\" x2=\"205.4\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"226.9\" y1=\"334.0\" x2=\"226.9\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"248.3\" y1=\"334.0\" x2=\"248.3\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"248.3\" y2=\"334.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"312.6\" x2=\"248.3\" y2=\"312.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"291.1\" x2=\"248.3\" y2=\"291.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"269.7\" x2=\"248.3\" y2=\"269.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"248.3\" x2=\"248.3\" y2=\"248.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"226.9\" x2=\"248.3\" y2=\"226.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"205.4\" x2=\"248.3\" y2=\"205.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"184.0\" x2=\"248.3\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"162.6\" x2=\"248.3\" y2=\"162.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"141.1\" x2=\"248.3\" y2=\"141.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"119.7\" x2=\"248.3\" y2=\"119.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"98.3\" x2=\"248.3\" y2=\"98.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"76.9\" x2=\"248.3\" y2=\"76.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"55.4\" x2=\"248.3\" y2=\"55.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"248.3\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"23.3\" y1=\"334.0\" x2=\"259.0\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M265.0,334.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"344.7\" x2=\"34.0\" y2=\"23.3\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,17.3 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"330.0\" x2=\"34.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"55.4\" y1=\"330.0\" x2=\"55.4\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"76.9\" y1=\"330.0\" x2=\"76.9\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"76.9\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">400</text><line x1=\"98.3\" y1=\"330.0\" x2=\"98.3\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"119.7\" y1=\"330.0\" x2=\"119.7\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"119.7\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">800</text><line x1=\"141.1\" y1=\"330.0\" x2=\"141.1\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"162.6\" y1=\"330.0\" x2=\"162.6\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"162.6\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1 200</text><line x1=\"184.0\" y1=\"330.0\" x2=\"184.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"205.4\" y1=\"330.0\" x2=\"205.4\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"205.4\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1 600</text><line x1=\"226.9\" y1=\"330.0\" x2=\"226.9\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"248.3\" y1=\"330.0\" x2=\"248.3\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"248.3\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">2 000</text><line x1=\"30.0\" y1=\"334.0\" x2=\"38.0\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"312.6\" x2=\"38.0\" y2=\"312.6\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"291.1\" x2=\"38.0\" y2=\"291.1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"295.1\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,1</text><line x1=\"30.0\" y1=\"269.7\" x2=\"38.0\" y2=\"269.7\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"248.3\" x2=\"38.0\" y2=\"248.3\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"252.3\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,2</text><line x1=\"30.0\" y1=\"226.9\" x2=\"38.0\" y2=\"226.9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"205.4\" x2=\"38.0\" y2=\"205.4\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"209.4\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,3</text><line x1=\"30.0\" y1=\"184.0\" x2=\"38.0\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"162.6\" x2=\"38.0\" y2=\"162.6\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"166.6\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,4</text><line x1=\"30.0\" y1=\"141.1\" x2=\"38.0\" y2=\"141.1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"119.7\" x2=\"38.0\" y2=\"119.7\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"123.7\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,5</text><line x1=\"30.0\" y1=\"98.3\" x2=\"38.0\" y2=\"98.3\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"76.9\" x2=\"38.0\" y2=\"76.9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"80.9\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,6</text><line x1=\"30.0\" y1=\"55.4\" x2=\"38.0\" y2=\"55.4\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,7</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"265.0\" y=\"365.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">nombre de lancers</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"21.3\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">fréquence</text><path d=\"M44.7,119.7 L55.4,76.9 L66.1,55.4 L76.9,66.1 L98.3,55.4 L119.7,44.7 L141.1,55.4 L162.6,55.4 L184.0,55.4 L205.4,55.4 L226.9,55.4 L248.3,55.4\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"40.7\" y1=\"115.7\" x2=\"48.7\" y2=\"123.7\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"40.7\" y1=\"123.7\" x2=\"48.7\" y2=\"115.7\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"51.4\" y1=\"72.9\" x2=\"59.4\" y2=\"80.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"51.4\" y1=\"80.9\" x2=\"59.4\" y2=\"72.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"62.1\" y1=\"51.4\" x2=\"70.1\" y2=\"59.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"62.1\" y1=\"59.4\" x2=\"70.1\" y2=\"51.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"72.9\" y1=\"62.1\" x2=\"80.9\" y2=\"70.1\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"72.9\" y1=\"70.1\" x2=\"80.9\" y2=\"62.1\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"94.3\" y1=\"51.4\" x2=\"102.3\" y2=\"59.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"94.3\" y1=\"59.4\" x2=\"102.3\" y2=\"51.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"115.7\" y1=\"40.7\" x2=\"123.7\" y2=\"48.7\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"115.7\" y1=\"48.7\" x2=\"123.7\" y2=\"40.7\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"137.1\" y1=\"51.4\" x2=\"145.1\" y2=\"59.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"137.1\" y1=\"59.4\" x2=\"145.1\" y2=\"51.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"158.6\" y1=\"51.4\" x2=\"166.6\" y2=\"59.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"158.6\" y1=\"59.4\" x2=\"166.6\" y2=\"51.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"51.4\" x2=\"188.0\" y2=\"59.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"59.4\" x2=\"188.0\" y2=\"51.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"201.4\" y1=\"51.4\" x2=\"209.4\" y2=\"59.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"201.4\" y1=\"59.4\" x2=\"209.4\" y2=\"51.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"222.9\" y1=\"51.4\" x2=\"230.9\" y2=\"59.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"222.9\" y1=\"59.4\" x2=\"230.9\" y2=\"51.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"244.3\" y1=\"51.4\" x2=\"252.3\" y2=\"59.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"244.3\" y1=\"59.4\" x2=\"252.3\" y2=\"51.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"328.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": 0.65,
+        "accepted": [
+          "65 %"
+        ]
+      },
+      "solution_steps": [
+        "Sur l'axe horizontal, une graduation vaut 200 lancers : 1 000 lancers est la 5e graduation, au milieu entre 800 et 1 200. Sur l'axe vertical, une graduation vaut 0,05.",
+        "Au-dessus de 1 000, la courbe passe sur la ligne située à mi-chemin entre 0,6 et 0,7 : la fréquence vaut **0,65**.",
+        "Cela veut dire que sur les 1 000 premiers lancers, le gobelet est tombé sur le côté 0,65 × 1 000 = 650 fois.",
+        "Ensuite, la courbe ne bouge presque plus : la fréquence se stabilise autour de 0,65. C'est la stabilisation des fréquences."
+      ],
+      "hint": "Repère 1 000 sur l'axe horizontal, monte jusqu'à la courbe, puis lis la valeur sur l'axe vertical.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
+    },
+    {
+      "id": "EX-L024-D-02",
+      "skill_id": "L024",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "On lance un dé qu'on pense truqué et on note la fréquence du 6. Quelle valeur choisir pour estimer la probabilité d'obtenir 6 ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Lancers} & \\text{Fréquence} \\\\ \\hline 10 & 0{,}3 \\\\ \\hline 100 & 0{,}22 \\\\ \\hline 1\\,000 & 0{,}261 \\\\ \\hline 10\\,000 & 0{,}2493 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "0,3",
+          "misconception": "L'élève se fie aux 10 premiers lancers : sur si peu de lancers, la fréquence varie beaucoup."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{1}{6}$, car le dé a six faces",
+          "misconception": "L'élève suppose les six faces équiprobables alors que le dé est peut-être truqué : seule l'expérience permet alors d'estimer la probabilité."
+        },
+        {
+          "key": "c",
+          "text": "0,22",
+          "misconception": "L'élève pense que 100 lancers suffisent : la fréquence fluctue encore nettement ensuite (0,261 après 1 000 lancers)."
+        },
+        {
+          "key": "d",
+          "text": "0,2493",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Le dé est peut-être truqué : on ne peut pas supposer que ses six faces ont la même chance. On estime la probabilité par une fréquence observée.",
+        "Plus le nombre de lancers est grand, plus la fréquence se stabilise près de la probabilité : la meilleure estimation est celle des 10 000 lancers, 0,2493.",
+        "Les fréquences sur 10 et sur 100 lancers fluctuent encore trop pour estimer la probabilité.",
+        "Bonne réponse : d. Comme $\\frac{1}{6} \\approx 0{,}17$ est loin de 0,2493, le dé semble bien truqué : le 6 sort plus souvent qu'avec un dé équilibré."
+      ],
+      "hint": "Quelle fréquence a été obtenue avec le plus grand nombre de lancers ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
+    },
+    {
+      "id": "EX-L024-E-01",
+      "skill_id": "L024",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Un fabricant a testé 1 500 ampoules : 36 étaient défectueuses. Environ combien d'ampoules défectueuses peut-il prévoir dans un lot de 5 000 ampoules ?",
+      "image": null,
+      "answer": {
+        "value": 120,
+        "accepted": [
+          "120 ampoules"
+        ]
+      },
+      "solution_steps": [
+        "Sur un grand nombre d'ampoules, la fréquence observée estime la probabilité qu'une ampoule soit défectueuse : 36 ÷ 1 500 = 0,024.",
+        "Dans un lot de 5 000 ampoules, on prévoit donc environ 5 000 × 0,024 = 120 ampoules défectueuses.",
+        "C'est une prévision, pas une certitude : le nombre réel fluctuera autour de **120**.",
+        "Erreurs à éviter : garder 36, qui vaut pour 1 500 ampoules et non pour 5 000 ; ou donner la fréquence 0,024 au lieu d'un nombre d'ampoules."
+      ],
+      "hint": "Calcule d'abord la fréquence des ampoules défectueuses, puis applique-la aux 5 000 ampoules.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
+    },
+    {
+      "id": "EX-L024-E-02",
+      "skill_id": "L024",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Le graphique donne la fréquence de l'issue « debout » d'un bouchon selon le nombre de lancers. Vrai ou faux : à partir de 1 000 lancers, cette fréquence ne change plus.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 328\" width=\"328\" height=\"328\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère : fréquence d'une issue selon le nombre de lancers, en ligne brisée</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"294.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"294.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"294.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"294.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"294.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"294.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"294.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"294.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"268.0\" y1=\"294.0\" x2=\"268.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"294.0\" y1=\"294.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"294.0\" y2=\"294.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"294.0\" y2=\"268.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"294.0\" y2=\"242.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"294.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"294.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"294.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"294.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"294.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"294.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"294.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"294.0\" x2=\"307.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M313.0,294.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"307.0\" x2=\"34.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"290.0\" x2=\"34.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"290.0\" x2=\"60.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"290.0\" x2=\"86.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"86.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">400</text><line x1=\"112.0\" y1=\"290.0\" x2=\"112.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"290.0\" x2=\"138.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"138.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">800</text><line x1=\"164.0\" y1=\"290.0\" x2=\"164.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"290.0\" x2=\"190.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"190.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1 200</text><line x1=\"216.0\" y1=\"290.0\" x2=\"216.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"290.0\" x2=\"242.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"242.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1 600</text><line x1=\"268.0\" y1=\"290.0\" x2=\"268.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"294.0\" y1=\"290.0\" x2=\"294.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"294.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">2 000</text><line x1=\"30.0\" y1=\"294.0\" x2=\"38.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"268.0\" x2=\"38.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"242.0\" x2=\"38.0\" y2=\"242.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"246.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,1</text><line x1=\"30.0\" y1=\"216.0\" x2=\"38.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"190.0\" x2=\"38.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"194.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,2</text><line x1=\"30.0\" y1=\"164.0\" x2=\"38.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"138.0\" x2=\"38.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"142.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,3</text><line x1=\"30.0\" y1=\"112.0\" x2=\"38.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"86.0\" x2=\"38.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"90.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,4</text><line x1=\"30.0\" y1=\"60.0\" x2=\"38.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,5</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"313.0\" y=\"325.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">nombre de lancers</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"19.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">fréquence</text><path d=\"M47.0,190.0 L60.0,138.0 L73.0,112.0 L86.0,125.0 L112.0,112.0 L138.0,125.0 L164.0,112.0 L190.0,112.0 L216.0,112.0 L242.0,125.0 L268.0,125.0 L294.0,125.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"43.0\" y1=\"186.0\" x2=\"51.0\" y2=\"194.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"43.0\" y1=\"194.0\" x2=\"51.0\" y2=\"186.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"134.0\" x2=\"64.0\" y2=\"142.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"142.0\" x2=\"64.0\" y2=\"134.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"69.0\" y1=\"108.0\" x2=\"77.0\" y2=\"116.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"69.0\" y1=\"116.0\" x2=\"77.0\" y2=\"108.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"121.0\" x2=\"90.0\" y2=\"129.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"129.0\" x2=\"90.0\" y2=\"121.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"108.0\" y1=\"108.0\" x2=\"116.0\" y2=\"116.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"108.0\" y1=\"116.0\" x2=\"116.0\" y2=\"108.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"121.0\" x2=\"142.0\" y2=\"129.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"129.0\" x2=\"142.0\" y2=\"121.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"108.0\" x2=\"168.0\" y2=\"116.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"116.0\" x2=\"168.0\" y2=\"108.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"186.0\" y1=\"108.0\" x2=\"194.0\" y2=\"116.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"186.0\" y1=\"116.0\" x2=\"194.0\" y2=\"108.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"212.0\" y1=\"108.0\" x2=\"220.0\" y2=\"116.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"212.0\" y1=\"116.0\" x2=\"220.0\" y2=\"108.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"238.0\" y1=\"121.0\" x2=\"246.0\" y2=\"129.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"238.0\" y1=\"129.0\" x2=\"246.0\" y2=\"121.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"264.0\" y1=\"121.0\" x2=\"272.0\" y2=\"129.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"264.0\" y1=\"129.0\" x2=\"272.0\" y2=\"121.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"290.0\" y1=\"121.0\" x2=\"298.0\" y2=\"129.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"290.0\" y1=\"129.0\" x2=\"298.0\" y2=\"121.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"288.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "On lit la courbe : après 1 000, 1 200 et 1 400 lancers, la fréquence vaut 0,35 ; après 1 600 lancers, elle vaut 0,325, à mi-chemin entre 0,3 et 0,35.",
+        "La fréquence change donc encore après 1 000 lancers, même si c'est peu : l'affirmation est **fausse**.",
+        "Ce qui change avec le nombre de lancers, c'est l'ampleur des variations : de 0,2 à 0,35 au début, seulement de 0,325 à 0,35 après 1 000 lancers. La fréquence se stabilise autour d'une valeur sans jamais se figer.",
+        "C'est pour cela qu'une fréquence observée, même sur beaucoup de lancers, donne une estimation de la probabilité, pas sa valeur exacte."
+      ],
+      "hint": "Lis la fréquence après 1 000 lancers, puis plus loin sur la courbe.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
+    },
+    {
+      "id": "EX-L024-M-01",
+      "skill_id": "L024",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Trois groupes ont lancé la même capsule ; chaque ligne du tableau donne les résultats d'un groupe. Quelle est la fréquence de l'issue « à l'endroit » sur l'ensemble des lancers ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Lancers} & \\text{Fréquence} \\\\ \\hline 200 & 0{,}32 \\\\ \\hline 300 & 0{,}3 \\\\ \\hline 500 & 0{,}29 \\\\ \\hline \\end{array}$$",
+      "image": null,
+      "answer": {
+        "value": 0.299,
+        "accepted": [
+          "29,9 %"
+        ]
+      },
+      "solution_steps": [
+        "Les groupes n'ont pas fait le même nombre de lancers : on ne fait pas la moyenne des trois fréquences, on revient aux nombres de lancers « à l'endroit ».",
+        "Lancers « à l'endroit » de chaque groupe : 200 × 0,32 = 64 ; 300 × 0,3 = 90 ; 500 × 0,29 = 145.",
+        "Au total, 64 + 90 + 145 = 299 lancers « à l'endroit » sur 200 + 300 + 500 = 1 000 lancers. Fréquence : 299 ÷ 1 000 = **0,299**.",
+        "La moyenne des trois fréquences, (0,32 + 0,3 + 0,29) ÷ 3 ≈ 0,303, donne autant de poids au petit groupe qu'au grand. Sur 1 000 lancers, 0,299 est la meilleure estimation de la probabilité."
+      ],
+      "hint": "Combien de lancers « à l'endroit » chaque groupe a-t-il obtenus ? Et combien de lancers en tout ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
+    },
+    {
+      "id": "EX-L024-M-02",
+      "skill_id": "L024",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Le graphique donne la fréquence de pile obtenue en lançant une même pièce, selon le nombre de lancers. Quelle phrase est juste ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 282.286 368\" width=\"282.286\" height=\"368\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère : fréquence de pile selon le nombre de lancers, en ligne brisée</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"55.4\" y1=\"334.0\" x2=\"55.4\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"76.9\" y1=\"334.0\" x2=\"76.9\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"98.3\" y1=\"334.0\" x2=\"98.3\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"119.7\" y1=\"334.0\" x2=\"119.7\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"141.1\" y1=\"334.0\" x2=\"141.1\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"162.6\" y1=\"334.0\" x2=\"162.6\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"184.0\" y1=\"334.0\" x2=\"184.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"205.4\" y1=\"334.0\" x2=\"205.4\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"226.9\" y1=\"334.0\" x2=\"226.9\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"248.3\" y1=\"334.0\" x2=\"248.3\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"248.3\" y2=\"334.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"312.6\" x2=\"248.3\" y2=\"312.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"291.1\" x2=\"248.3\" y2=\"291.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"269.7\" x2=\"248.3\" y2=\"269.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"248.3\" x2=\"248.3\" y2=\"248.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"226.9\" x2=\"248.3\" y2=\"226.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"205.4\" x2=\"248.3\" y2=\"205.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"184.0\" x2=\"248.3\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"162.6\" x2=\"248.3\" y2=\"162.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"141.1\" x2=\"248.3\" y2=\"141.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"119.7\" x2=\"248.3\" y2=\"119.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"98.3\" x2=\"248.3\" y2=\"98.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"76.9\" x2=\"248.3\" y2=\"76.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"55.4\" x2=\"248.3\" y2=\"55.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"248.3\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"23.3\" y1=\"334.0\" x2=\"259.0\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M265.0,334.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"344.7\" x2=\"34.0\" y2=\"23.3\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,17.3 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"330.0\" x2=\"34.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"55.4\" y1=\"330.0\" x2=\"55.4\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"76.9\" y1=\"330.0\" x2=\"76.9\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"76.9\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">400</text><line x1=\"98.3\" y1=\"330.0\" x2=\"98.3\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"119.7\" y1=\"330.0\" x2=\"119.7\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"119.7\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">800</text><line x1=\"141.1\" y1=\"330.0\" x2=\"141.1\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"162.6\" y1=\"330.0\" x2=\"162.6\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"162.6\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1 200</text><line x1=\"184.0\" y1=\"330.0\" x2=\"184.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"205.4\" y1=\"330.0\" x2=\"205.4\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"205.4\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1 600</text><line x1=\"226.9\" y1=\"330.0\" x2=\"226.9\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"248.3\" y1=\"330.0\" x2=\"248.3\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"248.3\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">2 000</text><line x1=\"30.0\" y1=\"334.0\" x2=\"38.0\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"312.6\" x2=\"38.0\" y2=\"312.6\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"291.1\" x2=\"38.0\" y2=\"291.1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"295.1\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,1</text><line x1=\"30.0\" y1=\"269.7\" x2=\"38.0\" y2=\"269.7\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"248.3\" x2=\"38.0\" y2=\"248.3\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"252.3\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,2</text><line x1=\"30.0\" y1=\"226.9\" x2=\"38.0\" y2=\"226.9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"205.4\" x2=\"38.0\" y2=\"205.4\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"209.4\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,3</text><line x1=\"30.0\" y1=\"184.0\" x2=\"38.0\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"162.6\" x2=\"38.0\" y2=\"162.6\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"166.6\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,4</text><line x1=\"30.0\" y1=\"141.1\" x2=\"38.0\" y2=\"141.1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"119.7\" x2=\"38.0\" y2=\"119.7\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"123.7\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,5</text><line x1=\"30.0\" y1=\"98.3\" x2=\"38.0\" y2=\"98.3\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"76.9\" x2=\"38.0\" y2=\"76.9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"80.9\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,6</text><line x1=\"30.0\" y1=\"55.4\" x2=\"38.0\" y2=\"55.4\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,7</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"265.0\" y=\"365.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">nombre de lancers</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"21.3\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">fréquence de pile</text><path d=\"M44.7,141.1 L55.4,119.7 L66.1,98.3 L76.9,87.6 L98.3,76.9 L119.7,66.1 L141.1,76.9 L162.6,76.9 L184.0,76.9 L205.4,76.9 L226.9,76.9 L248.3,76.9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"40.7\" y1=\"137.1\" x2=\"48.7\" y2=\"145.1\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"40.7\" y1=\"145.1\" x2=\"48.7\" y2=\"137.1\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"51.4\" y1=\"115.7\" x2=\"59.4\" y2=\"123.7\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"51.4\" y1=\"123.7\" x2=\"59.4\" y2=\"115.7\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"62.1\" y1=\"94.3\" x2=\"70.1\" y2=\"102.3\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"62.1\" y1=\"102.3\" x2=\"70.1\" y2=\"94.3\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"72.9\" y1=\"83.6\" x2=\"80.9\" y2=\"91.6\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"72.9\" y1=\"91.6\" x2=\"80.9\" y2=\"83.6\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"94.3\" y1=\"72.9\" x2=\"102.3\" y2=\"80.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"94.3\" y1=\"80.9\" x2=\"102.3\" y2=\"72.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"115.7\" y1=\"62.1\" x2=\"123.7\" y2=\"70.1\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"115.7\" y1=\"70.1\" x2=\"123.7\" y2=\"62.1\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"137.1\" y1=\"72.9\" x2=\"145.1\" y2=\"80.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"137.1\" y1=\"80.9\" x2=\"145.1\" y2=\"72.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"158.6\" y1=\"72.9\" x2=\"166.6\" y2=\"80.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"158.6\" y1=\"80.9\" x2=\"166.6\" y2=\"72.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"72.9\" x2=\"188.0\" y2=\"80.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"80.9\" x2=\"188.0\" y2=\"72.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"201.4\" y1=\"72.9\" x2=\"209.4\" y2=\"80.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"201.4\" y1=\"80.9\" x2=\"209.4\" y2=\"72.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"222.9\" y1=\"72.9\" x2=\"230.9\" y2=\"80.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"222.9\" y1=\"80.9\" x2=\"230.9\" y2=\"72.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"244.3\" y1=\"72.9\" x2=\"252.3\" y2=\"80.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"244.3\" y1=\"80.9\" x2=\"252.3\" y2=\"72.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"328.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La pièce est équilibrée : après 200 lancers, la fréquence de pile valait 0,5.",
+          "misconception": "L'élève juge sur les 200 premiers lancers : la fréquence fluctue encore beaucoup, puis se stabilise loin de 0,5."
+        },
+        {
+          "key": "b",
+          "text": "On peut estimer à environ 0,6 la probabilité d'obtenir pile : la pièce semble déséquilibrée.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "La probabilité d'obtenir pile est exactement 0,6.",
+          "misconception": "L'élève prend la fréquence observée pour la probabilité exacte : elle n'en donne qu'une estimation."
+        },
+        {
+          "key": "d",
+          "text": "Au lancer suivant, face est plus probable, pour compenser tous les piles déjà obtenus.",
+          "misconception": "L'élève croit que la pièce « se souvient » des lancers précédents : chaque lancer est indépendant des autres."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On lit la courbe : la fréquence de pile varie au début (0,5 après 200 lancers, 0,625 après 800), puis se stabilise : elle vaut 0,6 de 1 000 à 2 000 lancers.",
+        "Sur un grand nombre de lancers, la fréquence se stabilise autour de la probabilité : on estime la probabilité d'obtenir pile à environ 0,6. Pour une pièce équilibrée, elle vaudrait 0,5 : la pièce semble déséquilibrée. Bonne réponse : b.",
+        "La phrase a juge la pièce sur 200 lancers seulement ; la phrase c prend une fréquence observée pour la probabilité exacte, alors qu'on n'en obtient qu'une estimation.",
+        "La phrase d est fausse : la pièce ne se souvient pas des lancers précédents ; le lancer suivant a les mêmes chances que les autres de donner pile."
+      ],
+      "hint": "Autour de quelle valeur la fréquence se stabilise-t-elle ? Que dit cette valeur sur la pièce ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
     },
     {
       "id": "EX-L036-D-01",

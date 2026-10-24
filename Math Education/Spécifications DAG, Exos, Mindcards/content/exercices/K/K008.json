@@ -1,0 +1,151 @@
+[
+  {
+    "id": "EX-K008-D-01",
+    "skill_id": "K008",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le tableau donne les effectifs cumulés croissants des pointures des 24 élèves d'une classe. Quel est le premier quartile Q1 des pointures ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Pointure} & \\text{Cumul} \\\\ \\hline 36 & 3 \\\\ \\hline 37 & 8 \\\\ \\hline 38 & 15 \\\\ \\hline 39 & 20 \\\\ \\hline 40 & 23 \\\\ \\hline 41 & 24 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 37
+    },
+    "solution_steps": [
+      "Q1 est la plus petite pointure telle qu'au moins un quart des élèves aient cette pointure ou moins.",
+      "Le quart de 24 est 24 ÷ 4 = 6 : Q1 est la 6e pointure quand on les range dans l'ordre croissant.",
+      "D'après la colonne des cumuls, les 3 premières pointures sont 36 et celles de rang 4 à 8 sont 37. La 6e est 37 : **Q1 = 37**.",
+      "Attention : 6 est un rang, pas une pointure. Vérification : 8 élèves sur 24, au moins le quart, chaussent du 37 ou moins, alors que seulement 3, moins du quart, chaussent du 36."
+    ],
+    "hint": "Calcule le quart de l'effectif total, puis cherche la première ligne dont le cumul atteint ce nombre.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+  },
+  {
+    "id": "EX-K008-D-02",
+    "skill_id": "K008",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Les joueurs d'un club de basket ont tenté chacun 6 lancers francs. Le diagramme donne le nombre de lancers réussis par joueur. Quelle est la médiane de cette série ?",
+    "image": "figures/EX-K008-D-02",
+    "answer": {
+      "value": 4
+    },
+    "solution_steps": [
+      "On lit les effectifs : 2 ; 5 ; 5 ; 8 ; 3 ; 2. L'effectif total est 2 + 5 + 5 + 8 + 3 + 2 = 25 joueurs.",
+      "25 est impair : la médiane est la valeur du milieu, de rang (25 + 1) ÷ 2 = 13. Il y a 12 valeurs avant elle et 12 après.",
+      "Effectifs cumulés croissants : 2 ; 7 ; 12 ; 20 ; 23 ; 25. Les rangs 8 à 12 valent 3 lancers réussis, les rangs 13 à 20 valent 4. La 13e valeur est 4 : **la médiane est 4**.",
+      "Prendre la 12e valeur (rang 25 ÷ 2 = 12,5) donnerait 3, et le milieu entre 1 et 6 donnerait 3,5 : ni l'un ni l'autre n'est la valeur du milieu de la série rangée."
+    ],
+    "hint": "Calcule l'effectif total, puis le rang de la valeur du milieu.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+  },
+  {
+    "id": "EX-K008-E-01",
+    "skill_id": "K008",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le tableau donne l'âge des participants d'un stage de voile. Quel est le troisième quartile Q3 de ces âges ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Âge (ans)} & \\text{Effectif} \\\\ \\hline 11 & 3 \\\\ \\hline 12 & 7 \\\\ \\hline 13 & 9 \\\\ \\hline 14 & 4 \\\\ \\hline 15 & 2 \\\\ \\hline 16 & 1 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 14,
+      "unit": "ans"
+    },
+    "solution_steps": [
+      "Effectif total : 3 + 7 + 9 + 4 + 2 + 1 = 26 participants.",
+      "Q3 est la plus petite valeur telle qu'au moins les trois quarts des âges lui soient inférieurs ou égaux. Les trois quarts de 26 : 26 × 3 ÷ 4 = 19,5. Il faut au moins 19,5 valeurs, donc 20 : Q3 est la 20e valeur.",
+      "Effectifs cumulés croissants : 3 ; 10 ; 19 ; 23 ; 25 ; 26. Les rangs 11 à 19 valent 13 ans, les rangs 20 à 23 valent 14 ans : **Q3 = 14 ans**.",
+      "Arrondir 19,5 à 19 donnerait 13 ans : or 19 âges sur 26, c'est moins des trois quarts. On prend le rang entier juste au-dessus."
+    ],
+    "hint": "Calcule les trois quarts de l'effectif total. Si ce n'est pas un nombre entier, prends le rang entier juste au-dessus.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+  },
+  {
+    "id": "EX-K008-E-02",
+    "skill_id": "K008",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Des élèves ont noté leur temps de sommeil de la nuit dernière, arrondi à l'heure. Quelle est la médiane ? On prend la moyenne des deux valeurs du milieu.",
+    "image": "figures/EX-K008-E-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "8 h",
+        "misconception": "L'élève ne prend que la 10e valeur (rang 20 ÷ 2) au lieu de la moyenne des 10e et 11e valeurs."
+      },
+      {
+        "key": "b",
+        "text": "8,5 h",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "9 h",
+        "misconception": "L'élève ne prend que la 11e valeur, au lieu de la moyenne des deux valeurs du milieu."
+      },
+      {
+        "key": "d",
+        "text": "8,15 h",
+        "misconception": "L'élève calcule la moyenne de la série (163 ÷ 20) : la médiane est la valeur du milieu, pas la moyenne."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On lit les effectifs : 3 ; 5 ; 2 ; 6 ; 4, soit 20 élèves.",
+      "20 est pair : les deux valeurs du milieu sont la 10e et la 11e. Effectifs cumulés croissants : 3 ; 8 ; 10 ; 16 ; 20.",
+      "Les rangs 9 et 10 valent 8 h, les rangs 11 à 16 valent 9 h : la 10e valeur est 8 h, la 11e est 9 h.",
+      "Médiane : (8 + 9) ÷ 2 = 8,5. Bonne réponse : b, **8,5 h**. La moitié des élèves ont dormi 8,5 h ou moins, l'autre moitié 8,5 h ou plus."
+    ],
+    "hint": "Avec 20 valeurs, quelles sont les deux valeurs du milieu ? Leurs rangs se repèrent avec les effectifs cumulés.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+  },
+  {
+    "id": "EX-K008-M-01",
+    "skill_id": "K008",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Le tableau donne les notes sur 20 obtenues par une classe à un contrôle. Vrai ou faux : au moins la moitié des élèves ont obtenu 13 ou plus.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Note} & \\text{Effectif} \\\\ \\hline 7 & 2 \\\\ \\hline 9 & 5 \\\\ \\hline 11 & 6 \\\\ \\hline 13 & 7 \\\\ \\hline 14 & 5 \\\\ \\hline 16 & 2 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Effectif total : 2 + 5 + 6 + 7 + 5 + 2 = 27 élèves. La moitié de 27 est 13,5.",
+      "Élèves qui ont obtenu 13 ou plus : 7 + 5 + 2 = 14. Or 14 dépasse 13,5 : c'est bien au moins la moitié.",
+      "On le voit aussi avec la médiane : 27 est impair, la médiane est la 14e valeur. Effectifs cumulés croissants : 2 ; 7 ; 13 ; 20 ; 25 ; 27, donc la 14e note est 13, et au moins la moitié des notes sont supérieures ou égales à la médiane.",
+      "L'affirmation est **vraie**. Faire la moyenne des 13e et 14e notes, (11 + 13) ÷ 2 = 12, ferait croire à tort que la médiane est sous 13 : avec un effectif impair, la médiane est une seule valeur, celle du milieu."
+    ],
+    "hint": "Combien d'élèves ont obtenu 13 ou plus ? Compare ce nombre à la moitié de l'effectif total.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+  },
+  {
+    "id": "EX-K008-M-02",
+    "skill_id": "K008",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le diagramme donne le nombre de livres empruntés au CDI en un mois par les élèves de 3e d'un collège. Quel est le premier quartile Q1 de cette série ?",
+    "image": "figures/EX-K008-M-02",
+    "answer": {
+      "value": 1
+    },
+    "solution_steps": [
+      "On lit les effectifs : 8 ; 6 ; 6 ; 4 ; 7 ; 2 ; 1. Effectif total : 34 élèves.",
+      "Le quart de 34 est 34 ÷ 4 = 8,5. Q1 est la plus petite valeur telle qu'au moins le quart des valeurs, soit 8,5, lui soient inférieures ou égales : il en faut donc au moins 9, et Q1 est la 9e valeur de la série rangée.",
+      "Effectifs cumulés croissants : 8 ; 14 ; 20 ; 24 ; 31 ; 33 ; 34. Les rangs 1 à 8 valent 0, les rangs 9 à 14 valent 1 : **Q1 = 1**.",
+      "Prendre la 8e valeur donnerait 0 : mais 8 élèves sur 34, c'est moins du quart. Le rang se prend à l'entier juste au-dessus quand le quart n'est pas entier."
+    ],
+    "hint": "Le quart de l'effectif total n'est pas un nombre entier : quel rang faut-il prendre ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+  }
+]

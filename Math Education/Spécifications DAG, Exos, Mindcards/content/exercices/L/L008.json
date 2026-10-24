@@ -1,0 +1,159 @@
+[
+  {
+    "id": "EX-L008-D-01",
+    "skill_id": "L008",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un élève est choisi au hasard. $A$ : « il fait un sport » ; $B$ : « il joue d'un instrument ». $P(A) = 0{,}42$, $P(B) = 0{,}25$, $P(A \\cap B) = 0{,}12$. Calcule $P(A \\cup B)$.",
+    "image": null,
+    "answer": {
+      "value": 0.55,
+      "accepted": [
+        "55 %"
+      ]
+    },
+    "solution_steps": [
+      "$A \\cap B$ : l'élève fait un sport **et** joue d'un instrument. $A \\cup B$ : il fait au moins l'une des deux activités.",
+      "Relation : $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$, donc $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+      "$P(A \\cup B) = 0{,}42 + 0{,}25 - 0{,}12 = 0{,}55$.",
+      "On retire 0,12 parce qu'en additionnant P(A) et P(B), les élèves qui font les deux sont comptés deux fois : 0,42 + 0,25 = 0,67 les compte en double."
+    ],
+    "hint": "Écris la relation entre les quatre probabilités, puis cherche le terme manquant.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+  },
+  {
+    "id": "EX-L008-D-02",
+    "skill_id": "L008",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On tire au hasard une boule dans un sac de 3 boules rouges, 5 vertes et 4 bleues. Quelle est la probabilité qu'elle soit rouge ou verte ? Réponds en fraction.",
+    "image": null,
+    "answer": {
+      "value": "8/12"
+    },
+    "solution_steps": [
+      "On note $A$ « la boule est rouge » et $B$ « la boule est verte » : on cherche $P(A \\cup B)$. Il y a 3 + 5 + 4 = 12 boules, qui ont toutes la même chance d'être tirées : $P(A) = \\frac{3}{12}$ et $P(B) = \\frac{5}{12}$.",
+      "Une boule ne peut pas être à la fois rouge et verte : A et B sont incompatibles, $A \\cap B$ est impossible et $P(A \\cap B) = 0$.",
+      "Donc $P(A \\cup B) = \\frac{3}{12} + \\frac{5}{12} - 0 = \\frac{8}{12}$.",
+      "Contrôle par comptage : 8 boules sur 12 sont rouges ou vertes. Additionner aussi les dénominateurs donnerait $\\frac{8}{24}$, plus petit que $P(B)$ seul : c'est impossible, puisque B fait partie de $A \\cup B$."
+    ],
+    "hint": "Une boule peut-elle être rouge et verte à la fois ? Calcule la probabilité de chaque couleur, puis réfléchis à ce qu'il faut retirer.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+  },
+  {
+    "id": "EX-L008-E-01",
+    "skill_id": "L008",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Pour un client choisi au hasard, la probabilité d'acheter du pain est 0,62 ; des fruits, 0,35 ; du pain ou des fruits, 0,82. Quelle est celle d'acheter les deux ?",
+    "image": null,
+    "answer": {
+      "value": 0.15,
+      "accepted": [
+        "15 %"
+      ]
+    },
+    "solution_steps": [
+      "On note A « il achète du pain » et B « il achète des fruits » : $P(A) = 0{,}62$, $P(B) = 0{,}35$, $P(A \\cup B) = 0{,}82$. On cherche $P(A \\cap B)$.",
+      "Relation : $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$, soit $0{,}82 + P(A \\cap B) = 0{,}62 + 0{,}35 = 0{,}97$.",
+      "$P(A \\cap B) = 0{,}97 - 0{,}82 = 0{,}15$.",
+      "Contrôle : 0,15 est plus petit que P(A) et que P(B), comme il se doit : acheter les deux est plus rare qu'acheter l'un des deux."
+    ],
+    "hint": "Remplace dans la relation les trois probabilités connues : il reste un terme manquant dans une addition.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+  },
+  {
+    "id": "EX-L008-E-02",
+    "skill_id": "L008",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On tire au hasard un des 15 jetons numérotés de 1 à 15. $A$ : « multiple de 3 » ; $B$ : « pair ». Que vaut $P(A \\cup B)$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{12}{15}$",
+        "misconception": "L'élève additionne P(A) et P(B) sans retirer P(A ∩ B) : 6 et 12 sont comptés deux fois."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{2}{15}$",
+        "misconception": "L'élève donne P(A ∩ B), la probabilité de « A et B », au lieu de celle de « A ou B »."
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{10}{15}$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$\\frac{8}{15}$",
+        "misconception": "L'élève retire deux fois P(A ∩ B) : il compte « A ou B, mais pas les deux », alors que 6 et 12 réalisent A ou B."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "A est réalisé par 3, 6, 9, 12, 15 : $P(A) = \\frac{5}{15}$. B est réalisé par 2, 4, 6, 8, 10, 12, 14 : $P(B) = \\frac{7}{15}$.",
+      "6 et 12 sont à la fois multiples de 3 et pairs : $P(A \\cap B) = \\frac{2}{15}$.",
+      "$P(A \\cup B) = \\frac{5}{15} + \\frac{7}{15} - \\frac{2}{15} = \\frac{10}{15}$. Contrôle par comptage : 2, 3, 4, 6, 8, 9, 10, 12, 14, 15, soit 10 numéros.",
+      "Bonne réponse : c. $\\frac{12}{15}$ compte deux fois 6 et 12 ; $\\frac{8}{15}$ les retire complètement, alors que « A ou B » les contient."
+    ],
+    "hint": "Écris les numéros qui réalisent A, puis ceux qui réalisent B. Lesquels sont dans les deux listes ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+  },
+  {
+    "id": "EX-L008-M-01",
+    "skill_id": "L008",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "La probabilité qu'il pleuve samedi est 0,38 ; dimanche, 0,3 ; les deux jours, 0,12. Quelle est la probabilité qu'il ne pleuve ni samedi ni dimanche ?",
+    "image": null,
+    "answer": {
+      "value": 0.44,
+      "accepted": [
+        "44 %"
+      ]
+    },
+    "solution_steps": [
+      "On note A « il pleut samedi » et B « il pleut dimanche ». $A \\cup B$ : il pleut au moins un des deux jours.",
+      "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = 0{,}38 + 0{,}3 - 0{,}12 = 0{,}56$.",
+      "« Il ne pleut ni samedi ni dimanche » est l'évènement contraire de $A \\cup B$ : sa probabilité est $1 - 0{,}56 = 0{,}44$.",
+      "Erreurs à éviter : s'arrêter à 0,56, qui est la probabilité qu'il pleuve au moins un jour ; ou calculer 1 − 0,38 − 0,3 = 0,32, qui retire deux fois les week-ends pluvieux les deux jours."
+    ],
+    "hint": "Calcule d'abord la probabilité qu'il pleuve au moins un des deux jours.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+  },
+  {
+    "id": "EX-L008-M-02",
+    "skill_id": "L008",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Pour un élève pris au hasard, la probabilité d'avoir un vélo est 0,7 ; une trottinette, 0,48. Vrai ou faux : il se peut qu'aucun élève n'ait les deux.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On note A « il a un vélo » et B « il a une trottinette ». Si aucun élève n'avait les deux, on aurait $P(A \\cap B) = 0$.",
+      "La relation donnerait alors $P(A \\cup B) = 0{,}7 + 0{,}48 - 0 = 1{,}18$.",
+      "Une probabilité ne dépasse jamais 1 : c'est impossible. L'affirmation est **fausse**.",
+      "On peut même aller plus loin : $P(A \\cup B)$ vaut au plus 1, donc $P(A \\cap B) = 1{,}18 - P(A \\cup B)$ vaut au moins 0,18. Au moins 18 % des élèves ont un vélo et une trottinette."
+    ],
+    "hint": "Suppose que personne n'a les deux. Que vaudrait alors $P(A \\cup B)$ ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+  }
+]

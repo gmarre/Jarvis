@@ -1,0 +1,181 @@
+[
+  {
+    "id": "EX-K047-D-01",
+    "skill_id": "K047",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le diagramme donne le nombre de livres lus cet été par les élèves d'une classe. Combien d'élèves ont lu au plus 2 livres (effectif cumulé croissant de la valeur 2) ?",
+    "image": "figures/EX-K047-D-01",
+    "answer": {
+      "value": 17,
+      "accepted": [
+        "17 élèves"
+      ]
+    },
+    "solution_steps": [
+      "On lit la hauteur de chaque bâton : 3 élèves ont lu 0 livre, 6 en ont lu 1, 8 en ont lu 2.",
+      "« Au plus 2 livres » veut dire 0, 1 ou 2 livres : on additionne les effectifs de ces trois valeurs, en partant de la plus petite.",
+      "3 + 6 + 8 = 17. L'effectif cumulé croissant de la valeur 2 est **17** : 17 élèves ont lu au plus 2 livres.",
+      "Attention : 8 est l'effectif de la valeur 2 seule (les élèves qui ont lu exactement 2 livres), pas l'effectif cumulé."
+    ],
+    "hint": "Additionne les effectifs de toutes les valeurs inférieures ou égales à 2.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+  },
+  {
+    "id": "EX-K047-D-02",
+    "skill_id": "K047",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le tableau donne le temps de trajet entre la maison et le collège pour les élèves d'une classe. Quel est l'effectif cumulé croissant de la valeur 15 min ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Temps (min)} & \\text{Effectif} \\\\ \\hline 5 & 4 \\\\ \\hline 10 & 8 \\\\ \\hline 15 & 9 \\\\ \\hline 20 & 6 \\\\ \\hline 25 & 2 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "9",
+        "misconception": "L'élève donne l'effectif de la valeur 15 min seule : il oublie d'ajouter les élèves dont le trajet est plus court."
+      },
+      {
+        "key": "b",
+        "text": "30",
+        "misconception": "L'élève additionne les valeurs (5 + 10 + 15) au lieu des effectifs."
+      },
+      {
+        "key": "c",
+        "text": "21",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "17",
+        "misconception": "L'élève cumule à partir de la plus grande valeur (2 + 6 + 9) : il compte les trajets de 15 min ou plus."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "L'effectif cumulé croissant de 15 min compte les élèves dont le trajet dure 15 min ou moins : ceux de 5 min, de 10 min et de 15 min.",
+      "On additionne leurs effectifs : 4 + 8 + 9 = 21.",
+      "Bonne réponse : c, **21** élèves. On additionne les effectifs (deuxième colonne), pas les temps (première colonne) : 5 + 10 + 15 = 30 n'a pas de sens ici.",
+      "On cumule en partant de la plus petite valeur : 9 + 6 + 2 = 17 compte les élèves dont le trajet dure 15 min ou plus, ce n'est pas l'effectif cumulé croissant."
+    ],
+    "hint": "Quels élèves ont un trajet de 15 min ou moins ? Additionne leurs effectifs.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+  },
+  {
+    "id": "EX-K047-E-01",
+    "skill_id": "K047",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "À un péage, on a compté le nombre de personnes à bord de chaque voiture. Combien de voitures transportaient au plus 3 personnes ?",
+    "image": "figures/EX-K047-E-01",
+    "answer": {
+      "value": 29,
+      "accepted": [
+        "29 voitures"
+      ]
+    },
+    "solution_steps": [
+      "Une graduation vaut 2 : un bâton qui s'arrête à mi-chemin entre deux graduations vaut un nombre impair. On lit 14 voitures avec 1 personne, 9 avec 2 personnes, 6 avec 3 personnes.",
+      "« Au plus 3 personnes » : 1, 2 ou 3 personnes. On cherche l'effectif cumulé croissant de la valeur 3.",
+      "14 + 9 + 6 = 29 : **29** voitures transportaient au plus 3 personnes.",
+      "Contrôle : avec les 7 voitures à 4 personnes et les 2 voitures à 5 personnes, on retrouve l'effectif total, 29 + 7 + 2 = 38 voitures."
+    ],
+    "hint": "Regarde bien la graduation de l'axe vertical, puis additionne les effectifs des valeurs 1, 2 et 3.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+  },
+  {
+    "id": "EX-K047-E-02",
+    "skill_id": "K047",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Le tableau donne la température maximale, en °C, de chaque jour d'avril dans une ville. Vrai ou faux : elle a été de 18 °C ou moins pendant 9 jours.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Température} & \\text{Jours} \\\\ \\hline 14 & 3 \\\\ \\hline 16 & 5 \\\\ \\hline 18 & 9 \\\\ \\hline 20 & 8 \\\\ \\hline 22 & 5 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "« 18 °C ou moins » regroupe les jours à 14 °C, à 16 °C et à 18 °C : c'est l'effectif cumulé croissant de la valeur 18 °C.",
+      "3 + 5 + 9 = 17 : la température maximale a été de 18 °C ou moins pendant 17 jours.",
+      "9 est le nombre de jours à exactement 18 °C : c'est l'effectif de la valeur, pas l'effectif cumulé. L'affirmation est **fausse**.",
+      "Contrôle : les effectifs cumulés croissants sont 3 ; 8 ; 17 ; 25 ; 30, et le dernier est bien le nombre de jours d'avril."
+    ],
+    "hint": "Quels jours comptent dans « 18 °C ou moins » ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+  },
+  {
+    "id": "EX-K047-M-01",
+    "skill_id": "K047",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour les élèves d'une classe, la colonne « Cumul » donne les effectifs cumulés croissants du nombre d'heures de sport par semaine. Combien d'élèves font exactement 3 h de sport par semaine ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Heures} & \\text{Cumul} \\\\ \\hline 1 & 3 \\\\ \\hline 2 & 10 \\\\ \\hline 3 & 19 \\\\ \\hline 4 & 25 \\\\ \\hline 5 & 28 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 9,
+      "accepted": [
+        "9 élèves"
+      ]
+    },
+    "solution_steps": [
+      "L'effectif cumulé de 3 h, 19, compte les élèves qui font 3 h de sport ou moins ; celui de 2 h, 10, compte ceux qui font 2 h ou moins.",
+      "Les élèves qui font exactement 3 h sont dans le premier groupe mais pas dans le second : 19 − 10 = 9.",
+      "**9** élèves font exactement 3 h de sport par semaine.",
+      "Répondre 19 confond l'effectif cumulé et l'effectif. On retrouve tous les effectifs de la même façon : 3 ; 7 ; 9 ; 6 ; 3, dont la somme fait bien 28."
+    ],
+    "hint": "Que compte 19 ? Que compte 10 ? Quelle différence y a-t-il entre ces deux groupes d'élèves ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+  },
+  {
+    "id": "EX-K047-M-02",
+    "skill_id": "K047",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Le diagramme donne le nombre de jours d'absence des élèves d'une classe au premier trimestre. Combien d'élèves ont été absents au moins 3 jours ?",
+    "image": "figures/EX-K047-M-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "25",
+        "misconception": "L'élève donne l'effectif cumulé croissant de la valeur 2 : ce sont les élèves absents au plus 2 jours, le contraire de ce qui est demandé."
+      },
+      {
+        "key": "b",
+        "text": "5",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "2",
+        "misconception": "L'élève ne compte que les élèves absents exactement 3 jours et oublie ceux qui ont été absents 4 jours."
+      },
+      {
+        "key": "d",
+        "text": "3",
+        "misconception": "L'élève calcule 30 − 27 avec l'effectif cumulé de la valeur 3 : il retire aussi les élèves absents exactement 3 jours, alors que « au moins 3 » les comprend."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On lit les effectifs : 12 ; 8 ; 5 ; 2 ; 3, soit 30 élèves en tout.",
+      "L'effectif cumulé croissant de la valeur 2 est 12 + 8 + 5 = 25 : 25 élèves ont été absents au plus 2 jours.",
+      "Tous les autres ont été absents au moins 3 jours : 30 − 25 = 5. Contrôle direct : 2 + 3 = 5.",
+      "Bonne réponse : b, **5** élèves. « Au moins 3 » comprend 3 : il ne faut pas retirer aussi les 2 élèves absents exactement 3 jours."
+    ],
+    "hint": "Combien d'élèves ont été absents au plus 2 jours ? Et combien d'élèves y a-t-il en tout ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+  }
+]
