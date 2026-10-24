@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 381
+    "total_super": 391
   },
   "super": [
     {
@@ -1736,6 +1736,161 @@
             "Il y avait **153 spectateurs**, en 17 rangées de 9."
           ],
           "hint": "Compte de 9 en 9 et arrête-toi près de 150."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, Les nombres entiers : « Savoir déterminer si un nombre entier donné est un multiple d'un nombre entier inférieur ou égal à 10 »"
+    },
+    {
+      "id": "SX-A012-02",
+      "skill_id": "A012",
+      "skill_ids": [
+        "A012",
+        "K037",
+        "P014"
+      ],
+      "school_level": "CM1",
+      "title": "Les navettes du parc",
+      "contexte": "Au parc des Grands Chênes, une petite navette électrique conduit les visiteurs de l'entrée jusqu'au lac. La première navette de l'après-midi part de l'arrêt de l'entrée à 14 h 00. Ensuite, une navette part toutes les 8 minutes, tout l'après-midi. Le trajet jusqu'au lac dure 20 minutes.\n\nMardi, le gardien a noté l'heure d'arrivée de quatre familles à l'arrêt de l'entrée, et le nombre de personnes de chaque famille.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Famille} & \\text{Arrivée} & \\text{Personnes} \\\\ \\hline \\text{Roux} & 14\\text{ h }36 & 5 \\\\ \\hline \\text{Petit} & 14\\text{ h }28 & 2 \\\\ \\hline \\text{Garnier} & 14\\text{ h }50 & 6 \\\\ \\hline \\text{Diallo} & 14\\text{ h }40 & 3 \\\\ \\hline \\end{array}$$\n\nChaque famille monte dans la première navette qui part après son arrivée. Si une navette part à la minute même où la famille arrive, la famille monte dedans sans attendre.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K037",
+          "statement": "Dans le tableau, à quelle heure la famille Petit arrive-t-elle à l'arrêt ?",
+          "type": "texte",
+          "answer": {
+            "value": "14 h 28",
+            "accepted": [
+              "14h28",
+              "14 h 28 min",
+              "14 heures 28",
+              "14 heures 28 minutes",
+              "à 14 h 28",
+              "à 14h28"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On cherche la ligne « Petit », puis la colonne « Arrivée ».",
+            "La case où elles se croisent contient **14 h 28**."
+          ],
+          "hint": "Pose un doigt sur la ligne de la famille Petit et un autre sur la colonne de l'heure d'arrivée."
+        },
+        {
+          "key": "q2",
+          "skill_id": "A012",
+          "statement": "Une seule des quatre familles monte dans une navette sans attendre. Laquelle ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "La famille Roux",
+              "misconception": "36 est dans la table de 4 (4 × 9 = 36) : l'élève croit qu'un multiple de 4 est toujours un multiple de 8. Or 8 × 4 = 32 et 8 × 5 = 40 : aucune navette ne part à 14 h 36."
+            },
+            {
+              "key": "b",
+              "text": "La famille Petit",
+              "misconception": "28 se termine par 8 : l'élève croit qu'un nombre qui finit par 8 est un multiple de 8. Or 8 × 3 = 24 et 8 × 4 = 32 : aucune navette ne part à 14 h 28."
+            },
+            {
+              "key": "c",
+              "text": "La famille Garnier",
+              "misconception": "50 se termine par 0, comme 40 = 8 × 5 : l'élève croit qu'un nombre qui finit par 0 est un multiple de 8. Or 8 × 6 = 48 et 8 × 7 = 56 : aucune navette ne part à 14 h 50."
+            },
+            {
+              "key": "d",
+              "text": "La famille Diallo",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les navettes partent 0, 8, 16, 24… minutes après 14 h 00 : entre 14 h 00 et 15 h 00, une navette part quand le nombre de minutes est un multiple de 8.",
+            "Les multiples de 8 jusqu'à 56 sont : 0 ; 8 ; 16 ; 24 ; 32 ; 40 ; 48 ; 56.",
+            "Roux arrive à 36 minutes, Petit à 28, Garnier à 50 : aucun de ces nombres n'est un multiple de 8. Diallo arrive à 40 minutes, et 40 = 8 × 5 est un multiple de 8.",
+            "La famille **Diallo** monte sans attendre, dans la navette de 14 h 40."
+          ],
+          "hint": "Compte de 8 en 8 à partir de 0 : ce sont les minutes où une navette part."
+        },
+        {
+          "key": "q3",
+          "skill_id": "A012",
+          "statement": "Combien de minutes la famille Petit attend-elle à l'arrêt avant de monter dans une navette ?",
+          "type": "numerique",
+          "answer": {
+            "value": 4,
+            "unit": "min",
+            "accepted": [
+              "4 min",
+              "4 minutes",
+              "4 mn",
+              "quatre minutes"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La famille Petit arrive à 14 h 28 (tableau), c'est-à-dire 28 minutes après 14 h 00.",
+            "28 n'est pas un multiple de 8 : 8 × 3 = 24 et 8 × 4 = 32. La navette de 14 h 24 est déjà partie.",
+            "Le multiple de 8 suivant est 32 : la famille Petit monte dans la navette de 14 h 32.",
+            "De 14 h 28 à 14 h 32, elle attend **4 minutes**."
+          ],
+          "hint": "Cherche le premier multiple de 8 qui vient après le nombre de minutes de son arrivée."
+        },
+        {
+          "key": "q4",
+          "skill_id": "P014",
+          "statement": "La famille Garnier ressort du parc à 16 h 35. Combien de minutes se sont écoulées depuis son arrivée à l'arrêt de l'entrée ?",
+          "type": "numerique",
+          "answer": {
+            "value": 105,
+            "unit": "min",
+            "accepted": [
+              "105 min",
+              "105 minutes",
+              "105 mn"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La famille Garnier est arrivée à 14 h 50 (tableau).",
+            "De 14 h 50 à 15 h 00 : 10 minutes. De 15 h 00 à 16 h 00 : 1 heure, soit 60 minutes. De 16 h 00 à 16 h 35 : 35 minutes.",
+            "10 + 60 + 35 = 105 : il s'est écoulé **105 minutes**."
+          ],
+          "hint": "Avance de 14 h 50 jusqu'à 15 h 00, puis heure par heure."
+        },
+        {
+          "key": "q5",
+          "skill_id": "A012",
+          "statement": "Hugo arrive à l'arrêt de l'entrée à 15 h 02. À quelle heure part la navette dans laquelle il monte ?",
+          "type": "texte",
+          "answer": {
+            "value": "15 h 04",
+            "accepted": [
+              "15h04",
+              "15 h 4",
+              "15h4",
+              "15 heures 4",
+              "15 heures 04",
+              "15 h 04 min",
+              "15 heures 4 minutes",
+              "à 15 h 04",
+              "à 15h04"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Une navette part quand le nombre de minutes écoulées depuis 14 h 00 est un multiple de 8.",
+            "15 h 02, c'est 60 + 2 = 62 minutes après 14 h 00.",
+            "60 n'est pas un multiple de 8 (8 × 7 = 56 et 8 × 8 = 64) : aucune navette ne part à 15 h 00, et on ne recommence pas à compter à 15 h 00.",
+            "62 et 63 ne sont pas des multiples de 8 ; 64 = 8 × 8 en est un.",
+            "La navette part 64 minutes après 14 h 00, soit 60 + 4 : à **15 h 04**."
+          ],
+          "hint": "Combien de minutes se sont écoulées entre 14 h 00 et 15 h 02 ?"
         }
       ],
       "review_status": "relu_agent",
@@ -10231,6 +10386,117 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, Cours moyen première année, Les fractions : « Déterminer une fraction d'une quantité ou d'une grandeur. »"
+    },
+    {
+      "id": "SX-C004-02",
+      "skill_id": "C004",
+      "skill_ids": [
+        "C004",
+        "K037",
+        "P011"
+      ],
+      "school_level": "CM1",
+      "title": "Les sablés du marché de Noël",
+      "contexte": "Pour le marché de Noël de l'école, les 28 élèves de CM1 de Mme Petit préparent des sablés. Avant de commencer, ils notent ce que contient le placard de la classe, et ce que la cantine peut leur prêter.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Ingrédient} & \\text{Placard} & \\text{Cantine} \\\\ \\hline \\text{Farine} & 3\\text{ kg} & 2\\text{ kg} \\\\ \\hline \\text{Beurre} & 750\\text{ g} & 500\\text{ g} \\\\ \\hline \\text{Sucre} & 500\\text{ g} & 1\\text{ kg} \\\\ \\hline \\text{Lait} & 1\\text{ L} & 2\\text{ L} \\\\ \\hline \\end{array}$$\n\nPour une plaque de sablés, les élèves prennent le **cinquième** de la farine du placard, le **tiers** du beurre du placard, 150 g de sucre et un peu de lait. Une plaque donne 40 sablés. Les sablés seront vendus 3 € le sachet.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K037",
+          "statement": "Dans le tableau, quelle masse de beurre y a-t-il dans le placard ?",
+          "type": "numerique",
+          "answer": {
+            "value": 750,
+            "unit": "g",
+            "accepted": [
+              "750 g",
+              "750 grammes",
+              "750g"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On cherche la ligne « Beurre », puis la colonne « Placard ».",
+            "La case où elles se croisent contient **750 g**."
+          ],
+          "hint": "Pose un doigt sur la ligne du beurre et un autre sur la colonne du placard."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P011",
+          "statement": "Combien de grammes de sucre la classe a-t-elle en tout, dans le placard et à la cantine ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1500,
+            "unit": "g",
+            "accepted": [
+              "1 500 g",
+              "1500 g",
+              "1 500 grammes",
+              "1500 grammes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Dans le placard : 500 g de sucre. À la cantine : 1 kg de sucre, et 1 kg = 1 000 g.",
+            "500 + 1 000 = 1 500.",
+            "La classe a **1 500 g** de sucre en tout."
+          ],
+          "hint": "Écris d'abord le sucre de la cantine en grammes."
+        },
+        {
+          "key": "q3",
+          "skill_id": "C004",
+          "statement": "Combien de grammes de beurre faut-il pour une plaque de sablés ?",
+          "type": "numerique",
+          "answer": {
+            "value": 250,
+            "unit": "g",
+            "accepted": [
+              "250 g",
+              "250 grammes",
+              "250g"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Il faut le tiers du beurre du placard, c'est-à-dire $\\frac{1}{3}$ de 750 g.",
+            "Prendre le tiers, c'est partager en 3 parts égales et prendre une part : 750 ÷ 3.",
+            "750 = 600 + 150 ; 600 ÷ 3 = 200 et 150 ÷ 3 = 50, donc 750 ÷ 3 = 250. On vérifie : 3 × 250 = 750.",
+            "Il faut **250 g** de beurre."
+          ],
+          "hint": "Partage le beurre du placard en 3 parts égales."
+        },
+        {
+          "key": "q4",
+          "skill_id": "C004",
+          "statement": "Les élèves préparent une plaque de sablés avec la farine du placard. Combien de grammes de farine reste-t-il ensuite dans le placard ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2400,
+            "unit": "g",
+            "accepted": [
+              "2 400 g",
+              "2400 g",
+              "2 400 grammes",
+              "2400 grammes",
+              "2 kg 400 g",
+              "2 kg et 400 g"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le placard contient 3 kg de farine, et 3 kg = 3 000 g.",
+            "Pour une plaque, les élèves prennent le cinquième de cette farine, $\\frac{1}{5}$ de 3 000 g : on partage 3 000 g en 5 parts égales. 5 × 600 = 3 000, donc une part pèse 600 g.",
+            "Il reste 3 000 − 600 = 2 400.",
+            "Il reste **2 400 g** de farine dans le placard."
+          ],
+          "hint": "Écris la farine du placard en grammes, puis cherche ce que la plaque en utilise."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, Les fractions : « au CM1, les fractions acquièrent également le statut d'opérateur multiplicatif pour le cas particulier des fractions unitaires ; les élèves apprennent à calculer des fractions de quantités ou de grandeurs comme un tiers de 12 billes. »"
     },
     {
       "id": "SX-C005-01",
@@ -19415,6 +19681,317 @@
       "programme_ref": "Cycle 3, Cours moyen première année, La proportionnalité : « Identifier une situation de proportionnalité »"
     },
     {
+      "id": "SX-E026-02",
+      "skill_id": "E026",
+      "skill_ids": [
+        "E026",
+        "P012",
+        "D017"
+      ],
+      "school_level": "CM1",
+      "title": "Le potager de l'école",
+      "contexte": "Au jardin de l'école, les CM1 de M. Diallo cultivent des tomates.\n\n**L'arrosage.** L'arrosoir de la classe contient 4 L. Le robinet de la cour coule toujours de la même façon : il remplit l'arrosoir en 2 minutes. Pour arroser un pied de tomate, on verse 50 cL d'eau.\n\n**Les achats.** À la jardinerie, un sachet de graines coûte 2,45 €. Cette semaine, pour 3 sachets achetés, le 4e sachet est offert. Un sac de terreau coûte 6,80 €, sans promotion.\n\n**Le plant de Lou.** Le 1er avril, le plant de tomate de Lou avait 3 semaines et mesurait 19 cm.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P012",
+          "statement": "Combien de pieds de tomate peut-on arroser avec un arrosoir plein ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8,
+            "accepted": [
+              "8 pieds",
+              "huit",
+              "huit pieds",
+              "8 pieds de tomate"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "1 L = 100 cL, donc 4 L = 400 cL.",
+            "Chaque pied reçoit 50 cL : 8 × 50 = 400.",
+            "On peut arroser **8 pieds** de tomate."
+          ],
+          "hint": "Écris d'abord la contenance de l'arrosoir en centilitres."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E026",
+          "statement": "Vrai ou faux : pour remplir 3 arrosoirs à ce robinet, l'un après l'autre, il faut 3 fois plus de temps que pour en remplir un seul.",
+          "type": "vrai_faux",
+          "answer": {
+            "value": true
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le robinet coule toujours de la même façon : chaque arrosoir se remplit en 2 minutes.",
+            "3 arrosoirs, c'est 3 fois plus d'eau : il faut 3 fois plus de temps, 3 fois 2 minutes.",
+            "L'affirmation est **vraie** : le temps de remplissage change de la même façon que le nombre d'arrosoirs."
+          ],
+          "hint": "Relis la phrase qui dit comment coule le robinet."
+        },
+        {
+          "key": "q3",
+          "skill_id": "D017",
+          "statement": "Lou achète un sachet de graines et un sac de terreau. Elle paie avec un billet de 10 €. Combien la caissière lui rend-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.75,
+            "unit": "€",
+            "accepted": [
+              "0,75 €",
+              "0,75",
+              "75 centimes",
+              "0 € 75",
+              "0.75"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Lou paie 2,45 € + 6,80 € : on pose l'addition en alignant les virgules. 45 centimes + 80 centimes = 125 centimes, j'écris 25 et je retiens 1 euro : 2 + 6 + 1 = 9. Elle paie 9,25 €.",
+            "La caissière rend 10 € − 9,25 € : on pose la soustraction, 10,00 − 9,25 = 0,75.",
+            "La caissière lui rend **0,75 €**, c'est-à-dire 75 centimes."
+          ],
+          "hint": "Calcule d'abord ce que Lou doit payer."
+        },
+        {
+          "key": "q4",
+          "skill_id": "E026",
+          "statement": "Noé dit : « Le 22 avril, le plant de Lou aura 6 semaines : il mesurera donc 38 cm. » Que penser de ce qu'il dit ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Noé a raison : 2 fois plus de semaines, donc une taille 2 fois plus grande.",
+              "misconception": "L'élève croit que la taille d'une plante est proportionnelle à son âge ; rien ne le dit."
+            },
+            {
+              "key": "b",
+              "text": "Noé a raison, car un plant grandit toujours de la même longueur chaque semaine.",
+              "misconception": "L'élève suppose que le plant grandit de la même longueur chaque semaine ; l'énoncé ne le dit pas, et une plante ne pousse pas toujours au même rythme."
+            },
+            {
+              "key": "c",
+              "text": "On ne peut pas savoir : la taille d'une plante n'est pas proportionnelle à son âge.",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Noé se trompe : le plant mesurera 19 + 3 = 22 cm.",
+              "misconception": "L'élève ajoute 3 cm, un pour chaque semaine de plus ; rien ne dit de combien le plant grandira."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Du 1er au 22 avril, il passe 3 semaines : le plant aura bien 3 + 3 = 6 semaines, 2 fois plus qu'au 1er avril.",
+            "Mais la taille d'une plante ne change pas comme son âge : rien ne dit qu'elle sera 2 fois plus grande.",
+            "**On ne peut pas savoir** : la taille du plant n'est pas proportionnelle à son âge."
+          ],
+          "hint": "Une plante grandit-elle toujours de la même façon, semaine après semaine ?"
+        },
+        {
+          "key": "q5",
+          "skill_id": "E026",
+          "statement": "Cette semaine, Noé achète 4 sachets de graines. Paie-t-il 4 fois plus que s'il n'en achetait qu'un seul ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Oui : 4 fois plus de sachets, donc 4 fois plus cher.",
+              "misconception": "L'élève applique « 4 fois plus » sans lire la promotion : le 4e sachet est offert."
+            },
+            {
+              "key": "b",
+              "text": "Non : il ne paie que 3 sachets, donc 3 fois plus.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Oui, car chaque sachet coûte toujours 2,45 €.",
+              "misconception": "L'élève oublie que le 4e sachet est offert : Noé ne paie rien pour celui-là."
+            },
+            {
+              "key": "d",
+              "text": "Non : il paie 4 fois moins, car il achète plus de sachets.",
+              "misconception": "L'élève croit qu'une promotion divise le prix par le nombre de sachets ; il paie 3 sachets, plus qu'un seul."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Pour 1 sachet, Noé paierait 2,45 €.",
+            "Pour 4 sachets, il en paie 3 et le 4e est offert : il paie 3 fois 2,45 €.",
+            "4 fois plus de sachets, mais seulement 3 fois plus cher : ici, le prix n'est pas proportionnel au nombre de sachets.",
+            "**Non, il paie 3 fois plus.**"
+          ],
+          "hint": "Relis ce que la jardinerie propose cette semaine."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, La proportionnalité : « Identifier une situation de proportionnalité »"
+    },
+    {
+      "id": "SX-E026-03",
+      "skill_id": "E026",
+      "skill_ids": [
+        "E026",
+        "G013",
+        "K038"
+      ],
+      "school_level": "CM1",
+      "title": "Les tartes de la boulangerie",
+      "contexte": "M. Lemoine est boulanger. Ses tartes aux pommes sont toutes rondes. La petite tarte a un rayon de 6 cm et coûte 5 €. La grande tarte a un rayon 2 fois plus grand que celui de la petite, et elle coûte 13 €.\n\nPour chaque grande tarte, M. Lemoine étale toujours 350 g de pâte. Une tarte cuit en 40 minutes, et son four peut cuire 3 tartes en même temps. La boulangerie est fermée le lundi.\n\nLe diagramme donne le nombre de grandes tartes vendues chaque jour de la semaine dernière. M. Lemoine prépare juste les grandes tartes commandées par ses clients : il les vend toutes, et il n'en prépare aucune autre.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres du nombre de grandes tartes vendues chaque jour, du mardi au dimanche</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"217.3\" x2=\"346.0\" y2=\"217.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"217.3\" x2=\"33.3\" y2=\"217.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"221.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"200.7\" x2=\"346.0\" y2=\"200.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"200.7\" x2=\"33.3\" y2=\"200.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"204.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"184.0\" x2=\"33.3\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"188.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"167.3\" x2=\"33.3\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"150.7\" x2=\"346.0\" y2=\"150.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"150.7\" x2=\"33.3\" y2=\"150.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"154.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"33.3\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"134.0\" x2=\"33.3\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">12</text><line x1=\"33.3\" y1=\"117.3\" x2=\"346.0\" y2=\"117.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"117.3\" x2=\"33.3\" y2=\"117.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"121.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">14</text><line x1=\"33.3\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"100.7\" x2=\"33.3\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">16</text><line x1=\"33.3\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"84.0\" x2=\"33.3\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"88.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">18</text><line x1=\"33.3\" y1=\"67.3\" x2=\"346.0\" y2=\"67.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"67.3\" x2=\"33.3\" y2=\"67.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"71.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">20</text><line x1=\"33.3\" y1=\"50.7\" x2=\"346.0\" y2=\"50.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"50.7\" x2=\"33.3\" y2=\"50.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"54.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">22</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">24</text><text x=\"59.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">mar.</text><rect x=\"43.7\" y=\"134.0\" width=\"31.3\" height=\"100.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"111.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">mer.</text><rect x=\"95.8\" y=\"217.3\" width=\"31.3\" height=\"16.7\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"163.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">jeu.</text><rect x=\"148.0\" y=\"200.7\" width=\"31.3\" height=\"33.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"215.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">ven.</text><rect x=\"200.1\" y=\"184.0\" width=\"31.3\" height=\"50.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"267.8\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">sam.</text><rect x=\"252.2\" y=\"34.0\" width=\"31.3\" height=\"200.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"319.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">dim.</text><rect x=\"304.3\" y=\"150.7\" width=\"31.3\" height=\"83.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">grandes tartes vendues</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">jour</text></svg>",
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G013",
+          "statement": "Quel est le diamètre de la petite tarte ?",
+          "type": "numerique",
+          "answer": {
+            "value": 12,
+            "unit": "cm",
+            "accepted": [
+              "12 cm",
+              "12 centimètres",
+              "12cm"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le diamètre d'un cercle mesure 2 fois son rayon.",
+            "Le rayon de la petite tarte mesure 6 cm : 2 × 6 = 12.",
+            "Le diamètre de la petite tarte mesure **12 cm**."
+          ],
+          "hint": "Le diamètre traverse tout le cercle en passant par son centre."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K038",
+          "statement": "Combien de grandes tartes M. Lemoine a-t-il vendues samedi et dimanche, ensemble ?",
+          "type": "numerique",
+          "answer": {
+            "value": 34,
+            "accepted": [
+              "34 tartes",
+              "34 grandes tartes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le diagramme est gradué de 2 en 2.",
+            "La barre du samedi s'arrête à 24, celle du dimanche à 10.",
+            "24 + 10 = 34 : M. Lemoine a vendu **34 grandes tartes** ces deux jours."
+          ],
+          "hint": "Lis la hauteur de chacune des deux barres, sur l'axe gradué de 2 en 2."
+        },
+        {
+          "key": "q3",
+          "skill_id": "E026",
+          "statement": "Vrai ou faux : samedi, M. Lemoine a étalé 2 fois plus de pâte pour ses grandes tartes que mardi.",
+          "type": "vrai_faux",
+          "answer": {
+            "value": true
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le diagramme donne 24 grandes tartes vendues samedi et 12 mardi, et M. Lemoine prépare exactement les grandes tartes qu'il vend. 2 × 12 = 24 : il a préparé 2 fois plus de grandes tartes samedi.",
+            "Chaque grande tarte demande toujours 350 g de pâte : 2 fois plus de tartes, donc 2 fois plus de pâte.",
+            "L'affirmation est **vraie**."
+          ],
+          "hint": "Combien de pâte faut-il pour une grande tarte ? Est-ce toujours la même quantité ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "E026",
+          "statement": "M. Lemoine doit cuire 3 tartes. Lui faut-il 3 fois plus de temps que pour en cuire une seule ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Non : les 3 tartes cuisent en même temps, en 40 minutes.",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "Non : il lui faut 3 fois moins de temps.",
+              "misconception": "L'élève croit que le temps diminue quand il y a plus de tartes : un four plein ne cuit pas plus vite."
+            },
+            {
+              "key": "c",
+              "text": "Oui : 3 fois plus de tartes, donc 3 fois plus de temps.",
+              "misconception": "L'élève applique « 3 fois plus » sans lire que le four cuit 3 tartes en même temps."
+            },
+            {
+              "key": "d",
+              "text": "Oui, car chaque tarte demande ses 40 minutes.",
+              "misconception": "L'élève fait cuire les tartes l'une après l'autre, alors que le four en cuit 3 ensemble."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Une tarte seule cuit en 40 minutes.",
+            "Le four cuit 3 tartes en même temps : les 3 tartes cuisent ensemble, en 40 minutes, comme une seule.",
+            "3 fois plus de tartes ne demandent pas 3 fois plus de temps : le temps de cuisson n'est pas proportionnel au nombre de tartes.",
+            "**Non : les 3 tartes cuisent en même temps, en 40 minutes.**"
+          ],
+          "hint": "Relis combien de tartes le four peut cuire en même temps."
+        },
+        {
+          "key": "q5",
+          "skill_id": "E026",
+          "statement": "Le rayon de la grande tarte est 2 fois plus grand que celui de la petite. La grande tarte coûte-t-elle 2 fois plus cher que la petite ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Oui : rayon 2 fois plus grand, donc prix 2 fois plus grand.",
+              "misconception": "L'élève croit que le prix est proportionnel au rayon, sans regarder les prix du boulanger."
+            },
+            {
+              "key": "b",
+              "text": "Oui, car 13 € est le double de 5 €.",
+              "misconception": "Calcul faux : le double de 5 € est 10 €, pas 13 €."
+            },
+            {
+              "key": "c",
+              "text": "Non : elle coûte 2 fois moins cher.",
+              "misconception": "L'élève confond « 2 fois plus » et « 2 fois moins » : 13 € est plus que 5 €."
+            },
+            {
+              "key": "d",
+              "text": "Non : 2 fois 5 €, c'est 10 €, et la grande tarte coûte 13 €.",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Si le prix était 2 fois plus grand, la grande tarte coûterait 2 fois 5 €, c'est-à-dire 10 €.",
+            "Elle coûte 13 €, et non 10 € : son prix n'est pas 2 fois celui de la petite.",
+            "Le rayon devient 2 fois plus grand, mais pas le prix : le prix n'est pas proportionnel au rayon.",
+            "**Non : 2 fois 5 €, c'est 10 €, et la grande tarte coûte 13 €.**"
+          ],
+          "hint": "Calcule ce que coûterait la grande tarte si son prix était 2 fois celui de la petite."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, La proportionnalité : « Identifier une situation de proportionnalité »"
+    },
+    {
       "id": "SX-E027-01",
       "skill_id": "E027",
       "skill_ids": [
@@ -19536,6 +20113,111 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, Cours moyen première année, La proportionnalité : « des raisonnements fondés sur la propriété de la linéarité pour la multiplication »"
+    },
+    {
+      "id": "SX-E027-02",
+      "skill_id": "E027",
+      "skill_ids": [
+        "E027",
+        "K037",
+        "P012"
+      ],
+      "school_level": "CM1",
+      "title": "La clôture du jardin partagé",
+      "contexte": "Au printemps, les habitants du quartier repeignent la clôture en bois du jardin partagé, avec les CM1 de l'école voisine. Le jardin compte 18 parcelles. La peinture est vendue en pots de 2 L et 50 cL. Le peintre du quartier explique : « Avec 2 pots de peinture, on peint 9 m de clôture. »\n\nLe tableau donne la longueur de la clôture de chaque côté du jardin, et le nombre de poteaux de ce côté.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Côté} & \\text{Longueur} & \\text{Poteaux} \\\\ \\hline \\text{Nord} & 45\\text{ m} & 16 \\\\ \\hline \\text{Est} & 13\\text{ m} & 5 \\\\ \\hline \\text{Sud} & 31\\text{ m} & 11 \\\\ \\hline \\text{Ouest} & 22\\text{ m} & 9 \\\\ \\hline \\end{array}$$\n\nToute la clôture est faite des mêmes planches : chaque mètre demande autant de peinture.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K037",
+          "statement": "Dans le tableau, quelle est la longueur de la clôture du côté nord ?",
+          "type": "numerique",
+          "answer": {
+            "value": 45,
+            "unit": "m",
+            "accepted": [
+              "45 m",
+              "45 mètres",
+              "45m"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On cherche la ligne « Nord », puis la colonne « Longueur ».",
+            "La case où elles se croisent contient **45 m**."
+          ],
+          "hint": "Pose un doigt sur la ligne « Nord » et un autre sur la colonne « Longueur »."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P012",
+          "statement": "Lina verse un pot entier de peinture dans un bac de 4 L, vide au départ. Combien de centilitres de peinture faut-il ajouter pour que le bac soit plein ?",
+          "type": "numerique",
+          "answer": {
+            "value": 150,
+            "unit": "cL",
+            "accepted": [
+              "150 cL",
+              "150 centilitres",
+              "150cl"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "1 L = 100 cL. Un pot contient 2 L et 50 cL, c'est-à-dire 200 + 50 = 250 cL.",
+            "Le bac contient 4 L, c'est-à-dire 400 cL.",
+            "400 − 250 = 150 : il faut ajouter **150 cL** de peinture."
+          ],
+          "hint": "Écris le pot et le bac dans la même unité, en centilitres."
+        },
+        {
+          "key": "q3",
+          "skill_id": "E027",
+          "statement": "Combien de pots de peinture faut-il pour peindre la clôture du côté nord ?",
+          "type": "numerique",
+          "answer": {
+            "value": 10,
+            "accepted": [
+              "10 pots",
+              "dix",
+              "dix pots"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le côté nord mesure 45 m (tableau). Or 5 × 9 = 45 : c'est 5 fois plus que 9 m.",
+            "Pour 5 fois plus de clôture, il faut 5 fois plus de peinture : 5 × 2 = 10.",
+            "Il faut **10 pots** pour le côté nord."
+          ],
+          "hint": "Combien de fois 9 m y a-t-il dans la clôture du côté nord ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "E027",
+          "statement": "Le magasin livre 12 pots de la même peinture pour une autre clôture, faite des mêmes planches. Combien de mètres de cette clôture peut-on peindre avec ces 12 pots ?",
+          "type": "numerique",
+          "answer": {
+            "value": 54,
+            "unit": "m",
+            "accepted": [
+              "54 m",
+              "54 mètres",
+              "54m"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Avec 2 pots, on peint 9 m de clôture.",
+            "12 pots, c'est 6 fois plus que 2 pots, car 6 × 2 = 12.",
+            "Avec 6 fois plus de peinture, on peint 6 fois plus de clôture : 6 × 9 = 54.",
+            "On peut peindre **54 m** de clôture."
+          ],
+          "hint": "Combien de fois 2 pots y a-t-il dans 12 pots ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, La proportionnalité : « Savoir résoudre un problème de proportionnalité »"
     },
     {
       "id": "SX-E028-01",
@@ -24397,6 +25079,298 @@
       "programme_ref": "Cycle 3, Cours moyen première année, Algèbre : « Déterminer la valeur d'un nombre inconnu en utilisant un symbole ou une lettre pour le représenter »"
     },
     {
+      "id": "SX-F069-02",
+      "skill_id": "F069",
+      "skill_ids": [
+        "F069",
+        "K037",
+        "D017"
+      ],
+      "school_level": "CM1",
+      "title": "Les colis de la poste",
+      "contexte": "Mme Roux travaille au bureau de poste du village, qui ouvre à 9 h 15. Le tableau donne le prix d'envoi d'un colis, selon sa masse et le pays où il part.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Masse} & \\text{France} & \\text{Europe} \\\\ \\hline \\text{jusqu'à }500\\text{ g} & 5 & 8{,}50 \\\\ \\hline \\text{jusqu'à }1\\text{ kg} & 6{,}90 & 11 \\\\ \\hline \\text{jusqu'à }2\\text{ kg} & 8{,}40 & 14{,}50 \\\\ \\hline \\end{array}$$\n\nLes prix sont en euros. On choisit la première ligne qui convient : un colis de 700 g pour la France se paie au tarif « jusqu'à 1 kg ». Le ruban adhésif est vendu au guichet, 3 € le rouleau.\n\nAvant de lire le prix dans le tableau, Mme Roux pose chaque colis sur la balance du guichet. Le samedi, le bureau ferme à midi, et une longue file attend souvent devant le guichet.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K037",
+          "statement": "Dans le tableau, combien coûte l'envoi d'un colis vers l'Europe au tarif « jusqu'à 1 kg » ?",
+          "type": "numerique",
+          "answer": {
+            "value": 11,
+            "unit": "€",
+            "accepted": [
+              "11 €",
+              "11 euros",
+              "11€"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On cherche la ligne « jusqu'à 1 kg », puis la colonne « Europe ».",
+            "La case où elles se croisent contient **11 €**."
+          ],
+          "hint": "Pose un doigt sur la ligne « jusqu'à 1 kg » et un autre sur la colonne « Europe »."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D017",
+          "statement": "M. Petit envoie deux colis vers l'Europe : l'un se paie au tarif « jusqu'à 1 kg », l'autre au tarif « jusqu'à 2 kg ». Il paie avec un billet de 50 €. Combien Mme Roux lui rend-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 24.5,
+            "unit": "€",
+            "accepted": [
+              "24,50 €",
+              "24,50",
+              "24 € 50",
+              "24.50",
+              "24,5 €"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le tableau donne 11 € pour le premier colis et 14,50 € pour le second.",
+            "11,00 + 14,50 = 25,50 : M. Petit doit payer 25,50 €.",
+            "On pose la soustraction en alignant les virgules : 50,00 − 25,50 = 24,50.",
+            "Mme Roux lui rend **24,50 €**."
+          ],
+          "hint": "Calcule d'abord le prix des deux colis ensemble."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F069",
+          "statement": "Hugo envoie des colis de 500 g au plus en France, à 5 € chacun, et il achète un rouleau de ruban adhésif. Il paie 43 € en tout. On note ■ le nombre de colis. Quelle égalité traduit la situation ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "■ + 5 + 3 = 43",
+              "misconception": "L'élève ajoute le nombre de colis au prix d'un colis : il faut multiplier ■ par 5."
+            },
+            {
+              "key": "b",
+              "text": "■ × 5 = 43 + 3",
+              "misconception": "L'élève ajoute le prix du ruban au total au lieu de l'ajouter aux colis : les colis coûtent 43 − 3 euros."
+            },
+            {
+              "key": "c",
+              "text": "■ × 5 + 3 = 43",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "■ × 3 + 5 = 43",
+              "misconception": "L'élève échange le prix d'un colis et le prix du ruban : c'est chaque colis qui coûte 5 €."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Chaque colis coûte 5 € : ■ colis coûtent ■ × 5 euros.",
+            "Le rouleau de ruban coûte 3 € et s'ajoute une seule fois.",
+            "En tout, Hugo paie 43 € : **■ × 5 + 3 = 43**."
+          ],
+          "hint": "Que paie Hugo pour les colis ? Et que paie-t-il une seule fois ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "F069",
+          "statement": "Combien de colis Hugo envoie-t-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8,
+            "accepted": [
+              "8 colis",
+              "huit",
+              "huit colis"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Hugo paie les colis et un rouleau de ruban à 3 € : en tout 43 €.",
+            "Sans le ruban, les colis coûtent 43 − 3 = 40 € : ■ × 5 = 40.",
+            "5 × 8 = 40, donc ■ = 8.",
+            "Hugo envoie **8 colis**."
+          ],
+          "hint": "Retire d'abord le prix du ruban."
+        },
+        {
+          "key": "q5",
+          "skill_id": "F069",
+          "statement": "M. Petit pèse ses deux colis pour l'Europe. Le plus lourd pèse 3 fois plus que l'autre. À eux deux, ils pèsent 2 400 g. Combien pèse le colis le plus lourd ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1800,
+            "unit": "g",
+            "accepted": [
+              "1 800 g",
+              "1800 g",
+              "1 800 grammes",
+              "1800 grammes",
+              "1 kg 800 g",
+              "1 kg et 800 g"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On représente le colis léger par une part ▲. Le colis lourd pèse 3 fois plus : ▲ + ▲ + ▲.",
+            "À eux deux : 4 parts égales, qui font 2 400 g. On cherche ▲ tel que ▲ × 4 = 2 400.",
+            "4 × 600 = 2 400, donc ▲ = 600 : le colis léger pèse 600 g.",
+            "Le colis lourd pèse 3 parts : 3 × 600 = 1 800. Il pèse **1 800 g**.",
+            "On vérifie : 600 + 1 800 = 2 400, et les deux colis vont bien dans les lignes « jusqu'à 1 kg » et « jusqu'à 2 kg »."
+          ],
+          "hint": "Dessine une barre pour le colis léger, puis trois barres de même longueur pour le colis lourd."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, Algèbre : « Trouver le nombre manquant dans une égalité à trous »"
+    },
+    {
+      "id": "SX-F069-03",
+      "skill_id": "F069",
+      "skill_ids": [
+        "F069",
+        "A007",
+        "P011"
+      ],
+      "school_level": "CM1",
+      "title": "Les fruits de la cantine",
+      "contexte": "Lundi matin, le livreur apporte à la cantine de l'école quatre cagettes de fruits. Le cuisinier, M. Garnier, pèse chaque cagette pleine, emballage compris :\ncagette A : 6 520 g ;\ncagette B : 6 205 g ;\ncagette C : 6 502 g ;\ncagette D : 6 250 g.\n\nChaque cagette vide pèse 250 g. La cagette D contient 5 melons qui ont tous la même masse.\n\nLe livreur apporte aussi un cageot de 5 kg de cerises. M. Garnier en garde 200 g pour décorer les gâteaux du goûter, puis il partage le reste dans 6 saladiers, avec la même masse de cerises dans chaque saladier. La cantine sert 180 repas par jour.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "A007",
+          "statement": "Range les quatre cagettes de la plus légère à la plus lourde.",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "B, D, C, A",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "C, B, A, D",
+              "misconception": "L'élève ne compare que les deux derniers chiffres (02, 05, 20, 50) et oublie les centaines."
+            },
+            {
+              "key": "c",
+              "text": "B, D, A, C",
+              "misconception": "L'élève compare 6 520 et 6 502 par leurs unités (0 contre 2) au lieu de comparer d'abord leurs dizaines (2 contre 0)."
+            },
+            {
+              "key": "d",
+              "text": "A, C, D, B",
+              "misconception": "L'élève range de la plus lourde à la plus légère, dans l'ordre inverse de celui demandé."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les quatre masses ont 6 milliers : on compare les centaines.",
+            "6 205 et 6 250 ont 2 centaines ; 6 520 et 6 502 en ont 5. B et D sont donc plus légères que A et C.",
+            "6 205 a 0 dizaine et 6 250 en a 5 : 6 205 < 6 250. 6 502 a 0 dizaine et 6 520 en a 2 : 6 502 < 6 520.",
+            "De la plus légère à la plus lourde : **B, D, C, A**."
+          ],
+          "hint": "Compare d'abord les chiffres des centaines, puis ceux des dizaines."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P011",
+          "statement": "Quelles cagettes pèsent plus de 6 kg et 500 g ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Les quatre cagettes",
+              "misconception": "L'élève compare seulement à 6 kg et oublie les 500 g : les quatre cagettes pèsent plus de 6 000 g."
+            },
+            {
+              "key": "b",
+              "text": "La cagette A seulement",
+              "misconception": "L'élève lit 6 502 g comme 6 kg et 52 g, et croit que la cagette C pèse moins de 6 kg et 500 g. Or 6 502 g, c'est 6 kg et 502 g."
+            },
+            {
+              "key": "c",
+              "text": "Les cagettes A et C",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Les cagettes B et D",
+              "misconception": "L'élève cherche les cagettes les plus légères, comme si « plus de » voulait dire « moins de » : 6 205 g et 6 250 g pèsent moins de 6 500 g."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 2,
+          "solution_steps": [
+            "6 kg = 6 000 g, donc 6 kg et 500 g = 6 500 g.",
+            "6 520 > 6 500 et 6 502 > 6 500 ; 6 205 < 6 500 et 6 250 < 6 500.",
+            "Les cagettes **A et C** pèsent plus de 6 kg et 500 g."
+          ],
+          "hint": "Écris 6 kg et 500 g en grammes."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F069",
+          "statement": "Pour trouver la masse de cerises d'un saladier, M. Garnier écrit : … × 6 = 5 000 − 200. Quel nombre manque ?",
+          "type": "numerique",
+          "answer": {
+            "value": 800,
+            "accepted": [
+              "800 g",
+              "800 grammes"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le signe = dit que les deux côtés valent le même nombre. On calcule d'abord le côté droit : 5 000 − 200 = 4 800.",
+            "On cherche le nombre qui, multiplié par 6, donne 4 800. 6 × 8 = 48, donc 6 × 800 = 4 800.",
+            "On vérifie : 800 × 6 = 4 800, et 5 000 − 200 = 4 800. Le nombre qui manque est **800** : chaque saladier contient 800 g de cerises."
+          ],
+          "hint": "Calcule d'abord le côté droit de l'égalité."
+        },
+        {
+          "key": "q4",
+          "skill_id": "F069",
+          "statement": "On note ▲ la masse d'un melon de la cagette D, en grammes. Que vaut ▲ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1200,
+            "unit": "g",
+            "accepted": [
+              "1 200",
+              "1 200 g",
+              "1200 g",
+              "1 200 grammes",
+              "1 kg 200 g",
+              "1 kg et 200 g"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "La cagette D pèse 6 250 g : les 5 melons et l'emballage de 250 g.",
+            "On traduit : ▲ + ▲ + ▲ + ▲ + ▲ + 250 = 6 250.",
+            "Sans l'emballage, les 5 melons pèsent 6 250 − 250 = 6 000 g : 5 × ▲ = 6 000.",
+            "5 × 1 200 = 6 000, donc **▲ = 1 200** : un melon pèse 1 200 g, c'est-à-dire 1 kg et 200 g."
+          ],
+          "hint": "Que pèsent les melons seuls, sans l'emballage ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, Algèbre : « Déterminer la valeur d'un nombre inconnu en utilisant un symbole ou une lettre pour le représenter »"
+    },
+    {
       "id": "SX-F070-01",
       "skill_id": "F070",
       "skill_ids": [
@@ -24536,6 +25510,154 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, Cours moyen première année, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »"
+    },
+    {
+      "id": "SX-F070-02",
+      "skill_id": "F070",
+      "skill_ids": [
+        "F070",
+        "D016",
+        "P010"
+      ],
+      "school_level": "CM1",
+      "title": "Le château de carreaux",
+      "contexte": "Pour décorer le mur de la cour, les CM1 collent des carreaux de mosaïque. Lou invente un motif en forme de château, qui grandit d'une étape à la suivante. L'image montre les motifs des étapes 1, 2 et 3.\n\nChaque carreau est un carré de 4 cm de côté. Un carreau de mosaïque coûte 30 centimes. La classe veut construire les motifs des étapes suivantes, toujours avec la même règle, sur le mur qui mesure 5 m de long. Les carreaux sont vendus par la papeterie du quartier, qui les livre à l'école le mardi.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 358 184\" width=\"358\" height=\"184\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Quadrillage : trois motifs de carreaux en forme de château, numérotés par étape</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"36\" y=\"102\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"102\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"102\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"146\" y=\"102\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"168\" y=\"102\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"190\" y=\"102\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"146\" y=\"80\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"168\" y=\"80\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"190\" y=\"80\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"146\" y=\"58\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"190\" y=\"58\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"256\" y=\"102\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"278\" y=\"102\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"300\" y=\"102\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"256\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"278\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"300\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"256\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"278\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"300\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"256\" y=\"36\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"300\" y=\"36\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"14.0\" x2=\"146.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"14.0\" x2=\"168.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"14.0\" x2=\"190.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"212.0\" y1=\"14.0\" x2=\"212.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"14.0\" x2=\"234.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"256.0\" y1=\"14.0\" x2=\"256.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"278.0\" y1=\"14.0\" x2=\"278.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"300.0\" y1=\"14.0\" x2=\"300.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"322.0\" y1=\"14.0\" x2=\"322.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"344.0\" y1=\"14.0\" x2=\"344.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"344.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"344.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"344.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"80.0\" x2=\"344.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"102.0\" x2=\"344.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"124.0\" x2=\"344.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"146.0\" x2=\"344.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"69.0\" y=\"140.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><text x=\"179.0\" y=\"140.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><text x=\"289.0\" y=\"140.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><text x=\"179.0\" y=\"174.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">Sous chaque motif, le numéro de son étape</text></svg>",
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "D016",
+          "statement": "Combien coûtent les carreaux du motif de l'étape 2 ? Donne le prix en euros.",
+          "type": "numerique",
+          "answer": {
+            "value": 2.4,
+            "unit": "€",
+            "accepted": [
+              "2,40 €",
+              "2,40",
+              "2,4 €",
+              "2 € 40",
+              "2€40",
+              "2.40"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Sur l'image, le motif de l'étape 2 compte 8 carreaux.",
+            "8 carreaux à 30 centimes : 8 × 30 = 240 centimes.",
+            "100 centimes = 1 € : 240 centimes, c'est 2 € et 40 centimes.",
+            "Les carreaux coûtent **2,40 €**."
+          ],
+          "hint": "Compte les carreaux de l'étape 2, puis écris le prix en euros et centimes."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P010",
+          "statement": "Quel est le périmètre du motif de l'étape 1 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 48,
+            "unit": "cm",
+            "accepted": [
+              "48 cm",
+              "48 centimètres",
+              "48cm"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le périmètre est la longueur du tour du motif.",
+            "On compte les côtés de carreaux sur le tour du motif de l'étape 1 : il y en a 12.",
+            "Chaque côté mesure 4 cm : 12 × 4 = 48.",
+            "Le périmètre du motif de l'étape 1 est **48 cm**."
+          ],
+          "hint": "Suis le tour du motif avec le doigt et compte les côtés de carreaux."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F070",
+          "statement": "Comment passe-t-on d'une étape à la suivante ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "On ajoute 2 carreaux, les créneaux.",
+              "misconception": "L'élève regarde seulement les créneaux, alors qu'il y en a toujours 2 : c'est le corps du château qui grandit."
+            },
+            {
+              "key": "b",
+              "text": "On double le nombre de carreaux.",
+              "misconception": "L'élève pense que le motif double ; le double de 5 est 10, or l'étape 2 a 8 carreaux."
+            },
+            {
+              "key": "c",
+              "text": "On ajoute 5 carreaux, un motif de l'étape 1.",
+              "misconception": "L'élève ajoute le premier motif à chaque étape : 5 + 5 = 10, or l'étape 2 a 8 carreaux."
+            },
+            {
+              "key": "d",
+              "text": "On ajoute une rangée de 3 carreaux.",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Étape 1 : 5 carreaux ; étape 2 : 8 carreaux ; étape 3 : 11 carreaux.",
+            "8 − 5 = 3 et 11 − 8 = 3 : à chaque étape, le château gagne une rangée de 3 carreaux, et les 2 créneaux montent avec lui.",
+            "**On ajoute une rangée de 3 carreaux.**"
+          ],
+          "hint": "Compte les carreaux de chaque étape et regarde ce qui change."
+        },
+        {
+          "key": "q4",
+          "skill_id": "F070",
+          "statement": "Combien de carreaux faudra-t-il pour le motif de l'étape 4 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 14,
+            "accepted": [
+              "14 carreaux",
+              "quatorze"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Étape 1 : 5 carreaux ; étape 2 : 8 ; étape 3 : 11. On ajoute 3 carreaux d'une étape à la suivante.",
+            "Étape 4 : 11 + 3 = 14.",
+            "Il faudra **14 carreaux**."
+          ],
+          "hint": "Compte les carreaux de l'étape 3, puis applique la règle."
+        },
+        {
+          "key": "q5",
+          "skill_id": "F070",
+          "statement": "À quelle étape le motif aura-t-il 20 carreaux ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6,
+            "accepted": [
+              "étape 6",
+              "à l'étape 6",
+              "la 6e étape",
+              "6e étape",
+              "l'étape 6",
+              "sixième"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On poursuit la suite en ajoutant 3 : étape 3 : 11 ; étape 4 : 14 ; étape 5 : 17 ; étape 6 : 20.",
+            "Le motif a 20 carreaux à **l'étape 6**."
+          ],
+          "hint": "Écris le nombre de carreaux de chaque étape après l'étape 3."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, Algèbre : « Identifier des régularités et poursuivre une suite de motifs évolutive »"
     },
     {
       "id": "SX-F071-01",
@@ -39213,6 +40335,128 @@
       "programme_ref": "Cycle 3, Cours moyen première année, Organisation et gestion de données : « Résoudre des problèmes en une ou plusieurs étapes en utilisant les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
     },
     {
+      "id": "SX-K039-02",
+      "skill_id": "K039",
+      "skill_ids": [
+        "K039",
+        "P009",
+        "B007"
+      ],
+      "school_level": "CM1",
+      "title": "Le pluviomètre de l'école",
+      "contexte": "Depuis la rentrée, les CM1 relèvent chaque matin le pluviomètre de l'école. À la fin de chaque mois, ils additionnent leurs relevés. Le diagramme donne la hauteur de pluie tombée chaque mois, en millimètres.\n\nLa météo de la région dit qu'un mois est « très pluvieux » quand il y tombe **plus de 85 mm** de pluie.\n\nSur le toit du préau, une cuve récupère l'eau de pluie : chaque millimètre de pluie y fait entrer 24 L d'eau. La station météo de l'école a été installée il y a 3 ans.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres de la hauteur de pluie tombée chaque mois, de septembre à février</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"39.9\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"234.0\" x2=\"39.9\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"39.9\" y1=\"217.3\" x2=\"346.0\" y2=\"217.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"217.3\" x2=\"39.9\" y2=\"217.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"221.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"39.9\" y1=\"200.7\" x2=\"346.0\" y2=\"200.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"200.7\" x2=\"39.9\" y2=\"200.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"204.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">20</text><line x1=\"39.9\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"184.0\" x2=\"39.9\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"188.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">30</text><line x1=\"39.9\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"167.3\" x2=\"39.9\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">40</text><line x1=\"39.9\" y1=\"150.7\" x2=\"346.0\" y2=\"150.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"150.7\" x2=\"39.9\" y2=\"150.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"154.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">50</text><line x1=\"39.9\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"134.0\" x2=\"39.9\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">60</text><line x1=\"39.9\" y1=\"117.3\" x2=\"346.0\" y2=\"117.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"117.3\" x2=\"39.9\" y2=\"117.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"121.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">70</text><line x1=\"39.9\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"100.7\" x2=\"39.9\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">80</text><line x1=\"39.9\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"84.0\" x2=\"39.9\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"88.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">90</text><line x1=\"39.9\" y1=\"67.3\" x2=\"346.0\" y2=\"67.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"67.3\" x2=\"39.9\" y2=\"67.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"71.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">100</text><line x1=\"39.9\" y1=\"50.7\" x2=\"346.0\" y2=\"50.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"50.7\" x2=\"39.9\" y2=\"50.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"54.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">110</text><line x1=\"39.9\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"34.0\" x2=\"39.9\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">120</text><text x=\"65.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">sept.</text><rect x=\"50.1\" y=\"109.0\" width=\"30.6\" height=\"125.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"116.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">oct.</text><rect x=\"101.2\" y=\"75.7\" width=\"30.6\" height=\"158.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"167.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">nov.</text><rect x=\"152.2\" y=\"42.3\" width=\"30.6\" height=\"191.7\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"218.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">déc.</text><rect x=\"203.2\" y=\"92.3\" width=\"30.6\" height=\"141.7\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"269.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">janv.</text><rect x=\"254.2\" y=\"142.3\" width=\"30.6\" height=\"91.7\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"320.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">févr.</text><rect x=\"305.2\" y=\"167.3\" width=\"30.6\" height=\"66.7\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"39.9\" y1=\"28.0\" x2=\"39.9\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"39.9\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"35.9\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">pluie (mm)</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">mois</text></svg>",
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "Combien de millimètres de pluie sont tombés en janvier ?",
+          "type": "numerique",
+          "answer": {
+            "value": 55,
+            "unit": "mm",
+            "accepted": [
+              "55 mm",
+              "55 millimètres",
+              "55mm"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "L'axe vertical est gradué de 10 en 10.",
+            "La barre de janvier s'arrête au milieu, entre 50 et 60 : elle vaut **55 mm**."
+          ],
+          "hint": "Regarde où s'arrête la barre de janvier, entre deux graduations."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P009",
+          "statement": "Lou affirme : « En octobre, il est tombé plus de 1 dm de pluie. » Vrai ou faux ?",
+          "type": "vrai_faux",
+          "answer": {
+            "value": false
+          },
+          "points": 2,
+          "solution_steps": [
+            "1 dm = 10 cm et 1 cm = 10 mm : 1 dm = 100 mm.",
+            "En octobre, la barre s'arrête à 95 mm, et 95 < 100.",
+            "L'affirmation est **fausse** : il est tombé moins de 1 dm de pluie en octobre."
+          ],
+          "hint": "Combien de millimètres y a-t-il dans 1 dm ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "B007",
+          "statement": "Combien de litres d'eau la cuve a-t-elle reçus en janvier ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1320,
+            "unit": "L",
+            "accepted": [
+              "1 320 L",
+              "1320 L",
+              "1 320 litres",
+              "1320 litres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "En janvier, il est tombé 55 mm de pluie, et chaque millimètre fait entrer 24 L : on calcule 55 × 24.",
+            "On pose la multiplication : 55 × 4 = 220, puis 55 × 20 = 1 100 (on décale d'un rang).",
+            "220 + 1 100 = 1 320 : la cuve a reçu **1 320 L** d'eau."
+          ],
+          "hint": "Chaque millimètre de pluie donne 24 L : pose la multiplication."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K039",
+          "statement": "Combien de mois « très pluvieux » y a-t-il eu de septembre à février ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2,
+            "accepted": [
+              "2 mois",
+              "deux",
+              "deux mois"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Hauteurs lues : septembre 75 mm, octobre 95 mm, novembre 115 mm, décembre 85 mm, janvier 55 mm, février 40 mm.",
+            "Un mois très pluvieux a plus de 85 mm : octobre (95) et novembre (115).",
+            "Décembre a exactement 85 mm : ce n'est pas plus de 85 mm.",
+            "Il y a eu **2 mois** très pluvieux."
+          ],
+          "hint": "Compare chaque barre à 85 mm. « Plus de 85 » veut-il dire 85 compris ?"
+        },
+        {
+          "key": "q5",
+          "skill_id": "K039",
+          "statement": "De combien de millimètres la pluie tombée de septembre à novembre dépasse-t-elle la pluie tombée de décembre à février ?",
+          "type": "numerique",
+          "answer": {
+            "value": 105,
+            "unit": "mm",
+            "accepted": [
+              "105 mm",
+              "105 millimètres",
+              "105mm"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "De septembre à novembre : 75 + 95 + 115 = 285 mm.",
+            "De décembre à février : 85 + 55 + 40 = 180 mm.",
+            "285 − 180 = 105 : la pluie de septembre à novembre dépasse de **105 mm** celle de décembre à février."
+          ],
+          "hint": "Calcule d'abord le total de chaque période de trois mois."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, Organisation et gestion de données : « Résoudre des problèmes en une ou plusieurs étapes en utilisant les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+    },
+    {
       "id": "SX-K040-01",
       "skill_id": "K040",
       "skill_ids": [
@@ -39310,6 +40554,156 @@
             "Durée : $60 - 15 = 45$. La montgolfière a volé **45 minutes** à plus de 400 m d'altitude."
           ],
           "hint": "Cherche les deux instants où la courbe passe par 400 m."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+    },
+    {
+      "id": "SX-K040-02",
+      "skill_id": "K040",
+      "skill_ids": [
+        "K040",
+        "D017",
+        "B007"
+      ],
+      "school_level": "CM1",
+      "title": "Le prix des cerises",
+      "contexte": "Au marché du village, Mme Diallo vend des cerises au début de l'été. Chaque samedi, pendant 8 semaines, Hugo note le prix d'un kilo de cerises sur son stand.\n\nLa courbe montre ce prix, semaine après semaine : le numéro de la semaine se lit sur l'axe horizontal, le prix d'un kilo, en euros, sur l'axe vertical.\n\nAu début de la saison, les cerises sont rares et chères ; ensuite, le prix change selon la récolte. Sur le stand, on trouve des barquettes de fraises à 3,85 € la barquette. Le stand ouvre à 7 h 30.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 302 328\" width=\"302\" height=\"328\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Courbe du prix d'un kilo de cerises au marché, semaine après semaine, pendant huit semaines</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"294.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"294.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"294.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"294.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"294.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"294.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"294.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"294.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"268.0\" y1=\"294.0\" x2=\"268.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"268.0\" y2=\"294.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"268.0\" y2=\"268.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"268.0\" y2=\"242.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"268.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"268.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"268.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"268.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"268.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"268.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"268.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"268.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"294.0\" x2=\"281.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M287.0,294.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"307.0\" x2=\"34.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"290.0\" x2=\"34.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"290.0\" x2=\"60.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"60.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"86.0\" y1=\"290.0\" x2=\"86.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"86.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"112.0\" y1=\"290.0\" x2=\"112.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"112.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"138.0\" y1=\"290.0\" x2=\"138.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"138.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"164.0\" y1=\"290.0\" x2=\"164.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"164.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"190.0\" y1=\"290.0\" x2=\"190.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"190.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"216.0\" y1=\"290.0\" x2=\"216.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"216.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">7</text><line x1=\"242.0\" y1=\"290.0\" x2=\"242.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"242.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">8</text><line x1=\"268.0\" y1=\"290.0\" x2=\"268.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"268.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">9</text><line x1=\"30.0\" y1=\"294.0\" x2=\"38.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"268.0\" x2=\"38.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"272.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"30.0\" y1=\"242.0\" x2=\"38.0\" y2=\"242.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"246.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"30.0\" y1=\"216.0\" x2=\"38.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"220.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"30.0\" y1=\"190.0\" x2=\"38.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"194.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"30.0\" y1=\"164.0\" x2=\"38.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"168.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"30.0\" y1=\"138.0\" x2=\"38.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"142.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"30.0\" y1=\"112.0\" x2=\"38.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"116.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"30.0\" y1=\"86.0\" x2=\"38.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"90.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"30.0\" y1=\"60.0\" x2=\"38.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"64.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">9</text><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">10</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"287.0\" y=\"325.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">semaine</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"19.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">prix d'un kilo (€)</text><path d=\"M60.0,60.0 L86.0,99.0 L112.0,138.0 L138.0,177.0 L164.0,190.0 L190.0,190.0 L216.0,151.0 L242.0,86.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"56.0\" x2=\"64.0\" y2=\"64.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"56.0\" y1=\"64.0\" x2=\"64.0\" y2=\"56.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"95.0\" x2=\"90.0\" y2=\"103.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"103.0\" x2=\"90.0\" y2=\"95.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"108.0\" y1=\"134.0\" x2=\"116.0\" y2=\"142.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"108.0\" y1=\"142.0\" x2=\"116.0\" y2=\"134.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"173.0\" x2=\"142.0\" y2=\"181.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"181.0\" x2=\"142.0\" y2=\"173.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"186.0\" x2=\"168.0\" y2=\"194.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"194.0\" x2=\"168.0\" y2=\"186.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"186.0\" y1=\"186.0\" x2=\"194.0\" y2=\"194.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"186.0\" y1=\"194.0\" x2=\"194.0\" y2=\"186.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"212.0\" y1=\"147.0\" x2=\"220.0\" y2=\"155.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"212.0\" y1=\"155.0\" x2=\"220.0\" y2=\"147.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"238.0\" y1=\"82.0\" x2=\"246.0\" y2=\"90.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"238.0\" y1=\"90.0\" x2=\"246.0\" y2=\"82.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"288.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K040",
+          "statement": "Combien coûte un kilo de cerises la semaine 2 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 7.5,
+            "unit": "€",
+            "accepted": [
+              "7,50 €",
+              "7,50",
+              "7,5 €",
+              "7 € 50",
+              "7€50",
+              "7.50"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On part de 2 sur l'axe horizontal et on monte jusqu'à la courbe.",
+            "Le point est au milieu, entre 7 € et 8 € : un kilo coûte **7,50 €**."
+          ],
+          "hint": "Le point de la semaine 2 est entre deux graduations : laquelle est juste au-dessous, laquelle au-dessus ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "D017",
+          "statement": "La semaine 2, la mère de Hugo achète 1 kg de cerises et une barquette de fraises. Elle paie avec un billet de 20 €. Combien Mme Diallo lui rend-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8.65,
+            "unit": "€",
+            "accepted": [
+              "8,65 €",
+              "8,65",
+              "8 € 65",
+              "8€65",
+              "8.65"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La semaine 2, un kilo de cerises coûte 7,50 € (courbe).",
+            "On pose l'addition : 7,50 + 3,85 = 11,35. Elle doit payer 11,35 €.",
+            "On pose la soustraction : 20,00 − 11,35 = 8,65.",
+            "Mme Diallo lui rend **8,65 €**."
+          ],
+          "hint": "Calcule d'abord ce que la mère de Hugo doit payer."
+        },
+        {
+          "key": "q3",
+          "skill_id": "B007",
+          "statement": "La semaine 5, Mme Diallo vend 39 kg de cerises. Combien d'euros reçoit-elle pour ces cerises ?",
+          "type": "numerique",
+          "answer": {
+            "value": 156,
+            "unit": "€",
+            "accepted": [
+              "156 €",
+              "156 euros",
+              "156€"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La semaine 5, un kilo coûte 4 € (courbe).",
+            "39 kg à 4 € le kilo : on calcule 39 × 4. 30 × 4 = 120 et 9 × 4 = 36, donc 39 × 4 = 156.",
+            "Mme Diallo reçoit **156 €**."
+          ],
+          "hint": "Lis d'abord le prix d'un kilo la semaine 5."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K040",
+          "statement": "Pendant quelle période le prix d'un kilo de cerises a-t-il augmenté ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "De la semaine 1 à la semaine 4",
+              "misconception": "L'élève lit la courbe de droite à gauche : de la semaine 1 à la semaine 4, le prix descend de 9 € à 4,50 €."
+            },
+            {
+              "key": "b",
+              "text": "De la semaine 6 à la semaine 8",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "De la semaine 5 à la semaine 6",
+              "misconception": "L'élève confond un palier et une hausse : le prix reste à 4 € ces deux semaines."
+            },
+            {
+              "key": "d",
+              "text": "De la semaine 4 à la semaine 5",
+              "misconception": "L'élève voit la courbe changer et croit qu'elle monte ; le prix passe de 4,50 € à 4 €, il baisse."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Quand le prix augmente, la courbe monte de gauche à droite.",
+            "De la semaine 1 à la semaine 5, la courbe descend ; de la semaine 5 à la semaine 6, elle reste à 4 €.",
+            "De la semaine 6 à la semaine 8, elle monte : 4 €, puis 5,50 €, puis 8 €.",
+            "Le prix a augmenté **de la semaine 6 à la semaine 8**."
+          ],
+          "hint": "Cherche la partie de la courbe qui monte quand on va vers la droite."
+        },
+        {
+          "key": "q5",
+          "skill_id": "K040",
+          "statement": "Hugo dit que les cerises sont « bon marché » quand un kilo coûte moins de 6 €. Pendant combien de semaines les cerises ont-elles été bon marché ?",
+          "type": "numerique",
+          "answer": {
+            "value": 4,
+            "accepted": [
+              "4 semaines",
+              "quatre",
+              "quatre semaines"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On lit le prix de chaque semaine : 9 € ; 7,50 € ; 6 € ; 4,50 € ; 4 € ; 4 € ; 5,50 € ; 8 €.",
+            "Moins de 6 € : semaine 4 (4,50 €), semaine 5 (4 €), semaine 6 (4 €) et semaine 7 (5,50 €).",
+            "La semaine 3, le kilo coûte exactement 6 € : ce n'est pas moins de 6 €.",
+            "Les cerises ont été bon marché pendant **4 semaines**."
+          ],
+          "hint": "Trace dans ta tête une ligne à 6 € : quels points de la courbe sont au-dessous ?"
         }
       ],
       "review_status": "relu_agent",

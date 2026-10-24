@@ -1,0 +1,154 @@
+{
+  "id": "SX-E026-03",
+  "skill_id": "E026",
+  "skill_ids": [
+    "E026",
+    "G013",
+    "K038"
+  ],
+  "school_level": "CM1",
+  "title": "Les tartes de la boulangerie",
+  "contexte": "M. Lemoine est boulanger. Ses tartes aux pommes sont toutes rondes. La petite tarte a un rayon de 6 cm et coûte 5 €. La grande tarte a un rayon 2 fois plus grand que celui de la petite, et elle coûte 13 €.\n\nPour chaque grande tarte, M. Lemoine étale toujours 350 g de pâte. Une tarte cuit en 40 minutes, et son four peut cuire 3 tartes en même temps. La boulangerie est fermée le lundi.\n\nLe diagramme donne le nombre de grandes tartes vendues chaque jour de la semaine dernière. M. Lemoine prépare juste les grandes tartes commandées par ses clients : il les vend toutes, et il n'en prépare aucune autre.",
+  "image": "figures/SX-E026-03",
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G013",
+      "statement": "Quel est le diamètre de la petite tarte ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12,
+        "unit": "cm",
+        "accepted": [
+          "12 cm",
+          "12 centimètres",
+          "12cm"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le diamètre d'un cercle mesure 2 fois son rayon.",
+        "Le rayon de la petite tarte mesure 6 cm : 2 × 6 = 12.",
+        "Le diamètre de la petite tarte mesure **12 cm**."
+      ],
+      "hint": "Le diamètre traverse tout le cercle en passant par son centre."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K038",
+      "statement": "Combien de grandes tartes M. Lemoine a-t-il vendues samedi et dimanche, ensemble ?",
+      "type": "numerique",
+      "answer": {
+        "value": 34,
+        "accepted": [
+          "34 tartes",
+          "34 grandes tartes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le diagramme est gradué de 2 en 2.",
+        "La barre du samedi s'arrête à 24, celle du dimanche à 10.",
+        "24 + 10 = 34 : M. Lemoine a vendu **34 grandes tartes** ces deux jours."
+      ],
+      "hint": "Lis la hauteur de chacune des deux barres, sur l'axe gradué de 2 en 2."
+    },
+    {
+      "key": "q3",
+      "skill_id": "E026",
+      "statement": "Vrai ou faux : samedi, M. Lemoine a étalé 2 fois plus de pâte pour ses grandes tartes que mardi.",
+      "type": "vrai_faux",
+      "answer": {
+        "value": true
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le diagramme donne 24 grandes tartes vendues samedi et 12 mardi, et M. Lemoine prépare exactement les grandes tartes qu'il vend. 2 × 12 = 24 : il a préparé 2 fois plus de grandes tartes samedi.",
+        "Chaque grande tarte demande toujours 350 g de pâte : 2 fois plus de tartes, donc 2 fois plus de pâte.",
+        "L'affirmation est **vraie**."
+      ],
+      "hint": "Combien de pâte faut-il pour une grande tarte ? Est-ce toujours la même quantité ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "E026",
+      "statement": "M. Lemoine doit cuire 3 tartes. Lui faut-il 3 fois plus de temps que pour en cuire une seule ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Non : les 3 tartes cuisent en même temps, en 40 minutes.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Non : il lui faut 3 fois moins de temps.",
+          "misconception": "L'élève croit que le temps diminue quand il y a plus de tartes : un four plein ne cuit pas plus vite."
+        },
+        {
+          "key": "c",
+          "text": "Oui : 3 fois plus de tartes, donc 3 fois plus de temps.",
+          "misconception": "L'élève applique « 3 fois plus » sans lire que le four cuit 3 tartes en même temps."
+        },
+        {
+          "key": "d",
+          "text": "Oui, car chaque tarte demande ses 40 minutes.",
+          "misconception": "L'élève fait cuire les tartes l'une après l'autre, alors que le four en cuit 3 ensemble."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Une tarte seule cuit en 40 minutes.",
+        "Le four cuit 3 tartes en même temps : les 3 tartes cuisent ensemble, en 40 minutes, comme une seule.",
+        "3 fois plus de tartes ne demandent pas 3 fois plus de temps : le temps de cuisson n'est pas proportionnel au nombre de tartes.",
+        "**Non : les 3 tartes cuisent en même temps, en 40 minutes.**"
+      ],
+      "hint": "Relis combien de tartes le four peut cuire en même temps."
+    },
+    {
+      "key": "q5",
+      "skill_id": "E026",
+      "statement": "Le rayon de la grande tarte est 2 fois plus grand que celui de la petite. La grande tarte coûte-t-elle 2 fois plus cher que la petite ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Oui : rayon 2 fois plus grand, donc prix 2 fois plus grand.",
+          "misconception": "L'élève croit que le prix est proportionnel au rayon, sans regarder les prix du boulanger."
+        },
+        {
+          "key": "b",
+          "text": "Oui, car 13 € est le double de 5 €.",
+          "misconception": "Calcul faux : le double de 5 € est 10 €, pas 13 €."
+        },
+        {
+          "key": "c",
+          "text": "Non : elle coûte 2 fois moins cher.",
+          "misconception": "L'élève confond « 2 fois plus » et « 2 fois moins » : 13 € est plus que 5 €."
+        },
+        {
+          "key": "d",
+          "text": "Non : 2 fois 5 €, c'est 10 €, et la grande tarte coûte 13 €.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Si le prix était 2 fois plus grand, la grande tarte coûterait 2 fois 5 €, c'est-à-dire 10 €.",
+        "Elle coûte 13 €, et non 10 € : son prix n'est pas 2 fois celui de la petite.",
+        "Le rayon devient 2 fois plus grand, mais pas le prix : le prix n'est pas proportionnel au rayon.",
+        "**Non : 2 fois 5 €, c'est 10 €, et la grande tarte coûte 13 €.**"
+      ],
+      "hint": "Calcule ce que coûterait la grande tarte si son prix était 2 fois celui de la petite."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen première année, La proportionnalité : « Identifier une situation de proportionnalité »"
+}

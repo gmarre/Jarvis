@@ -1,0 +1,122 @@
+{
+  "id": "SX-K039-02",
+  "skill_id": "K039",
+  "skill_ids": [
+    "K039",
+    "P009",
+    "B007"
+  ],
+  "school_level": "CM1",
+  "title": "Le pluviomètre de l'école",
+  "contexte": "Depuis la rentrée, les CM1 relèvent chaque matin le pluviomètre de l'école. À la fin de chaque mois, ils additionnent leurs relevés. Le diagramme donne la hauteur de pluie tombée chaque mois, en millimètres.\n\nLa météo de la région dit qu'un mois est « très pluvieux » quand il y tombe **plus de 85 mm** de pluie.\n\nSur le toit du préau, une cuve récupère l'eau de pluie : chaque millimètre de pluie y fait entrer 24 L d'eau. La station météo de l'école a été installée il y a 3 ans.",
+  "image": "figures/SX-K039-02",
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Combien de millimètres de pluie sont tombés en janvier ?",
+      "type": "numerique",
+      "answer": {
+        "value": 55,
+        "unit": "mm",
+        "accepted": [
+          "55 mm",
+          "55 millimètres",
+          "55mm"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "L'axe vertical est gradué de 10 en 10.",
+        "La barre de janvier s'arrête au milieu, entre 50 et 60 : elle vaut **55 mm**."
+      ],
+      "hint": "Regarde où s'arrête la barre de janvier, entre deux graduations."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P009",
+      "statement": "Lou affirme : « En octobre, il est tombé plus de 1 dm de pluie. » Vrai ou faux ?",
+      "type": "vrai_faux",
+      "answer": {
+        "value": false
+      },
+      "points": 2,
+      "solution_steps": [
+        "1 dm = 10 cm et 1 cm = 10 mm : 1 dm = 100 mm.",
+        "En octobre, la barre s'arrête à 95 mm, et 95 < 100.",
+        "L'affirmation est **fausse** : il est tombé moins de 1 dm de pluie en octobre."
+      ],
+      "hint": "Combien de millimètres y a-t-il dans 1 dm ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "B007",
+      "statement": "Combien de litres d'eau la cuve a-t-elle reçus en janvier ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1320,
+        "unit": "L",
+        "accepted": [
+          "1 320 L",
+          "1320 L",
+          "1 320 litres",
+          "1320 litres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "En janvier, il est tombé 55 mm de pluie, et chaque millimètre fait entrer 24 L : on calcule 55 × 24.",
+        "On pose la multiplication : 55 × 4 = 220, puis 55 × 20 = 1 100 (on décale d'un rang).",
+        "220 + 1 100 = 1 320 : la cuve a reçu **1 320 L** d'eau."
+      ],
+      "hint": "Chaque millimètre de pluie donne 24 L : pose la multiplication."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K039",
+      "statement": "Combien de mois « très pluvieux » y a-t-il eu de septembre à février ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2,
+        "accepted": [
+          "2 mois",
+          "deux",
+          "deux mois"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Hauteurs lues : septembre 75 mm, octobre 95 mm, novembre 115 mm, décembre 85 mm, janvier 55 mm, février 40 mm.",
+        "Un mois très pluvieux a plus de 85 mm : octobre (95) et novembre (115).",
+        "Décembre a exactement 85 mm : ce n'est pas plus de 85 mm.",
+        "Il y a eu **2 mois** très pluvieux."
+      ],
+      "hint": "Compare chaque barre à 85 mm. « Plus de 85 » veut-il dire 85 compris ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "K039",
+      "statement": "De combien de millimètres la pluie tombée de septembre à novembre dépasse-t-elle la pluie tombée de décembre à février ?",
+      "type": "numerique",
+      "answer": {
+        "value": 105,
+        "unit": "mm",
+        "accepted": [
+          "105 mm",
+          "105 millimètres",
+          "105mm"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "De septembre à novembre : 75 + 95 + 115 = 285 mm.",
+        "De décembre à février : 85 + 55 + 40 = 180 mm.",
+        "285 − 180 = 105 : la pluie de septembre à novembre dépasse de **105 mm** celle de décembre à février."
+      ],
+      "hint": "Calcule d'abord le total de chaque période de trois mois."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen première année, Organisation et gestion de données : « Résoudre des problèmes en une ou plusieurs étapes en utilisant les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+}

@@ -1,0 +1,155 @@
+{
+  "id": "SX-A012-02",
+  "skill_id": "A012",
+  "skill_ids": [
+    "A012",
+    "K037",
+    "P014"
+  ],
+  "school_level": "CM1",
+  "title": "Les navettes du parc",
+  "contexte": "Au parc des Grands Chênes, une petite navette électrique conduit les visiteurs de l'entrée jusqu'au lac. La première navette de l'après-midi part de l'arrêt de l'entrée à 14 h 00. Ensuite, une navette part toutes les 8 minutes, tout l'après-midi. Le trajet jusqu'au lac dure 20 minutes.\n\nMardi, le gardien a noté l'heure d'arrivée de quatre familles à l'arrêt de l'entrée, et le nombre de personnes de chaque famille.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Famille} & \\text{Arrivée} & \\text{Personnes} \\\\ \\hline \\text{Roux} & 14\\text{ h }36 & 5 \\\\ \\hline \\text{Petit} & 14\\text{ h }28 & 2 \\\\ \\hline \\text{Garnier} & 14\\text{ h }50 & 6 \\\\ \\hline \\text{Diallo} & 14\\text{ h }40 & 3 \\\\ \\hline \\end{array}$$\n\nChaque famille monte dans la première navette qui part après son arrivée. Si une navette part à la minute même où la famille arrive, la famille monte dedans sans attendre.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K037",
+      "statement": "Dans le tableau, à quelle heure la famille Petit arrive-t-elle à l'arrêt ?",
+      "type": "texte",
+      "answer": {
+        "value": "14 h 28",
+        "accepted": [
+          "14h28",
+          "14 h 28 min",
+          "14 heures 28",
+          "14 heures 28 minutes",
+          "à 14 h 28",
+          "à 14h28"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On cherche la ligne « Petit », puis la colonne « Arrivée ».",
+        "La case où elles se croisent contient **14 h 28**."
+      ],
+      "hint": "Pose un doigt sur la ligne de la famille Petit et un autre sur la colonne de l'heure d'arrivée."
+    },
+    {
+      "key": "q2",
+      "skill_id": "A012",
+      "statement": "Une seule des quatre familles monte dans une navette sans attendre. Laquelle ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La famille Roux",
+          "misconception": "36 est dans la table de 4 (4 × 9 = 36) : l'élève croit qu'un multiple de 4 est toujours un multiple de 8. Or 8 × 4 = 32 et 8 × 5 = 40 : aucune navette ne part à 14 h 36."
+        },
+        {
+          "key": "b",
+          "text": "La famille Petit",
+          "misconception": "28 se termine par 8 : l'élève croit qu'un nombre qui finit par 8 est un multiple de 8. Or 8 × 3 = 24 et 8 × 4 = 32 : aucune navette ne part à 14 h 28."
+        },
+        {
+          "key": "c",
+          "text": "La famille Garnier",
+          "misconception": "50 se termine par 0, comme 40 = 8 × 5 : l'élève croit qu'un nombre qui finit par 0 est un multiple de 8. Or 8 × 6 = 48 et 8 × 7 = 56 : aucune navette ne part à 14 h 50."
+        },
+        {
+          "key": "d",
+          "text": "La famille Diallo",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les navettes partent 0, 8, 16, 24… minutes après 14 h 00 : entre 14 h 00 et 15 h 00, une navette part quand le nombre de minutes est un multiple de 8.",
+        "Les multiples de 8 jusqu'à 56 sont : 0 ; 8 ; 16 ; 24 ; 32 ; 40 ; 48 ; 56.",
+        "Roux arrive à 36 minutes, Petit à 28, Garnier à 50 : aucun de ces nombres n'est un multiple de 8. Diallo arrive à 40 minutes, et 40 = 8 × 5 est un multiple de 8.",
+        "La famille **Diallo** monte sans attendre, dans la navette de 14 h 40."
+      ],
+      "hint": "Compte de 8 en 8 à partir de 0 : ce sont les minutes où une navette part."
+    },
+    {
+      "key": "q3",
+      "skill_id": "A012",
+      "statement": "Combien de minutes la famille Petit attend-elle à l'arrêt avant de monter dans une navette ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4,
+        "unit": "min",
+        "accepted": [
+          "4 min",
+          "4 minutes",
+          "4 mn",
+          "quatre minutes"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La famille Petit arrive à 14 h 28 (tableau), c'est-à-dire 28 minutes après 14 h 00.",
+        "28 n'est pas un multiple de 8 : 8 × 3 = 24 et 8 × 4 = 32. La navette de 14 h 24 est déjà partie.",
+        "Le multiple de 8 suivant est 32 : la famille Petit monte dans la navette de 14 h 32.",
+        "De 14 h 28 à 14 h 32, elle attend **4 minutes**."
+      ],
+      "hint": "Cherche le premier multiple de 8 qui vient après le nombre de minutes de son arrivée."
+    },
+    {
+      "key": "q4",
+      "skill_id": "P014",
+      "statement": "La famille Garnier ressort du parc à 16 h 35. Combien de minutes se sont écoulées depuis son arrivée à l'arrêt de l'entrée ?",
+      "type": "numerique",
+      "answer": {
+        "value": 105,
+        "unit": "min",
+        "accepted": [
+          "105 min",
+          "105 minutes",
+          "105 mn"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La famille Garnier est arrivée à 14 h 50 (tableau).",
+        "De 14 h 50 à 15 h 00 : 10 minutes. De 15 h 00 à 16 h 00 : 1 heure, soit 60 minutes. De 16 h 00 à 16 h 35 : 35 minutes.",
+        "10 + 60 + 35 = 105 : il s'est écoulé **105 minutes**."
+      ],
+      "hint": "Avance de 14 h 50 jusqu'à 15 h 00, puis heure par heure."
+    },
+    {
+      "key": "q5",
+      "skill_id": "A012",
+      "statement": "Hugo arrive à l'arrêt de l'entrée à 15 h 02. À quelle heure part la navette dans laquelle il monte ?",
+      "type": "texte",
+      "answer": {
+        "value": "15 h 04",
+        "accepted": [
+          "15h04",
+          "15 h 4",
+          "15h4",
+          "15 heures 4",
+          "15 heures 04",
+          "15 h 04 min",
+          "15 heures 4 minutes",
+          "à 15 h 04",
+          "à 15h04"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Une navette part quand le nombre de minutes écoulées depuis 14 h 00 est un multiple de 8.",
+        "15 h 02, c'est 60 + 2 = 62 minutes après 14 h 00.",
+        "60 n'est pas un multiple de 8 (8 × 7 = 56 et 8 × 8 = 64) : aucune navette ne part à 15 h 00, et on ne recommence pas à compter à 15 h 00.",
+        "62 et 63 ne sont pas des multiples de 8 ; 64 = 8 × 8 en est un.",
+        "La navette part 64 minutes après 14 h 00, soit 60 + 4 : à **15 h 04**."
+      ],
+      "hint": "Combien de minutes se sont écoulées entre 14 h 00 et 15 h 02 ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen première année, Les nombres entiers : « Savoir déterminer si un nombre entier donné est un multiple d'un nombre entier inférieur ou égal à 10 »"
+}
