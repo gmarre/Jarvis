@@ -44,6 +44,7 @@ python scripts/merge_dag.py --mindmaps _travail/etape<M>_mm_<X>.json --apply
 python scripts/merge_defis.py ...     python scripts/merge_super.py ...
 python scripts/set_review_status.py --status relu_agent --skill <id>      (chaque compétence relue)
 python scripts/set_review_status.py --status relu_agent --cartes <MM-...>
+python scripts/set_review_status.py --defis --status relu_agent --skill <id>   (défis relus ; idem --super)
 python scripts/validate_content.py
 python scripts/build_review_sheet.py     (anomalies de coordination, à regarder)
 python scripts/contenu.py export-app

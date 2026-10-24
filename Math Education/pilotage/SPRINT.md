@@ -6,16 +6,17 @@
 
 ## Reste à faire
 
-- [ ] Arbitrage d'ouverture avec Gauthier (questions ci-dessous).
-- [ ] Inventaire : super exercices et cartes défi par classe et par domaine, trous par rapport à l'objectif de volume (J, K, L en priorité).
+- [x] Arbitrage d'ouverture : délégation reconduite, statuts « brouillon » vérifiés d'abord (`DECISIONS.md`, 24/10).
+- [x] Statuts : 337 cartes défi et 102 super exercices vérifiés dans les archives et passés en `relu_agent` ; `set_review_status.py --defis / --super`.
+- [x] Inventaire : cartes défi complètes (4 à 6 pour les 331 compétences, J, K, L compris). Super exercices : 1 par compétence ; en comptant chaque domaine d'une question, 22 cases (classe, domaine) sous 4, surtout CE1 à 6e et K, L, E, C, D.
+- [ ] Plan des lots à valider avec Gauthier (volume, comptage).
 - [ ] Brief et lots (super exercices de fin de cycle, cartes défi manquantes), rédaction, relecture indépendante, fusion.
 - [ ] Bilan qualité, briefs en modèles (`consigne_*_etape11.md`), `_travail/` archivé.
 - [ ] Publication (`scripts/publier.py --apply`), `node supabase/tests/comparer-correction.mjs` sur les domaines touchés, compteurs dans `ETAT.md` et `CLAUDE.md` ; clôture (skill `cloture-sprint`).
 
 ## Questions ouvertes pour Gauthier
 
-1. Délégation des arbitrages de contenu reconduite pour l'étape 11, comme aux étapes 9 et 10 ?
-2. Statuts « brouillon » oubliés (337 cartes défi, 102 super exercices, `DECISIONS.md`) : les vérifier et les passer en « relu » dans ce sprint, avant l'inventaire ?
+1. Comptage de l'objectif « 4 à 5 par classe et par domaine » : un super exercice compte pour chaque domaine dont il a une question (environ 30 nouveaux), ou seulement pour le domaine de sa compétence porteuse (80 à 126 nouveaux) ?
 
 ## Blocages
 

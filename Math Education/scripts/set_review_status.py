@@ -1,5 +1,6 @@
 r"""
-Fait passer des exercices (ou des cartes mentales) d'un etat de relecture a un autre.
+Fait passer des exercices (ou des cartes mentales, des cartes defi, des super
+exercices) d'un etat de relecture a un autre.
 
 Etats, dans l'ordre impose par la roadmap :
     brouillon -> relu_agent -> relu_humain -> valide
@@ -28,6 +29,10 @@ Valider quelques exercices nommes :
 Marquer tout le lot comme relu par l'agent, puis synchroniser l'app :
     python .\scripts\set_review_status.py --status relu_agent --all --sync-app
 
+Marquer relues les cartes defi d'une competence, ou des super exercices nommes :
+    python .\scripts\set_review_status.py --defis --status relu_agent --skill F067
+    python .\scripts\set_review_status.py --super --status relu_agent SX-G011-01
+
 Voir l'etat d'avancement de la relecture :
     python .\scripts\set_review_status.py --stats
 """
@@ -46,14 +51,23 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 ORDER = ["brouillon", "relu_agent", "relu_humain", "valide"]
 RANK = {s: i for i, s in enumerate(ORDER)}
 
-# Cle de la liste dans la structure rendue par contenu.charger().
-TARGETS = {"exercices": "exercises", "cartes": "mindmaps"}
+# Cle de la liste dans la structure chargee par contenu.py.
+TARGETS = {"exercices": "exercises", "cartes": "mindmaps", "defis": "flashcards", "super": "super"}
+
+
+def charger_cible(label: str) -> dict:
+    """Structure {"metadata", <liste>} de la cible ; defis et super ont leurs propres fichiers."""
+    if label == "defis":
+        return contenu.charger_defis()
+    if label == "super":
+        return contenu.charger_super()
+    _, exos, cartes = contenu.charger()
+    return exos if label == "exercices" else cartes
 
 
 def show_stats() -> None:
-    dag, exos, cartes = contenu.charger()
     for label, key in TARGETS.items():
-        data = exos if key == "exercises" else cartes
+        data = charger_cible(label)
         items = data[key]
         counts = {s: 0 for s in ORDER}
         for it in items:
@@ -85,7 +99,10 @@ def main() -> int:
     p.add_argument("--status", choices=ORDER, help="Nouvel etat")
     p.add_argument("--skill", help="Traiter tous les exercices d'une competence, ex. C012")
     p.add_argument("--all", action="store_true", help="Traiter tout le fichier")
-    p.add_argument("--cartes", action="store_true", help="Agir sur mindmaps.json au lieu de exercises.json")
+    cible = p.add_mutually_exclusive_group()
+    cible.add_argument("--cartes", action="store_true", help="Agir sur les cartes mentales au lieu des exercices")
+    cible.add_argument("--defis", action="store_true", help="Agir sur les cartes defi")
+    cible.add_argument("--super", action="store_true", help="Agir sur les super exercices")
     p.add_argument("--sync-app", action="store_true", help="Recopier le resultat dans src/content de l'application")
     p.add_argument("--dry-run", action="store_true", help="Afficher ce qui serait fait, sans rien ecrire")
     p.add_argument("--force", action="store_true", help="Autoriser un saut d'etape (brouillon vers valide)")
@@ -101,9 +118,10 @@ def main() -> int:
     if not (args.ids or args.skill or args.all):
         p.error("preciser des identifiants, ou --skill, ou --all")
 
-    key = TARGETS["cartes" if args.cartes else "exercices"]
+    label = "cartes" if args.cartes else "defis" if args.defis else "super" if args.super else "exercices"
+    key = TARGETS[label]
     dag, exos, cartes = contenu.charger()
-    data = cartes if args.cartes else exos
+    data = {"exercices": exos, "cartes": cartes}.get(label) or charger_cible(label)
     items = data[key]
     by_id = {it["id"]: it for it in items}
 
@@ -159,9 +177,14 @@ def main() -> int:
         global_status = ORDER[min(RANK[it["review_status"]] for it in items)]
         # Seul le schema des exercices prevoit metadata.review_status : l'ecrire
         # dans mindmaps.json rendait le fichier invalide (etape 1, domaine B).
-        if not args.cartes:
+        if label == "exercices":
             data["metadata"]["review_status"] = global_status
-        contenu.ecrire(dag, exos, cartes)
+        if label == "defis":
+            contenu.ecrire_defis(data)
+        elif label == "super":
+            contenu.ecrire_super(data)
+        else:
+            contenu.ecrire(dag, exos, cartes)
         print(f"\n{len(modifies)} element(s) modifie(s).")
         print(f"Etat global du fichier : {global_status}")
 

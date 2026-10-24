@@ -21,7 +21,6 @@
 
 **Bloc A (contenu)**
 - Le programme du CP emploie `<` et `>` alors que le DAG les introduit au CE1 (A006) : à trancher avec la reprise du domaine A (sprint A5).
-- **Statuts « brouillon » oubliés** (relevé le 24/10/2026) : 337 cartes défi (B, F, G, P) et 102 super exercices (C, D, E, G, P) sont publiés au statut « brouillon » alors que `ETAT.md` dit tout relu ; probablement un changement de statut manqué lors de fusions anciennes. *Recommandation :* vérifier dans les rapports archivés de `_travail/archive/` qu'ils ont été relus, puis les passer en « relu » (`scripts/set_review_status.py`) ; relire ceux sans trace.
 
 **Business**
 - Les **8 hypothèses du business plan** (`Management de Projet/Business_plan.md`, §9).
@@ -165,5 +164,9 @@
   8. Lien L036 ← A011 (pair, impair), relevé par le rédacteur des défis D10c.
   5. `diagramme_circulaire` sans option de couleur par secteur : les roues portent des noms (fruits, animaux) ; option à ajouter si les cartes ou les super exercices en ont besoin.
 - 24/10/2026 : feu vert de Gauthier pour redéployer `corriger` (v19) et `rendre-super` (v5), bloqués par le classifieur de sécurité, et publier l'étape 10 (commit 84ef8b0).
+- 24/10/2026 : étape 11, délégation reconduite pour tous les arbitrages ; les statuts « brouillon » oubliés sont vérifiés et passés en « relu » en début de sprint, avant l'inventaire (Gauthier).
+- 24/10/2026, étape 11, statuts « brouillon » oubliés. CP :
+  1. Les 337 cartes défi (lots C3, F5, F43 de l'étape 7 ; D8b, D8c, D8d de l'étape 8) et les 102 super exercices (C2, D, E, G1, G2 du 20/10 ; S8e, S8f) ont tous leurs correctifs de relecture dans `_travail/archive/` et leur bilan dans `qualite/` (06s, 07, 08). Le contenu publié est la copie corrigée du relecteur, à six écarts près, revus un par un : espaces fines et « 24,50 € » (SX-C008, D006, D022, D026), « autour de 3,3 kg » (SX-D022), FC-F067-01 (variante juste du correctif) et SX-G011-01 (étape du corrigé reformulée, vérifiée sur le patron : la face 3 devient le dessus, opposé au 6). Aucune relecture nouvelle n'est nécessaire ; les 439 éléments passent en `relu_agent`.
+  2. `set_review_status.py` gère maintenant les cartes défi (`--defis`) et les super exercices (`--super`), pour que l'oubli ne se reproduise pas à la fusion.
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
