@@ -13,9 +13,10 @@
 - [x] Avant la rédaction de K013 et K043 (24/10) : générateurs de boîte à moustaches et d'axe tronqué volontaire ; texte alternatif de l'arbre sans nombre d'issues ; 12 bâtons (arbitrage 10).
 - [x] Exercices : 7 lots (R1 à R7), 204 exercices rédigés, relus, fusionnés, `relu_agent` (24/10) ; 17 bloquants (8,3 %), surtout des données reprises, leçons ajoutées au brief.
 - [x] Cartes mentales : MM-K-01 à MM-K-04, MM-L-01 à MM-L-03 rédigées, relues (1 bloquant), fusionnées (24/10).
-- [ ] Cartes défi (D10a à D10c) ; super exercices (S10a à S10e).
+- [x] Cartes défi : D10a à D10c, 188 cartes, relues (5 bloquants), fusionnées (24/10). Super exercices : S10a à S10e, 34, relus (7 avec bloquant), fusionnés (24/10). Lien L036 ← A011.
+- [x] Bilan `qualite/10_etape10_statistiques_probabilites.md`, briefs en modèles (`consigne_*_etape10.md`, étape 9 archivée), `_travail/` archivé ; outil `supabase/tests/comparer-correction.mjs` (24/10).
 - [ ] Déploiement vérifié de `corriger` et `rendre-super` (comparaison au code local). Codé, **pas encore déployé** : « 2, 4, 6 » et « 1,2,3 » lus comme des listes dans la forme `solutions`.
-- [ ] Publication, bilan `qualite/10_etape10_statistiques_probabilites.md`, briefs en modèles, `_travail/` archivé.
+- [ ] Publication (`scripts/publier.py --apply`), puis `node supabase/tests/comparer-correction.mjs --domaines K,L` et sur un échantillon d'anciens domaines ; compteurs dans `ETAT.md` et `CLAUDE.md` ; clôture (skill `cloture-sprint`).
 
 ## Questions ouvertes pour Gauthier
 
@@ -23,4 +24,4 @@ Aucune (délégation).
 
 ## Blocages
 
-Aucun (pas de migration : `[A-P]` couvre K et L).
+- **Déploiement de `corriger` et `rendre-super` refusé par le classifieur de sécurité** (« Production Deploy », 24/10) : il faut l'accord de Gauthier, ou une règle de permission pour `mcp__claude_ai_Supabase__deploy_edge_function`. La publication attend ce déploiement.

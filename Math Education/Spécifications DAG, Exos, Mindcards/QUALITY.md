@@ -20,3 +20,4 @@
 | `qualite/07_etape7_calcul_litteral.md` | Étapes 7 et 7 bis : calcul littéral, pensée algébrique du cycle 3 |
 | `qualite/08_etape8_geometrie_grandeurs.md` | Étape 8 : géométrie et grandeurs du cycle 4 |
 | `qualite/09_etape9_proportionnalite_fonctions.md` | Étape 9 : proportionnalité du cycle 4 et fonctions |
+| `qualite/10_etape10_statistiques_probabilites.md` | Étape 10 : statistiques et probabilités, CE1 à 3e |
