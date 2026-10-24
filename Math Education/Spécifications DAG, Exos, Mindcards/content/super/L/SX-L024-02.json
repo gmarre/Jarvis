@@ -1,0 +1,102 @@
+{
+  "id": "SX-L024-02",
+  "skill_id": "L024",
+  "skill_ids": [
+    "L024",
+    "J040",
+    "E039"
+  ],
+  "school_level": "3e",
+  "title": "Les graines du potager",
+  "contexte": "Le club jardinage veut savoir quelle part des graines d'un sachet germent. Personne ne peut le calculer à l'avance : les élèves sèment des graines et observent.\n\n**Document 1 : les tomates.** Le club a semé 1 200 graines de tomates, par séries de 100 ou de 200. Après chaque série, il calcule la fréquence des graines qui ont germé depuis la première graine semée. Sur le graphique, chaque point indique cette fréquence, en ordonnée, pour le nombre total de graines semées jusque-là, en abscisse.\n\n**Document 2 : les poivrons.** Sur 1 500 graines de poivrons semées, 1 020 ont germé.\n\nLes semis ont lieu dans la serre du collège, de février à avril.",
+  "image": "figures/SX-L024-02",
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "J040",
+      "statement": "D'après le graphique, quelle a été la plus grande fréquence de germination des tomates observée par le club ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.75,
+        "accepted": [
+          "0,75",
+          "75 %",
+          "75/100",
+          "3/4"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On cherche le point le plus haut de la ligne : c'est celui de 400 graines.",
+        "Sur l'axe vertical, une graduation vaut 0,05 : ce point est à mi-chemin entre 0,7 et 0,8.",
+        "La plus grande fréquence observée est **0,75**."
+      ],
+      "hint": "Cherche le point le plus haut de la ligne, puis lis son ordonnée."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E039",
+      "statement": "Parmi les graines de poivrons qui ont germé, 25 % ont donné des plants trop faibles, que le club n'a pas gardés. Combien de plants de poivrons trop faibles y a-t-il eu ?",
+      "type": "numerique",
+      "answer": {
+        "value": 255,
+        "unit": "plants",
+        "accepted": [
+          "255 plants"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "25 % de 1 020 : $1\\,020 \\div 4 = 255$.",
+        "Il y a eu **255 plants** trop faibles."
+      ],
+      "hint": "25 %, c'est le quart."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L024",
+      "statement": "Estime la probabilité qu'une graine de poivron de ce sachet germe.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.68,
+        "accepted": [
+          "0,68",
+          "68 %",
+          "68/100",
+          "1020/1500"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La fréquence de germination sur 1 500 graines, un grand nombre, est $1\\,020 \\div 1\\,500 = 0{,}68$.",
+        "Sur un grand nombre de graines, la fréquence se stabilise autour de la probabilité : on estime la probabilité à **0,68** environ. Ce n'est qu'une estimation."
+      ],
+      "hint": "Calcule la fréquence de germination sur toutes les graines semées."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L024",
+      "statement": "Le club veut obtenir environ 280 plants de tomates l'an prochain. D'après le graphique, combien de graines de tomates doit-il semer ?",
+      "type": "numerique",
+      "answer": {
+        "value": 400,
+        "unit": "graines",
+        "accepted": [
+          "400 graines",
+          "environ 400"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Avant 600 graines, la fréquence varie : 0,4 après 100 graines, 0,55 après 200, 0,75 après 400. Sur le graphique, la fréquence de germination des tomates ne bouge plus à partir de 600 graines : elle se stabilise à 0,7. On estime la probabilité de germination à 0,7.",
+        "Avec n graines, on attend environ 0,7 × n plants. On cherche n tel que 0,7 × n = 280.",
+        "$280 \\div 0{,}7 = 2\\,800 \\div 7 = 400$.",
+        "Il faut semer environ **400 graines** de tomates."
+      ],
+      "hint": "Quelle probabilité de germination le graphique permet-il d'estimer, sur le plus grand nombre de graines ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
+}

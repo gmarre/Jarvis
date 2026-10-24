@@ -1,0 +1,109 @@
+{
+  "id": "SX-K008-02",
+  "skill_id": "K008",
+  "skill_ids": [
+    "K008",
+    "E039",
+    "D006"
+  ],
+  "school_level": "3e",
+  "title": "Les kayaks du lac",
+  "contexte": "Au bord du lac, un loueur de kayaks a relevé la durée de chacune des 50 locations d'un samedi d'août, en heures entières : une heure commencée est comptée en entier.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Durée (h)} & \\text{Locations} \\\\ \\hline 1 & 4 \\\\ \\hline 2 & 8 \\\\ \\hline 3 & 10 \\\\ \\hline 4 & 15 \\\\ \\hline 5 & 6 \\\\ \\hline 6 & 4 \\\\ \\hline 7 & 3 \\\\ \\hline \\end{array}$$\n\nUne heure de location coûte 5,80 €, gilet de sauvetage compris. Le loueur possède 26 kayaks et ouvre de 9 h 30 à 19 h 30. Le tableau compte chaque location une seule fois, que le kayak soit monoplace ou biplace. Les clients paient au retour du kayak sur la plage. Pour organiser la saison prochaine, le loueur veut résumer cette série par ses quartiles.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E039",
+      "statement": "Quel pourcentage des locations ont duré 6 heures ou plus ?",
+      "type": "numerique",
+      "answer": {
+        "value": 14,
+        "unit": "%",
+        "accepted": [
+          "14 %",
+          "14%",
+          "14 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "4 + 3 = 7 locations ont duré 6 ou 7 heures.",
+        "$7 \\div 50 = 0{,}14$, soit 14 %.",
+        "**14 %** des locations ont duré 6 heures ou plus."
+      ],
+      "hint": "Compte les locations de 6 heures et celles de 7 heures, puis compare au nombre total de locations."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D006",
+      "statement": "Combien le loueur a-t-il encaissé pour les locations de 7 heures ?",
+      "type": "numerique",
+      "answer": {
+        "value": 121.8,
+        "unit": "€",
+        "accepted": [
+          "121,80 €",
+          "121,8 €",
+          "121,80",
+          "121 € 80"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "3 locations ont duré 7 heures : cela fait 3 × 7 = 21 heures de location.",
+        "$21 \\times 5{,}80 = 121{,}8$.",
+        "Le loueur a encaissé **121,80 €** pour ces locations."
+      ],
+      "hint": "Combien d'heures de location ces kayaks représentent-ils en tout ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "K008",
+      "statement": "Quel est le troisième quartile Q3 de cette série de durées ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5,
+        "unit": "h",
+        "accepted": [
+          "5 h",
+          "5 heures",
+          "Q3 vaut 5"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Effectifs cumulés croissants : 5 ; 12 ; 22 ; 37 ; 43 ; 47 ; 50.",
+        "Les trois quarts de 50 : $50 \\times 3 \\div 4 = 37{,}5$. Q3 est la plus petite valeur telle qu'au moins 37,5 durées lui soient inférieures ou égales : il en faut au moins 38, c'est la 38e valeur.",
+        "Jusqu'à 4 h, on compte 37 locations ; jusqu'à 5 h, 43 : la 38e valeur est 5, et non 4 (la 37e).",
+        "Le troisième quartile vaut **5 heures**."
+      ],
+      "hint": "Calcule les effectifs cumulés, puis les trois quarts de l'effectif total."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K008",
+      "statement": "En rangeant sa caisse, le loueur retrouve 10 locations d'une heure, faites en fin de journée, qu'il avait oublié de noter. Avec ces 10 locations, quel est le premier quartile Q1 de la série des durées du samedi ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2,
+        "unit": "h",
+        "accepted": [
+          "2 h",
+          "2 heures",
+          "Q1 vaut 2"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Avec les 10 locations retrouvées, la série compte 60 durées, et la ligne 1 h passe à 4 + 10 = 14 locations. Effectifs cumulés croissants : 14 ; 22 ; 32 ; 47 ; 53 ; 57 ; 60.",
+        "Le quart de 60 : $60 \\div 4 = 15$. Q1 est la plus petite valeur telle qu'au moins 15 durées lui soient inférieures ou égales : c'est la 15e valeur.",
+        "Les 14 premières valeurs valent 1 ; la 15e est la première qui vaut 2.",
+        "Le premier quartile vaut **2 heures**. Sans ces locations, il valait 3 heures (la 13e des 50 valeurs) : 10 valeurs ajoutées en bas de la série suffisent à le déplacer."
+      ],
+      "hint": "Refais le tableau des effectifs cumulés avec les 10 locations ajoutées."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+}

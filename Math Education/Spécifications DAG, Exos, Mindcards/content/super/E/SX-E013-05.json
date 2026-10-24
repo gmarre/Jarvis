@@ -1,0 +1,120 @@
+{
+  "id": "SX-E013-05",
+  "skill_id": "E013",
+  "skill_ids": [
+    "E013",
+    "P036",
+    "D006"
+  ],
+  "school_level": "3e",
+  "title": "Les prix du petit déjeuner",
+  "contexte": "Une association de consommateurs compare les prix de trois produits du petit déjeuner, dans le même supermarché, en janvier 2024 et en janvier 2025. Les prix sont en euros.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Produit} & \\text{2024} & \\text{2025} \\\\ \\hline \\text{Céréales (400 g)} & 3{,}60 & 4{,}23 \\\\ \\hline \\text{Lait (1 L)} & 1{,}20 & 1{,}44 \\\\ \\hline \\text{Café (250 g)} & 8{,}00 & 8{,}72 \\\\ \\hline \\end{array}$$\n\nEn 2025, le magasin a vendu 1 250 paquets de céréales en janvier. L'association publiera son enquête dans le journal de la ville, avec les prix de cinq autres magasins du quartier. Les produits sont de la même marque les deux années, leurs emballages n'ont pas changé, et les prix relevés sont ceux affichés en rayon, hors promotions.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P036",
+      "statement": "En 2024, quel était le prix d'un kilogramme de céréales ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9,
+        "unit": "€/kg",
+        "accepted": [
+          "9 €",
+          "9 € le kg",
+          "9 €/kg",
+          "9,00 €"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le paquet de 400 g, soit 0,4 kg, coûtait 3,60 €.",
+        "Prix d'un kilogramme : $3{,}60 \\div 0{,}4 = 36 \\div 4 = 9$.",
+        "Le kilogramme coûtait **9 €**."
+      ],
+      "hint": "Écris d'abord la masse du paquet en kilogrammes."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D006",
+      "statement": "Quelle somme le magasin a-t-il encaissée en janvier 2025 avec la vente des paquets de céréales ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5287.5,
+        "unit": "€",
+        "accepted": [
+          "5 287,50 €",
+          "5287,50 €",
+          "5 287,5 €",
+          "5 287,50"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "En janvier 2025, le magasin a vendu 1 250 paquets à 4,23 € l'un.",
+        "$1\\,250 \\times 4{,}23 = 5\\,287{,}5$.",
+        "Le magasin a encaissé **5 287,50 €**."
+      ],
+      "hint": "Multiplie le nombre de paquets par le prix d'un paquet en 2025."
+    },
+    {
+      "key": "q3",
+      "skill_id": "E013",
+      "statement": "De quel pourcentage le prix du paquet de céréales a-t-il augmenté entre 2024 et 2025 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 17.5,
+        "unit": "%",
+        "accepted": [
+          "17,5 %",
+          "17,5%",
+          "17,5 pour cent"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La hausse est de 4,23 − 3,60 = 0,63 €.",
+        "On la compare au prix de 2024 : $0{,}63 \\div 3{,}60 = 0{,}175$, soit 17,5 %.",
+        "Autre façon : $4{,}23 \\div 3{,}60 = 1{,}175$, coefficient d'une hausse de 17,5 %.",
+        "Le prix des céréales a augmenté de **17,5 %**."
+      ],
+      "hint": "Divise la hausse par le prix de 2024."
+    },
+    {
+      "key": "q4",
+      "skill_id": "E013",
+      "statement": "Entre le lait et le café, lequel a le plus augmenté en pourcentage entre 2024 et 2025 ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le lait",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Le café",
+          "misconception": "L'élève compare les hausses en euros : 0,72 € pour le café, plus que 0,24 € pour le lait. Rapportée à son prix de 8 €, la hausse du café ne fait pourtant que 9 %, contre 20 % pour le lait."
+        },
+        {
+          "key": "c",
+          "text": "On ne peut pas comparer : les deux produits n'ont pas le même prix",
+          "misconception": "L'élève croit qu'on ne compare des hausses que pour des prix égaux. C'est justement le pourcentage qui rapporte chaque hausse à son prix de départ et permet de comparer."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Lait : hausse de 1,44 − 1,20 = 0,24 €, et $0{,}24 \\div 1{,}20 = 0{,}2$, soit 20 %.",
+        "Café : hausse de 8,72 − 8,00 = 0,72 €, et $0{,}72 \\div 8 = 0{,}09$, soit 9 %.",
+        "Le café a la plus forte hausse en euros, mais la plus faible en pourcentage : c'est **le lait** qui a le plus augmenté en pourcentage."
+      ],
+      "hint": "Calcule la hausse de chaque produit, puis compare-la à son prix de 2024."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
+}

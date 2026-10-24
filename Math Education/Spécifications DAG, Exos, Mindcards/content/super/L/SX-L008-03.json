@@ -1,0 +1,102 @@
+{
+  "id": "SX-L008-03",
+  "skill_id": "L008",
+  "skill_ids": [
+    "L008",
+    "E039",
+    "C035"
+  ],
+  "school_level": "3e",
+  "title": "Les clubs du collège",
+  "contexte": "Le collège compte 400 élèves. Parmi eux, 35 % font partie du club de théâtre, 27 % de la chorale, et 8 % font à la fois du théâtre et de la chorale. Les trois quarts des choristes sont en 6e ou en 5e.\n\nLe club d'échecs compte 52 élèves ; il se réunit à la même heure que le club de théâtre, si bien qu'aucun élève ne fait partie des deux.\n\nPour un article du journal du collège, on choisit un élève au hasard parmi les 400 : chacun a la même probabilité d'être choisi. La cotisation annuelle de chaque club est de 15 €.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E039",
+      "statement": "Combien d'élèves font partie du club de théâtre ?",
+      "type": "numerique",
+      "answer": {
+        "value": 140,
+        "unit": "élèves",
+        "accepted": [
+          "140 élèves"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "35 % de 400 : $400 \\times 0{,}35 = 140$.",
+        "**140 élèves** font du théâtre."
+      ],
+      "hint": "Calcule 35 % de 400."
+    },
+    {
+      "key": "q2",
+      "skill_id": "C035",
+      "statement": "Quelle fraction de l'ensemble des élèves du collège sont des choristes de 6e ou de 5e ? Écris-la sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "81/400",
+        "accepted": [
+          "81 / 400",
+          "162/800"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les choristes représentent 27 %, soit $\\frac{27}{100}$ des élèves.",
+        "Les trois quarts des choristes : $\\frac{3}{4} \\times \\frac{27}{100} = \\frac{81}{400}$ des élèves.",
+        "Cela fait **81/400** des élèves du collège."
+      ],
+      "hint": "Prendre les trois quarts d'une fraction, c'est la multiplier par 3/4."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L008",
+      "statement": "Quelle est la probabilité que l'élève choisi fasse du théâtre ou de la chorale ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.54,
+        "accepted": [
+          "0,54",
+          "54 %",
+          "54/100",
+          "27/50"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Notons T « l'élève fait du théâtre » et C « l'élève fait partie de la chorale » : P(T) = 0,35, P(C) = 0,27 et $P(T \\cap C) = 0{,}08$.",
+        "$P(T \\cup C) = P(T) + P(C) - P(T \\cap C) = 0{,}35 + 0{,}27 - 0{,}08 = 0{,}54$.",
+        "La probabilité est **0,54**."
+      ],
+      "hint": "Les élèves qui font les deux ne doivent être comptés qu'une fois."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L008",
+      "statement": "Quelle est la probabilité que l'élève choisi fasse du théâtre ou des échecs ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.48,
+        "accepted": [
+          "0,48",
+          "48 %",
+          "48/100",
+          "192/400"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Notons E « l'élève fait partie du club d'échecs » : $P(E) = \\frac{52}{400} = 0{,}13$.",
+        "Aucun élève ne fait à la fois du théâtre et des échecs : T et E sont incompatibles, et P(T ∩ E) = 0.",
+        "$P(T \\cup E) = P(T) + P(E) - 0 = 0{,}35 + 0{,}13 = 0{,}48$.",
+        "La probabilité est **0,48**."
+      ],
+      "hint": "Un élève peut-il faire à la fois du théâtre et des échecs ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+}

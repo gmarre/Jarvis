@@ -1,0 +1,106 @@
+{
+  "id": "SX-K013-02",
+  "skill_id": "K013",
+  "skill_ids": [
+    "K013",
+    "P027",
+    "E039"
+  ],
+  "school_level": "3e",
+  "title": "La course d'orientation",
+  "contexte": "Les élèves de 3e A et de 3e B ont couru une course d'orientation dans le parc de la ville. La 3e A compte 30 élèves, la 3e B en compte 29. Dans la 3e A, 27 élèves ont trouvé toutes les balises du parcours.\n\nLes deux boîtes à moustaches ci-dessous résument les temps de course des deux classes, en minutes, sur le même axe.\n\nLes élèves de la 3e B sont tous partis en même temps, à 14 h 20.",
+  "image": "figures/SX-K013-02",
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P027",
+      "statement": "D'après sa boîte, le dernier élève de la 3e A a mis combien de temps ? Écris cette durée en heure, avec un nombre décimal.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.95,
+        "unit": "h",
+        "accepted": [
+          "0,95 h",
+          "0,95 heure",
+          "0,95"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le temps le plus long de la 3e A est le maximum de sa boîte : 57 min.",
+        "1 h = 60 min : 57 min, c'est $\\frac{57}{60}$ h, et $57 \\div 60 = 0{,}95$.",
+        "Le dernier élève de la 3e A a mis **0,95 h**."
+      ],
+      "hint": "Le dernier élève est celui qui a mis le plus de temps ; combien de minutes y a-t-il dans une heure ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E039",
+      "statement": "Quel pourcentage des élèves de la 3e A ont trouvé toutes les balises ?",
+      "type": "numerique",
+      "answer": {
+        "value": 90,
+        "unit": "%",
+        "accepted": [
+          "90 %",
+          "90%",
+          "90 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "27 élèves sur 30 : $27 \\div 30 = 0{,}9$.",
+        "**90 %** des élèves de la 3e A ont trouvé toutes les balises."
+      ],
+      "hint": "Divise le nombre d'élèves qui ont trouvé toutes les balises par le nombre d'élèves de la classe."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K013",
+      "statement": "D'après sa boîte, environ quel pourcentage des élèves de la 3e A ont mis entre 18 et 27 minutes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 25,
+        "unit": "%",
+        "accepted": [
+          "25 %",
+          "25%",
+          "environ 25 %",
+          "un quart"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Sur la boîte de la 3e A, 18 min est le minimum et 27 min le premier quartile.",
+        "Du minimum au premier quartile, on trouve environ un quart des temps : environ **25 %** des élèves de la 3e A.",
+        "Cette moustache est courte, mais elle contient autant d'élèves que l'autre : sa longueur montre seulement que ces temps sont proches les uns des autres."
+      ],
+      "hint": "Quelle part des données trouve-t-on entre le minimum et le premier quartile ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "K013",
+      "statement": "Pour la finale, chaque classe qualifie les élèves dont le temps est inférieur ou égal à un même temps limite. Quel est le plus petit temps limite qui permet d'être sûr, d'après les boîtes, qu'au moins la moitié des élèves de chaque classe sont qualifiés ?",
+      "type": "numerique",
+      "answer": {
+        "value": 39,
+        "unit": "min",
+        "accepted": [
+          "39 min",
+          "39 minutes"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Au moins la moitié des temps d'une série sont inférieurs ou égaux à sa médiane.",
+        "Médiane de la 3e A : 33 min ; médiane de la 3e B : 39 min.",
+        "Avec 33 min, au moins la moitié de la 3e A est qualifiée, mais rien ne garantit la moitié de la 3e B, dont la médiane vaut 39 min : il faut aller jusqu'à la plus grande des deux médianes.",
+        "Le plus petit temps limite est **39 minutes**."
+      ],
+      "hint": "Quel indicateur partage une série en deux moitiés ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
+}

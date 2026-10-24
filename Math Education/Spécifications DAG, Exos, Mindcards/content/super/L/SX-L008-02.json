@@ -1,0 +1,120 @@
+{
+  "id": "SX-L008-02",
+  "skill_id": "L008",
+  "skill_ids": [
+    "L008",
+    "A016",
+    "K004"
+  ],
+  "school_level": "3e",
+  "title": "Le jeu des cartes numérotées",
+  "contexte": "Au club de jeux, Malo utilise un paquet de 40 cartes numérotées de 1 à 40. Il tire une carte au hasard, note son numéro, puis la remet dans le paquet : chaque carte a la même probabilité d'être tirée.\n\nOn appelle A l'évènement « le numéro tiré est un multiple de 4 » et B l'évènement « le numéro tiré est un multiple de 6 ». Dans le paquet, 10 cartes portent un multiple de 4, 6 cartes un multiple de 6, et 3 cartes un nombre qui est à la fois multiple de 4 et de 6.\n\nLes 16 membres du club jouent dans la salle polyvalente du collège.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A016",
+      "statement": "Laquelle de ces cartes réalise l'évènement A, mais pas l'évènement B ?",
+      "type": "qcm",
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "28 = 4 × 7 : 28 est divisible par 4, la carte 28 réalise A. La division de 28 par 6 a un reste (28 = 6 × 4 + 4) : 28 n'est pas un multiple de 6, elle ne réalise pas B.",
+        "12 est un multiple de 4 et de 6 ; 18 et 30 sont des multiples de 6 qui ne sont pas divisibles par 4.",
+        "La carte qui réalise A mais pas B est la **carte 28**."
+      ],
+      "hint": "Pour chaque carte, regarde si la division par 4, puis par 6, tombe juste.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La carte 12",
+          "misconception": "12 est bien un multiple de 4, mais c'est aussi un multiple de 6 (12 = 6 × 2) : elle réalise A et B."
+        },
+        {
+          "key": "b",
+          "text": "La carte 18",
+          "misconception": "L'élève confond les deux évènements : 18 = 6 × 3 est un multiple de 6, mais pas de 4 (18 = 4 × 4 + 2) ; elle réalise B, pas A."
+        },
+        {
+          "key": "c",
+          "text": "La carte 28",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "La carte 30",
+          "misconception": "L'élève croit que 30 est dans la table de 4 : la division de 30 par 4 a un reste, 30 = 4 × 7 + 2."
+        }
+      ]
+    },
+    {
+      "key": "q2",
+      "skill_id": "K004",
+      "statement": "Malo a fait 250 tirages. Une carte portant un multiple de 4 est sortie 68 fois. Quelle est la fréquence de l'évènement A sur ces tirages ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.272,
+        "accepted": [
+          "0,272",
+          "68/250",
+          "27,2 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Fréquence : $68 \\div 250 = 0{,}272$.",
+        "La fréquence de A sur ces 250 tirages est **0,272**."
+      ],
+      "hint": "Divise le nombre de fois où A s'est réalisé par le nombre de tirages."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L008",
+      "statement": "Quelle est la probabilité de l'évènement « A ou B » lors d'un tirage ?",
+      "type": "numerique",
+      "answer": {
+        "value": "13/40",
+        "accepted": [
+          "0,325",
+          "32,5 %",
+          "26/80"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "$P(A) = \\frac{10}{40}$, $P(B) = \\frac{6}{40}$ et $P(A \\cap B) = \\frac{3}{40}$.",
+        "On applique la relation : $P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = \\frac{10}{40} + \\frac{6}{40} - \\frac{3}{40}$.",
+        "$P(A \\cup B) = \\frac{13}{40}$, soit 0,325. Les 3 cartes communes ne sont comptées qu'une fois."
+      ],
+      "hint": "Les cartes qui sont à la fois dans A et dans B ne doivent pas être comptées deux fois."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L008",
+      "statement": "Malo invente un autre évènement D pour le même paquet. Il calcule que $P(A \\cup D) = 0{,}6$ et $P(A \\cap D) = 0{,}15$. Quelle est la probabilité de l'évènement D ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.5,
+        "accepted": [
+          "0,5",
+          "0,50",
+          "50 %",
+          "1/2",
+          "20/40"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "10 cartes sur 40 portent un multiple de 4 : $P(A) = \\frac{10}{40} = 0{,}25$.",
+        "La relation s'écrit $P(A \\cup D) + P(A \\cap D) = P(A) + P(D)$ : $0{,}6 + 0{,}15 = 0{,}25 + P(D)$.",
+        "$P(D) = 0{,}75 - 0{,}25 = 0{,}5$."
+      ],
+      "hint": "Écris la relation entre les quatre probabilités, puis isole celle que tu cherches."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+}

@@ -1,0 +1,103 @@
+{
+  "id": "SX-P038-02",
+  "skill_id": "P038",
+  "skill_ids": [
+    "P038",
+    "A031",
+    "C007"
+  ],
+  "school_level": "3e",
+  "title": "Le tube de balles de jonglage",
+  "contexte": "Au club de cirque, les balles de jonglage sont vendues par trois, dans un tube en carton. Chaque balle est une boule de 3,2 cm de rayon.\n\nLe tube est un cylindre de révolution dont l'intérieur a exactement le diamètre d'une balle, 6,4 cm, et une hauteur intérieure de 19,2 cm : les trois balles, posées l'une sur l'autre, le remplissent du fond jusqu'au couvercle.\n\nLe club compte 22 jongleurs, et un tube de trois balles coûte 8,90 €. Avant d'en commander, la trésorière veut savoir quelle part d'une boîte cubique de 6,4 cm d'arête, vendue pour une seule balle, est occupée par la balle.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A031",
+      "statement": "Combien de petits cubes de 3,2 cm d'arête faudrait-il pour remplir exactement la boîte cubique de 6,4 cm d'arête ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "unit": "cubes",
+        "accepted": [
+          "8 cubes",
+          "huit",
+          "huit cubes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "6,4 = 2 × 3,2 : le long de chaque arête de la boîte, on aligne 2 petits cubes.",
+        "La boîte se remplit avec 2 × 2 × 2 = 2³ petits cubes, c'est-à-dire **8 cubes**.",
+        "Attention : 2³ n'est pas 2 × 3 = 6."
+      ],
+      "hint": "Combien de petits cubes tiennent le long d'une arête ? Dans combien de directions ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "C007",
+      "statement": "Quelle fraction de la hauteur intérieure du tube une balle occupe-t-elle ? Écris-la sous forme simplifiée au maximum, sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "1/3",
+        "accepted": [
+          "1 / 3"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une balle occupe une hauteur égale à son diamètre, 6,4 cm, sur 19,2 cm : $\\frac{6{,}4}{19{,}2} = \\frac{64}{192}$.",
+        "192 = 3 × 64 : $\\frac{64}{192} = \\frac{64 \\times 1}{64 \\times 3} = \\frac{1}{3}$.",
+        "Une balle occupe **1/3** de la hauteur du tube."
+      ],
+      "hint": "Compare la hauteur d'une balle à celle du tube."
+    },
+    {
+      "key": "q3",
+      "skill_id": "P038",
+      "statement": "Quel est le volume d'une balle, en cm³, arrondi à l'unité ?",
+      "type": "numerique",
+      "answer": {
+        "value": 137,
+        "unit": "cm³",
+        "accepted": [
+          "137 cm³",
+          "137 cm3"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le rayon est 3,2 cm. Volume d'une boule : $\\frac{4}{3} \\times \\pi \\times r^3$.",
+        "$\\frac{4}{3} \\times \\pi \\times 32{,}768 \\approx 137{,}26$ ; avec 3,14 pour π, on trouve environ 137,19.",
+        "Le volume d'une balle est d'environ **137 cm³**."
+      ],
+      "hint": "Utilise le rayon, et non le diamètre."
+    },
+    {
+      "key": "q4",
+      "skill_id": "P038",
+      "statement": "Une balle est rangée seule dans une boîte cubique de 6,4 cm d'arête. Quel pourcentage du volume de la boîte la balle occupe-t-elle ? Arrondis à l'unité.",
+      "type": "numerique",
+      "answer": {
+        "value": 52,
+        "unit": "%",
+        "accepted": [
+          "52 %",
+          "52%",
+          "52 pour cent"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Volume de la boîte : $6{,}4^3 = 262{,}144$ cm³.",
+        "Volume de la balle : $\\frac{4}{3} \\times \\pi \\times 3{,}2^3 \\approx 137{,}26$ cm³.",
+        "Pourcentage : $137{,}26 \\div 262{,}144 \\approx 0{,}524$, soit environ 52 % (avec 3,14 pour π, on trouve aussi 52 %).",
+        "La balle occupe environ **52 %** de la boîte : presque la moitié de la boîte est vide."
+      ],
+      "hint": "Calcule le volume de la boîte et celui de la balle, puis compare-les."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
+}

@@ -1,0 +1,121 @@
+{
+  "id": "SX-P038-03",
+  "skill_id": "P038",
+  "skill_ids": [
+    "P038",
+    "D006",
+    "E016"
+  ],
+  "school_level": "3e",
+  "title": "La chocolaterie de Pâques",
+  "contexte": "Pour Pâques, la chocolaterie de M. Perrin fabrique des truffes en forme de boule et des boules de chocolat pleines, de 4,8 cm de diamètre, décorées à la main.\n\nUne boîte de 20 truffes est vendue 9,45 €. Pendant la semaine de Pâques, le prix de la boîte baisse de 20 %.\n\nM. Perrin a ouvert sa boutique il y a 15 ans, sur la place du marché. Les truffes sont roulées à la main, une par une, puis enrobées de cacao : elles ont toutes le même volume.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "D006",
+      "statement": "Avant la semaine de Pâques, combien Léa paie-t-elle pour trois boîtes de truffes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 28.35,
+        "unit": "€",
+        "accepted": [
+          "28,35 €",
+          "28,35",
+          "28 € 35"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "$3 \\times 9{,}45 = 28{,}35$.",
+        "Léa paie **28,35 €**."
+      ],
+      "hint": "Multiplie le prix d'une boîte par le nombre de boîtes."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E016",
+      "statement": "Quel est le prix d'une boîte de truffes pendant la semaine de Pâques ?",
+      "type": "numerique",
+      "answer": {
+        "value": 7.56,
+        "unit": "€",
+        "accepted": [
+          "7,56 €",
+          "7,56",
+          "7 € 56"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Baisser de 20 %, c'est multiplier par 1 − 0,20 = 0,8.",
+        "$9{,}45 \\times 0{,}8 = 7{,}56$.",
+        "La boîte coûte **7,56 €** pendant la semaine de Pâques."
+      ],
+      "hint": "Par quel nombre multiplie-t-on un prix pour le baisser de 20 % ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "P038",
+      "statement": "Quel est le volume d'une boule de chocolat, en cm³, arrondi à l'unité ?",
+      "type": "numerique",
+      "answer": {
+        "value": 58,
+        "unit": "cm³",
+        "accepted": [
+          "58 cm³",
+          "58 cm3"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le diamètre est 4,8 cm : le rayon est 2,4 cm, et $2{,}4^3 = 13{,}824$.",
+        "$\\frac{4}{3} \\times \\pi \\times 13{,}824 \\approx 57{,}91$ ; avec 3,14 pour π, environ 57,87.",
+        "Le volume d'une boule de chocolat est d'environ **58 cm³**."
+      ],
+      "hint": "Utilise le rayon, et non le diamètre."
+    },
+    {
+      "key": "q4",
+      "skill_id": "P038",
+      "statement": "Une truffe a un volume d'environ 24,4 cm³. Quel est son diamètre ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "1,8 cm",
+          "misconception": "L'élève trouve le rayon, 1,8 cm, et le donne comme diamètre : le diamètre est le double du rayon."
+        },
+        {
+          "key": "b",
+          "text": "3,6 cm",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "4,8 cm",
+          "misconception": "L'élève met le rayon au carré au lieu du cube : $\\frac{4}{3} \\times \\pi \\times r^2 = 24{,}4$ donne r environ 2,4 cm, soit un diamètre de 4,8 cm."
+        },
+        {
+          "key": "d",
+          "text": "5,8 cm",
+          "misconception": "L'élève trouve $r^3 = 24{,}4 \\times 3 \\div 4 \\div \\pi \\approx 5{,}8$ et prend ce nombre pour le diamètre, sans chercher le rayon dont le cube vaut 5,8."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Pour un rayon r, le volume est $\\frac{4}{3} \\times \\pi \\times r^3$ : on essaie les rayons qui correspondent aux diamètres proposés.",
+        "Diamètre 3,6 cm, rayon 1,8 cm : $\\frac{4}{3} \\times \\pi \\times 1{,}8^3 = \\frac{4}{3} \\times \\pi \\times 5{,}832 \\approx 24{,}4$ cm³.",
+        "Diamètre 1,8 cm, rayon 0,9 cm : environ 3,1 cm³ ; diamètre 4,8 cm, rayon 2,4 cm : environ 57,9 cm³ ; diamètre 5,8 cm, rayon 2,9 cm : environ 102,2 cm³.",
+        "Le diamètre d'une truffe est de **3,6 cm**."
+      ],
+      "hint": "Essaie chaque diamètre : calcule le rayon, puis le volume de la boule."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
+}
