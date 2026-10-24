@@ -9,14 +9,15 @@
 - [x] Arbitrage d'ouverture : délégation reconduite, statuts « brouillon » vérifiés d'abord (`DECISIONS.md`, 24/10).
 - [x] Statuts : 337 cartes défi et 102 super exercices vérifiés dans les archives et passés en `relu_agent` ; `set_review_status.py --defis / --super`.
 - [x] Inventaire : cartes défi complètes (4 à 6 pour les 331 compétences, J, K, L compris). Super exercices : 1 par compétence ; en comptant chaque domaine d'une question, 22 cases (classe, domaine) sous 4, surtout CE1 à 6e et K, L, E, C, D.
-- [ ] Plan des lots à valider avec Gauthier (volume, comptage).
-- [ ] Brief et lots (super exercices de fin de cycle, cartes défi manquantes), rédaction, relecture indépendante, fusion.
+- [x] Volume et comptage tranchés : environ 150 nouveaux, comptés par domaine porteur, 3 à 4 domaines chacun (`DECISIONS.md`, 24/10).
+- [ ] Lot pilote P0 (8 : 2 CE2, 2 CM2, 2 6e, 2 3e) ; seuil : moins de 5 % de bloquants, 3 à 4 domaines tenus, 15 min au plus. Jugé sur le rapport du relecteur agent, sans relecture humaine (Gauthier, 24/10). Brief : `_travail/brief_super_etape11.md`, plan : `_travail/plan_super_etape11.json`.
+- [ ] Lots S11c2a à c (cycle 2, 27), S11c3a à h (cycle 3, 74, dont 12 de fin de cycle), S11c4a à e (cycle 4, 41, dont 6 façon brevet). Chaque lot : rédacteur, relecteur indépendant, fusion, recomptage.
 - [ ] Bilan qualité, briefs en modèles (`consigne_*_etape11.md`), `_travail/` archivé.
 - [ ] Publication (`scripts/publier.py --apply`), `node supabase/tests/comparer-correction.mjs` sur les domaines touchés, compteurs dans `ETAT.md` et `CLAUDE.md` ; clôture (skill `cloture-sprint`).
 
 ## Questions ouvertes pour Gauthier
 
-1. Comptage de l'objectif « 4 à 5 par classe et par domaine » : un super exercice compte pour chaque domaine dont il a une question (environ 30 nouveaux), ou seulement pour le domaine de sa compétence porteuse (80 à 126 nouveaux) ?
+Aucune.
 
 ## Blocages
 

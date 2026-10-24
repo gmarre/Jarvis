@@ -1,0 +1,187 @@
+{
+  "id": "SX-A024-02",
+  "skill_id": "A024",
+  "skill_ids": [
+    "A024",
+    "F002",
+    "F003",
+    "A027",
+    "B040"
+  ],
+  "school_level": "3e",
+  "title": "Les cigales de l'Illinois",
+  "contexte": "Aux États-Unis vivent des cigales étonnantes. Leurs larves restent sous terre pendant de longues années ; puis toutes les cigales d'un même groupe sortent de terre la même année, par milliards. Certains groupes sortent tous les 13 ans, d'autres tous les 17 ans.\n\n**Document 1.** En 2024, dans l'État de l'Illinois, un groupe de cigales de 13 ans et un groupe de cigales de 17 ans sont sortis de terre la même année. Cela n'était pas arrivé depuis 1803. Une cigale adulte vit environ 5 semaines et mesure près de 3 cm.\n\n**Document 2.** Les biologistes remarquent que 13 et 17 sont des nombres premiers. Selon une hypothèse, un cycle premier protège les cigales de leurs prédateurs. Un prédateur qui revient tous les 2, 3, 4, 5 ou 6 ans est présent à chaque sortie d'un groupe de cigales quand son cycle est un diviseur du cycle de ce groupe.\n\n**Document 3.** Dans les questions, n désigne un nombre entier positif. On parle de la n-ième sortie d'un groupe après 2024 : la 1re sortie après 2024 est la suivante, la 2e celle d'après, et ainsi de suite.",
+  "image": null,
+  "duree_estimee_min": 20,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "F002",
+      "statement": "Pour le groupe de 17 ans de l'Illinois, la n-ième sortie après 2024 a lieu l'année $2024 + 17n$. En quelle année a lieu la 5e sortie après 2024 ?",
+      "type": "texte",
+      "answer": {
+        "value": "2109",
+        "accepted": [
+          "en 2109",
+          "l'année 2109",
+          "2 109",
+          "en l'an 2109"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On remplace n par 5 : $2024 + 17 \\times 5$.",
+        "La multiplication passe avant l'addition : $17 \\times 5 = 85$, puis $2024 + 85 = 2109$.",
+        "La 5e sortie après 2024 a lieu en **2109**."
+      ],
+      "hint": "Remplace n par 5, en respectant les priorités de calcul."
+    },
+    {
+      "key": "q2",
+      "skill_id": "A024",
+      "statement": "Les deux groupes de l'Illinois sortent ensemble tous les $13 \\times 17$ ans. Lina affirme : « $13 \\times 17$ est un nombre premier, puisque 13 et 17 sont premiers. » Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Lina a raison : le produit de deux nombres premiers est toujours un nombre premier.",
+          "misconception": "C'est l'inverse : un produit de deux nombres premiers a pour diviseurs ces deux nombres, en plus de 1 et de lui-même. Il a plus de deux diviseurs."
+        },
+        {
+          "key": "b",
+          "text": "Lina a tort : $13 \\times 17$ est divisible par 13 et par 17, il a donc plus de deux diviseurs.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Lina a raison : $13 \\times 17$ n'est divisible ni par 2, ni par 3, ni par 5.",
+          "misconception": "Essayer 2, 3 et 5 ne suffit pas : il faut chercher tous les diviseurs possibles. Ici, 13 et 17 divisent $13 \\times 17$."
+        },
+        {
+          "key": "d",
+          "text": "Lina a tort : $13 \\times 17$ est un nombre pair.",
+          "misconception": "13 et 17 sont impairs, et le produit de deux nombres impairs est impair : $13 \\times 17$ est impair. Lina a bien tort, mais pas pour cette raison."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Un nombre premier a exactement deux diviseurs : 1 et lui-même.",
+        "Le nombre $13 \\times 17$ est divisible par 13 et par 17 : il a au moins quatre diviseurs, 1, 13, 17 et lui-même.",
+        "Il n'est donc pas premier : Lina a tort. Le produit de deux nombres premiers n'est jamais premier.",
+        "La phrase juste est la **b**."
+      ],
+      "hint": "Combien de diviseurs un nombre premier a-t-il ? Cherche des diviseurs de $13 \\times 17$."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F003",
+      "statement": "Quelle expression donne l'année de la n-ième sortie avant 2024 du groupe de 13 ans de l'Illinois ? (La 1re sortie avant 2024 est la précédente.)",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$2024 - 13n$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$2024 + 13n$",
+          "misconception": "Cette expression donne les sorties après 2024 : elle avance dans le temps au lieu de reculer."
+        },
+        {
+          "key": "c",
+          "text": "$13n - 2024$",
+          "misconception": "L'ordre de la soustraction est inversé : pour n = 1, cette expression donne un nombre négatif, pas une année."
+        },
+        {
+          "key": "d",
+          "text": "$2024 - 13 - n$",
+          "misconception": "Cette expression recule de 13 ans une seule fois, puis d'un an par sortie : il faut reculer de 13 ans à chaque sortie, soit 13n années."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Chaque sortie précédente a lieu 13 ans plus tôt : la 1re sortie avant 2024 est en $2024 - 13$, la 2e en $2024 - 13 \\times 2$.",
+        "La n-ième sortie avant 2024 a donc lieu l'année $2024 - 13 \\times n$, qui s'écrit $2024 - 13n$.",
+        "L'expression est **$2024 - 13n$**."
+      ],
+      "hint": "Écris l'année de la 1re, puis de la 2e sortie avant 2024."
+    },
+    {
+      "key": "q4",
+      "skill_id": "A027",
+      "statement": "Un prédateur revient tous les 4 ans. Il était présent en 2024, l'année de sortie du groupe de 13 ans. En quelle année le prédateur et ce groupe de cigales seront-ils de nouveau présents la même année ?",
+      "type": "texte",
+      "answer": {
+        "value": "2076",
+        "accepted": [
+          "en 2076",
+          "l'année 2076",
+          "2 076",
+          "en l'an 2076"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Ils se retrouvent après un nombre d'années qui est à la fois un multiple de 4 et un multiple de 13.",
+        "Multiples de 13 : 13, 26, 39, 52… On cherche le premier qui est aussi un multiple de 4 : 13, 26 et 39 ne le sont pas ; $52 = 4 \\times 13$ l'est.",
+        "Ils se retrouvent 52 ans plus tard : $2024 + 52 = 2076$, donc en **2076**."
+      ],
+      "hint": "Liste les multiples de 13 et cherche le premier qui est aussi un multiple de 4."
+    },
+    {
+      "key": "q5",
+      "skill_id": "B040",
+      "statement": "Combien de fois le groupe de 17 ans sortira-t-il de terre après 2024, jusqu'à l'année 2200 comprise ?",
+      "type": "numerique",
+      "answer": {
+        "value": 10,
+        "unit": "fois",
+        "accepted": [
+          "10 fois",
+          "dix fois",
+          "10 sorties"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "De 2024 à 2200, il s'écoule $2200 - 2024 = 176$ ans.",
+        "On pose la division euclidienne de 176 par 17 : $176 = 17 \\times 10 + 6$. Le quotient est 10 et le reste 6.",
+        "La 10e sortie a lieu en $2024 + 170 = 2194$ ; la suivante, en 2211, dépasse 2200.",
+        "Le groupe sortira **10 fois**."
+      ],
+      "hint": "Combien d'années s'écoulent de 2024 à 2200 ? Combien de fois 17 ans y tiennent-ils ?"
+    },
+    {
+      "key": "q6",
+      "skill_id": "A024",
+      "statement": "Selon l'hypothèse du document 2, un cycle de cigales protège de tous les prédateurs de 2, 3, 4, 5 ou 6 ans quand aucun de ces nombres n'est un diviseur du cycle. Parmi les cycles de 18, 19, 20, 21 et 22 ans, lequel protégerait les cigales de ces prédateurs ?",
+      "type": "numerique",
+      "answer": {
+        "value": 19,
+        "unit": "ans",
+        "accepted": [
+          "19 ans",
+          "le cycle de 19 ans",
+          "dix-neuf"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "18 est divisible par 2, 3 et 6 ; 20 est divisible par 2, 4 et 5 ; 21 est divisible par 3, car $21 = 3 \\times 7$ ; 22 est divisible par 2.",
+        "19 n'est dans aucune des tables de 2, 3, 4, 5 et 6 : aucun de ces nombres n'est un diviseur de 19.",
+        "En fait, 19 n'a que deux diviseurs, 1 et 19 : c'est un nombre premier, comme 13 et 17.",
+        "Le cycle qui protégerait les cigales est le cycle de **19 ans**."
+      ],
+      "hint": "Pour chaque cycle, cherche s'il est dans la table de 2, de 3, de 4, de 5 ou de 6."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème A, Nombres et calculs : « Définition d'un nombre premier ; liste des nombres premiers inférieurs ou égaux à 30. »"
+}

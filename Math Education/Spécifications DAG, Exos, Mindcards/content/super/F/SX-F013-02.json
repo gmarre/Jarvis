@@ -1,0 +1,168 @@
+{
+  "id": "SX-F013-02",
+  "skill_id": "F013",
+  "skill_ids": [
+    "F013",
+    "B057",
+    "B054",
+    "A011"
+  ],
+  "school_level": "3e",
+  "title": "Les programmes du club de maths",
+  "contexte": "Au club de mathématiques du collège, qui se réunit le mardi de 12 h 30 à 13 h 20, Lina et Malo s'échangent des programmes de calcul. Le club compte 14 élèves cette année. Chaque semaine, un élève écrit un programme au tableau ; les autres le testent avec des nombres de leur choix, puis tout le club cherche à prouver ce qu'il a remarqué. En fin d'année, les plus beaux programmes seront affichés au CDI, à côté des résultats du concours de calcul mental.\n\n**Programme A (Lina)**\nChoisir un nombre.\nLui ajouter 8.\nMultiplier le résultat par le nombre de départ diminué de 4.\n\n**Programme B (Malo)**\nChoisir un nombre.\nCalculer son carré.\nAjouter au résultat le quadruple du nombre de départ.\nSoustraire 32.\n\n**Programme C (le professeur)**\nChoisir un nombre.\nLui ajouter 2.\nCalculer le carré du résultat.\nSoustraire 36.\n\nMalo pense que les trois programmes donnent toujours le même résultat, quel que soit le nombre choisi.",
+  "image": null,
+  "duree_estimee_min": 20,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "B057",
+      "statement": "Lina choisit le nombre 6 et applique le programme A. Quel résultat obtient-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 28
+      },
+      "points": 1,
+      "solution_steps": [
+        "On ajoute 8 au nombre de départ : 6 + 8 = 14.",
+        "Le nombre de départ diminué de 4 vaut 6 − 4 = 2.",
+        "On multiplie : $14 \\times 2 = 28$. Lina obtient **28**."
+      ],
+      "hint": "Applique les instructions dans l'ordre, en gardant le nombre de départ en tête."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B054",
+      "statement": "Malo choisit le nombre 7 et applique le programme A. Quelle expression traduit ses calculs ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$7 + 8 \\times 7 - 4$",
+          "misconception": "Sans parenthèses, la multiplication passe avant l'addition et la soustraction : cette expression calcule $7 + 56 - 4$, pas le produit de $7 + 8$ par $7 - 4$."
+        },
+        {
+          "key": "b",
+          "text": "$(7 + 8) \\times (7 - 4)$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$(7 + 8) \\times 7 - 4$",
+          "misconception": "Cette expression multiplie par 7, puis soustrait 4 : elle oublie que c'est le nombre de départ diminué de 4 qui multiplie."
+        },
+        {
+          "key": "d",
+          "text": "$7 + 8 \\times (7 - 4)$",
+          "misconception": "Ici, seul 8 est multiplié par $7 - 4$ : il manque les parenthèses autour de $7 + 8$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le programme multiplie deux nombres : le nombre de départ augmenté de 8, et le nombre de départ diminué de 4.",
+        "Chacun de ces deux nombres se calcule avant le produit : on les écrit entre parenthèses.",
+        "L'expression est **$(7 + 8) \\times (7 - 4)$**."
+      ],
+      "hint": "Quel calcul le programme fait-il en dernier ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "A011",
+      "statement": "Malo affirme : « Avec le programme A, quand on choisit un nombre entier, on obtient toujours un nombre pair. » Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Malo a raison, car 8 et 4 sont des nombres pairs.",
+          "misconception": "Que 8 et 4 soient pairs ne prouve rien : si le nombre de départ est impair, $x + 8$ et $x - 4$ sont impairs, et leur produit est impair."
+        },
+        {
+          "key": "b",
+          "text": "Malo a raison : avec 10, on obtient 18 × 6 = 108, qui est pair.",
+          "misconception": "Un exemple ne prouve pas une affirmation qui porte sur tous les nombres entiers. Avec 5, on obtient 13 × 1 = 13, qui est impair."
+        },
+        {
+          "key": "c",
+          "text": "Malo a tort : avec 5, on obtient 13 × 1 = 13, qui est impair.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Malo a tort : avec 4, on obtient 12 × 0 = 0, et 0 n'est ni pair ni impair.",
+          "misconception": "0 est un nombre pair : il est dans la table de 2, car $0 = 2 \\times 0$. Avec 4, le programme donne un nombre pair."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Pour montrer qu'une affirmation sur tous les nombres entiers est fausse, un seul contre-exemple suffit.",
+        "Avec 5 : $5 + 8 = 13$ et $5 - 4 = 1$, puis $13 \\times 1 = 13$, qui est impair.",
+        "Malo a tort. La phrase juste est **« Malo a tort : avec 5, on obtient 13 × 1 = 13, qui est impair. »**"
+      ],
+      "hint": "Essaie plusieurs nombres de départ, pairs et impairs."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F013",
+      "statement": "Pour un nombre de départ $x$, le programme A donne $(x + 8)(x - 4)$. Développe et réduis cette expression.",
+      "type": "texte",
+      "answer": {
+        "value": "x² + 4x − 32",
+        "forme": "reduite"
+      },
+      "points": 3,
+      "solution_steps": [
+        "On multiplie chaque terme de $x + 8$ par chaque terme de $x - 4$ : $(x + 8)(x - 4) = x \\times x + x \\times (-4) + 8 \\times x + 8 \\times (-4)$.",
+        "$(x + 8)(x - 4) = x^2 - 4x + 8x - 32$.",
+        "On réduit : $-4x + 8x = 4x$. Donc $(x + 8)(x - 4) = x^2 + 4x - 32$.",
+        "C'est exactement le résultat du programme B, $x^2 + 4x - 32$ : les programmes A et B donnent toujours le même résultat."
+      ],
+      "hint": "Combien de produits obtiens-tu en multipliant chaque terme de la première parenthèse par chaque terme de la seconde ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "F013",
+      "statement": "Pour un nombre de départ $x$, le programme C donne $(x + 2)^2 - 36$. Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le programme C donne toujours le même résultat que le programme B, car en développant puis en réduisant $(x + 2)^2 - 36$, on obtient l'expression du programme B.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Le programme C ne donne pas toujours le même résultat que le programme B, car $(x + 2)^2 - 36 = x^2 + 4 - 36 = x^2 - 32$.",
+          "misconception": "Le carré d'une somme n'est pas la somme des carrés : $(x + 2)^2 = (x + 2)(x + 2) = x^2 + 2x + 2x + 4$. L'élève a oublié les deux produits $2x$."
+        },
+        {
+          "key": "c",
+          "text": "Pour le nombre 1, les programmes B et C donnent tous les deux −27 : ils donnent donc toujours le même résultat.",
+          "misconception": "Le calcul est juste, mais un exemple ne prouve pas une égalité pour tous les nombres : deux programmes différents peuvent donner le même résultat pour un nombre. Il faut développer."
+        },
+        {
+          "key": "d",
+          "text": "Le programme C ne donne pas toujours le même résultat que le programme B, car $(x + 2)^2 - 36 = x^2 + 2x + 4 - 36 = x^2 + 2x - 32$.",
+          "misconception": "L'élève n'a compté qu'un seul produit $2x$. En développant $(x + 2)(x + 2)$, on obtient deux fois le produit $2x$ : $x \\times 2$ et $2 \\times x$, soit $4x$."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "$(x + 2)^2 = (x + 2)(x + 2)$ : on développe par double distributivité.",
+        "$(x + 2)(x + 2) = x^2 + 2x + 2x + 4 = x^2 + 4x + 4$.",
+        "Donc $(x + 2)^2 - 36 = x^2 + 4x + 4 - 36 = x^2 + 4x - 32$ : c'est le résultat du programme B, pour tout nombre $x$.",
+        "La phrase juste est la **a** : Malo a raison, les trois programmes donnent toujours le même résultat."
+      ],
+      "hint": "Écris le carré comme un produit de deux parenthèses."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Utiliser la double distributivité pour développer et factoriser des expressions dont le facteur est apparent. »"
+}

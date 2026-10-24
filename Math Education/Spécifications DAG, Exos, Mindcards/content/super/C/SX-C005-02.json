@@ -1,0 +1,122 @@
+{
+  "id": "SX-C005-02",
+  "skill_id": "C005",
+  "skill_ids": [
+    "C005",
+    "P008",
+    "B005"
+  ],
+  "school_level": "CE2",
+  "title": "La séance de natation",
+  "contexte": "Le mercredi, Léon va à la piscine avec son club de natation. La séance commence à 16 h 30 et dure 60 minutes. Le club compte 18 nageurs, et le bassin mesure 25 mètres de long.\n\nSur l'image, une ligne graduée représente toute la séance : 0 repère le début de la séance, et 1 repère la fin. La ligne est partagée en intervalles égaux, qui durent tous le même temps.\n\nLe maître-nageur a placé des points sur la ligne :\nau point A, l'échauffement se termine ;\nau point B, le jeu du ballon commence ;\nles points C, D et E sont des moments où il pourrait siffler la sortie de l'eau.",
+  "image": "figures/SX-C005-02",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P008",
+      "statement": "À quelle heure la séance finit-elle ?",
+      "type": "texte",
+      "answer": {
+        "value": "17 h 30",
+        "accepted": [
+          "17h30",
+          "17:30",
+          "17 heures 30",
+          "17 h 30 min",
+          "17 heures 30 minutes",
+          "17 heures et demie",
+          "17 h et demie",
+          "à 17 h 30"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1 h = 60 min : la séance dure 1 heure.",
+        "1 heure après 16 h 30, il est 17 h 30.",
+        "La séance finit à **17 h 30**."
+      ],
+      "hint": "Combien de minutes y a-t-il dans une heure ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "C005",
+      "statement": "Quelle fraction de la séance repère le point B ? Écris-la sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "7/12",
+        "accepted": [
+          "7 / 12",
+          "7 douzièmes",
+          "sept douzièmes",
+          "7/12 de la séance"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "De 0 à 1, on compte les intervalles égaux : il y en a 12. Chaque intervalle vaut $\\frac{1}{12}$ de la séance.",
+        "Le point B est au bout du 7e intervalle après 0.",
+        "Le point B repère $\\frac{7}{12}$ de la séance."
+      ],
+      "hint": "Combien d'intervalles y a-t-il entre 0 et 1 ? Et entre 0 et le point B ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "B005",
+      "statement": "Chaque intervalle de la ligne graduée dure 5 minutes. Combien de minutes dure l'échauffement, du début de la séance jusqu'au point A ?",
+      "type": "numerique",
+      "answer": {
+        "value": 15,
+        "unit": "min",
+        "accepted": [
+          "15 min",
+          "15 minutes",
+          "15 mn"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Du début de la séance (0) jusqu'au point A, on compte 3 intervalles.",
+        "Chaque intervalle dure 5 minutes : $3 \\times 5 = 15$.",
+        "L'échauffement dure **15 minutes**."
+      ],
+      "hint": "Compte les intervalles entre 0 et le point A."
+    },
+    {
+      "key": "q4",
+      "skill_id": "C005",
+      "statement": "Le maître-nageur siffle la sortie de l'eau quand il reste $\\frac{2}{12}$ de la séance. À quel point siffle-t-il ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Au point D",
+          "misconception": "Le point D repère $\\frac{2}{12}$ : il est 2 intervalles après le début. Or on cherche le moment où il reste 2 intervalles avant la fin."
+        },
+        {
+          "key": "b",
+          "text": "Au point E",
+          "misconception": "L'élève compte 2 traits en partant de 1, en comptant le trait de 1 : il s'arrête un intervalle trop tôt. Au point E, il ne reste que $\\frac{1}{12}$ de la séance."
+        },
+        {
+          "key": "c",
+          "text": "Au point C",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "La fin de la séance est repérée par 1. S'il reste $\\frac{2}{12}$ de la séance, il reste 2 intervalles avant la fin.",
+        "On part de 1 et on recule de 2 intervalles : on arrive au point C.",
+        "Le point C repère $\\frac{10}{12}$ : de C à 1, il reste bien 2 intervalles, soit $\\frac{2}{12}$ de la séance.",
+        "Le maître-nageur siffle **au point C**."
+      ],
+      "hint": "Pars de la fin de la séance, repérée par 1."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Principes : « Au CE2, le partage d'une unité de longueur en fractions de cette unité permet de positionner des fractions sur une bande-unité graduée. »"
+}

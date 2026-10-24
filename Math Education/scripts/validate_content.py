@@ -716,6 +716,7 @@ def check_vocabulaire_proportionnalite(dag: dict, exercises: dict | None, mindma
 def check_notations(dag: dict, exercises: dict) -> None:
     graph = nx.DiGraph()
     ids = {s["id"] for s in dag["skills"]}
+    niveau = {s["id"]: s["school_level"] for s in dag["skills"]}
     for s in dag["skills"]:
         graph.add_node(s["id"])
         for p in s["prerequisites"]:
@@ -728,8 +729,13 @@ def check_notations(dag: dict, exercises: dict) -> None:
             continue
         source = " ou ".join(sources)
         autorisees = set().union(*(nx.descendants(graph, s) | {s} for s in sources))
+        rang_source = min(CURSUS.index(niveau[s]) for s in sources)
         for ex in exercises["exercises"]:
             if ex["skill_id"] in autorisees:
+                continue
+            # Super exercice (etape 11) : une notation d'une classe anterieure
+            # est enseignee, comme les competences qu'il peut y puiser.
+            if ex.get("classes_anterieures") and rang_source < CURSUS.index(niveau[ex["skill_id"]]):
                 continue
             # L'eleve lit le corrige et l'indice autant que l'enonce : une
             # notation non enseignee y est aussi bloquante qu'ailleurs. Trois
@@ -1139,10 +1145,14 @@ def check_defis(dag: dict, defis: dict) -> None:
 # ---------------------------------------------------------------------------
 #  Super exercices (sprint 2, point 7)
 # ---------------------------------------------------------------------------
-# Un super exercice est l'epreuve finale d'une competence porteuse : toutes
-# les competences mobilisees doivent etre dans sa chaine de prerequis (sinon on
-# evalue ce qui n'a pas ete appris), et chaque question se controle comme un
-# exercice (notations enseignees, caracteres de controle).
+# Un super exercice est l'epreuve finale d'une competence porteuse : chaque
+# competence mobilisee est dans sa chaine de prerequis ou d'une classe
+# strictement anterieure (sinon on evalue ce qui n'a pas ete appris), et chaque
+# question se controle comme un exercice (notations enseignees, caracteres de
+# controle). L'ouverture aux classes anterieures (etape 11) permet de meler 3 a
+# 4 domaines la ou la chaine n'en touche qu'un ou deux ; en contrepartie, la
+# porteuse garde alors la moitie des points, pour qu'une lacune ailleurs ne
+# bloque pas seule son passage au niveau 4.
 
 def _super_comme_exercices(sup: dict) -> dict:
     exos = []
@@ -1153,6 +1163,7 @@ def _super_comme_exercices(sup: dict) -> dict:
                 "statement": x["contexte"] + "\n\n" + q["statement"],
                 "answer": q["answer"], "choices": q.get("choices", []),
                 "solution_steps": q["solution_steps"], "hint": q.get("hint"),
+                "classes_anterieures": True,
             })
     return {"exercises": exos}
 
@@ -1181,12 +1192,24 @@ def check_super(dag: dict, sup: dict) -> None:
         chaine = nx.ancestors(graph, porteuse) | {porteuse}
         if porteuse not in x["skill_ids"]:
             err(f"Super exercice : {x['id']} ne liste pas sa competence porteuse dans skill_ids")
-        hors = [sid for sid in x["skill_ids"] if sid not in chaine]
+        rang = CURSUS.index(skills[porteuse]["school_level"])
+        hors_chaine = [sid for sid in x["skill_ids"] if sid not in chaine]
+        hors = [sid for sid in hors_chaine
+                if sid not in skills or CURSUS.index(skills[sid]["school_level"]) >= rang]
         if hors:
-            err(f"Super exercice : {x['id']} mobilise {', '.join(hors)}, hors de la chaine de {porteuse}")
+            err(f"Super exercice : {x['id']} mobilise {', '.join(hors)}, ni dans la chaine de {porteuse} "
+                f"ni d'une classe anterieure")
+        if hors_chaine:
+            total = sum(q["points"] for q in x["questions"])
+            siens = sum(q["points"] for q in x["questions"] if q["skill_id"] == porteuse)
+            if 2 * siens < total:
+                err(f"Super exercice : {x['id']} mobilise des competences hors chaine, "
+                    f"et sa porteuse n'a que {siens} points sur {total} (la moitie au moins)")
         domaines = {sid[0] for sid in x["skill_ids"] if sid in skills}
         if len(domaines) < 2:
             warn(f"Super exercice : {x['id']} ne mobilise qu'un domaine ({''.join(domaines)}) ; viser au moins deux")
+        if len(domaines) > 4:
+            err(f"Super exercice : {x['id']} mele {len(domaines)} domaines ; 4 au plus")
         cles = [q["key"] for q in x["questions"]]
         if cles != [f"q{i}" for i in range(1, len(cles) + 1)]:
             err(f"Super exercice : {x['id']} a des questions mal numerotees ({', '.join(cles)})")

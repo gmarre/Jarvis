@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 328
+    "total_super": 336
   },
   "super": [
     {
@@ -586,6 +586,159 @@
             "Attention : en partant du plus bas, on trouverait la 5e place."
           ],
           "hint": "Cherche combien de sommets sont plus hauts que le Taillon."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, Cours élémentaire deuxième année, Les nombres entiers : « Les connaissances et savoir-faire attendus concernent les nombres jusqu'à 10 000. »"
+    },
+    {
+      "id": "SX-A007-02",
+      "skill_id": "A007",
+      "skill_ids": [
+        "A007",
+        "K037",
+        "P006"
+      ],
+      "school_level": "CE2",
+      "title": "La pesée des potirons",
+      "contexte": "Au printemps, les CE2 de Mme Roux ont semé des graines de potiron dans le potager de l'école. En octobre, ils récoltent cinq potirons. Ils pèsent chaque potiron sur la balance du potager, puis ils mesurent son tour avec un mètre ruban.\n\nLina recopie les résultats dans ce tableau : pour chaque enfant, la masse et le tour de son potiron.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Enfant} & \\text{Masse} & \\text{Tour} \\\\ \\hline \\text{Adam} & 4\\,715\\,\\text{g} & 96\\,\\text{cm} \\\\ \\hline \\text{Lina} & 4\\,570\\,\\text{g} & 93\\,\\text{cm} \\\\ \\hline \\text{Sofia} & 4\\,507\\,\\text{g} & 99\\,\\text{cm} \\\\ \\hline \\text{Hugo} & 4\\,095\\,\\text{g} & 88\\,\\text{cm} \\\\ \\hline \\text{Tom} & 5\\,120\\,\\text{g} & 97\\,\\text{cm} \\\\ \\hline \\end{array}$$\n\nLes potirons seront vendus à la fête de l'école, le samedi 14 novembre. Avec les graines qui restent, la classe sèmera d'autres potirons au printemps prochain, à côté des tomates et des radis.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K037",
+          "statement": "Dans le tableau, quelle est la masse du potiron d'Adam, en grammes ?",
+          "type": "numerique",
+          "answer": {
+            "value": 4715,
+            "unit": "g",
+            "accepted": [
+              "4 715 g",
+              "4715 g",
+              "4 715 grammes",
+              "4715 grammes"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On cherche la ligne « Adam », puis la colonne « Masse ».",
+            "La case où elles se croisent contient **4 715 g**."
+          ],
+          "hint": "Pose un doigt sur la ligne d'Adam et un autre sur la colonne de la masse."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P006",
+          "statement": "La balance de la cantine ne peut pas peser plus de 5 kg. Quel potiron est trop lourd pour cette balance ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Le potiron de Sofia",
+              "misconception": "Le potiron de Sofia a le plus grand tour, 99 cm, mais la balance pèse des masses. Il pèse 4 507 g, moins que 5 kg, c'est-à-dire 5 000 g."
+            },
+            {
+              "key": "b",
+              "text": "Le potiron de Tom",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Tous les potirons",
+              "misconception": "L'élève croit que 1 kg = 100 g, comme 1 m = 100 cm : pour lui, 5 kg font 500 g. Or 1 kg = 1 000 g, donc 5 kg = 5 000 g."
+            },
+            {
+              "key": "d",
+              "text": "Aucun potiron",
+              "misconception": "L'élève voit que 5 120 commence par 5 et croit qu'il fait juste 5 kg. Or 5 120 g, c'est 5 kg et encore 120 g : c'est plus que 5 kg."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 2,
+          "solution_steps": [
+            "1 kg = 1 000 g, donc 5 kg = 5 000 g.",
+            "Le potiron de Tom pèse 5 120 g, c'est-à-dire 5 kg et 120 g : il dépasse 5 kg.",
+            "Les quatre autres potirons ont 4 milliers de grammes : ils pèsent moins de 5 000 g.",
+            "Le potiron trop lourd est **celui de Tom**."
+          ],
+          "hint": "Combien de grammes y a-t-il dans 1 kg ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "A007",
+          "statement": "Range les potirons d'Adam, de Lina, de Sofia et de Hugo du plus lourd au plus léger.",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Hugo, Sofia, Lina, Adam",
+              "misconception": "C'est l'ordre du plus léger au plus lourd. On demande l'ordre inverse : du plus lourd au plus léger."
+            },
+            {
+              "key": "b",
+              "text": "Adam, Sofia, Lina, Hugo",
+              "misconception": "L'élève compare les unités de 4 507 et de 4 570 (7 et 0) au lieu des dizaines. 4 570 a 7 dizaines et 4 507 n'en a aucune : le potiron de Lina est plus lourd que celui de Sofia."
+            },
+            {
+              "key": "c",
+              "text": "Hugo, Adam, Lina, Sofia",
+              "misconception": "L'élève saute le 0 des centaines de 4 095 et lit le 9 comme des centaines. Or 4 095 a 0 centaine : c'est le plus léger des quatre."
+            },
+            {
+              "key": "d",
+              "text": "Adam, Lina, Sofia, Hugo",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Masses : Adam 4 715 g, Lina 4 570 g, Sofia 4 507 g, Hugo 4 095 g.",
+            "Les quatre nombres ont 4 milliers : on compare les centaines. 4 715 a 7 centaines, 4 570 et 4 507 en ont 5, et 4 095 n'en a aucune.",
+            "4 570 et 4 507 ont les mêmes centaines : on compare les dizaines. 4 570 a 7 dizaines et 4 507 n'en a aucune, donc 4 570 > 4 507.",
+            "Du plus lourd au plus léger : **Adam, Lina, Sofia, Hugo**."
+          ],
+          "hint": "Compare d'abord les milliers, puis les centaines, puis les dizaines."
+        },
+        {
+          "key": "q4",
+          "skill_id": "A007",
+          "statement": "Malo récolte un sixième potiron. Il est plus lourd que celui d'Adam, mais plus léger que celui de Tom. Quelle peut être sa masse ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "4 690 g",
+              "misconception": "L'élève compare les dizaines avant les centaines : 4 690 a 9 dizaines et 4 715 n'en a qu'une. Or 4 690 a 6 centaines, moins que les 7 centaines de 4 715 : il est plus léger que le potiron d'Adam."
+            },
+            {
+              "key": "b",
+              "text": "5 201 g",
+              "misconception": "L'élève compare les dizaines avant les centaines : 5 201 a 0 dizaine et 5 120 en a 2. Or 5 201 a 2 centaines, plus que la centaine de 5 120 : il est plus lourd que le potiron de Tom."
+            },
+            {
+              "key": "c",
+              "text": "5 012 g",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le potiron de Malo doit être plus lourd que 4 715 g et plus léger que 5 120 g.",
+            "5 012 a 5 milliers, et 4 715 n'en a que 4 : 5 012 > 4 715.",
+            "5 012 et 5 120 ont tous les deux 5 milliers : on compare les centaines. 5 012 a 0 centaine et 5 120 en a 1 : 5 012 < 5 120.",
+            "Donc 4 715 < 5 012 < 5 120 : la masse possible est **5 012 g**.",
+            "4 690 a 6 centaines, moins que 4 715 ; 5 201 a 2 centaines, plus que 5 120 : ces deux masses ne conviennent pas."
+          ],
+          "hint": "Cherche dans le tableau les deux masses entre lesquelles celle de Malo doit se placer."
         }
       ],
       "review_status": "relu_agent",
@@ -2579,6 +2732,193 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème A, Nombres et calculs : « Déterminer les nombres premiers inférieurs ou égaux à 100. »"
+    },
+    {
+      "id": "SX-A024-02",
+      "skill_id": "A024",
+      "skill_ids": [
+        "A024",
+        "F002",
+        "F003",
+        "A027",
+        "B040"
+      ],
+      "school_level": "3e",
+      "title": "Les cigales de l'Illinois",
+      "contexte": "Aux États-Unis vivent des cigales étonnantes. Leurs larves restent sous terre pendant de longues années ; puis toutes les cigales d'un même groupe sortent de terre la même année, par milliards. Certains groupes sortent tous les 13 ans, d'autres tous les 17 ans.\n\n**Document 1.** En 2024, dans l'État de l'Illinois, un groupe de cigales de 13 ans et un groupe de cigales de 17 ans sont sortis de terre la même année. Cela n'était pas arrivé depuis 1803. Une cigale adulte vit environ 5 semaines et mesure près de 3 cm.\n\n**Document 2.** Les biologistes remarquent que 13 et 17 sont des nombres premiers. Selon une hypothèse, un cycle premier protège les cigales de leurs prédateurs. Un prédateur qui revient tous les 2, 3, 4, 5 ou 6 ans est présent à chaque sortie d'un groupe de cigales quand son cycle est un diviseur du cycle de ce groupe.\n\n**Document 3.** Dans les questions, n désigne un nombre entier positif. On parle de la n-ième sortie d'un groupe après 2024 : la 1re sortie après 2024 est la suivante, la 2e celle d'après, et ainsi de suite.",
+      "image": null,
+      "duree_estimee_min": 20,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "F002",
+          "statement": "Pour le groupe de 17 ans de l'Illinois, la n-ième sortie après 2024 a lieu l'année $2024 + 17n$. En quelle année a lieu la 5e sortie après 2024 ?",
+          "type": "texte",
+          "answer": {
+            "value": "2109",
+            "accepted": [
+              "en 2109",
+              "l'année 2109",
+              "2 109",
+              "en l'an 2109"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On remplace n par 5 : $2024 + 17 \\times 5$.",
+            "La multiplication passe avant l'addition : $17 \\times 5 = 85$, puis $2024 + 85 = 2109$.",
+            "La 5e sortie après 2024 a lieu en **2109**."
+          ],
+          "hint": "Remplace n par 5, en respectant les priorités de calcul."
+        },
+        {
+          "key": "q2",
+          "skill_id": "A024",
+          "statement": "Les deux groupes de l'Illinois sortent ensemble tous les $13 \\times 17$ ans. Lina affirme : « $13 \\times 17$ est un nombre premier, puisque 13 et 17 sont premiers. » Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Lina a raison : le produit de deux nombres premiers est toujours un nombre premier.",
+              "misconception": "C'est l'inverse : un produit de deux nombres premiers a pour diviseurs ces deux nombres, en plus de 1 et de lui-même. Il a plus de deux diviseurs."
+            },
+            {
+              "key": "b",
+              "text": "Lina a tort : $13 \\times 17$ est divisible par 13 et par 17, il a donc plus de deux diviseurs.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Lina a raison : $13 \\times 17$ n'est divisible ni par 2, ni par 3, ni par 5.",
+              "misconception": "Essayer 2, 3 et 5 ne suffit pas : il faut chercher tous les diviseurs possibles. Ici, 13 et 17 divisent $13 \\times 17$."
+            },
+            {
+              "key": "d",
+              "text": "Lina a tort : $13 \\times 17$ est un nombre pair.",
+              "misconception": "13 et 17 sont impairs, et le produit de deux nombres impairs est impair : $13 \\times 17$ est impair. Lina a bien tort, mais pas pour cette raison."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Un nombre premier a exactement deux diviseurs : 1 et lui-même.",
+            "Le nombre $13 \\times 17$ est divisible par 13 et par 17 : il a au moins quatre diviseurs, 1, 13, 17 et lui-même.",
+            "Il n'est donc pas premier : Lina a tort. Le produit de deux nombres premiers n'est jamais premier.",
+            "La phrase juste est la **b**."
+          ],
+          "hint": "Combien de diviseurs un nombre premier a-t-il ? Cherche des diviseurs de $13 \\times 17$."
+        },
+        {
+          "key": "q3",
+          "skill_id": "F003",
+          "statement": "Quelle expression donne l'année de la n-ième sortie avant 2024 du groupe de 13 ans de l'Illinois ? (La 1re sortie avant 2024 est la précédente.)",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$2024 - 13n$",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "$2024 + 13n$",
+              "misconception": "Cette expression donne les sorties après 2024 : elle avance dans le temps au lieu de reculer."
+            },
+            {
+              "key": "c",
+              "text": "$13n - 2024$",
+              "misconception": "L'ordre de la soustraction est inversé : pour n = 1, cette expression donne un nombre négatif, pas une année."
+            },
+            {
+              "key": "d",
+              "text": "$2024 - 13 - n$",
+              "misconception": "Cette expression recule de 13 ans une seule fois, puis d'un an par sortie : il faut reculer de 13 ans à chaque sortie, soit 13n années."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Chaque sortie précédente a lieu 13 ans plus tôt : la 1re sortie avant 2024 est en $2024 - 13$, la 2e en $2024 - 13 \\times 2$.",
+            "La n-ième sortie avant 2024 a donc lieu l'année $2024 - 13 \\times n$, qui s'écrit $2024 - 13n$.",
+            "L'expression est **$2024 - 13n$**."
+          ],
+          "hint": "Écris l'année de la 1re, puis de la 2e sortie avant 2024."
+        },
+        {
+          "key": "q4",
+          "skill_id": "A027",
+          "statement": "Un prédateur revient tous les 4 ans. Il était présent en 2024, l'année de sortie du groupe de 13 ans. En quelle année le prédateur et ce groupe de cigales seront-ils de nouveau présents la même année ?",
+          "type": "texte",
+          "answer": {
+            "value": "2076",
+            "accepted": [
+              "en 2076",
+              "l'année 2076",
+              "2 076",
+              "en l'an 2076"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Ils se retrouvent après un nombre d'années qui est à la fois un multiple de 4 et un multiple de 13.",
+            "Multiples de 13 : 13, 26, 39, 52… On cherche le premier qui est aussi un multiple de 4 : 13, 26 et 39 ne le sont pas ; $52 = 4 \\times 13$ l'est.",
+            "Ils se retrouvent 52 ans plus tard : $2024 + 52 = 2076$, donc en **2076**."
+          ],
+          "hint": "Liste les multiples de 13 et cherche le premier qui est aussi un multiple de 4."
+        },
+        {
+          "key": "q5",
+          "skill_id": "B040",
+          "statement": "Combien de fois le groupe de 17 ans sortira-t-il de terre après 2024, jusqu'à l'année 2200 comprise ?",
+          "type": "numerique",
+          "answer": {
+            "value": 10,
+            "unit": "fois",
+            "accepted": [
+              "10 fois",
+              "dix fois",
+              "10 sorties"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "De 2024 à 2200, il s'écoule $2200 - 2024 = 176$ ans.",
+            "On pose la division euclidienne de 176 par 17 : $176 = 17 \\times 10 + 6$. Le quotient est 10 et le reste 6.",
+            "La 10e sortie a lieu en $2024 + 170 = 2194$ ; la suivante, en 2211, dépasse 2200.",
+            "Le groupe sortira **10 fois**."
+          ],
+          "hint": "Combien d'années s'écoulent de 2024 à 2200 ? Combien de fois 17 ans y tiennent-ils ?"
+        },
+        {
+          "key": "q6",
+          "skill_id": "A024",
+          "statement": "Selon l'hypothèse du document 2, un cycle de cigales protège de tous les prédateurs de 2, 3, 4, 5 ou 6 ans quand aucun de ces nombres n'est un diviseur du cycle. Parmi les cycles de 18, 19, 20, 21 et 22 ans, lequel protégerait les cigales de ces prédateurs ?",
+          "type": "numerique",
+          "answer": {
+            "value": 19,
+            "unit": "ans",
+            "accepted": [
+              "19 ans",
+              "le cycle de 19 ans",
+              "dix-neuf"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "18 est divisible par 2, 3 et 6 ; 20 est divisible par 2, 4 et 5 ; 21 est divisible par 3, car $21 = 3 \\times 7$ ; 22 est divisible par 2.",
+            "19 n'est dans aucune des tables de 2, 3, 4, 5 et 6 : aucun de ces nombres n'est un diviseur de 19.",
+            "En fait, 19 n'a que deux diviseurs, 1 et 19 : c'est un nombre premier, comme 13 et 17.",
+            "Le cycle qui protégerait les cigales est le cycle de **19 ans**."
+          ],
+          "hint": "Pour chaque cycle, cherche s'il est dans la table de 2, de 3, de 4, de 5 ou de 6."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème A, Nombres et calculs : « Définition d'un nombre premier ; liste des nombres premiers inférieurs ou égaux à 30. »"
     },
     {
       "id": "SX-A025-01",
@@ -9278,6 +9618,128 @@
       "programme_ref": "Cycle 2, Principes : « Au CE2, le partage d'une unité de longueur en fractions de cette unité permet de positionner des fractions sur une bande-unité graduée. »"
     },
     {
+      "id": "SX-C005-02",
+      "skill_id": "C005",
+      "skill_ids": [
+        "C005",
+        "P008",
+        "B005"
+      ],
+      "school_level": "CE2",
+      "title": "La séance de natation",
+      "contexte": "Le mercredi, Léon va à la piscine avec son club de natation. La séance commence à 16 h 30 et dure 60 minutes. Le club compte 18 nageurs, et le bassin mesure 25 mètres de long.\n\nSur l'image, une ligne graduée représente toute la séance : 0 repère le début de la séance, et 1 repère la fin. La ligne est partagée en intervalles égaux, qui durent tous le même temps.\n\nLe maître-nageur a placé des points sur la ligne :\nau point A, l'échauffement se termine ;\nau point B, le jeu du ballon commence ;\nles points C, D et E sont des moments où il pourrait siffler la sortie de l'eau.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 96\" width=\"380\" height=\"96\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Ligne graduée de 0 à 1 qui représente la séance, avec les points A, B, C, D et E</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"28.0\" y1=\"54.0\" x2=\"352.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M352.0,54.0 l-9,-5 v10 z\" fill=\"#334155\"/><line x1=\"28.0\" y1=\"45.0\" x2=\"28.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"53.8\" y1=\"45.0\" x2=\"53.8\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"79.7\" y1=\"45.0\" x2=\"79.7\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"105.5\" y1=\"45.0\" x2=\"105.5\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"131.3\" y1=\"45.0\" x2=\"131.3\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"157.2\" y1=\"45.0\" x2=\"157.2\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"183.0\" y1=\"45.0\" x2=\"183.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"208.8\" y1=\"45.0\" x2=\"208.8\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"234.7\" y1=\"45.0\" x2=\"234.7\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"260.5\" y1=\"45.0\" x2=\"260.5\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"286.3\" y1=\"45.0\" x2=\"286.3\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"312.2\" y1=\"45.0\" x2=\"312.2\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"338.0\" y1=\"45.0\" x2=\"338.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0</text><text x=\"338.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">1</text><circle cx=\"79.7\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"79.7\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">D</text><circle cx=\"105.5\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"105.5\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">A</text><circle cx=\"208.8\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"208.8\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">B</text><circle cx=\"286.3\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"286.3\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">C</text><circle cx=\"312.2\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"312.2\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">E</text></svg>",
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P008",
+          "statement": "À quelle heure la séance finit-elle ?",
+          "type": "texte",
+          "answer": {
+            "value": "17 h 30",
+            "accepted": [
+              "17h30",
+              "17:30",
+              "17 heures 30",
+              "17 h 30 min",
+              "17 heures 30 minutes",
+              "17 heures et demie",
+              "17 h et demie",
+              "à 17 h 30"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "1 h = 60 min : la séance dure 1 heure.",
+            "1 heure après 16 h 30, il est 17 h 30.",
+            "La séance finit à **17 h 30**."
+          ],
+          "hint": "Combien de minutes y a-t-il dans une heure ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "C005",
+          "statement": "Quelle fraction de la séance repère le point B ? Écris-la sous la forme numérateur/dénominateur.",
+          "type": "texte",
+          "answer": {
+            "value": "7/12",
+            "accepted": [
+              "7 / 12",
+              "7 douzièmes",
+              "sept douzièmes",
+              "7/12 de la séance"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "De 0 à 1, on compte les intervalles égaux : il y en a 12. Chaque intervalle vaut $\\frac{1}{12}$ de la séance.",
+            "Le point B est au bout du 7e intervalle après 0.",
+            "Le point B repère $\\frac{7}{12}$ de la séance."
+          ],
+          "hint": "Combien d'intervalles y a-t-il entre 0 et 1 ? Et entre 0 et le point B ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "B005",
+          "statement": "Chaque intervalle de la ligne graduée dure 5 minutes. Combien de minutes dure l'échauffement, du début de la séance jusqu'au point A ?",
+          "type": "numerique",
+          "answer": {
+            "value": 15,
+            "unit": "min",
+            "accepted": [
+              "15 min",
+              "15 minutes",
+              "15 mn"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Du début de la séance (0) jusqu'au point A, on compte 3 intervalles.",
+            "Chaque intervalle dure 5 minutes : $3 \\times 5 = 15$.",
+            "L'échauffement dure **15 minutes**."
+          ],
+          "hint": "Compte les intervalles entre 0 et le point A."
+        },
+        {
+          "key": "q4",
+          "skill_id": "C005",
+          "statement": "Le maître-nageur siffle la sortie de l'eau quand il reste $\\frac{2}{12}$ de la séance. À quel point siffle-t-il ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Au point D",
+              "misconception": "Le point D repère $\\frac{2}{12}$ : il est 2 intervalles après le début. Or on cherche le moment où il reste 2 intervalles avant la fin."
+            },
+            {
+              "key": "b",
+              "text": "Au point E",
+              "misconception": "L'élève compte 2 traits en partant de 1, en comptant le trait de 1 : il s'arrête un intervalle trop tôt. Au point E, il ne reste que $\\frac{1}{12}$ de la séance."
+            },
+            {
+              "key": "c",
+              "text": "Au point C",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 4,
+          "solution_steps": [
+            "La fin de la séance est repérée par 1. S'il reste $\\frac{2}{12}$ de la séance, il reste 2 intervalles avant la fin.",
+            "On part de 1 et on recule de 2 intervalles : on arrive au point C.",
+            "Le point C repère $\\frac{10}{12}$ : de C à 1, il reste bien 2 intervalles, soit $\\frac{2}{12}$ de la séance.",
+            "Le maître-nageur siffle **au point C**."
+          ],
+          "hint": "Pars de la fin de la séance, repérée par 1."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, Principes : « Au CE2, le partage d'une unité de longueur en fractions de cette unité permet de positionner des fractions sur une bande-unité graduée. »"
+    },
+    {
       "id": "SX-C006-01",
       "skill_id": "C006",
       "skill_ids": [
@@ -14046,6 +14508,153 @@
       "programme_ref": "Cycle 3, Cours moyen deuxième année, Les nombres décimaux : « Connaître et utiliser les relations entre unités simples, dixièmes, centièmes et millièmes »"
     },
     {
+      "id": "SX-D022-02",
+      "skill_id": "D022",
+      "skill_ids": [
+        "D022",
+        "K039",
+        "D004",
+        "E027"
+      ],
+      "school_level": "CM2",
+      "title": "La course d'orientation",
+      "contexte": "Jeudi, les 26 élèves de CM2 de l'école du Lac font une course d'orientation dans le parc des Étangs. Ils partent par équipes de deux, toutes les cinq minutes, à partir de 9 h 30. Chaque équipe reçoit une carte du parc et un carton de contrôle ; elle doit rester sur les chemins et ne pas traverser les pelouses.\n\n**Document 1 : le parcours.** Le chemin part de l'entrée du parc, passe par cinq balises et arrive au kiosque. Pour chaque balise, le tableau donne la distance à parcourir depuis le départ en suivant le chemin. Les balises y sont rangées par ordre alphabétique, pas dans l'ordre du chemin.\n\n$$\\begin{array}{|l|c|} \\hline \\text{Balise} & \\text{Distance} \\\\ \\hline \\text{Cabane} & 0{,}85\\,\\text{km} \\\\ \\hline \\text{Lavoir} & 1{,}2\\,\\text{km} \\\\ \\hline \\text{Mare} & 1{,}25\\,\\text{km} \\\\ \\hline \\text{Pont} & 1{,}217\\,\\text{km} \\\\ \\hline \\text{Rocher} & 1{,}052\\,\\text{km} \\\\ \\hline \\text{Kiosque} & 2{,}4\\,\\text{km} \\\\ \\hline \\end{array}$$\n\n**Document 2 : la carte.** Sur la carte du parc, 2 cm représentent 100 m dans la réalité. Les étangs y sont dessinés en bleu et les bois en vert. La carte a été imprimée en 2021.\n\n**Document 3 : le règlement.** À chaque balise, l'équipe poinçonne son carton. Une équipe qui oublie une balise reçoit une pénalité de 5 minutes. L'équipe la plus rapide gagne une coupe ; l'an dernier, le meilleur temps était de 34 minutes. Rappel : 1 km = 1 000 m.",
+      "image": null,
+      "duree_estimee_min": 18,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "D'après le document 1, combien de balises se trouvent à plus de 1 km du départ ? Ne compte pas l'arrivée.",
+          "type": "numerique",
+          "answer": {
+            "value": 4,
+            "unit": "balises",
+            "accepted": [
+              "4 balises",
+              "quatre",
+              "quatre balises"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "Seule la balise de la Cabane est à moins de 1 km : 0,85 km, c'est moins que 1 km, car sa partie entière est 0.",
+            "Les balises du Lavoir, de la Mare, du Pont et du Rocher ont une partie entière égale à 1 et des chiffres non nuls après la virgule : elles sont à plus de 1 km.",
+            "**4 balises** sont à plus de 1 km du départ."
+          ],
+          "hint": "Regarde la partie entière de chaque distance."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D022",
+          "statement": "Combien de mètres une équipe a-t-elle parcourus quand elle arrive à la balise du Pont ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1217,
+            "unit": "m",
+            "accepted": [
+              "1 217 m",
+              "1217 m",
+              "1 217 mètres",
+              "1217 mètres"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La balise du Pont est à 1,217 km du départ : 1 km et 217 millièmes de kilomètre (2 dixièmes, 1 centième et 7 millièmes).",
+            "1 km = 1 000 m, donc 1 m est un millième de kilomètre : 217 millièmes de kilomètre font 217 m.",
+            "1 000 m + 217 m = 1 217 m : l'équipe a parcouru **1 217 m**."
+          ],
+          "hint": "Combien de mètres fait un millième de kilomètre ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "D004",
+          "statement": "Quelle distance une équipe parcourt-elle entre la balise de la Cabane et l'arrivée au kiosque ? Donne-la en kilomètres.",
+          "type": "numerique",
+          "answer": {
+            "value": 1.55,
+            "unit": "km",
+            "accepted": [
+              "1,55 km",
+              "1,55 kilomètre",
+              "1,55 kilomètres",
+              "1,550 km"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On soustrait les deux distances depuis le départ : 2,4 − 0,85.",
+            "On pose la soustraction en alignant les virgules, et on complète 2,4 par un zéro : 2,40 − 0,85 = 1,55.",
+            "Entre la Cabane et le kiosque, l'équipe parcourt **1,55 km**."
+          ],
+          "hint": "Pose la soustraction en alignant les virgules."
+        },
+        {
+          "key": "q4",
+          "skill_id": "E027",
+          "statement": "Sur la carte, l'entrée du parc et le kiosque sont à 18 cm l'un de l'autre, à vol d'oiseau. Quelle est cette distance dans la réalité, en mètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 900,
+            "unit": "m",
+            "accepted": [
+              "900 m",
+              "900 mètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "18 cm, c'est 9 fois 2 cm.",
+            "2 cm représentent 100 m, donc 18 cm représentent 9 fois plus : $9 \\times 100 = 900$.",
+            "À vol d'oiseau, l'entrée du parc et le kiosque sont à **900 m** l'un de l'autre."
+          ],
+          "hint": "Combien de fois 2 cm y a-t-il dans 18 cm ?"
+        },
+        {
+          "key": "q5",
+          "skill_id": "D022",
+          "statement": "Dans quel ordre une équipe rencontre-t-elle les balises du Rocher, du Lavoir, du Pont et de la Mare ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Lavoir, Mare, Rocher, Pont",
+              "misconception": "L'élève compare les chiffres après la virgule comme des nombres entiers : 2 < 25 < 52 < 217. Or 1,2 = 1,200, et 1,052 a 0 dixième : la balise du Rocher est la plus proche du départ."
+            },
+            {
+              "key": "b",
+              "text": "Rocher, Pont, Mare, Lavoir",
+              "misconception": "L'élève croit qu'un nombre qui a moins de chiffres après la virgule est plus grand : il place 1,2 en dernier. Or 1,2 = 1,200, plus petit que 1,217 et que 1,25."
+            },
+            {
+              "key": "c",
+              "text": "Rocher, Lavoir, Pont, Mare",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Lavoir, Pont, Mare, Rocher",
+              "misconception": "L'élève lit 1,052 comme 1,52 en oubliant le zéro des dixièmes. Or 1,052 a 0 dixième : la balise du Rocher vient en premier."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 4,
+          "solution_steps": [
+            "On écrit les quatre distances avec trois chiffres après la virgule : Rocher 1,052 ; Lavoir 1,200 ; Pont 1,217 ; Mare 1,250.",
+            "Les parties entières sont égales : on compare les dixièmes. 1,052 a 0 dixième, les trois autres en ont 2 : le Rocher vient en premier.",
+            "Pour 1,200, 1,217 et 1,250, on compare les centièmes : 1,200 en a 0, 1,217 en a 1 et 1,250 en a 5. Donc 1,200 < 1,217 < 1,250.",
+            "L'équipe rencontre dans l'ordre : **Rocher, Lavoir, Pont, Mare**."
+          ],
+          "hint": "Écris toutes les distances avec le même nombre de chiffres après la virgule."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Les nombres décimaux : « L'étude des nombres décimaux s'étend aux millièmes. »"
+    },
+    {
       "id": "SX-D023-01",
       "skill_id": "D023",
       "skill_ids": [
@@ -14435,6 +15044,155 @@
             "Donc $30 \\times 0{,}1 = 30 \\div 10 = 3$ : le bon calcul est **$30 \\div 10$**, et un collier contient 3 g de perles en bois."
           ],
           "hint": "Multiplier par 0,1, c'est prendre une certaine fraction du nombre : laquelle ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Multiplier un nombre entier ou un nombre décimal par 0,1, par 0,01, et par 0,001 »"
+    },
+    {
+      "id": "SX-D025-02",
+      "skill_id": "D025",
+      "skill_ids": [
+        "D025",
+        "K039",
+        "E028",
+        "D007"
+      ],
+      "school_level": "6e",
+      "title": "La maquette du port",
+      "contexte": "Pour la fête de la mer, les 6e A du collège Surcouf construisent une maquette du port de leur ville. Dans la maquette, toutes les longueurs sont 100 fois plus petites que dans la réalité : pour obtenir une longueur de la maquette, on multiplie la longueur réelle par 0,01. Les élèves travaillent par groupes de quatre, le mardi après-midi, dans la salle de technologie. Chaque jour, une dizaine de bateaux de pêche rentrent au port réel.\n\n**Document 1 : les mesures réelles.** Hauteur pour le phare et la grue, longueur pour le quai et le chalutier.\n\n$$\\begin{array}{|l|c|} \\hline \\text{Élément} & \\text{Réalité} \\\\ \\hline \\text{Phare} & 32\\,\\text{m} \\\\ \\hline \\text{Quai} & 85\\,\\text{m} \\\\ \\hline \\text{Chalutier} & 14{,}5\\,\\text{m} \\\\ \\hline \\text{Grue} & 27\\,\\text{m} \\\\ \\hline \\end{array}$$\n\nLe bassin du port est un rectangle de 240 m de long et de 130 m de large.\n\n**Document 2 : le support.** La maquette sera posée sur une plaque de bois rectangulaire de 2,5 m de long et de 1,2 m de large, prêtée par le club de voile.\n\n**Document 3 : la boutique de modélisme.** Les petits arbres y sont tous vendus au même prix : Inès a payé 4,50 € pour 6 arbres, et Hugo 3 € pour 4 arbres. Un pot de peinture bleue coûte 7,90 €. La boutique ferme à 19 h, sauf le dimanche, où elle reste fermée toute la journée.",
+      "image": null,
+      "duree_estimee_min": 18,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "D'après le document 1, quelle est la longueur réelle du chalutier, en mètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 14.5,
+            "unit": "m",
+            "accepted": [
+              "14,5 m",
+              "14,5 mètres",
+              "14,50 m"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On lit la ligne « Chalutier » du tableau.",
+            "Le chalutier mesure **14,5 m**."
+          ],
+          "hint": "Cherche la ligne du chalutier."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D025",
+          "statement": "Quelle sera la longueur du chalutier dans la maquette, en mètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.145,
+            "unit": "m",
+            "accepted": [
+              "0,145 m",
+              "0,145 mètre",
+              "0,1450 m"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Longueur dans la maquette : $14{,}5 \\times 0{,}01$.",
+            "Multiplier par 0,01, c'est diviser par 100 : chaque chiffre prend une valeur 100 fois plus petite.",
+            "$14{,}5 \\div 100 = 0{,}145$ : dans la maquette, le chalutier mesure **0,145 m**."
+          ],
+          "hint": "Multiplier par 0,01 revient à diviser par un nombre : lequel ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "E028",
+          "statement": "Combien coûtent 10 petits arbres à la boutique de modélisme ?",
+          "type": "numerique",
+          "answer": {
+            "value": 7.5,
+            "unit": "€",
+            "accepted": [
+              "7,50 €",
+              "7,50 euros",
+              "7,5 euros",
+              "7 € 50",
+              "7 euros 50",
+              "7€50"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les arbres sont tous au même prix : le prix est proportionnel au nombre d'arbres.",
+            "10 arbres, c'est 6 arbres et 4 arbres : on ajoute les deux prix payés par Inès et par Hugo.",
+            "4,50 € + 3 € = 7,50 € : 10 arbres coûtent **7,50 €**."
+          ],
+          "hint": "Peut-on obtenir 10 arbres à partir des achats d'Inès et de Hugo ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "D007",
+          "statement": "Quel est le prix d'un seul petit arbre ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.75,
+            "unit": "€",
+            "accepted": [
+              "0,75 €",
+              "0,75 euro",
+              "75 centimes",
+              "0 € 75"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Hugo a payé 3 € pour 4 arbres : un arbre coûte $3 \\div 4$.",
+            "On pose la division décimale : 3 unités, c'est 30 dixièmes ; 30 dixièmes divisés par 4 donnent 7 dixièmes, il reste 2 dixièmes, soit 20 centièmes, qui divisés par 4 donnent 5 centièmes.",
+            "$3 \\div 4 = 0{,}75$ : un arbre coûte **0,75 €**."
+          ],
+          "hint": "Utilise l'achat de Hugo."
+        },
+        {
+          "key": "q5",
+          "skill_id": "D025",
+          "statement": "La maquette du bassin tiendra-t-elle sur la plaque de bois ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Oui, car la maquette du bassin mesure 2,4 m sur 1,3 m, et 2,4 m < 2,5 m.",
+              "misconception": "L'élève ne vérifie que la longueur. La largeur de la maquette, 1,3 m, dépasse la largeur de la plaque, 1,2 m."
+            },
+            {
+              "key": "b",
+              "text": "Non, car la maquette du bassin mesure 24 m sur 13 m.",
+              "misconception": "L'élève a multiplié par 0,1 au lieu de 0,01 : $240 \\times 0{,}1 = 24$. Or $240 \\times 0{,}01 = 2{,}4$."
+            },
+            {
+              "key": "c",
+              "text": "Oui, car la maquette du bassin mesure 0,24 m sur 0,13 m.",
+              "misconception": "L'élève a décalé les chiffres de trois rangs, comme pour multiplier par 0,001. Or $240 \\times 0{,}01 = 2{,}4$."
+            },
+            {
+              "key": "d",
+              "text": "Non, car la maquette du bassin mesure 2,4 m sur 1,3 m, et 1,3 m > 1,2 m.",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Longueur du bassin dans la maquette : $240 \\times 0{,}01 = 240 \\div 100 = 2{,}4$ m. Largeur : $130 \\times 0{,}01 = 130 \\div 100 = 1{,}3$ m.",
+            "La longueur tient sur la plaque : 2,4 m < 2,5 m. Mais la largeur dépasse : 1,3 m > 1,2 m.",
+            "Même en tournant la maquette, son plus petit côté, 1,3 m, reste plus grand que la largeur de la plaque.",
+            "La maquette du bassin **ne tient pas** sur la plaque."
+          ],
+          "hint": "Calcule les deux dimensions de la maquette du bassin."
         }
       ],
       "review_status": "relu_agent",
@@ -14981,6 +15739,133 @@
             "Autre chemin : 70 kg, c'est 7 fois 10 kg, et 10 kg donnent la moitié de 14 L, soit 7 L ; 7 × 7 = 49."
           ],
           "hint": "Cherche comment obtenir 70 kg à partir des masses déjà accompagnées de leur volume."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : « La recherche de données manquantes dans un tableau s'appuie sur le sens de la proportionnalité »"
+    },
+    {
+      "id": "SX-E003-02",
+      "skill_id": "E003",
+      "skill_ids": [
+        "E003",
+        "P006",
+        "B008"
+      ],
+      "school_level": "6e",
+      "title": "Les cookies de la kermesse",
+      "contexte": "Pour la kermesse du collège, le samedi 13 juin, les 25 élèves de 6e B préparent des cookies au chocolat, qu'ils vendront en boîtes à leurs familles. L'argent de la vente aidera à payer la sortie de fin d'année au musée des sciences. Les élèves cuisinent par petits groupes dans la cuisine du collège, avec l'aide du cuisinier de la cantine.\n\n**Document 1 : la recette.** Pour 32 cookies : 500 g de farine, 220 g de sucre, 260 g de beurre, 4 œufs et 330 g de pépites de chocolat. Toutes les quantités sont proportionnelles au nombre de cookies. Cuisson : 12 minutes à four chaud, puis on laisse refroidir les cookies sur une grille.\n\n**Document 2 : le tableau de Lou.** Lou a commencé un tableau de proportionnalité pour la farine. Il y manque deux valeurs, notées A et B.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Cookies} & 32 & 96 & 56 \\\\ \\hline \\text{Farine (g)} & 500 & \\text{A} & \\text{B} \\\\ \\hline \\end{array}$$\n\n**Document 3 : la vente.** La classe a acheté 3 paquets de farine de 1 kg chacun. Le jour de la kermesse, elle apporte 156 cookies, rangés par 8 dans des boîtes vendues 4 € l'une. Sur chaque boîte, une étiquette donne la liste des ingrédients.",
+      "image": null,
+      "duree_estimee_min": 18,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P006",
+          "statement": "Le cuisinier prête aux élèves un bloc de beurre de 1 kg. Ils préparent une fois la recette du document 1. Combien de grammes de beurre reste-t-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 740,
+            "unit": "g",
+            "accepted": [
+              "740 g",
+              "740 grammes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "1 kg = 1 000 g : le bloc de beurre pèse 1 000 g.",
+            "La recette pour 32 cookies demande 260 g de beurre (document 1).",
+            "1 000 − 260 = 740 : il reste **740 g** de beurre."
+          ],
+          "hint": "Écris d'abord la masse du bloc de beurre en grammes."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E003",
+          "statement": "Quelle masse de farine faut-il écrire à la place de A dans le tableau de Lou ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1500,
+            "unit": "g",
+            "accepted": [
+              "1 500 g",
+              "1500 g",
+              "1 500 grammes",
+              "1500 grammes",
+              "1,5 kg"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "96 cookies, c'est le triple de 32 cookies : $3 \\times 32 = 96$.",
+            "La masse de farine est proportionnelle au nombre de cookies : il faut le triple de 500 g, $3 \\times 500 = 1\\,500$.",
+            "On écrit **1 500 g** à la place de A."
+          ],
+          "hint": "Combien de fois 32 cookies y a-t-il dans 96 cookies ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "B008",
+          "statement": "Combien de boîtes de 8 cookies la classe peut-elle remplir complètement avec ses 156 cookies ?",
+          "type": "numerique",
+          "answer": {
+            "value": 19,
+            "unit": "boîtes",
+            "accepted": [
+              "19 boîtes",
+              "dix-neuf",
+              "dix-neuf boîtes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On cherche combien de fois 8 cookies il y a dans 156 cookies : c'est la division euclidienne de 156 par 8.",
+            "On pose la division : $156 = 8 \\times 19 + 4$ ; le quotient est 19 et le reste 4.",
+            "La classe remplit **19 boîtes** complètes, et il reste 4 cookies."
+          ],
+          "hint": "Pose la division euclidienne de 156 par 8."
+        },
+        {
+          "key": "q4",
+          "skill_id": "E003",
+          "statement": "Quelle masse de farine faut-il écrire à la place de B dans le tableau de Lou ?",
+          "type": "numerique",
+          "answer": {
+            "value": 875,
+            "unit": "g",
+            "accepted": [
+              "875 g",
+              "875 grammes"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "16 cookies, c'est la moitié de 32 cookies : il faut la moitié de 500 g, soit 250 g. 8 cookies, c'est la moitié de 16 cookies : il faut la moitié de 250 g, soit 125 g.",
+            "56 cookies, c'est 32 cookies + 16 cookies + 8 cookies : on ajoute les masses de farine, 500 + 250 + 125 = 875.",
+            "On écrit **875 g** à la place de B."
+          ],
+          "hint": "Écris 56 comme une somme de nombres de cookies dont tu sais calculer la masse de farine."
+        },
+        {
+          "key": "q5",
+          "skill_id": "E003",
+          "statement": "La classe utilise ses 3 000 g de farine en suivant la recette, et les autres ingrédients ne manquent pas. Combien de cookies peut-elle faire, au plus ?",
+          "type": "numerique",
+          "answer": {
+            "value": 192,
+            "unit": "cookies",
+            "accepted": [
+              "192 cookies"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Il faut 500 g de farine pour 32 cookies.",
+            "3 000 g, c'est 6 fois 500 g, car $6 \\times 500 = 3\\,000$.",
+            "La masse de farine est 6 fois plus grande : on peut faire 6 fois plus de cookies, $6 \\times 32 = 192$.",
+            "La classe peut faire **192 cookies** au plus."
+          ],
+          "hint": "Combien de fois 500 g y a-t-il dans 3 000 g ?"
         }
       ],
       "review_status": "relu_agent",
@@ -18605,6 +19490,174 @@
             "On réduit : l'aire plantée est $15x + 33$ m²."
           ],
           "hint": "Écris d'abord l'aire plantée comme une différence de deux aires, avec des parenthèses."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Utiliser la double distributivité pour développer et factoriser des expressions dont le facteur est apparent. »"
+    },
+    {
+      "id": "SX-F013-02",
+      "skill_id": "F013",
+      "skill_ids": [
+        "F013",
+        "B057",
+        "B054",
+        "A011"
+      ],
+      "school_level": "3e",
+      "title": "Les programmes du club de maths",
+      "contexte": "Au club de mathématiques du collège, qui se réunit le mardi de 12 h 30 à 13 h 20, Lina et Malo s'échangent des programmes de calcul. Le club compte 14 élèves cette année. Chaque semaine, un élève écrit un programme au tableau ; les autres le testent avec des nombres de leur choix, puis tout le club cherche à prouver ce qu'il a remarqué. En fin d'année, les plus beaux programmes seront affichés au CDI, à côté des résultats du concours de calcul mental.\n\n**Programme A (Lina)**\nChoisir un nombre.\nLui ajouter 8.\nMultiplier le résultat par le nombre de départ diminué de 4.\n\n**Programme B (Malo)**\nChoisir un nombre.\nCalculer son carré.\nAjouter au résultat le quadruple du nombre de départ.\nSoustraire 32.\n\n**Programme C (le professeur)**\nChoisir un nombre.\nLui ajouter 2.\nCalculer le carré du résultat.\nSoustraire 36.\n\nMalo pense que les trois programmes donnent toujours le même résultat, quel que soit le nombre choisi.",
+      "image": null,
+      "duree_estimee_min": 20,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "B057",
+          "statement": "Lina choisit le nombre 6 et applique le programme A. Quel résultat obtient-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 28
+          },
+          "points": 1,
+          "solution_steps": [
+            "On ajoute 8 au nombre de départ : 6 + 8 = 14.",
+            "Le nombre de départ diminué de 4 vaut 6 − 4 = 2.",
+            "On multiplie : $14 \\times 2 = 28$. Lina obtient **28**."
+          ],
+          "hint": "Applique les instructions dans l'ordre, en gardant le nombre de départ en tête."
+        },
+        {
+          "key": "q2",
+          "skill_id": "B054",
+          "statement": "Malo choisit le nombre 7 et applique le programme A. Quelle expression traduit ses calculs ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$7 + 8 \\times 7 - 4$",
+              "misconception": "Sans parenthèses, la multiplication passe avant l'addition et la soustraction : cette expression calcule $7 + 56 - 4$, pas le produit de $7 + 8$ par $7 - 4$."
+            },
+            {
+              "key": "b",
+              "text": "$(7 + 8) \\times (7 - 4)$",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "$(7 + 8) \\times 7 - 4$",
+              "misconception": "Cette expression multiplie par 7, puis soustrait 4 : elle oublie que c'est le nombre de départ diminué de 4 qui multiplie."
+            },
+            {
+              "key": "d",
+              "text": "$7 + 8 \\times (7 - 4)$",
+              "misconception": "Ici, seul 8 est multiplié par $7 - 4$ : il manque les parenthèses autour de $7 + 8$."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le programme multiplie deux nombres : le nombre de départ augmenté de 8, et le nombre de départ diminué de 4.",
+            "Chacun de ces deux nombres se calcule avant le produit : on les écrit entre parenthèses.",
+            "L'expression est **$(7 + 8) \\times (7 - 4)$**."
+          ],
+          "hint": "Quel calcul le programme fait-il en dernier ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "A011",
+          "statement": "Malo affirme : « Avec le programme A, quand on choisit un nombre entier, on obtient toujours un nombre pair. » Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Malo a raison, car 8 et 4 sont des nombres pairs.",
+              "misconception": "Que 8 et 4 soient pairs ne prouve rien : si le nombre de départ est impair, $x + 8$ et $x - 4$ sont impairs, et leur produit est impair."
+            },
+            {
+              "key": "b",
+              "text": "Malo a raison : avec 10, on obtient 18 × 6 = 108, qui est pair.",
+              "misconception": "Un exemple ne prouve pas une affirmation qui porte sur tous les nombres entiers. Avec 5, on obtient 13 × 1 = 13, qui est impair."
+            },
+            {
+              "key": "c",
+              "text": "Malo a tort : avec 5, on obtient 13 × 1 = 13, qui est impair.",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Malo a tort : avec 4, on obtient 12 × 0 = 0, et 0 n'est ni pair ni impair.",
+              "misconception": "0 est un nombre pair : il est dans la table de 2, car $0 = 2 \\times 0$. Avec 4, le programme donne un nombre pair."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Pour montrer qu'une affirmation sur tous les nombres entiers est fausse, un seul contre-exemple suffit.",
+            "Avec 5 : $5 + 8 = 13$ et $5 - 4 = 1$, puis $13 \\times 1 = 13$, qui est impair.",
+            "Malo a tort. La phrase juste est **« Malo a tort : avec 5, on obtient 13 × 1 = 13, qui est impair. »**"
+          ],
+          "hint": "Essaie plusieurs nombres de départ, pairs et impairs."
+        },
+        {
+          "key": "q4",
+          "skill_id": "F013",
+          "statement": "Pour un nombre de départ $x$, le programme A donne $(x + 8)(x - 4)$. Développe et réduis cette expression.",
+          "type": "texte",
+          "answer": {
+            "value": "x² + 4x − 32",
+            "forme": "reduite"
+          },
+          "points": 3,
+          "solution_steps": [
+            "On multiplie chaque terme de $x + 8$ par chaque terme de $x - 4$ : $(x + 8)(x - 4) = x \\times x + x \\times (-4) + 8 \\times x + 8 \\times (-4)$.",
+            "$(x + 8)(x - 4) = x^2 - 4x + 8x - 32$.",
+            "On réduit : $-4x + 8x = 4x$. Donc $(x + 8)(x - 4) = x^2 + 4x - 32$.",
+            "C'est exactement le résultat du programme B, $x^2 + 4x - 32$ : les programmes A et B donnent toujours le même résultat."
+          ],
+          "hint": "Combien de produits obtiens-tu en multipliant chaque terme de la première parenthèse par chaque terme de la seconde ?"
+        },
+        {
+          "key": "q5",
+          "skill_id": "F013",
+          "statement": "Pour un nombre de départ $x$, le programme C donne $(x + 2)^2 - 36$. Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Le programme C donne toujours le même résultat que le programme B, car en développant puis en réduisant $(x + 2)^2 - 36$, on obtient l'expression du programme B.",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "Le programme C ne donne pas toujours le même résultat que le programme B, car $(x + 2)^2 - 36 = x^2 + 4 - 36 = x^2 - 32$.",
+              "misconception": "Le carré d'une somme n'est pas la somme des carrés : $(x + 2)^2 = (x + 2)(x + 2) = x^2 + 2x + 2x + 4$. L'élève a oublié les deux produits $2x$."
+            },
+            {
+              "key": "c",
+              "text": "Pour le nombre 1, les programmes B et C donnent tous les deux −27 : ils donnent donc toujours le même résultat.",
+              "misconception": "Le calcul est juste, mais un exemple ne prouve pas une égalité pour tous les nombres : deux programmes différents peuvent donner le même résultat pour un nombre. Il faut développer."
+            },
+            {
+              "key": "d",
+              "text": "Le programme C ne donne pas toujours le même résultat que le programme B, car $(x + 2)^2 - 36 = x^2 + 2x + 4 - 36 = x^2 + 2x - 32$.",
+              "misconception": "L'élève n'a compté qu'un seul produit $2x$. En développant $(x + 2)(x + 2)$, on obtient deux fois le produit $2x$ : $x \\times 2$ et $2 \\times x$, soit $4x$."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 4,
+          "solution_steps": [
+            "$(x + 2)^2 = (x + 2)(x + 2)$ : on développe par double distributivité.",
+            "$(x + 2)(x + 2) = x^2 + 2x + 2x + 4 = x^2 + 4x + 4$.",
+            "Donc $(x + 2)^2 - 36 = x^2 + 4x + 4 - 36 = x^2 + 4x - 32$ : c'est le résultat du programme B, pour tout nombre $x$.",
+            "La phrase juste est la **a** : Malo a raison, les trois programmes donnent toujours le même résultat."
+          ],
+          "hint": "Écris le carré comme un produit de deux parenthèses."
         }
       ],
       "review_status": "relu_agent",
@@ -23807,6 +24860,157 @@
             "Zoé doit encore colorier **3 cases**. Oublier que la case traversée par l'axe est déjà à sa place donne 4."
           ],
           "hint": "Pour chaque case bleue, cherche où est sa symétrique, puis regarde si elle est déjà coloriée."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Espace et géométrie, La géométrie plane : « Construire, sur papier quadrillé, la figure symétrique d'une figure donnée par rapport à une droite verticale, horizontale ou une diagonale du quadrillage »"
+    },
+    {
+      "id": "SX-G024-02",
+      "skill_id": "G024",
+      "skill_ids": [
+        "G024",
+        "K039",
+        "P010"
+      ],
+      "school_level": "CM2",
+      "title": "Le jardin du château",
+      "contexte": "Au château de Beaulieu, le jardinier redessine un jardin à la française. Sur son plan, chaque carreau représente un carré de 1 m de côté. Une allée droite traverse le jardin en suivant une diagonale des carreaux : sur le plan, c'est l'axe en pointillés.\n\n**Document 1 : le plan.** Le massif de lavande, en bleu, est déjà planté. Le jardinier veut créer, de l'autre côté de l'allée, un nouveau massif, symétrique du massif de lavande par rapport à l'axe. Il a dessiné trois projets, numérotés 1, 2 et 3 : un seul est le bon. Une fontaine se trouve au point F ; une seconde fontaine doit être installée au symétrique du point F par rapport à l'axe.\n\n**Document 2 : la réserve de plants.**\n\n$$\\begin{array}{|l|c|} \\hline \\text{Plante} & \\text{Pieds} \\\\ \\hline \\text{Lavande} & 32 \\\\ \\hline \\text{Thym} & 24 \\\\ \\hline \\text{Sauge} & 17 \\\\ \\hline \\end{array}$$\n\nLa colonne « Pieds » donne le nombre de pieds de chaque plante en réserve. Adultes, la lavande atteint 60 cm de haut, le thym 30 cm et la sauge 80 cm.\n\n**Document 3 : les visites.** Le jardin ouvrira aux visiteurs le 1er mai, de 10 h à 19 h. L'entrée coûtera 9 € pour un adulte et sera gratuite pour les enfants. Un guide fera visiter le jardin chaque dimanche matin, et les chiens devront être tenus en laisse.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 292\" width=\"380\" height=\"292\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Plan du jardin sur quadrillage, avec l'allée en diagonale, le massif de lavande en bleu, trois projets numérotés et des points</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"80\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"102\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"102\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"278\" y=\"80\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"300\" y=\"80\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"256\" y=\"102\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"278\" y=\"102\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"278\" y=\"124\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"278\" y=\"146\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"300\" y=\"146\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"322\" y=\"190\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"300\" y=\"190\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"344\" y=\"212\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"322\" y=\"212\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"322\" y=\"234\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"322\" y=\"256\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"300\" y=\"256\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"278\" y=\"234\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><rect x=\"278\" y=\"212\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><rect x=\"256\" y=\"256\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><rect x=\"256\" y=\"234\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><rect x=\"234\" y=\"234\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><rect x=\"212\" y=\"234\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><rect x=\"212\" y=\"212\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"14.0\" x2=\"146.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"14.0\" x2=\"168.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"14.0\" x2=\"190.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"212.0\" y1=\"14.0\" x2=\"212.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"14.0\" x2=\"234.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"256.0\" y1=\"14.0\" x2=\"256.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"278.0\" y1=\"14.0\" x2=\"278.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"300.0\" y1=\"14.0\" x2=\"300.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"322.0\" y1=\"14.0\" x2=\"322.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"344.0\" y1=\"14.0\" x2=\"344.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"366.0\" y1=\"14.0\" x2=\"366.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"366.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"366.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"366.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"80.0\" x2=\"366.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"102.0\" x2=\"366.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"124.0\" x2=\"366.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"146.0\" x2=\"366.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"168.0\" x2=\"366.0\" y2=\"168.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"190.0\" x2=\"366.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"212.0\" x2=\"366.0\" y2=\"212.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"234.0\" x2=\"366.0\" y2=\"234.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"256.0\" x2=\"366.0\" y2=\"256.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"278.0\" x2=\"366.0\" y2=\"278.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" x=\"292.1\" y=\"127.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><text stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" x=\"329.9\" y=\"237.4\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><text stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" x=\"257.6\" y=\"246.9\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><line x1=\"58\" y1=\"278\" x2=\"322\" y2=\"14\" stroke=\"#2563eb\" stroke-width=\"2.2\"  stroke-dasharray=\"6 4\"/><line x1=\"164.0\" y1=\"76.0\" x2=\"172.0\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"84.0\" x2=\"172.0\" y2=\"76.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"177.0\" y=\"74.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">F</text><line x1=\"340.0\" y1=\"76.0\" x2=\"348.0\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"340.0\" y1=\"84.0\" x2=\"348.0\" y2=\"76.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"353.0\" y=\"74.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><line x1=\"252.0\" y1=\"164.0\" x2=\"260.0\" y2=\"172.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"252.0\" y1=\"172.0\" x2=\"260.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"265.0\" y=\"162.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"164.0\" y1=\"252.0\" x2=\"172.0\" y2=\"260.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"260.0\" x2=\"172.0\" y2=\"252.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"177.0\" y=\"250.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">C</text></svg>",
+      "duree_estimee_min": 18,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "D'après le document 2, combien de pieds de lavande le jardinier a-t-il en réserve ?",
+          "type": "numerique",
+          "answer": {
+            "value": 32,
+            "unit": "pieds",
+            "accepted": [
+              "32 pieds",
+              "32 pieds de lavande",
+              "trente-deux"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On lit la ligne « Lavande » dans la colonne « Pieds ».",
+            "Le jardinier a **32 pieds** de lavande en réserve."
+          ],
+          "hint": "Cherche la ligne de la lavande dans le tableau."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P010",
+          "statement": "Le jardinier veut entourer le massif de lavande d'une bordure, posée tout le long de son contour. Quelle longueur de bordure faut-il, en mètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 16,
+            "unit": "m",
+            "accepted": [
+              "16 m",
+              "16 mètres",
+              "seize mètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le contour du massif est fait de côtés de carreaux, et chaque côté de carreau mesure 1 m.",
+            "On fait le tour du massif en comptant les côtés de carreaux qui le bordent : on en compte 16.",
+            "Il faut **16 m** de bordure."
+          ],
+          "hint": "Fais le tour du massif avec le doigt en comptant les côtés de carreaux."
+        },
+        {
+          "key": "q3",
+          "skill_id": "G024",
+          "statement": "Où faut-il installer la seconde fontaine ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Au point A",
+              "misconception": "L'élève déplace F horizontalement jusqu'à l'axe, puis d'autant de carreaux de l'autre côté, comme si l'axe était vertical. Avec un axe en diagonale, le chemin de F à son symétrique suit l'autre diagonale des carreaux."
+            },
+            {
+              "key": "b",
+              "text": "Au point B",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Au point C",
+              "misconception": "L'élève déplace F verticalement jusqu'à l'axe, puis d'autant de carreaux de l'autre côté, comme si l'axe était horizontal. Avec un axe en diagonale, le chemin de F à son symétrique suit l'autre diagonale des carreaux."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le point F et son symétrique sont à la même distance de l'axe, de part et d'autre.",
+            "L'axe suit une diagonale des carreaux : pour aller de F à son symétrique, on suit l'autre diagonale des carreaux, qui croise l'axe en faisant un angle droit.",
+            "Depuis F, on avance en diagonale vers la droite et vers le bas : on atteint l'axe après 2 diagonales de carreaux, puis on en parcourt 2 autres de l'autre côté.",
+            "On arrive au point B : la seconde fontaine se place **au point B**."
+          ],
+          "hint": "Le chemin entre un point et son symétrique coupe l'axe en faisant un angle droit."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K039",
+          "statement": "Le nouveau massif couvrira 7 carreaux, comme le massif de lavande. Le jardinier y plantera 2 pieds de lavande dans chaque carreau, pris dans sa réserve. Combien de pieds de lavande lui restera-t-il en réserve ?",
+          "type": "numerique",
+          "answer": {
+            "value": 18,
+            "unit": "pieds",
+            "accepted": [
+              "18 pieds",
+              "18 pieds de lavande",
+              "dix-huit"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Pour 7 carreaux, à raison de 2 pieds par carreau : 7 + 7 = 14 pieds.",
+            "Dans la réserve, il y a 32 pieds de lavande (document 2).",
+            "32 − 14 = 18 : il lui restera **18 pieds** de lavande."
+          ],
+          "hint": "Calcule d'abord le nombre de pieds à planter."
+        },
+        {
+          "key": "q5",
+          "skill_id": "G024",
+          "statement": "Lequel des trois projets est le symétrique du massif de lavande par rapport à l'axe ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Le projet 1",
+              "misconception": "Le projet 1 a la même forme, tournée dans le même sens que le massif de lavande : c'est le massif glissé de l'autre côté de l'allée. Un symétrique est retourné."
+            },
+            {
+              "key": "b",
+              "text": "Le projet 2",
+              "misconception": "Le projet 2 est retourné comme par une symétrie d'axe vertical. Avec un axe en diagonale, la figure se retourne autrement, et le projet 2 n'est pas à la même distance de l'axe que le massif."
+            },
+            {
+              "key": "c",
+              "text": "Le projet 3",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Chaque case du massif a sa case symétrique de l'autre côté de l'axe, à la même distance de l'axe, sur l'autre diagonale des carreaux.",
+            "La case du massif la plus proche de l'axe a sa symétrique tout près de l'axe ; la case la plus éloignée de l'axe a sa symétrique tout au loin.",
+            "Une symétrie retourne la figure : le massif symétrique n'est pas tourné dans le même sens que le massif de lavande.",
+            "Seul le projet 3 a toutes ses cases symétriques de celles du massif : c'est **le projet 3**."
+          ],
+          "hint": "Cherche le symétrique de deux cases du massif, puis regarde quel projet les contient."
         }
       ],
       "review_status": "relu_agent",

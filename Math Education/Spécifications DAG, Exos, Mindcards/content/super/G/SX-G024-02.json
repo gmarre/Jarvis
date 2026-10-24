@@ -1,0 +1,151 @@
+{
+  "id": "SX-G024-02",
+  "skill_id": "G024",
+  "skill_ids": [
+    "G024",
+    "K039",
+    "P010"
+  ],
+  "school_level": "CM2",
+  "title": "Le jardin du château",
+  "contexte": "Au château de Beaulieu, le jardinier redessine un jardin à la française. Sur son plan, chaque carreau représente un carré de 1 m de côté. Une allée droite traverse le jardin en suivant une diagonale des carreaux : sur le plan, c'est l'axe en pointillés.\n\n**Document 1 : le plan.** Le massif de lavande, en bleu, est déjà planté. Le jardinier veut créer, de l'autre côté de l'allée, un nouveau massif, symétrique du massif de lavande par rapport à l'axe. Il a dessiné trois projets, numérotés 1, 2 et 3 : un seul est le bon. Une fontaine se trouve au point F ; une seconde fontaine doit être installée au symétrique du point F par rapport à l'axe.\n\n**Document 2 : la réserve de plants.**\n\n$$\\begin{array}{|l|c|} \\hline \\text{Plante} & \\text{Pieds} \\\\ \\hline \\text{Lavande} & 32 \\\\ \\hline \\text{Thym} & 24 \\\\ \\hline \\text{Sauge} & 17 \\\\ \\hline \\end{array}$$\n\nLa colonne « Pieds » donne le nombre de pieds de chaque plante en réserve. Adultes, la lavande atteint 60 cm de haut, le thym 30 cm et la sauge 80 cm.\n\n**Document 3 : les visites.** Le jardin ouvrira aux visiteurs le 1er mai, de 10 h à 19 h. L'entrée coûtera 9 € pour un adulte et sera gratuite pour les enfants. Un guide fera visiter le jardin chaque dimanche matin, et les chiens devront être tenus en laisse.",
+  "image": "figures/SX-G024-02",
+  "duree_estimee_min": 18,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "D'après le document 2, combien de pieds de lavande le jardinier a-t-il en réserve ?",
+      "type": "numerique",
+      "answer": {
+        "value": 32,
+        "unit": "pieds",
+        "accepted": [
+          "32 pieds",
+          "32 pieds de lavande",
+          "trente-deux"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On lit la ligne « Lavande » dans la colonne « Pieds ».",
+        "Le jardinier a **32 pieds** de lavande en réserve."
+      ],
+      "hint": "Cherche la ligne de la lavande dans le tableau."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P010",
+      "statement": "Le jardinier veut entourer le massif de lavande d'une bordure, posée tout le long de son contour. Quelle longueur de bordure faut-il, en mètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 16,
+        "unit": "m",
+        "accepted": [
+          "16 m",
+          "16 mètres",
+          "seize mètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le contour du massif est fait de côtés de carreaux, et chaque côté de carreau mesure 1 m.",
+        "On fait le tour du massif en comptant les côtés de carreaux qui le bordent : on en compte 16.",
+        "Il faut **16 m** de bordure."
+      ],
+      "hint": "Fais le tour du massif avec le doigt en comptant les côtés de carreaux."
+    },
+    {
+      "key": "q3",
+      "skill_id": "G024",
+      "statement": "Où faut-il installer la seconde fontaine ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Au point A",
+          "misconception": "L'élève déplace F horizontalement jusqu'à l'axe, puis d'autant de carreaux de l'autre côté, comme si l'axe était vertical. Avec un axe en diagonale, le chemin de F à son symétrique suit l'autre diagonale des carreaux."
+        },
+        {
+          "key": "b",
+          "text": "Au point B",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Au point C",
+          "misconception": "L'élève déplace F verticalement jusqu'à l'axe, puis d'autant de carreaux de l'autre côté, comme si l'axe était horizontal. Avec un axe en diagonale, le chemin de F à son symétrique suit l'autre diagonale des carreaux."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le point F et son symétrique sont à la même distance de l'axe, de part et d'autre.",
+        "L'axe suit une diagonale des carreaux : pour aller de F à son symétrique, on suit l'autre diagonale des carreaux, qui croise l'axe en faisant un angle droit.",
+        "Depuis F, on avance en diagonale vers la droite et vers le bas : on atteint l'axe après 2 diagonales de carreaux, puis on en parcourt 2 autres de l'autre côté.",
+        "On arrive au point B : la seconde fontaine se place **au point B**."
+      ],
+      "hint": "Le chemin entre un point et son symétrique coupe l'axe en faisant un angle droit."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K039",
+      "statement": "Le nouveau massif couvrira 7 carreaux, comme le massif de lavande. Le jardinier y plantera 2 pieds de lavande dans chaque carreau, pris dans sa réserve. Combien de pieds de lavande lui restera-t-il en réserve ?",
+      "type": "numerique",
+      "answer": {
+        "value": 18,
+        "unit": "pieds",
+        "accepted": [
+          "18 pieds",
+          "18 pieds de lavande",
+          "dix-huit"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Pour 7 carreaux, à raison de 2 pieds par carreau : 7 + 7 = 14 pieds.",
+        "Dans la réserve, il y a 32 pieds de lavande (document 2).",
+        "32 − 14 = 18 : il lui restera **18 pieds** de lavande."
+      ],
+      "hint": "Calcule d'abord le nombre de pieds à planter."
+    },
+    {
+      "key": "q5",
+      "skill_id": "G024",
+      "statement": "Lequel des trois projets est le symétrique du massif de lavande par rapport à l'axe ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le projet 1",
+          "misconception": "Le projet 1 a la même forme, tournée dans le même sens que le massif de lavande : c'est le massif glissé de l'autre côté de l'allée. Un symétrique est retourné."
+        },
+        {
+          "key": "b",
+          "text": "Le projet 2",
+          "misconception": "Le projet 2 est retourné comme par une symétrie d'axe vertical. Avec un axe en diagonale, la figure se retourne autrement, et le projet 2 n'est pas à la même distance de l'axe que le massif."
+        },
+        {
+          "key": "c",
+          "text": "Le projet 3",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Chaque case du massif a sa case symétrique de l'autre côté de l'axe, à la même distance de l'axe, sur l'autre diagonale des carreaux.",
+        "La case du massif la plus proche de l'axe a sa symétrique tout près de l'axe ; la case la plus éloignée de l'axe a sa symétrique tout au loin.",
+        "Une symétrie retourne la figure : le massif symétrique n'est pas tourné dans le même sens que le massif de lavande.",
+        "Seul le projet 3 a toutes ses cases symétriques de celles du massif : c'est **le projet 3**."
+      ],
+      "hint": "Cherche le symétrique de deux cases du massif, puis regarde quel projet les contient."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Espace et géométrie, La géométrie plane : « Construire, sur papier quadrillé, la figure symétrique d'une figure donnée par rapport à une droite verticale, horizontale ou une diagonale du quadrillage »"
+}
