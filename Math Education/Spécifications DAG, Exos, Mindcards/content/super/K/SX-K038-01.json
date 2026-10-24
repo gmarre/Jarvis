@@ -1,0 +1,126 @@
+{
+  "id": "SX-K038-01",
+  "skill_id": "K038",
+  "skill_ids": [
+    "K038",
+    "K037",
+    "B004"
+  ],
+  "school_level": "CE2",
+  "title": "Les tickets de la kermesse",
+  "contexte": "Samedi, l'école organise sa kermesse, de 10 h à 17 h. Douze parents aident à tenir les stands.\n\nPour jouer, il faut un ticket par partie. Un ticket coûte 1 €. Les tickets servent seulement aux quatre jeux : la pêche aux canards, les quilles, le maquillage et le loto.\n\nLe tableau donne le nombre de tickets vendus aux enfants et aux adultes, le matin et l'après-midi.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{} & \\text{enfants} & \\text{adultes} & \\text{total} \\\\ \\hline \\text{matin} & 58 & 33 & 91 \\\\ \\hline \\text{après-midi} & 78 & 36 & 114 \\\\ \\hline \\text{total} & 136 & 69 & 205 \\\\ \\hline \\end{array}$$\n\nÀ la fin de la journée, **tous les tickets vendus ont été utilisés**. Les parents ont compté les tickets de chaque jeu et ont tracé le diagramme en barres ci-dessous. La barre du loto a été effacée par la pluie.",
+  "image": "figures/SX-K038-01",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K038",
+      "statement": "Parmi les trois jeux dont la barre est tracée, lequel a utilisé le plus de tickets ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "la pêche aux canards",
+          "misconception": "L'élève choisit la première barre du diagramme sans comparer les hauteurs : la barre de la pêche s'arrête plus bas que celle du maquillage."
+        },
+        {
+          "key": "b",
+          "text": "le maquillage",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "les quilles",
+          "misconception": "L'élève confond « le plus » et « le moins » : la barre des quilles est la plus basse des trois."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 1,
+      "solution_steps": [
+        "On compare la hauteur des trois barres tracées : la pêche aux canards, les quilles et le maquillage.",
+        "La barre du maquillage est la plus haute : elle s'arrête entre 80 et 90, alors que celle de la pêche s'arrête entre 50 et 60 et celle des quilles à 30.",
+        "Le jeu qui a utilisé le plus de tickets, parmi les trois, est **le maquillage**. La barre du loto est effacée : on ne la compare pas ici."
+      ],
+      "hint": "Compare la hauteur des barres tracées."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K037",
+      "statement": "Combien de tickets ont été vendus aux adultes l'après-midi ?",
+      "type": "numerique",
+      "answer": {
+        "value": 36,
+        "unit": "tickets",
+        "accepted": [
+          "trente-six",
+          "trente-six tickets",
+          "trente six",
+          "trente six tickets"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On cherche la case à la croisée de la ligne « après-midi » et de la colonne « adultes ».",
+        "Cette case contient 36.",
+        "**36 tickets** ont été vendus aux adultes l'après-midi. Le nombre 114 est le total de l'après-midi, enfants compris."
+      ],
+      "hint": "Cherche la ligne de l'après-midi, puis la colonne des adultes."
+    },
+    {
+      "key": "q3",
+      "skill_id": "B004",
+      "statement": "Combien de tickets ont été vendus aux enfants de plus qu'aux adultes, sur toute la journée ?",
+      "type": "numerique",
+      "answer": {
+        "value": 67,
+        "unit": "tickets",
+        "accepted": [
+          "67 tickets de plus",
+          "67 de plus",
+          "soixante-sept",
+          "soixante-sept tickets",
+          "soixante sept",
+          "soixante sept tickets"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Sur toute la journée, on lit la ligne « total » : 136 tickets pour les enfants et 69 pour les adultes.",
+        "On pose la soustraction $136 - 69$.",
+        "Unités : 6 − 9, impossible ; on casse une dizaine : 16 − 9 = 7. Il reste 2 dizaines.",
+        "Dizaines : 2 − 6, impossible ; on casse la centaine : 12 − 6 = 6. Il reste 0 centaine.",
+        "$136 - 69 = 67$ : **67 tickets de plus** ont été vendus aux enfants."
+      ],
+      "hint": "Prends les nombres de la ligne « total » pour toute la journée."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K038",
+      "statement": "Combien de tickets ont été utilisés au loto ?",
+      "type": "numerique",
+      "answer": {
+        "value": 35,
+        "unit": "tickets",
+        "accepted": [
+          "trente-cinq",
+          "trente-cinq tickets",
+          "trente cinq",
+          "trente cinq tickets"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Tous les tickets vendus ont été utilisés : la case « total » du tableau donne 205 tickets en tout.",
+        "Sur le diagramme, gradué de 10 en 10 : la pêche s'arrête à mi-chemin entre 50 et 60, donc 55 ; les quilles à 30 ; le maquillage à mi-chemin entre 80 et 90, donc 85.",
+        "Les trois jeux connus ensemble : $55 + 30 + 85 = 170$ tickets.",
+        "Il reste pour le loto : $205 - 170 = 35$.",
+        "**35 tickets** ont été utilisés au loto : sa barre doit s'arrêter à mi-chemin entre 30 et 40."
+      ],
+      "hint": "Pars du nombre total de tickets et enlève ceux des trois jeux que tu peux lire."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours élémentaire deuxième année, Organisation et gestion de données : « Résoudre des problèmes en utilisant les données d'un tableau à double entrée ou d'un diagramme en barre. »"
+}

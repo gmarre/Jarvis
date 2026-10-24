@@ -1,0 +1,125 @@
+{
+  "id": "SX-K042-01",
+  "skill_id": "K042",
+  "skill_ids": [
+    "K042",
+    "K039",
+    "B006",
+    "D004"
+  ],
+  "school_level": "6e",
+  "title": "Le séjour à la montagne",
+  "contexte": "Les 26 élèves de 6e B partent trois jours, donc deux nuits, en classe de découverte à la montagne, avec 3 accompagnateurs. Le séjour aura lieu en mars ; les élèves étudieront la neige et les avalanches.\n\nLa principale a reçu les offres de cinq centres d'hébergement. Le tableau donne, pour chaque centre, le nombre de places, la distance depuis le collège, en kilomètres, et le prix d'une nuit pour une personne, repas compris, en euros.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{centre} & \\text{places} & \\text{km} & \\text{euros} \\\\ \\hline \\text{Les Chamois} & ? & 215 & 37{,}60 \\\\ \\hline \\text{Le Belvédère} & 32 & 185 & 41{,}80 \\\\ \\hline \\text{La Clairière} & 29 & 140 & 43{,}50 \\\\ \\hline \\text{Les Myrtilles} & 28 & 120 & 38{,}90 \\\\ \\hline \\text{Le Torrent} & 36 & 200 & 39{,}50 \\\\ \\hline \\end{array}$$\n\nLa case des places des Chamois est vide : ce centre a **5 dortoirs de 6 lits**.\n\nLa principale fixe ses critères : le centre doit avoir **au moins 29 places**, pour loger tout le groupe, et être à **moins de 200 km** du collège, pour que le car fasse le trajet dans la matinée. Parmi les centres qui respectent ces deux critères, elle choisira celui dont la nuit coûte le moins cher.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "À quelle distance du collège se trouve le centre La Clairière ?",
+      "type": "numerique",
+      "answer": {
+        "value": 140,
+        "unit": "km"
+      },
+      "points": 1,
+      "solution_steps": [
+        "On lit la ligne « La Clairière » dans la colonne « km », celle des distances : 140.",
+        "La Clairière est à **140 km** du collège."
+      ],
+      "hint": "Trouve la bonne ligne, puis la colonne des distances."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B006",
+      "statement": "Quel nombre faut-il écrire dans la case des places du centre Les Chamois ?",
+      "type": "numerique",
+      "answer": {
+        "value": 30,
+        "unit": "places",
+        "accepted": [
+          "trente",
+          "30 lits",
+          "trente places"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "Le centre Les Chamois a 5 dortoirs de 6 lits, et chaque lit est une place.",
+        "$5 \\times 6 = 30$.",
+        "On écrit **30** dans la case des places des Chamois."
+      ],
+      "hint": "Chaque dortoir a le même nombre de lits."
+    },
+    {
+      "key": "q3",
+      "skill_id": "D004",
+      "statement": "Pour un élève, combien coûtent les deux nuits au centre Les Myrtilles ?",
+      "type": "numerique",
+      "answer": {
+        "value": 77.8,
+        "unit": "€",
+        "accepted": [
+          "77,80",
+          "77,80 €",
+          "77,80 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une nuit aux Myrtilles coûte 38,90 € pour une personne.",
+        "Deux nuits : $38{,}90 + 38{,}90$. On pose l'addition en alignant les virgules.",
+        "Centièmes : 0 + 0 = 0. Dixièmes : 9 + 9 = 18, on écrit 8 et on retient 1. Unités : 8 + 8 + 1 = 17, on écrit 7 et on retient 1. Dizaines : 3 + 3 + 1 = 7.",
+        "$38{,}90 + 38{,}90 = 77{,}80$ : les deux nuits coûtent **77,80 €** pour un élève."
+      ],
+      "hint": "Deux nuits, c'est le prix d'une nuit ajouté à lui-même."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K042",
+      "statement": "Quel centre la principale va-t-elle choisir ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Les Chamois",
+          "misconception": "L'élève choisit le prix le plus bas (37,60 €) en n'appliquant que le critère des places : Les Chamois sont à 215 km, plus de 200 km."
+        },
+        {
+          "key": "b",
+          "text": "Le Belvédère",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Les Myrtilles",
+          "misconception": "L'élève n'applique que le critère de la distance : Les Myrtilles (38,90 €) n'ont que 28 places, moins que les 29 nécessaires."
+        },
+        {
+          "key": "d",
+          "text": "Le Torrent",
+          "misconception": "L'élève garde la valeur limite : Le Torrent est à 200 km, et 200 n'est pas moins que 200 ; sinon, à 39,50 €, il serait le moins cher des centres gardés."
+        },
+        {
+          "key": "e",
+          "text": "La Clairière",
+          "misconception": "L'élève applique bien les deux critères mais compare mal les prix, ou choisit le centre le plus proche (140 km) au lieu du moins cher : 43,50 € est plus cher que 41,80 €."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Critère des places, au moins 29 : Les Chamois 30 (oui), Le Belvédère 32 (oui), La Clairière 29 (oui, « au moins 29 » garde 29), Les Myrtilles 28 (non), Le Torrent 36 (oui).",
+        "Critère de la distance, moins de 200 km : Les Chamois 215 (non), Le Belvédère 185 (oui), La Clairière 140 (oui), Le Torrent 200 (non, 200 n'est pas moins que 200).",
+        "Seuls Le Belvédère et La Clairière respectent les **deux** critères.",
+        "On compare leurs prix : $41{,}80 < 43{,}50$.",
+        "La principale choisit **Le Belvédère**."
+      ],
+      "hint": "Barre d'abord chaque centre qui ne respecte pas l'un des deux critères."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+}

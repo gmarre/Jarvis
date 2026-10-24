@@ -1,0 +1,119 @@
+{
+  "id": "SX-K039-01",
+  "skill_id": "K039",
+  "skill_ids": [
+    "K039",
+    "D003",
+    "D004"
+  ],
+  "school_level": "CM1",
+  "title": "Le concours des citrouilles",
+  "contexte": "Le dernier samedi d'octobre, le jardin partagé du quartier organise son concours de citrouilles. Plus de 300 visiteurs sont venus les admirer.\n\nCinq jardiniers ont apporté leur plus belle citrouille. Le jury l'a pesée, puis a mesuré son tour avec un mètre de couturière. Le tableau donne les résultats.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{jardinier} & \\text{masse (kg)} & \\text{tour (cm)} \\\\ \\hline \\text{Mme Roux} & 42{,}5 & 196 \\\\ \\hline \\text{M. Diallo} & 38{,}75 & 188 \\\\ \\hline \\text{Léon} & 45{,}2 & 205 \\\\ \\hline \\text{Mme Petit} & 45{,}15 & 214 \\\\ \\hline \\text{M. Garnier} & 29{,}8 & 171 \\\\ \\hline \\end{array}$$\n\nLa citrouille la plus lourde gagne le concours. Le jury donne aussi un ruban à chaque citrouille qui pèse **plus de 40 kg**.\n\nAprès le concours, les citrouilles seront cuisinées en soupe pour la fête du quartier.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Quel est le tour de la citrouille de Léon, en centimètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 205,
+        "unit": "cm"
+      },
+      "points": 1,
+      "solution_steps": [
+        "On cherche la ligne « Léon », puis la colonne « tour (cm) ».",
+        "La case contient 205 : le tour de la citrouille de Léon mesure **205 cm**.",
+        "Attention à ne pas prendre la colonne de la masse, qui est en kilogrammes."
+      ],
+      "hint": "Trouve la ligne de Léon, puis la bonne colonne."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D003",
+      "statement": "Quelle citrouille gagne le concours ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "celle de Mme Petit",
+          "misconception": "L'élève compare les parties décimales comme des entiers : il croit 45,15 plus grand que 45,2 parce que 15 est plus grand que 2. Il peut aussi avoir choisi le plus grand tour (214 cm)."
+        },
+        {
+          "key": "b",
+          "text": "celle de M. Diallo",
+          "misconception": "L'élève ne compare que les parties décimales comme des entiers : 75 est la plus grande partie décimale du tableau (5, 75, 2, 15 et 8), alors que 38,75 kg est moins que 45,2 kg."
+        },
+        {
+          "key": "c",
+          "text": "celle de Mme Roux",
+          "misconception": "L'élève s'arrête à la première citrouille du tableau qui pèse plus de 40 kg, sans la comparer aux suivantes : 42,5 kg est moins que 45,2 kg."
+        },
+        {
+          "key": "d",
+          "text": "celle de Léon",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 2,
+      "solution_steps": [
+        "La gagnante est la plus lourde : on compare les masses, pas les tours.",
+        "Les deux plus grandes masses sont 45,2 kg et 45,15 kg ; elles ont la même partie entière, 45.",
+        "On écrit le même nombre de chiffres après la virgule : $45{,}2 = 45{,}20$.",
+        "On compare les centièmes : $45{,}20 > 45{,}15$, car 20 centièmes est plus grand que 15 centièmes.",
+        "La citrouille la plus lourde, qui gagne, est **celle de Léon**."
+      ],
+      "hint": "Pour comparer deux décimaux de même partie entière, écris-les avec autant de chiffres après la virgule."
+    },
+    {
+      "key": "q3",
+      "skill_id": "D004",
+      "statement": "Combien de kilogrammes la citrouille de Mme Roux pèse-t-elle de plus que celle de M. Diallo ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3.75,
+        "unit": "kg",
+        "accepted": [
+          "3,75 kg de plus",
+          "3,75 kilos"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On lit les masses : Mme Roux 42,5 kg, M. Diallo 38,75 kg.",
+        "On pose la soustraction en alignant les virgules, et on complète par un zéro : $42{,}50 - 38{,}75$.",
+        "Centièmes : 0 − 5, on casse un dixième : 10 − 5 = 5. Dixièmes : 4 − 7, on casse une unité : 14 − 7 = 7. Unités : 1 − 8, on casse une dizaine : 11 − 8 = 3. Dizaines : 3 − 3 = 0.",
+        "$42{,}50 - 38{,}75 = 3{,}75$ : la citrouille de Mme Roux pèse **3,75 kg** de plus."
+      ],
+      "hint": "Aligne les virgules et écris autant de chiffres après la virgule dans les deux nombres."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K039",
+      "statement": "Quelle est la masse totale des citrouilles qui reçoivent un ruban ?",
+      "type": "numerique",
+      "answer": {
+        "value": 132.85,
+        "unit": "kg",
+        "accepted": [
+          "132,85 kilos"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Un ruban va à chaque citrouille de **plus de 40 kg** : on compare chaque masse à 40.",
+        "42,5 > 40 (Mme Roux) ; 38,75 < 40 (M. Diallo) ; 45,2 > 40 (Léon) ; 45,15 > 40 (Mme Petit) ; 29,8 < 40 (M. Garnier).",
+        "Trois citrouilles ont un ruban : celles de Mme Roux, de Léon et de Mme Petit.",
+        "On additionne leurs masses en alignant les virgules : $42{,}50 + 45{,}20 + 45{,}15 = 132{,}85$.",
+        "Les citrouilles à ruban pèsent **132,85 kg** en tout."
+      ],
+      "hint": "Commence par trouver les citrouilles qui ont un ruban, puis additionne leurs masses."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen première année, Organisation et gestion de données : « Résoudre des problèmes en une ou plusieurs étapes en utilisant les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+}

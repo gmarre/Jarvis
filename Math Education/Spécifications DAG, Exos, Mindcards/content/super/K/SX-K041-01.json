@@ -1,0 +1,125 @@
+{
+  "id": "SX-K041-01",
+  "skill_id": "K041",
+  "skill_ids": [
+    "K041",
+    "C004",
+    "C031"
+  ],
+  "school_level": "CM2",
+  "title": "La journée sportive des CM2",
+  "contexte": "Le 14 juin, les élèves de CM2 de cinq écoles de la ville se retrouvent au bord du lac pour une journée sportive. **320 élèves** sont inscrits.\n\nChaque élève a choisi une seule activité pour l'après-midi : le VTT, l'escalade, le kayak ou la course d'orientation. Le diagramme circulaire ci-dessous montre la répartition des 320 élèves. Les traits du cercle le partagent en 8 parts égales.\n\nLe matin, tous les élèves font un grand jeu de 9 h à 11 h 30.\n\nPour l'escalade, le club demande **un moniteur pour 7 élèves au plus**.",
+  "image": "figures/SX-K041-01",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K041",
+      "statement": "Quelle activité a été choisie par le plus d'élèves ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "le VTT",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "l'orientation",
+          "misconception": "L'élève choisit le dernier secteur ou le nom le plus long, sans comparer la taille des secteurs : l'orientation n'occupe que 2 parts sur 8."
+        },
+        {
+          "key": "c",
+          "text": "l'escalade",
+          "misconception": "L'élève prend le quart du disque pour la plus grande part : l'escalade occupe 2 parts sur 8, moins que le VTT, qui en a 3."
+        },
+        {
+          "key": "d",
+          "text": "le kayak",
+          "misconception": "L'élève confond « le plus » et « le moins » : le kayak a le plus petit secteur, 1 part sur 8."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 1,
+      "solution_steps": [
+        "Le disque entier représente les 320 élèves ; plus un secteur est grand, plus il y a d'élèves.",
+        "Le secteur du VTT occupe 3 parts sur 8 : c'est le plus grand.",
+        "L'activité la plus choisie est **le VTT**."
+      ],
+      "hint": "Compare la taille des secteurs, en comptant les parts du cercle."
+    },
+    {
+      "key": "q2",
+      "skill_id": "C004",
+      "statement": "Combien d'élèves ont choisi le kayak ?",
+      "type": "numerique",
+      "answer": {
+        "value": 40,
+        "unit": "élèves",
+        "accepted": [
+          "quarante",
+          "quarante élèves"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le secteur du kayak occupe 1 part sur les 8 parts égales du cercle : c'est le huitième du disque.",
+        "Le huitième des 320 élèves : $\\frac{1}{8}$ de 320, c'est $320 \\div 8 = 40$.",
+        "**40 élèves** ont choisi le kayak."
+      ],
+      "hint": "Compte combien de parts du cercle occupe le kayak."
+    },
+    {
+      "key": "q3",
+      "skill_id": "C031",
+      "statement": "Combien d'élèves ont choisi le VTT ?",
+      "type": "numerique",
+      "answer": {
+        "value": 120,
+        "unit": "élèves",
+        "accepted": [
+          "cent-vingt",
+          "cent vingt",
+          "cent-vingt élèves",
+          "cent vingt élèves"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le secteur du VTT occupe 3 parts sur 8 : ce sont les trois huitièmes du disque.",
+        "On calcule $320 \\times \\frac{3}{8}$ : le huitième de 320, c'est $320 \\div 8 = 40$.",
+        "Trois huitièmes, c'est 3 fois plus : $40 \\times 3 = 120$.",
+        "**120 élèves** ont choisi le VTT."
+      ],
+      "hint": "Calcule d'abord ce que représente une part du cercle."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K041",
+      "statement": "Combien de moniteurs faut-il au club pour encadrer tous les élèves d'escalade ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12,
+        "unit": "moniteurs",
+        "accepted": [
+          "douze",
+          "douze moniteurs",
+          "12 moniteurs d'escalade"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le secteur de l'escalade occupe 2 parts sur 8 : c'est le quart du disque.",
+        "Le quart des 320 élèves : $320 \\div 4 = 80$. 80 élèves font de l'escalade.",
+        "Un moniteur encadre 7 élèves au plus. On pose la division euclidienne de 80 par 7 : 8 dizaines divisées par 7, cela fait 1 dizaine et il reste 1 dizaine ; 10 unités divisées par 7, cela fait 1 unité et il reste 3. Quotient 11, reste 3.",
+        "Vérification : $7 \\times 11 = 77$ et $77 + 3 = 80$. 11 moniteurs encadrent 77 élèves ; il reste 3 élèves, qui ont besoin d'un moniteur de plus.",
+        "Il faut **12 moniteurs**."
+      ],
+      "hint": "Trouve d'abord le nombre d'élèves d'escalade, puis pense aux élèves qui restent."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Organisation et gestion de données : « Lire et interpréter les données d'un tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe »"
+}

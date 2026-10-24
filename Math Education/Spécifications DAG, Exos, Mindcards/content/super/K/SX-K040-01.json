@@ -1,0 +1,103 @@
+{
+  "id": "SX-K040-01",
+  "skill_id": "K040",
+  "skill_ids": [
+    "K040",
+    "P014"
+  ],
+  "school_level": "CM1",
+  "title": "Le vol de la montgolfière",
+  "contexte": "Pour son anniversaire, Nina fait un vol en montgolfière avec ses parents. La nacelle emporte 4 passagers et le pilote. Le ballon mesure 25 m de haut.\n\nLa montgolfière décolle d'un champ **à 6 h 55**, juste après le lever du soleil. Pendant tout le vol, un appareil enregistre son altitude, c'est-à-dire sa hauteur au-dessus du sol.\n\nLa courbe ci-dessous montre l'altitude de la montgolfière pendant le vol : le temps écoulé depuis le décollage, en minutes, se lit sur l'axe horizontal ; l'altitude, en mètres, sur l'axe vertical. La montgolfière se pose quand son altitude redevient 0 m.\n\nLe pilote explique que, pour bien voir les châteaux de la vallée, il ne faut pas voler trop haut.",
+  "image": "figures/SX-K040-01",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K040",
+      "statement": "Quelle est l'altitude de la montgolfière 80 minutes après le décollage ?",
+      "type": "numerique",
+      "answer": {
+        "value": 150,
+        "unit": "m",
+        "accepted": [
+          "150 mètres d'altitude"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On part de 80 sur l'axe horizontal (le temps), on monte jusqu'à la courbe.",
+        "De ce point, on va à l'horizontale vers l'axe vertical : on arrive à mi-chemin entre 100 et 200.",
+        "L'axe vertical est gradué de 100 en 100 : à mi-chemin, c'est 150. L'altitude est de **150 m**."
+      ],
+      "hint": "Pars de l'axe du temps, monte jusqu'à la courbe, puis va vers l'axe de l'altitude."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P014",
+      "statement": "À quelle heure la montgolfière s'est-elle posée ? Réponds en heures et minutes.",
+      "type": "texte",
+      "answer": {
+        "value": "8 h 25",
+        "accepted": [
+          "8h25",
+          "8:25",
+          "8 h 25 min",
+          "8 heures 25",
+          "8 heures 25 minutes",
+          "08 h 25"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La montgolfière se pose quand son altitude redevient 0 m : sur la courbe, c'est 90 minutes après le décollage.",
+        "90 minutes, c'est 60 minutes et 30 minutes, soit 1 h 30 min.",
+        "Elle a décollé à 6 h 55. 6 h 55 + 5 min = 7 h ; il reste 1 h 25 min ; 7 h + 1 h 25 min = 8 h 25.",
+        "La montgolfière s'est posée à **8 h 25**."
+      ],
+      "hint": "Lis d'abord sur la courbe combien de minutes a duré le vol."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K040",
+      "statement": "Quelle est l'altitude la plus haute atteinte par la montgolfière ?",
+      "type": "numerique",
+      "answer": {
+        "value": 650,
+        "unit": "m",
+        "accepted": [
+          "650 mètres d'altitude"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le point le plus haut de la courbe est sur la partie horizontale, entre 25 et 50 minutes.",
+        "On va à l'horizontale vers l'axe vertical : on arrive à mi-chemin entre 600 et 700, donc 650.",
+        "L'altitude la plus haute est **650 m**. Il ne faut pas donner le temps (25 ou 50 min) : la question demande une altitude."
+      ],
+      "hint": "Cherche le point le plus haut de la courbe, puis lis sa hauteur sur l'axe vertical."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K040",
+      "statement": "Pendant combien de minutes la montgolfière a-t-elle volé à plus de 400 m d'altitude ?",
+      "type": "numerique",
+      "answer": {
+        "value": 45,
+        "unit": "min",
+        "accepted": [
+          "45 minutes de vol"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On part de 400 sur l'axe vertical et on va à l'horizontale jusqu'à la courbe : on la rencontre deux fois.",
+        "À la montée, la courbe passe par 400 m à 15 minutes ; à la descente, elle repasse par 400 m à 60 minutes.",
+        "Entre ces deux instants, la courbe est au-dessus de 400 m (elle monte jusqu'à 650 m, y reste, puis redescend).",
+        "Durée : $60 - 15 = 45$. La montgolfière a volé **45 minutes** à plus de 400 m d'altitude."
+      ],
+      "hint": "Cherche les deux instants où la courbe passe par 400 m."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen première année, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+}

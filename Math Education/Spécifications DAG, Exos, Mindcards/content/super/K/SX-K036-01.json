@@ -1,0 +1,82 @@
+{
+  "id": "SX-K036-01",
+  "skill_id": "K036",
+  "skill_ids": [
+    "K036",
+    "A006"
+  ],
+  "school_level": "CE1",
+  "title": "Les voitures de la rue des Lilas",
+  "contexte": "Mardi matin, les 24 élèves de CE1 de l'école des Lilas font une enquête dans leur rue.\n\nPendant un quart d'heure, ils regardent passer les voitures devant le portail de l'école. Ils notent la couleur de chaque voiture.\n\nDe retour en classe, la maîtresse dessine le diagramme en barres ci-dessous. Chaque barre montre le nombre de voitures d'une couleur.\n\nPendant l'enquête, les élèves ont aussi vu passer 9 vélos et 3 camions. Les vélos et les camions ne sont pas dans le diagramme.\n\nJeudi, la classe racontera son enquête aux élèves de CE2.",
+  "image": "figures/SX-K036-01",
+  "duree_estimee_min": 8,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K036",
+      "statement": "Combien de voitures grises sont passées devant l'école ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5,
+        "unit": "voitures",
+        "accepted": [
+          "cinq",
+          "cinq voitures",
+          "5 voitures grises"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On trouve la barre « grise », puis on suit son haut tout droit jusqu'à l'axe des nombres.",
+        "Le haut de la barre arrive sur le nombre 5.",
+        "**5 voitures grises** sont passées. On ne lit ni la graduation du dessus (6), ni celle du dessous (4)."
+      ],
+      "hint": "Suis le haut de la barre « grise » jusqu'à l'axe des nombres."
+    },
+    {
+      "key": "q2",
+      "skill_id": "A006",
+      "statement": "Léo dit : « Il est passé plus de vélos que de voitures blanches. » A-t-il raison ?",
+      "type": "vrai_faux",
+      "answer": {
+        "value": false
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le nombre de vélos est écrit dans le texte : 9 vélos.",
+        "La barre « blanche » s'arrête sur le nombre 10 : 10 voitures blanches.",
+        "On compare 9 et 10 : $9 < 10$.",
+        "Il est passé moins de vélos que de voitures blanches : **Léo a tort**."
+      ],
+      "hint": "Cherche le nombre de vélos dans le texte, puis lis la barre « blanche »."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K036",
+      "statement": "Combien de voitures bleues de plus que de voitures noires sont passées ?",
+      "type": "numerique",
+      "answer": {
+        "value": 11,
+        "accepted": [
+          "11 voitures",
+          "11 voitures de plus",
+          "11 de plus",
+          "onze",
+          "onze voitures",
+          "onze de plus",
+          "11 voitures bleues de plus"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On lit la barre « bleue » : son haut arrive sur le nombre 12. 12 voitures bleues sont passées.",
+        "On lit la barre « noire » : son haut arrive sur le nombre 1. 1 voiture noire est passée.",
+        "Pour savoir combien il y en a de plus, on enlève le petit nombre du grand : $12 - 1 = 11$.",
+        "Il est passé **11 voitures bleues de plus** que de voitures noires."
+      ],
+      "hint": "Lis les deux barres, puis cherche l'écart entre les deux nombres."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours élémentaire première année, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+}

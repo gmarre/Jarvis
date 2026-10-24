@@ -1,0 +1,119 @@
+{
+  "id": "SX-K037-01",
+  "skill_id": "K037",
+  "skill_ids": [
+    "K037",
+    "A004"
+  ],
+  "school_level": "CE1",
+  "title": "Le cinéma du village",
+  "contexte": "Pendant les vacances, le petit cinéma du village passe trois films : un dessin animé, un film d'aventure et un documentaire sur les baleines.\n\nLa salle a 120 fauteuils. Chaque film passe plusieurs fois par jour ; la première séance commence à 14 h. Une place coûte 5 €, et les enfants paient moins cher.\n\nLe directeur range dans un tableau le nombre de places vendues pour chaque film, le samedi et le dimanche. La dernière ligne et la dernière colonne donnent les totaux.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{} & \\text{samedi} & \\text{dimanche} & \\text{total} \\\\ \\hline \\text{dessin animé} & 174 & 138 & 312 \\\\ \\hline \\text{aventure} & 86 & 97 & 183 \\\\ \\hline \\text{documentaire} & 41 & 63 & 104 \\\\ \\hline \\text{total} & 301 & 298 & 599 \\\\ \\hline \\end{array}$$\n\nLundi, il affichera ce tableau à l'entrée du cinéma.",
+  "image": null,
+  "duree_estimee_min": 8,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K037",
+      "statement": "Combien de places ont été vendues dimanche pour le documentaire ?",
+      "type": "numerique",
+      "answer": {
+        "value": 63,
+        "unit": "places",
+        "accepted": [
+          "soixante-trois",
+          "soixante-trois places",
+          "63 places vendues",
+          "soixante trois",
+          "soixante trois places"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On pose un doigt sur la ligne « documentaire » et un doigt sur la colonne « dimanche ».",
+        "On les fait se rejoindre : la case contient 63.",
+        "**63 places** ont été vendues dimanche pour le documentaire."
+      ],
+      "hint": "Cherche la ligne du documentaire, puis la colonne du dimanche."
+    },
+    {
+      "key": "q2",
+      "skill_id": "A004",
+      "statement": "Le directeur lit à voix haute le nombre de places vendues samedi pour le dessin animé. Que dit-il ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "cent-soixante-dix-quatre",
+          "misconception": "L'élève découpe 74 en 70 et 4, puis dit 70 « soixante-dix » et ajoute « quatre » ; or 74 se dit soixante-quatorze."
+        },
+        {
+          "key": "b",
+          "text": "soixante-quatorze",
+          "misconception": "L'élève oublie le chiffre des centaines et lit seulement 74 ; or 174 a 1 centaine."
+        },
+        {
+          "key": "c",
+          "text": "cent-soixante-quatorze",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "cent-trente-huit",
+          "misconception": "L'élève lit la case de la colonne voisine, celle du dimanche (138), au lieu de celle du samedi."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "La case de la ligne « dessin animé » et de la colonne « samedi » contient 174.",
+        "174, c'est 1 centaine, 7 dizaines et 4 unités : « cent », puis 74.",
+        "74 se dit « soixante-quatorze » : soixante, puis quatorze.",
+        "Il dit **cent-soixante-quatorze**."
+      ],
+      "hint": "Repère la bonne case, puis sépare la centaine du reste du nombre."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K037",
+      "statement": "Que veut dire le nombre 298 dans le tableau ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "En tout, 298 places ont été vendues le samedi.",
+          "misconception": "L'élève lit la colonne voisine : 298 est dans la colonne du dimanche, pas dans celle du samedi."
+        },
+        {
+          "key": "b",
+          "text": "En tout, 298 places ont été vendues le dimanche.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "298 places ont été vendues dimanche pour le documentaire.",
+          "misconception": "L'élève prend la case du total pour une case de film : la ligne « total » réunit les trois films, ce n'est pas la ligne du documentaire."
+        },
+        {
+          "key": "d",
+          "text": "En tout, 298 places ont été vendues pour le dessin animé.",
+          "misconception": "L'élève confond la ligne « total » et la colonne « total » : le total du dessin animé est dans la colonne « total », c'est 312."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le nombre 298 est dans la ligne « total » et dans la colonne « dimanche ».",
+        "La ligne « total » réunit les trois films : 298, ce sont toutes les places vendues le dimanche.",
+        "La bonne phrase est donc : **En tout, 298 places ont été vendues le dimanche.**",
+        "Pour le dessin animé, en tout, il y a eu 312 places (colonne « total ») ; le samedi, en tout, 301 places."
+      ],
+      "hint": "Lis le nom de la ligne et le nom de la colonne du nombre 298."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours élémentaire première année, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à double entrée. »"
+}
