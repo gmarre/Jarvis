@@ -1,0 +1,181 @@
+[
+  {
+    "id": "EX-L037-D-01",
+    "skill_id": "L037",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Emma lance une pièce 20 fois et note les résultats.\n\n$$\\begin{array}{|l|c|c|}\\hline \\text{Résultat} & \\text{pile} & \\text{face} \\\\ \\hline \\text{Nombre de fois} & 13 & 7 \\\\ \\hline\\end{array}$$\n\nQuelle est la fréquence de sortie de pile ?",
+    "image": null,
+    "answer": {
+      "value": "13/20",
+      "accepted": [
+        "65 %"
+      ]
+    },
+    "solution_steps": [
+      "La fréquence de pile est la part des lancers qui ont donné pile : le nombre de piles divisé par le nombre total de lancers.",
+      "Pile est sorti 13 fois sur 20 lancers : la fréquence est $\\dfrac{13}{20}$.",
+      "En écriture décimale : $\\dfrac{13}{20} = \\dfrac{65}{100} = 0{,}65$, soit 65 %.",
+      "Attention : $\\dfrac{13}{7}$ compare les piles aux faces ; une fréquence se calcule toujours sur le nombre total de lancers."
+    ],
+    "hint": "Combien de lancers en tout ? Combien ont donné pile ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « L'approche fréquentiste des probabilités est également introduite. »"
+  },
+  {
+    "id": "EX-L037-D-02",
+    "skill_id": "L037",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Zoé lance 10 fois une pièce et obtient 6 fois face. Elle dit : « Si ma pièce était équilibrée, j'aurais eu exactement 5 fois face. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Avec une pièce équilibrée, la probabilité d'obtenir face est $\\dfrac{1}{2}$ : sur 10 lancers, on s'attend à **environ** 5 faces.",
+      "Mais le hasard ne reproduit pas exactement la probabilité : la fréquence observée, $\\dfrac{6}{10} = 0{,}6$, est proche de 0,5 sans lui être égale.",
+      "Obtenir 6 faces sur 10 lancers n'a rien de rare avec une pièce équilibrée. Zoé a **tort** : une pièce équilibrée ne donne pas forcément exactement 5 faces."
+    ],
+    "hint": "Une fréquence observée doit-elle être exactement égale à la probabilité ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+  },
+  {
+    "id": "EX-L037-E-01",
+    "skill_id": "L037",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une roue a 4 secteurs égaux : rouge, bleu, vert et jaune. Léo l'a fait tourner plusieurs fois.\n\n$$\\begin{array}{|l|c|}\\hline \\text{Couleur} & \\text{Nombre de fois} \\\\ \\hline \\text{rouge} & 46 \\\\ \\text{bleu} & 55 \\\\ \\text{vert} & 48 \\\\ \\text{jaune} & 51 \\\\ \\hline\\end{array}$$\n\nQuelle est la fréquence de sortie du rouge, en pourcentage ?",
+    "image": null,
+    "answer": {
+      "value": 23,
+      "unit": "%",
+      "accepted": [
+        "23 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Nombre total de tours : $46 + 55 + 48 + 51 = 200$.",
+      "Le rouge est sorti 46 fois sur 200 : la fréquence est $\\dfrac{46}{200}$.",
+      "$\\dfrac{46}{200} = \\dfrac{23}{100}$ : on divise le numérateur et le dénominateur par 2. C'est **23 %**.",
+      "La probabilité du rouge est $\\dfrac{1}{4}$, soit 25 % : la fréquence observée en est proche, sans lui être égale."
+    ],
+    "hint": "Calcule d'abord le nombre total de tours.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+  },
+  {
+    "id": "EX-L037-E-02",
+    "skill_id": "L037",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Sur 60 lancers d'un dé équilibré à six faces, le 3 est sorti 13 fois.\n\nComment la fréquence de sortie du 3 se compare-t-elle à la probabilité d'obtenir 3 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "La fréquence est plus petite que la probabilité.",
+        "misconception": "L'élève compare les dénominateurs : 60 est plus grand que 6, il en conclut que $\\dfrac{13}{60}$ est plus petit que $\\dfrac{1}{6}$, sans tenir compte des numérateurs."
+      },
+      {
+        "key": "b",
+        "text": "La fréquence est plus grande que la probabilité.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "La fréquence est égale à la probabilité.",
+        "misconception": "L'élève croit qu'avec un dé équilibré, la fréquence est forcément égale à la probabilité. Les résultats observés fluctuent : 13 sorties au lieu d'environ 10."
+      },
+      {
+        "key": "d",
+        "text": "On ne peut pas comparer une fréquence et une probabilité.",
+        "misconception": "L'élève pense qu'une fréquence et une probabilité sont de natures trop différentes pour être comparées. Ce sont deux nombres entre 0 et 1, on peut les comparer."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "La probabilité d'obtenir 3 est $\\dfrac{1}{6}$. Sur 60 lancers, cela correspond à environ $60 \\div 6 = 10$ sorties : $\\dfrac{1}{6} = \\dfrac{10}{60}$.",
+      "La fréquence observée est $\\dfrac{13}{60}$.",
+      "$\\dfrac{13}{60} > \\dfrac{10}{60}$ : la fréquence est **plus grande** que la probabilité (proposition b). L'écart vient du hasard, le dé reste équilibré."
+    ],
+    "hint": "Combien de fois le 3 devrait-il sortir, environ, sur 60 lancers ? Compare avec 13.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+  },
+  {
+    "id": "EX-L037-M-01",
+    "skill_id": "L037",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Ali tire 300 fois une carte dans un jeu, en la remettant à chaque fois. La fréquence de sortie d'un cœur est 0,24.\n\nCombien de fois a-t-il tiré un cœur ?",
+    "image": null,
+    "answer": {
+      "value": 72,
+      "accepted": [
+        "72 fois",
+        "72 cœurs",
+        "72 coeurs"
+      ]
+    },
+    "solution_steps": [
+      "0,24, c'est 24 centièmes : Ali a tiré un cœur dans la même proportion que 24 tirages sur 100.",
+      "300 tirages, c'est 3 fois 100 tirages : $24 \\times 3 = 72$.",
+      "Ali a tiré un cœur **72 fois**. Vérification : $\\dfrac{72}{300} = \\dfrac{24}{100} = 0{,}24$.",
+      "Un jeu de cartes a autant de cœurs que de piques, de carreaux et de trèfles : la probabilité de tirer un cœur est $\\dfrac{1}{4} = 0{,}25$. La fréquence 0,24 en est proche."
+    ],
+    "hint": "0,24 veut dire 24 sur 100. Combien de fois 100 tirages y a-t-il dans 300 tirages ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+  },
+  {
+    "id": "EX-L037-M-02",
+    "skill_id": "L037",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Une urne contient 1 boule rouge et 2 boules bleues. Sur 30 tirages avec remise, la rouge est sortie 12 fois.\n\nQuelle phrase est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "L'urne contient sûrement plus de boules rouges qu'annoncé.",
+        "misconception": "L'élève prend un écart entre fréquence et probabilité pour une preuve. Sur 30 tirages, 12 sorties au lieu d'environ 10 est un écart courant."
+      },
+      {
+        "key": "b",
+        "text": "Au prochain tirage, une bleue a plus de chances de sortir.",
+        "misconception": "L'élève croit que le hasard compense : l'urne « ne se souvient pas » des tirages précédents, la probabilité de tirer la rouge reste $\\dfrac{1}{3}$."
+      },
+      {
+        "key": "c",
+        "text": "La probabilité de tirer la rouge est $\\dfrac{12}{30}$.",
+        "misconception": "L'élève prend la fréquence observée pour la probabilité. La probabilité se calcule avec la composition de l'urne : $\\dfrac{1}{3}$."
+      },
+      {
+        "key": "d",
+        "text": "La fréquence de la rouge est proche de la probabilité $\\dfrac{1}{3}$, sans lui être égale.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "La probabilité de tirer la rouge se calcule avec l'urne : 1 boule rouge sur 3 boules, soit $\\dfrac{1}{3}$. Sur 30 tirages, on s'attend à environ $30 \\div 3 = 10$ rouges.",
+      "La fréquence observée est $\\dfrac{12}{30} = 0{,}4$ ; la probabilité $\\dfrac{1}{3} = \\dfrac{10}{30}$ vaut environ 0,33. Les deux sont proches, sans être égales : c'est la proposition d.",
+      "Un écart de 2 sorties sur 30 tirages est courant : il ne prouve rien sur l'urne, et il ne change pas la probabilité du tirage suivant."
+    ],
+    "hint": "Calcule la probabilité de tirer la rouge à partir de l'urne, puis compare-la à la fréquence.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+  }
+]

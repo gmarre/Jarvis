@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 1882,
+    "total_exercises": 1912,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -46912,6 +46912,190 @@
       "programme_ref": "Cycle 3, CM2, Organisation et gestion de données : « Résoudre des problèmes en une ou deux étapes en utilisant les données d'un tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe »"
     },
     {
+      "id": "EX-K042-D-01",
+      "skill_id": "K042",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "À Brest, lundi 13 °C et 4 mm de pluie ; mardi 15 °C sans pluie ; mercredi 11 °C et 9 mm ; jeudi 14 °C et 2 mm.\n\n$$\\begin{array}{|l|c|c|}\\hline \\text{Jour} & \\text{Temp.} & \\text{Pluie} \\\\ \\text{} & \\text{(°C)} & \\text{(mm)} \\\\ \\hline \\text{lun.} & 13 & 4 \\\\ \\text{mar.} & 15 & ? \\\\ \\text{mer.} & 11 & 9 \\\\ \\text{jeu.} & 14 & 2 \\\\ \\hline\\end{array}$$\n\nQue mettre dans la case « ? » ?",
+      "image": null,
+      "answer": {
+        "value": 0,
+        "unit": "mm",
+        "accepted": [
+          "zéro",
+          "zéro mm"
+        ]
+      },
+      "solution_steps": [
+        "La case « ? » est dans la ligne « mar. » et dans la colonne « Pluie (mm) » : elle doit contenir la quantité de pluie tombée mardi, en millimètres.",
+        "Le relevé dit : « mardi 15 °C sans pluie ». Sans pluie, il est tombé 0 mm.",
+        "On écrit donc **0** dans la case. Une case laissée vide ferait croire que la mesure manque ; 15 est la température de mardi, elle est déjà dans la colonne voisine."
+      ],
+      "hint": "Repère la ligne et la colonne de la case, puis cherche mardi dans le relevé.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Construire un tableau simple pour présenter des données (observations, caractères) »"
+    },
+    {
+      "id": "EX-K042-D-02",
+      "skill_id": "K042",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Jade veut un camping à moins de 1,5 km de la plage.\n\n$$\\begin{array}{|l|c|}\\hline \\text{Camping} & \\text{Distance (km)} \\\\ \\hline \\text{Les Pins} & 1{,}2 \\\\ \\text{Le Phare} & 0{,}8 \\\\ \\text{La Dune} & 2{,}5 \\\\ \\text{Les Mouettes} & 1{,}4 \\\\ \\text{Le Moulin} & 1{,}5 \\\\ \\hline\\end{array}$$\n\nCombien de campings lui conviennent ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "4",
+          "misconception": "L'élève garde Le Moulin, à 1,5 km : il est exactement à 1,5 km, donc pas à moins de 1,5 km. La valeur limite ne vérifie pas le critère « moins de »."
+        },
+        {
+          "key": "b",
+          "text": "1",
+          "misconception": "L'élève ne garde que le camping le plus proche, Le Phare : il choisit au lieu de filtrer. Tous les campings à moins de 1,5 km conviennent."
+        },
+        {
+          "key": "c",
+          "text": "3",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "2",
+          "misconception": "L'élève compte les campings qui ne conviennent pas (La Dune et Le Moulin) au lieu de ceux qui conviennent."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "On compare chaque distance à 1,5 km : Les Pins (1,2 km), Le Phare (0,8 km) et Les Mouettes (1,4 km) sont à moins de 1,5 km, ils conviennent.",
+        "La Dune (2,5 km) est trop loin. Le Moulin est à 1,5 km exactement : ce n'est pas « moins de 1,5 km », il ne convient pas.",
+        "**3 campings** conviennent : c'est la proposition c."
+      ],
+      "hint": "Compare chaque distance à 1,5. Attention à une distance égale à 1,5.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+    },
+    {
+      "id": "EX-K042-E-01",
+      "skill_id": "K042",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Lou veut un téléphone à moins de 300 € qui tient au moins 20 h sans recharge.\n\n$$\\begin{array}{|l|c|c|}\\hline \\text{Modèle} & \\text{Prix} & \\text{Autonomie} \\\\ \\text{} & \\text{(euros)} & \\text{(h)} \\\\ \\hline \\text{Alto} & 289 & 18 \\\\ \\text{Brio} & 315 & 26 \\\\ \\text{Cosmo} & 275 & 20 \\\\ \\text{Delta} & 299 & 24 \\\\ \\text{Écho} & 249 & 15 \\\\ \\hline\\end{array}$$\n\nParmi les modèles qui conviennent, lequel est le moins cher ? Écris son nom.",
+      "image": null,
+      "answer": {
+        "value": "Cosmo",
+        "accepted": [
+          "le Cosmo",
+          "modèle Cosmo",
+          "le modèle Cosmo",
+          "c'est Cosmo",
+          "c'est le Cosmo"
+        ]
+      },
+      "solution_steps": [
+        "Premier critère, moins de 300 € : Brio (315 €) est éliminé. Alto, Cosmo, Delta et Écho restent.",
+        "Second critère, au moins 20 h : Alto (18 h) et Écho (15 h) sont éliminés. Cosmo tient 20 h : « au moins 20 h » veut dire 20 h ou plus, il convient.",
+        "Il reste Cosmo (275 €) et Delta (299 €). Le moins cher des deux est **Cosmo**.",
+        "Écho est le moins cher de tout le tableau, mais il ne tient que 15 h : on filtre d'abord, on choisit ensuite."
+      ],
+      "hint": "Barre d'abord les modèles qui ratent un des deux critères ; choisis ensuite parmi ceux qui restent.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+    },
+    {
+      "id": "EX-K042-E-02",
+      "skill_id": "K042",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Pour aller en finale, il faut avoir moins de 12 ans et avoir nagé le 50 m en moins de 40 s.\n\n$$\\begin{array}{|l|c|c|}\\hline \\text{Nageur} & \\text{Âge} & \\text{Temps (s)} \\\\ \\hline \\text{Inès} & 11 & 38{,}7 \\\\ \\text{Hugo} & 11 & 40 \\\\ \\text{Sara} & 12 & 37{,}5 \\\\ \\text{Tom} & 10 & 39{,}8 \\\\ \\text{Yanis} & 11 & 41{,}2 \\\\ \\text{Mila} & 9 & 40{,}6 \\\\ \\hline\\end{array}$$\n\nCombien de nageurs vont en finale ?",
+      "image": null,
+      "answer": {
+        "value": 2,
+        "accepted": [
+          "2 nageurs",
+          "deux",
+          "deux nageurs"
+        ]
+      },
+      "solution_steps": [
+        "Moins de 12 ans : Sara, qui a 12 ans, est éliminée. Restent Inès, Hugo, Tom, Yanis et Mila.",
+        "Moins de 40 s : Hugo (40 s tout juste), Yanis (41,2 s) et Mila (40,6 s) sont éliminés. 40 s, ce n'est pas moins de 40 s.",
+        "Inès (11 ans, 38,7 s) et Tom (10 ans, 39,8 s) vérifient les deux critères : **2 nageurs** vont en finale.",
+        "Erreurs fréquentes : regarder le temps seul (Inès, Sara et Tom, soit 3), ou garder Hugo, qui a exactement 40 s (3 aussi)."
+      ],
+      "hint": "Vérifie les deux critères pour chaque nageur. « Moins de 40 s » exclut 40 s.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+    },
+    {
+      "id": "EX-K042-M-01",
+      "skill_id": "K042",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Sami a filtré ce tableau et n'a gardé que les paniers A et E.\n\n$$\\begin{array}{|c|c|c|}\\hline \\text{Panier} & \\text{Masse} & \\text{Prix} \\\\ \\text{} & \\text{(kg)} & \\text{(euros)} \\\\ \\hline A & 2{,}5 & 7 \\\\ B & 3 & 9{,}5 \\\\ C & 1{,}8 & 6 \\\\ D & 4 & 11 \\\\ E & 3{,}2 & 8{,}5 \\\\ \\hline\\end{array}$$\n\nQuel critère a-t-il pu appliquer ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "plus de 2 kg et moins de 9 €",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "moins de 9 €",
+          "misconception": "L'élève vérifie que A et E respectent ce critère, mais pas que les autres paniers le ratent : C (6 €) le respecte aussi et aurait été gardé."
+        },
+        {
+          "key": "c",
+          "text": "plus de 2 kg ou moins de 9 €",
+          "misconception": "L'élève confond « ou » et « et » : avec « ou », il suffit d'une des deux conditions, et les cinq paniers seraient gardés."
+        },
+        {
+          "key": "d",
+          "text": "plus de 2 kg",
+          "misconception": "L'élève vérifie que A et E pèsent plus de 2 kg, mais pas que les autres paniers ratent le critère : B (3 kg) et D (4 kg) pèsent aussi plus de 2 kg et seraient gardés."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Le bon critère doit garder A et E, et éliminer B, C et D : on teste chaque proposition sur les cinq paniers.",
+        "« Plus de 2 kg et moins de 9 € » : B (9,5 €) et D (11 €) sont trop chers, C (1,8 kg) est trop léger ; A (2,5 kg, 7 €) et E (3,2 kg, 8,5 €) vérifient les deux conditions. C'est le critère a.",
+        "« Moins de 9 € » seul garderait C (6 €) ; « plus de 2 kg » seul garderait B et D ; « plus de 2 kg ou moins de 9 € » garderait les cinq paniers."
+      ],
+      "hint": "Un critère convient s'il garde A et E, et s'il élimine tous les autres paniers.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+    },
+    {
+      "id": "EX-K042-M-02",
+      "skill_id": "K042",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Jade, 11 ans, veut un jeu autorisé à son âge, à moins de 30 €, et le mieux noté possible.\n\n$$\\begin{array}{|l|c|c|c|}\\hline \\text{Jeu} & \\text{Âge} & \\text{Prix} & \\text{Note} \\\\ \\text{} & \\text{min.} & \\text{(euros)} & \\text{} \\\\ \\hline \\text{Ludo} & 7 & 28 & 7{,}5 \\\\ \\text{Mira} & 12 & 25 & 9 \\\\ \\text{Nova} & 3 & 32 & 8{,}5 \\\\ \\text{Orbi} & 7 & 19{,}5 & 8 \\\\ \\text{Pixi} & 3 & 30 & 8{,}8 \\\\ \\hline\\end{array}$$\n\nMax affirme : « Le meilleur choix pour Jade est Pixi. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Jade a 11 ans : Mira, autorisé à partir de 12 ans, est éliminé.",
+        "Moins de 30 € : Nova (32 €) est éliminé, et Pixi aussi, car 30 € n'est pas moins de 30 €.",
+        "Il reste Ludo (note 7,5) et Orbi (note 8). Le mieux noté est Orbi : Max a **tort**.",
+        "Max a gardé Pixi, qui coûte exactement 30 € : un prix égal à la limite ne vérifie pas « moins de 30 € »."
+      ],
+      "hint": "Élimine d'abord tous les jeux qui ratent un des critères, puis compare les notes de ceux qui restent.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+    },
+    {
       "id": "EX-L001-D-01",
       "skill_id": "L001",
       "level": "decouverte",
@@ -47082,6 +47266,178 @@
       "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Les probabilités : « Reconnaître des situations d'équiprobabilité »"
+    },
+    {
+      "id": "EX-L002-D-01",
+      "skill_id": "L002",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "On lance un dé à huit faces, numérotées de 1 à 8.\n\nQuelles issues réalisent l'évènement « obtenir un nombre impair » ? Écris-les séparées par des points-virgules.",
+      "image": null,
+      "answer": {
+        "value": "1 ; 3 ; 5 ; 7",
+        "forme": "solutions"
+      },
+      "solution_steps": [
+        "Les issues de cette expérience sont les 8 nombres qu'on peut obtenir : 1, 2, 3, 4, 5, 6, 7 et 8.",
+        "L'évènement « obtenir un nombre impair » est réalisé quand le dé tombe sur 1, 3, 5 ou 7.",
+        "Les issues qui réalisent l'évènement sont **1 ; 3 ; 5 ; 7** : un évènement peut être réalisé par plusieurs issues, alors qu'une issue est un seul résultat."
+      ],
+      "hint": "Écris les 8 issues possibles, puis garde les nombres impairs.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement. »"
+    },
+    {
+      "id": "EX-L002-D-02",
+      "skill_id": "L002",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Une roue a 10 secteurs égaux, numérotés de 1 à 10. On la fait tourner.\n\nQuel évènement est impossible ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "obtenir un nombre plus petit que 11",
+          "misconception": "Tous les nombres de 1 à 10 sont plus petits que 11 : c'est l'évènement certain. L'élève confond certain et impossible."
+        },
+        {
+          "key": "b",
+          "text": "obtenir un multiple de 7",
+          "misconception": "Seule l'issue 7 réalise cet évènement : il est peu probable, mais pas impossible."
+        },
+        {
+          "key": "c",
+          "text": "obtenir 0 ou 1",
+          "misconception": "L'élève ne lit que « obtenir 0 », qui est impossible ; mais l'issue 1 réalise l'évènement « 0 ou 1 »."
+        },
+        {
+          "key": "d",
+          "text": "obtenir un nombre plus grand que 10",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Les issues sont les nombres de 1 à 10. Un évènement est impossible quand **aucune** issue ne le réalise.",
+        "Aucun secteur ne porte un nombre plus grand que 10 : « obtenir un nombre plus grand que 10 » est impossible (proposition d).",
+        "« Plus petit que 11 » est certain (les 10 issues le réalisent), « un multiple de 7 » est réalisé par l'issue 7, et « 0 ou 1 » par l'issue 1."
+      ],
+      "hint": "Pour chaque évènement, cherche au moins une issue qui le réalise.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement. »"
+    },
+    {
+      "id": "EX-L002-E-01",
+      "skill_id": "L002",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "On tire une carte au hasard parmi 20 cartes numérotées de 1 à 20.\n\nCombien d'issues réalisent l'évènement « obtenir un nombre pair plus grand que 13 » ?",
+      "image": null,
+      "answer": {
+        "value": 4,
+        "accepted": [
+          "4 issues",
+          "quatre"
+        ]
+      },
+      "solution_steps": [
+        "Les nombres plus grands que 13 sont 14, 15, 16, 17, 18, 19 et 20.",
+        "Parmi eux, les nombres pairs sont 14, 16, 18 et 20.",
+        "**4 issues** réalisent l'évènement. Erreurs fréquentes : en compter 7 en oubliant « pair », ou 10 en oubliant « plus grand que 13 »."
+      ],
+      "hint": "Une issue ne réalise l'évènement que si elle vérifie les deux conditions à la fois.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement. »"
+    },
+    {
+      "id": "EX-L002-E-02",
+      "skill_id": "L002",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Une urne contient 9 boules numérotées de 1 à 9. On en tire une.\n\nVrai ou faux : « obtenir un nombre plus grand que 6 » et « obtenir 7, 8 ou 9 » sont le même évènement.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "« Obtenir un nombre plus grand que 6 » est réalisé par les issues 7, 8 et 9.",
+        "« Obtenir 7, 8 ou 9 » est réalisé par les mêmes issues : 7, 8 et 9.",
+        "Deux évènements réalisés par exactement les mêmes issues sont le même évènement, même s'ils sont décrits avec des mots différents : c'est **vrai**.",
+        "Attention : avec des boules numérotées jusqu'à 10, ce serait faux, car l'issue 10 réaliserait le premier évènement mais pas le second."
+      ],
+      "hint": "Écris les issues qui réalisent chaque évènement, puis compare les deux listes.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement. »"
+    },
+    {
+      "id": "EX-L002-M-01",
+      "skill_id": "L002",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "On tire au hasard une boule parmi 16 boules numérotées de 1 à 16.\n\nQuelles issues réalisent l'évènement « obtenir un multiple de 3 ou un multiple de 5 » ? Écris chacune une seule fois, séparées par des points-virgules.",
+      "image": null,
+      "answer": {
+        "value": "3 ; 5 ; 6 ; 9 ; 10 ; 12 ; 15",
+        "forme": "solutions"
+      },
+      "solution_steps": [
+        "Multiples de 3 jusqu'à 16 : 3, 6, 9, 12, 15. Multiples de 5 jusqu'à 16 : 5, 10, 15.",
+        "« Ou » veut dire : l'un ou l'autre, ou les deux. On réunit les deux listes, en écrivant 15 une seule fois, car c'est une seule boule.",
+        "Les issues sont **3 ; 5 ; 6 ; 9 ; 10 ; 12 ; 15**, soit 7 issues.",
+        "Erreur fréquente : ne garder que 15, qui est multiple de 3 **et** de 5 ; c'est le sens de « et », pas celui de « ou »."
+      ],
+      "hint": "Écris les multiples de 3, puis ceux de 5, jusqu'à 16. Une boule ne se compte qu'une fois.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement. »"
+    },
+    {
+      "id": "EX-L002-M-02",
+      "skill_id": "L002",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "On lance une punaise : elle retombe soit pointe en l'air, soit sur le côté.\n\nQuelle phrase est juste ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Chaque issue a une chance sur deux, puisqu'il y a deux issues.",
+          "misconception": "Deux issues ne veulent pas dire une chance sur deux : l'équiprobabilité se justifie par une symétrie, et une punaise n'est pas symétrique comme une pièce."
+        },
+        {
+          "key": "b",
+          "text": "Rien ne permet de dire que les deux issues ont la même chance.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Ce n'est pas une expérience aléatoire, car on connaît les deux issues.",
+          "misconception": "Connaître les issues possibles ne permet pas de prévoir le résultat d'un lancer : c'est justement une expérience aléatoire."
+        },
+        {
+          "key": "d",
+          "text": "« Retomber pointe en l'air ou sur le côté » est impossible.",
+          "misconception": "Cet évènement est réalisé à chaque lancer : il est certain. L'élève confond certain et impossible."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "L'expérience a deux issues, « pointe en l'air » et « sur le côté », et on ne peut pas prévoir laquelle sortira : c'est une expérience aléatoire.",
+        "Pour une pièce ou un dé, la symétrie de l'objet permet de supposer les issues équiprobables. Une punaise n'est pas symétrique : rien ne garantit que ses deux issues ont la même chance (proposition b).",
+        "Seule une longue série de lancers permettrait d'estimer ces chances, en observant les fréquences. Le modèle « une chance sur deux » ne décrit pas cette situation réelle."
+      ],
+      "hint": "Pourquoi suppose-t-on qu'une pièce a autant de chances de tomber sur pile que sur face ? Est-ce le cas d'une punaise ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Aborder les questions relatives au hasard à partir de problèmes simples. »"
     },
     {
       "id": "EX-L003-D-01",
@@ -47406,6 +47762,184 @@
       "estimated_duration_s": 150,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire et les notations ensemblistes pour décrire une expérience aléatoire dans des cas simples et définir la notion d'évènement. »"
+    },
+    {
+      "id": "EX-L006-D-01",
+      "skill_id": "L006",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Tom prend au hasard un feutre parmi 2 feutres verts et 7 rouges.\n\nQuelle est la probabilité qu'il prenne un feutre vert ?",
+      "image": null,
+      "answer": {
+        "value": "2/9"
+      },
+      "solution_steps": [
+        "Il y a $2 + 7 = 9$ feutres, et chacun a la même chance d'être pris : il y a 9 issues possibles.",
+        "2 de ces issues donnent un feutre vert : Tom a 2 chances sur 9 de prendre un vert.",
+        "« 2 chances sur 9 », c'est la probabilité $\\dfrac{2}{9}$ : le nombre de feutres verts divisé par le nombre total de feutres.",
+        "Attention : $\\dfrac{2}{7}$ comparerait les verts aux rouges, et non les verts à tous les feutres."
+      ],
+      "hint": "Combien de feutres en tout ? Combien de chances sur ce total de prendre un vert ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"
+    },
+    {
+      "id": "EX-L006-D-02",
+      "skill_id": "L006",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Un sac contient 3 billes vertes et 7 billes orange. On tire une bille au hasard.\n\nQuelle est la probabilité de tirer une bille orange ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\dfrac{7}{3}$",
+          "misconception": "L'élève divise le nombre de billes orange par le nombre de billes vertes. Le résultat, plus grand que 1, ne peut pas être une probabilité : on divise par le nombre total de billes."
+        },
+        {
+          "key": "b",
+          "text": "7",
+          "misconception": "L'élève donne le nombre de billes orange, pas la probabilité. Une probabilité est un nombre compris entre 0 et 1."
+        },
+        {
+          "key": "c",
+          "text": "$\\dfrac{3}{10}$",
+          "misconception": "L'élève calcule la probabilité de tirer une bille verte : 3 billes sur 10."
+        },
+        {
+          "key": "d",
+          "text": "$\\dfrac{7}{10}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Il y a $3 + 7 = 10$ billes, et toutes ont la même chance d'être tirées.",
+        "7 billes sont orange : 7 chances sur 10.",
+        "La probabilité de tirer une bille orange est donc $\\dfrac{7}{10}$, soit 0,7 : c'est la proposition d.",
+        "Une probabilité est toujours comprise entre 0 et 1 : $\\dfrac{7}{3}$ et 7 ne peuvent pas être des probabilités."
+      ],
+      "hint": "Compte toutes les billes du sac, puis les billes orange.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"
+    },
+    {
+      "id": "EX-L006-E-01",
+      "skill_id": "L006",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "On tire au sort un élève d'une classe de 25, où 9 élèves portent des lunettes.\n\nQuelle est la probabilité qu'il porte des lunettes ? Donne-la en pourcentage.",
+      "image": null,
+      "answer": {
+        "value": 36,
+        "unit": "%",
+        "accepted": [
+          "36 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "Les 25 élèves ont la même chance d'être tirés, et 9 portent des lunettes : la probabilité est $\\dfrac{9}{25}$.",
+        "Pour l'écrire en pourcentage, on cherche une fraction égale de dénominateur 100 : $25 \\times 4 = 100$, donc $\\dfrac{9}{25} = \\dfrac{9 \\times 4}{25 \\times 4} = \\dfrac{36}{100}$.",
+        "$\\dfrac{36}{100}$, c'est 36 %. La probabilité est **36 %**.",
+        "Vérification : 36 % est compris entre 0 % et 100 %, et il est inférieur à 50 %, car moins de la moitié des élèves porte des lunettes."
+      ],
+      "hint": "Écris la probabilité sous forme de fraction, puis cherche une fraction égale sur 100.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"
+    },
+    {
+      "id": "EX-L006-E-02",
+      "skill_id": "L006",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Nina lance un dé équilibré à six faces (de 1 à 6) et affirme : « La probabilité d'obtenir moins de 7 est 1. »\n\nA-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Les six issues possibles sont 1, 2, 3, 4, 5 et 6 : elles sont toutes plus petites que 7.",
+        "L'évènement « obtenir moins de 7 » se réalise donc à chaque lancer : il est certain. 6 chances sur 6, c'est $\\dfrac{6}{6} = 1$.",
+        "Nina a **raison** : la probabilité d'un évènement certain vaut 1, celle d'un évènement impossible (obtenir 8, par exemple) vaut 0."
+      ],
+      "hint": "Quels nombres peut-on obtenir ? Lesquels sont plus petits que 7 ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Savoir que la probabilité d'un évènement est un nombre compris entre 0 et 1 »"
+    },
+    {
+      "id": "EX-L006-M-01",
+      "skill_id": "L006",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une boîte contient 32 crayons, rouges ou noirs. On en prend un au hasard. La probabilité de prendre un crayon rouge est 0,25.\n\nCombien de crayons rouges la boîte contient-elle ?",
+      "image": null,
+      "answer": {
+        "value": 8,
+        "accepted": [
+          "8 crayons",
+          "8 crayons rouges",
+          "8 rouges"
+        ]
+      },
+      "solution_steps": [
+        "0,25, c'est 25 centièmes, soit 25 % : un quart. La probabilité $\\dfrac{1}{4}$ veut dire 1 chance sur 4.",
+        "Les crayons ont tous la même chance d'être pris : un quart des crayons sont rouges.",
+        "Un quart de 32 : $32 \\div 4 = 8$. La boîte contient **8 crayons rouges**, et 24 noirs.",
+        "Vérification : $\\dfrac{8}{32} = \\dfrac{1}{4}$, car $8 \\times 4 = 32$. Répondre 25 confondrait la probabilité 0,25 avec un nombre de crayons."
+      ],
+      "hint": "0,25 est l'écriture décimale d'une fraction très simple. Quelle part des crayons est rouge ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Savoir que la probabilité d'un évènement est un nombre compris entre 0 et 1 »"
+    },
+    {
+      "id": "EX-L006-M-02",
+      "skill_id": "L006",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Sac 1 : 3 boules rouges et 1 bleue. Sac 2 : 5 rouges et 3 bleues. On tire au hasard une boule d'un sac.\n\nQuel sac donne la plus grande probabilité de tirer une rouge ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le sac 2",
+          "misconception": "L'élève compare les nombres de boules rouges (5 contre 3). Mais le sac 2 contient aussi plus de bleues : il faut comparer la part des rouges dans chaque sac."
+        },
+        {
+          "key": "b",
+          "text": "Les deux sacs donnent la même probabilité",
+          "misconception": "L'élève remarque que chaque sac a 2 boules rouges de plus que de bleues et conclut à l'égalité. La probabilité dépend de la part des rouges dans le sac, pas de cette différence."
+        },
+        {
+          "key": "c",
+          "text": "Le sac 1",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "On ne peut pas les comparer",
+          "misconception": "L'élève pense que le hasard empêche toute comparaison. On ne peut pas prévoir le résultat d'un tirage, mais on peut calculer et comparer les probabilités."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Sac 1 : 4 boules dont 3 rouges, probabilité $\\dfrac{3}{4}$. Sac 2 : 8 boules dont 5 rouges, probabilité $\\dfrac{5}{8}$.",
+        "En écriture décimale : $3 \\div 4 = 0{,}75$ et $5 \\div 8 = 0{,}625$.",
+        "$0{,}75 > 0{,}625$ : c'est avec le **sac 1** que la probabilité est la plus grande (proposition c).",
+        "Autre façon : $\\dfrac{3}{4} = \\dfrac{6}{8}$, et 6 chances sur 8 valent mieux que 5 chances sur 8."
+      ],
+      "hint": "Calcule la probabilité de tirer une rouge dans chaque sac, puis compare les deux nombres.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"
     },
     {
       "id": "EX-L010-D-01",
@@ -47976,6 +48510,382 @@
       "estimated_duration_s": 50,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Les probabilités : « Comparer des issues d'expériences aléatoires ou des évènements selon leur probabilité de réalisation »"
+    },
+    {
+      "id": "EX-L037-D-01",
+      "skill_id": "L037",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Emma lance une pièce 20 fois et note les résultats.\n\n$$\\begin{array}{|l|c|c|}\\hline \\text{Résultat} & \\text{pile} & \\text{face} \\\\ \\hline \\text{Nombre de fois} & 13 & 7 \\\\ \\hline\\end{array}$$\n\nQuelle est la fréquence de sortie de pile ?",
+      "image": null,
+      "answer": {
+        "value": "13/20",
+        "accepted": [
+          "65 %"
+        ]
+      },
+      "solution_steps": [
+        "La fréquence de pile est la part des lancers qui ont donné pile : le nombre de piles divisé par le nombre total de lancers.",
+        "Pile est sorti 13 fois sur 20 lancers : la fréquence est $\\dfrac{13}{20}$.",
+        "En écriture décimale : $\\dfrac{13}{20} = \\dfrac{65}{100} = 0{,}65$, soit 65 %.",
+        "Attention : $\\dfrac{13}{7}$ compare les piles aux faces ; une fréquence se calcule toujours sur le nombre total de lancers."
+      ],
+      "hint": "Combien de lancers en tout ? Combien ont donné pile ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « L'approche fréquentiste des probabilités est également introduite. »"
+    },
+    {
+      "id": "EX-L037-D-02",
+      "skill_id": "L037",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Zoé lance 10 fois une pièce et obtient 6 fois face. Elle dit : « Si ma pièce était équilibrée, j'aurais eu exactement 5 fois face. »\n\nA-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Avec une pièce équilibrée, la probabilité d'obtenir face est $\\dfrac{1}{2}$ : sur 10 lancers, on s'attend à **environ** 5 faces.",
+        "Mais le hasard ne reproduit pas exactement la probabilité : la fréquence observée, $\\dfrac{6}{10} = 0{,}6$, est proche de 0,5 sans lui être égale.",
+        "Obtenir 6 faces sur 10 lancers n'a rien de rare avec une pièce équilibrée. Zoé a **tort** : une pièce équilibrée ne donne pas forcément exactement 5 faces."
+      ],
+      "hint": "Une fréquence observée doit-elle être exactement égale à la probabilité ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+    },
+    {
+      "id": "EX-L037-E-01",
+      "skill_id": "L037",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une roue a 4 secteurs égaux : rouge, bleu, vert et jaune. Léo l'a fait tourner plusieurs fois.\n\n$$\\begin{array}{|l|c|}\\hline \\text{Couleur} & \\text{Nombre de fois} \\\\ \\hline \\text{rouge} & 46 \\\\ \\text{bleu} & 55 \\\\ \\text{vert} & 48 \\\\ \\text{jaune} & 51 \\\\ \\hline\\end{array}$$\n\nQuelle est la fréquence de sortie du rouge, en pourcentage ?",
+      "image": null,
+      "answer": {
+        "value": 23,
+        "unit": "%",
+        "accepted": [
+          "23 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "Nombre total de tours : $46 + 55 + 48 + 51 = 200$.",
+        "Le rouge est sorti 46 fois sur 200 : la fréquence est $\\dfrac{46}{200}$.",
+        "$\\dfrac{46}{200} = \\dfrac{23}{100}$ : on divise le numérateur et le dénominateur par 2. C'est **23 %**.",
+        "La probabilité du rouge est $\\dfrac{1}{4}$, soit 25 % : la fréquence observée en est proche, sans lui être égale."
+      ],
+      "hint": "Calcule d'abord le nombre total de tours.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+    },
+    {
+      "id": "EX-L037-E-02",
+      "skill_id": "L037",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Sur 60 lancers d'un dé équilibré à six faces, le 3 est sorti 13 fois.\n\nComment la fréquence de sortie du 3 se compare-t-elle à la probabilité d'obtenir 3 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "La fréquence est plus petite que la probabilité.",
+          "misconception": "L'élève compare les dénominateurs : 60 est plus grand que 6, il en conclut que $\\dfrac{13}{60}$ est plus petit que $\\dfrac{1}{6}$, sans tenir compte des numérateurs."
+        },
+        {
+          "key": "b",
+          "text": "La fréquence est plus grande que la probabilité.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "La fréquence est égale à la probabilité.",
+          "misconception": "L'élève croit qu'avec un dé équilibré, la fréquence est forcément égale à la probabilité. Les résultats observés fluctuent : 13 sorties au lieu d'environ 10."
+        },
+        {
+          "key": "d",
+          "text": "On ne peut pas comparer une fréquence et une probabilité.",
+          "misconception": "L'élève pense qu'une fréquence et une probabilité sont de natures trop différentes pour être comparées. Ce sont deux nombres entre 0 et 1, on peut les comparer."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "La probabilité d'obtenir 3 est $\\dfrac{1}{6}$. Sur 60 lancers, cela correspond à environ $60 \\div 6 = 10$ sorties : $\\dfrac{1}{6} = \\dfrac{10}{60}$.",
+        "La fréquence observée est $\\dfrac{13}{60}$.",
+        "$\\dfrac{13}{60} > \\dfrac{10}{60}$ : la fréquence est **plus grande** que la probabilité (proposition b). L'écart vient du hasard, le dé reste équilibré."
+      ],
+      "hint": "Combien de fois le 3 devrait-il sortir, environ, sur 60 lancers ? Compare avec 13.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+    },
+    {
+      "id": "EX-L037-M-01",
+      "skill_id": "L037",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Ali tire 300 fois une carte dans un jeu, en la remettant à chaque fois. La fréquence de sortie d'un cœur est 0,24.\n\nCombien de fois a-t-il tiré un cœur ?",
+      "image": null,
+      "answer": {
+        "value": 72,
+        "accepted": [
+          "72 fois",
+          "72 cœurs",
+          "72 coeurs"
+        ]
+      },
+      "solution_steps": [
+        "0,24, c'est 24 centièmes : Ali a tiré un cœur dans la même proportion que 24 tirages sur 100.",
+        "300 tirages, c'est 3 fois 100 tirages : $24 \\times 3 = 72$.",
+        "Ali a tiré un cœur **72 fois**. Vérification : $\\dfrac{72}{300} = \\dfrac{24}{100} = 0{,}24$.",
+        "Un jeu de cartes a autant de cœurs que de piques, de carreaux et de trèfles : la probabilité de tirer un cœur est $\\dfrac{1}{4} = 0{,}25$. La fréquence 0,24 en est proche."
+      ],
+      "hint": "0,24 veut dire 24 sur 100. Combien de fois 100 tirages y a-t-il dans 300 tirages ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+    },
+    {
+      "id": "EX-L037-M-02",
+      "skill_id": "L037",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Une urne contient 1 boule rouge et 2 boules bleues. Sur 30 tirages avec remise, la rouge est sortie 12 fois.\n\nQuelle phrase est juste ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "L'urne contient sûrement plus de boules rouges qu'annoncé.",
+          "misconception": "L'élève prend un écart entre fréquence et probabilité pour une preuve. Sur 30 tirages, 12 sorties au lieu d'environ 10 est un écart courant."
+        },
+        {
+          "key": "b",
+          "text": "Au prochain tirage, une bleue a plus de chances de sortir.",
+          "misconception": "L'élève croit que le hasard compense : l'urne « ne se souvient pas » des tirages précédents, la probabilité de tirer la rouge reste $\\dfrac{1}{3}$."
+        },
+        {
+          "key": "c",
+          "text": "La probabilité de tirer la rouge est $\\dfrac{12}{30}$.",
+          "misconception": "L'élève prend la fréquence observée pour la probabilité. La probabilité se calcule avec la composition de l'urne : $\\dfrac{1}{3}$."
+        },
+        {
+          "key": "d",
+          "text": "La fréquence de la rouge est proche de la probabilité $\\dfrac{1}{3}$, sans lui être égale.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "La probabilité de tirer la rouge se calcule avec l'urne : 1 boule rouge sur 3 boules, soit $\\dfrac{1}{3}$. Sur 30 tirages, on s'attend à environ $30 \\div 3 = 10$ rouges.",
+        "La fréquence observée est $\\dfrac{12}{30} = 0{,}4$ ; la probabilité $\\dfrac{1}{3} = \\dfrac{10}{30}$ vaut environ 0,33. Les deux sont proches, sans être égales : c'est la proposition d.",
+        "Un écart de 2 sorties sur 30 tirages est courant : il ne prouve rien sur l'urne, et il ne change pas la probabilité du tirage suivant."
+      ],
+      "hint": "Calcule la probabilité de tirer la rouge à partir de l'urne, puis compare-la à la fréquence.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+    },
+    {
+      "id": "EX-L038-D-01",
+      "skill_id": "L038",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Une roue a 5 secteurs égaux, dont un seul est gagnant : on a une chance sur cinq de gagner.\n\nQuelle est l'écriture décimale de cette probabilité ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "« Une chance sur cinq », c'est la probabilité $\\dfrac{1}{5}$.",
+        "$\\dfrac{1}{5} = \\dfrac{1 \\times 2}{5 \\times 2} = \\dfrac{2}{10}$ : 2 dixièmes, soit 0,2. On peut aussi poser $1 \\div 5 = 0{,}2$.",
+        "L'écriture décimale est **0,2** (proposition c), soit 20 %. Attention : 1,5 n'est pas « une chance sur cinq », c'est un nombre plus grand que 1."
+      ],
+      "hint": "« Une chance sur cinq » s'écrit d'abord comme une fraction.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Automatismes : « Lier l'expression « une chance sur quatre » (par exemple) et la probabilité »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "0,5",
+          "misconception": "L'élève écrit le 5 de « une chance sur cinq » après la virgule. Or $\\dfrac{1}{5} = \\dfrac{2}{10}$ : c'est 2 dixièmes, pas 5 dixièmes."
+        },
+        {
+          "key": "b",
+          "text": "1,5",
+          "misconception": "L'élève colle le 1 et le 5 de « une chance sur cinq ». 1,5 est plus grand que 1 : ce ne peut pas être une probabilité."
+        },
+        {
+          "key": "c",
+          "text": "0,2",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "0,02",
+          "misconception": "L'élève trouve bien 2, mais l'écrit au rang des centièmes : $\\dfrac{2}{10}$, ce sont 2 dixièmes, soit 0,2."
+        }
+      ]
+    },
+    {
+      "id": "EX-L038-D-02",
+      "skill_id": "L038",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Sur cette échelle de probabilité, quel point correspond à l'évènement « obtenir 5 en lançant un dé équilibré à six faces » ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 96\" width=\"380\" height=\"96\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Échelle de probabilité graduée, avec les points A, B, C et D</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"28.0\" y1=\"54.0\" x2=\"352.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M352.0,54.0 l-9,-5 v10 z\" fill=\"#334155\"/><line x1=\"28.0\" y1=\"45.0\" x2=\"28.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"53.8\" y1=\"49.0\" x2=\"53.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"79.7\" y1=\"49.0\" x2=\"79.7\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"105.5\" y1=\"45.0\" x2=\"105.5\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"131.3\" y1=\"49.0\" x2=\"131.3\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"157.2\" y1=\"49.0\" x2=\"157.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"183.0\" y1=\"45.0\" x2=\"183.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"208.8\" y1=\"49.0\" x2=\"208.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"234.7\" y1=\"49.0\" x2=\"234.7\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"260.5\" y1=\"45.0\" x2=\"260.5\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"286.3\" y1=\"49.0\" x2=\"286.3\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"312.2\" y1=\"49.0\" x2=\"312.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"338.0\" y1=\"45.0\" x2=\"338.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0</text><text x=\"105.5\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,25</text><text x=\"183.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,5</text><text x=\"260.5\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,75</text><text x=\"338.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">1</text><circle cx=\"28.0\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"28.0\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">A</text><circle cx=\"79.7\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"79.7\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">B</text><circle cx=\"183.0\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"183.0\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">C</text><circle cx=\"286.3\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"286.3\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">D</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "le point A",
+          "misconception": "Le point A est à 0, la place de l'évènement impossible. Obtenir 5 est peu probable, mais possible."
+        },
+        {
+          "key": "b",
+          "text": "le point B",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "le point C",
+          "misconception": "Le point C est au milieu de l'échelle, à 0,5. L'élève place $\\dfrac{1}{6}$ au milieu, comme si obtenir 5 avait une chance sur deux."
+        },
+        {
+          "key": "d",
+          "text": "le point D",
+          "misconception": "Le point D est à $\\dfrac{5}{6}$ : c'est la probabilité de ne pas obtenir 5 (5 issues sur 6). L'élève compte les issues qui ne donnent pas 5."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Le dé a 6 faces équiprobables, et une seule porte le 5 : la probabilité est $\\dfrac{1}{6}$, un peu moins de 0,17.",
+        "De 0 à 1, l'échelle compte $4 \\times 3 = 12$ petits intervalles égaux : un petit trait vaut $\\dfrac{1}{12}$. Or $\\dfrac{1}{6} = \\dfrac{2}{12}$ : deux petits traits après 0.",
+        "C'est le **point B** (proposition b), juste avant 0,25 : obtenir 5 est peu probable."
+      ],
+      "hint": "Calcule la probabilité, puis compare-la à 0,25 et à 0,5.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Automatismes : « Positionner sur une échelle de probabilité les évènements du type »"
+    },
+    {
+      "id": "EX-L038-E-01",
+      "skill_id": "L038",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une boîte contient 8 enveloppes identiques ; une seule contient un bon d'achat. Mia en prend une au hasard.\n\nQuelle est la probabilité qu'elle prenne le bon d'achat, en pourcentage ?",
+      "image": null,
+      "answer": {
+        "value": 12.5,
+        "unit": "%",
+        "accepted": [
+          "12,5 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "8 enveloppes ont la même chance d'être prises, et 1 seule est gagnante : la probabilité est $\\dfrac{1}{8}$.",
+        "Écriture décimale : $1 \\div 8 = 0{,}125$ (on pose la division jusqu'à un reste nul).",
+        "En pourcentage, on multiplie par 100 : $0{,}125 \\times 100 = 12{,}5$. La probabilité est **12,5 %**.",
+        "Erreurs fréquentes : écrire 0,125 % (le × 100 est oublié) ou 8 % (le dénominateur pris pour un pourcentage)."
+      ],
+      "hint": "Écris la probabilité en fraction, puis en nombre décimal, puis en pourcentage.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Automatismes : « Donner la probabilité sous diverses formes (fraction, décimale, pourcentage) pour les cinq premiers évènements ci-dessus. »"
+    },
+    {
+      "id": "EX-L038-E-02",
+      "skill_id": "L038",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Sur une échelle de probabilité de 0 à 1, Noé place l'évènement « ne pas gagner au loto avec une grille » tout près de 0, car gagner au loto est très rare.\n\nA-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Gagner au loto avec une grille est très rare : la probabilité de gagner est presque 0.",
+        "L'évènement placé par Noé dit l'inverse : **ne pas** gagner. Il se réalise presque à chaque fois, sa probabilité est presque 1.",
+        "Noé a **tort** : « ne pas gagner au loto » se place tout près de 1, à l'autre bout de l'échelle."
+      ],
+      "hint": "Lis bien l'évènement : il s'agit de ne pas gagner.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Automatismes : « Positionner sur une échelle de probabilité les évènements du type »"
+    },
+    {
+      "id": "EX-L038-M-01",
+      "skill_id": "L038",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Un sac contient 40 billes. La probabilité de tirer une bille rouge est de 15 %.\n\nCombien de billes rouges le sac contient-il ?",
+      "image": null,
+      "answer": {
+        "value": 6,
+        "accepted": [
+          "6 billes",
+          "6 billes rouges",
+          "6 rouges"
+        ]
+      },
+      "solution_steps": [
+        "Chaque bille a la même chance d'être tirée : la probabilité 15 % veut dire que 15 % des billes sont rouges.",
+        "15 % = $\\dfrac{15}{100}$ = 0,15. Le nombre de billes rouges est $0{,}15 \\times 40$.",
+        "$0{,}15 \\times 4 = 0{,}6$, puis $0{,}6 \\times 10 = 6$. Le sac contient **6 billes rouges**.",
+        "Erreur fréquente : répondre 15, en prenant le pourcentage pour un nombre de billes."
+      ],
+      "hint": "Écris 15 % sous forme décimale, puis calcule cette part des 40 billes.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Attribuer des probabilités dans des cas simples (équiprobabilité). »"
+    },
+    {
+      "id": "EX-L038-M-02",
+      "skill_id": "L038",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Sur cette échelle de probabilité, le point M représente un évènement.\n\nLequel ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 96\" width=\"380\" height=\"96\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Échelle de probabilité graduée, avec un point M</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"28.0\" y1=\"54.0\" x2=\"352.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M352.0,54.0 l-9,-5 v10 z\" fill=\"#334155\"/><line x1=\"28.0\" y1=\"45.0\" x2=\"28.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"53.8\" y1=\"49.0\" x2=\"53.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"79.7\" y1=\"49.0\" x2=\"79.7\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"105.5\" y1=\"45.0\" x2=\"105.5\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"131.3\" y1=\"49.0\" x2=\"131.3\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"157.2\" y1=\"49.0\" x2=\"157.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"183.0\" y1=\"45.0\" x2=\"183.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"208.8\" y1=\"49.0\" x2=\"208.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"234.7\" y1=\"49.0\" x2=\"234.7\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"260.5\" y1=\"45.0\" x2=\"260.5\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"286.3\" y1=\"49.0\" x2=\"286.3\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"312.2\" y1=\"49.0\" x2=\"312.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"338.0\" y1=\"45.0\" x2=\"338.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0</text><text x=\"105.5\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,25</text><text x=\"183.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,5</text><text x=\"260.5\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,75</text><text x=\"338.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">1</text><circle cx=\"234.7\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"234.7\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">M</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "obtenir 1 ou 2 avec un dé équilibré à six faces",
+          "misconception": "L'élève compte les issues qui ne réalisent pas l'évènement : 4 sur 6, et $\\dfrac{4}{6} = \\dfrac{8}{12}$, la place de M. La probabilité de « 1 ou 2 » est $\\dfrac{2}{6} = \\dfrac{4}{12}$."
+        },
+        {
+          "key": "b",
+          "text": "tirer une rouge dans un sac de 2 rouges et 3 bleues",
+          "misconception": "L'élève divise le nombre de rouges par le nombre de bleues : 2 sur 3. La probabilité est de 2 rouges sur 5 boules, soit $\\dfrac{2}{5}$."
+        },
+        {
+          "key": "c",
+          "text": "obtenir un nombre pair avec un dé équilibré à six faces",
+          "misconception": "L'élève lit le point M sur la graduation 0,5 ; M est deux petits traits après 0,5."
+        },
+        {
+          "key": "d",
+          "text": "tirer une rouge dans un sac de 2 rouges et 1 bleue",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "De 0 à 1, l'échelle compte $4 \\times 3 = 12$ petits intervalles égaux : un petit trait vaut $\\dfrac{1}{12}$. M est 8 petits traits après 0 : il est à $\\dfrac{8}{12}$.",
+        "Sac de 2 rouges et 1 bleue : 2 boules rouges sur 3 boules, la probabilité est $\\dfrac{2}{3}$. Or $\\dfrac{2}{3} = \\dfrac{2 \\times 4}{3 \\times 4} = \\dfrac{8}{12}$ : c'est le point M, l'évènement d.",
+        "Les autres : « 1 ou 2 » a pour probabilité $\\dfrac{2}{6} = \\dfrac{4}{12}$ ; 2 rouges et 3 bleues donnent $\\dfrac{2}{5} = 0{,}4$, entre 0,25 et 0,5 ; un nombre pair donne $\\dfrac{3}{6} = \\dfrac{6}{12}$, soit 0,5."
+      ],
+      "hint": "Combien vaut un petit trait de l'échelle ? Calcule ensuite la probabilité de chaque évènement.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Automatismes : « Positionner sur une échelle de probabilité les évènements du type »"
     },
     {
       "id": "EX-L039-D-01",

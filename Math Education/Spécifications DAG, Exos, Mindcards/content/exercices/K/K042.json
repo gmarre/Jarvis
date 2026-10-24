@@ -1,0 +1,186 @@
+[
+  {
+    "id": "EX-K042-D-01",
+    "skill_id": "K042",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "À Brest, lundi 13 °C et 4 mm de pluie ; mardi 15 °C sans pluie ; mercredi 11 °C et 9 mm ; jeudi 14 °C et 2 mm.\n\n$$\\begin{array}{|l|c|c|}\\hline \\text{Jour} & \\text{Temp.} & \\text{Pluie} \\\\ \\text{} & \\text{(°C)} & \\text{(mm)} \\\\ \\hline \\text{lun.} & 13 & 4 \\\\ \\text{mar.} & 15 & ? \\\\ \\text{mer.} & 11 & 9 \\\\ \\text{jeu.} & 14 & 2 \\\\ \\hline\\end{array}$$\n\nQue mettre dans la case « ? » ?",
+    "image": null,
+    "answer": {
+      "value": 0,
+      "unit": "mm",
+      "accepted": [
+        "zéro",
+        "zéro mm"
+      ]
+    },
+    "solution_steps": [
+      "La case « ? » est dans la ligne « mar. » et dans la colonne « Pluie (mm) » : elle doit contenir la quantité de pluie tombée mardi, en millimètres.",
+      "Le relevé dit : « mardi 15 °C sans pluie ». Sans pluie, il est tombé 0 mm.",
+      "On écrit donc **0** dans la case. Une case laissée vide ferait croire que la mesure manque ; 15 est la température de mardi, elle est déjà dans la colonne voisine."
+    ],
+    "hint": "Repère la ligne et la colonne de la case, puis cherche mardi dans le relevé.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Construire un tableau simple pour présenter des données (observations, caractères) »"
+  },
+  {
+    "id": "EX-K042-D-02",
+    "skill_id": "K042",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Jade veut un camping à moins de 1,5 km de la plage.\n\n$$\\begin{array}{|l|c|}\\hline \\text{Camping} & \\text{Distance (km)} \\\\ \\hline \\text{Les Pins} & 1{,}2 \\\\ \\text{Le Phare} & 0{,}8 \\\\ \\text{La Dune} & 2{,}5 \\\\ \\text{Les Mouettes} & 1{,}4 \\\\ \\text{Le Moulin} & 1{,}5 \\\\ \\hline\\end{array}$$\n\nCombien de campings lui conviennent ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "4",
+        "misconception": "L'élève garde Le Moulin, à 1,5 km : il est exactement à 1,5 km, donc pas à moins de 1,5 km. La valeur limite ne vérifie pas le critère « moins de »."
+      },
+      {
+        "key": "b",
+        "text": "1",
+        "misconception": "L'élève ne garde que le camping le plus proche, Le Phare : il choisit au lieu de filtrer. Tous les campings à moins de 1,5 km conviennent."
+      },
+      {
+        "key": "c",
+        "text": "3",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "2",
+        "misconception": "L'élève compte les campings qui ne conviennent pas (La Dune et Le Moulin) au lieu de ceux qui conviennent."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On compare chaque distance à 1,5 km : Les Pins (1,2 km), Le Phare (0,8 km) et Les Mouettes (1,4 km) sont à moins de 1,5 km, ils conviennent.",
+      "La Dune (2,5 km) est trop loin. Le Moulin est à 1,5 km exactement : ce n'est pas « moins de 1,5 km », il ne convient pas.",
+      "**3 campings** conviennent : c'est la proposition c."
+    ],
+    "hint": "Compare chaque distance à 1,5. Attention à une distance égale à 1,5.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+  },
+  {
+    "id": "EX-K042-E-01",
+    "skill_id": "K042",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Lou veut un téléphone à moins de 300 € qui tient au moins 20 h sans recharge.\n\n$$\\begin{array}{|l|c|c|}\\hline \\text{Modèle} & \\text{Prix} & \\text{Autonomie} \\\\ \\text{} & \\text{(euros)} & \\text{(h)} \\\\ \\hline \\text{Alto} & 289 & 18 \\\\ \\text{Brio} & 315 & 26 \\\\ \\text{Cosmo} & 275 & 20 \\\\ \\text{Delta} & 299 & 24 \\\\ \\text{Écho} & 249 & 15 \\\\ \\hline\\end{array}$$\n\nParmi les modèles qui conviennent, lequel est le moins cher ? Écris son nom.",
+    "image": null,
+    "answer": {
+      "value": "Cosmo",
+      "accepted": [
+        "le Cosmo",
+        "modèle Cosmo",
+        "le modèle Cosmo",
+        "c'est Cosmo",
+        "c'est le Cosmo"
+      ]
+    },
+    "solution_steps": [
+      "Premier critère, moins de 300 € : Brio (315 €) est éliminé. Alto, Cosmo, Delta et Écho restent.",
+      "Second critère, au moins 20 h : Alto (18 h) et Écho (15 h) sont éliminés. Cosmo tient 20 h : « au moins 20 h » veut dire 20 h ou plus, il convient.",
+      "Il reste Cosmo (275 €) et Delta (299 €). Le moins cher des deux est **Cosmo**.",
+      "Écho est le moins cher de tout le tableau, mais il ne tient que 15 h : on filtre d'abord, on choisit ensuite."
+    ],
+    "hint": "Barre d'abord les modèles qui ratent un des deux critères ; choisis ensuite parmi ceux qui restent.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+  },
+  {
+    "id": "EX-K042-E-02",
+    "skill_id": "K042",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Pour aller en finale, il faut avoir moins de 12 ans et avoir nagé le 50 m en moins de 40 s.\n\n$$\\begin{array}{|l|c|c|}\\hline \\text{Nageur} & \\text{Âge} & \\text{Temps (s)} \\\\ \\hline \\text{Inès} & 11 & 38{,}7 \\\\ \\text{Hugo} & 11 & 40 \\\\ \\text{Sara} & 12 & 37{,}5 \\\\ \\text{Tom} & 10 & 39{,}8 \\\\ \\text{Yanis} & 11 & 41{,}2 \\\\ \\text{Mila} & 9 & 40{,}6 \\\\ \\hline\\end{array}$$\n\nCombien de nageurs vont en finale ?",
+    "image": null,
+    "answer": {
+      "value": 2,
+      "accepted": [
+        "2 nageurs",
+        "deux",
+        "deux nageurs"
+      ]
+    },
+    "solution_steps": [
+      "Moins de 12 ans : Sara, qui a 12 ans, est éliminée. Restent Inès, Hugo, Tom, Yanis et Mila.",
+      "Moins de 40 s : Hugo (40 s tout juste), Yanis (41,2 s) et Mila (40,6 s) sont éliminés. 40 s, ce n'est pas moins de 40 s.",
+      "Inès (11 ans, 38,7 s) et Tom (10 ans, 39,8 s) vérifient les deux critères : **2 nageurs** vont en finale.",
+      "Erreurs fréquentes : regarder le temps seul (Inès, Sara et Tom, soit 3), ou garder Hugo, qui a exactement 40 s (3 aussi)."
+    ],
+    "hint": "Vérifie les deux critères pour chaque nageur. « Moins de 40 s » exclut 40 s.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+  },
+  {
+    "id": "EX-K042-M-01",
+    "skill_id": "K042",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Sami a filtré ce tableau et n'a gardé que les paniers A et E.\n\n$$\\begin{array}{|c|c|c|}\\hline \\text{Panier} & \\text{Masse} & \\text{Prix} \\\\ \\text{} & \\text{(kg)} & \\text{(euros)} \\\\ \\hline A & 2{,}5 & 7 \\\\ B & 3 & 9{,}5 \\\\ C & 1{,}8 & 6 \\\\ D & 4 & 11 \\\\ E & 3{,}2 & 8{,}5 \\\\ \\hline\\end{array}$$\n\nQuel critère a-t-il pu appliquer ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "plus de 2 kg et moins de 9 €",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "moins de 9 €",
+        "misconception": "L'élève vérifie que A et E respectent ce critère, mais pas que les autres paniers le ratent : C (6 €) le respecte aussi et aurait été gardé."
+      },
+      {
+        "key": "c",
+        "text": "plus de 2 kg ou moins de 9 €",
+        "misconception": "L'élève confond « ou » et « et » : avec « ou », il suffit d'une des deux conditions, et les cinq paniers seraient gardés."
+      },
+      {
+        "key": "d",
+        "text": "plus de 2 kg",
+        "misconception": "L'élève vérifie que A et E pèsent plus de 2 kg, mais pas que les autres paniers ratent le critère : B (3 kg) et D (4 kg) pèsent aussi plus de 2 kg et seraient gardés."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Le bon critère doit garder A et E, et éliminer B, C et D : on teste chaque proposition sur les cinq paniers.",
+      "« Plus de 2 kg et moins de 9 € » : B (9,5 €) et D (11 €) sont trop chers, C (1,8 kg) est trop léger ; A (2,5 kg, 7 €) et E (3,2 kg, 8,5 €) vérifient les deux conditions. C'est le critère a.",
+      "« Moins de 9 € » seul garderait C (6 €) ; « plus de 2 kg » seul garderait B et D ; « plus de 2 kg ou moins de 9 € » garderait les cinq paniers."
+    ],
+    "hint": "Un critère convient s'il garde A et E, et s'il élimine tous les autres paniers.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+  },
+  {
+    "id": "EX-K042-M-02",
+    "skill_id": "K042",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Jade, 11 ans, veut un jeu autorisé à son âge, à moins de 30 €, et le mieux noté possible.\n\n$$\\begin{array}{|l|c|c|c|}\\hline \\text{Jeu} & \\text{Âge} & \\text{Prix} & \\text{Note} \\\\ \\text{} & \\text{min.} & \\text{(euros)} & \\text{} \\\\ \\hline \\text{Ludo} & 7 & 28 & 7{,}5 \\\\ \\text{Mira} & 12 & 25 & 9 \\\\ \\text{Nova} & 3 & 32 & 8{,}5 \\\\ \\text{Orbi} & 7 & 19{,}5 & 8 \\\\ \\text{Pixi} & 3 & 30 & 8{,}8 \\\\ \\hline\\end{array}$$\n\nMax affirme : « Le meilleur choix pour Jade est Pixi. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Jade a 11 ans : Mira, autorisé à partir de 12 ans, est éliminé.",
+      "Moins de 30 € : Nova (32 €) est éliminé, et Pixi aussi, car 30 € n'est pas moins de 30 €.",
+      "Il reste Ludo (note 7,5) et Orbi (note 8). Le mieux noté est Orbi : Max a **tort**.",
+      "Max a gardé Pixi, qui coûte exactement 30 € : un prix égal à la limite ne vérifie pas « moins de 30 € »."
+    ],
+    "hint": "Élimine d'abord tous les jeux qui ratent un des critères, puis compare les notes de ceux qui restent.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+  }
+]
