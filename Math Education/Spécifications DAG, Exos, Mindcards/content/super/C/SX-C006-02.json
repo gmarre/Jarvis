@@ -1,0 +1,128 @@
+{
+  "id": "SX-C006-02",
+  "skill_id": "C006",
+  "skill_ids": [
+    "C006",
+    "K037",
+    "P008"
+  ],
+  "school_level": "CE2",
+  "title": "Le centre de loisirs",
+  "contexte": "Le mercredi, Emma, Noé et Lina vont au centre de loisirs. L'animateur note dans un tableau le temps que chacun passe à la lecture et aux jeux de société, en fraction d'heure.\n\n$$\\begin{array}{|l|c|c|} \\hline & \\text{lecture} & \\text{jeux} \\\\ \\hline \\text{Emma} & \\frac{1}{2}\\text{ h} & \\frac{5}{6}\\text{ h} \\\\ \\hline \\text{Noé} & \\frac{4}{8}\\text{ h} & \\frac{3}{4}\\text{ h} \\\\ \\hline \\text{Lina} & \\frac{3}{6}\\text{ h} & \\frac{10}{12}\\text{ h} \\\\ \\hline \\end{array}$$\n\nSur l'image, chaque bande représente une heure. Chaque bande est partagée en parts égales, et sa partie coloriée montre une durée du tableau.\n\nLe centre ouvre à 8 heures. Avant le goûter, les enfants rangent les livres et les jeux dans le grand placard. Le midi, les enfants mangent à la cantine de l'école.",
+  "image": "figures/SX-C006-02",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K037",
+      "statement": "D'après le tableau, combien de temps Lina passe-t-elle à la lecture ? Écris la fraction d'heure sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "3/6",
+        "accepted": [
+          "3 / 6",
+          "3/6 h",
+          "3/6 d'heure",
+          "trois sixièmes",
+          "3 sixièmes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On croise la ligne « Lina » et la colonne « lecture ».",
+        "La case contient $\\frac{3}{6}$ h : Lina lit pendant **$\\frac{3}{6}$ d'heure**."
+      ],
+      "hint": "Croise la ligne de Lina et la colonne de la lecture."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P008",
+      "statement": "Emma lit pendant $\\frac{1}{2}$ heure. Combien de minutes lit-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 30,
+        "unit": "min",
+        "accepted": [
+          "30 min",
+          "30 minutes",
+          "30 mn"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "$\\frac{1}{2}$ heure, c'est une demi-heure.",
+        "1 h = 60 min, et une demi-heure dure 30 min.",
+        "Emma lit pendant **30 minutes**."
+      ],
+      "hint": "Combien de minutes dure une heure ? Et sa moitié ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "C006",
+      "statement": "Noé lit pendant $\\frac{4}{8}$ h et Emma pendant $\\frac{1}{2}$ h. Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Noé et Emma lisent pendant la même durée.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Noé lit plus longtemps qu'Emma, car 4 est plus grand que 1.",
+          "misconception": "L'élève compare les numérateurs sans regarder les dénominateurs. Sur l'image, les bandes A et B ont des parties coloriées de même longueur : 4 huitièmes font une moitié."
+        },
+        {
+          "key": "c",
+          "text": "Emma lit plus longtemps que Noé, car une moitié est plus grande qu'un huitième.",
+          "misconception": "Une moitié est bien plus grande qu'un huitième, mais Noé lit 4 huitièmes, pas un seul : 4 huitièmes font une moitié."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Sur l'image, la bande B est partagée en 8 parts dont 4 coloriées : elle montre $\\frac{4}{8}$ h. La bande A est partagée en 2 parts dont 1 coloriée : elle montre $\\frac{1}{2}$ h.",
+        "Les deux parties coloriées ont la même longueur : $\\frac{4}{8} = \\frac{1}{2}$, car 4 huitièmes font une moitié.",
+        "Noé et Emma lisent pendant la même durée : la phrase juste est la **a**."
+      ],
+      "hint": "Cherche sur l'image la bande qui montre $\\frac{4}{8}$ h et celle qui montre $\\frac{1}{2}$ h, puis compare leurs parties coloriées."
+    },
+    {
+      "key": "q4",
+      "skill_id": "C006",
+      "statement": "Lina joue pendant $\\frac{10}{12}$ h. Quel enfant passe aussi longtemps qu'elle aux jeux de société ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Noé",
+          "misconception": "L'élève compare les deux durées à l'œil, sans compter : Noé joue $\\frac{3}{4}$ h, c'est-à-dire $\\frac{9}{12}$ h, un douzième de moins que Lina."
+        },
+        {
+          "key": "b",
+          "text": "Emma",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Personne, car aucun autre temps de jeu ne s'écrit avec des douzièmes.",
+          "misconception": "Deux fractions écrites avec des nombres différents peuvent être égales : $\\frac{5}{6} = \\frac{10}{12}$, car chaque sixième est fait de 2 douzièmes."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Sur l'image, la bande D est partagée en 12 parts dont 10 coloriées : elle montre $\\frac{10}{12}$ h. La bande C, partagée en 6 parts dont 5 coloriées, montre $\\frac{5}{6}$ h : leurs parties coloriées ont la même longueur.",
+        "$\\frac{10}{12} = \\frac{5}{6}$ : chaque sixième est fait de 2 douzièmes, donc 5 sixièmes font 10 douzièmes.",
+        "Dans la colonne « jeux », c'est Emma qui joue $\\frac{5}{6}$ h. La réponse est **Emma**."
+      ],
+      "hint": "Cherche la bande qui montre $\\frac{10}{12}$ h, puis une bande dont la partie coloriée a la même longueur."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours élémentaire deuxième année, Les fractions : « Au début du CE2, les élèves réinvestissent les fractions d'un tout étudiées au CE1 afin d'établir des égalités entre fractions. »"
+}

@@ -1,0 +1,123 @@
+{
+  "id": "SX-A009-02",
+  "skill_id": "A009",
+  "skill_ids": [
+    "A009",
+    "K037",
+    "P005"
+  ],
+  "school_level": "CE2",
+  "title": "Le rallye à vélo",
+  "contexte": "Pendant le week-end, le club de vélo de la ville organise un rallye. Chaque enfant roule autant qu'il veut sur les chemins du parc, et un compteur fixé sur son vélo mesure la distance parcourue, en mètres.\n\nL'animatrice range les distances dans ce tableau.\n\n$$\\begin{array}{|l|c|c|} \\hline & \\text{samedi (m)} & \\text{dimanche (m)} \\\\ \\hline \\text{Zoé} & 3\\,405 & 2\\,980 \\\\ \\hline \\text{Malo} & 4\\,150 & 3\\,090 \\\\ \\hline \\text{Inès} & 2\\,765 & 4\\,503 \\\\ \\hline \\end{array}$$\n\nAu départ du parc, un panneau indique : « Boucle des étangs : 2 km et 675 m ». Il y a aussi une boucle plus courte, autour du kiosque.\n\nLe club compte 32 enfants. Chaque participant reçoit une gourde et un diplôme à la fin du rallye. Dimanche, il a plu un peu le matin.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K037",
+      "statement": "D'après le tableau, quelle distance Malo a-t-il parcourue dimanche, en mètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3090,
+        "unit": "m",
+        "accepted": [
+          "3 090 m",
+          "3090 m",
+          "3 090 mètres",
+          "3090 mètres",
+          "3 090"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On croise la ligne « Malo » et la colonne « dimanche ».",
+        "La case contient **3 090 m**."
+      ],
+      "hint": "Pose un doigt sur la ligne de Malo, un autre sur la colonne de dimanche."
+    },
+    {
+      "key": "q2",
+      "skill_id": "A009",
+      "statement": "Dans la distance parcourue par Malo samedi, quel est le chiffre des centaines ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1,
+        "accepted": [
+          "un",
+          "le 1",
+          "le chiffre 1"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Malo a parcouru 4 150 m samedi.",
+        "4 150 : 4 milliers, 1 centaine, 5 dizaines et 0 unité.",
+        "Le chiffre des centaines est **1**."
+      ],
+      "hint": "Écris le nombre et nomme le rang de chaque chiffre, en partant des unités."
+    },
+    {
+      "key": "q3",
+      "skill_id": "P005",
+      "statement": "Écris en mètres la longueur de la boucle des étangs indiquée sur le panneau.",
+      "type": "numerique",
+      "answer": {
+        "value": 2675,
+        "unit": "m",
+        "accepted": [
+          "2 675 m",
+          "2675 m",
+          "2 675 mètres",
+          "2675 mètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1 km = 1 000 m, donc 2 km = 2 000 m.",
+        "2 km et 675 m, c'est 2 000 m et encore 675 m : 2 675 m.",
+        "La boucle des étangs mesure **2 675 m**."
+      ],
+      "hint": "Combien de mètres y a-t-il dans 2 km ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "A009",
+      "statement": "Quelle distance du tableau s'écrit avec 4 milliers, 5 centaines, 0 dizaine et 3 unités ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Malo, samedi",
+          "misconception": "Malo a roulé 4 150 m : 4 milliers, mais 1 centaine et 5 dizaines. L'élève a vu un 4 et un 5 sans regarder leur rang."
+        },
+        {
+          "key": "b",
+          "text": "Zoé, samedi",
+          "misconception": "Zoé a roulé 3 405 m : les chiffres 4, 0, 5 y sont, mais 3 est le chiffre des milliers et 4 celui des centaines."
+        },
+        {
+          "key": "c",
+          "text": "Malo, dimanche",
+          "misconception": "Malo a roulé 3 090 m : le 0 n'est pas à la même place, et il n'y a que 3 milliers."
+        },
+        {
+          "key": "d",
+          "text": "Inès, dimanche",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 4,
+      "solution_steps": [
+        "4 milliers, 5 centaines, 0 dizaine et 3 unités, c'est le nombre 4 503.",
+        "Dans le tableau, 4 503 est la distance d'Inès dimanche.",
+        "La réponse est **Inès, dimanche**."
+      ],
+      "hint": "Écris d'abord le nombre avec ses quatre chiffres, à leur place."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours élémentaire deuxième année, Les nombres entiers : « décomposition du type : (4 × 1 000) + (6 × 100) + (3 × 10) + (5 × 1) »"
+}

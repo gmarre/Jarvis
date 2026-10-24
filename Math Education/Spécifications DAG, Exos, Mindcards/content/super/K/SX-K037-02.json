@@ -1,0 +1,132 @@
+{
+  "id": "SX-K037-02",
+  "skill_id": "K037",
+  "skill_ids": [
+    "K037",
+    "A003",
+    "B002"
+  ],
+  "school_level": "CE1",
+  "title": "La collecte de bouchons",
+  "contexte": "L'école des Tilleuls collecte des bouchons en plastique pour une association. Chaque classe apporte ses bouchons dans un grand carton. Le directeur range dans un tableau le nombre de bouchons apportés par trois classes. La dernière colonne donne le total des deux mois.\n\n$$\\begin{array}{|l|c|c|c|} \\hline & \\text{octobre} & \\text{novembre} & \\text{total} \\\\ \\hline \\text{CP} & 36 & 48 & 84 \\\\ \\hline \\text{CE1} & 57 & 39 & 96 \\\\ \\hline \\text{CE2} & 62 & 75 & 137 \\\\ \\hline \\end{array}$$\n\nLes cartons seront donnés à l'association en janvier. Avec les bouchons, elle fabrique des bancs pour les jardins. La collecte a commencé le jour de la rentrée, et les CM1 et les CM2 n'ont pas encore compté leurs bouchons.",
+  "image": null,
+  "duree_estimee_min": 10,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K037",
+      "statement": "Combien de bouchons les CE1 ont-ils apportés en novembre ?",
+      "type": "numerique",
+      "answer": {
+        "value": 39,
+        "unit": "bouchons",
+        "accepted": [
+          "39 bouchons",
+          "trente-neuf",
+          "trente-neuf bouchons"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On pose un doigt sur la ligne « CE1 », un autre sur la colonne « novembre ».",
+        "La case où ils se rejoignent contient **39** : les CE1 ont apporté 39 bouchons en novembre."
+      ],
+      "hint": "Croise la ligne des CE1 et la colonne de novembre."
+    },
+    {
+      "key": "q2",
+      "skill_id": "A003",
+      "statement": "Sur les deux mois, qui a apporté le plus de bouchons : les CP ou les CE1 ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Les CP",
+          "misconception": "L'élève compare les bouchons de novembre seulement (48 contre 39). La question porte sur les deux mois : il faut lire la colonne « total »."
+        },
+        {
+          "key": "b",
+          "text": "Les CE1",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Ils en ont apporté autant.",
+          "misconception": "84 et 96 ne sont pas égaux : ils n'ont pas le même nombre de dizaines."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Dans la colonne « total » : les CP ont apporté 84 bouchons, les CE1 96.",
+        "84 a 8 dizaines, 96 en a 9 : 96 est plus grand que 84.",
+        "Ce sont **les CE1** qui ont apporté le plus de bouchons."
+      ],
+      "hint": "Regarde la colonne des totaux, puis compare d'abord les dizaines."
+    },
+    {
+      "key": "q3",
+      "skill_id": "B002",
+      "statement": "Combien de bouchons les CP et les CE1 ont-ils apportés en octobre, à eux deux ?",
+      "type": "numerique",
+      "answer": {
+        "value": 93,
+        "unit": "bouchons",
+        "accepted": [
+          "93 bouchons",
+          "quatre-vingt-treize",
+          "quatre-vingt-treize bouchons"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Dans la colonne « octobre » : les CP ont apporté 36 bouchons, les CE1 57.",
+        "On pose l'addition : 6 + 7 = 13, on écrit 3 et on retient 1 dizaine ; 3 + 5 + 1 = 9 dizaines.",
+        "36 + 57 = 93 : à eux deux, ils ont apporté **93 bouchons**."
+      ],
+      "hint": "Pose l'addition en alignant les unités et les dizaines."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K037",
+      "statement": "Dans quelle case du tableau le directeur a-t-il écrit le nombre 75 ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La case CE2 et octobre",
+          "misconception": "L'élève a trouvé la bonne ligne mais lit la colonne voisine : en octobre, les CE2 ont apporté 62 bouchons."
+        },
+        {
+          "key": "b",
+          "text": "La case CE2 et total",
+          "misconception": "La colonne « total » donne les deux mois réunis : pour les CE2, c'est 137, pas 75."
+        },
+        {
+          "key": "c",
+          "text": "La case CE2 et novembre",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "La case CE1 et novembre",
+          "misconception": "L'élève a trouvé la bonne colonne mais lit la ligne voisine : en novembre, les CE1 ont apporté 39 bouchons."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "On cherche 75 dans le tableau : il est dans la ligne « CE2 ».",
+        "Dans cette ligne, 75 est dans la colonne « novembre ».",
+        "75 est le nombre de bouchons apportés par les CE2 en novembre : la réponse est **la case CE2 et novembre**."
+      ],
+      "hint": "Trouve 75, puis lis le nom de sa ligne et celui de sa colonne."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours élémentaire première année, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »"
+}

@@ -1,0 +1,128 @@
+{
+  "id": "SX-K036-03",
+  "skill_id": "K036",
+  "skill_ids": [
+    "K036",
+    "A006",
+    "B036"
+  ],
+  "school_level": "CE1",
+  "title": "La mangeoire de la classe",
+  "contexte": "En hiver, les CE1 de M. Bernard ont accroché une mangeoire à oiseaux devant la fenêtre de la classe. Mardi matin, de 8 h 30 à midi, ils notent chaque oiseau qui vient picorer.\n\nLe diagramme en barres montre combien de fois chaque sorte d'oiseau est venue.\n\nLes élèves ont aussi vu passer un écureuil, mais il n'est pas dans le diagramme. Ils ont rempli la mangeoire avec des graines de tournesol. La semaine prochaine, ils accrocheront une deuxième mangeoire.",
+  "image": "figures/SX-K036-03",
+  "duree_estimee_min": 10,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K036",
+      "statement": "Combien de fois un moineau est-il venu à la mangeoire ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "unit": "fois",
+        "accepted": [
+          "8 fois",
+          "huit",
+          "huit fois",
+          "8 moineaux"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On cherche la barre des moineaux, puis on suit son haut jusqu'à l'axe des nombres.",
+        "Le haut de la barre arrive sur 8 : un moineau est venu **8 fois**."
+      ],
+      "hint": "Suis le haut de la barre jusqu'à l'axe des nombres."
+    },
+    {
+      "key": "q2",
+      "skill_id": "A006",
+      "statement": "Sur une affiche, Lina compare les visites des moineaux et celles des mésanges. Quel signe doit-elle écrire entre les deux nombres lus sur le diagramme ?\n\nmoineaux $\\ldots$ mésanges",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$<$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$>$",
+          "misconception": "Le signe est retourné : la pointe doit être tournée vers le plus petit nombre, 8."
+        },
+        {
+          "key": "c",
+          "text": "$=$",
+          "misconception": "Les deux barres n'arrivent pas à la même hauteur : 8 et 12 ne sont pas égaux."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Sur le diagramme, les moineaux sont venus 8 fois et les mésanges 12 fois.",
+        "8 est plus petit que 12 : on écrit $8 < 12$.",
+        "La pointe du signe est tournée vers le plus petit nombre."
+      ],
+      "hint": "Lis les deux barres, puis compare les deux nombres."
+    },
+    {
+      "key": "q3",
+      "skill_id": "B036",
+      "statement": "Chaque mésange notée s'est posée sur l'une des deux branches de la mangeoire, et chaque branche a reçu autant de mésanges que l'autre. Combien de mésanges se sont posées sur chaque branche ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6,
+        "unit": "mésanges",
+        "accepted": [
+          "6 mésanges",
+          "six",
+          "six mésanges"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Sur le diagramme, les mésanges sont venues 12 fois : 12 mésanges à partager entre 2 branches.",
+        "On distribue une à une : 12, c'est 6 et encore 6.",
+        "Il y avait **6 mésanges** sur chaque branche."
+      ],
+      "hint": "Partage les mésanges une par une entre les deux branches."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K036",
+      "statement": "Quel oiseau est venu autant de fois que les merles et les moineaux réunis ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La mésange",
+          "misconception": "La mésange a la plus haute barre, 12, mais ce n'est pas la somme des merles et des moineaux : 3 + 8 = 11."
+        },
+        {
+          "key": "b",
+          "text": "Le moineau",
+          "misconception": "Le moineau fait partie de la somme : il est venu 8 fois, moins que les merles et les moineaux réunis."
+        },
+        {
+          "key": "c",
+          "text": "Le pigeon",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Sur le diagramme, les merles sont venus 3 fois et les moineaux 8 fois : 3 + 8 = 11.",
+        "On cherche la barre qui arrive à 11 : c'est celle des pigeons.",
+        "Les pigeons sont venus autant de fois que les merles et les moineaux réunis : la réponse est **le pigeon**."
+      ],
+      "hint": "Ajoute les visites des merles et des moineaux, puis cherche la barre qui a la même hauteur."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours élémentaire première année, Organisation et gestion de données : « Un axe vertical fournit l'échelle pour les barres, il est gradué de un en un. »"
+}

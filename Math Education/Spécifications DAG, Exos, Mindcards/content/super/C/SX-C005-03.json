@@ -1,0 +1,119 @@
+{
+  "id": "SX-C005-03",
+  "skill_id": "C005",
+  "skill_ids": [
+    "C005",
+    "K037",
+    "P005"
+  ],
+  "school_level": "CE2",
+  "title": "La course d'escargots",
+  "contexte": "Après la pluie, les CE2 organisent une course d'escargots dans la cour. La piste est une planche de 1 m de long. Sur l'image, la planche est graduée : 0 repère le départ et 1 l'arrivée. Elle est partagée en intervalles égaux.\n\nLes élèves notent dans un tableau le point où se trouve chaque escargot.\n\n$$\\begin{array}{|l|c|c|} \\hline & \\text{après 5 min} & \\text{après 10 min} \\\\ \\hline \\text{Turbo} & \\text{B} & \\text{D} \\\\ \\hline \\text{Caramel} & \\text{A} & \\text{C} \\\\ \\hline \\text{Pomme} & \\text{B} & \\text{E} \\\\ \\hline \\end{array}$$\n\nLes élèves ont donné un nom à chaque escargot avant le départ. Les escargots sont ensuite remis dans l'herbe, près du potager. La maîtresse a pris des photos de la course pour le journal de l'école.",
+  "image": "figures/SX-C005-03",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K037",
+      "statement": "D'après le tableau, sur quel point se trouvait Caramel après 10 minutes ?",
+      "type": "texte",
+      "answer": {
+        "value": "C",
+        "accepted": [
+          "le point C",
+          "point C",
+          "au point C",
+          "le C",
+          "c'est C",
+          "c'est le point C",
+          "sur le point C"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On croise la ligne « Caramel » et la colonne « après 10 min ».",
+        "La case contient la lettre **C**."
+      ],
+      "hint": "Pose un doigt sur la ligne de Caramel, un autre sur la colonne « après 10 min »."
+    },
+    {
+      "key": "q2",
+      "skill_id": "C005",
+      "statement": "Au bout de 10 minutes, Turbo est au point D. Quelle fraction de la planche a-t-il parcourue ? Écris-la sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "8/10",
+        "accepted": [
+          "8 / 10",
+          "8 dixièmes",
+          "huit dixièmes",
+          "8/10 de la planche",
+          "4/5"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "De 0 à 1, on compte les intervalles égaux : il y en a 10. Chaque intervalle vaut $\\frac{1}{10}$ de la planche.",
+        "Le point D est au bout du 8e intervalle après 0.",
+        "Turbo a parcouru $\\frac{8}{10}$ de la planche."
+      ],
+      "hint": "Combien d'intervalles y a-t-il entre 0 et 1 ? Et entre 0 et le point D ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "P005",
+      "statement": "La planche mesure 1 m. Combien de centimètres mesure-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 100,
+        "unit": "cm",
+        "accepted": [
+          "100 cm",
+          "100 centimètres",
+          "cent centimètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1 m = 100 cm.",
+        "La planche mesure **100 cm**."
+      ],
+      "hint": "Combien de centimètres y a-t-il dans un mètre ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "C005",
+      "statement": "Après 15 minutes, Caramel a parcouru $\\frac{9}{10}$ de la planche. Sur quel point se trouve-t-il ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Au point D",
+          "misconception": "L'élève compte 9 traits en partant du trait de 0 : il s'arrête un intervalle trop tôt, au 8e intervalle."
+        },
+        {
+          "key": "b",
+          "text": "Au point E",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Au point A",
+          "misconception": "L'élève compte 9 intervalles en partant de l'arrivée au lieu du départ : il arrive au point A, à 1 intervalle du départ."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "$\\frac{9}{10}$ : on compte 9 intervalles depuis 0.",
+        "Au bout du 9e intervalle, on arrive au point E.",
+        "Caramel se trouve **au point E**, à un intervalle de l'arrivée."
+      ],
+      "hint": "Compte les intervalles depuis 0, pas les traits."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Principes : « Au CE2, le partage d'une unité de longueur en fractions de cette unité permet de positionner des fractions sur une bande-unité graduée. »"
+}

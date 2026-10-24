@@ -1,0 +1,130 @@
+{
+  "id": "SX-D016-05",
+  "skill_id": "D016",
+  "skill_ids": [
+    "D016",
+    "A006",
+    "P001"
+  ],
+  "school_level": "CE1",
+  "title": "La mercerie de Mme Lefèvre",
+  "contexte": "Lina accompagne sa mamie à la mercerie de Mme Lefèvre, qui vend du fil, des boutons et des rubans. Les prix sont écrits sur de petites étiquettes :\nle ruban rouge : 95 centimes ;\nle ruban vert : 140 centimes ;\nla bobine de fil doré : 326 centimes ;\nle paquet de boutons : 3,62 €.\n\nSur l'image, le ruban rouge est posé sur une règle.\n\nDans son porte-monnaie, Lina a 3 € et 50 centimes. La mercerie ouvre à 9 heures, et Mme Lefèvre a un chat qui dort près de la vitrine.\n\nRappel : 100 centimes font 1 €.",
+  "image": "figures/SX-D016-05",
+  "duree_estimee_min": 10,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P001",
+      "statement": "Sur l'image, combien de centimètres mesure le ruban rouge ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12,
+        "unit": "cm",
+        "accepted": [
+          "12 cm",
+          "12 centimètres",
+          "douze centimètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le bout R du ruban est en face du 0 de la règle.",
+        "Le bout S est en face du 12 : le ruban rouge mesure **12 cm**."
+      ],
+      "hint": "Regarde en face de quel nombre se trouve le bout S."
+    },
+    {
+      "key": "q2",
+      "skill_id": "A006",
+      "statement": "Quel signe faut-il écrire entre les prix des deux rubans, en centimes ?\n\n$95 \\ldots 140$",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$<$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$>$",
+          "misconception": "L'élève compare les premiers chiffres : 9 est plus grand que 1. Mais 95 n'a que 2 chiffres et 140 en a 3 : 140 est le plus grand."
+        },
+        {
+          "key": "c",
+          "text": "$=$",
+          "misconception": "95 et 140 ne sont pas égaux : 140 a une centaine, 95 n'en a pas."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 2,
+      "solution_steps": [
+        "95 n'a que 2 chiffres : il n'a aucune centaine. 140 a 1 centaine.",
+        "95 est plus petit que 140 : on écrit $95 < 140$. La pointe du signe est tournée vers le plus petit nombre."
+      ],
+      "hint": "Lequel des deux nombres a des centaines ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "D016",
+      "statement": "Écris le prix du ruban vert en euros, avec une virgule.",
+      "type": "numerique",
+      "answer": {
+        "value": 1.4,
+        "unit": "€",
+        "accepted": [
+          "1,40 €",
+          "1,40 euro",
+          "1,40 euros",
+          "1,4 €",
+          "1,40€",
+          "1 € 40"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "100 centimes font 1 € : 140 centimes, c'est 100 centimes et 40 centimes, soit 1 € et 40 centimes.",
+        "Avec une virgule : les euros à gauche, les centimes à droite.",
+        "Le ruban vert coûte **1,40 €**."
+      ],
+      "hint": "Combien d'euros font 100 centimes ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "D016",
+      "statement": "Lina veut acheter un seul article avec son argent : la bobine de fil doré ou le paquet de boutons. Lequel peut-elle payer ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le paquet de boutons",
+          "misconception": "L'élève voit le grand nombre 326 et croit la bobine trop chère. Mais 326 centimes, c'est 3 € et 26 centimes, moins que 3 € et 50 centimes ; le paquet de boutons, 3 € et 62 centimes, coûte plus que ce qu'a Lina."
+        },
+        {
+          "key": "b",
+          "text": "La bobine de fil doré",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Aucun des deux",
+          "misconception": "L'élève écrit 3 € et 50 centimes comme 3,05 € : les deux articles lui semblent trop chers. Mais 50 centimes s'écrivent 50 après la virgule : Lina a 3,50 €."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Lina a 3 € et 50 centimes, c'est-à-dire 3,50 €.",
+        "La bobine coûte 326 centimes : 300 centimes et 26 centimes, soit 3 € et 26 centimes, c'est-à-dire 3,26 €. 26 centimes, c'est moins que 50 centimes : Lina peut la payer.",
+        "Le paquet de boutons coûte 3,62 € : 3 € et 62 centimes, plus que 3 € et 50 centimes. Lina ne peut pas le payer.",
+        "Lina peut payer **la bobine de fil doré**."
+      ],
+      "hint": "Écris les trois sommes de la même façon, en euros et en centimes."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 2, Cours élémentaire première année, La monnaie : « Connaitre le sens de l'écriture à virgule d'une somme d'argent. »"
+}
