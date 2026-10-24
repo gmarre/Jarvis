@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 308
+    "total_super": 315
   },
   "super": [
     {
@@ -32759,6 +32759,541 @@
       "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Relier la représentation graphique d'une situation de proportionnalité avec le théorème de Thalès. »"
     },
     {
+      "id": "SX-K006-01",
+      "skill_id": "K006",
+      "skill_ids": [
+        "K006",
+        "A023",
+        "K005"
+      ],
+      "school_level": "4e",
+      "title": "Les nuits de mars au jardin partagé",
+      "contexte": "Au jardin partagé du quartier, 23 familles cultivent chacune une parcelle. Avant de planter les tomates, Lucie, la responsable, surveille le froid : une nuit à moins de −2 °C peut abîmer les jeunes plants.\n\nPendant dix nuits de mars, elle relève chaque matin la température minimale de la nuit, en degrés Celsius :\n\nnuit 1 : 5 ; nuit 2 : 2,5 ; nuit 3 : −1 ; nuit 4 : −7,5 ; nuit 5 : 1 ;\n\nnuit 6 : −3,5 ; nuit 7 : 6 ; nuit 8 : −2,5 ; nuit 9 : 7,5 ; nuit 10 : 5,5.\n\nElle note aussi la température maximale des cinq derniers jours, l'après-midi : 12,5 °C ; 15,5 °C ; 10,5 °C ; 16 °C ; 13,5 °C.\n\nLe pluviomètre du jardin a recueilli 18 mm de pluie pendant ces dix jours.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "A023",
+          "statement": "Pendant combien de ces dix nuits la température minimale est-elle descendue au-dessous de −2 °C ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3,
+            "accepted": [
+              "3 nuits",
+              "trois nuits",
+              "trois"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "Descendre au-dessous de −2 °C, c'est avoir une température plus petite que −2. Les températures positives ne conviennent pas : un nombre positif est plus grand qu'un nombre négatif.",
+            "Restent les quatre températures négatives : −1 ; −7,5 ; −3,5 ; −2,5. De deux nombres négatifs, le plus petit est le plus éloigné de zéro.",
+            "−1 est plus proche de zéro que −2 : il est plus grand que −2. −7,5 ; −3,5 et −2,5 sont plus éloignés de zéro que −2 : ils sont plus petits que −2 (−2,5 < −2, car 2,5 > 2).",
+            "La température est descendue au-dessous de −2 °C pendant **3 nuits**, les nuits 4, 6 et 8."
+          ],
+          "hint": "Pour chaque température négative, demande-toi si elle est plus proche de zéro que −2, ou plus éloignée."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K005",
+          "statement": "Quelle est la moyenne des températures maximales des cinq derniers jours ?",
+          "type": "numerique",
+          "answer": {
+            "value": 13.6,
+            "unit": "°C",
+            "accepted": [
+              "13,6 °C",
+              "13,6 degrés",
+              "68/5"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La moyenne est la somme des valeurs divisée par le nombre de valeurs.",
+            "Somme des cinq maximales : 12,5 + 15,5 + 10,5 + 16 + 13,5 = 68.",
+            "Il y a 5 valeurs : 68 ÷ 5 = 13,6.",
+            "La moyenne des températures maximales est **13,6 °C**. Les températures minimales des nuits ne servent pas ici."
+          ],
+          "hint": "Additionne les cinq températures de l'après-midi, puis divise par leur nombre."
+        },
+        {
+          "key": "q3",
+          "skill_id": "K006",
+          "statement": "Quelle est la température minimale médiane de ces dix nuits ? Le nombre de nuits est pair : on prend la moyenne des deux valeurs du milieu de la série rangée.",
+          "type": "numerique",
+          "answer": {
+            "value": 1.75,
+            "unit": "°C",
+            "accepted": [
+              "1,75 °C",
+              "1,75 degrés",
+              "7/4"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On range d'abord les dix températures dans l'ordre croissant, les négatives en premier, de la plus éloignée de zéro à la plus proche : −7,5 ; −3,5 ; −2,5 ; −1 ; 1 ; 2,5 ; 5 ; 5,5 ; 6 ; 7,5.",
+            "Avec 10 valeurs, les deux valeurs du milieu sont la 5e et la 6e, qui ont chacune 4 valeurs de leur côté : 1 et 2,5.",
+            "Médiane : (1 + 2,5) ÷ 2 = 3,5 ÷ 2 = 1,75.",
+            "La température minimale médiane est **1,75 °C**. Attention : la 5e et la 6e nuit de la liste, 1 et −3,5, ne sont pas les valeurs du milieu, car la liste n'est pas rangée."
+          ],
+          "hint": "Range d'abord les dix températures, en faisant attention aux nombres négatifs."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K006",
+          "statement": "Dans le jardin d'Hugo, à la campagne, la température minimale médiane des mêmes dix nuits est −1 °C (moyenne des deux valeurs du milieu). Quelle phrase est forcément juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Chez Hugo, la température minimale a été exactement −1 °C au moins une nuit.",
+              "misconception": "Avec un nombre pair de valeurs, la médiane est la moyenne des deux valeurs du milieu : elle n'est pas forcément une valeur de la série ; il se peut qu'aucune nuit n'ait eu exactement −1 °C."
+            },
+            {
+              "key": "b",
+              "text": "Chez Hugo, la température minimale a été inférieure ou égale à −1 °C pendant au moins cinq nuits.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Chez Hugo, la moyenne des dix températures minimales est −1 °C.",
+              "misconception": "La médiane n'est pas la moyenne : la médiane s'obtient en rangeant la série, la moyenne en divisant la somme des valeurs par leur nombre ; les deux sont en général différentes."
+            },
+            {
+              "key": "d",
+              "text": "Chez Hugo, il a gelé pendant exactement cinq nuits.",
+              "misconception": "La médiane dit qu'au moins cinq nuits ont eu −1 °C ou moins, donc au moins cinq nuits de gel ; il a pu geler pendant six nuits ou plus."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 2,
+          "solution_steps": [
+            "La médiane partage la série rangée en deux moitiés : avec 10 valeurs, c'est la moyenne de la 5e et de la 6e valeur.",
+            "Les 5 premières valeurs de la série rangée sont inférieures ou égales à la 5e, qui est inférieure ou égale à la médiane : au moins 5 nuits ont une minimale inférieure ou égale à −1 °C.",
+            "La phrase forcément juste est la **b** : au moins la moitié des valeurs sont inférieures ou égales à la médiane."
+          ],
+          "hint": "Que sait-on toujours des valeurs situées avant la médiane dans la série rangée ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+    },
+    {
+      "id": "SX-K008-01",
+      "skill_id": "K008",
+      "skill_ids": [
+        "K008",
+        "K039",
+        "E010",
+        "K047"
+      ],
+      "school_level": "3e",
+      "title": "Les croissants du samedi",
+      "contexte": "Samedi matin, de 7 h à 13 h, la boulangerie de Mme Durand a vendu 96 baguettes. Elle a aussi noté, pour chaque client qui a acheté des croissants, le nombre de croissants achetés. Le diagramme en bâtons ci-dessous donne le résultat.\n\nUn croissant coûte 1,20 €. Dès 6 croissants achetés, le client bénéficie d'une remise de 10 % sur le prix de ses croissants.\n\nPour préparer les fournées du samedi suivant, Mme Durand veut résumer cette série par sa médiane et ses quartiles. Elle sait déjà que les croissants sortent du four par plaques de 24, toutes les 20 minutes.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre de clients selon croissants achetés (1, 2, 3, 4, 5, 6)</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"217.3\" x2=\"346.0\" y2=\"217.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"217.3\" x2=\"33.3\" y2=\"217.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"221.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"33.3\" y1=\"200.7\" x2=\"346.0\" y2=\"200.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"200.7\" x2=\"33.3\" y2=\"200.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"204.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"184.0\" x2=\"33.3\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"188.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"33.3\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"167.3\" x2=\"33.3\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"150.7\" x2=\"346.0\" y2=\"150.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"150.7\" x2=\"33.3\" y2=\"150.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"154.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"33.3\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"134.0\" x2=\"33.3\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"117.3\" x2=\"346.0\" y2=\"117.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"117.3\" x2=\"33.3\" y2=\"117.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"121.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"33.3\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"100.7\" x2=\"33.3\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"84.0\" x2=\"33.3\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"88.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">9</text><line x1=\"33.3\" y1=\"67.3\" x2=\"346.0\" y2=\"67.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"67.3\" x2=\"33.3\" y2=\"67.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"71.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"33.3\" y1=\"50.7\" x2=\"346.0\" y2=\"50.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"50.7\" x2=\"33.3\" y2=\"50.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"54.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">11</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">12</text><text x=\"59.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><rect x=\"55.4\" y=\"167.3\" width=\"8.0\" height=\"66.7\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"111.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><rect x=\"107.5\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"163.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"159.6\" y=\"67.3\" width=\"8.0\" height=\"166.7\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"215.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"211.7\" y=\"100.7\" width=\"8.0\" height=\"133.3\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"267.8\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><rect x=\"263.8\" y=\"134.0\" width=\"8.0\" height=\"100.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"319.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><rect x=\"315.9\" y=\"134.0\" width=\"8.0\" height=\"100.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre de clients</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">croissants achetés</text></svg>",
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "Combien de clients ont acheté exactement 2 croissants ?",
+          "type": "numerique",
+          "answer": {
+            "value": 12,
+            "accepted": [
+              "12 clients",
+              "douze clients",
+              "douze"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On repère la valeur 2 sous l'axe horizontal, puis on lit la hauteur de son bâton.",
+            "Le bâton de la valeur 2 monte jusqu'à 12 : **12 clients** ont acheté exactement 2 croissants."
+          ],
+          "hint": "Repère la valeur 2 sous l'axe horizontal."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E010",
+          "statement": "Combien paie un client qui achète 6 croissants ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6.48,
+            "unit": "€",
+            "accepted": [
+              "6,48 €",
+              "6,48 euros",
+              "6 € 48"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Prix sans remise : 6 × 1,20 = 7,20 €.",
+            "Il achète 6 croissants : il a droit à la remise. 10 % de 7,20 €, c'est le dixième de 7,20 € : 7,20 ÷ 10 = 0,72 €.",
+            "Il paie 7,20 − 0,72 = **6,48 €**."
+          ],
+          "hint": "Calcule le prix sans remise, puis 10 % de ce prix."
+        },
+        {
+          "key": "q3",
+          "skill_id": "K047",
+          "statement": "Combien de clients ont acheté au plus 3 croissants ?",
+          "type": "numerique",
+          "answer": {
+            "value": 26,
+            "accepted": [
+              "26 clients"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Au plus 3 croissants : 1, 2 ou 3 croissants. C'est l'effectif cumulé croissant de la valeur 3.",
+            "Effectifs lus : 4 clients pour 1 croissant, 12 pour 2, 10 pour 3.",
+            "4 + 12 + 10 = **26 clients** ont acheté au plus 3 croissants."
+          ],
+          "hint": "Additionne les effectifs des valeurs 1, 2 et 3."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K008",
+          "statement": "Quelle est la médiane du nombre de croissants achetés par client ? Si l'effectif total est pair, on prend la moyenne des deux valeurs du milieu.",
+          "type": "numerique",
+          "answer": {
+            "value": 3,
+            "accepted": [
+              "3 croissants",
+              "trois croissants",
+              "trois"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Effectifs lus : 4 ; 12 ; 10 ; 8 ; 6 ; 6. Effectif total : 46 clients ; effectifs cumulés croissants : 4 ; 16 ; 26 ; 34 ; 40 ; 46.",
+            "46 est pair : les deux valeurs du milieu sont la 23e et la 24e.",
+            "L'effectif cumulé de la valeur 2 est 16 et celui de la valeur 3 est 26 : de la 17e à la 26e donnée, la valeur est 3. La 23e et la 24e valeur valent donc 3.",
+            "Médiane : (3 + 3) ÷ 2 = **3 croissants**."
+          ],
+          "hint": "Calcule l'effectif total, puis cherche les rangs du milieu avec les effectifs cumulés."
+        },
+        {
+          "key": "q5",
+          "skill_id": "K008",
+          "statement": "Quel est le troisième quartile Q3 de cette série ?",
+          "type": "numerique",
+          "answer": {
+            "value": 5,
+            "accepted": [
+              "5 croissants",
+              "cinq croissants",
+              "Q3 = 5",
+              "cinq"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Q3 est la plus petite valeur telle qu'au moins les trois quarts des données lui soient inférieures ou égales.",
+            "Effectif total : 46. Les trois quarts de 46 font 46 × 3 ÷ 4 = 34,5. Ce n'est pas un entier : on prend le rang entier juste au-dessus, 35.",
+            "Effectifs cumulés croissants : 4 ; 16 ; 26 ; 34 ; 40 ; 46. L'effectif cumulé de la valeur 4 est 34 : la 35e donnée n'est pas encore atteinte. Celui de la valeur 5 est 40 : la 35e donnée vaut 5.",
+            "Q3 = **5 croissants**. Prendre le rang 34 donnerait 4 : 34 données sur 46, c'est moins des trois quarts."
+          ],
+          "hint": "Calcule les trois quarts de l'effectif total ; si ce n'est pas un entier, quel rang prendre ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+    },
+    {
+      "id": "SX-K009-01",
+      "skill_id": "K009",
+      "skill_ids": [
+        "K009",
+        "K039",
+        "B045"
+      ],
+      "school_level": "4e",
+      "title": "La classe de neige",
+      "contexte": "Les 25 élèves de 4e B passent six jours en classe de neige, dans une station située à 1 850 m d'altitude. Chaque matin à 8 h, leur professeur relève la température devant le chalet, en degrés Celsius :\n\nlundi : −5,5 ; mardi : −2 ; mercredi : 1 ; jeudi : −8,5 ; vendredi : 3,5 ; samedi : −0,5.\n\nLe samedi après-midi, chaque élève compte le nombre de descentes qu'il a faites sur la piste bleue. Le diagramme en bâtons ci-dessous donne le résultat.\n\nLe forfait de remontées mécaniques a coûté 32 € par élève pour la semaine. Les élèves skient en trois groupes de niveau, encadrés chacun par un moniteur, de 9 h à 12 h puis de 14 h à 16 h 30.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre d'élèves selon nombre de descentes (3, 4, 5, 6, 7, 8, 9)</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"234.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"26.6\" y1=\"211.8\" x2=\"346.0\" y2=\"211.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"211.8\" x2=\"26.6\" y2=\"211.8\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"215.8\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"26.6\" y1=\"189.6\" x2=\"346.0\" y2=\"189.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"189.6\" x2=\"26.6\" y2=\"189.6\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"193.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"26.6\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"167.3\" x2=\"26.6\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"26.6\" y1=\"145.1\" x2=\"346.0\" y2=\"145.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"145.1\" x2=\"26.6\" y2=\"145.1\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"149.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"26.6\" y1=\"122.9\" x2=\"346.0\" y2=\"122.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"122.9\" x2=\"26.6\" y2=\"122.9\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"126.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"26.6\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"100.7\" x2=\"26.6\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"26.6\" y1=\"78.4\" x2=\"346.0\" y2=\"78.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"78.4\" x2=\"26.6\" y2=\"78.4\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"82.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"26.6\" y1=\"56.2\" x2=\"346.0\" y2=\"56.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"56.2\" x2=\"26.6\" y2=\"56.2\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"60.2\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"26.6\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"34.0\" x2=\"26.6\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">9</text><text x=\"49.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><text x=\"95.1\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"91.1\" y=\"189.6\" width=\"8.0\" height=\"44.4\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"140.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><rect x=\"136.7\" y=\"56.2\" width=\"8.0\" height=\"177.8\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"186.3\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><rect x=\"182.3\" y=\"34.0\" width=\"8.0\" height=\"200.0\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"231.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">7</text><rect x=\"227.9\" y=\"145.1\" width=\"8.0\" height=\"88.9\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"277.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">8</text><rect x=\"273.6\" y=\"189.6\" width=\"8.0\" height=\"44.4\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"323.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">9</text><line x1=\"26.6\" y1=\"28.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"22.6\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">nombre de descentes</text></svg>",
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "Combien d'élèves ont fait exactement 6 descentes ?",
+          "type": "numerique",
+          "answer": {
+            "value": 9,
+            "accepted": [
+              "9 élèves",
+              "neuf élèves",
+              "neuf"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On cherche la valeur 6 sous l'axe horizontal, puis on lit la hauteur de son bâton sur l'axe vertical.",
+            "Le bâton de la valeur 6 monte jusqu'à 9 : **9 élèves** ont fait exactement 6 descentes."
+          ],
+          "hint": "Repère la valeur 6 sous l'axe horizontal."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K009",
+          "statement": "Quelle est l'étendue des six températures relevées à 8 h ?",
+          "type": "numerique",
+          "answer": {
+            "value": 12,
+            "unit": "°C",
+            "accepted": [
+              "12 °C",
+              "12 degrés",
+              "12°C"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'étendue est la différence entre la plus grande et la plus petite valeur.",
+            "La plus grande température est 3,5 °C (vendredi). La plus petite est −8,5 °C (jeudi) : de tous les nombres négatifs de la liste, c'est le plus éloigné de zéro.",
+            "Étendue : 3,5 − (−8,5) = 3,5 + 8,5 = 12.",
+            "L'étendue des températures est **12 °C**. Soustraire −8,5, c'est ajouter 8,5."
+          ],
+          "hint": "Repère la plus grande et la plus petite température, puis attention au signe en soustrayant."
+        },
+        {
+          "key": "q3",
+          "skill_id": "B045",
+          "statement": "De combien de degrés la température relevée à 8 h a-t-elle augmenté entre le lundi et le mercredi ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6.5,
+            "unit": "°C",
+            "accepted": [
+              "6,5 °C",
+              "6,5 degrés",
+              "6,5°C",
+              "13/2"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'augmentation est la différence entre la température d'arrivée, celle du mercredi, et celle de départ, celle du lundi.",
+            "Mercredi : 1 °C ; lundi : −5,5 °C. Différence : 1 − (−5,5) = 1 + 5,5 = 6,5.",
+            "La température a augmenté de **6,5 degrés**. Calculer 5,5 − 1 = 4,5, c'est oublier le signe de −5,5."
+          ],
+          "hint": "Soustrais la température du lundi à celle du mercredi, en faisant attention au signe."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K009",
+          "statement": "La même semaine, deux autres classes ont relevé leurs températures à 8 h, dans d'autres stations : celles de la 4e A sont allées de −3 °C à 5 °C, celles de la 4e C de −7 °C à 0,5 °C. Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Les températures de la 4e A sont plus dispersées, car l'écart entre leur plus haute et leur plus basse valeur est plus grand.",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "Les températures de la 4e C sont plus dispersées, car leur plus basse valeur est la plus froide.",
+              "misconception": "La plus petite valeur seule ne mesure pas la dispersion : on compare les étendues, 8 °C pour la 4e A et 7,5 °C pour la 4e C."
+            },
+            {
+              "key": "c",
+              "text": "Les deux séries sont aussi dispersées, car toutes deux vont d'une température négative à une température positive.",
+              "misconception": "Aller du négatif au positif ne dit rien de la dispersion : les étendues, 8 °C et 7,5 °C, sont différentes."
+            },
+            {
+              "key": "d",
+              "text": "Les températures de la 4e C sont plus dispersées, car −7 et 0,5 sont plus éloignés de zéro que −3 et 5.",
+              "misconception": "On compare les étendues, pas les distances à zéro ; et 5 est plus loin de zéro que 0,5. Étendues : 8 °C pour la 4e A, 7,5 °C pour la 4e C."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'étendue mesure la dispersion d'une série : plus elle est grande, plus les valeurs sont étalées.",
+            "Étendue de la 4e A : 5 − (−3) = 5 + 3 = 8 °C. Étendue de la 4e C : 0,5 − (−7) = 0,5 + 7 = 7,5 °C.",
+            "8 > 7,5 : les températures de la 4e A sont les plus dispersées. La phrase juste est la **a**."
+          ],
+          "hint": "Calcule l'écart entre la plus haute et la plus basse température de chaque classe."
+        },
+        {
+          "key": "q5",
+          "skill_id": "K009",
+          "statement": "Quelle est l'étendue du nombre de descentes faites par les élèves ?",
+          "type": "numerique",
+          "answer": {
+            "value": 4,
+            "accepted": [
+              "4 descentes",
+              "quatre descentes",
+              "quatre"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "L'étendue se calcule avec les valeurs, c'est-à-dire les nombres de descentes écrits sous l'axe, et non avec les hauteurs des bâtons, qui sont des nombres d'élèves.",
+            "Les valeurs 3 et 9 n'ont aucun bâton : aucun élève n'a fait 3 ni 9 descentes, elles ne font pas partie de la série.",
+            "La plus petite valeur de la série est 4 descentes, la plus grande 8 descentes.",
+            "Étendue : 8 − 4 = **4 descentes**."
+          ],
+          "hint": "Quelles valeurs ont vraiment un bâton ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
+    },
+    {
+      "id": "SX-K013-01",
+      "skill_id": "K013",
+      "skill_ids": [
+        "K013",
+        "K009",
+        "E010"
+      ],
+      "school_level": "3e",
+      "title": "Deux pizzerias à comparer",
+      "contexte": "Lucas hésite entre deux pizzerias qui livrent dans son quartier. Chacune publie une boîte à moustaches qui résume ses durées de livraison du mois de septembre, en minutes : elles sont dessinées ci-dessous, sur le même axe.\n\nEn septembre, la pizzeria Bella a livré 92 pizzas et la pizzeria Rapido 120. Chez Bella, une pizza margherita coûte 9,50 € ; chez Rapido, 10 €.\n\nRapido fait une promesse : si une livraison dure plus de 35 minutes, le client reçoit un bon de réduction de 20 % du prix de cette commande, à utiliser la fois suivante.\n\nLucas veut une pizzeria qui livre au moins les trois quarts de ses pizzas en 28 minutes ou moins.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 170\" width=\"360\" height=\"170\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Deux boîtes à moustaches sur un axe gradué (Bella, Rapido)</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><text x=\"22.0\" y=\"20.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">Bella</text><line x1=\"76.4\" y1=\"42.0\" x2=\"139.8\" y2=\"42.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"239.5\" y1=\"42.0\" x2=\"303.0\" y2=\"42.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"76.4\" y1=\"34.0\" x2=\"76.4\" y2=\"50.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"303.0\" y1=\"34.0\" x2=\"303.0\" y2=\"50.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"139.8\" y=\"28.0\" width=\"99.7\" height=\"28\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\"/><line x1=\"176.1\" y1=\"28.0\" x2=\"176.1\" y2=\"56.0\" stroke=\"#2563eb\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><text x=\"22.0\" y=\"84.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">Rapido</text><line x1=\"31.1\" y1=\"106.0\" x2=\"112.6\" y2=\"106.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"194.2\" y1=\"106.0\" x2=\"293.9\" y2=\"106.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"31.1\" y1=\"98.0\" x2=\"31.1\" y2=\"114.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"293.9\" y1=\"98.0\" x2=\"293.9\" y2=\"114.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"112.6\" y=\"92.0\" width=\"81.6\" height=\"28\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\"/><line x1=\"158.0\" y1=\"92.0\" x2=\"158.0\" y2=\"120.0\" stroke=\"#2563eb\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"142.0\" x2=\"316.1\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"138.0\" x2=\"22.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"22.0\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">8</text><line x1=\"40.1\" y1=\"138.0\" x2=\"40.1\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"58.3\" y1=\"138.0\" x2=\"58.3\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"58.3\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">12</text><line x1=\"76.4\" y1=\"138.0\" x2=\"76.4\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"94.5\" y1=\"138.0\" x2=\"94.5\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"94.5\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">16</text><line x1=\"112.6\" y1=\"138.0\" x2=\"112.6\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"130.8\" y1=\"138.0\" x2=\"130.8\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"130.8\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">20</text><line x1=\"148.9\" y1=\"138.0\" x2=\"148.9\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"167.0\" y1=\"138.0\" x2=\"167.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"167.0\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">24</text><line x1=\"185.2\" y1=\"138.0\" x2=\"185.2\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"203.3\" y1=\"138.0\" x2=\"203.3\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"203.3\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">28</text><line x1=\"221.4\" y1=\"138.0\" x2=\"221.4\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"239.5\" y1=\"138.0\" x2=\"239.5\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"239.5\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">32</text><line x1=\"257.7\" y1=\"138.0\" x2=\"257.7\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"275.8\" y1=\"138.0\" x2=\"275.8\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"275.8\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">36</text><line x1=\"293.9\" y1=\"138.0\" x2=\"293.9\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"312.1\" y1=\"138.0\" x2=\"312.1\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"312.1\" y=\"160.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">40</text><text x=\"322.1\" y=\"146.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">min</text></svg>",
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K013",
+          "statement": "Quelle est la durée médiane de livraison de la pizzeria Bella ?",
+          "type": "numerique",
+          "answer": {
+            "value": 25,
+            "unit": "min",
+            "accepted": [
+              "25 min",
+              "25 minutes"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "Dans la boîte de Bella, le trait intérieur marque la médiane.",
+            "Il est à mi-chemin entre la graduation 24 et la graduation suivante, 26 : la durée médiane est **25 min**."
+          ],
+          "hint": "Le trait à l'intérieur de la boîte n'est pas forcément au milieu de la boîte."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K009",
+          "statement": "Quelle est l'étendue des durées de livraison de la pizzeria Rapido ?",
+          "type": "numerique",
+          "answer": {
+            "value": 29,
+            "unit": "min",
+            "accepted": [
+              "29 min",
+              "29 minutes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "L'étendue est la différence entre la plus grande et la plus petite valeur : les bouts des moustaches.",
+            "Pour Rapido, la moustache de gauche part de 9 min et celle de droite va jusqu'à 38 min.",
+            "Étendue : 38 − 9 = **29 min**."
+          ],
+          "hint": "Quelles valeurs les bouts des moustaches représentent-ils ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "E010",
+          "statement": "Chez Rapido, une famille a payé 32,50 € une commande livrée en 40 minutes. Quel est le montant du bon de réduction qu'elle reçoit ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6.5,
+            "unit": "€",
+            "accepted": [
+              "6,50 €",
+              "6,5 €",
+              "6,50 euros",
+              "6 € 50"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "40 minutes, c'est plus de 35 minutes : la famille reçoit le bon de réduction.",
+            "20 % de 32,50 €, c'est deux fois 10 % : 10 % de 32,50 € est 3,25 €, donc 20 % est 2 × 3,25 = 6,50 €.",
+            "Le bon de réduction vaut **6,50 €**."
+          ],
+          "hint": "Calcule d'abord 10 % du prix payé."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K013",
+          "statement": "Quelle est la largeur de la boîte de Bella, c'est-à-dire l'écart entre son troisième quartile et son premier quartile ?",
+          "type": "numerique",
+          "answer": {
+            "value": 11,
+            "unit": "min",
+            "accepted": [
+              "11 min",
+              "11 minutes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les bords de la boîte sont les quartiles : le bord gauche est le premier quartile Q1, le bord droit le troisième quartile Q3.",
+            "Pour Bella, Q1 = 21 min (à mi-chemin entre 20 et 22) et Q3 = 32 min.",
+            "Largeur de la boîte : 32 − 21 = **11 min**. La moitié des livraisons environ ont duré entre 21 et 32 minutes."
+          ],
+          "hint": "Repère les deux bords de la boîte de Bella sur l'axe."
+        },
+        {
+          "key": "q5",
+          "skill_id": "K013",
+          "statement": "Quelle pizzeria répond au souhait de Lucas, et pourquoi ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Bella, car sa moustache de gauche est plus courte que celle de Rapido : elle contient plus de livraisons rapides.",
+              "misconception": "La longueur d'une moustache ne compte pas les données : chaque moustache regroupe environ un quart des livraisons, elle montre seulement si elles sont étalées."
+            },
+            {
+              "key": "b",
+              "text": "Les deux pizzerias, car leurs deux médianes sont inférieures à 28 min.",
+              "misconception": "Une médiane inférieure à 28 min garantit seulement que la moitié des livraisons durent 28 min ou moins, pas les trois quarts : il faut regarder Q3."
+            },
+            {
+              "key": "c",
+              "text": "Rapido, car son troisième quartile, 27 min, est inférieur à 28 min.",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Bella, car sa boîte est plus large : ses durées de livraison sont plus régulières.",
+              "misconception": "Une boîte plus large montre des durées plus étalées, donc moins régulières ; et le Q3 de Bella, 32 min, dépasse 28 min."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Livrer au moins les trois quarts des pizzas en 28 min ou moins, c'est avoir un troisième quartile Q3 inférieur ou égal à 28 min.",
+            "Rapido : Q3 = 27 min, et 27 < 28. Au moins les trois quarts de ses livraisons ont duré 27 min ou moins, donc 28 min ou moins.",
+            "Bella : Q3 = 32 min. Comme Q3 est la plus petite valeur qui atteint les trois quarts, moins des trois quarts des livraisons ont duré moins de 32 min, donc 28 min ou moins.",
+            "Seule Rapido convient : réponse **c**."
+          ],
+          "hint": "Quelle valeur de la boîte partage les données en trois quarts et un quart ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
+    },
+    {
       "id": "SX-K036-01",
       "skill_id": "K036",
       "skill_ids": [
@@ -33556,6 +34091,406 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+    },
+    {
+      "id": "SX-K045-01",
+      "skill_id": "K045",
+      "skill_ids": [
+        "K045",
+        "K042",
+        "D024",
+        "K006"
+      ],
+      "school_level": "4e",
+      "title": "Le festival du club de théâtre",
+      "contexte": "Le club de théâtre du collège compte 14 comédiens. Sa pièce, qui dure 1 h 20, a été jouée six fois dans la salle polyvalente du collège, qui contient 120 places. Voici le nombre de spectateurs à chacune de ces six représentations :\n\n86 ; 74 ; 95 ; 81 ; 90 ; 78.\n\nLe club a ensuite été invité au festival de théâtre de la ville, dans une grande salle : 413 spectateurs sont venus voir cette septième représentation. Au festival, chaque billet était vendu 4,50 €.\n\nPour le journal du collège, Nadia veut résumer par un seul nombre la fréquentation des sept représentations.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K042",
+          "statement": "Lors de combien des six représentations au collège y a-t-il eu plus de 80 spectateurs ?",
+          "type": "numerique",
+          "answer": {
+            "value": 4,
+            "accepted": [
+              "4 représentations",
+              "quatre représentations",
+              "quatre"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On garde les nombres de spectateurs plus grands que 80 : 86, 95, 81 et 90. 74 et 78 ne conviennent pas.",
+            "Il y a eu plus de 80 spectateurs lors de **4 représentations**. Le festival n'est pas compté : il n'a pas eu lieu au collège."
+          ],
+          "hint": "Relis la liste des six nombres et compare chacun à 80."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D024",
+          "statement": "Combien la vente des billets a-t-elle rapporté au festival ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1858.5,
+            "unit": "€",
+            "accepted": [
+              "1 858,50 €",
+              "1858,50 €",
+              "1 858,5 €",
+              "1858,5 euros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "413 billets ont été vendus 4,50 € chacun : on calcule 413 × 4,5.",
+            "413 × 45 = 18 585 (413 × 40 = 16 520 et 413 × 5 = 2 065). Le facteur 4,5 a un chiffre après la virgule : le produit en a un aussi, 1 858,5.",
+            "La vente des billets a rapporté **1 858,50 €**."
+          ],
+          "hint": "Multiplie le nombre de billets par le prix d'un billet, puis place la virgule."
+        },
+        {
+          "key": "q3",
+          "skill_id": "K006",
+          "statement": "Quel est le nombre médian de spectateurs des six représentations au collège ? Le nombre de représentations est pair : on prend la moyenne des deux valeurs du milieu de la série rangée.",
+          "type": "numerique",
+          "answer": {
+            "value": 83.5,
+            "accepted": [
+              "83,5 spectateurs",
+              "167/2"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On range les six nombres dans l'ordre croissant : 74 ; 78 ; 81 ; 86 ; 90 ; 95.",
+            "Les deux valeurs du milieu sont la 3e et la 4e : 81 et 86.",
+            "Médiane : (81 + 86) ÷ 2 = 167 ÷ 2 = **83,5**. La médiane n'est pas forcément un nombre de spectateurs possible : c'est un indicateur."
+          ],
+          "hint": "Range les six nombres avant de chercher le milieu."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K045",
+          "statement": "On admet que les six représentations au collège ont réuni 504 spectateurs en tout. Quel est le nombre moyen de spectateurs des sept représentations, festival compris ?",
+          "type": "numerique",
+          "answer": {
+            "value": 131,
+            "accepted": [
+              "131 spectateurs"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Nouvelle somme : on ajoute les spectateurs du festival, 504 + 413 = 917.",
+            "Il y a maintenant 7 représentations : on divise par le nouveau nombre de valeurs, 917 ÷ 7 = 131.",
+            "Le nombre moyen de spectateurs est **131**. Il dépasse six des sept valeurs : la représentation du festival tire la moyenne vers le haut."
+          ],
+          "hint": "Ajoute d'abord les spectateurs du festival au total, puis demande-toi par quel nombre diviser."
+        },
+        {
+          "key": "q5",
+          "skill_id": "K045",
+          "statement": "Nadia veut donner le nombre habituel de spectateurs d'une représentation, en tenant compte des sept représentations. Quel indicateur doit-elle choisir ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "La moyenne, car elle utilise toutes les représentations, festival compris.",
+              "misconception": "La moyenne utilise toutes les valeurs, mais la valeur extrême du festival la tire vers le haut : 131 spectateurs, plus que six des sept représentations."
+            },
+            {
+              "key": "b",
+              "text": "La plus grande valeur, car c'est le meilleur résultat du club.",
+              "misconception": "La plus grande valeur, 413, décrit une seule représentation exceptionnelle, pas une représentation habituelle."
+            },
+            {
+              "key": "c",
+              "text": "La médiane, car la représentation du festival, très au-dessus des autres, la change peu.",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "La moyenne, car avec sept représentations la médiane n'existe pas.",
+              "misconception": "Avec un nombre impair de valeurs, la médiane est la valeur du milieu de la série rangée : ici la 4e, 86 spectateurs."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 2,
+          "solution_steps": [
+            "La représentation du festival est une valeur extrême : 413 spectateurs, contre 95 au plus au collège.",
+            "Elle fait passer la moyenne de 84 (504 ÷ 6) à 131, un nombre plus grand que six des sept valeurs.",
+            "Rangée, la série des sept représentations est 74 ; 78 ; 81 ; 86 ; 90 ; 95 ; 413 : la médiane est la 4e valeur, 86, proche de la médiane des six représentations au collège, 83,5.",
+            "Nadia doit choisir la médiane : réponse **c**."
+          ],
+          "hint": "Lequel des deux indicateurs est le moins touché par une valeur très éloignée des autres ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+    },
+    {
+      "id": "SX-K046-01",
+      "skill_id": "K046",
+      "skill_ids": [
+        "K046",
+        "K042",
+        "K005",
+        "E036"
+      ],
+      "school_level": "4e",
+      "title": "Qui ira au cross départemental ?",
+      "contexte": "Le collège peut envoyer une seule coureuse de 4e au cross départemental, une course de 2 400 m organisée à 35 km du collège. Le professeur d'EPS a chronométré trois candidates sur 1 000 m, à chaque séance d'entraînement. Voici leurs temps, en secondes :\n\nMaëlle : 249 ; 263 ; 251 ; 266 ; 241\n\nZoé : 256 ; 250 ; 258 ; 252 ; 254\n\nInès : 257 ; 253 ; 259 ; 254 (malade, elle a manqué la cinquième séance)\n\nSa règle : parmi les coureuses dont le temps moyen sur cinq séances est d'au plus 254 s, il choisit la plus régulière, celle dont l'étendue des temps est la plus petite.\n\nL'an dernier, 120 coureuses de 4e avaient pris le départ du cross, et 93 l'avaient terminé.",
+      "image": null,
+      "duree_estimee_min": 18,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K042",
+          "statement": "Combien des cinq temps de Maëlle sont inférieurs à 250 s ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2,
+            "accepted": [
+              "2 temps",
+              "deux temps",
+              "deux"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On compare chaque temps de Maëlle à 250 : 249 et 241 sont plus petits ; 263, 251 et 266 sont plus grands.",
+            "**2 temps** de Maëlle sont inférieurs à 250 s."
+          ],
+          "hint": "Compare chacun des cinq temps de Maëlle à 250."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K005",
+          "statement": "Quel est le temps moyen d'Inès sur ses quatre premières séances ?",
+          "type": "numerique",
+          "answer": {
+            "value": 255.75,
+            "unit": "s",
+            "accepted": [
+              "255,75 s",
+              "255,75 secondes",
+              "1023/4"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Somme des quatre temps d'Inès : 257 + 253 + 259 + 254 = 1 023.",
+            "Elle a couru 4 fois : 1 023 ÷ 4 = 255,75.",
+            "Le temps moyen d'Inès sur ses quatre premières séances est **255,75 s**."
+          ],
+          "hint": "Additionne les temps d'Inès, puis divise par le nombre de séances où elle a couru."
+        },
+        {
+          "key": "q3",
+          "skill_id": "K046",
+          "statement": "Quel temps Inès doit-elle réaliser à sa cinquième séance pour que son temps moyen sur les cinq séances soit exactement 254 s ?",
+          "type": "numerique",
+          "answer": {
+            "value": 247,
+            "unit": "s",
+            "accepted": [
+              "247 s",
+              "247 secondes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Un temps moyen de 254 s sur 5 séances, c'est une somme de 254 × 5 = 1 270 s.",
+            "Ses quatre premiers temps font déjà 257 + 253 + 259 + 254 = 1 023 s.",
+            "Il manque 1 270 − 1 023 = 247 : Inès doit courir en **247 s**.",
+            "Contrôle : (1 023 + 247) ÷ 5 = 1 270 ÷ 5 = 254."
+          ],
+          "hint": "Quelle doit être la somme des cinq temps pour obtenir ce temps moyen ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "E036",
+          "statement": "L'an dernier, quel pourcentage des coureuses de 4e qui avaient pris le départ du cross l'avaient terminé ?",
+          "type": "numerique",
+          "answer": {
+            "value": 77.5,
+            "unit": "%",
+            "accepted": [
+              "77,5 %",
+              "77,5%",
+              "77,5 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La part des coureuses qui ont terminé est le quotient 93 ÷ 120.",
+            "93 ÷ 120 = 0,775, et 0,775 × 100 = 77,5.",
+            "**77,5 %** des coureuses parties avaient terminé le cross."
+          ],
+          "hint": "Divise le nombre de coureuses arrivées par le nombre de coureuses parties."
+        },
+        {
+          "key": "q5",
+          "skill_id": "K046",
+          "statement": "Inès court finalement sa cinquième séance en 256 s. Avec la règle du professeur, quelle coureuse est choisie ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Maëlle, car elle a réalisé le meilleur temps, 241 s.",
+              "misconception": "Un seul bon temps ne suffit pas : la règle demande le temps moyen, puis l'étendue ; celle de Maëlle, 25 s, est bien plus grande que celle de Zoé, 8 s."
+            },
+            {
+              "key": "b",
+              "text": "Inès, car ses cinq temps sont les plus réguliers.",
+              "misconception": "Ses temps sont bien les plus réguliers (étendue 259 − 253 = 6 s), mais son temps moyen, 255,8 s, dépasse 254 s : la règle l'écarte d'abord."
+            },
+            {
+              "key": "c",
+              "text": "Maëlle ou Zoé, indifféremment, car elles ont le même temps moyen.",
+              "misconception": "Conclure sur un seul indicateur ne suffit pas : à temps moyen égal, la règle départage par l'étendue, 25 s pour Maëlle et 8 s pour Zoé."
+            },
+            {
+              "key": "d",
+              "text": "Zoé, car elle respecte le temps moyen demandé et a la plus petite étendue parmi les coureuses qui le respectent.",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Temps moyens sur cinq séances : Maëlle, (249 + 263 + 251 + 266 + 241) ÷ 5 = 1 270 ÷ 5 = 254 s ; Zoé, (256 + 250 + 258 + 252 + 254) ÷ 5 = 1 270 ÷ 5 = 254 s ; Inès, (1 023 + 256) ÷ 5 = 1 279 ÷ 5 = 255,8 s.",
+            "Inès dépasse 254 s : elle n'est pas retenue. Maëlle et Zoé ont exactement 254 s : elles restent.",
+            "Étendues : Maëlle, 266 − 241 = 25 s ; Zoé, 258 − 250 = 8 s.",
+            "Zoé a la plus petite étendue des deux : elle est la plus régulière et elle est choisie. Réponse **d**."
+          ],
+          "hint": "Applique la règle dans l'ordre : d'abord le temps moyen de chacune, puis l'étendue de celles qui restent."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
+    },
+    {
+      "id": "SX-K047-01",
+      "skill_id": "K047",
+      "skill_ids": [
+        "K047",
+        "K039",
+        "K003",
+        "C031"
+      ],
+      "school_level": "3e",
+      "title": "Les emprunts à la médiathèque",
+      "contexte": "La médiathèque du quartier compte 150 adhérents, dont les trois cinquièmes sont des adultes. Elle est ouverte 28 heures par semaine et prête jusqu'à 6 livres à la fois, pour trois semaines. L'abonnement annuel coûte 15 € pour un adulte ; il est gratuit pour les moins de 18 ans.\n\nEn octobre, la responsable a relevé le nombre de livres empruntés par chacun des adhérents venus emprunter. Le diagramme en bâtons ci-dessous donne le résultat.\n\nEn novembre, elle n'a noté que les effectifs cumulés croissants du nombre de livres empruntés par les adhérents venus emprunter :\n\n$$\\begin{array}{|c|c|} \\hline \\text{Livres} & \\text{Effectif cumulé} \\\\ \\hline 1 & 7 \\\\ \\hline 2 & 18 \\\\ \\hline 3 & 28 \\\\ \\hline 4 & 36 \\\\ \\hline 5 & 40 \\\\ \\hline 6 & 43 \\\\ \\hline \\end{array}$$",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en bâtons : nombre d'adhérents selon livres empruntés en octobre (1, 2, 3, 4, 5, 6)</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"205.4\" x2=\"346.0\" y2=\"205.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"205.4\" x2=\"33.3\" y2=\"205.4\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"209.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"176.9\" x2=\"346.0\" y2=\"176.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"176.9\" x2=\"33.3\" y2=\"176.9\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"180.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"148.3\" x2=\"346.0\" y2=\"148.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"148.3\" x2=\"33.3\" y2=\"148.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"152.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"119.7\" x2=\"346.0\" y2=\"119.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"119.7\" x2=\"33.3\" y2=\"119.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"123.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"91.1\" x2=\"346.0\" y2=\"91.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"91.1\" x2=\"33.3\" y2=\"91.1\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"95.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"33.3\" y1=\"62.6\" x2=\"346.0\" y2=\"62.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"62.6\" x2=\"33.3\" y2=\"62.6\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"66.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">12</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">14</text><text x=\"59.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><rect x=\"55.4\" y=\"119.7\" width=\"8.0\" height=\"114.3\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"111.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><rect x=\"107.5\" y=\"48.3\" width=\"8.0\" height=\"185.7\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"163.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"159.6\" y=\"91.1\" width=\"8.0\" height=\"142.9\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"215.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"211.7\" y=\"148.3\" width=\"8.0\" height=\"85.7\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"267.8\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><rect x=\"263.8\" y=\"176.9\" width=\"8.0\" height=\"57.1\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><text x=\"319.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">6</text><rect x=\"315.9\" y=\"191.1\" width=\"8.0\" height=\"42.9\" fill=\"#2563eb\" stroke=\"#334155\" stroke-width=\"0\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'adhérents</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">livres empruntés en octobre</text></svg>",
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "En octobre, combien d'adhérents ont emprunté exactement 4 livres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6,
+            "accepted": [
+              "6 adhérents",
+              "six adhérents",
+              "six"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On repère la valeur 4 sous l'axe horizontal du diagramme d'octobre.",
+            "Son bâton s'arrête sur la graduation 6 de l'axe vertical : **6 adhérents** ont emprunté exactement 4 livres."
+          ],
+          "hint": "Les graduations de l'axe vertical vont de 2 en 2 : regarde où s'arrête le bâton."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K003",
+          "statement": "En octobre, combien d'adhérents sont venus emprunter des livres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 44,
+            "accepted": [
+              "44 adhérents"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Chaque adhérent venu emprunter est compté une fois, dans le bâton de son nombre de livres.",
+            "Effectifs lus sur le diagramme : 8 ; 13 ; 10 ; 6 ; 4 ; 3 (13 et 3 sont à mi-chemin entre deux graduations).",
+            "Effectif total : 8 + 13 + 10 + 6 + 4 + 3 = **44 adhérents**."
+          ],
+          "hint": "Additionne les hauteurs de tous les bâtons, pas les nombres de livres."
+        },
+        {
+          "key": "q3",
+          "skill_id": "C031",
+          "statement": "Combien d'adultes la médiathèque compte-t-elle parmi ses adhérents ?",
+          "type": "numerique",
+          "answer": {
+            "value": 90,
+            "accepted": [
+              "90 adultes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Un cinquième de 150, c'est 150 ÷ 5 = 30.",
+            "Trois cinquièmes, c'est trois fois plus : 3 × 30 = 90.",
+            "La médiathèque compte **90 adultes** parmi ses adhérents."
+          ],
+          "hint": "Cherche d'abord un cinquième des adhérents."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K047",
+          "statement": "En octobre, combien d'adhérents ont emprunté moins de 4 livres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 31,
+            "accepted": [
+              "31 adhérents"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Moins de 4 livres : 1, 2 ou 3 livres ; la valeur 4 n'est pas comprise.",
+            "C'est l'effectif cumulé croissant de la valeur 3 : on additionne les effectifs depuis la plus petite valeur, 8 + 13 + 10 = 31.",
+            "**31 adhérents** ont emprunté moins de 4 livres en octobre."
+          ],
+          "hint": "« Moins de 4 » : la valeur 4 est-elle comprise ?"
+        },
+        {
+          "key": "q5",
+          "skill_id": "K047",
+          "statement": "En novembre, combien d'adhérents ont emprunté au moins 4 livres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 15,
+            "accepted": [
+              "15 adhérents"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le dernier effectif cumulé, 43, est l'effectif total : 43 adhérents sont venus emprunter en novembre.",
+            "L'effectif cumulé de la valeur 3, 28, compte les adhérents qui ont emprunté au plus 3 livres.",
+            "Tous les autres ont emprunté au moins 4 livres : 43 − 28 = **15 adhérents**.",
+            "Attention : 36, l'effectif cumulé de la valeur 4, compte ceux qui ont emprunté au plus 4 livres, pas au moins 4."
+          ],
+          "hint": "Qui reste-t-il quand on retire de l'effectif total ceux qui ont emprunté au plus 3 livres ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
     },
     {
       "id": "SX-L001-01",

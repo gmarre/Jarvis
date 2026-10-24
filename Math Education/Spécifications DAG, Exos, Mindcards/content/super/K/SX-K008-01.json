@@ -1,0 +1,125 @@
+{
+  "id": "SX-K008-01",
+  "skill_id": "K008",
+  "skill_ids": [
+    "K008",
+    "K039",
+    "E010",
+    "K047"
+  ],
+  "school_level": "3e",
+  "title": "Les croissants du samedi",
+  "contexte": "Samedi matin, de 7 h à 13 h, la boulangerie de Mme Durand a vendu 96 baguettes. Elle a aussi noté, pour chaque client qui a acheté des croissants, le nombre de croissants achetés. Le diagramme en bâtons ci-dessous donne le résultat.\n\nUn croissant coûte 1,20 €. Dès 6 croissants achetés, le client bénéficie d'une remise de 10 % sur le prix de ses croissants.\n\nPour préparer les fournées du samedi suivant, Mme Durand veut résumer cette série par sa médiane et ses quartiles. Elle sait déjà que les croissants sortent du four par plaques de 24, toutes les 20 minutes.",
+  "image": "figures/SX-K008-01",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Combien de clients ont acheté exactement 2 croissants ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12,
+        "accepted": [
+          "12 clients",
+          "douze clients",
+          "douze"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On repère la valeur 2 sous l'axe horizontal, puis on lit la hauteur de son bâton.",
+        "Le bâton de la valeur 2 monte jusqu'à 12 : **12 clients** ont acheté exactement 2 croissants."
+      ],
+      "hint": "Repère la valeur 2 sous l'axe horizontal."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E010",
+      "statement": "Combien paie un client qui achète 6 croissants ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6.48,
+        "unit": "€",
+        "accepted": [
+          "6,48 €",
+          "6,48 euros",
+          "6 € 48"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Prix sans remise : 6 × 1,20 = 7,20 €.",
+        "Il achète 6 croissants : il a droit à la remise. 10 % de 7,20 €, c'est le dixième de 7,20 € : 7,20 ÷ 10 = 0,72 €.",
+        "Il paie 7,20 − 0,72 = **6,48 €**."
+      ],
+      "hint": "Calcule le prix sans remise, puis 10 % de ce prix."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K047",
+      "statement": "Combien de clients ont acheté au plus 3 croissants ?",
+      "type": "numerique",
+      "answer": {
+        "value": 26,
+        "accepted": [
+          "26 clients"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Au plus 3 croissants : 1, 2 ou 3 croissants. C'est l'effectif cumulé croissant de la valeur 3.",
+        "Effectifs lus : 4 clients pour 1 croissant, 12 pour 2, 10 pour 3.",
+        "4 + 12 + 10 = **26 clients** ont acheté au plus 3 croissants."
+      ],
+      "hint": "Additionne les effectifs des valeurs 1, 2 et 3."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K008",
+      "statement": "Quelle est la médiane du nombre de croissants achetés par client ? Si l'effectif total est pair, on prend la moyenne des deux valeurs du milieu.",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "accepted": [
+          "3 croissants",
+          "trois croissants",
+          "trois"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Effectifs lus : 4 ; 12 ; 10 ; 8 ; 6 ; 6. Effectif total : 46 clients ; effectifs cumulés croissants : 4 ; 16 ; 26 ; 34 ; 40 ; 46.",
+        "46 est pair : les deux valeurs du milieu sont la 23e et la 24e.",
+        "L'effectif cumulé de la valeur 2 est 16 et celui de la valeur 3 est 26 : de la 17e à la 26e donnée, la valeur est 3. La 23e et la 24e valeur valent donc 3.",
+        "Médiane : (3 + 3) ÷ 2 = **3 croissants**."
+      ],
+      "hint": "Calcule l'effectif total, puis cherche les rangs du milieu avec les effectifs cumulés."
+    },
+    {
+      "key": "q5",
+      "skill_id": "K008",
+      "statement": "Quel est le troisième quartile Q3 de cette série ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5,
+        "accepted": [
+          "5 croissants",
+          "cinq croissants",
+          "Q3 = 5",
+          "cinq"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Q3 est la plus petite valeur telle qu'au moins les trois quarts des données lui soient inférieures ou égales.",
+        "Effectif total : 46. Les trois quarts de 46 font 46 × 3 ÷ 4 = 34,5. Ce n'est pas un entier : on prend le rang entier juste au-dessus, 35.",
+        "Effectifs cumulés croissants : 4 ; 16 ; 26 ; 34 ; 40 ; 46. L'effectif cumulé de la valeur 4 est 34 : la 35e donnée n'est pas encore atteinte. Celui de la valeur 5 est 40 : la 35e donnée vaut 5.",
+        "Q3 = **5 croissants**. Prendre le rang 34 donnerait 4 : 34 données sur 46, c'est moins des trois quarts."
+      ],
+      "hint": "Calcule les trois quarts de l'effectif total ; si ce n'est pas un entier, quel rang prendre ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+}

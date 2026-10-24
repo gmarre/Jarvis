@@ -1,0 +1,116 @@
+{
+  "id": "SX-K047-01",
+  "skill_id": "K047",
+  "skill_ids": [
+    "K047",
+    "K039",
+    "K003",
+    "C031"
+  ],
+  "school_level": "3e",
+  "title": "Les emprunts à la médiathèque",
+  "contexte": "La médiathèque du quartier compte 150 adhérents, dont les trois cinquièmes sont des adultes. Elle est ouverte 28 heures par semaine et prête jusqu'à 6 livres à la fois, pour trois semaines. L'abonnement annuel coûte 15 € pour un adulte ; il est gratuit pour les moins de 18 ans.\n\nEn octobre, la responsable a relevé le nombre de livres empruntés par chacun des adhérents venus emprunter. Le diagramme en bâtons ci-dessous donne le résultat.\n\nEn novembre, elle n'a noté que les effectifs cumulés croissants du nombre de livres empruntés par les adhérents venus emprunter :\n\n$$\\begin{array}{|c|c|} \\hline \\text{Livres} & \\text{Effectif cumulé} \\\\ \\hline 1 & 7 \\\\ \\hline 2 & 18 \\\\ \\hline 3 & 28 \\\\ \\hline 4 & 36 \\\\ \\hline 5 & 40 \\\\ \\hline 6 & 43 \\\\ \\hline \\end{array}$$",
+  "image": "figures/SX-K047-01",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "En octobre, combien d'adhérents ont emprunté exactement 4 livres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6,
+        "accepted": [
+          "6 adhérents",
+          "six adhérents",
+          "six"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On repère la valeur 4 sous l'axe horizontal du diagramme d'octobre.",
+        "Son bâton s'arrête sur la graduation 6 de l'axe vertical : **6 adhérents** ont emprunté exactement 4 livres."
+      ],
+      "hint": "Les graduations de l'axe vertical vont de 2 en 2 : regarde où s'arrête le bâton."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K003",
+      "statement": "En octobre, combien d'adhérents sont venus emprunter des livres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 44,
+        "accepted": [
+          "44 adhérents"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Chaque adhérent venu emprunter est compté une fois, dans le bâton de son nombre de livres.",
+        "Effectifs lus sur le diagramme : 8 ; 13 ; 10 ; 6 ; 4 ; 3 (13 et 3 sont à mi-chemin entre deux graduations).",
+        "Effectif total : 8 + 13 + 10 + 6 + 4 + 3 = **44 adhérents**."
+      ],
+      "hint": "Additionne les hauteurs de tous les bâtons, pas les nombres de livres."
+    },
+    {
+      "key": "q3",
+      "skill_id": "C031",
+      "statement": "Combien d'adultes la médiathèque compte-t-elle parmi ses adhérents ?",
+      "type": "numerique",
+      "answer": {
+        "value": 90,
+        "accepted": [
+          "90 adultes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Un cinquième de 150, c'est 150 ÷ 5 = 30.",
+        "Trois cinquièmes, c'est trois fois plus : 3 × 30 = 90.",
+        "La médiathèque compte **90 adultes** parmi ses adhérents."
+      ],
+      "hint": "Cherche d'abord un cinquième des adhérents."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K047",
+      "statement": "En octobre, combien d'adhérents ont emprunté moins de 4 livres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 31,
+        "accepted": [
+          "31 adhérents"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Moins de 4 livres : 1, 2 ou 3 livres ; la valeur 4 n'est pas comprise.",
+        "C'est l'effectif cumulé croissant de la valeur 3 : on additionne les effectifs depuis la plus petite valeur, 8 + 13 + 10 = 31.",
+        "**31 adhérents** ont emprunté moins de 4 livres en octobre."
+      ],
+      "hint": "« Moins de 4 » : la valeur 4 est-elle comprise ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "K047",
+      "statement": "En novembre, combien d'adhérents ont emprunté au moins 4 livres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 15,
+        "accepted": [
+          "15 adhérents"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le dernier effectif cumulé, 43, est l'effectif total : 43 adhérents sont venus emprunter en novembre.",
+        "L'effectif cumulé de la valeur 3, 28, compte les adhérents qui ont emprunté au plus 3 livres.",
+        "Tous les autres ont emprunté au moins 4 livres : 43 − 28 = **15 adhérents**.",
+        "Attention : 36, l'effectif cumulé de la valeur 4, compte ceux qui ont emprunté au plus 4 livres, pas au moins 4."
+      ],
+      "hint": "Qui reste-t-il quand on retire de l'effectif total ceux qui ont emprunté au plus 3 livres ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+}

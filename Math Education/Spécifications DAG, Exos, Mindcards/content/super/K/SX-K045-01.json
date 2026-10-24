@@ -1,0 +1,140 @@
+{
+  "id": "SX-K045-01",
+  "skill_id": "K045",
+  "skill_ids": [
+    "K045",
+    "K042",
+    "D024",
+    "K006"
+  ],
+  "school_level": "4e",
+  "title": "Le festival du club de théâtre",
+  "contexte": "Le club de théâtre du collège compte 14 comédiens. Sa pièce, qui dure 1 h 20, a été jouée six fois dans la salle polyvalente du collège, qui contient 120 places. Voici le nombre de spectateurs à chacune de ces six représentations :\n\n86 ; 74 ; 95 ; 81 ; 90 ; 78.\n\nLe club a ensuite été invité au festival de théâtre de la ville, dans une grande salle : 413 spectateurs sont venus voir cette septième représentation. Au festival, chaque billet était vendu 4,50 €.\n\nPour le journal du collège, Nadia veut résumer par un seul nombre la fréquentation des sept représentations.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K042",
+      "statement": "Lors de combien des six représentations au collège y a-t-il eu plus de 80 spectateurs ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4,
+        "accepted": [
+          "4 représentations",
+          "quatre représentations",
+          "quatre"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On garde les nombres de spectateurs plus grands que 80 : 86, 95, 81 et 90. 74 et 78 ne conviennent pas.",
+        "Il y a eu plus de 80 spectateurs lors de **4 représentations**. Le festival n'est pas compté : il n'a pas eu lieu au collège."
+      ],
+      "hint": "Relis la liste des six nombres et compare chacun à 80."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D024",
+      "statement": "Combien la vente des billets a-t-elle rapporté au festival ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1858.5,
+        "unit": "€",
+        "accepted": [
+          "1 858,50 €",
+          "1858,50 €",
+          "1 858,5 €",
+          "1858,5 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "413 billets ont été vendus 4,50 € chacun : on calcule 413 × 4,5.",
+        "413 × 45 = 18 585 (413 × 40 = 16 520 et 413 × 5 = 2 065). Le facteur 4,5 a un chiffre après la virgule : le produit en a un aussi, 1 858,5.",
+        "La vente des billets a rapporté **1 858,50 €**."
+      ],
+      "hint": "Multiplie le nombre de billets par le prix d'un billet, puis place la virgule."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K006",
+      "statement": "Quel est le nombre médian de spectateurs des six représentations au collège ? Le nombre de représentations est pair : on prend la moyenne des deux valeurs du milieu de la série rangée.",
+      "type": "numerique",
+      "answer": {
+        "value": 83.5,
+        "accepted": [
+          "83,5 spectateurs",
+          "167/2"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On range les six nombres dans l'ordre croissant : 74 ; 78 ; 81 ; 86 ; 90 ; 95.",
+        "Les deux valeurs du milieu sont la 3e et la 4e : 81 et 86.",
+        "Médiane : (81 + 86) ÷ 2 = 167 ÷ 2 = **83,5**. La médiane n'est pas forcément un nombre de spectateurs possible : c'est un indicateur."
+      ],
+      "hint": "Range les six nombres avant de chercher le milieu."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K045",
+      "statement": "On admet que les six représentations au collège ont réuni 504 spectateurs en tout. Quel est le nombre moyen de spectateurs des sept représentations, festival compris ?",
+      "type": "numerique",
+      "answer": {
+        "value": 131,
+        "accepted": [
+          "131 spectateurs"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Nouvelle somme : on ajoute les spectateurs du festival, 504 + 413 = 917.",
+        "Il y a maintenant 7 représentations : on divise par le nouveau nombre de valeurs, 917 ÷ 7 = 131.",
+        "Le nombre moyen de spectateurs est **131**. Il dépasse six des sept valeurs : la représentation du festival tire la moyenne vers le haut."
+      ],
+      "hint": "Ajoute d'abord les spectateurs du festival au total, puis demande-toi par quel nombre diviser."
+    },
+    {
+      "key": "q5",
+      "skill_id": "K045",
+      "statement": "Nadia veut donner le nombre habituel de spectateurs d'une représentation, en tenant compte des sept représentations. Quel indicateur doit-elle choisir ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La moyenne, car elle utilise toutes les représentations, festival compris.",
+          "misconception": "La moyenne utilise toutes les valeurs, mais la valeur extrême du festival la tire vers le haut : 131 spectateurs, plus que six des sept représentations."
+        },
+        {
+          "key": "b",
+          "text": "La plus grande valeur, car c'est le meilleur résultat du club.",
+          "misconception": "La plus grande valeur, 413, décrit une seule représentation exceptionnelle, pas une représentation habituelle."
+        },
+        {
+          "key": "c",
+          "text": "La médiane, car la représentation du festival, très au-dessus des autres, la change peu.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "La moyenne, car avec sept représentations la médiane n'existe pas.",
+          "misconception": "Avec un nombre impair de valeurs, la médiane est la valeur du milieu de la série rangée : ici la 4e, 86 spectateurs."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "La représentation du festival est une valeur extrême : 413 spectateurs, contre 95 au plus au collège.",
+        "Elle fait passer la moyenne de 84 (504 ÷ 6) à 131, un nombre plus grand que six des sept valeurs.",
+        "Rangée, la série des sept représentations est 74 ; 78 ; 81 ; 86 ; 90 ; 95 ; 413 : la médiane est la 4e valeur, 86, proche de la médiane des six représentations au collège, 83,5.",
+        "Nadia doit choisir la médiane : réponse **c**."
+      ],
+      "hint": "Lequel des deux indicateurs est le moins touché par une valeur très éloignée des autres ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+}

@@ -1,0 +1,124 @@
+{
+  "id": "SX-K006-01",
+  "skill_id": "K006",
+  "skill_ids": [
+    "K006",
+    "A023",
+    "K005"
+  ],
+  "school_level": "4e",
+  "title": "Les nuits de mars au jardin partagé",
+  "contexte": "Au jardin partagé du quartier, 23 familles cultivent chacune une parcelle. Avant de planter les tomates, Lucie, la responsable, surveille le froid : une nuit à moins de −2 °C peut abîmer les jeunes plants.\n\nPendant dix nuits de mars, elle relève chaque matin la température minimale de la nuit, en degrés Celsius :\n\nnuit 1 : 5 ; nuit 2 : 2,5 ; nuit 3 : −1 ; nuit 4 : −7,5 ; nuit 5 : 1 ;\n\nnuit 6 : −3,5 ; nuit 7 : 6 ; nuit 8 : −2,5 ; nuit 9 : 7,5 ; nuit 10 : 5,5.\n\nElle note aussi la température maximale des cinq derniers jours, l'après-midi : 12,5 °C ; 15,5 °C ; 10,5 °C ; 16 °C ; 13,5 °C.\n\nLe pluviomètre du jardin a recueilli 18 mm de pluie pendant ces dix jours.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A023",
+      "statement": "Pendant combien de ces dix nuits la température minimale est-elle descendue au-dessous de −2 °C ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "accepted": [
+          "3 nuits",
+          "trois nuits",
+          "trois"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "Descendre au-dessous de −2 °C, c'est avoir une température plus petite que −2. Les températures positives ne conviennent pas : un nombre positif est plus grand qu'un nombre négatif.",
+        "Restent les quatre températures négatives : −1 ; −7,5 ; −3,5 ; −2,5. De deux nombres négatifs, le plus petit est le plus éloigné de zéro.",
+        "−1 est plus proche de zéro que −2 : il est plus grand que −2. −7,5 ; −3,5 et −2,5 sont plus éloignés de zéro que −2 : ils sont plus petits que −2 (−2,5 < −2, car 2,5 > 2).",
+        "La température est descendue au-dessous de −2 °C pendant **3 nuits**, les nuits 4, 6 et 8."
+      ],
+      "hint": "Pour chaque température négative, demande-toi si elle est plus proche de zéro que −2, ou plus éloignée."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K005",
+      "statement": "Quelle est la moyenne des températures maximales des cinq derniers jours ?",
+      "type": "numerique",
+      "answer": {
+        "value": 13.6,
+        "unit": "°C",
+        "accepted": [
+          "13,6 °C",
+          "13,6 degrés",
+          "68/5"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La moyenne est la somme des valeurs divisée par le nombre de valeurs.",
+        "Somme des cinq maximales : 12,5 + 15,5 + 10,5 + 16 + 13,5 = 68.",
+        "Il y a 5 valeurs : 68 ÷ 5 = 13,6.",
+        "La moyenne des températures maximales est **13,6 °C**. Les températures minimales des nuits ne servent pas ici."
+      ],
+      "hint": "Additionne les cinq températures de l'après-midi, puis divise par leur nombre."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K006",
+      "statement": "Quelle est la température minimale médiane de ces dix nuits ? Le nombre de nuits est pair : on prend la moyenne des deux valeurs du milieu de la série rangée.",
+      "type": "numerique",
+      "answer": {
+        "value": 1.75,
+        "unit": "°C",
+        "accepted": [
+          "1,75 °C",
+          "1,75 degrés",
+          "7/4"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On range d'abord les dix températures dans l'ordre croissant, les négatives en premier, de la plus éloignée de zéro à la plus proche : −7,5 ; −3,5 ; −2,5 ; −1 ; 1 ; 2,5 ; 5 ; 5,5 ; 6 ; 7,5.",
+        "Avec 10 valeurs, les deux valeurs du milieu sont la 5e et la 6e, qui ont chacune 4 valeurs de leur côté : 1 et 2,5.",
+        "Médiane : (1 + 2,5) ÷ 2 = 3,5 ÷ 2 = 1,75.",
+        "La température minimale médiane est **1,75 °C**. Attention : la 5e et la 6e nuit de la liste, 1 et −3,5, ne sont pas les valeurs du milieu, car la liste n'est pas rangée."
+      ],
+      "hint": "Range d'abord les dix températures, en faisant attention aux nombres négatifs."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K006",
+      "statement": "Dans le jardin d'Hugo, à la campagne, la température minimale médiane des mêmes dix nuits est −1 °C (moyenne des deux valeurs du milieu). Quelle phrase est forcément juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Chez Hugo, la température minimale a été exactement −1 °C au moins une nuit.",
+          "misconception": "Avec un nombre pair de valeurs, la médiane est la moyenne des deux valeurs du milieu : elle n'est pas forcément une valeur de la série ; il se peut qu'aucune nuit n'ait eu exactement −1 °C."
+        },
+        {
+          "key": "b",
+          "text": "Chez Hugo, la température minimale a été inférieure ou égale à −1 °C pendant au moins cinq nuits.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Chez Hugo, la moyenne des dix températures minimales est −1 °C.",
+          "misconception": "La médiane n'est pas la moyenne : la médiane s'obtient en rangeant la série, la moyenne en divisant la somme des valeurs par leur nombre ; les deux sont en général différentes."
+        },
+        {
+          "key": "d",
+          "text": "Chez Hugo, il a gelé pendant exactement cinq nuits.",
+          "misconception": "La médiane dit qu'au moins cinq nuits ont eu −1 °C ou moins, donc au moins cinq nuits de gel ; il a pu geler pendant six nuits ou plus."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "La médiane partage la série rangée en deux moitiés : avec 10 valeurs, c'est la moyenne de la 5e et de la 6e valeur.",
+        "Les 5 premières valeurs de la série rangée sont inférieures ou égales à la 5e, qui est inférieure ou égale à la médiane : au moins 5 nuits ont une minimale inférieure ou égale à −1 °C.",
+        "La phrase forcément juste est la **b** : au moins la moitié des valeurs sont inférieures ou égales à la médiane."
+      ],
+      "hint": "Que sait-on toujours des valeurs situées avant la médiane dans la série rangée ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+}

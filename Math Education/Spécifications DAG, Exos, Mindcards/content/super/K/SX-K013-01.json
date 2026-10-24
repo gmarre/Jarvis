@@ -1,0 +1,142 @@
+{
+  "id": "SX-K013-01",
+  "skill_id": "K013",
+  "skill_ids": [
+    "K013",
+    "K009",
+    "E010"
+  ],
+  "school_level": "3e",
+  "title": "Deux pizzerias à comparer",
+  "contexte": "Lucas hésite entre deux pizzerias qui livrent dans son quartier. Chacune publie une boîte à moustaches qui résume ses durées de livraison du mois de septembre, en minutes : elles sont dessinées ci-dessous, sur le même axe.\n\nEn septembre, la pizzeria Bella a livré 92 pizzas et la pizzeria Rapido 120. Chez Bella, une pizza margherita coûte 9,50 € ; chez Rapido, 10 €.\n\nRapido fait une promesse : si une livraison dure plus de 35 minutes, le client reçoit un bon de réduction de 20 % du prix de cette commande, à utiliser la fois suivante.\n\nLucas veut une pizzeria qui livre au moins les trois quarts de ses pizzas en 28 minutes ou moins.",
+  "image": "figures/SX-K013-01",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K013",
+      "statement": "Quelle est la durée médiane de livraison de la pizzeria Bella ?",
+      "type": "numerique",
+      "answer": {
+        "value": 25,
+        "unit": "min",
+        "accepted": [
+          "25 min",
+          "25 minutes"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "Dans la boîte de Bella, le trait intérieur marque la médiane.",
+        "Il est à mi-chemin entre la graduation 24 et la graduation suivante, 26 : la durée médiane est **25 min**."
+      ],
+      "hint": "Le trait à l'intérieur de la boîte n'est pas forcément au milieu de la boîte."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K009",
+      "statement": "Quelle est l'étendue des durées de livraison de la pizzeria Rapido ?",
+      "type": "numerique",
+      "answer": {
+        "value": 29,
+        "unit": "min",
+        "accepted": [
+          "29 min",
+          "29 minutes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'étendue est la différence entre la plus grande et la plus petite valeur : les bouts des moustaches.",
+        "Pour Rapido, la moustache de gauche part de 9 min et celle de droite va jusqu'à 38 min.",
+        "Étendue : 38 − 9 = **29 min**."
+      ],
+      "hint": "Quelles valeurs les bouts des moustaches représentent-ils ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "E010",
+      "statement": "Chez Rapido, une famille a payé 32,50 € une commande livrée en 40 minutes. Quel est le montant du bon de réduction qu'elle reçoit ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6.5,
+        "unit": "€",
+        "accepted": [
+          "6,50 €",
+          "6,5 €",
+          "6,50 euros",
+          "6 € 50"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "40 minutes, c'est plus de 35 minutes : la famille reçoit le bon de réduction.",
+        "20 % de 32,50 €, c'est deux fois 10 % : 10 % de 32,50 € est 3,25 €, donc 20 % est 2 × 3,25 = 6,50 €.",
+        "Le bon de réduction vaut **6,50 €**."
+      ],
+      "hint": "Calcule d'abord 10 % du prix payé."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K013",
+      "statement": "Quelle est la largeur de la boîte de Bella, c'est-à-dire l'écart entre son troisième quartile et son premier quartile ?",
+      "type": "numerique",
+      "answer": {
+        "value": 11,
+        "unit": "min",
+        "accepted": [
+          "11 min",
+          "11 minutes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les bords de la boîte sont les quartiles : le bord gauche est le premier quartile Q1, le bord droit le troisième quartile Q3.",
+        "Pour Bella, Q1 = 21 min (à mi-chemin entre 20 et 22) et Q3 = 32 min.",
+        "Largeur de la boîte : 32 − 21 = **11 min**. La moitié des livraisons environ ont duré entre 21 et 32 minutes."
+      ],
+      "hint": "Repère les deux bords de la boîte de Bella sur l'axe."
+    },
+    {
+      "key": "q5",
+      "skill_id": "K013",
+      "statement": "Quelle pizzeria répond au souhait de Lucas, et pourquoi ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Bella, car sa moustache de gauche est plus courte que celle de Rapido : elle contient plus de livraisons rapides.",
+          "misconception": "La longueur d'une moustache ne compte pas les données : chaque moustache regroupe environ un quart des livraisons, elle montre seulement si elles sont étalées."
+        },
+        {
+          "key": "b",
+          "text": "Les deux pizzerias, car leurs deux médianes sont inférieures à 28 min.",
+          "misconception": "Une médiane inférieure à 28 min garantit seulement que la moitié des livraisons durent 28 min ou moins, pas les trois quarts : il faut regarder Q3."
+        },
+        {
+          "key": "c",
+          "text": "Rapido, car son troisième quartile, 27 min, est inférieur à 28 min.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Bella, car sa boîte est plus large : ses durées de livraison sont plus régulières.",
+          "misconception": "Une boîte plus large montre des durées plus étalées, donc moins régulières ; et le Q3 de Bella, 32 min, dépasse 28 min."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Livrer au moins les trois quarts des pizzas en 28 min ou moins, c'est avoir un troisième quartile Q3 inférieur ou égal à 28 min.",
+        "Rapido : Q3 = 27 min, et 27 < 28. Au moins les trois quarts de ses livraisons ont duré 27 min ou moins, donc 28 min ou moins.",
+        "Bella : Q3 = 32 min. Comme Q3 est la plus petite valeur qui atteint les trois quarts, moins des trois quarts des livraisons ont duré moins de 32 min, donc 28 min ou moins.",
+        "Seule Rapido convient : réponse **c**."
+      ],
+      "hint": "Quelle valeur de la boîte partage les données en trois quarts et un quart ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
+}

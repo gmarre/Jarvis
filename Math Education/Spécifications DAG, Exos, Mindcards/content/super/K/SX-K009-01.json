@@ -1,0 +1,144 @@
+{
+  "id": "SX-K009-01",
+  "skill_id": "K009",
+  "skill_ids": [
+    "K009",
+    "K039",
+    "B045"
+  ],
+  "school_level": "4e",
+  "title": "La classe de neige",
+  "contexte": "Les 25 élèves de 4e B passent six jours en classe de neige, dans une station située à 1 850 m d'altitude. Chaque matin à 8 h, leur professeur relève la température devant le chalet, en degrés Celsius :\n\nlundi : −5,5 ; mardi : −2 ; mercredi : 1 ; jeudi : −8,5 ; vendredi : 3,5 ; samedi : −0,5.\n\nLe samedi après-midi, chaque élève compte le nombre de descentes qu'il a faites sur la piste bleue. Le diagramme en bâtons ci-dessous donne le résultat.\n\nLe forfait de remontées mécaniques a coûté 32 € par élève pour la semaine. Les élèves skient en trois groupes de niveau, encadrés chacun par un moniteur, de 9 h à 12 h puis de 14 h à 16 h 30.",
+  "image": "figures/SX-K009-01",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Combien d'élèves ont fait exactement 6 descentes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9,
+        "accepted": [
+          "9 élèves",
+          "neuf élèves",
+          "neuf"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On cherche la valeur 6 sous l'axe horizontal, puis on lit la hauteur de son bâton sur l'axe vertical.",
+        "Le bâton de la valeur 6 monte jusqu'à 9 : **9 élèves** ont fait exactement 6 descentes."
+      ],
+      "hint": "Repère la valeur 6 sous l'axe horizontal."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K009",
+      "statement": "Quelle est l'étendue des six températures relevées à 8 h ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12,
+        "unit": "°C",
+        "accepted": [
+          "12 °C",
+          "12 degrés",
+          "12°C"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'étendue est la différence entre la plus grande et la plus petite valeur.",
+        "La plus grande température est 3,5 °C (vendredi). La plus petite est −8,5 °C (jeudi) : de tous les nombres négatifs de la liste, c'est le plus éloigné de zéro.",
+        "Étendue : 3,5 − (−8,5) = 3,5 + 8,5 = 12.",
+        "L'étendue des températures est **12 °C**. Soustraire −8,5, c'est ajouter 8,5."
+      ],
+      "hint": "Repère la plus grande et la plus petite température, puis attention au signe en soustrayant."
+    },
+    {
+      "key": "q3",
+      "skill_id": "B045",
+      "statement": "De combien de degrés la température relevée à 8 h a-t-elle augmenté entre le lundi et le mercredi ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6.5,
+        "unit": "°C",
+        "accepted": [
+          "6,5 °C",
+          "6,5 degrés",
+          "6,5°C",
+          "13/2"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'augmentation est la différence entre la température d'arrivée, celle du mercredi, et celle de départ, celle du lundi.",
+        "Mercredi : 1 °C ; lundi : −5,5 °C. Différence : 1 − (−5,5) = 1 + 5,5 = 6,5.",
+        "La température a augmenté de **6,5 degrés**. Calculer 5,5 − 1 = 4,5, c'est oublier le signe de −5,5."
+      ],
+      "hint": "Soustrais la température du lundi à celle du mercredi, en faisant attention au signe."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K009",
+      "statement": "La même semaine, deux autres classes ont relevé leurs températures à 8 h, dans d'autres stations : celles de la 4e A sont allées de −3 °C à 5 °C, celles de la 4e C de −7 °C à 0,5 °C. Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Les températures de la 4e A sont plus dispersées, car l'écart entre leur plus haute et leur plus basse valeur est plus grand.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Les températures de la 4e C sont plus dispersées, car leur plus basse valeur est la plus froide.",
+          "misconception": "La plus petite valeur seule ne mesure pas la dispersion : on compare les étendues, 8 °C pour la 4e A et 7,5 °C pour la 4e C."
+        },
+        {
+          "key": "c",
+          "text": "Les deux séries sont aussi dispersées, car toutes deux vont d'une température négative à une température positive.",
+          "misconception": "Aller du négatif au positif ne dit rien de la dispersion : les étendues, 8 °C et 7,5 °C, sont différentes."
+        },
+        {
+          "key": "d",
+          "text": "Les températures de la 4e C sont plus dispersées, car −7 et 0,5 sont plus éloignés de zéro que −3 et 5.",
+          "misconception": "On compare les étendues, pas les distances à zéro ; et 5 est plus loin de zéro que 0,5. Étendues : 8 °C pour la 4e A, 7,5 °C pour la 4e C."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'étendue mesure la dispersion d'une série : plus elle est grande, plus les valeurs sont étalées.",
+        "Étendue de la 4e A : 5 − (−3) = 5 + 3 = 8 °C. Étendue de la 4e C : 0,5 − (−7) = 0,5 + 7 = 7,5 °C.",
+        "8 > 7,5 : les températures de la 4e A sont les plus dispersées. La phrase juste est la **a**."
+      ],
+      "hint": "Calcule l'écart entre la plus haute et la plus basse température de chaque classe."
+    },
+    {
+      "key": "q5",
+      "skill_id": "K009",
+      "statement": "Quelle est l'étendue du nombre de descentes faites par les élèves ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4,
+        "accepted": [
+          "4 descentes",
+          "quatre descentes",
+          "quatre"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "L'étendue se calcule avec les valeurs, c'est-à-dire les nombres de descentes écrits sous l'axe, et non avec les hauteurs des bâtons, qui sont des nombres d'élèves.",
+        "Les valeurs 3 et 9 n'ont aucun bâton : aucun élève n'a fait 3 ni 9 descentes, elles ne font pas partie de la série.",
+        "La plus petite valeur de la série est 4 descentes, la plus grande 8 descentes.",
+        "Étendue : 8 − 4 = **4 descentes**."
+      ],
+      "hint": "Quelles valeurs ont vraiment un bâton ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
+}

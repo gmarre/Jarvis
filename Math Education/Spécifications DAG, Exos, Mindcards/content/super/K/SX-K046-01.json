@@ -1,0 +1,144 @@
+{
+  "id": "SX-K046-01",
+  "skill_id": "K046",
+  "skill_ids": [
+    "K046",
+    "K042",
+    "K005",
+    "E036"
+  ],
+  "school_level": "4e",
+  "title": "Qui ira au cross départemental ?",
+  "contexte": "Le collège peut envoyer une seule coureuse de 4e au cross départemental, une course de 2 400 m organisée à 35 km du collège. Le professeur d'EPS a chronométré trois candidates sur 1 000 m, à chaque séance d'entraînement. Voici leurs temps, en secondes :\n\nMaëlle : 249 ; 263 ; 251 ; 266 ; 241\n\nZoé : 256 ; 250 ; 258 ; 252 ; 254\n\nInès : 257 ; 253 ; 259 ; 254 (malade, elle a manqué la cinquième séance)\n\nSa règle : parmi les coureuses dont le temps moyen sur cinq séances est d'au plus 254 s, il choisit la plus régulière, celle dont l'étendue des temps est la plus petite.\n\nL'an dernier, 120 coureuses de 4e avaient pris le départ du cross, et 93 l'avaient terminé.",
+  "image": null,
+  "duree_estimee_min": 18,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K042",
+      "statement": "Combien des cinq temps de Maëlle sont inférieurs à 250 s ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2,
+        "accepted": [
+          "2 temps",
+          "deux temps",
+          "deux"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On compare chaque temps de Maëlle à 250 : 249 et 241 sont plus petits ; 263, 251 et 266 sont plus grands.",
+        "**2 temps** de Maëlle sont inférieurs à 250 s."
+      ],
+      "hint": "Compare chacun des cinq temps de Maëlle à 250."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K005",
+      "statement": "Quel est le temps moyen d'Inès sur ses quatre premières séances ?",
+      "type": "numerique",
+      "answer": {
+        "value": 255.75,
+        "unit": "s",
+        "accepted": [
+          "255,75 s",
+          "255,75 secondes",
+          "1023/4"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Somme des quatre temps d'Inès : 257 + 253 + 259 + 254 = 1 023.",
+        "Elle a couru 4 fois : 1 023 ÷ 4 = 255,75.",
+        "Le temps moyen d'Inès sur ses quatre premières séances est **255,75 s**."
+      ],
+      "hint": "Additionne les temps d'Inès, puis divise par le nombre de séances où elle a couru."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K046",
+      "statement": "Quel temps Inès doit-elle réaliser à sa cinquième séance pour que son temps moyen sur les cinq séances soit exactement 254 s ?",
+      "type": "numerique",
+      "answer": {
+        "value": 247,
+        "unit": "s",
+        "accepted": [
+          "247 s",
+          "247 secondes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Un temps moyen de 254 s sur 5 séances, c'est une somme de 254 × 5 = 1 270 s.",
+        "Ses quatre premiers temps font déjà 257 + 253 + 259 + 254 = 1 023 s.",
+        "Il manque 1 270 − 1 023 = 247 : Inès doit courir en **247 s**.",
+        "Contrôle : (1 023 + 247) ÷ 5 = 1 270 ÷ 5 = 254."
+      ],
+      "hint": "Quelle doit être la somme des cinq temps pour obtenir ce temps moyen ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "E036",
+      "statement": "L'an dernier, quel pourcentage des coureuses de 4e qui avaient pris le départ du cross l'avaient terminé ?",
+      "type": "numerique",
+      "answer": {
+        "value": 77.5,
+        "unit": "%",
+        "accepted": [
+          "77,5 %",
+          "77,5%",
+          "77,5 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La part des coureuses qui ont terminé est le quotient 93 ÷ 120.",
+        "93 ÷ 120 = 0,775, et 0,775 × 100 = 77,5.",
+        "**77,5 %** des coureuses parties avaient terminé le cross."
+      ],
+      "hint": "Divise le nombre de coureuses arrivées par le nombre de coureuses parties."
+    },
+    {
+      "key": "q5",
+      "skill_id": "K046",
+      "statement": "Inès court finalement sa cinquième séance en 256 s. Avec la règle du professeur, quelle coureuse est choisie ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Maëlle, car elle a réalisé le meilleur temps, 241 s.",
+          "misconception": "Un seul bon temps ne suffit pas : la règle demande le temps moyen, puis l'étendue ; celle de Maëlle, 25 s, est bien plus grande que celle de Zoé, 8 s."
+        },
+        {
+          "key": "b",
+          "text": "Inès, car ses cinq temps sont les plus réguliers.",
+          "misconception": "Ses temps sont bien les plus réguliers (étendue 259 − 253 = 6 s), mais son temps moyen, 255,8 s, dépasse 254 s : la règle l'écarte d'abord."
+        },
+        {
+          "key": "c",
+          "text": "Maëlle ou Zoé, indifféremment, car elles ont le même temps moyen.",
+          "misconception": "Conclure sur un seul indicateur ne suffit pas : à temps moyen égal, la règle départage par l'étendue, 25 s pour Maëlle et 8 s pour Zoé."
+        },
+        {
+          "key": "d",
+          "text": "Zoé, car elle respecte le temps moyen demandé et a la plus petite étendue parmi les coureuses qui le respectent.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Temps moyens sur cinq séances : Maëlle, (249 + 263 + 251 + 266 + 241) ÷ 5 = 1 270 ÷ 5 = 254 s ; Zoé, (256 + 250 + 258 + 252 + 254) ÷ 5 = 1 270 ÷ 5 = 254 s ; Inès, (1 023 + 256) ÷ 5 = 1 279 ÷ 5 = 255,8 s.",
+        "Inès dépasse 254 s : elle n'est pas retenue. Maëlle et Zoé ont exactement 254 s : elles restent.",
+        "Étendues : Maëlle, 266 − 241 = 25 s ; Zoé, 258 − 250 = 8 s.",
+        "Zoé a la plus petite étendue des deux : elle est la plus régulière et elle est choisie. Réponse **d**."
+      ],
+      "hint": "Applique la règle dans l'ordre : d'abord le temps moyen de chacune, puis l'étendue de celles qui restent."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
+}
