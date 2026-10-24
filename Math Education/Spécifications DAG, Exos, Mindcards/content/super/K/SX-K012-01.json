@@ -1,0 +1,108 @@
+{
+  "id": "SX-K012-01",
+  "skill_id": "K012",
+  "skill_ids": [
+    "K012",
+    "K003",
+    "E036",
+    "K041"
+  ],
+  "school_level": "5e",
+  "title": "La journée d'intégration",
+  "contexte": "Les 124 élèves de 5e du collège ont voté pour choisir l'activité de leur journée d'intégration. Quatre élèves, absents ce jour-là, n'ont pas voté ; chaque votant a choisi une seule activité.\n\nLe car partira à 8 h 15, et la journée coûtera 16 € par élève. Chaque activité occupe toute la journée, et le pique-nique est préparé par la cantine.\n\nPour le journal du collège, Léa a commencé un diagramme circulaire des votes, ci-dessous. Sous le nom de chaque activité, elle a écrit le nombre de votes ; celui de l'équitation n'est pas encore écrit.",
+  "image": "figures/SX-K012-01",
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K003",
+      "statement": "Combien d'élèves ont voté pour l'équitation ?",
+      "type": "numerique",
+      "answer": {
+        "value": 15,
+        "accepted": [
+          "15 élèves",
+          "15 votes",
+          "15 voix"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les absents n'ont pas voté : il y a $124 - 4 = 120$ votants. C'est l'effectif total.",
+        "Les votes écrits sur le diagramme font $46 + 39 + 20 = 105$.",
+        "Équitation : $120 - 105 = 15$. **15 élèves** ont voté pour l'équitation."
+      ],
+      "hint": "Tous les élèves de 5e ont-ils voté ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E036",
+      "statement": "On admet que 120 élèves ont voté. Quel pourcentage des votants a choisi le kayak ?",
+      "type": "numerique",
+      "answer": {
+        "value": 32.5,
+        "unit": "%"
+      },
+      "points": 2,
+      "solution_steps": [
+        "La part des votants qui ont choisi le kayak est le quotient de 39 par 120 : $39 \\div 120 = 0{,}325$.",
+        "On multiplie par 100 pour l'écrire en pourcentage : $0{,}325 \\times 100 = 32{,}5$.",
+        "**32,5 %** des votants ont choisi le kayak."
+      ],
+      "hint": "Divise le nombre de votes pour le kayak par le nombre de votants."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K041",
+      "statement": "On admet que 120 élèves ont voté. Quelle part du disque le secteur de l'escalade occupe-t-il ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "un quart",
+          "misconception": "L'élève confond le quart du disque avec le quatrième secteur : le secteur de l'escalade est le quatrième, mais il est plus petit qu'un quart."
+        },
+        {
+          "key": "b",
+          "text": "un vingtième",
+          "misconception": "L'élève prend le nombre de votes, 20, pour le dénominateur : la part se calcule en comparant 20 au nombre de votants, 120."
+        },
+        {
+          "key": "c",
+          "text": "un sixième",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le disque entier représente les 120 votants ; le secteur de l'escalade en représente 20.",
+        "$20 \\times 6 = 120$ : 20 votants, c'est le sixième des 120 votants.",
+        "Le secteur de l'escalade occupe **un sixième** du disque."
+      ],
+      "hint": "Combien de fois 20 votants faut-il pour faire les 120 votants ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "K012",
+      "statement": "On admet que 120 élèves ont voté. Quelle est la mesure de l'angle du secteur de l'accrobranche ?",
+      "type": "numerique",
+      "answer": {
+        "value": 138,
+        "unit": "°"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le disque entier, 360°, représente les 120 votants. L'angle d'un secteur est proportionnel au nombre de votes.",
+        "Un votant correspond à $360 \\div 120 = 3$ degrés.",
+        "L'accrobranche a 46 votes : $46 \\times 3 = 138$. Le secteur de l'accrobranche mesure **138°**.",
+        "Vérification : les quatre angles, $46 \\times 3 = 138$, $39 \\times 3 = 117$, $15 \\times 3 = 45$, $20 \\times 3 = 60$, font bien $138 + 117 + 45 + 60 = 360$ degrés."
+      ],
+      "hint": "Cherche d'abord combien de degrés représente un seul votant."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Représenter, sur papier ou à l'aide d'un tableur-grapheur, des données sous la forme d'un tableau, d'un diagramme (diagramme en barres, diagramme circulaire) ou d'un graphique cartésien. »"
+}

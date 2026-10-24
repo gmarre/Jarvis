@@ -1,0 +1,99 @@
+{
+  "id": "SX-K003-01",
+  "skill_id": "K003",
+  "skill_ids": [
+    "K003",
+    "D004",
+    "K041"
+  ],
+  "school_level": "5e",
+  "title": "Les œufs de la ferme",
+  "contexte": "Pendant les vacances d'été, Nina passe 15 jours à la ferme de ses grands-parents, qui élèvent 8 poules et 2 chèvres. Chaque matin, elle ramasse les œufs du poulailler et note leur nombre. Voici ses 15 relevés, dans l'ordre des jours :\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline 5 & 7 & 4 & 6 & 5 \\\\ \\hline 6 & 3 & 5 & 7 & 4 \\\\ \\hline 4 & 6 & 7 & 5 & 6 \\\\ \\hline \\end{array}$$\n\nNina a aussi pesé le plus gros œuf du séjour, 71 g, et le plus petit, 48,6 g.\n\nAprès Nina, sa cousine Lou passe 22 jours à la ferme. Elle range ses 22 relevés dans ce tableau d'effectifs, mais deux effectifs ont été effacés :\n\n$$\\begin{array}{|c|c|} \\hline \\text{Œufs ramassés} & \\text{Effectif} \\\\ \\hline 3 & 2 \\\\ \\hline 4 & ? \\\\ \\hline 5 & 6 \\\\ \\hline 6 & ? \\\\ \\hline 7 & 4 \\\\ \\hline \\end{array}$$\n\nLes grands-parents vendent une partie des œufs au marché du samedi, par boîtes de 6. Le diagramme circulaire ci-dessous montre ce que sont devenus tous les œufs pondus pendant l'été : vendus au marché, mangés à la ferme, donnés aux voisins ou cassés.",
+  "image": "figures/SX-K003-01",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K003",
+      "statement": "Combien de matins Nina a-t-elle ramassé exactement 7 œufs ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "accepted": [
+          "3 matins",
+          "3 jours",
+          "3 fois"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On cherche l'effectif de la valeur 7 : le nombre de relevés égaux à 7.",
+        "On parcourt le tableau ligne par ligne en barrant chaque 7 : il y en a un dans chacune des trois lignes, soit $1 + 1 + 1 = 3$.",
+        "Nina a ramassé 7 œufs **3 matins**. Le nombre de poules, 8, ne sert pas ici."
+      ],
+      "hint": "Parcours le tableau ligne par ligne et barre chaque 7 que tu comptes."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D004",
+      "statement": "Quelle est la différence de masse entre le plus gros et le plus petit œuf du séjour ?",
+      "type": "numerique",
+      "answer": {
+        "value": 22.4,
+        "unit": "g"
+      },
+      "points": 2,
+      "solution_steps": [
+        "La différence, c'est la plus grande masse moins la plus petite : $71 - 48{,}6$.",
+        "On pose la soustraction en alignant les virgules, et on écrit 71 sous la forme 71,0 : $71{,}0 - 48{,}6 = 22{,}4$.",
+        "Vérification : $48{,}6 + 22{,}4 = 71$. La différence est de **22,4 g**."
+      ],
+      "hint": "Écris 71 avec un chiffre après la virgule avant de poser la soustraction."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K041",
+      "statement": "Pendant tout l'été, les poules ont pondu 336 œufs. Combien d'œufs ont été donnés aux voisins ?",
+      "type": "numerique",
+      "answer": {
+        "value": 42,
+        "accepted": [
+          "42 œufs",
+          "42 oeufs"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le secteur « Vendus » est la moitié du disque et le secteur « Mangés » en est le quart. Les secteurs « Donnés » et « Cassés », de même taille, remplissent à eux deux le quart qui reste.",
+        "Le secteur « Donnés » est donc la moitié d'un quart du disque, c'est-à-dire le huitième du disque.",
+        "Le huitième de 336 œufs : $336 \\div 8 = 42$. **42 œufs** ont été donnés aux voisins."
+      ],
+      "hint": "Compare la taille du secteur « Donnés » à celle du secteur « Mangés »."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K003",
+      "statement": "Lou se souvient qu'il y a eu 6 matins de plus avec 6 œufs qu'avec 4 œufs. Dans le tableau de Lou, quel est l'effectif de la valeur 6 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "accepted": [
+          "8 matins",
+          "8 jours",
+          "8 fois"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "L'effectif total est le nombre de relevés de Lou : 22.",
+        "Les effectifs connus font $2 + 6 + 4 = 12$. Les valeurs 4 et 6 ont donc, à elles deux, $22 - 12 = 10$ matins.",
+        "La valeur 6 a 6 matins de plus que la valeur 4. Si on retire ces 6 matins, il reste $10 - 6 = 4$ matins, partagés également entre les deux valeurs : $4 \\div 2 = 2$.",
+        "La valeur 4 a l'effectif 2, et la valeur 6 l'effectif $2 + 6 = 8$.",
+        "Vérification : $2 + 2 + 6 + 8 + 4 = 22$, et $8 - 2 = 6$. L'effectif de la valeur 6 est **8**."
+      ],
+      "hint": "Cherche d'abord combien de matins les valeurs 4 et 6 ont à elles deux."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Recueillir et organiser des données. »"
+}

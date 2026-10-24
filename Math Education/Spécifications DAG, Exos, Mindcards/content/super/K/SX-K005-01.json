@@ -1,0 +1,112 @@
+{
+  "id": "SX-K005-01",
+  "skill_id": "K005",
+  "skill_ids": [
+    "K005",
+    "K042",
+    "D004",
+    "K003"
+  ],
+  "school_level": "5e",
+  "title": "La station météo du collège",
+  "contexte": "Le club météo du collège relève chaque matin, à 8 h, la température de l'air en °C, la hauteur de pluie tombée en 24 heures en mm, et la vitesse du vent en km/h. Voici ses relevés d'une semaine de novembre :\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Jour} & \\text{Température} & \\text{Pluie} & \\text{Vent} \\\\ \\hline \\text{lun.} & 9{,}5 & 0 & 15 \\\\ \\hline \\text{mar.} & 11{,}4 & 6{,}5 & 25 \\\\ \\hline \\text{mer.} & 7{,}8 & 12 & 30 \\\\ \\hline \\text{jeu.} & 6 & 0 & 10 \\\\ \\hline \\text{ven.} & 8{,}3 & 2{,}5 & 20 \\\\ \\hline \\text{sam.} & 10{,}6 & 10 & 45 \\\\ \\hline \\text{dim.} & 12{,}5 & 0 & 5 \\\\ \\hline \\end{array}$$\n\nUne hauteur de pluie de 0 mm veut dire qu'il n'a pas plu.\n\nDu 1er au 31 octobre, le club a aussi noté l'état du ciel chaque matin : du soleil 8 matins, de la pluie 11 matins, du brouillard 2 matins, et des nuages tous les autres matins.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K042",
+      "statement": "Pendant cette semaine de novembre, quel jour est-il tombé le plus de pluie ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "dimanche",
+          "misconception": "L'élève lit la colonne des températures : dimanche est le jour le plus chaud (12,5 °C), pas le plus pluvieux."
+        },
+        {
+          "key": "b",
+          "text": "samedi",
+          "misconception": "L'élève lit la colonne du vent (45 km/h samedi) au lieu de celle de la pluie."
+        },
+        {
+          "key": "c",
+          "text": "mardi",
+          "misconception": "L'élève lit 6,5 comme 65 et le croit plus grand que 12 ; or 6,5 < 12."
+        },
+        {
+          "key": "d",
+          "text": "mercredi",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 1,
+      "solution_steps": [
+        "Dans la colonne « Pluie », les hauteurs, en mm, sont 0 ; 6,5 ; 12 ; 0 ; 2,5 ; 10 ; 0.",
+        "La plus grande est 12 mm, car $12 > 10 > 6{,}5 > 2{,}5$ : il est tombé le plus de pluie **mercredi**."
+      ],
+      "hint": "Lis seulement la colonne de la pluie, et compare les parties entières."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D004",
+      "statement": "De combien de degrés la température à 8 h a-t-elle baissé entre mardi et mercredi ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3.6,
+        "unit": "°C"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Mardi, il faisait 11,4 °C ; mercredi, 7,8 °C. La baisse est la différence : $11{,}4 - 7{,}8$.",
+        "On pose la soustraction en alignant les virgules. Dixièmes : 4 − 8 ne se fait pas, on prend une unité, $14 - 8 = 6$ ; unités : $10 - 7 = 3$. On trouve $3{,}6$.",
+        "Vérification : $7{,}8 + 3{,}6 = 11{,}4$. La température a baissé de **3,6 °C**."
+      ],
+      "hint": "Pose la soustraction en alignant les virgules."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K003",
+      "statement": "Pendant combien de matins d'octobre le ciel était-il nuageux ?",
+      "type": "numerique",
+      "answer": {
+        "value": 10,
+        "accepted": [
+          "10 matins",
+          "10 jours"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Du 1er au 31 octobre, il y a 31 matins : l'effectif total de la série est 31.",
+        "Les effectifs connus font $8 + 11 + 2 = 21$.",
+        "Le ciel était nuageux les autres matins : $31 - 21 = 10$. Il était nuageux **10 matins**."
+      ],
+      "hint": "Combien y a-t-il de matins du 1er au 31 octobre ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "K005",
+      "statement": "Quelle est la hauteur moyenne de pluie tombée par jour pendant cette semaine de novembre ? Arrondis au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 4.4,
+        "tolerance": 0.05,
+        "unit": "mm"
+      },
+      "points": 4,
+      "solution_steps": [
+        "La moyenne est la somme des valeurs divisée par le nombre de valeurs. Les jours sans pluie comptent : leur valeur est 0.",
+        "Somme des hauteurs de pluie : $0 + 6{,}5 + 12 + 0 + 2{,}5 + 10 + 0 = 31$ mm.",
+        "Il y a 7 valeurs, une par jour : $31 \\div 7 \\approx 4{,}43$.",
+        "Arrondie au dixième, la hauteur moyenne est **4,4 mm** par jour. Diviser par 4, le nombre de jours de pluie, oublierait les trois jours à 0 mm."
+      ],
+      "hint": "Combien y a-t-il de valeurs dans la colonne de la pluie ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+}

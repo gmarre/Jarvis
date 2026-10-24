@@ -1,0 +1,113 @@
+{
+  "id": "SX-K044-01",
+  "skill_id": "K044",
+  "skill_ids": [
+    "K044",
+    "D003",
+    "K042"
+  ],
+  "school_level": "4e",
+  "title": "Le trimestre de Yanis",
+  "contexte": "En 4e B, la professeure de mathématiques calcule la moyenne du trimestre avec des coefficients : chaque interrogation a le coefficient 1, le devoir surveillé le coefficient 2 et le devoir commun le coefficient 3. Toutes les notes sont sur 20.\n\nCe trimestre, Yanis a eu 9,5 et 14 aux deux interrogations, et 10 au devoir surveillé. Le devoir commun, dernière note du trimestre, aura lieu la semaine prochaine.\n\nAu trimestre dernier, les moyennes de mathématiques de Yanis et de deux amis étaient : Yanis 12,75 ; Lina 12,8 ; Noé 12,09.\n\nLa classe compte 27 élèves. Le diagramme ci-dessous donne les notes des élèves présents au devoir surveillé, qui a duré 55 minutes ; deux élèves étaient absents.",
+  "image": "figures/SX-K044-01",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "D003",
+      "statement": "Au trimestre dernier, lequel des trois amis avait la meilleure moyenne de mathématiques ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Lina",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Yanis",
+          "misconception": "L'élève compare les parties décimales comme des entiers : 75 > 8. Or 12,8 = 12,80 et 80 centièmes > 75 centièmes."
+        },
+        {
+          "key": "c",
+          "text": "Noé",
+          "misconception": "L'élève compare le dernier chiffre écrit : 9 > 8. Or le 9 de 12,09 est un centième, et 12,09 a 0 dixième contre 8 pour 12,8."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 1,
+      "solution_steps": [
+        "Les trois moyennes ont la même partie entière, 12 : on compare les dixièmes.",
+        "12,75 a 7 dixièmes, 12,8 en a 8 et 12,09 en a 0 : $12{,}09 < 12{,}75 < 12{,}8$.",
+        "La meilleure moyenne était celle de **Lina**."
+      ],
+      "hint": "Écris les trois moyennes avec deux chiffres après la virgule avant de les comparer."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K042",
+      "statement": "Combien d'élèves ont obtenu au moins 12 au devoir surveillé ?",
+      "type": "numerique",
+      "answer": {
+        "value": 13,
+        "accepted": [
+          "13 élèves"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "« Au moins 12 » garde la note 12 : on compte les élèves qui ont eu 12, 13, 14, 15 ou 16.",
+        "On lit sur le diagramme, note par note : 4 pour 12, 2 pour 13, 2 pour 14, 2 pour 15, 3 pour 16.",
+        "$4 + 2 + 2 + 2 + 3 = 13$ : **13 élèves** ont obtenu au moins 12."
+      ],
+      "hint": "La note 12 compte-t-elle dans « au moins 12 » ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "K044",
+      "statement": "Quelle est la note moyenne de la classe à ce devoir surveillé ?",
+      "type": "numerique",
+      "answer": {
+        "value": 11.8,
+        "accepted": [
+          "11,8 sur 20",
+          "11,8/20"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Chaque note compte autant de fois que son effectif : on multiplie chaque note par le nombre d'élèves qui l'ont eue.",
+        "Somme des notes : $7 \\times 2 + 8 \\times 1 + 9 \\times 1 + 10 \\times 4 + 11 \\times 4 + 12 \\times 4 + 13 \\times 2 + 14 \\times 2 + 15 \\times 2 + 16 \\times 3$.",
+        "$= 14 + 8 + 9 + 40 + 44 + 48 + 26 + 28 + 30 + 48 = 295$.",
+        "Effectif total : $2 + 1 + 1 + 4 + 4 + 4 + 2 + 2 + 2 + 3 = 25$ élèves présents, soit les 27 élèves de la classe moins les 2 absents.",
+        "Moyenne : $295 \\div 25 = 11{,}8$. La note moyenne de la classe est **11,8**."
+      ],
+      "hint": "Combien d'élèves ont vraiment composé ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "K044",
+      "statement": "Yanis veut obtenir exactement 12 de moyenne au trimestre. Quelle note doit-il avoir au devoir commun ?",
+      "type": "numerique",
+      "answer": {
+        "value": 13.5,
+        "accepted": [
+          "13,5 sur 20",
+          "13,5/20"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Somme des coefficients : $1 + 1 + 2 + 3 = 7$. Pour une moyenne de 12, les notes comptées avec leurs coefficients doivent faire $7 \\times 12 = 84$ points.",
+        "Les notes déjà obtenues comptent : $9{,}5 \\times 1 + 14 \\times 1 + 10 \\times 2 = 9{,}5 + 14 + 20 = 43{,}5$ points.",
+        "Le devoir commun doit apporter $84 - 43{,}5 = 40{,}5$ points ; avec le coefficient 3, la note vaut $40{,}5 \\div 3 = 13{,}5$.",
+        "Vérification : $(43{,}5 + 13{,}5 \\times 3) \\div 7 = (43{,}5 + 40{,}5) \\div 7 = 84 \\div 7 = 12$. Yanis doit avoir **13,5** au devoir commun."
+      ],
+      "hint": "Une note de coefficient 3 compte comme trois notes. Combien de points faut-il en tout pour une moyenne de 12 ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+}

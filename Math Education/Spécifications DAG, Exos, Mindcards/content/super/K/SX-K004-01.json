@@ -1,0 +1,132 @@
+{
+  "id": "SX-K004-01",
+  "skill_id": "K004",
+  "skill_ids": [
+    "K004",
+    "K042",
+    "K003",
+    "E032"
+  ],
+  "school_level": "5e",
+  "title": "Le match de basket",
+  "contexte": "Cette saison, l'équipe de basket des benjamines du collège a joué 6 matchs et en a gagné 4. Chaque match dure quatre périodes de 10 minutes. Pour quatre joueuses, la feuille de statistiques de la saison donne le temps passé sur le terrain, en minutes, le nombre de tirs tentés et le nombre de tirs réussis :\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Joueuse} & \\text{Minutes} & \\text{Tentés} & \\text{Réussis} \\\\ \\hline \\text{Maëlle} & 162 & 42 & 21 \\\\ \\hline \\text{Jade} & 132 & 25 & 17 \\\\ \\hline \\text{Inès} & 198 & 25 & 14 \\\\ \\hline \\text{Clara} & 78 & 10 & 5 \\\\ \\hline \\end{array}$$\n\nUn tir tenté est soit réussi, soit manqué ; les lancers francs ne sont pas comptés dans ce tableau.\n\nPour le prochain match, l'entraîneuse veut confier les tirs décisifs à la joueuse qui réussit la plus grande part de ses tirs.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K042",
+      "statement": "Quelle joueuse a réussi le plus de tirs ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Inès",
+          "misconception": "L'élève lit la colonne des minutes : Inès a joué le plus longtemps (198 min), ce qui ne dit rien du nombre de tirs réussis."
+        },
+        {
+          "key": "b",
+          "text": "Maëlle",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Clara",
+          "misconception": "L'élève cherche la joueuse qui a manqué le moins de tirs (10 − 5 = 5), pas celle qui en a réussi le plus."
+        },
+        {
+          "key": "d",
+          "text": "Jade",
+          "misconception": "L'élève pense à la plus grande part de tirs réussis (17 sur 25) ; la question porte sur le nombre de tirs réussis, et 21 > 17."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 1,
+      "solution_steps": [
+        "Dans la colonne « Réussis », on lit 21 pour Maëlle, 17 pour Jade, 14 pour Inès et 5 pour Clara.",
+        "Le plus grand de ces nombres est 21 : c'est **Maëlle** qui a réussi le plus de tirs."
+      ],
+      "hint": "Lis seulement la colonne des tirs réussis."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K003",
+      "statement": "Combien de tirs ces quatre joueuses ont-elles manqués en tout ?",
+      "type": "numerique",
+      "answer": {
+        "value": 45,
+        "accepted": [
+          "45 tirs",
+          "45 tirs manqués"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Un tir tenté est soit réussi, soit manqué : pour chaque joueuse, tirs manqués = tirs tentés − tirs réussis.",
+        "Maëlle : $42 - 21 = 21$ ; Jade : $25 - 17 = 8$ ; Inès : $25 - 14 = 11$ ; Clara : $10 - 5 = 5$.",
+        "En tout : $21 + 8 + 11 + 5 = 45$. Ces quatre joueuses ont manqué **45 tirs**."
+      ],
+      "hint": "Pour chaque joueuse, compare le nombre de tirs tentés et le nombre de tirs réussis."
+    },
+    {
+      "key": "q3",
+      "skill_id": "E032",
+      "statement": "Au match précédent, la fréquence des tirs réussis de toute l'équipe était 0,52. Quelle écriture est égale à 0,52 ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "5,2 %",
+          "misconception": "L'élève multiplie par 10 au lieu de 100 : 0,52 = 52 centièmes, soit 52 %."
+        },
+        {
+          "key": "b",
+          "text": "0,52 %",
+          "misconception": "L'élève ajoute le symbole % sans multiplier par 100 : 0,52 % vaut 0,0052, cent fois moins que 0,52."
+        },
+        {
+          "key": "c",
+          "text": "52 %",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$\\frac{52}{10}$",
+          "misconception": "L'élève lit 0,52 comme 52 dixièmes ; or 52 dixièmes valent 5,2. Le chiffre 2 est celui des centièmes : 0,52 = 52 centièmes."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "0,52, c'est 52 centièmes : $0{,}52 = \\frac{52}{100}$.",
+        "Un pourcentage est un nombre de centièmes : $\\frac{52}{100}$ s'écrit 52 %.",
+        "L'écriture égale à 0,52 est **52 %**."
+      ],
+      "hint": "Écris 0,52 sous la forme d'un nombre de centièmes."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K004",
+      "statement": "Quelle est la plus grande des fréquences de tirs réussis des quatre joueuses ? Donne-la en pourcentage.",
+      "type": "numerique",
+      "answer": {
+        "value": 68,
+        "unit": "%"
+      },
+      "points": 4,
+      "solution_steps": [
+        "La fréquence des tirs réussis d'une joueuse est le nombre de ses tirs réussis divisé par le nombre de ses tirs tentés.",
+        "Maëlle : $21 \\div 42 = 0{,}5$ ; Jade : $17 \\div 25 = 0{,}68$ ; Inès : $14 \\div 25 = 0{,}56$ ; Clara : $5 \\div 10 = 0{,}5$.",
+        "La plus grande est 0,68, celle de Jade : Jade a réussi moins de tirs que Maëlle (17 contre 21), mais une plus grande part de ses tirs. On compare les fréquences, pas les effectifs.",
+        "$0{,}68 = \\frac{68}{100}$ : la plus grande fréquence est **68 %**."
+      ],
+      "hint": "Pour chaque joueuse, calcule la part de ses tirs tentés qu'elle a réussis."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+}
