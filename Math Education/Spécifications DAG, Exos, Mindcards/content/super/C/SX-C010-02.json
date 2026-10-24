@@ -1,0 +1,138 @@
+{
+  "id": "SX-C010-02",
+  "skill_id": "C010",
+  "skill_ids": [
+    "C010",
+    "E027",
+    "P012"
+  ],
+  "school_level": "5e",
+  "title": "Les bleus de la fresque",
+  "contexte": "Pour la fresque de la cour, trois élèves du club arts plastiques ont chacun inventé une teinte de bleu. Chaque teinte est un mélange de peinture bleue et de peinture blanche, mesurées avec des gobelets doseurs identiques, remplis à ras bord. Le tableau donne les recettes, en nombre de gobelets.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Teinte} & \\text{Bleu} & \\text{Blanc} \\\\ \\hline \\text{Jade} & 3 & 7 \\\\ \\hline \\text{Hugo} & 5 & 7 \\\\ \\hline \\text{Inès} & 4 & 5 \\\\ \\hline \\end{array}$$\n\nPar exemple, la recette de Jade compte 10 gobelets en tout, dont 3 gobelets de peinture bleue : le bleu représente $\\frac{3}{10}$ du mélange. Plus la part de bleu d'une teinte est grande, plus cette teinte est foncée.\n\nUn gobelet doseur contient 15 cL. Le club a reçu 2 bidons de peinture blanche de 3 L chacun. La fresque mesure 8 m de long, et le club se réunit le jeudi à 13 h.\n\nPour l'affiche de l'exposition, les élèves veulent comparer les trois teintes.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E027",
+      "statement": "Pour peindre le ciel de la fresque, le club prépare 48 gobelets de la teinte de Hugo, en suivant sa recette. Combien de gobelets de peinture blanche faut-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 28,
+        "unit": "gobelets",
+        "accepted": [
+          "28 gobelets",
+          "28 gobelets de peinture blanche",
+          "vingt-huit gobelets",
+          "vingt-huit"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La recette de Hugo compte 5 + 7 = 12 gobelets.",
+        "48 gobelets, c'est 4 fois plus que 12 gobelets : $4 \\times 12 = 48$.",
+        "Il faut donc 4 fois plus de peinture blanche que dans la recette : $4 \\times 7 = 28$.",
+        "Il faut **28 gobelets** de peinture blanche."
+      ],
+      "hint": "Combien de gobelets la recette de Hugo compte-t-elle en tout ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P012",
+      "statement": "Combien de gobelets doseurs de peinture blanche le club peut-il remplir avec ses 2 bidons ?",
+      "type": "numerique",
+      "answer": {
+        "value": 40,
+        "unit": "gobelets",
+        "accepted": [
+          "40 gobelets",
+          "40 gobelets de peinture blanche",
+          "quarante gobelets",
+          "quarante"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Un bidon contient 3 L, et 1 L = 100 cL : un bidon contient 300 cL.",
+        "Les 2 bidons contiennent $2 \\times 300 = 600$ cL de peinture blanche.",
+        "Un gobelet contient 15 cL, et $40 \\times 15 = 600$ : le club peut remplir **40 gobelets** de peinture blanche."
+      ],
+      "hint": "Écris d'abord la contenance d'un bidon en centilitres."
+    },
+    {
+      "key": "q3",
+      "skill_id": "C010",
+      "statement": "Laquelle des teintes de Hugo et d'Inès contient la plus grande part de peinture bleue ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La teinte de Hugo",
+          "misconception": "L'élève compare les nombres de gobelets de bleu, 5 contre 4, sans tenir compte du nombre de gobelets de chaque recette : 12 pour Hugo, 9 pour Inès."
+        },
+        {
+          "key": "b",
+          "text": "La teinte d'Inès",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "On ne peut pas les comparer, car les deux recettes n'ont pas le même nombre de gobelets.",
+          "misconception": "L'élève croit qu'on ne compare que des fractions de même dénominateur. Il suffit d'écrire $\\frac{5}{12}$ et $\\frac{4}{9}$ avec un même dénominateur, 36."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "La recette de Hugo compte 5 + 7 = 12 gobelets, dont 5 de bleu : sa part de bleu est $\\frac{5}{12}$.",
+        "La recette d'Inès compte 4 + 5 = 9 gobelets, dont 4 de bleu : sa part de bleu est $\\frac{4}{9}$.",
+        "36 est un multiple de 12 et de 9 : $\\frac{5}{12} = \\frac{15}{36}$ et $\\frac{4}{9} = \\frac{16}{36}$.",
+        "$\\frac{16}{36} > \\frac{15}{36}$ : c'est la teinte d'**Inès** qui contient la plus grande part de peinture bleue."
+      ],
+      "hint": "Combien de gobelets compte chaque recette en tout ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "C010",
+      "statement": "Sur l'affiche, les élèves rangent les trois teintes, de la plus claire à la plus foncée. Quel est le bon ordre ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Hugo, Jade, Inès",
+          "misconception": "L'élève range les teintes du plus grand au plus petit nombre de gobelets en tout (12, 10, 9), en croyant que plus il y a de gobelets, plus la part de bleu est petite : il ne regarde pas les numérateurs."
+        },
+        {
+          "key": "b",
+          "text": "Jade, Inès, Hugo",
+          "misconception": "L'élève range les teintes selon le nombre de gobelets de bleu (3, 4, 5), sans tenir compte du nombre de gobelets de chaque recette."
+        },
+        {
+          "key": "c",
+          "text": "Inès, Hugo, Jade",
+          "misconception": "L'élève compare bien les parts de bleu, $\\frac{3}{10}$, $\\frac{5}{12}$ et $\\frac{4}{9}$, mais il range les teintes de la plus foncée à la plus claire : c'est l'ordre inverse de celui demandé."
+        },
+        {
+          "key": "d",
+          "text": "Jade, Hugo, Inès",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les parts de bleu sont $\\frac{3}{10}$ (Jade), $\\frac{5}{12}$ (Hugo) et $\\frac{4}{9}$ (Inès).",
+        "Jade et Hugo : 60 est un multiple de 10 et de 12 ; $\\frac{3}{10} = \\frac{18}{60}$ et $\\frac{5}{12} = \\frac{25}{60}$, donc la teinte de Jade est plus claire que celle de Hugo.",
+        "Hugo et Inès : 36 est un multiple de 12 et de 9 ; $\\frac{5}{12} = \\frac{15}{36}$ et $\\frac{4}{9} = \\frac{16}{36}$, donc la teinte de Hugo est plus claire que celle d'Inès.",
+        "De la plus claire à la plus foncée : **Jade, Hugo, Inès**."
+      ],
+      "hint": "Compare les teintes deux par deux, en écrivant les parts de bleu avec un même dénominateur."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, Cinquième, Nombres rationnels, Objectifs d'apprentissage : « Comparer des fractions. »"
+}

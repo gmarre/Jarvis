@@ -1,0 +1,122 @@
+{
+  "id": "SX-B040-03",
+  "skill_id": "B040",
+  "skill_ids": [
+    "B040",
+    "D021",
+    "E029"
+  ],
+  "school_level": "6e",
+  "title": "Les bougies de la 6e B",
+  "contexte": "Pour le marché de Noël du collège, les 26 élèves de 6e B fabriquent des bougies parfumées. Le professeur de technologie a commandé un bloc de cire de **4 700 g**. Chaque bougie demande 85 g de cire et une mèche. La cire fond vers 60 °C, et une bougie met deux heures à refroidir.\n\nAu marché, une bougie est vendue 2,35 €. On peut acheter une boîte de 6 bougies à un prix plus avantageux.\n\nAvec l'argent de la vente et une aide du foyer du collège, la classe dispose de **400 €** pour une sortie au planétarium. Une entrée y coûte 13 €. Les 26 élèves seront accompagnés par 3 adultes, qui paient leur entrée comme les élèves. Le planétarium est à dix minutes à pied du collège : il n'y a pas de transport à payer.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "D021",
+      "statement": "Inès achète 6 bougies à l'unité, sans prendre de boîte. Combien paie-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 14.1,
+        "unit": "€",
+        "accepted": [
+          "14,10 €",
+          "14,1 €",
+          "14 € 10",
+          "14,10 euros",
+          "14 euros 10"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une bougie coûte 2,35 € : on calcule $2{,}35 \\times 6$.",
+        "On pose : $5 \\times 6 = 30$, on écrit 0 et on retient 3 ; $3 \\times 6 = 18$, plus 3, font 21, on écrit 1 et on retient 2 ; $2 \\times 6 = 12$, plus 2, font 14.",
+        "2,35 a deux chiffres après la virgule, le résultat aussi : 14,10.",
+        "Inès paie **14,10 €**."
+      ],
+      "hint": "Combien de fois le prix d'une bougie Inès paie-t-elle ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E029",
+      "statement": "La principale du collège achète 4 boîtes de bougies pour 51,60 €. Combien paierait-elle pour 10 boîtes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 129,
+        "unit": "€",
+        "accepted": [
+          "129 €",
+          "129,00 €",
+          "129 euros",
+          "129€"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "2 boîtes, c'est 2 fois moins que 4 boîtes : elles coûtent $51{,}60 \\div 2 = 25{,}80$ €.",
+        "10 boîtes, c'est 5 fois 2 boîtes : elles coûtent $5 \\times 25{,}80 = 129$ €.",
+        "La principale paierait **129 €** pour 10 boîtes."
+      ],
+      "hint": "Cherche d'abord le prix d'un nombre de boîtes qui permet d'arriver à 10."
+    },
+    {
+      "key": "q3",
+      "skill_id": "B040",
+      "statement": "Les mèches ne manquent pas. Combien de bougies, au plus, les élèves peuvent-ils fabriquer avec le bloc de cire ?",
+      "type": "numerique",
+      "answer": {
+        "value": 55,
+        "unit": "bougies",
+        "accepted": [
+          "55 bougies",
+          "cinquante-cinq"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On cherche combien de fois 85 g il y a dans 4 700 g : c'est la division euclidienne de 4 700 par 85.",
+        "Dans 470 dizaines, 85 va 5 fois : $5 \\times 85 = 425$, il reste 45 dizaines. On abaisse le 0 : dans 450, 85 va 5 fois, $5 \\times 85 = 425$, il reste 25.",
+        "$4\\,700 = 85 \\times 55 + 25$ : le quotient est 55 et le reste 25, plus petit que 85.",
+        "Les élèves fabriquent **55 bougies** ; il reste 25 g de cire, pas assez pour une bougie de plus."
+      ],
+      "hint": "Pose la division euclidienne de 4 700 par 85."
+    },
+    {
+      "key": "q4",
+      "skill_id": "B040",
+      "statement": "La classe peut-elle payer l'entrée au planétarium des 26 élèves et des 3 adultes avec ses 400 € ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Non : la division de 400 par 13 ne tombe pas juste, il reste 10 €.",
+          "misconception": "L'élève croit qu'un reste empêche de payer. Or le reste, 10 €, est l'argent qui reste une fois payées 30 entrées : 30 entrées suffisent pour 29 personnes."
+        },
+        {
+          "key": "b",
+          "text": "Oui : 400 € paient 30 entrées, et il en faut 29.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Non : 400 € ne paient que les 26 entrées des élèves.",
+          "misconception": "L'élève s'arrête à $26 \\times 13 = 338$ €, sans voir qu'il reste 62 €, de quoi payer 4 entrées de plus : 400 € paient 30 entrées."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Il faut payer $26 + 3 = 29$ entrées.",
+        "On pose la division euclidienne de 400 par 13 : $400 = 13 \\times 30 + 10$. Avec 400 €, on paie 30 entrées et il reste 10 €.",
+        "30 entrées, c'est plus que les 29 entrées nécessaires.",
+        "**Oui** : 400 € paient 30 entrées, et il en faut 29."
+      ],
+      "hint": "Combien d'entrées faut-il payer en tout ? Combien d'entrées 400 € permettent-ils de payer ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Résoudre des problèmes mettant en jeu des divisions euclidiennes »"
+}

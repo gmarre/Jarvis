@@ -1,0 +1,99 @@
+{
+  "id": "SX-D026-04",
+  "skill_id": "D026",
+  "skill_ids": [
+    "D026",
+    "A027",
+    "L006"
+  ],
+  "school_level": "5e",
+  "title": "Le stand de la boule gagnante",
+  "contexte": "À la kermesse de l'école, le samedi 20 juin, l'association des parents tient le stand « La boule gagnante ». Dans une urne, il y a 60 boules identiques, numérotées de 1 à 60. À chaque partie, le joueur tire une boule au hasard, lit son numéro, puis la remet dans l'urne.\n\nSi le numéro tiré est un multiple de 7, le joueur gagne un sachet de bonbons.\nSi le numéro tiré est à la fois un multiple de 6 et un multiple de 15, il gagne une peluche.\n\nUne partie coûte 0,60 €. En fin de journée, le stand a encaissé 43,20 €, uniquement avec les parties jouées.\n\nPour les lots, l'association a acheté 2,1 kg de bonbons, qu'elle a répartis en sachets de 0,075 kg chacun. Le stand voisin vend des crêpes à 2 € pièce.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A027",
+      "statement": "Quels numéros font gagner une peluche ? Écris-les séparés par des points-virgules.",
+      "type": "texte",
+      "answer": {
+        "value": "30 ; 60",
+        "forme": "solutions"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les multiples de 15 jusqu'à 60 sont 15 ; 30 ; 45 ; 60.",
+        "Parmi eux, 30 et 60 sont pairs et dans la table de 6 : 30 = 6 × 5 et 60 = 6 × 10 ; 15 et 45 sont impairs, ce ne sont pas des multiples de 6.",
+        "Les numéros qui font gagner une peluche sont **30 ; 60**."
+      ],
+      "hint": "Écris les multiples de 15 jusqu'à 60, puis garde ceux qui sont en même temps des multiples de 6."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L006",
+      "statement": "Quelle est la probabilité qu'un joueur gagne un sachet de bonbons lors d'une partie ?",
+      "type": "numerique",
+      "answer": {
+        "value": "8/60",
+        "accepted": [
+          "2/15",
+          "4/30"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les 60 boules sont identiques et tirées au hasard : elles ont toutes la même probabilité d'être tirées.",
+        "Les multiples de 7 jusqu'à 60 sont 7 ; 14 ; 21 ; 28 ; 35 ; 42 ; 49 ; 56 : il y en a 8.",
+        "La probabilité de gagner un sachet de bonbons est $\\frac{8}{60}$."
+      ],
+      "hint": "Compte les multiples de 7 parmi les numéros de 1 à 60."
+    },
+    {
+      "key": "q3",
+      "skill_id": "D026",
+      "statement": "Combien de parties ont été jouées au stand ce jour-là ?",
+      "type": "numerique",
+      "answer": {
+        "value": 72,
+        "unit": "parties",
+        "accepted": [
+          "72 parties",
+          "soixante-douze"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Chaque partie rapporte 0,60 €. On cherche combien de fois 0,60 € il y a dans 43,20 € : on calcule $43{,}2 \\div 0{,}6$.",
+        "On multiplie le dividende et le diviseur par 10, ce qui ne change pas le quotient : $43{,}2 \\div 0{,}6 = 432 \\div 6$.",
+        "$6 \\times 72 = 432$, donc le quotient est 72.",
+        "**72 parties** ont été jouées."
+      ],
+      "hint": "Rends le diviseur entier sans changer le quotient."
+    },
+    {
+      "key": "q4",
+      "skill_id": "D026",
+      "statement": "Combien de sachets de bonbons l'association a-t-elle préparés ?",
+      "type": "numerique",
+      "answer": {
+        "value": 28,
+        "unit": "sachets",
+        "accepted": [
+          "28 sachets",
+          "vingt-huit"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On cherche combien de fois 0,075 kg il y a dans 2,1 kg : on calcule $2{,}1 \\div 0{,}075$.",
+        "On multiplie le dividende et le diviseur par 1 000, ce qui ne change pas le quotient : $2{,}1 \\div 0{,}075 = 2\\,100 \\div 75$.",
+        "$75 \\times 28 = 2\\,100$, donc le quotient est 28.",
+        "L'association a préparé **28 sachets**."
+      ],
+      "hint": "Par quel nombre faut-il multiplier 0,075 pour obtenir un nombre entier ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations, Objectifs d'apprentissage : « Diviser par un nombre décimal. »"
+}

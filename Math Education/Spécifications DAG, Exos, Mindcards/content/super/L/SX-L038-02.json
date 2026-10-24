@@ -1,0 +1,123 @@
+{
+  "id": "SX-L038-02",
+  "skill_id": "L038",
+  "skill_ids": [
+    "L038",
+    "K039",
+    "D009"
+  ],
+  "school_level": "5e",
+  "title": "Le sachet de bonbons",
+  "contexte": "À la sortie du collège, Lina achète à la boulangerie un sachet de 30 bonbons, tous de la même forme et de la même taille. Le sachet pèse 250 g et coûte 2,35 €. Le tableau donne le nombre de bonbons de chaque parfum.\n\n$$\\begin{array}{|l|c|} \\hline \\text{Parfum} & \\text{Nombre de bonbons} \\\\ \\hline \\text{Fraise} & 13 \\\\ \\hline \\text{Citron} & 12 \\\\ \\hline \\text{Menthe} & 2 \\\\ \\hline \\text{Cassis} & 2 \\\\ \\hline \\text{Orange} & 1 \\\\ \\hline \\end{array}$$\n\nSans regarder, Lina plonge la main dans le sachet et prend un bonbon au hasard : chaque bonbon a la même probabilité d'être pris. Elle espère tomber sur un bonbon à la fraise, son parfum préféré.\n\nLina partagera ensuite les autres bonbons avec son petit frère.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Dans le tableau, combien de bonbons au citron le sachet contient-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12,
+        "unit": "bonbons",
+        "accepted": [
+          "12 bonbons",
+          "douze",
+          "douze bonbons"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On cherche la ligne « Citron » dans le tableau.",
+        "Elle indique **12** bonbons au citron."
+      ],
+      "hint": "Cherche la ligne du citron."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D009",
+      "statement": "Pour connaître le prix d'un bonbon, Lina tape $2{,}35 \\div 30$ sur sa calculatrice, qui affiche 0,0783333333. Arrondis ce prix au centième d'euro.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.08,
+        "unit": "€",
+        "accepted": [
+          "0,08 €",
+          "0,08",
+          "8 centimes",
+          "0,08 euro"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le chiffre des centièmes de 0,0783333333 est 7, et celui des millièmes est 8.",
+        "0,0783333333 est compris entre 0,07 et 0,08. Son chiffre des millièmes, 8, est 5 ou plus : il est plus proche de 0,08.",
+        "Arrondi au centième d'euro, un bonbon coûte **0,08 €**."
+      ],
+      "hint": "Encadre ce nombre entre deux nombres qui ont deux chiffres après la virgule."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L038",
+      "statement": "Quelle est la probabilité que Lina prenne un bonbon au citron ? Donne-la en pourcentage.",
+      "type": "numerique",
+      "answer": {
+        "value": 40,
+        "unit": "%",
+        "accepted": [
+          "40 %",
+          "40%",
+          "40 pour cent"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le sachet contient 30 bonbons, qui ont tous la même probabilité d'être pris ; 12 sont au citron.",
+        "La probabilité de prendre un bonbon au citron est $\\frac{12}{30}$.",
+        "Pour l'écrire en pourcentage, on calcule $12 \\div 30 = 0{,}4$, et $0{,}4 = \\frac{40}{100}$.",
+        "La probabilité est de **40 %**."
+      ],
+      "hint": "Combien de bonbons au citron y a-t-il, sur combien de bonbons en tout ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "L038",
+      "statement": "Sur une échelle de probabilité graduée de 0 à 1, où se place l'évènement « Lina prend un bonbon à la fraise » ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Entre 0 et 0,25",
+          "misconception": "L'élève compte 5 parfums et croit que chacun a une chance sur cinq, soit 0,2. Les parfums n'ont pas la même probabilité : il n'y a pas le même nombre de bonbons de chaque parfum."
+        },
+        {
+          "key": "b",
+          "text": "Entre 0,25 et 0,5",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Entre 0,5 et 0,75",
+          "misconception": "L'élève calcule la probabilité de ne pas prendre un bonbon à la fraise, $\\frac{17}{30}$, environ 0,57, au lieu de celle de l'évènement demandé."
+        },
+        {
+          "key": "d",
+          "text": "Entre 0,75 et 1",
+          "misconception": "L'élève divise le nombre de bonbons à la fraise par le nombre des autres bonbons : $\\frac{13}{17}$, environ 0,76. Il faut diviser par le nombre total de bonbons, 30."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "13 bonbons sur 30 sont à la fraise : la probabilité est $\\frac{13}{30}$.",
+        "Le quart des 30 bonbons, c'est 7,5 bonbons, et la moitié, 15 bonbons. 13 est compris entre 7,5 et 15 : la probabilité est comprise entre $\\frac{1}{4} = 0{,}25$ et $\\frac{1}{2} = 0{,}5$.",
+        "L'évènement se place **entre 0,25 et 0,5**."
+      ],
+      "hint": "Compare le nombre de bonbons à la fraise au quart et à la moitié du sachet."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Automatismes : « Donner la probabilité sous diverses formes (fraction, décimale, pourcentage) pour les cinq premiers évènements ci-dessus. »"
+}

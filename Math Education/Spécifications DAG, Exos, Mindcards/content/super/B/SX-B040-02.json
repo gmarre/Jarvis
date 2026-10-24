@@ -1,0 +1,110 @@
+{
+  "id": "SX-B040-02",
+  "skill_id": "B040",
+  "skill_ids": [
+    "B040",
+    "K039",
+    "P014"
+  ],
+  "school_level": "6e",
+  "title": "La journée du sport",
+  "contexte": "Le jeudi 21 mai, le collège Victor-Hugo organise sa journée du sport. Chaque élève a choisi une seule activité. Le tableau donne, pour chaque activité, le nombre d'élèves inscrits et la durée d'une séance.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Activité} & \\text{Inscrits} & \\text{Séance} \\\\ \\hline \\text{Football} & 247 & 14\\,\\text{min} \\\\ \\hline \\text{Natation} & 186 & 40\\,\\text{min} \\\\ \\hline \\text{Escalade} & 92 & 25\\,\\text{min} \\\\ \\hline \\text{Danse} & 143 & 50\\,\\text{min} \\\\ \\hline \\end{array}$$\n\nAu football, les élèves forment des équipes de 11 joueurs ; ceux qui restent arbitrent les matchs.\n\nÀ la piscine, les nageurs passent par groupes de 23 au plus, les uns après les autres. Entre deux groupes, on laisse 12 minutes pour faire sortir un groupe et entrer le suivant.\n\nLa remise des coupes aura lieu à 16 h 30.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Combien d'élèves de plus ont choisi le football plutôt que la danse ?",
+      "type": "numerique",
+      "answer": {
+        "value": 104,
+        "unit": "élèves",
+        "accepted": [
+          "104 élèves",
+          "104 de plus",
+          "104 élèves de plus"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le tableau donne 247 inscrits au football et 143 à la danse.",
+        "On calcule l'écart : $247 - 143 = 104$.",
+        "**104 élèves** de plus ont choisi le football."
+      ],
+      "hint": "Cherche les deux nombres d'inscrits à comparer dans le tableau."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P014",
+      "statement": "Le premier groupe de nageurs entre dans l'eau à 8 h 55. À quelle heure le deuxième groupe sort-il de l'eau ?",
+      "type": "texte",
+      "answer": {
+        "value": "10 h 27",
+        "accepted": [
+          "10h27",
+          "10:27",
+          "10 h 27 min",
+          "10 heures 27",
+          "10 heures 27 minutes",
+          "à 10 h 27"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une séance de natation dure 40 minutes (tableau) : le premier groupe sort à 8 h 55 + 40 min = 9 h 35.",
+        "On laisse 12 minutes : le deuxième groupe entre dans l'eau à 9 h 47.",
+        "Il nage 40 minutes : 9 h 47 + 40 min = 10 h 27.",
+        "Le deuxième groupe sort de l'eau à **10 h 27**."
+      ],
+      "hint": "Trace un axe du temps : séance, pause, séance."
+    },
+    {
+      "key": "q3",
+      "skill_id": "B040",
+      "statement": "Combien d'équipes de football complètes les inscrits peuvent-ils former ?",
+      "type": "numerique",
+      "answer": {
+        "value": 22,
+        "unit": "équipes",
+        "accepted": [
+          "22 équipes",
+          "vingt-deux"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On cherche combien de fois 11 joueurs il y a dans 247 joueurs : c'est la division euclidienne de 247 par 11.",
+        "Dans 24 dizaines, 11 va 2 fois : $2 \\times 11 = 22$, il reste 2 dizaines. On abaisse le 7 : dans 27, 11 va 2 fois, $2 \\times 11 = 22$, il reste 5.",
+        "$247 = 11 \\times 22 + 5$ : le quotient est 22 et le reste 5, plus petit que 11.",
+        "Les inscrits forment **22 équipes** complètes ; les 5 élèves qui restent arbitrent."
+      ],
+      "hint": "Pose la division euclidienne de 247 par 11."
+    },
+    {
+      "key": "q4",
+      "skill_id": "B040",
+      "statement": "Combien de groupes de nageurs faut-il, au minimum, pour que tous les inscrits à la natation nagent ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9,
+        "unit": "groupes",
+        "accepted": [
+          "9 groupes",
+          "neuf",
+          "neuf groupes"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le tableau donne 186 inscrits à la natation, par groupes de 23 au plus.",
+        "On pose la division euclidienne de 186 par 23 : $23 \\times 8 = 184$ et $23 \\times 9 = 207$, trop grand. Le quotient est 8 et le reste $186 - 184 = 2$.",
+        "$186 = 23 \\times 8 + 2$ : 8 groupes complets ne suffisent pas, il reste 2 nageurs.",
+        "Ces 2 nageurs forment un groupe de plus : il faut **9 groupes**, au minimum."
+      ],
+      "hint": "Après les groupes complets, reste-t-il des nageurs ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Résoudre des problèmes mettant en jeu des divisions euclidiennes »"
+}

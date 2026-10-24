@@ -1,0 +1,134 @@
+{
+  "id": "SX-L002-03",
+  "skill_id": "L002",
+  "skill_ids": [
+    "L002",
+    "P020",
+    "K039"
+  ],
+  "school_level": "5e",
+  "title": "Le premier relayeur",
+  "contexte": "Le club de natation prépare un relais. Pour choisir le nageur qui partira en premier, l'entraîneur écrit le prénom de chacun des 6 nageurs sur un papier, plie les 6 papiers de la même façon et les met dans un sac. Puis il tire un papier au hasard.\n\nLe tableau donne le meilleur temps de chaque nageur au 50 m nage libre.\n\n$$\\begin{array}{|l|c|} \\hline \\text{Nageur} & \\text{Temps au 50 m} \\\\ \\hline \\text{Inès} & 52\\text{ s} \\\\ \\hline \\text{Malo} & 1\\text{ min }04\\text{ s} \\\\ \\hline \\text{Sofia} & 47\\text{ s} \\\\ \\hline \\text{Yanis} & 1\\text{ min }11\\text{ s} \\\\ \\hline \\text{Lou} & 58\\text{ s} \\\\ \\hline \\text{Nathan} & 1\\text{ min }02\\text{ s} \\\\ \\hline \\end{array}$$\n\nLe relais se nage dimanche matin, à la piscine municipale, devant les familles. Le club compte 23 licenciés en tout.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P020",
+      "statement": "Combien de secondes Yanis met-il pour nager le 50 m ?",
+      "type": "numerique",
+      "answer": {
+        "value": 71,
+        "unit": "s",
+        "accepted": [
+          "71 s",
+          "71 secondes",
+          "soixante et onze secondes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1 min = 60 s.",
+        "1 min 11 s = 60 s + 11 s = 71 s.",
+        "Yanis nage le 50 m en **71 secondes**."
+      ],
+      "hint": "Combien de secondes y a-t-il dans une minute ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "K039",
+      "statement": "Quel nageur a réalisé le meilleur temps au 50 m ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Sofia",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Yanis",
+          "misconception": "L'élève croit que le plus grand temps est le meilleur. En natation, le meilleur temps est le plus petit."
+        },
+        {
+          "key": "c",
+          "text": "Nathan",
+          "misconception": "L'élève choisit le temps où il lit les plus petits nombres, 1 min 02 s, en oubliant qu'une minute vaut 60 s : 1 min 02 s, c'est 62 s, plus que 47 s."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 2,
+      "solution_steps": [
+        "En natation, le meilleur temps est le plus petit.",
+        "Malo, Yanis et Nathan mettent plus d'une minute ; Inès, Sofia et Lou, moins d'une minute.",
+        "Parmi 52 s, 47 s et 58 s, le plus petit temps est 47 s : **Sofia** a réalisé le meilleur temps."
+      ],
+      "hint": "En natation, le meilleur temps est-il le plus grand ou le plus petit ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "L002",
+      "statement": "Combien d'issues réalisent l'évènement « le meilleur temps du premier relayeur est inférieur à une minute » ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "accepted": [
+          "3 issues",
+          "trois",
+          "trois issues",
+          "3 nageurs"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Une issue est le prénom tiré : il y a 6 issues, une par nageur.",
+        "1 min = 60 s. Les meilleurs temps d'Inès (52 s), de Sofia (47 s) et de Lou (58 s) sont inférieurs à une minute ; ceux de Malo, Yanis et Nathan dépassent une minute.",
+        "L'évènement est réalisé par **3 issues** : Inès, Sofia et Lou."
+      ],
+      "hint": "Pour chaque nageur, compare son temps à 60 s."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L002",
+      "statement": "Lequel de ces évènements est impossible ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "« Le meilleur temps du premier relayeur dépasse 70 s »",
+          "misconception": "L'élève ne convertit pas 1 min 11 s en secondes. Le meilleur temps de Yanis est 71 s, plus de 70 s : l'évènement est possible."
+        },
+        {
+          "key": "b",
+          "text": "« Le meilleur temps du premier relayeur dépasse une minute »",
+          "misconception": "L'élève compare les nombres écrits (1 contre 47, 52 ou 58) et croit qu'aucun temps ne dépasse une minute. Les meilleurs temps de Malo, Yanis et Nathan dépassent une minute : l'évènement est possible."
+        },
+        {
+          "key": "c",
+          "text": "« Le premier relayeur est Malo »",
+          "misconception": "L'élève confond « peu probable » et « impossible » : le papier de Malo est dans le sac, il peut être tiré."
+        },
+        {
+          "key": "d",
+          "text": "« Le meilleur temps du premier relayeur est inférieur à 45 s »",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Un évènement est impossible quand aucune issue ne le réalise.",
+        "Le plus petit des meilleurs temps est celui de Sofia, 47 s : aucun nageur n'a un meilleur temps inférieur à 45 s. L'évènement d est impossible.",
+        "L'évènement a est réalisé par Yanis (1 min 11 s = 71 s), b par Malo, Yanis et Nathan, c par Malo : ils sont possibles.",
+        "L'évènement impossible est le **d**."
+      ],
+      "hint": "Pour chaque évènement, cherche un nageur qui le réalise."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement. »"
+}

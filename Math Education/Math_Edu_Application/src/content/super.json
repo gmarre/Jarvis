@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 363
+    "total_super": 381
   },
   "super": [
     {
@@ -7371,6 +7371,238 @@
       "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Résoudre des problèmes mettant en jeu des divisions euclidiennes »"
     },
     {
+      "id": "SX-B040-02",
+      "skill_id": "B040",
+      "skill_ids": [
+        "B040",
+        "K039",
+        "P014"
+      ],
+      "school_level": "6e",
+      "title": "La journée du sport",
+      "contexte": "Le jeudi 21 mai, le collège Victor-Hugo organise sa journée du sport. Chaque élève a choisi une seule activité. Le tableau donne, pour chaque activité, le nombre d'élèves inscrits et la durée d'une séance.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Activité} & \\text{Inscrits} & \\text{Séance} \\\\ \\hline \\text{Football} & 247 & 14\\,\\text{min} \\\\ \\hline \\text{Natation} & 186 & 40\\,\\text{min} \\\\ \\hline \\text{Escalade} & 92 & 25\\,\\text{min} \\\\ \\hline \\text{Danse} & 143 & 50\\,\\text{min} \\\\ \\hline \\end{array}$$\n\nAu football, les élèves forment des équipes de 11 joueurs ; ceux qui restent arbitrent les matchs.\n\nÀ la piscine, les nageurs passent par groupes de 23 au plus, les uns après les autres. Entre deux groupes, on laisse 12 minutes pour faire sortir un groupe et entrer le suivant.\n\nLa remise des coupes aura lieu à 16 h 30.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "Combien d'élèves de plus ont choisi le football plutôt que la danse ?",
+          "type": "numerique",
+          "answer": {
+            "value": 104,
+            "unit": "élèves",
+            "accepted": [
+              "104 élèves",
+              "104 de plus",
+              "104 élèves de plus"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le tableau donne 247 inscrits au football et 143 à la danse.",
+            "On calcule l'écart : $247 - 143 = 104$.",
+            "**104 élèves** de plus ont choisi le football."
+          ],
+          "hint": "Cherche les deux nombres d'inscrits à comparer dans le tableau."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P014",
+          "statement": "Le premier groupe de nageurs entre dans l'eau à 8 h 55. À quelle heure le deuxième groupe sort-il de l'eau ?",
+          "type": "texte",
+          "answer": {
+            "value": "10 h 27",
+            "accepted": [
+              "10h27",
+              "10:27",
+              "10 h 27 min",
+              "10 heures 27",
+              "10 heures 27 minutes",
+              "à 10 h 27"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Une séance de natation dure 40 minutes (tableau) : le premier groupe sort à 8 h 55 + 40 min = 9 h 35.",
+            "On laisse 12 minutes : le deuxième groupe entre dans l'eau à 9 h 47.",
+            "Il nage 40 minutes : 9 h 47 + 40 min = 10 h 27.",
+            "Le deuxième groupe sort de l'eau à **10 h 27**."
+          ],
+          "hint": "Trace un axe du temps : séance, pause, séance."
+        },
+        {
+          "key": "q3",
+          "skill_id": "B040",
+          "statement": "Combien d'équipes de football complètes les inscrits peuvent-ils former ?",
+          "type": "numerique",
+          "answer": {
+            "value": 22,
+            "unit": "équipes",
+            "accepted": [
+              "22 équipes",
+              "vingt-deux"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On cherche combien de fois 11 joueurs il y a dans 247 joueurs : c'est la division euclidienne de 247 par 11.",
+            "Dans 24 dizaines, 11 va 2 fois : $2 \\times 11 = 22$, il reste 2 dizaines. On abaisse le 7 : dans 27, 11 va 2 fois, $2 \\times 11 = 22$, il reste 5.",
+            "$247 = 11 \\times 22 + 5$ : le quotient est 22 et le reste 5, plus petit que 11.",
+            "Les inscrits forment **22 équipes** complètes ; les 5 élèves qui restent arbitrent."
+          ],
+          "hint": "Pose la division euclidienne de 247 par 11."
+        },
+        {
+          "key": "q4",
+          "skill_id": "B040",
+          "statement": "Combien de groupes de nageurs faut-il, au minimum, pour que tous les inscrits à la natation nagent ?",
+          "type": "numerique",
+          "answer": {
+            "value": 9,
+            "unit": "groupes",
+            "accepted": [
+              "9 groupes",
+              "neuf",
+              "neuf groupes"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le tableau donne 186 inscrits à la natation, par groupes de 23 au plus.",
+            "On pose la division euclidienne de 186 par 23 : $23 \\times 8 = 184$ et $23 \\times 9 = 207$, trop grand. Le quotient est 8 et le reste $186 - 184 = 2$.",
+            "$186 = 23 \\times 8 + 2$ : 8 groupes complets ne suffisent pas, il reste 2 nageurs.",
+            "Ces 2 nageurs forment un groupe de plus : il faut **9 groupes**, au minimum."
+          ],
+          "hint": "Après les groupes complets, reste-t-il des nageurs ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Résoudre des problèmes mettant en jeu des divisions euclidiennes »"
+    },
+    {
+      "id": "SX-B040-03",
+      "skill_id": "B040",
+      "skill_ids": [
+        "B040",
+        "D021",
+        "E029"
+      ],
+      "school_level": "6e",
+      "title": "Les bougies de la 6e B",
+      "contexte": "Pour le marché de Noël du collège, les 26 élèves de 6e B fabriquent des bougies parfumées. Le professeur de technologie a commandé un bloc de cire de **4 700 g**. Chaque bougie demande 85 g de cire et une mèche. La cire fond vers 60 °C, et une bougie met deux heures à refroidir.\n\nAu marché, une bougie est vendue 2,35 €. On peut acheter une boîte de 6 bougies à un prix plus avantageux.\n\nAvec l'argent de la vente et une aide du foyer du collège, la classe dispose de **400 €** pour une sortie au planétarium. Une entrée y coûte 13 €. Les 26 élèves seront accompagnés par 3 adultes, qui paient leur entrée comme les élèves. Le planétarium est à dix minutes à pied du collège : il n'y a pas de transport à payer.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "D021",
+          "statement": "Inès achète 6 bougies à l'unité, sans prendre de boîte. Combien paie-t-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 14.1,
+            "unit": "€",
+            "accepted": [
+              "14,10 €",
+              "14,1 €",
+              "14 € 10",
+              "14,10 euros",
+              "14 euros 10"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Une bougie coûte 2,35 € : on calcule $2{,}35 \\times 6$.",
+            "On pose : $5 \\times 6 = 30$, on écrit 0 et on retient 3 ; $3 \\times 6 = 18$, plus 3, font 21, on écrit 1 et on retient 2 ; $2 \\times 6 = 12$, plus 2, font 14.",
+            "2,35 a deux chiffres après la virgule, le résultat aussi : 14,10.",
+            "Inès paie **14,10 €**."
+          ],
+          "hint": "Combien de fois le prix d'une bougie Inès paie-t-elle ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E029",
+          "statement": "La principale du collège achète 4 boîtes de bougies pour 51,60 €. Combien paierait-elle pour 10 boîtes ?",
+          "type": "numerique",
+          "answer": {
+            "value": 129,
+            "unit": "€",
+            "accepted": [
+              "129 €",
+              "129,00 €",
+              "129 euros",
+              "129€"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "2 boîtes, c'est 2 fois moins que 4 boîtes : elles coûtent $51{,}60 \\div 2 = 25{,}80$ €.",
+            "10 boîtes, c'est 5 fois 2 boîtes : elles coûtent $5 \\times 25{,}80 = 129$ €.",
+            "La principale paierait **129 €** pour 10 boîtes."
+          ],
+          "hint": "Cherche d'abord le prix d'un nombre de boîtes qui permet d'arriver à 10."
+        },
+        {
+          "key": "q3",
+          "skill_id": "B040",
+          "statement": "Les mèches ne manquent pas. Combien de bougies, au plus, les élèves peuvent-ils fabriquer avec le bloc de cire ?",
+          "type": "numerique",
+          "answer": {
+            "value": 55,
+            "unit": "bougies",
+            "accepted": [
+              "55 bougies",
+              "cinquante-cinq"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On cherche combien de fois 85 g il y a dans 4 700 g : c'est la division euclidienne de 4 700 par 85.",
+            "Dans 470 dizaines, 85 va 5 fois : $5 \\times 85 = 425$, il reste 45 dizaines. On abaisse le 0 : dans 450, 85 va 5 fois, $5 \\times 85 = 425$, il reste 25.",
+            "$4\\,700 = 85 \\times 55 + 25$ : le quotient est 55 et le reste 25, plus petit que 85.",
+            "Les élèves fabriquent **55 bougies** ; il reste 25 g de cire, pas assez pour une bougie de plus."
+          ],
+          "hint": "Pose la division euclidienne de 4 700 par 85."
+        },
+        {
+          "key": "q4",
+          "skill_id": "B040",
+          "statement": "La classe peut-elle payer l'entrée au planétarium des 26 élèves et des 3 adultes avec ses 400 € ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Non : la division de 400 par 13 ne tombe pas juste, il reste 10 €.",
+              "misconception": "L'élève croit qu'un reste empêche de payer. Or le reste, 10 €, est l'argent qui reste une fois payées 30 entrées : 30 entrées suffisent pour 29 personnes."
+            },
+            {
+              "key": "b",
+              "text": "Oui : 400 € paient 30 entrées, et il en faut 29.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Non : 400 € ne paient que les 26 entrées des élèves.",
+              "misconception": "L'élève s'arrête à $26 \\times 13 = 338$ €, sans voir qu'il reste 62 €, de quoi payer 4 entrées de plus : 400 € paient 30 entrées."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Il faut payer $26 + 3 = 29$ entrées.",
+            "On pose la division euclidienne de 400 par 13 : $400 = 13 \\times 30 + 10$. Avec 400 €, on paie 30 entrées et il reste 10 €.",
+            "30 entrées, c'est plus que les 29 entrées nécessaires.",
+            "**Oui** : 400 € paient 30 entrées, et il en faut 29."
+          ],
+          "hint": "Combien d'entrées faut-il payer en tout ? Combien d'entrées 400 € permettent-ils de payer ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, Les nombres entiers et décimaux : « Résoudre des problèmes mettant en jeu des divisions euclidiennes »"
+    },
+    {
       "id": "SX-B041-01",
       "skill_id": "B041",
       "skill_ids": [
@@ -11076,6 +11308,144 @@
             "De la meilleure à la moins bonne : Jade, Maëlle, Lina, Sarah."
           ],
           "hint": "Compare les joueuses deux par deux, avec un même dénominateur."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, Cinquième, Nombres rationnels, Objectifs d'apprentissage : « Comparer des fractions. »"
+    },
+    {
+      "id": "SX-C010-02",
+      "skill_id": "C010",
+      "skill_ids": [
+        "C010",
+        "E027",
+        "P012"
+      ],
+      "school_level": "5e",
+      "title": "Les bleus de la fresque",
+      "contexte": "Pour la fresque de la cour, trois élèves du club arts plastiques ont chacun inventé une teinte de bleu. Chaque teinte est un mélange de peinture bleue et de peinture blanche, mesurées avec des gobelets doseurs identiques, remplis à ras bord. Le tableau donne les recettes, en nombre de gobelets.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Teinte} & \\text{Bleu} & \\text{Blanc} \\\\ \\hline \\text{Jade} & 3 & 7 \\\\ \\hline \\text{Hugo} & 5 & 7 \\\\ \\hline \\text{Inès} & 4 & 5 \\\\ \\hline \\end{array}$$\n\nPar exemple, la recette de Jade compte 10 gobelets en tout, dont 3 gobelets de peinture bleue : le bleu représente $\\frac{3}{10}$ du mélange. Plus la part de bleu d'une teinte est grande, plus cette teinte est foncée.\n\nUn gobelet doseur contient 15 cL. Le club a reçu 2 bidons de peinture blanche de 3 L chacun. La fresque mesure 8 m de long, et le club se réunit le jeudi à 13 h.\n\nPour l'affiche de l'exposition, les élèves veulent comparer les trois teintes.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E027",
+          "statement": "Pour peindre le ciel de la fresque, le club prépare 48 gobelets de la teinte de Hugo, en suivant sa recette. Combien de gobelets de peinture blanche faut-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 28,
+            "unit": "gobelets",
+            "accepted": [
+              "28 gobelets",
+              "28 gobelets de peinture blanche",
+              "vingt-huit gobelets",
+              "vingt-huit"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La recette de Hugo compte 5 + 7 = 12 gobelets.",
+            "48 gobelets, c'est 4 fois plus que 12 gobelets : $4 \\times 12 = 48$.",
+            "Il faut donc 4 fois plus de peinture blanche que dans la recette : $4 \\times 7 = 28$.",
+            "Il faut **28 gobelets** de peinture blanche."
+          ],
+          "hint": "Combien de gobelets la recette de Hugo compte-t-elle en tout ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "P012",
+          "statement": "Combien de gobelets doseurs de peinture blanche le club peut-il remplir avec ses 2 bidons ?",
+          "type": "numerique",
+          "answer": {
+            "value": 40,
+            "unit": "gobelets",
+            "accepted": [
+              "40 gobelets",
+              "40 gobelets de peinture blanche",
+              "quarante gobelets",
+              "quarante"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Un bidon contient 3 L, et 1 L = 100 cL : un bidon contient 300 cL.",
+            "Les 2 bidons contiennent $2 \\times 300 = 600$ cL de peinture blanche.",
+            "Un gobelet contient 15 cL, et $40 \\times 15 = 600$ : le club peut remplir **40 gobelets** de peinture blanche."
+          ],
+          "hint": "Écris d'abord la contenance d'un bidon en centilitres."
+        },
+        {
+          "key": "q3",
+          "skill_id": "C010",
+          "statement": "Laquelle des teintes de Hugo et d'Inès contient la plus grande part de peinture bleue ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "La teinte de Hugo",
+              "misconception": "L'élève compare les nombres de gobelets de bleu, 5 contre 4, sans tenir compte du nombre de gobelets de chaque recette : 12 pour Hugo, 9 pour Inès."
+            },
+            {
+              "key": "b",
+              "text": "La teinte d'Inès",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "On ne peut pas les comparer, car les deux recettes n'ont pas le même nombre de gobelets.",
+              "misconception": "L'élève croit qu'on ne compare que des fractions de même dénominateur. Il suffit d'écrire $\\frac{5}{12}$ et $\\frac{4}{9}$ avec un même dénominateur, 36."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "La recette de Hugo compte 5 + 7 = 12 gobelets, dont 5 de bleu : sa part de bleu est $\\frac{5}{12}$.",
+            "La recette d'Inès compte 4 + 5 = 9 gobelets, dont 4 de bleu : sa part de bleu est $\\frac{4}{9}$.",
+            "36 est un multiple de 12 et de 9 : $\\frac{5}{12} = \\frac{15}{36}$ et $\\frac{4}{9} = \\frac{16}{36}$.",
+            "$\\frac{16}{36} > \\frac{15}{36}$ : c'est la teinte d'**Inès** qui contient la plus grande part de peinture bleue."
+          ],
+          "hint": "Combien de gobelets compte chaque recette en tout ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "C010",
+          "statement": "Sur l'affiche, les élèves rangent les trois teintes, de la plus claire à la plus foncée. Quel est le bon ordre ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Hugo, Jade, Inès",
+              "misconception": "L'élève range les teintes du plus grand au plus petit nombre de gobelets en tout (12, 10, 9), en croyant que plus il y a de gobelets, plus la part de bleu est petite : il ne regarde pas les numérateurs."
+            },
+            {
+              "key": "b",
+              "text": "Jade, Inès, Hugo",
+              "misconception": "L'élève range les teintes selon le nombre de gobelets de bleu (3, 4, 5), sans tenir compte du nombre de gobelets de chaque recette."
+            },
+            {
+              "key": "c",
+              "text": "Inès, Hugo, Jade",
+              "misconception": "L'élève compare bien les parts de bleu, $\\frac{3}{10}$, $\\frac{5}{12}$ et $\\frac{4}{9}$, mais il range les teintes de la plus foncée à la plus claire : c'est l'ordre inverse de celui demandé."
+            },
+            {
+              "key": "d",
+              "text": "Jade, Hugo, Inès",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Les parts de bleu sont $\\frac{3}{10}$ (Jade), $\\frac{5}{12}$ (Hugo) et $\\frac{4}{9}$ (Inès).",
+            "Jade et Hugo : 60 est un multiple de 10 et de 12 ; $\\frac{3}{10} = \\frac{18}{60}$ et $\\frac{5}{12} = \\frac{25}{60}$, donc la teinte de Jade est plus claire que celle de Hugo.",
+            "Hugo et Inès : 36 est un multiple de 12 et de 9 ; $\\frac{5}{12} = \\frac{15}{36}$ et $\\frac{4}{9} = \\frac{16}{36}$, donc la teinte de Hugo est plus claire que celle d'Inès.",
+            "De la plus claire à la plus foncée : **Jade, Hugo, Inès**."
+          ],
+          "hint": "Compare les teintes deux par deux, en écrivant les parts de bleu avec un même dénominateur."
         }
       ],
       "review_status": "relu_agent",
@@ -17023,6 +17393,444 @@
             "Vérification : 0,75 × 5 = 3,75, donc 50 bouteilles contiennent 3,75 × 10 = 37,5 L, et 37,5 + 0,3 = 37,8."
           ],
           "hint": "La dernière bouteille est-elle pleine ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations, Objectifs d'apprentissage : « Diviser par un nombre décimal. »"
+    },
+    {
+      "id": "SX-D026-02",
+      "skill_id": "D026",
+      "skill_ids": [
+        "D026",
+        "P022",
+        "E031"
+      ],
+      "school_level": "5e",
+      "title": "Le potager du club jardinage",
+      "contexte": "Le club jardinage du collège, qui compte 17 élèves, aménage un potager rectangulaire de 7,2 m de long et 3,5 m de large. Un des deux grands côtés longe le mur du gymnase : les trois autres côtés seront entourés d'une bordure en bois.\n\nLe potager est partagé en bandes de 0,45 m de large, parallèles à ses petits côtés. Chaque bande reçoit une rangée de légumes.\n\nPour arroser, le club remplit un arrosoir de 6,5 L au robinet de la cour : il faut 3 minutes pour le remplir, et l'eau coule toujours aussi fort. Pour arroser une rangée, il faut 0,9 L d'eau.\n\nLes plants de tomates coûtent 2,40 € pièce, et la première récolte est prévue en juin.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P022",
+          "statement": "Quelle longueur de bordure faut-il, en mètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 14.2,
+            "unit": "m",
+            "accepted": [
+              "14,2 m",
+              "14,20 m",
+              "14,2 mètres",
+              "1 420 cm",
+              "1420 cm"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le grand côté qui longe le mur n'a pas de bordure : il reste un grand côté et les deux petits côtés.",
+            "Longueur de la bordure : $7{,}2 + 3{,}5 + 3{,}5 = 14{,}2$.",
+            "Il faut **14,2 m** de bordure."
+          ],
+          "hint": "Fais un schéma du potager et repère le côté qui longe le mur."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E031",
+          "statement": "Le club veut remplir au même robinet une cuve de 26 L. Combien de minutes cela prend-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 12,
+            "unit": "min",
+            "accepted": [
+              "12 min",
+              "12 minutes",
+              "douze minutes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Au robinet, l'arrosoir de 6,5 L se remplit en 3 minutes.",
+            "26 L, c'est 4 fois 6,5 L, car $4 \\times 6{,}5 = 26$.",
+            "La quantité d'eau est 4 fois plus grande : il faut 4 fois plus de temps, $4 \\times 3 = 12$.",
+            "La cuve est remplie en **12 minutes**."
+          ],
+          "hint": "Combien de fois 6,5 L y a-t-il dans 26 L ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "D026",
+          "statement": "Combien de rangées de légumes le potager compte-t-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 16,
+            "unit": "rangées",
+            "accepted": [
+              "16 rangées",
+              "seize",
+              "seize rangées"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Les bandes sont parallèles aux petits côtés : elles se suivent le long d'un grand côté, de 7,2 m.",
+            "On cherche combien de fois 0,45 m il y a dans 7,2 m : on calcule $7{,}2 \\div 0{,}45$.",
+            "On multiplie le dividende et le diviseur par 100, ce qui ne change pas le quotient : $7{,}2 \\div 0{,}45 = 720 \\div 45$.",
+            "$45 \\times 16 = 720$, donc $720 \\div 45 = 16$.",
+            "Le potager compte **16 rangées**."
+          ],
+          "hint": "Quel nombre faut-il multiplier par 0,45 pour obtenir 7,2 ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "D026",
+          "statement": "Avec un arrosoir plein, combien de rangées le club peut-il arroser entièrement ?",
+          "type": "numerique",
+          "answer": {
+            "value": 7,
+            "unit": "rangées",
+            "accepted": [
+              "7 rangées",
+              "sept",
+              "sept rangées"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On cherche combien de fois 0,9 L il y a dans 6,5 L : on calcule $6{,}5 \\div 0{,}9$.",
+            "On multiplie le dividende et le diviseur par 10 : $6{,}5 \\div 0{,}9 = 65 \\div 9$.",
+            "$9 \\times 7 = 63$ et $9 \\times 8 = 72$ : $65 = 9 \\times 7 + 2$, le quotient est compris entre 7 et 8.",
+            "Après 7 rangées, il reste 0,2 L d'eau, ce qui ne suffit pas pour une rangée de plus.",
+            "Le club arrose entièrement **7 rangées**."
+          ],
+          "hint": "Quelle division faut-il poser ? Rends d'abord le diviseur entier."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations, Objectifs d'apprentissage : « Diviser par un nombre décimal. »"
+    },
+    {
+      "id": "SX-D026-03",
+      "skill_id": "D026",
+      "skill_ids": [
+        "D026",
+        "K039",
+        "C004"
+      ],
+      "school_level": "5e",
+      "title": "Les confitures de la coopérative",
+      "contexte": "La coopérative du collège vend, au marché du vendredi midi, les confitures préparées par les élèves de 5e. Chaque confiture est versée dans des pots d'une seule taille, et tous les pots sont remplis. Le tableau donne, pour chaque parfum, la masse de confiture préparée et la masse de confiture contenue dans un pot.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Parfum} & \\text{Confiture (kg)} & \\text{Un pot (kg)} \\\\ \\hline \\text{Abricot} & 9{,}6 & 0{,}32 \\\\ \\hline \\text{Prune} & 8{,}4 & 0{,}35 \\\\ \\hline \\end{array}$$\n\nDans chaque confiture, le sucre représente le quart de la masse. Un pot de confiture de prune est vendu 2,45 €. Les étiquettes des pots ont été dessinées par la classe de 6e A.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "Dans le tableau, quelle masse de confiture contient un pot de prune, en kilogrammes ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.35,
+            "unit": "kg",
+            "accepted": [
+              "0,35 kg",
+              "0,350 kg",
+              "350 g",
+              "350 grammes"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On cherche la ligne « Prune », puis la colonne « Un pot (kg) ».",
+            "La case où elles se croisent contient 0,35 : un pot de prune contient **0,35 kg** de confiture."
+          ],
+          "hint": "Pose un doigt sur la ligne de la prune et un autre sur la colonne d'un pot."
+        },
+        {
+          "key": "q2",
+          "skill_id": "C004",
+          "statement": "Quelle masse de sucre les élèves ont-ils mise dans la confiture d'abricot ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2.4,
+            "unit": "kg",
+            "accepted": [
+              "2,4 kg",
+              "2,40 kg",
+              "2 400 g",
+              "2400 g",
+              "2 400 grammes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La confiture d'abricot pèse 9,6 kg en tout (tableau).",
+            "Le sucre en représente le quart : on partage la masse en 4 parts égales.",
+            "$9{,}6 \\div 4 = 2{,}4$.",
+            "Les élèves ont mis **2,4 kg** de sucre dans la confiture d'abricot."
+          ],
+          "hint": "Prendre le quart d'une masse, c'est la partager en combien de parts égales ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "D026",
+          "statement": "Combien de pots de confiture d'abricot les élèves ont-ils remplis ?",
+          "type": "numerique",
+          "answer": {
+            "value": 30,
+            "unit": "pots",
+            "accepted": [
+              "30 pots",
+              "trente",
+              "trente pots"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On cherche combien de fois 0,32 kg il y a dans 9,6 kg : on calcule $9{,}6 \\div 0{,}32$.",
+            "On multiplie le dividende et le diviseur par 100, ce qui ne change pas le quotient : $9{,}6 \\div 0{,}32 = 960 \\div 32$.",
+            "$32 \\times 30 = 960$, donc $960 \\div 32 = 30$.",
+            "Les élèves ont rempli **30 pots** de confiture d'abricot."
+          ],
+          "hint": "Rends le diviseur entier sans changer le quotient."
+        },
+        {
+          "key": "q4",
+          "skill_id": "D026",
+          "statement": "Quel est le prix d'un kilogramme de confiture de prune vendue en pots ?",
+          "type": "numerique",
+          "answer": {
+            "value": 7,
+            "unit": "€",
+            "accepted": [
+              "7 €",
+              "7,00 €",
+              "7 € le kg",
+              "7 €/kg",
+              "7 euros"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Un pot de prune contient 0,35 kg de confiture et coûte 2,45 €.",
+            "Le prix d'un kilogramme est le quotient du prix par la masse : $2{,}45 \\div 0{,}35$.",
+            "On multiplie le dividende et le diviseur par 100 : $2{,}45 \\div 0{,}35 = 245 \\div 35$.",
+            "$35 \\times 7 = 245$, donc le quotient est 7.",
+            "Contrôle : un pot contient moins de 1 kg, donc 1 kg coûte plus cher qu'un pot.",
+            "Un kilogramme de confiture de prune coûte **7 €**."
+          ],
+          "hint": "Pour avoir 1 kg de confiture, faut-il plus ou moins d'un pot ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations, Objectifs d'apprentissage : « Diviser par un nombre décimal. »"
+    },
+    {
+      "id": "SX-D026-04",
+      "skill_id": "D026",
+      "skill_ids": [
+        "D026",
+        "A027",
+        "L006"
+      ],
+      "school_level": "5e",
+      "title": "Le stand de la boule gagnante",
+      "contexte": "À la kermesse de l'école, le samedi 20 juin, l'association des parents tient le stand « La boule gagnante ». Dans une urne, il y a 60 boules identiques, numérotées de 1 à 60. À chaque partie, le joueur tire une boule au hasard, lit son numéro, puis la remet dans l'urne.\n\nSi le numéro tiré est un multiple de 7, le joueur gagne un sachet de bonbons.\nSi le numéro tiré est à la fois un multiple de 6 et un multiple de 15, il gagne une peluche.\n\nUne partie coûte 0,60 €. En fin de journée, le stand a encaissé 43,20 €, uniquement avec les parties jouées.\n\nPour les lots, l'association a acheté 2,1 kg de bonbons, qu'elle a répartis en sachets de 0,075 kg chacun. Le stand voisin vend des crêpes à 2 € pièce.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "A027",
+          "statement": "Quels numéros font gagner une peluche ? Écris-les séparés par des points-virgules.",
+          "type": "texte",
+          "answer": {
+            "value": "30 ; 60",
+            "forme": "solutions"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les multiples de 15 jusqu'à 60 sont 15 ; 30 ; 45 ; 60.",
+            "Parmi eux, 30 et 60 sont pairs et dans la table de 6 : 30 = 6 × 5 et 60 = 6 × 10 ; 15 et 45 sont impairs, ce ne sont pas des multiples de 6.",
+            "Les numéros qui font gagner une peluche sont **30 ; 60**."
+          ],
+          "hint": "Écris les multiples de 15 jusqu'à 60, puis garde ceux qui sont en même temps des multiples de 6."
+        },
+        {
+          "key": "q2",
+          "skill_id": "L006",
+          "statement": "Quelle est la probabilité qu'un joueur gagne un sachet de bonbons lors d'une partie ?",
+          "type": "numerique",
+          "answer": {
+            "value": "8/60",
+            "accepted": [
+              "2/15",
+              "4/30"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les 60 boules sont identiques et tirées au hasard : elles ont toutes la même probabilité d'être tirées.",
+            "Les multiples de 7 jusqu'à 60 sont 7 ; 14 ; 21 ; 28 ; 35 ; 42 ; 49 ; 56 : il y en a 8.",
+            "La probabilité de gagner un sachet de bonbons est $\\frac{8}{60}$."
+          ],
+          "hint": "Compte les multiples de 7 parmi les numéros de 1 à 60."
+        },
+        {
+          "key": "q3",
+          "skill_id": "D026",
+          "statement": "Combien de parties ont été jouées au stand ce jour-là ?",
+          "type": "numerique",
+          "answer": {
+            "value": 72,
+            "unit": "parties",
+            "accepted": [
+              "72 parties",
+              "soixante-douze"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Chaque partie rapporte 0,60 €. On cherche combien de fois 0,60 € il y a dans 43,20 € : on calcule $43{,}2 \\div 0{,}6$.",
+            "On multiplie le dividende et le diviseur par 10, ce qui ne change pas le quotient : $43{,}2 \\div 0{,}6 = 432 \\div 6$.",
+            "$6 \\times 72 = 432$, donc le quotient est 72.",
+            "**72 parties** ont été jouées."
+          ],
+          "hint": "Rends le diviseur entier sans changer le quotient."
+        },
+        {
+          "key": "q4",
+          "skill_id": "D026",
+          "statement": "Combien de sachets de bonbons l'association a-t-elle préparés ?",
+          "type": "numerique",
+          "answer": {
+            "value": 28,
+            "unit": "sachets",
+            "accepted": [
+              "28 sachets",
+              "vingt-huit"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On cherche combien de fois 0,075 kg il y a dans 2,1 kg : on calcule $2{,}1 \\div 0{,}075$.",
+            "On multiplie le dividende et le diviseur par 1 000, ce qui ne change pas le quotient : $2{,}1 \\div 0{,}075 = 2\\,100 \\div 75$.",
+            "$75 \\times 28 = 2\\,100$, donc le quotient est 28.",
+            "L'association a préparé **28 sachets**."
+          ],
+          "hint": "Par quel nombre faut-il multiplier 0,075 pour obtenir un nombre entier ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations, Objectifs d'apprentissage : « Diviser par un nombre décimal. »"
+    },
+    {
+      "id": "SX-D026-05",
+      "skill_id": "D026",
+      "skill_ids": [
+        "D026",
+        "G027",
+        "P024"
+      ],
+      "school_level": "5e",
+      "title": "La mezzanine du CDI",
+      "contexte": "Le CDI du collège fait installer une mezzanine en bois pour agrandir le coin lecture. Son plancher est un rectangle de 4 m de long et 2,6 m de large, posé sur des poteaux verticaux, à 2,1 m au-dessus du sol du CDI.\n\nLe plancher est fait de lames de bois de 4 m de long et 0,13 m de large, posées côte à côte, parallèlement aux grands côtés du plancher.\n\nPour monter, on pose un escalier contre un poteau. Toutes ses marches ont la même hauteur, 0,175 m, et la dernière marche arrive au niveau du plancher. L'escalier fait avec le sol un angle de 38° ; l'escalier, le sol et le poteau forment un triangle rectangle, dont l'angle droit est au pied du poteau.\n\nLa mezzanine pourra accueillir 8 élèves à la fois, et sa rambarde sera peinte en bleu.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G027",
+          "statement": "Quelle est la mesure de l'angle formé par l'escalier et le poteau ?",
+          "type": "numerique",
+          "answer": {
+            "value": 52,
+            "unit": "°",
+            "accepted": [
+              "52°",
+              "52 °",
+              "52 degrés"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Dans le triangle formé par l'escalier, le sol et le poteau, la somme des angles vaut 180°.",
+            "L'angle au pied du poteau est droit : il mesure 90°. L'angle entre l'escalier et le sol mesure 38°.",
+            "180 − 90 − 38 = 52.",
+            "L'angle formé par l'escalier et le poteau mesure **52°**."
+          ],
+          "hint": "Combien vaut la somme des angles d'un triangle ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "P024",
+          "statement": "Quelle est l'aire du plancher de la mezzanine ?",
+          "type": "numerique",
+          "answer": {
+            "value": 10.4,
+            "unit": "m²",
+            "accepted": [
+              "10,4 m²",
+              "10,40 m²",
+              "10,4 m2",
+              "10,4 mètres carrés"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le plancher est un rectangle de 4 m sur 2,6 m.",
+            "Aire d'un rectangle : longueur × largeur, soit $4 \\times 2{,}6 = 10{,}4$.",
+            "Le plancher a une aire de **10,4 m²**."
+          ],
+          "hint": "Quelle formule donne l'aire d'un rectangle ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "D026",
+          "statement": "Combien de lames de bois faut-il pour faire le plancher ?",
+          "type": "numerique",
+          "answer": {
+            "value": 20,
+            "unit": "lames",
+            "accepted": [
+              "20 lames",
+              "vingt",
+              "vingt lames"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Les lames sont parallèles aux grands côtés : elles sont posées côte à côte sur la largeur du plancher, 2,6 m.",
+            "On cherche combien de fois 0,13 m il y a dans 2,6 m : on calcule $2{,}6 \\div 0{,}13$.",
+            "On multiplie le dividende et le diviseur par 100, ce qui ne change pas le quotient : $2{,}6 \\div 0{,}13 = 260 \\div 13$.",
+            "$13 \\times 20 = 260$, donc le quotient est 20.",
+            "Il faut **20 lames**."
+          ],
+          "hint": "Sur quelle longueur du plancher les lames sont-elles posées côte à côte ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "D026",
+          "statement": "Combien de marches l'escalier compte-t-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 12,
+            "unit": "marches",
+            "accepted": [
+              "12 marches",
+              "douze",
+              "douze marches"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Du sol au plancher, l'escalier monte de 2,1 m, et chaque marche fait monter de 0,175 m.",
+            "On calcule $2{,}1 \\div 0{,}175$. On multiplie le dividende et le diviseur par 1 000, ce qui ne change pas le quotient : $2{,}1 \\div 0{,}175 = 2\\,100 \\div 175$.",
+            "$175 \\times 12 = 2\\,100$, donc le quotient est 12.",
+            "L'escalier compte **12 marches**."
+          ],
+          "hint": "Par quel nombre faut-il multiplier 0,175 pour obtenir un nombre entier ?"
         }
       ],
       "review_status": "relu_agent",
@@ -35548,6 +36356,125 @@
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Produire une formule littérale représentant la dépendance d'une grandeur en fonction d'une autre. »"
     },
     {
+      "id": "SX-J041-02",
+      "skill_id": "J041",
+      "skill_ids": [
+        "J041",
+        "P020",
+        "B048"
+      ],
+      "school_level": "4e",
+      "title": "Le ballon-sonde du club sciences",
+      "contexte": "Le club sciences du collège lâche un ballon-sonde, un samedi matin. Pendant sa montée, le ballon mesure la température de l'air.\n\nLes élèves ont lu que, jusqu'à 11 km d'altitude, la température de l'air baisse de 0,65 °C chaque fois que l'on monte de 100 m. Le jour du lâcher, il fait 14 °C au sol.\n\nLe ballon s'élève de 5 m chaque seconde, toujours au même rythme. Sa nacelle, qui porte une caméra, pèse 1,4 kg.\n\nOn note $a$ l'altitude du ballon, en kilomètres, et $T$ la température de l'air à cette altitude, en degrés Celsius (°C).",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P020",
+          "statement": "Combien de temps faut-il au ballon pour atteindre 5 km d'altitude ? Donne la durée en minutes et secondes.",
+          "type": "texte",
+          "answer": {
+            "value": "16 min 40 s",
+            "accepted": [
+              "16 min 40",
+              "16 min 40 secondes",
+              "16 minutes 40 secondes",
+              "16 minutes et 40 secondes",
+              "16 min et 40 s",
+              "16min40s"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "5 km = 5 000 m.",
+            "Le ballon monte de 5 m chaque seconde : il lui faut $5\\,000 \\div 5 = 1\\,000$ secondes.",
+            "1 min = 60 s : $16 \\times 60 = 960$ et $17 \\times 60 = 1\\,020$, donc 1 000 s, c'est 16 minutes entières, et il reste $1\\,000 - 960 = 40$ secondes.",
+            "Le ballon atteint 5 km d'altitude en **16 min 40 s**."
+          ],
+          "hint": "Écris d'abord l'altitude en mètres, puis cherche combien de minutes entières il y a dans la durée."
+        },
+        {
+          "key": "q2",
+          "skill_id": "B048",
+          "statement": "Quelle est la température de l'air quand le ballon est à 5 km d'altitude ?",
+          "type": "numerique",
+          "answer": {
+            "value": -18.5,
+            "unit": "°C",
+            "accepted": [
+              "−18,5 °C",
+              "-18,5 °C",
+              "-18,5°C",
+              "−18,5",
+              "moins 18,5 °C",
+              "-18,5 degrés",
+              "-18.5"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "5 km = 5 000 m, c'est 50 fois 100 m.",
+            "La température baisse de $50 \\times 0{,}65 = 32{,}5$ °C.",
+            "$14 - 32{,}5 = -18{,}5$.",
+            "À 5 km d'altitude, il fait **−18,5 °C**."
+          ],
+          "hint": "Combien de fois 100 m y a-t-il dans 5 km ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "J041",
+          "statement": "À quelle altitude, en kilomètres, la température de l'air est-elle de −25 °C ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6,
+            "unit": "km",
+            "accepted": [
+              "6 km",
+              "6 kilomètres",
+              "6 000 m",
+              "6000 m"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Du sol à cette altitude, la température passe de 14 °C à −25 °C : elle baisse de 14 + 25 = 39 °C.",
+            "Elle baisse de 0,65 °C pour 100 m : $39 \\div 0{,}65 = 3\\,900 \\div 65 = 60$. Il faut monter de 60 fois 100 m.",
+            "60 fois 100 m, c'est 6 000 m, soit **6 km**."
+          ],
+          "hint": "De combien de degrés la température doit-elle baisser depuis le sol ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "J041",
+          "statement": "Écris $T$ en fonction de $a$, pour une altitude comprise entre 0 et 11 km.",
+          "type": "texte",
+          "answer": {
+            "value": "14 − 6,5a",
+            "forme": "expression",
+            "variables": [
+              "a"
+            ],
+            "accepted": [
+              "T = 14 − 6,5a",
+              "-6,5a + 14",
+              "14 - 6,5 × a"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "1 km, c'est 10 fois 100 m : quand on monte de 1 km, la température baisse de $10 \\times 0{,}65 = 6{,}5$ °C.",
+            "Quand on monte de $a$ km, elle baisse de $6{,}5 \\times a$ °C, c'est-à-dire $6{,}5a$ °C.",
+            "Au sol, il fait 14 °C : à l'altitude $a$, il fait $14 - 6{,}5a$ °C. Donc $T = 14 - 6{,}5a$.",
+            "Contrôle : pour $a = 5$, on trouve $14 - 6{,}5 \\times 5 = 14 - 32{,}5 = -18{,}5$, la température à 5 km."
+          ],
+          "hint": "De combien de degrés la température baisse-t-elle quand on monte de 1 km ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Produire une formule littérale représentant la dépendance d'une grandeur en fonction d'une autre. »"
+    },
+    {
       "id": "SX-J042-01",
       "skill_id": "J042",
       "skill_ids": [
@@ -38514,6 +39441,222 @@
       "programme_ref": "Cycle 3, Cours moyen deuxième année, Organisation et gestion de données : « Lire et interpréter les données d'un tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe »"
     },
     {
+      "id": "SX-K041-04",
+      "skill_id": "K041",
+      "skill_ids": [
+        "K041",
+        "E027",
+        "P011"
+      ],
+      "school_level": "CM2",
+      "title": "Le miel de l'école",
+      "contexte": "Au printemps, M. Fabre, apiculteur, a installé 6 ruches au fond du jardin de l'école des Tilleuls. En juillet, avec les élèves de CM2, il récolte en tout **136 kg** de miel.\n\nLe diagramme circulaire montre ce que l'école fait de ces 136 kg de miel. Les traits du cercle le partagent en 8 parts égales. Sous « cantine » et sous « cadeaux », le diagramme indique la masse de miel, en kilogrammes.\n\n**Pour la cantine** : la cantine paie son miel à l'école, 15 € pour 2 kg.\n\n**Pour les cadeaux** : le miel est mis en petits pots de 400 g, offerts aux familles des élèves.\n\nLes abeilles butinent les fleurs jusqu'à 3 km autour des ruches.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" width=\"360\" height=\"252\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme circulaire de l'usage du miel récolté : vente, cantine, gâteaux, cadeaux ; cercle gradué</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><path d=\"M180.0,126.0 L180.00,46.00 A80.0,80.0 0 0 1 236.57,182.57 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"253.9\" y1=\"95.4\" x2=\"261.3\" y2=\"92.3\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"265.0\" y=\"95.3\" font-size=\"13\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">vente</text><path d=\"M180.0,126.0 L236.57,182.57 A80.0,80.0 0 0 1 123.43,182.57 Z\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"180.0\" y1=\"206.0\" x2=\"180.0\" y2=\"214.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"180.0\" y=\"232.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">cantine</text><text x=\"180.0\" y=\"247.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">34</text><path d=\"M180.0,126.0 L123.43,182.57 A80.0,80.0 0 0 1 100.00,126.00 Z\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"106.1\" y1=\"156.6\" x2=\"98.7\" y2=\"159.7\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"95.0\" y=\"165.7\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">gâteaux</text><path d=\"M180.0,126.0 L100.00,126.00 A80.0,80.0 0 0 1 180.00,46.00 Z\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"123.4\" y1=\"69.4\" x2=\"117.8\" y2=\"63.8\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"114.9\" y=\"46.9\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">cadeaux</text><text x=\"114.9\" y=\"61.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">34</text><line x1=\"180.0\" y1=\"51.0\" x2=\"180.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"233.0\" y1=\"73.0\" x2=\"236.6\" y2=\"69.4\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"255.0\" y1=\"126.0\" x2=\"260.0\" y2=\"126.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"233.0\" y1=\"179.0\" x2=\"236.6\" y2=\"182.6\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"201.0\" x2=\"180.0\" y2=\"206.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"127.0\" y1=\"179.0\" x2=\"123.4\" y2=\"182.6\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"126.0\" x2=\"100.0\" y2=\"126.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"127.0\" y1=\"73.0\" x2=\"123.4\" y2=\"69.4\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/></svg>",
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K041",
+          "statement": "Combien de kilogrammes de miel servent à faire des gâteaux ?",
+          "type": "numerique",
+          "answer": {
+            "value": 17,
+            "unit": "kg",
+            "accepted": [
+              "17 kg",
+              "17 kilogrammes",
+              "17 kilos"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les traits partagent le disque en 8 parts égales. Le secteur des gâteaux occupe 1 de ces parts : c'est le huitième du disque.",
+            "Le huitième de 136 kg : $136 \\div 8 = 17$, car $8 \\times 17 = 136$.",
+            "**17 kg** de miel servent à faire des gâteaux."
+          ],
+          "hint": "Combien de parts égales le secteur des gâteaux occupe-t-il, et sur combien de parts ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E027",
+          "statement": "Combien la cantine paie-t-elle pour tout le miel qui lui est réservé ?",
+          "type": "numerique",
+          "answer": {
+            "value": 255,
+            "unit": "€",
+            "accepted": [
+              "255 €",
+              "255 euros",
+              "255€"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le diagramme indique 34 kg de miel pour la cantine.",
+            "34 kg, c'est 17 fois 2 kg, car $17 \\times 2 = 34$.",
+            "17 fois plus de miel coûte 17 fois plus cher : $17 \\times 15 = 255$.",
+            "La cantine paie **255 €**."
+          ],
+          "hint": "Combien de fois 2 kg y a-t-il dans la masse de miel de la cantine ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "P011",
+          "statement": "Combien de petits pots faut-il pour mettre en pots tout le miel des cadeaux ?",
+          "type": "numerique",
+          "answer": {
+            "value": 85,
+            "unit": "pots",
+            "accepted": [
+              "85 pots",
+              "85 petits pots",
+              "quatre-vingt-cinq"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le diagramme indique 34 kg de miel pour les cadeaux. 1 kg = 1 000 g, donc 34 kg = 34 000 g.",
+            "5 pots de 400 g contiennent $5 \\times 400 = 2\\,000$ g de miel, c'est-à-dire 2 kg.",
+            "34 kg, c'est 17 fois 2 kg : il faut 17 fois 5 pots, c'est-à-dire 85 pots.",
+            "Vérification : $85 \\times 400 = 34\\,000$ g, soit 34 kg. Il faut **85 pots**."
+          ],
+          "hint": "Écris d'abord en grammes la masse du miel des cadeaux."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K041",
+          "statement": "Le miel à vendre est mis en pots de 1 kg, vendus 9 € le pot. Combien d'argent la vente rapporte-t-elle si tous ces pots sont vendus ?",
+          "type": "numerique",
+          "answer": {
+            "value": 459,
+            "unit": "€",
+            "accepted": [
+              "459 €",
+              "459 euros",
+              "459€"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le secteur de la vente occupe 3 des 8 parts égales du disque : ce sont les trois huitièmes du disque.",
+            "Le huitième de 136 kg est 17 kg ; les trois huitièmes font $3 \\times 17 = 51$ kg de miel, donc 51 pots de 1 kg.",
+            "Chaque pot est vendu 9 € : $51 \\times 9 = 459$.",
+            "Si tous les pots sont vendus, la vente rapporte **459 €**."
+          ],
+          "hint": "Commence par compter les parts du disque occupées par la vente."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Organisation et gestion de données : « Résoudre des problèmes en une ou deux étapes en utilisant les données d'un tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe »"
+    },
+    {
+      "id": "SX-K041-05",
+      "skill_id": "K041",
+      "skill_ids": [
+        "K041",
+        "B043",
+        "D017"
+      ],
+      "school_level": "CM2",
+      "title": "La fête du cinéma",
+      "contexte": "Dimanche, pour la fête du cinéma, le Rex propose cinq films pour enfants. Une place coûte 5 €, et un sachet de pop-corn coûte 3,80 €.\n\nCe jour-là, le Rex vend **480 places** pour ces cinq films. Le diagramme circulaire montre comment ces places se répartissent entre les films. Les traits du cercle le partagent en 8 parts égales.\n\nLe dimanche précédent, sans la fête, le Rex avait vendu 3 fois moins de places pour ses films d'enfants.\n\nLe film « Le Robot » dure 1 h 28 min. Le Rex a ouvert ses portes en 1932.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" width=\"360\" height=\"252\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme circulaire des places vendues pour les cinq films : Le Robot, La Baleine, Les Pirates, Mia, Le Dragon ; cercle gradué</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><path d=\"M180.0,126.0 L180.00,46.00 A80.0,80.0 0 0 1 236.57,182.57 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"253.9\" y1=\"95.4\" x2=\"261.3\" y2=\"92.3\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"265.0\" y=\"95.3\" font-size=\"13\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">Le Robot</text><path d=\"M180.0,126.0 L236.57,182.57 A80.0,80.0 0 0 1 123.43,182.57 Z\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"180.0\" y1=\"206.0\" x2=\"180.0\" y2=\"214.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"180.0\" y=\"232.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">La Baleine</text><path d=\"M180.0,126.0 L123.43,182.57 A80.0,80.0 0 0 1 100.00,126.00 Z\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"106.1\" y1=\"156.6\" x2=\"98.7\" y2=\"159.7\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"95.0\" y=\"165.7\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">Les Pirates</text><path d=\"M180.0,126.0 L100.00,126.00 A80.0,80.0 0 0 1 123.43,69.43 Z\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"106.1\" y1=\"95.4\" x2=\"98.7\" y2=\"92.3\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"95.0\" y=\"95.3\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">Mia</text><path d=\"M180.0,126.0 L123.43,69.43 A80.0,80.0 0 0 1 180.00,46.00 Z\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"149.4\" y1=\"52.1\" x2=\"146.3\" y2=\"44.7\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"144.8\" y=\"42.0\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">Le Dragon</text><line x1=\"180.0\" y1=\"51.0\" x2=\"180.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"233.0\" y1=\"73.0\" x2=\"236.6\" y2=\"69.4\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"255.0\" y1=\"126.0\" x2=\"260.0\" y2=\"126.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"233.0\" y1=\"179.0\" x2=\"236.6\" y2=\"182.6\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"201.0\" x2=\"180.0\" y2=\"206.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"127.0\" y1=\"179.0\" x2=\"123.4\" y2=\"182.6\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"126.0\" x2=\"100.0\" y2=\"126.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"127.0\" y1=\"73.0\" x2=\"123.4\" y2=\"69.4\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/></svg>",
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "B043",
+          "statement": "Combien de places le Rex avait-il vendues pour ses films d'enfants le dimanche précédent ?",
+          "type": "numerique",
+          "answer": {
+            "value": 160,
+            "unit": "places",
+            "accepted": [
+              "160 places"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "« 3 fois moins » se traduit par une division par 3.",
+            "$480 \\div 3 = 160$, car $3 \\times 160 = 480$.",
+            "Le dimanche précédent, le Rex avait vendu **160 places**."
+          ],
+          "hint": "« 3 fois moins » : faut-il multiplier ou diviser ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "D017",
+          "statement": "Noé achète 2 places et un sachet de pop-corn. Il paie avec un billet de 20 €. Combien d'argent lui rend-on ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6.2,
+            "unit": "€",
+            "accepted": [
+              "6,20 €",
+              "6,2 €",
+              "6 € 20",
+              "6,20 euros",
+              "6 euros 20"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "2 places coûtent $2 \\times 5 = 10$ €.",
+            "Avec le pop-corn, Noé dépense $10 + 3{,}80 = 13{,}80$ €.",
+            "On pose la soustraction : $20{,}00 - 13{,}80 = 6{,}20$.",
+            "On rend **6,20 €** à Noé."
+          ],
+          "hint": "Calcule d'abord ce que coûtent tous les achats de Noé."
+        },
+        {
+          "key": "q3",
+          "skill_id": "K041",
+          "statement": "Combien de places ont été vendues pour le film « Le Robot » ?",
+          "type": "numerique",
+          "answer": {
+            "value": 180,
+            "unit": "places",
+            "accepted": [
+              "180 places"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le secteur du film « Le Robot » occupe 3 des 8 parts égales du disque : ce sont les trois huitièmes du disque.",
+            "Le huitième de 480 places : $480 \\div 8 = 60$.",
+            "Les trois huitièmes : $3 \\times 60 = 180$.",
+            "**180 places** ont été vendues pour « Le Robot »."
+          ],
+          "hint": "Combien de parts du disque le secteur du film « Le Robot » occupe-t-il ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "K041",
+          "statement": "Combien d'argent le Rex a-t-il reçu pour les places vendues pour le film « La Baleine » ?",
+          "type": "numerique",
+          "answer": {
+            "value": 600,
+            "unit": "€",
+            "accepted": [
+              "600 €",
+              "600 euros",
+              "600€"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le secteur du film « La Baleine » occupe 2 des 8 parts égales du disque : c'est le quart du disque.",
+            "Le quart de 480 places : $480 \\div 4 = 120$ places.",
+            "Chaque place coûte 5 € : $120 \\times 5 = 600$.",
+            "Le Rex a reçu **600 €** pour « La Baleine »."
+          ],
+          "hint": "Trouve d'abord le nombre de places vendues pour « La Baleine »."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Organisation et gestion de données : « Résoudre des problèmes en une ou deux étapes en utilisant les données d'un tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe »"
+    },
+    {
       "id": "SX-K042-01",
       "skill_id": "K042",
       "skill_ids": [
@@ -39585,6 +40728,270 @@
       "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement. »"
     },
     {
+      "id": "SX-L002-02",
+      "skill_id": "L002",
+      "skill_ids": [
+        "L002",
+        "G026",
+        "C006"
+      ],
+      "school_level": "5e",
+      "title": "La roue des saveurs",
+      "contexte": "À la fête du collège, le stand « La roue des saveurs » propose un jeu. La roue est partagée en 12 secteurs de même taille, numérotés de 1 à 12, et chaque secteur est colorié :\nsecteurs rouges : 1 ; 2 ; 7 ; 10 ; 11 ;\nsecteurs bleus : 3 ; 5 ; 8 ;\nsecteurs verts : 4 ; 6 ; 9 ; 12.\n\nLe joueur fait tourner la roue. Quand elle s'arrête, une flèche fixe montre un secteur, et le joueur lit son numéro. On suppose la roue bien équilibrée : chaque secteur a la même chance d'être montré.\n\nLe joueur gagne une sucette si le secteur montré est vert et porte un nombre pair. Il gagne un ballon si le secteur est rouge et porte un nombre plus grand que 9.\n\nUne partie coûte 1 €, et le stand a été décoré par les élèves de 6e.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G026",
+          "statement": "Quelle est la mesure de l'angle de chaque secteur, au centre de la roue ?",
+          "type": "numerique",
+          "answer": {
+            "value": 30,
+            "unit": "°",
+            "accepted": [
+              "30°",
+              "30 °",
+              "30 degrés"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les 12 secteurs ont la même taille et font, ensemble, le tour complet de la roue.",
+            "Un tour complet est un angle plein, qui mesure 360°.",
+            "$360 \\div 12 = 30$ : chaque secteur a un angle de **30°**."
+          ],
+          "hint": "Combien de degrés mesure un tour complet ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "C006",
+          "statement": "Quelle fraction de la roue les secteurs verts occupent-ils ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$\\frac{1}{3}$",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "$\\frac{1}{4}$",
+              "misconception": "L'élève voit 4 secteurs verts et en conclut qu'ils occupent le quart de la roue : il confond le nombre de secteurs verts avec le dénominateur."
+            },
+            {
+              "key": "c",
+              "text": "$\\frac{4}{8}$",
+              "misconception": "L'élève compare les 4 secteurs verts aux 8 autres secteurs, au lieu de les comparer aux 12 secteurs de la roue."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Il y a 4 secteurs verts sur 12 secteurs égaux : ils occupent $\\frac{4}{12}$ de la roue.",
+            "$3 \\times 4 = 12$ : en multipliant le numérateur et le dénominateur de $\\frac{1}{3}$ par 4, on obtient $\\frac{4}{12}$. Ces deux fractions sont égales.",
+            "Les secteurs verts occupent le **tiers** de la roue."
+          ],
+          "hint": "Compte les secteurs verts et tous les secteurs, puis cherche une fraction égale."
+        },
+        {
+          "key": "q3",
+          "skill_id": "L002",
+          "statement": "Quelles issues réalisent l'évènement « gagner une sucette » ? Écris les numéros, séparés par des points-virgules.",
+          "type": "texte",
+          "answer": {
+            "value": "4 ; 6 ; 12",
+            "forme": "solutions"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Une issue est le numéro du secteur montré : il y a 12 issues, de 1 à 12.",
+            "Les secteurs verts portent 4 ; 6 ; 9 ; 12. Parmi eux, 4, 6 et 12 sont pairs, 9 est impair.",
+            "L'évènement « gagner une sucette » est réalisé par les issues **4 ; 6 ; 12**."
+          ],
+          "hint": "Garde les secteurs verts, puis, parmi eux, ceux qui portent un nombre pair."
+        },
+        {
+          "key": "q4",
+          "skill_id": "L002",
+          "statement": "Laquelle de ces phrases est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "« Obtenir un secteur rouge » est une issue de ce jeu.",
+              "misconception": "L'élève confond issue et évènement : « obtenir un secteur rouge » est un évènement, réalisé par cinq issues, 1, 2, 7, 10 et 11."
+            },
+            {
+              "key": "b",
+              "text": "L'évènement « gagner un ballon » est réalisé par les issues 10 et 11.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "L'évènement « obtenir un nombre plus petit que 13 » est impossible.",
+              "misconception": "L'élève voit que 13 n'est pas sur la roue et en conclut que l'évènement est impossible. Or tous les numéros sont plus petits que 13 : l'évènement est certain."
+            },
+            {
+              "key": "d",
+              "text": "« Gagner une sucette » et « obtenir un secteur vert » sont le même évènement.",
+              "misconception": "L'élève oublie la condition « nombre pair » : le secteur 9 est vert, mais il ne fait pas gagner de sucette."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "a est fausse : « obtenir un secteur rouge » n'est pas une issue, c'est un évènement, réalisé par cinq issues.",
+            "b est juste : les secteurs rouges portent 1 ; 2 ; 7 ; 10 ; 11, et seuls 10 et 11 sont plus grands que 9.",
+            "c est fausse : tous les numéros, de 1 à 12, sont plus petits que 13 ; l'évènement est certain.",
+            "d est fausse : le secteur 9 est vert, mais 9 est impair ; il ne fait pas gagner de sucette.",
+            "La phrase juste est la **b**."
+          ],
+          "hint": "Une issue est un numéro ; un évènement peut être réalisé par plusieurs issues."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement. »"
+    },
+    {
+      "id": "SX-L002-03",
+      "skill_id": "L002",
+      "skill_ids": [
+        "L002",
+        "P020",
+        "K039"
+      ],
+      "school_level": "5e",
+      "title": "Le premier relayeur",
+      "contexte": "Le club de natation prépare un relais. Pour choisir le nageur qui partira en premier, l'entraîneur écrit le prénom de chacun des 6 nageurs sur un papier, plie les 6 papiers de la même façon et les met dans un sac. Puis il tire un papier au hasard.\n\nLe tableau donne le meilleur temps de chaque nageur au 50 m nage libre.\n\n$$\\begin{array}{|l|c|} \\hline \\text{Nageur} & \\text{Temps au 50 m} \\\\ \\hline \\text{Inès} & 52\\text{ s} \\\\ \\hline \\text{Malo} & 1\\text{ min }04\\text{ s} \\\\ \\hline \\text{Sofia} & 47\\text{ s} \\\\ \\hline \\text{Yanis} & 1\\text{ min }11\\text{ s} \\\\ \\hline \\text{Lou} & 58\\text{ s} \\\\ \\hline \\text{Nathan} & 1\\text{ min }02\\text{ s} \\\\ \\hline \\end{array}$$\n\nLe relais se nage dimanche matin, à la piscine municipale, devant les familles. Le club compte 23 licenciés en tout.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P020",
+          "statement": "Combien de secondes Yanis met-il pour nager le 50 m ?",
+          "type": "numerique",
+          "answer": {
+            "value": 71,
+            "unit": "s",
+            "accepted": [
+              "71 s",
+              "71 secondes",
+              "soixante et onze secondes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "1 min = 60 s.",
+            "1 min 11 s = 60 s + 11 s = 71 s.",
+            "Yanis nage le 50 m en **71 secondes**."
+          ],
+          "hint": "Combien de secondes y a-t-il dans une minute ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "K039",
+          "statement": "Quel nageur a réalisé le meilleur temps au 50 m ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Sofia",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "Yanis",
+              "misconception": "L'élève croit que le plus grand temps est le meilleur. En natation, le meilleur temps est le plus petit."
+            },
+            {
+              "key": "c",
+              "text": "Nathan",
+              "misconception": "L'élève choisit le temps où il lit les plus petits nombres, 1 min 02 s, en oubliant qu'une minute vaut 60 s : 1 min 02 s, c'est 62 s, plus que 47 s."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 2,
+          "solution_steps": [
+            "En natation, le meilleur temps est le plus petit.",
+            "Malo, Yanis et Nathan mettent plus d'une minute ; Inès, Sofia et Lou, moins d'une minute.",
+            "Parmi 52 s, 47 s et 58 s, le plus petit temps est 47 s : **Sofia** a réalisé le meilleur temps."
+          ],
+          "hint": "En natation, le meilleur temps est-il le plus grand ou le plus petit ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "L002",
+          "statement": "Combien d'issues réalisent l'évènement « le meilleur temps du premier relayeur est inférieur à une minute » ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3,
+            "accepted": [
+              "3 issues",
+              "trois",
+              "trois issues",
+              "3 nageurs"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Une issue est le prénom tiré : il y a 6 issues, une par nageur.",
+            "1 min = 60 s. Les meilleurs temps d'Inès (52 s), de Sofia (47 s) et de Lou (58 s) sont inférieurs à une minute ; ceux de Malo, Yanis et Nathan dépassent une minute.",
+            "L'évènement est réalisé par **3 issues** : Inès, Sofia et Lou."
+          ],
+          "hint": "Pour chaque nageur, compare son temps à 60 s."
+        },
+        {
+          "key": "q4",
+          "skill_id": "L002",
+          "statement": "Lequel de ces évènements est impossible ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "« Le meilleur temps du premier relayeur dépasse 70 s »",
+              "misconception": "L'élève ne convertit pas 1 min 11 s en secondes. Le meilleur temps de Yanis est 71 s, plus de 70 s : l'évènement est possible."
+            },
+            {
+              "key": "b",
+              "text": "« Le meilleur temps du premier relayeur dépasse une minute »",
+              "misconception": "L'élève compare les nombres écrits (1 contre 47, 52 ou 58) et croit qu'aucun temps ne dépasse une minute. Les meilleurs temps de Malo, Yanis et Nathan dépassent une minute : l'évènement est possible."
+            },
+            {
+              "key": "c",
+              "text": "« Le premier relayeur est Malo »",
+              "misconception": "L'élève confond « peu probable » et « impossible » : le papier de Malo est dans le sac, il peut être tiré."
+            },
+            {
+              "key": "d",
+              "text": "« Le meilleur temps du premier relayeur est inférieur à 45 s »",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Un évènement est impossible quand aucune issue ne le réalise.",
+            "Le plus petit des meilleurs temps est celui de Sofia, 47 s : aucun nageur n'a un meilleur temps inférieur à 45 s. L'évènement d est impossible.",
+            "L'évènement a est réalisé par Yanis (1 min 11 s = 71 s), b par Malo, Yanis et Nathan, c par Malo : ils sont possibles.",
+            "L'évènement impossible est le **d**."
+          ],
+          "hint": "Pour chaque évènement, cherche un nageur qui le réalise."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement. »"
+    },
+    {
       "id": "SX-L003-01",
       "skill_id": "L003",
       "skill_ids": [
@@ -40231,6 +41638,264 @@
       "programme_ref": "Cycle 3, Cours moyen deuxième année, Les probabilités : « Dans une situation d'équiprobabilité, lors d'une expérience aléatoire simple, exprimer la probabilité d'un évènement sous la forme « a chances sur b » »"
     },
     {
+      "id": "SX-L010-02",
+      "skill_id": "L010",
+      "skill_ids": [
+        "L010",
+        "K039",
+        "D021"
+      ],
+      "school_level": "CM2",
+      "title": "La pêche aux canards",
+      "contexte": "À la kermesse, les CM2 tiennent le stand de la pêche aux canards. Dans le bassin flottent **40 canards** en plastique, tous de même taille et de même forme. Sous chaque canard, une gommette de couleur indique le lot gagné :\ngommette rouge, une peluche ;\ngommette verte, un ballon ;\ngommette bleue, une sucette ;\ngommette jaune, pas de lot.\n\nLe diagramme en barres donne le nombre de canards pour chaque couleur de gommette.\n\nLe joueur pêche un canard au hasard, sans voir dessous, puis le canard est remis dans le bassin.\n\nLes CM2 ont acheté les canards en sachets de 5 ; un sachet coûtait 3,85 €. Le stand est ouvert de 14 h à 18 h, et la kermesse a lieu le samedi 27 juin.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres du nombre de canards pour chaque couleur de gommette : jaune, bleue, verte, rouge</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"211.8\" x2=\"346.0\" y2=\"211.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"211.8\" x2=\"33.3\" y2=\"211.8\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"215.8\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"189.6\" x2=\"346.0\" y2=\"189.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"189.6\" x2=\"33.3\" y2=\"189.6\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"193.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"167.3\" x2=\"33.3\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"145.1\" x2=\"346.0\" y2=\"145.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"145.1\" x2=\"33.3\" y2=\"145.1\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"149.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"122.9\" x2=\"346.0\" y2=\"122.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"122.9\" x2=\"33.3\" y2=\"122.9\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"126.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"33.3\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"100.7\" x2=\"33.3\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">12</text><line x1=\"33.3\" y1=\"78.4\" x2=\"346.0\" y2=\"78.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"78.4\" x2=\"33.3\" y2=\"78.4\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"82.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">14</text><line x1=\"33.3\" y1=\"56.2\" x2=\"346.0\" y2=\"56.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"56.2\" x2=\"33.3\" y2=\"56.2\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"60.2\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">16</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">18</text><text x=\"72.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">jaune</text><rect x=\"48.9\" y=\"45.1\" width=\"46.9\" height=\"188.9\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"150.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">bleue</text><rect x=\"127.1\" y=\"100.7\" width=\"46.9\" height=\"133.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"228.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">verte</text><rect x=\"205.3\" y=\"145.1\" width=\"46.9\" height=\"88.9\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"306.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">rouge</text><rect x=\"283.5\" y=\"200.7\" width=\"46.9\" height=\"33.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre de canards</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">couleur de la gommette</text></svg>",
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "D'après le diagramme, combien de canards ont une gommette verte ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8,
+            "unit": "canards",
+            "accepted": [
+              "8 canards",
+              "huit",
+              "huit canards"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On repère la barre « verte ».",
+            "Son sommet est au niveau de la graduation 8 : **8 canards** ont une gommette verte."
+          ],
+          "hint": "Suis le haut de la barre verte jusqu'à l'axe gradué."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D021",
+          "statement": "Combien les CM2 ont-ils payé pour acheter les 40 canards ?",
+          "type": "numerique",
+          "answer": {
+            "value": 30.8,
+            "unit": "€",
+            "accepted": [
+              "30,80 €",
+              "30,8 €",
+              "30 € 80",
+              "30,80 euros",
+              "30 euros 80"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les canards s'achètent par 5 : 40 canards, c'est 8 sachets, car $8 \\times 5 = 40$.",
+            "On pose $3{,}85 \\times 8$ : $5 \\times 8 = 40$, on écrit 0 et on retient 4 ; $8 \\times 8 = 64$, plus 4, font 68, on écrit 8 et on retient 6 ; $3 \\times 8 = 24$, plus 6, font 30.",
+            "3,85 a deux chiffres après la virgule, le résultat aussi : 30,80.",
+            "Les CM2 ont payé **30,80 €**."
+          ],
+          "hint": "Combien de sachets de 5 canards faut-il pour avoir 40 canards ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "L010",
+          "statement": "Complète : un joueur a ... chances sur 40 de gagner un lot. Quel nombre manque ?",
+          "type": "numerique",
+          "answer": {
+            "value": 23,
+            "accepted": [
+              "23 chances"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Les 40 canards ont tous la même chance d'être pêchés : il y a 40 issues.",
+            "Un canard fait gagner un lot si sa gommette est rouge, verte ou bleue : $3 + 8 + 12 = 23$ canards.",
+            "Autre façon : on retire les canards jaunes, $40 - 17 = 23$.",
+            "Un joueur a **23** chances sur 40 de gagner un lot."
+          ],
+          "hint": "Quelles couleurs de gommette font gagner un lot ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "L010",
+          "statement": "Tom espère gagner une sucette ou un ballon. Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Tom a plus d'une chance sur deux.",
+              "misconception": "L'élève compte tous les canards qui font gagner un lot, peluches comprises : 23 sur 40, plus de la moitié. Or Tom n'espère qu'une sucette ou un ballon : les 3 canards rouges ne comptent pas."
+            },
+            {
+              "key": "b",
+              "text": "Tom a moins d'une chance sur deux.",
+              "misconception": "L'élève ne compte qu'une couleur, par exemple les 12 gommettes bleues : 12 sur 40. Or les canards verts comptent pour Tom, eux aussi : 12 + 8 = 20."
+            },
+            {
+              "key": "c",
+              "text": "Tom a exactement une chance sur deux.",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "On ne peut rien dire, car le canard est pêché au hasard.",
+              "misconception": "On ne peut pas prévoir le canard pêché, mais on peut comparer les chances : on compte les canards qui font gagner Tom et on compare à la moitié des 40 canards."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Les canards qui font gagner une sucette ont une gommette bleue : il y en a 12. Ceux qui font gagner un ballon ont une gommette verte : il y en a 8.",
+            "Tom a $12 + 8 = 20$ chances sur 40.",
+            "20 est la moitié de 40, car $2 \\times 20 = 40$ : Tom a **exactement une chance sur deux**."
+          ],
+          "hint": "Compte les canards qui font gagner une sucette ou un ballon, puis compare à la moitié des canards."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Les probabilités : « Dans une situation d'équiprobabilité, lors d'une expérience aléatoire simple, exprimer la probabilité d'un évènement sous la forme « a chances sur b » »"
+    },
+    {
+      "id": "SX-L010-03",
+      "skill_id": "L010",
+      "skill_ids": [
+        "L010",
+        "G018",
+        "E027"
+      ],
+      "school_level": "CM2",
+      "title": "Le jeu des figures",
+      "contexte": "Pour réviser la géométrie, M. Petit a fabriqué un jeu de **26 cartes**, toutes de même taille et avec le même dos. Sur chaque carte, il a dessiné une figure avec son codage :\n5 cartes montrent un carré ;\n9 cartes, un rectangle qui n'est pas un carré ;\n3 cartes, un losange qui n'est pas un carré ;\n7 cartes, un triangle ;\n2 cartes, un disque.\n\nLes cartes sont mélangées, face cachée. Un joueur tire une carte au hasard, nomme la figure, puis remet la carte dans le paquet.\n\nM. Petit a fait plastifier toutes les cartes au magasin, pour qu'elles servent plusieurs années : plastifier 2 cartes y coûte 3 €. Une partie dure environ 20 minutes.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G018",
+          "statement": "Lina tire une carte. Sa figure a quatre côtés de même longueur, mais aucun angle droit. Quelle est cette figure ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "un carré",
+              "misconception": "L'élève pense que quatre côtés de même longueur suffisent pour faire un carré. Or un carré a aussi quatre angles droits, et la figure de Lina n'en a aucun."
+            },
+            {
+              "key": "b",
+              "text": "un losange",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "un rectangle",
+              "misconception": "Un rectangle a quatre angles droits ; ses côtés opposés ont la même longueur, mais pas forcément les quatre côtés. La figure de Lina n'a aucun angle droit."
+            },
+            {
+              "key": "d",
+              "text": "on ne peut pas savoir",
+              "misconception": "On peut savoir : un quadrilatère dont les quatre côtés ont la même longueur est un losange, par définition."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Un quadrilatère qui a quatre côtés de même longueur est un losange.",
+            "Un carré a aussi quatre côtés de même longueur, mais il a en plus quatre angles droits. La figure de Lina n'a aucun angle droit : ce n'est pas un carré.",
+            "La figure de Lina est **un losange**."
+          ],
+          "hint": "Relis les propriétés des côtés et des angles de chaque figure."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E027",
+          "statement": "Combien M. Petit a-t-il payé pour faire plastifier toutes les cartes du jeu ?",
+          "type": "numerique",
+          "answer": {
+            "value": 39,
+            "unit": "€",
+            "accepted": [
+              "39 €",
+              "39 euros",
+              "39€"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le jeu compte 26 cartes, et plastifier 2 cartes coûte 3 €.",
+            "26 cartes, c'est 13 fois 2 cartes, car $13 \\times 2 = 26$.",
+            "13 fois plus de cartes coûtent 13 fois plus cher : $13 \\times 3 = 39$.",
+            "M. Petit a payé **39 €**."
+          ],
+          "hint": "Combien de fois 2 cartes y a-t-il dans le jeu ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "L010",
+          "statement": "Complète : il y a ... chances sur 26 de tirer une carte qui montre un carré ou un rectangle. Quel nombre manque ?",
+          "type": "numerique",
+          "answer": {
+            "value": 14,
+            "accepted": [
+              "14 chances"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Les 26 cartes ont toutes la même chance d'être tirées : il y a 26 issues.",
+            "Les cartes qui conviennent montrent un carré (5 cartes) ou un rectangle (9 cartes) : $5 + 9 = 14$.",
+            "Il y a **14** chances sur 26 de tirer un carré ou un rectangle."
+          ],
+          "hint": "Compte les cartes qui conviennent, sans oublier une des deux sortes de figures."
+        },
+        {
+          "key": "q4",
+          "skill_id": "L010",
+          "statement": "Le joueur gagne un bonus s'il tire une carte qui montre un quadrilatère, c'est-à-dire une figure à quatre côtés. Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Le joueur a plus d'une chance sur deux.",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "Le joueur a moins d'une chance sur deux.",
+              "misconception": "L'élève compte les cartes qui ne font pas gagner, les triangles et les disques : 7 + 2 = 9, moins de la moitié. Or il faut compter les cartes favorables : 17 quadrilatères sur 26."
+            },
+            {
+              "key": "c",
+              "text": "Le joueur a exactement une chance sur deux.",
+              "misconception": "L'élève pense qu'un évènement a toujours une chance sur deux, puisqu'il se réalise ou ne se réalise pas. Or on compte les cartes : 17 sur 26, plus que la moitié."
+            },
+            {
+              "key": "d",
+              "text": "On ne peut rien dire avant d'avoir tiré la carte.",
+              "misconception": "On ne peut pas prévoir la carte tirée, mais on peut comparer les chances en comptant les cartes favorables."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Les quadrilatères du jeu sont les carrés, les rectangles et les losanges : $5 + 9 + 3 = 17$ cartes.",
+            "Le joueur a 17 chances sur 26 de gagner le bonus.",
+            "La moitié de 26 est 13, et $17 > 13$ : le joueur a **plus d'une chance sur deux**."
+          ],
+          "hint": "Compte les cartes dont la figure a quatre côtés, puis compare à la moitié des cartes."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Les probabilités : « Dans une situation d'équiprobabilité, lors d'une expérience aléatoire simple, exprimer la probabilité d'un évènement sous la forme « a chances sur b » »"
+    },
+    {
       "id": "SX-L016-01",
       "skill_id": "L016",
       "skill_ids": [
@@ -40364,6 +42029,130 @@
             "La phrase juste : **les 10 nombres de points n'ont pas tous la même chance**."
           ],
           "hint": "Compte les cases du tableau qui donnent 7 points, puis celles qui donnent 2 points."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+    },
+    {
+      "id": "SX-L016-02",
+      "skill_id": "L016",
+      "skill_ids": [
+        "L016",
+        "E027",
+        "P014"
+      ],
+      "school_level": "CM2",
+      "title": "La balade surprise",
+      "contexte": "Le mercredi, au centre de loisirs, les enfants font une balade surprise dans la forêt.\n\nAu premier carrefour, l'animatrice lance une pièce équilibrée. Pile (P) : le groupe prend le chemin des Chênes, qui demande 28 minutes de marche. Face (F) : il prend le chemin du Lac, qui en demande 45.\n\nAu second carrefour, elle lance un dé équilibré à quatre faces, numérotées de 1 à 4. Le 1 envoie sur le sentier Rouge (12 minutes), le 2 sur le sentier Vert (17 minutes), le 3 sur le sentier Bleu (32 minutes) et le 4 sur le sentier Jaune (9 minutes). Chaque sentier finit au parking, où les parents attendent.\n\nL'arbre recense toutes les issues. La durée de la balade est celle du chemin plus celle du sentier.\n\nLes enfants marchent toujours à la même allure : 1 km en 15 minutes. Le centre accueille 27 enfants le mercredi.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 278\" width=\"360\" height=\"278\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Arbre de la balade : la pièce au premier carrefour, puis le dé au second carrefour, avec les issues écrites</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"14.0\" cy=\"150.0\" r=\"3\" fill=\"#334155\"/><line x1=\"18.0\" y1=\"150.0\" x2=\"155.8\" y2=\"90.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"164.4\" y=\"95.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">P</text><line x1=\"173.0\" y1=\"90.0\" x2=\"306.1\" y2=\"45.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"50.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><line x1=\"173.0\" y1=\"90.0\" x2=\"306.1\" y2=\"75.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"80.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><line x1=\"173.0\" y1=\"90.0\" x2=\"306.1\" y2=\"105.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"110.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><line x1=\"173.0\" y1=\"90.0\" x2=\"306.1\" y2=\"135.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"140.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">4</text><line x1=\"18.0\" y1=\"150.0\" x2=\"155.8\" y2=\"210.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"164.4\" y=\"215.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">F</text><line x1=\"173.0\" y1=\"210.0\" x2=\"306.1\" y2=\"165.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"170.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><line x1=\"173.0\" y1=\"210.0\" x2=\"306.1\" y2=\"195.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"200.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><line x1=\"173.0\" y1=\"210.0\" x2=\"306.1\" y2=\"225.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"230.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><line x1=\"173.0\" y1=\"210.0\" x2=\"306.1\" y2=\"255.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.7\" y=\"260.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">4</text><text x=\"332.3\" y=\"50.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">P1</text><text x=\"332.3\" y=\"80.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">P2</text><text x=\"332.3\" y=\"110.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">P3</text><text x=\"332.3\" y=\"140.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">P4</text><text x=\"332.3\" y=\"170.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">F1</text><text x=\"332.3\" y=\"200.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">F2</text><text x=\"332.3\" y=\"230.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">F3</text><text x=\"332.3\" y=\"260.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#94a3b8\">F4</text><text x=\"164.4\" y=\"16.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#94a3b8\">pièce</text><text x=\"314.7\" y=\"16.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#94a3b8\">dé</text></svg>",
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E027",
+          "statement": "Quelle est la longueur du chemin du Lac, en kilomètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3,
+            "unit": "km",
+            "accepted": [
+              "3 km",
+              "3 kilomètres",
+              "trois kilomètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les enfants marchent 1 km en 15 minutes.",
+            "Le chemin du Lac demande 45 minutes, c'est 3 fois 15 minutes, car $3 \\times 15 = 45$.",
+            "En 3 fois plus de temps, on marche 3 fois plus loin : le chemin du Lac mesure **3 km**."
+          ],
+          "hint": "Combien de fois 15 minutes y a-t-il dans 45 minutes ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "P014",
+          "statement": "Le groupe part à 14 h 20. Il prend le chemin du Lac, puis le sentier Bleu. À quelle heure arrive-t-il au parking ?",
+          "type": "texte",
+          "answer": {
+            "value": "15 h 37",
+            "accepted": [
+              "15h37",
+              "15:37",
+              "15 h 37 min",
+              "15 heures 37",
+              "15 heures 37 minutes",
+              "à 15 h 37"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La balade dure $45 + 32 = 77$ minutes, c'est-à-dire 1 h 17 min.",
+            "14 h 20 + 1 h = 15 h 20, puis 15 h 20 + 17 min = 15 h 37.",
+            "Le groupe arrive au parking à **15 h 37**."
+          ],
+          "hint": "Calcule d'abord la durée de toute la balade."
+        },
+        {
+          "key": "q3",
+          "skill_id": "L016",
+          "statement": "Les trois mercredis précédents, la pièce est tombée sur face. Nina dit : « Cette fois, c'est sûr, on prendra le chemin des Chênes ! » Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Nina a raison : après trois faces, pile doit forcément sortir.",
+              "misconception": "L'élève croit que le hasard « rattrape » les résultats passés. Or la pièce ne se souvient de rien : pile n'est jamais sûr."
+            },
+            {
+              "key": "b",
+              "text": "Pile a plus d'une chance sur deux, car face est déjà sorti trois fois.",
+              "misconception": "L'élève croit que les lancers précédents changent les chances. Or à chaque lancer, une pièce équilibrée a une chance sur deux de tomber sur pile."
+            },
+            {
+              "key": "c",
+              "text": "Face a plus d'une chance sur deux, car il sort souvent.",
+              "misconception": "Trois lancers ne suffisent pas à montrer une préférence, et la pièce est équilibrée : face garde une chance sur deux."
+            },
+            {
+              "key": "d",
+              "text": "Pile a toujours une chance sur deux : la pièce ne se souvient pas des lancers précédents.",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 3,
+          "solution_steps": [
+            "La pièce est équilibrée : pile et face ont chacun une chance sur deux à chaque lancer.",
+            "La pièce ne se souvient pas des lancers précédents : trois faces de suite ne changent rien au lancer suivant.",
+            "**Pile a toujours une chance sur deux** : Nina se trompe, ce n'est pas sûr."
+          ],
+          "hint": "La pièce sait-elle ce qui est sorti les mercredis précédents ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "L016",
+          "statement": "Complète : il y a ... chances sur 8 que la balade dure plus d'une heure. Quel nombre manque ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2,
+            "accepted": [
+              "2 chances",
+              "deux"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "L'arbre donne 8 issues, qui ont toutes la même chance.",
+            "Avec pile (28 min) : P1 dure 40 min, P2 45 min, P3 60 min, P4 37 min.",
+            "Avec face (45 min) : F1 dure 57 min, F2 62 min, F3 77 min, F4 54 min.",
+            "1 h = 60 min. P3 dure exactement une heure, pas plus. Seules F2 et F3 durent plus d'une heure.",
+            "Il y a **2** chances sur 8 que la balade dure plus d'une heure."
+          ],
+          "hint": "Calcule la durée de la balade pour chaque issue de l'arbre."
         }
       ],
       "review_status": "relu_agent",
@@ -40955,6 +42744,129 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Attribuer des probabilités dans des cas simples (équiprobabilité). »"
+    },
+    {
+      "id": "SX-L038-02",
+      "skill_id": "L038",
+      "skill_ids": [
+        "L038",
+        "K039",
+        "D009"
+      ],
+      "school_level": "5e",
+      "title": "Le sachet de bonbons",
+      "contexte": "À la sortie du collège, Lina achète à la boulangerie un sachet de 30 bonbons, tous de la même forme et de la même taille. Le sachet pèse 250 g et coûte 2,35 €. Le tableau donne le nombre de bonbons de chaque parfum.\n\n$$\\begin{array}{|l|c|} \\hline \\text{Parfum} & \\text{Nombre de bonbons} \\\\ \\hline \\text{Fraise} & 13 \\\\ \\hline \\text{Citron} & 12 \\\\ \\hline \\text{Menthe} & 2 \\\\ \\hline \\text{Cassis} & 2 \\\\ \\hline \\text{Orange} & 1 \\\\ \\hline \\end{array}$$\n\nSans regarder, Lina plonge la main dans le sachet et prend un bonbon au hasard : chaque bonbon a la même probabilité d'être pris. Elle espère tomber sur un bonbon à la fraise, son parfum préféré.\n\nLina partagera ensuite les autres bonbons avec son petit frère.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "Dans le tableau, combien de bonbons au citron le sachet contient-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 12,
+            "unit": "bonbons",
+            "accepted": [
+              "12 bonbons",
+              "douze",
+              "douze bonbons"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On cherche la ligne « Citron » dans le tableau.",
+            "Elle indique **12** bonbons au citron."
+          ],
+          "hint": "Cherche la ligne du citron."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D009",
+          "statement": "Pour connaître le prix d'un bonbon, Lina tape $2{,}35 \\div 30$ sur sa calculatrice, qui affiche 0,0783333333. Arrondis ce prix au centième d'euro.",
+          "type": "numerique",
+          "answer": {
+            "value": 0.08,
+            "unit": "€",
+            "accepted": [
+              "0,08 €",
+              "0,08",
+              "8 centimes",
+              "0,08 euro"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le chiffre des centièmes de 0,0783333333 est 7, et celui des millièmes est 8.",
+            "0,0783333333 est compris entre 0,07 et 0,08. Son chiffre des millièmes, 8, est 5 ou plus : il est plus proche de 0,08.",
+            "Arrondi au centième d'euro, un bonbon coûte **0,08 €**."
+          ],
+          "hint": "Encadre ce nombre entre deux nombres qui ont deux chiffres après la virgule."
+        },
+        {
+          "key": "q3",
+          "skill_id": "L038",
+          "statement": "Quelle est la probabilité que Lina prenne un bonbon au citron ? Donne-la en pourcentage.",
+          "type": "numerique",
+          "answer": {
+            "value": 40,
+            "unit": "%",
+            "accepted": [
+              "40 %",
+              "40%",
+              "40 pour cent"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le sachet contient 30 bonbons, qui ont tous la même probabilité d'être pris ; 12 sont au citron.",
+            "La probabilité de prendre un bonbon au citron est $\\frac{12}{30}$.",
+            "Pour l'écrire en pourcentage, on calcule $12 \\div 30 = 0{,}4$, et $0{,}4 = \\frac{40}{100}$.",
+            "La probabilité est de **40 %**."
+          ],
+          "hint": "Combien de bonbons au citron y a-t-il, sur combien de bonbons en tout ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "L038",
+          "statement": "Sur une échelle de probabilité graduée de 0 à 1, où se place l'évènement « Lina prend un bonbon à la fraise » ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Entre 0 et 0,25",
+              "misconception": "L'élève compte 5 parfums et croit que chacun a une chance sur cinq, soit 0,2. Les parfums n'ont pas la même probabilité : il n'y a pas le même nombre de bonbons de chaque parfum."
+            },
+            {
+              "key": "b",
+              "text": "Entre 0,25 et 0,5",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Entre 0,5 et 0,75",
+              "misconception": "L'élève calcule la probabilité de ne pas prendre un bonbon à la fraise, $\\frac{17}{30}$, environ 0,57, au lieu de celle de l'évènement demandé."
+            },
+            {
+              "key": "d",
+              "text": "Entre 0,75 et 1",
+              "misconception": "L'élève divise le nombre de bonbons à la fraise par le nombre des autres bonbons : $\\frac{13}{17}$, environ 0,76. Il faut diviser par le nombre total de bonbons, 30."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "13 bonbons sur 30 sont à la fraise : la probabilité est $\\frac{13}{30}$.",
+            "Le quart des 30 bonbons, c'est 7,5 bonbons, et la moitié, 15 bonbons. 13 est compris entre 7,5 et 15 : la probabilité est comprise entre $\\frac{1}{4} = 0{,}25$ et $\\frac{1}{2} = 0{,}5$.",
+            "L'évènement se place **entre 0,25 et 0,5**."
+          ],
+          "hint": "Compare le nombre de bonbons à la fraise au quart et à la moitié du sachet."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Probabilités, Automatismes : « Donner la probabilité sous diverses formes (fraction, décimale, pourcentage) pour les cinq premiers évènements ci-dessus. »"
     },
     {
       "id": "SX-L039-01",
@@ -43501,6 +45413,112 @@
       "programme_ref": "Cycle 3, Cours moyen deuxième année, Grandeurs et mesures, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
     },
     {
+      "id": "SX-P018-02",
+      "skill_id": "P018",
+      "skill_ids": [
+        "P018",
+        "C004",
+        "E027"
+      ],
+      "school_level": "CM2",
+      "title": "La fresque du préau",
+      "contexte": "Pour décorer le préau, les CM2 fabriquent des panneaux de mosaïque. Chaque petit panneau est un rectangle de carton de 24 cm de long et 15 cm de large. Ils le recouvrent entièrement de carreaux carrés de 1 cm de côté, collés en rangées, sans trou ni chevauchement.\n\nLa maîtresse a déjà un carton de **500 carreaux** : le quart sont dorés, les autres sont de toutes les couleurs.\n\nOn peut acheter d'autres carreaux en sachets de 50 : 2 sachets coûtent 9 €.\n\nLa colle sèche en une nuit. La fresque sera inaugurée le 12 mai, devant les parents.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "C004",
+          "statement": "Combien de carreaux dorés y a-t-il dans le carton de la maîtresse ?",
+          "type": "numerique",
+          "answer": {
+            "value": 125,
+            "unit": "carreaux",
+            "accepted": [
+              "125 carreaux"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le quart des 500 carreaux sont dorés : on partage 500 en 4 parts égales.",
+            "$500 \\div 4 = 125$, car $4 \\times 125 = 500$.",
+            "Le carton contient **125 carreaux** dorés."
+          ],
+          "hint": "Prendre le quart d'un nombre, c'est le partager en combien de parts égales ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E027",
+          "statement": "Combien coûtent 6 sachets de carreaux ?",
+          "type": "numerique",
+          "answer": {
+            "value": 27,
+            "unit": "€",
+            "accepted": [
+              "27 €",
+              "27 euros",
+              "27€"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "6 sachets, c'est 3 fois 2 sachets, car $3 \\times 2 = 6$.",
+            "3 fois plus de sachets coûtent 3 fois plus cher : $3 \\times 9 = 27$.",
+            "6 sachets coûtent **27 €**."
+          ],
+          "hint": "Combien de fois 2 sachets y a-t-il dans 6 sachets ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "P018",
+          "statement": "Quelle est l'aire d'un petit panneau, en cm² ?",
+          "type": "numerique",
+          "answer": {
+            "value": 360,
+            "unit": "cm²",
+            "accepted": [
+              "360 cm²",
+              "360 cm2",
+              "360 centimètres carrés"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Un carreau de 1 cm de côté a une aire de 1 cm².",
+            "Le long des 24 cm de longueur, une rangée compte 24 carreaux. Sur les 15 cm de largeur, il y a 15 rangées.",
+            "$15 \\times 24 = 360$ carreaux recouvrent le panneau.",
+            "L'aire d'un petit panneau est **360 cm²**."
+          ],
+          "hint": "Combien de carreaux y a-t-il dans une rangée, et combien de rangées ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "P018",
+          "statement": "Pour le grand panneau du centre, un rectangle de 30 cm de long et 21 cm de large, la classe utilise d'abord tous les carreaux du carton de la maîtresse. Combien de sachets de 50 carreaux doit-elle acheter, au moins, pour finir de le recouvrir ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3,
+            "unit": "sachets",
+            "accepted": [
+              "3 sachets",
+              "trois",
+              "trois sachets"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le grand panneau est recouvert par 21 rangées de 30 carreaux : $21 \\times 30 = 630$ carreaux. Son aire est 630 cm².",
+            "Le carton en fournit 500 : il manque $630 - 500 = 130$ carreaux.",
+            "2 sachets ne donnent que $2 \\times 50 = 100$ carreaux, moins que 130. 3 sachets en donnent $3 \\times 50 = 150$, assez.",
+            "La classe doit acheter **3 sachets**, au moins."
+          ],
+          "hint": "Calcule d'abord le nombre de carreaux qui recouvrent le grand panneau."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Grandeurs et mesures, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
+    },
+    {
       "id": "SX-P019-01",
       "skill_id": "P019",
       "skill_ids": [
@@ -43641,6 +45659,117 @@
             "L'aire de la frise est **10 dm²**."
           ],
           "hint": "Calcule d'abord l'aire de la frise en cm²."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Grandeurs et mesures, Les aires : « Convertir des aires entre différentes unités »"
+    },
+    {
+      "id": "SX-P019-02",
+      "skill_id": "P019",
+      "skill_ids": [
+        "P019",
+        "K037",
+        "D021"
+      ],
+      "school_level": "CM2",
+      "title": "Les drapeaux du spectacle",
+      "contexte": "Pour le spectacle de fin d'année, trois classes de l'école fabriquent des drapeaux en tissu, qu'elles agiteront pendant la chanson finale. Les drapeaux sont des rectangles de tailles différentes selon les classes. Le tableau donne, pour chaque classe, le nombre de drapeaux et l'aire du tissu d'un seul drapeau.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Classe} & \\text{Drapeaux} & \\text{Aire} \\\\ \\hline \\text{CP} & 11 & 15\\,\\mathrm{dm^2} \\\\ \\hline \\text{CE2} & 8 & 35\\,\\mathrm{dm^2} \\\\ \\hline \\text{CM2} & 14 & 30\\,\\mathrm{dm^2} \\\\ \\hline \\end{array}$$\n\nMme Durand, une maman qui coud les drapeaux, achète un coupon de tissu de **4 m²**. Elle y découpe les drapeaux les uns à côté des autres, sans perdre de tissu entre eux. À la mercerie, 1 m² de ce tissu coûte 6,35 €.\n\nLe spectacle aura lieu le vendredi 26 juin, à 18 h.",
+      "image": null,
+      "duree_estimee_min": 12,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K037",
+          "statement": "D'après le tableau, combien de drapeaux les CE2 fabriquent-ils ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8,
+            "unit": "drapeaux",
+            "accepted": [
+              "8 drapeaux",
+              "huit",
+              "huit drapeaux"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On cherche la ligne « CE2 », puis la colonne « Drapeaux ».",
+            "La case où elles se croisent contient **8** : les CE2 fabriquent 8 drapeaux."
+          ],
+          "hint": "Pose un doigt sur la ligne des CE2 et un autre sur la colonne des drapeaux."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D021",
+          "statement": "Combien Mme Durand paie-t-elle son coupon de 4 m² ?",
+          "type": "numerique",
+          "answer": {
+            "value": 25.4,
+            "unit": "€",
+            "accepted": [
+              "25,40 €",
+              "25,4 €",
+              "25 € 40",
+              "25,40 euros",
+              "25 euros 40"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le coupon fait 4 m², et 1 m² coûte 6,35 € : on calcule $6{,}35 \\times 4$.",
+            "On pose : $5 \\times 4 = 20$, on écrit 0 et on retient 2 ; $3 \\times 4 = 12$, plus 2, font 14, on écrit 4 et on retient 1 ; $6 \\times 4 = 24$, plus 1, font 25.",
+            "6,35 a deux chiffres après la virgule, le résultat aussi : 25,40.",
+            "Mme Durand paie **25,40 €**."
+          ],
+          "hint": "Le coupon fait 4 m² : combien de fois le prix de 1 m² ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "P019",
+          "statement": "Quelle est l'aire du tissu d'un drapeau des CM2, en cm² ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3000,
+            "unit": "cm²",
+            "accepted": [
+              "3 000 cm²",
+              "3000 cm²",
+              "3000 cm2",
+              "3 000 centimètres carrés"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le tableau donne 30 dm² pour un drapeau des CM2.",
+            "1 dm² est l'aire d'un carré de 10 cm de côté : il est recouvert par 10 rangées de 10 carrés de 1 cm de côté. Donc 1 dm² = 100 cm².",
+            "30 dm² = $30 \\times 100$ cm² = 3 000 cm².",
+            "Un drapeau des CM2 a une aire de **3 000 cm²**."
+          ],
+          "hint": "Combien de cm² y a-t-il dans 1 dm² ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "P019",
+          "statement": "Mme Durand découpe dans son coupon de 4 m² tous les drapeaux des CE2. Quelle aire de tissu lui reste-t-il, en dm² ?",
+          "type": "numerique",
+          "answer": {
+            "value": 120,
+            "unit": "dm²",
+            "accepted": [
+              "120 dm²",
+              "120 dm2",
+              "120 décimètres carrés"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "1 m² est l'aire d'un carré de 1 m de côté, recouvert par 10 rangées de 10 dm² : 1 m² = 100 dm². Le coupon fait donc 400 dm².",
+            "Les CE2 fabriquent 8 drapeaux de 35 dm² : $8 \\times 35 = 280$ dm².",
+            "Il reste $400 - 280 = 120$ dm².",
+            "Il reste **120 dm²** de tissu."
+          ],
+          "hint": "Écris d'abord l'aire du coupon en dm²."
         }
       ],
       "review_status": "relu_agent",

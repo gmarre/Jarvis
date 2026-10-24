@@ -1,0 +1,115 @@
+{
+  "id": "SX-D026-03",
+  "skill_id": "D026",
+  "skill_ids": [
+    "D026",
+    "K039",
+    "C004"
+  ],
+  "school_level": "5e",
+  "title": "Les confitures de la coopérative",
+  "contexte": "La coopérative du collège vend, au marché du vendredi midi, les confitures préparées par les élèves de 5e. Chaque confiture est versée dans des pots d'une seule taille, et tous les pots sont remplis. Le tableau donne, pour chaque parfum, la masse de confiture préparée et la masse de confiture contenue dans un pot.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Parfum} & \\text{Confiture (kg)} & \\text{Un pot (kg)} \\\\ \\hline \\text{Abricot} & 9{,}6 & 0{,}32 \\\\ \\hline \\text{Prune} & 8{,}4 & 0{,}35 \\\\ \\hline \\end{array}$$\n\nDans chaque confiture, le sucre représente le quart de la masse. Un pot de confiture de prune est vendu 2,45 €. Les étiquettes des pots ont été dessinées par la classe de 6e A.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Dans le tableau, quelle masse de confiture contient un pot de prune, en kilogrammes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.35,
+        "unit": "kg",
+        "accepted": [
+          "0,35 kg",
+          "0,350 kg",
+          "350 g",
+          "350 grammes"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On cherche la ligne « Prune », puis la colonne « Un pot (kg) ».",
+        "La case où elles se croisent contient 0,35 : un pot de prune contient **0,35 kg** de confiture."
+      ],
+      "hint": "Pose un doigt sur la ligne de la prune et un autre sur la colonne d'un pot."
+    },
+    {
+      "key": "q2",
+      "skill_id": "C004",
+      "statement": "Quelle masse de sucre les élèves ont-ils mise dans la confiture d'abricot ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2.4,
+        "unit": "kg",
+        "accepted": [
+          "2,4 kg",
+          "2,40 kg",
+          "2 400 g",
+          "2400 g",
+          "2 400 grammes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La confiture d'abricot pèse 9,6 kg en tout (tableau).",
+        "Le sucre en représente le quart : on partage la masse en 4 parts égales.",
+        "$9{,}6 \\div 4 = 2{,}4$.",
+        "Les élèves ont mis **2,4 kg** de sucre dans la confiture d'abricot."
+      ],
+      "hint": "Prendre le quart d'une masse, c'est la partager en combien de parts égales ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "D026",
+      "statement": "Combien de pots de confiture d'abricot les élèves ont-ils remplis ?",
+      "type": "numerique",
+      "answer": {
+        "value": 30,
+        "unit": "pots",
+        "accepted": [
+          "30 pots",
+          "trente",
+          "trente pots"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On cherche combien de fois 0,32 kg il y a dans 9,6 kg : on calcule $9{,}6 \\div 0{,}32$.",
+        "On multiplie le dividende et le diviseur par 100, ce qui ne change pas le quotient : $9{,}6 \\div 0{,}32 = 960 \\div 32$.",
+        "$32 \\times 30 = 960$, donc $960 \\div 32 = 30$.",
+        "Les élèves ont rempli **30 pots** de confiture d'abricot."
+      ],
+      "hint": "Rends le diviseur entier sans changer le quotient."
+    },
+    {
+      "key": "q4",
+      "skill_id": "D026",
+      "statement": "Quel est le prix d'un kilogramme de confiture de prune vendue en pots ?",
+      "type": "numerique",
+      "answer": {
+        "value": 7,
+        "unit": "€",
+        "accepted": [
+          "7 €",
+          "7,00 €",
+          "7 € le kg",
+          "7 €/kg",
+          "7 euros"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Un pot de prune contient 0,35 kg de confiture et coûte 2,45 €.",
+        "Le prix d'un kilogramme est le quotient du prix par la masse : $2{,}45 \\div 0{,}35$.",
+        "On multiplie le dividende et le diviseur par 100 : $2{,}45 \\div 0{,}35 = 245 \\div 35$.",
+        "$35 \\times 7 = 245$, donc le quotient est 7.",
+        "Contrôle : un pot contient moins de 1 kg, donc 1 kg coûte plus cher qu'un pot.",
+        "Un kilogramme de confiture de prune coûte **7 €**."
+      ],
+      "hint": "Pour avoir 1 kg de confiture, faut-il plus ou moins d'un pot ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations, Objectifs d'apprentissage : « Diviser par un nombre décimal. »"
+}

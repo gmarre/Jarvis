@@ -1,0 +1,124 @@
+{
+  "id": "SX-L016-02",
+  "skill_id": "L016",
+  "skill_ids": [
+    "L016",
+    "E027",
+    "P014"
+  ],
+  "school_level": "CM2",
+  "title": "La balade surprise",
+  "contexte": "Le mercredi, au centre de loisirs, les enfants font une balade surprise dans la forêt.\n\nAu premier carrefour, l'animatrice lance une pièce équilibrée. Pile (P) : le groupe prend le chemin des Chênes, qui demande 28 minutes de marche. Face (F) : il prend le chemin du Lac, qui en demande 45.\n\nAu second carrefour, elle lance un dé équilibré à quatre faces, numérotées de 1 à 4. Le 1 envoie sur le sentier Rouge (12 minutes), le 2 sur le sentier Vert (17 minutes), le 3 sur le sentier Bleu (32 minutes) et le 4 sur le sentier Jaune (9 minutes). Chaque sentier finit au parking, où les parents attendent.\n\nL'arbre recense toutes les issues. La durée de la balade est celle du chemin plus celle du sentier.\n\nLes enfants marchent toujours à la même allure : 1 km en 15 minutes. Le centre accueille 27 enfants le mercredi.",
+  "image": "figures/SX-L016-02",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E027",
+      "statement": "Quelle est la longueur du chemin du Lac, en kilomètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "unit": "km",
+        "accepted": [
+          "3 km",
+          "3 kilomètres",
+          "trois kilomètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les enfants marchent 1 km en 15 minutes.",
+        "Le chemin du Lac demande 45 minutes, c'est 3 fois 15 minutes, car $3 \\times 15 = 45$.",
+        "En 3 fois plus de temps, on marche 3 fois plus loin : le chemin du Lac mesure **3 km**."
+      ],
+      "hint": "Combien de fois 15 minutes y a-t-il dans 45 minutes ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P014",
+      "statement": "Le groupe part à 14 h 20. Il prend le chemin du Lac, puis le sentier Bleu. À quelle heure arrive-t-il au parking ?",
+      "type": "texte",
+      "answer": {
+        "value": "15 h 37",
+        "accepted": [
+          "15h37",
+          "15:37",
+          "15 h 37 min",
+          "15 heures 37",
+          "15 heures 37 minutes",
+          "à 15 h 37"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La balade dure $45 + 32 = 77$ minutes, c'est-à-dire 1 h 17 min.",
+        "14 h 20 + 1 h = 15 h 20, puis 15 h 20 + 17 min = 15 h 37.",
+        "Le groupe arrive au parking à **15 h 37**."
+      ],
+      "hint": "Calcule d'abord la durée de toute la balade."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L016",
+      "statement": "Les trois mercredis précédents, la pièce est tombée sur face. Nina dit : « Cette fois, c'est sûr, on prendra le chemin des Chênes ! » Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Nina a raison : après trois faces, pile doit forcément sortir.",
+          "misconception": "L'élève croit que le hasard « rattrape » les résultats passés. Or la pièce ne se souvient de rien : pile n'est jamais sûr."
+        },
+        {
+          "key": "b",
+          "text": "Pile a plus d'une chance sur deux, car face est déjà sorti trois fois.",
+          "misconception": "L'élève croit que les lancers précédents changent les chances. Or à chaque lancer, une pièce équilibrée a une chance sur deux de tomber sur pile."
+        },
+        {
+          "key": "c",
+          "text": "Face a plus d'une chance sur deux, car il sort souvent.",
+          "misconception": "Trois lancers ne suffisent pas à montrer une préférence, et la pièce est équilibrée : face garde une chance sur deux."
+        },
+        {
+          "key": "d",
+          "text": "Pile a toujours une chance sur deux : la pièce ne se souvient pas des lancers précédents.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 3,
+      "solution_steps": [
+        "La pièce est équilibrée : pile et face ont chacun une chance sur deux à chaque lancer.",
+        "La pièce ne se souvient pas des lancers précédents : trois faces de suite ne changent rien au lancer suivant.",
+        "**Pile a toujours une chance sur deux** : Nina se trompe, ce n'est pas sûr."
+      ],
+      "hint": "La pièce sait-elle ce qui est sorti les mercredis précédents ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "L016",
+      "statement": "Complète : il y a ... chances sur 8 que la balade dure plus d'une heure. Quel nombre manque ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2,
+        "accepted": [
+          "2 chances",
+          "deux"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "L'arbre donne 8 issues, qui ont toutes la même chance.",
+        "Avec pile (28 min) : P1 dure 40 min, P2 45 min, P3 60 min, P4 37 min.",
+        "Avec face (45 min) : F1 dure 57 min, F2 62 min, F3 77 min, F4 54 min.",
+        "1 h = 60 min. P3 dure exactement une heure, pas plus. Seules F2 et F3 durent plus d'une heure.",
+        "Il y a **2** chances sur 8 que la balade dure plus d'une heure."
+      ],
+      "hint": "Calcule la durée de la balade pour chaque issue de l'arbre."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+}

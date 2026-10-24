@@ -1,0 +1,122 @@
+{
+  "id": "SX-L010-02",
+  "skill_id": "L010",
+  "skill_ids": [
+    "L010",
+    "K039",
+    "D021"
+  ],
+  "school_level": "CM2",
+  "title": "La pêche aux canards",
+  "contexte": "À la kermesse, les CM2 tiennent le stand de la pêche aux canards. Dans le bassin flottent **40 canards** en plastique, tous de même taille et de même forme. Sous chaque canard, une gommette de couleur indique le lot gagné :\ngommette rouge, une peluche ;\ngommette verte, un ballon ;\ngommette bleue, une sucette ;\ngommette jaune, pas de lot.\n\nLe diagramme en barres donne le nombre de canards pour chaque couleur de gommette.\n\nLe joueur pêche un canard au hasard, sans voir dessous, puis le canard est remis dans le bassin.\n\nLes CM2 ont acheté les canards en sachets de 5 ; un sachet coûtait 3,85 €. Le stand est ouvert de 14 h à 18 h, et la kermesse a lieu le samedi 27 juin.",
+  "image": "figures/SX-L010-02",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "D'après le diagramme, combien de canards ont une gommette verte ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "unit": "canards",
+        "accepted": [
+          "8 canards",
+          "huit",
+          "huit canards"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On repère la barre « verte ».",
+        "Son sommet est au niveau de la graduation 8 : **8 canards** ont une gommette verte."
+      ],
+      "hint": "Suis le haut de la barre verte jusqu'à l'axe gradué."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D021",
+      "statement": "Combien les CM2 ont-ils payé pour acheter les 40 canards ?",
+      "type": "numerique",
+      "answer": {
+        "value": 30.8,
+        "unit": "€",
+        "accepted": [
+          "30,80 €",
+          "30,8 €",
+          "30 € 80",
+          "30,80 euros",
+          "30 euros 80"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les canards s'achètent par 5 : 40 canards, c'est 8 sachets, car $8 \\times 5 = 40$.",
+        "On pose $3{,}85 \\times 8$ : $5 \\times 8 = 40$, on écrit 0 et on retient 4 ; $8 \\times 8 = 64$, plus 4, font 68, on écrit 8 et on retient 6 ; $3 \\times 8 = 24$, plus 6, font 30.",
+        "3,85 a deux chiffres après la virgule, le résultat aussi : 30,80.",
+        "Les CM2 ont payé **30,80 €**."
+      ],
+      "hint": "Combien de sachets de 5 canards faut-il pour avoir 40 canards ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "L010",
+      "statement": "Complète : un joueur a ... chances sur 40 de gagner un lot. Quel nombre manque ?",
+      "type": "numerique",
+      "answer": {
+        "value": 23,
+        "accepted": [
+          "23 chances"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les 40 canards ont tous la même chance d'être pêchés : il y a 40 issues.",
+        "Un canard fait gagner un lot si sa gommette est rouge, verte ou bleue : $3 + 8 + 12 = 23$ canards.",
+        "Autre façon : on retire les canards jaunes, $40 - 17 = 23$.",
+        "Un joueur a **23** chances sur 40 de gagner un lot."
+      ],
+      "hint": "Quelles couleurs de gommette font gagner un lot ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "L010",
+      "statement": "Tom espère gagner une sucette ou un ballon. Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Tom a plus d'une chance sur deux.",
+          "misconception": "L'élève compte tous les canards qui font gagner un lot, peluches comprises : 23 sur 40, plus de la moitié. Or Tom n'espère qu'une sucette ou un ballon : les 3 canards rouges ne comptent pas."
+        },
+        {
+          "key": "b",
+          "text": "Tom a moins d'une chance sur deux.",
+          "misconception": "L'élève ne compte qu'une couleur, par exemple les 12 gommettes bleues : 12 sur 40. Or les canards verts comptent pour Tom, eux aussi : 12 + 8 = 20."
+        },
+        {
+          "key": "c",
+          "text": "Tom a exactement une chance sur deux.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "On ne peut rien dire, car le canard est pêché au hasard.",
+          "misconception": "On ne peut pas prévoir le canard pêché, mais on peut comparer les chances : on compte les canards qui font gagner Tom et on compare à la moitié des 40 canards."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les canards qui font gagner une sucette ont une gommette bleue : il y en a 12. Ceux qui font gagner un ballon ont une gommette verte : il y en a 8.",
+        "Tom a $12 + 8 = 20$ chances sur 40.",
+        "20 est la moitié de 40, car $2 \\times 20 = 40$ : Tom a **exactement une chance sur deux**."
+      ],
+      "hint": "Compte les canards qui font gagner une sucette ou un ballon, puis compare à la moitié des canards."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Les probabilités : « Dans une situation d'équiprobabilité, lors d'une expérience aléatoire simple, exprimer la probabilité d'un évènement sous la forme « a chances sur b » »"
+}

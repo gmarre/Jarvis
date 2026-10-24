@@ -1,0 +1,136 @@
+{
+  "id": "SX-L010-03",
+  "skill_id": "L010",
+  "skill_ids": [
+    "L010",
+    "G018",
+    "E027"
+  ],
+  "school_level": "CM2",
+  "title": "Le jeu des figures",
+  "contexte": "Pour réviser la géométrie, M. Petit a fabriqué un jeu de **26 cartes**, toutes de même taille et avec le même dos. Sur chaque carte, il a dessiné une figure avec son codage :\n5 cartes montrent un carré ;\n9 cartes, un rectangle qui n'est pas un carré ;\n3 cartes, un losange qui n'est pas un carré ;\n7 cartes, un triangle ;\n2 cartes, un disque.\n\nLes cartes sont mélangées, face cachée. Un joueur tire une carte au hasard, nomme la figure, puis remet la carte dans le paquet.\n\nM. Petit a fait plastifier toutes les cartes au magasin, pour qu'elles servent plusieurs années : plastifier 2 cartes y coûte 3 €. Une partie dure environ 20 minutes.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G018",
+      "statement": "Lina tire une carte. Sa figure a quatre côtés de même longueur, mais aucun angle droit. Quelle est cette figure ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "un carré",
+          "misconception": "L'élève pense que quatre côtés de même longueur suffisent pour faire un carré. Or un carré a aussi quatre angles droits, et la figure de Lina n'en a aucun."
+        },
+        {
+          "key": "b",
+          "text": "un losange",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "un rectangle",
+          "misconception": "Un rectangle a quatre angles droits ; ses côtés opposés ont la même longueur, mais pas forcément les quatre côtés. La figure de Lina n'a aucun angle droit."
+        },
+        {
+          "key": "d",
+          "text": "on ne peut pas savoir",
+          "misconception": "On peut savoir : un quadrilatère dont les quatre côtés ont la même longueur est un losange, par définition."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Un quadrilatère qui a quatre côtés de même longueur est un losange.",
+        "Un carré a aussi quatre côtés de même longueur, mais il a en plus quatre angles droits. La figure de Lina n'a aucun angle droit : ce n'est pas un carré.",
+        "La figure de Lina est **un losange**."
+      ],
+      "hint": "Relis les propriétés des côtés et des angles de chaque figure."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E027",
+      "statement": "Combien M. Petit a-t-il payé pour faire plastifier toutes les cartes du jeu ?",
+      "type": "numerique",
+      "answer": {
+        "value": 39,
+        "unit": "€",
+        "accepted": [
+          "39 €",
+          "39 euros",
+          "39€"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le jeu compte 26 cartes, et plastifier 2 cartes coûte 3 €.",
+        "26 cartes, c'est 13 fois 2 cartes, car $13 \\times 2 = 26$.",
+        "13 fois plus de cartes coûtent 13 fois plus cher : $13 \\times 3 = 39$.",
+        "M. Petit a payé **39 €**."
+      ],
+      "hint": "Combien de fois 2 cartes y a-t-il dans le jeu ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "L010",
+      "statement": "Complète : il y a ... chances sur 26 de tirer une carte qui montre un carré ou un rectangle. Quel nombre manque ?",
+      "type": "numerique",
+      "answer": {
+        "value": 14,
+        "accepted": [
+          "14 chances"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les 26 cartes ont toutes la même chance d'être tirées : il y a 26 issues.",
+        "Les cartes qui conviennent montrent un carré (5 cartes) ou un rectangle (9 cartes) : $5 + 9 = 14$.",
+        "Il y a **14** chances sur 26 de tirer un carré ou un rectangle."
+      ],
+      "hint": "Compte les cartes qui conviennent, sans oublier une des deux sortes de figures."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L010",
+      "statement": "Le joueur gagne un bonus s'il tire une carte qui montre un quadrilatère, c'est-à-dire une figure à quatre côtés. Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le joueur a plus d'une chance sur deux.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Le joueur a moins d'une chance sur deux.",
+          "misconception": "L'élève compte les cartes qui ne font pas gagner, les triangles et les disques : 7 + 2 = 9, moins de la moitié. Or il faut compter les cartes favorables : 17 quadrilatères sur 26."
+        },
+        {
+          "key": "c",
+          "text": "Le joueur a exactement une chance sur deux.",
+          "misconception": "L'élève pense qu'un évènement a toujours une chance sur deux, puisqu'il se réalise ou ne se réalise pas. Or on compte les cartes : 17 sur 26, plus que la moitié."
+        },
+        {
+          "key": "d",
+          "text": "On ne peut rien dire avant d'avoir tiré la carte.",
+          "misconception": "On ne peut pas prévoir la carte tirée, mais on peut comparer les chances en comptant les cartes favorables."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les quadrilatères du jeu sont les carrés, les rectangles et les losanges : $5 + 9 + 3 = 17$ cartes.",
+        "Le joueur a 17 chances sur 26 de gagner le bonus.",
+        "La moitié de 26 est 13, et $17 > 13$ : le joueur a **plus d'une chance sur deux**."
+      ],
+      "hint": "Compte les cartes dont la figure a quatre côtés, puis compare à la moitié des cartes."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Les probabilités : « Dans une situation d'équiprobabilité, lors d'une expérience aléatoire simple, exprimer la probabilité d'un évènement sous la forme « a chances sur b » »"
+}

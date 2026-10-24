@@ -1,0 +1,119 @@
+{
+  "id": "SX-J041-02",
+  "skill_id": "J041",
+  "skill_ids": [
+    "J041",
+    "P020",
+    "B048"
+  ],
+  "school_level": "4e",
+  "title": "Le ballon-sonde du club sciences",
+  "contexte": "Le club sciences du collège lâche un ballon-sonde, un samedi matin. Pendant sa montée, le ballon mesure la température de l'air.\n\nLes élèves ont lu que, jusqu'à 11 km d'altitude, la température de l'air baisse de 0,65 °C chaque fois que l'on monte de 100 m. Le jour du lâcher, il fait 14 °C au sol.\n\nLe ballon s'élève de 5 m chaque seconde, toujours au même rythme. Sa nacelle, qui porte une caméra, pèse 1,4 kg.\n\nOn note $a$ l'altitude du ballon, en kilomètres, et $T$ la température de l'air à cette altitude, en degrés Celsius (°C).",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P020",
+      "statement": "Combien de temps faut-il au ballon pour atteindre 5 km d'altitude ? Donne la durée en minutes et secondes.",
+      "type": "texte",
+      "answer": {
+        "value": "16 min 40 s",
+        "accepted": [
+          "16 min 40",
+          "16 min 40 secondes",
+          "16 minutes 40 secondes",
+          "16 minutes et 40 secondes",
+          "16 min et 40 s",
+          "16min40s"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "5 km = 5 000 m.",
+        "Le ballon monte de 5 m chaque seconde : il lui faut $5\\,000 \\div 5 = 1\\,000$ secondes.",
+        "1 min = 60 s : $16 \\times 60 = 960$ et $17 \\times 60 = 1\\,020$, donc 1 000 s, c'est 16 minutes entières, et il reste $1\\,000 - 960 = 40$ secondes.",
+        "Le ballon atteint 5 km d'altitude en **16 min 40 s**."
+      ],
+      "hint": "Écris d'abord l'altitude en mètres, puis cherche combien de minutes entières il y a dans la durée."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B048",
+      "statement": "Quelle est la température de l'air quand le ballon est à 5 km d'altitude ?",
+      "type": "numerique",
+      "answer": {
+        "value": -18.5,
+        "unit": "°C",
+        "accepted": [
+          "−18,5 °C",
+          "-18,5 °C",
+          "-18,5°C",
+          "−18,5",
+          "moins 18,5 °C",
+          "-18,5 degrés",
+          "-18.5"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "5 km = 5 000 m, c'est 50 fois 100 m.",
+        "La température baisse de $50 \\times 0{,}65 = 32{,}5$ °C.",
+        "$14 - 32{,}5 = -18{,}5$.",
+        "À 5 km d'altitude, il fait **−18,5 °C**."
+      ],
+      "hint": "Combien de fois 100 m y a-t-il dans 5 km ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "J041",
+      "statement": "À quelle altitude, en kilomètres, la température de l'air est-elle de −25 °C ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6,
+        "unit": "km",
+        "accepted": [
+          "6 km",
+          "6 kilomètres",
+          "6 000 m",
+          "6000 m"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Du sol à cette altitude, la température passe de 14 °C à −25 °C : elle baisse de 14 + 25 = 39 °C.",
+        "Elle baisse de 0,65 °C pour 100 m : $39 \\div 0{,}65 = 3\\,900 \\div 65 = 60$. Il faut monter de 60 fois 100 m.",
+        "60 fois 100 m, c'est 6 000 m, soit **6 km**."
+      ],
+      "hint": "De combien de degrés la température doit-elle baisser depuis le sol ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "J041",
+      "statement": "Écris $T$ en fonction de $a$, pour une altitude comprise entre 0 et 11 km.",
+      "type": "texte",
+      "answer": {
+        "value": "14 − 6,5a",
+        "forme": "expression",
+        "variables": [
+          "a"
+        ],
+        "accepted": [
+          "T = 14 − 6,5a",
+          "-6,5a + 14",
+          "14 - 6,5 × a"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "1 km, c'est 10 fois 100 m : quand on monte de 1 km, la température baisse de $10 \\times 0{,}65 = 6{,}5$ °C.",
+        "Quand on monte de $a$ km, elle baisse de $6{,}5 \\times a$ °C, c'est-à-dire $6{,}5a$ °C.",
+        "Au sol, il fait 14 °C : à l'altitude $a$, il fait $14 - 6{,}5a$ °C. Donc $T = 14 - 6{,}5a$.",
+        "Contrôle : pour $a = 5$, on trouve $14 - 6{,}5 \\times 5 = 14 - 32{,}5 = -18{,}5$, la température à 5 km."
+      ],
+      "hint": "De combien de degrés la température baisse-t-elle quand on monte de 1 km ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Produire une formule littérale représentant la dépendance d'une grandeur en fonction d'une autre. »"
+}

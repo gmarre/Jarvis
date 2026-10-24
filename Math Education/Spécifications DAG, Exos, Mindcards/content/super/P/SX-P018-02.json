@@ -1,0 +1,106 @@
+{
+  "id": "SX-P018-02",
+  "skill_id": "P018",
+  "skill_ids": [
+    "P018",
+    "C004",
+    "E027"
+  ],
+  "school_level": "CM2",
+  "title": "La fresque du préau",
+  "contexte": "Pour décorer le préau, les CM2 fabriquent des panneaux de mosaïque. Chaque petit panneau est un rectangle de carton de 24 cm de long et 15 cm de large. Ils le recouvrent entièrement de carreaux carrés de 1 cm de côté, collés en rangées, sans trou ni chevauchement.\n\nLa maîtresse a déjà un carton de **500 carreaux** : le quart sont dorés, les autres sont de toutes les couleurs.\n\nOn peut acheter d'autres carreaux en sachets de 50 : 2 sachets coûtent 9 €.\n\nLa colle sèche en une nuit. La fresque sera inaugurée le 12 mai, devant les parents.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "C004",
+      "statement": "Combien de carreaux dorés y a-t-il dans le carton de la maîtresse ?",
+      "type": "numerique",
+      "answer": {
+        "value": 125,
+        "unit": "carreaux",
+        "accepted": [
+          "125 carreaux"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le quart des 500 carreaux sont dorés : on partage 500 en 4 parts égales.",
+        "$500 \\div 4 = 125$, car $4 \\times 125 = 500$.",
+        "Le carton contient **125 carreaux** dorés."
+      ],
+      "hint": "Prendre le quart d'un nombre, c'est le partager en combien de parts égales ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E027",
+      "statement": "Combien coûtent 6 sachets de carreaux ?",
+      "type": "numerique",
+      "answer": {
+        "value": 27,
+        "unit": "€",
+        "accepted": [
+          "27 €",
+          "27 euros",
+          "27€"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "6 sachets, c'est 3 fois 2 sachets, car $3 \\times 2 = 6$.",
+        "3 fois plus de sachets coûtent 3 fois plus cher : $3 \\times 9 = 27$.",
+        "6 sachets coûtent **27 €**."
+      ],
+      "hint": "Combien de fois 2 sachets y a-t-il dans 6 sachets ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "P018",
+      "statement": "Quelle est l'aire d'un petit panneau, en cm² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 360,
+        "unit": "cm²",
+        "accepted": [
+          "360 cm²",
+          "360 cm2",
+          "360 centimètres carrés"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Un carreau de 1 cm de côté a une aire de 1 cm².",
+        "Le long des 24 cm de longueur, une rangée compte 24 carreaux. Sur les 15 cm de largeur, il y a 15 rangées.",
+        "$15 \\times 24 = 360$ carreaux recouvrent le panneau.",
+        "L'aire d'un petit panneau est **360 cm²**."
+      ],
+      "hint": "Combien de carreaux y a-t-il dans une rangée, et combien de rangées ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "P018",
+      "statement": "Pour le grand panneau du centre, un rectangle de 30 cm de long et 21 cm de large, la classe utilise d'abord tous les carreaux du carton de la maîtresse. Combien de sachets de 50 carreaux doit-elle acheter, au moins, pour finir de le recouvrir ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "unit": "sachets",
+        "accepted": [
+          "3 sachets",
+          "trois",
+          "trois sachets"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le grand panneau est recouvert par 21 rangées de 30 carreaux : $21 \\times 30 = 630$ carreaux. Son aire est 630 cm².",
+        "Le carton en fournit 500 : il manque $630 - 500 = 130$ carreaux.",
+        "2 sachets ne donnent que $2 \\times 50 = 100$ carreaux, moins que 130. 3 sachets en donnent $3 \\times 50 = 150$, assez.",
+        "La classe doit acheter **3 sachets**, au moins."
+      ],
+      "hint": "Calcule d'abord le nombre de carreaux qui recouvrent le grand panneau."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Grandeurs et mesures, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
+}

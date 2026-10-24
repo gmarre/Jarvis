@@ -1,0 +1,113 @@
+{
+  "id": "SX-D026-02",
+  "skill_id": "D026",
+  "skill_ids": [
+    "D026",
+    "P022",
+    "E031"
+  ],
+  "school_level": "5e",
+  "title": "Le potager du club jardinage",
+  "contexte": "Le club jardinage du collège, qui compte 17 élèves, aménage un potager rectangulaire de 7,2 m de long et 3,5 m de large. Un des deux grands côtés longe le mur du gymnase : les trois autres côtés seront entourés d'une bordure en bois.\n\nLe potager est partagé en bandes de 0,45 m de large, parallèles à ses petits côtés. Chaque bande reçoit une rangée de légumes.\n\nPour arroser, le club remplit un arrosoir de 6,5 L au robinet de la cour : il faut 3 minutes pour le remplir, et l'eau coule toujours aussi fort. Pour arroser une rangée, il faut 0,9 L d'eau.\n\nLes plants de tomates coûtent 2,40 € pièce, et la première récolte est prévue en juin.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P022",
+      "statement": "Quelle longueur de bordure faut-il, en mètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 14.2,
+        "unit": "m",
+        "accepted": [
+          "14,2 m",
+          "14,20 m",
+          "14,2 mètres",
+          "1 420 cm",
+          "1420 cm"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le grand côté qui longe le mur n'a pas de bordure : il reste un grand côté et les deux petits côtés.",
+        "Longueur de la bordure : $7{,}2 + 3{,}5 + 3{,}5 = 14{,}2$.",
+        "Il faut **14,2 m** de bordure."
+      ],
+      "hint": "Fais un schéma du potager et repère le côté qui longe le mur."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E031",
+      "statement": "Le club veut remplir au même robinet une cuve de 26 L. Combien de minutes cela prend-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12,
+        "unit": "min",
+        "accepted": [
+          "12 min",
+          "12 minutes",
+          "douze minutes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Au robinet, l'arrosoir de 6,5 L se remplit en 3 minutes.",
+        "26 L, c'est 4 fois 6,5 L, car $4 \\times 6{,}5 = 26$.",
+        "La quantité d'eau est 4 fois plus grande : il faut 4 fois plus de temps, $4 \\times 3 = 12$.",
+        "La cuve est remplie en **12 minutes**."
+      ],
+      "hint": "Combien de fois 6,5 L y a-t-il dans 26 L ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "D026",
+      "statement": "Combien de rangées de légumes le potager compte-t-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 16,
+        "unit": "rangées",
+        "accepted": [
+          "16 rangées",
+          "seize",
+          "seize rangées"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les bandes sont parallèles aux petits côtés : elles se suivent le long d'un grand côté, de 7,2 m.",
+        "On cherche combien de fois 0,45 m il y a dans 7,2 m : on calcule $7{,}2 \\div 0{,}45$.",
+        "On multiplie le dividende et le diviseur par 100, ce qui ne change pas le quotient : $7{,}2 \\div 0{,}45 = 720 \\div 45$.",
+        "$45 \\times 16 = 720$, donc $720 \\div 45 = 16$.",
+        "Le potager compte **16 rangées**."
+      ],
+      "hint": "Quel nombre faut-il multiplier par 0,45 pour obtenir 7,2 ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "D026",
+      "statement": "Avec un arrosoir plein, combien de rangées le club peut-il arroser entièrement ?",
+      "type": "numerique",
+      "answer": {
+        "value": 7,
+        "unit": "rangées",
+        "accepted": [
+          "7 rangées",
+          "sept",
+          "sept rangées"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On cherche combien de fois 0,9 L il y a dans 6,5 L : on calcule $6{,}5 \\div 0{,}9$.",
+        "On multiplie le dividende et le diviseur par 10 : $6{,}5 \\div 0{,}9 = 65 \\div 9$.",
+        "$9 \\times 7 = 63$ et $9 \\times 8 = 72$ : $65 = 9 \\times 7 + 2$, le quotient est compris entre 7 et 8.",
+        "Après 7 rangées, il reste 0,2 L d'eau, ce qui ne suffit pas pour une rangée de plus.",
+        "Le club arrose entièrement **7 rangées**."
+      ],
+      "hint": "Quelle division faut-il poser ? Rends d'abord le diviseur entier."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations, Objectifs d'apprentissage : « Diviser par un nombre décimal. »"
+}
