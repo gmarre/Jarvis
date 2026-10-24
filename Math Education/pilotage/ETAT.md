@@ -1,10 +1,10 @@
 # État détaillé du projet
 
-> Mis à jour le 23 octobre 2026. Photo de ce qui existe, pas d'historique (l'historique est dans `archive/`). Mettre à jour en fin de sprint (skill `cloture-sprint`).
+> Mis à jour le 24 octobre 2026. Photo de ce qui existe, pas d'historique (l'historique est dans `archive/`). Mettre à jour en fin de sprint (skill `cloture-sprint`).
 
 ## 1. Contenu
 
-**297 compétences, 1 798 exercices, 71 cartes mentales, 1 613 cartes défi, 294 super exercices**, tous en `relu_agent` (relus par agents), en attente de la recette de Marius. **En ligne** (publication du 24 octobre 2026, commit 0553e49, vérifiée en base) : tout ce contenu.
+**331 compétences, 2 002 exercices, 78 cartes mentales, 1 801 cartes défi, 328 super exercices**, tous en `relu_agent` (relus par agents), en attente de la recette de Marius. **En ligne** (publication du 24 octobre 2026, commit 84ef8b0, vérifiée en base) : tout ce contenu.
 
 | Domaine | Compétences | Classes couvertes |
 |---|---|---|
@@ -17,8 +17,10 @@
 | J Fonctions | 16 | 5e à 3e (tableau de valeurs, graphique, image et antécédent, linéaires, affines, carré) |
 | G Espace et géométrie | 65 | CP à 3e (étape 8 : Pythagore, Thalès, trigonométrie, transformations, vecteurs, solides) |
 | P Grandeurs et mesures | 38 | CP à 3e (étape 8 : aires, volumes, grandeurs quotients) |
+| K Statistiques | 20 | CE1 à 3e (étape 10 : lecture de données, diagrammes, moyenne, médiane, étendue, quartiles) |
+| L Probabilités | 14 | CM1 à 3e (étape 10 : vocabulaire, issues, fréquences, probabilités, arbres) |
 
-**Étapes faites** (bilans dans `Spécifications DAG, Exos, Mindcards/qualite/`) : tranche pilote A et C (complétée à 6 exercices par compétence) ; 1 calcul ; 2 décimaux ; 3 proportionnalité ; 4a grandeurs et mesures ; figures ; 4b géométrie ; 5 relatifs et arithmétique ; 6 fractions du cycle 4, puissances, racine carrée, notation scientifique ; 7 et 7 bis calcul littéral et pensée algébrique du cycle 3 ; 8 géométrie et grandeurs du cycle 4 ; 9 proportionnalité du cycle 4 et fonctions. **Restent** : étapes 10, 11 et les restes de contenu (`FEUILLE_DE_ROUTE.md`, bloc A).
+**Étapes faites** (bilans dans `Spécifications DAG, Exos, Mindcards/qualite/`) : tranche pilote A et C (complétée à 6 exercices par compétence) ; 1 calcul ; 2 décimaux ; 3 proportionnalité ; 4a grandeurs et mesures ; figures ; 4b géométrie ; 5 relatifs et arithmétique ; 6 fractions du cycle 4, puissances, racine carrée, notation scientifique ; 7 et 7 bis calcul littéral et pensée algébrique du cycle 3 ; 8 géométrie et grandeurs du cycle 4 ; 9 proportionnalité du cycle 4 et fonctions ; 10 statistiques et probabilités. **Restent** : étape 11 et les restes de contenu (`FEUILLE_DE_ROUTE.md`, bloc A).
 
 Évaluation partielle : C035 ; G050, G051, G052, G071, G076 ; F062, F065.
 
@@ -63,8 +65,8 @@ React 18, Vite, TypeScript, Tailwind ; Supabase (Postgres, Auth Google et email,
 
 | Fonction | Version | JWT | Rôle |
 |---|---|---|---|
-| `corriger` | v18 | oui | correction (modes « exercice » et « positionnement »), écrit tentative et progression |
-| `rendre-super` | v4 | oui | corrige la copie d'un super exercice, écrit `super_attempts` et la progression |
+| `corriger` | v19 | oui | correction (modes « exercice » et « positionnement »), écrit tentative et progression |
+| `rendre-super` | v5 | oui | corrige la copie d'un super exercice, écrit `super_attempts` et la progression |
 | `accord-parental` | déployée | non | consentement et modifications de profil d'un mineur |
 | `rapport-hebdo` | v1 | non | résumé du dimanche au parent (`CRON_SECRET`) |
 | `rappel-revision` | v1 | non | rappels de travail par email (`RESEND_*`, `APP_URL`, `CRON_SECRET`) |

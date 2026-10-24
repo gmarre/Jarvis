@@ -21,6 +21,7 @@
 
 **Bloc A (contenu)**
 - Le programme du CP emploie `<` et `>` alors que le DAG les introduit au CE1 (A006) : à trancher avec la reprise du domaine A (sprint A5).
+- **Statuts « brouillon » oubliés** (relevé le 24/10/2026) : 337 cartes défi (B, F, G, P) et 102 super exercices (C, D, E, G, P) sont publiés au statut « brouillon » alors que `ETAT.md` dit tout relu ; probablement un changement de statut manqué lors de fusions anciennes. *Recommandation :* vérifier dans les rapports archivés de `_travail/archive/` qu'ils ont été relus, puis les passer en « relu » (`scripts/set_review_status.py`) ; relire ceux sans trace.
 
 **Business**
 - Les **8 hypothèses du business plan** (`Management de Projet/Business_plan.md`, §9).
@@ -163,5 +164,6 @@
   7. Cartes défi : les règles centrales qui tranchent seules un exercice ou un test restent aux cartes mentales (K004, K006, K042, K043, K045, L004, L016, L024, L037, L040), comme à l'étape 9 ; la liste « fréquences simples, angles multiples de 30° ou 45° » du brief des défis guide le calcul de tête sans être limitative (une fréquence observée de L037, L040, L024 n'est pas simple par nature).
   8. Lien L036 ← A011 (pair, impair), relevé par le rédacteur des défis D10c.
   5. `diagramme_circulaire` sans option de couleur par secteur : les roues portent des noms (fruits, animaux) ; option à ajouter si les cartes ou les super exercices en ont besoin.
+- 24/10/2026 : feu vert de Gauthier pour redéployer `corriger` (v19) et `rendre-super` (v5), bloqués par le classifieur de sécurité, et publier l'étape 10 (commit 84ef8b0).
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.

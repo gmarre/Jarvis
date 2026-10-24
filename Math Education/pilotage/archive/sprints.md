@@ -2,6 +2,16 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## A3. Étape 10, statistiques et probabilités (24 octobre 2026)
+
+- Livré : 34 compétences (K 20, L 14, CE1 à 3e), 204 exercices (lots R1 à R7), 7 cartes mentales, 188 cartes défi, 34 super exercices, tous relus par un agent indépendant et fusionnés ; nœuds de lecture du cycle 3 raccordés à J036 et J040 ; lien L036 ← A011.
+- Outils : générateurs `diagramme_barres`, `diagramme_circulaire`, `arbre`, boîte à moustaches, axe tronqué ; correction : « 2, 4, 6 » et « 1,2,3 » lus comme des listes (forme `solutions`).
+- `corriger` v19 et `rendre-super` v5 déployées sur feu vert de Gauthier (le classifieur de sécurité avait bloqué) ; publication du commit 84ef8b0 vérifiée en base.
+- Nouvel outil `supabase/tests/comparer-correction.mjs` : en ligne et local identiques sur F (1 364 saisies, les 6 écarts d'avant le déploiement ont disparu), K et L (2 180), C et I (1 680).
+- Bilan `qualite/10_etape10_statistiques_probabilites.md` : 17 exercices bloquants sur 204 (8,3 %), surtout des données reprises ; aucune réponse finale fausse.
+- Relevé hors étape : 337 cartes défi et 102 super exercices anciens publiés au statut « brouillon » (question ouverte, `DECISIONS.md`).
+- Reporté : rien.
+
 ## A2b. Étape 9, rédaction et publication (23 et 24 octobre 2026)
 
 - Livré : 144 exercices (lots Q1 à Q7), 7 cartes mentales (dont MM-E-04 reprise en entier), 138 cartes défi, 24 super exercices, tous relus par un agent indépendant et fusionnés ; publication du commit 0553e49 vérifiée en base.

@@ -1,6 +1,6 @@
 # Feuille de route, du sprint en cours jusqu'à la bêta
 
-> Mise à jour le 24 octobre 2026 (clôture de A2). Ordre validé par Gauthier : **bloc A (contenu), puis B (mobile), puis C (application), puis D (sprint final)**. Sprints courts numérotés A1, A2… ; un sprint dure environ 2 semaines à 4 h par semaine. Le sprint en cours est détaillé dans `SPRINT.md` ; ce fichier ne garde que ce qui reste à faire.
+> Mise à jour le 24 octobre 2026 (clôture de A3). Ordre validé par Gauthier : **bloc A (contenu), puis B (mobile), puis C (application), puis D (sprint final)**. Sprints courts numérotés A1, A2… ; un sprint dure environ 2 semaines à 4 h par semaine. Le sprint en cours est détaillé dans `SPRINT.md` ; ce fichier ne garde que ce qui reste à faire.
 
 ---
 
@@ -8,13 +8,7 @@
 
 Chaque étape suit le circuit du skill `etape-contenu`. Le DAG v1 (`skills_dag.json`, 414 compétences, niveaux souvent faux) ne sert que de mémoire : chaque étape repart du programme officiel (`_travail/programmes/5eme.txt`, `3eme-4eme.txt`), avec les mêmes lettres de domaine que le v1 quand elles correspondent.
 
-### A3. Étape 10 : statistiques et probabilités (domaines K et L) (en cours, voir `SPRINT.md`)
-
-- Contenu : moyenne, médiane, étendue, diagrammes ; probabilités.
-- Créer aussi les nœuds de lecture de tableaux et de courbes du cycle 3 (CM1, CM2), et les donner pour prérequis à J036 et J040 (arbitrage 13 de l'étape 9).
-- Avant la rédaction (aucune migration, `[A-P]` couvre K et L) : générateurs de **diagrammes en barres et circulaires**, et d'**arbres**.
-
-### A4. Étape 11 : super exercices de fin de cycle et cartes défi transverses
+### A4. Étape 11 : super exercices de fin de cycle et cartes défi transverses (en cours, voir `SPRINT.md`)
 
 - Super exercices de fin de cycle (CM2, 6e, 3e), transverses, sur la compréhension des énoncés et la convergence des notions.
 - Cartes défi pour tout le collège (compléter les domaines J, K, L).
