@@ -1,0 +1,135 @@
+{
+  "id": "SX-C008-02",
+  "skill_id": "C008",
+  "skill_ids": [
+    "C008",
+    "A025",
+    "J038"
+  ],
+  "school_level": "3e",
+  "title": "Les roues dentées",
+  "contexte": "À l'atelier de technologie, deux roues dentées engrènent : la roue A a 36 dents et la roue B en a 66. Quand la roue A fait un tour complet, 36 dents de la roue B passent au point de contact.\n\nSur le vélo de Lina, la chaîne relie le plateau, qui a 52 dents, au pignon arrière, qui en a 20. Lina a marqué d'un point de peinture une dent du plateau et une dent du pignon, puis elle a noté la position de ces deux dents.\n\nLe vélo pèse 11 kg, et l'atelier est ouvert le jeudi après-midi.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A025",
+      "statement": "Quelle est la décomposition de 66 en produit de facteurs premiers ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "6 × 11",
+          "misconception": "L'élève garde le facteur 6, qui n'est pas premier : 6 = 2 × 3."
+        },
+        {
+          "key": "b",
+          "text": "2 × 33",
+          "misconception": "L'élève garde le facteur 33, qui n'est pas premier : 33 = 3 × 11."
+        },
+        {
+          "key": "c",
+          "text": "2 × 3 × 11",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "2 × 2 × 3 × 11",
+          "misconception": "L'élève ajoute un facteur 2 de trop : ce produit vaut 132, et non 66."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "66 = 2 × 33 ; 33 = 3 × 11.",
+        "2, 3 et 11 sont des nombres premiers : 66 = 2 × 3 × 11. On vérifie : 2 × 2 × 3 × 11 = 132, et non 66 ; 6 et 33 ne sont pas premiers."
+      ],
+      "hint": "Divise 66 par 2 autant de fois que possible, puis par 3, par 5, par 7, par 11…"
+    },
+    {
+      "key": "q2",
+      "skill_id": "J038",
+      "statement": "On note $n$ le nombre de tours faits par la roue A et $d$ le nombre de dents de la roue B passées au point de contact. Quelle formule donne $d$ en fonction de $n$ ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$d = 36 \\times n$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$d = 66 \\times n$",
+          "misconception": "L'élève utilise le nombre de dents de la roue B au lieu de celui de la roue A, qui tourne."
+        },
+        {
+          "key": "c",
+          "text": "$d = 36 + n$",
+          "misconception": "L'élève ajoute un tour à chaque fois au lieu de multiplier : pour 2 tours, il passe 72 dents, et non 38."
+        },
+        {
+          "key": "d",
+          "text": "$d = n \\div 36$",
+          "misconception": "L'élève divise au lieu de multiplier : plus la roue A tourne, plus il passe de dents."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 2,
+      "solution_steps": [
+        "À chaque tour de la roue A, 36 dents de la roue B passent.",
+        "Pour $n$ tours, il en passe $n$ fois 36 : $d = 36 \\times n$. Par exemple, pour 2 tours, 72 dents, et non 38."
+      ],
+      "hint": "Combien de dents de la roue B passent pendant 2 tours de la roue A ? Pendant 3 tours ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "C008",
+      "statement": "Écris le quotient du nombre de dents de la roue A par le nombre de dents de la roue B sous forme de fraction irréductible, sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "6/11",
+        "accepted": [
+          "6 / 11"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le quotient est $\\frac{36}{66}$.",
+        "36 = 2 × 2 × 3 × 3 et 66 = 2 × 3 × 11 : le plus grand facteur commun est 2 × 3 = 6.",
+        "$\\frac{36}{66} = \\frac{6 \\times 6}{6 \\times 11} = \\frac{6}{11}$.",
+        "6 = 2 × 3 et 11 n'ont pas d'autre diviseur commun que 1 : la fraction irréductible est **6/11**."
+      ],
+      "hint": "Décompose 36 et 66 en produits de facteurs premiers."
+    },
+    {
+      "key": "q4",
+      "skill_id": "C008",
+      "statement": "Lina pédale. Combien de tours de pédalier faut-il, au minimum, pour que les deux dents peintes reviennent en même temps à leur position de départ ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5,
+        "unit": "tours",
+        "accepted": [
+          "5 tours",
+          "cinq",
+          "cinq tours"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les deux dents peintes reviennent à leur position de départ quand le plateau a fait un nombre entier p de tours et le pignon un nombre entier q de tours. Pendant ce temps, la chaîne avance de 52 × p dents sur le plateau et de 20 × q dents sur le pignon : il faut 52 × p = 20 × q.",
+        "Donc $\\frac{p}{q} = \\frac{20}{52}$. On décompose : 20 = 2 × 2 × 5 ; 52 = 2 × 2 × 13. Le plus grand facteur commun est 4, et $\\frac{20}{52} = \\frac{5}{13}$.",
+        "5 et 13 n'ont pas de diviseur commun autre que 1 : le plus petit choix est p = 5 tours de plateau, pendant que le pignon fait 13 tours (52 × 5 = 260 = 20 × 13).",
+        "Il faut **5 tours** de pédalier."
+      ],
+      "hint": "Écris l'égalité entre les dents qui passent sur le plateau et sur le pignon, puis simplifie la fraction obtenue."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, Troisième, Nombres rationnels, Objectifs d'apprentissage : « Mettre une fraction sous forme irréductible. »"
+}

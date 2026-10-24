@@ -1,0 +1,119 @@
+{
+  "id": "SX-E013-02",
+  "skill_id": "E013",
+  "skill_ids": [
+    "E013",
+    "K005",
+    "D006"
+  ],
+  "school_level": "3e",
+  "title": "Les cigognes de la réserve",
+  "contexte": "Les gardes de la réserve naturelle comptent chaque printemps les couples de cigognes qui y font leur nid.\n\n$$\\begin{array}{|l|c|c|c|c|} \\hline \\text{Année} & 2022 & 2023 & 2024 & 2025 \\\\ \\hline \\text{Couples} & 250 & 320 & 272 & 298 \\\\ \\hline \\end{array}$$\n\nEn 2023, chaque couple a élevé en moyenne 2,35 cigogneaux. La réserve couvre 14 km², et elle est ouverte au public d'avril à septembre. Les gardes publient chaque automne un bilan, pour savoir si les aménagements faits pour les nids, comme les plateformes installées sur les poteaux, ont aidé les cigognes à revenir. Chaque couple est compté une seule fois, même s'il change de nid pendant la saison.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K005",
+      "statement": "Quel est le nombre moyen de couples par an sur ces quatre années ?",
+      "type": "numerique",
+      "answer": {
+        "value": 285,
+        "unit": "couples",
+        "accepted": [
+          "285 couples"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Somme : 250 + 320 + 272 + 298 = 1 140.",
+        "Il y a 4 années : 1 140 ÷ 4 = 285.",
+        "En moyenne, **285 couples** par an."
+      ],
+      "hint": "Additionne les quatre nombres, puis divise par le nombre d'années."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D006",
+      "statement": "Combien de cigogneaux ont été élevés dans la réserve en 2023 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 752,
+        "unit": "cigogneaux",
+        "accepted": [
+          "752 cigogneaux"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "En 2023, il y avait 320 couples, et chacun a élevé en moyenne 2,35 cigogneaux.",
+        "$320 \\times 2{,}35 = 752$.",
+        "**752 cigogneaux** ont été élevés en 2023."
+      ],
+      "hint": "Multiplie le nombre de couples par le nombre moyen de cigogneaux par couple."
+    },
+    {
+      "key": "q3",
+      "skill_id": "E013",
+      "statement": "De quel pourcentage le nombre de couples a-t-il baissé entre 2023 et 2024 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 15,
+        "unit": "%",
+        "accepted": [
+          "15 %",
+          "15%",
+          "15 pour cent"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La baisse est de 320 − 272 = 48 couples.",
+        "On la compare à la valeur de départ, 320 : $48 \\div 320 = 0{,}15$.",
+        "Autre façon : $272 \\div 320 = 0{,}85$, coefficient d'une baisse de 15 %.",
+        "Le nombre de couples a baissé de **15 %**."
+      ],
+      "hint": "Divise la baisse par la valeur de 2023."
+    },
+    {
+      "key": "q4",
+      "skill_id": "E013",
+      "statement": "Pour le bilan, Lucas calcule l'évolution en pourcentage de chaque année (de 2022 à 2023, de 2023 à 2024, puis de 2024 à 2025), puis il additionne ces trois pourcentages pour obtenir l'évolution de 2022 à 2025. Laquelle de ces phrases est juste ?",
+      "type": "qcm",
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les pourcentages de chaque année se rapportent à des valeurs de départ différentes (250 couples, puis 320, puis 272) : on ne peut pas les additionner, Lucas se trompe. Sa somme vaudrait environ 28 − 15 + 9,6 = 22,6 %.",
+        "On compare directement 2025 à 2022 : la hausse est de 298 − 250 = 48 couples, et $48 \\div 250 = 0{,}192$, soit 19,2 %.",
+        "La phrase juste est la **b**."
+      ],
+      "hint": "Les pourcentages de Lucas se rapportent-ils tous à la même valeur de départ ?",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Lucas a raison : l'évolution de 2022 à 2025 est la somme des évolutions de chaque année.",
+          "misconception": "L'élève additionne des pourcentages qui se rapportent à des valeurs de départ différentes (250, puis 320, puis 272 couples) : on ne peut pas les ajouter."
+        },
+        {
+          "key": "b",
+          "text": "Lucas se trompe : de 2022 à 2025, le nombre de couples a augmenté de 19,2 %.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Lucas se trompe : de 2022 à 2025, le nombre de couples a augmenté de 48 %.",
+          "misconception": "L'élève prend la hausse en nombre de couples, 298 − 250 = 48, pour un pourcentage : il faut la comparer aux 250 couples de départ."
+        },
+        {
+          "key": "d",
+          "text": "Lucas se trompe : de 2022 à 2025, le nombre de couples a augmenté d'environ 16,1 %.",
+          "misconception": "L'élève divise la hausse par la valeur d'arrivée : 48 ÷ 298, environ 0,161, au lieu de la diviser par la valeur de départ, 250."
+        }
+      ]
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
+}

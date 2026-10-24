@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 418
+    "total_super": 426
   },
   "super": [
     {
@@ -7788,6 +7788,127 @@
       "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances, Objectifs d'apprentissage : « Multiplier et diviser des puissances. »"
     },
     {
+      "id": "SX-B023-05",
+      "skill_id": "B023",
+      "skill_ids": [
+        "B023",
+        "K005",
+        "E039"
+      ],
+      "school_level": "3e",
+      "title": "La pluie sur le toit du gymnase",
+      "contexte": "Le toit plat du gymnase est un rectangle de 40 m sur 30 m : son aire est de 1 200 m². Des panneaux solaires en couvrent 15 %, et l'eau qui tombe sur le reste du toit est recueillie dans une cuve.\n\nLe gardien relève la hauteur de pluie tombée chaque jour d'une semaine de classe :\nlundi, 3 mm ; mardi, 8 mm ; mercredi, 5 mm ; jeudi, 0 mm ; vendredi, 2 mm.\n\nUne hauteur de pluie de 1 mm, c'est 10⁻³ m d'eau sur toute la surface. Une goutte de pluie a un volume d'environ 4 × 10⁻⁹ m³. Le gymnase accueille les élèves de 8 h à 17 h.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K005",
+          "statement": "Quelle est la hauteur de pluie moyenne tombée par jour pendant cette semaine ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3.6,
+            "unit": "mm",
+            "accepted": [
+              "3,6 mm",
+              "3,6 millimètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Somme des hauteurs : 3 + 8 + 5 + 0 + 2 = 18 mm.",
+            "Il y a 5 jours, jeudi compris (0 mm est une valeur de la série) : 18 ÷ 5 = 3,6.",
+            "La hauteur moyenne est de **3,6 mm** par jour."
+          ],
+          "hint": "Combien de jours compte la série ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E039",
+          "statement": "Quelle aire du toit les panneaux solaires couvrent-ils ?",
+          "type": "numerique",
+          "answer": {
+            "value": 180,
+            "unit": "m²",
+            "accepted": [
+              "180 m²",
+              "180 m2"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "15 % de 1 200 m² : 1 200 × 15 ÷ 100.",
+            "1 200 ÷ 100 = 12, et 12 × 15 = 180.",
+            "Les panneaux couvrent **180 m²**."
+          ],
+          "hint": "Calcule d'abord 1 % de l'aire du toit."
+        },
+        {
+          "key": "q3",
+          "skill_id": "B023",
+          "statement": "Quel volume d'eau, en m³, est tombé mardi sur tout le toit ?",
+          "type": "numerique",
+          "answer": {
+            "value": 9.6,
+            "unit": "m³",
+            "accepted": [
+              "9,6 m³",
+              "9,6 m3",
+              "9,60 m³"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Mardi, il est tombé 8 mm, soit 8 × 10⁻³ m d'eau sur toute la surface.",
+            "Le toit a une aire de 1 200 m² = 1,2 × 10³ m².",
+            "Volume : 1,2 × 10³ × 8 × 10⁻³ = 1,2 × 8 × 10³⁺⁽⁻³⁾ = 9,6 × 10⁰ = 9,6.",
+            "Il est tombé **9,6 m³** d'eau sur le toit."
+          ],
+          "hint": "Volume d'eau = aire × hauteur d'eau, les deux en mètres."
+        },
+        {
+          "key": "q4",
+          "skill_id": "B023",
+          "statement": "Combien de gouttes de pluie sont tombées mardi sur chaque mètre carré du toit ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "3,2 × 10⁻¹¹",
+              "misconception": "L'élève multiplie le volume d'eau par le volume d'une goutte au lieu de diviser : 8 × 4 = 32 et 10⁻³ × 10⁻⁹ = 10⁻¹²."
+            },
+            {
+              "key": "b",
+              "text": "2 × 10⁶",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "2 × 10⁻¹²",
+              "misconception": "L'élève divise 8 par 4, mais additionne les exposants −3 et −9 au lieu de soustraire −9."
+            },
+            {
+              "key": "d",
+              "text": "5 × 10⁻⁷",
+              "misconception": "L'élève divise le volume d'une goutte par le volume d'eau : 4 ÷ 8 = 0,5 et 10⁻⁹ ÷ 10⁻³ = 10⁻⁶."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Sur 1 m², mardi, il est tombé 1 × 8 × 10⁻³ = 8 × 10⁻³ m³ d'eau.",
+            "Nombre de gouttes : (8 × 10⁻³) ÷ (4 × 10⁻⁹) = (8 ÷ 4) × 10⁻³⁻⁽⁻⁹⁾ = 2 × 10⁻³⁺⁹ = 2 × 10⁶.",
+            "Il est tombé environ **2 × 10⁶ gouttes** par mètre carré, soit deux millions."
+          ],
+          "hint": "Divise le volume d'eau tombé sur 1 m² par le volume d'une goutte."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances, Objectifs d'apprentissage : « Multiplier et diviser des puissances. »"
+    },
+    {
       "id": "SX-B036-01",
       "skill_id": "B036",
       "skill_ids": [
@@ -12270,6 +12391,476 @@
             "La parcelle de l'école occupe $\\frac{2}{7}$ du terrain."
           ],
           "hint": "Commence par l'aire de la parcelle de l'école."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, Troisième, Nombres rationnels, Objectifs d'apprentissage : « Mettre une fraction sous forme irréductible. »"
+    },
+    {
+      "id": "SX-C008-02",
+      "skill_id": "C008",
+      "skill_ids": [
+        "C008",
+        "A025",
+        "J038"
+      ],
+      "school_level": "3e",
+      "title": "Les roues dentées",
+      "contexte": "À l'atelier de technologie, deux roues dentées engrènent : la roue A a 36 dents et la roue B en a 66. Quand la roue A fait un tour complet, 36 dents de la roue B passent au point de contact.\n\nSur le vélo de Lina, la chaîne relie le plateau, qui a 52 dents, au pignon arrière, qui en a 20. Lina a marqué d'un point de peinture une dent du plateau et une dent du pignon, puis elle a noté la position de ces deux dents.\n\nLe vélo pèse 11 kg, et l'atelier est ouvert le jeudi après-midi.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "A025",
+          "statement": "Quelle est la décomposition de 66 en produit de facteurs premiers ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "6 × 11",
+              "misconception": "L'élève garde le facteur 6, qui n'est pas premier : 6 = 2 × 3."
+            },
+            {
+              "key": "b",
+              "text": "2 × 33",
+              "misconception": "L'élève garde le facteur 33, qui n'est pas premier : 33 = 3 × 11."
+            },
+            {
+              "key": "c",
+              "text": "2 × 3 × 11",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "2 × 2 × 3 × 11",
+              "misconception": "L'élève ajoute un facteur 2 de trop : ce produit vaut 132, et non 66."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 2,
+          "solution_steps": [
+            "66 = 2 × 33 ; 33 = 3 × 11.",
+            "2, 3 et 11 sont des nombres premiers : 66 = 2 × 3 × 11. On vérifie : 2 × 2 × 3 × 11 = 132, et non 66 ; 6 et 33 ne sont pas premiers."
+          ],
+          "hint": "Divise 66 par 2 autant de fois que possible, puis par 3, par 5, par 7, par 11…"
+        },
+        {
+          "key": "q2",
+          "skill_id": "J038",
+          "statement": "On note $n$ le nombre de tours faits par la roue A et $d$ le nombre de dents de la roue B passées au point de contact. Quelle formule donne $d$ en fonction de $n$ ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$d = 36 \\times n$",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "$d = 66 \\times n$",
+              "misconception": "L'élève utilise le nombre de dents de la roue B au lieu de celui de la roue A, qui tourne."
+            },
+            {
+              "key": "c",
+              "text": "$d = 36 + n$",
+              "misconception": "L'élève ajoute un tour à chaque fois au lieu de multiplier : pour 2 tours, il passe 72 dents, et non 38."
+            },
+            {
+              "key": "d",
+              "text": "$d = n \\div 36$",
+              "misconception": "L'élève divise au lieu de multiplier : plus la roue A tourne, plus il passe de dents."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 2,
+          "solution_steps": [
+            "À chaque tour de la roue A, 36 dents de la roue B passent.",
+            "Pour $n$ tours, il en passe $n$ fois 36 : $d = 36 \\times n$. Par exemple, pour 2 tours, 72 dents, et non 38."
+          ],
+          "hint": "Combien de dents de la roue B passent pendant 2 tours de la roue A ? Pendant 3 tours ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "C008",
+          "statement": "Écris le quotient du nombre de dents de la roue A par le nombre de dents de la roue B sous forme de fraction irréductible, sous la forme numérateur/dénominateur.",
+          "type": "texte",
+          "answer": {
+            "value": "6/11",
+            "accepted": [
+              "6 / 11"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le quotient est $\\frac{36}{66}$.",
+            "36 = 2 × 2 × 3 × 3 et 66 = 2 × 3 × 11 : le plus grand facteur commun est 2 × 3 = 6.",
+            "$\\frac{36}{66} = \\frac{6 \\times 6}{6 \\times 11} = \\frac{6}{11}$.",
+            "6 = 2 × 3 et 11 n'ont pas d'autre diviseur commun que 1 : la fraction irréductible est **6/11**."
+          ],
+          "hint": "Décompose 36 et 66 en produits de facteurs premiers."
+        },
+        {
+          "key": "q4",
+          "skill_id": "C008",
+          "statement": "Lina pédale. Combien de tours de pédalier faut-il, au minimum, pour que les deux dents peintes reviennent en même temps à leur position de départ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 5,
+            "unit": "tours",
+            "accepted": [
+              "5 tours",
+              "cinq",
+              "cinq tours"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Les deux dents peintes reviennent à leur position de départ quand le plateau a fait un nombre entier p de tours et le pignon un nombre entier q de tours. Pendant ce temps, la chaîne avance de 52 × p dents sur le plateau et de 20 × q dents sur le pignon : il faut 52 × p = 20 × q.",
+            "Donc $\\frac{p}{q} = \\frac{20}{52}$. On décompose : 20 = 2 × 2 × 5 ; 52 = 2 × 2 × 13. Le plus grand facteur commun est 4, et $\\frac{20}{52} = \\frac{5}{13}$.",
+            "5 et 13 n'ont pas de diviseur commun autre que 1 : le plus petit choix est p = 5 tours de plateau, pendant que le pignon fait 13 tours (52 × 5 = 260 = 20 × 13).",
+            "Il faut **5 tours** de pédalier."
+          ],
+          "hint": "Écris l'égalité entre les dents qui passent sur le plateau et sur le pignon, puis simplifie la fraction obtenue."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, Troisième, Nombres rationnels, Objectifs d'apprentissage : « Mettre une fraction sous forme irréductible. »"
+    },
+    {
+      "id": "SX-C008-03",
+      "skill_id": "C008",
+      "skill_ids": [
+        "C008",
+        "E039",
+        "L003"
+      ],
+      "school_level": "3e",
+      "title": "Le sondage sur la cantine",
+      "contexte": "Les délégués de 3e ont interrogé des élèves de leurs classes sur les repas de la cantine. Le tableau donne, pour chaque classe, le nombre d'élèves interrogés et le nombre d'élèves satisfaits.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Classe} & \\text{Interrogés} & \\text{Satisfaits} \\\\ \\hline \\text{3e A} & 24 & 18 \\\\ \\hline \\text{3e B} & 28 & 21 \\\\ \\hline \\text{3e C} & 32 & 20 \\\\ \\hline \\text{3e D} & 50 & 44 \\\\ \\hline \\end{array}$$\n\nChaque délégué a posé la même question : « Êtes-vous satisfait des repas de la cantine ce trimestre ? », et chaque élève interrogé a répondu par oui ou par non. Les résultats seront présentés au conseil d'administration du 14 mars, avec des propositions pour améliorer les menus, qui changent toutes les six semaines.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E039",
+          "statement": "Quel pourcentage des élèves interrogés de 3e C sont satisfaits ?",
+          "type": "numerique",
+          "answer": {
+            "value": 62.5,
+            "unit": "%",
+            "accepted": [
+              "62,5 %",
+              "62,5%",
+              "62,5 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "En 3e C, 20 élèves sur 32 sont satisfaits : $20 \\div 32 = 0{,}625$.",
+            "0,625 = 62,5/100 : **62,5 %** des élèves interrogés sont satisfaits."
+          ],
+          "hint": "Divise le nombre de satisfaits par le nombre d'interrogés."
+        },
+        {
+          "key": "q2",
+          "skill_id": "L003",
+          "statement": "On tire au hasard un des élèves interrogés de 3e D. Quelle est la probabilité qu'il ne soit pas satisfait ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.12,
+            "accepted": [
+              "6/50",
+              "3/25",
+              "12 %",
+              "0,12"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "En 3e D, 50 élèves ont été interrogés, et 44 sont satisfaits : 50 − 44 = 6 ne le sont pas.",
+            "Chaque élève a la même probabilité d'être tiré : la probabilité est $\\frac{6}{50} = 0{,}12$."
+          ],
+          "hint": "Combien d'élèves interrogés de 3e D ne sont pas satisfaits ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "C008",
+          "statement": "Quelle fraction de l'ensemble des élèves interrogés les élèves de 3e B représentent-ils ? Écris-la sous forme irréductible, sous la forme numérateur/dénominateur.",
+          "type": "texte",
+          "answer": {
+            "value": "14/67",
+            "accepted": [
+              "14 / 67"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Nombre total d'élèves interrogés : 24 + 28 + 32 + 50 = 134.",
+            "La fraction est $\\frac{28}{134}$. On décompose : 28 = 2 × 2 × 7 ; 134 = 2 × 67. On divise par 2 : $\\frac{28}{134} = \\frac{14}{67}$.",
+            "67 est un nombre premier qui ne divise pas 14 : la fraction irréductible est **14/67**."
+          ],
+          "hint": "Calcule d'abord le nombre total d'élèves interrogés, puis décompose les deux termes."
+        },
+        {
+          "key": "q4",
+          "skill_id": "C008",
+          "statement": "Deux classes ont exactement la même proportion d'élèves satisfaits. Lesquelles ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "La 3e A et la 3e D",
+              "misconception": "L'élève compare les nombres d'élèves non satisfaits, 6 dans chaque classe, au lieu des proportions : 6 sur 24 n'est pas la même part que 6 sur 50."
+            },
+            {
+              "key": "b",
+              "text": "La 3e A et la 3e B",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Aucune : les nombres de satisfaits sont tous différents",
+              "misconception": "L'élève compare les nombres de satisfaits (18, 21, 20, 44) sans tenir compte du nombre d'interrogés de chaque classe."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "3e A : $\\frac{18}{24} = \\frac{6 \\times 3}{6 \\times 4} = \\frac{3}{4}$ ; 3e B : $\\frac{21}{28} = \\frac{7 \\times 3}{7 \\times 4} = \\frac{3}{4}$.",
+            "3e C : $\\frac{20}{32} = \\frac{5}{8}$ ; 3e D : $\\frac{44}{50} = \\frac{22}{25}$.",
+            "Sous forme irréductible, seules les fractions de la 3e A et de la 3e B sont égales.",
+            "Ce sont **la 3e A et la 3e B**."
+          ],
+          "hint": "Écris chaque proportion sous forme irréductible."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, Troisième, Nombres rationnels, Objectifs d'apprentissage : « Mettre une fraction sous forme irréductible. »"
+    },
+    {
+      "id": "SX-C008-04",
+      "skill_id": "C008",
+      "skill_ids": [
+        "C008",
+        "E039",
+        "P036"
+      ],
+      "school_level": "3e",
+      "title": "La course d'endurance",
+      "contexte": "Pour la course d'endurance du collège, chaque élève de 3e court pendant 45 minutes, sans s'arrêter, sur une boucle tracée autour du stade. Une boucle mesure 1,25 km.\n\nÀ la fin de la course, Inès a parcouru 7,2 km : elle a dépassé l'objectif qu'elle s'était fixé avec son professeur. Malo, qui s'est blessé à la cheville en septembre, a parcouru 6,75 km.\n\nLes 120 élèves de 3e courent le vendredi matin, et le professeur d'EPS note la distance de chacun au mètre près, avant de distribuer des gourdes d'eau.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E039",
+          "statement": "La distance parcourue par Inès représente 120 % de son objectif. Quel était son objectif, en km ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6,
+            "unit": "km",
+            "accepted": [
+              "6 km",
+              "6 kilomètres",
+              "6 000 m",
+              "6000 m"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "120 % de l'objectif valent 7,2 km : l'objectif est le nombre dont 120 % font 7,2.",
+            "$7{,}2 \\div 1{,}2 = 72 \\div 12 = 6$.",
+            "L'objectif d'Inès était de **6 km**."
+          ],
+          "hint": "Cherche le nombre dont 120 % valent 7,2."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P036",
+          "statement": "Quelle a été la vitesse moyenne d'Inès, en mètres par minute ?",
+          "type": "numerique",
+          "answer": {
+            "value": 160,
+            "unit": "m/min",
+            "accepted": [
+              "160 m/min",
+              "160 mètres par minute",
+              "160 m par minute"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Inès a parcouru 7,2 km, soit 7 200 m, en 45 minutes.",
+            "Vitesse moyenne : distance ÷ durée, $7\\,200 \\div 45 = 160$.",
+            "Inès a couru à **160 m/min** en moyenne."
+          ],
+          "hint": "Écris d'abord la distance en mètres."
+        },
+        {
+          "key": "q3",
+          "skill_id": "C008",
+          "statement": "Quelle fraction d'heure la course dure-t-elle ? Écris-la sous forme irréductible, sous la forme numérateur/dénominateur.",
+          "type": "texte",
+          "answer": {
+            "value": "3/4",
+            "accepted": [
+              "3 / 4"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "1 h = 60 min : la course dure $\\frac{45}{60}$ d'heure.",
+            "45 = 3 × 3 × 5 et 60 = 2 × 2 × 3 × 5 : le plus grand facteur commun est 3 × 5 = 15, et $\\frac{45}{60} = \\frac{15 \\times 3}{15 \\times 4} = \\frac{3}{4}$.",
+            "3 et 4 n'ont pas d'autre diviseur commun que 1 : la course dure **3/4** d'heure."
+          ],
+          "hint": "Combien de minutes y a-t-il dans une heure ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "C008",
+          "statement": "Combien de boucles Malo a-t-il parcourues ? Écris ce nombre sous la forme d'une fraction irréductible, numérateur/dénominateur.",
+          "type": "texte",
+          "answer": {
+            "value": "27/5",
+            "accepted": [
+              "27 / 5"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Nombre de boucles : $6{,}75 \\div 1{,}25 = \\frac{6{,}75}{1{,}25} = \\frac{675}{125}$, en multipliant les deux termes par 100.",
+            "675 = 3 × 3 × 3 × 5 × 5 et 125 = 5 × 5 × 5 : le plus grand facteur commun est 5 × 5 = 25.",
+            "$\\frac{675}{125} = \\frac{25 \\times 27}{25 \\times 5} = \\frac{27}{5}$ ; 27 = 3 × 3 × 3 et 5 n'ont aucun facteur commun.",
+            "Malo a parcouru **27/5** de boucle, soit 5 boucles et quatre cinquièmes."
+          ],
+          "hint": "Écris le quotient des deux distances, puis fais disparaître les virgules."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, Troisième, Nombres rationnels, Objectifs d'apprentissage : « Mettre une fraction sous forme irréductible. »"
+    },
+    {
+      "id": "SX-C008-05",
+      "skill_id": "C008",
+      "skill_ids": [
+        "C008",
+        "K004",
+        "L003"
+      ],
+      "school_level": "3e",
+      "title": "Les buts de l'équipe de handball",
+      "contexte": "L'entraîneuse de l'équipe de handball des minimes fait le bilan de la saison pour les trois joueuses qui ont le plus tiré au but. Le tableau donne, pour chacune, le nombre de tirs tentés et le nombre de buts marqués.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Joueuse} & \\text{Tirs tentés} & \\text{Buts} \\\\ \\hline \\text{Léa} & 64 & 48 \\\\ \\hline \\text{Inès} & 96 & 60 \\\\ \\hline \\text{Zoé} & 110 & 77 \\\\ \\hline \\end{array}$$\n\nUn tir compte comme réussi quand il donne un but. L'équipe s'entraîne deux fois par semaine au gymnase municipal. Elle a joué 18 matchs cette saison, et l'entraîneuse veut présenter ce bilan aux parents lors de la fête du club, en juin, pour choisir avec les joueuses les exercices de tir de la saison prochaine.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K004",
+          "statement": "Quelle est la fréquence des tirs de Léa qui ont donné un but, en pourcentage ?",
+          "type": "numerique",
+          "answer": {
+            "value": 75,
+            "unit": "%",
+            "accepted": [
+              "75 %",
+              "75%",
+              "75 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Léa a marqué 48 buts sur 64 tirs : $48 \\div 64 = 0{,}75$.",
+            "0,75 = 75/100 : la fréquence est de **75 %**."
+          ],
+          "hint": "Divise le nombre de buts par le nombre de tirs tentés."
+        },
+        {
+          "key": "q2",
+          "skill_id": "L003",
+          "statement": "On choisit au hasard un des tirs tentés par Inès. Quelle est la probabilité que ce tir n'ait pas donné de but ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.375,
+            "accepted": [
+              "36/96",
+              "3/8",
+              "37,5 %",
+              "0,375"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Inès a tenté 96 tirs et marqué 60 buts : 96 − 60 = 36 tirs n'ont pas donné de but.",
+            "Chaque tir a la même probabilité d'être choisi : $\\frac{36}{96} = 0{,}375$."
+          ],
+          "hint": "Combien de tirs d'Inès n'ont pas donné de but ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "C008",
+          "statement": "Écris la fraction des tirs de Zoé qui ont donné un but, sous forme irréductible, sous la forme numérateur/dénominateur.",
+          "type": "texte",
+          "answer": {
+            "value": "7/10",
+            "accepted": [
+              "7 / 10"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Zoé a marqué 77 buts sur 110 tirs : la fraction est $\\frac{77}{110}$.",
+            "77 = 7 × 11 et 110 = 2 × 5 × 11 : le facteur commun est 11.",
+            "$\\frac{77}{110} = \\frac{11 \\times 7}{11 \\times 10} = \\frac{7}{10}$ ; 7 et 10 n'ont plus de facteur commun.",
+            "La fraction irréductible est **7/10**."
+          ],
+          "hint": "Décompose 77 et 110 en produits de facteurs premiers."
+        },
+        {
+          "key": "q4",
+          "skill_id": "C008",
+          "statement": "Pour les trois joueuses ensemble, Tom écrit : « 185 buts sur 270 tirs, c'est $\\frac{185}{270} = \\frac{37}{54}$, en divisant par 5, et cette fraction est irréductible. » Laquelle de ces phrases est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Tom a raison : 37 est un nombre premier, et ce n'est pas un diviseur de 54.",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "Tom se trompe : 37/54 se simplifie par 3, car 54 = 3 × 18.",
+              "misconception": "L'élève ne regarde que le dénominateur : 54 est un multiple de 3, mais 37 n'en est pas un."
+            },
+            {
+              "key": "c",
+              "text": "Tom se trompe : il fallait diviser 185 et 270 par 15.",
+              "misconception": "L'élève voit que 270 est un multiple de 15 et croit qu'il en va de même pour 185 : or 15 × 12 = 180 et 15 × 13 = 195."
+            },
+            {
+              "key": "d",
+              "text": "Tom se trompe : 37/54 se simplifie par 2.",
+              "misconception": "L'élève ne voit pas que 37 est impair : il n'est pas divisible par 2."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Buts : 48 + 60 + 77 = 185 ; tirs : 64 + 96 + 110 = 270.",
+            "185 = 5 × 37 et 270 = 5 × 54 : $\\frac{185}{270} = \\frac{37}{54}$ est juste.",
+            "37 est un nombre premier, et 54 = 2 × 3 × 3 × 3 n'est pas un multiple de 37 : 37 et 54 n'ont pas d'autre diviseur commun que 1. La fraction 37/54 est bien irréductible.",
+            "Ni 2 ni 3 ne divisent 37 ; 185 n'est pas un multiple de 15, car 15 × 12 = 180 et 15 × 13 = 195.",
+            "La phrase juste est la **a**."
+          ],
+          "hint": "Vérifie les totaux, puis cherche un diviseur commun à 37 et à 54."
         }
       ],
       "review_status": "relu_agent",
@@ -20929,6 +21520,337 @@
             "Attention : on n'ajoute pas les pourcentages. 80 % − 55 % = 25 % ferait croire à une hausse, mais la baisse de 55 % porte sur le nombre de 2024, déjà augmenté."
           ],
           "hint": "Choisis un nombre de prêts pour 2023, par exemple 100, et suis-le jusqu'en 2025."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
+    },
+    {
+      "id": "SX-E013-02",
+      "skill_id": "E013",
+      "skill_ids": [
+        "E013",
+        "K005",
+        "D006"
+      ],
+      "school_level": "3e",
+      "title": "Les cigognes de la réserve",
+      "contexte": "Les gardes de la réserve naturelle comptent chaque printemps les couples de cigognes qui y font leur nid.\n\n$$\\begin{array}{|l|c|c|c|c|} \\hline \\text{Année} & 2022 & 2023 & 2024 & 2025 \\\\ \\hline \\text{Couples} & 250 & 320 & 272 & 298 \\\\ \\hline \\end{array}$$\n\nEn 2023, chaque couple a élevé en moyenne 2,35 cigogneaux. La réserve couvre 14 km², et elle est ouverte au public d'avril à septembre. Les gardes publient chaque automne un bilan, pour savoir si les aménagements faits pour les nids, comme les plateformes installées sur les poteaux, ont aidé les cigognes à revenir. Chaque couple est compté une seule fois, même s'il change de nid pendant la saison.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K005",
+          "statement": "Quel est le nombre moyen de couples par an sur ces quatre années ?",
+          "type": "numerique",
+          "answer": {
+            "value": 285,
+            "unit": "couples",
+            "accepted": [
+              "285 couples"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Somme : 250 + 320 + 272 + 298 = 1 140.",
+            "Il y a 4 années : 1 140 ÷ 4 = 285.",
+            "En moyenne, **285 couples** par an."
+          ],
+          "hint": "Additionne les quatre nombres, puis divise par le nombre d'années."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D006",
+          "statement": "Combien de cigogneaux ont été élevés dans la réserve en 2023 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 752,
+            "unit": "cigogneaux",
+            "accepted": [
+              "752 cigogneaux"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "En 2023, il y avait 320 couples, et chacun a élevé en moyenne 2,35 cigogneaux.",
+            "$320 \\times 2{,}35 = 752$.",
+            "**752 cigogneaux** ont été élevés en 2023."
+          ],
+          "hint": "Multiplie le nombre de couples par le nombre moyen de cigogneaux par couple."
+        },
+        {
+          "key": "q3",
+          "skill_id": "E013",
+          "statement": "De quel pourcentage le nombre de couples a-t-il baissé entre 2023 et 2024 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 15,
+            "unit": "%",
+            "accepted": [
+              "15 %",
+              "15%",
+              "15 pour cent"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La baisse est de 320 − 272 = 48 couples.",
+            "On la compare à la valeur de départ, 320 : $48 \\div 320 = 0{,}15$.",
+            "Autre façon : $272 \\div 320 = 0{,}85$, coefficient d'une baisse de 15 %.",
+            "Le nombre de couples a baissé de **15 %**."
+          ],
+          "hint": "Divise la baisse par la valeur de 2023."
+        },
+        {
+          "key": "q4",
+          "skill_id": "E013",
+          "statement": "Pour le bilan, Lucas calcule l'évolution en pourcentage de chaque année (de 2022 à 2023, de 2023 à 2024, puis de 2024 à 2025), puis il additionne ces trois pourcentages pour obtenir l'évolution de 2022 à 2025. Laquelle de ces phrases est juste ?",
+          "type": "qcm",
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Les pourcentages de chaque année se rapportent à des valeurs de départ différentes (250 couples, puis 320, puis 272) : on ne peut pas les additionner, Lucas se trompe. Sa somme vaudrait environ 28 − 15 + 9,6 = 22,6 %.",
+            "On compare directement 2025 à 2022 : la hausse est de 298 − 250 = 48 couples, et $48 \\div 250 = 0{,}192$, soit 19,2 %.",
+            "La phrase juste est la **b**."
+          ],
+          "hint": "Les pourcentages de Lucas se rapportent-ils tous à la même valeur de départ ?",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Lucas a raison : l'évolution de 2022 à 2025 est la somme des évolutions de chaque année.",
+              "misconception": "L'élève additionne des pourcentages qui se rapportent à des valeurs de départ différentes (250, puis 320, puis 272 couples) : on ne peut pas les ajouter."
+            },
+            {
+              "key": "b",
+              "text": "Lucas se trompe : de 2022 à 2025, le nombre de couples a augmenté de 19,2 %.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Lucas se trompe : de 2022 à 2025, le nombre de couples a augmenté de 48 %.",
+              "misconception": "L'élève prend la hausse en nombre de couples, 298 − 250 = 48, pour un pourcentage : il faut la comparer aux 250 couples de départ."
+            },
+            {
+              "key": "d",
+              "text": "Lucas se trompe : de 2022 à 2025, le nombre de couples a augmenté d'environ 16,1 %.",
+              "misconception": "L'élève divise la hausse par la valeur d'arrivée : 48 ÷ 298, environ 0,161, au lieu de la diviser par la valeur de départ, 250."
+            }
+          ]
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
+    },
+    {
+      "id": "SX-E013-03",
+      "skill_id": "E013",
+      "skill_ids": [
+        "E013",
+        "F002",
+        "J041"
+      ],
+      "school_level": "3e",
+      "title": "La facture d'électricité",
+      "contexte": "Chez la famille Martin, la facture d'électricité de chaque mois comprend un abonnement de 20 € et le prix de l'énergie consommée.\n\nEn 2024, le kilowattheure (kWh) coûtait 0,20 € : pour une consommation de $c$ kWh, le montant du mois, en euros, était $M = 0{,}20c + 20$.\n\nEn 2025, le prix du kWh passe à 0,26 €, et l'abonnement ne change pas.\n\nLa famille consomme 400 kWh chaque mois, et son chauffe-eau a été changé en janvier. Avant de choisir un nouveau fournisseur, Mme Martin veut savoir de combien sa facture a vraiment augmenté.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "F002",
+          "statement": "En 2024, quel était le montant de la facture d'un mois où l'on consommait 250 kWh ?",
+          "type": "numerique",
+          "answer": {
+            "value": 70,
+            "unit": "€",
+            "accepted": [
+              "70 €",
+              "70 euros",
+              "70,00 €"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On remplace $c$ par 250 : $M = 0{,}20 \\times 250 + 20$.",
+            "$0{,}20 \\times 250 = 50$, et $50 + 20 = 70$.",
+            "Le montant était de **70 €**."
+          ],
+          "hint": "Remplace la lettre par 250 et respecte les priorités."
+        },
+        {
+          "key": "q2",
+          "skill_id": "J041",
+          "statement": "Écris le montant $M$ du mois en fonction de la consommation $c$, pour 2025.",
+          "type": "texte",
+          "answer": {
+            "value": "0,26c + 20",
+            "forme": "expression",
+            "variables": [
+              "c"
+            ],
+            "accepted": [
+              "M = 0,26c + 20",
+              "20 + 0,26c"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "En 2025, chaque kWh coûte 0,26 € : $c$ kWh coûtent $0{,}26 \\times c$ euros.",
+            "On ajoute l'abonnement, qui ne change pas : $M = 0{,}26c + 20$."
+          ],
+          "hint": "Qu'est-ce qui change entre 2024 et 2025, et qu'est-ce qui ne change pas ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "E013",
+          "statement": "De quel pourcentage le prix du kWh a-t-il augmenté entre 2024 et 2025 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 30,
+            "unit": "%",
+            "accepted": [
+              "30 %",
+              "30%",
+              "30 pour cent"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La hausse est de 0,26 − 0,20 = 0,06 €.",
+            "On la compare au prix de 2024 : $0{,}06 \\div 0{,}20 = 0{,}3$.",
+            "Le prix du kWh a augmenté de **30 %**."
+          ],
+          "hint": "Divise la hausse par le prix de départ."
+        },
+        {
+          "key": "q4",
+          "skill_id": "E013",
+          "statement": "De quel pourcentage la facture mensuelle de la famille Martin a-t-elle augmenté entre 2024 et 2025 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 24,
+            "unit": "%",
+            "accepted": [
+              "24 %",
+              "24%",
+              "24 pour cent"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "En 2024 : $0{,}20 \\times 400 + 20 = 80 + 20 = 100$ €.",
+            "En 2025 : $0{,}26 \\times 400 + 20 = 104 + 20 = 124$ €.",
+            "Hausse : 124 − 100 = 24 €, et $24 \\div 100 = 0{,}24$, soit 24 %.",
+            "L'abonnement, qui ne change pas, fait que la facture augmente moins que le prix du kWh : **24 %**."
+          ],
+          "hint": "Calcule la facture du mois de la famille en 2024, puis en 2025."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
+    },
+    {
+      "id": "SX-E013-04",
+      "skill_id": "E013",
+      "skill_ids": [
+        "E013",
+        "P024",
+        "C035"
+      ],
+      "school_level": "3e",
+      "title": "Le terrain de jeu du quartier",
+      "contexte": "Le terrain de jeu du quartier est un rectangle de 20 m de long et 16 m de large.\n\nCette année, la mairie l'agrandit : sa longueur passe à 32 m, et sa largeur ne change pas. Dans le terrain agrandi, les trois huitièmes de la surface seront couverts de gazon, le reste d'un sol souple.\n\nL'an prochain, une nouvelle école doit être construite à côté : la mairie envisage de reprendre une bande de terrain pour revenir à la longueur de départ. Les travaux d'agrandissement dureront six semaines.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P024",
+          "statement": "Quelle était l'aire du terrain avant l'agrandissement ?",
+          "type": "numerique",
+          "answer": {
+            "value": 320,
+            "unit": "m²",
+            "accepted": [
+              "320 m²",
+              "320 m2"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le terrain mesurait 20 m sur 16 m : $20 \\times 16 = 320$.",
+            "Son aire était de **320 m²**."
+          ],
+          "hint": "Quelle formule donne l'aire d'un rectangle ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "C035",
+          "statement": "Quelle aire du terrain agrandi sera couverte de gazon ?",
+          "type": "numerique",
+          "answer": {
+            "value": 192,
+            "unit": "m²",
+            "accepted": [
+              "192 m²",
+              "192 m2"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le terrain agrandi mesure 32 m sur 16 m : son aire est $32 \\times 16 = 512$ m².",
+            "Les trois huitièmes de 512 : $\\frac{3}{8} \\times 512 = 3 \\times 64 = 192$.",
+            "Le gazon couvrira **192 m²**."
+          ],
+          "hint": "Calcule d'abord l'aire du terrain agrandi."
+        },
+        {
+          "key": "q3",
+          "skill_id": "E013",
+          "statement": "De quel pourcentage la longueur du terrain augmente-t-elle avec l'agrandissement ?",
+          "type": "numerique",
+          "answer": {
+            "value": 60,
+            "unit": "%",
+            "accepted": [
+              "60 %",
+              "60%",
+              "60 pour cent"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La longueur passe de 20 m à 32 m : elle augmente de 12 m.",
+            "On compare à la longueur de départ : $12 \\div 20 = 0{,}6$, soit 60 %.",
+            "La longueur augmente de **60 %**."
+          ],
+          "hint": "Divise l'augmentation par la longueur de départ."
+        },
+        {
+          "key": "q4",
+          "skill_id": "E013",
+          "statement": "Si la mairie reprend la bande pour revenir à la longueur de départ, de quel pourcentage la longueur du terrain diminuera-t-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 37.5,
+            "unit": "%",
+            "accepted": [
+              "37,5 %",
+              "37,5%",
+              "37,5 pour cent"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "La longueur repasse de 32 m à 20 m : elle diminue de 12 m.",
+            "On compare à la longueur avant cette baisse, 32 m : $12 \\div 32 = 0{,}375$, soit 37,5 %.",
+            "Autre façon : $20 \\div 32 = 0{,}625$, coefficient d'une baisse de 37,5 %.",
+            "La longueur diminuera de **37,5 %**, et non de 60 % : la valeur de départ n'est plus la même."
+          ],
+          "hint": "Quelle est la longueur de départ de cette baisse ?"
         }
       ],
       "review_status": "relu_agent",

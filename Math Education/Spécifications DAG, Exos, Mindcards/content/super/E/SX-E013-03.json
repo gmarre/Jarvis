@@ -1,0 +1,108 @@
+{
+  "id": "SX-E013-03",
+  "skill_id": "E013",
+  "skill_ids": [
+    "E013",
+    "F002",
+    "J041"
+  ],
+  "school_level": "3e",
+  "title": "La facture d'électricité",
+  "contexte": "Chez la famille Martin, la facture d'électricité de chaque mois comprend un abonnement de 20 € et le prix de l'énergie consommée.\n\nEn 2024, le kilowattheure (kWh) coûtait 0,20 € : pour une consommation de $c$ kWh, le montant du mois, en euros, était $M = 0{,}20c + 20$.\n\nEn 2025, le prix du kWh passe à 0,26 €, et l'abonnement ne change pas.\n\nLa famille consomme 400 kWh chaque mois, et son chauffe-eau a été changé en janvier. Avant de choisir un nouveau fournisseur, Mme Martin veut savoir de combien sa facture a vraiment augmenté.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "F002",
+      "statement": "En 2024, quel était le montant de la facture d'un mois où l'on consommait 250 kWh ?",
+      "type": "numerique",
+      "answer": {
+        "value": 70,
+        "unit": "€",
+        "accepted": [
+          "70 €",
+          "70 euros",
+          "70,00 €"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On remplace $c$ par 250 : $M = 0{,}20 \\times 250 + 20$.",
+        "$0{,}20 \\times 250 = 50$, et $50 + 20 = 70$.",
+        "Le montant était de **70 €**."
+      ],
+      "hint": "Remplace la lettre par 250 et respecte les priorités."
+    },
+    {
+      "key": "q2",
+      "skill_id": "J041",
+      "statement": "Écris le montant $M$ du mois en fonction de la consommation $c$, pour 2025.",
+      "type": "texte",
+      "answer": {
+        "value": "0,26c + 20",
+        "forme": "expression",
+        "variables": [
+          "c"
+        ],
+        "accepted": [
+          "M = 0,26c + 20",
+          "20 + 0,26c"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "En 2025, chaque kWh coûte 0,26 € : $c$ kWh coûtent $0{,}26 \\times c$ euros.",
+        "On ajoute l'abonnement, qui ne change pas : $M = 0{,}26c + 20$."
+      ],
+      "hint": "Qu'est-ce qui change entre 2024 et 2025, et qu'est-ce qui ne change pas ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "E013",
+      "statement": "De quel pourcentage le prix du kWh a-t-il augmenté entre 2024 et 2025 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 30,
+        "unit": "%",
+        "accepted": [
+          "30 %",
+          "30%",
+          "30 pour cent"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La hausse est de 0,26 − 0,20 = 0,06 €.",
+        "On la compare au prix de 2024 : $0{,}06 \\div 0{,}20 = 0{,}3$.",
+        "Le prix du kWh a augmenté de **30 %**."
+      ],
+      "hint": "Divise la hausse par le prix de départ."
+    },
+    {
+      "key": "q4",
+      "skill_id": "E013",
+      "statement": "De quel pourcentage la facture mensuelle de la famille Martin a-t-elle augmenté entre 2024 et 2025 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 24,
+        "unit": "%",
+        "accepted": [
+          "24 %",
+          "24%",
+          "24 pour cent"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "En 2024 : $0{,}20 \\times 400 + 20 = 80 + 20 = 100$ €.",
+        "En 2025 : $0{,}26 \\times 400 + 20 = 104 + 20 = 124$ €.",
+        "Hausse : 124 − 100 = 24 €, et $24 \\div 100 = 0{,}24$, soit 24 %.",
+        "L'abonnement, qui ne change pas, fait que la facture augmente moins que le prix du kWh : **24 %**."
+      ],
+      "hint": "Calcule la facture du mois de la famille en 2024, puis en 2025."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
+}

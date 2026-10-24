@@ -1,0 +1,113 @@
+{
+  "id": "SX-C008-03",
+  "skill_id": "C008",
+  "skill_ids": [
+    "C008",
+    "E039",
+    "L003"
+  ],
+  "school_level": "3e",
+  "title": "Le sondage sur la cantine",
+  "contexte": "Les délégués de 3e ont interrogé des élèves de leurs classes sur les repas de la cantine. Le tableau donne, pour chaque classe, le nombre d'élèves interrogés et le nombre d'élèves satisfaits.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Classe} & \\text{Interrogés} & \\text{Satisfaits} \\\\ \\hline \\text{3e A} & 24 & 18 \\\\ \\hline \\text{3e B} & 28 & 21 \\\\ \\hline \\text{3e C} & 32 & 20 \\\\ \\hline \\text{3e D} & 50 & 44 \\\\ \\hline \\end{array}$$\n\nChaque délégué a posé la même question : « Êtes-vous satisfait des repas de la cantine ce trimestre ? », et chaque élève interrogé a répondu par oui ou par non. Les résultats seront présentés au conseil d'administration du 14 mars, avec des propositions pour améliorer les menus, qui changent toutes les six semaines.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E039",
+      "statement": "Quel pourcentage des élèves interrogés de 3e C sont satisfaits ?",
+      "type": "numerique",
+      "answer": {
+        "value": 62.5,
+        "unit": "%",
+        "accepted": [
+          "62,5 %",
+          "62,5%",
+          "62,5 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "En 3e C, 20 élèves sur 32 sont satisfaits : $20 \\div 32 = 0{,}625$.",
+        "0,625 = 62,5/100 : **62,5 %** des élèves interrogés sont satisfaits."
+      ],
+      "hint": "Divise le nombre de satisfaits par le nombre d'interrogés."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L003",
+      "statement": "On tire au hasard un des élèves interrogés de 3e D. Quelle est la probabilité qu'il ne soit pas satisfait ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.12,
+        "accepted": [
+          "6/50",
+          "3/25",
+          "12 %",
+          "0,12"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "En 3e D, 50 élèves ont été interrogés, et 44 sont satisfaits : 50 − 44 = 6 ne le sont pas.",
+        "Chaque élève a la même probabilité d'être tiré : la probabilité est $\\frac{6}{50} = 0{,}12$."
+      ],
+      "hint": "Combien d'élèves interrogés de 3e D ne sont pas satisfaits ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "C008",
+      "statement": "Quelle fraction de l'ensemble des élèves interrogés les élèves de 3e B représentent-ils ? Écris-la sous forme irréductible, sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "14/67",
+        "accepted": [
+          "14 / 67"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Nombre total d'élèves interrogés : 24 + 28 + 32 + 50 = 134.",
+        "La fraction est $\\frac{28}{134}$. On décompose : 28 = 2 × 2 × 7 ; 134 = 2 × 67. On divise par 2 : $\\frac{28}{134} = \\frac{14}{67}$.",
+        "67 est un nombre premier qui ne divise pas 14 : la fraction irréductible est **14/67**."
+      ],
+      "hint": "Calcule d'abord le nombre total d'élèves interrogés, puis décompose les deux termes."
+    },
+    {
+      "key": "q4",
+      "skill_id": "C008",
+      "statement": "Deux classes ont exactement la même proportion d'élèves satisfaits. Lesquelles ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La 3e A et la 3e D",
+          "misconception": "L'élève compare les nombres d'élèves non satisfaits, 6 dans chaque classe, au lieu des proportions : 6 sur 24 n'est pas la même part que 6 sur 50."
+        },
+        {
+          "key": "b",
+          "text": "La 3e A et la 3e B",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Aucune : les nombres de satisfaits sont tous différents",
+          "misconception": "L'élève compare les nombres de satisfaits (18, 21, 20, 44) sans tenir compte du nombre d'interrogés de chaque classe."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "3e A : $\\frac{18}{24} = \\frac{6 \\times 3}{6 \\times 4} = \\frac{3}{4}$ ; 3e B : $\\frac{21}{28} = \\frac{7 \\times 3}{7 \\times 4} = \\frac{3}{4}$.",
+        "3e C : $\\frac{20}{32} = \\frac{5}{8}$ ; 3e D : $\\frac{44}{50} = \\frac{22}{25}$.",
+        "Sous forme irréductible, seules les fractions de la 3e A et de la 3e B sont égales.",
+        "Ce sont **la 3e A et la 3e B**."
+      ],
+      "hint": "Écris chaque proportion sous forme irréductible."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, Troisième, Nombres rationnels, Objectifs d'apprentissage : « Mettre une fraction sous forme irréductible. »"
+}

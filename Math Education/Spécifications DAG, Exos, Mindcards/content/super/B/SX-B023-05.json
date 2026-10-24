@@ -1,0 +1,121 @@
+{
+  "id": "SX-B023-05",
+  "skill_id": "B023",
+  "skill_ids": [
+    "B023",
+    "K005",
+    "E039"
+  ],
+  "school_level": "3e",
+  "title": "La pluie sur le toit du gymnase",
+  "contexte": "Le toit plat du gymnase est un rectangle de 40 m sur 30 m : son aire est de 1 200 m². Des panneaux solaires en couvrent 15 %, et l'eau qui tombe sur le reste du toit est recueillie dans une cuve.\n\nLe gardien relève la hauteur de pluie tombée chaque jour d'une semaine de classe :\nlundi, 3 mm ; mardi, 8 mm ; mercredi, 5 mm ; jeudi, 0 mm ; vendredi, 2 mm.\n\nUne hauteur de pluie de 1 mm, c'est 10⁻³ m d'eau sur toute la surface. Une goutte de pluie a un volume d'environ 4 × 10⁻⁹ m³. Le gymnase accueille les élèves de 8 h à 17 h.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K005",
+      "statement": "Quelle est la hauteur de pluie moyenne tombée par jour pendant cette semaine ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3.6,
+        "unit": "mm",
+        "accepted": [
+          "3,6 mm",
+          "3,6 millimètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Somme des hauteurs : 3 + 8 + 5 + 0 + 2 = 18 mm.",
+        "Il y a 5 jours, jeudi compris (0 mm est une valeur de la série) : 18 ÷ 5 = 3,6.",
+        "La hauteur moyenne est de **3,6 mm** par jour."
+      ],
+      "hint": "Combien de jours compte la série ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E039",
+      "statement": "Quelle aire du toit les panneaux solaires couvrent-ils ?",
+      "type": "numerique",
+      "answer": {
+        "value": 180,
+        "unit": "m²",
+        "accepted": [
+          "180 m²",
+          "180 m2"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "15 % de 1 200 m² : 1 200 × 15 ÷ 100.",
+        "1 200 ÷ 100 = 12, et 12 × 15 = 180.",
+        "Les panneaux couvrent **180 m²**."
+      ],
+      "hint": "Calcule d'abord 1 % de l'aire du toit."
+    },
+    {
+      "key": "q3",
+      "skill_id": "B023",
+      "statement": "Quel volume d'eau, en m³, est tombé mardi sur tout le toit ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9.6,
+        "unit": "m³",
+        "accepted": [
+          "9,6 m³",
+          "9,6 m3",
+          "9,60 m³"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Mardi, il est tombé 8 mm, soit 8 × 10⁻³ m d'eau sur toute la surface.",
+        "Le toit a une aire de 1 200 m² = 1,2 × 10³ m².",
+        "Volume : 1,2 × 10³ × 8 × 10⁻³ = 1,2 × 8 × 10³⁺⁽⁻³⁾ = 9,6 × 10⁰ = 9,6.",
+        "Il est tombé **9,6 m³** d'eau sur le toit."
+      ],
+      "hint": "Volume d'eau = aire × hauteur d'eau, les deux en mètres."
+    },
+    {
+      "key": "q4",
+      "skill_id": "B023",
+      "statement": "Combien de gouttes de pluie sont tombées mardi sur chaque mètre carré du toit ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "3,2 × 10⁻¹¹",
+          "misconception": "L'élève multiplie le volume d'eau par le volume d'une goutte au lieu de diviser : 8 × 4 = 32 et 10⁻³ × 10⁻⁹ = 10⁻¹²."
+        },
+        {
+          "key": "b",
+          "text": "2 × 10⁶",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "2 × 10⁻¹²",
+          "misconception": "L'élève divise 8 par 4, mais additionne les exposants −3 et −9 au lieu de soustraire −9."
+        },
+        {
+          "key": "d",
+          "text": "5 × 10⁻⁷",
+          "misconception": "L'élève divise le volume d'une goutte par le volume d'eau : 4 ÷ 8 = 0,5 et 10⁻⁹ ÷ 10⁻³ = 10⁻⁶."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Sur 1 m², mardi, il est tombé 1 × 8 × 10⁻³ = 8 × 10⁻³ m³ d'eau.",
+        "Nombre de gouttes : (8 × 10⁻³) ÷ (4 × 10⁻⁹) = (8 ÷ 4) × 10⁻³⁻⁽⁻⁹⁾ = 2 × 10⁻³⁺⁹ = 2 × 10⁶.",
+        "Il est tombé environ **2 × 10⁶ gouttes** par mètre carré, soit deux millions."
+      ],
+      "hint": "Divise le volume d'eau tombé sur 1 m² par le volume d'une goutte."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances, Objectifs d'apprentissage : « Multiplier et diviser des puissances. »"
+}

@@ -1,0 +1,104 @@
+{
+  "id": "SX-E013-04",
+  "skill_id": "E013",
+  "skill_ids": [
+    "E013",
+    "P024",
+    "C035"
+  ],
+  "school_level": "3e",
+  "title": "Le terrain de jeu du quartier",
+  "contexte": "Le terrain de jeu du quartier est un rectangle de 20 m de long et 16 m de large.\n\nCette année, la mairie l'agrandit : sa longueur passe à 32 m, et sa largeur ne change pas. Dans le terrain agrandi, les trois huitièmes de la surface seront couverts de gazon, le reste d'un sol souple.\n\nL'an prochain, une nouvelle école doit être construite à côté : la mairie envisage de reprendre une bande de terrain pour revenir à la longueur de départ. Les travaux d'agrandissement dureront six semaines.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P024",
+      "statement": "Quelle était l'aire du terrain avant l'agrandissement ?",
+      "type": "numerique",
+      "answer": {
+        "value": 320,
+        "unit": "m²",
+        "accepted": [
+          "320 m²",
+          "320 m2"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le terrain mesurait 20 m sur 16 m : $20 \\times 16 = 320$.",
+        "Son aire était de **320 m²**."
+      ],
+      "hint": "Quelle formule donne l'aire d'un rectangle ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "C035",
+      "statement": "Quelle aire du terrain agrandi sera couverte de gazon ?",
+      "type": "numerique",
+      "answer": {
+        "value": 192,
+        "unit": "m²",
+        "accepted": [
+          "192 m²",
+          "192 m2"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le terrain agrandi mesure 32 m sur 16 m : son aire est $32 \\times 16 = 512$ m².",
+        "Les trois huitièmes de 512 : $\\frac{3}{8} \\times 512 = 3 \\times 64 = 192$.",
+        "Le gazon couvrira **192 m²**."
+      ],
+      "hint": "Calcule d'abord l'aire du terrain agrandi."
+    },
+    {
+      "key": "q3",
+      "skill_id": "E013",
+      "statement": "De quel pourcentage la longueur du terrain augmente-t-elle avec l'agrandissement ?",
+      "type": "numerique",
+      "answer": {
+        "value": 60,
+        "unit": "%",
+        "accepted": [
+          "60 %",
+          "60%",
+          "60 pour cent"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La longueur passe de 20 m à 32 m : elle augmente de 12 m.",
+        "On compare à la longueur de départ : $12 \\div 20 = 0{,}6$, soit 60 %.",
+        "La longueur augmente de **60 %**."
+      ],
+      "hint": "Divise l'augmentation par la longueur de départ."
+    },
+    {
+      "key": "q4",
+      "skill_id": "E013",
+      "statement": "Si la mairie reprend la bande pour revenir à la longueur de départ, de quel pourcentage la longueur du terrain diminuera-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 37.5,
+        "unit": "%",
+        "accepted": [
+          "37,5 %",
+          "37,5%",
+          "37,5 pour cent"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "La longueur repasse de 32 m à 20 m : elle diminue de 12 m.",
+        "On compare à la longueur avant cette baisse, 32 m : $12 \\div 32 = 0{,}375$, soit 37,5 %.",
+        "Autre façon : $20 \\div 32 = 0{,}625$, coefficient d'une baisse de 37,5 %.",
+        "La longueur diminuera de **37,5 %**, et non de 60 % : la valeur de départ n'est plus la même."
+      ],
+      "hint": "Quelle est la longueur de départ de cette baisse ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
+}
