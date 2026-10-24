@@ -1,0 +1,139 @@
+{
+  "id": "SX-K047-02",
+  "skill_id": "K047",
+  "skill_ids": [
+    "K047",
+    "C007",
+    "E039",
+    "K044"
+  ],
+  "school_level": "3e",
+  "title": "Le tournoi de basket",
+  "contexte": "Le collège organise un tournoi de basket entre ses classes de 3e. Les 20 joueurs inscrits disputent chacun une épreuve de tirs : dix lancers francs. L'entraîneur note combien de paniers chaque joueur a réussis, puis il range les résultats, ligne par ligne, dans le tableau d'effectifs ci-dessous.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Paniers} & \\text{Joueurs} \\\\ \\hline 0 & 2 \\\\ \\hline 1 & 7 \\\\ \\hline 2 & 5 \\\\ \\hline 3 & 1 \\\\ \\hline 4 & 3 \\\\ \\hline 5 & 2 \\\\ \\hline \\end{array}$$\n\nChaque joueur a tiré seul, depuis la ligne des lancers francs. Les résultats serviront à composer des équipes équilibrées : l'entraîneur ne veut pas réunir tous les meilleurs tireurs dans la même équipe, ni laisser une équipe sans bon tireur. Il a donc besoin de savoir comment les réussites se répartissent entre les joueurs. Aucun joueur n'a réussi plus de 5 paniers. Le tournoi a lieu dans le gymnase, de 14 h à 17 h ; chaque équipe compte 4 joueurs, et l'équipe gagnante recevra une coupe et des ballons neufs.\n\nL'entraîneur affirme : « Au moins les trois quarts des joueurs ont réussi au plus 2 paniers. »",
+  "image": null,
+  "duree_estimee_min": 20,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "C007",
+      "statement": "Quelle fraction des 20 joueurs a réussi exactement 2 paniers ? Écris-la simplifiée au maximum.",
+      "type": "texte",
+      "answer": {
+        "value": "1/4",
+        "accepted": [
+          "1 / 4",
+          "un quart"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "5 joueurs sur 20 ont réussi exactement 2 paniers : $\\dfrac{5}{20}$.",
+        "On simplifie par 5 : $\\dfrac{5}{20} = \\dfrac{5 \\times 1}{5 \\times 4} = \\dfrac{1}{4}$.",
+        "La fraction simplifiée est **$\\dfrac{1}{4}$**."
+      ],
+      "hint": "Cherche le plus grand nombre qui divise à la fois le numérateur et le dénominateur."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E039",
+      "statement": "Quel pourcentage des joueurs a réussi exactement 1 panier ?",
+      "type": "numerique",
+      "answer": {
+        "value": 35,
+        "unit": "%",
+        "accepted": [
+          "35 %",
+          "35%",
+          "35 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "7 joueurs sur 20 ont réussi exactement 1 panier.",
+        "$\\dfrac{7}{20} = \\dfrac{7 \\times 5}{20 \\times 5} = \\dfrac{35}{100}$ : cela fait **35 %** des joueurs."
+      ],
+      "hint": "Écris la part des joueurs avec 100 au dénominateur."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K047",
+      "statement": "Quel est l'effectif cumulé croissant de la valeur 4 paniers ?",
+      "type": "numerique",
+      "answer": {
+        "value": 18,
+        "accepted": [
+          "18 joueurs",
+          "dix-huit"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "L'effectif cumulé croissant de 4 compte les joueurs qui ont réussi 4 paniers ou moins.",
+        "2 + 7 + 5 + 1 + 3 = 18.",
+        "L'effectif cumulé croissant de la valeur 4 est **18**. On peut aussi retirer du total les 2 joueurs qui ont réussi 5 paniers : 20 − 2 = 18."
+      ],
+      "hint": "Additionne les effectifs des valeurs 0 à 4."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K044",
+      "statement": "Quel est le nombre moyen de paniers réussis par joueur ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2.1,
+        "unit": "paniers",
+        "accepted": [
+          "2,1 paniers",
+          "2,1"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On fait la moyenne pondérée par les effectifs : $0 \\times 2 + 1 \\times 7 + 2 \\times 5 + 3 \\times 1 + 4 \\times 3 + 5 \\times 2 = 0 + 7 + 10 + 3 + 12 + 10 = 42$.",
+        "Il y a 20 joueurs : $42 \\div 20 = 2{,}1$.",
+        "Un joueur a réussi en moyenne **2,1 paniers**."
+      ],
+      "hint": "Chaque valeur compte autant de fois que son effectif."
+    },
+    {
+      "key": "q5",
+      "skill_id": "K047",
+      "statement": "L'affirmation de l'entraîneur est-elle juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Oui : 14 joueurs ont réussi au plus 2 paniers, plus que la moitié des 20 joueurs.",
+          "misconception": "L'élève compare à la moitié de 20, c'est-à-dire 10. L'entraîneur parle des trois quarts : $\\dfrac{3}{4} \\times 20 = 15$."
+        },
+        {
+          "key": "b",
+          "text": "Non : seulement 5 joueurs ont réussi 2 paniers.",
+          "misconception": "5 est l'effectif de la valeur 2 seule. « Au plus 2 paniers » compte aussi ceux qui en ont réussi 0 ou 1 : il faut l'effectif cumulé, puis le comparer aux trois quarts de 20."
+        },
+        {
+          "key": "c",
+          "text": "Non : 14 joueurs ont réussi au plus 2 paniers, moins que les trois quarts de 20, qui font 15.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Oui : 2 + 7 + 5 + 1 = 15 joueurs, autant que les trois quarts de 20.",
+          "misconception": "L'élève a ajouté l'effectif de la valeur 3 : « au plus 2 paniers » s'arrête à la valeur 2, soit 2 + 7 + 5 = 14 joueurs."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les joueurs qui ont réussi au plus 2 paniers sont comptés par l'effectif cumulé croissant de la valeur 2 : 2 + 7 + 5 = 14.",
+        "Les trois quarts des joueurs : $\\dfrac{3}{4} \\times 20 = 15$.",
+        "14 est plus petit que 15 : l'affirmation est fausse, de peu. La réponse est la **c**."
+      ],
+      "hint": "Combien de joueurs ont réussi 2 paniers ou moins ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+}

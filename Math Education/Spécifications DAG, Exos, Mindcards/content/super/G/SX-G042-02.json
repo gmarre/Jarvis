@@ -1,0 +1,163 @@
+{
+  "id": "SX-G042-02",
+  "skill_id": "G042",
+  "skill_ids": [
+    "G042",
+    "E038",
+    "P028",
+    "G040"
+  ],
+  "school_level": "3e",
+  "title": "L'arbre et la ligne électrique",
+  "contexte": "Le chêne du jardin de Mme Roussel pousse sous une ligne électrique. La règle est simple : si l'arbre atteint la hauteur de la ligne, il faut le faire élaguer. La ligne passe à 7,50 m au-dessus du sol.\n\nPour estimer la hauteur de l'arbre, son fils Hugo plante verticalement un bâton [BC] dans le sol plat, à un endroit où l'extrémité de l'ombre du bâton et celle de l'ombre de l'arbre arrivent au même point A. Sur la figure, le pied de l'arbre est D et son sommet E : les points A, B, D sont alignés sur le sol, et les points A, C, E sont alignés sur un même rayon de soleil. Le bâton et l'arbre sont verticaux : les droites (BC) et (DE) sont parallèles.\n\nMesures prises par Hugo : AB = 1,50 m, BC = 0,80 m et AD = 15 m.\n\nHugo dessine aussi un plan du jardin à l'échelle 1/200 pour son exposé. L'élagage d'un chêne coûte environ 350 €, et le jardin est clos par une haie de 40 m.",
+  "image": "figures/SX-G042-02",
+  "duree_estimee_min": 20,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E038",
+      "statement": "Sur le plan de Hugo, à l'échelle 1/200, quelle longueur représente la distance AD, en cm ?",
+      "type": "numerique",
+      "answer": {
+        "value": 7.5,
+        "unit": "cm",
+        "accepted": [
+          "7,5 cm",
+          "7,5 centimètres",
+          "75 mm"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "AD = 15 m = 1 500 cm.",
+        "À l'échelle 1/200, les longueurs du plan sont 200 fois plus petites : $1\\,500 \\div 200 = 7{,}5$.",
+        "Sur le plan, AD mesure **7,5 cm**."
+      ],
+      "hint": "Convertis d'abord AD en centimètres."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P028",
+      "statement": "Quelle est l'aire du triangle ABC, en m² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.6,
+        "unit": "m²",
+        "accepted": [
+          "0,6 m²",
+          "0,60 m²",
+          "0,6 m2",
+          "0,6 mètre carré"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le triangle ABC est rectangle en B : AB est la base et BC la hauteur.",
+        "Aire : $1{,}50 \\times 0{,}80 \\div 2 = 0{,}6$.",
+        "L'aire du triangle ABC est **0,6 m²**."
+      ],
+      "hint": "Quelle est la hauteur du triangle ABC relative à la base [AB] ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "G040",
+      "statement": "Quelle est la longueur AC, du bout de l'ombre au sommet du bâton, en m ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1.7,
+        "unit": "m",
+        "accepted": [
+          "1,7 m",
+          "1,70 m",
+          "1,7 mètre",
+          "AC = 1,7 m"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le triangle ABC est rectangle en B. D'après le théorème de Pythagore : $AC^2 = AB^2 + BC^2$.",
+        "$AC^2 = 1{,}5^2 + 0{,}8^2 = 2{,}25 + 0{,}64 = 2{,}89$.",
+        "$AC = \\sqrt{2{,}89} = 1{,}7$ : AC mesure **1,7 m**."
+      ],
+      "hint": "Le triangle ABC a un angle droit en B."
+    },
+    {
+      "key": "q4",
+      "skill_id": "G042",
+      "statement": "Quelle égalité permet de calculer la hauteur DE de l'arbre ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\dfrac{AB}{BD} = \\dfrac{BC}{DE}$",
+          "misconception": "BD n'est pas un côté du grand triangle ADE : on compare le petit triangle au grand, donc AB à AD, pas AB à BD."
+        },
+        {
+          "key": "b",
+          "text": "$\\dfrac{AD}{AB} = \\dfrac{BC}{DE}$",
+          "misconception": "Le grand triangle est au numérateur du premier quotient et au dénominateur du second : les deux quotients ne se correspondent plus."
+        },
+        {
+          "key": "c",
+          "text": "$\\dfrac{AB}{AD} = \\dfrac{DE}{BC}$",
+          "misconception": "Le second quotient est renversé : il faut le petit triangle au numérateur des deux quotients."
+        },
+        {
+          "key": "d",
+          "text": "$\\dfrac{AB}{AD} = \\dfrac{BC}{DE}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les droites (BD) et (CE) se coupent en A, et (BC) est parallèle à (DE) : c'est la configuration du théorème de Thalès.",
+        "Les longueurs du petit triangle ABC sont proportionnelles à celles du grand triangle ADE : $\\dfrac{AB}{AD} = \\dfrac{AC}{AE} = \\dfrac{BC}{DE}$.",
+        "La bonne égalité est la **d**."
+      ],
+      "hint": "Mets au numérateur les côtés du petit triangle, et au dénominateur les côtés correspondants du grand."
+    },
+    {
+      "key": "q5",
+      "skill_id": "G042",
+      "statement": "Mme Roussel doit-elle faire élaguer son chêne ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Oui : l'arbre mesure 8 m.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Non : l'arbre mesure 7,2 m.",
+          "misconception": "L'élève a utilisé BD = 15 − 1,5 = 13,5 m au lieu de AD : $0{,}8 \\times 13{,}5 \\div 1{,}5 = 7{,}2$. Or le grand triangle a pour côté AD, pas BD."
+        },
+        {
+          "key": "c",
+          "text": "Non : l'arbre mesure 0,08 m.",
+          "misconception": "L'élève a renversé un quotient : $1{,}5 \\times 0{,}8 \\div 15 = 0{,}08$. Un chêne de 8 cm, plus petit que le bâton, n'a pas de sens ici."
+        },
+        {
+          "key": "d",
+          "text": "Oui : l'arbre mesure 14,3 m.",
+          "misconception": "L'élève a ajouté au lieu de multiplier : $15 - 1{,}5 + 0{,}8 = 14{,}3$. Dans le théorème de Thalès, les longueurs sont proportionnelles, pas décalées d'une même quantité."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "D'après le théorème de Thalès, $\\dfrac{AB}{AD} = \\dfrac{BC}{DE}$, soit $\\dfrac{1{,}5}{15} = \\dfrac{0{,}8}{DE}$.",
+        "$DE = 0{,}8 \\times 15 \\div 1{,}5 = 8$ : l'arbre mesure 8 m.",
+        "8 m, c'est plus que 7,50 m : l'arbre atteint la ligne. La réponse est la **a**."
+      ],
+      "hint": "Calcule d'abord la hauteur de l'arbre, puis compare-la à celle de la ligne."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre et appliquer le théorème de Thalès, sa réciproque, sa contraposée (configurations des triangles emboités et configuration dite du papillon). »"
+}

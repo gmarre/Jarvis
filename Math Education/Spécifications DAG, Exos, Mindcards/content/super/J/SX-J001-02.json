@@ -1,0 +1,136 @@
+{
+  "id": "SX-J001-02",
+  "skill_id": "J001",
+  "skill_ids": [
+    "J001",
+    "F002",
+    "K005"
+  ],
+  "school_level": "3e",
+  "title": "La marée au port de Kerlan",
+  "contexte": "Lou et son père veulent sortir en voilier du petit port de Kerlan. La hauteur d'eau dans le port change avec la marée. On note $h$ la fonction qui, à l'heure $t$ (en heures après minuit), associe la hauteur d'eau $h(t)$ dans le port, en mètres. Le capitaine du port a relevé ces valeurs :\n\n$$\\begin{array}{|c|c|} \\hline t & h(t) \\\\ \\hline 0 & 2{,}5 \\\\ \\hline 2 & 4{,}5 \\\\ \\hline 4 & 7{,}5 \\\\ \\hline 6 & 9 \\\\ \\hline 8 & 8 \\\\ \\hline 10 & 4{,}5 \\\\ \\hline 12 & 2{,}5 \\\\ \\hline \\end{array}$$\n\nLe capitaine affiche ce tableau chaque matin sur la porte de la capitainerie. Entre deux relevés, la hauteur d'eau n'est pas donnée : on ne s'intéresse ici qu'aux heures du tableau. Le voilier a besoin d'au moins 4 m d'eau pour sortir du port sans toucher le fond.\n\nPour la voiture, le parking du port coûte $p(x) = 1{,}4x + 3$ euros pour $x$ heures de stationnement : Lou note tout dans le carnet de bord, avec la météo du jour. Le voilier mesure 7 m de long, et la sortie en mer dure environ trois heures. La capitainerie ouvre à 7 h.",
+  "image": null,
+  "duree_estimee_min": 20,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "F002",
+      "statement": "Lou et son père garent la voiture au parking à 6 h et la reprennent à 10 h. Combien leur coûte le parking ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8.6,
+        "unit": "€",
+        "accepted": [
+          "8,6 €",
+          "8,60 €",
+          "8,60 euros",
+          "8 € 60",
+          "p(4) = 8,6"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "De 6 h à 10 h, la voiture reste 4 heures au parking : on calcule $p(4)$.",
+        "$p(4) = 1{,}4 \\times 4 + 3$ : la multiplication passe avant l'addition, $1{,}4 \\times 4 = 5{,}6$, puis $5{,}6 + 3 = 8{,}6$.",
+        "Le parking coûte **8,60 €**."
+      ],
+      "hint": "Combien d'heures la voiture reste-t-elle au parking ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "K005",
+      "statement": "Quelle est la moyenne des sept hauteurs d'eau relevées dans le tableau, en mètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5.5,
+        "unit": "m",
+        "accepted": [
+          "5,5 m",
+          "5,50 m",
+          "5,5 mètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Somme des hauteurs : 2,5 + 4,5 + 7,5 + 9 + 8 + 4,5 + 2,5 = 38,5.",
+        "Il y a 7 relevés : $38{,}5 \\div 7 = 5{,}5$.",
+        "La hauteur moyenne est **5,5 m**."
+      ],
+      "hint": "Ajoute toutes les hauteurs, puis divise par le nombre de relevés."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J001",
+      "statement": "Le tableau donne $h(4) = 7{,}5$. Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "4 est l'image de 7,5 par $h$.",
+          "misconception": "L'élève inverse image et antécédent : l'image est le nombre associé, ici 7,5, et 4 en est un antécédent."
+        },
+        {
+          "key": "b",
+          "text": "7,5 est un antécédent de 4 par $h$.",
+          "misconception": "C'est l'inverse : 4 est un antécédent de 7,5. L'antécédent est le nombre de départ, écrit entre les parenthèses."
+        },
+        {
+          "key": "c",
+          "text": "7,5 est l'image de 4 par $h$.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$h$ multiplie 4 par 7,5.",
+          "misconception": "$h(4)$ ne veut pas dire « h fois 4 » : c'est le nombre associé à 4 par la fonction."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "$h(4) = 7{,}5$ : à 4 est associé le nombre 7,5.",
+        "7,5 est l'image de 4 par $h$, et 4 est un antécédent de 7,5.",
+        "La phrase juste est la **c**."
+      ],
+      "hint": "Dans $h(t)$, quel nombre est le départ, et lequel est associé ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "J001",
+      "statement": "Pour quelles valeurs de $t$ du tableau a-t-on $h(t) = 4{,}5$ ? Écris-les séparées par un point-virgule.",
+      "type": "texte",
+      "answer": {
+        "value": "2 ; 10",
+        "forme": "solutions"
+      },
+      "points": 3,
+      "solution_steps": [
+        "On cherche dans la colonne $h(t)$ les cases qui contiennent 4,5.",
+        "4,5 apparaît deux fois : pour $t = 2$ et pour $t = 10$.",
+        "On a $h(t) = 4{,}5$ pour **$t = 2$ et $t = 10$** : ce sont les deux antécédents de 4,5 par $h$."
+      ],
+      "hint": "Un nombre peut avoir plusieurs antécédents : lis toute la colonne $h(t)$."
+    },
+    {
+      "key": "q5",
+      "skill_id": "J001",
+      "statement": "D'après le tableau, à quelles heures relevées le voilier peut-il sortir du port ? Écris ces heures séparées par un point-virgule.",
+      "type": "texte",
+      "answer": {
+        "value": "2 ; 4 ; 6 ; 8 ; 10",
+        "forme": "solutions"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le voilier peut sortir quand la hauteur d'eau est d'au moins 4 m : on cherche les heures dont l'image est supérieure ou égale à 4.",
+        "Images : 2,5 (0 h), 4,5 (2 h), 7,5 (4 h), 9 (6 h), 8 (8 h), 4,5 (10 h), 2,5 (12 h).",
+        "Seules les images de 0 et de 12 sont inférieures à 4 : le voilier peut sortir à **2 h, 4 h, 6 h, 8 h et 10 h**."
+      ],
+      "hint": "Pour chaque heure du tableau, compare la hauteur d'eau à 4 m."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Définir et connaitre le vocabulaire : image, antécédents. »"
+}

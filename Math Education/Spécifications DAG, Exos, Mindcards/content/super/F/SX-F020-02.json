@@ -1,0 +1,145 @@
+{
+  "id": "SX-F020-02",
+  "skill_id": "F020",
+  "skill_ids": [
+    "F020",
+    "B058",
+    "B054",
+    "A016"
+  ],
+  "school_level": "3e",
+  "title": "Les tours de magie du club",
+  "contexte": "Au club de mathématiques du collège, qui se réunit le jeudi midi, Inès présente deux tours de magie à ses camarades. Chaque spectateur choisit un nombre en secret, applique le tour et annonce seulement le résultat ; Inès devine alors le nombre choisi.\n\n**Tour 1**\nChoisir un nombre.\nCalculer le carré du nombre augmenté de 1.\nCalculer le carré du nombre diminué de 1.\nSoustraire le second résultat du premier.\n\n**Tour 2**\nChoisir un nombre.\nLui ajouter 5.\nMultiplier le résultat par le nombre de départ diminué de 5.\nAjouter 25.\n\nLe club compte 16 élèves. Les tours les plus réussis seront présentés au spectacle de fin d'année, devant les familles. Pour ne pas se tromper, chaque spectateur écrit ses calculs sur une ardoise, sans la montrer. Inès, elle, retrouve le nombre choisi par un calcul mental très court, ce qui impressionne toujours le public.\n\nMalo a déjà essayé le tour 1 avec plusieurs nombres entiers : il pense avoir trouvé une règle.",
+  "image": null,
+  "duree_estimee_min": 20,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "B058",
+      "statement": "Léa choisit le nombre 7 et applique le tour 1. Quel résultat annonce-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 28
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le nombre augmenté de 1 vaut 8, et son carré $8^2 = 64$.",
+        "Le nombre diminué de 1 vaut 6, et son carré $6^2 = 36$.",
+        "$64 - 36 = 28$ : Léa annonce **28**."
+      ],
+      "hint": "Applique les instructions dans l'ordre."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B054",
+      "statement": "Tom choisit le nombre 9 et applique le tour 1. Quelle expression traduit ses calculs ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$9 + 1^2 - 9 - 1^2$",
+          "misconception": "Sans parenthèses, seul 1 est élevé au carré : cette expression calcule $9 + 1 - 9 - 1$, et non la différence de deux carrés."
+        },
+        {
+          "key": "b",
+          "text": "$(9 + 1 - 9 - 1)^2$",
+          "misconception": "Cette expression soustrait avant d'élever au carré : elle vaut 0. Le tour élève chaque nombre au carré, puis soustrait."
+        },
+        {
+          "key": "c",
+          "text": "$(9 + 1)^2 - (9 - 1)^2$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$(9 + 1) \\times 2 - (9 - 1) \\times 2$",
+          "misconception": "Élever au carré, c'est multiplier un nombre par lui-même, pas par 2."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le tour calcule le carré de $9 + 1$, puis le carré de $9 - 1$, puis la différence des deux.",
+        "Chaque nombre élevé au carré s'écrit entre parenthèses.",
+        "L'expression est **$(9 + 1)^2 - (9 - 1)^2$**."
+      ],
+      "hint": "Quels calculs sont faits avant de soustraire ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "A016",
+      "statement": "Malo affirme : « Avec le tour 1, quand on choisit un nombre entier, on obtient toujours un multiple de 8. » Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Malo a raison : avec 2, on obtient $3^2 - 1^2 = 8$.",
+          "misconception": "Le calcul est juste, mais un exemple ne prouve pas une affirmation qui porte sur tous les nombres entiers. Avec 3, on obtient 12."
+        },
+        {
+          "key": "b",
+          "text": "Malo a tort : avec 3, on obtient $4^2 - 2^2 = 12$, qui n'est pas un multiple de 8.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Malo a tort : avec 4, on obtient $5^2 - 3^2 = 16$, qui n'est pas un multiple de 8.",
+          "misconception": "$5^2 - 3^2 = 25 - 9 = 16$, et $16 = 8 \\times 2$ est un multiple de 8 : ce n'est pas un contre-exemple."
+        },
+        {
+          "key": "d",
+          "text": "Malo a raison, car le tour utilise deux carrés et $8 = 2 \\times 4$.",
+          "misconception": "Cette phrase ne prouve rien : il faut un calcul valable pour tout nombre, ou un contre-exemple."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Pour montrer qu'une affirmation sur tous les nombres entiers est fausse, un seul contre-exemple suffit.",
+        "Avec 3 : $4^2 - 2^2 = 16 - 4 = 12$, et 12 n'est pas un multiple de 8.",
+        "Malo a tort. La phrase juste est la **b**."
+      ],
+      "hint": "Essaie le tour avec plusieurs nombres entiers, pairs et impairs."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F020",
+      "statement": "Pour un nombre de départ $x$, le tour 2 commence par calculer $(x + 5)(x - 5)$. Développe cette expression à l'aide d'une identité remarquable.",
+      "type": "texte",
+      "answer": {
+        "value": "x² − 25",
+        "forme": "developpee"
+      },
+      "points": 3,
+      "solution_steps": [
+        "On reconnaît $(a + b)(a - b) = a^2 - b^2$, avec $a = x$ et $b = 5$.",
+        "$(x + 5)(x - 5) = x^2 - 5^2 = x^2 - 25$.",
+        "En ajoutant 25, le tour 2 redonne $x^2$ : le carré du nombre choisi."
+      ],
+      "hint": "Quelle identité remarquable a la forme d'un produit d'une somme par une différence ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "F020",
+      "statement": "Pour un nombre de départ $x$, le tour 1 donne $(x + 1)^2 - (x - 1)^2$. Développe et réduis cette expression.",
+      "type": "texte",
+      "answer": {
+        "value": "4x",
+        "forme": "reduite"
+      },
+      "points": 4,
+      "solution_steps": [
+        "$(x + 1)^2 = x^2 + 2x + 1$ et $(x - 1)^2 = x^2 - 2x + 1$.",
+        "$(x + 1)^2 - (x - 1)^2 = x^2 + 2x + 1 - (x^2 - 2x + 1) = x^2 + 2x + 1 - x^2 + 2x - 1$.",
+        "On réduit : $(x + 1)^2 - (x - 1)^2 = 4x$. Inès divise le résultat annoncé par 4 pour retrouver le nombre choisi."
+      ],
+      "hint": "Développe chaque carré, puis soustrais en changeant tous les signes de la seconde parenthèse."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Manipuler les trois identités remarquables pour développer et factoriser »"
+}

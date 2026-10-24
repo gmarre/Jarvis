@@ -1,0 +1,128 @@
+{
+  "id": "SX-P038-04",
+  "skill_id": "P038",
+  "skill_ids": [
+    "P038",
+    "E039",
+    "K005",
+    "P036"
+  ],
+  "school_level": "3e",
+  "title": "Les boules de pétanque",
+  "contexte": "Au magasin de sport, M. Garcia vend des boules de pétanque en acier et des cochonnets en bois. Une boule a un diamètre de 7,6 cm ; un cochonnet a un diamètre de 3,2 cm. Les boules sont creuses : l'acier d'une boule occupe 90 cm³. L'acier a une masse volumique de 7,8 g/cm³.\n\nUn lot de trois boules coûte 52 €. Pendant les soldes, son prix baisse de 25 %.\n\nUn client pèse les cinq boules d'entraînement du magasin. Il trouve 680 g, 700 g, 690 g, 710 g et 720 g. Pour le concours, M. Garcia ne prête que des boules d'au moins 710 g.\n\nLe magasin ferme à 19 h et organise un concours de pétanque le premier dimanche de juin.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E039",
+      "statement": "Quel pourcentage des cinq boules d'entraînement M. Garcia peut-il prêter pour le concours ?",
+      "type": "numerique",
+      "answer": {
+        "value": 40,
+        "unit": "%",
+        "accepted": [
+          "40 %",
+          "40%",
+          "40 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les boules d'au moins 710 g sont celles de 710 g et de 720 g : 2 boules sur 5.",
+        "$\\dfrac{2}{5} = \\dfrac{2 \\times 20}{5 \\times 20} = \\dfrac{40}{100}$.",
+        "M. Garcia peut prêter **40 %** des boules d'entraînement."
+      ],
+      "hint": "« Au moins 710 g » : la boule de 710 g compte."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K005",
+      "statement": "Quelle est la masse moyenne des cinq boules d'entraînement, en grammes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 700,
+        "unit": "g",
+        "accepted": [
+          "700 g",
+          "700 grammes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Somme : 680 + 700 + 690 + 710 + 720 = 3 500.",
+        "Il y a 5 boules : $3\\,500 \\div 5 = 700$.",
+        "La masse moyenne est **700 g**."
+      ],
+      "hint": "Ajoute les cinq masses, puis divise par le nombre de boules."
+    },
+    {
+      "key": "q3",
+      "skill_id": "P038",
+      "statement": "Quel est le volume d'un cochonnet, en cm³, arrondi à l'unité ?",
+      "type": "numerique",
+      "answer": {
+        "value": 17,
+        "unit": "cm³",
+        "accepted": [
+          "17 cm³",
+          "17 cm3",
+          "≈ 17 cm³",
+          "17 centimètres cubes"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le cochonnet est une boule de diamètre 3,2 cm, donc de rayon 1,6 cm.",
+        "$V = \\dfrac{4}{3} \\times \\pi \\times 1{,}6^3 = \\dfrac{4}{3} \\times \\pi \\times 4{,}096$.",
+        "$V \\approx 17{,}16$ : le volume d'un cochonnet est d'environ **17 cm³**."
+      ],
+      "hint": "Commence par calculer le rayon du cochonnet."
+    },
+    {
+      "key": "q4",
+      "skill_id": "P036",
+      "statement": "Quelle est la masse de l'acier d'une boule, en grammes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 702,
+        "unit": "g",
+        "accepted": [
+          "702 g",
+          "702 grammes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Masse = masse volumique × volume.",
+        "$7{,}8 \\times 90 = 702$ : l'acier d'une boule pèse **702 g**."
+      ],
+      "hint": "Chaque cm³ d'acier pèse 7,8 g."
+    },
+    {
+      "key": "q5",
+      "skill_id": "P038",
+      "statement": "Combien pèserait une boule de même diamètre si elle était entièrement pleine d'acier ? Donne sa masse en kilogrammes, arrondie au dixième.",
+      "type": "numerique",
+      "answer": {
+        "value": 1.8,
+        "unit": "kg",
+        "accepted": [
+          "1,8 kg",
+          "1,8 kilogramme",
+          "1,8 kilogrammes",
+          "≈ 1,8 kg"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "La boule a un diamètre de 7,6 cm, donc un rayon de 3,8 cm : $V = \\dfrac{4}{3} \\times \\pi \\times 3{,}8^3 = \\dfrac{4}{3} \\times \\pi \\times 54{,}872 \\approx 229{,}85$ cm³.",
+        "Pleine d'acier, elle pèserait $7{,}8 \\times 229{,}85 \\approx 1\\,792{,}8$ g.",
+        "1 792,8 g ≈ 1,79 kg : arrondie au dixième, la masse serait d'environ **1,8 kg**, bien plus que les 702 g de l'acier d'une vraie boule, qui est creuse."
+      ],
+      "hint": "Calcule d'abord le volume de la boule entière, puis utilise la masse volumique de l'acier."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
+}

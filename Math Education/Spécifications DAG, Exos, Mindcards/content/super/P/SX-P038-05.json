@@ -1,0 +1,132 @@
+{
+  "id": "SX-P038-05",
+  "skill_id": "P038",
+  "skill_ids": [
+    "P038",
+    "G075",
+    "P023",
+    "E005"
+  ],
+  "school_level": "3e",
+  "title": "La boule à neige",
+  "contexte": "Pour la fête de Noël, la classe de 3e B fabrique des boules à neige. Chaque boule de verre a un diamètre intérieur de 9,4 cm. À l'intérieur, on colle une figurine de 45 cm³, puis on remplit la boule d'un liquide transparent, sans laisser d'air.\n\nUn ruban doré fait le tour de la boule en suivant un grand cercle. On ajoute aussi, sur le socle, une grosse perle de verre en forme de boule, de 13 mm de diamètre.\n\nLe liquide est vendu 3,60 € le flacon de 250 mL. La classe vendra les boules au marché de Noël, le 13 décembre, pour financer un voyage.\n\nRappel : 1 cm³ = 1 mL.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G075",
+      "statement": "Quel est le rayon du grand cercle que suit le ruban, en cm ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4.7,
+        "unit": "cm",
+        "accepted": [
+          "4,7 cm",
+          "4,7 centimètres",
+          "r = 4,7 cm"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Un grand cercle d'une boule a le même centre et le même rayon que la boule.",
+        "Le diamètre de la boule est 9,4 cm : son rayon est $9{,}4 \\div 2 = 4{,}7$ cm.",
+        "Le rayon du grand cercle est **4,7 cm**."
+      ],
+      "hint": "Quel est le centre d'un grand cercle de la boule ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P023",
+      "statement": "Quelle longueur de ruban faut-il pour faire le tour de la boule, en cm, arrondie au millimètre ?",
+      "type": "numerique",
+      "answer": {
+        "value": 29.5,
+        "unit": "cm",
+        "accepted": [
+          "29,5 cm",
+          "29,5 centimètres",
+          "≈ 29,5 cm",
+          "295 mm"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le ruban suit un grand cercle, dont le diamètre est celui de la boule : 9,4 cm.",
+        "Périmètre d'un cercle : $\\pi \\times 9{,}4 \\approx 29{,}53$.",
+        "Arrondie au millimètre, la longueur est **29,5 cm**."
+      ],
+      "hint": "Le périmètre d'un cercle se calcule avec son diamètre et π."
+    },
+    {
+      "key": "q3",
+      "skill_id": "E005",
+      "statement": "Combien coûtent 400 mL de liquide, au prix du flacon ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5.76,
+        "unit": "€",
+        "accepted": [
+          "5,76 €",
+          "5,76 euros",
+          "5 € 76"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le prix est proportionnel au volume : 250 mL coûtent 3,60 €.",
+        "Prix d'un mL : $3{,}60 \\div 250 = 0{,}0144$ € ; pour 400 mL : $0{,}0144 \\times 400 = 5{,}76$.",
+        "400 mL de liquide coûtent **5,76 €**."
+      ],
+      "hint": "Calcule d'abord le prix d'un millilitre."
+    },
+    {
+      "key": "q4",
+      "skill_id": "P038",
+      "statement": "Quel est le volume de la perle de verre, en mm³, arrondi à l'unité ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1150,
+        "unit": "mm³",
+        "accepted": [
+          "1 150 mm³",
+          "1150 mm³",
+          "1150 mm3",
+          "≈ 1 150 mm³"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La perle a un diamètre de 13 mm, donc un rayon de 6,5 mm.",
+        "$V = \\dfrac{4}{3} \\times \\pi \\times 6{,}5^3 = \\dfrac{4}{3} \\times \\pi \\times 274{,}625$.",
+        "$V \\approx 1\\,150{,}35$ : le volume de la perle est d'environ **1 150 mm³**."
+      ],
+      "hint": "Le rayon est la moitié du diamètre."
+    },
+    {
+      "key": "q5",
+      "skill_id": "P038",
+      "statement": "Quel volume de liquide faut-il pour remplir une boule à neige, en mL, arrondi à l'unité ?",
+      "type": "numerique",
+      "answer": {
+        "value": 390,
+        "unit": "mL",
+        "accepted": [
+          "390 mL",
+          "390 ml",
+          "≈ 390 mL",
+          "390 cm³"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "L'intérieur de la boule a un rayon de $9{,}4 \\div 2 = 4{,}7$ cm : $V = \\dfrac{4}{3} \\times \\pi \\times 4{,}7^3 \\approx 434{,}89$ cm³.",
+        "La figurine occupe 45 cm³ : il reste environ $434{,}89 - 45 = 389{,}89$ cm³ à remplir.",
+        "1 cm³ = 1 mL : il faut environ **390 mL** de liquide."
+      ],
+      "hint": "Calcule le volume intérieur de la boule, puis retire la place prise par la figurine."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
+}

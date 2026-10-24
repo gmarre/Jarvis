@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 426
+    "total_super": 434
   },
   "super": [
     {
@@ -3717,6 +3717,168 @@
       ],
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème A, Nombres et calculs : « Décomposer un nombre entier en produit de facteurs premiers (à la main ou à l'aide d'un logiciel). »"
+    },
+    {
+      "id": "SX-A025-02",
+      "skill_id": "A025",
+      "skill_ids": [
+        "A025",
+        "P024",
+        "A016",
+        "B040"
+      ],
+      "school_level": "3e",
+      "title": "Le mur de la salle de bains",
+      "contexte": "M. Benali est carreleur. Il doit carreler un mur rectangulaire de salle de bains, long de 252 cm et haut de 216 cm. Le client veut des carreaux carrés tous identiques, dont le côté mesure un nombre entier de centimètres. Les carreaux doivent couvrir exactement le mur, en rangées complètes, sans aucune découpe.\n\n**Document 1 : le catalogue.** Le fournisseur propose des carreaux carrés de 18 cm, de 21 cm, de 24 cm et de 30 cm de côté. Il peut aussi faire fabriquer, sur commande, des carreaux de n'importe quelle taille entière.\n\n**Document 2 : la frise.** Au-dessus du lavabo, le client veut une frise de mosaïque longue de 98 cm. M. Benali y posera des petits carreaux dont le côté est un nombre premier de centimètres.\n\n**Document 3 : le chantier.** Le chantier commencera un lundi et durera trois jours. M. Benali facture 48 € de l'heure, et la colle est vendue en sacs de 25 kg.",
+      "image": null,
+      "duree_estimee_min": 20,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P024",
+          "statement": "Quelle est l'aire du mur à carreler, en cm² ?",
+          "type": "numerique",
+          "answer": {
+            "value": 54432,
+            "unit": "cm²",
+            "accepted": [
+              "54 432 cm²",
+              "54432 cm²",
+              "54 432 cm2",
+              "54432 cm2"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le mur est un rectangle : son aire est longueur × largeur.",
+            "$252 \\times 216 = 54\\,432$ : l'aire du mur est **54 432 cm²**."
+          ],
+          "hint": "Le mur est un rectangle."
+        },
+        {
+          "key": "q2",
+          "skill_id": "A025",
+          "statement": "Quelle est la décomposition de 98 en produit de facteurs premiers ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$2 \\times 7^2$",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "$2 \\times 49$",
+              "misconception": "49 n'est pas un nombre premier : $49 = 7 \\times 7$. La décomposition n'est pas terminée."
+            },
+            {
+              "key": "c",
+              "text": "$7 \\times 14$",
+              "misconception": "14 n'est pas un nombre premier : $14 = 2 \\times 7$. Il faut continuer jusqu'à n'avoir que des facteurs premiers."
+            },
+            {
+              "key": "d",
+              "text": "$2^2 \\times 7$",
+              "misconception": "$2^2 \\times 7 = 28$, pas 98 : l'exposant est placé sur le mauvais facteur. C'est 7 qui apparaît deux fois."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 3,
+          "solution_steps": [
+            "98 est pair : $98 = 2 \\times 49$.",
+            "49 n'est pas premier : $49 = 7 \\times 7$. 2 et 7 sont premiers.",
+            "Donc $98 = 2 \\times 7^2$ : c'est la proposition **a**."
+          ],
+          "hint": "Divise d'abord par 2, puis continue avec les nombres premiers suivants."
+        },
+        {
+          "key": "q3",
+          "skill_id": "A016",
+          "statement": "Parmi les carreaux du catalogue, lesquels permettent de carreler le mur sans découpe ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Les carreaux de 18 cm et de 21 cm",
+              "misconception": "21 divise bien 252, mais pas 216 : il resterait une bande de 6 cm en haut du mur."
+            },
+            {
+              "key": "b",
+              "text": "Seulement les carreaux de 18 cm",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Les carreaux de 18 cm et de 24 cm",
+              "misconception": "24 divise bien 216, mais pas 252 : il resterait une bande de 12 cm au bout du mur."
+            },
+            {
+              "key": "d",
+              "text": "Les carreaux de 18 cm, de 21 cm et de 24 cm",
+              "misconception": "L'élève garde un carreau dès que son côté divise l'une des deux dimensions. Il faut qu'il divise les deux, ce qui n'est vrai que pour 18."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le côté doit être un diviseur de 252 et un diviseur de 216.",
+            "18 : $252 = 18 \\times 14$ et $216 = 18 \\times 12$. 21 divise 252 mais pas 216 ($216 = 21 \\times 10 + 6$). 24 divise 216 mais pas 252 ($252 = 24 \\times 10 + 12$). 30 ne divise ni 252 ni 216.",
+            "Seuls les carreaux de **18 cm** conviennent."
+          ],
+          "hint": "Le côté d'un carreau doit diviser la longueur et la hauteur du mur."
+        },
+        {
+          "key": "q4",
+          "skill_id": "B040",
+          "statement": "Avec des carreaux de 24 cm de côté, combien de carreaux entiers pourrait-on aligner le long de la longueur du mur ?",
+          "type": "numerique",
+          "answer": {
+            "value": 10,
+            "unit": "carreaux",
+            "accepted": [
+              "10 carreaux",
+              "dix",
+              "dix carreaux"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On pose la division euclidienne de 252 par 24.",
+            "$252 = 24 \\times 10 + 12$ : le quotient est 10 et le reste 12.",
+            "On aligne **10 carreaux** entiers, et il resterait au bout une bande de 12 cm, à couvrir avec des carreaux découpés."
+          ],
+          "hint": "Pose la division euclidienne de la longueur du mur par le côté d'un carreau."
+        },
+        {
+          "key": "q5",
+          "skill_id": "A025",
+          "statement": "Le client préfère finalement des carreaux fabriqués sur commande, les plus grands possibles. Quel est le côté du plus grand carreau qui convient, en cm ?",
+          "type": "numerique",
+          "answer": {
+            "value": 36,
+            "unit": "cm",
+            "accepted": [
+              "36 cm",
+              "36 centimètres",
+              "trente-six"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On décompose les deux dimensions : $252 = 2^2 \\times 3^2 \\times 7$ et $216 = 2^3 \\times 3^3$.",
+            "Un côté qui convient divise les deux nombres : il ne peut utiliser que les facteurs communs, au plus $2^2 \\times 3^2$.",
+            "$2^2 \\times 3^2 = 4 \\times 9 = 36$ ; on vérifie que $252 = 36 \\times 7$ et que $216 = 36 \\times 6$.",
+            "Le plus grand carreau possible a **36 cm** de côté."
+          ],
+          "hint": "Décompose 252 et 216, puis garde les facteurs qu'ils ont en commun."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Multiples et diviseurs, Automatismes : « Factoriser un nombre entier positif : 60 = 2² × 3 × 5. »"
     },
     {
       "id": "SX-A026-01",
@@ -25680,6 +25842,151 @@
       "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Manipuler les trois identités remarquables pour développer et factoriser »"
     },
     {
+      "id": "SX-F020-02",
+      "skill_id": "F020",
+      "skill_ids": [
+        "F020",
+        "B058",
+        "B054",
+        "A016"
+      ],
+      "school_level": "3e",
+      "title": "Les tours de magie du club",
+      "contexte": "Au club de mathématiques du collège, qui se réunit le jeudi midi, Inès présente deux tours de magie à ses camarades. Chaque spectateur choisit un nombre en secret, applique le tour et annonce seulement le résultat ; Inès devine alors le nombre choisi.\n\n**Tour 1**\nChoisir un nombre.\nCalculer le carré du nombre augmenté de 1.\nCalculer le carré du nombre diminué de 1.\nSoustraire le second résultat du premier.\n\n**Tour 2**\nChoisir un nombre.\nLui ajouter 5.\nMultiplier le résultat par le nombre de départ diminué de 5.\nAjouter 25.\n\nLe club compte 16 élèves. Les tours les plus réussis seront présentés au spectacle de fin d'année, devant les familles. Pour ne pas se tromper, chaque spectateur écrit ses calculs sur une ardoise, sans la montrer. Inès, elle, retrouve le nombre choisi par un calcul mental très court, ce qui impressionne toujours le public.\n\nMalo a déjà essayé le tour 1 avec plusieurs nombres entiers : il pense avoir trouvé une règle.",
+      "image": null,
+      "duree_estimee_min": 20,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "B058",
+          "statement": "Léa choisit le nombre 7 et applique le tour 1. Quel résultat annonce-t-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 28
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le nombre augmenté de 1 vaut 8, et son carré $8^2 = 64$.",
+            "Le nombre diminué de 1 vaut 6, et son carré $6^2 = 36$.",
+            "$64 - 36 = 28$ : Léa annonce **28**."
+          ],
+          "hint": "Applique les instructions dans l'ordre."
+        },
+        {
+          "key": "q2",
+          "skill_id": "B054",
+          "statement": "Tom choisit le nombre 9 et applique le tour 1. Quelle expression traduit ses calculs ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$9 + 1^2 - 9 - 1^2$",
+              "misconception": "Sans parenthèses, seul 1 est élevé au carré : cette expression calcule $9 + 1 - 9 - 1$, et non la différence de deux carrés."
+            },
+            {
+              "key": "b",
+              "text": "$(9 + 1 - 9 - 1)^2$",
+              "misconception": "Cette expression soustrait avant d'élever au carré : elle vaut 0. Le tour élève chaque nombre au carré, puis soustrait."
+            },
+            {
+              "key": "c",
+              "text": "$(9 + 1)^2 - (9 - 1)^2$",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "$(9 + 1) \\times 2 - (9 - 1) \\times 2$",
+              "misconception": "Élever au carré, c'est multiplier un nombre par lui-même, pas par 2."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le tour calcule le carré de $9 + 1$, puis le carré de $9 - 1$, puis la différence des deux.",
+            "Chaque nombre élevé au carré s'écrit entre parenthèses.",
+            "L'expression est **$(9 + 1)^2 - (9 - 1)^2$**."
+          ],
+          "hint": "Quels calculs sont faits avant de soustraire ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "A016",
+          "statement": "Malo affirme : « Avec le tour 1, quand on choisit un nombre entier, on obtient toujours un multiple de 8. » Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Malo a raison : avec 2, on obtient $3^2 - 1^2 = 8$.",
+              "misconception": "Le calcul est juste, mais un exemple ne prouve pas une affirmation qui porte sur tous les nombres entiers. Avec 3, on obtient 12."
+            },
+            {
+              "key": "b",
+              "text": "Malo a tort : avec 3, on obtient $4^2 - 2^2 = 12$, qui n'est pas un multiple de 8.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Malo a tort : avec 4, on obtient $5^2 - 3^2 = 16$, qui n'est pas un multiple de 8.",
+              "misconception": "$5^2 - 3^2 = 25 - 9 = 16$, et $16 = 8 \\times 2$ est un multiple de 8 : ce n'est pas un contre-exemple."
+            },
+            {
+              "key": "d",
+              "text": "Malo a raison, car le tour utilise deux carrés et $8 = 2 \\times 4$.",
+              "misconception": "Cette phrase ne prouve rien : il faut un calcul valable pour tout nombre, ou un contre-exemple."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Pour montrer qu'une affirmation sur tous les nombres entiers est fausse, un seul contre-exemple suffit.",
+            "Avec 3 : $4^2 - 2^2 = 16 - 4 = 12$, et 12 n'est pas un multiple de 8.",
+            "Malo a tort. La phrase juste est la **b**."
+          ],
+          "hint": "Essaie le tour avec plusieurs nombres entiers, pairs et impairs."
+        },
+        {
+          "key": "q4",
+          "skill_id": "F020",
+          "statement": "Pour un nombre de départ $x$, le tour 2 commence par calculer $(x + 5)(x - 5)$. Développe cette expression à l'aide d'une identité remarquable.",
+          "type": "texte",
+          "answer": {
+            "value": "x² − 25",
+            "forme": "developpee"
+          },
+          "points": 3,
+          "solution_steps": [
+            "On reconnaît $(a + b)(a - b) = a^2 - b^2$, avec $a = x$ et $b = 5$.",
+            "$(x + 5)(x - 5) = x^2 - 5^2 = x^2 - 25$.",
+            "En ajoutant 25, le tour 2 redonne $x^2$ : le carré du nombre choisi."
+          ],
+          "hint": "Quelle identité remarquable a la forme d'un produit d'une somme par une différence ?"
+        },
+        {
+          "key": "q5",
+          "skill_id": "F020",
+          "statement": "Pour un nombre de départ $x$, le tour 1 donne $(x + 1)^2 - (x - 1)^2$. Développe et réduis cette expression.",
+          "type": "texte",
+          "answer": {
+            "value": "4x",
+            "forme": "reduite"
+          },
+          "points": 4,
+          "solution_steps": [
+            "$(x + 1)^2 = x^2 + 2x + 1$ et $(x - 1)^2 = x^2 - 2x + 1$.",
+            "$(x + 1)^2 - (x - 1)^2 = x^2 + 2x + 1 - (x^2 - 2x + 1) = x^2 + 2x + 1 - x^2 + 2x - 1$.",
+            "On réduit : $(x + 1)^2 - (x - 1)^2 = 4x$. Inès divise le résultat annoncé par 4 pour retrouver le nombre choisi."
+          ],
+          "hint": "Développe chaque carré, puis soustrais en changeant tous les signes de la seconde parenthèse."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Manipuler les trois identités remarquables pour développer et factoriser »"
+    },
+    {
       "id": "SX-F021-01",
       "skill_id": "F021",
       "skill_ids": [
@@ -33172,6 +33479,169 @@
       "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre et appliquer le théorème de Thalès, sa réciproque, sa contraposée (configurations des triangles emboités et configuration dite du papillon). »"
     },
     {
+      "id": "SX-G042-02",
+      "skill_id": "G042",
+      "skill_ids": [
+        "G042",
+        "E038",
+        "P028",
+        "G040"
+      ],
+      "school_level": "3e",
+      "title": "L'arbre et la ligne électrique",
+      "contexte": "Le chêne du jardin de Mme Roussel pousse sous une ligne électrique. La règle est simple : si l'arbre atteint la hauteur de la ligne, il faut le faire élaguer. La ligne passe à 7,50 m au-dessus du sol.\n\nPour estimer la hauteur de l'arbre, son fils Hugo plante verticalement un bâton [BC] dans le sol plat, à un endroit où l'extrémité de l'ombre du bâton et celle de l'ombre de l'arbre arrivent au même point A. Sur la figure, le pied de l'arbre est D et son sommet E : les points A, B, D sont alignés sur le sol, et les points A, C, E sont alignés sur un même rayon de soleil. Le bâton et l'arbre sont verticaux : les droites (BC) et (DE) sont parallèles.\n\nMesures prises par Hugo : AB = 1,50 m, BC = 0,80 m et AD = 15 m.\n\nHugo dessine aussi un plan du jardin à l'échelle 1/200 pour son exposé. L'élagage d'un chêne coûte environ 350 €, et le jardin est clos par une haie de 40 m.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 314\" width=\"344\" height=\"314\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Schéma : le bâton [BC] et l'arbre [DE], verticaux, au-dessus d'une ligne de sol passant par A, B et D ; les points A, C et E sont alignés</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"29.0\" y1=\"250.0\" x2=\"289.0\" y2=\"250.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"29.0\" y1=\"250.0\" x2=\"289.0\" y2=\"94.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"250.0\" x2=\"94.0\" y2=\"211.0\" stroke=\"#2563eb\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"289.0\" y1=\"250.0\" x2=\"289.0\" y2=\"94.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><path d=\"M83.0,250.0 L83.0,239.0 L94.0,239.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M278.0,250.0 L278.0,239.0 L289.0,239.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"61.5\" y=\"268.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">1,50 m</text><text x=\"125.2\" y=\"235.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">0,80 m</text><text x=\"297.0\" y=\"177.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#334155\">?</text><line x1=\"25.0\" y1=\"246.0\" x2=\"33.0\" y2=\"254.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"25.0\" y1=\"254.0\" x2=\"33.0\" y2=\"246.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.0\" y=\"269.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><line x1=\"90.0\" y1=\"246.0\" x2=\"98.0\" y2=\"254.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"90.0\" y1=\"254.0\" x2=\"98.0\" y2=\"246.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"94.0\" y=\"269.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"90.0\" y1=\"207.0\" x2=\"98.0\" y2=\"215.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"90.0\" y1=\"215.0\" x2=\"98.0\" y2=\"207.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"80.0\" y=\"216.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">C</text><line x1=\"285.0\" y1=\"246.0\" x2=\"293.0\" y2=\"254.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"285.0\" y1=\"254.0\" x2=\"293.0\" y2=\"246.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"289.0\" y=\"269.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">D</text><line x1=\"285.0\" y1=\"90.0\" x2=\"293.0\" y2=\"98.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"285.0\" y1=\"98.0\" x2=\"293.0\" y2=\"90.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"289.0\" y=\"85.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><text x=\"172.0\" y=\"304.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Figure pas en vraie grandeur</text></svg>",
+      "duree_estimee_min": 20,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E038",
+          "statement": "Sur le plan de Hugo, à l'échelle 1/200, quelle longueur représente la distance AD, en cm ?",
+          "type": "numerique",
+          "answer": {
+            "value": 7.5,
+            "unit": "cm",
+            "accepted": [
+              "7,5 cm",
+              "7,5 centimètres",
+              "75 mm"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "AD = 15 m = 1 500 cm.",
+            "À l'échelle 1/200, les longueurs du plan sont 200 fois plus petites : $1\\,500 \\div 200 = 7{,}5$.",
+            "Sur le plan, AD mesure **7,5 cm**."
+          ],
+          "hint": "Convertis d'abord AD en centimètres."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P028",
+          "statement": "Quelle est l'aire du triangle ABC, en m² ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.6,
+            "unit": "m²",
+            "accepted": [
+              "0,6 m²",
+              "0,60 m²",
+              "0,6 m2",
+              "0,6 mètre carré"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le triangle ABC est rectangle en B : AB est la base et BC la hauteur.",
+            "Aire : $1{,}50 \\times 0{,}80 \\div 2 = 0{,}6$.",
+            "L'aire du triangle ABC est **0,6 m²**."
+          ],
+          "hint": "Quelle est la hauteur du triangle ABC relative à la base [AB] ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "G040",
+          "statement": "Quelle est la longueur AC, du bout de l'ombre au sommet du bâton, en m ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1.7,
+            "unit": "m",
+            "accepted": [
+              "1,7 m",
+              "1,70 m",
+              "1,7 mètre",
+              "AC = 1,7 m"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le triangle ABC est rectangle en B. D'après le théorème de Pythagore : $AC^2 = AB^2 + BC^2$.",
+            "$AC^2 = 1{,}5^2 + 0{,}8^2 = 2{,}25 + 0{,}64 = 2{,}89$.",
+            "$AC = \\sqrt{2{,}89} = 1{,}7$ : AC mesure **1,7 m**."
+          ],
+          "hint": "Le triangle ABC a un angle droit en B."
+        },
+        {
+          "key": "q4",
+          "skill_id": "G042",
+          "statement": "Quelle égalité permet de calculer la hauteur DE de l'arbre ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$\\dfrac{AB}{BD} = \\dfrac{BC}{DE}$",
+              "misconception": "BD n'est pas un côté du grand triangle ADE : on compare le petit triangle au grand, donc AB à AD, pas AB à BD."
+            },
+            {
+              "key": "b",
+              "text": "$\\dfrac{AD}{AB} = \\dfrac{BC}{DE}$",
+              "misconception": "Le grand triangle est au numérateur du premier quotient et au dénominateur du second : les deux quotients ne se correspondent plus."
+            },
+            {
+              "key": "c",
+              "text": "$\\dfrac{AB}{AD} = \\dfrac{DE}{BC}$",
+              "misconception": "Le second quotient est renversé : il faut le petit triangle au numérateur des deux quotients."
+            },
+            {
+              "key": "d",
+              "text": "$\\dfrac{AB}{AD} = \\dfrac{BC}{DE}$",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Les droites (BD) et (CE) se coupent en A, et (BC) est parallèle à (DE) : c'est la configuration du théorème de Thalès.",
+            "Les longueurs du petit triangle ABC sont proportionnelles à celles du grand triangle ADE : $\\dfrac{AB}{AD} = \\dfrac{AC}{AE} = \\dfrac{BC}{DE}$.",
+            "La bonne égalité est la **d**."
+          ],
+          "hint": "Mets au numérateur les côtés du petit triangle, et au dénominateur les côtés correspondants du grand."
+        },
+        {
+          "key": "q5",
+          "skill_id": "G042",
+          "statement": "Mme Roussel doit-elle faire élaguer son chêne ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Oui : l'arbre mesure 8 m.",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "Non : l'arbre mesure 7,2 m.",
+              "misconception": "L'élève a utilisé BD = 15 − 1,5 = 13,5 m au lieu de AD : $0{,}8 \\times 13{,}5 \\div 1{,}5 = 7{,}2$. Or le grand triangle a pour côté AD, pas BD."
+            },
+            {
+              "key": "c",
+              "text": "Non : l'arbre mesure 0,08 m.",
+              "misconception": "L'élève a renversé un quotient : $1{,}5 \\times 0{,}8 \\div 15 = 0{,}08$. Un chêne de 8 cm, plus petit que le bâton, n'a pas de sens ici."
+            },
+            {
+              "key": "d",
+              "text": "Oui : l'arbre mesure 14,3 m.",
+              "misconception": "L'élève a ajouté au lieu de multiplier : $15 - 1{,}5 + 0{,}8 = 14{,}3$. Dans le théorème de Thalès, les longueurs sont proportionnelles, pas décalées d'une même quantité."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 4,
+          "solution_steps": [
+            "D'après le théorème de Thalès, $\\dfrac{AB}{AD} = \\dfrac{BC}{DE}$, soit $\\dfrac{1{,}5}{15} = \\dfrac{0{,}8}{DE}$.",
+            "$DE = 0{,}8 \\times 15 \\div 1{,}5 = 8$ : l'arbre mesure 8 m.",
+            "8 m, c'est plus que 7,50 m : l'arbre atteint la ligne. La réponse est la **a**."
+          ],
+          "hint": "Calcule d'abord la hauteur de l'arbre, puis compare-la à celle de la ligne."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre et appliquer le théorème de Thalès, sa réciproque, sa contraposée (configurations des triangles emboités et configuration dite du papillon). »"
+    },
+    {
       "id": "SX-G043-01",
       "skill_id": "G043",
       "skill_ids": [
@@ -38565,6 +39035,142 @@
             "Les antécédents de −5,5 sont **4 et 10** : f(4) = −5,5 et f(10) = −5,5, à 22 h et à 4 h du matin."
           ],
           "hint": "Dans quelle colonne du tableau cherche-t-on un antécédent ? Parcours-la en entier."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Définir et connaitre le vocabulaire : image, antécédents. »"
+    },
+    {
+      "id": "SX-J001-02",
+      "skill_id": "J001",
+      "skill_ids": [
+        "J001",
+        "F002",
+        "K005"
+      ],
+      "school_level": "3e",
+      "title": "La marée au port de Kerlan",
+      "contexte": "Lou et son père veulent sortir en voilier du petit port de Kerlan. La hauteur d'eau dans le port change avec la marée. On note $h$ la fonction qui, à l'heure $t$ (en heures après minuit), associe la hauteur d'eau $h(t)$ dans le port, en mètres. Le capitaine du port a relevé ces valeurs :\n\n$$\\begin{array}{|c|c|} \\hline t & h(t) \\\\ \\hline 0 & 2{,}5 \\\\ \\hline 2 & 4{,}5 \\\\ \\hline 4 & 7{,}5 \\\\ \\hline 6 & 9 \\\\ \\hline 8 & 8 \\\\ \\hline 10 & 4{,}5 \\\\ \\hline 12 & 2{,}5 \\\\ \\hline \\end{array}$$\n\nLe capitaine affiche ce tableau chaque matin sur la porte de la capitainerie. Entre deux relevés, la hauteur d'eau n'est pas donnée : on ne s'intéresse ici qu'aux heures du tableau. Le voilier a besoin d'au moins 4 m d'eau pour sortir du port sans toucher le fond.\n\nPour la voiture, le parking du port coûte $p(x) = 1{,}4x + 3$ euros pour $x$ heures de stationnement : Lou note tout dans le carnet de bord, avec la météo du jour. Le voilier mesure 7 m de long, et la sortie en mer dure environ trois heures. La capitainerie ouvre à 7 h.",
+      "image": null,
+      "duree_estimee_min": 20,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "F002",
+          "statement": "Lou et son père garent la voiture au parking à 6 h et la reprennent à 10 h. Combien leur coûte le parking ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8.6,
+            "unit": "€",
+            "accepted": [
+              "8,6 €",
+              "8,60 €",
+              "8,60 euros",
+              "8 € 60",
+              "p(4) = 8,6"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "De 6 h à 10 h, la voiture reste 4 heures au parking : on calcule $p(4)$.",
+            "$p(4) = 1{,}4 \\times 4 + 3$ : la multiplication passe avant l'addition, $1{,}4 \\times 4 = 5{,}6$, puis $5{,}6 + 3 = 8{,}6$.",
+            "Le parking coûte **8,60 €**."
+          ],
+          "hint": "Combien d'heures la voiture reste-t-elle au parking ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "K005",
+          "statement": "Quelle est la moyenne des sept hauteurs d'eau relevées dans le tableau, en mètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 5.5,
+            "unit": "m",
+            "accepted": [
+              "5,5 m",
+              "5,50 m",
+              "5,5 mètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Somme des hauteurs : 2,5 + 4,5 + 7,5 + 9 + 8 + 4,5 + 2,5 = 38,5.",
+            "Il y a 7 relevés : $38{,}5 \\div 7 = 5{,}5$.",
+            "La hauteur moyenne est **5,5 m**."
+          ],
+          "hint": "Ajoute toutes les hauteurs, puis divise par le nombre de relevés."
+        },
+        {
+          "key": "q3",
+          "skill_id": "J001",
+          "statement": "Le tableau donne $h(4) = 7{,}5$. Quelle phrase est juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "4 est l'image de 7,5 par $h$.",
+              "misconception": "L'élève inverse image et antécédent : l'image est le nombre associé, ici 7,5, et 4 en est un antécédent."
+            },
+            {
+              "key": "b",
+              "text": "7,5 est un antécédent de 4 par $h$.",
+              "misconception": "C'est l'inverse : 4 est un antécédent de 7,5. L'antécédent est le nombre de départ, écrit entre les parenthèses."
+            },
+            {
+              "key": "c",
+              "text": "7,5 est l'image de 4 par $h$.",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "$h$ multiplie 4 par 7,5.",
+              "misconception": "$h(4)$ ne veut pas dire « h fois 4 » : c'est le nombre associé à 4 par la fonction."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 2,
+          "solution_steps": [
+            "$h(4) = 7{,}5$ : à 4 est associé le nombre 7,5.",
+            "7,5 est l'image de 4 par $h$, et 4 est un antécédent de 7,5.",
+            "La phrase juste est la **c**."
+          ],
+          "hint": "Dans $h(t)$, quel nombre est le départ, et lequel est associé ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "J001",
+          "statement": "Pour quelles valeurs de $t$ du tableau a-t-on $h(t) = 4{,}5$ ? Écris-les séparées par un point-virgule.",
+          "type": "texte",
+          "answer": {
+            "value": "2 ; 10",
+            "forme": "solutions"
+          },
+          "points": 3,
+          "solution_steps": [
+            "On cherche dans la colonne $h(t)$ les cases qui contiennent 4,5.",
+            "4,5 apparaît deux fois : pour $t = 2$ et pour $t = 10$.",
+            "On a $h(t) = 4{,}5$ pour **$t = 2$ et $t = 10$** : ce sont les deux antécédents de 4,5 par $h$."
+          ],
+          "hint": "Un nombre peut avoir plusieurs antécédents : lis toute la colonne $h(t)$."
+        },
+        {
+          "key": "q5",
+          "skill_id": "J001",
+          "statement": "D'après le tableau, à quelles heures relevées le voilier peut-il sortir du port ? Écris ces heures séparées par un point-virgule.",
+          "type": "texte",
+          "answer": {
+            "value": "2 ; 4 ; 6 ; 8 ; 10",
+            "forme": "solutions"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le voilier peut sortir quand la hauteur d'eau est d'au moins 4 m : on cherche les heures dont l'image est supérieure ou égale à 4.",
+            "Images : 2,5 (0 h), 4,5 (2 h), 7,5 (4 h), 9 (6 h), 8 (8 h), 4,5 (10 h), 2,5 (12 h).",
+            "Seules les images de 0 et de 12 sont inférieures à 4 : le voilier peut sortir à **2 h, 4 h, 6 h, 8 h et 10 h**."
+          ],
+          "hint": "Pour chaque heure du tableau, compare la hauteur d'eau à 4 m."
         }
       ],
       "review_status": "relu_agent",
@@ -44940,6 +45546,145 @@
       "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
     },
     {
+      "id": "SX-K047-02",
+      "skill_id": "K047",
+      "skill_ids": [
+        "K047",
+        "C007",
+        "E039",
+        "K044"
+      ],
+      "school_level": "3e",
+      "title": "Le tournoi de basket",
+      "contexte": "Le collège organise un tournoi de basket entre ses classes de 3e. Les 20 joueurs inscrits disputent chacun une épreuve de tirs : dix lancers francs. L'entraîneur note combien de paniers chaque joueur a réussis, puis il range les résultats, ligne par ligne, dans le tableau d'effectifs ci-dessous.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Paniers} & \\text{Joueurs} \\\\ \\hline 0 & 2 \\\\ \\hline 1 & 7 \\\\ \\hline 2 & 5 \\\\ \\hline 3 & 1 \\\\ \\hline 4 & 3 \\\\ \\hline 5 & 2 \\\\ \\hline \\end{array}$$\n\nChaque joueur a tiré seul, depuis la ligne des lancers francs. Les résultats serviront à composer des équipes équilibrées : l'entraîneur ne veut pas réunir tous les meilleurs tireurs dans la même équipe, ni laisser une équipe sans bon tireur. Il a donc besoin de savoir comment les réussites se répartissent entre les joueurs. Aucun joueur n'a réussi plus de 5 paniers. Le tournoi a lieu dans le gymnase, de 14 h à 17 h ; chaque équipe compte 4 joueurs, et l'équipe gagnante recevra une coupe et des ballons neufs.\n\nL'entraîneur affirme : « Au moins les trois quarts des joueurs ont réussi au plus 2 paniers. »",
+      "image": null,
+      "duree_estimee_min": 20,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "C007",
+          "statement": "Quelle fraction des 20 joueurs a réussi exactement 2 paniers ? Écris-la simplifiée au maximum.",
+          "type": "texte",
+          "answer": {
+            "value": "1/4",
+            "accepted": [
+              "1 / 4",
+              "un quart"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "5 joueurs sur 20 ont réussi exactement 2 paniers : $\\dfrac{5}{20}$.",
+            "On simplifie par 5 : $\\dfrac{5}{20} = \\dfrac{5 \\times 1}{5 \\times 4} = \\dfrac{1}{4}$.",
+            "La fraction simplifiée est **$\\dfrac{1}{4}$**."
+          ],
+          "hint": "Cherche le plus grand nombre qui divise à la fois le numérateur et le dénominateur."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E039",
+          "statement": "Quel pourcentage des joueurs a réussi exactement 1 panier ?",
+          "type": "numerique",
+          "answer": {
+            "value": 35,
+            "unit": "%",
+            "accepted": [
+              "35 %",
+              "35%",
+              "35 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "7 joueurs sur 20 ont réussi exactement 1 panier.",
+            "$\\dfrac{7}{20} = \\dfrac{7 \\times 5}{20 \\times 5} = \\dfrac{35}{100}$ : cela fait **35 %** des joueurs."
+          ],
+          "hint": "Écris la part des joueurs avec 100 au dénominateur."
+        },
+        {
+          "key": "q3",
+          "skill_id": "K047",
+          "statement": "Quel est l'effectif cumulé croissant de la valeur 4 paniers ?",
+          "type": "numerique",
+          "answer": {
+            "value": 18,
+            "accepted": [
+              "18 joueurs",
+              "dix-huit"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "L'effectif cumulé croissant de 4 compte les joueurs qui ont réussi 4 paniers ou moins.",
+            "2 + 7 + 5 + 1 + 3 = 18.",
+            "L'effectif cumulé croissant de la valeur 4 est **18**. On peut aussi retirer du total les 2 joueurs qui ont réussi 5 paniers : 20 − 2 = 18."
+          ],
+          "hint": "Additionne les effectifs des valeurs 0 à 4."
+        },
+        {
+          "key": "q4",
+          "skill_id": "K044",
+          "statement": "Quel est le nombre moyen de paniers réussis par joueur ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2.1,
+            "unit": "paniers",
+            "accepted": [
+              "2,1 paniers",
+              "2,1"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On fait la moyenne pondérée par les effectifs : $0 \\times 2 + 1 \\times 7 + 2 \\times 5 + 3 \\times 1 + 4 \\times 3 + 5 \\times 2 = 0 + 7 + 10 + 3 + 12 + 10 = 42$.",
+            "Il y a 20 joueurs : $42 \\div 20 = 2{,}1$.",
+            "Un joueur a réussi en moyenne **2,1 paniers**."
+          ],
+          "hint": "Chaque valeur compte autant de fois que son effectif."
+        },
+        {
+          "key": "q5",
+          "skill_id": "K047",
+          "statement": "L'affirmation de l'entraîneur est-elle juste ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Oui : 14 joueurs ont réussi au plus 2 paniers, plus que la moitié des 20 joueurs.",
+              "misconception": "L'élève compare à la moitié de 20, c'est-à-dire 10. L'entraîneur parle des trois quarts : $\\dfrac{3}{4} \\times 20 = 15$."
+            },
+            {
+              "key": "b",
+              "text": "Non : seulement 5 joueurs ont réussi 2 paniers.",
+              "misconception": "5 est l'effectif de la valeur 2 seule. « Au plus 2 paniers » compte aussi ceux qui en ont réussi 0 ou 1 : il faut l'effectif cumulé, puis le comparer aux trois quarts de 20."
+            },
+            {
+              "key": "c",
+              "text": "Non : 14 joueurs ont réussi au plus 2 paniers, moins que les trois quarts de 20, qui font 15.",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Oui : 2 + 7 + 5 + 1 = 15 joueurs, autant que les trois quarts de 20.",
+              "misconception": "L'élève a ajouté l'effectif de la valeur 3 : « au plus 2 paniers » s'arrête à la valeur 2, soit 2 + 7 + 5 = 14 joueurs."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Les joueurs qui ont réussi au plus 2 paniers sont comptés par l'effectif cumulé croissant de la valeur 2 : 2 + 7 + 5 = 14.",
+            "Les trois quarts des joueurs : $\\dfrac{3}{4} \\times 20 = 15$.",
+            "14 est plus petit que 15 : l'affirmation est fausse, de peu. La réponse est la **c**."
+          ],
+          "hint": "Combien de joueurs ont réussi 2 paniers ou moins ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+    },
+    {
       "id": "SX-L001-01",
       "skill_id": "L001",
       "skill_ids": [
@@ -47219,6 +47964,161 @@
             "On peut s'attendre à voir la brique tomber **255 fois** picots en haut, environ."
           ],
           "hint": "Quelle fréquence du graphique donne la meilleure estimation de la probabilité ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
+    },
+    {
+      "id": "SX-L024-03",
+      "skill_id": "L024",
+      "skill_ids": [
+        "L024",
+        "K004",
+        "E039",
+        "L040"
+      ],
+      "school_level": "3e",
+      "title": "Le bouchon qui tient debout",
+      "contexte": "Au club de sciences, les élèves lancent des bouchons sur une table. Un bouchon peut tomber couché ou rester debout. Ils veulent estimer la probabilité qu'un bouchon de liège tombe debout, ce que personne ne peut calculer à l'avance.\n\n**Document 1 : le bouchon de liège.** Le club a lancé le même bouchon de liège 2 000 fois. Au fil des lancers, les élèves ont compté combien de fois il était tombé debout depuis le premier lancer.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Lancers} & \\text{Debout} \\\\ \\hline 100 & 32 \\\\ \\hline 500 & 142 \\\\ \\hline 1\\,000 & 287 \\\\ \\hline 2\\,000 & 604 \\\\ \\hline \\end{array}$$\n\n**Document 2 : le bouchon d'Inès.** Inès a apporté un bouchon en plastique rouge. Elle l'a lancé 25 fois : il est tombé 13 fois debout. Elle affirme : « Mon bouchon tombe plus souvent debout que le bouchon de liège. »\n\nChaque élève lance à son tour, de la même hauteur et sur la même table, puis note le résultat sur une feuille commune. Le club se réunit le mardi, pendant une heure. Les bouchons de liège mesurent 4,5 cm de haut.",
+      "image": null,
+      "duree_estimee_min": 20,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K004",
+          "statement": "Quelle est la fréquence de l'issue « debout » pour le bouchon de liège, sur les 500 premiers lancers ? Donne-la sous forme décimale.",
+          "type": "texte",
+          "answer": {
+            "value": "0,284",
+            "accepted": [
+              "0.284"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Sur les 500 premiers lancers, le bouchon est tombé 142 fois debout.",
+            "Fréquence : $142 \\div 500 = 0{,}284$.",
+            "La fréquence est **0,284**."
+          ],
+          "hint": "Fréquence = nombre de fois où l'issue se produit ÷ nombre de lancers."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E039",
+          "statement": "Quel pourcentage des lancers d'Inès a donné « debout » ?",
+          "type": "numerique",
+          "answer": {
+            "value": 52,
+            "unit": "%",
+            "accepted": [
+              "52 %",
+              "52%",
+              "52 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Inès a obtenu 13 fois « debout » sur 25 lancers : $\\dfrac{13}{25}$.",
+            "$\\dfrac{13}{25} = \\dfrac{13 \\times 4}{25 \\times 4} = \\dfrac{52}{100}$ : cela fait **52 %**."
+          ],
+          "hint": "Écris la part des lancers « debout » avec 100 au dénominateur."
+        },
+        {
+          "key": "q3",
+          "skill_id": "L024",
+          "statement": "À partir des données les plus nombreuses, estime la probabilité que le bouchon de liège tombe debout, arrondie au centième.",
+          "type": "texte",
+          "answer": {
+            "value": "0,30",
+            "accepted": [
+              "0,3",
+              "0.30",
+              "0.3",
+              "30 %",
+              "30%",
+              "environ 0,30",
+              "≈ 0,30"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Plus il y a de lancers, plus la fréquence est proche de la probabilité : on prend les 2 000 lancers.",
+            "Fréquence : $604 \\div 2\\,000 = 0{,}302$.",
+            "Arrondie au centième, la probabilité est estimée à **0,30**."
+          ],
+          "hint": "Quelle ligne du tableau repose sur le plus grand nombre de lancers ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "L040",
+          "statement": "Les fréquences de « debout » du bouchon de liège, calculées après 100, 500, 1 000 et 2 000 lancers, ne sont pas toutes égales. Pourquoi ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Les élèves ont forcément fait une erreur de comptage.",
+              "misconception": "Deux fréquences différentes ne prouvent aucune erreur : le hasard fait varier les résultats d'une série à l'autre."
+            },
+            {
+              "key": "b",
+              "text": "Le hasard fait varier la fréquence d'une série de lancers à l'autre.",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "La probabilité que le bouchon tombe debout a changé pendant les lancers.",
+              "misconception": "La probabilité est liée au bouchon et à la façon de lancer : elle ne change pas. C'est la fréquence observée qui varie."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Une fréquence observée varie d'une série de lancers à l'autre : c'est la fluctuation des fréquences.",
+            "Elle varie moins quand le nombre de lancers augmente, mais elle ne devient pas fixe.",
+            "La réponse est la **b**."
+          ],
+          "hint": "Que se passe-t-il quand on recommence une expérience aléatoire ?"
+        },
+        {
+          "key": "q5",
+          "skill_id": "L024",
+          "statement": "Que penser de l'affirmation d'Inès ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Elle a raison : la fréquence de son bouchon est plus grande que celle du bouchon de liège.",
+              "misconception": "L'élève accorde autant de confiance à 25 lancers qu'à 2 000. Sur 25 lancers, la fréquence fluctue beaucoup : elle ne permet pas d'estimer la probabilité."
+            },
+            {
+              "key": "b",
+              "text": "Elle a tort : son bouchon tombe forcément moins souvent debout que le bouchon de liège.",
+              "misconception": "Rien ne permet de l'affirmer non plus : avec 25 lancers, on ne sait pas comment se comporte le bouchon rouge."
+            },
+            {
+              "key": "c",
+              "text": "On ne peut pas conclure : 25 lancers sont trop peu pour estimer la probabilité de son bouchon.",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Elle a raison, car un bouchon en plastique est plus léger qu'un bouchon de liège.",
+              "misconception": "Le texte ne donne aucune masse, et la masse ne suffit pas à fixer une probabilité : seule une longue série de lancers permet de l'estimer."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Inès n'a fait que 25 lancers : sur si peu de lancers, la fréquence peut être très loin de la probabilité.",
+            "Le bouchon de liège, lui, a été lancé 2 000 fois : son estimation est bien plus fiable.",
+            "On ne peut pas conclure : il faudrait lancer le bouchon rouge un grand nombre de fois. La réponse est la **c**."
+          ],
+          "hint": "Compare le nombre de lancers des deux bouchons."
         }
       ],
       "review_status": "relu_agent",
@@ -53845,6 +54745,266 @@
             "18 boules demandent environ 18 × 65,45 ≈ 1 178 cm³ : c'est assez. 19 boules demanderaient environ 19 × 65,45 ≈ 1 244 cm³ : c'est trop. Léna peut mouler **18 petites boules** au maximum."
           ],
           "hint": "Calcule le volume d'une petite boule, puis exprime la cire disponible dans la même unité."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
+    },
+    {
+      "id": "SX-P038-04",
+      "skill_id": "P038",
+      "skill_ids": [
+        "P038",
+        "E039",
+        "K005",
+        "P036"
+      ],
+      "school_level": "3e",
+      "title": "Les boules de pétanque",
+      "contexte": "Au magasin de sport, M. Garcia vend des boules de pétanque en acier et des cochonnets en bois. Une boule a un diamètre de 7,6 cm ; un cochonnet a un diamètre de 3,2 cm. Les boules sont creuses : l'acier d'une boule occupe 90 cm³. L'acier a une masse volumique de 7,8 g/cm³.\n\nUn lot de trois boules coûte 52 €. Pendant les soldes, son prix baisse de 25 %.\n\nUn client pèse les cinq boules d'entraînement du magasin. Il trouve 680 g, 700 g, 690 g, 710 g et 720 g. Pour le concours, M. Garcia ne prête que des boules d'au moins 710 g.\n\nLe magasin ferme à 19 h et organise un concours de pétanque le premier dimanche de juin.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E039",
+          "statement": "Quel pourcentage des cinq boules d'entraînement M. Garcia peut-il prêter pour le concours ?",
+          "type": "numerique",
+          "answer": {
+            "value": 40,
+            "unit": "%",
+            "accepted": [
+              "40 %",
+              "40%",
+              "40 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les boules d'au moins 710 g sont celles de 710 g et de 720 g : 2 boules sur 5.",
+            "$\\dfrac{2}{5} = \\dfrac{2 \\times 20}{5 \\times 20} = \\dfrac{40}{100}$.",
+            "M. Garcia peut prêter **40 %** des boules d'entraînement."
+          ],
+          "hint": "« Au moins 710 g » : la boule de 710 g compte."
+        },
+        {
+          "key": "q2",
+          "skill_id": "K005",
+          "statement": "Quelle est la masse moyenne des cinq boules d'entraînement, en grammes ?",
+          "type": "numerique",
+          "answer": {
+            "value": 700,
+            "unit": "g",
+            "accepted": [
+              "700 g",
+              "700 grammes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Somme : 680 + 700 + 690 + 710 + 720 = 3 500.",
+            "Il y a 5 boules : $3\\,500 \\div 5 = 700$.",
+            "La masse moyenne est **700 g**."
+          ],
+          "hint": "Ajoute les cinq masses, puis divise par le nombre de boules."
+        },
+        {
+          "key": "q3",
+          "skill_id": "P038",
+          "statement": "Quel est le volume d'un cochonnet, en cm³, arrondi à l'unité ?",
+          "type": "numerique",
+          "answer": {
+            "value": 17,
+            "unit": "cm³",
+            "accepted": [
+              "17 cm³",
+              "17 cm3",
+              "≈ 17 cm³",
+              "17 centimètres cubes"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le cochonnet est une boule de diamètre 3,2 cm, donc de rayon 1,6 cm.",
+            "$V = \\dfrac{4}{3} \\times \\pi \\times 1{,}6^3 = \\dfrac{4}{3} \\times \\pi \\times 4{,}096$.",
+            "$V \\approx 17{,}16$ : le volume d'un cochonnet est d'environ **17 cm³**."
+          ],
+          "hint": "Commence par calculer le rayon du cochonnet."
+        },
+        {
+          "key": "q4",
+          "skill_id": "P036",
+          "statement": "Quelle est la masse de l'acier d'une boule, en grammes ?",
+          "type": "numerique",
+          "answer": {
+            "value": 702,
+            "unit": "g",
+            "accepted": [
+              "702 g",
+              "702 grammes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Masse = masse volumique × volume.",
+            "$7{,}8 \\times 90 = 702$ : l'acier d'une boule pèse **702 g**."
+          ],
+          "hint": "Chaque cm³ d'acier pèse 7,8 g."
+        },
+        {
+          "key": "q5",
+          "skill_id": "P038",
+          "statement": "Combien pèserait une boule de même diamètre si elle était entièrement pleine d'acier ? Donne sa masse en kilogrammes, arrondie au dixième.",
+          "type": "numerique",
+          "answer": {
+            "value": 1.8,
+            "unit": "kg",
+            "accepted": [
+              "1,8 kg",
+              "1,8 kilogramme",
+              "1,8 kilogrammes",
+              "≈ 1,8 kg"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "La boule a un diamètre de 7,6 cm, donc un rayon de 3,8 cm : $V = \\dfrac{4}{3} \\times \\pi \\times 3{,}8^3 = \\dfrac{4}{3} \\times \\pi \\times 54{,}872 \\approx 229{,}85$ cm³.",
+            "Pleine d'acier, elle pèserait $7{,}8 \\times 229{,}85 \\approx 1\\,792{,}8$ g.",
+            "1 792,8 g ≈ 1,79 kg : arrondie au dixième, la masse serait d'environ **1,8 kg**, bien plus que les 702 g de l'acier d'une vraie boule, qui est creuse."
+          ],
+          "hint": "Calcule d'abord le volume de la boule entière, puis utilise la masse volumique de l'acier."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
+    },
+    {
+      "id": "SX-P038-05",
+      "skill_id": "P038",
+      "skill_ids": [
+        "P038",
+        "G075",
+        "P023",
+        "E005"
+      ],
+      "school_level": "3e",
+      "title": "La boule à neige",
+      "contexte": "Pour la fête de Noël, la classe de 3e B fabrique des boules à neige. Chaque boule de verre a un diamètre intérieur de 9,4 cm. À l'intérieur, on colle une figurine de 45 cm³, puis on remplit la boule d'un liquide transparent, sans laisser d'air.\n\nUn ruban doré fait le tour de la boule en suivant un grand cercle. On ajoute aussi, sur le socle, une grosse perle de verre en forme de boule, de 13 mm de diamètre.\n\nLe liquide est vendu 3,60 € le flacon de 250 mL. La classe vendra les boules au marché de Noël, le 13 décembre, pour financer un voyage.\n\nRappel : 1 cm³ = 1 mL.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G075",
+          "statement": "Quel est le rayon du grand cercle que suit le ruban, en cm ?",
+          "type": "numerique",
+          "answer": {
+            "value": 4.7,
+            "unit": "cm",
+            "accepted": [
+              "4,7 cm",
+              "4,7 centimètres",
+              "r = 4,7 cm"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Un grand cercle d'une boule a le même centre et le même rayon que la boule.",
+            "Le diamètre de la boule est 9,4 cm : son rayon est $9{,}4 \\div 2 = 4{,}7$ cm.",
+            "Le rayon du grand cercle est **4,7 cm**."
+          ],
+          "hint": "Quel est le centre d'un grand cercle de la boule ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "P023",
+          "statement": "Quelle longueur de ruban faut-il pour faire le tour de la boule, en cm, arrondie au millimètre ?",
+          "type": "numerique",
+          "answer": {
+            "value": 29.5,
+            "unit": "cm",
+            "accepted": [
+              "29,5 cm",
+              "29,5 centimètres",
+              "≈ 29,5 cm",
+              "295 mm"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le ruban suit un grand cercle, dont le diamètre est celui de la boule : 9,4 cm.",
+            "Périmètre d'un cercle : $\\pi \\times 9{,}4 \\approx 29{,}53$.",
+            "Arrondie au millimètre, la longueur est **29,5 cm**."
+          ],
+          "hint": "Le périmètre d'un cercle se calcule avec son diamètre et π."
+        },
+        {
+          "key": "q3",
+          "skill_id": "E005",
+          "statement": "Combien coûtent 400 mL de liquide, au prix du flacon ?",
+          "type": "numerique",
+          "answer": {
+            "value": 5.76,
+            "unit": "€",
+            "accepted": [
+              "5,76 €",
+              "5,76 euros",
+              "5 € 76"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le prix est proportionnel au volume : 250 mL coûtent 3,60 €.",
+            "Prix d'un mL : $3{,}60 \\div 250 = 0{,}0144$ € ; pour 400 mL : $0{,}0144 \\times 400 = 5{,}76$.",
+            "400 mL de liquide coûtent **5,76 €**."
+          ],
+          "hint": "Calcule d'abord le prix d'un millilitre."
+        },
+        {
+          "key": "q4",
+          "skill_id": "P038",
+          "statement": "Quel est le volume de la perle de verre, en mm³, arrondi à l'unité ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1150,
+            "unit": "mm³",
+            "accepted": [
+              "1 150 mm³",
+              "1150 mm³",
+              "1150 mm3",
+              "≈ 1 150 mm³"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La perle a un diamètre de 13 mm, donc un rayon de 6,5 mm.",
+            "$V = \\dfrac{4}{3} \\times \\pi \\times 6{,}5^3 = \\dfrac{4}{3} \\times \\pi \\times 274{,}625$.",
+            "$V \\approx 1\\,150{,}35$ : le volume de la perle est d'environ **1 150 mm³**."
+          ],
+          "hint": "Le rayon est la moitié du diamètre."
+        },
+        {
+          "key": "q5",
+          "skill_id": "P038",
+          "statement": "Quel volume de liquide faut-il pour remplir une boule à neige, en mL, arrondi à l'unité ?",
+          "type": "numerique",
+          "answer": {
+            "value": 390,
+            "unit": "mL",
+            "accepted": [
+              "390 mL",
+              "390 ml",
+              "≈ 390 mL",
+              "390 cm³"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "L'intérieur de la boule a un rayon de $9{,}4 \\div 2 = 4{,}7$ cm : $V = \\dfrac{4}{3} \\times \\pi \\times 4{,}7^3 \\approx 434{,}89$ cm³.",
+            "La figurine occupe 45 cm³ : il reste environ $434{,}89 - 45 = 389{,}89$ cm³ à remplir.",
+            "1 cm³ = 1 mL : il faut environ **390 mL** de liquide."
+          ],
+          "hint": "Calcule le volume intérieur de la boule, puis retire la place prise par la figurine."
         }
       ],
       "review_status": "relu_agent",

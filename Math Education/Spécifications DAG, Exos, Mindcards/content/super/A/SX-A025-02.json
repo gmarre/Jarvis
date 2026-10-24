@@ -1,0 +1,162 @@
+{
+  "id": "SX-A025-02",
+  "skill_id": "A025",
+  "skill_ids": [
+    "A025",
+    "P024",
+    "A016",
+    "B040"
+  ],
+  "school_level": "3e",
+  "title": "Le mur de la salle de bains",
+  "contexte": "M. Benali est carreleur. Il doit carreler un mur rectangulaire de salle de bains, long de 252 cm et haut de 216 cm. Le client veut des carreaux carrés tous identiques, dont le côté mesure un nombre entier de centimètres. Les carreaux doivent couvrir exactement le mur, en rangées complètes, sans aucune découpe.\n\n**Document 1 : le catalogue.** Le fournisseur propose des carreaux carrés de 18 cm, de 21 cm, de 24 cm et de 30 cm de côté. Il peut aussi faire fabriquer, sur commande, des carreaux de n'importe quelle taille entière.\n\n**Document 2 : la frise.** Au-dessus du lavabo, le client veut une frise de mosaïque longue de 98 cm. M. Benali y posera des petits carreaux dont le côté est un nombre premier de centimètres.\n\n**Document 3 : le chantier.** Le chantier commencera un lundi et durera trois jours. M. Benali facture 48 € de l'heure, et la colle est vendue en sacs de 25 kg.",
+  "image": null,
+  "duree_estimee_min": 20,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P024",
+      "statement": "Quelle est l'aire du mur à carreler, en cm² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 54432,
+        "unit": "cm²",
+        "accepted": [
+          "54 432 cm²",
+          "54432 cm²",
+          "54 432 cm2",
+          "54432 cm2"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le mur est un rectangle : son aire est longueur × largeur.",
+        "$252 \\times 216 = 54\\,432$ : l'aire du mur est **54 432 cm²**."
+      ],
+      "hint": "Le mur est un rectangle."
+    },
+    {
+      "key": "q2",
+      "skill_id": "A025",
+      "statement": "Quelle est la décomposition de 98 en produit de facteurs premiers ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$2 \\times 7^2$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$2 \\times 49$",
+          "misconception": "49 n'est pas un nombre premier : $49 = 7 \\times 7$. La décomposition n'est pas terminée."
+        },
+        {
+          "key": "c",
+          "text": "$7 \\times 14$",
+          "misconception": "14 n'est pas un nombre premier : $14 = 2 \\times 7$. Il faut continuer jusqu'à n'avoir que des facteurs premiers."
+        },
+        {
+          "key": "d",
+          "text": "$2^2 \\times 7$",
+          "misconception": "$2^2 \\times 7 = 28$, pas 98 : l'exposant est placé sur le mauvais facteur. C'est 7 qui apparaît deux fois."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 3,
+      "solution_steps": [
+        "98 est pair : $98 = 2 \\times 49$.",
+        "49 n'est pas premier : $49 = 7 \\times 7$. 2 et 7 sont premiers.",
+        "Donc $98 = 2 \\times 7^2$ : c'est la proposition **a**."
+      ],
+      "hint": "Divise d'abord par 2, puis continue avec les nombres premiers suivants."
+    },
+    {
+      "key": "q3",
+      "skill_id": "A016",
+      "statement": "Parmi les carreaux du catalogue, lesquels permettent de carreler le mur sans découpe ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Les carreaux de 18 cm et de 21 cm",
+          "misconception": "21 divise bien 252, mais pas 216 : il resterait une bande de 6 cm en haut du mur."
+        },
+        {
+          "key": "b",
+          "text": "Seulement les carreaux de 18 cm",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Les carreaux de 18 cm et de 24 cm",
+          "misconception": "24 divise bien 216, mais pas 252 : il resterait une bande de 12 cm au bout du mur."
+        },
+        {
+          "key": "d",
+          "text": "Les carreaux de 18 cm, de 21 cm et de 24 cm",
+          "misconception": "L'élève garde un carreau dès que son côté divise l'une des deux dimensions. Il faut qu'il divise les deux, ce qui n'est vrai que pour 18."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le côté doit être un diviseur de 252 et un diviseur de 216.",
+        "18 : $252 = 18 \\times 14$ et $216 = 18 \\times 12$. 21 divise 252 mais pas 216 ($216 = 21 \\times 10 + 6$). 24 divise 216 mais pas 252 ($252 = 24 \\times 10 + 12$). 30 ne divise ni 252 ni 216.",
+        "Seuls les carreaux de **18 cm** conviennent."
+      ],
+      "hint": "Le côté d'un carreau doit diviser la longueur et la hauteur du mur."
+    },
+    {
+      "key": "q4",
+      "skill_id": "B040",
+      "statement": "Avec des carreaux de 24 cm de côté, combien de carreaux entiers pourrait-on aligner le long de la longueur du mur ?",
+      "type": "numerique",
+      "answer": {
+        "value": 10,
+        "unit": "carreaux",
+        "accepted": [
+          "10 carreaux",
+          "dix",
+          "dix carreaux"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On pose la division euclidienne de 252 par 24.",
+        "$252 = 24 \\times 10 + 12$ : le quotient est 10 et le reste 12.",
+        "On aligne **10 carreaux** entiers, et il resterait au bout une bande de 12 cm, à couvrir avec des carreaux découpés."
+      ],
+      "hint": "Pose la division euclidienne de la longueur du mur par le côté d'un carreau."
+    },
+    {
+      "key": "q5",
+      "skill_id": "A025",
+      "statement": "Le client préfère finalement des carreaux fabriqués sur commande, les plus grands possibles. Quel est le côté du plus grand carreau qui convient, en cm ?",
+      "type": "numerique",
+      "answer": {
+        "value": 36,
+        "unit": "cm",
+        "accepted": [
+          "36 cm",
+          "36 centimètres",
+          "trente-six"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On décompose les deux dimensions : $252 = 2^2 \\times 3^2 \\times 7$ et $216 = 2^3 \\times 3^3$.",
+        "Un côté qui convient divise les deux nombres : il ne peut utiliser que les facteurs communs, au plus $2^2 \\times 3^2$.",
+        "$2^2 \\times 3^2 = 4 \\times 9 = 36$ ; on vérifie que $252 = 36 \\times 7$ et que $216 = 36 \\times 6$.",
+        "Le plus grand carreau possible a **36 cm** de côté."
+      ],
+      "hint": "Décompose 252 et 216, puis garde les facteurs qu'ils ont en commun."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Multiples et diviseurs, Automatismes : « Factoriser un nombre entier positif : 60 = 2² × 3 × 5. »"
+}

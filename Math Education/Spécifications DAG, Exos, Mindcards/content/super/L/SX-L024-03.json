@@ -1,0 +1,155 @@
+{
+  "id": "SX-L024-03",
+  "skill_id": "L024",
+  "skill_ids": [
+    "L024",
+    "K004",
+    "E039",
+    "L040"
+  ],
+  "school_level": "3e",
+  "title": "Le bouchon qui tient debout",
+  "contexte": "Au club de sciences, les élèves lancent des bouchons sur une table. Un bouchon peut tomber couché ou rester debout. Ils veulent estimer la probabilité qu'un bouchon de liège tombe debout, ce que personne ne peut calculer à l'avance.\n\n**Document 1 : le bouchon de liège.** Le club a lancé le même bouchon de liège 2 000 fois. Au fil des lancers, les élèves ont compté combien de fois il était tombé debout depuis le premier lancer.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Lancers} & \\text{Debout} \\\\ \\hline 100 & 32 \\\\ \\hline 500 & 142 \\\\ \\hline 1\\,000 & 287 \\\\ \\hline 2\\,000 & 604 \\\\ \\hline \\end{array}$$\n\n**Document 2 : le bouchon d'Inès.** Inès a apporté un bouchon en plastique rouge. Elle l'a lancé 25 fois : il est tombé 13 fois debout. Elle affirme : « Mon bouchon tombe plus souvent debout que le bouchon de liège. »\n\nChaque élève lance à son tour, de la même hauteur et sur la même table, puis note le résultat sur une feuille commune. Le club se réunit le mardi, pendant une heure. Les bouchons de liège mesurent 4,5 cm de haut.",
+  "image": null,
+  "duree_estimee_min": 20,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K004",
+      "statement": "Quelle est la fréquence de l'issue « debout » pour le bouchon de liège, sur les 500 premiers lancers ? Donne-la sous forme décimale.",
+      "type": "texte",
+      "answer": {
+        "value": "0,284",
+        "accepted": [
+          "0.284"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Sur les 500 premiers lancers, le bouchon est tombé 142 fois debout.",
+        "Fréquence : $142 \\div 500 = 0{,}284$.",
+        "La fréquence est **0,284**."
+      ],
+      "hint": "Fréquence = nombre de fois où l'issue se produit ÷ nombre de lancers."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E039",
+      "statement": "Quel pourcentage des lancers d'Inès a donné « debout » ?",
+      "type": "numerique",
+      "answer": {
+        "value": 52,
+        "unit": "%",
+        "accepted": [
+          "52 %",
+          "52%",
+          "52 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Inès a obtenu 13 fois « debout » sur 25 lancers : $\\dfrac{13}{25}$.",
+        "$\\dfrac{13}{25} = \\dfrac{13 \\times 4}{25 \\times 4} = \\dfrac{52}{100}$ : cela fait **52 %**."
+      ],
+      "hint": "Écris la part des lancers « debout » avec 100 au dénominateur."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L024",
+      "statement": "À partir des données les plus nombreuses, estime la probabilité que le bouchon de liège tombe debout, arrondie au centième.",
+      "type": "texte",
+      "answer": {
+        "value": "0,30",
+        "accepted": [
+          "0,3",
+          "0.30",
+          "0.3",
+          "30 %",
+          "30%",
+          "environ 0,30",
+          "≈ 0,30"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Plus il y a de lancers, plus la fréquence est proche de la probabilité : on prend les 2 000 lancers.",
+        "Fréquence : $604 \\div 2\\,000 = 0{,}302$.",
+        "Arrondie au centième, la probabilité est estimée à **0,30**."
+      ],
+      "hint": "Quelle ligne du tableau repose sur le plus grand nombre de lancers ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "L040",
+      "statement": "Les fréquences de « debout » du bouchon de liège, calculées après 100, 500, 1 000 et 2 000 lancers, ne sont pas toutes égales. Pourquoi ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Les élèves ont forcément fait une erreur de comptage.",
+          "misconception": "Deux fréquences différentes ne prouvent aucune erreur : le hasard fait varier les résultats d'une série à l'autre."
+        },
+        {
+          "key": "b",
+          "text": "Le hasard fait varier la fréquence d'une série de lancers à l'autre.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "La probabilité que le bouchon tombe debout a changé pendant les lancers.",
+          "misconception": "La probabilité est liée au bouchon et à la façon de lancer : elle ne change pas. C'est la fréquence observée qui varie."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une fréquence observée varie d'une série de lancers à l'autre : c'est la fluctuation des fréquences.",
+        "Elle varie moins quand le nombre de lancers augmente, mais elle ne devient pas fixe.",
+        "La réponse est la **b**."
+      ],
+      "hint": "Que se passe-t-il quand on recommence une expérience aléatoire ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "L024",
+      "statement": "Que penser de l'affirmation d'Inès ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle a raison : la fréquence de son bouchon est plus grande que celle du bouchon de liège.",
+          "misconception": "L'élève accorde autant de confiance à 25 lancers qu'à 2 000. Sur 25 lancers, la fréquence fluctue beaucoup : elle ne permet pas d'estimer la probabilité."
+        },
+        {
+          "key": "b",
+          "text": "Elle a tort : son bouchon tombe forcément moins souvent debout que le bouchon de liège.",
+          "misconception": "Rien ne permet de l'affirmer non plus : avec 25 lancers, on ne sait pas comment se comporte le bouchon rouge."
+        },
+        {
+          "key": "c",
+          "text": "On ne peut pas conclure : 25 lancers sont trop peu pour estimer la probabilité de son bouchon.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Elle a raison, car un bouchon en plastique est plus léger qu'un bouchon de liège.",
+          "misconception": "Le texte ne donne aucune masse, et la masse ne suffit pas à fixer une probabilité : seule une longue série de lancers permet de l'estimer."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Inès n'a fait que 25 lancers : sur si peu de lancers, la fréquence peut être très loin de la probabilité.",
+        "Le bouchon de liège, lui, a été lancé 2 000 fois : son estimation est bien plus fiable.",
+        "On ne peut pas conclure : il faudrait lancer le bouchon rouge un grand nombre de fois. La réponse est la **c**."
+      ],
+      "hint": "Compare le nombre de lancers des deux bouchons."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »"
+}
