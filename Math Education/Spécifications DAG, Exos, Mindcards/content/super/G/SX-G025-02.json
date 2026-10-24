@@ -1,0 +1,156 @@
+{
+  "id": "SX-G025-02",
+  "skill_id": "G025",
+  "skill_ids": [
+    "G025",
+    "G022",
+    "C031",
+    "B016"
+  ],
+  "school_level": "6e",
+  "title": "Le diagramme des trajets",
+  "contexte": "Inès, élève de 6e, a mené une enquête sur la façon dont les 156 élèves de 6e du collège viennent le matin. Elle a représenté les résultats par un diagramme circulaire : un disque partagé en quatre secteurs, un pour chaque moyen de transport.\n\n**Ce qu'Inès a noté sur son cahier.**\n- À pied : la moitié du disque.\n- Car scolaire : un quart du disque.\n- Vélo : un secteur plus petit, dessiné au rapporteur.\n- Voiture : le reste du disque.\n\n**La vérification.** Pour vérifier son dessin, Inès pose son rapporteur sur le secteur Vélo, comme le montre la figure : le centre du rapporteur est au centre O du disque, et le côté [OA) passe par un zéro de la graduation.\n\nSa voisine Zoé a fait la même enquête dans une autre classe, de 25 élèves, et a choisi un diagramme en barres. Le professeur affichera les deux diagrammes au CDI pendant deux semaines.\n\nInès se demande quelle fraction du disque représente le secteur Vélo, pour écrire une phrase sous son diagramme. Elle a colorié chaque secteur d'une couleur différente : vert pour la marche, jaune pour le car. Zoé trouve le diagramme circulaire d'Inès plus joli que le sien.",
+  "image": "figures/SX-G025-02",
+  "duree_estimee_min": 20,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "C031",
+      "statement": "Combien d'élèves viennent en car scolaire ?",
+      "type": "numerique",
+      "answer": {
+        "value": 39,
+        "unit": "élèves",
+        "accepted": [
+          "39 élèves",
+          "trente-neuf"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le secteur Car scolaire est un quart du disque : il représente un quart des 156 élèves.",
+        "$156 \\times \\dfrac{1}{4} = 156 \\div 4 = 39$ : **39 élèves** viennent en car scolaire."
+      ],
+      "hint": "Calcule un quart de 156."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B016",
+      "statement": "Combien d'élèves viennent à pied ?",
+      "type": "numerique",
+      "answer": {
+        "value": 78,
+        "unit": "élèves",
+        "accepted": [
+          "78 élèves",
+          "soixante-dix-huit"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le secteur À pied est la moitié du disque : il représente la moitié des 156 élèves.",
+        "$156 \\div 2 = 78$ : **78 élèves** viennent à pied."
+      ],
+      "hint": "Prends la moitié de 156."
+    },
+    {
+      "key": "q3",
+      "skill_id": "G022",
+      "statement": "Combien de degrés mesure le secteur À pied ?",
+      "type": "numerique",
+      "answer": {
+        "value": 180,
+        "unit": "°",
+        "accepted": [
+          "180°",
+          "180 °",
+          "180 degrés"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Un quart du disque est un angle droit : il mesure 90°.",
+        "La moitié du disque, c'est deux quarts : $90 + 90 = 180$.",
+        "Le secteur À pied mesure **180°**."
+      ],
+      "hint": "Combien d'angles droits y a-t-il dans la moitié d'un disque ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "G025",
+      "statement": "D'après la figure, le secteur Vélo est un angle :",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "aigu",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "droit",
+          "misconception": "Un angle droit aurait son côté [OB) sur la graduation 90 du rapporteur. Ici, il en est loin."
+        },
+        {
+          "key": "c",
+          "text": "obtus",
+          "misconception": "L'élève lit la graduation qui part de l'autre zéro. Un angle obtus est plus grand qu'un angle droit : ce n'est pas le cas ici."
+        },
+        {
+          "key": "d",
+          "text": "plat",
+          "misconception": "Un angle plat a ses deux côtés dans le prolongement l'un de l'autre, comme le diamètre du rapporteur."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Sur la figure, l'angle $\\widehat{AOB}$ est plus petit qu'un angle droit : son côté [OB) est loin de la graduation 90.",
+        "Un angle plus petit qu'un angle droit est un angle aigu : c'est la réponse **a**."
+      ],
+      "hint": "Compare l'angle de la figure à un angle droit."
+    },
+    {
+      "key": "q5",
+      "skill_id": "G025",
+      "statement": "Inès écrit sous son diagramme : « Le secteur Vélo représente un douzième du disque. » Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Inès a tort : le secteur mesure 150°, bien plus qu'un douzième du disque.",
+          "misconception": "L'élève lit la graduation qui part de l'autre zéro. On lit celle qui part du zéro par lequel passe [OA) ; un angle aigu mesure moins de 90°."
+        },
+        {
+          "key": "b",
+          "text": "Inès a tort : un douzième du disque mesure 12°.",
+          "misconception": "L'élève confond le nombre de parts et la mesure d'une part : un douzième de 360°, c'est $360 \\div 12 = 30°$."
+        },
+        {
+          "key": "c",
+          "text": "Inès a raison : le secteur mesure 30°, et un douzième du disque mesure $360 \\div 12 = 30°$.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Inès a tort : le secteur mesure 30°, et un douzième du disque mesure 36°.",
+          "misconception": "L'élève a divisé 360 par 10 au lieu de 12 : un douzième de 360°, c'est $360 \\div 12 = 30°$."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le côté [OA) passe par le zéro de droite : on lit la graduation qui part de ce zéro. Le côté [OB) est sur la graduation 30 : le secteur Vélo mesure 30°.",
+        "Le disque entier fait un tour complet, 360°. Un douzième du disque mesure $360 \\div 12 = 30°$.",
+        "Inès a raison : c'est la réponse **c**."
+      ],
+      "hint": "Pars du zéro par lequel passe le côté [OA), puis compare la mesure lue à un douzième de 360°."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Espace et géométrie, Étude de configurations planes, Angles : « Mesurer un angle »"
+}

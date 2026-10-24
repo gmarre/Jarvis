@@ -1,0 +1,137 @@
+{
+  "id": "SX-L037-03",
+  "skill_id": "L037",
+  "skill_ids": [
+    "L037",
+    "L006",
+    "K039",
+    "D023"
+  ],
+  "school_level": "6e",
+  "title": "Le sac mystère",
+  "contexte": "En classe de 6e A, Mme Benoît a préparé en secret un sac opaque qui contient 10 jetons en bois, rouges ou blancs, tous de la même taille. Elle annonce deux possibilités.\n\n**Les deux sacs possibles.**\n- Sac A : 5 jetons rouges et 5 jetons blancs. La probabilité de tirer un jeton rouge est $\\dfrac{5}{10}$, soit 0,5.\n- Sac B : 6 jetons rouges et 4 jetons blancs. La probabilité de tirer un jeton rouge est $\\dfrac{6}{10}$, soit 0,6.\n\n**Les tirages.** Trois groupes d'élèves tirent un jeton au hasard, notent sa couleur, puis le remettent dans le sac et le mélangent. Chaque tirage prend environ 8,5 secondes.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Groupe} & \\text{Tirages} & \\text{Rouges} \\\\ \\hline \\text{1} & 30 & 14 \\\\ \\hline \\text{2} & 70 & 41 \\\\ \\hline \\text{3} & 100 & 57 \\\\ \\hline \\end{array}$$\n\nLes élèves doivent deviner, à partir de leurs résultats, quel sac Mme Benoît a préparé. Elle ouvrira le sac à la fin de la séance, qui dure 50 minutes. Pour que chaque tirage se fasse au hasard, l'élève qui tire ferme les yeux et secoue le sac avant chaque tirage. Un autre élève du groupe note les résultats, et un troisième vérifie les comptes à la fin. Personne ne regarde dans le sac pendant la séance. Les jetons sont rangés dans une boîte.",
+  "image": null,
+  "duree_estimee_min": 20,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "L006",
+      "statement": "Dans le sac B, quelle est la probabilité de tirer un jeton blanc ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.4,
+        "accepted": [
+          "4/10",
+          "2/5",
+          "0,4"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le sac B contient 10 jetons, dont 4 blancs : il y a 4 chances sur 10 de tirer un jeton blanc.",
+        "La probabilité est $\\dfrac{4}{10}$, soit **0,4**."
+      ],
+      "hint": "Combien de jetons blancs le sac B contient-il, sur combien de jetons ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "K039",
+      "statement": "Combien de jetons blancs le groupe 3 a-t-il tirés ?",
+      "type": "numerique",
+      "answer": {
+        "value": 43,
+        "unit": "jetons",
+        "accepted": [
+          "43 jetons",
+          "43 jetons blancs",
+          "quarante-trois"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le groupe 3 a fait 100 tirages, dont 57 ont donné un jeton rouge ; les autres ont donné un jeton blanc.",
+        "$100 - 57 = 43$ : le groupe 3 a tiré **43 jetons blancs**."
+      ],
+      "hint": "Chaque tirage donne un jeton rouge ou un jeton blanc."
+    },
+    {
+      "key": "q3",
+      "skill_id": "D023",
+      "statement": "Combien de secondes le groupe 3 a-t-il mis pour faire tous ses tirages ?",
+      "type": "numerique",
+      "answer": {
+        "value": 850,
+        "unit": "s",
+        "accepted": [
+          "850 s",
+          "850 secondes",
+          "14 min 10 s"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le groupe 3 a fait 100 tirages de 8,5 secondes environ.",
+        "$8{,}5 \\times 100 = 850$ : il a mis **850 secondes** environ."
+      ],
+      "hint": "Multiplier par 100, c'est décaler les chiffres de deux rangs."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L037",
+      "statement": "Quelle est la fréquence des jetons rouges dans les tirages du groupe 3 ? Donne-la sous forme décimale.",
+      "type": "texte",
+      "answer": {
+        "value": "0,57",
+        "accepted": [
+          "0.57"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le groupe 3 a tiré 57 jetons rouges en 100 tirages : la fréquence est $\\dfrac{57}{100}$.",
+        "$\\dfrac{57}{100} = 0{,}57$ : la fréquence est **0,57**."
+      ],
+      "hint": "Combien de rouges sur combien de tirages ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "L037",
+      "statement": "D'après les tirages, quel sac Mme Benoît a-t-elle le plus vraisemblablement préparé ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le sac A : le groupe 1 a obtenu une fréquence d'environ 0,47, plus proche de 0,5 que de 0,6.",
+          "misconception": "Le groupe 1 n'a fait que 30 tirages : sa fréquence peut s'éloigner beaucoup de la probabilité. Il faut se fier au groupe qui a fait le plus de tirages."
+        },
+        {
+          "key": "b",
+          "text": "Le sac B : la fréquence des rouges du groupe qui a fait le plus de tirages est plus proche de 0,6 que de 0,5.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "On ne peut rien dire : les trois groupes n'ont pas trouvé la même fréquence.",
+          "misconception": "Les fréquences varient d'un groupe à l'autre, c'est normal : sur beaucoup de tirages, elles restent proches de la probabilité, et c'est ce qui permet de choisir."
+        },
+        {
+          "key": "d",
+          "text": "Le sac B : le groupe 2 a tiré 41 jetons rouges, plus que les 14 du groupe 1.",
+          "misconception": "Le groupe 2 a fait plus de tirages que le groupe 1 : comparer les nombres de rouges n'a pas de sens. Il faut comparer des fréquences."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le groupe 3 a fait le plus de tirages, 100 : sa fréquence de rouges, 0,57, est la plus fiable.",
+        "0,57 est à 0,03 de 0,6 et à 0,07 de 0,5 : elle est plus proche de 0,6, la probabilité du sac B. Sur les 200 tirages de la classe, $\\dfrac{112}{200} = 0{,}56$ mène à la même conclusion.",
+        "Une fréquence n'est pas égale à la probabilité, mais sur beaucoup de tirages elle en est proche : c'est la réponse **b**."
+      ],
+      "hint": "Quel groupe a fait le plus de tirages ? Compare sa fréquence à 0,5 et à 0,6."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+}

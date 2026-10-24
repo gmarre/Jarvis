@@ -1,0 +1,126 @@
+{
+  "id": "SX-L016-03",
+  "skill_id": "L016",
+  "skill_ids": [
+    "L016",
+    "K039",
+    "C004"
+  ],
+  "school_level": "CM2",
+  "title": "La roue de la kermesse",
+  "contexte": "À la kermesse du quartier, la roue des couleurs attire beaucoup de monde. La roue a des secteurs de même taille : un bleu (B), un jaune (J) et un rouge (R). Chaque joueur la fait tourner deux fois de suite, et note la couleur obtenue à chaque fois.\n\n**Les issues.** Le tableau recense toutes les issues : la ligne donne la couleur du premier tour, la colonne celle du second tour.\n\n$$\\begin{array}{|c|c|c|c|} \\hline \\text{1er / 2e} & \\text{B} & \\text{J} & \\text{R} \\\\ \\hline \\text{B} & \\text{BB} & \\text{BJ} & \\text{BR} \\\\ \\hline \\text{J} & \\text{JB} & \\text{JJ} & \\text{JR} \\\\ \\hline \\text{R} & \\text{RB} & \\text{RJ} & \\text{RR} \\\\ \\hline \\end{array}$$\n\n**Les gains.** Deux fois la même couleur : une peluche. Une fois bleu et une fois jaune, dans n'importe quel ordre : un ballon. Une seule fois rouge : un bonbon.\n\n**Le nombre de joueurs.**\n\n$$\\begin{array}{|c|c|} \\hline \\text{Heure} & \\text{Joueurs} \\\\ \\hline 14\\text{ h} & 21 \\\\ \\hline 15\\text{ h} & 34 \\\\ \\hline 16\\text{ h} & 44 \\\\ \\hline 17\\text{ h} & 26 \\\\ \\hline \\end{array}$$\n\nÀ 16 h, le quart des joueurs étaient des adultes. Un tour de roue dure environ 20 secondes, et le stand ferme à 18 h. Les joueurs ne paient pas : la roue est offerte par le comité des fêtes, qui a acheté les lots chez un commerçant du quartier. Chaque joueur ne joue qu'une seule partie, et les deux tours d'une partie se font l'un après l'autre, sans pause. Les bonbons sont rangés dans un grand bocal près de la roue.",
+  "image": null,
+  "duree_estimee_min": 20,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Combien de joueurs de plus la roue a-t-elle eus à 16 h qu'à 14 h ?",
+      "type": "numerique",
+      "answer": {
+        "value": 23,
+        "unit": "joueurs",
+        "accepted": [
+          "23 joueurs",
+          "vingt-trois"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "D'après le tableau des joueurs, il y a eu 44 joueurs à 16 h et 21 joueurs à 14 h.",
+        "$44 - 21 = 23$ : il y a eu **23 joueurs** de plus à 16 h."
+      ],
+      "hint": "Lis les deux lignes du tableau des joueurs, puis fais une soustraction."
+    },
+    {
+      "key": "q2",
+      "skill_id": "C004",
+      "statement": "Combien d'adultes ont joué à 16 h ?",
+      "type": "numerique",
+      "answer": {
+        "value": 11,
+        "unit": "adultes",
+        "accepted": [
+          "11 adultes",
+          "onze"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "À 16 h, il y a eu 44 joueurs, et le quart étaient des adultes.",
+        "$44 \\div 4 = 11$ : **11 adultes** ont joué à 16 h."
+      ],
+      "hint": "Le quart d'un nombre, c'est ce nombre divisé par 4."
+    },
+    {
+      "key": "q3",
+      "skill_id": "L016",
+      "statement": "Complète : un joueur a ... chances sur 9 de gagner un bonbon. Quel nombre manque ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4
+      },
+      "points": 2,
+      "solution_steps": [
+        "On gagne un bonbon avec une seule fois rouge : BR, JR, RB et RJ. RR a deux fois rouge : il donne une peluche.",
+        "Cela fait 4 issues sur les 9 du tableau : **4 chances sur 9**."
+      ],
+      "hint": "Dans le tableau, cherche les cases qui contiennent la lettre R une seule fois."
+    },
+    {
+      "key": "q4",
+      "skill_id": "L016",
+      "statement": "Complète : un joueur a ... chances sur 9 de gagner une peluche. Quel nombre manque ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3
+      },
+      "points": 3,
+      "solution_steps": [
+        "On gagne une peluche avec deux fois la même couleur : BB, JJ et RR.",
+        "Cela fait 3 issues sur 9 : **3 chances sur 9**."
+      ],
+      "hint": "Cherche les cases du tableau où les deux lettres sont les mêmes."
+    },
+    {
+      "key": "q5",
+      "skill_id": "L016",
+      "statement": "Tom dit : « Pour le ballon, il n'y a qu'une issue, BJ. J'ai donc 1 chance sur 9 de gagner un ballon. » Quelle phrase est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Tom a raison : un bleu et un jaune, c'est une seule issue.",
+          "misconception": "L'élève mélange l'ordre des tours : BJ (bleu puis jaune) et JB (jaune puis bleu) sont deux cases différentes du tableau."
+        },
+        {
+          "key": "b",
+          "text": "Tom a tort : il y a 2 chances sur 9, avec les issues BJ et JB.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Tom a tort : il y a 2 chances sur 6, car on ne compte pas les issues de deux fois la même couleur.",
+          "misconception": "Les issues BB, JJ et RR font partie des 9 issues : on ne peut pas les retirer du total."
+        },
+        {
+          "key": "d",
+          "text": "Tom a tort : il y a 1 chance sur 2, car soit on obtient ces deux couleurs, soit on ne les obtient pas.",
+          "misconception": "Deux possibilités ne veulent pas dire deux chances égales : il faut compter les issues du tableau."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "On gagne un ballon avec un bleu et un jaune, dans n'importe quel ordre.",
+        "Bleu au premier tour puis jaune au second, c'est l'issue BJ ; jaune puis bleu, c'est l'issue JB : ce sont deux issues différentes du tableau.",
+        "Il y a donc 2 chances sur 9 de gagner un ballon : c'est la réponse **b**."
+      ],
+      "hint": "Dans le tableau, la case de la ligne J et de la colonne B compte-t-elle ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+}
