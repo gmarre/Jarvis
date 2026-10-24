@@ -1,0 +1,121 @@
+{
+  "id": "SX-C031-05",
+  "skill_id": "C031",
+  "skill_ids": [
+    "C031",
+    "A012",
+    "B008"
+  ],
+  "school_level": "CM2",
+  "title": "La fête des pizzas",
+  "contexte": "Pour la fête de fin d'année, l'école commande des pizzas. Chaque pizza est coupée en 8 parts égales, et chaque élève mange 3 parts, c'est-à-dire $\\frac{3}{8}$ de pizza.\n\nLes élèves sont 24 en CE2, 29 en CM1 et 21 en CM2. Ils s'installent à des tables de 5 places dans la cour. Les pizzas sont livrées à 12 h 15 par la pizzeria du quartier, et chaque pizza coûte 12 €. Les parents d'élèves installent les tables, et les enseignants mangent après les enfants.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A012",
+      "statement": "Dans quelle classe le nombre d'élèves est-il un multiple de 8 ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "En CE2",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "En CM1",
+          "misconception": "L'élève voit que 29 est proche de 32 = 8 × 4 et croit qu'il est dans la table de 8 ; 29 est entre 24 et 32, ce n'est pas un multiple de 8."
+        },
+        {
+          "key": "c",
+          "text": "En CM2",
+          "misconception": "L'élève confond avec la table de 7 ou de 3 : 21 = 3 × 7, mais 21 n'est pas dans la table de 8."
+        },
+        {
+          "key": "d",
+          "text": "Dans aucune classe",
+          "misconception": "L'élève oublie que 8 × 3 = 24."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les multiples de 8 proches : 16, 24, 32.",
+        "24 = 8 × 3 est un multiple de 8. 21 n'en est pas (8 × 2 = 16, 8 × 3 = 24), et 29 non plus (8 × 3 = 24, 8 × 4 = 32).",
+        "C'est la classe de **CE2**, avec 24 élèves."
+      ],
+      "hint": "Récite la table de 8 autour de 20 et de 30."
+    },
+    {
+      "key": "q2",
+      "skill_id": "C031",
+      "statement": "Quelle quantité de pizza les élèves de CM2 mangent-ils en tout ? Écris-la sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "63/8",
+        "accepted": [
+          "63 / 8",
+          "63/8 de pizza",
+          "63/8 pizza",
+          "63/8 pizzas",
+          "126/16"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Chaque élève mange $\\frac{3}{8}$ de pizza, et il y a 21 élèves en CM2.",
+        "21 × $\\frac{3}{8}$ = $\\frac{63}{8}$, car 21 × 3 = 63 huitièmes.",
+        "Les CM2 mangent **63/8 de pizza**, c'est-à-dire 7 pizzas et 7 parts."
+      ],
+      "hint": "Combien de huitièmes de pizza mangent les élèves de CM2 ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "B008",
+      "statement": "Combien de tables faut-il, au minimum, pour installer les 29 élèves de CM1 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6,
+        "accepted": [
+          "6 tables",
+          "six",
+          "six tables"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On pose la division euclidienne de 29 par 5 : 5 × 5 = 25 et 29 − 25 = 4.",
+        "5 tables complètes installent 25 élèves ; il reste 4 élèves, qui ont besoin d'une table de plus.",
+        "Il faut **6 tables**."
+      ],
+      "hint": "Après 5 tables complètes, reste-t-il des élèves debout ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "C031",
+      "statement": "Combien de pizzas entières faut-il commander, au minimum, pour les élèves de CM1 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 11,
+        "accepted": [
+          "11 pizzas",
+          "onze",
+          "onze pizzas"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les 29 élèves de CM1 mangent chacun $\\frac{3}{8}$ de pizza : 29 × $\\frac{3}{8}$ = $\\frac{87}{8}$, car 29 × 3 = 87 huitièmes.",
+        "87 = 8 × 10 + 7 : c'est 10 pizzas entières et 7 parts de plus.",
+        "10 pizzas ne suffisent pas ; il faut commander **11 pizzas**."
+      ],
+      "hint": "Combien de parts mangent les CM1 ? Combien de pizzas entières cela fait-il ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Les fractions : « Calculer le produit d'un entier et d'une fraction »"
+}

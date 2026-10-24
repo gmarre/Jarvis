@@ -1,0 +1,123 @@
+{
+  "id": "SX-C031-03",
+  "skill_id": "C031",
+  "skill_ids": [
+    "C031",
+    "K039",
+    "D018"
+  ],
+  "school_level": "CM2",
+  "title": "L'atelier couture",
+  "contexte": "À l'atelier couture, les élèves coupent des morceaux de ruban pour décorer des sacs. Chaque morceau de ruban rouge mesure $\\frac{3}{4}$ de mètre ; chaque morceau de ruban vert mesure $\\frac{5}{8}$ de mètre.\n\nLe tableau donne le nombre de morceaux coupés par trois élèves.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Élève} & \\text{Rouges} & \\text{Verts} \\\\ \\hline \\text{Lina} & 6 & 4 \\\\ \\hline \\text{Hugo} & 3 & 12 \\\\ \\hline \\text{Inès} & 5 & 5 \\\\ \\hline \\end{array}$$\n\nLes rouleaux de ruban ont été offerts par la mercerie du quartier, qui ferme le lundi. Chaque élève décore un sac en tissu qu'il offrira à sa famille pour la fête de fin d'année, et la maîtresse coud les rubans à la machine.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Dans le tableau, combien de morceaux de ruban vert Hugo a-t-il coupés ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12,
+        "accepted": [
+          "12 morceaux",
+          "douze"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On cherche la ligne « Hugo », puis la colonne « Verts ».",
+        "La case où elles se croisent contient **12**."
+      ],
+      "hint": "Pose un doigt sur la ligne de Hugo et un autre sur la colonne des morceaux verts."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D018",
+      "statement": "Quelle est la longueur d'un morceau de ruban rouge, écrite avec une virgule ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.75,
+        "unit": "m",
+        "accepted": [
+          "0,75 m",
+          "0,75",
+          "0.75",
+          "0,75 mètre"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "$\\frac{3}{4}$ = $\\frac{75}{100}$, car 3 × 25 = 75 et 4 × 25 = 100.",
+        "$\\frac{75}{100}$, ce sont 75 centièmes : on écrit 0,75.",
+        "Un morceau de ruban rouge mesure **0,75 m**."
+      ],
+      "hint": "Écris d'abord la fraction avec 100 au dénominateur."
+    },
+    {
+      "key": "q3",
+      "skill_id": "C031",
+      "statement": "Quelle longueur de ruban vert Hugo a-t-il coupée en tout, en mètres ? Écris-la sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "60/8",
+        "accepted": [
+          "60 / 8",
+          "60/8 m",
+          "15/2",
+          "30/4",
+          "15/2 m",
+          "30/4 m",
+          "120/16"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Hugo a coupé 12 morceaux verts (tableau), de $\\frac{5}{8}$ de mètre chacun.",
+        "12 × $\\frac{5}{8}$ = $\\frac{60}{8}$, car 12 × 5 = 60 huitièmes.",
+        "Hugo a coupé **60/8 m** de ruban vert (on peut aussi écrire 15/2 m)."
+      ],
+      "hint": "Combien de huitièmes de mètre font tous les morceaux verts de Hugo ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "C031",
+      "statement": "Qui a coupé la plus grande longueur de ruban, en comptant le rouge et le vert : Lina ou Inès ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Inès",
+          "misconception": "L'élève ajoute les numérateurs sans mettre les fractions au même dénominateur : pour Inès 15 + 25 = 40, pour Lina 18 + 20 = 38."
+        },
+        {
+          "key": "b",
+          "text": "Elles ont coupé la même longueur.",
+          "misconception": "L'élève compte les morceaux (10 chacune) au lieu de leurs longueurs."
+        },
+        {
+          "key": "c",
+          "text": "Lina",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "On ne peut pas savoir sans mesurer.",
+          "misconception": "L'élève ne pense pas à calculer chaque longueur avec les fractions données."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Lina : 6 × $\\frac{3}{4}$ = $\\frac{18}{4}$ = $\\frac{36}{8}$ de rouge, et 4 × $\\frac{5}{8}$ = $\\frac{20}{8}$ de vert : $\\frac{56}{8}$ de mètre en tout.",
+        "Inès : 5 × $\\frac{3}{4}$ = $\\frac{15}{4}$ = $\\frac{30}{8}$ de rouge, et 5 × $\\frac{5}{8}$ = $\\frac{25}{8}$ de vert : $\\frac{55}{8}$ de mètre en tout.",
+        "$\\frac{56}{8}$ est plus grand que $\\frac{55}{8}$ : **Lina** a coupé la plus grande longueur, de $\\frac{1}{8}$ de mètre."
+      ],
+      "hint": "Écris toutes les longueurs en huitièmes de mètre avant de les ajouter."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Les fractions : « Calculer le produit d'un entier et d'une fraction »"
+}

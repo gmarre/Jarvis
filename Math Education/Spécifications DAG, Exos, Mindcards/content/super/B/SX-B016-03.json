@@ -1,0 +1,117 @@
+{
+  "id": "SX-B016-03",
+  "skill_id": "B016",
+  "skill_ids": [
+    "B016",
+    "K039",
+    "E027"
+  ],
+  "school_level": "CM2",
+  "title": "La chocolaterie",
+  "contexte": "M. Roux est chocolatier. Il range ses bouchées au chocolat dans des boîtes de 8 bouchées, toutes pleines. Le tableau donne le nombre de bouchées qu'il a fabriquées lundi et mardi.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Parfum} & \\text{Lundi} & \\text{Mardi} \\\\ \\hline \\text{Praliné} & 344 & 328 \\\\ \\hline \\text{Ganache} & 392 & 352 \\\\ \\hline \\text{Caramel} & 456 & 424 \\\\ \\hline \\end{array}$$\n\nPour fabriquer 8 bouchées, il faut 140 g de chocolat. Une boîte pleine pèse 268 g, dont 60 g d'emballage. Chaque boîte est fermée par un ruban doré, et M. Roux colle sur le couvercle une étiquette avec la date de fabrication. La boutique ouvre à 9 h 30, et M. Roux livre deux restaurants du quartier.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Dans le tableau, combien de bouchées au praliné M. Roux a-t-il fabriquées lundi ?",
+      "type": "numerique",
+      "answer": {
+        "value": 344,
+        "accepted": [
+          "344 bouchées"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On cherche la ligne « Praliné », puis la colonne « Lundi ».",
+        "La case où elles se croisent contient **344**."
+      ],
+      "hint": "Pose un doigt sur la ligne du praliné et un autre sur la colonne du lundi."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E027",
+      "statement": "Combien de grammes de chocolat faut-il pour fabriquer 40 bouchées ?",
+      "type": "numerique",
+      "answer": {
+        "value": 700,
+        "unit": "g",
+        "accepted": [
+          "700 g",
+          "700 grammes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Pour 8 bouchées, il faut 140 g de chocolat.",
+        "40 bouchées, c'est 5 fois plus que 8 bouchées, car 5 × 8 = 40.",
+        "Il faut 5 fois plus de chocolat : 5 × 140 = 700. Il faut **700 g** de chocolat."
+      ],
+      "hint": "Combien de fois 8 bouchées y a-t-il dans 40 bouchées ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "B016",
+      "statement": "Combien de boîtes M. Roux remplit-il avec les bouchées au praliné fabriquées lundi ?",
+      "type": "numerique",
+      "answer": {
+        "value": 43,
+        "accepted": [
+          "43 boîtes",
+          "quarante-trois"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Il a fabriqué 344 bouchées au praliné lundi (tableau). On divise 344 par 8.",
+        "Diviser par 8, c'est prendre la moitié, puis la moitié du résultat, puis de nouveau la moitié : 344, puis 172, puis 86, puis 43.",
+        "Il remplit **43 boîtes**. On vérifie : 8 × 43 = 344."
+      ],
+      "hint": "Diviser par 8, c'est prendre la moitié, puis la moitié, puis de nouveau la moitié."
+    },
+    {
+      "key": "q4",
+      "skill_id": "K039",
+      "statement": "Sur les deux jours, combien de bouchées M. Roux a-t-il fabriquées pour le parfum qu'il a le plus fabriqué ?",
+      "type": "numerique",
+      "answer": {
+        "value": 880,
+        "accepted": [
+          "880 bouchées"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Praliné : 344 + 328 = 672. Ganache : 392 + 352 = 744. Caramel : 456 + 424 = 880.",
+        "Le plus grand total est celui du caramel.",
+        "Il a fabriqué **880 bouchées** au caramel sur les deux jours."
+      ],
+      "hint": "Calcule le total de chaque parfum sur les deux jours."
+    },
+    {
+      "key": "q5",
+      "skill_id": "B016",
+      "statement": "Combien pèse une bouchée au chocolat, en grammes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 26,
+        "unit": "g",
+        "accepted": [
+          "26 g",
+          "26 grammes"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Une boîte pleine pèse 268 g, dont 60 g d'emballage : les 8 bouchées pèsent 268 − 60 = 208 g.",
+        "On divise 208 par 8 : la moitié de 208 est 104, la moitié de 104 est 52, la moitié de 52 est 26.",
+        "Une bouchée pèse **26 g**. On vérifie : 8 × 26 = 208."
+      ],
+      "hint": "Que pèsent les 8 bouchées sans l'emballage ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Le calcul mental : « Diviser un nombre entier par 4 ou par 8 »"
+}
