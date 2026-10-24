@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Super exercices, CP a 3e",
-    "total_super": 400
+    "total_super": 418
   },
   "super": [
     {
@@ -3814,6 +3814,218 @@
       "programme_ref": "Cycle 3, Cours moyen deuxième année, Les nombres entiers : « Déterminer tous les diviseurs d'un nombre entier inférieur ou égal à 30 »"
     },
     {
+      "id": "SX-A026-02",
+      "skill_id": "A026",
+      "skill_ids": [
+        "A026",
+        "K039",
+        "B008"
+      ],
+      "school_level": "CM2",
+      "title": "Les bouquets du fleuriste",
+      "contexte": "Mme Garnier est fleuriste. Ce matin, elle a reçu des fleurs, qu'elle a comptées dans le tableau.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Fleur} & \\text{Rouges} & \\text{Blanches} \\\\ \\hline \\text{Roses} & 9 & 5 \\\\ \\hline \\text{Tulipes} & 16 & 9 \\\\ \\hline \\text{Lys} & 15 & 12 \\\\ \\hline \\text{Iris} & 8 & 9 \\\\ \\hline \\end{array}$$\n\nPour chaque sorte de fleur, elle veut faire des bouquets tous identiques, avec toutes les fleurs de cette sorte, rouges et blanches mélangées. Elle ne veut ni un seul grand bouquet, ni de bouquet d'une seule fleur. Un bouquet de roses se vend 15 € ; la boutique ouvre à 9 h, et chaque bouquet est emballé dans du papier de soie, noué avec un ruban de la couleur des fleurs.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "Combien de tulipes Mme Garnier a-t-elle reçues, rouges et blanches ensemble ?",
+          "type": "numerique",
+          "answer": {
+            "value": 25,
+            "accepted": [
+              "25 tulipes",
+              "vingt-cinq"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Tableau : 16 tulipes rouges et 9 tulipes blanches.",
+            "16 + 9 = 25 : elle a reçu **25 tulipes**."
+          ],
+          "hint": "Ajoute les deux cases de la ligne des tulipes."
+        },
+        {
+          "key": "q2",
+          "skill_id": "B008",
+          "statement": "Si Mme Garnier faisait le plus possible de bouquets de 4 roses, combien de roses lui resterait-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2,
+            "accepted": [
+              "2 roses",
+              "deux",
+              "deux roses"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Il y a 9 + 5 = 14 roses (tableau).",
+            "On pose la division euclidienne de 14 par 4 : 4 × 3 = 12 et 14 − 12 = 2.",
+            "Elle aurait 3 bouquets complets, et il resterait **2 roses**."
+          ],
+          "hint": "Combien de fois 4 dans le nombre de roses, et que reste-t-il ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "A026",
+          "statement": "Écris tous les diviseurs du nombre de roses que Mme Garnier a reçues, séparés par des points-virgules.",
+          "type": "texte",
+          "answer": {
+            "value": "1 ; 2 ; 7 ; 14",
+            "forme": "solutions"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Elle a reçu 9 + 5 = 14 roses.",
+            "On cherche les produits égaux à 14 : 1 × 14 et 2 × 7. 3, 4, 5 et 6 ne divisent pas 14.",
+            "Les diviseurs de 14 sont **1 ; 2 ; 7 ; 14**."
+          ],
+          "hint": "Cherche tous les produits de deux nombres entiers qui donnent le nombre de roses."
+        },
+        {
+          "key": "q4",
+          "skill_id": "A026",
+          "statement": "Pour quelle sorte de fleur Mme Garnier ne peut-elle pas faire de bouquets en respectant ses règles ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Les iris",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "Les roses",
+              "misconception": "L'élève ne lit que la colonne des fleurs blanches : 5 roses blanches ne se partagent pas en bouquets égaux d'au moins 2 fleurs ; il faut toutes les roses, 14 = 2 × 7."
+            },
+            {
+              "key": "c",
+              "text": "Les tulipes",
+              "misconception": "L'élève croit qu'un nombre impair ne se partage jamais en bouquets égaux : 25 = 5 × 5, cinq bouquets de 5 tulipes."
+            },
+            {
+              "key": "d",
+              "text": "Les lys",
+              "misconception": "L'élève ne cherche que des bouquets de 2 fleurs : 27 est impair, mais 27 = 3 × 9, trois bouquets de 9 lys ou neuf bouquets de 3."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Totaux : roses 14, tulipes 25, lys 15 + 12 = 27, iris 8 + 9 = 17.",
+            "Ni un seul bouquet, ni des bouquets d'une seule fleur : il faut un diviseur du total autre que 1 et que le total lui-même.",
+            "Roses 14 : bouquets de 2 ou de 7. Tulipes 25 : bouquets de 5. Lys 27 : bouquets de 3 ou de 9. Iris 17 : 17 n'a que deux diviseurs, 1 et 17.",
+            "C'est impossible pour **les iris**."
+          ],
+          "hint": "Calcule le total de chaque sorte de fleur, puis cherche ses diviseurs."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Les nombres entiers : « Déterminer tous les diviseurs d'un nombre entier inférieur ou égal à 30 »"
+    },
+    {
+      "id": "SX-A026-03",
+      "skill_id": "A026",
+      "skill_ids": [
+        "A026",
+        "G020",
+        "D021"
+      ],
+      "school_level": "CM2",
+      "title": "Les tours de Malo",
+      "contexte": "Malo a 26 petits cubes, tous identiques. Il les a tous utilisés pour construire l'assemblage dessiné ci-dessous. Tous les petits cubes qu'on ne voit pas sur le dessin sont bien là : aucun ne manque à l'intérieur ni derrière.\n\nIl défait ensuite l'assemblage et veut faire, avec ses 26 petits cubes, des tours qui ont toutes le même nombre de cubes. Il ne veut ni une seule grande tour, ni de tour d'un seul cube.\n\nAu magasin de jouets, un petit cube coûte 0,45 €. Chaque petit cube a une arête de 3 cm.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 162.062 162.062\" width=\"162.062\" height=\"162.062\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Assemblage de petits cubes identiques en perspective, posé sur une table</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"36.0,126.0 70.0,126.0 70.0,92.0 36.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"36.0,92.0 70.0,92.0 82.1,80.0 48.1,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,126.0 82.1,114.0 82.1,80.0 70.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"36.0,92.0 70.0,92.0 70.0,58.0 36.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"36.0,58.0 70.0,58.0 82.1,46.0 48.1,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,92.0 82.1,80.0 82.1,46.0 70.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"36.0,58.0 70.0,58.0 70.0,24.0 36.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"36.0,24.0 70.0,24.0 82.1,12.0 48.1,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,58.0 82.1,46.0 82.1,12.0 70.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,126.0 104.0,126.0 104.0,92.0 70.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,92.0 104.0,92.0 116.1,80.0 82.1,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"104.0,126.0 116.1,114.0 116.1,80.0 104.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,92.0 104.0,92.0 104.0,58.0 70.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,58.0 104.0,58.0 116.1,46.0 82.1,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"104.0,92.0 116.1,80.0 116.1,46.0 104.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,58.0 104.0,58.0 104.0,24.0 70.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,24.0 104.0,24.0 116.1,12.0 82.1,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"104.0,58.0 116.1,46.0 116.1,12.0 104.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"104.0,126.0 138.0,126.0 138.0,92.0 104.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"104.0,92.0 138.0,92.0 150.1,80.0 116.1,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"138.0,126.0 150.1,114.0 150.1,80.0 138.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"104.0,92.0 138.0,92.0 138.0,58.0 104.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"104.0,58.0 138.0,58.0 150.1,46.0 116.1,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"138.0,92.0 150.1,80.0 150.1,46.0 138.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"104.0,58.0 138.0,58.0 138.0,24.0 104.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"104.0,24.0 138.0,24.0 150.1,12.0 116.1,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"138.0,58.0 150.1,46.0 150.1,12.0 138.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,138.0 58.0,138.0 58.0,104.0 24.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,104.0 58.0,104.0 70.0,92.0 36.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,138.0 70.0,126.0 70.0,92.0 58.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,104.0 58.0,104.0 58.0,70.0 24.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,70.0 58.0,70.0 70.0,58.0 36.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,104.0 70.0,92.0 70.0,58.0 58.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,70.0 58.0,70.0 58.0,36.0 24.0,36.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,36.0 58.0,36.0 70.0,24.0 36.0,24.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,70.0 70.0,58.0 70.0,24.0 58.0,36.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,138.0 92.0,138.0 92.0,104.0 58.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,104.0 92.0,104.0 104.0,92.0 70.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,138.0 104.0,126.0 104.0,92.0 92.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,104.0 92.0,104.0 92.0,70.0 58.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,70.0 92.0,70.0 104.0,58.0 70.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,104.0 104.0,92.0 104.0,58.0 92.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,70.0 92.0,70.0 92.0,36.0 58.0,36.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,36.0 92.0,36.0 104.0,24.0 70.0,24.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,70.0 104.0,58.0 104.0,24.0 92.0,36.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,138.0 126.0,138.0 126.0,104.0 92.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,104.0 126.0,104.0 138.0,92.0 104.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,138.0 138.0,126.0 138.0,92.0 126.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,104.0 126.0,104.0 126.0,70.0 92.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,70.0 126.0,70.0 138.0,58.0 104.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,104.0 138.0,92.0 138.0,58.0 126.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,70.0 126.0,70.0 126.0,36.0 92.0,36.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,36.0 126.0,36.0 138.0,24.0 104.0,24.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,70.0 138.0,58.0 138.0,24.0 126.0,36.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,150.1 46.0,150.1 46.0,116.1 12.0,116.1\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,116.1 46.0,116.1 58.0,104.0 24.0,104.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,150.1 58.0,138.0 58.0,104.0 46.0,116.1\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,116.1 46.0,116.1 46.0,82.1 12.0,82.1\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,82.1 46.0,82.1 58.0,70.0 24.0,70.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,116.1 58.0,104.0 58.0,70.0 46.0,82.1\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,82.1 46.0,82.1 46.0,48.1 12.0,48.1\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,48.1 46.0,48.1 58.0,36.0 24.0,36.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,82.1 58.0,70.0 58.0,36.0 46.0,48.1\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,150.1 80.0,150.1 80.0,116.1 46.0,116.1\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,116.1 80.0,116.1 92.0,104.0 58.0,104.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,150.1 92.0,138.0 92.0,104.0 80.0,116.1\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,116.1 80.0,116.1 80.0,82.1 46.0,82.1\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,82.1 80.0,82.1 92.0,70.0 58.0,70.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,116.1 92.0,104.0 92.0,70.0 80.0,82.1\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,82.1 80.0,82.1 80.0,48.1 46.0,48.1\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,48.1 80.0,48.1 92.0,36.0 58.0,36.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,82.1 92.0,70.0 92.0,36.0 80.0,48.1\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,150.1 114.0,150.1 114.0,116.1 80.0,116.1\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,116.1 114.0,116.1 126.0,104.0 92.0,104.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"114.0,150.1 126.0,138.0 126.0,104.0 114.0,116.1\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,116.1 114.0,116.1 114.0,82.1 80.0,82.1\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,82.1 114.0,82.1 126.0,70.0 92.0,70.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"114.0,116.1 126.0,104.0 126.0,70.0 114.0,82.1\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg>",
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G020",
+          "statement": "Combien de petits cubes de l'assemblage sont posés directement sur la table ?",
+          "type": "numerique",
+          "answer": {
+            "value": 9,
+            "accepted": [
+              "9 cubes",
+              "9 petits cubes",
+              "neuf",
+              "neuf cubes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les cubes posés sur la table forment l'étage du bas.",
+            "L'étage du bas est complet, même si on n'en voit qu'une partie : il a 3 rangées de 3 cubes.",
+            "3 × 3 = 9 : **9 petits cubes** sont posés sur la table."
+          ],
+          "hint": "Compte les rangées de l'étage du bas, et les cubes de chaque rangée, même ceux qu'on ne voit pas."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D021",
+          "statement": "Malo achète le petit cube qui manque pour que son assemblage devienne un grand cube complet de 3 étages, et 5 petits cubes de rechange. Combien paie-t-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2.7,
+            "unit": "€",
+            "accepted": [
+              "2,70 €",
+              "2,70",
+              "2,7 €",
+              "2 € 70",
+              "2.70"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Sur le dessin, un seul petit cube manque, en haut, devant, à droite : avec les 5 cubes de rechange, Malo achète 1 + 5 = 6 cubes.",
+            "Un petit cube coûte 0,45 € : on pose 0,45 × 6. 45 × 6 = 270 centièmes, c'est-à-dire 2,70.",
+            "Malo va payer **2,70 €**."
+          ],
+          "hint": "Combien de petits cubes Malo achète-t-il en tout ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "A026",
+          "statement": "Écris tous les diviseurs du nombre de petits cubes de Malo, séparés par des points-virgules.",
+          "type": "texte",
+          "answer": {
+            "value": "1 ; 2 ; 13 ; 26",
+            "forme": "solutions"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Malo a 26 petits cubes.",
+            "26 = 1 × 26 = 2 × 13. Les nombres de 3 à 12 ne divisent pas 26.",
+            "Les diviseurs de 26 sont **1 ; 2 ; 13 ; 26**."
+          ],
+          "hint": "Cherche tous les produits de deux nombres entiers égaux à ce nombre."
+        },
+        {
+          "key": "q4",
+          "skill_id": "A026",
+          "statement": "Avec tous ses petits cubes, combien de tours de même taille Malo peut-il faire, en respectant ses règles ? Écris toutes les possibilités, séparées par des points-virgules.",
+          "type": "texte",
+          "answer": {
+            "value": "2 ; 13",
+            "forme": "solutions"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le nombre de tours multiplié par le nombre de cubes par tour doit donner 26 : le nombre de tours est un diviseur de 26.",
+            "Diviseurs de 26 : 1, 2, 13, 26. Une seule tour ne convient pas : 1 est exclu. Des tours d'un seul cube ne conviennent pas : 26 tours sont exclues.",
+            "Malo peut faire **2 tours** (de 13 cubes) **ou 13 tours** (de 2 cubes) : 2 ; 13."
+          ],
+          "hint": "Le nombre de tours doit diviser le nombre de cubes. Lesquels respectent les deux règles ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Les nombres entiers : « Déterminer tous les diviseurs d'un nombre entier inférieur ou égal à 30 »"
+    },
+    {
       "id": "SX-A027-01",
       "skill_id": "A027",
       "skill_ids": [
@@ -3919,6 +4131,115 @@
             "Ils repartiront ensemble dans **40 minutes**. Attention : 8 × 10 = 80 est aussi un multiple commun, mais pas le plus petit."
           ],
           "hint": "Écris les premiers multiples de 8 et ceux de 10."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Les nombres entiers : « Déterminer les diviseurs communs à deux nombres entiers inférieurs ou égaux à 30 »"
+    },
+    {
+      "id": "SX-A027-02",
+      "skill_id": "A027",
+      "skill_ids": [
+        "A027",
+        "P015",
+        "D004"
+      ],
+      "school_level": "CM2",
+      "title": "La décoration du couloir",
+      "contexte": "Les CM2 décorent le couloir de l'école, qui mesure 15 m de long.\n\n**Les frises.** Sur le même mur, ils collent deux frises l'une au-dessus de l'autre, à partir du même bord. La frise des étoiles répète un motif de 5 cm de long ; la frise des lunes répète un motif de 11 cm de long. Les motifs se suivent sans espace.\n\n**Les bandes de papier.** Ils ont deux bandes de papier doré, l'une de 12 dm, l'autre de 27 dm. Ils veulent les couper en morceaux qui ont tous la même longueur, un nombre entier de décimètres, sans aucune chute.\n\nCe matin, ils ont déjà collé 4,85 m de frise des étoiles le long du couloir, à partir du bord.",
+      "image": null,
+      "duree_estimee_min": 15,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P015",
+          "statement": "Quelle est la longueur du couloir, en centimètres ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1500,
+            "unit": "cm",
+            "accepted": [
+              "1 500 cm",
+              "1500 cm",
+              "1 500 centimètres",
+              "1 500"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "1 m = 100 cm.",
+            "Le couloir mesure 15 m : 15 × 100 = 1 500.",
+            "Le couloir mesure **1 500 cm**."
+          ],
+          "hint": "Combien de centimètres y a-t-il dans 1 m ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "D004",
+          "statement": "Combien de mètres de frise des étoiles reste-t-il à coller pour arriver au bout du couloir ?",
+          "type": "numerique",
+          "answer": {
+            "value": 10.15,
+            "unit": "m",
+            "accepted": [
+              "10,15 m",
+              "10,15",
+              "10 m 15 cm",
+              "10.15",
+              "10,15 mètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le couloir mesure 15 m, et 4,85 m de frise sont déjà collés.",
+            "On pose la soustraction 15,00 − 4,85, en alignant les virgules : centièmes, 10 − 5 = 5, je retiens 1 ; dixièmes, 10 − (8 + 1) = 1, je retiens 1 ; unités, 15 − (4 + 1) = 10.",
+            "Il reste **10,15 m** de frise des étoiles à coller."
+          ],
+          "hint": "Écris 15 avec deux chiffres après la virgule avant de poser la soustraction."
+        },
+        {
+          "key": "q3",
+          "skill_id": "A027",
+          "statement": "À quelle distance du bord la fin d'un motif d'étoile et la fin d'un motif de lune tombent-elles ensemble pour la première fois ?",
+          "type": "numerique",
+          "answer": {
+            "value": 55,
+            "unit": "cm",
+            "accepted": [
+              "55 cm",
+              "55 centimètres",
+              "55cm"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Les motifs de lunes se terminent à 11, 22, 33, 44, 55… cm du bord : les multiples de 11.",
+            "Les motifs d'étoiles se terminent aux multiples de 5 : 11, 22, 33 et 44 n'en sont pas, mais 55 = 5 × 11 en est un.",
+            "Le plus petit multiple commun à 5 et à 11 est 55 : la première fois, c'est à **55 cm** du bord."
+          ],
+          "hint": "Écris les premiers multiples de 11, et cherche le premier qui est dans la table de 5."
+        },
+        {
+          "key": "q4",
+          "skill_id": "A027",
+          "statement": "Quelle est la plus grande longueur possible pour les morceaux de papier doré ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3,
+            "unit": "dm",
+            "accepted": [
+              "3 dm",
+              "3 décimètres",
+              "3dm"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "La longueur d'un morceau doit diviser 12 et diviser 27, pour qu'il n'y ait aucune chute.",
+            "Les diviseurs de 27 sont 1, 3, 9 et 27. Parmi eux, seuls 1 et 3 divisent 12 : 9 et 27 ne divisent pas 12.",
+            "Les diviseurs communs sont 1 et 3. La plus grande longueur est **3 dm** : 4 morceaux dans la bande de 12 dm, 9 dans celle de 27 dm."
+          ],
+          "hint": "Cherche les diviseurs de chaque longueur, puis ceux qu'elles ont en commun."
         }
       ],
       "review_status": "relu_agent",
@@ -6642,6 +6963,107 @@
       "programme_ref": "Cycle 3, Cours moyen deuxième année, Le calcul mental : « Diviser un nombre entier par 4 ou par 8 »"
     },
     {
+      "id": "SX-B016-02",
+      "skill_id": "B016",
+      "skill_ids": [
+        "B016",
+        "C004",
+        "P015"
+      ],
+      "school_level": "CM2",
+      "title": "Le grand pique-nique",
+      "contexte": "Pour la fin de l'année, l'école organise un grand pique-nique dans le parc. 296 élèves et adultes y participent.\n\nLes organisateurs installent des tables de 8 places : chaque table est complète. Ils ont acheté 216 bouteilles d'eau de 50 cL, vendues par packs de 4. Le tiers des bouteilles est mis au frais dans les glacières, le reste est posé sur les tables.\n\nLe parc ouvre à 10 h, et le pique-nique commence à midi. Chaque participant apporte son repas ; l'école fournit l'eau, les tables et les nappes.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "C004",
+          "statement": "Combien de bouteilles sont mises au frais dans les glacières ?",
+          "type": "numerique",
+          "answer": {
+            "value": 72,
+            "accepted": [
+              "72 bouteilles",
+              "soixante-douze"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le tiers de 216, c'est $\\frac{1}{3}$ de 216 : on partage 216 en 3 parts égales.",
+            "216 = 210 + 6 ; 210 ÷ 3 = 70 et 6 ÷ 3 = 2, donc une part vaut 72. On vérifie : 3 × 72 = 216.",
+            "**72 bouteilles** sont mises au frais."
+          ],
+          "hint": "Partage les bouteilles en 3 parts égales."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P015",
+          "statement": "Combien de litres d'eau y a-t-il dans un pack de 4 bouteilles ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2,
+            "unit": "L",
+            "accepted": [
+              "2 L",
+              "2 litres",
+              "2l",
+              "deux litres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "4 bouteilles de 50 cL : 4 × 50 = 200 cL.",
+            "1 L = 100 cL, donc 200 cL = 2 L.",
+            "Un pack contient **2 L** d'eau."
+          ],
+          "hint": "Combien de centilitres font 4 bouteilles ? Combien de centilitres dans 1 L ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "B016",
+          "statement": "Combien de packs d'eau les organisateurs ont-ils achetés ?",
+          "type": "numerique",
+          "answer": {
+            "value": 54,
+            "accepted": [
+              "54 packs",
+              "cinquante-quatre"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On divise 216 par 4 : on prend la moitié, puis la moitié du résultat.",
+            "La moitié de 216 est 108 ; la moitié de 108 est 54.",
+            "Ils ont acheté **54 packs**. On vérifie : 4 × 54 = 216."
+          ],
+          "hint": "Diviser par 4, c'est prendre la moitié de la moitié."
+        },
+        {
+          "key": "q4",
+          "skill_id": "B016",
+          "statement": "Combien de tables les organisateurs ont-ils installées ?",
+          "type": "numerique",
+          "answer": {
+            "value": 37,
+            "accepted": [
+              "37 tables",
+              "trente-sept"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Toutes les tables sont complètes : on divise 296 par 8.",
+            "Diviser par 8, c'est prendre la moitié, puis la moitié du résultat, puis de nouveau la moitié : 296, puis 148, puis 74, puis 37.",
+            "Ils ont installé **37 tables**. On vérifie : 8 × 37 = 296."
+          ],
+          "hint": "Diviser par 8, c'est prendre la moitié, puis la moitié du résultat, puis de nouveau la moitié."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen deuxième année, Le calcul mental : « Diviser un nombre entier par 4 ou par 8 »"
+    },
+    {
       "id": "SX-B017-01",
       "skill_id": "B017",
       "skill_ids": [
@@ -7051,6 +7473,315 @@
             "Attention : soustraire les exposants dans l'autre sens, −14 − (−10) = −4, donnerait 10⁻⁴, un nombre plus petit que 1 : impossible, puisque l'atome contient le noyau."
           ],
           "hint": "Exposant du nombre divisé moins exposant du diviseur."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances, Objectifs d'apprentissage : « Multiplier et diviser des puissances. »"
+    },
+    {
+      "id": "SX-B023-02",
+      "skill_id": "B023",
+      "skill_ids": [
+        "B023",
+        "A032",
+        "E039"
+      ],
+      "school_level": "3e",
+      "title": "Les photos de la sortie",
+      "contexte": "Après la sortie au parc scientifique, les 25 élèves de 3e A rassemblent leurs photos sur le serveur du collège. Les tailles des fichiers sont données en octets.\n\nUne photo occupe 4 × 10⁶ octets, et une minute de vidéo 2,5 × 10⁸ octets.\nLe serveur du collège, vide pour l'instant, peut stocker 2 × 10¹² octets.\nLa clé USB de Nora a une capacité de 32 Go ; elle est déjà remplie à 25 %.\n\nChaque élève a pris 120 photos. Le car est rentré au collège à 18 h 30.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "A032",
+          "statement": "Combien d'octets la clé de Nora peut-elle contenir en tout ? Écris ce nombre en chiffres.",
+          "type": "numerique",
+          "answer": {
+            "value": 32000000000,
+            "unit": "octets",
+            "accepted": [
+              "32 000 000 000",
+              "32 000 000 000 octets",
+              "32000000000 octets"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le préfixe giga signifie un milliard : 1 Go = 10⁹ octets = 1 000 000 000 octets.",
+            "32 Go = 32 × 1 000 000 000 octets.",
+            "La clé contient **32 000 000 000 octets**."
+          ],
+          "hint": "Que signifie le préfixe giga ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "E039",
+          "statement": "Combien de gigaoctets restent libres sur la clé de Nora ?",
+          "type": "numerique",
+          "answer": {
+            "value": 24,
+            "unit": "Go",
+            "accepted": [
+              "24 Go",
+              "24 gigaoctets"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La clé est remplie à 25 % : il reste 100 % − 25 % = 75 % de libre.",
+            "75 % de 32 Go : $32 \\times 0{,}75 = 24$.",
+            "Il reste **24 Go** de libre."
+          ],
+          "hint": "Quel pourcentage de la clé reste libre ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "B023",
+          "statement": "Combien de photos le serveur vide peut-il contenir ? Ce nombre s'écrit 5 × 10ⁿ : que vaut n ?",
+          "type": "numerique",
+          "answer": {
+            "value": 5,
+            "accepted": [
+              "n = 5"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On divise la capacité du serveur par la taille d'une photo : (2 × 10¹²) ÷ (4 × 10⁶).",
+            "On divise les nombres entre eux et les puissances de 10 entre elles : 2 ÷ 4 = 0,5 et 10¹² ÷ 10⁶ = 10¹²⁻⁶ = 10⁶.",
+            "Le quotient vaut 0,5 × 10⁶. Or 0,5 = 5 × 10⁻¹ : 0,5 × 10⁶ = 5 × 10⁻¹ × 10⁶ = 5 × 10⁵.",
+            "Le serveur peut contenir 5 × 10⁵ photos : **n = 5**."
+          ],
+          "hint": "Divise d'abord 2 par 4, puis 10¹² par 10⁶, et regarde si l'écriture obtenue a bien la forme demandée."
+        },
+        {
+          "key": "q4",
+          "skill_id": "B023",
+          "statement": "Les photos des 25 élèves sont copiées sur le serveur. Quelle fraction de sa capacité occupent-elles ? Donne-la en écriture décimale.",
+          "type": "numerique",
+          "answer": {
+            "value": 0.006,
+            "accepted": [
+              "0,006",
+              "6/1000",
+              "6/1 000"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Nombre de photos : 25 × 120 = 3 000 = 3 × 10³.",
+            "Place occupée : 3 × 10³ × 4 × 10⁶ = 12 × 10³⁺⁶ = 12 × 10⁹ octets.",
+            "Fraction de la capacité : (12 × 10⁹) ÷ (2 × 10¹²) = 6 × 10⁹⁻¹² = 6 × 10⁻³.",
+            "6 × 10⁻³ = 6 × 0,001 = **0,006**."
+          ],
+          "hint": "Calcule d'abord la place occupée par toutes les photos, en octets."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances, Objectifs d'apprentissage : « Multiplier et diviser des puissances. »"
+    },
+    {
+      "id": "SX-B023-03",
+      "skill_id": "B023",
+      "skill_ids": [
+        "B023",
+        "P027",
+        "C035"
+      ],
+      "school_level": "3e",
+      "title": "Les bactéries du yaourt",
+      "contexte": "En SVT, la classe étudie la fabrication du yaourt. Dans du lait maintenu à 43 °C, chaque bactérie se divise en deux toutes les 30 minutes : le nombre de bactéries d'un tube double toutes les 30 minutes.\n\nÀ 8 h 00, au début de l'expérience, le tube contient 2⁶ bactéries. On admet que les trois quarts de ces bactéries sont des lactobacilles, et les autres des streptocoques.\n\nLa classe compte 28 élèves, répartis en 7 groupes, et chaque groupe suit son propre tube.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P027",
+          "statement": "À quelle heure le tube contient-il 2⁶ × 2⁵ bactéries ?",
+          "type": "texte",
+          "answer": {
+            "value": "10 h 30",
+            "accepted": [
+              "10h30",
+              "10:30",
+              "10 h 30 min",
+              "10 heures 30",
+              "10 heures et demie",
+              "à 10 h 30"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "2⁶ × 2⁵ = 2⁶ × 2 × 2 × 2 × 2 × 2 : le nombre de bactéries a doublé 5 fois depuis 8 h 00.",
+            "Chaque doublement dure 30 minutes : 5 × 30 = 150 min, soit 2 h 30 min.",
+            "8 h 00 + 2 h 30 min : le tube contient ce nombre de bactéries à **10 h 30**."
+          ],
+          "hint": "Combien de fois le nombre de bactéries a-t-il doublé ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "C035",
+          "statement": "Combien de lactobacilles le tube contient-il à 8 h 00 ?",
+          "type": "numerique",
+          "answer": {
+            "value": 48,
+            "unit": "lactobacilles",
+            "accepted": [
+              "48 lactobacilles",
+              "48 bactéries",
+              "quarante-huit"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "À 8 h 00, le tube contient 2⁶ = 64 bactéries.",
+            "Les trois quarts de 64 : $\\frac{3}{4} \\times 64 = 3 \\times 16 = 48$.",
+            "Le tube contient **48 lactobacilles**."
+          ],
+          "hint": "Calcule d'abord la valeur de 2⁶."
+        },
+        {
+          "key": "q3",
+          "skill_id": "B023",
+          "statement": "À 8 h 30, le tube contient 2⁷ bactéries ; à 14 h 00, il en contient 2¹⁸. Combien de fois plus de bactéries y a-t-il à 14 h 00 qu'à 8 h 30 ? Ce nombre s'écrit 2ⁿ : que vaut n ?",
+          "type": "numerique",
+          "answer": {
+            "value": 11,
+            "accepted": [
+              "n = 11"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On cherche le quotient 2¹⁸ ÷ 2⁷.",
+            "2¹⁸ ÷ 2⁷ = 2¹⁸⁻⁷ = 2¹¹ : on soustrait les exposants (7 des 18 facteurs 2 se simplifient).",
+            "Il y a 2¹¹ fois plus de bactéries : **n = 11**."
+          ],
+          "hint": "Diviser des puissances d'un même nombre : que fait-on des exposants ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "B023",
+          "statement": "À 14 h 00, pour les desserts de la cantine, on répartit les 2¹⁸ bactéries du tube, en parts égales, dans 4⁴ pots de lait. Chaque pot reçoit 2ⁿ bactéries : que vaut n ?",
+          "type": "numerique",
+          "answer": {
+            "value": 10,
+            "accepted": [
+              "n = 10"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Les deux puissances n'ont pas la même base : on écrit 4 = 2 × 2 = 2².",
+            "4⁴ = 2² × 2² × 2² × 2² = 2⁸.",
+            "Chaque pot reçoit 2¹⁸ ÷ 2⁸ = 2¹⁸⁻⁸ = 2¹⁰ bactéries.",
+            "Donc **n = 10**."
+          ],
+          "hint": "Écris 4 comme une puissance de 2."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances, Objectifs d'apprentissage : « Multiplier et diviser des puissances. »"
+    },
+    {
+      "id": "SX-B023-04",
+      "skill_id": "B023",
+      "skill_ids": [
+        "B023",
+        "L003",
+        "P020"
+      ],
+      "school_level": "3e",
+      "title": "Le cadenas et le digicode",
+      "contexte": "Au club de robotique, les élèves étudient la sécurité des codes.\n\nLe casier du club est fermé par un cadenas à 3 molettes ; chaque molette porte les chiffres de 0 à 9 : il y a 10³ codes possibles.\nLe téléphone de Lou se déverrouille avec un code à 4 chiffres : il y a 10⁴ codes possibles.\nLa porte de la salle s'ouvre avec un digicode à 6 chiffres : il y a 10⁶ codes possibles.\n\nPour un code, chaque code possible a la même probabilité d'être le bon. Le robot du club peut essayer les codes du cadenas un par un, à raison d'un code toutes les 9 secondes. Le club compte 15 membres.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "L003",
+          "statement": "Lou essaie au hasard un seul code sur le cadenas. Quelle est la probabilité que ce ne soit pas le bon code ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.999,
+            "accepted": [
+              "999/1000",
+              "999/1 000",
+              "99,9 %"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Il y a $10^3 = 1\\,000$ codes, tous de même probabilité, et un seul est le bon : la probabilité de tomber sur le bon code est $\\frac{1}{1\\,000} = 0{,}001$.",
+            "« Ne pas tomber sur le bon code » est l'évènement contraire : sa probabilité est 1 − 0,001 = 0,999.",
+            "La probabilité est **0,999**."
+          ],
+          "hint": "Calcule d'abord la probabilité de tomber sur le bon code."
+        },
+        {
+          "key": "q2",
+          "skill_id": "P020",
+          "statement": "Combien de minutes faut-il au robot pour essayer tous les codes du cadenas ?",
+          "type": "numerique",
+          "answer": {
+            "value": 150,
+            "unit": "min",
+            "accepted": [
+              "150 min",
+              "150 minutes",
+              "2 h 30 min",
+              "2 h 30"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Il y a 1 000 codes, et le robot en essaie un toutes les 9 secondes : $1\\,000 \\times 9 = 9\\,000$ secondes.",
+            "1 min = 60 s : $9\\,000 \\div 60 = 150$.",
+            "Il faut **150 minutes** au robot, soit 2 h 30 min."
+          ],
+          "hint": "Calcule d'abord la durée en secondes."
+        },
+        {
+          "key": "q3",
+          "skill_id": "B023",
+          "statement": "Combien de fois plus de codes le digicode a-t-il que le téléphone de Lou ? Ce nombre s'écrit 10ⁿ : que vaut n ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2,
+            "accepted": [
+              "n = 2"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "On cherche le quotient 10⁶ ÷ 10⁴.",
+            "10⁶ ÷ 10⁴ = 10⁶⁻⁴ = 10².",
+            "Le digicode a 10² = 100 fois plus de codes : **n = 2**."
+          ],
+          "hint": "Diviser des puissances de 10 : que fait-on des exposants ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "B023",
+          "statement": "Le robot du club essaie au hasard 10³ codes différents sur le digicode. Quelle est la probabilité que le bon code soit parmi ceux qu'il a essayés ? Elle s'écrit 10ⁿ : que vaut n ?",
+          "type": "numerique",
+          "answer": {
+            "value": -3,
+            "accepted": [
+              "n = −3",
+              "n = -3",
+              "−3"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Les 10⁶ codes du digicode ont tous la même probabilité d'être le bon, et 10³ d'entre eux ont été essayés : la probabilité est 10³ ÷ 10⁶.",
+            "10³ ÷ 10⁶ = 10³⁻⁶ = 10⁻³ : on soustrait les exposants, dans l'ordre, et le résultat est négatif.",
+            "Contrôle : 10⁻³ = 0,001, une chance sur mille, plus petite que 1.",
+            "Donc **n = −3**."
+          ],
+          "hint": "Combien de codes favorables, sur combien de codes possibles ? Écris ce quotient avec des puissances de 10."
         }
       ],
       "review_status": "relu_agent",
@@ -38545,6 +39276,136 @@
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Produire une formule littérale représentant la dépendance d'une grandeur en fonction d'une autre. »"
     },
     {
+      "id": "SX-J041-03",
+      "skill_id": "J041",
+      "skill_ids": [
+        "J041",
+        "P029",
+        "E031"
+      ],
+      "school_level": "4e",
+      "title": "Le passe-partout de la photo",
+      "contexte": "Pour l'exposition du club photo, Inès encadre une photo rectangulaire de 15 cm sur 10 cm. Elle l'entoure d'un passe-partout en carton : une bande de même largeur tout autour de la photo. On note $x$ cette largeur, en centimètres. La photo et son passe-partout forment un grand rectangle.\n\nUne baguette en bois sera collée tout le long du bord extérieur du grand rectangle ; on note $P$ la longueur de baguette nécessaire, en centimètres. Au magasin, 3 m de cette baguette coûtent 8,40 €.\n\nLe cadre fini doit entrer, posé à plat, dans une boîte de rangement de 27 cm sur 20 cm ; on ne tient pas compte de l'épaisseur de la baguette. L'exposition ouvre le 12 mai, et le club compte 18 membres.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "P029",
+          "statement": "Inès choisit $x = 3$. Quelle est l'aire du passe-partout, en cm² ?",
+          "type": "numerique",
+          "answer": {
+            "value": 186,
+            "unit": "cm²",
+            "accepted": [
+              "186 cm²",
+              "186 cm2",
+              "186 centimètres carrés"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Avec une bande de 3 cm de chaque côté, le grand rectangle mesure 15 + 3 + 3 = 21 cm sur 10 + 3 + 3 = 16 cm.",
+            "Aire du grand rectangle : $21 \\times 16 = 336$ cm². Aire de la photo : $15 \\times 10 = 150$ cm².",
+            "Le passe-partout est le grand rectangle privé de la photo : 336 − 150 = 186.",
+            "L'aire du passe-partout est de **186 cm²**."
+          ],
+          "hint": "Calcule l'aire du grand rectangle, puis enlève celle de la photo."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E031",
+          "statement": "Combien coûtent 2 m de cette baguette ?",
+          "type": "numerique",
+          "answer": {
+            "value": 5.6,
+            "unit": "€",
+            "accepted": [
+              "5,60 €",
+              "5,6 €",
+              "5,60",
+              "5 € 60",
+              "5,60 euros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "3 m coûtent 8,40 €. Pour 1 m, c'est 3 fois moins : $8{,}40 \\div 3 = 2{,}80$ €.",
+            "Pour 2 m, c'est 2 fois plus : $2 \\times 2{,}80 = 5{,}60$.",
+            "2 m de baguette coûtent **5,60 €**."
+          ],
+          "hint": "Cherche d'abord le prix d'un mètre de baguette."
+        },
+        {
+          "key": "q3",
+          "skill_id": "J041",
+          "statement": "Écris $P$ en fonction de $x$, sous forme réduite.",
+          "type": "texte",
+          "answer": {
+            "value": "8x + 50",
+            "forme": "reduite",
+            "variables": [
+              "x"
+            ],
+            "unit": "cm",
+            "accepted": [
+              "P = 8x + 50",
+              "50 + 8x"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Le grand rectangle mesure 15 + 2x sur 10 + 2x.",
+            "Son périmètre est $P = 2 \\times (15 + 2x) + 2 \\times (10 + 2x) = 30 + 4x + 20 + 4x$.",
+            "On regroupe les termes en $x$ et les nombres : $P = 8x + 50$.",
+            "Donc **P = 8x + 50**, en centimètres."
+          ],
+          "hint": "Écris d'abord la longueur et la largeur du grand rectangle en fonction de $x$."
+        },
+        {
+          "key": "q4",
+          "skill_id": "J041",
+          "statement": "Pour que le cadre fini entre dans la boîte, quelles valeurs la largeur $x$ peut-elle prendre ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Toutes les valeurs de 0 à 6 cm",
+              "misconception": "L'élève ne vérifie que la longueur (15 + 2x au plus 27) et oublie que la largeur 10 + 2x doit entrer, elle, dans les 20 cm."
+            },
+            {
+              "key": "b",
+              "text": "Toutes les valeurs de 0 à 10 cm",
+              "misconception": "L'élève compte la bande d'un seul côté de la photo (10 + x au plus 20) : or elle est des deux côtés."
+            },
+            {
+              "key": "c",
+              "text": "Toutes les valeurs de 0 à 5 cm",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Toutes les valeurs de 0 à 2,5 cm",
+              "misconception": "L'élève place la longueur du cadre le long du petit côté de la boîte (15 + 2x au plus 20) : posé dans l'autre sens, le cadre peut être plus large."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le grand rectangle mesure 15 + 2x cm sur 10 + 2x cm, car la bande est des deux côtés de la photo.",
+            "Posé avec sa longueur le long des 27 cm de la boîte : 15 + 2x doit rester inférieur ou égal à 27, donc 2x au plus 12 et x au plus 6 ; 10 + 2x doit rester inférieur ou égal à 20, donc 2x au plus 10 et x au plus 5.",
+            "Les deux conditions doivent être vraies à la fois : x ne doit pas dépasser 5. Tourné dans l'autre sens, le cadre entrerait moins bien (15 + 2x au plus 20 donne x au plus 2,5).",
+            "La largeur $x$ peut prendre **toutes les valeurs de 0 à 5 cm**."
+          ],
+          "hint": "Écris la longueur et la largeur du grand rectangle en fonction de $x$, puis compare-les à la boîte."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Produire une formule littérale représentant la dépendance d'une grandeur en fonction d'une autre. »"
+    },
+    {
       "id": "SX-J042-01",
       "skill_id": "J042",
       "skill_ids": [
@@ -38658,6 +39519,142 @@
             "Seul **le tracé T2** passe par les trois points : il représente le prix chez Vitralu. Avec un carré, les points ne sont pas alignés : on obtient une courbe, pas une droite."
           ],
           "hint": "Calcule le prix chez Vitralu pour trois valeurs de $c$, dont une entre les deux autres, et cherche le tracé qui passe par les trois points."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Représenter l'expression d'une grandeur en fonction d'une autre par un graphique. »"
+    },
+    {
+      "id": "SX-J042-02",
+      "skill_id": "J042",
+      "skill_ids": [
+        "J042",
+        "E038",
+        "F063"
+      ],
+      "school_level": "4e",
+      "title": "L'arche du parc",
+      "contexte": "Dans le parc de la ville, une arche en béton enjambe une allée. Au sol, l'arche mesure 8 m de large. On repère un point de l'allée par sa distance $x$ au milieu de l'allée, en mètres : $x$ est positif à droite du milieu, négatif à gauche.\n\nLes ingénieurs ont modélisé la hauteur de l'arche, en mètres, au-dessus du point d'abscisse $x$, par la formule $h = 8 - 0{,}5x^2$, pour $x$ compris entre $-4$ et $4$.\n\nLe repère ci-dessous montre trois tracés, T1, T2 et T3, pour $x$ de $-4$ à $4$. L'arche a été construite en 2019, et la mairie la fait repeindre tous les 6 ans.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 276 302\" width=\"276\" height=\"302\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère ; en abscisse : abscisse x (m), en ordonnée : hauteur (m), avec trois tracés nommés T1, T2 et T3</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"268.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"268.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"268.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"268.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"268.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"268.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"268.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"268.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"242.0\" y2=\"268.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"242.0\" y2=\"242.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"242.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"242.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"242.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"242.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"242.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"242.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"242.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"268.0\" x2=\"255.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M261.0,268.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"138.0\" y1=\"281.0\" x2=\"138.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M138.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"264.0\" x2=\"34.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"34.0\" y=\"285.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">−4</text><line x1=\"60.0\" y1=\"264.0\" x2=\"60.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"60.0\" y=\"285.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">−3</text><line x1=\"86.0\" y1=\"264.0\" x2=\"86.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"86.0\" y=\"285.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">−2</text><line x1=\"112.0\" y1=\"264.0\" x2=\"112.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"112.0\" y=\"285.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"138.0\" y1=\"264.0\" x2=\"138.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"264.0\" x2=\"164.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"164.0\" y=\"285.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"190.0\" y1=\"264.0\" x2=\"190.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"190.0\" y=\"285.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"216.0\" y1=\"264.0\" x2=\"216.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"216.0\" y=\"285.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"242.0\" y1=\"264.0\" x2=\"242.0\" y2=\"272.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"242.0\" y=\"285.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"134.0\" y1=\"268.0\" x2=\"142.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"242.0\" x2=\"142.0\" y2=\"242.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"131.0\" y=\"246.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"134.0\" y1=\"216.0\" x2=\"142.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"131.0\" y=\"220.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"134.0\" y1=\"190.0\" x2=\"142.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"131.0\" y=\"194.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"134.0\" y1=\"164.0\" x2=\"142.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"131.0\" y=\"168.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"134.0\" y1=\"138.0\" x2=\"142.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"131.0\" y=\"142.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"134.0\" y1=\"112.0\" x2=\"142.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"131.0\" y=\"116.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"134.0\" y1=\"86.0\" x2=\"142.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"131.0\" y=\"90.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"134.0\" y1=\"60.0\" x2=\"142.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"131.0\" y=\"64.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"134.0\" y1=\"34.0\" x2=\"142.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"131.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">9</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"261.0\" y=\"299.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">abscisse x (m)</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"147.0\" y=\"19.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">hauteur (m)</text><path d=\"M34.0,268.0 L138.0,60.0 L242.0,268.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"223.3\" y=\"204.3\" font-size=\"14\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">T1</text><path d=\"M64.5,268.0 L65.2,263.8 L66.1,259.0 L66.9,254.2 L67.8,249.5 L68.7,244.9 L69.5,240.3 L70.4,235.8 L71.3,231.3 L72.1,226.9 L73.0,222.5 L73.9,218.2 L74.7,213.9 L75.6,209.8 L76.5,205.6 L77.3,201.6 L78.2,197.5 L79.1,193.6 L79.9,189.7 L80.8,185.8 L81.7,182.1 L82.5,178.3 L83.4,174.7 L84.3,171.0 L85.1,167.5 L86.0,164.0 L86.9,160.6 L87.7,157.2 L88.6,153.9 L89.5,150.6 L90.3,147.4 L91.2,144.2 L92.1,141.1 L92.9,138.1 L93.8,135.1 L94.7,132.2 L95.5,129.4 L96.4,126.6 L97.3,123.8 L98.1,121.1 L99.0,118.5 L99.9,115.9 L100.7,113.4 L101.6,111.0 L102.5,108.6 L103.3,106.2 L104.2,103.9 L105.1,101.7 L105.9,99.5 L106.8,97.4 L107.7,95.4 L108.5,93.4 L109.4,91.5 L110.3,89.6 L111.1,87.8 L112.0,86.0 L112.9,84.3 L113.7,82.6 L114.6,81.1 L115.5,79.5 L116.3,78.1 L117.2,76.6 L118.1,75.3 L118.9,74.0 L119.8,72.7 L120.7,71.6 L121.5,70.4 L122.4,69.4 L123.3,68.3 L124.1,67.4 L125.0,66.5 L125.9,65.7 L126.7,64.9 L127.6,64.2 L128.5,63.5 L129.3,62.9 L130.2,62.3 L131.1,61.8 L131.9,61.4 L132.8,61.0 L133.7,60.7 L134.5,60.5 L135.4,60.3 L136.3,60.1 L137.1,60.0 L138.0,60.0 L138.9,60.0 L139.7,60.1 L140.6,60.3 L141.5,60.5 L142.3,60.7 L143.2,61.0 L144.1,61.4 L144.9,61.8 L145.8,62.3 L146.7,62.9 L147.5,63.5 L148.4,64.2 L149.3,64.9 L150.1,65.7 L151.0,66.5 L151.9,67.4 L152.7,68.3 L153.6,69.4 L154.5,70.4 L155.3,71.6 L156.2,72.7 L157.1,74.0 L157.9,75.3 L158.8,76.6 L159.7,78.1 L160.5,79.5 L161.4,81.1 L162.3,82.6 L163.1,84.3 L164.0,86.0 L164.9,87.8 L165.7,89.6 L166.6,91.5 L167.5,93.4 L168.3,95.4 L169.2,97.4 L170.1,99.5 L170.9,101.7 L171.8,103.9 L172.7,106.2 L173.5,108.6 L174.4,111.0 L175.3,113.4 L176.1,115.9 L177.0,118.5 L177.9,121.1 L178.7,123.8 L179.6,126.6 L180.5,129.4 L181.3,132.2 L182.2,135.1 L183.1,138.1 L183.9,141.1 L184.8,144.2 L185.7,147.4 L186.5,150.6 L187.4,153.9 L188.3,157.2 L189.1,160.6 L190.0,164.0 L190.9,167.5 L191.7,171.0 L192.6,174.7 L193.5,178.3 L194.3,182.1 L195.2,185.8 L196.1,189.7 L196.9,193.6 L197.8,197.5 L198.7,201.6 L199.5,205.6 L200.4,209.8 L201.3,213.9 L202.1,218.2 L203.0,222.5 L203.9,226.9 L204.7,231.3 L205.6,235.8 L206.5,240.3 L207.3,244.9 L208.2,249.5 L209.1,254.2 L209.9,259.0 L210.8,263.8 L211.5,268.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"107.2\" y=\"144.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#c2410c\" font-weight=\"600\">T2</text><path d=\"M34.0,268.0 L34.9,264.5 L35.7,261.1 L36.6,257.7 L37.5,254.4 L38.3,251.0 L39.2,247.7 L40.1,244.4 L40.9,241.2 L41.8,238.0 L42.7,234.8 L43.5,231.6 L44.4,228.5 L45.3,225.4 L46.1,222.3 L47.0,219.2 L47.9,216.2 L48.7,213.2 L49.6,210.3 L50.5,207.3 L51.3,204.4 L52.2,201.6 L53.1,198.7 L53.9,195.9 L54.8,193.1 L55.7,190.4 L56.5,187.6 L57.4,184.9 L58.3,182.3 L59.1,179.6 L60.0,177.0 L60.9,174.4 L61.7,171.9 L62.6,169.3 L63.5,166.8 L64.3,164.4 L65.2,161.9 L66.1,159.5 L66.9,157.1 L67.8,154.8 L68.7,152.4 L69.5,150.1 L70.4,147.9 L71.3,145.6 L72.1,143.4 L73.0,141.2 L73.9,139.1 L74.7,137.0 L75.6,134.9 L76.5,132.8 L77.3,130.8 L78.2,128.8 L79.1,126.8 L79.9,124.8 L80.8,122.9 L81.7,121.0 L82.5,119.2 L83.4,117.3 L84.3,115.5 L85.1,113.7 L86.0,112.0 L86.9,110.3 L87.7,108.6 L88.6,106.9 L89.5,105.3 L90.3,103.7 L91.2,102.1 L92.1,100.6 L92.9,99.1 L93.8,97.6 L94.7,96.1 L95.5,94.7 L96.4,93.3 L97.3,91.9 L98.1,90.6 L99.0,89.2 L99.9,88.0 L100.7,86.7 L101.6,85.5 L102.5,84.3 L103.3,83.1 L104.2,82.0 L105.1,80.9 L105.9,79.8 L106.8,78.7 L107.7,77.7 L108.5,76.7 L109.4,75.7 L110.3,74.8 L111.1,73.9 L112.0,73.0 L112.9,72.1 L113.7,71.3 L114.6,70.5 L115.5,69.8 L116.3,69.0 L117.2,68.3 L118.1,67.6 L118.9,67.0 L119.8,66.4 L120.7,65.8 L121.5,65.2 L122.4,64.7 L123.3,64.2 L124.1,63.7 L125.0,63.2 L125.9,62.8 L126.7,62.4 L127.6,62.1 L128.5,61.7 L129.3,61.4 L130.2,61.2 L131.1,60.9 L131.9,60.7 L132.8,60.5 L133.7,60.4 L134.5,60.2 L135.4,60.1 L136.3,60.1 L137.1,60.0 L138.0,60.0 L138.9,60.0 L139.7,60.1 L140.6,60.1 L141.5,60.2 L142.3,60.4 L143.2,60.5 L144.1,60.7 L144.9,60.9 L145.8,61.2 L146.7,61.4 L147.5,61.7 L148.4,62.1 L149.3,62.4 L150.1,62.8 L151.0,63.2 L151.9,63.7 L152.7,64.2 L153.6,64.7 L154.5,65.2 L155.3,65.8 L156.2,66.4 L157.1,67.0 L157.9,67.6 L158.8,68.3 L159.7,69.0 L160.5,69.8 L161.4,70.5 L162.3,71.3 L163.1,72.1 L164.0,73.0 L164.9,73.9 L165.7,74.8 L166.6,75.7 L167.5,76.7 L168.3,77.7 L169.2,78.7 L170.1,79.8 L170.9,80.9 L171.8,82.0 L172.7,83.1 L173.5,84.3 L174.4,85.5 L175.3,86.7 L176.1,88.0 L177.0,89.2 L177.9,90.6 L178.7,91.9 L179.6,93.3 L180.5,94.7 L181.3,96.1 L182.2,97.6 L183.1,99.1 L183.9,100.6 L184.8,102.1 L185.7,103.7 L186.5,105.3 L187.4,106.9 L188.3,108.6 L189.1,110.3 L190.0,112.0 L190.9,113.7 L191.7,115.5 L192.6,117.3 L193.5,119.2 L194.3,121.0 L195.2,122.9 L196.1,124.8 L196.9,126.8 L197.8,128.8 L198.7,130.8 L199.5,132.8 L200.4,134.9 L201.3,137.0 L202.1,139.1 L203.0,141.2 L203.9,143.4 L204.7,145.6 L205.6,147.9 L206.5,150.1 L207.3,152.4 L208.2,154.8 L209.1,157.1 L209.9,159.5 L210.8,161.9 L211.7,164.4 L212.5,166.8 L213.4,169.3 L214.3,171.9 L215.1,174.4 L216.0,177.0 L216.9,179.6 L217.7,182.3 L218.6,184.9 L219.5,187.6 L220.3,190.4 L221.2,193.1 L222.1,195.9 L222.9,198.7 L223.8,201.6 L224.7,204.4 L225.5,207.3 L226.4,210.3 L227.3,213.2 L228.1,216.2 L229.0,219.2 L229.9,222.3 L230.7,225.4 L231.6,228.5 L232.5,231.6 L233.3,234.8 L234.2,238.0 L235.1,241.2 L235.9,244.4 L236.8,247.7 L237.7,251.0 L238.5,254.4 L239.4,257.7 L240.3,261.1 L241.1,264.5 L242.0,268.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"35.7\" y=\"213.1\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">T3</text><text x=\"132.0\" y=\"262.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "E038",
+          "statement": "Sur un dessin de l'arche à l'échelle 1/50, quelle longueur représente sa largeur au sol, en cm ?",
+          "type": "numerique",
+          "answer": {
+            "value": 16,
+            "unit": "cm",
+            "accepted": [
+              "16 cm",
+              "16 centimètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La largeur réelle est 8 m, soit 800 cm.",
+            "À l'échelle 1/50, 1 cm sur le dessin représente 50 cm en réalité : on divise par 50.",
+            "$800 \\div 50 = 16$ : la largeur au sol mesure **16 cm** sur le dessin."
+          ],
+          "hint": "Écris d'abord la largeur réelle en centimètres."
+        },
+        {
+          "key": "q2",
+          "skill_id": "F063",
+          "statement": "Quelle est la hauteur de l'arche au-dessus du point d'abscisse $-3$ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 3.5,
+            "unit": "m",
+            "accepted": [
+              "3,5 m",
+              "3,50 m",
+              "3,5 mètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "On remplace $x$ par $-3$, entre parenthèses : $h = 8 - 0{,}5 \\times (-3)^2$.",
+            "$(-3)^2 = (-3) \\times (-3) = 9$, puis $0{,}5 \\times 9 = 4{,}5$.",
+            "$h = 8 - 4{,}5 = 3{,}5$ : l'arche est à **3,5 m** de haut au-dessus de ce point."
+          ],
+          "hint": "Calcule d'abord le carré de $-3$."
+        },
+        {
+          "key": "q3",
+          "skill_id": "J042",
+          "statement": "Sans lire le graphique, lequel de ces points est sur la représentation de $h$ en fonction de $x$ ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$(-2 ; 6)$",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "$(2 ; 7)$",
+              "misconception": "L'élève oublie le carré : il calcule $8 - 0{,}5 \\times 2 = 7$. Or $2^2 = 4$ et $8 - 0{,}5 \\times 4 = 6$."
+            },
+            {
+              "key": "c",
+              "text": "$(1 ; 7)$",
+              "misconception": "L'élève oublie le coefficient 0,5 : il calcule $8 - 1^2 = 7$ au lieu de $8 - 0{,}5 \\times 1 = 7{,}5$."
+            },
+            {
+              "key": "d",
+              "text": "$(-1 ; 8{,}5)$",
+              "misconception": "L'élève croit que le carré de $-1$ vaut $-1$ : il trouve $8 - 0{,}5 \\times (-1) = 8{,}5$. Or $(-1)^2 = 1$."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Pour chaque point, on calcule $8 - 0{,}5x^2$ avec son abscisse, et on compare à son ordonnée.",
+            "Pour $x = 2$ : $8 - 0{,}5 \\times 4 = 6$, pas 7. Pour $x = 1$ : $8 - 0{,}5 \\times 1 = 7{,}5$, pas 7.",
+            "Pour $x = -2$ : $(-2)^2 = 4$, et $8 - 0{,}5 \\times 4 = 6$ : le point $(-2 ; 6)$ est sur la représentation.",
+            "Pour $x = -1$ : $(-1)^2 = 1$, et $8 - 0{,}5 = 7{,}5$, pas 8,5.",
+            "Le point juste est $(-2 ; 6)$, la proposition a."
+          ],
+          "hint": "Remplace $x$ par l'abscisse du point, et compare le résultat à son ordonnée."
+        },
+        {
+          "key": "q4",
+          "skill_id": "J042",
+          "statement": "Lequel des trois tracés représente $h$ en fonction de $x$ ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Le tracé T1",
+              "misconception": "L'élève calcule $h$ pour $x = -4$, 0 et 4, puis relie les points par des segments : la formule contient $x^2$, sa représentation n'est pas faite de segments."
+            },
+            {
+              "key": "b",
+              "text": "Le tracé T3",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Le tracé T2",
+              "misconception": "L'élève vérifie seulement le sommet $(0 ; 8)$ ; T2 représente $8 - x^2$, qui vaut 4 et non 6 pour $x = 2$."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Pour $x = 0$, $h = 8$ : les trois tracés passent par le point $(0 ; 8)$, ce point ne suffit pas.",
+            "Pour $x = 4$, $h = 8 - 0{,}5 \\times 16 = 0$ : T2 ne passe pas par le point $(4 ; 0)$, il coupe l'axe des abscisses avant.",
+            "Pour $x = 2$, $h = 8 - 0{,}5 \\times 4 = 6$ : T3 passe par le point $(2 ; 6)$, alors que T1 passe par $(2 ; 4)$.",
+            "De plus, $h$ n'est pas une expression du premier degré : sa représentation est une courbe, et non une ligne faite de segments comme T1.",
+            "C'est le tracé **T3**."
+          ],
+          "hint": "Calcule $h$ pour une valeur de $x$ autre que 0, 4 ou $-4$, et regarde quel tracé passe par ce point."
         }
       ],
       "review_status": "relu_agent",
@@ -41405,6 +42402,147 @@
       "programme_ref": "Cycle 3, Cours moyen première année, Organisation et gestion de données : « Résoudre des problèmes en une ou plusieurs étapes en utilisant les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
     },
     {
+      "id": "SX-K039-03",
+      "skill_id": "K039",
+      "skill_ids": [
+        "K039",
+        "D004",
+        "B008"
+      ],
+      "school_level": "CM1",
+      "title": "Le marché aux fleurs",
+      "contexte": "Au marché aux fleurs du printemps, M. Petit tient le stand des plantes en pot. Le marché dure deux jours, le samedi et le dimanche. Le tableau donne le prix d'un pot de chaque plante, en euros, et le nombre de pots vendus chaque jour.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Plante} & \\text{Prix} & \\text{Samedi} & \\text{Dimanche} \\\\ \\hline \\text{Géranium} & 3{,}85 & 47 & 36 \\\\ \\hline \\text{Lavande} & 4{,}5 & 28 & 46 \\\\ \\hline \\text{Bégonia} & 2{,}9 & 43 & 44 \\\\ \\hline \\text{Rosier} & 12{,}75 & 9 & 14 \\\\ \\hline \\end{array}$$\n\nM. Petit est arrivé à 7 h pour installer son stand. Il range ses pots par cagettes de 6. Les pots invendus repartent à la serre le dimanche soir, et le marché ferme à 19 h.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K039",
+          "statement": "Dans le tableau, combien de pots de bégonia M. Petit a-t-il vendus samedi ?",
+          "type": "numerique",
+          "answer": {
+            "value": 43,
+            "accepted": [
+              "43 pots",
+              "43 pots de bégonia"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On cherche la ligne « Bégonia », puis la colonne « Samedi ».",
+            "La case où elles se croisent contient **43**."
+          ],
+          "hint": "Pose un doigt sur la ligne du bégonia et un autre sur la colonne du samedi."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D004",
+          "statement": "Lou achète un pot de géranium et un pot de lavande. Combien paie-t-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8.35,
+            "unit": "€",
+            "accepted": [
+              "8,35 €",
+              "8,35",
+              "8 € 35",
+              "8.35",
+              "8,35 euros"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le tableau donne 3,85 € pour le géranium et 4,5 € pour la lavande.",
+            "On pose l'addition en alignant les virgules, et on écrit 4,5 sous la forme 4,50 : 3,85 + 4,50.",
+            "Centièmes : 5 + 0 = 5. Dixièmes : 8 + 5 = 13, j'écris 3 et je retiens 1. Unités : 3 + 4 + 1 = 8.",
+            "Lou paie **8,35 €**."
+          ],
+          "hint": "Écris 4,5 avec deux chiffres après la virgule avant de poser l'addition."
+        },
+        {
+          "key": "q3",
+          "skill_id": "B008",
+          "statement": "Samedi soir, M. Petit commande autant de pots de bégonia qu'il en a vendu samedi. Les pots arrivent par cagettes de 6, toutes pleines. Combien de cagettes doit-il commander, au minimum ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8,
+            "accepted": [
+              "8 cagettes",
+              "huit",
+              "huit cagettes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Il a vendu 43 pots de bégonia samedi (tableau).",
+            "On pose la division euclidienne de 43 par 6 : 6 × 7 = 42 et 43 − 42 = 1. Le quotient est 7 et le reste 1.",
+            "7 cagettes ne donnent que 42 pots : il manque 1 pot, il faut une cagette de plus.",
+            "Il doit commander **8 cagettes**."
+          ],
+          "hint": "Après 7 cagettes, combien de pots manque-t-il ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "K039",
+          "statement": "Quelle plante M. Petit a-t-il le plus vendue pendant tout le week-end ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Le géranium",
+              "misconception": "L'élève ne regarde que le samedi, où le géranium est le plus vendu (47 pots) ; sur les deux jours, il en a vendu 83."
+            },
+            {
+              "key": "b",
+              "text": "Le bégonia",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "La lavande",
+              "misconception": "L'élève ne regarde que le dimanche, où la lavande est la plus vendue (46 pots) ; sur les deux jours, elle en a vendu 74."
+            },
+            {
+              "key": "d",
+              "text": "Le rosier",
+              "misconception": "L'élève confond le prix et les ventes : le rosier est la plante la plus chère (12,75 €), mais il n'en a vendu que 23."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 3,
+          "solution_steps": [
+            "On ajoute les ventes du samedi et du dimanche : géranium 47 + 36 = 83 ; lavande 28 + 46 = 74 ; bégonia 43 + 44 = 87 ; rosier 9 + 14 = 23.",
+            "Le plus grand total est 87.",
+            "La plante la plus vendue pendant le week-end est **le bégonia**."
+          ],
+          "hint": "Calcule le total des deux jours pour chaque plante."
+        },
+        {
+          "key": "q5",
+          "skill_id": "K039",
+          "statement": "Combien de pots ont été vendus pendant le week-end, en tout, pour les plantes qui coûtent moins de 4 € le pot et dont M. Petit a vendu plus de 80 pots sur les deux jours ?",
+          "type": "numerique",
+          "answer": {
+            "value": 170,
+            "accepted": [
+              "170 pots"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Plantes à moins de 4 € : géranium (3,85 €) et bégonia (2,9 €). La lavande coûte 4,5 € et le rosier 12,75 € : plus de 4 €.",
+            "Pots vendus sur les deux jours : géranium 47 + 36 = 83 et bégonia 43 + 44 = 87. Les deux dépassent 80.",
+            "83 + 87 = 170 : il a vendu **170 pots** de ces plantes."
+          ],
+          "hint": "Cherche d'abord les plantes qui respectent les deux conditions."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, Organisation et gestion de données : « Résoudre des problèmes en une ou plusieurs étapes en utilisant les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+    },
+    {
       "id": "SX-K040-01",
       "skill_id": "K040",
       "skill_ids": [
@@ -43048,6 +44186,304 @@
       "programme_ref": "Cycle 3, Cours moyen première année, Les probabilités : « Identifier des expériences aléatoires »"
     },
     {
+      "id": "SX-L001-02",
+      "skill_id": "L001",
+      "skill_ids": [
+        "L001",
+        "C001",
+        "K038"
+      ],
+      "school_level": "CM1",
+      "title": "La roue de la fête des sciences",
+      "contexte": "À la fête des sciences, la classe de CM1 tient le stand de la roue. La roue, dessinée ci-dessous, est partagée en 8 secteurs de même taille. On la fait tourner et, quand elle s'arrête, le joueur gagne l'objet écrit sur le secteur indiqué par le repère du stand. Le stand reste ouvert toute la journée.\n\nLe matin, la roue a tourné 50 fois. Les élèves ont noté les objets gagnés :\ncrayon : 21 fois ;\ngomme : 13 fois ;\nrègle : la case est tachée, on ne peut plus la lire ;\nlivre : 5 fois.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 252\" width=\"360\" height=\"252\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Roue partagée en secteurs de même taille, chacun portant le nom d'un objet</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><path d=\"M180.0,126.0 L180.00,46.00 A80.0,80.0 0 0 1 236.57,69.43 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"210.6\" y1=\"52.1\" x2=\"213.7\" y2=\"44.7\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"215.2\" y=\"42.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">crayon</text><path d=\"M180.0,126.0 L236.57,69.43 A80.0,80.0 0 0 1 260.00,126.00 Z\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"253.9\" y1=\"95.4\" x2=\"261.3\" y2=\"92.3\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"265.0\" y=\"95.3\" font-size=\"13\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">gomme</text><path d=\"M180.0,126.0 L260.00,126.00 A80.0,80.0 0 0 1 236.57,182.57 Z\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"253.9\" y1=\"156.6\" x2=\"261.3\" y2=\"159.7\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"265.0\" y=\"165.7\" font-size=\"13\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">crayon</text><path d=\"M180.0,126.0 L236.57,182.57 A80.0,80.0 0 0 1 180.00,206.00 Z\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"210.6\" y1=\"199.9\" x2=\"213.7\" y2=\"207.3\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"215.2\" y=\"225.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">règle</text><path d=\"M180.0,126.0 L180.00,206.00 A80.0,80.0 0 0 1 123.43,182.57 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"149.4\" y1=\"199.9\" x2=\"146.3\" y2=\"207.3\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"144.8\" y=\"225.0\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">livre</text><path d=\"M180.0,126.0 L123.43,182.57 A80.0,80.0 0 0 1 100.00,126.00 Z\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"106.1\" y1=\"156.6\" x2=\"98.7\" y2=\"159.7\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"95.0\" y=\"165.7\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">gomme</text><path d=\"M180.0,126.0 L100.00,126.00 A80.0,80.0 0 0 1 123.43,69.43 Z\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"106.1\" y1=\"95.4\" x2=\"98.7\" y2=\"92.3\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"95.0\" y=\"95.3\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">crayon</text><path d=\"M180.0,126.0 L123.43,69.43 A80.0,80.0 0 0 1 180.00,46.00 Z\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"149.4\" y1=\"52.1\" x2=\"146.3\" y2=\"44.7\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"144.8\" y=\"42.0\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">règle</text></svg>",
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "C001",
+          "statement": "Quelle fraction de la roue les secteurs « crayon » occupent-ils ? Écris-la sous la forme numérateur/dénominateur.",
+          "type": "texte",
+          "answer": {
+            "value": "3/8",
+            "accepted": [
+              "3 / 8",
+              "trois huitièmes",
+              "3 huitièmes",
+              "3/8 de la roue"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La roue est partagée en 8 secteurs de même taille : chaque secteur est un huitième de la roue.",
+            "Sur la roue, on compte 3 secteurs « crayon ».",
+            "Les secteurs « crayon » occupent **3/8** de la roue."
+          ],
+          "hint": "En combien de parts égales la roue est-elle partagée ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "L001",
+          "statement": "Combien d'issues a l'expérience « faire tourner la roue et noter l'objet gagné » ?",
+          "type": "numerique",
+          "answer": {
+            "value": 4,
+            "accepted": [
+              "4 issues",
+              "quatre",
+              "quatre issues"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Une issue est un résultat possible : ici, un objet que l'on peut gagner.",
+            "Les objets écrits sur la roue sont : crayon, gomme, règle, livre. Plusieurs secteurs portent le même objet.",
+            "L'expérience a **4 issues**."
+          ],
+          "hint": "Compte les objets différents, pas les secteurs."
+        },
+        {
+          "key": "q3",
+          "skill_id": "K038",
+          "statement": "Combien de fois la roue s'est-elle arrêtée sur « règle » le matin ?",
+          "type": "numerique",
+          "answer": {
+            "value": 11,
+            "accepted": [
+              "11 fois",
+              "onze",
+              "onze fois"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "En tout, la roue a tourné 50 fois.",
+            "Crayon, gomme et livre : 21 + 13 + 5 = 39 fois.",
+            "50 − 39 = 11 : la roue s'est arrêtée **11 fois** sur « règle »."
+          ],
+          "hint": "Que reste-t-il des 50 tours quand on enlève ceux qui sont notés ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "L001",
+          "statement": "Les objets de la roue ont-ils tous la même chance d'être gagnés ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Oui, car la roue tourne au hasard.",
+              "misconception": "L'élève confond « on ne peut pas prévoir le résultat » et « tous les résultats ont la même chance » : la roue tourne au hasard, mais les objets n'ont pas tous autant de secteurs."
+            },
+            {
+              "key": "b",
+              "text": "Oui, car chaque objet est écrit sur la roue.",
+              "misconception": "L'élève croit que des issues qui figurent toutes sur la roue sont forcément équiprobables, sans compter les secteurs de chaque objet."
+            },
+            {
+              "key": "c",
+              "text": "Non : les objets n'occupent pas tous le même nombre de secteurs.",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "Non, car la roue a plus de secteurs que d'objets.",
+              "misconception": "L'élève donne une raison qui ne suffit pas : avec 2 secteurs pour chaque objet, la roue aurait toujours plus de secteurs que d'objets, et les objets auraient la même chance."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Tous les secteurs ont la même taille : chaque secteur a la même chance d'être désigné.",
+            "Mais les objets n'occupent pas le même nombre de secteurs : crayon 3, gomme 2, règle 2, livre 1.",
+            "**Non** : les objets n'occupent pas tous le même nombre de secteurs ; le crayon en a 3 et le livre un seul, ils n'ont pas la même chance de sortir."
+          ],
+          "hint": "Compte, pour chaque objet, combien de secteurs le portent."
+        },
+        {
+          "key": "q5",
+          "skill_id": "L001",
+          "statement": "Les élèves veulent repeindre un seul secteur, en changeant son objet, pour que tous les objets de la roue aient la même chance d'être gagnés. Que doivent-ils faire ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Repeindre un secteur « gomme » en « livre »",
+              "misconception": "Le livre aurait 2 secteurs, mais la gomme n'en aurait plus qu'un et le crayon en garderait 3 : crayon 3, gomme 1, règle 2, livre 2."
+            },
+            {
+              "key": "b",
+              "text": "Repeindre un secteur « crayon » en « livre »",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "Repeindre un secteur « crayon » en « gomme »",
+              "misconception": "Le crayon passerait à 2 secteurs, mais la gomme monterait à 3 et le livre resterait seul : crayon 2, gomme 3, règle 2, livre 1."
+            },
+            {
+              "key": "d",
+              "text": "C'est impossible en repeignant un seul secteur.",
+              "misconception": "L'élève n'essaie pas de compter les secteurs : en changeant un crayon en livre, chaque objet a 2 secteurs."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Pour que les objets aient tous la même chance, il faut que chacun occupe le même nombre de secteurs : 8 secteurs pour 4 objets, c'est 2 secteurs chacun.",
+            "Aujourd'hui : crayon 3, gomme 2, règle 2, livre 1. Il faut un secteur « crayon » de moins et un secteur « livre » de plus.",
+            "Ils doivent **repeindre un secteur « crayon » en « livre »** : on obtient 2, 2, 2 et 2."
+          ],
+          "hint": "Combien de secteurs chaque objet devrait-il avoir ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, Les probabilités : « Identifier toutes les issues possibles lors d'une expérience aléatoire simple »"
+    },
+    {
+      "id": "SX-L001-03",
+      "skill_id": "L001",
+      "skill_ids": [
+        "L001",
+        "A009",
+        "B006"
+      ],
+      "school_level": "CM1",
+      "title": "Le jeu des cartes numérotées",
+      "contexte": "À la fête du quartier, l'association des parents tient le jeu des cartes. Ses 25 cartes portent tous les nombres à deux chiffres qui ne dépassent pas 34, une carte par nombre. On les mélange face cachée, on tire une carte au hasard, puis on la remet dans le paquet et on mélange de nouveau pour le joueur suivant.\n\nVoici les stands :\n**stand bleu** : on note le chiffre des dizaines du nombre tiré ;\n**stand vert** : on note le chiffre des unités du nombre tiré ;\n**stand jaune** : on gagne autant de bonbons que 4 fois le chiffre des unités du nombre tiré ;\n**stand rouge** : on note la somme des deux chiffres du nombre tiré (pour 27, on note 2 + 7 = 9).\n\nLes joueurs font la queue devant chaque stand, et la fête se termine à 19 h.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "A009",
+          "statement": "Combien de cartes du paquet ont 3 comme chiffre des dizaines ?",
+          "type": "numerique",
+          "answer": {
+            "value": 5,
+            "accepted": [
+              "5 cartes",
+              "cinq",
+              "cinq cartes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le chiffre des dizaines est 3 pour les nombres de 30 à 39.",
+            "Le paquet va de 10, le plus petit nombre à deux chiffres, jusqu'à 34 : on a 30, 31, 32, 33 et 34, soit 5 nombres.",
+            "**5 cartes** ont 3 comme chiffre des dizaines."
+          ],
+          "hint": "Quels nombres du paquet s'écrivent avec 3 dizaines ?"
+        },
+        {
+          "key": "q2",
+          "skill_id": "L001",
+          "statement": "Combien d'issues a l'expérience du stand vert ?",
+          "type": "numerique",
+          "answer": {
+            "value": 10,
+            "accepted": [
+              "10 issues",
+              "dix",
+              "dix issues"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Au stand vert, on note le chiffre des unités.",
+            "Les cartes vont de 10, le plus petit nombre à deux chiffres, à 34. Le chiffre des unités peut être 0, 1, 2, 3, 4, 5, 6, 7, 8 ou 9 : les dix chiffres sortent tous (par exemple de 20 à 29).",
+            "L'expérience a **10 issues**."
+          ],
+          "hint": "Quels chiffres des unités peut-on trouver sur les cartes du paquet ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "B006",
+          "statement": "Au stand jaune, combien de bonbons peut-on gagner, au plus, en une partie ?",
+          "type": "numerique",
+          "answer": {
+            "value": 36,
+            "accepted": [
+              "36 bonbons",
+              "trente-six"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le plus grand chiffre des unités possible est 9 (cartes 19 et 29).",
+            "On gagne 4 fois le chiffre des unités : 4 × 9 = 36.",
+            "On peut gagner au plus **36 bonbons**."
+          ],
+          "hint": "Quel est le plus grand chiffre des unités parmi les cartes ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "L001",
+          "statement": "Au stand bleu, les issues ont-elles toutes la même chance de sortir ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Oui, car on tire la carte au hasard.",
+              "misconception": "L'élève confond « au hasard » et « même chance pour chaque issue » : chaque carte a la même chance, mais les issues n'ont pas autant de cartes."
+            },
+            {
+              "key": "b",
+              "text": "Oui, car il y a peu d'issues.",
+              "misconception": "L'élève croit que des issues peu nombreuses sont forcément équiprobables, sans compter les cartes de chaque issue."
+            },
+            {
+              "key": "c",
+              "text": "Non : l'issue 1 a plus de cartes que les issues 2 et 3.",
+              "misconception": "L'élève croit que les nombres qui commencent le paquet sont les plus nombreux ; l'issue 1 a 10 cartes, autant que l'issue 2."
+            },
+            {
+              "key": "d",
+              "text": "Non : l'issue 3 a moins de cartes que les issues 1 et 2.",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Chiffre des dizaines 1 : cartes 10 à 19, 10 cartes. Chiffre 2 : cartes 20 à 29, 10 cartes. Chiffre 3 : cartes 30 à 34, 5 cartes.",
+            "Toutes les cartes ont la même chance d'être tirées, mais l'issue 3 n'a que 5 cartes.",
+            "**Non** : l'issue 3 a moins de cartes que les issues 1 et 2."
+          ],
+          "hint": "Compte les cartes qui donnent chaque issue."
+        },
+        {
+          "key": "q5",
+          "skill_id": "L001",
+          "statement": "Combien d'issues a l'expérience du stand rouge ?",
+          "type": "numerique",
+          "answer": {
+            "value": 11,
+            "accepted": [
+              "11 issues",
+              "onze",
+              "onze issues"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "De 10 à 19, la somme des chiffres va de 1 + 0 = 1 à 1 + 9 = 10.",
+            "De 20 à 29, elle va de 2 + 0 = 2 à 2 + 9 = 11. De 30 à 34, elle va de 3 à 7.",
+            "Toutes les sommes de 1 à 11 sont possibles, et aucune autre.",
+            "L'expérience a **11 issues** : 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 10 ; 11."
+          ],
+          "hint": "Cherche la plus petite somme et la plus grande, puis vérifie qu'on obtient tous les nombres entre les deux."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, Les probabilités : « Identifier toutes les issues possibles lors d'une expérience aléatoire simple »"
+    },
+    {
       "id": "SX-L002-01",
       "skill_id": "L002",
       "skill_ids": [
@@ -43584,6 +45020,114 @@
             "La probabilité de tomber sur bleu est **$\\dfrac{115}{300}$**. Toute fraction égale convient."
           ],
           "hint": "Que vaut la somme des probabilités des quatre couleurs ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+    },
+    {
+      "id": "SX-L003-02",
+      "skill_id": "L003",
+      "skill_ids": [
+        "L003",
+        "K004",
+        "E010"
+      ],
+      "school_level": "4e",
+      "title": "Les dés du jeu « Trésor »",
+      "contexte": "Le jeu de plateau « Trésor », vendu 24,90 €, contient deux dés spéciaux à six faces.\n\n**Le dé bonus.** La notice indique : « La face 6 sort avec la probabilité 0,25 ; les cinq autres faces ont toutes la même probabilité. » Pour vérifier, Léo lance le dé bonus 200 fois et note les résultats.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Face} & \\text{Nombre de sorties} \\\\ \\hline 1 & 29 \\\\ \\hline 2 & 33 \\\\ \\hline 3 & 26 \\\\ \\hline 4 & 30 \\\\ \\hline 5 & 28 \\\\ \\hline 6 & 54 \\\\ \\hline \\end{array}$$\n\n**Le dé malus.** Sa face 1 sort trois fois plus souvent que chacune des cinq autres faces, qui ont toutes la même probabilité.\n\nUne partie dure environ 40 minutes, et se joue de 2 à 5 joueurs.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K004",
+          "statement": "Quelle est la fréquence de sortie du 6 dans les lancers de Léo, en pourcentage ?",
+          "type": "numerique",
+          "answer": {
+            "value": 27,
+            "unit": "%",
+            "accepted": [
+              "27 %",
+              "27%",
+              "27 pour cent"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le 6 est sorti 54 fois sur 200 lancers : sa fréquence est $\\frac{54}{200}$.",
+            "$54 \\div 200 = 0{,}27$, et $0{,}27 = \\frac{27}{100}$.",
+            "La fréquence de sortie du 6 est **27 %**."
+          ],
+          "hint": "Divise le nombre de sorties du 6 par le nombre total de lancers."
+        },
+        {
+          "key": "q2",
+          "skill_id": "E010",
+          "statement": "Combien de sorties du 6 représenteraient exactement 25 % des 200 lancers ?",
+          "type": "numerique",
+          "answer": {
+            "value": 50,
+            "unit": "fois",
+            "accepted": [
+              "50 fois",
+              "50 sorties",
+              "cinquante",
+              "50 lancers"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "25 %, c'est le quart.",
+            "Le quart de 200 : $200 \\div 4 = 50$.",
+            "Exactement 25 % des lancers, ce serait **50 sorties** du 6."
+          ],
+          "hint": "Que représente 25 % d'une quantité ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "L003",
+          "statement": "D'après la notice, quelle est la probabilité d'obtenir 1 avec le dé bonus ?",
+          "type": "numerique",
+          "answer": {
+            "value": 0.15,
+            "accepted": [
+              "15/100",
+              "3/20",
+              "15 %",
+              "0,15"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La somme des probabilités des six faces vaut 1.",
+            "Les faces 1 à 5 se partagent donc 1 − 0,25 = 0,75.",
+            "Elles ont la même probabilité : $0{,}75 \\div 5 = 0{,}15$.",
+            "La probabilité d'obtenir 1 est **0,15**."
+          ],
+          "hint": "Que vaut la somme des probabilités des six faces ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "L003",
+          "statement": "Quelle est la probabilité d'obtenir 1 avec le dé malus ?",
+          "type": "numerique",
+          "answer": {
+            "value": "3/8",
+            "accepted": [
+              "0,375",
+              "37,5 %",
+              "6/16"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Notons « une part » la probabilité de chacune des faces 2, 3, 4, 5 et 6 : la face 1 a trois parts.",
+            "En tout, il y a 3 + 5 = 8 parts, et la somme des probabilités des six faces vaut 1 : une part vaut $\\frac{1}{8}$.",
+            "La face 1 a trois parts : sa probabilité est $\\frac{3}{8}$, soit 0,375.",
+            "Vérification : $\\frac{3}{8} + 5 \\times \\frac{1}{8} = \\frac{8}{8} = 1$."
+          ],
+          "hint": "Compte en « parts » : combien de parts pour la face 1, combien pour les cinq autres ?"
         }
       ],
       "review_status": "relu_agent",
@@ -44942,6 +46486,197 @@
             "Lina doit choisir **le sac vert**."
           ],
           "hint": "Pour chaque jeu, compare ce qui fait gagner à ce qui fait perdre, puis situe le jeu entre « impossible » et « certain »."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, Les probabilités : « Comprendre et utiliser le vocabulaire approprié : « impossible », « possible », « certain », « probable », « peu probable », « une chance sur deux » »"
+    },
+    {
+      "id": "SX-L036-02",
+      "skill_id": "L036",
+      "skill_ids": [
+        "L036",
+        "K038",
+        "C006"
+      ],
+      "school_level": "CM1",
+      "title": "La boîte de bonbons",
+      "contexte": "Dans la boîte à bonbons de la classe, il y a des bonbons de quatre parfums. Ils ont tous la même forme et le même papier : on ne peut pas reconnaître leur parfum sans les ouvrir.\n\nLe diagramme donne le nombre de bonbons de chaque parfum.\n\nLe vendredi, à la fin de la journée, un élève pioche un bonbon au hasard, sans regarder. Cette semaine, personne n'a pioché : la boîte est pleine. La maîtresse rachète une boîte chaque mois, avec l'argent de la coopérative de l'école.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres du nombre de bonbons de chaque parfum dans la boîte</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"194.0\" x2=\"346.0\" y2=\"194.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"194.0\" x2=\"33.3\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"198.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"154.0\" x2=\"346.0\" y2=\"154.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"154.0\" x2=\"33.3\" y2=\"154.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"158.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"114.0\" x2=\"346.0\" y2=\"114.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"114.0\" x2=\"33.3\" y2=\"114.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"118.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"74.0\" x2=\"346.0\" y2=\"74.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"74.0\" x2=\"33.3\" y2=\"74.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"78.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><text x=\"72.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">fraise</text><rect x=\"48.9\" y=\"34.0\" width=\"46.9\" height=\"200.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"150.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">citron</text><rect x=\"127.1\" y=\"134.0\" width=\"46.9\" height=\"100.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"228.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">menthe</text><rect x=\"205.3\" y=\"174.0\" width=\"46.9\" height=\"60.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"306.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">cola</text><rect x=\"283.5\" y=\"194.0\" width=\"46.9\" height=\"40.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre de bonbons</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">parfum</text></svg>",
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K038",
+          "statement": "Lou n'aime que les bonbons à la fraise et à la menthe. Combien de bonbons de la boîte Lou aime-t-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 13,
+            "accepted": [
+              "13 bonbons",
+              "treize",
+              "treize bonbons"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le diagramme est gradué de 2 en 2. La barre de la fraise s'arrête à 10. Celle de la menthe s'arrête au milieu, entre 2 et 4 : elle vaut 3.",
+            "10 + 3 = 13.",
+            "Lou aime **13 bonbons** de la boîte."
+          ],
+          "hint": "Lis la hauteur des barres de ces deux parfums, puis ajoute."
+        },
+        {
+          "key": "q2",
+          "skill_id": "C006",
+          "statement": "Quelle fraction est égale à la part des bonbons à la fraise dans la boîte ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "$\\frac{1}{2}$",
+              "misconception": null
+            },
+            {
+              "key": "b",
+              "text": "$\\frac{1}{4}$",
+              "misconception": "L'élève prend la part du citron (5 bonbons sur 20), au lieu de celle de la fraise."
+            },
+            {
+              "key": "c",
+              "text": "$\\frac{1}{10}$",
+              "misconception": "L'élève écrit 1 sur le nombre de bonbons à la fraise, sans le comparer au total."
+            },
+            {
+              "key": "d",
+              "text": "$\\frac{2}{10}$",
+              "misconception": "L'élève lit la barre de la fraise (10) et celle du cola (2), et les met dans une même fraction."
+            }
+          ],
+          "answer": {
+            "value": "a"
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le diagramme donne fraise 10, citron 5, menthe 3 et cola 2 : 10 + 5 + 3 + 2 = 20 bonbons en tout, dont 10 à la fraise. La part des bonbons à la fraise est $\\frac{10}{20}$.",
+            "$\\frac{10}{20} = \\frac{1}{2}$, car 10 est la moitié de 20 : 2 × 10 = 20.",
+            "La fraction égale est **1/2**."
+          ],
+          "hint": "Combien y a-t-il de bonbons à la fraise, et combien de bonbons en tout ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "L036",
+          "statement": "Tirer un bonbon à la fraise, c'est :",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "impossible",
+              "misconception": "L'élève confond « impossible » et « pas sûr » : il y a des bonbons à la fraise."
+            },
+            {
+              "key": "b",
+              "text": "peu probable",
+              "misconception": "L'élève regarde les quatre parfums et croit que chacun est peu probable : la fraise représente la moitié des bonbons."
+            },
+            {
+              "key": "c",
+              "text": "une chance sur deux",
+              "misconception": null
+            },
+            {
+              "key": "d",
+              "text": "certain",
+              "misconception": "L'élève voit que la fraise est le parfum le plus nombreux et croit qu'elle sortira à coup sûr : la moitié des bonbons ne sont pas à la fraise."
+            }
+          ],
+          "answer": {
+            "value": "c"
+          },
+          "points": 2,
+          "solution_steps": [
+            "10 bonbons sur 20 sont à la fraise : la moitié.",
+            "Il y a autant de chances de tirer un bonbon à la fraise que de tirer un bonbon d'un autre parfum.",
+            "Tirer un bonbon à la fraise a **une chance sur deux**."
+          ],
+          "hint": "Compare le nombre de bonbons à la fraise au nombre des autres bonbons."
+        },
+        {
+          "key": "q4",
+          "skill_id": "L036",
+          "statement": "Qu'est-ce qui a le plus de chances d'arriver : tirer un bonbon au citron, ou tirer un bonbon à la menthe ou au cola ?",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "Tirer un bonbon au citron",
+              "misconception": "L'élève compare le citron (5) à chaque parfum séparément (3 et 2), au lieu de compter ensemble la menthe et le cola."
+            },
+            {
+              "key": "b",
+              "text": "Tirer un bonbon à la menthe ou au cola",
+              "misconception": "L'élève croit que deux parfums ont forcément plus de chances qu'un seul, sans compter les bonbons."
+            },
+            {
+              "key": "c",
+              "text": "On ne peut pas savoir, c'est le hasard.",
+              "misconception": "L'élève croit qu'on ne peut rien comparer quand le résultat est dû au hasard ; on compare en comptant les bonbons."
+            },
+            {
+              "key": "d",
+              "text": "Les deux ont autant de chances.",
+              "misconception": null
+            }
+          ],
+          "answer": {
+            "value": "d"
+          },
+          "points": 3,
+          "solution_steps": [
+            "Bonbons au citron : 5.",
+            "Bonbons à la menthe ou au cola : 3 + 2 = 5.",
+            "Il y a autant de bonbons dans les deux cas : **les deux ont autant de chances**."
+          ],
+          "hint": "Compte les bonbons qui conviennent dans chaque cas."
+        },
+        {
+          "key": "q5",
+          "skill_id": "L036",
+          "statement": "Lou pioche un bonbon à la fraise et le mange. Juste après, Hugo pioche un bonbon dans la boîte. Pour Hugo, tirer un bonbon à la fraise, c'est :",
+          "type": "qcm",
+          "choices": [
+            {
+              "key": "a",
+              "text": "une chance sur deux",
+              "misconception": "L'élève oublie que le bonbon mangé par Lou n'est plus dans la boîte."
+            },
+            {
+              "key": "b",
+              "text": "moins d'une chance sur deux",
+              "misconception": null
+            },
+            {
+              "key": "c",
+              "text": "plus d'une chance sur deux",
+              "misconception": "L'élève voit que la fraise reste le parfum le plus nombreux (9 bonbons) et oublie de la comparer à tous les autres bonbons ensemble (10)."
+            },
+            {
+              "key": "d",
+              "text": "impossible",
+              "misconception": "L'élève croit que Lou a pris le bonbon à la fraise et qu'il n'en reste plus : il en reste 9."
+            }
+          ],
+          "answer": {
+            "value": "b"
+          },
+          "points": 4,
+          "solution_steps": [
+            "Après le bonbon de Lou, il reste 20 − 1 = 19 bonbons, dont 10 − 1 = 9 à la fraise.",
+            "Les autres parfums : 5 + 3 + 2 = 10 bonbons. 9 bonbons à la fraise contre 10 autres : il y a moins de bonbons à la fraise que d'autres bonbons.",
+            "Pour Hugo, tirer un bonbon à la fraise a **moins d'une chance sur deux**."
+          ],
+          "hint": "Combien reste-t-il de bonbons à la fraise, et combien d'autres bonbons ?"
         }
       ],
       "review_status": "relu_agent",
@@ -47432,6 +49167,107 @@
       "programme_ref": "Cycle 3, Cours moyen première année, Grandeurs et mesures, Les longueurs : « Connaître et utiliser les unités de longueur du millimètre au kilomètre et les symboles associés »"
     },
     {
+      "id": "SX-P015-02",
+      "skill_id": "P015",
+      "skill_ids": [
+        "P015",
+        "K037",
+        "B007"
+      ],
+      "school_level": "CM1",
+      "title": "L'aquarium de la classe",
+      "contexte": "La classe de CM1 a un aquarium de 1 hL. Le tableau donne les poissons qui y vivent ; la colonne « Repas » donne la nourriture que mange un poisson de chaque espèce en un jour.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Poisson} & \\text{Nombre} & \\text{Repas} \\\\ \\hline \\text{Guppy} & 6 & 15\\text{ mg} \\\\ \\hline \\text{Néon} & 8 & 10\\text{ mg} \\\\ \\hline \\text{Platy} & 3 & 40\\text{ mg} \\\\ \\hline \\end{array}$$\n\nChaque semaine, on remplace 15 L de l'eau de l'aquarium par de l'eau propre, versée avec un broc de 25 dL. L'aquarium est éclairé de 8 h à 18 h. Les poissons sont nourris une seule fois par jour, le matin, par l'élève de service, et le filtre fonctionne jour et nuit.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K037",
+          "statement": "Dans le tableau, combien y a-t-il de néons dans l'aquarium ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8,
+            "accepted": [
+              "8 néons",
+              "huit",
+              "huit néons"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On cherche la ligne « Néon », puis la colonne « Nombre ».",
+            "La case où elles se croisent contient **8**."
+          ],
+          "hint": "Pose un doigt sur la ligne des néons et un autre sur la colonne « Nombre »."
+        },
+        {
+          "key": "q2",
+          "skill_id": "B007",
+          "statement": "Pendant les 15 jours des vacances, un voisin nourrit tous les néons. Combien de milligrammes de nourriture leur donne-t-il en tout ?",
+          "type": "numerique",
+          "answer": {
+            "value": 1200,
+            "unit": "mg",
+            "accepted": [
+              "1 200 mg",
+              "1200 mg",
+              "1 200 milligrammes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Les 8 néons mangent chacun 10 mg par jour : 8 × 10 = 80 mg par jour (tableau).",
+            "Pendant 15 jours : on pose 80 × 15. 80 × 5 = 400 et 80 × 10 = 800, donc 80 × 15 = 1 200.",
+            "Il leur donne **1 200 mg** de nourriture."
+          ],
+          "hint": "Calcule d'abord ce que mangent tous les néons en un jour."
+        },
+        {
+          "key": "q3",
+          "skill_id": "P015",
+          "statement": "Une boîte de nourriture pour platys contient 2 g. Combien de rations d'un platy pour un jour contient-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 50,
+            "accepted": [
+              "50 rations",
+              "cinquante"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "1 g = 1 000 mg, donc 2 g = 2 000 mg.",
+            "Un platy mange 40 mg par jour (tableau). On cherche combien de fois 40 mg dans 2 000 mg.",
+            "40 × 50 = 2 000 : la boîte contient **50 rations**."
+          ],
+          "hint": "Écris la boîte en milligrammes, comme les rations."
+        },
+        {
+          "key": "q4",
+          "skill_id": "P015",
+          "statement": "Combien de brocs pleins faut-il verser pour remplacer l'eau chaque semaine ?",
+          "type": "numerique",
+          "answer": {
+            "value": 6,
+            "accepted": [
+              "6 brocs",
+              "six",
+              "six brocs"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "On remplace 15 L d'eau, et le broc contient 25 dL : il faut les écrire dans la même unité.",
+            "1 L = 10 dL, donc 15 L = 150 dL.",
+            "25 × 6 = 150 : il faut **6 brocs** pleins."
+          ],
+          "hint": "Combien de décilitres y a-t-il dans 15 L ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, Grandeurs et mesures, Les masses : « Connaître et utiliser les unités de masse du milligramme au kilogramme et la tonne, et les symboles associés »"
+    },
+    {
       "id": "SX-P016-01",
       "skill_id": "P016",
       "skill_ids": [
@@ -47571,6 +49407,113 @@
             "Le bac rectangulaire mesurerait **7 m** de large. Vérification : 11 + 7 + 11 + 7 = 36."
           ],
           "hint": "Calcule d'abord le périmètre du bac carré."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, Cours moyen première année, Grandeurs et mesures, Les longueurs : « Résoudre des problèmes mettant en jeu les longueurs des côtés d'un polygone et son périmètre »"
+    },
+    {
+      "id": "SX-P016-02",
+      "skill_id": "P016",
+      "skill_ids": [
+        "P016",
+        "K037",
+        "D017"
+      ],
+      "school_level": "CM1",
+      "title": "Les nappes de la fête",
+      "contexte": "Pour la fête de l'école, les parents cousent un galon tout autour de trois nappes. Le galon fait exactement le tour de chaque nappe. Le tableau donne la forme de chaque nappe et la longueur de galon cousue.\n\n$$\\begin{array}{|l|l|c|} \\hline \\text{Nappe} & \\text{Forme} & \\text{Galon} \\\\ \\hline \\text{A} & \\text{carré} & 320\\text{ cm} \\\\ \\hline \\text{B} & \\text{rectangle} & 440\\text{ cm} \\\\ \\hline \\text{C} & \\text{rectangle} & 500\\text{ cm} \\\\ \\hline \\end{array}$$\n\nLa nappe B mesure 150 cm de long, et la nappe C 190 cm de long.\n\nLe galon est vendu en rouleaux de 5 m, à 6,45 € le rouleau. La fête commence à 15 h : chaque nappe sera posée sur une table de la cour, et les parents ont trois semaines pour finir les coutures.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K037",
+          "statement": "Dans le tableau, quelle longueur de galon est cousue autour de la nappe A ?",
+          "type": "numerique",
+          "answer": {
+            "value": 320,
+            "unit": "cm",
+            "accepted": [
+              "320 cm",
+              "320 centimètres",
+              "320cm"
+            ]
+          },
+          "points": 1,
+          "solution_steps": [
+            "On cherche la ligne « A », puis la colonne « Galon ».",
+            "La case où elles se croisent contient **320 cm**."
+          ],
+          "hint": "Pose un doigt sur la ligne de la nappe A et un autre sur la colonne du galon."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D017",
+          "statement": "Mme Diallo achète les rouleaux de galon des nappes A et B : le galon de chaque nappe est coupé dans un seul rouleau, sans raccord. Elle achète aussi une boîte d'épingles à 2,80 €. Combien paie-t-elle ?",
+          "type": "numerique",
+          "answer": {
+            "value": 15.7,
+            "unit": "€",
+            "accepted": [
+              "15,70 €",
+              "15,70",
+              "15,7 €",
+              "15 € 70",
+              "15.70"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Un rouleau mesure 5 m, c'est-à-dire 500 cm. Le galon de A mesure 320 cm et celui de B 440 cm (tableau) : chacun tient dans un rouleau, mais pas les deux ensemble (320 + 440 = 760 cm). Il faut 2 rouleaux.",
+            "Deux rouleaux à 6,45 € et la boîte à 2,80 € : on pose l'addition 6,45 + 6,45 + 2,80. Centimes : 45 + 45 + 80 = 170, j'écris 70 et je retiens 1 euro ; euros : 6 + 6 + 2 + 1 = 15.",
+            "Elle paie **15,70 €**."
+          ],
+          "hint": "Combien de rouleaux faut-il pour les galons des nappes A et B ?"
+        },
+        {
+          "key": "q3",
+          "skill_id": "P016",
+          "statement": "Quelle est la longueur d'un côté de la nappe A ?",
+          "type": "numerique",
+          "answer": {
+            "value": 80,
+            "unit": "cm",
+            "accepted": [
+              "80 cm",
+              "80 centimètres",
+              "80cm"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "La nappe A est un carré : ses 4 côtés ont la même longueur, et le galon en fait le tour.",
+            "Le galon de la nappe A mesure 320 cm (tableau) : c'est 4 fois le côté.",
+            "4 × 80 = 320, donc un côté mesure **80 cm**."
+          ],
+          "hint": "Le tour d'un carré, c'est combien de fois son côté ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "P016",
+          "statement": "Quelle est la largeur de la nappe B ?",
+          "type": "numerique",
+          "answer": {
+            "value": 70,
+            "unit": "cm",
+            "accepted": [
+              "70 cm",
+              "70 centimètres",
+              "70cm"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le tour du rectangle B, c'est 2 longueurs et 2 largeurs : il mesure 440 cm (tableau), et sa longueur est 150 cm.",
+            "Les 2 longueurs font 150 + 150 = 300 cm. Il reste 440 − 300 = 140 cm pour les 2 largeurs.",
+            "2 × 70 = 140 : la largeur de la nappe B est **70 cm**."
+          ],
+          "hint": "Retire d'abord les deux longueurs du tour de la nappe."
         }
       ],
       "review_status": "relu_agent",
@@ -50377,6 +52320,115 @@
       "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre le volume de la pyramide et du cône de révolution. »"
     },
     {
+      "id": "SX-P035-02",
+      "skill_id": "P035",
+      "skill_ids": [
+        "P035",
+        "G073",
+        "D026"
+      ],
+      "school_level": "4e",
+      "title": "Les pions du jeu géant",
+      "contexte": "Pour la fête du collège, le club bois fabrique les pions d'un jeu de société géant, en bois de hêtre.\n\n**Le pion pyramide** a pour base un carré de 6 cm de côté ; sa hauteur est de 12 cm, et chacune de ses arêtes latérales mesure environ 12,7 cm.\n\n**Le pion cône** est un cône de révolution : le disque de base a 9 cm de diamètre, la hauteur vaut 7 cm, et la génératrice environ 8,3 cm.\n\nLe bois est acheté en blocs de 2 kg, et 1 cm³ de ce bois pèse 0,8 g. Les pions sont vernis, et le plateau du jeu, peint au sol dans la cour, mesure 4 m sur 4 m.",
+      "image": null,
+      "duree_estimee_min": 14,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "G073",
+          "statement": "Combien d'arêtes le pion pyramide a-t-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 8,
+            "unit": "arêtes",
+            "accepted": [
+              "8 arêtes",
+              "huit",
+              "huit arêtes"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "La base est un carré : elle a 4 arêtes.",
+            "Du sommet partent 4 arêtes latérales, une vers chaque sommet du carré.",
+            "En tout : 4 + 4 = **8 arêtes**."
+          ],
+          "hint": "N'oublie pas les arêtes de la base."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D026",
+          "statement": "Combien de centimètres cubes de bois un bloc de 2 kg contient-il ?",
+          "type": "numerique",
+          "answer": {
+            "value": 2500,
+            "unit": "cm³",
+            "accepted": [
+              "2 500 cm³",
+              "2500 cm3",
+              "2 500 cm3",
+              "2 500"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "2 kg = 2 000 g.",
+            "Chaque centimètre cube pèse 0,8 g : on cherche combien de fois 0,8 g il y a dans 2 000 g, $2\\,000 \\div 0{,}8$.",
+            "On multiplie le dividende et le diviseur par 10 : $2\\,000 \\div 0{,}8 = 20\\,000 \\div 8 = 2\\,500$.",
+            "Un bloc contient **2 500 cm³** de bois."
+          ],
+          "hint": "Écris d'abord la masse du bloc en grammes."
+        },
+        {
+          "key": "q3",
+          "skill_id": "P035",
+          "statement": "Quel est le volume du pion pyramide, en cm³ ?",
+          "type": "numerique",
+          "answer": {
+            "value": 144,
+            "unit": "cm³",
+            "accepted": [
+              "144 cm³",
+              "144 cm3"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Aire de la base : $6 \\times 6 = 36$ cm².",
+            "Volume d'une pyramide : aire de la base × hauteur ÷ 3, soit $36 \\times 12 \\div 3 = 144$.",
+            "La hauteur est 12 cm, et non l'arête latérale de 12,7 cm.",
+            "Le volume du pion pyramide est de **144 cm³**."
+          ],
+          "hint": "Quelle formule donne le volume d'une pyramide ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "P035",
+          "statement": "Quelle est la masse d'un pion cône ? Arrondis au gramme.",
+          "type": "numerique",
+          "answer": {
+            "value": 119,
+            "unit": "g",
+            "tolerance": 0.5,
+            "accepted": [
+              "119 g",
+              "119 grammes"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Le diamètre de la base est 9 cm : le rayon est 4,5 cm. La hauteur est 7 cm, et non la génératrice.",
+            "Volume du cône : $\\pi \\times 4{,}5^2 \\times 7 \\div 3 = \\pi \\times 20{,}25 \\times 7 \\div 3 = 47{,}25\\pi$ cm³, environ 148,4 cm³.",
+            "Chaque centimètre cube pèse 0,8 g : $47{,}25\\pi \\times 0{,}8 = 37{,}8\\pi$, environ 118,8 g.",
+            "Un pion cône pèse environ **119 g**."
+          ],
+          "hint": "Calcule d'abord le volume du cône ; attention au rayon."
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre le volume de la pyramide et du cône de révolution. »"
+    },
+    {
       "id": "SX-P036-01",
       "skill_id": "P036",
       "skill_ids": [
@@ -50516,6 +52568,115 @@
             "Il faut **675 min** pour remplir la piscine, soit 11 h 15 min."
           ],
           "hint": "Que signifie un débit de 16 L/min ? Combien de fois 16 L faut-il pour remplir la piscine ?"
+        }
+      ],
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
+    },
+    {
+      "id": "SX-P036-02",
+      "skill_id": "P036",
+      "skill_ids": [
+        "P036",
+        "K005",
+        "D006"
+      ],
+      "school_level": "4e",
+      "title": "Le car du voyage scolaire",
+      "contexte": "Pour préparer le voyage de fin d'année, la classe de 4e B étudie les trajets faits l'an dernier par le même car. Le tableau donne la distance parcourue et le gazole consommé pour chaque trajet.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Trajet} & \\text{Distance (km)} & \\text{Gazole (L)} \\\\ \\hline \\text{Musée} & 140 & 39{,}2 \\\\ \\hline \\text{Plage} & 250 & 70 \\\\ \\hline \\text{Château} & 180 & 50{,}4 \\\\ \\hline \\end{array}$$\n\nCette année, le car partira à 7 h 45 pour un trajet de 420 km. Sans compter les pauses, il roulera pendant 5 h 15 min. Le litre de gazole coûte 1,80 €, et le car compte 59 places. Les élèves veulent savoir si le car consomme toujours autant, et à quelle vitesse il roulera.",
+      "image": null,
+      "duree_estimee_min": 13,
+      "questions": [
+        {
+          "key": "q1",
+          "skill_id": "K005",
+          "statement": "Quelle est la distance moyenne des trois trajets de l'an dernier ?",
+          "type": "numerique",
+          "answer": {
+            "value": 190,
+            "unit": "km",
+            "accepted": [
+              "190 km",
+              "190 kilomètres"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Somme des distances : 140 + 250 + 180 = 570 km.",
+            "Il y a 3 trajets : $570 \\div 3 = 190$.",
+            "La distance moyenne est de **190 km**."
+          ],
+          "hint": "Additionne les distances, puis divise par le nombre de trajets."
+        },
+        {
+          "key": "q2",
+          "skill_id": "D006",
+          "statement": "Combien a coûté le gazole consommé pendant le trajet du musée ?",
+          "type": "numerique",
+          "answer": {
+            "value": 70.56,
+            "unit": "€",
+            "accepted": [
+              "70,56 €",
+              "70,56",
+              "70,56 euros",
+              "70 € 56"
+            ]
+          },
+          "points": 2,
+          "solution_steps": [
+            "Le trajet du musée a consommé 39,2 L, à 1,80 € le litre.",
+            "$39{,}2 \\times 1{,}8$ : on calcule $392 \\times 18 = 7\\,056$, puis on place la virgule, 2 chiffres après : 70,56.",
+            "Le gazole a coûté **70,56 €**."
+          ],
+          "hint": "Multiplie le nombre de litres par le prix d'un litre."
+        },
+        {
+          "key": "q3",
+          "skill_id": "P036",
+          "statement": "Quelle a été la consommation du car sur le trajet du musée, en litres pour 100 km ?",
+          "type": "numerique",
+          "answer": {
+            "value": 28,
+            "unit": "L/100 km",
+            "accepted": [
+              "28 L/100 km",
+              "28 L pour 100 km",
+              "28 litres pour 100 km",
+              "28 L"
+            ]
+          },
+          "points": 3,
+          "solution_steps": [
+            "Sur le trajet du musée, le car a consommé 39,2 L pour 140 km.",
+            "140 km, c'est 1,4 fois 100 km : pour 100 km, il a consommé $39{,}2 \\div 1{,}4$ L.",
+            "$39{,}2 \\div 1{,}4 = 392 \\div 14 = 28$.",
+            "La consommation est de **28 L pour 100 km**."
+          ],
+          "hint": "Combien de fois 100 km y a-t-il dans 140 km ?"
+        },
+        {
+          "key": "q4",
+          "skill_id": "P036",
+          "statement": "Quelle sera la vitesse moyenne du car pendant le trajet de cette année, pauses non comprises ?",
+          "type": "numerique",
+          "answer": {
+            "value": 80,
+            "unit": "km/h",
+            "accepted": [
+              "80 km/h",
+              "80 km par heure",
+              "80 kilomètres par heure"
+            ]
+          },
+          "points": 4,
+          "solution_steps": [
+            "Durée de route : 5 h 15 min. 15 min, c'est le quart d'une heure : 5 h 15 min = 5,25 h.",
+            "Vitesse moyenne : distance ÷ durée, soit $420 \\div 5{,}25$.",
+            "$420 \\div 5{,}25 = 42\\,000 \\div 525 = 80$.",
+            "La vitesse moyenne sera de **80 km/h**."
+          ],
+          "hint": "Écris d'abord la durée de route en heures, avec un nombre décimal."
         }
       ],
       "review_status": "relu_agent",

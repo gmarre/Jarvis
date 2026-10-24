@@ -1,0 +1,130 @@
+{
+  "id": "SX-J041-03",
+  "skill_id": "J041",
+  "skill_ids": [
+    "J041",
+    "P029",
+    "E031"
+  ],
+  "school_level": "4e",
+  "title": "Le passe-partout de la photo",
+  "contexte": "Pour l'exposition du club photo, Inès encadre une photo rectangulaire de 15 cm sur 10 cm. Elle l'entoure d'un passe-partout en carton : une bande de même largeur tout autour de la photo. On note $x$ cette largeur, en centimètres. La photo et son passe-partout forment un grand rectangle.\n\nUne baguette en bois sera collée tout le long du bord extérieur du grand rectangle ; on note $P$ la longueur de baguette nécessaire, en centimètres. Au magasin, 3 m de cette baguette coûtent 8,40 €.\n\nLe cadre fini doit entrer, posé à plat, dans une boîte de rangement de 27 cm sur 20 cm ; on ne tient pas compte de l'épaisseur de la baguette. L'exposition ouvre le 12 mai, et le club compte 18 membres.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P029",
+      "statement": "Inès choisit $x = 3$. Quelle est l'aire du passe-partout, en cm² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 186,
+        "unit": "cm²",
+        "accepted": [
+          "186 cm²",
+          "186 cm2",
+          "186 centimètres carrés"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Avec une bande de 3 cm de chaque côté, le grand rectangle mesure 15 + 3 + 3 = 21 cm sur 10 + 3 + 3 = 16 cm.",
+        "Aire du grand rectangle : $21 \\times 16 = 336$ cm². Aire de la photo : $15 \\times 10 = 150$ cm².",
+        "Le passe-partout est le grand rectangle privé de la photo : 336 − 150 = 186.",
+        "L'aire du passe-partout est de **186 cm²**."
+      ],
+      "hint": "Calcule l'aire du grand rectangle, puis enlève celle de la photo."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E031",
+      "statement": "Combien coûtent 2 m de cette baguette ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5.6,
+        "unit": "€",
+        "accepted": [
+          "5,60 €",
+          "5,6 €",
+          "5,60",
+          "5 € 60",
+          "5,60 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "3 m coûtent 8,40 €. Pour 1 m, c'est 3 fois moins : $8{,}40 \\div 3 = 2{,}80$ €.",
+        "Pour 2 m, c'est 2 fois plus : $2 \\times 2{,}80 = 5{,}60$.",
+        "2 m de baguette coûtent **5,60 €**."
+      ],
+      "hint": "Cherche d'abord le prix d'un mètre de baguette."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J041",
+      "statement": "Écris $P$ en fonction de $x$, sous forme réduite.",
+      "type": "texte",
+      "answer": {
+        "value": "8x + 50",
+        "forme": "reduite",
+        "variables": [
+          "x"
+        ],
+        "unit": "cm",
+        "accepted": [
+          "P = 8x + 50",
+          "50 + 8x"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le grand rectangle mesure 15 + 2x sur 10 + 2x.",
+        "Son périmètre est $P = 2 \\times (15 + 2x) + 2 \\times (10 + 2x) = 30 + 4x + 20 + 4x$.",
+        "On regroupe les termes en $x$ et les nombres : $P = 8x + 50$.",
+        "Donc **P = 8x + 50**, en centimètres."
+      ],
+      "hint": "Écris d'abord la longueur et la largeur du grand rectangle en fonction de $x$."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J041",
+      "statement": "Pour que le cadre fini entre dans la boîte, quelles valeurs la largeur $x$ peut-elle prendre ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Toutes les valeurs de 0 à 6 cm",
+          "misconception": "L'élève ne vérifie que la longueur (15 + 2x au plus 27) et oublie que la largeur 10 + 2x doit entrer, elle, dans les 20 cm."
+        },
+        {
+          "key": "b",
+          "text": "Toutes les valeurs de 0 à 10 cm",
+          "misconception": "L'élève compte la bande d'un seul côté de la photo (10 + x au plus 20) : or elle est des deux côtés."
+        },
+        {
+          "key": "c",
+          "text": "Toutes les valeurs de 0 à 5 cm",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Toutes les valeurs de 0 à 2,5 cm",
+          "misconception": "L'élève place la longueur du cadre le long du petit côté de la boîte (15 + 2x au plus 20) : posé dans l'autre sens, le cadre peut être plus large."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le grand rectangle mesure 15 + 2x cm sur 10 + 2x cm, car la bande est des deux côtés de la photo.",
+        "Posé avec sa longueur le long des 27 cm de la boîte : 15 + 2x doit rester inférieur ou égal à 27, donc 2x au plus 12 et x au plus 6 ; 10 + 2x doit rester inférieur ou égal à 20, donc 2x au plus 10 et x au plus 5.",
+        "Les deux conditions doivent être vraies à la fois : x ne doit pas dépasser 5. Tourné dans l'autre sens, le cadre entrerait moins bien (15 + 2x au plus 20 donne x au plus 2,5).",
+        "La largeur $x$ peut prendre **toutes les valeurs de 0 à 5 cm**."
+      ],
+      "hint": "Écris la longueur et la largeur du grand rectangle en fonction de $x$, puis compare-les à la boîte."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Produire une formule littérale représentant la dépendance d'une grandeur en fonction d'une autre. »"
+}

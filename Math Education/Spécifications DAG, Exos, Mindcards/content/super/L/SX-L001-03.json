@@ -1,0 +1,140 @@
+{
+  "id": "SX-L001-03",
+  "skill_id": "L001",
+  "skill_ids": [
+    "L001",
+    "A009",
+    "B006"
+  ],
+  "school_level": "CM1",
+  "title": "Le jeu des cartes numérotées",
+  "contexte": "À la fête du quartier, l'association des parents tient le jeu des cartes. Ses 25 cartes portent tous les nombres à deux chiffres qui ne dépassent pas 34, une carte par nombre. On les mélange face cachée, on tire une carte au hasard, puis on la remet dans le paquet et on mélange de nouveau pour le joueur suivant.\n\nVoici les stands :\n**stand bleu** : on note le chiffre des dizaines du nombre tiré ;\n**stand vert** : on note le chiffre des unités du nombre tiré ;\n**stand jaune** : on gagne autant de bonbons que 4 fois le chiffre des unités du nombre tiré ;\n**stand rouge** : on note la somme des deux chiffres du nombre tiré (pour 27, on note 2 + 7 = 9).\n\nLes joueurs font la queue devant chaque stand, et la fête se termine à 19 h.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A009",
+      "statement": "Combien de cartes du paquet ont 3 comme chiffre des dizaines ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5,
+        "accepted": [
+          "5 cartes",
+          "cinq",
+          "cinq cartes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le chiffre des dizaines est 3 pour les nombres de 30 à 39.",
+        "Le paquet va de 10, le plus petit nombre à deux chiffres, jusqu'à 34 : on a 30, 31, 32, 33 et 34, soit 5 nombres.",
+        "**5 cartes** ont 3 comme chiffre des dizaines."
+      ],
+      "hint": "Quels nombres du paquet s'écrivent avec 3 dizaines ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "L001",
+      "statement": "Combien d'issues a l'expérience du stand vert ?",
+      "type": "numerique",
+      "answer": {
+        "value": 10,
+        "accepted": [
+          "10 issues",
+          "dix",
+          "dix issues"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Au stand vert, on note le chiffre des unités.",
+        "Les cartes vont de 10, le plus petit nombre à deux chiffres, à 34. Le chiffre des unités peut être 0, 1, 2, 3, 4, 5, 6, 7, 8 ou 9 : les dix chiffres sortent tous (par exemple de 20 à 29).",
+        "L'expérience a **10 issues**."
+      ],
+      "hint": "Quels chiffres des unités peut-on trouver sur les cartes du paquet ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "B006",
+      "statement": "Au stand jaune, combien de bonbons peut-on gagner, au plus, en une partie ?",
+      "type": "numerique",
+      "answer": {
+        "value": 36,
+        "accepted": [
+          "36 bonbons",
+          "trente-six"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le plus grand chiffre des unités possible est 9 (cartes 19 et 29).",
+        "On gagne 4 fois le chiffre des unités : 4 × 9 = 36.",
+        "On peut gagner au plus **36 bonbons**."
+      ],
+      "hint": "Quel est le plus grand chiffre des unités parmi les cartes ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "L001",
+      "statement": "Au stand bleu, les issues ont-elles toutes la même chance de sortir ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Oui, car on tire la carte au hasard.",
+          "misconception": "L'élève confond « au hasard » et « même chance pour chaque issue » : chaque carte a la même chance, mais les issues n'ont pas autant de cartes."
+        },
+        {
+          "key": "b",
+          "text": "Oui, car il y a peu d'issues.",
+          "misconception": "L'élève croit que des issues peu nombreuses sont forcément équiprobables, sans compter les cartes de chaque issue."
+        },
+        {
+          "key": "c",
+          "text": "Non : l'issue 1 a plus de cartes que les issues 2 et 3.",
+          "misconception": "L'élève croit que les nombres qui commencent le paquet sont les plus nombreux ; l'issue 1 a 10 cartes, autant que l'issue 2."
+        },
+        {
+          "key": "d",
+          "text": "Non : l'issue 3 a moins de cartes que les issues 1 et 2.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Chiffre des dizaines 1 : cartes 10 à 19, 10 cartes. Chiffre 2 : cartes 20 à 29, 10 cartes. Chiffre 3 : cartes 30 à 34, 5 cartes.",
+        "Toutes les cartes ont la même chance d'être tirées, mais l'issue 3 n'a que 5 cartes.",
+        "**Non** : l'issue 3 a moins de cartes que les issues 1 et 2."
+      ],
+      "hint": "Compte les cartes qui donnent chaque issue."
+    },
+    {
+      "key": "q5",
+      "skill_id": "L001",
+      "statement": "Combien d'issues a l'expérience du stand rouge ?",
+      "type": "numerique",
+      "answer": {
+        "value": 11,
+        "accepted": [
+          "11 issues",
+          "onze",
+          "onze issues"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "De 10 à 19, la somme des chiffres va de 1 + 0 = 1 à 1 + 9 = 10.",
+        "De 20 à 29, elle va de 2 + 0 = 2 à 2 + 9 = 11. De 30 à 34, elle va de 3 à 7.",
+        "Toutes les sommes de 1 à 11 sont possibles, et aucune autre.",
+        "L'expérience a **11 issues** : 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 10 ; 11."
+      ],
+      "hint": "Cherche la plus petite somme et la plus grande, puis vérifie qu'on obtient tous les nombres entre les deux."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen première année, Les probabilités : « Identifier toutes les issues possibles lors d'une expérience aléatoire simple »"
+}

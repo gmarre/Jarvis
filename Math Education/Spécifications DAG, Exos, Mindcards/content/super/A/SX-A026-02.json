@@ -1,0 +1,114 @@
+{
+  "id": "SX-A026-02",
+  "skill_id": "A026",
+  "skill_ids": [
+    "A026",
+    "K039",
+    "B008"
+  ],
+  "school_level": "CM2",
+  "title": "Les bouquets du fleuriste",
+  "contexte": "Mme Garnier est fleuriste. Ce matin, elle a reçu des fleurs, qu'elle a comptées dans le tableau.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Fleur} & \\text{Rouges} & \\text{Blanches} \\\\ \\hline \\text{Roses} & 9 & 5 \\\\ \\hline \\text{Tulipes} & 16 & 9 \\\\ \\hline \\text{Lys} & 15 & 12 \\\\ \\hline \\text{Iris} & 8 & 9 \\\\ \\hline \\end{array}$$\n\nPour chaque sorte de fleur, elle veut faire des bouquets tous identiques, avec toutes les fleurs de cette sorte, rouges et blanches mélangées. Elle ne veut ni un seul grand bouquet, ni de bouquet d'une seule fleur. Un bouquet de roses se vend 15 € ; la boutique ouvre à 9 h, et chaque bouquet est emballé dans du papier de soie, noué avec un ruban de la couleur des fleurs.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Combien de tulipes Mme Garnier a-t-elle reçues, rouges et blanches ensemble ?",
+      "type": "numerique",
+      "answer": {
+        "value": 25,
+        "accepted": [
+          "25 tulipes",
+          "vingt-cinq"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Tableau : 16 tulipes rouges et 9 tulipes blanches.",
+        "16 + 9 = 25 : elle a reçu **25 tulipes**."
+      ],
+      "hint": "Ajoute les deux cases de la ligne des tulipes."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B008",
+      "statement": "Si Mme Garnier faisait le plus possible de bouquets de 4 roses, combien de roses lui resterait-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2,
+        "accepted": [
+          "2 roses",
+          "deux",
+          "deux roses"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Il y a 9 + 5 = 14 roses (tableau).",
+        "On pose la division euclidienne de 14 par 4 : 4 × 3 = 12 et 14 − 12 = 2.",
+        "Elle aurait 3 bouquets complets, et il resterait **2 roses**."
+      ],
+      "hint": "Combien de fois 4 dans le nombre de roses, et que reste-t-il ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "A026",
+      "statement": "Écris tous les diviseurs du nombre de roses que Mme Garnier a reçues, séparés par des points-virgules.",
+      "type": "texte",
+      "answer": {
+        "value": "1 ; 2 ; 7 ; 14",
+        "forme": "solutions"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Elle a reçu 9 + 5 = 14 roses.",
+        "On cherche les produits égaux à 14 : 1 × 14 et 2 × 7. 3, 4, 5 et 6 ne divisent pas 14.",
+        "Les diviseurs de 14 sont **1 ; 2 ; 7 ; 14**."
+      ],
+      "hint": "Cherche tous les produits de deux nombres entiers qui donnent le nombre de roses."
+    },
+    {
+      "key": "q4",
+      "skill_id": "A026",
+      "statement": "Pour quelle sorte de fleur Mme Garnier ne peut-elle pas faire de bouquets en respectant ses règles ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Les iris",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Les roses",
+          "misconception": "L'élève ne lit que la colonne des fleurs blanches : 5 roses blanches ne se partagent pas en bouquets égaux d'au moins 2 fleurs ; il faut toutes les roses, 14 = 2 × 7."
+        },
+        {
+          "key": "c",
+          "text": "Les tulipes",
+          "misconception": "L'élève croit qu'un nombre impair ne se partage jamais en bouquets égaux : 25 = 5 × 5, cinq bouquets de 5 tulipes."
+        },
+        {
+          "key": "d",
+          "text": "Les lys",
+          "misconception": "L'élève ne cherche que des bouquets de 2 fleurs : 27 est impair, mais 27 = 3 × 9, trois bouquets de 9 lys ou neuf bouquets de 3."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Totaux : roses 14, tulipes 25, lys 15 + 12 = 27, iris 8 + 9 = 17.",
+        "Ni un seul bouquet, ni des bouquets d'une seule fleur : il faut un diviseur du total autre que 1 et que le total lui-même.",
+        "Roses 14 : bouquets de 2 ou de 7. Tulipes 25 : bouquets de 5. Lys 27 : bouquets de 3 ou de 9. Iris 17 : 17 n'a que deux diviseurs, 1 et 17.",
+        "C'est impossible pour **les iris**."
+      ],
+      "hint": "Calcule le total de chaque sorte de fleur, puis cherche ses diviseurs."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Les nombres entiers : « Déterminer tous les diviseurs d'un nombre entier inférieur ou égal à 30 »"
+}

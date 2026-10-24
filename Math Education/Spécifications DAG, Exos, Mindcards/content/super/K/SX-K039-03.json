@@ -1,0 +1,141 @@
+{
+  "id": "SX-K039-03",
+  "skill_id": "K039",
+  "skill_ids": [
+    "K039",
+    "D004",
+    "B008"
+  ],
+  "school_level": "CM1",
+  "title": "Le marché aux fleurs",
+  "contexte": "Au marché aux fleurs du printemps, M. Petit tient le stand des plantes en pot. Le marché dure deux jours, le samedi et le dimanche. Le tableau donne le prix d'un pot de chaque plante, en euros, et le nombre de pots vendus chaque jour.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Plante} & \\text{Prix} & \\text{Samedi} & \\text{Dimanche} \\\\ \\hline \\text{Géranium} & 3{,}85 & 47 & 36 \\\\ \\hline \\text{Lavande} & 4{,}5 & 28 & 46 \\\\ \\hline \\text{Bégonia} & 2{,}9 & 43 & 44 \\\\ \\hline \\text{Rosier} & 12{,}75 & 9 & 14 \\\\ \\hline \\end{array}$$\n\nM. Petit est arrivé à 7 h pour installer son stand. Il range ses pots par cagettes de 6. Les pots invendus repartent à la serre le dimanche soir, et le marché ferme à 19 h.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K039",
+      "statement": "Dans le tableau, combien de pots de bégonia M. Petit a-t-il vendus samedi ?",
+      "type": "numerique",
+      "answer": {
+        "value": 43,
+        "accepted": [
+          "43 pots",
+          "43 pots de bégonia"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On cherche la ligne « Bégonia », puis la colonne « Samedi ».",
+        "La case où elles se croisent contient **43**."
+      ],
+      "hint": "Pose un doigt sur la ligne du bégonia et un autre sur la colonne du samedi."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D004",
+      "statement": "Lou achète un pot de géranium et un pot de lavande. Combien paie-t-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8.35,
+        "unit": "€",
+        "accepted": [
+          "8,35 €",
+          "8,35",
+          "8 € 35",
+          "8.35",
+          "8,35 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le tableau donne 3,85 € pour le géranium et 4,5 € pour la lavande.",
+        "On pose l'addition en alignant les virgules, et on écrit 4,5 sous la forme 4,50 : 3,85 + 4,50.",
+        "Centièmes : 5 + 0 = 5. Dixièmes : 8 + 5 = 13, j'écris 3 et je retiens 1. Unités : 3 + 4 + 1 = 8.",
+        "Lou paie **8,35 €**."
+      ],
+      "hint": "Écris 4,5 avec deux chiffres après la virgule avant de poser l'addition."
+    },
+    {
+      "key": "q3",
+      "skill_id": "B008",
+      "statement": "Samedi soir, M. Petit commande autant de pots de bégonia qu'il en a vendu samedi. Les pots arrivent par cagettes de 6, toutes pleines. Combien de cagettes doit-il commander, au minimum ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "accepted": [
+          "8 cagettes",
+          "huit",
+          "huit cagettes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Il a vendu 43 pots de bégonia samedi (tableau).",
+        "On pose la division euclidienne de 43 par 6 : 6 × 7 = 42 et 43 − 42 = 1. Le quotient est 7 et le reste 1.",
+        "7 cagettes ne donnent que 42 pots : il manque 1 pot, il faut une cagette de plus.",
+        "Il doit commander **8 cagettes**."
+      ],
+      "hint": "Après 7 cagettes, combien de pots manque-t-il ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "K039",
+      "statement": "Quelle plante M. Petit a-t-il le plus vendue pendant tout le week-end ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le géranium",
+          "misconception": "L'élève ne regarde que le samedi, où le géranium est le plus vendu (47 pots) ; sur les deux jours, il en a vendu 83."
+        },
+        {
+          "key": "b",
+          "text": "Le bégonia",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "La lavande",
+          "misconception": "L'élève ne regarde que le dimanche, où la lavande est la plus vendue (46 pots) ; sur les deux jours, elle en a vendu 74."
+        },
+        {
+          "key": "d",
+          "text": "Le rosier",
+          "misconception": "L'élève confond le prix et les ventes : le rosier est la plante la plus chère (12,75 €), mais il n'en a vendu que 23."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "On ajoute les ventes du samedi et du dimanche : géranium 47 + 36 = 83 ; lavande 28 + 46 = 74 ; bégonia 43 + 44 = 87 ; rosier 9 + 14 = 23.",
+        "Le plus grand total est 87.",
+        "La plante la plus vendue pendant le week-end est **le bégonia**."
+      ],
+      "hint": "Calcule le total des deux jours pour chaque plante."
+    },
+    {
+      "key": "q5",
+      "skill_id": "K039",
+      "statement": "Combien de pots ont été vendus pendant le week-end, en tout, pour les plantes qui coûtent moins de 4 € le pot et dont M. Petit a vendu plus de 80 pots sur les deux jours ?",
+      "type": "numerique",
+      "answer": {
+        "value": 170,
+        "accepted": [
+          "170 pots"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Plantes à moins de 4 € : géranium (3,85 €) et bégonia (2,9 €). La lavande coûte 4,5 € et le rosier 12,75 € : plus de 4 €.",
+        "Pots vendus sur les deux jours : géranium 47 + 36 = 83 et bégonia 43 + 44 = 87. Les deux dépassent 80.",
+        "83 + 87 = 170 : il a vendu **170 pots** de ces plantes."
+      ],
+      "hint": "Cherche d'abord les plantes qui respectent les deux conditions."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen première année, Organisation et gestion de données : « Résoudre des problèmes en une ou plusieurs étapes en utilisant les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+}

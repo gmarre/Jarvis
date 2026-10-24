@@ -1,0 +1,109 @@
+{
+  "id": "SX-A027-02",
+  "skill_id": "A027",
+  "skill_ids": [
+    "A027",
+    "P015",
+    "D004"
+  ],
+  "school_level": "CM2",
+  "title": "La décoration du couloir",
+  "contexte": "Les CM2 décorent le couloir de l'école, qui mesure 15 m de long.\n\n**Les frises.** Sur le même mur, ils collent deux frises l'une au-dessus de l'autre, à partir du même bord. La frise des étoiles répète un motif de 5 cm de long ; la frise des lunes répète un motif de 11 cm de long. Les motifs se suivent sans espace.\n\n**Les bandes de papier.** Ils ont deux bandes de papier doré, l'une de 12 dm, l'autre de 27 dm. Ils veulent les couper en morceaux qui ont tous la même longueur, un nombre entier de décimètres, sans aucune chute.\n\nCe matin, ils ont déjà collé 4,85 m de frise des étoiles le long du couloir, à partir du bord.",
+  "image": null,
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P015",
+      "statement": "Quelle est la longueur du couloir, en centimètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1500,
+        "unit": "cm",
+        "accepted": [
+          "1 500 cm",
+          "1500 cm",
+          "1 500 centimètres",
+          "1 500"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1 m = 100 cm.",
+        "Le couloir mesure 15 m : 15 × 100 = 1 500.",
+        "Le couloir mesure **1 500 cm**."
+      ],
+      "hint": "Combien de centimètres y a-t-il dans 1 m ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "D004",
+      "statement": "Combien de mètres de frise des étoiles reste-t-il à coller pour arriver au bout du couloir ?",
+      "type": "numerique",
+      "answer": {
+        "value": 10.15,
+        "unit": "m",
+        "accepted": [
+          "10,15 m",
+          "10,15",
+          "10 m 15 cm",
+          "10.15",
+          "10,15 mètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le couloir mesure 15 m, et 4,85 m de frise sont déjà collés.",
+        "On pose la soustraction 15,00 − 4,85, en alignant les virgules : centièmes, 10 − 5 = 5, je retiens 1 ; dixièmes, 10 − (8 + 1) = 1, je retiens 1 ; unités, 15 − (4 + 1) = 10.",
+        "Il reste **10,15 m** de frise des étoiles à coller."
+      ],
+      "hint": "Écris 15 avec deux chiffres après la virgule avant de poser la soustraction."
+    },
+    {
+      "key": "q3",
+      "skill_id": "A027",
+      "statement": "À quelle distance du bord la fin d'un motif d'étoile et la fin d'un motif de lune tombent-elles ensemble pour la première fois ?",
+      "type": "numerique",
+      "answer": {
+        "value": 55,
+        "unit": "cm",
+        "accepted": [
+          "55 cm",
+          "55 centimètres",
+          "55cm"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les motifs de lunes se terminent à 11, 22, 33, 44, 55… cm du bord : les multiples de 11.",
+        "Les motifs d'étoiles se terminent aux multiples de 5 : 11, 22, 33 et 44 n'en sont pas, mais 55 = 5 × 11 en est un.",
+        "Le plus petit multiple commun à 5 et à 11 est 55 : la première fois, c'est à **55 cm** du bord."
+      ],
+      "hint": "Écris les premiers multiples de 11, et cherche le premier qui est dans la table de 5."
+    },
+    {
+      "key": "q4",
+      "skill_id": "A027",
+      "statement": "Quelle est la plus grande longueur possible pour les morceaux de papier doré ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "unit": "dm",
+        "accepted": [
+          "3 dm",
+          "3 décimètres",
+          "3dm"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "La longueur d'un morceau doit diviser 12 et diviser 27, pour qu'il n'y ait aucune chute.",
+        "Les diviseurs de 27 sont 1, 3, 9 et 27. Parmi eux, seuls 1 et 3 divisent 12 : 9 et 27 ne divisent pas 12.",
+        "Les diviseurs communs sont 1 et 3. La plus grande longueur est **3 dm** : 4 morceaux dans la bande de 12 dm, 9 dans celle de 27 dm."
+      ],
+      "hint": "Cherche les diviseurs de chaque longueur, puis ceux qu'elles ont en commun."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Les nombres entiers : « Déterminer les diviseurs communs à deux nombres entiers inférieurs ou égaux à 30 »"
+}

@@ -1,0 +1,98 @@
+{
+  "id": "SX-A026-03",
+  "skill_id": "A026",
+  "skill_ids": [
+    "A026",
+    "G020",
+    "D021"
+  ],
+  "school_level": "CM2",
+  "title": "Les tours de Malo",
+  "contexte": "Malo a 26 petits cubes, tous identiques. Il les a tous utilisés pour construire l'assemblage dessiné ci-dessous. Tous les petits cubes qu'on ne voit pas sur le dessin sont bien là : aucun ne manque à l'intérieur ni derrière.\n\nIl défait ensuite l'assemblage et veut faire, avec ses 26 petits cubes, des tours qui ont toutes le même nombre de cubes. Il ne veut ni une seule grande tour, ni de tour d'un seul cube.\n\nAu magasin de jouets, un petit cube coûte 0,45 €. Chaque petit cube a une arête de 3 cm.",
+  "image": "figures/SX-A026-03",
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G020",
+      "statement": "Combien de petits cubes de l'assemblage sont posés directement sur la table ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9,
+        "accepted": [
+          "9 cubes",
+          "9 petits cubes",
+          "neuf",
+          "neuf cubes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les cubes posés sur la table forment l'étage du bas.",
+        "L'étage du bas est complet, même si on n'en voit qu'une partie : il a 3 rangées de 3 cubes.",
+        "3 × 3 = 9 : **9 petits cubes** sont posés sur la table."
+      ],
+      "hint": "Compte les rangées de l'étage du bas, et les cubes de chaque rangée, même ceux qu'on ne voit pas."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D021",
+      "statement": "Malo achète le petit cube qui manque pour que son assemblage devienne un grand cube complet de 3 étages, et 5 petits cubes de rechange. Combien paie-t-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2.7,
+        "unit": "€",
+        "accepted": [
+          "2,70 €",
+          "2,70",
+          "2,7 €",
+          "2 € 70",
+          "2.70"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Sur le dessin, un seul petit cube manque, en haut, devant, à droite : avec les 5 cubes de rechange, Malo achète 1 + 5 = 6 cubes.",
+        "Un petit cube coûte 0,45 € : on pose 0,45 × 6. 45 × 6 = 270 centièmes, c'est-à-dire 2,70.",
+        "Malo va payer **2,70 €**."
+      ],
+      "hint": "Combien de petits cubes Malo achète-t-il en tout ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "A026",
+      "statement": "Écris tous les diviseurs du nombre de petits cubes de Malo, séparés par des points-virgules.",
+      "type": "texte",
+      "answer": {
+        "value": "1 ; 2 ; 13 ; 26",
+        "forme": "solutions"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Malo a 26 petits cubes.",
+        "26 = 1 × 26 = 2 × 13. Les nombres de 3 à 12 ne divisent pas 26.",
+        "Les diviseurs de 26 sont **1 ; 2 ; 13 ; 26**."
+      ],
+      "hint": "Cherche tous les produits de deux nombres entiers égaux à ce nombre."
+    },
+    {
+      "key": "q4",
+      "skill_id": "A026",
+      "statement": "Avec tous ses petits cubes, combien de tours de même taille Malo peut-il faire, en respectant ses règles ? Écris toutes les possibilités, séparées par des points-virgules.",
+      "type": "texte",
+      "answer": {
+        "value": "2 ; 13",
+        "forme": "solutions"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le nombre de tours multiplié par le nombre de cubes par tour doit donner 26 : le nombre de tours est un diviseur de 26.",
+        "Diviseurs de 26 : 1, 2, 13, 26. Une seule tour ne convient pas : 1 est exclu. Des tours d'un seul cube ne conviennent pas : 26 tours sont exclues.",
+        "Malo peut faire **2 tours** (de 13 cubes) **ou 13 tours** (de 2 cubes) : 2 ; 13."
+      ],
+      "hint": "Le nombre de tours doit diviser le nombre de cubes. Lesquels respectent les deux règles ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen deuxième année, Les nombres entiers : « Déterminer tous les diviseurs d'un nombre entier inférieur ou égal à 30 »"
+}

@@ -1,0 +1,103 @@
+{
+  "id": "SX-B023-04",
+  "skill_id": "B023",
+  "skill_ids": [
+    "B023",
+    "L003",
+    "P020"
+  ],
+  "school_level": "3e",
+  "title": "Le cadenas et le digicode",
+  "contexte": "Au club de robotique, les élèves étudient la sécurité des codes.\n\nLe casier du club est fermé par un cadenas à 3 molettes ; chaque molette porte les chiffres de 0 à 9 : il y a 10³ codes possibles.\nLe téléphone de Lou se déverrouille avec un code à 4 chiffres : il y a 10⁴ codes possibles.\nLa porte de la salle s'ouvre avec un digicode à 6 chiffres : il y a 10⁶ codes possibles.\n\nPour un code, chaque code possible a la même probabilité d'être le bon. Le robot du club peut essayer les codes du cadenas un par un, à raison d'un code toutes les 9 secondes. Le club compte 15 membres.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "L003",
+      "statement": "Lou essaie au hasard un seul code sur le cadenas. Quelle est la probabilité que ce ne soit pas le bon code ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.999,
+        "accepted": [
+          "999/1000",
+          "999/1 000",
+          "99,9 %"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Il y a $10^3 = 1\\,000$ codes, tous de même probabilité, et un seul est le bon : la probabilité de tomber sur le bon code est $\\frac{1}{1\\,000} = 0{,}001$.",
+        "« Ne pas tomber sur le bon code » est l'évènement contraire : sa probabilité est 1 − 0,001 = 0,999.",
+        "La probabilité est **0,999**."
+      ],
+      "hint": "Calcule d'abord la probabilité de tomber sur le bon code."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P020",
+      "statement": "Combien de minutes faut-il au robot pour essayer tous les codes du cadenas ?",
+      "type": "numerique",
+      "answer": {
+        "value": 150,
+        "unit": "min",
+        "accepted": [
+          "150 min",
+          "150 minutes",
+          "2 h 30 min",
+          "2 h 30"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Il y a 1 000 codes, et le robot en essaie un toutes les 9 secondes : $1\\,000 \\times 9 = 9\\,000$ secondes.",
+        "1 min = 60 s : $9\\,000 \\div 60 = 150$.",
+        "Il faut **150 minutes** au robot, soit 2 h 30 min."
+      ],
+      "hint": "Calcule d'abord la durée en secondes."
+    },
+    {
+      "key": "q3",
+      "skill_id": "B023",
+      "statement": "Combien de fois plus de codes le digicode a-t-il que le téléphone de Lou ? Ce nombre s'écrit 10ⁿ : que vaut n ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2,
+        "accepted": [
+          "n = 2"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On cherche le quotient 10⁶ ÷ 10⁴.",
+        "10⁶ ÷ 10⁴ = 10⁶⁻⁴ = 10².",
+        "Le digicode a 10² = 100 fois plus de codes : **n = 2**."
+      ],
+      "hint": "Diviser des puissances de 10 : que fait-on des exposants ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "B023",
+      "statement": "Le robot du club essaie au hasard 10³ codes différents sur le digicode. Quelle est la probabilité que le bon code soit parmi ceux qu'il a essayés ? Elle s'écrit 10ⁿ : que vaut n ?",
+      "type": "numerique",
+      "answer": {
+        "value": -3,
+        "accepted": [
+          "n = −3",
+          "n = -3",
+          "−3"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Les 10⁶ codes du digicode ont tous la même probabilité d'être le bon, et 10³ d'entre eux ont été essayés : la probabilité est 10³ ÷ 10⁶.",
+        "10³ ÷ 10⁶ = 10³⁻⁶ = 10⁻³ : on soustrait les exposants, dans l'ordre, et le résultat est négatif.",
+        "Contrôle : 10⁻³ = 0,001, une chance sur mille, plus petite que 1.",
+        "Donc **n = −3**."
+      ],
+      "hint": "Combien de codes favorables, sur combien de codes possibles ? Écris ce quotient avec des puissances de 10."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances, Objectifs d'apprentissage : « Multiplier et diviser des puissances. »"
+}

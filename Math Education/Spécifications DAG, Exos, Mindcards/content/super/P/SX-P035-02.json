@@ -1,0 +1,109 @@
+{
+  "id": "SX-P035-02",
+  "skill_id": "P035",
+  "skill_ids": [
+    "P035",
+    "G073",
+    "D026"
+  ],
+  "school_level": "4e",
+  "title": "Les pions du jeu géant",
+  "contexte": "Pour la fête du collège, le club bois fabrique les pions d'un jeu de société géant, en bois de hêtre.\n\n**Le pion pyramide** a pour base un carré de 6 cm de côté ; sa hauteur est de 12 cm, et chacune de ses arêtes latérales mesure environ 12,7 cm.\n\n**Le pion cône** est un cône de révolution : le disque de base a 9 cm de diamètre, la hauteur vaut 7 cm, et la génératrice environ 8,3 cm.\n\nLe bois est acheté en blocs de 2 kg, et 1 cm³ de ce bois pèse 0,8 g. Les pions sont vernis, et le plateau du jeu, peint au sol dans la cour, mesure 4 m sur 4 m.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G073",
+      "statement": "Combien d'arêtes le pion pyramide a-t-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "unit": "arêtes",
+        "accepted": [
+          "8 arêtes",
+          "huit",
+          "huit arêtes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La base est un carré : elle a 4 arêtes.",
+        "Du sommet partent 4 arêtes latérales, une vers chaque sommet du carré.",
+        "En tout : 4 + 4 = **8 arêtes**."
+      ],
+      "hint": "N'oublie pas les arêtes de la base."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D026",
+      "statement": "Combien de centimètres cubes de bois un bloc de 2 kg contient-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2500,
+        "unit": "cm³",
+        "accepted": [
+          "2 500 cm³",
+          "2500 cm3",
+          "2 500 cm3",
+          "2 500"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "2 kg = 2 000 g.",
+        "Chaque centimètre cube pèse 0,8 g : on cherche combien de fois 0,8 g il y a dans 2 000 g, $2\\,000 \\div 0{,}8$.",
+        "On multiplie le dividende et le diviseur par 10 : $2\\,000 \\div 0{,}8 = 20\\,000 \\div 8 = 2\\,500$.",
+        "Un bloc contient **2 500 cm³** de bois."
+      ],
+      "hint": "Écris d'abord la masse du bloc en grammes."
+    },
+    {
+      "key": "q3",
+      "skill_id": "P035",
+      "statement": "Quel est le volume du pion pyramide, en cm³ ?",
+      "type": "numerique",
+      "answer": {
+        "value": 144,
+        "unit": "cm³",
+        "accepted": [
+          "144 cm³",
+          "144 cm3"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Aire de la base : $6 \\times 6 = 36$ cm².",
+        "Volume d'une pyramide : aire de la base × hauteur ÷ 3, soit $36 \\times 12 \\div 3 = 144$.",
+        "La hauteur est 12 cm, et non l'arête latérale de 12,7 cm.",
+        "Le volume du pion pyramide est de **144 cm³**."
+      ],
+      "hint": "Quelle formule donne le volume d'une pyramide ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "P035",
+      "statement": "Quelle est la masse d'un pion cône ? Arrondis au gramme.",
+      "type": "numerique",
+      "answer": {
+        "value": 119,
+        "unit": "g",
+        "tolerance": 0.5,
+        "accepted": [
+          "119 g",
+          "119 grammes"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le diamètre de la base est 9 cm : le rayon est 4,5 cm. La hauteur est 7 cm, et non la génératrice.",
+        "Volume du cône : $\\pi \\times 4{,}5^2 \\times 7 \\div 3 = \\pi \\times 20{,}25 \\times 7 \\div 3 = 47{,}25\\pi$ cm³, environ 148,4 cm³.",
+        "Chaque centimètre cube pèse 0,8 g : $47{,}25\\pi \\times 0{,}8 = 37{,}8\\pi$, environ 118,8 g.",
+        "Un pion cône pèse environ **119 g**."
+      ],
+      "hint": "Calcule d'abord le volume du cône ; attention au rayon."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre le volume de la pyramide et du cône de révolution. »"
+}

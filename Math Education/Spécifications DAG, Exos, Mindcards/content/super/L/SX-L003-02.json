@@ -1,0 +1,108 @@
+{
+  "id": "SX-L003-02",
+  "skill_id": "L003",
+  "skill_ids": [
+    "L003",
+    "K004",
+    "E010"
+  ],
+  "school_level": "4e",
+  "title": "Les dés du jeu « Trésor »",
+  "contexte": "Le jeu de plateau « Trésor », vendu 24,90 €, contient deux dés spéciaux à six faces.\n\n**Le dé bonus.** La notice indique : « La face 6 sort avec la probabilité 0,25 ; les cinq autres faces ont toutes la même probabilité. » Pour vérifier, Léo lance le dé bonus 200 fois et note les résultats.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Face} & \\text{Nombre de sorties} \\\\ \\hline 1 & 29 \\\\ \\hline 2 & 33 \\\\ \\hline 3 & 26 \\\\ \\hline 4 & 30 \\\\ \\hline 5 & 28 \\\\ \\hline 6 & 54 \\\\ \\hline \\end{array}$$\n\n**Le dé malus.** Sa face 1 sort trois fois plus souvent que chacune des cinq autres faces, qui ont toutes la même probabilité.\n\nUne partie dure environ 40 minutes, et se joue de 2 à 5 joueurs.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K004",
+      "statement": "Quelle est la fréquence de sortie du 6 dans les lancers de Léo, en pourcentage ?",
+      "type": "numerique",
+      "answer": {
+        "value": 27,
+        "unit": "%",
+        "accepted": [
+          "27 %",
+          "27%",
+          "27 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le 6 est sorti 54 fois sur 200 lancers : sa fréquence est $\\frac{54}{200}$.",
+        "$54 \\div 200 = 0{,}27$, et $0{,}27 = \\frac{27}{100}$.",
+        "La fréquence de sortie du 6 est **27 %**."
+      ],
+      "hint": "Divise le nombre de sorties du 6 par le nombre total de lancers."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E010",
+      "statement": "Combien de sorties du 6 représenteraient exactement 25 % des 200 lancers ?",
+      "type": "numerique",
+      "answer": {
+        "value": 50,
+        "unit": "fois",
+        "accepted": [
+          "50 fois",
+          "50 sorties",
+          "cinquante",
+          "50 lancers"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "25 %, c'est le quart.",
+        "Le quart de 200 : $200 \\div 4 = 50$.",
+        "Exactement 25 % des lancers, ce serait **50 sorties** du 6."
+      ],
+      "hint": "Que représente 25 % d'une quantité ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "L003",
+      "statement": "D'après la notice, quelle est la probabilité d'obtenir 1 avec le dé bonus ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.15,
+        "accepted": [
+          "15/100",
+          "3/20",
+          "15 %",
+          "0,15"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La somme des probabilités des six faces vaut 1.",
+        "Les faces 1 à 5 se partagent donc 1 − 0,25 = 0,75.",
+        "Elles ont la même probabilité : $0{,}75 \\div 5 = 0{,}15$.",
+        "La probabilité d'obtenir 1 est **0,15**."
+      ],
+      "hint": "Que vaut la somme des probabilités des six faces ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "L003",
+      "statement": "Quelle est la probabilité d'obtenir 1 avec le dé malus ?",
+      "type": "numerique",
+      "answer": {
+        "value": "3/8",
+        "accepted": [
+          "0,375",
+          "37,5 %",
+          "6/16"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Notons « une part » la probabilité de chacune des faces 2, 3, 4, 5 et 6 : la face 1 a trois parts.",
+        "En tout, il y a 3 + 5 = 8 parts, et la somme des probabilités des six faces vaut 1 : une part vaut $\\frac{1}{8}$.",
+        "La face 1 a trois parts : sa probabilité est $\\frac{3}{8}$, soit 0,375.",
+        "Vérification : $\\frac{3}{8} + 5 \\times \\frac{1}{8} = \\frac{8}{8} = 1$."
+      ],
+      "hint": "Compte en « parts » : combien de parts pour la face 1, combien pour les cinq autres ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+}

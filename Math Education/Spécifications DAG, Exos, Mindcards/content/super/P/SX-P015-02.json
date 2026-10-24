@@ -1,0 +1,101 @@
+{
+  "id": "SX-P015-02",
+  "skill_id": "P015",
+  "skill_ids": [
+    "P015",
+    "K037",
+    "B007"
+  ],
+  "school_level": "CM1",
+  "title": "L'aquarium de la classe",
+  "contexte": "La classe de CM1 a un aquarium de 1 hL. Le tableau donne les poissons qui y vivent ; la colonne « Repas » donne la nourriture que mange un poisson de chaque espèce en un jour.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Poisson} & \\text{Nombre} & \\text{Repas} \\\\ \\hline \\text{Guppy} & 6 & 15\\text{ mg} \\\\ \\hline \\text{Néon} & 8 & 10\\text{ mg} \\\\ \\hline \\text{Platy} & 3 & 40\\text{ mg} \\\\ \\hline \\end{array}$$\n\nChaque semaine, on remplace 15 L de l'eau de l'aquarium par de l'eau propre, versée avec un broc de 25 dL. L'aquarium est éclairé de 8 h à 18 h. Les poissons sont nourris une seule fois par jour, le matin, par l'élève de service, et le filtre fonctionne jour et nuit.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K037",
+      "statement": "Dans le tableau, combien y a-t-il de néons dans l'aquarium ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8,
+        "accepted": [
+          "8 néons",
+          "huit",
+          "huit néons"
+        ]
+      },
+      "points": 1,
+      "solution_steps": [
+        "On cherche la ligne « Néon », puis la colonne « Nombre ».",
+        "La case où elles se croisent contient **8**."
+      ],
+      "hint": "Pose un doigt sur la ligne des néons et un autre sur la colonne « Nombre »."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B007",
+      "statement": "Pendant les 15 jours des vacances, un voisin nourrit tous les néons. Combien de milligrammes de nourriture leur donne-t-il en tout ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1200,
+        "unit": "mg",
+        "accepted": [
+          "1 200 mg",
+          "1200 mg",
+          "1 200 milligrammes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les 8 néons mangent chacun 10 mg par jour : 8 × 10 = 80 mg par jour (tableau).",
+        "Pendant 15 jours : on pose 80 × 15. 80 × 5 = 400 et 80 × 10 = 800, donc 80 × 15 = 1 200.",
+        "Il leur donne **1 200 mg** de nourriture."
+      ],
+      "hint": "Calcule d'abord ce que mangent tous les néons en un jour."
+    },
+    {
+      "key": "q3",
+      "skill_id": "P015",
+      "statement": "Une boîte de nourriture pour platys contient 2 g. Combien de rations d'un platy pour un jour contient-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 50,
+        "accepted": [
+          "50 rations",
+          "cinquante"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "1 g = 1 000 mg, donc 2 g = 2 000 mg.",
+        "Un platy mange 40 mg par jour (tableau). On cherche combien de fois 40 mg dans 2 000 mg.",
+        "40 × 50 = 2 000 : la boîte contient **50 rations**."
+      ],
+      "hint": "Écris la boîte en milligrammes, comme les rations."
+    },
+    {
+      "key": "q4",
+      "skill_id": "P015",
+      "statement": "Combien de brocs pleins faut-il verser pour remplacer l'eau chaque semaine ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6,
+        "accepted": [
+          "6 brocs",
+          "six",
+          "six brocs"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On remplace 15 L d'eau, et le broc contient 25 dL : il faut les écrire dans la même unité.",
+        "1 L = 10 dL, donc 15 L = 150 dL.",
+        "25 × 6 = 150 : il faut **6 brocs** pleins."
+      ],
+      "hint": "Combien de décilitres y a-t-il dans 15 L ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen première année, Grandeurs et mesures, Les masses : « Connaître et utiliser les unités de masse du milligramme au kilogramme et la tonne, et les symboles associés »"
+}

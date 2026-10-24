@@ -1,0 +1,109 @@
+{
+  "id": "SX-P036-02",
+  "skill_id": "P036",
+  "skill_ids": [
+    "P036",
+    "K005",
+    "D006"
+  ],
+  "school_level": "4e",
+  "title": "Le car du voyage scolaire",
+  "contexte": "Pour préparer le voyage de fin d'année, la classe de 4e B étudie les trajets faits l'an dernier par le même car. Le tableau donne la distance parcourue et le gazole consommé pour chaque trajet.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Trajet} & \\text{Distance (km)} & \\text{Gazole (L)} \\\\ \\hline \\text{Musée} & 140 & 39{,}2 \\\\ \\hline \\text{Plage} & 250 & 70 \\\\ \\hline \\text{Château} & 180 & 50{,}4 \\\\ \\hline \\end{array}$$\n\nCette année, le car partira à 7 h 45 pour un trajet de 420 km. Sans compter les pauses, il roulera pendant 5 h 15 min. Le litre de gazole coûte 1,80 €, et le car compte 59 places. Les élèves veulent savoir si le car consomme toujours autant, et à quelle vitesse il roulera.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K005",
+      "statement": "Quelle est la distance moyenne des trois trajets de l'an dernier ?",
+      "type": "numerique",
+      "answer": {
+        "value": 190,
+        "unit": "km",
+        "accepted": [
+          "190 km",
+          "190 kilomètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Somme des distances : 140 + 250 + 180 = 570 km.",
+        "Il y a 3 trajets : $570 \\div 3 = 190$.",
+        "La distance moyenne est de **190 km**."
+      ],
+      "hint": "Additionne les distances, puis divise par le nombre de trajets."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D006",
+      "statement": "Combien a coûté le gazole consommé pendant le trajet du musée ?",
+      "type": "numerique",
+      "answer": {
+        "value": 70.56,
+        "unit": "€",
+        "accepted": [
+          "70,56 €",
+          "70,56",
+          "70,56 euros",
+          "70 € 56"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le trajet du musée a consommé 39,2 L, à 1,80 € le litre.",
+        "$39{,}2 \\times 1{,}8$ : on calcule $392 \\times 18 = 7\\,056$, puis on place la virgule, 2 chiffres après : 70,56.",
+        "Le gazole a coûté **70,56 €**."
+      ],
+      "hint": "Multiplie le nombre de litres par le prix d'un litre."
+    },
+    {
+      "key": "q3",
+      "skill_id": "P036",
+      "statement": "Quelle a été la consommation du car sur le trajet du musée, en litres pour 100 km ?",
+      "type": "numerique",
+      "answer": {
+        "value": 28,
+        "unit": "L/100 km",
+        "accepted": [
+          "28 L/100 km",
+          "28 L pour 100 km",
+          "28 litres pour 100 km",
+          "28 L"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Sur le trajet du musée, le car a consommé 39,2 L pour 140 km.",
+        "140 km, c'est 1,4 fois 100 km : pour 100 km, il a consommé $39{,}2 \\div 1{,}4$ L.",
+        "$39{,}2 \\div 1{,}4 = 392 \\div 14 = 28$.",
+        "La consommation est de **28 L pour 100 km**."
+      ],
+      "hint": "Combien de fois 100 km y a-t-il dans 140 km ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "P036",
+      "statement": "Quelle sera la vitesse moyenne du car pendant le trajet de cette année, pauses non comprises ?",
+      "type": "numerique",
+      "answer": {
+        "value": 80,
+        "unit": "km/h",
+        "accepted": [
+          "80 km/h",
+          "80 km par heure",
+          "80 kilomètres par heure"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Durée de route : 5 h 15 min. 15 min, c'est le quart d'une heure : 5 h 15 min = 5,25 h.",
+        "Vitesse moyenne : distance ÷ durée, soit $420 \\div 5{,}25$.",
+        "$420 \\div 5{,}25 = 42\\,000 \\div 525 = 80$.",
+        "La vitesse moyenne sera de **80 km/h**."
+      ],
+      "hint": "Écris d'abord la durée de route en heures, avec un nombre décimal."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
+}

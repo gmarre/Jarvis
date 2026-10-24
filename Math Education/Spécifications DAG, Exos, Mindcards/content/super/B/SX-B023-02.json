@@ -1,0 +1,103 @@
+{
+  "id": "SX-B023-02",
+  "skill_id": "B023",
+  "skill_ids": [
+    "B023",
+    "A032",
+    "E039"
+  ],
+  "school_level": "3e",
+  "title": "Les photos de la sortie",
+  "contexte": "Après la sortie au parc scientifique, les 25 élèves de 3e A rassemblent leurs photos sur le serveur du collège. Les tailles des fichiers sont données en octets.\n\nUne photo occupe 4 × 10⁶ octets, et une minute de vidéo 2,5 × 10⁸ octets.\nLe serveur du collège, vide pour l'instant, peut stocker 2 × 10¹² octets.\nLa clé USB de Nora a une capacité de 32 Go ; elle est déjà remplie à 25 %.\n\nChaque élève a pris 120 photos. Le car est rentré au collège à 18 h 30.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A032",
+      "statement": "Combien d'octets la clé de Nora peut-elle contenir en tout ? Écris ce nombre en chiffres.",
+      "type": "numerique",
+      "answer": {
+        "value": 32000000000,
+        "unit": "octets",
+        "accepted": [
+          "32 000 000 000",
+          "32 000 000 000 octets",
+          "32000000000 octets"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le préfixe giga signifie un milliard : 1 Go = 10⁹ octets = 1 000 000 000 octets.",
+        "32 Go = 32 × 1 000 000 000 octets.",
+        "La clé contient **32 000 000 000 octets**."
+      ],
+      "hint": "Que signifie le préfixe giga ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "E039",
+      "statement": "Combien de gigaoctets restent libres sur la clé de Nora ?",
+      "type": "numerique",
+      "answer": {
+        "value": 24,
+        "unit": "Go",
+        "accepted": [
+          "24 Go",
+          "24 gigaoctets"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La clé est remplie à 25 % : il reste 100 % − 25 % = 75 % de libre.",
+        "75 % de 32 Go : $32 \\times 0{,}75 = 24$.",
+        "Il reste **24 Go** de libre."
+      ],
+      "hint": "Quel pourcentage de la clé reste libre ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "B023",
+      "statement": "Combien de photos le serveur vide peut-il contenir ? Ce nombre s'écrit 5 × 10ⁿ : que vaut n ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5,
+        "accepted": [
+          "n = 5"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On divise la capacité du serveur par la taille d'une photo : (2 × 10¹²) ÷ (4 × 10⁶).",
+        "On divise les nombres entre eux et les puissances de 10 entre elles : 2 ÷ 4 = 0,5 et 10¹² ÷ 10⁶ = 10¹²⁻⁶ = 10⁶.",
+        "Le quotient vaut 0,5 × 10⁶. Or 0,5 = 5 × 10⁻¹ : 0,5 × 10⁶ = 5 × 10⁻¹ × 10⁶ = 5 × 10⁵.",
+        "Le serveur peut contenir 5 × 10⁵ photos : **n = 5**."
+      ],
+      "hint": "Divise d'abord 2 par 4, puis 10¹² par 10⁶, et regarde si l'écriture obtenue a bien la forme demandée."
+    },
+    {
+      "key": "q4",
+      "skill_id": "B023",
+      "statement": "Les photos des 25 élèves sont copiées sur le serveur. Quelle fraction de sa capacité occupent-elles ? Donne-la en écriture décimale.",
+      "type": "numerique",
+      "answer": {
+        "value": 0.006,
+        "accepted": [
+          "0,006",
+          "6/1000",
+          "6/1 000"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Nombre de photos : 25 × 120 = 3 000 = 3 × 10³.",
+        "Place occupée : 3 × 10³ × 4 × 10⁶ = 12 × 10³⁺⁶ = 12 × 10⁹ octets.",
+        "Fraction de la capacité : (12 × 10⁹) ÷ (2 × 10¹²) = 6 × 10⁹⁻¹² = 6 × 10⁻³.",
+        "6 × 10⁻³ = 6 × 0,001 = **0,006**."
+      ],
+      "hint": "Calcule d'abord la place occupée par toutes les photos, en octets."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances, Objectifs d'apprentissage : « Multiplier et diviser des puissances. »"
+}

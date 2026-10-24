@@ -1,0 +1,158 @@
+{
+  "id": "SX-L001-02",
+  "skill_id": "L001",
+  "skill_ids": [
+    "L001",
+    "C001",
+    "K038"
+  ],
+  "school_level": "CM1",
+  "title": "La roue de la fête des sciences",
+  "contexte": "À la fête des sciences, la classe de CM1 tient le stand de la roue. La roue, dessinée ci-dessous, est partagée en 8 secteurs de même taille. On la fait tourner et, quand elle s'arrête, le joueur gagne l'objet écrit sur le secteur indiqué par le repère du stand. Le stand reste ouvert toute la journée.\n\nLe matin, la roue a tourné 50 fois. Les élèves ont noté les objets gagnés :\ncrayon : 21 fois ;\ngomme : 13 fois ;\nrègle : la case est tachée, on ne peut plus la lire ;\nlivre : 5 fois.",
+  "image": "figures/SX-L001-02",
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "C001",
+      "statement": "Quelle fraction de la roue les secteurs « crayon » occupent-ils ? Écris-la sous la forme numérateur/dénominateur.",
+      "type": "texte",
+      "answer": {
+        "value": "3/8",
+        "accepted": [
+          "3 / 8",
+          "trois huitièmes",
+          "3 huitièmes",
+          "3/8 de la roue"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La roue est partagée en 8 secteurs de même taille : chaque secteur est un huitième de la roue.",
+        "Sur la roue, on compte 3 secteurs « crayon ».",
+        "Les secteurs « crayon » occupent **3/8** de la roue."
+      ],
+      "hint": "En combien de parts égales la roue est-elle partagée ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "L001",
+      "statement": "Combien d'issues a l'expérience « faire tourner la roue et noter l'objet gagné » ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4,
+        "accepted": [
+          "4 issues",
+          "quatre",
+          "quatre issues"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une issue est un résultat possible : ici, un objet que l'on peut gagner.",
+        "Les objets écrits sur la roue sont : crayon, gomme, règle, livre. Plusieurs secteurs portent le même objet.",
+        "L'expérience a **4 issues**."
+      ],
+      "hint": "Compte les objets différents, pas les secteurs."
+    },
+    {
+      "key": "q3",
+      "skill_id": "K038",
+      "statement": "Combien de fois la roue s'est-elle arrêtée sur « règle » le matin ?",
+      "type": "numerique",
+      "answer": {
+        "value": 11,
+        "accepted": [
+          "11 fois",
+          "onze",
+          "onze fois"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "En tout, la roue a tourné 50 fois.",
+        "Crayon, gomme et livre : 21 + 13 + 5 = 39 fois.",
+        "50 − 39 = 11 : la roue s'est arrêtée **11 fois** sur « règle »."
+      ],
+      "hint": "Que reste-t-il des 50 tours quand on enlève ceux qui sont notés ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "L001",
+      "statement": "Les objets de la roue ont-ils tous la même chance d'être gagnés ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Oui, car la roue tourne au hasard.",
+          "misconception": "L'élève confond « on ne peut pas prévoir le résultat » et « tous les résultats ont la même chance » : la roue tourne au hasard, mais les objets n'ont pas tous autant de secteurs."
+        },
+        {
+          "key": "b",
+          "text": "Oui, car chaque objet est écrit sur la roue.",
+          "misconception": "L'élève croit que des issues qui figurent toutes sur la roue sont forcément équiprobables, sans compter les secteurs de chaque objet."
+        },
+        {
+          "key": "c",
+          "text": "Non : les objets n'occupent pas tous le même nombre de secteurs.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Non, car la roue a plus de secteurs que d'objets.",
+          "misconception": "L'élève donne une raison qui ne suffit pas : avec 2 secteurs pour chaque objet, la roue aurait toujours plus de secteurs que d'objets, et les objets auraient la même chance."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Tous les secteurs ont la même taille : chaque secteur a la même chance d'être désigné.",
+        "Mais les objets n'occupent pas le même nombre de secteurs : crayon 3, gomme 2, règle 2, livre 1.",
+        "**Non** : les objets n'occupent pas tous le même nombre de secteurs ; le crayon en a 3 et le livre un seul, ils n'ont pas la même chance de sortir."
+      ],
+      "hint": "Compte, pour chaque objet, combien de secteurs le portent."
+    },
+    {
+      "key": "q5",
+      "skill_id": "L001",
+      "statement": "Les élèves veulent repeindre un seul secteur, en changeant son objet, pour que tous les objets de la roue aient la même chance d'être gagnés. Que doivent-ils faire ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Repeindre un secteur « gomme » en « livre »",
+          "misconception": "Le livre aurait 2 secteurs, mais la gomme n'en aurait plus qu'un et le crayon en garderait 3 : crayon 3, gomme 1, règle 2, livre 2."
+        },
+        {
+          "key": "b",
+          "text": "Repeindre un secteur « crayon » en « livre »",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Repeindre un secteur « crayon » en « gomme »",
+          "misconception": "Le crayon passerait à 2 secteurs, mais la gomme monterait à 3 et le livre resterait seul : crayon 2, gomme 3, règle 2, livre 1."
+        },
+        {
+          "key": "d",
+          "text": "C'est impossible en repeignant un seul secteur.",
+          "misconception": "L'élève n'essaie pas de compter les secteurs : en changeant un crayon en livre, chaque objet a 2 secteurs."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Pour que les objets aient tous la même chance, il faut que chacun occupe le même nombre de secteurs : 8 secteurs pour 4 objets, c'est 2 secteurs chacun.",
+        "Aujourd'hui : crayon 3, gomme 2, règle 2, livre 1. Il faut un secteur « crayon » de moins et un secteur « livre » de plus.",
+        "Ils doivent **repeindre un secteur « crayon » en « livre »** : on obtient 2, 2, 2 et 2."
+      ],
+      "hint": "Combien de secteurs chaque objet devrait-il avoir ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen première année, Les probabilités : « Identifier toutes les issues possibles lors d'une expérience aléatoire simple »"
+}
