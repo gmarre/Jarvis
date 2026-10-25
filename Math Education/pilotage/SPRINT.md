@@ -21,4 +21,5 @@ Aucune (sans-faute au tout premier passage, tranché le 25/10).
 
 ## Blocages
 
-Aucun.
+- Redéploiement de `corriger` et `rendre-super` refusé par le classifieur de sécurité (25/10) : feu vert de Gauthier attendu (ou une règle d'autorisation pour `deploy_edge_function`).
+- Migration 0025 à coller par Gauthier.
