@@ -26,15 +26,10 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 
 ## Bloc C : application
 
-**C0. À trancher par Gauthier** (à l'ouverture de C2, `DECISIONS.md`) : page « Séance » en temps réel ; propositions du sprint 5 ; refus du consentement par le parent. Les 3 failles du sprint 6 sont closes (C1, 25 octobre 2026).
+**C2 (en cours, voir `SPRINT.md`)** : refus du consentement, chemins trop longs, devoirs assignés, objectif de période et note privée.
 
-**C2. Restes de l'application (en cours, voir `SPRINT.md`) :**
-- photo du profil professeur (stockage de fichiers Supabase) ;
-- chemins trop longs (jusqu'à 90 compétences pour un élève très en retard) : n'afficher que les prochaines étapes ;
-- Cron des rappels (`supabase/cron/rappels.sql`, `pg_cron`, `CRON_SECRET`), avec Gauthier ;
-- page « Séance » et propositions du sprint 5, si retenues en C0.
+**C3** : page « Séance » en temps réel (Supabase Realtime, table `seance_etat`) ; bilan mensuel (dans l'application d'abord, par email après le bloc D) ; photo du profil professeur (stockage Supabase) ; Cron des rappels (`supabase/cron/rappels.sql`, `pg_cron`, `CRON_SECRET`), avec Gauthier.
 
-Repris plus tard (décision du 19 octobre 2026) : refus du consentement par le parent, aujourd'hui le compte reste utilisable « en attente » (bloquer, supprimer après un délai, ou relancer le parent).
 
 ---
 

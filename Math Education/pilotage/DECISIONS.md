@@ -6,11 +6,6 @@
 
 ## 1. Questions ouvertes (à poser à l'ouverture du sprint concerné)
 
-**Bloc C, produit**
-- **Page « Séance » en temps réel** (le professeur choisit une carte ou un exercice, les élèves de la séance le voient s'afficher ; Supabase Realtime, table `seance_etat`), oui ou non. Aujourd'hui : version 1 sans temps réel (le professeur partage son écran, les élèves ouvrent le lien de l'exercice), choix de l'avis critique à confirmer.
-- **Propositions du sprint 5** pour enrichir le suivi : devoirs assignés par le professeur (une liste de compétences, avec échéance) ; bilan mensuel automatique ; objectif de la période fixé ensemble ; note privée du professeur sur l'élève.
-- **Refus du consentement par le parent** : bloquer, supprimer après un délai, ou relancer le parent (aujourd'hui « en attente », sans blocage).
-
 **Business**
 - Les **8 hypothèses du business plan** (`Management de Projet/Business_plan.md`, §9).
 - Supabase Pro, ou ping hebdomadaire (bloc D).
@@ -173,5 +168,6 @@
 - 25/10/2026 : test de Capacitor concluant sur le téléphone Android de Gauthier, aucun problème sur le parcours complet (Gauthier). L'application mobile sera l'application React actuelle emballée par Capacitor ; ni React Native ni Flutter.
 - 25/10/2026, failles du sprint 6 (Gauthier, recommandations retenues) : (1) le parent ne lit que les corrigés des exercices que son enfant a déjà faits ; (2) un exercice ne compte dans `exercices_reussis` que juste du premier coup, ou refait juste au moins 24 h après son dernier échec ; (3) 24 h au moins entre deux passages d'un même super exercice, et le 5 sur 5 (sans faute) seulement au premier passage réussi.
 - 25/10/2026 (Gauthier, après la revue de sécurité de C1) : le sans-faute ne compte qu'au tout premier passage d'un super exercice, réussi ou non (une copie rendue vide donnait sinon les corrigés). Arbitrages du chef de projet sur la même revue : correction seule réservée aux relecteurs du contenu ; échecs du positionnement comptés comme échecs ; contrôle d'une compétence acquise compté à son échéance seulement.
+- 25/10/2026, ouverture de C2 (Gauthier) : page « Séance » en temps réel, oui ; propositions du sprint 5 retenues toutes avant la bêta (devoirs assignés, bilan mensuel, objectif de période et note privée du professeur) ; refus du consentement par le parent : travail bloqué tout de suite, compte supprimé au bout de 30 jours sauf nouvel accord.
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
