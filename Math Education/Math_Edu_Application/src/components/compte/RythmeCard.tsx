@@ -7,6 +7,8 @@ import { Field, TextInput } from '@/components/ui/Field'
 import { Notice } from '@/components/ui/Misc'
 import { ageFrom } from '@/lib/age'
 import { cn } from '@/lib/cn'
+import { estApplication } from '@/lib/telephone'
+import { NotificationsTelephone } from './NotificationsTelephone'
 import { useAuthenticatedSession } from '@/state/session'
 import type { Rappel } from '@/types/domain'
 
@@ -231,6 +233,8 @@ export function RythmeCard() {
           </Notice>
         )}
       </div>
+
+      {estApplication() && <NotificationsTelephone pourParent={pourParent} rappelAccepte={actif} />}
     </Card>
   )
 }

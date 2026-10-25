@@ -9,7 +9,8 @@
 - [x] Gauthier : Android Studio, téléphone Honor Magic8 Lite (Android 16) en débogage USB ; Node 24 ; JDK 21 pour Gradle (25/10).
 - [x] Capacitor 8.5.3 ajouté (`capacitor.config.ts`, `android/`) ; application compilée et installée par câble (25/10).
 - [x] Parcours de test par Gauthier sur son téléphone : aucun problème (25/10).
-- [ ] Même parcours par Marius sur son téléphone.
+- [x] Même parcours par Marius sur son téléphone : confirmé (25/10).
+- [ ] Notifications programmées sur le téléphone (`@capacitor/local-notifications`) : au plus une par jour, jours de travail et jours de contrôle, 7 h 30 à 19 h, 14 jours d'avance, reprogrammées à chaque changement ; avant 15 ans, après l'accord du parent pour les rappels ; réglage dans « Mon rythme », visible dans l'application seulement. Code et tests faits, installé ; reste l'essai de Gauthier.
 - [ ] Verdict noté dans `DECISIONS.md` : Capacitor, ou React Native pour les écrans qui pèchent. Ce qui reste pour les stores (connexion Google native, notifications push, liens qui rouvrent l'app, icônes) part dans `FEUILLE_DE_ROUTE.md`, avec le bloc D.
 - [ ] Tests, lint, build : le site web ne doit pas changer.
 

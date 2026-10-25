@@ -4,6 +4,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { LoadingScreen } from '@/components/ui/Misc'
 import { SyncErrorBanner } from '@/components/layout/SyncErrorBanner'
 import { isProfileComplete } from '@/data'
+import { useProgrammationNotifications } from '@/state/notifications'
 import { useSession } from '@/state/session'
 import type { UserRole } from '@/types/domain'
 
@@ -87,10 +88,17 @@ const ELEVE: UserRole[] = ['eleve']
 const PROF: UserRole[] = ['prof']
 const PARENT: UserRole[] = ['parent']
 
+/** Notifications programmees sur le telephone (application Capacitor seulement). */
+function ProgrammationNotifications() {
+  useProgrammationNotifications()
+  return null
+}
+
 export default function App() {
   return (
     <Suspense fallback={<LoadingScreen />}>
       <SyncErrorBanner />
+      <ProgrammationNotifications />
       <Routes>
         <Route path="/" element={<HomeRedirect />} />
         <Route path="/connexion" element={<LoginPage />} />
