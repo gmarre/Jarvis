@@ -27,7 +27,7 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 
 **À trancher par Gauthier avant B1 :** toutes ces options demandent du HTTPS, donc un site déployé. Le bloc B suppose d'avancer une partie du bloc D (domaine, Netlify, HTTPS), que Gauthier voulait faire en dernier. Les règles Apple pour les apps destinées aux mineurs seront à revérifier au moment de B3.
 
-- **B1. PWA (en cours, voir `SPRINT.md`) :** manifeste, icônes 192 et 512 px (logo source `Math_Edu_Application/logos/`, variantes dans `public/brand/`, voir `logos/LISEZMOI.md`), service worker, notifications web par Edge Function (rappels : emails d'abord, notifications ensuite), sans notification nocturne (garde-fou CNIL pour les mineurs).
+- **B1. Test de Capacitor sur Android (en cours, voir `SPRINT.md`)**, décidé le 25/10 à la place de la PWA ; l'ancien plan PWA suit pour mémoire. Manifeste, icônes 192 et 512 px (logo source `Math_Edu_Application/logos/`, variantes dans `public/brand/`, voir `logos/LISEZMOI.md`), service worker, notifications web par Edge Function (rappels : emails d'abord, notifications ensuite), sans notification nocturne (garde-fou CNIL pour les mineurs).
 - **B2. TWA** sur Google Play (PWABuilder).
 - **B3. Capacitor iOS**, après la bêta.
 

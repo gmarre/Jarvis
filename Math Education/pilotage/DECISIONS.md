@@ -6,9 +6,6 @@
 
 ## 1. Questions ouvertes (à poser à l'ouverture du sprint concerné)
 
-**Bloc B (mobile)**
-- Avancer une partie du déploiement (domaine, Netlify, HTTPS) pour faire la PWA, ou attendre le bloc D ? Recommandation : PWA, puis TWA, puis Capacitor iOS après la bêta (`FEUILLE_DE_ROUTE.md`, bloc B).
-
 **Bloc C (application), failles du sprint 6** (revue de sécurité du 21 octobre 2026 ; chacune touche une décision produit, rien n'est codé) :
 1. **Corrigés du parent** (`corriges_pour_parent`, migration 0019) : tout parent ayant un enfant rattaché lit les réponses de tous les exercices de n'importe quelle compétence. Un élève peut donner une seconde adresse comme « parent », confirmer lui-même, puis lire toutes les réponses. *Recommandation :* ne rendre au parent que les corrigés des exercices que son enfant a déjà faits (la révision ensemble reste possible, la fuite disparaît).
 2. **Exercice refait après sa correction** : un exercice raté puis réussi plus tard compte comme réussi ; un élève peut donc acquérir une compétence en recopiant les corrigés. *Recommandation :* n'ajouter un exercice à `exercices_reussis` que s'il est juste du premier coup, ou après 24 heures.
@@ -177,5 +174,6 @@
 - 25/10/2026 : publication de l'étape 11 lancée par Gauthier (`publier.py --apply`, refusé au classifieur), vérifiée par `comparer-correction.mjs` sur les 11 domaines ; sprint A4 clos.
 - 25/10/2026 : `<` et `>` autorisés au CP, comme le programme (« comparer, encadrer, intercaler des nombres entiers en utilisant les symboles =, < et > ») ; A006 reste au CE1, le validateur exempte les compétences de CP de la règle A006 (Gauthier). Délégation des arbitrages au chef de projet reconduite pour A5 (Gauthier).
 - 25/10/2026, A5. CP : la règle est employée en G004 (programme du CP : « L'élève sait dire si trois points sont alignés ou non en utilisant la règle ») ; sous un instrument posé, un angle presque droit (6 degrés d'écart au moins) ou un point presque aligné (0,2 carreau au moins) est permis. Publication d'A5 par Gauthier, vérifiée ; bloc A clos.
+- 25/10/2026 : pas de PWA ni de réécriture d'emblée (Gauthier). On teste d'abord Capacitor (même code React, application Android et iOS sur les stores) sur un parcours complet, sur le téléphone Android de Gauthier ; React Native + Expo seulement pour un écran qui pècherait ; Flutter écarté (tout serait à réécrire, logique et tests compris). Publication sur les stores avec le bloc D (politique de confidentialité en ligne, site déployé pour les liens des emails).
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
