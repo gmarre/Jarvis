@@ -26,7 +26,7 @@
 
 ## 2. Application
 
-React 18, Vite, TypeScript, Tailwind ; Supabase (Postgres, Auth Google et email, RLS, Edge Functions) ; Vitest, tests SQL sous PGlite, Playwright (8 parcours en mode démonstration). **Tourne en local seulement : rien n'est déployé.**
+React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (installée par câble, rien sur les stores) ; Supabase (Postgres, Auth Google et email, RLS, Edge Functions) ; Vitest, tests SQL sous PGlite, Playwright (8 parcours en mode démonstration). **Tourne en local seulement : rien n'est déployé.**
 
 **Écrans :**
 - publics : `/connexion`, `/accord/:jeton` (consentement et modifications du parent), `/rappels/:jeton`, `/rapport/:jeton` ;
@@ -44,7 +44,8 @@ React 18, Vite, TypeScript, Tailwind ; Supabase (Postgres, Auth Google et email,
 - professeur : offres, créneaux, agenda, profil public, graphe des élèves qui partagent, suggestions, lien Jitsi par séance, vérification par l'administrateur ;
 - parent : suivi par enfant, résumé du dimanche, corrigés pour réviser, export et suppression des données ;
 - suivi professeur, élève et parent : demandes de suivi, messagerie à trois avec signalement, créneaux réservés aux élèves suivis ;
-- figures SVG ; mode recette pour Marius.
+- figures SVG ; mode recette pour Marius ;
+- application Android (Capacitor) : notifications programmées sur le téléphone (jours de travail, contrôles), réglage dans « Mon rythme ».
 
 **Limites connues :**
 - **3 failles du sprint 6** à trancher (`DECISIONS.md`) ;

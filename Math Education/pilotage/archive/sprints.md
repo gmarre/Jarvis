@@ -2,6 +2,14 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## B1. Application Android par Capacitor (25 octobre 2026)
+
+- Décision : ni PWA ni réécriture ; l'application React actuelle emballée par Capacitor 8 (`capacitor.config.ts`, `android/`, identifiant provisoire `fr.racine.app`). Flutter écarté (tout à réécrire), React Native gardé en recours.
+- Poste de Gauthier : Android Studio, Node 24, JDK 21 (le Java 25 d'Android Studio est trop récent pour Gradle 8.14) ; Honor Magic8 Lite en débogage USB (identifiant 0x339B déclaré à adb).
+- Test du parcours complet sur le téléphone de Gauthier puis de Marius : aucun problème.
+- Notifications programmées sur le téléphone (`@capacitor/local-notifications`) : au plus une par jour, jours de travail et jours de contrôle, 7 h 30 à 19 h, 14 jours d'avance, reprogrammées à chaque changement ; avant 15 ans, après l'accord du parent. Moteur pur et testé (10 tests) ; réglage dans « Mon rythme », dans l'application seulement.
+- Reporté au bloc D : publication sur les stores (connexion Google native, notifications envoyées par le serveur, liens qui rouvrent l'application, icônes, identifiant définitif). Essai réel des notifications : test manuel n° 19.
+
 ## A5. Restes de contenu, fin du bloc A (25 octobre 2026)
 
 - `<` et `>` libres dès le CP (programme du CP, décision de Gauthier) : règle A006 retirée du validateur, aucun contenu à reprendre.

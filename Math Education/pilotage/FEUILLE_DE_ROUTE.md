@@ -1,6 +1,6 @@
 # Feuille de route, du sprint en cours jusqu'à la bêta
 
-> Mise à jour le 25 octobre 2026 (clôture de A5, fin du bloc A). Ordre validé par Gauthier : **bloc A (contenu), puis B (mobile), puis C (application), puis D (sprint final)**. Sprints courts numérotés A1, A2… ; un sprint dure environ 2 semaines à 4 h par semaine. Le sprint en cours est détaillé dans `SPRINT.md` ; ce fichier ne garde que ce qui reste à faire.
+> Mise à jour le 25 octobre 2026 (clôture de B1). Ordre validé par Gauthier : **bloc A (contenu, clos), puis B (mobile, B1 clos), puis C (application), puis D (sprint final)**. Sprints courts numérotés A1, A2… ; un sprint dure environ 2 semaines à 4 h par semaine. Le sprint en cours est détaillé dans `SPRINT.md` ; ce fichier ne garde que ce qui reste à faire.
 
 ---
 
@@ -14,22 +14,13 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 
 ---
 
-## Bloc B : application mobile (juste après le bloc A)
+## Bloc B : application mobile
 
-| Option | Ce que c'est | Notifications | Coût | Effort |
-|---|---|---|---|---|
-| **A. PWA** (application web installable) | Le site s'installe sur l'écran d'accueil, avec son icône et en plein écran | Android : oui. iPhone : oui, mais seulement si l'app est ajoutée à l'écran d'accueil (iOS 16.4 ou plus récent) | 0 € | 1 sprint : manifeste, service worker, notifications web envoyées par une Edge Function |
-| **B. Capacitor** | Le même code React, emballé dans une vraie app Android et iOS, publiée sur les stores | Natives (Firebase et Apple), fiables | Google Play 25 $ une fois ; Apple environ 99 €/an ; un Mac ou un service de compilation en ligne pour iOS (Gauthier est sous Windows) | 1 à 2 sprints : connexion Google dans l'app à adapter, notifications natives, publication. Risque : Apple refuse les apps qui ne sont « qu'un site » |
-| **C. TWA** (Android seulement) | La PWA publiée telle quelle sur Google Play (outil PWABuilder) | Celles de la PWA | 25 $ | Faible, une fois la PWA faite |
-| D. Réécriture native (React Native) | Une deuxième application | Natives | Élevé | Exclu avec 4 h par semaine |
-
-**Recommandation :** B1 PWA d'abord, puis B2 TWA pour être présent sur Google Play, puis B3 Capacitor pour iOS seulement quand la bêta aura validé l'intérêt et que les revenus couvriront les 99 €/an d'Apple.
-
-**À trancher par Gauthier avant B1 :** toutes ces options demandent du HTTPS, donc un site déployé. Le bloc B suppose d'avancer une partie du bloc D (domaine, Netlify, HTTPS), que Gauthier voulait faire en dernier. Les règles Apple pour les apps destinées aux mineurs seront à revérifier au moment de B3.
-
-- **B1. Test de Capacitor sur Android (en cours, voir `SPRINT.md`)**, décidé le 25/10 à la place de la PWA ; l'ancien plan PWA suit pour mémoire. Manifeste, icônes 192 et 512 px (logo source `Math_Edu_Application/logos/`, variantes dans `public/brand/`, voir `logos/LISEZMOI.md`), service worker, notifications web par Edge Function (rappels : emails d'abord, notifications ensuite), sans notification nocturne (garde-fou CNIL pour les mineurs).
-- **B2. TWA** sur Google Play (PWABuilder).
-- **B3. Capacitor iOS**, après la bêta.
+**Décidé le 25 octobre 2026 :** l'application mobile est l'application React actuelle emballée par Capacitor (un seul code pour le site, Android et iOS). B1 a validé le confort sur deux téléphones Android et ajouté les notifications programmées sur le téléphone. Le reste se fait avec le bloc D, car les stores exigent une politique de confidentialité en ligne et le site déployé (liens des emails) :
+- connexion Google native (Google refuse la connexion dans une vue web intégrée) puis `signInWithIdToken` de Supabase ;
+- notifications envoyées par le serveur (Firebase Cloud Messaging, gratuit ; Apple pour iOS), avec le Cron des rappels ;
+- liens qui rouvrent l'application (consentement, rappels), icônes et écran de démarrage, identifiant définitif (remplace `fr.racine.app`) ;
+- Google Play (25 $ une fois) ; iOS ensuite (environ 99 €/an, compilation en ligne faute de Mac), règles Apple pour les apps de mineurs à revérifier.
 
 ---
 
@@ -40,7 +31,7 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 - la page « Séance » en temps réel (Supabase Realtime, table `seance_etat`), oui ou non ;
 - les propositions du sprint 5 (devoirs assignés, bilan mensuel, objectif de période, note privée du professeur).
 
-**C1. Corriger les failles** selon les décisions de C0 (migration, tests SQL, `/security-review`).
+**C1. Corriger les failles (en cours, voir `SPRINT.md`)** selon les décisions de C0 (migration, tests SQL, `/security-review`).
 
 **C2. Restes de l'application :**
 - photo du profil professeur (stockage de fichiers Supabase) ;
@@ -62,7 +53,7 @@ Repris plus tard (décision du 19 octobre 2026) : refus du consentement par le p
 5. Resend avec le domaine vérifié (SPF, DKIM), branché comme SMTP de Supabase Auth et utilisé par les Edge Functions d'emails ;
 6. URL de redirection de Supabase Auth et de Google OAuth sur le domaine ;
 7. passage de l'écran Google en Production (exige la politique de confidentialité) ;
-8. PWA installable (déjà faite si le bloc B est passé) ;
+8. application mobile publiée (bloc B, reste à faire listé plus haut) : Google Play d'abord, iOS ensuite ;
 9. **référencement** : landing statique séparée sur la racine du domaine (Astro ou HTML), application sur `/app`, politique de confidentialité, mentions légales, `sitemap.xml`, Google Search Console. Ne pas migrer la SPA pour le SEO ;
 10. Supabase Pro (pas de mise en pause, protection contre les mots de passe compromis), ou ping hebdomadaire actif (`supabase-keepalive.yml`) ;
 11. secret du Cron comparé en temps constant (mineur, relevé par la revue de sécurité du sprint 6) ;
