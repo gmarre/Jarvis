@@ -100,23 +100,45 @@
     "id": "EX-G009-E-02",
     "skill_id": "G009",
     "level": "entrainement",
-    "type": "qcm",
-    "statement": "Comment est l'angle de sommet T du triangle RST ?",
+    "type": "vrai_faux",
+    "statement": "L'équerre est posée sur l'angle de sommet S. Lina dit : « Cet angle est droit. » A-t-elle raison ?",
     "image": "figures/EX-G009-E-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Pour vérifier un angle droit, on pose le coin de l'équerre sur le sommet, et un bord le long d'un côté.",
+      "Ici, le coin de l'équerre est sur S, et un bord suit le côté SR : l'équerre est bien posée.",
+      "On regarde l'autre bord de l'équerre. Le côté ST ne le suit pas : il passe à l'extérieur de l'équerre, et l'écart grandit quand on s'éloigne de S.",
+      "L'angle de sommet S est un peu plus ouvert que le coin de l'équerre : il n'est pas droit, il est obtus. Lina a **tort**.",
+      "À l'œil, cet angle semble droit : c'est l'équerre qui permet de trancher."
+    ],
+    "hint": "Regarde le bord de l'équerre qui n'est pas contre le côté SR. Suit-il le côté ST ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, La géométrie plane : « Utiliser la règle pour vérifier des alignements et l'équerre pour vérifier qu'un angle est droit. »"
+  },
+  {
+    "id": "EX-G009-M-01",
+    "skill_id": "G009",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Hugo pose son équerre sur l'angle de sommet F. Il dit : « Cet angle est droit. » Quelle erreur a-t-il faite ?",
+    "image": "figures/EX-G009-M-01",
     "choices": [
       {
         "key": "a",
-        "text": "Aigu",
-        "misconception": "L'élève juge l'angle à la longueur de ses côtés : ce sont les deux plus courts du triangle. Mais l'angle T est plus ouvert qu'un angle droit."
+        "text": "Les côtés de l'angle sont plus longs que les bords de l'équerre.",
+        "misconception": "L'élève croit que la longueur des côtés compte. C'est vrai sur le dessin, mais ce n'est pas une erreur : un angle ne dépend pas de la longueur de ses côtés, et les bords de l'équerre suffisent à le comparer."
       },
       {
         "key": "b",
-        "text": "Droit",
-        "misconception": "L'élève estime à l'œil sans comparer au coin d'une feuille : l'angle T dépasse nettement l'angle droit, il n'est pas droit."
+        "text": "Aucun bord de l'équerre ne suit un côté de l'angle.",
+        "misconception": "L'élève voit que la pose est fausse sans la regarder de près. Or un bord de l'équerre suit exactement le côté FE : c'est le coin qui est mal placé."
       },
       {
         "key": "c",
-        "text": "Obtus",
+        "text": "Le coin de l'équerre n'est pas sur le sommet F.",
         "misconception": null
       }
     ],
@@ -124,36 +146,16 @@
       "value": "c"
     },
     "solution_steps": [
-      "On compare l'angle T à un angle droit, par exemple au coin d'une feuille posé en T, un bord contre le côté TR.",
-      "L'autre côté, TS, passe à l'extérieur du coin de la feuille : l'angle T est plus grand qu'un angle droit.",
-      "Un angle plus grand qu'un angle droit est obtus : l'angle T est **obtus**.",
-      "Ses côtés sont les deux plus courts du triangle, mais c'est l'ouverture qui compte, pas la longueur des côtés."
+      "Pour vérifier un angle droit, il faut deux choses : le coin de l'équerre sur le sommet de l'angle, et un bord le long d'un côté.",
+      "Un bord de l'équerre suit bien le côté FE.",
+      "Mais le coin de l'équerre n'est pas sur F : il a glissé un peu plus loin, sur le côté FE. Posée ainsi, l'équerre ne compare pas l'angle de sommet F à un angle droit.",
+      "Hugo doit faire glisser son équerre le long de FE, jusqu'à ce que son coin soit sur F, puis regarder le côté FG.",
+      "L'erreur : **le coin de l'équerre n'est pas sur le sommet F**. Les côtés plus longs que l'équerre ne sont pas une erreur."
     ],
-    "hint": "Pose le coin d'une feuille sur l'écran, sur le sommet T.",
-    "estimated_duration_s": 40,
-    "review_status": "relu_agent",
-    "programme_ref": "Cycle 2, CE1, La géométrie plane : « Il sait alors dire si l'angle est aigu (plus petit qu'un angle droit) ou obtus (plus grand qu'un angle droit). »"
-  },
-  {
-    "id": "EX-G009-M-01",
-    "skill_id": "G009",
-    "level": "maitrise",
-    "type": "vrai_faux",
-    "statement": "Lou dit : « Cette figure n'a aucun angle droit. » A-t-elle raison ?",
-    "image": "figures/EX-G009-M-01",
-    "answer": {
-      "value": false
-    },
-    "solution_steps": [
-      "Aucun côté de la figure ne suit une ligne horizontale ou verticale : elle est penchée. Cela ne dit rien de ses angles.",
-      "En A et en B, les deux côtés traversent les carreaux en diagonale, l'un en montant, l'autre en descendant : ils forment des angles droits. Le coin d'une feuille posé sur l'écran le confirme.",
-      "En C, l'angle est aigu ; en D, il est obtus.",
-      "La figure a deux angles droits : Lou a **tort**. Un angle droit n'a pas besoin d'un côté horizontal."
-    ],
-    "hint": "Pose le coin d'une feuille sur l'écran, contre chaque angle.",
+    "hint": "Rappelle-toi les deux choses à faire pour bien poser une équerre. Vérifie-les l'une après l'autre sur le dessin.",
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
-    "programme_ref": "Cycle 2, CE1, La géométrie plane : « L'élève sait identifier et tracer des angles droits avec un gabarit en carton, puis avec une équerre. »"
+    "programme_ref": "Cycle 2, CE1, La géométrie plane : « Utiliser la règle pour vérifier des alignements et l'équerre pour vérifier qu'un angle est droit. »"
   },
   {
     "id": "EX-G009-M-02",

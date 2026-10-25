@@ -321,6 +321,55 @@ def _horloge(p: dict) -> tuple[str, str]:
     return _svg(200, 200, corps, alt), alt
 
 
+# Pictogrammes du plan de la classe (G001, CP) : un enfant qui commence a
+# lire reconnait la porte avant de dechiffrer « porte » (A5, 25 octobre 2026).
+# Chacun tient dans un carre de 18 px centre en (x, y).
+def _picto(nom: str, x: float, y: float) -> str:
+    bois, contour = "#c08a5a", f'stroke="{TRAIT}" stroke-width="1.2"'
+    formes = {
+        "porte": [f'<rect x="{x - 6}" y="{y - 9}" width="12" height="18" rx="1" fill="#d6a46b" {contour}/>',
+                  f'<circle cx="{x + 3}" cy="{y + 1}" r="1.4" fill="{TRAIT}"/>'],
+        "armoire": [f'<rect x="{x - 8}" y="{y - 9}" width="16" height="18" rx="1" fill="{bois}" {contour}/>',
+                    f'<line x1="{x}" y1="{y - 9}" x2="{x}" y2="{y + 9}" {contour}/>',
+                    f'<circle cx="{x - 2}" cy="{y}" r="1.2" fill="{TRAIT}"/>',
+                    f'<circle cx="{x + 2}" cy="{y}" r="1.2" fill="{TRAIT}"/>'],
+        "tableau": [f'<rect x="{x - 9}" y="{y - 7}" width="18" height="13" fill="#166534" {contour}/>',
+                    f'<path d="M{x - 6},{y - 2} q2,-3 4,0 t4,0" fill="none" stroke="#ffffff" stroke-width="1.2"/>',
+                    f'<line x1="{x - 6}" y1="{y + 8}" x2="{x + 6}" y2="{y + 8}" {contour}/>'],
+        "tapis": [f'<rect x="{x - 7}" y="{y - 5}" width="14" height="10" fill="#f472b6" {contour}/>',
+                  f'<rect x="{x - 4}" y="{y - 2}" width="8" height="4" fill="#fbcfe8"/>']
+                 + [f'<line x1="{x + sx * 7}" y1="{y - 4 + 2 * k}" x2="{x + sx * 9}" y2="{y - 4 + 2 * k}" '
+                    f'stroke="{TRAIT}" stroke-width="1"/>' for sx in (-1, 1) for k in range(5)],
+        "evier": [f'<path d="M{x - 8},{y} h16 v4 q0,4 -4,4 h-8 q-4,0 -4,-4 z" fill="#cbd5e1" {contour}/>',
+                  f'<path d="M{x - 1},{y} v-7 h5 v2" fill="none" stroke="{TRAIT}" stroke-width="1.8"/>'],
+        "aquarium": [f'<rect x="{x - 9}" y="{y - 7}" width="18" height="14" fill="#7dd3fc" {contour}/>',
+                     f'<ellipse cx="{x - 1}" cy="{y + 1}" rx="4" ry="2.5" fill="#f97316"/>',
+                     f'<path d="M{x + 3},{y + 1} l4,-3 v6 z" fill="#f97316"/>'],
+        "eleve": [f'<path d="M{x - 6},{y + 9} v-4 q0,-5 6,-5 q6,0 6,5 v4 z" fill="#60a5fa" {contour}/>',
+                  f'<circle cx="{x}" cy="{y - 5}" r="4" fill="#fcd34d" {contour}/>'],
+        "arbre": [f'<rect x="{x - 1.5}" y="{y + 1}" width="3" height="8" fill="#92400e"/>',
+                  f'<circle cx="{x}" cy="{y - 3}" r="6.5" fill="#22c55e" {contour}/>'],
+        "banc": [f'<rect x="{x - 9}" y="{y - 6}" width="18" height="3" fill="{bois}" {contour}/>',
+                 f'<rect x="{x - 9}" y="{y}" width="18" height="3" fill="{bois}" {contour}/>',
+                 f'<line x1="{x - 7}" y1="{y + 3}" x2="{x - 7}" y2="{y + 8}" stroke="{TRAIT}" stroke-width="1.6"/>',
+                 f'<line x1="{x + 7}" y1="{y + 3}" x2="{x + 7}" y2="{y + 8}" stroke="{TRAIT}" stroke-width="1.6"/>'],
+        "fleurs": [f'<line x1="{x + dx}" y1="{y - 2}" x2="{x + dx / 2}" y2="{y + 9}" stroke="#15803d" stroke-width="1.5"/>'
+                   for dx in (-5, 0, 5)]
+                  + [f'<circle cx="{x + dx}" cy="{y - 4}" r="3.2" fill="{c}" {contour}/>'
+                     for dx, c in ((-5, "#f43f5e"), (0, "#facc15"), (5, "#a855f7"))],
+        "bureau": [f'<rect x="{x - 9}" y="{y - 4}" width="18" height="4" fill="{bois}" {contour}/>',
+                   f'<rect x="{x + 2}" y="{y}" width="6" height="8" fill="{bois}" {contour}/>',
+                   f'<line x1="{x - 7}" y1="{y}" x2="{x - 7}" y2="{y + 8}" stroke="{TRAIT}" stroke-width="1.6"/>'],
+        "piano": [f'<rect x="{x - 9}" y="{y - 6}" width="18" height="12" fill="#ffffff" {contour}/>']
+                 + [f'<line x1="{x - 9 + 3 * k}" y1="{y - 6}" x2="{x - 9 + 3 * k}" y2="{y + 6}" stroke="{TRAIT}" '
+                    f'stroke-width="0.8"/>' for k in range(1, 6)]
+                 + [f'<rect x="{x - 7 + 3 * k}" y="{y - 6}" width="2" height="7" fill="{TRAIT}"/>' for k in (0, 1, 3, 4)],
+    }
+    if nom not in formes:
+        raise FigureInvalide(f"picto « {nom} » inconnu ; connus : {', '.join(sorted(formes))}")
+    return "".join(formes[nom])
+
+
 def _quadrillage(p: dict) -> tuple[str, str]:
     """Quadrillage avec des surfaces coloriees.
 
@@ -339,6 +388,11 @@ def _quadrillage(p: dict) -> tuple[str, str]:
       chemin   [[colonne, ligne], ...] : cases voisines parcourues, de la premiere
                a la derniere (fleche a l'arrivee)
       Le nom d'une forme peut aller jusqu'a 10 caracteres (plan d'une classe).
+      Plan du CP : "picto" dans une forme (porte, armoire, tableau, tapis, evier,
+      aquarium, eleve, arbre, banc, fleurs, bureau, piano) dessine l'objet dans
+      la forme et ecrit son nom dans la rangee du dessous ("nom_place":
+      "dessus" pour celle du dessus) ; refus si le nom tombe sur une autre forme
+      ou sur une lettre.
     """
     nc = _entier(p, "colonnes", 2, 16)
     nl = _entier(p, "lignes", 2, 12)
@@ -350,6 +404,7 @@ def _quadrillage(p: dict) -> tuple[str, str]:
     couleurs = [REMPLI_FORT, "#fde68a", "#bbf7d0", "#fecaca"]
     occupees: set[tuple[int, int]] = set()
     noms_formes: list[str] = []
+    noms_sous_picto: list[tuple[int, str, float, int]] = []
     for i, f in enumerate(p.get("formes", [])):
         cases: list[tuple[int, int]] = []
         if "rectangle" in f:
@@ -367,7 +422,17 @@ def _quadrillage(p: dict) -> tuple[str, str]:
             occupees.add((cx, cy))
             corps.append(f'<rect x="{m + cx * s}" y="{m + cy * s}" width="{s}" height="{s}" '
                          f'fill="{couleurs[i % len(couleurs)]}"/>')
-        if f.get("nom"):
+        if f.get("picto"):
+            mx = sum(c[0] for c in cases) / len(cases)
+            my = sum(c[1] for c in cases) / len(cases)
+            noms_formes.append(_picto(str(f["picto"]), m + (mx + 0.5) * s, m + (my + 0.5) * s))
+            if f.get("nom"):
+                place = f.get("nom_place", "dessous")
+                if place not in ("dessous", "dessus"):
+                    raise FigureInvalide(f"forme {i + 1} : nom_place \"dessous\" ou \"dessus\"")
+                rangee = max(c[1] for c in cases) + 1 if place == "dessous" else min(c[1] for c in cases) - 1
+                noms_sous_picto.append((i, str(f["nom"])[:10], mx, rangee))
+        elif f.get("nom"):
             mx = sum(c[0] for c in cases) / len(cases)
             my = sum(c[1] for c in cases) / len(cases)
             # Nom ecrit apres les lignes, avec un liseré blanc : un trait au
@@ -378,6 +443,20 @@ def _quadrillage(p: dict) -> tuple[str, str]:
             taille = 14 if len(nom_forme) * 8.5 <= largeur_forme else 12
             noms_formes.append(_texte(m + (mx + 0.5) * s, m + (my + 0.5) * s + 5, nom_forme, taille, gras=True)
                                .replace("<text ", '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" ', 1))
+    cases_lettres = {tuple(item.get("case", [])) for item in p.get("lettres", [])}
+    for i, nom_forme, mx, rangee in noms_sous_picto:
+        if not 0 <= rangee < nl:
+            raise FigureInvalide(f"forme {i + 1} : pas de rangee pour ecrire « {nom_forme} » (nom_place)")
+        # 7 px par caractere en 12 px : les cases que le nom recouvre.
+        x_centre = (mx + 0.5) * s
+        debut, fin = x_centre - 3.5 * len(nom_forme), x_centre + 3.5 * len(nom_forme)
+        if debut < -m or fin > nc * s + m:
+            raise FigureInvalide(f"forme {i + 1} : « {nom_forme} » deborde du quadrillage")
+        for col in range(max(0, int(debut // s)), min(nc, int(fin // s) + 1)):
+            if (col, rangee) in occupees or (col, rangee) in cases_lettres:
+                raise FigureInvalide(f"forme {i + 1} : « {nom_forme} » tombe sur la case ({col}, {rangee}), deja prise")
+        noms_formes.append(_texte(m + x_centre, m + (rangee + 0.5) * s + 4, nom_forme, 12, gras=True)
+                           .replace("<text ", '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" ', 1))
     for k in range(nc + 1):
         corps.append(_ligne(m + k * s, m, m + k * s, m + nl * s, couleur=DOUX, epaisseur=1))
     for k in range(nl + 1):
@@ -768,6 +847,14 @@ def _geometrie(p: dict) -> tuple[str, str]:
                                                  ("antihoraire", defaut, ou "horaire") ;
                                                  OA = OB exige ; un demi-cercle si A, O, B
                                                  sont alignes
+        {"equerre": ["A", "B", "C"], "taille": 3}
+                                                 equerre posee, coin en B, un bord le long
+                                                 de [BA), l'autre du cote de C ; taille des
+                                                 bords en carreaux (1,5 a 6, defaut 3). Le
+                                                 coin peut etre un point cache ("_K") pour
+                                                 une equerre mal posee
+        {"regle": ["A", "C"], "cote": "droite"}  regle graduee, bord le long de (AC),
+                                                 du cote donne (vu de A vers C)
       Options d'un angle : "arcs": 2 ou 3 (double ou triple arc, angles egaux),
       "nom" jusqu'a 5 caracteres ("65" suivi du symbole degre). Option d'un
       cercle : "rempli": true (disque).
@@ -790,6 +877,10 @@ def _geometrie(p: dict) -> tuple[str, str]:
     trois points presque alignes sans l'etre, sont refuses (etape 4b, point 9 du
     cartographe). "presque_droit_autorise": true leve le premier controle, pour
     un exercice qui ne porte pas sur l'angle droit (comparer deux angles).
+    Un instrument pose tranche a la place de l'oeil (A5, 25 octobre 2026) : sous
+    le coin d'une equerre, l'angle peut etre presque droit s'il s'ecarte d'au
+    moins 6 degres de l'angle droit ; un point entre les deux points d'une regle
+    peut etre presque aligne s'il en est a 0,2 carreau au moins.
     Les images d'une transformation sont calculees ou controlees (element
     "image") : la figure ne peut pas montrer une fausse image comme la bonne.
     Les points nommes dans un element "image" n'entrent pas dans le controle
@@ -868,6 +959,8 @@ def _geometrie(p: dict) -> tuple[str, str]:
 
     corps: list[str] = []
     angles_vus: list = []
+    sommets_equerre: set[str] = set()
+    paires_regle: set[frozenset] = set()
     if fond == "quadrille":
         for k in range(nc + 1):
             corps.append(_ligne(m + k * s, m, m + k * s, m + nl * s, couleur="#cbd5e1", epaisseur=1))
@@ -925,7 +1018,7 @@ def _geometrie(p: dict) -> tuple[str, str]:
                     A = P(noms_img[k])
                     B, C = P(noms_img[k - 1]), P(noms_img[(k + 1) % len(noms_img)])
                     angles_vus.append((f"{noms_img[k - 1]}{noms_img[k]}{noms_img[(k + 1) % len(noms_img)]}",
-                                       (B[0] - A[0], B[1] - A[1]), (C[0] - A[0], C[1] - A[1])))
+                                       (B[0] - A[0], B[1] - A[1]), (C[0] - A[0], C[1] - A[1]), noms_img[k]))
                 corps.append(f'<polygon points="{chemin}" fill="{remp}" fill-opacity="0.6" stroke="{couleur(e)}" '
                              f'stroke-width="2" stroke-linejoin="round"{tirets(e)}/>')
         elif "parallele" in e:
@@ -989,6 +1082,70 @@ def _geometrie(p: dict) -> tuple[str, str]:
             grand = 1 if balaye > math.pi + 1e-9 else 0
             corps.append(f'<path d="M{xa:.1f},{ya:.1f} A{r * s:.1f},{r * s:.1f} 0 {grand} {1 if sens == "horaire" else 0} '
                          f'{xb:.1f},{yb:.1f}" fill="none" stroke="{couleur(e)}" stroke-width="2"{tirets(e)}/>')
+        elif "equerre" in e:
+            trio = e["equerre"]
+            if not (isinstance(trio, list) and len(trio) == 3):
+                raise FigureInvalide(f"element {i + 1} : equerre [\"A\", \"B\", \"C\"] attendue (coin en B)")
+            a, b, c = trio
+            A, B, C = P(a), P(b), P(c)
+            if A == B or C == B:
+                raise FigureInvalide(f"element {i + 1} : equerre avec des points confondus")
+            taille = float(_nombre(e.get("taille", 3), "equerre.taille"))
+            if not 1.5 <= taille <= 6:
+                raise FigureInvalide(f"element {i + 1} : equerre.taille de 1,5 a 6 carreaux")
+            bx, by = float(B[0]), float(B[1])
+            ux, uy = float(A[0]) - bx, float(A[1]) - by
+            n = math.hypot(ux, uy)
+            ux, uy = ux / n, uy / n
+            wx, wy = -uy, ux
+            if wx * (float(C[0]) - bx) + wy * (float(C[1]) - by) < 0:
+                wx, wy = -wx, -wy
+            sommets = [(bx, by), (bx + ux * taille, by + uy * taille), (bx + wx * taille, by + wy * taille)]
+            for x_, y_ in sommets:
+                if not (-1e-6 <= x_ <= nc + 1e-6 and -1e-6 <= y_ <= nl + 1e-6):
+                    raise FigureInvalide(f"element {i + 1} : l'equerre sort du cadre")
+            # Evidement interieur, comme une vraie equerre : les traits restent visibles.
+            d = 0.22 * taille
+            creux = [(bx + (ux + wx) * d, by + (uy + wy) * d),
+                     (bx + ux * (taille - 2.6 * d) + wx * d, by + uy * (taille - 2.6 * d) + wy * d),
+                     (bx + ux * d + wx * (taille - 2.6 * d), by + uy * d + wy * (taille - 2.6 * d))]
+            trace = " ".join(f"{m + x_ * s:.1f},{m + y_ * s:.1f}" for x_, y_ in sommets)
+            trou = " ".join(f"{m + x_ * s:.1f},{m + y_ * s:.1f}" for x_, y_ in creux)
+            corps.append(f'<path d="M{trace} Z M{trou} Z" fill="#fde68a" fill-opacity="0.55" '
+                         f'fill-rule="evenodd" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>')
+            sommets_equerre.add(b)
+        elif "regle" in e:
+            a, b = _paire(e["regle"], f"element {i + 1} (regle)")
+            A, B = P(a), P(b)
+            if A == B:
+                raise FigureInvalide(f"element {i + 1} : regle posee sur deux points confondus")
+            cote = e.get("cote", "droite")
+            if cote not in ("gauche", "droite"):
+                raise FigureInvalide(f"element {i + 1} : regle.cote \"gauche\" ou \"droite\" (vu de {a} vers {b})")
+            ax_, ay_ = float(A[0]), float(A[1])
+            ux, uy = float(B[0]) - ax_, float(B[1]) - ay_
+            longueur = math.hypot(ux, uy)
+            ux, uy = ux / longueur, uy / longueur
+            # y vers le bas : la gauche de la direction (ux, uy) est (uy, -ux).
+            nx, ny = (uy, -ux) if cote == "gauche" else (-uy, ux)
+            deb, fin, larg = -0.5, longueur + 0.5, 0.8
+            coins = [(ax_ + ux * deb, ay_ + uy * deb), (ax_ + ux * fin, ay_ + uy * fin),
+                     (ax_ + ux * fin + nx * larg, ay_ + uy * fin + ny * larg),
+                     (ax_ + ux * deb + nx * larg, ay_ + uy * deb + ny * larg)]
+            for x_, y_ in coins:
+                if not (-0.3 <= x_ <= nc + 0.3 and -0.3 <= y_ <= nl + 0.3):
+                    raise FigureInvalide(f"element {i + 1} : la regle sort du cadre")
+            corps.append('<polygon points="' + " ".join(f"{m + x_ * s:.1f},{m + y_ * s:.1f}" for x_, y_ in coins)
+                         + '" fill="#fef3c7" fill-opacity="0.8" stroke="#a16207" stroke-width="1.4"/>')
+            k = 0
+            while deb + 0.25 + k * 0.25 < fin - 0.1:
+                pos = deb + 0.25 + k * 0.25
+                h = 0.3 if k % 4 == 3 else 0.15
+                x1_, y1_ = ax_ + ux * pos, ay_ + uy * pos
+                corps.append(_ligne(m + x1_ * s, m + y1_ * s, m + (x1_ + nx * h) * s, m + (y1_ + ny * h) * s,
+                                    couleur="#a16207", epaisseur=1))
+                k += 1
+            paires_regle.add(frozenset((a, b)))
         elif "segment" in e:
             a, b = e["segment"]
             corps.append(trait(px(P(a)), px(P(b)), e))
@@ -1017,7 +1174,7 @@ def _geometrie(p: dict) -> tuple[str, str]:
                 A = P(noms_poly[k])
                 B, C = P(noms_poly[k - 1]), P(noms_poly[(k + 1) % len(noms_poly)])
                 angles_vus.append((f"{noms_poly[k - 1]}{noms_poly[k]}{noms_poly[(k + 1) % len(noms_poly)]}",
-                                   (B[0] - A[0], B[1] - A[1]), (C[0] - A[0], C[1] - A[1])))
+                                   (B[0] - A[0], B[1] - A[1]), (C[0] - A[0], C[1] - A[1]), noms_poly[k]))
             corps.append(f'<polygon points="{chemin}" fill="{remp}" fill-opacity="0.6" stroke="{couleur(e)}" '
                          f'stroke-width="2" stroke-linejoin="round"{tirets(e)}/>')
         elif "cercle" in e:
@@ -1050,7 +1207,7 @@ def _geometrie(p: dict) -> tuple[str, str]:
             vx, vy = float(v[0]) / nv, float(v[1]) / nv
             ax, ay = px(A)
             if not droit:
-                angles_vus.append((f"{b}{a}{c}", u, v))
+                angles_vus.append((f"{b}{a}{c}", u, v, a))
             if "cherche" in e:
                 _controle_cherche_angle(e, i, u, v)
             if droit:
@@ -1141,12 +1298,20 @@ def _geometrie(p: dict) -> tuple[str, str]:
 
     # Une figure qui trompe l'oeil : angle presque droit, points presque alignes.
     if not p.get("presque_droit_autorise"):
-        for nom_angle, u, v in angles_vus:
+        for nom_angle, u, v, sommet in angles_vus:
             produit = u[0] * v[0] + u[1] * v[1]
             if produit == 0:
                 continue
             cos = float(produit) / (math.hypot(*map(float, u)) * math.hypot(*map(float, v)))
             degres = math.degrees(math.acos(max(-1.0, min(1.0, cos))))
+            # Sous une equerre, l'angle presque droit est le sujet meme de
+            # l'exercice (« sinon en lisant une equerre posee sur la figure ») :
+            # l'ecart entre le bord et le cote doit seulement se voir.
+            if sommet in sommets_equerre:
+                if abs(degres - 90) < 6:
+                    raise FigureInvalide(f"angle {nom_angle} : {degres:.0f} degres, l'ecart sous l'equerre "
+                                         "ne se voit pas (6 degres au moins)")
+                continue
             if 75 < degres < 105:
                 raise FigureInvalide(f"angle {nom_angle} : {degres:.0f} degres, presque droit sans l'etre "
                                      "(l'eleve ne peut pas trancher a l'oeil)")
@@ -1170,7 +1335,14 @@ def _geometrie(p: dict) -> tuple[str, str]:
                     continue
                 t = (ab[0] * ac[0] + ab[1] * ac[1]) / l2
                 croix = ab[0] * ac[1] - ab[1] * ac[0]
-                if 0 < t < 1 and croix != 0 and abs(float(croix)) / math.sqrt(float(l2)) < 0.35:
+                ecart = abs(float(croix)) / math.sqrt(float(l2))
+                # Une regle posee sur A et C tranche pour B : l'ecart doit se voir.
+                if frozenset((a, c)) in paires_regle and 0 < t < 1 and croix != 0:
+                    if ecart < 0.2:
+                        raise FigureInvalide(f"point {b} : a {ecart:.2f} carreau de la regle posee sur {a} et {c}, "
+                                             "l'ecart ne se voit pas (0,2 au moins)")
+                    continue
+                if 0 < t < 1 and croix != 0 and ecart < 0.35:
                     raise FigureInvalide(f"points {a}, {b}, {c} presque alignes sans l'etre")
 
     # Points : une croix et le nom, a l'oppose du centre de la figure.
@@ -3981,13 +4153,12 @@ def rendre(spec: dict) -> str:
 
 def dossiers_figures(racine_contenu: Path) -> list[Path]:
     """Dossiers ou chercher les descriptions : celui du contenu, plus ceux de
-    MATH_EDU_FIGURES_EXTRA (separes par os.pathsep), pour valider un lot."""
+    MATH_EDU_FIGURES_EXTRA (separes par os.pathsep), pour valider un lot.
+    Ceux du lot passent d'abord : un exercice repris (merge_lot --remplacer)
+    est valide avec sa nouvelle figure, pas avec l'ancienne de la banque."""
     import os
-    dossiers = [Path(racine_contenu) / "figures"]
-    for d in os.environ.get("MATH_EDU_FIGURES_EXTRA", "").split(os.pathsep):
-        if d:
-            dossiers.append(Path(d))
-    return dossiers
+    dossiers = [Path(d) for d in os.environ.get("MATH_EDU_FIGURES_EXTRA", "").split(os.pathsep) if d]
+    return dossiers + [Path(racine_contenu) / "figures"]
 
 
 def trouver(ref: str, dossiers: list[Path]) -> Path:

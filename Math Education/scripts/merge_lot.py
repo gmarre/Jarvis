@@ -17,7 +17,8 @@ Options :
                       une figure) ; sans l'option, un doublon annule la fusion
   --figures <dossier> descriptions de figures du lot (scripts/figures.py),
                       copiees dans content/figures une fois la validation reussie ;
-                      une figure deja presente avec un contenu different annule
+                      une figure deja presente avec un contenu different annule,
+                      sauf avec --remplacer
 
 Usage :
     python .\scripts\merge_lot.py _travail\lot_C_nouvelles.json ... [--figures dossier] [--remplacer] [--apply]
@@ -66,7 +67,9 @@ def main() -> int:
         del args[i:i + 2]
     lots = [Path(a) for a in args if not a.startswith("--")]
 
-    # Figures du lot : nouvelles, ou identiques a celles de la banque.
+    # Figures du lot : nouvelles, ou identiques a celles de la banque. Avec
+    # --remplacer, un exercice repris peut aussi reprendre sa figure (A5 :
+    # equerre et regle posees sur des figures existantes).
     figures_a_copier: list[Path] = []
     if dossier_figures is not None:
         if not dossier_figures.is_dir():
@@ -74,7 +77,10 @@ def main() -> int:
             return 1
         for f in sorted(dossier_figures.glob("*.json")):
             cible = contenu.CONTENT / "figures" / f.name
-            if cible.is_file() and cible.read_text(encoding="utf-8") != f.read_text(encoding="utf-8"):
+            differente = cible.is_file() and cible.read_text(encoding="utf-8") != f.read_text(encoding="utf-8")
+            if differente and remplacer:
+                print(f"  figure remplacee : {f.name}")
+            elif differente:
                 print(f"Figure deja presente avec un contenu different, fusion annulee : {f.name}", file=sys.stderr)
                 return 1
             figures_a_copier.append(f)
