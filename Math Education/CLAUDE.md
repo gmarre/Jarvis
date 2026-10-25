@@ -19,7 +19,7 @@ Application web d'apprentissage adaptatif des mathématiques, CP à Terminale à
 
 ## 2. État en bref (25 octobre 2026, détail dans `pilotage/ETAT.md`)
 
-- **Contenu :** 331 compétences, 2 002 exercices, 78 cartes mentales, 1 801 cartes défi, 478 super exercices, tous `relu_agent`, recette de Marius à venir. Étapes 1 à 11 publiées et vérifiées en base (25 octobre 2026) ; reste le sprint A5 (restes de contenu).
+- **Contenu :** 331 compétences, 2 002 exercices, 79 cartes mentales, 1 801 cartes défi, 478 super exercices, tous `relu_agent`, recette de Marius à venir. Bloc A clos : tout est publié et vérifié en base (25 octobre 2026).
 - **Application :** React, Supabase ; **tourne en local seulement, rien n'est déployé.** Progression écrite côté serveur (`corriger` v19, `rendre-super` v5, 24 octobre 2026).
 - **En attente de Gauthier :** Cron `supabase/cron/rappels.sql` (`pg_cron` absent, secret `CRON_SECRET` à créer). Dernière migration appliquée : 0024 (23 octobre 2026, vérifiée en base).
 

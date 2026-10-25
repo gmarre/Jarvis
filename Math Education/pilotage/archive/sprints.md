@@ -2,6 +2,16 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## A5. Restes de contenu, fin du bloc A (25 octobre 2026)
+
+- `<` et `>` libres dès le CP (programme du CP, décision de Gauthier) : règle A006 retirée du validateur, aucun contenu à reprendre.
+- EX-C030-D-01, E-03, M-02 en `texte` (décimal refusé, fraction doublée acceptée) ; MM-C-03 : exemple 4/15 + 7/20 = 37/60, irréductible ; MM-A-01 scindée en MM-A-01 (CP, CE1) et MM-A-09 (CE2, CM1).
+- Figures : pictogrammes dans les 6 plans de G001 ; éléments `equerre` et `regle` de `geometrie` (garde-fous levés sous l'instrument, écart visible exigé) ; 4 exercices repris (G004-D-01, G009-E-02, G009-M-01, G016-E-01). Patron du pavé et vues d'un empilement : déjà faits à l'étape 8. 772 figures anciennes identiques.
+- Outils : `merge_lot.py --remplacer` reprend aussi la figure, et la validation d'un lot lit ses figures avant celles de la banque.
+- Deux lots relus par un agent indépendant : 0 bloquant, 0 important ; mineurs corrigés, trois laissés (G004 : deux vrai/faux à Faux ; pictogramme du tableau ; écart fin sous la règle de G004-D-01).
+- Publication par Gauthier le 25/10 ; `comparer-correction.mjs` sur A, C, G : 9 710 saisies identiques ; MM-A-09 et les nouvelles figures vérifiées en base.
+- Reporté : rien. Le bloc A est clos.
+
 ## A4. Étape 11, super exercices de convergence (24 et 25 octobre 2026)
 
 - Statuts : 337 cartes défi et 102 super exercices restés « brouillon » vérifiés et passés en `relu_agent`. Cartes défi déjà complètes (4 à 6 par compétence, J, K, L compris) : rien à rédiger.

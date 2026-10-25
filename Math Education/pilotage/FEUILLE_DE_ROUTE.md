@@ -1,6 +1,6 @@
 # Feuille de route, du sprint en cours jusqu'à la bêta
 
-> Mise à jour le 25 octobre 2026 (clôture de A4). Ordre validé par Gauthier : **bloc A (contenu), puis B (mobile), puis C (application), puis D (sprint final)**. Sprints courts numérotés A1, A2… ; un sprint dure environ 2 semaines à 4 h par semaine. Le sprint en cours est détaillé dans `SPRINT.md` ; ce fichier ne garde que ce qui reste à faire.
+> Mise à jour le 25 octobre 2026 (clôture de A5, fin du bloc A). Ordre validé par Gauthier : **bloc A (contenu), puis B (mobile), puis C (application), puis D (sprint final)**. Sprints courts numérotés A1, A2… ; un sprint dure environ 2 semaines à 4 h par semaine. Le sprint en cours est détaillé dans `SPRINT.md` ; ce fichier ne garde que ce qui reste à faire.
 
 ---
 
@@ -8,12 +8,7 @@
 
 Chaque étape suit le circuit du skill `etape-contenu`. Le DAG v1 (`skills_dag.json`, 414 compétences, niveaux souvent faux) ne sert que de mémoire : chaque étape repart du programme officiel (`_travail/programmes/5eme.txt`, `3eme-4eme.txt`), avec les mêmes lettres de domaine que le v1 quand elles correspondent.
 
-### A5. Restes de contenu, en une seule passe (en cours, voir `SPRINT.md`)
-
-- Scinder **MM-A-01** (12 compétences, règle : 4 à 8).
-- **EX-C030-D-01, E-03, M-02** : la fraction demandée en `numerique` passe en `texte`.
-- `<` et `>` au CP : le validateur les réserve aux descendants de A006 (CE1), alors que le programme du CP les emploie ; vérifier le programme avant de changer la règle (question ouverte, `DECISIONS.md`).
-- Exemple de **MM-C-03** (C011) : 95/60 non simplifié.
+Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recette de Marius (`RECETTE.md`), par le même circuit.
 
 **Arbitrages à reconduire à chaque étape :** algorithmique et programmation (Scratch) hors évaluation, sauf un nœud de lecture si le programme l'impose ; seuil de maîtrise `{3, 4}` ; 6 exercices par compétence.
 
@@ -32,7 +27,7 @@ Chaque étape suit le circuit du skill `etape-contenu`. Le DAG v1 (`skills_dag.j
 
 **À trancher par Gauthier avant B1 :** toutes ces options demandent du HTTPS, donc un site déployé. Le bloc B suppose d'avancer une partie du bloc D (domaine, Netlify, HTTPS), que Gauthier voulait faire en dernier. Les règles Apple pour les apps destinées aux mineurs seront à revérifier au moment de B3.
 
-- **B1. PWA :** manifeste, icônes 192 et 512 px (logo source `Math_Edu_Application/logos/`, variantes dans `public/brand/`, voir `logos/LISEZMOI.md`), service worker, notifications web par Edge Function (rappels : emails d'abord, notifications ensuite), sans notification nocturne (garde-fou CNIL pour les mineurs).
+- **B1. PWA (en cours, voir `SPRINT.md`) :** manifeste, icônes 192 et 512 px (logo source `Math_Edu_Application/logos/`, variantes dans `public/brand/`, voir `logos/LISEZMOI.md`), service worker, notifications web par Edge Function (rappels : emails d'abord, notifications ensuite), sans notification nocturne (garde-fou CNIL pour les mineurs).
 - **B2. TWA** sur Google Play (PWABuilder).
 - **B3. Capacitor iOS**, après la bêta.
 
