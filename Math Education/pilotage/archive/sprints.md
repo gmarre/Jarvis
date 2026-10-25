@@ -2,6 +2,15 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## C1. Failles de sécurité du sprint 6 (25 octobre 2026)
+
+- Décisions de Gauthier : corrigés du parent limités aux exercices tentés par l'enfant ; réussite comptée du premier coup ou 24 h après le dernier échec ; 24 h entre deux passages d'un super exercice, sans-faute au tout premier passage.
+- La revue de sécurité indépendante a montré le premier correctif contournable ; corrigés : correction seule réservée aux relecteurs du contenu (un compte « prof » ou « parent » lisait toutes les réponses depuis le sprint 6), échecs du positionnement comptés, contrôle compté à son échéance seulement, verrou en base contre les copies simultanées, `pg_temp`.
+- Migration 0025 collée par Gauthier ; `corriger` v20 et `rendre-super` v6 déployés sur son feu vert (le classifieur avait bloqué), identiques aux fichiers locaux ; refus vérifié en ligne pour un compte « prof » non relecteur ; 25 530 saisies identiques en ligne et en local.
+- Tests : 478 unitaires, SQL 147 et 200 à 204, 8 parcours.
+- Limites acceptées : un second compte élève voit ses propres corrigés ; deux réponses simultanées au même exercice peuvent passer la règle des 24 h.
+- Leçon : toujours faire relire un correctif de sécurité par un agent indépendant avant de déployer.
+
 ## B1. Application Android par Capacitor (25 octobre 2026)
 
 - Décision : ni PWA ni réécriture ; l'application React actuelle emballée par Capacitor 8 (`capacitor.config.ts`, `android/`, identifiant provisoire `fr.racine.app`). Flutter écarté (tout à réécrire), React Native gardé en recours.

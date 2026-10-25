@@ -48,7 +48,6 @@ React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (inst
 - application Android (Capacitor) : notifications programmées sur le téléphone (jours de travail, contrôles), réglage dans « Mon rythme ».
 
 **Limites connues :**
-- **3 failles du sprint 6** à trancher (`DECISIONS.md`) ;
 - refus du consentement par le parent : le compte reste utilisable « en attente » ;
 - chemins très longs pour un élève très en retard (jusqu'à 90 compétences) ;
 - pas de photo de profil professeur, pas de page « Séance » en temps réel ;
@@ -58,7 +57,7 @@ React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (inst
 
 ## 3. Base en ligne (projet Supabase `crazwnfjyzaxirbmwnkn`)
 
-**Migrations :** 0001 à 0024 appliquées (0023 recollée et 0024 le 23 octobre 2026, vérifiées en base).
+**Migrations :** 0001 à 0025 appliquées (0025 le 25 octobre 2026 : corrigés du parent limités aux exercices tentés, un passage de super exercice par 24 h ; vérifiée en base).
 - **Professeurs :** Jean-Marc vérifié (23 octobre 2026) ; le compte de test `+prof1` de Gauthier ne l'est pas, ses créneaux restent cachés des élèves. Requête : `update teachers set verifie_le = now() where id = (select id from profiles where email = '...');`
 - **Cron :** `supabase/cron/rappels.sql` pas appliqué (`pg_cron` absent ; secret `CRON_SECRET` à créer, mode d'emploi en tête du fichier).
 
@@ -66,8 +65,8 @@ React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (inst
 
 | Fonction | Version | JWT | Rôle |
 |---|---|---|---|
-| `corriger` | v19 | oui | correction (modes « exercice » et « positionnement »), écrit tentative et progression |
-| `rendre-super` | v5 | oui | corrige la copie d'un super exercice, écrit `super_attempts` et la progression |
+| `corriger` | v20 | oui | correction (modes « exercice » et « positionnement » ; sans mode : relecteurs du contenu seulement), écrit tentative et progression ; réussite comptée du premier coup ou 24 h après un échec |
+| `rendre-super` | v6 | oui | corrige la copie d'un super exercice, écrit `super_attempts` et la progression ; 24 h entre deux passages, sans-faute au tout premier |
 | `accord-parental` | déployée | non | consentement et modifications de profil d'un mineur |
 | `rapport-hebdo` | v1 | non | résumé du dimanche au parent (`CRON_SECRET`) |
 | `rappel-revision` | v1 | non | rappels de travail par email (`RESEND_*`, `APP_URL`, `CRON_SECRET`) |

@@ -1,6 +1,6 @@
 # Feuille de route, du sprint en cours jusqu'à la bêta
 
-> Mise à jour le 25 octobre 2026 (clôture de B1). Ordre validé par Gauthier : **bloc A (contenu, clos), puis B (mobile, B1 clos), puis C (application), puis D (sprint final)**. Sprints courts numérotés A1, A2… ; un sprint dure environ 2 semaines à 4 h par semaine. Le sprint en cours est détaillé dans `SPRINT.md` ; ce fichier ne garde que ce qui reste à faire.
+> Mise à jour le 25 octobre 2026 (clôture de C1). Ordre validé par Gauthier : **bloc A (contenu, clos), puis B (mobile, B1 clos), puis C (application), puis D (sprint final)**. Sprints courts numérotés A1, A2… ; un sprint dure environ 2 semaines à 4 h par semaine. Le sprint en cours est détaillé dans `SPRINT.md` ; ce fichier ne garde que ce qui reste à faire.
 
 ---
 
@@ -26,14 +26,9 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 
 ## Bloc C : application
 
-**C0. À trancher par Gauthier d'abord** (détail et recommandations dans `DECISIONS.md`, questions ouvertes) :
-- les 3 failles du sprint 6 : corrigés du parent, exercice refait après correction, super exercice repassé ;
-- la page « Séance » en temps réel (Supabase Realtime, table `seance_etat`), oui ou non ;
-- les propositions du sprint 5 (devoirs assignés, bilan mensuel, objectif de période, note privée du professeur).
+**C0. À trancher par Gauthier** (à l'ouverture de C2, `DECISIONS.md`) : page « Séance » en temps réel ; propositions du sprint 5 ; refus du consentement par le parent. Les 3 failles du sprint 6 sont closes (C1, 25 octobre 2026).
 
-**C1. Corriger les failles (en cours, voir `SPRINT.md`)** selon les décisions de C0 (migration, tests SQL, `/security-review`).
-
-**C2. Restes de l'application :**
+**C2. Restes de l'application (en cours, voir `SPRINT.md`) :**
 - photo du profil professeur (stockage de fichiers Supabase) ;
 - chemins trop longs (jusqu'à 90 compétences pour un élève très en retard) : n'afficher que les prochaines étapes ;
 - Cron des rappels (`supabase/cron/rappels.sql`, `pg_cron`, `CRON_SECRET`), avec Gauthier ;
