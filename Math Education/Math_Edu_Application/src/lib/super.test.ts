@@ -65,12 +65,14 @@ describe('epreuveDe', () => {
     expect(epreuveDe(['SX-C012-01'], [p('SX-C012-01', 10, 10, true)]).sansFaute).toBe(true)
     expect(epreuveDe(['SX-C012-01'], [p('SX-C013-01', 10, 10, true)]).reussie).toBe(false)
   })
-  it('le sans-faute ne vaut qu au premier passage reussi (sprint C1)', () => {
+  it('le sans-faute ne vaut qu au tout premier passage (sprint C1)', () => {
     const passages = [p('SX-C012-01', 10, 10, true, '2026-10-22T10:00:00Z'), p('SX-C012-01', 8, 10, true, '2026-10-20T10:00:00Z')]
     expect(epreuveDe(['SX-C012-01'], passages).sansFaute).toBe(false)
-    // Un echec avant ne compte pas : le premier passage REUSSI est le sans-faute.
-    const apresEchec = [p('SX-C012-01', 4, 10, false, '2026-10-20T10:00:00Z'), p('SX-C012-01', 10, 10, true, '2026-10-22T10:00:00Z')]
-    expect(epreuveDe(['SX-C012-01'], apresEchec).sansFaute).toBe(true)
+    // Copie vide d'abord, corriges lus, puis sans-faute : ne compte pas.
+    const apresEchec = [p('SX-C012-01', 0, 10, false, '2026-10-20T10:00:00Z'), p('SX-C012-01', 10, 10, true, '2026-10-22T10:00:00Z')]
+    expect(epreuveDe(['SX-C012-01'], apresEchec).sansFaute).toBe(false)
+    // Un autre super exercice de la meme competence, passe sans faute du premier coup, l'ouvre.
+    expect(epreuveDe(['SX-C012-01', 'SX-C012-02'], [...apresEchec, p('SX-C012-02', 10, 10, true)]).sansFaute).toBe(true)
   })
 })
 
@@ -88,10 +90,10 @@ describe('prochainPassage et sansFauteDuPassage', () => {
     expect(prochainPassage('SX-C012-01', [passage('2026-10-20T12:00:00Z')], midi)).toBeNull()
     expect(prochainPassage('SX-C013-01', [passage('2026-10-21T11:00:00Z')], midi)).toBeNull()
   })
-  it('sans faute seulement si ce super exercice n a jamais ete reussi', () => {
+  it('sans faute seulement au tout premier passage de ce super exercice', () => {
     const plein = { reussi: true, score: 10, total: 10 }
     expect(sansFauteDuPassage('SX-C012-01', plein, [])).toBe(true)
-    expect(sansFauteDuPassage('SX-C012-01', plein, [passage('2026-10-19T08:00:00Z', false)])).toBe(true)
+    expect(sansFauteDuPassage('SX-C012-01', plein, [passage('2026-10-19T08:00:00Z', false)])).toBe(false)
     expect(sansFauteDuPassage('SX-C012-01', plein, [passage('2026-10-19T08:00:00Z', true)])).toBe(false)
     expect(sansFauteDuPassage('SX-C012-01', { reussi: true, score: 9, total: 10 }, [])).toBe(false)
   })

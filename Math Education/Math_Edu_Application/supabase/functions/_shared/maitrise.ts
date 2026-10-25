@@ -23,7 +23,8 @@
 // - un exercice rate ne compte pour l'acquisition que refait juste au moins
 //   24 h apres son dernier echec (sinon l'eleve recopiait le corrige) ;
 // - un super exercice se repasse 24 h au plus tot apres le precedent passage,
-//   et le sans-faute du niveau 5 ne vaut qu'au premier passage reussi.
+//   et le sans-faute du niveau 5 ne vaut qu'au tout premier passage (une
+//   copie rendue vide donnait sinon les corriges pour le passage suivant).
 //
 // Ce module est pur : il ne lit ni la date du systeme ni le contenu, tout
 // arrive en parametre, pour que les tests puissent avancer l'horloge.
@@ -476,34 +477,34 @@ export function bilanSuper(
 /**
  * Ce que l'eleve a fait des super exercices d'une competence (ceux dont elle
  * est la porteuse), pour la regle de maitrise. Le sans-faute ne vaut qu'au
- * premier passage reussi de chaque super exercice : au suivant, l'eleve
- * connaissait les corriges.
+ * tout premier passage de chaque super exercice : au suivant, l'eleve
+ * connaissait les corriges (decision de Gauthier du 25 octobre 2026).
  */
 export function epreuveDe(
   superIds: string[],
   passages: { super_id: string; reussi: boolean; score: number; total: number; created_at: string }[],
 ): Epreuve {
   const siens = passages.filter((p) => superIds.includes(p.super_id))
-  const premiersReussis = superIds
+  const premiers = superIds
     .map((id) =>
       siens
-        .filter((p) => p.super_id === id && p.reussi)
+        .filter((p) => p.super_id === id)
         .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())[0],
     )
     .filter((p): p is (typeof siens)[number] => p !== undefined)
   return {
     existe: superIds.length > 0,
     reussie: siens.some((p) => p.reussi),
-    sansFaute: premiersReussis.some((p) => p.score === p.total),
+    sansFaute: premiers.some((p) => p.reussi && p.score === p.total),
   }
 }
 
-/** Le passage qu'on rend est-il le premier reussi de ce super exercice ? Sinon, pas de sans-faute. */
+/** Sans-faute seulement au tout premier passage de ce super exercice. */
 export function sansFauteDuPassage(
   superId: string,
   bilan: { reussi: boolean; score: number; total: number },
-  passagesAnterieurs: { super_id: string; reussi: boolean }[],
+  passagesAnterieurs: { super_id: string }[],
 ): boolean {
-  const dejaReussi = passagesAnterieurs.some((p) => p.super_id === superId && p.reussi)
-  return bilan.reussi && bilan.score === bilan.total && !dejaReussi
+  const dejaPasse = passagesAnterieurs.some((p) => p.super_id === superId)
+  return bilan.reussi && bilan.score === bilan.total && !dejaPasse
 }

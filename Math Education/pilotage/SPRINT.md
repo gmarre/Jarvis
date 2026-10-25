@@ -9,7 +9,7 @@
 - [x] Arbitrages d'ouverture : les 3 recommandations retenues (`DECISIONS.md`, 25/10).
 - [x] Corrigés du parent : migration 0025 (exercices tentés en exercice ou au positionnement par un enfant au lien confirmé), tests SQL 147, 200 à 202.
 - [x] Exercice refait : réussite comptée du premier coup ou 24 h après le dernier échec, positionnement compris ; message à l'écran ; tests.
-- [x] Super exercice : 24 h entre deux passages (fonction et déclencheur avec verrou de 0025, tests SQL 203 et 204), sans-faute au premier passage réussi ; écran qui dit quand repasser ; tests.
+- [x] Super exercice : 24 h entre deux passages (fonction et déclencheur avec verrou de 0025, tests SQL 203 et 204), sans-faute au tout premier passage ; écran qui dit quand repasser ; tests.
 - [x] Revue de sécurité indépendante (`_travail/revue_securite_C1.md`) ; corrigés : correction seule réservée aux relecteurs du contenu (un compte « prof » ou « parent » lisait toutes les réponses), échecs du positionnement comptés, contrôle compté à son échéance seulement (trois réponses justes donnaient le niveau 5), `pg_temp`, positionnement visible du parent.
 - [ ] Gauthier : coller `supabase/migrations/0025_corriges_parent_faits.sql` dans le SQL Editor ; vérification en base.
 - [ ] Redéploiement de `corriger` et `rendre-super` (skill `deployer-fonction`), contrôle 401, `comparer-correction.mjs`.
@@ -17,7 +17,7 @@
 
 ## Questions ouvertes pour Gauthier
 
-1. Sans-faute du super exercice : une copie rendue vide donne les corrigés, puis 24 h après, le premier passage réussi peut être un sans-faute. Réserver le niveau 5 au tout premier passage (réussi ou non) ? Recommandation : oui.
+Aucune (sans-faute au tout premier passage, tranché le 25/10).
 
 ## Blocages
 
