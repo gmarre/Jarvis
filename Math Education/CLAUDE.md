@@ -17,9 +17,9 @@ Application web d'apprentissage adaptatif des mathématiques, CP à Terminale à
 - **Calendrier :** le déploiement vient en dernier (bloc D), une fois le contenu jusqu'à la 3e et le backlog terminés ; la bêta fermée (5 à 10 élèves) suit et sera replanifiée à ce moment.
 - **Modèle économique visé :** abonnement élève 9,99 €/mois ; cours avec professeur 20 € les 1 h 30, 3 élèves maximum. **Rien n'est encaissé pendant la bêta** (`/abonnement` est informatif).
 
-## 2. État en bref (24 octobre 2026, détail dans `pilotage/ETAT.md`)
+## 2. État en bref (25 octobre 2026, détail dans `pilotage/ETAT.md`)
 
-- **Contenu :** 331 compétences, 2 002 exercices, 78 cartes mentales, 1 801 cartes défi, 478 super exercices, tous `relu_agent`, recette de Marius à venir. Étapes 1 à 10 publiées (24 octobre 2026) ; étape 11 (150 super exercices) committée, publication en attente de Gauthier.
+- **Contenu :** 331 compétences, 2 002 exercices, 78 cartes mentales, 1 801 cartes défi, 478 super exercices, tous `relu_agent`, recette de Marius à venir. Étapes 1 à 11 publiées et vérifiées en base (25 octobre 2026) ; reste le sprint A5 (restes de contenu).
 - **Application :** React, Supabase ; **tourne en local seulement, rien n'est déployé.** Progression écrite côté serveur (`corriger` v19, `rendre-super` v5, 24 octobre 2026).
 - **En attente de Gauthier :** Cron `supabase/cron/rappels.sql` (`pg_cron` absent, secret `CRON_SECRET` à créer). Dernière migration appliquée : 0024 (23 octobre 2026, vérifiée en base).
 

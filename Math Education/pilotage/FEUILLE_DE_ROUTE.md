@@ -1,6 +1,6 @@
 # Feuille de route, du sprint en cours jusqu'à la bêta
 
-> Mise à jour le 24 octobre 2026 (clôture de A3). Ordre validé par Gauthier : **bloc A (contenu), puis B (mobile), puis C (application), puis D (sprint final)**. Sprints courts numérotés A1, A2… ; un sprint dure environ 2 semaines à 4 h par semaine. Le sprint en cours est détaillé dans `SPRINT.md` ; ce fichier ne garde que ce qui reste à faire.
+> Mise à jour le 25 octobre 2026 (clôture de A4). Ordre validé par Gauthier : **bloc A (contenu), puis B (mobile), puis C (application), puis D (sprint final)**. Sprints courts numérotés A1, A2… ; un sprint dure environ 2 semaines à 4 h par semaine. Le sprint en cours est détaillé dans `SPRINT.md` ; ce fichier ne garde que ce qui reste à faire.
 
 ---
 
@@ -8,13 +8,7 @@
 
 Chaque étape suit le circuit du skill `etape-contenu`. Le DAG v1 (`skills_dag.json`, 414 compétences, niveaux souvent faux) ne sert que de mémoire : chaque étape repart du programme officiel (`_travail/programmes/5eme.txt`, `3eme-4eme.txt`), avec les mêmes lettres de domaine que le v1 quand elles correspondent.
 
-### A4. Étape 11 : super exercices de fin de cycle et cartes défi transverses (en cours, voir `SPRINT.md`)
-
-- Super exercices de fin de cycle (CM2, 6e, 3e), transverses, sur la compréhension des énoncés et la convergence des notions.
-- Cartes défi pour tout le collège (compléter les domaines J, K, L).
-- Objectif de volume (décision de Gauthier) : au moins 1 super exercice par classe et par domaine, viser 4 à 5.
-
-### A5. Restes de contenu, en une seule passe
+### A5. Restes de contenu, en une seule passe (en cours, voir `SPRINT.md`)
 
 - Scinder **MM-A-01** (12 compétences, règle : 4 à 8).
 - **EX-C030-D-01, E-03, M-02** : la fraction demandée en `numerique` passe en `texte`.
@@ -103,4 +97,4 @@ Repris plus tard (décision du 19 octobre 2026) : refus du consentement par le p
 - **Effet tunnel :** mieux vaut le collège excellent que le lycée bâclé.
 - **Accessibilité :** le texte alternatif d'une figure ne donne pas la réponse, donc un élève aveugle ne peut pas faire les exercices à figure. À traiter avec Marius.
 - **RGPD et mineurs :** consentement avant 15 ans, export et suppression faits ; hébergement UE.
-- **Poids du bundle** (148 ko gzippés au premier chargement) ; cache du contenu en `localStorage` (environ 5 Mo), à passer sur IndexedDB au-delà de quelques milliers d'exercices : **le seuil approche** (1 654 exercices).
+- **Poids du bundle** (148 ko gzippés au premier chargement) ; cache du contenu en `localStorage` (environ 5 Mo), à passer sur IndexedDB au-delà de quelques milliers d'exercices : **le seuil approche** (2 002 exercices, 478 super exercices).

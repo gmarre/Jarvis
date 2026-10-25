@@ -1,10 +1,10 @@
 # État détaillé du projet
 
-> Mis à jour le 24 octobre 2026. Photo de ce qui existe, pas d'historique (l'historique est dans `archive/`). Mettre à jour en fin de sprint (skill `cloture-sprint`).
+> Mis à jour le 25 octobre 2026. Photo de ce qui existe, pas d'historique (l'historique est dans `archive/`). Mettre à jour en fin de sprint (skill `cloture-sprint`).
 
 ## 1. Contenu
 
-**331 compétences, 2 002 exercices, 78 cartes mentales, 1 801 cartes défi, 478 super exercices**, tous en `relu_agent` (relus par agents), en attente de la recette de Marius. **En ligne** (publication du 24 octobre 2026, commit 84ef8b0, vérifiée en base) : tout, sauf les 150 super exercices de l'étape 11 (commit 8b1b03c, publication en attente de Gauthier : `publier.py --apply` refusé par le classifieur le 25/10).
+**331 compétences, 2 002 exercices, 78 cartes mentales, 1 801 cartes défi, 478 super exercices**, tous en `relu_agent` (relus par agents), en attente de la recette de Marius. **En ligne** : tout (publication du 25 octobre 2026, commit 8b1b03c ; `comparer-correction.mjs` sur les 11 domaines, 25 523 saisies identiques).
 
 | Domaine | Compétences | Classes couvertes |
 |---|---|---|
@@ -20,7 +20,7 @@
 | K Statistiques | 20 | CE1 à 3e (étape 10 : lecture de données, diagrammes, moyenne, médiane, étendue, quartiles) |
 | L Probabilités | 14 | CM1 à 3e (étape 10 : vocabulaire, issues, fréquences, probabilités, arbres) |
 
-**Étapes faites** (bilans dans `Spécifications DAG, Exos, Mindcards/qualite/`) : tranche pilote A et C (complétée à 6 exercices par compétence) ; 1 calcul ; 2 décimaux ; 3 proportionnalité ; 4a grandeurs et mesures ; figures ; 4b géométrie ; 5 relatifs et arithmétique ; 6 fractions du cycle 4, puissances, racine carrée, notation scientifique ; 7 et 7 bis calcul littéral et pensée algébrique du cycle 3 ; 8 géométrie et grandeurs du cycle 4 ; 9 proportionnalité du cycle 4 et fonctions ; 10 statistiques et probabilités. **Restent** : étape 11 et les restes de contenu (`FEUILLE_DE_ROUTE.md`, bloc A).
+**Étapes faites** (bilans dans `Spécifications DAG, Exos, Mindcards/qualite/`) : tranche pilote A et C (complétée à 6 exercices par compétence) ; 1 calcul ; 2 décimaux ; 3 proportionnalité ; 4a grandeurs et mesures ; figures ; 4b géométrie ; 5 relatifs et arithmétique ; 6 fractions du cycle 4, puissances, racine carrée, notation scientifique ; 7 et 7 bis calcul littéral et pensée algébrique du cycle 3 ; 8 géométrie et grandeurs du cycle 4 ; 9 proportionnalité du cycle 4 et fonctions ; 10 statistiques et probabilités ; 11 super exercices de convergence (5 au moins par classe et par domaine). **Restent** : les restes de contenu (`FEUILLE_DE_ROUTE.md`, bloc A).
 
 Évaluation partielle : C035 ; G050, G051, G052, G071, G076 ; F062, F065.
 

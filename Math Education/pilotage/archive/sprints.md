@@ -2,6 +2,16 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## A4. Étape 11, super exercices de convergence (24 et 25 octobre 2026)
+
+- Statuts : 337 cartes défi et 102 super exercices restés « brouillon » vérifiés et passés en `relu_agent`. Cartes défi déjà complètes (4 à 6 par compétence, J, K, L compris) : rien à rédiger.
+- Livré : 150 super exercices (pilote S11P puis 17 lots), 328 → 478 ; les 77 cases (classe, domaine) en ont au moins 5, comptés par domaine porteur ; 147 mêlent 3 domaines, 3 en mêlent 4 ; 24 de fin de cycle (CM2, 6e) et façon brevet (3e).
+- Validateur : compétence d'une classe antérieure permise hors chaîne (la porteuse garde la moitié des points), plus de 4 domaines refusés.
+- Bilan `qualite/11_etape11_super_exercices_convergence.md` : 3 bloquants sur 150 (2 %), aucune réponse fausse ; 86 importants corrigés dans les copies des relecteurs (réponses trahies ailleurs dans l'énoncé, reprises entre super exercices d'une même compétence). Modèles `consigne_super_etape11.md` et `consigne_relecture_super_etape11.md` (62 leçons).
+- Publication de 8b1b03c lancée par Gauthier le 25/10 (refusée au classifieur) ; `comparer-correction.mjs` sur les 11 domaines : 25 523 saisies identiques en ligne et en local.
+- Leçon : sur des super exercices, le relecteur agent seul suffit (2 % de bloquants) ; la recette de Marius reste due.
+- Reporté : rien.
+
 ## A3. Étape 10, statistiques et probabilités (24 octobre 2026)
 
 - Livré : 34 compétences (K 20, L 14, CE1 à 3e), 204 exercices (lots R1 à R7), 7 cartes mentales, 188 cartes défi, 34 super exercices, tous relus par un agent indépendant et fusionnés ; nœuds de lecture du cycle 3 raccordés à J036 et J040 ; lien L036 ← A011.
