@@ -19,9 +19,6 @@
 - **Propositions du sprint 5** pour enrichir le suivi : devoirs assignés par le professeur (une liste de compétences, avec échéance) ; bilan mensuel automatique ; objectif de la période fixé ensemble ; note privée du professeur sur l'élève.
 - **Refus du consentement par le parent** : bloquer, supprimer après un délai, ou relancer le parent (aujourd'hui « en attente », sans blocage).
 
-**Bloc A (contenu)**
-- Le programme du CP emploie `<` et `>` alors que le DAG les introduit au CE1 (A006) : à trancher avec la reprise du domaine A (sprint A5).
-
 **Business**
 - Les **8 hypothèses du business plan** (`Management de Projet/Business_plan.md`, §9).
 - Supabase Pro, ou ping hebdomadaire (bloc D).
@@ -178,5 +175,6 @@
 - 24/10/2026, étape 11. CP : `validate_content.py` accepte une compétence d'une classe strictement antérieure hors chaîne, exige alors la moitié des points pour la porteuse, et refuse plus de 4 domaines. Plan des 150 dans `_travail/plan_super_etape11.py` : A001, G001, G004 restent sans super exercice ; au CP, A002 en reçoit 4 (une seule compétence de numération possible).
 - 24/10/2026, étape 11, arbitrages du pilote S11P. CP : notations d'une classe antérieure permises dans un super exercice (validateur) ; la porteuse peut porter plusieurs questions, la mieux payée en est une ; convergence par les données communes, jamais un résultat redonné qui soit la réponse d'une question précédente ; un seul domaine peut n'entrer que par une lecture à 1 point ; brevet de 150 à 250 mots, 15 à 20 min ; tableaux de 270 px utiles au plus. Détail : `_travail/brief_super_etape11.md`.
 - 25/10/2026 : publication de l'étape 11 lancée par Gauthier (`publier.py --apply`, refusé au classifieur), vérifiée par `comparer-correction.mjs` sur les 11 domaines ; sprint A4 clos.
+- 25/10/2026 : `<` et `>` autorisés au CP, comme le programme (« comparer, encadrer, intercaler des nombres entiers en utilisant les symboles =, < et > ») ; A006 reste au CE1, le validateur exempte les compétences de CP de la règle A006 (Gauthier). Délégation des arbitrages au chef de projet reconduite pour A5 (Gauthier).
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.

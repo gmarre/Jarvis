@@ -509,11 +509,12 @@ def check_champ_numerique(dag: dict, exercises: dict) -> None:
 # L'eleve parcourt le DAG lineairement. Un exercice ne peut donc pas employer
 # une notation dont la competence introductrice n'est pas un ancetre de la
 # sienne : il la decouvrirait dans l'enonce.
-# Constat du 22 aout 2026 : 7 exercices employaient < et > alors que A006,
-# qui les introduit, n'etait ancetre d'aucune de leurs competences.
+# < et > ne sont plus controles (25 octobre 2026, Gauthier) : le programme du
+# CP les emploie (« comparer, encadrer, intercaler des nombres entiers en
+# utilisant les symboles =, < et > »), alors que A006, qui les introduisait
+# ici, est au CE1. Permis des le CP, ils le sont dans toute classe.
 
 NOTATIONS = {
-    "A006": (re.compile(r"[<>]"), "les symboles < et >"),
     # Introduit au CE2 avec le sens de la division (etape 1, domaine B). Sans
     # cette entree, rien n'empechait un exercice de CP d'ecrire 12 ÷ 3.
     "B039": (re.compile(r"÷|\\div"), "le symbole ÷"),
@@ -554,7 +555,7 @@ NOTATIONS = {
     "A036": (re.compile(r"⁻|(?<=[\d)}])\^\{?-"), "un exposant negatif"),
     "A034": (re.compile(r"√|\\sqrt"), "la racine carree (√)"),
     # Inegalites larges (etape 7) : ⩽ et ⩾ arrivent avec les inequations de 3e
-    # (F031) ; A006 ne couvre que < et >. Commandes KaTeX \le, \leq, \leqslant
+    # (F031) ; < et > restent libres. Commandes KaTeX \le, \leq, \leqslant
     # et leurs pendants ; \left n'est pas une inegalite.
     "F031": (re.compile(r"[≤≥⩽⩾]|\\[lg]e(?:q(?:slant)?)?(?![a-zA-Z])"), "les symboles ⩽ et ⩾"),
     # Le degre (symbole DEG) est introduit au CM2 a partir de l'angle droit (G022,

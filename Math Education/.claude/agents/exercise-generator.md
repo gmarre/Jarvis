@@ -103,7 +103,7 @@ Chaque proposition fausse d'un QCM porte un champ `misconception` qui décrit **
 - **« fois » n'est employé qu'au sens de « × ».** « Prendre la moitié trois fois de suite » se lit « 3 × la moitié » : écris « la moitié, puis encore la moitié, puis encore la moitié ».
 - **Une technique posée s'explique avec le geste écrit**, pas seulement avec le calcul : ce que l'élève barre, écrit au-dessus, retient en petit.
 - **Une réponse avec unité** (« 45 cm ») doit être acceptée : renseigne `answer.unit`, et `answer.accepted` si l'élève peut taper l'unité.
-- **Notations contrôlées** par `validate_content.py` : `<` `>` (après A006), `×` (après B005), `÷` (après B039). Un exercice qui les emploie doit descendre de la compétence qui les introduit.
+- **Notations contrôlées** par `validate_content.py` : `×` (après B005), `÷` (après B039). `<` et `>` sont libres dès le CP. Un exercice qui emploie les autres doit descendre de la compétence qui les introduit.
 - **Contrôle avant de rendre** : `python scripts\check_lot.py --skills <compétences proposées> --links <liens> --exercises <lot>`, sans erreur ni avertissement sur tes identifiants (`--tout` affiche la sortie complète). Quand tu écris du JSON contenant `\times` ou `\frac`, vérifie qu'aucun antislash n'est devenu une tabulation ou un saut de page.
 
 # Format de sortie

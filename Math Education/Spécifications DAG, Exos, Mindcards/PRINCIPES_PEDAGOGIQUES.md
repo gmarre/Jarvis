@@ -150,7 +150,8 @@ Aucun objet nouveau n'est nécessaire. Les six cartes mentales regroupent déjà
 
 | Carte | Niveaux | Compétences | Difficultés |
 |---|---|---|---|
-| `MM-A-01` Les nombres entiers | CP → CM1 | 12 | 1 à 3 |
+| `MM-A-01` Les nombres entiers | CP, CE1 | 8 | 1 à 2 |
+| `MM-A-09` Ranger, décomposer et placer les entiers | CE2, CM1 | 4 | 2 à 3 |
 | `MM-C-01` Découvrir les fractions | CE1 | 6 | 2 |
 | `MM-C-02` Fractions égales, droite graduée, quantité | CE2, CM1 | 3 | 2 à 3 |
 | `MM-A-02` Multiples et diviseurs | CM1, CM2 | 5 | 3 à 4 |

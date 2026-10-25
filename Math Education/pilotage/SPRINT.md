@@ -6,18 +6,18 @@
 
 ## Reste à faire
 
-- [ ] Arbitrages d'ouverture (questions ci-dessous).
-- [ ] `<` et `>` au CP, selon l'arbitrage : règle du validateur et compétences concernées.
-- [ ] Scinder **MM-A-01** (12 compétences, règle : 4 à 8).
-- [ ] **EX-C030-D-01, E-03, M-02** : la fraction demandée en `numerique` passe en `texte`.
-- [ ] **MM-C-03** (C011) : l'exemple 95/60 simplifié.
-- [ ] Dessins absents : règle et équerre posées, pictogrammes pour le plan du CP, patron du pavé, vues d'un assemblage de cubes.
+- [x] Arbitrages d'ouverture : `<` et `>` autorisés au CP, délégation reconduite (`DECISIONS.md`, 25/10).
+- [x] `<` et `>` au CP : règle A006 retirée du validateur (permis dès le CP, donc partout ; aucun contenu à reprendre).
+- [x] **MM-A-01** scindée : MM-A-01 (CP, CE1, 8 compétences) et MM-A-09 (CE2, CM1, 4).
+- [x] **EX-C030-D-01, E-03, M-02** en `texte` : décimal refusé, fraction doublée et « 1 + 8/5 » acceptées.
+- [x] **MM-C-03** (C011) : nouvel exemple 4/15 + 7/20 = 37/60, irréductible (la simplification vient en 4e).
+- [x] Lot 1 relu par un agent indépendant : 0 bloquant, 0 important, 5 mineurs corrigés (`_travail/relecture_A5_lot1.md`).
+- [ ] Dessins (lot 2) : pictogrammes du plan du CP (G001), règle et équerre posées (G009, G016). Patron du pavé (G072) et vues d'un empilement (G070) : déjà faits à l'étape 8, vérifiés à 360 px le 25/10.
 - [ ] Relecture par un agent, validateur, tests ; publication (`scripts/publier.py --apply`, par Gauthier), `comparer-correction.mjs` sur les domaines touchés, compteurs dans `ETAT.md` et `CLAUDE.md` ; clôture.
 
 ## Questions ouvertes pour Gauthier
 
-1. **`<` et `>` au CP.** Vérifié le 25/10 : le programme du CP les emploie (« comparer, encadrer, intercaler des nombres entiers en utilisant les symboles =, < et > », `_travail/programmes/ce1-ce2-cp.txt`, l. 243). *Recommandation :* le validateur les autorise dès le CP pour les descendants de la compétence de comparaison du CP, sans déplacer A006 ni réécrire les exercices existants.
-2. **Délégation des arbitrages** au chef de projet, comme aux étapes 9 à 11 ? *Recommandation :* oui.
+Aucune.
 
 ## Blocages
 

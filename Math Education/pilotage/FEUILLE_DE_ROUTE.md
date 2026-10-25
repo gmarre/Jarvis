@@ -14,7 +14,7 @@ Chaque étape suit le circuit du skill `etape-contenu`. Le DAG v1 (`skills_dag.j
 - **EX-C030-D-01, E-03, M-02** : la fraction demandée en `numerique` passe en `texte`.
 - `<` et `>` au CP : le validateur les réserve aux descendants de A006 (CE1), alors que le programme du CP les emploie ; vérifier le programme avant de changer la règle (question ouverte, `DECISIONS.md`).
 - Exemple de **MM-C-03** (C011) : 95/60 non simplifié.
-- Dessins encore absents : règle et équerre posées, pictogrammes pour le plan du CP, patron du pavé, vues d'un assemblage de cubes.
+- Dessins encore absents : règle et équerre posées, pictogrammes pour le plan du CP (patron du pavé et vues d'un empilement faits à l'étape 8).
 
 **Arbitrages à reconduire à chaque étape :** algorithmique et programmation (Scratch) hors évaluation, sauf un nœud de lecture si le programme l'impose ; seuil de maîtrise `{3, 4}` ; 6 exercices par compétence.
 
