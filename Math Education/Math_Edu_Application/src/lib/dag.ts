@@ -232,6 +232,8 @@ export interface AttemptOutcome {
   controle: 'reussi' | 'rate' | null
   /** Exercices faits : le super exercice de la competence reste a reussir. */
   attendEpreuve: boolean
+  /** Reponse juste qui ne compte pas : l'exercice a ete rate il y a moins de 24 h. */
+  nonComptee: boolean
   /**
    * L'eleve echoue de facon repetee : l'application doit lui reproposer les
    * prerequis plutot que s'acharner. C'est la regle 3 du moteur.
@@ -257,11 +259,12 @@ export function applyAttempt(
   isCorrect: boolean,
   now: Date = new Date(),
   epreuve: Epreuve = SANS_EPREUVE,
+  dernierEchec: string | null = null,
 ): AttemptOutcome {
   const skill = requireSkill(skillId)
   const base = { ...emptyProgress(skillId), ...progress[skillId] }
   // Meme calcul que le serveur (supabase/functions/_shared/maitrise.ts).
-  const r = apresTentative(base, skill.mastery_threshold.out_of, exerciseId, isCorrect, now, epreuve)
+  const r = apresTentative(base, skill.mastery_threshold.out_of, exerciseId, isCorrect, now, epreuve, dernierEchec)
   const next = r.ligne as SkillProgress
   const descente = descenteVers(progress, skillId, next)
   return {
@@ -269,6 +272,7 @@ export function applyAttempt(
     justMastered: r.vientDEtreAcquise,
     controle: r.controle,
     attendEpreuve: r.attendEpreuve,
+    nonComptee: r.nonComptee,
     shouldDescend: descente.length > 0,
     descendTo: descente,
   }

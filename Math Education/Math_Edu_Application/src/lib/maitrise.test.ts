@@ -6,8 +6,11 @@ import {
   apresReponse,
   attendEpreuve,
   controleDu,
+  apresTentative,
   estDeMaitrise,
   exerciceDeControle,
+  ligneVide,
+  reussiteCompte,
   valideeParLeTest,
   viseSansFaute,
   type Epreuve,
@@ -232,5 +235,50 @@ describe('super exercice : il fait acquerir, le sans-faute ouvre le 5', () => {
     const rouverte = apresReponse(acquis, 'EX-C013-E-02', false, plus(3), reussi).etat
     expect(rouverte.niveau).toBe(3)
     expect(apresReponse(rouverte, 'EX-C013-M-02', true, plus(4), reussi).etat.niveau).toBe(4)
+  })
+})
+
+describe('exercice refait apres un echec (sprint C1)', () => {
+  it('une reussite compte du premier coup, ou 24 h au moins apres le dernier echec', () => {
+    expect(reussiteCompte(null, T0)).toBe(true)
+    expect(reussiteCompte(plus(-0.5).toISOString(), T0)).toBe(false)
+    expect(reussiteCompte(plus(-1).toISOString(), T0)).toBe(true)
+  })
+
+  it('juste juste apres un echec : rien ne bouge, et la reponse le dit', () => {
+    const base = ligneVide('A001')
+    const echec = apresTentative(base, 3, 'EX-A001-D-01', false, T0)
+    const refait = apresTentative(echec.ligne, 3, 'EX-A001-D-01', true, plus(0.01), undefined, T0.toISOString())
+    expect(refait.nonComptee).toBe(true)
+    expect(refait.ligne.niveau).toBe(0)
+    expect(refait.ligne.exercices_reussis).toEqual([])
+    // La fenetre des reponses, elle, enregistre bien la reussite.
+    expect(refait.ligne.recent).toEqual([false, true])
+  })
+
+  it('le lendemain, la meme reussite compte', () => {
+    const base = ligneVide('A001')
+    const refait = apresTentative(base, 3, 'EX-A001-D-01', true, plus(1.5), undefined, T0.toISOString())
+    expect(refait.nonComptee).toBe(false)
+    expect(refait.ligne.exercices_reussis).toEqual(['EX-A001-D-01'])
+    expect(refait.ligne.niveau).toBe(1)
+  })
+})
+
+
+describe('controles hors echeance (sprint C1)', () => {
+  it('au niveau 4, une reponse juste avant l echeance ne compte pas comme controle', () => {
+    const acquise = valideeParLeTest(T0)
+    let etat = acquise
+    for (let k = 0; k < 3; k += 1) etat = repond(etat, 'EX-B044-M-01', true, plus(0.01 * k)).etat
+    expect(etat.niveau).toBe(4)
+    expect(etat.controles_reussis).toBe(0)
+    expect(etat.prochain_controle).toBe(acquise.prochain_controle)
+  })
+
+  it('une erreur hors echeance rouvre toujours la competence', () => {
+    const r = repond(valideeParLeTest(T0), 'EX-B044-M-01', false, plus(1))
+    expect(r.controle).toBe('rate')
+    expect(r.etat.niveau).toBe(3)
   })
 })

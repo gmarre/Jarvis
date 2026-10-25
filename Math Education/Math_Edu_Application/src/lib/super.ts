@@ -9,7 +9,7 @@ import type { SuperExercise } from '@/types/content'
 import type { SuperAttempt } from '@/types/domain'
 import { bilanSuper, type BilanSuper } from './maitrise'
 
-export { SEUIL_REUSSITE, seuilDeReussite, epreuveDe, type BilanSuper } from './maitrise'
+export { SEUIL_REUSSITE, seuilDeReussite, epreuveDe, prochainPassage, sansFauteDuPassage, type BilanSuper } from './maitrise'
 
 export interface ResultatQuestion {
   key: string

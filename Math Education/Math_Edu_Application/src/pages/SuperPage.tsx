@@ -3,7 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 
 import { getSkill, getSuper } from '@/content'
 import { cn } from '@/lib/cn'
-import { resultatSuper, type ResultatQuestion } from '@/lib/super'
+import { prochainPassage, resultatSuper, type ResultatQuestion } from '@/lib/super'
 import { AnswerInput } from '@/components/exercise/AnswerInput'
 import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
 import { FocusFrame } from '@/components/layout/FocusFrame'
@@ -37,7 +37,7 @@ export default function SuperPage() {
 
 function SuperEpreuve({ sx }: { sx: SuperExercise }) {
   const navigate = useNavigate()
-  const { rendreSuper } = useAuthenticatedSession()
+  const { rendreSuper, session } = useAuthenticatedSession()
   const [phase, setPhase] = useState<Phase>('consigne')
   const [index, setIndex] = useState(0)
   const [reponses, setReponses] = useState<Record<string, string>>({})
@@ -55,6 +55,8 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
   const quitter = () => navigate('/travail')
 
   if (phase === 'consigne') {
+    // 24 h entre deux passages (sprint C1) : au second, les corriges sont connus.
+    const libre = prochainPassage(sx.id, session.superAttempts, new Date())
     const autres = sx.skill_ids.filter((id) => id !== sx.skill_id).map((id) => getSkill(id))
     return (
       <FocusFrame title={sx.title} onQuit={quitter}>
@@ -77,17 +79,26 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
             <li>Tu peux revenir sur une question avant de rendre ta copie.</li>
             <li>Une calculatrice n'est pas nécessaire ; un brouillon, si.</li>
           </ul>
-          <div className="mt-7 flex justify-end">
-            <Button
-              size="lg"
-              onClick={() => {
-                debut.current = Date.now()
-                setPhase('epreuve')
-              }}
-            >
-              Commencer
-            </Button>
-          </div>
+          {libre ? (
+            <p className="mt-7 rounded-xl border border-divider bg-canvas p-4 text-[13px] leading-relaxed text-ink-muted">
+              Tu l'as passé il y a moins de 24 h. Tu pourras le repasser à partir du{' '}
+              {libre.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })} à{' '}
+              {libre.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} : d'ici là,
+              retravaille les compétences en cause.
+            </p>
+          ) : (
+            <div className="mt-7 flex justify-end">
+              <Button
+                size="lg"
+                onClick={() => {
+                  debut.current = Date.now()
+                  setPhase('epreuve')
+                }}
+              >
+                Commencer
+              </Button>
+            </div>
+          )}
         </Card>
       </FocusFrame>
     )

@@ -16,8 +16,9 @@ import type { CorrigeParent } from '@/types/domain'
 // Revision avec le parent (sprint 4, point 3) : les exercices d'une
 // competence, avec reponses et corriges. Decision de Gauthier : on part du
 // principe que l'enfant ne va pas dans l'espace parent, les corriges y sont
-// donc lisibles librement. La base ne les rend qu'a un parent rattache
-// (corriges_pour_parent, migration 0019).
+// donc lisibles librement. La base ne les rend qu'a un parent rattache, et
+// seulement pour les exercices que son enfant a deja tentes (migration 0025,
+// revue de securite du sprint 6) : la page ne montre que ceux-la.
 
 export default function ParentRevisionPage() {
   const { skillId = '' } = useParams()
@@ -43,14 +44,15 @@ export default function ParentRevisionPage() {
   if (!skill) return <Navigate to="/parent" replace />
   if (corriges === null) return <LoadingScreen label="Lecture des corrigés…" />
 
-  const exercices = getExercisesForSkill(skillId)
+  // Seuls les exercices deja tentes ont un corrige : les autres ne s'affichent pas.
+  const exercices = getExercisesForSkill(skillId).filter((ex) => corriges.some((c) => c.exercise_id === ex.id))
 
   return (
     <AppShell>
       <PageBody className="max-w-[820px]">
         <PageHeader
           title={skill.label}
-          subtitle={`${skill.school_level} · les exercices de cette compétence, avec leurs réponses et leurs corrigés, pour réviser avec votre enfant.`}
+          subtitle={`${skill.school_level} · les exercices que votre enfant a déjà faits dans cette compétence, avec leurs réponses et leurs corrigés, pour réviser ensemble.`}
           actions={
             <ButtonLink to="/parent" variant="secondary" size="sm">
               Retour
@@ -60,6 +62,12 @@ export default function ParentRevisionPage() {
         {erreur && (
           <Notice tone="progress" className="mb-4">
             {erreur}
+          </Notice>
+        )}
+        {!erreur && exercices.length === 0 && (
+          <Notice tone="accent" className="mb-4">
+            Votre enfant n’a encore fait aucun exercice de cette compétence. Les corrigés apparaîtront ici
+            au fil de son travail.
           </Notice>
         )}
         <div className="flex flex-col gap-4">

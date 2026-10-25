@@ -21,7 +21,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
 import { checkAnswer, versExerciceACorriger, type Correction, type LigneACorriger } from '../_shared/correction.ts'
-import { apresPassageSuper, bilanSuper } from '../_shared/maitrise.ts'
+import { apresPassageSuper, bilanSuper, prochainPassage, sansFauteDuPassage } from '../_shared/maitrise.ts'
 import { ecrireLigne, ErreurProgression, estEleve, lireLigne } from '../_shared/progression.ts'
 
 const CORS = {
@@ -102,6 +102,23 @@ Deno.serve(async (requete) => {
       return repondre(403, { erreur: 'Seul un compte élève rend un super exercice' })
     }
 
+    // 24 h au moins entre deux passages : au second, l'eleve a vu les corriges
+    // (revue de securite du sprint 6, decision du 25 octobre 2026).
+    const anterieurs = await admin
+      .from('super_attempts')
+      .select('super_id, reussi, created_at')
+      .eq('user_id', userId)
+      .eq('super_id', superId)
+    if (anterieurs.error) throw new ErreurProgression(`Lecture des passages : ${anterieurs.error.message}`)
+    const passagesAnterieurs = (anterieurs.data ?? []) as { super_id: string; reussi: boolean; created_at: string }[]
+    const libre = prochainPassage(superId, passagesAnterieurs, new Date())
+    if (libre) {
+      return repondre(409, {
+        erreur: 'Ce super exercice se repasse 24 h après ton dernier passage.',
+        prochain_passage: libre.toISOString(),
+      })
+    }
+
     const [publique, cles] = await Promise.all([
       admin.from('content_super').select('skill_id, questions').eq('id', superId).maybeSingle(),
       admin.from('content_super_keys').select('questions').eq('super_id', superId).maybeSingle(),
@@ -151,6 +168,11 @@ Deno.serve(async (requete) => {
       })
       .select('id, super_id, skill_id, score, total, reussi, reponses, duree_s, created_at')
       .single()
+    // Le declencheur de 0025 refuse un second passage avant 24 h, meme pour
+    // deux copies rendues en meme temps (check_violation).
+    if (erreurPassage?.code === '23514') {
+      return repondre(409, { erreur: 'Ce super exercice se repasse 24 h après ton dernier passage.' })
+    }
     if (erreurPassage) throw new ErreurProgression(`Ecriture du passage : ${erreurPassage.message}`)
 
     // La regle de maitrise s'applique a la porteuse ; un passage qui ne change
@@ -158,7 +180,7 @@ Deno.serve(async (requete) => {
     const base = await lireLigne(admin, userId, porteuse)
     const r = apresPassageSuper(
       base,
-      { reussie: bilan.reussi, sansFaute: bilan.reussi && bilan.score === bilan.total },
+      { reussie: bilan.reussi, sansFaute: sansFauteDuPassage(superId, bilan, passagesAnterieurs) },
       new Date(),
     )
     let progression: { ligne: typeof r.ligne; vientDEtreAcquise: boolean } | null = null

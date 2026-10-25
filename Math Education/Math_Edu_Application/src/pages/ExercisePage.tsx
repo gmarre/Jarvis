@@ -336,6 +336,12 @@ function CorrectionPanel({
               Exercices réussis. Dernière marche pour acquérir la compétence : son super exercice.
             </p>
           )}
+          {result.isCorrect && result.nonComptee && (
+            <p className="mt-1.5 text-[12.5px] font-medium leading-relaxed text-progress-700">
+              Tu avais raté cet exercice il y a moins de 24 h : cette réussite ne compte pas encore pour
+              la compétence. Réussis-en un autre, ou refais celui-ci demain.
+            </p>
+          )}
         </div>
       </div>
 

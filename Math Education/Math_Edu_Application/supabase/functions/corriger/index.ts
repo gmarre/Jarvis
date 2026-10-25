@@ -13,8 +13,10 @@
 //           erreur de raisonnement, corrige), plus ce qui a ete enregistre.
 //
 // Les modes (sprint 6, progression cote serveur, migration 0021) :
-//   - sans mode : correction seule, rien n'est ecrit ; refusee a un eleve
-//     (migration 0023), ouverte aux autres comptes (recette) ;
+//   - sans mode : correction seule, rien n'est ecrit ; reservee aux relecteurs
+//     du contenu (content_reviewers, recette). Un role « parent » ou « prof »
+//     se choisit a l'inscription : ouverte a ces comptes, elle donnait toutes
+//     les reponses a un eleve qui s'en creait un (revue de securite du sprint C1) ;
 //   - "exercice" : la tentative est enregistree et la progression de la
 //     competence avance ici, avec la regle de _shared/maitrise.ts. La reponse
 //     porte `progression` (ligne ecrite, acquisition, controle, epreuve) et
@@ -35,7 +37,9 @@ import { createClient } from 'npm:@supabase/supabase-js@2'
 
 import { apresTentative } from '../_shared/maitrise.ts'
 import {
+  dernierEchecSur,
   ecrireLigne,
+  estRelecteur,
   epreuveDeLEleve,
   ErreurProgression,
   estEleve,
@@ -148,14 +152,13 @@ Deno.serve(async (requete) => {
     return repondre(400, { erreur: 'reponse invalide' })
   }
 
-  // Un eleve ne recoit jamais une correction qui ne soit pas enregistree :
-  // sinon il lirait la reponse attendue, puis la redonnerait au test de
-  // positionnement (revue de securite du sprint 6, migration 0023). La
-  // correction seule reste ouverte aux autres comptes (recette).
+  // Une correction qui n'est pas enregistree rend la reponse attendue : seuls
+  // les relecteurs du contenu la recoivent (revues de securite des sprints 6
+  // et C1). Un eleve, un parent ou un professeur passe par un mode enregistre.
   if (mode === null) {
     try {
-      if (await estEleve(admin, utilisateur.user.id)) {
-        return repondre(403, { erreur: 'Une réponse d’élève est toujours enregistrée' })
+      if (!(await estRelecteur(admin, utilisateur.user.id))) {
+        return repondre(403, { erreur: 'Correction réservée à la relecture du contenu' })
       }
     } catch (cause) {
       return repondre(500, { erreur: cause instanceof Error ? cause.message : String(cause) })
@@ -214,12 +217,14 @@ Deno.serve(async (requete) => {
     }
 
     const maintenant = new Date()
-    const [base, fenetre, epreuve] = await Promise.all([
+    // Lu AVANT d'ecrire cette tentative : c'est l'echec precedent qui compte.
+    const [base, fenetre, epreuve, dernierEchec] = await Promise.all([
       lireLigne(admin, userId, skillId),
       fenetreDe(admin, skillId),
       epreuveDeLEleve(admin, userId, skillId),
+      dernierEchecSur(admin, userId, id),
     ])
-    const r = apresTentative(base, fenetre, id, correction.isCorrect, maintenant, epreuve)
+    const r = apresTentative(base, fenetre, id, correction.isCorrect, maintenant, epreuve, dernierEchec)
 
     const { data: tentative, error: erreurTentative } = await admin
       .from('exercise_attempts')
@@ -244,6 +249,7 @@ Deno.serve(async (requete) => {
         vientDEtreAcquise: r.vientDEtreAcquise,
         controle: r.controle,
         attendEpreuve: r.attendEpreuve,
+        nonComptee: r.nonComptee,
       },
       tentative,
     })

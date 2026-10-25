@@ -59,9 +59,26 @@ values ('22222222-2222-2222-2222-222222222222', 'SX-A001-01', 'A001', 3, 3, true
 
 \echo '--- Un score au-dessus du total : refuse, meme par le serveur ---'
 \set ON_ERROR_STOP off
+-- Autre super exercice : sur SX-A001-01, le delai de 24 h (0025) refuserait avant.
 insert into super_attempts (user_id, super_id, skill_id, score, total, reussi)
-values ('22222222-2222-2222-2222-222222222222', 'SX-A001-01', 'A001', 9, 3, true);
+values ('22222222-2222-2222-2222-222222222222', 'SX-A001-02', 'A001', 9, 3, true);
 \set ON_ERROR_STOP on
+
+\echo '--- 0025 : un second passage du meme super exercice avant 24 h, refuse meme par le serveur ---'
+\set ON_ERROR_STOP off
+insert into super_attempts (user_id, super_id, skill_id, score, total, reussi)
+values ('22222222-2222-2222-2222-222222222222', 'SX-A001-01', 'A001', 3, 3, true);
+\set ON_ERROR_STOP on
+select 'TEST 203 un seul passage de SX-A001-01 en 24 h' as test,
+       ((select count(*) from super_attempts where super_id = 'SX-A001-01') = 1) as ok;
+-- Un passage ancien de plus de 24 h ne bloque pas le suivant.
+insert into super_attempts (user_id, super_id, skill_id, score, total, reussi, created_at)
+values ('22222222-2222-2222-2222-222222222222', 'SX-A001-03', 'A001', 1, 3, false, now() - interval '25 hours');
+insert into super_attempts (user_id, super_id, skill_id, score, total, reussi)
+values ('22222222-2222-2222-2222-222222222222', 'SX-A001-03', 'A001', 3, 3, true);
+select 'TEST 204 apres 24 h, le super exercice se repasse' as test,
+       ((select count(*) from super_attempts where super_id = 'SX-A001-03') = 2) as ok;
+delete from super_attempts where super_id = 'SX-A001-03';
 
 set role authenticated;
 set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';

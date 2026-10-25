@@ -7,9 +7,9 @@
 // script le prouve sur le contenu publie (exercices et questions de super
 // exercices), avec des saisies justes, des variantes et des erreurs.
 //
-// Comment. Un compte temporaire, confirme et passe en role « prof », appelle
-// `corriger` sans mode : correction seule, rien n'est ecrit en base (un eleve
-// serait refuse, migration 0023). Le compte est supprime a la fin, meme en cas
+// Comment. Un compte temporaire, confirme, passe en role « prof » et inscrit
+// relecteur du contenu, appelle `corriger` sans mode : correction seule, rien
+// n'est ecrit en base (reservee aux relecteurs depuis le sprint C1). Le compte est supprime a la fin, meme en cas
 // d'echec. Le contenu compare est celui de `src/content` (l'export de la banque) :
 // a lancer APRES `scripts/publier.py`, sinon la base sert une autre version.
 //
@@ -135,6 +135,14 @@ async function creerCompte() {
     body: JSON.stringify({ role: 'prof' }),
   })
   if (!p.ok) throw new Error(`role du compte : HTTP ${p.status}`)
+  // La correction seule est reservee aux relecteurs du contenu (sprint C1) ;
+  // la ligne disparait avec le compte (on delete cascade).
+  const r2 = await fetch(`${URL_BASE}/rest/v1/content_reviewers`, {
+    method: 'POST',
+    headers: enTeteService,
+    body: JSON.stringify({ user_id: j.id }),
+  })
+  if (!r2.ok) throw new Error(`relecteur temporaire : HTTP ${r2.status}`)
   return j.id
 }
 

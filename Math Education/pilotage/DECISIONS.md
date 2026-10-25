@@ -6,11 +6,6 @@
 
 ## 1. Questions ouvertes (à poser à l'ouverture du sprint concerné)
 
-**Bloc C (application), failles du sprint 6** (revue de sécurité du 21 octobre 2026 ; chacune touche une décision produit, rien n'est codé) :
-1. **Corrigés du parent** (`corriges_pour_parent`, migration 0019) : tout parent ayant un enfant rattaché lit les réponses de tous les exercices de n'importe quelle compétence. Un élève peut donner une seconde adresse comme « parent », confirmer lui-même, puis lire toutes les réponses. *Recommandation :* ne rendre au parent que les corrigés des exercices que son enfant a déjà faits (la révision ensemble reste possible, la fuite disparaît).
-2. **Exercice refait après sa correction** : un exercice raté puis réussi plus tard compte comme réussi ; un élève peut donc acquérir une compétence en recopiant les corrigés. *Recommandation :* n'ajouter un exercice à `exercices_reussis` que s'il est juste du premier coup, ou après 24 heures.
-3. **Super exercice repassé** : après un premier passage, l'élève connaît les corrigés et peut le réussir au second. *Recommandation :* un délai de 24 heures entre deux passages, et le 5 sur 5 (sans faute) seulement au premier passage réussi.
-
 **Bloc C, produit**
 - **Page « Séance » en temps réel** (le professeur choisit une carte ou un exercice, les élèves de la séance le voient s'afficher ; Supabase Realtime, table `seance_etat`), oui ou non. Aujourd'hui : version 1 sans temps réel (le professeur partage son écran, les élèves ouvrent le lien de l'exercice), choix de l'avis critique à confirmer.
 - **Propositions du sprint 5** pour enrichir le suivi : devoirs assignés par le professeur (une liste de compétences, avec échéance) ; bilan mensuel automatique ; objectif de la période fixé ensemble ; note privée du professeur sur l'élève.
@@ -176,5 +171,6 @@
 - 25/10/2026, A5. CP : la règle est employée en G004 (programme du CP : « L'élève sait dire si trois points sont alignés ou non en utilisant la règle ») ; sous un instrument posé, un angle presque droit (6 degrés d'écart au moins) ou un point presque aligné (0,2 carreau au moins) est permis. Publication d'A5 par Gauthier, vérifiée ; bloc A clos.
 - 25/10/2026 : pas de PWA ni de réécriture d'emblée (Gauthier). On teste d'abord Capacitor (même code React, application Android et iOS sur les stores) sur un parcours complet, sur le téléphone Android de Gauthier ; React Native + Expo seulement pour un écran qui pècherait ; Flutter écarté (tout serait à réécrire, logique et tests compris). Publication sur les stores avec le bloc D (politique de confidentialité en ligne, site déployé pour les liens des emails).
 - 25/10/2026 : test de Capacitor concluant sur le téléphone Android de Gauthier, aucun problème sur le parcours complet (Gauthier). L'application mobile sera l'application React actuelle emballée par Capacitor ; ni React Native ni Flutter.
+- 25/10/2026, failles du sprint 6 (Gauthier, recommandations retenues) : (1) le parent ne lit que les corrigés des exercices que son enfant a déjà faits ; (2) un exercice ne compte dans `exercices_reussis` que juste du premier coup, ou refait juste au moins 24 h après son dernier échec ; (3) 24 h au moins entre deux passages d'un même super exercice, et le 5 sur 5 (sans faute) seulement au premier passage réussi.
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.

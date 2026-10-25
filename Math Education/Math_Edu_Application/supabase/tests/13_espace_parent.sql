@@ -51,9 +51,31 @@ select 'TEST 145 le parent lit le profil de Lea, pas celui de Tom' as test,
 select 'TEST 146 le parent active le rapport de Lea, pas celui de Tom' as test,
        (regler_rapport_hebdo('c0000000-0000-0000-0000-000000000001', true)
         and not regler_rapport_hebdo('c0000000-0000-0000-0000-000000000002', true)) as ok;
-select 'TEST 147 rattache, le parent lit reponses et corriges' as test,
+-- 0025 : rattache, le parent ne lit que ce que son enfant a deja tente.
+select 'TEST 147 rattache, aucun corrige tant que l enfant n a rien tente' as test,
+       ((select count(*) from corriges_pour_parent('A001')) = 0) as ok;
+reset role;
+-- Tom (lien non confirme) tente l'exercice : cela n'ouvre rien au parent.
+insert into exercise_attempts (user_id, exercise_id, skill_id, answer, is_correct)
+values ('d2222222-2222-2222-2222-222222222222', 'EX-A001-D-01', 'A001', '4', false);
+set role authenticated;
+set request.jwt.claim.role = 'authenticated';
+set request.jwt.claim.sub = 'd0000000-0000-0000-0000-00000000000a';
+select 'TEST 200 la tentative d un enfant non confirme n ouvre aucun corrige' as test,
+       ((select count(*) from corriges_pour_parent('A001')) = 0) as ok;
+reset role;
+insert into exercise_attempts (user_id, exercise_id, skill_id, answer, is_correct)
+values ('d1111111-1111-1111-1111-111111111111', 'EX-A001-D-01', 'A001', '5', true);
+set role authenticated;
+set request.jwt.claim.role = 'authenticated';
+set request.jwt.claim.sub = 'd0000000-0000-0000-0000-00000000000a';
+select 'TEST 201 l exercice tente par Lea, le parent lit reponse et corrige' as test,
        ((select count(*) from corriges_pour_parent('A001')) = 1
         and (select (answer->>'value')::int from corriges_pour_parent('A001')) = 5) as ok;
+set request.jwt.claim.sub = 'd2222222-2222-2222-2222-222222222222';
+select 'TEST 202 l eleve n obtient toujours aucun corrige' as test,
+       ((select count(*) from corriges_pour_parent('A001')) = 0) as ok;
+set request.jwt.claim.sub = 'd0000000-0000-0000-0000-00000000000a';
 
 \echo '--- Le parent ne modifie pas un lien a la main ---'
 update parent_links set eleve_id = 'd2222222-2222-2222-2222-222222222222'

@@ -29,6 +29,8 @@ export interface AnswerResult extends Correction {
   prochainControle: string | null
   /** Exercices faits : le super exercice de la competence reste a reussir. */
   attendEpreuve: boolean
+  /** Juste, mais l'exercice a ete rate il y a moins de 24 h : la reussite ne compte pas encore. */
+  nonComptee: boolean
   /** L'eleve echoue de facon repetee : on lui reproposera les prerequis. */
   shouldDescend: boolean
   descendTo: string[]

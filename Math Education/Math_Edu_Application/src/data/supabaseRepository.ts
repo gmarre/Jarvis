@@ -545,6 +545,8 @@ export const supabaseRepository: DataRepository = {
       vientDEtreAcquise: progression.vientDEtreAcquise,
       controle: progression.controle,
       attendEpreuve: progression.attendEpreuve,
+      // Absent d'un serveur anterieur au sprint C1 : la reussite comptait.
+      nonComptee: progression.nonComptee ?? false,
       tentative,
     }
   },

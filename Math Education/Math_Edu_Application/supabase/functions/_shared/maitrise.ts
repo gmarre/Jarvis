@@ -19,10 +19,38 @@
 // suivantes. Le niveau 5, le plus dur, demande en plus des controles un
 // super exercice reussi sans faute ; il ne bloque rien.
 //
+// Revue de securite du sprint 6, decisions de Gauthier du 25 octobre 2026 :
+// - un exercice rate ne compte pour l'acquisition que refait juste au moins
+//   24 h apres son dernier echec (sinon l'eleve recopiait le corrige) ;
+// - un super exercice se repasse 24 h au plus tot apres le precedent passage,
+//   et le sans-faute du niveau 5 ne vaut qu'au premier passage reussi.
+//
 // Ce module est pur : il ne lit ni la date du systeme ni le contenu, tout
 // arrive en parametre, pour que les tests puissent avancer l'horloge.
 
 export type Niveau = 0 | 1 | 2 | 3 | 4 | 5
+
+/** Delai avant qu'un exercice rate compte de nouveau, ou qu'un super exercice se repasse. */
+export const DELAI_REPRISE_MS = 24 * 3600 * 1000
+
+/**
+ * Une reussite compte-t-elle pour l'acquisition ? Oui du premier coup ; apres
+ * un echec sur le meme exercice, seulement 24 h plus tard au moins.
+ */
+export function reussiteCompte(dernierEchec: string | null, maintenant: Date): boolean {
+  return dernierEchec === null || maintenant.getTime() - new Date(dernierEchec).getTime() >= DELAI_REPRISE_MS
+}
+
+/** Date a partir de laquelle ce super exercice peut se repasser, ou null s'il le peut deja. */
+export function prochainPassage(
+  superId: string,
+  passages: { super_id: string; created_at: string }[],
+  maintenant: Date,
+): Date | null {
+  const dernier = Math.max(0, ...passages.filter((p) => p.super_id === superId).map((p) => new Date(p.created_at).getTime()))
+  const libre = dernier + DELAI_REPRISE_MS
+  return dernier > 0 && libre > maintenant.getTime() ? new Date(libre) : null
+}
 
 /** Jours avant chaque controle d'une competence acquise par le travail. */
 export const CONTROLES_JOURS = [3, 10, 30] as const
@@ -126,6 +154,8 @@ export interface Evolution {
   controle: 'reussi' | 'rate' | null
   /** Les exercices sont faits : le super exercice reste a reussir. */
   attendEpreuve: boolean
+  /** Reponse juste qui ne compte pas : l'exercice a ete rate il y a moins de 24 h. */
+  nonComptee: boolean
 }
 
 /** Etat acquis (niveau 4), avec le premier controle a J+3. */
@@ -143,9 +173,10 @@ function acquise(etat: EtatMaitrise, maintenant: Date): EtatMaitrise {
 /**
  * Fait evoluer le niveau apres une reponse a un exercice de la competence.
  *
- * Au niveau 4, toute reponse compte comme un controle, qu'il soit du ou que
- * l'eleve revienne de lui-meme sur la competence : une erreur sur une
- * competence acquise doit la rouvrir, peu importe le moment.
+ * Au niveau 4, une erreur rouvre toujours la competence, peu importe le
+ * moment. Une reponse juste ne compte comme controle reussi qu'a son echeance
+ * (sprint C1) : sinon trois reponses justes en trois minutes donnaient le
+ * niveau 5, sans rien d'espace.
  */
 export function apresReponse(
   avant: EtatMaitrise,
@@ -153,8 +184,9 @@ export function apresReponse(
   juste: boolean,
   maintenant: Date,
   epreuve: Epreuve = SANS_EPREUVE,
+  compte = true,
 ): Evolution {
-  const rien = { vientDEtreAcquise: false, controle: null, attendEpreuve: false } as const
+  const rien = { vientDEtreAcquise: false, controle: null, attendEpreuve: false, nonComptee: false } as const
   // Niveau 5 : plus de controle, l'etat ne bouge plus.
   if (avant.niveau === 5) return { ...rien, etat: avant }
 
@@ -172,6 +204,7 @@ export function apresReponse(
         controle: 'rate',
       }
     }
+    if (!controleDu(avant, maintenant)) return { ...rien, etat: avant }
     const jours = calendrier(avant)
     const reussis = avant.controles_reussis + 1
     if (reussis >= jours.length) {
@@ -200,6 +233,8 @@ export function apresReponse(
   // redescendre : elle se lit dans la fenetre des tentatives (redescente vers
   // les prerequis, lib/dag.ts).
   if (!juste) return { ...rien, etat: avant, attendEpreuve: attendEpreuve(avant, epreuve) }
+  // Juste, mais rate il y a moins de 24 h : le corrige est encore en tete.
+  if (!compte) return { ...rien, etat: avant, attendEpreuve: attendEpreuve(avant, epreuve), nonComptee: true }
 
   const exercices_reussis = avant.exercices_reussis.includes(exerciseId)
     ? avant.exercices_reussis
@@ -230,7 +265,7 @@ export function apresEpreuve(
   passage: { reussie: boolean; sansFaute: boolean },
   maintenant: Date,
 ): Evolution {
-  const rien = { vientDEtreAcquise: false, controle: null, attendEpreuve: false } as const
+  const rien = { vientDEtreAcquise: false, controle: null, attendEpreuve: false, nonComptee: false } as const
   if (avant.niveau === 5) return { ...rien, etat: avant }
   if (avant.niveau === 4) {
     const controlesFaits = avant.controles_reussis >= calendrier(avant).length
@@ -344,7 +379,8 @@ export interface ApresTentative extends Omit<Evolution, 'etat'> {
 /**
  * Applique une reponse a la ligne d'une competence. `fenetre` : la taille de
  * la fenetre des dernieres reponses (mastery_threshold.out_of de la
- * competence), qui sert a reperer l'echec repete.
+ * competence), qui sert a reperer l'echec repete. `dernierEchec` : le dernier
+ * echec de l'eleve sur cet exercice (ISO), ou null.
  */
 export function apresTentative(
   base: LigneProgres,
@@ -353,8 +389,10 @@ export function apresTentative(
   juste: boolean,
   maintenant: Date,
   epreuve: Epreuve = SANS_EPREUVE,
+  dernierEchec: string | null = null,
 ): ApresTentative {
-  const evolution = apresReponse(etatDeLigne(base), exerciseId, juste, maintenant, epreuve)
+  const compte = reussiteCompte(dernierEchec, maintenant)
+  const evolution = apresReponse(etatDeLigne(base), exerciseId, juste, maintenant, epreuve, compte)
   const recent = [...base.recent, juste].slice(-fenetre)
   const ligne: LigneProgres = {
     ...base,
@@ -367,7 +405,13 @@ export function apresTentative(
     // La carte mentale entre en relecture espacee a l'acquisition (J+1).
     ...(evolution.vientDEtreAcquise ? { review_box: 1, next_review_at: demainMatin(maintenant) } : {}),
   }
-  return { ligne, vientDEtreAcquise: evolution.vientDEtreAcquise, controle: evolution.controle, attendEpreuve: evolution.attendEpreuve }
+  return {
+    ligne,
+    vientDEtreAcquise: evolution.vientDEtreAcquise,
+    controle: evolution.controle,
+    attendEpreuve: evolution.attendEpreuve,
+    nonComptee: evolution.nonComptee,
+  }
 }
 
 /** Applique un passage du super exercice a la ligne de sa competence porteuse. */
@@ -431,16 +475,35 @@ export function bilanSuper(
 
 /**
  * Ce que l'eleve a fait des super exercices d'une competence (ceux dont elle
- * est la porteuse), pour la regle de maitrise.
+ * est la porteuse), pour la regle de maitrise. Le sans-faute ne vaut qu'au
+ * premier passage reussi de chaque super exercice : au suivant, l'eleve
+ * connaissait les corriges.
  */
 export function epreuveDe(
   superIds: string[],
-  passages: { super_id: string; reussi: boolean; score: number; total: number }[],
+  passages: { super_id: string; reussi: boolean; score: number; total: number; created_at: string }[],
 ): Epreuve {
   const siens = passages.filter((p) => superIds.includes(p.super_id))
+  const premiersReussis = superIds
+    .map((id) =>
+      siens
+        .filter((p) => p.super_id === id && p.reussi)
+        .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())[0],
+    )
+    .filter((p): p is (typeof siens)[number] => p !== undefined)
   return {
     existe: superIds.length > 0,
     reussie: siens.some((p) => p.reussi),
-    sansFaute: siens.some((p) => p.reussi && p.score === p.total),
+    sansFaute: premiersReussis.some((p) => p.score === p.total),
   }
+}
+
+/** Le passage qu'on rend est-il le premier reussi de ce super exercice ? Sinon, pas de sans-faute. */
+export function sansFauteDuPassage(
+  superId: string,
+  bilan: { reussi: boolean; score: number; total: number },
+  passagesAnterieurs: { super_id: string; reussi: boolean }[],
+): boolean {
+  const dejaReussi = passagesAnterieurs.some((p) => p.super_id === superId && p.reussi)
+  return bilan.reussi && bilan.score === bilan.total && !dejaReussi
 }

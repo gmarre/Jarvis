@@ -16,7 +16,7 @@ import {
   profMarcProfile,
 } from '@/mocks/mockData'
 import { applyAttempt, applySuper, emptyProgress } from '@/lib/dag'
-import { epreuveDe, resultatSuper } from '@/lib/super'
+import { epreuveDe, prochainPassage, resultatSuper, sansFauteDuPassage } from '@/lib/super'
 import { newId } from '@/lib/id'
 import { getSuperForSkill, skills } from '@/content'
 import { assurerContenu, chargerContenuLocal, versContenuPublic } from '@/content/chargement'
@@ -318,7 +318,17 @@ export const mockRepository: DataRepository = {
       getSuperForSkill(exercise.skill_id).map((sx) => sx.id),
       session.superAttempts,
     )
-    const r = applyAttempt(session.progress, exercise.skill_id, exercise.id, correction.isCorrect, maintenant, epreuve)
+    const echecs = session.attempts.filter((a) => a.exercise_id === exercise.id && !a.is_correct)
+    const dernierEchec = echecs.reduce<string | null>((d, a) => (d === null || a.created_at > d ? a.created_at : d), null)
+    const r = applyAttempt(
+      session.progress,
+      exercise.skill_id,
+      exercise.id,
+      correction.isCorrect,
+      maintenant,
+      epreuve,
+      dernierEchec,
+    )
     const tentative = {
       id: newId(),
       exercise_id: exercise.id,
@@ -340,12 +350,16 @@ export const mockRepository: DataRepository = {
       vientDEtreAcquise: r.justMastered,
       controle: r.controle,
       attendEpreuve: r.attendEpreuve,
+      nonComptee: r.nonComptee,
       tentative,
     }
   },
 
   // Demonstration : le calcul de `rendre-super`.
   async rendreSuper(sx, reponses, dureeS) {
+    if (prochainPassage(sx.id, exigerSession().superAttempts, new Date())) {
+      throw new RepositoryError('Ce super exercice se repasse 24 h après ton dernier passage.', undefined, true)
+    }
     const corrections: Record<string, Correction> = {}
     for (const q of sx.questions) {
       corrections[q.key] = await this.corriger(idQuestionSuper(sx.id, q.key), reponses[q.key] ?? '')
@@ -370,7 +384,7 @@ export const mockRepository: DataRepository = {
     }
     const effet = applySuper(session.progress, sx.skill_id, {
       reussie: bilan.reussi,
-      sansFaute: bilan.reussi && bilan.score === bilan.total,
+      sansFaute: sansFauteDuPassage(sx.id, bilan, session.superAttempts),
     })
     const change = effet.progress.niveau !== effet.niveauAvant
     courante = {

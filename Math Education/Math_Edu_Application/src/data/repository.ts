@@ -128,6 +128,8 @@ export interface ReponseEnregistree {
   controle: 'reussi' | 'rate' | null
   /** Exercices faits : le super exercice de la competence reste a reussir. */
   attendEpreuve: boolean
+  /** Juste, mais l'exercice a ete rate il y a moins de 24 h : la reussite ne compte pas encore. */
+  nonComptee: boolean
   tentative: ExerciseAttempt
 }
 

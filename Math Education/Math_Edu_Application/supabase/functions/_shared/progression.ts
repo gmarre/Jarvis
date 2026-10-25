@@ -60,6 +60,43 @@ export async function fenetreDe(admin: Client, skillId: string): Promise<number>
   return Number.isInteger(outOf) && outOf > 0 ? outOf : 5
 }
 
+/**
+ * Dernier echec de l'eleve sur cet exercice (ISO), ou null : une reussite trop
+ * proche ne compte pas. Le test de positionnement compte aussi : il montre ses
+ * corriges a la fin (revue de securite du sprint C1).
+ */
+export async function dernierEchecSur(admin: Client, userId: string, exerciseId: string): Promise<string | null> {
+  const [exercices, positionnement] = await Promise.all([
+    admin
+      .from('exercise_attempts')
+      .select('created_at')
+      .eq('user_id', userId)
+      .eq('exercise_id', exerciseId)
+      .eq('is_correct', false)
+      .order('created_at', { ascending: false })
+      .limit(1),
+    admin
+      .from('placement_reponses')
+      .select('created_at')
+      .eq('user_id', userId)
+      .eq('exercise_id', exerciseId)
+      .eq('juste', false)
+      .order('created_at', { ascending: false })
+      .limit(1),
+  ])
+  const erreur = exercices.error ?? positionnement.error
+  if (erreur) throw new ErreurProgression(`Lecture des tentatives : ${erreur.message}`)
+  const dates = [...(exercices.data ?? []), ...(positionnement.data ?? [])].map((d) => (d as { created_at: string }).created_at)
+  return dates.length === 0 ? null : dates.reduce((a, b) => (new Date(a) > new Date(b) ? a : b))
+}
+
+/** Le compte est-il inscrit comme relecteur du contenu (recette de Marius) ? */
+export async function estRelecteur(admin: Client, userId: string): Promise<boolean> {
+  const { data, error } = await admin.from('content_reviewers').select('user_id').eq('user_id', userId).maybeSingle()
+  if (error) throw new ErreurProgression(`Lecture des relecteurs : ${error.message}`)
+  return data !== null
+}
+
 /** Ce que l'eleve a fait des super exercices dont la competence est la porteuse. */
 export async function epreuveDeLEleve(admin: Client, userId: string, skillId: string): Promise<Epreuve> {
   const supers = await admin.from('content_super').select('id').eq('skill_id', skillId)
@@ -68,7 +105,7 @@ export async function epreuveDeLEleve(admin: Client, userId: string, skillId: st
   if (ids.length === 0) return epreuveDe([], [])
   const passages = await admin
     .from('super_attempts')
-    .select('super_id, reussi, score, total')
+    .select('super_id, reussi, score, total, created_at')
     .eq('user_id', userId)
     .in('super_id', ids)
   if (passages.error) throw new ErreurProgression(`Lecture des passages : ${passages.error.message}`)
