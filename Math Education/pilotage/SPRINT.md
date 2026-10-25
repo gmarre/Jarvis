@@ -6,10 +6,9 @@
 
 ## Reste à faire
 
-- [ ] Gauthier : Android Studio installé (https://developer.android.com/studio), téléphone Android en mode développeur avec le débogage USB.
-- [ ] Capacitor ajouté au projet (`@capacitor/core`, `@capacitor/android`), build Vite copié dans l'application Android ; vérifier la version de Node demandée.
-- [ ] Application installée sur le téléphone par câble ; connexion par email (Google demande un module natif, testé plus tard).
-- [ ] Parcours de test : exercice avec formules et figure, saisie au clavier (fraction, « ± »), carte mentale (markmap), graphe des compétences (reactflow), super exercice rendu, test de positionnement, retour arrière du téléphone.
+- [x] Gauthier : Android Studio, téléphone Honor Magic8 Lite (Android 16) en débogage USB ; Node 24 ; JDK 21 pour Gradle (25/10).
+- [x] Capacitor 8.5.3 ajouté (`capacitor.config.ts`, `android/`) ; application compilée et installée par câble (25/10).
+- [x] Parcours de test par Gauthier sur son téléphone : aucun problème (25/10).
 - [ ] Même parcours par Marius sur son téléphone.
 - [ ] Verdict noté dans `DECISIONS.md` : Capacitor, ou React Native pour les écrans qui pèchent. Ce qui reste pour les stores (connexion Google native, notifications push, liens qui rouvrent l'app, icônes) part dans `FEUILLE_DE_ROUTE.md`, avec le bloc D.
 - [ ] Tests, lint, build : le site web ne doit pas changer.

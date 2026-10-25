@@ -68,7 +68,8 @@ paths:
 - **Codes d'échappement Unicode** (antislash, u, quatre chiffres) : l'outil Write, les heredocs Python et les paramètres d'outils MCP les transforment en caractères. Pour en écrire un dans un fichier, passer par `chr(92)`.
 - **`crypto.randomUUID()` n'existe qu'en HTTPS** (test sur téléphone en http local) : utiliser `lib/id.ts`.
 - **Supabase gratuit en pause après 7 jours sans activité** : « Restore project » dans le tableau de bord.
-- **Node** : `supabase-js` exige Node 22 ou plus pour les scripts ; react-router 7 demande Node 20 au build Netlify ; le Node 18.18 local suffit pour les tests et le build. Cible Node 24 (`winget install --id OpenJS.NodeJS.LTS --source winget`, VS Code fermé).
+- **Node** : Node 24 en local depuis le 25/10/2026 (`winget install --id OpenJS.NodeJS.LTS --source winget`, VS Code fermé) ; react-router 7 demande Node 20 au build Netlify.
+- **Android (Capacitor 8, sprint B1)** : Gradle 8.14 refuse le Java 25 livré avec Android Studio ; compiler avec le JDK 21 (`JAVA_HOME="C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot"`, `ANDROID_HOME=%LOCALAPPDATA%/Android/Sdk`). Suite : `npm run build`, `npx cap sync android`, `android/gradlew.bat assembleDebug`, `adb install -r android/app/build/outputs/apk/debug/app-debug.apk`. Identifiant `fr.racine.app` provisoire, définitif à la première publication sur un store (bloc D). Honor : l'identifiant USB 0x339B est déclaré dans `%USERPROFILE%/.android/adb_usb.ini`.
 - **Variables `VITE_*` à recopier dans Netlify avant le premier build.**
 - **Emails sans domaine** : le SMTP par défaut de Supabase n'envoie que quelques emails par heure, et Resend n'écrit qu'à l'adresse du compte. L'administrateur peut créer un compte déjà confirmé (Authentication, Add user, « Auto confirm »).
 - **Téléphone sans déploiement** : `npm run dev -- --host`, puis l'adresse affichée ouverte sur le téléphone connecté au même Wi-Fi.
