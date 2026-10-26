@@ -15,9 +15,9 @@
 
 ## Reste à faire
 
-- [ ] Moteur `lib/placement.ts` réécrit, pur, testé sur les 9 classes et les domaines vides (CP sans fractions, 6e sans numération de 6e, etc.).
-- [ ] Écran du test : confirmation de la classe, progression par domaine, pause et reprise.
-- [ ] Serveur : `enregistrer_positionnement` accepte aussi les prérequis d'une compétence ratée pendant le test (migration, tests SQL), sans rien accepter d'autre.
+- [x] Moteur `lib/placement.ts` réécrit (`deduireAcquises`), testé sur les 9 classes et 3 façons de répondre ; lycée ramené à la 3e tant que le contenu s'arrête là.
+- [x] Écran du test : accueil (classe, date de naissance, lien vers /profil), « Domaine k / N », bouton « Pause » visible sur téléphone, reprise depuis l'appareil ; e2e ajouté.
+- [ ] Serveur : migration 0033 (`enregistrer_positionnement` accepte aussi les prérequis d'une compétence ratée pendant le test, si elle n'est pas au-dessus de la classe ; TEST 238 à 240). Reste : collage de 0033.
 - [ ] Mode démonstration, tests e2e, test manuel ; revue indépendante du moteur.
 
 ## Questions ouvertes pour Gauthier

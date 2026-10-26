@@ -1,32 +1,51 @@
-// Test de positionnement adaptatif.
+// Test de positionnement, domaine par domaine (sprint C4, decision de Gauthier
+// du 26 octobre 2026).
 //
-// Le principe (CLAUDE.md, Jalon 4) : une dizaine de questions qui descendent le
-// DAG plutot qu'un questionnaire lineaire. Bonne reponse, on monte ; mauvaise
-// reponse, on redescend sur un prerequis. On s'arrete quand la frontiere de
-// maitrise est localisee.
+// Le principe : situer l'eleve en supposant qu'il sait, sans jamais le vexer
+// avec une question trop facile, puis faire machine arriere pendant les
+// exercices (la redescente vers les prerequis, lib/dag.ts). Pour un eleve de
+// 6e, dans chaque domaine :
+//   1. une competence de CM2 (la classe d'en dessous) ;
+//   2. juste : une competence de 6e qui en depend ; faux : une competence de
+//      CM1 dont elle depend (le meme chemin du graphe, un cran plus bas).
+// Deux questions au plus par domaine, jamais plus de deux classes sous la
+// sienne : un eleve de 6e ne voit jamais de CP.
 //
-// Hypothese assumee : une competence reussie vaut validation de ses prerequis.
-// C'est ce qui permet de couvrir 26 competences en 10 questions au lieu de 26.
+// A la fin, tout ce qui est en dessous d'une question posee est suppose
+// acquis, sauf les competences ratees et ce qui en depend. Une competence
+// reussie est acquise, avec ses prerequis.
 
-import { getDependents, getExercisesForSkill, getSkill, levelRank, skills } from '@/content'
+import { domains, getDependents, getExercisesForSkill, getSkill, levelRank, skills } from '@/content'
 import type { PublicExercise, SchoolLevel, Skill } from '@/types/content'
 
+/** Questions au plus par domaine. */
+export const QUESTIONS_PAR_DOMAINE = 2
+/** Classes au plus sous celle de l'eleve. */
+export const PLANCHER = 2
+
 export interface PlacementState {
+  /** Rang de la classe de l'eleve dans le cursus (levelRank). */
+  rang: number
+  /** Domaines testes, dans l'ordre du test. */
+  domaines: string[]
+  domaineIndex: number
   /** Competence en cours d'evaluation. */
   current: string | null
-  /** Competences deduites maitrisees. */
-  mastered: string[]
-  /** Competences echouees, donc non maitrisees. */
+  /** Reponses du domaine en cours, dans l'ordre. */
+  enCours: { skillId: string; juste: boolean }[]
+  /** Competences reussies pendant le test. */
+  correct: string[]
+  /** Competences ratees (ou passees) pendant le test. */
   failed: string[]
-  /** Competences deja posees, pour ne jamais reposer la meme. */
+  /** Competences posees, dans l'ordre. */
   asked: string[]
+  /** Competences jugees acquises (reussies, ou supposees, voir l'en-tete). */
+  mastered: string[]
   questionIndex: number
+  /** Borne haute du nombre de questions : deux par domaine. */
   maxQuestions: number
   done: boolean
 }
-
-/** Nombre de questions au-dela duquel on arrete, meme sans frontiere nette. */
-const MAX_QUESTIONS = 12
 
 function byCursusAsc(a: Skill, b: Skill): number {
   const rank = levelRank(a.school_level) - levelRank(b.school_level)
@@ -36,80 +55,13 @@ function byCursusAsc(a: Skill, b: Skill): number {
   return a.id.localeCompare(b.id)
 }
 
-/**
- * Une competence n'est interrogeable que si elle possede au moins un exercice.
- *
- * Le contenu pilote ne couvre pas encore tout le DAG. Sans ce garde-fou, le test
- * tombait sur une competence sans exercice et s'arretait sur un ecran sans issue,
- * pour la plupart des niveaux des la premiere bonne reponse.
- */
+/** Une competence n'est interrogeable que si elle possede au moins un exercice. */
 export function isTestable(skillId: string): boolean {
   return getExercisesForSkill(skillId).length > 0
 }
 
-/** Voisins d'une competence : vers le haut ce qu'elle debloque, vers le bas ses prerequis. */
-function neighbours(skillId: string, direction: 'up' | 'down'): string[] {
-  return direction === 'up' ? getDependents(skillId) : (getSkill(skillId)?.prerequisites ?? [])
-}
-
-/**
- * Competences interrogeables les plus proches d'une competence donnee, dans un
- * sens ou dans l'autre, en ignorant celles deja evaluees.
- *
- * On traverse les competences sans exercice au lieu de s'y arreter : le
- * diagnostic continue sa descente ou sa montee, il saute juste les trous du
- * contenu. Rendues triees dans l'ordre du cursus.
- */
-function nearestTestable(
-  from: string,
-  direction: 'up' | 'down',
-  isTested: (id: string) => boolean,
-): Skill[] {
-  const seen = new Set<string>([from])
-  const found: Skill[] = []
-  const queue = [...neighbours(from, direction)]
-
-  while (queue.length > 0) {
-    const id = queue.shift() as string
-    if (seen.has(id)) continue
-    seen.add(id)
-
-    const skill = getSkill(id)
-    if (skill && !isTested(id) && isTestable(id)) {
-      // Frontiere atteinte de ce cote : on n'explore pas au-dela.
-      found.push(skill)
-      continue
-    }
-    queue.push(...neighbours(id, direction))
-  }
-
-  return found.sort(byCursusAsc)
-}
-
-/**
- * Premiere question : une competence du niveau de l'eleve, ou la plus proche
- * en dessous. On commence par ce qu'il est cense savoir faire, pas par le CP.
- */
-export function startPlacement(level: SchoolLevel | null): PlacementState {
-  const sorted = [...skills].filter((s) => isTestable(s.id)).sort(byCursusAsc)
-  const target = level ? levelRank(level) : Math.floor(sorted.length / 2)
-
-  const atOrBelow = sorted.filter((s) => levelRank(s.school_level) <= target)
-  const first = (atOrBelow.length > 0 ? atOrBelow[atOrBelow.length - 1] : sorted[0]) ?? null
-
-  return {
-    current: first?.id ?? null,
-    mastered: [],
-    failed: [],
-    asked: first ? [first.id] : [],
-    questionIndex: 1,
-    maxQuestions: MAX_QUESTIONS,
-    done: !first,
-  }
-}
-
 /** Tous les prerequis, directs et indirects, d'une competence. */
-function ancestors(skillId: string): string[] {
+function ancestors(skillId: string): Set<string> {
   const seen = new Set<string>()
   const queue = [...(getSkill(skillId)?.prerequisites ?? [])]
   while (queue.length > 0) {
@@ -118,77 +70,160 @@ function ancestors(skillId: string): string[] {
     seen.add(id)
     queue.push(...(getSkill(id)?.prerequisites ?? []))
   }
-  return [...seen]
+  return seen
+}
+
+/** Tout ce qui depend, directement ou non, d'une competence. */
+function descendants(skillId: string): Set<string> {
+  const seen = new Set<string>()
+  const queue = [...getDependents(skillId)]
+  while (queue.length > 0) {
+    const id = queue.shift() as string
+    if (seen.has(id)) continue
+    seen.add(id)
+    queue.push(...getDependents(id))
+  }
+  return seen
+}
+
+/** Competences interrogeables d'un domaine a un rang donne, de la plus simple a la plus avancee. */
+function aRang(domaine: string, rang: number): Skill[] {
+  return skills
+    .filter((s) => s.domain === domaine && levelRank(s.school_level) === rang && isTestable(s.id))
+    .sort(byCursusAsc)
 }
 
 /**
- * Applique une reponse et choisit la question suivante.
- *
- * Reussite : la competence et tous ses prerequis passent maitrises, on monte
- * vers ce qu'elle debloque. Echec : on redescend sur un prerequis non encore
- * evalue. Quand tous les prerequis d'une competence echouee sont acquis, cette
- * competence est une lacune racine et la branche est close.
+ * Rang de la classe de l'eleve ; sans classe connue, le CM2 (milieu du
+ * parcours). Au-dela du contenu (le lycee, tant qu'il s'arrete en 3e), la
+ * classe la plus haute qui en a : un eleve de Terminale passe le test de 3e.
  */
+function rangDe(niveau: SchoolLevel | null): number {
+  const plusHaut = Math.max(...skills.map((s) => levelRank(s.school_level)))
+  return Math.min(levelRank(niveau ?? 'CM2'), plusHaut)
+}
+
+/**
+ * Premiere question d'un domaine : la competence la plus avancee de la classe
+ * d'en dessous ; a defaut (un CP, ou un domaine qui commence plus tard), de la
+ * classe de l'eleve ; a defaut, deux classes en dessous. Null si le domaine
+ * n'a rien dans cette fenetre : il n'est pas teste.
+ */
+function premiereQuestion(domaine: string, rang: number): Skill | null {
+  for (const r of [rang - 1, rang, rang - PLANCHER]) {
+    if (r < 0 || r < rang - PLANCHER || r > rang) continue
+    const candidates = aRang(domaine, r)
+    if (candidates.length > 0) return candidates[candidates.length - 1]
+  }
+  return null
+}
+
+/**
+ * Le plus proche d'un ensemble sur le meme chemin : on prefere ce qui est dans
+ * `chemin` (prerequis ou dependants de la question precedente), puis le reste
+ * du domaine au meme rang.
+ */
+function surLeChemin(domaine: string, rang: number, chemin: Set<string>, dejaPosees: Set<string>): Skill | null {
+  const candidates = aRang(domaine, rang).filter((s) => !dejaPosees.has(s.id))
+  const proches = candidates.filter((s) => chemin.has(s.id))
+  const liste = proches.length > 0 ? proches : candidates
+  return liste.length > 0 ? liste[liste.length - 1] : null
+}
+
+/** Seconde question du domaine, ou null si le domaine est fini. */
+function questionSuivante(state: PlacementState, domaine: string): Skill | null {
+  if (state.enCours.length >= QUESTIONS_PAR_DOMAINE) return null
+  const [premiere] = state.enCours
+  if (!premiere) return null
+  const rangPremiere = levelRank(getSkill(premiere.skillId)?.school_level ?? 'CP')
+  const posees = new Set(state.asked)
+  if (premiere.juste) {
+    // Juste : on monte a la classe de l'eleve, sur ce qui en depend.
+    if (rangPremiere >= state.rang) return null
+    return surLeChemin(domaine, state.rang, descendants(premiere.skillId), posees)
+  }
+  // Faux : on descend d'une classe, sur ce dont elle depend, jamais sous le plancher.
+  const rangBas = rangPremiere - 1
+  if (rangBas < 0 || rangBas < state.rang - PLANCHER) return null
+  return surLeChemin(domaine, rangBas, ancestors(premiere.skillId), posees)
+}
+
+/**
+ * Competences jugees acquises : les reussies et leurs prerequis, et tout ce
+ * qui est sous une question posee, sauf les ratees et ce qui en depend.
+ */
+export function deduireAcquises(asked: string[], correct: string[], failed: string[]): string[] {
+  const rates = new Set(failed.filter((id) => !correct.includes(id)))
+  const bloquees = new Set<string>()
+  for (const id of rates) {
+    bloquees.add(id)
+    for (const d of descendants(id)) bloquees.add(d)
+  }
+  const acquises = new Set<string>()
+  for (const id of asked) {
+    for (const a of ancestors(id)) if (!bloquees.has(a)) acquises.add(a)
+  }
+  for (const id of correct) {
+    acquises.add(id)
+    // Une reussite prouve ses prerequis, sauf ceux rates explicitement.
+    for (const a of ancestors(id)) if (!rates.has(a)) acquises.add(a)
+  }
+  return [...acquises]
+}
+
+function avecQuestion(state: PlacementState, domaineIndex: number): PlacementState {
+  // Premier domaine, a partir de domaineIndex, qui a une question a poser.
+  for (let i = domaineIndex; i < state.domaines.length; i++) {
+    const premiere = premiereQuestion(state.domaines[i], state.rang)
+    if (premiere && !state.asked.includes(premiere.id)) {
+      return { ...state, domaineIndex: i, current: premiere.id, enCours: [], asked: [...state.asked, premiere.id] }
+    }
+  }
+  return { ...state, current: null, enCours: [], done: true }
+}
+
+/** Debut du test : les domaines qui ont du contenu pres de la classe de l'eleve. */
+export function startPlacement(niveau: SchoolLevel | null): PlacementState {
+  const rang = rangDe(niveau)
+  const testes = domains.map((d) => d.id).filter((d) => premiereQuestion(d, rang) !== null)
+  const vide: PlacementState = {
+    rang,
+    domaines: testes,
+    domaineIndex: 0,
+    current: null,
+    enCours: [],
+    correct: [],
+    failed: [],
+    asked: [],
+    mastered: [],
+    questionIndex: 1,
+    maxQuestions: testes.length * QUESTIONS_PAR_DOMAINE,
+    done: false,
+  }
+  return avecQuestion(vide, 0)
+}
+
+/** Applique une reponse et choisit la question suivante. */
 export function answerPlacement(state: PlacementState, isCorrect: boolean): PlacementState {
   if (!state.current || state.done) return state
 
-  const mastered = new Set(state.mastered)
-  const failed = new Set(state.failed)
-  const asked = new Set(state.asked)
+  const enCours = [...state.enCours, { skillId: state.current, juste: isCorrect }]
+  const correct = isCorrect ? [...state.correct, state.current] : state.correct
+  const failed = isCorrect ? state.failed : [...state.failed, state.current]
+  let next: PlacementState = { ...state, enCours, correct, failed, current: null }
 
-  if (isCorrect) {
-    mastered.add(state.current)
-    for (const id of ancestors(state.current)) {
-      mastered.add(id)
-      failed.delete(id)
-    }
+  const domaine = state.domaines[state.domaineIndex]
+  const suivante = questionSuivante(next, domaine)
+  if (suivante) {
+    next = { ...next, current: suivante.id, asked: [...next.asked, suivante.id] }
   } else {
-    failed.add(state.current)
+    next = avecQuestion(next, state.domaineIndex + 1)
   }
-
-  const isTested = (id: string) => mastered.has(id) || failed.has(id) || asked.has(id)
-  // Un prerequis sans exercice ne s'evalue pas : il ne bloque pas la frontiere,
-  // a condition que ses propres prerequis soient acquis (meme regle, transitive,
-  // que isCleared dans dag.ts).
-  const franchi = (id: string): boolean =>
-    mastered.has(id) ||
-    (!isTestable(id) && (getSkill(id)?.prerequisites ?? []).every((p) => franchi(p)))
-  const prerequisitesReady = (id: string) =>
-    (getSkill(id)?.prerequisites ?? []).every((p) => franchi(p))
-
-  let next: string | null = null
-
-  if (isCorrect) {
-    // On monte : la competence debloquee la plus proche, non encore evaluee.
-    next = nearestTestable(state.current, 'up', isTested)[0]?.id ?? null
-  } else {
-    // On descend : un prerequis non encore evalue, le plus avance d'abord.
-    const below = nearestTestable(state.current, 'down', isTested)
-    next = below[below.length - 1]?.id ?? null
-  }
-
-  // Branche close : on repart sur la frontiere, c'est-a-dire une competence
-  // encore inconnue dont tous les prerequis sont deja acquis.
-  if (!next) {
-    const frontier = skills
-      .filter((s) => !isTested(s.id) && isTestable(s.id) && prerequisitesReady(s.id))
-      .sort(byCursusAsc)
-    next = frontier[0]?.id ?? null
-  }
-
-  const questionIndex = next ? state.questionIndex + 1 : state.questionIndex
-  const done = !next || questionIndex > state.maxQuestions
-
-  if (next) asked.add(next)
 
   return {
-    current: done ? null : next,
-    mastered: [...mastered],
-    failed: [...failed],
-    asked: [...asked],
-    questionIndex: done ? state.questionIndex : questionIndex,
-    maxQuestions: state.maxQuestions,
-    done,
+    ...next,
+    mastered: deduireAcquises(next.asked.filter((id) => id !== next.current), next.correct, next.failed),
+    questionIndex: next.done ? state.questionIndex : state.questionIndex + 1,
   }
 }
 

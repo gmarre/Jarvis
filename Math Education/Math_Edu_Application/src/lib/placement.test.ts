@@ -1,144 +1,146 @@
 import { describe, expect, it } from 'vitest'
 
-import { skills } from '@/content'
+import { getSkill, levelRank, skills } from '@/content'
 import {
   answerPlacement,
-  isTestable,
+  deduireAcquises,
   pickObjectif,
   placementExercise,
+  QUESTIONS_PAR_DOMAINE,
   startPlacement,
   type PlacementState,
 } from './placement'
-import { SCHOOL_LEVELS, type SchoolLevel } from '@/types/content'
+import type { SchoolLevel } from '@/types/content'
 
-// Ces tests couvrent la regression qui rendait le produit inutilisable : le test
-// de positionnement choisissait la competence suivante sans verifier qu'elle
-// possede un exercice. Resultat : cul-de-sac des la premiere bonne reponse, et
-// donc aucun eleve ne pouvait creer son parcours.
-//
-// La regle a tenir : tant que le test n'est pas termine, la competence courante
-// a toujours une question a poser.
-//
-// Ce fichier tourne sur le contenu reel. Depuis le 3 octobre 2026, toutes ses
-// competences ont des exercices : le contournement des competences vides est
-// donc teste a part, sur un contenu troue expres (placement.trous.test.ts).
+// Test d'entree par domaine (sprint C4, decision de Gauthier du 26 octobre
+// 2026), sur le contenu reel. Les regles a tenir, pour chaque classe :
+//   - une question au moins, deux au plus, par domaine teste ;
+//   - jamais plus de deux classes sous celle de l'eleve, jamais au-dessus ;
+//   - premiere question d'un domaine : la classe d'en dessous quand elle
+//     existe ; juste, on monte a sa classe ; faux, on descend d'une classe ;
+//   - une competence ratee n'est jamais jugee acquise, ni ce qui en depend.
 
-type Strategy = 'toujours juste' | 'toujours faux' | 'alterne'
+const CLASSES: SchoolLevel[] = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e']
+type Strategie = 'toujours juste' | 'toujours faux' | 'alterne'
+const STRATEGIES: Strategie[] = ['toujours juste', 'toujours faux', 'alterne']
 
-function respond(strategy: Strategy, questionNumber: number): boolean {
-  if (strategy === 'toujours juste') return true
-  if (strategy === 'toujours faux') return false
-  return questionNumber % 2 === 0
-}
+const rang = (id: string) => levelRank(getSkill(id)?.school_level ?? 'CP')
+const domaine = (id: string) => getSkill(id)?.domain
 
-interface RunResult {
-  state: PlacementState
-  questions: number
-  /** Competence sur laquelle le test s'est retrouve sans question a poser. */
-  deadEnd: string | null
-}
-
-/** Deroule un test de positionnement complet et signale tout cul-de-sac. */
-function runPlacement(level: SchoolLevel | null, strategy: Strategy): RunResult {
-  let state = startPlacement(level)
-  let questions = 0
-
+function derouler(classe: SchoolLevel, strategie: Strategie) {
+  let state: PlacementState = startPlacement(classe)
+  const reponses: { skillId: string; juste: boolean }[] = []
   while (!state.done && state.current) {
-    if (!placementExercise(state.current)) {
-      return { state, questions, deadEnd: state.current }
-    }
-    state = answerPlacement(state, respond(strategy, questions))
-    questions += 1
-    // Garde-fou du test lui-meme : le moteur doit s'arreter seul.
-    expect(questions).toBeLessThanOrEqual(state.maxQuestions + 1)
+    expect(placementExercise(state.current)).not.toBeNull()
+    const juste = strategie === 'toujours juste' ? true : strategie === 'toujours faux' ? false : reponses.length % 2 === 0
+    reponses.push({ skillId: state.current, juste })
+    state = answerPlacement(state, juste)
+    expect(reponses.length).toBeLessThanOrEqual(state.maxQuestions)
   }
-
-  return { state, questions, deadEnd: null }
+  return { state, reponses }
 }
 
-const STRATEGIES: Strategy[] = ['toujours juste', 'toujours faux', 'alterne']
+const cas = CLASSES.flatMap((classe) => STRATEGIES.map((strategie) => ({ classe, strategie })))
 
-describe('startPlacement', () => {
-  it.each(SCHOOL_LEVELS)('pose une premiere question interrogeable en %s', (level) => {
-    const state = startPlacement(level)
-    expect(state.current).not.toBeNull()
-    expect(state.done).toBe(false)
-    expect(placementExercise(state.current as string)).not.toBeNull()
+describe('test d entree par domaine', () => {
+  it.each(cas)('$classe, $strategie : une ou deux questions par domaine, dans la fenetre', ({ classe, strategie }) => {
+    const { state, reponses } = derouler(classe, strategie)
+    const r = levelRank(classe)
+
+    expect(state.done).toBe(true)
+    expect(state.domaines.length).toBeGreaterThan(0)
+    for (const d of state.domaines) {
+      const n = reponses.filter((q) => domaine(q.skillId) === d).length
+      expect(n).toBeGreaterThanOrEqual(1)
+      expect(n).toBeLessThanOrEqual(QUESTIONS_PAR_DOMAINE)
+    }
+    for (const q of reponses) {
+      expect(rang(q.skillId)).toBeGreaterThanOrEqual(r - 2)
+      expect(rang(q.skillId)).toBeLessThanOrEqual(r)
+    }
+    expect(new Set(state.asked).size).toBe(state.asked.length)
   })
 
-  it('pose une premiere question meme sans niveau scolaire renseigne', () => {
-    const state = startPlacement(null)
-    expect(state.current).not.toBeNull()
-    expect(placementExercise(state.current as string)).not.toBeNull()
+  it.each(cas)('$classe, $strategie : rien de rate n est juge acquis', ({ classe, strategie }) => {
+    const { state } = derouler(classe, strategie)
+    for (const id of state.failed) {
+      if (state.correct.includes(id)) continue
+      expect(state.mastered).not.toContain(id)
+    }
+    for (const id of state.correct) expect(state.mastered).toContain(id)
+  })
+
+  it('un 6e commence au CM2, monte en 6e quand c est juste, descend au CM1 quand c est faux', () => {
+    expect(getSkill(startPlacement('6e').current as string)?.school_level).toBe('CM2')
+    // La geometrie a du CM1, du CM2 et du 6e : on y avance en repondant juste.
+    let debut = startPlacement('6e')
+    while (debut.current && domaine(debut.current) !== 'G') debut = answerPlacement(debut, true)
+    expect(getSkill(debut.current as string)?.school_level).toBe('CM2')
+
+    const juste = answerPlacement(debut, true)
+    expect(domaine(juste.current as string)).toBe(domaine(debut.current as string))
+    expect(getSkill(juste.current as string)?.school_level).toBe('6e')
+
+    const faux = answerPlacement(debut, false)
+    expect(domaine(faux.current as string)).toBe(domaine(debut.current as string))
+    expect(getSkill(faux.current as string)?.school_level).toBe('CM1')
+  })
+
+  it('un 6e qui rate tout ne voit jamais de question de CP, CE1 ou CE2', () => {
+    const { reponses } = derouler('6e', 'toujours faux')
+    for (const q of reponses) expect(['CP', 'CE1', 'CE2']).not.toContain(getSkill(q.skillId)?.school_level)
+  })
+
+  it('un 6e qui rate tout garde comme acquis ce qui est sous ses questions', () => {
+    const { state } = derouler('6e', 'toujours faux')
+    // Le CP de numeration est sous tout le reste : suppose acquis.
+    const cpNumeration = skills.find((s) => s.domain === 'A' && s.school_level === 'CP')
+    expect(cpNumeration && state.mastered.includes(cpNumeration.id)).toBe(true)
+  })
+
+  it('un CP commence a sa classe, faute de classe en dessous', () => {
+    const debut = startPlacement('CP')
+    expect(getSkill(debut.current as string)?.school_level).toBe('CP')
+  })
+
+  it('pose une premiere question meme sans classe renseignee', () => {
+    const debut = startPlacement(null)
+    expect(debut.current).not.toBeNull()
   })
 })
 
-describe('answerPlacement', () => {
-  const cases = SCHOOL_LEVELS.flatMap((level) =>
-    STRATEGIES.map((strategy) => ({ level, strategy })),
-  )
+describe('deduireAcquises', () => {
+  const avecPrerequis = skills.find((s) => s.prerequisites.length > 0 && s.school_level === '6e')
 
-  it.each(cases)('termine sans cul-de-sac en $level, strategie $strategy', ({ level, strategy }) => {
-    const { state, questions, deadEnd } = runPlacement(level, strategy)
-
-    expect(deadEnd).toBeNull()
-    expect(state.done).toBe(true)
-    expect(questions).toBeGreaterThan(0)
+  it('une reussite valide la competence et ses prerequis', () => {
+    if (!avecPrerequis) throw new Error('Aucune competence de 6e avec prerequis')
+    const acquises = deduireAcquises([avecPrerequis.id], [avecPrerequis.id], [])
+    expect(acquises).toContain(avecPrerequis.id)
+    for (const p of avecPrerequis.prerequisites) expect(acquises).toContain(p)
   })
 
-  it('ne pose jamais deux fois la meme competence', () => {
-    for (const level of SCHOOL_LEVELS) {
-      for (const strategy of STRATEGIES) {
-        const { state } = runPlacement(level, strategy)
-        expect(new Set(state.asked).size).toBe(state.asked.length)
-      }
-    }
+  it('un echec garde ses prerequis supposes acquis, mais pas lui-meme', () => {
+    if (!avecPrerequis) throw new Error('Aucune competence de 6e avec prerequis')
+    const acquises = deduireAcquises([avecPrerequis.id], [], [avecPrerequis.id])
+    expect(acquises).not.toContain(avecPrerequis.id)
+    for (const p of avecPrerequis.prerequisites) expect(acquises).toContain(p)
   })
 
-  it('ne depasse jamais le plafond de questions', () => {
-    for (const level of SCHOOL_LEVELS) {
-      for (const strategy of STRATEGIES) {
-        const { state } = runPlacement(level, strategy)
-        expect(state.questionIndex).toBeLessThanOrEqual(state.maxQuestions)
-      }
-    }
-  })
-
-  it('valide les prerequis d une competence reussie', () => {
-    const state = startPlacement('4e')
-    const current = state.current as string
-    const prerequisites = skills.find((s) => s.id === current)?.prerequisites ?? []
-
-    const next = answerPlacement(state, true)
-
-    expect(next.mastered).toContain(current)
-    for (const prerequisite of prerequisites) {
-      expect(next.mastered).toContain(prerequisite)
-    }
-  })
-
-  it('ne valide rien sur une reponse fausse', () => {
-    const state = startPlacement('4e')
-    const next = answerPlacement(state, false)
-
-    expect(next.mastered).toHaveLength(0)
-    expect(next.failed).toContain(state.current as string)
+  it('un prerequis rate bloque ce qui en depend', () => {
+    if (!avecPrerequis) throw new Error('Aucune competence de 6e avec prerequis')
+    const [p] = avecPrerequis.prerequisites
+    const acquises = deduireAcquises([avecPrerequis.id, p], [], [avecPrerequis.id, p])
+    expect(acquises).not.toContain(p)
+    expect(acquises).not.toContain(avecPrerequis.id)
   })
 })
 
 describe('pickObjectif', () => {
-  it.each(SCHOOL_LEVELS)('propose un objectif exercable en %s', (level) => {
-    const { state } = runPlacement(level, 'alterne')
-    const objectif = pickObjectif(state.mastered, level)
-
+  it('vise une competence de la classe de l eleve, pas deja acquise', () => {
+    const { state } = derouler('6e', 'alterne')
+    const objectif = pickObjectif(state.mastered, '6e')
     expect(objectif).not.toBeNull()
-    expect(isTestable(objectif as string)).toBe(true)
-  })
-
-  it('ne propose jamais une competence deja maitrisee', () => {
-    const mastered = skills.slice(0, 5).map((skill) => skill.id)
-    const objectif = pickObjectif(mastered, '4e')
-
-    expect(mastered).not.toContain(objectif)
+    expect(state.mastered).not.toContain(objectif)
+    expect(levelRank(getSkill(objectif as string)?.school_level ?? 'CP')).toBeLessThanOrEqual(levelRank('6e'))
   })
 })

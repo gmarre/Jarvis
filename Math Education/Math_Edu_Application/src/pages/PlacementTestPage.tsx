@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
-import { getSkill, requireSkill, skills as allSkills } from '@/content'
+import { getDomain, getExercise, getSkill, requireSkill, skills as allSkills } from '@/content'
 import { buildPathToTarget, emptyProgress, fenetreDuChemin, findRootGaps, type ProgressMap } from '@/lib/dag'
 import {
   answerPlacement,
@@ -12,6 +12,7 @@ import {
   type PlacementState,
 } from '@/lib/placement'
 import { cn } from '@/lib/cn'
+import { formatDateLong } from '@/lib/format'
 import { AnswerInput } from '@/components/exercise/AnswerInput'
 import { RevueTest } from '@/components/exercise/RevueTest'
 import type { QuestionRevue } from '@/lib/revue'
@@ -25,34 +26,82 @@ import { StepProgress } from '@/components/ui/Progress'
 import { RichText } from '@/components/ui/RichText'
 import { useAuthenticatedSession } from '@/state/session'
 import type { Skill } from '@/types/content'
-import type { PlacementResult } from '@/types/domain'
+import type { PlacementResult, Profile } from '@/types/domain'
 import { COULEURS } from '@/lib/couleurs'
 import { valideeParLeTest } from '@/lib/maitrise'
 
 // Ecran 2 des maquettes : 1d (test en cours) et 1e (resultat).
 //
-// Le test ne cherche pas a noter l'eleve : il cherche ou s'arrete ce qu'il sait
-// faire. Une reponse fausse fait descendre d'un cran dans le graphe, jusqu'a la
-// premiere competence solide. Rien n'est affiche comme un echec.
+// Le test ne cherche pas a noter l'eleve : il le situe domaine par domaine, en
+// supposant qu'il sait (sprint C4, lib/placement.ts). Rien n'est affiche comme
+// un echec. Il se met en pause : l'etat reste sur l'appareil, les reponses
+// sont deja au serveur.
 
-type Phase = 'test' | 'resultat'
+type Phase = 'accueil' | 'test' | 'resultat'
+
+/** Ce qui est garde sur l'appareil pour reprendre le test plus tard. */
+interface Sauvegarde {
+  state: PlacementState
+  trace: { skillId: string; correct: boolean }[]
+  revue: { exerciseId: string; reponse: string | null; correction: QuestionRevue['correction'] }[]
+}
+
+const cleSauvegarde = (userId: string) => `racine.positionnement.${userId}`
+
+function lireSauvegarde(userId: string): Sauvegarde | null {
+  try {
+    const brut = window.localStorage.getItem(cleSauvegarde(userId))
+    const s = brut ? (JSON.parse(brut) as Sauvegarde) : null
+    // Une sauvegarde de l'ancien test (sans domaines) ne se reprend pas.
+    return s && Array.isArray(s.state?.domaines) && !s.state.done ? s : null
+  } catch {
+    return null
+  }
+}
+
+function ecrireSauvegarde(userId: string, s: Sauvegarde | null) {
+  try {
+    if (s) window.localStorage.setItem(cleSauvegarde(userId), JSON.stringify(s))
+    else window.localStorage.removeItem(cleSauvegarde(userId))
+  } catch {
+    // Navigation privee : le test continue, sans reprise possible.
+  }
+}
 
 export default function PlacementTestPage() {
   const { session, completePlacement, corriger } = useAuthenticatedSession()
 
-  const [state, setState] = useState<PlacementState>(() =>
-    startPlacement(session.profile.niveau_scolaire),
+  const userId = session.profile.id
+  const [reprise] = useState(() => lireSauvegarde(userId))
+  const [state, setState] = useState<PlacementState>(
+    () => reprise?.state ?? startPlacement(session.profile.niveau_scolaire),
   )
   const [answer, setAnswer] = useState('')
-  const [phase, setPhase] = useState<Phase>('test')
+  const [phase, setPhase] = useState<Phase>('accueil')
   const [result, setResult] = useState<PlacementResult | null>(null)
   /** Historique affiche dans le panneau lateral "ce que le test cherche". */
-  const [trace, setTrace] = useState<{ skillId: string; correct: boolean }[]>([])
+  const [trace, setTrace] = useState<{ skillId: string; correct: boolean }[]>(reprise?.trace ?? [])
   /** Correction en cours : le serveur n'a pas encore repondu. */
   const [correcting, setCorrecting] = useState(false)
   const [correctionError, setCorrectionError] = useState<string | null>(null)
   /** Questions posees, pour la correction montree a la fin du test. */
-  const [revue, setRevue] = useState<QuestionRevue[]>([])
+  const [revue, setRevue] = useState<QuestionRevue[]>(() =>
+    (reprise?.revue ?? []).flatMap((q) => {
+      const exercise = getExercise(q.exerciseId)
+      return exercise ? [{ exercise, reponse: q.reponse, correction: q.correction }] : []
+    }),
+  )
+
+  // Chaque reponse est gardee sur l'appareil : « Reprendre plus tard » reprend
+  // a la question en cours.
+  useEffect(() => {
+    if (phase !== 'test') return
+    ecrireSauvegarde(userId, {
+      state,
+      trace,
+      revue: revue.map((q) => ({ exerciseId: q.exercise.id, reponse: q.reponse, correction: q.correction })),
+    })
+  }, [phase, userId, state, trace, revue])
 
   // Selection directe plutot que memoisee : une lecture de tableau indexe, la
   // memoisation couterait plus cher que le calcul.
@@ -93,8 +142,9 @@ export default function PlacementTestPage() {
 
     setResult(placement)
     completePlacement(placement, progress)
+    ecrireSauvegarde(userId, null)
     setPhase('resultat')
-  }, [session.profile.niveau_scolaire, completePlacement])
+  }, [session.profile.niveau_scolaire, completePlacement, userId])
 
   // Filet de securite : si la competence courante n'a aucune question a poser
   // (contenu incomplet, ou test deja termine), on cloture le positionnement avec
@@ -160,6 +210,19 @@ export default function PlacementTestPage() {
     return <PlacementResultView result={result} prenom={session.profile.prenom} revue={revue} />
   }
 
+  if (phase === 'accueil') {
+    return (
+      <AccueilTest
+        prenom={session.profile.prenom}
+        classe={session.profile.niveau_scolaire}
+        naissance={session.profile.date_naissance}
+        domaines={state.domaines.length}
+        reprise={reprise !== null}
+        onCommencer={() => setPhase('test')}
+      />
+    )
+  }
+
   // L'effet ci-dessus cloture le test dans la foulee : on n'affiche jamais
   // d'impasse, seulement le temps d'un rendu.
   if (!exercise || !currentSkill) {
@@ -170,15 +233,16 @@ export default function PlacementTestPage() {
     <div className="flex min-h-full flex-col bg-canvas">
       <header className="flex items-center gap-4 border-b border-divider bg-surface px-5 py-3.5 sm:gap-6 sm:px-8">
         <Wordmark className="hidden text-base sm:block" />
-        <StepProgress current={state.questionIndex - 1} total={state.maxQuestions} />
+        <StepProgress current={state.domaineIndex} total={state.domaines.length} />
         <span className="shrink-0 text-[12.5px] font-semibold text-ink-subtle">
-          Question {state.questionIndex} / {state.maxQuestions}
+          Domaine {state.domaineIndex + 1} / {state.domaines.length}
         </span>
         <Link
           to="/travail"
-          className="hidden shrink-0 rounded-[10px] border border-line px-3.5 py-2.5 text-[12.5px] font-semibold text-ink-muted hover:bg-muted sm:block"
+          className="flex min-h-[44px] shrink-0 items-center rounded-[10px] border border-line px-3.5 text-[12.5px] font-semibold text-ink-muted hover:bg-muted"
         >
-          Reprendre plus tard
+          <span className="sm:hidden">Pause</span>
+          <span className="hidden sm:inline">Reprendre plus tard</span>
         </Link>
       </header>
 
@@ -234,17 +298,71 @@ export default function PlacementTestPage() {
         <aside className="w-full shrink-0 border-t border-divider bg-surface px-6 py-8 lg:w-[360px] lg:border-l lg:border-t-0 lg:px-7">
           <SectionLabel className="mb-4">Ce que le test cherche</SectionLabel>
           <p className="mb-6 text-[13px] leading-relaxed text-ink-muted">
-            Chaque réponse fausse fait descendre le test d'un cran dans le graphe, jusqu'à la
-            première compétence solide.
+            Une ou deux questions par domaine : juste, la suivante est de ta classe ; fausse, elle
+            est un peu plus simple. Ce qui est en dessous, on suppose que tu le sais.
           </p>
 
           <TestTrace trace={trace} currentSkill={currentSkill} />
 
           <p className="mt-7 rounded-card border border-divider bg-canvas p-4 text-xs leading-relaxed text-ink-subtle">
-            Environ 8 minutes. Rien n'est noté, aucun résultat n'est partagé sans ton accord.
+            Environ 10 à 15 minutes, avec une pause si tu veux : en revenant, tu reprends où tu en
+            étais. Rien n'est noté, aucun résultat n'est partagé sans ton accord.
           </p>
         </aside>
       </div>
+    </div>
+  )
+}
+
+/** Avant la premiere question : la classe et l'age, d'ou part tout le test. */
+function AccueilTest({
+  prenom,
+  classe,
+  naissance,
+  domaines,
+  reprise,
+  onCommencer,
+}: {
+  prenom: string
+  classe: Profile['niveau_scolaire']
+  naissance: string | null
+  domaines: number
+  reprise: boolean
+  onCommencer: () => void
+}) {
+  return (
+    <div className="flex min-h-full items-center justify-center bg-canvas px-5 py-10">
+      <Card className="w-full max-w-[560px] p-7">
+        <Wordmark className="mb-5 text-base" />
+        <h1 className="font-display text-[24px] font-medium leading-snug text-ink">
+          {reprise ? `On reprend, ${prenom} ?` : `On fait le point, ${prenom} ?`}
+        </h1>
+        <dl className="mt-5 grid grid-cols-2 gap-3">
+          <div className="rounded-xl bg-canvas p-3">
+            <dt className="text-[11.5px] text-ink-subtle">Ta classe</dt>
+            <dd className="text-[15px] font-semibold text-ink">{classe ? <Level value={classe} /> : 'Pas indiquée'}</dd>
+          </div>
+          <div className="rounded-xl bg-canvas p-3">
+            <dt className="text-[11.5px] text-ink-subtle">Ta date de naissance</dt>
+            <dd className="text-[15px] font-semibold text-ink">{naissance ? formatDateLong(naissance) : 'Pas indiquée'}</dd>
+          </div>
+        </dl>
+        <p className="mt-4 text-[13.5px] leading-relaxed text-ink-subtle">
+          Le test part de ta classe : {domaines} domaines des maths, une ou deux questions chacun. On
+          suppose que tu sais ce qui vient avant ; s'il te manque quelque chose, tes exercices iront le
+          chercher. Rien n'est noté.
+        </p>
+        <p className="mt-2 text-[12.5px] text-ink-faint">
+          Ce n'est pas ta classe ?{' '}
+          <Link to="/profil" className="font-semibold text-accent hover:text-accent-600">
+            Corrige-la dans ton profil
+          </Link>{' '}
+          avant de commencer.
+        </p>
+        <Button size="lg" className="mt-6" onClick={onCommencer}>
+          {reprise ? 'Reprendre le test' : 'Commencer'}
+        </Button>
+      </Card>
     </div>
   )
 }
@@ -275,7 +393,7 @@ function TestTrace({
                 entry.correct ? 'text-mastered' : 'text-wrong-600',
               )}
             >
-              {entry.correct ? 'Juste' : 'Faux · on remonte'} ·{' '}
+              {entry.correct ? 'Juste' : 'Pas encore'} · {getDomain(skill.domain)?.name ?? skill.domain_name} ·{' '}
               <Level value={skill.school_level} />
             </p>
           </li>
@@ -292,8 +410,8 @@ function TestTrace({
 
       <li className="relative opacity-50">
         <TraceDot color={COULEURS.locked200} />
-        <p className="text-[13px] font-semibold leading-snug text-ink">Prérequis en amont</p>
-        <p className="text-[11.5px] leading-relaxed text-ink-faint">À tester si besoin</p>
+        <p className="text-[13px] font-semibold leading-snug text-ink">Domaines suivants</p>
+        <p className="text-[11.5px] leading-relaxed text-ink-faint">Une ou deux questions chacun</p>
       </li>
     </ol>
   )

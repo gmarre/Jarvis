@@ -107,9 +107,10 @@ describe('parcours complet, de l inscription au premier exercice', () => {
   })
 
   it('reste dans un budget de questions acceptable', () => {
-    // Le produit promet une dizaine de questions, pas un questionnaire fleuve.
+    // Deux questions au plus par domaine (decision de Gauthier du 26 octobre
+    // 2026) : 11 domaines, donc 22 questions au plus.
     for (const { level, strategy } of CAS) {
-      expect(journey(level, strategy).questionsPosees).toBeLessThanOrEqual(13)
+      expect(journey(level, strategy).questionsPosees).toBeLessThanOrEqual(22)
     }
   })
 })

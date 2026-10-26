@@ -77,3 +77,29 @@ test('parent : inscription, puis espace parent', async ({ page }) => {
   await expect(page.getByText('Aucun enfant rattaché')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Se déconnecter' })).toBeVisible()
 })
+
+test('eleve : test d entree par domaine, pause puis reprise', async ({ page }) => {
+  await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
+  await expect(page).toHaveURL(/\/travail/)
+  await page.goto('/test')
+
+  // Accueil : la classe est confirmee avant la premiere question.
+  await expect(page.getByText('Ta classe', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Commencer' }).click()
+  await expect(page.getByText(/Domaine 1 \//)).toBeVisible()
+  await page.getByRole('button', { name: 'Je ne sais pas encore' }).click()
+
+  // Pause : en revenant, le test reprend ou il en etait.
+  await page.goto('/travail')
+  await page.goto('/test')
+  await page.getByRole('button', { name: 'Reprendre le test' }).click()
+
+  // Jusqu'au bout, en passant chaque question : deux au plus par domaine.
+  for (let i = 0; i < 30; i++) {
+    const passer = page.getByRole('button', { name: 'Je ne sais pas encore' })
+    if (!(await passer.isVisible().catch(() => false))) break
+    await passer.click()
+  }
+  await expect(page.getByRole('button', { name: 'Je ne sais pas encore' })).toHaveCount(0)
+  await expect(page.getByRole('heading').first()).toBeVisible()
+})
