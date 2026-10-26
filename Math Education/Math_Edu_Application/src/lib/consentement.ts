@@ -1,3 +1,4 @@
+import { needsParentalConsent } from '@/lib/age'
 import type { Profile } from '@/types/domain'
 
 // Refus du consentement parental (migration 0026, decision du 25 octobre 2026) :
@@ -7,13 +8,19 @@ import type { Profile } from '@/types/domain'
 
 export const JOURS_AVANT_SUPPRESSION = 30
 
-/** Le parent a refuse, et aucun accord n'est venu depuis. */
-export function travailBloque(profile: Pick<Profile, 'role' | 'consentement_refuse_le' | 'consentement_parental_at'>): boolean {
-  return profile.role === 'eleve' && Boolean(profile.consentement_refuse_le) && !profile.consentement_parental_at
+type ProfilConsentement = Pick<Profile, 'role' | 'consentement_refuse_le' | 'consentement_parental_at' | 'date_naissance'>
+
+/**
+ * Le parent a refuse, aucun accord n'est venu depuis, et l'eleve a moins de
+ * 15 ans : a 15 ans, le refus ne s'applique plus (decision du 26 octobre 2026).
+ */
+export function travailBloque(profile: ProfilConsentement): boolean {
+  if (profile.role !== 'eleve' || !profile.consentement_refuse_le || profile.consentement_parental_at) return false
+  return !profile.date_naissance || needsParentalConsent('eleve', profile.date_naissance)
 }
 
 /** Date a laquelle le compte sera supprime, ou null s'il n'est pas bloque. */
-export function dateSuppression(profile: Pick<Profile, 'role' | 'consentement_refuse_le' | 'consentement_parental_at'>): Date | null {
+export function dateSuppression(profile: ProfilConsentement): Date | null {
   if (!travailBloque(profile)) return null
   const date = new Date(profile.consentement_refuse_le as string)
   date.setDate(date.getDate() + JOURS_AVANT_SUPPRESSION)

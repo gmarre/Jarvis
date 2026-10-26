@@ -10,7 +10,8 @@ set request.jwt.claim.role = 'service_role';
 insert into auth.users (id, email, raw_user_meta_data) values
   ('e0a10000-0000-0000-0000-000000000001', 'refus.ancien@test.fr', '{"role":"eleve","prenom":"Ancien"}'),
   ('e0a20000-0000-0000-0000-000000000002', 'refus.recent@test.fr', '{"role":"eleve","prenom":"Recent"}'),
-  ('e0a30000-0000-0000-0000-000000000003', 'refus.puis.accord@test.fr', '{"role":"eleve","prenom":"Accord"}');
+  ('e0a30000-0000-0000-0000-000000000003', 'refus.puis.accord@test.fr', '{"role":"eleve","prenom":"Accord"}'),
+  ('e0a40000-0000-0000-0000-000000000004', 'refus.quinze.ans@test.fr', '{"role":"eleve","prenom":"Quinze"}');
 
 -- Refus il y a 31 jours ; refus d'hier ; refus ancien suivi d'un accord.
 update profiles set consentement_refuse_le = now() - interval '31 days'
@@ -19,6 +20,10 @@ update profiles set consentement_refuse_le = now() - interval '1 day'
  where id = 'e0a20000-0000-0000-0000-000000000002';
 update profiles set consentement_refuse_le = now() - interval '40 days', consentement_parental_at = now()
  where id = 'e0a30000-0000-0000-0000-000000000003';
+-- Refus il y a 40 jours, mais 15 ans depuis hier : plus de refus en vigueur.
+update profiles set consentement_refuse_le = now() - interval '40 days',
+                    date_naissance = (current_date - interval '15 years' - interval '1 day')::date
+ where id = 'e0a40000-0000-0000-0000-000000000004';
 reset role;
 
 -- --- Le client ne retire pas son propre refus ----------------------------------------
@@ -72,5 +77,9 @@ select 'TEST 207 le compte refuse depuis 31 jours a disparu, profil compris' as 
 select 'TEST 208 le refus d hier et le refus suivi d un accord restent' as test,
        ((select count(*) from profiles where id in ('e0a20000-0000-0000-0000-000000000002',
                                                      'e0a30000-0000-0000-0000-000000000003')) = 2) as ok;
+select 'TEST 218 a 15 ans, le compte refuse n est ni supprime ni bloque' as test,
+       ((select count(*) from profiles where id = 'e0a40000-0000-0000-0000-000000000004') = 1) as ok;
+insert into exercise_attempts (user_id, exercise_id, skill_id, answer, is_correct)
+values ('e0a40000-0000-0000-0000-000000000004', 'EX-A001-D-01', 'A001', '5', true);
 
 select 'TEST FIN 16 le fichier est alle jusqu au bout' as test, true as ok;

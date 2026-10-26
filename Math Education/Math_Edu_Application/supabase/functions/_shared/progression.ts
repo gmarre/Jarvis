@@ -36,11 +36,16 @@ export async function estEleve(admin: Client, userId: string): Promise<boolean> 
 export async function travailBloque(admin: Client, userId: string): Promise<boolean> {
   const { data, error } = await admin
     .from('profiles')
-    .select('consentement_refuse_le, consentement_parental_at')
+    .select('consentement_refuse_le, consentement_parental_at, date_naissance')
     .eq('id', userId)
     .maybeSingle()
   if (error) throw new ErreurProgression(`Lecture du consentement : ${error.message}`)
-  return Boolean(data?.consentement_refuse_le) && !data?.consentement_parental_at
+  if (!data?.consentement_refuse_le || data.consentement_parental_at) return false
+  // A 15 ans, l'accord du parent n'est plus requis (decision du 26 octobre 2026).
+  if (!data.date_naissance) return true
+  const quinzeAns = new Date(data.date_naissance)
+  quinzeAns.setFullYear(quinzeAns.getFullYear() + 15)
+  return quinzeAns.getTime() > Date.now()
 }
 
 export const MESSAGE_REFUS = 'Ton parent a refusé son accord : tes réponses ne sont pas enregistrées.'

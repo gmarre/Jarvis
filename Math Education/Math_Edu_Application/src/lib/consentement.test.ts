@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { dateSuppression, travailBloque } from './consentement'
 
-const eleve = { role: 'eleve' as const, consentement_refuse_le: null, consentement_parental_at: null }
+const eleve = { role: 'eleve' as const, consentement_refuse_le: null, consentement_parental_at: null, date_naissance: '2015-03-01' }
 
 describe('refus du consentement', () => {
   it('bloque un eleve dont le parent a refuse', () => {
@@ -22,5 +22,13 @@ describe('refus du consentement', () => {
     expect(dateSuppression(eleve)).toBeNull()
     const d = dateSuppression({ ...eleve, consentement_refuse_le: '2026-10-20T10:00:00Z' })
     expect(d?.toISOString().slice(0, 10)).toBe('2026-11-19')
+  })
+
+  it('a 15 ans, le refus ne s applique plus', () => {
+    const quinze = new Date()
+    quinze.setFullYear(quinze.getFullYear() - 15)
+    quinze.setDate(quinze.getDate() - 1)
+    const naissance = quinze.toISOString().slice(0, 10)
+    expect(travailBloque({ ...eleve, consentement_refuse_le: '2026-10-20T10:00:00Z', date_naissance: naissance })).toBe(false)
   })
 })

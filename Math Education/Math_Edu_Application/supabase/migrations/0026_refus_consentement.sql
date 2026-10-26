@@ -14,7 +14,7 @@
 -- 1. profiles.consentement_refuse_le : pose par la fonction accord-parental au
 --    refus, remis a null a l'accord. Le client ne peut pas l'ecrire.
 -- 2. supprimer_comptes_refuses() : supprime les comptes refuses depuis plus de
---    30 jours et toujours sans accord. Appelee chaque jour par le Cron
+--    30 jours, toujours sans accord, d'eleves de moins de 15 ans. Appelee chaque jour par le Cron
 --    (supabase/cron/rappels.sql) ; jamais par un client.
 -- 3. Blocage des ecritures : corriger et rendre-super refusent d'enregistrer,
 --    et un declencheur refuse toute autre ecriture du compte bloque (cartes,
@@ -25,6 +25,20 @@
 -- =============================================================================
 
 alter table profiles add column if not exists consentement_refuse_le timestamptz;
+
+-- Le refus est-il en vigueur ? Pose, sans accord depuis, et l'eleve a moins
+-- de 15 ans : a 15 ans, l'accord du parent n'est plus requis (decision de
+-- Gauthier du 26 octobre 2026), le compte est debloque et n'est pas supprime.
+-- Sans date de naissance, le refus reste en vigueur.
+create or replace function refus_en_vigueur(refuse timestamptz, accord timestamptz, naissance date)
+returns boolean
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select refuse is not null and accord is null
+     and (naissance is null or naissance > current_date - interval '15 years');
+$$;
 
 -- --- 1. Colonne protegee du client ---------------------------------------------------
 
@@ -43,7 +57,7 @@ begin
     raise exception 'Le refus du consentement ne se modifie pas depuis le client'
       using errcode = 'insufficient_privilege';
   end if;
-  if old.consentement_refuse_le is not null and old.consentement_parental_at is null
+  if refus_en_vigueur(old.consentement_refuse_le, old.consentement_parental_at, old.date_naissance)
      and new.email_parent is distinct from old.email_parent then
     raise exception 'Le refus du consentement fige l adresse du parent'
       using errcode = 'insufficient_privilege';
@@ -72,9 +86,8 @@ begin
   -- les donnees de l'eleve (on delete cascade).
   with cibles as (
     select id from profiles
-    where consentement_refuse_le is not null
+    where refus_en_vigueur(consentement_refuse_le, consentement_parental_at, date_naissance)
       and consentement_refuse_le < now() - interval '30 days'
-      and consentement_parental_at is null
   ), supprimes as (
     delete from auth.users u using cibles c where u.id = c.id returning u.id
   )
@@ -99,7 +112,7 @@ declare
 begin
   if cible is not null and exists (
     select 1 from profiles p
-    where p.id = cible and p.consentement_refuse_le is not null and p.consentement_parental_at is null
+    where p.id = cible and refus_en_vigueur(p.consentement_refuse_le, p.consentement_parental_at, p.date_naissance)
   ) then
     raise exception 'Compte bloque : le parent a refuse le consentement'
       using errcode = 'insufficient_privilege';
