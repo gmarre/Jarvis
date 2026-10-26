@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { cn } from '@/lib/cn'
@@ -5,7 +6,7 @@ import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Level } from '@/components/ui/Misc'
 import { IconCheck } from '@/components/ui/icons'
-import type { PathStep } from '@/lib/dag'
+import { fenetreDuChemin, type PathStep } from '@/lib/dag'
 import { COULEURS } from '@/lib/couleurs'
 
 // Vue DAG, variante B des maquettes (1j) : la meme donnee que le graphe, mais
@@ -21,6 +22,9 @@ interface DagPathProps {
 }
 
 export function DagPath({ path, onStart }: DagPathProps) {
+  // Jusqu'a 90 etapes pour un eleve tres en retard : le milieu se replie
+  // (sprint C2), l'eleve peut le deplier.
+  const [toutVoir, setToutVoir] = useState(false)
   if (path.length === 0) {
     return (
       <p className="rounded-panel border border-line bg-surface p-8 text-center text-[13px] text-ink-subtle">
@@ -28,6 +32,17 @@ export function DagPath({ path, onStart }: DagPathProps) {
       </p>
     )
   }
+
+  const fenetre = fenetreDuChemin(path)
+  const etape = (step: PathStep) => (
+    <li key={step.skill.id} className="flex items-center gap-3 sm:gap-5">
+      <span className="hidden w-14 shrink-0 text-right text-[11px] font-semibold text-ink-faint sm:block">
+        <Level value={step.skill.school_level} />
+      </span>
+      <StepDot step={step} />
+      <StepCard step={step} onStart={onStart} />
+    </li>
+  )
 
   return (
     <div className="relative rounded-panel border border-line bg-surface p-5 sm:p-7">
@@ -37,15 +52,21 @@ export function DagPath({ path, onStart }: DagPathProps) {
       />
 
       <ol className="flex flex-col gap-4">
-        {path.map((step) => (
-          <li key={step.skill.id} className="flex items-center gap-3 sm:gap-5">
-            <span className="hidden w-14 shrink-0 text-right text-[11px] font-semibold text-ink-faint sm:block">
-              <Level value={step.skill.school_level} />
-            </span>
-            <StepDot step={step} />
-            <StepCard step={step} onStart={onStart} />
+        {(toutVoir ? path : fenetre.tete).map(etape)}
+        {!toutVoir && fenetre.cachees.length > 0 && (
+          <li className="flex items-center gap-3 sm:gap-5">
+            <span className="hidden w-14 shrink-0 sm:block" />
+            <span aria-hidden className="h-7 w-7 shrink-0 text-center text-[18px] leading-7 text-ink-faint">⋮</span>
+            <button
+              type="button"
+              onClick={() => setToutVoir(true)}
+              className="min-h-[44px] rounded-xl border border-dashed border-line px-4 text-left text-[13px] font-semibold text-ink-muted hover:bg-muted"
+            >
+              {fenetre.cachees.length} autres étapes avant l'objectif · tout afficher
+            </button>
           </li>
-        ))}
+        )}
+        {!toutVoir && fenetre.fin.map(etape)}
       </ol>
     </div>
   )

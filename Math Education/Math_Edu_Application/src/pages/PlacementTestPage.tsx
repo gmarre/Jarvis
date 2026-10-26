@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { getSkill, requireSkill, skills as allSkills } from '@/content'
-import { buildPathToTarget, emptyProgress, findRootGaps, type ProgressMap } from '@/lib/dag'
+import { buildPathToTarget, emptyProgress, fenetreDuChemin, findRootGaps, type ProgressMap } from '@/lib/dag'
 import {
   answerPlacement,
   estimateWeeks,
@@ -321,6 +321,8 @@ function PlacementResultView({
 }) {
   const { session } = useAuthenticatedSession()
   const path = buildPathToTarget(session.progress, result.objectif_skill_id)
+  const fenetre = fenetreDuChemin(path, 3)
+  const resume = [...fenetre.tete, ...(fenetre.cachees.length > 0 ? [null] : []), ...fenetre.fin]
   const objectif = requireSkill(result.objectif_skill_id)
   const premiereLacune = result.lacunes_racines[0]
     ? requireSkill(result.lacunes_racines[0])
@@ -351,18 +353,28 @@ function PlacementResultView({
 
         <Card className="mb-6 overflow-x-auto scroll-slim">
           <ol className="flex min-w-[560px] items-start">
-            {path.map((step, index) => (
-              <li key={step.skill.id} className="flex flex-1 items-center">
-                <div className="flex-1 text-center">
-                  <PathNodeCircle step={step} />
-                  <p className="text-[13px] font-semibold leading-snug text-ink">
-                    {step.skill.label}
-                  </p>
-                  <p className={cn('text-[11.5px] font-semibold leading-relaxed', nodeCaptionTone(step))}>
-                    {nodeCaption(step)}
-                  </p>
-                </div>
-                {index < path.length - 1 && (
+            {resume.map((element, index) => (
+              <li key={element === null ? 'replie' : element.skill.id} className="flex flex-1 items-center">
+                {element === null ? (
+                  // Le milieu d'un long chemin, replie (sprint C2) : /parcours le montre en entier.
+                  <div className="flex-1 text-center">
+                    <span className="mx-auto mb-2 grid h-[52px] w-[52px] place-items-center rounded-full border border-dashed border-line text-[13px] font-semibold text-ink-muted">
+                      +{fenetre.cachees.length}
+                    </span>
+                    <p className="text-[12px] leading-snug text-ink-subtle">étapes, à voir dans ton parcours</p>
+                  </div>
+                ) : (
+                  <div className="flex-1 text-center">
+                    <PathNodeCircle step={element} />
+                    <p className="text-[13px] font-semibold leading-snug text-ink">
+                      {element.skill.label}
+                    </p>
+                    <p className={cn('text-[11.5px] font-semibold leading-relaxed', nodeCaptionTone(element))}>
+                      {nodeCaption(element)}
+                    </p>
+                  </div>
+                )}
+                {index < resume.length - 1 && (
                   <span className="relative mx-1 h-0.5 w-8 shrink-0 self-start bg-line" style={{ marginTop: 26 }}>
                     <span className="absolute -top-[3px] right-[-1px] h-0 w-0 border-y-4 border-l-[7px] border-y-transparent border-l-line" />
                   </span>

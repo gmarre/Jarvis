@@ -5,6 +5,7 @@ import {
   REVIEW_INTERVALS_DAYS,
   applyAttempt,
   emptyProgress,
+  fenetreDuChemin,
   findPrimaryRootGap,
   findRootGaps,
   isExercisable,
@@ -170,5 +171,29 @@ describe('findPrimaryRootGap', () => {
     for (const skill of skills) {
       expect(findPrimaryRootGap(progress, skill.id)).toBeNull()
     }
+  })
+})
+
+describe('fenetreDuChemin (sprint C2)', () => {
+  const etape = (n: number, status: 'mastered' | 'available' | 'locked', isTarget = false) => ({ n, status, isTarget })
+  const long = [etape(0, 'mastered'), ...Array.from({ length: 40 }, (_, k) => etape(k + 1, k === 0 ? 'available' : 'locked')), etape(41, 'locked', true)]
+
+  it('montre le dernier acquis, l etape en cours, les 5 suivantes et l objectif', () => {
+    const f = fenetreDuChemin(long)
+    expect(f.tete.map((e) => e.n)).toEqual([0, 1, 2, 3, 4, 5, 6])
+    expect(f.cachees).toHaveLength(34)
+    expect(f.fin.map((e) => e.n)).toEqual([41])
+  })
+
+  it('ne replie rien quand il resterait une ou deux etapes a cacher', () => {
+    const court = long.slice(0, 9).concat(etape(41, 'locked', true))
+    expect(fenetreDuChemin(court)).toEqual({ tete: court, cachees: [], fin: [] })
+  })
+
+  it('suit l etape en cours quand l eleve avance', () => {
+    const avance = long.map((e) => (e.n <= 20 ? { ...e, status: 'mastered' as const } : e))
+    const f = fenetreDuChemin(avance)
+    expect(f.tete[0].n).toBe(20)
+    expect(f.tete[1].n).toBe(21)
   })
 })

@@ -215,6 +215,31 @@ export function buildPathToTarget(
   }))
 }
 
+/** Etapes affichees apres l'etape en cours, avant de replier le reste du chemin. */
+export const ETAPES_SUIVANTES_VISIBLES = 5
+
+/**
+ * Un chemin peut compter jusqu'a 90 competences pour un eleve tres en retard :
+ * l'ecran n'en montre que le debut utile (le dernier acquis, l'etape en cours
+ * et les 5 suivantes) et l'objectif, le reste replie (sprint C2). Rien n'est
+ * replie quand il n'y aurait qu'une ou deux etapes a cacher.
+ */
+export function fenetreDuChemin<E extends { status: SkillStatus; isTarget: boolean }>(
+  chemin: E[],
+  suivantes: number = ETAPES_SUIVANTES_VISIBLES,
+): { tete: E[]; cachees: E[]; fin: E[] } {
+  const enCours = Math.max(0, chemin.findIndex((e) => e.status !== 'mastered'))
+  const debut = Math.max(0, enCours - 1)
+  const finTete = enCours + 1 + suivantes
+  const cible = chemin.length > 0 && chemin[chemin.length - 1].isTarget ? 1 : 0
+  if (chemin.length - finTete - cible <= 2) return { tete: chemin, cachees: [], fin: [] }
+  return {
+    tete: chemin.slice(debut, finTete),
+    cachees: chemin.slice(finTete, chemin.length - cible),
+    fin: chemin.slice(chemin.length - cible),
+  }
+}
+
 /** Le prerequis acquis le plus avance en amont d'une competence. */
 function pickAcquiredAnchor(progress: ProgressMap, skillId: string): string | null {
   const acquired = (getSkill(skillId)?.prerequisites ?? []).filter((id) =>
