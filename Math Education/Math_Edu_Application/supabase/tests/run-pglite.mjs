@@ -52,6 +52,7 @@ const FICHIERS_DE_TEST = [
   ['Suivi', '14_suivi.sql'],
   ['Progression cote serveur', '15_progression_serveur.sql'],
   ['Refus du consentement', '16_refus_consentement.sql'],
+  ['Devoirs, objectif, note privee', '17_devoirs_objectifs_notes.sql'],
 ]
 
 /**

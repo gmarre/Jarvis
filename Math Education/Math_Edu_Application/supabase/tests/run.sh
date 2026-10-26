@@ -134,6 +134,7 @@ verifier "Espace parent" 13_espace_parent.sql
 verifier "Suivi" 14_suivi.sql
 verifier "Progression cote serveur" 15_progression_serveur.sql
 verifier "Refus du consentement" 16_refus_consentement.sql
+verifier "Devoirs, objectif, note privee" 17_devoirs_objectifs_notes.sql
 
 echo
 if [ "$echec" -ne 0 ]; then
