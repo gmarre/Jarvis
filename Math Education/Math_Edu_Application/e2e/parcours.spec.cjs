@@ -103,3 +103,36 @@ test('eleve : test d entree par domaine, pause puis reprise', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Je ne sais pas encore' })).toHaveCount(0)
   await expect(page.getByRole('heading').first()).toBeVisible()
 })
+
+test('eleve de CM1 neuf : aucun onglet ne deborde de l ecran', async ({ page }) => {
+  // Releve par Gauthier sur son telephone (26 octobre 2026) : sur /parcours,
+  // la carte de l'objectif depassait l'ecran et toute la page glissait a droite.
+  await page.goto('/connexion')
+  await page.getByLabel('Prénom').fill('Jules')
+  await page.getByLabel('Email').fill('jules.cm1@example.com')
+  await page.getByLabel('Mot de passe', { exact: true }).fill('motdepasse-solide-42')
+  await page.getByLabel('Confirme le mot de passe').fill('motdepasse-solide-42')
+  await page.getByRole('button', { name: 'Créer mon compte' }).click()
+  await expect(page).toHaveURL(/\/bienvenue/)
+  await page.getByLabel('Niveau scolaire').selectOption({ label: 'CM1' })
+  await page.getByLabel('Date de naissance').fill('2016-03-01')
+  await page.getByLabel('Email du parent').fill('parent.jules@example.com')
+  await page.getByText('Mon parent autorise').click()
+  await page.getByRole('button', { name: 'Continuer' }).click()
+  await expect(page).toHaveURL(/\/travail/)
+
+  await page.goto('/test')
+  await page.getByRole('button', { name: 'Commencer' }).click()
+  for (let i = 0; i < 30; i++) {
+    const passer = page.getByRole('button', { name: 'Je ne sais pas encore' })
+    if (!(await passer.isVisible().catch(() => false))) break
+    await passer.click()
+  }
+
+  for (const chemin of ['/travail', '/parcours', '/cartes', '/cours', '/profil']) {
+    await page.goto(chemin)
+    await expect(page.getByRole('heading').first()).toBeVisible()
+    const deborde = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(deborde, `${chemin} deborde de ${deborde} px`).toBeLessThanOrEqual(0)
+  }
+})

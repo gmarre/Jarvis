@@ -104,9 +104,9 @@ function StepCard({ step, onStart }: { step: PathStep; onStart?: (skillId: strin
 
   if (step.isTarget) {
     return (
-      <div className="flex flex-1 items-center justify-between gap-4 rounded-card bg-ink px-4 py-4">
+      <div className="flex min-w-0 flex-1 items-center justify-between gap-4 rounded-card bg-ink px-4 py-4">
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold leading-snug text-white">{skill.label}</p>
+          <p className="break-words text-sm font-semibold leading-snug text-white">{skill.label}</p>
           <p className="text-[11.5px] leading-relaxed text-ink-faint">
             Ton objectif · niveau <Level value={skill.school_level} />
           </p>
@@ -118,7 +118,7 @@ function StepCard({ step, onStart }: { step: PathStep; onStart?: (skillId: strin
 
   if (step.isRootGap) {
     return (
-      <div className="flex-1 rounded-card border-2 border-accent bg-surface p-4 shadow-accent sm:p-5">
+      <div className="min-w-0 flex-1 rounded-card border-2 border-accent bg-surface p-4 shadow-accent sm:p-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <Badge tone="accent" className="mb-2">
@@ -143,7 +143,7 @@ function StepCard({ step, onStart }: { step: PathStep; onStart?: (skillId: strin
 
   if (step.status === 'mastered') {
     return (
-      <div className="flex flex-1 items-center justify-between gap-3 rounded-card border border-mastered-200 bg-mastered-50 px-4 py-3.5">
+      <div className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-card border border-mastered-200 bg-mastered-50 px-4 py-3.5">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold leading-snug text-mastered-900">
             {skill.label}
@@ -159,7 +159,7 @@ function StepCard({ step, onStart }: { step: PathStep; onStart?: (skillId: strin
 
   if (step.status === 'in_progress') {
     return (
-      <div className="flex-1 rounded-card border border-progress-200 bg-progress-50 px-4 py-3.5">
+      <div className="min-w-0 flex-1 rounded-card border border-progress-200 bg-progress-50 px-4 py-3.5">
         <p className="text-sm font-semibold leading-snug text-progress-900">{skill.label}</p>
         <p className="text-[11.5px] leading-relaxed text-progress-700">
           Fragile · {skill.exercise_ids.length} exercices prévus
@@ -169,7 +169,7 @@ function StepCard({ step, onStart }: { step: PathStep; onStart?: (skillId: strin
   }
 
   return (
-    <div className="flex-1 rounded-card border border-dashed border-locked-200 bg-locked-50 px-4 py-3.5">
+    <div className="min-w-0 flex-1 rounded-card border border-dashed border-locked-200 bg-locked-50 px-4 py-3.5">
       <p className="text-sm font-semibold leading-snug text-ink-muted">{skill.label}</p>
       <p className="text-[11.5px] leading-relaxed text-ink-faint">
         Verrouillé · dépend de ce qui précède
