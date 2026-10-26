@@ -11,6 +11,7 @@ import { Card, CardTitle, SectionLabel } from '@/components/ui/Card'
 import { Avatar, EmptyState, Level } from '@/components/ui/Misc'
 import { ConsentementNotice } from '@/components/compte/ConsentementNotice'
 import { DevoirsEtObjectif } from '@/components/suivi/DevoirsEtObjectif'
+import { BilanMoisCard } from '@/components/suivi/BilanMoisCard'
 import { isCleared } from '@/lib/dag'
 import { ProgressRing } from '@/components/ui/Progress'
 import { IconArrowRight, IconChevronRight, IconMindmap, IconVideo } from '@/components/ui/icons'
@@ -111,6 +112,16 @@ export default function WorkspacePage() {
               <NextLessonCard booking={nextBooking} />
             </div>
           </div>
+        )}
+        {!plan.needsPlacement && (
+          <BilanMoisCard
+            className="mt-5"
+            titre="Mon mois"
+            tentatives={session.attempts}
+            passagesSuper={session.superAttempts}
+            progress={session.progress}
+            devoirs={session.devoirs ?? []}
+          />
         )}
       </PageBody>
     </AppShell>

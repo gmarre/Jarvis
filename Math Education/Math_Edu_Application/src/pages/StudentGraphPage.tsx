@@ -14,7 +14,8 @@ import { EmptyState, LoadingScreen, Notice } from '@/components/ui/Misc'
 import { NiveauMaitrise } from '@/components/ui/NiveauMaitrise'
 import { SuiviEleveCard } from '@/components/prof/SuiviEleveCard'
 import type { SchoolLevel } from '@/types/content'
-import type { SuiviProf } from '@/types/domain'
+import type { Devoir, ExerciseAttempt, SuiviProf } from '@/types/domain'
+import { BilanMoisCard } from '@/components/suivi/BilanMoisCard'
 
 // Graphe d'un eleve inscrit a un cours, vu par son professeur (sprint 3,
 // point 4). Lecture seule. La base ne rend la progression que si l'eleve est
@@ -30,9 +31,15 @@ export default function StudentGraphPage() {
   const [domaine, setDomaine] = useState(domains[0]?.id ?? 'A')
   const [choisie, setChoisie] = useState<string | null>(null)
   const [suivi, setSuivi] = useState<SuiviProf | null>(null)
+  const [tentatives, setTentatives] = useState<ExerciseAttempt[]>([])
+  const [devoirs, setDevoirs] = useState<Devoir[]>([])
 
   useEffect(() => {
     let annule = false
+    // Bilan du mois (C3) : la RLS ne rend tentatives et devoirs qu'a un prof
+    // autorise ; sinon, listes vides.
+    repository.getTentativesEleve(eleveId).then((t) => !annule && setTentatives(t)).catch(() => undefined)
+    repository.getDevoirsEleve(eleveId).then((d) => !annule && setDevoirs(d)).catch(() => undefined)
     // Devoirs, objectif et note n'existent que dans un suivi (sprint C2).
     repository
       .getSuivisProf()
@@ -126,6 +133,16 @@ export default function StudentGraphPage() {
               </Card>
             </div>
           </>
+        )}
+        {progress && (
+          <BilanMoisCard
+            className="mt-5"
+            titre={`Le mois de ${prenom}`}
+            tentatives={tentatives}
+            passagesSuper={null}
+            progress={progress}
+            devoirs={devoirs}
+          />
         )}
         {suivi && (
           <SuiviEleveCard

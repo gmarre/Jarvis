@@ -15,6 +15,7 @@ import { ProgressBar } from '@/components/ui/Progress'
 import { useAuthenticatedSession } from '@/state/session'
 import type { Devoir, Enfant, ExerciseAttempt, ObjectifPeriode, Suivi } from '@/types/domain'
 import { DevoirsEtObjectif } from '@/components/suivi/DevoirsEtObjectif'
+import { BilanMoisCard } from '@/components/suivi/BilanMoisCard'
 
 // Espace parent (sprint 4, migration 0019).
 //
@@ -180,6 +181,16 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
         estAcquise={(id) => isCleared(progress ?? {}, id)}
         pour="parent"
       />
+      {progress && (
+        <BilanMoisCard
+          className="mb-4"
+          titre={`Le mois de ${enfant.prenom}`}
+          tentatives={tentatives}
+          passagesSuper={null}
+          progress={progress}
+          devoirs={devoirs}
+        />
+      )}
 
       {progress && (
         <div className="mb-4 flex flex-col gap-2.5">
