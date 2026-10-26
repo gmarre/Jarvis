@@ -1066,10 +1066,14 @@ export const supabaseRepository: DataRepository = {
       'flashcard_progress',
       'super_attempts',
       'placement_reponses',
+      // Donnes par un professeur, mais ils concernent l'eleve (migration 0027) ;
+      // la note privee du professeur n'est pas lisible, donc pas exportee ici.
+      'devoirs',
+      'objectifs_periode',
     ] as const
-    const resultats = await Promise.all(
-      tables.map((t) => db.from(t).select('*').eq(t === 'profiles' ? 'id' : 'user_id', eleveId)),
-    )
+    const colonne = (t: (typeof tables)[number]) =>
+      t === 'profiles' ? 'id' : t === 'devoirs' || t === 'objectifs_periode' ? 'eleve_id' : 'user_id'
+    const resultats = await Promise.all(tables.map((t) => db.from(t).select('*').eq(colonne(t), eleveId)))
     const export_: Record<string, unknown> = { exporte_le: new Date().toISOString() }
     tables.forEach((t, i) => {
       export_[t] = resultats[i].error ? { erreur: resultats[i].error.message } : resultats[i].data

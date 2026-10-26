@@ -307,14 +307,16 @@ async function confirmer(demande: Demande): Promise<Response> {
   const maintenant = new Date().toISOString()
 
   if (demande.type === 'consentement') {
-    const { error } = await admin.from('parent_links').update({ confirme_le: maintenant }).eq('id', demande.id)
-    if (error) return repondre(500, { erreur: error.message })
-    // Un accord donne apres un refus leve le blocage (migration 0026).
+    // Le profil d'abord : si la suite echoue, l'accord est deja acquis, et le
+    // lien reste ouvert pour reessayer (revue C2). Un accord donne apres un
+    // refus leve le blocage (migration 0026).
     const { error: erreurProfil } = await admin
       .from('profiles')
       .update({ consentement_parental_at: maintenant, consentement_refuse_le: null })
       .eq('id', demande.eleve_id)
     if (erreurProfil) return repondre(500, { erreur: erreurProfil.message })
+    const { error } = await admin.from('parent_links').update({ confirme_le: maintenant }).eq('id', demande.id)
+    if (error) return repondre(500, { erreur: error.message })
     return repondre(200, { etat: 'confirme' })
   }
 
@@ -352,13 +354,15 @@ async function refuser(demande: Demande): Promise<Response> {
     // Le lien est clos et le compte bloque ; il sera supprime au bout de
     // 30 jours sauf accord donne d'ici la (migration 0026, decision du
     // 25 octobre 2026). L'enfant peut renvoyer la demande a son parent.
-    await admin.from('parent_links').update({ expire_le: maintenant }).eq('id', demande.id)
+    // Le refus d'abord, le lien ensuite : un lien clos sans refus pose
+    // laisserait le compte ouvert.
     const { error } = await admin
       .from('profiles')
       .update({ consentement_refuse_le: maintenant })
       .eq('id', demande.eleve_id)
       .is('consentement_parental_at', null)
     if (error) return repondre(500, { erreur: error.message })
+    await admin.from('parent_links').update({ expire_le: maintenant }).eq('id', demande.id)
   } else {
     await admin.from('modifications_profil').update({ annule_le: maintenant }).eq('id', demande.id)
   }

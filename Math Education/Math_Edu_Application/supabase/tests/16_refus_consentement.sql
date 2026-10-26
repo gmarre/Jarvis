@@ -33,6 +33,28 @@ reset role;
 select 'TEST 205 l eleve ne retire pas le refus de son parent' as test,
        ((select consentement_refuse_le from profiles where id = 'e0a20000-0000-0000-0000-000000000002') is not null) as ok;
 
+-- Revue C2 (H1) : l adresse du parent est figee pendant le refus.
+set role authenticated;
+set request.jwt.claim.role = 'authenticated';
+set request.jwt.claim.sub = 'e0a20000-0000-0000-0000-000000000002';
+\set ON_ERROR_STOP off
+update profiles set email_parent = 'moi.meme@test.fr' where id = 'e0a20000-0000-0000-0000-000000000002';
+\set ON_ERROR_STOP on
+reset role;
+select 'TEST 216 l eleve bloque ne change pas l adresse de son parent' as test,
+       ((select coalesce(email_parent, '') from profiles where id = 'e0a20000-0000-0000-0000-000000000002') <> 'moi.meme@test.fr') as ok;
+
+-- Revue C2 (M1) : aucune ecriture pour le compte bloque, meme par le serveur.
+\set ON_ERROR_STOP off
+insert into exercise_attempts (user_id, exercise_id, skill_id, answer, is_correct)
+values ('e0a20000-0000-0000-0000-000000000002', 'EX-A001-D-01', 'A001', '5', true);
+\set ON_ERROR_STOP on
+insert into exercise_attempts (user_id, exercise_id, skill_id, answer, is_correct)
+values ('e0a30000-0000-0000-0000-000000000003', 'EX-A001-D-01', 'A001', '5', true);
+select 'TEST 217 rien d ecrit pour le compte bloque, l accord ulterieur rouvre' as test,
+       ((select count(*) from exercise_attempts where user_id = 'e0a20000-0000-0000-0000-000000000002') = 0
+        and (select count(*) from exercise_attempts where user_id = 'e0a30000-0000-0000-0000-000000000003') = 1) as ok;
+
 \echo '--- Un client n appelle pas la suppression ---'
 set role authenticated;
 \set ON_ERROR_STOP off

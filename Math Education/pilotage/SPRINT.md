@@ -11,7 +11,10 @@
 - [x] **Chemins trop longs** : `fenetreDuChemin` (lib/dag, 3 tests) ; /parcours montre le dernier acquis, l'étape en cours, les 5 suivantes et l'objectif, le reste replié avec « N autres étapes · tout afficher » ; résumé du test de positionnement replié aussi.
 - [x] **Devoirs assignés** (code) : migration 0027 (table `devoirs`, RLS : prof d'un suivi actif, élève, parent), `lib/devoirs` (3 tests), priorité du plan du jour, carte « De la part de ton professeur » sur /travail et dans l'espace parent, formulaire sur /prof/eleves/:id.
 - [x] **Objectif de période et note privée** (code) : tables `objectifs_periode` et `notes_prof` (0027), tests SQL 209 à 215 ; objectif lu par l'élève et le parent, note par ce professeur seul ; après la fin du suivi, relecture sans écriture.
-- [ ] Revue de sécurité indépendante (nouvelles tables, RLS), tests, lint, build, `test:sql`, `test:e2e`.
+- [x] Revue de sécurité indépendante (`_travail/revue_securite_C2.md`) ; corrigés : adresse du parent figée pendant le refus (un mineur la remplaçait par la sienne et confirmait lui-même), déclencheur qui refuse toute écriture d'un compte bloqué (9 tables), accord-parental écrit le profil avant le lien, « supprimé à partir du », devoirs et objectifs dans l'export ; tests SQL 216 et 217.
+- Laissés (bas) : le prof retire encore devoirs et objectif après la fin du suivi ; il peut déplacer un devoir vers un autre de ses élèves suivis ; un devoir peut viser un élève bloqué ; le shim des tests SQL donne tous les droits à `authenticated` (à reprendre).
+- [ ] Question à Gauthier : élève qui a 15 ans entre le refus et la suppression.
+- [ ] Mise en ligne : Gauthier colle 0026 puis 0027 ; redéploiement d'`accord-parental`, `corriger` et `rendre-super` APRÈS 0026 (feu vert) ; vérification en base et en ligne.
 
 ## Questions ouvertes pour Gauthier
 

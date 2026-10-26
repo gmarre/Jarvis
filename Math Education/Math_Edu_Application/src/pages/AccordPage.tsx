@@ -176,7 +176,7 @@ function Demande({
       {accord.etat === 'annule' && (
         <Notice tone="progress" icon="!" className="mt-5">
           {consentement
-            ? `Refus enregistré. Le compte de ${prenom} est bloqué, et il sera supprimé dans 30 jours avec toutes ses données, sauf si vous donnez votre accord d’ici là : ${prenom} peut vous renvoyer la demande.`
+            ? `Refus enregistré. Le compte de ${prenom} est bloqué, et il sera supprimé avec toutes ses données au bout de 30 jours, sauf si vous donnez votre accord d’ici là : ${prenom} peut vous renvoyer la demande.`
             : 'Refus enregistré : rien ne change sur le compte.'}
         </Notice>
       )}

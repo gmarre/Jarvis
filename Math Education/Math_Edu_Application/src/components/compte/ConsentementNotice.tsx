@@ -65,9 +65,8 @@ export function ConsentementNotice({
     <Notice tone="progress" icon="!" className={className}>
       {suppression ? (
         <>
-          Ton parent a refusé son accord : ton travail n'est plus enregistré, et ton
-          compte sera supprimé le {formatDateLong(suppression.toISOString())} sans accord d'ici là.
-          Corrige son adresse ci-dessous si besoin.{' '}
+          Ton parent a refusé son accord : ton travail n'est plus enregistré, et sans accord
+          ton compte sera supprimé à partir du {formatDateLong(suppression.toISOString())}.{' '}
         </>
       ) : (
         <>

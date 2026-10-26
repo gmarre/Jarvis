@@ -6,6 +6,7 @@ import { ageFrom, estMineur, needsParentalConsent } from '@/lib/age'
 import { ConnexionCard } from '@/components/compte/ConnexionCard'
 import { ConsentementNotice } from '@/components/compte/ConsentementNotice'
 import { RythmeCard } from '@/components/compte/RythmeCard'
+import { travailBloque } from '@/lib/consentement'
 import { ProfilPublicCard } from '@/components/prof/ProfilPublicCard'
 import type { ModificationEnAttente } from '@/types/domain'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
@@ -219,12 +220,17 @@ export default function ProfilePage() {
                     <Field
                       label="Email du parent"
                       htmlFor="p-parent"
-                      hint="Obligatoire avant 15 ans. Le changer redemande son accord."
+                      hint={
+                        travailBloque(profile)
+                          ? 'Ton parent a refusé : son adresse ne peut plus changer.'
+                          : 'Obligatoire avant 15 ans. Le changer redemande son accord.'
+                      }
                       error={erreurs.emailParent}
                     >
                       <TextInput
                         id="p-parent"
                         type="email"
+                        readOnly={travailBloque(profile)}
                         value={draft.emailParent}
                         onChange={(e) => setDraft({ ...draft, emailParent: e.target.value })}
                       />

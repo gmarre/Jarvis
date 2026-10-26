@@ -16,8 +16,12 @@
 -- 2. supprimer_comptes_refuses() : supprime les comptes refuses depuis plus de
 --    30 jours et toujours sans accord. Appelee chaque jour par le Cron
 --    (supabase/cron/rappels.sql) ; jamais par un client.
--- Le blocage du travail lui-meme est dans les fonctions corriger et
--- rendre-super (aucune reponse enregistree) et a l'ecran.
+-- 3. Blocage des ecritures : corriger et rendre-super refusent d'enregistrer,
+--    et un declencheur refuse toute autre ecriture du compte bloque (cartes,
+--    positionnement, messages, reservations, suivis, progression), meme par
+--    une fonction security definer (revue de securite du sprint C2).
+-- 4. Tant que le refus tient, l'adresse du parent est figee : sinon l'enfant
+--    la remplacait par la sienne et confirmait lui-meme (revue C2, H1).
 -- =============================================================================
 
 alter table profiles add column if not exists consentement_refuse_le timestamptz;
@@ -37,6 +41,11 @@ begin
   end if;
   if new.consentement_refuse_le is distinct from old.consentement_refuse_le then
     raise exception 'Le refus du consentement ne se modifie pas depuis le client'
+      using errcode = 'insufficient_privilege';
+  end if;
+  if old.consentement_refuse_le is not null and old.consentement_parental_at is null
+     and new.email_parent is distinct from old.email_parent then
+    raise exception 'Le refus du consentement fige l adresse du parent'
       using errcode = 'insufficient_privilege';
   end if;
   return new;
@@ -75,3 +84,44 @@ end;
 $$;
 
 revoke execute on function supprimer_comptes_refuses() from public, anon, authenticated;
+
+-- --- 3. Aucune ecriture pour un compte bloque ---------------------------------------
+
+-- Le compte vise par la ligne (colonne donnee en argument) a-t-il un refus ?
+create or replace function refuser_ecriture_si_bloque()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  cible uuid := (to_jsonb(new) ->> tg_argv[0])::uuid;
+begin
+  if cible is not null and exists (
+    select 1 from profiles p
+    where p.id = cible and p.consentement_refuse_le is not null and p.consentement_parental_at is null
+  ) then
+    raise exception 'Compte bloque : le parent a refuse le consentement'
+      using errcode = 'insufficient_privilege';
+  end if;
+  return new;
+end;
+$$;
+
+revoke execute on function refuser_ecriture_si_bloque() from public, anon, authenticated;
+
+do $$
+declare
+  t record;
+begin
+  for t in select * from (values
+    ('flashcard_progress', 'user_id'), ('placement_results', 'user_id'), ('placement_reponses', 'user_id'),
+    ('skill_progress', 'user_id'), ('exercise_attempts', 'user_id'), ('super_attempts', 'user_id'),
+    ('messages_suivi', 'auteur_id'), ('bookings', 'eleve_id'), ('suivis', 'eleve_id')
+  ) as v(nom, colonne) loop
+    execute format('drop trigger if exists bloque_si_refus on %I', t.nom);
+    execute format(
+      'create trigger bloque_si_refus before insert or update on %I for each row execute function refuser_ecriture_si_bloque(%L)',
+      t.nom, t.colonne);
+  end loop;
+end $$;

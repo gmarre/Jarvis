@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { Button, ButtonLink } from '@/components/ui/Button'
+import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Notice } from '@/components/ui/Misc'
 import { dateSuppression } from '@/lib/consentement'
@@ -11,7 +11,7 @@ import { useAuthenticatedSession } from '@/state/session'
 // decision du 25 octobre 2026). Il remplace tout l'espace de travail, sauf
 // /profil : sans accord, le travail n'est plus enregistre (le serveur le
 // refuse), et le compte sera supprime au bout de 30 jours. L'eleve peut
-// renvoyer la demande, ou corriger l'adresse de son parent.
+// renvoyer la demande au parent qui a refuse ; l'adresse est figee (revue C2).
 
 export function ConsentementRefuse() {
   const { session, demanderConsentement, signOut } = useAuthenticatedSession()
@@ -42,8 +42,8 @@ export function ConsentementRefuse() {
           {suppression && (
             <>
               {' '}
-              Sans accord d'ici le <span className="font-semibold text-ink">{formatDateLong(suppression.toISOString())}</span>,
-              ton compte sera supprimé avec toutes ses données.
+              Sans accord, ton compte sera supprimé avec toutes ses données à partir du{' '}
+              <span className="font-semibold text-ink">{formatDateLong(suppression.toISOString())}</span>.
             </>
           )}
         </p>
@@ -69,9 +69,6 @@ export function ConsentementRefuse() {
               {envoi.etat === 'envoi' ? 'Envoi…' : `Renvoyer la demande à ${profile.email_parent}`}
             </Button>
           )}
-          <ButtonLink to="/profil" variant="secondary">
-            Changer l'adresse de mon parent
-          </ButtonLink>
           <Button variant="secondary" onClick={() => void signOut()}>
             Me déconnecter
           </Button>
