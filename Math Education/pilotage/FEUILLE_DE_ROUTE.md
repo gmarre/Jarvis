@@ -1,6 +1,6 @@
 # Feuille de route, du sprint en cours jusqu'à la bêta
 
-> Mise à jour le 25 octobre 2026 (clôture de C1). Ordre validé par Gauthier : **bloc A (contenu, clos), puis B (mobile, B1 clos), puis C (application), puis D (sprint final)**. Sprints courts numérotés A1, A2… ; un sprint dure environ 2 semaines à 4 h par semaine. Le sprint en cours est détaillé dans `SPRINT.md` ; ce fichier ne garde que ce qui reste à faire.
+> Mise à jour le 26 octobre 2026 (clôture de C2). Ordre validé par Gauthier : **bloc A (contenu, clos), puis B (mobile, B1 clos), puis C (application), puis D (sprint final)**. Sprints courts numérotés A1, A2… ; un sprint dure environ 2 semaines à 4 h par semaine. Le sprint en cours est détaillé dans `SPRINT.md` ; ce fichier ne garde que ce qui reste à faire.
 
 ---
 
@@ -26,9 +26,7 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 
 ## Bloc C : application
 
-**C2 (en cours, voir `SPRINT.md`)** : refus du consentement, chemins trop longs, devoirs assignés, objectif de période et note privée.
-
-**C3** : page « Séance » en temps réel (Supabase Realtime, table `seance_etat`) ; bilan mensuel (dans l'application d'abord, par email après le bloc D) ; photo du profil professeur (stockage Supabase) ; Cron des rappels (`supabase/cron/rappels.sql`, `pg_cron`, `CRON_SECRET`), avec Gauthier.
+**C3 (en cours, voir `SPRINT.md`)** : page « Séance » en temps réel (Supabase Realtime, table `seance_etat`) ; bilan mensuel (dans l'application d'abord, par email après le bloc D) ; photo du profil professeur (stockage Supabase) ; Cron des rappels (`supabase/cron/rappels.sql`, `pg_cron`, `CRON_SECRET`), avec Gauthier.
 
 
 ---

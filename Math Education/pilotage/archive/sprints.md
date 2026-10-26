@@ -2,6 +2,15 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## C2. Élève, parent et suivi par le professeur (25 et 26 octobre 2026)
+
+- Refus du consentement (0026) : travail bloqué (écran, `corriger`, `rendre-super`, déclencheur sur 9 tables), adresse du parent figée, compte supprimé au bout de 30 jours par le Cron sauf accord, refus levé à 15 ans (décision de Gauthier).
+- Chemins très longs repliés (`fenetreDuChemin`) sur /parcours et à la fin du test de positionnement.
+- Devoirs, objectif de période, note privée (0027) : écrits par le prof d'un suivi actif ; devoirs et objectif lus par l'élève et le parent, note par ce prof seul ; le devoir ouvert fixe la priorité du plan du jour ; export des données complété.
+- Revue de sécurité indépendante : un mineur levait lui-même le refus (adresse remplacée par la sienne) ; écritures encore possibles hors correction ; ordre d'écriture d'`accord-parental` ; tout corrigé et testé (SQL 205 à 218).
+- Migrations 0026 et 0027 collées par Gauthier ; `accord-parental` v3, `corriger` v21, `rendre-super` v7 déployées (règle d'autorisation posée par Gauthier), identiques aux fichiers locaux ; blocage vérifié en ligne sur un compte temporaire ; 25 530 saisies identiques.
+- Reporté : suppression effective à 30 jours dès que le Cron est posé (C3) ; points bas de la revue (retrait d'un devoir après la fin du suivi, devoir déplacé vers un autre élève suivi).
+
 ## C1. Failles de sécurité du sprint 6 (25 octobre 2026)
 
 - Décisions de Gauthier : corrigés du parent limités aux exercices tentés par l'enfant ; réussite comptée du premier coup ou 24 h après le dernier échec ; 24 h entre deux passages d'un super exercice, sans-faute au tout premier passage.

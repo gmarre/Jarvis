@@ -65,9 +65,9 @@ React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (inst
 
 | Fonction | Version | JWT | Rôle |
 |---|---|---|---|
-| `corriger` | v20 | oui | correction (modes « exercice » et « positionnement » ; sans mode : relecteurs du contenu seulement), écrit tentative et progression ; réussite comptée du premier coup ou 24 h après un échec |
-| `rendre-super` | v6 | oui | corrige la copie d'un super exercice, écrit `super_attempts` et la progression ; 24 h entre deux passages, sans-faute au tout premier |
-| `accord-parental` | déployée | non | consentement et modifications de profil d'un mineur |
+| `corriger` | v21 | oui | correction (modes « exercice » et « positionnement » ; sans mode : relecteurs du contenu seulement), écrit tentative et progression ; réussite comptée du premier coup ou 24 h après un échec |
+| `rendre-super` | v7 | oui | corrige la copie d'un super exercice, écrit `super_attempts` et la progression ; 24 h entre deux passages, sans-faute au tout premier |
+| `accord-parental` | v3 | non | consentement et modifications de profil d'un mineur |
 | `rapport-hebdo` | v1 | non | résumé du dimanche au parent (`CRON_SECRET`) |
 | `rappel-revision` | v1 | non | rappels de travail par email (`RESEND_*`, `APP_URL`, `CRON_SECRET`) |
 | `supprimer-compte` | v1 | oui | suppression définitive (mot SUPPRIMER) |
