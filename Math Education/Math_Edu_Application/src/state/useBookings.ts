@@ -85,6 +85,8 @@ export interface EnrichedSlot {
   teacher: Teacher
   isFull: boolean
   isBooked: boolean
+  /** Cours commence ou passe : on ne s'y inscrit plus (migration 0032). */
+  isStarted: boolean
   /** Le creneau couvre un domaine ou l'eleve a une lacune. */
   matchesGaps: boolean
 }
@@ -94,6 +96,7 @@ export function useSlots(gapDomains: string[]): EnrichedSlot[] {
 
   return useMemo(() => {
     const bookedSlotIds = new Set(session?.bookings.map((b) => b.slot_id) ?? [])
+    const now = Date.now()
 
     // Aucun creneau n'est ecarte : le repli sur un professeur neutre garantit
     // qu'un creneau ouvert reste visible et reservable.
@@ -103,6 +106,7 @@ export function useSlots(gapDomains: string[]): EnrichedSlot[] {
         teacher: teacherFor(catalog, slot.prof_id),
         isFull: slot.places_prises >= slot.capacite,
         isBooked: bookedSlotIds.has(slot.id),
+        isStarted: new Date(slot.start_at).getTime() <= now,
         matchesGaps: slot.domaines.some((domain) => gapDomains.includes(domain)),
       }))
       .sort((a, b) => new Date(a.slot.start_at).getTime() - new Date(b.slot.start_at).getTime())

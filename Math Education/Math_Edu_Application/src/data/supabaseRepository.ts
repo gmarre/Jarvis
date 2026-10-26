@@ -207,6 +207,9 @@ function erreur(operation: string, cause: PostgrestError | Error | null): Reposi
       true,
     )
   }
+  if (cause.message?.includes('Cours deja commence')) {
+    return new RepositoryError('Ce cours a déjà commencé : l’inscription est fermée.', cause, true)
+  }
   // Seule la reservation a une contrainte d'unicite qui parle a l'eleve
   // (slot_id, eleve_id). Ailleurs, un doublon reste une erreur technique.
   if (code === '23505' && operation === 'Reservation') {

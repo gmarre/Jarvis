@@ -466,6 +466,10 @@ export const mockRepository: DataRepository = {
     const cat = catalogueCourant()
     const slot = cat.slots.find((s) => s.id === slotId)
     if (!slot) throw new RepositoryError('Creneau introuvable.')
+    // Meme refus que la migration 0032 : on ne s'inscrit pas a un cours commence.
+    if (new Date(slot.start_at).getTime() <= Date.now()) {
+      throw new RepositoryError('Ce cours a déjà commencé : l’inscription est fermée.', undefined, true)
+    }
     // Meme refus que le trigger SQL : la capacite est une regle, pas un affichage.
     if (slot.places_prises >= slot.capacite) {
       throw new RepositoryError(

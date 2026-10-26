@@ -311,11 +311,29 @@ describe('mutations granulaires', () => {
   })
 })
 
+/** Les creneaux de demonstration commencent aussi plus tot dans la journee. */
+const aVenir = (debut: string) => new Date(debut).getTime() > Date.now()
+
 describe('reservations', () => {
+  it('refuse un cours deja commence', async () => {
+    await mockRepository.signUp(INSCRIPTION)
+    const { slots } = await mockRepository.getCatalog()
+    const libre = slots.find((s) => s.places_prises < s.capacite && aVenir(s.start_at))
+    if (!libre) throw new Error('Aucun creneau libre')
+    // Une minute apres son debut, le meme creneau n'accepte plus d'inscription.
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(libre.start_at).getTime() + 60_000)
+    try {
+      await expect(mockRepository.createBooking(libre.id, null)).rejects.toThrow('déjà commencé')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('reserve un creneau et compte la place prise', async () => {
     await mockRepository.signUp(INSCRIPTION)
     const { slots } = await mockRepository.getCatalog()
-    const libre = slots.find((s) => s.places_prises < s.capacite)
+    const libre = slots.find((s) => s.places_prises < s.capacite && aVenir(s.start_at))
     if (!libre) throw new Error('Aucun creneau libre dans les donnees factices')
 
     const booking = await mockRepository.createBooking(libre.id, 'C003')
@@ -331,7 +349,7 @@ describe('reservations', () => {
   it('refuse de reserver deux fois le meme creneau', async () => {
     await mockRepository.signUp(INSCRIPTION)
     const { slots } = await mockRepository.getCatalog()
-    const libre = slots.find((s) => s.places_prises < s.capacite)
+    const libre = slots.find((s) => s.places_prises < s.capacite && aVenir(s.start_at))
     if (!libre) throw new Error('Aucun creneau libre')
 
     await mockRepository.createBooking(libre.id, null)
@@ -366,7 +384,7 @@ describe('reservations', () => {
   it('libere la place a l annulation', async () => {
     await mockRepository.signUp(INSCRIPTION)
     const { slots } = await mockRepository.getCatalog()
-    const libre = slots.find((s) => s.places_prises < s.capacite)
+    const libre = slots.find((s) => s.places_prises < s.capacite && aVenir(s.start_at))
     if (!libre) throw new Error('Aucun creneau libre')
 
     const booking = await mockRepository.createBooking(libre.id, null)

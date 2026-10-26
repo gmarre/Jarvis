@@ -440,6 +440,10 @@ export default function SchedulePage() {
                         Annuler (gratuit jusqu'à 24h avant)
                       </button>
                     </>
+                  ) : selected.isStarted ? (
+                    <Button variant="disabled" fullWidth disabled>
+                      Cours commencé : inscription fermée
+                    </Button>
                   ) : selected.isFull ? (
                     <Button variant="disabled" fullWidth disabled>
                       Complet
@@ -620,7 +624,8 @@ function SlotRow({
           </button>
         </div>
       ) : (
-        !item.isFull && (
+        !item.isFull &&
+        !item.isStarted && (
           <Button variant="dark" size="sm" onClick={onBook} className="shrink-0">
             Réserver
           </Button>
