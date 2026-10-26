@@ -45,6 +45,8 @@ import {
   estEleve,
   fenetreDe,
   lireLigne,
+  MESSAGE_REFUS,
+  travailBloque,
 } from '../_shared/progression.ts'
 import {
   checkAnswer,
@@ -204,6 +206,7 @@ Deno.serve(async (requete) => {
     if (!(await estEleve(admin, userId))) {
       return repondre(403, { erreur: 'Seul un compte élève enregistre ses réponses' })
     }
+    if (await travailBloque(admin, userId)) return repondre(403, { erreur: MESSAGE_REFUS })
 
     if (mode === 'positionnement') {
       const { error: erreurPos } = await admin.from('placement_reponses').insert({

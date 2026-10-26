@@ -126,6 +126,7 @@ function profileFromSignUp(input: SignUpInput): Profile {
     date_naissance: null,
     email_parent: null,
     consentement_parental_at: null,
+    consentement_refuse_le: null,
     // Inscription par email : le role vient du formulaire, il est fixe.
     role_choisi_le: now,
     cree_le: now,

@@ -29,6 +29,22 @@ export async function estEleve(admin: Client, userId: string): Promise<boolean> 
   return data?.role === 'eleve'
 }
 
+/**
+ * Le parent a refuse le consentement (migration 0026) : aucun travail n'est
+ * enregistre, le compte sera supprime au bout de 30 jours sauf accord.
+ */
+export async function travailBloque(admin: Client, userId: string): Promise<boolean> {
+  const { data, error } = await admin
+    .from('profiles')
+    .select('consentement_refuse_le, consentement_parental_at')
+    .eq('id', userId)
+    .maybeSingle()
+  if (error) throw new ErreurProgression(`Lecture du consentement : ${error.message}`)
+  return Boolean(data?.consentement_refuse_le) && !data?.consentement_parental_at
+}
+
+export const MESSAGE_REFUS = 'Ton parent a refusé son accord : tes réponses ne sont pas enregistrées.'
+
 /** Ligne de progression d'une competence, vide si l'eleve ne l'a jamais travaillee. */
 export async function lireLigne(admin: Client, userId: string, skillId: string): Promise<LigneProgres> {
   const { data, error } = await admin

@@ -309,9 +309,10 @@ async function confirmer(demande: Demande): Promise<Response> {
   if (demande.type === 'consentement') {
     const { error } = await admin.from('parent_links').update({ confirme_le: maintenant }).eq('id', demande.id)
     if (error) return repondre(500, { erreur: error.message })
+    // Un accord donne apres un refus leve le blocage (migration 0026).
     const { error: erreurProfil } = await admin
       .from('profiles')
-      .update({ consentement_parental_at: maintenant })
+      .update({ consentement_parental_at: maintenant, consentement_refuse_le: null })
       .eq('id', demande.eleve_id)
     if (erreurProfil) return repondre(500, { erreur: erreurProfil.message })
     return repondre(200, { etat: 'confirme' })
@@ -348,8 +349,16 @@ async function refuser(demande: Demande): Promise<Response> {
   if (demande.etat !== 'en_attente') return repondre(200, { etat: demande.etat })
   const maintenant = new Date().toISOString()
   if (demande.type === 'consentement') {
-    // Le lien est clos ; le compte reste en attente d'accord.
+    // Le lien est clos et le compte bloque ; il sera supprime au bout de
+    // 30 jours sauf accord donne d'ici la (migration 0026, decision du
+    // 25 octobre 2026). L'enfant peut renvoyer la demande a son parent.
     await admin.from('parent_links').update({ expire_le: maintenant }).eq('id', demande.id)
+    const { error } = await admin
+      .from('profiles')
+      .update({ consentement_refuse_le: maintenant })
+      .eq('id', demande.eleve_id)
+      .is('consentement_parental_at', null)
+    if (error) return repondre(500, { erreur: error.message })
   } else {
     await admin.from('modifications_profil').update({ annule_le: maintenant }).eq('id', demande.id)
   }

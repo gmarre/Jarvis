@@ -159,6 +159,7 @@ describe('isProfileComplete', () => {
     date_naissance: '2015-04-02',
     email_parent: null,
     consentement_parental_at: null,
+    consentement_refuse_le: null,
     role_choisi_le: null,
     cree_le: new Date().toISOString(),
     partage_progression_prof: true,

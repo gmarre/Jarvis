@@ -70,6 +70,7 @@ interface LigneProfil {
   date_naissance: string | null
   email_parent: string | null
   consentement_parental_at: string | null
+  consentement_refuse_le?: string | null
   role_choisi_le: string | null
   partage_progression_prof: boolean
   resume_hebdo_parent: boolean
@@ -92,6 +93,8 @@ function versProfil(ligne: LigneProfil): Profile {
     date_naissance: ligne.date_naissance,
     email_parent: ligne.email_parent,
     consentement_parental_at: ligne.consentement_parental_at,
+    // Absente tant que la migration 0026 n'est pas appliquee.
+    consentement_refuse_le: ligne.consentement_refuse_le ?? null,
     // Absente tant que la migration 0010 n'est pas appliquee : on la traite
     // comme un role deja choisi, ce qui laisse l'ecran tel qu'avant.
     role_choisi_le: ligne.role_choisi_le === undefined ? ligne.cree_le : ligne.role_choisi_le,

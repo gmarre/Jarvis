@@ -7,7 +7,7 @@
 ## Reste à faire
 
 - [x] Arbitrages d'ouverture : séance en temps réel, devoirs, bilan mensuel, objectif et note privée retenus ; refus du parent : blocage puis suppression à 30 jours (25/10).
-- [ ] **Refus du consentement** : travail bloqué dès le refus (écran qui l'explique), suppression du compte au bout de 30 jours sauf nouvel accord ; migration, tests SQL.
+- [x] **Refus du consentement** (code) : migration 0026 (colonne protégée, `supprimer_comptes_refuses`, tests SQL 205 à 208), `accord-parental`, `corriger` et `rendre-super` refusent le travail, écran de blocage (sauf /profil), texte du parent, tâche quotidienne dans `cron/rappels.sql`. Mise en ligne en fin de C2 : 0026 AVANT les fonctions (sinon `corriger` casse). La suppression n'a lieu qu'une fois le Cron posé (C3, avant la bêta).
 - [ ] **Chemins trop longs** : n'afficher que les prochaines étapes (jusqu'à 90 compétences aujourd'hui).
 - [ ] **Devoirs assignés** : le professeur choisit des compétences et une échéance pour un élève suivi ; elles passent en tête du plan du jour ; migration, RLS, tests.
 - [ ] **Objectif de période et note privée** : objectif fixé ensemble, visible de l'élève, du parent et du professeur ; note visible du seul professeur ; migration, RLS, tests.

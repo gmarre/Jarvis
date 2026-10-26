@@ -1,5 +1,6 @@
 -- =============================================================================
--- Cron des rappels de travail (sprint 2) et du rapport hebdomadaire (sprint 4). A coller APRES les
+-- Cron des rappels de travail (sprint 2), du rapport hebdomadaire (sprint 4) et de la
+-- suppression des comptes refuses (sprint C2, migration 0026). A coller APRES les
 -- migrations 0017 et 0019, dans Supabase : SQL Editor -> New query -> Run. Rejouable.
 --
 -- Pas une migration : pg_cron n'existe pas dans les tests (PGlite), et
@@ -77,3 +78,18 @@ select cron.schedule(
   );
   $job$
 );
+
+-- -----------------------------------------------------------------------------
+-- Comptes dont le parent a refuse le consentement (migration 0026) : supprimes
+-- chaque jour a 3 h UTC, 30 jours apres le refus, sauf accord donne entre-temps.
+-- Appel SQL direct : aucune fonction en ligne, aucun secret.
+-- -----------------------------------------------------------------------------
+
+do $$
+begin
+  if exists (select 1 from cron.job where jobname = 'comptes-refuses') then
+    perform cron.unschedule('comptes-refuses');
+  end if;
+end $$;
+
+select cron.schedule('comptes-refuses', '0 3 * * *', $job$ select supprimer_comptes_refuses(); $job$);

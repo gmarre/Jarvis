@@ -2,8 +2,10 @@ import { Suspense, lazy, type ReactNode } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 import { LoadingScreen } from '@/components/ui/Misc'
+import { ConsentementRefuse } from '@/components/compte/ConsentementRefuse'
 import { SyncErrorBanner } from '@/components/layout/SyncErrorBanner'
 import { isProfileComplete } from '@/data'
+import { travailBloque } from '@/lib/consentement'
 import { useProgrammationNotifications } from '@/state/notifications'
 import { useSession } from '@/state/session'
 import type { UserRole } from '@/types/domain'
@@ -70,6 +72,11 @@ function RequireAuth({ roles, children }: { roles?: UserRole[]; children: ReactN
   }
   if (roles && !roles.includes(session.profile.role)) {
     return <Navigate to={homeFor(session.profile.role)} replace />
+  }
+  // Parent qui a refuse le consentement (0026) : plus d'espace de travail,
+  // seulement /profil pour corriger son adresse.
+  if (travailBloque(session.profile) && location.pathname !== '/profil') {
+    return <ConsentementRefuse />
   }
   return <>{children}</>
 }

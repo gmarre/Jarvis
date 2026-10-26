@@ -18,6 +18,8 @@ export interface Profile {
   email_parent: string | null
   /** Null tant que le parent n'a pas confirme (RGPD mineurs, < 15 ans). */
   consentement_parental_at: string | null
+  /** Le parent a refuse le consentement (migration 0026) : travail bloque, compte supprime a 30 jours. */
+  consentement_refuse_le: string | null
   /**
    * Moment ou le role a ete fixe (migration 0010). Null : compte Google qui
    * n'a pas encore complete son profil, il peut encore choisir son role, une fois.

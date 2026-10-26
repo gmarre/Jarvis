@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import { Notice } from '@/components/ui/Misc'
 import { needsParentalConsent } from '@/lib/age'
+import { dateSuppression } from '@/lib/consentement'
 import { formatDateLong } from '@/lib/format'
 import { useAuthenticatedSession } from '@/state/session'
 
@@ -36,6 +37,9 @@ export function ConsentementNotice({
 
   if (!needsParentalConsent(profile.role, profile.date_naissance ?? '')) return null
 
+  // Refus du parent (0026) : le meme bouton renvoie la demande.
+  const suppression = dateSuppression(profile)
+
   if (!profile.email_parent) {
     return (
       <Notice tone="progress" icon="!" className={className}>
@@ -59,8 +63,18 @@ export function ConsentementNotice({
 
   return (
     <Notice tone="progress" icon="!" className={className}>
-      En attente de l'accord de {profile.email_parent}. Tu peux travailler normalement en
-      attendant.{' '}
+      {suppression ? (
+        <>
+          Ton parent a refusé son accord : ton travail n'est plus enregistré, et ton
+          compte sera supprimé le {formatDateLong(suppression.toISOString())} sans accord d'ici là.
+          Corrige son adresse ci-dessous si besoin.{' '}
+        </>
+      ) : (
+        <>
+          En attente de l'accord de {profile.email_parent}. Tu peux travailler normalement en
+          attendant.{' '}
+        </>
+      )}
       {envoi.etat === 'envoye' ? (
         <span className="font-semibold">Email renvoyé à {envoi.a}.</span>
       ) : (

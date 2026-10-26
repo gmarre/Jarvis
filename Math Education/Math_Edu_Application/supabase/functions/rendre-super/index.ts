@@ -22,7 +22,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2'
 
 import { checkAnswer, versExerciceACorriger, type Correction, type LigneACorriger } from '../_shared/correction.ts'
 import { apresPassageSuper, bilanSuper, prochainPassage, sansFauteDuPassage } from '../_shared/maitrise.ts'
-import { ecrireLigne, ErreurProgression, estEleve, lireLigne } from '../_shared/progression.ts'
+import { ecrireLigne, ErreurProgression, estEleve, lireLigne, MESSAGE_REFUS, travailBloque } from '../_shared/progression.ts'
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -101,6 +101,7 @@ Deno.serve(async (requete) => {
     if (!(await estEleve(admin, userId))) {
       return repondre(403, { erreur: 'Seul un compte élève rend un super exercice' })
     }
+    if (await travailBloque(admin, userId)) return repondre(403, { erreur: MESSAGE_REFUS })
 
     // 24 h au moins entre deux passages : au second, l'eleve a vu les corriges
     // (revue de securite du sprint 6, decision du 25 octobre 2026).
