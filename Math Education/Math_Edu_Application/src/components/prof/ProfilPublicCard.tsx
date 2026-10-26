@@ -13,7 +13,8 @@ import type { ProfilProf } from '@/types/domain'
 
 // Profil public du professeur (sprint 3, point 3 ; migration 0018) : ce que
 // l'eleve lit avant de reserver, en touchant l'icone du professeur. Photo
-// depuis le sprint C3 (migration 0028), reduite avant l'envoi (lib/photo.ts).
+// depuis le sprint C3 (migration 0028), reduite avant l'envoi (lib/photo.ts),
+// visible des eleves une fois validee par l'administrateur (0031).
 
 const NIVEAUX = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e']
 
@@ -100,7 +101,7 @@ export function ProfilPublicCard() {
               photoEnCours && 'pointer-events-none opacity-60',
             )}
           >
-            {photoEnCours ? 'Envoi…' : moi?.photo_url ? 'Changer la photo' : 'Ajouter une photo'}
+            {photoEnCours ? 'Envoi…' : moi?.photo_url || moi?.photo_attente_url ? 'Changer la photo' : 'Ajouter une photo'}
             <input
               type="file"
               accept="image/*"
@@ -112,13 +113,13 @@ export function ProfilPublicCard() {
                 if (fichier) {
                   void changerPhoto(
                     async () => repository.envoyerPhotoProf(await reduirePhoto(fichier)),
-                    'Photo enregistrée.',
+                    'Photo envoyée : elle sera visible des élèves une fois validée par l’équipe.',
                   )
                 }
               }}
             />
           </label>
-          {moi?.photo_url && (
+          {(moi?.photo_url || moi?.photo_attente_url) && (
             <Button
               size="sm"
               variant="secondary"
@@ -129,6 +130,15 @@ export function ProfilPublicCard() {
             </Button>
           )}
         </div>
+        {moi?.photo_attente_url && (
+          <div className="flex w-full items-center gap-3 rounded-xl bg-progress-50 p-3">
+            <Avatar initials="" photo={moi.photo_attente_url} size="lg" />
+            <p className="text-[12.5px] leading-relaxed text-progress-700">
+              Nouvelle photo en attente de validation par l’équipe. D’ici là, les élèves voient{' '}
+              {moi.photo_url ? 'l’ancienne' : 'tes initiales'}.
+            </p>
+          </div>
+        )}
         {retourPhoto && <Notice tone={retourPhoto.ton} className="w-full">{retourPhoto.texte}</Notice>}
       </div>
       <div className="flex flex-col gap-3">

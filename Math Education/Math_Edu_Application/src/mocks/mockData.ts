@@ -140,6 +140,7 @@ export const teachers: Teacher[] = [
     niveaux: ['6e', '5e', '4e', '3e'],
     verifie: true,
     photo_url: null,
+    photo_attente_url: null,
   },
   {
     id: 'prof-sarah',
@@ -154,6 +155,7 @@ export const teachers: Teacher[] = [
     niveaux: ['CM1', 'CM2', '6e'],
     verifie: true,
     photo_url: null,
+    photo_attente_url: null,
   },
   {
     id: 'prof-ines',
@@ -168,6 +170,7 @@ export const teachers: Teacher[] = [
     niveaux: ['5e', '4e'],
     verifie: true,
     photo_url: null,
+    photo_attente_url: null,
   },
 ]
 

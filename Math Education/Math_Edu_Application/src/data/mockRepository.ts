@@ -680,14 +680,23 @@ export const mockRepository: DataRepository = {
       lecteur.readAsDataURL(photo)
     })
     const cat = catalogueCourant()
-    catalogue = { ...cat, teachers: cat.teachers.map((t) => (t.id === session.profile.id ? { ...t, photo_url: url } : t)) }
+    // Comme en ligne, elle attend la validation de l'administrateur.
+    catalogue = {
+      ...cat,
+      teachers: cat.teachers.map((t) => (t.id === session.profile.id ? { ...t, photo_attente_url: url } : t)),
+    }
     persister()
   },
 
   async retirerPhotoProf() {
     const session = exigerSession()
     const cat = catalogueCourant()
-    catalogue = { ...cat, teachers: cat.teachers.map((t) => (t.id === session.profile.id ? { ...t, photo_url: null } : t)) }
+    catalogue = {
+      ...cat,
+      teachers: cat.teachers.map((t) =>
+        t.id === session.profile.id ? { ...t, photo_url: null, photo_attente_url: null } : t,
+      ),
+    }
     persister()
     await wait(undefined)
   },

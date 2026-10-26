@@ -247,8 +247,10 @@ export interface Teacher {
   niveaux: string[]
   /** Verifie par l'administrateur : seul un professeur verifie est visible des eleves. */
   verifie: boolean
-  /** Adresse publique de la photo (migration 0028), null sans photo. */
+  /** Adresse publique de la photo validee par l'administrateur (0028, 0031), null sans photo. */
   photo_url: string | null
+  /** Photo envoyee, en attente de validation (0031) : montree au seul professeur. */
+  photo_attente_url: string | null
 }
 
 /** Ce que le professeur ecrit de son profil public. */

@@ -64,4 +64,32 @@ reset role;
 select 'TEST 234 un professeur non verifie ne pousse rien en seance' as test,
        ((select count(*) from seances_direct where slot_id = 'c0300000-0000-0000-0000-000000000001') = 0) as ok;
 
+-- --- Photo validee par l'administrateur (0031) -----------------------------------------
+
+set role authenticated;
+set request.jwt.claim.role = 'authenticated';
+set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+update teachers set photo_attente = '11111111-1111-1111-1111-111111111111/5.jpg',
+                    photo_chemin = '11111111-1111-1111-1111-111111111111/5.jpg'
+ where id = '11111111-1111-1111-1111-111111111111';
+reset role;
+select 'TEST 235 le professeur propose une photo, il ne la valide pas lui-meme' as test,
+       ((select photo_attente from teachers where id = '11111111-1111-1111-1111-111111111111')
+          = '11111111-1111-1111-1111-111111111111/5.jpg'
+        and (select photo_chemin from teachers where id = '11111111-1111-1111-1111-111111111111') is null) as ok;
+
+-- L'administrateur valide (SQL Editor, hors session) ; le professeur peut la retirer.
+update teachers set photo_chemin = photo_attente, photo_attente = null
+ where id = '11111111-1111-1111-1111-111111111111';
+select 'TEST 236a l administrateur valide la photo' as test,
+       ((select photo_chemin from teachers where id = '11111111-1111-1111-1111-111111111111')
+          = '11111111-1111-1111-1111-111111111111/5.jpg') as ok;
+set role authenticated;
+set request.jwt.claim.role = 'authenticated';
+set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+update teachers set photo_chemin = null where id = '11111111-1111-1111-1111-111111111111';
+reset role;
+select 'TEST 236 validee par l administrateur, retiree par le professeur' as test,
+       ((select photo_chemin from teachers where id = '11111111-1111-1111-1111-111111111111') is null) as ok;
+
 select 'TEST FIN 20 le fichier est alle jusqu au bout' as test, true as ok;

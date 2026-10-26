@@ -48,6 +48,7 @@ paths:
 ## Administration (SQL Editor ou tableau de bord, par Gauthier)
 
 - Vérifier un professeur : `update teachers set verifie_le = now() where id = (select id from profiles where email = '...');`
+- Valider la photo d'un professeur (0031) : la regarder d'abord (Storage, `photos-profs`, fichier de `photo_attente`), puis `update teachers set photo_chemin = photo_attente, photo_attente = null where id = (select id from profiles where email = '...');`. Photos en attente : `select p.email, t.photo_attente from teachers t join profiles p on p.id = t.id where t.photo_attente is not null;`
 - Lire les messages signalés : `select * from messages_suivi where signale_le is not null;`
 - Créer un compte déjà confirmé : Authentication, Add user, « Auto confirm ».
 - Inscrire un relecteur de contenu : `.claude/rules/contenu.md`, « Recette du contenu ».

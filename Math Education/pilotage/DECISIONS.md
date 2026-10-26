@@ -172,5 +172,8 @@
 - 26/10/2026 (Gauthier) : un élève qui a 15 ans avant la fin des 30 jours n'est plus bloqué ni supprimé, l'accord du parent n'étant plus requis.
 - 26/10/2026, ouverture de C3 (Gauthier) : séance en temps réel avec réponses vues en direct par le professeur (il pousse une carte mentale ou un exercice, chaque élève répond, le prof voit qui a juste ou faux) ; bilan mensuel en page « Mon mois » pour l'élève, son parent et ses professeurs (compétences acquises, jours de travail, contrôles réussis, devoirs faits), calculé à l'affichage, par email au bloc D.
 - 26/10/2026 (chef de projet) : une réponse donnée pendant une séance en direct ne compte pas dans la progression (le professeur explique en direct, l'élève n'est pas seul face à l'exercice) ; une seule réponse par élève et par envoi ; la séance s'ouvre 30 min avant le cours et se ferme 1 h après.
+- 26/10/2026 (Gauthier) : la photo d'un professeur n'est visible des élèves qu'une fois validée par l'administrateur, comme le profil (migration 0031).
+- 26/10/2026 (Gauthier) : un élève peut s'inscrire à un cours déjà commencé et entrer dans la séance en direct.
+- 26/10/2026 (Gauthier), test d'entrée : situer l'élève domaine par domaine en supposant qu'il sait, puis faire machine arrière pendant les exercices. Classe et âge demandés dès le départ ; au moins une question par domaine ; pour un élève de 6e, d'abord une compétence de CM2, puis de 6e si c'est juste, ou de CM1 sur le même chemin si c'est faux ; deux questions au plus par domaine ; jamais plus de deux classes sous la sienne (jamais de CP pour un 6e) ; ce qui est en dessous est supposé acquis. Sprint C4.
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.

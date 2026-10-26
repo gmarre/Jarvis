@@ -19,21 +19,21 @@ insert into storage.objects (bucket_id, name)
 values ('photos-profs', '22222222-2222-2222-2222-222222222222/1761480000000.jpg');
 \set ON_ERROR_STOP on
 
-update teachers set photo_chemin = '11111111-1111-1111-1111-111111111111/1761480000000.jpg'
+update teachers set photo_attente = '11111111-1111-1111-1111-111111111111/1761480000000.jpg'
  where id = '11111111-1111-1111-1111-111111111111';
 
 \echo '--- Le chemin de la photo pointe dans son propre dossier ---'
 \set ON_ERROR_STOP off
-update teachers set photo_chemin = '22222222-2222-2222-2222-222222222222/1761480000000.jpg'
+update teachers set photo_attente = '22222222-2222-2222-2222-222222222222/1761480000000.jpg'
  where id = '11111111-1111-1111-1111-111111111111';
-update teachers set photo_chemin = '11111111-1111-1111-1111-111111111111/../autre.jpg'
+update teachers set photo_attente = '11111111-1111-1111-1111-111111111111/../autre.jpg'
  where id = '11111111-1111-1111-1111-111111111111';
 \set ON_ERROR_STOP on
 reset role;
 
 select 'TEST 219 le professeur depose sa photo dans son dossier, pas ailleurs' as test,
        ((select count(*) from storage.objects where bucket_id = 'photos-profs') = 1
-        and (select photo_chemin from teachers where id = '11111111-1111-1111-1111-111111111111')
+        and (select photo_attente from teachers where id = '11111111-1111-1111-1111-111111111111')
             = '11111111-1111-1111-1111-111111111111/1761480000000.jpg') as ok;
 
 \echo '--- Un eleve ne depose pas de photo, meme dans son dossier ---'
