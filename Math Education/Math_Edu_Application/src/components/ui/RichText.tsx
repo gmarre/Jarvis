@@ -11,6 +11,11 @@ import { cn } from '@/lib/cn'
 
 const TOKEN = /(\$\$[^$]+\$\$|\$[^$]+\$|\*\*[^*]+\*\*|`[^`]+`)/g
 
+/** Le texte tel quel, sans balise possible : il part dans innerHTML. */
+function echapper(texte: string): string {
+  return texte.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string)
+}
+
 function renderMath(tex: string, displayMode: boolean): string {
   try {
     return katex.renderToString(tex, {
@@ -18,10 +23,15 @@ function renderMath(tex: string, displayMode: boolean): string {
       throwOnError: false,
       strict: false,
       output: 'html',
+      // Une macro recursive (\def\a{\a}) ne doit pas epuiser la pile.
+      maxExpand: 200,
     })
   } catch {
     // Une formule cassee ne doit jamais faire tomber un ecran devant un eleve.
-    return tex
+    // Echappee : RichText affiche aussi des textes tapes par un eleve (seance
+    // en direct), et une exception de KaTeX ne doit pas ouvrir une injection
+    // de HTML (revue de securite du sprint C3).
+    return echapper(tex)
   }
 }
 

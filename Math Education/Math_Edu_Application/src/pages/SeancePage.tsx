@@ -186,9 +186,8 @@ function VueProf({
                   <span className="min-w-[90px] text-[13px] font-semibold text-ink">{l.prenom}</span>
                   {l.reponse ? (
                     <>
-                      <span className="flex-1 text-[13px] text-ink-soft">
-                        <RichText as="inline">{l.reponse.texte}</RichText>
-                      </span>
+                      {/* Tapee par l'eleve : du texte, jamais rendu en HTML. */}
+                      <span className="flex-1 break-words text-[13px] text-ink-soft">{l.reponse.texte}</span>
                       <Badge tone={l.reponse.juste ? 'mastered' : 'wrong'}>{l.reponse.juste ? 'Juste' : 'Faux'}</Badge>
                     </>
                   ) : (

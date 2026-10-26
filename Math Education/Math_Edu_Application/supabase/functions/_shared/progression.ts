@@ -84,10 +84,11 @@ export async function fenetreDe(admin: Client, skillId: string): Promise<number>
 /**
  * Dernier echec de l'eleve sur cet exercice (ISO), ou null : une reussite trop
  * proche ne compte pas. Le test de positionnement compte aussi : il montre ses
- * corriges a la fin (revue de securite du sprint C1).
+ * corriges a la fin (revue de securite du sprint C1). La seance en direct
+ * aussi : elle montre le corrige aussitot (revue de securite du sprint C3).
  */
 export async function dernierEchecSur(admin: Client, userId: string, exerciseId: string): Promise<string | null> {
-  const [exercices, positionnement] = await Promise.all([
+  const [exercices, positionnement, seance] = await Promise.all([
     admin
       .from('exercise_attempts')
       .select('created_at')
@@ -104,10 +105,18 @@ export async function dernierEchecSur(admin: Client, userId: string, exerciseId:
       .eq('juste', false)
       .order('created_at', { ascending: false })
       .limit(1),
+    admin
+      .from('seance_reponses')
+      .select('created_at:cree_le')
+      .eq('eleve_id', userId)
+      .eq('exercise_id', exerciseId)
+      .eq('juste', false)
+      .order('cree_le', { ascending: false })
+      .limit(1),
   ])
-  const erreur = exercices.error ?? positionnement.error
+  const erreur = exercices.error ?? positionnement.error ?? seance.error
   if (erreur) throw new ErreurProgression(`Lecture des tentatives : ${erreur.message}`)
-  const dates = [...(exercices.data ?? []), ...(positionnement.data ?? [])].map((d) => (d as { created_at: string }).created_at)
+  const dates = [...(exercices.data ?? []), ...(positionnement.data ?? []), ...(seance.data ?? [])].map((d) => (d as { created_at: string }).created_at)
   return dates.length === 0 ? null : dates.reduce((a, b) => (new Date(a) > new Date(b) ? a : b))
 }
 

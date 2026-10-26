@@ -55,6 +55,7 @@ const FICHIERS_DE_TEST = [
   ['Devoirs, objectif, note privee', '17_devoirs_objectifs_notes.sql'],
   ['Photo du professeur, secret du Cron', '18_photo_prof_secret_cron.sql'],
   ['Seance en temps reel', '19_seance_direct.sql'],
+  ['Revue de securite C3', '20_revue_securite_c3.sql'],
 ]
 
 /**
