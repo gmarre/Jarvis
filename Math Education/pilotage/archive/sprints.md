@@ -2,6 +2,17 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## C3. Séance en temps réel, bilan mensuel, photo, Cron (26 octobre 2026)
+
+- Cron posé par Gauthier (rappels, rapport du dimanche, comptes refusés) ; secret désormais tiré et vérifié par la base (0028, `verifier_secret_cron`), l'ancien apparaissait dans les journaux ; `rappel-revision` et `rapport-hebdo` v3.
+- Carte « Mon mois » pour l'élève, le parent et le professeur (`lib/bilanMois`).
+- Photo du professeur (0028) : bucket public, réduite à 400 px dans le navigateur, visible des élèves après validation de l'administrateur (0031, décision de Gauthier).
+- Séance en direct (0029) : le prof montre une carte ou envoie un exercice, les inscrits répondent, le serveur corrige (`corriger` mode « seance », v25), le prof voit juste ou faux par Supabase Realtime ; hors progression ; ouverte de 30 min avant à 1 h après.
+- Revue de sécurité indépendante : XSS par une formule qui faisait planter KaTeX (réponse d'élève chez le prof), corrigé de séance qui contournait les 24 h, dépôt de photos par n'importe quel compte, séance d'un prof non vérifié ; tout corrigé (0030, TEST 232 à 234). Inscription fermée au début du cours (0032, décision de Gauthier).
+- Migrations 0028 à 0032 collées et vérifiées en base ; tests : 502 unitaires, SQL jusqu'à 237, 8 parcours. Le lanceur SQL compte désormais un résultat vide comme un échec (un test ne prouvait rien).
+- Reporté : tests manuels n° 23 et 24 (à deux comptes, en ligne) ; vérifier le premier passage de la tâche « comptes refusés » (3 h UTC) ; suppression de `CRON_SECRET` par Gauthier.
+- Leçon : écrire les antislashs (LaTeX, regex) par script avec `chr(92)`, les heredocs Python les transforment.
+
 ## C2. Élève, parent et suivi par le professeur (25 et 26 octobre 2026)
 
 - Refus du consentement (0026) : travail bloqué (écran, `corriger`, `rendre-super`, déclencheur sur 9 tables), adresse du parent figée, compte supprimé au bout de 30 jours par le Cron sauf accord, refus levé à 15 ans (décision de Gauthier).
