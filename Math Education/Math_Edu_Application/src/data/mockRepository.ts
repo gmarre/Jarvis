@@ -660,6 +660,28 @@ export const mockRepository: DataRepository = {
     await wait(undefined)
   },
 
+  async envoyerPhotoProf(photo) {
+    const session = exigerSession()
+    // En demonstration, la photo reste dans le navigateur, en data URI.
+    const url = await new Promise<string>((ok, ko) => {
+      const lecteur = new FileReader()
+      lecteur.onload = () => ok(String(lecteur.result))
+      lecteur.onerror = () => ko(new RepositoryError('Lecture de la photo impossible'))
+      lecteur.readAsDataURL(photo)
+    })
+    const cat = catalogueCourant()
+    catalogue = { ...cat, teachers: cat.teachers.map((t) => (t.id === session.profile.id ? { ...t, photo_url: url } : t)) }
+    persister()
+  },
+
+  async retirerPhotoProf() {
+    const session = exigerSession()
+    const cat = catalogueCourant()
+    catalogue = { ...cat, teachers: cat.teachers.map((t) => (t.id === session.profile.id ? { ...t, photo_url: null } : t)) }
+    persister()
+    await wait(undefined)
+  },
+
   async getInscrits(slotId) {
     const session = exigerSession()
     // Demonstration : les inscrits sont les reservations simulees, nommees.

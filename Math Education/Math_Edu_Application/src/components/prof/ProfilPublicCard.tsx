@@ -5,14 +5,15 @@ import { repository, RepositoryError } from '@/data'
 import { Button } from '@/components/ui/Button'
 import { Card, CardTitle } from '@/components/ui/Card'
 import { Field, TextInput } from '@/components/ui/Field'
-import { Notice } from '@/components/ui/Misc'
+import { Avatar, Notice } from '@/components/ui/Misc'
 import { cn } from '@/lib/cn'
+import { reduirePhoto } from '@/lib/photo'
 import { useSession } from '@/state/session'
 import type { ProfilProf } from '@/types/domain'
 
 // Profil public du professeur (sprint 3, point 3 ; migration 0018) : ce que
-// l'eleve lit avant de reserver, en touchant l'icone du professeur. La photo
-// viendra avec le stockage de fichiers ; d'ici la, des initiales.
+// l'eleve lit avant de reserver, en touchant l'icone du professeur. Photo
+// depuis le sprint C3 (migration 0028), reduite avant l'envoi (lib/photo.ts).
 
 const NIVEAUX = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e']
 
@@ -28,6 +29,25 @@ export function ProfilPublicCard() {
   })
   const [enCours, setEnCours] = useState(false)
   const [retour, setRetour] = useState<{ ton: 'mastered' | 'progress'; texte: string } | null>(null)
+  const [photoEnCours, setPhotoEnCours] = useState(false)
+  const [retourPhoto, setRetourPhoto] = useState<{ ton: 'mastered' | 'progress'; texte: string } | null>(null)
+
+  async function changerPhoto(action: () => Promise<void>, reussite: string) {
+    setPhotoEnCours(true)
+    setRetourPhoto(null)
+    try {
+      await action()
+      await rechargerCatalogue()
+      setRetourPhoto({ ton: 'mastered', texte: reussite })
+    } catch (cause) {
+      setRetourPhoto({
+        ton: 'progress',
+        texte: cause instanceof Error ? cause.message : 'La photo n’a pas pu être enregistrée.',
+      })
+    } finally {
+      setPhotoEnCours(false)
+    }
+  }
 
   const basculer = (cle: 'niveaux' | 'domaines', valeur: string) =>
     setProfil((p) => ({
@@ -67,6 +87,50 @@ export function ProfilPublicCard() {
           profil, ni tes offres, ni tes créneaux.
         </Notice>
       )}
+      <div className="mb-5 flex flex-wrap items-center gap-4">
+        <Avatar
+          initials={(moi?.nom_court ?? 'P').replace(/[^A-ZÀ-Ý]/g, '').slice(0, 2)}
+          photo={moi?.photo_url}
+          size="xl"
+        />
+        <div className="flex flex-wrap gap-2">
+          <label
+            className={cn(
+              'inline-flex min-h-[44px] cursor-pointer items-center rounded-xl border border-line px-4 text-[13px] font-semibold text-ink hover:bg-muted',
+              photoEnCours && 'pointer-events-none opacity-60',
+            )}
+          >
+            {photoEnCours ? 'Envoi…' : moi?.photo_url ? 'Changer la photo' : 'Ajouter une photo'}
+            <input
+              type="file"
+              accept="image/*"
+              className="sr-only"
+              disabled={photoEnCours}
+              onChange={(e) => {
+                const fichier = e.target.files?.[0]
+                e.target.value = ''
+                if (fichier) {
+                  void changerPhoto(
+                    async () => repository.envoyerPhotoProf(await reduirePhoto(fichier)),
+                    'Photo enregistrée.',
+                  )
+                }
+              }}
+            />
+          </label>
+          {moi?.photo_url && (
+            <Button
+              size="sm"
+              variant="secondary"
+              disabled={photoEnCours}
+              onClick={() => void changerPhoto(() => repository.retirerPhotoProf(), 'Photo retirée.')}
+            >
+              Retirer la photo
+            </Button>
+          )}
+        </div>
+        {retourPhoto && <Notice tone={retourPhoto.ton} className="w-full">{retourPhoto.texte}</Notice>}
+      </div>
       <div className="flex flex-col gap-3">
         <Field label="Titre" htmlFor="prof-titre" hint="Par exemple : professeure certifiée, étudiant en master MEEF.">
           <TextInput

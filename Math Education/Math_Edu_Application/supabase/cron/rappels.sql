@@ -1,17 +1,13 @@
 -- =============================================================================
 -- Cron des rappels de travail (sprint 2), du rapport hebdomadaire (sprint 4) et de la
 -- suppression des comptes refuses (sprint C2, migration 0026). A coller APRES les
--- migrations 0017 et 0019, dans Supabase : SQL Editor -> New query -> Run. Rejouable.
+-- migrations 0017, 0019 et 0028, dans Supabase : SQL Editor -> New query -> Run. Rejouable.
 --
--- Pas une migration : pg_cron n'existe pas dans les tests (PGlite), et
--- l'appel porte un secret qui ne doit pas etre dans le depot.
+-- Pas une migration : pg_cron n'existe pas dans les tests (PGlite).
 --
--- Avant de lancer ce fichier, une seule fois :
---   1. Inventer un secret (par exemple 40 caracteres au hasard) : CRON_SECRET.
---   2. Supabase > Edge Functions > Secrets : ajouter CRON_SECRET = ce secret.
---   3. Ici, remplacer UNIQUEMENT dans la ligne vault.create_secret ci-dessous
---      le texte COLLER_LE_SECRET_ICI par ce meme secret, executer, puis ne pas
---      enregistrer la requete avec le secret dedans.
+-- Le secret de l'appel est tire au hasard par la base et range dans le coffre
+-- (Vault) ; les fonctions le verifient par verifier_secret_cron (migration
+-- 0028). Personne ne le tape ni ne le voit : rien a remplacer dans ce fichier.
 --
 -- Effet : toutes les 30 minutes, la base appelle la fonction rappel-revision
 -- (action « envoyer ») ; c'est elle qui decide qui recoit un rappel
@@ -25,7 +21,10 @@ create extension if not exists pg_net;
 do $$
 begin
   if not exists (select 1 from vault.secrets where name = 'rappels_cron_secret') then
-    perform vault.create_secret('COLLER_LE_SECRET_ICI', 'rappels_cron_secret');
+    perform vault.create_secret(
+      replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', ''),
+      'rappels_cron_secret'
+    );
   end if;
 end $$;
 

@@ -377,6 +377,7 @@ export default function SchedulePage() {
                   <div className="mb-4 flex items-center gap-3">
                     <Avatar
                       initials={selected.teacher.nom_court.replace(/[^A-ZÀ-Ý]/g, '').slice(0, 2)}
+                      photo={selected.teacher.photo_url}
                       tone="neutral"
                       size="lg"
                     />
@@ -466,6 +467,7 @@ export default function SchedulePage() {
                       >
                         <Avatar
                           initials={teacher.nom_court.replace(/[^A-ZÀ-Ý]/g, '').slice(0, 2)}
+                          photo={teacher.photo_url}
                           tone="neutral"
                           size="sm"
                         />
@@ -580,6 +582,7 @@ function SlotRow({
     >
       <Avatar
         initials={item.teacher.nom_court.replace(/[^A-ZÀ-Ý]/g, '').slice(0, 2)}
+        photo={item.teacher.photo_url}
         tone={item.isBooked ? 'accent' : 'neutral'}
         size="md"
       />

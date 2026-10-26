@@ -18,6 +18,8 @@ export function Level({ value, className }: { value: SchoolLevel | null; classNa
 
 interface AvatarProps {
   initials: string
+  /** Photo (professeur, migration 0028) ; les initiales sinon. */
+  photo?: string | null
   size?: 'sm' | 'md' | 'lg' | 'xl'
   tone?: 'accent' | 'neutral'
   className?: string
@@ -30,7 +32,17 @@ const AVATAR_SIZES = {
   xl: 'h-16 w-16 font-display text-xl',
 }
 
-export function Avatar({ initials, size = 'md', tone = 'accent', className }: AvatarProps) {
+export function Avatar({ initials, photo, size = 'md', tone = 'accent', className }: AvatarProps) {
+  if (photo) {
+    return (
+      <img
+        src={photo}
+        alt=""
+        aria-hidden
+        className={cn('shrink-0 rounded-full bg-muted object-cover', AVATAR_SIZES[size], className)}
+      />
+    )
+  }
   return (
     <span
       aria-hidden

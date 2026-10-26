@@ -7,7 +7,7 @@ import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
-import { EmptyState, LoadingScreen, Notice } from '@/components/ui/Misc'
+import { Avatar, EmptyState, LoadingScreen, Notice } from '@/components/ui/Misc'
 import { useAuthenticatedSession } from '@/state/session'
 import type { Suivi } from '@/types/domain'
 
@@ -73,11 +73,18 @@ export default function MesProfsPage() {
               return (
                 <Card key={s.id}>
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <Link to={`/profs/${s.prof_id}`} className="text-[14px] font-semibold text-accent hover:text-accent-600">
-                        {prof?.nom_court ?? 'Professeur'}
-                      </Link>
-                      <p className="text-[11.5px] text-ink-faint">Demandé le {formatDateShort(s.demande_le)}</p>
+                    <div className="flex items-center gap-3">
+                      <Avatar
+                        initials={(prof?.nom_court ?? 'P').replace(/[^A-ZÀ-Ý]/g, '').slice(0, 2)}
+                        photo={prof?.photo_url}
+                        tone="neutral"
+                      />
+                      <div>
+                        <Link to={`/profs/${s.prof_id}`} className="text-[14px] font-semibold text-accent hover:text-accent-600">
+                          {prof?.nom_court ?? 'Professeur'}
+                        </Link>
+                        <p className="text-[11.5px] text-ink-faint">Demandé le {formatDateShort(s.demande_le)}</p>
+                      </div>
                     </div>
                     <Badge tone={s.etat === 'actif' ? 'mastered' : 'neutral'}>{ETAT[s.etat]}</Badge>
                   </div>

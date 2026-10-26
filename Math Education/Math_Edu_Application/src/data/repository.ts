@@ -228,6 +228,9 @@ export interface DataRepository {
   deleteOffer(id: string): Promise<void>
   /** Profil public du professeur connecte. */
   saveProfilProf(profil: ProfilProf): Promise<void>
+  /** Photo du professeur connecte, deja reduite en JPEG (lib/photo.ts). */
+  envoyerPhotoProf(photo: Blob): Promise<void>
+  retirerPhotoProf(): Promise<void>
   /** Inscrits d'un creneau du professeur connecte, nommes. */
   getInscrits(slotId: string): Promise<Inscrit[]>
   /** Lien de visio d'une seance, pour son professeur et ses inscrits ; null sinon. */

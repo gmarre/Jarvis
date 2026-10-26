@@ -15,14 +15,15 @@
 //
 // Deployee avec verify_jwt a false : le parent n'a pas de compte et le Cron
 // n'a pas de jeton d'utilisateur. La fonction exige elle-meme un vrai compte
-// pour les actions de l'eleve, et le secret CRON_SECRET pour l'envoi.
+// pour les actions de l'eleve, et le secret du Cron pour l'envoi (verifie par
+// la base, _shared/cron.ts, migration 0028).
 //
-// Secrets : RESEND_API_KEY, RESEND_FROM, APP_URL (comme accord-parental),
-// CRON_SECRET (le meme que dans le coffre de la base, supabase/cron/rappels.sql).
+// Secrets : RESEND_API_KEY, RESEND_FROM, APP_URL (comme accord-parental).
 
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
 import { ageAu } from '../_shared/accord.ts'
+import { appelDuCron } from '../_shared/cron.ts'
 import { decider, emailAccordRappel, emailRappel, momentParis, type EmailRappel } from '../_shared/rappels.ts'
 
 const CORS = {
@@ -339,8 +340,7 @@ Deno.serve(async (requete) => {
   const action = corps.action
 
   if (action === 'envoyer') {
-    const secret = Deno.env.get('CRON_SECRET')
-    if (!secret || requete.headers.get('x-cron-secret') !== secret) return repondre(401, { erreur: 'Réservé au Cron' })
+    if (!(await appelDuCron(admin, requete))) return repondre(401, { erreur: 'Réservé au Cron' })
     return envoyerRappels()
   }
 

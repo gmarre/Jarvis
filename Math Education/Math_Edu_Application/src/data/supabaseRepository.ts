@@ -382,6 +382,9 @@ function versDefis(lignes: FlashcardProgress[]): DefiProgressMap {
 // Le repository
 // =============================================================================
 
+/** Photos des professeurs (migration 0028) : lecture publique, un dossier par professeur. */
+const BUCKET_PHOTOS = 'photos-profs'
+
 export const supabaseRepository: DataRepository = {
   async getSession() {
     const db = requireSupabase()
@@ -722,6 +725,37 @@ export const supabaseRepository: DataRepository = {
     if (!utilisateur.user) throw new RepositoryError('Aucune session ouverte')
     const { error } = await db.from('teachers').update(profil).eq('id', utilisateur.user.id)
     if (error) throw erreur('Enregistrement du profil public', error)
+  },
+
+  async envoyerPhotoProf(photo) {
+    const db = requireSupabase()
+    const { data: utilisateur } = await db.auth.getUser()
+    if (!utilisateur.user) throw new RepositoryError('Aucune session ouverte')
+    const id = utilisateur.user.id
+    const { data: avant } = await db.from('teachers').select('photo_chemin').eq('id', id).maybeSingle()
+    // Un nom nouveau a chaque envoi : aucun cache ne ressert l'ancienne photo.
+    const chemin = `${id}/${Date.now()}.jpg`
+    const envoi = await db.storage.from(BUCKET_PHOTOS).upload(chemin, photo, { contentType: 'image/jpeg' })
+    if (envoi.error) throw new RepositoryError(`Envoi de la photo : ${envoi.error.message}`)
+    const { error } = await db.from('teachers').update({ photo_chemin: chemin }).eq('id', id)
+    if (error) {
+      await db.storage.from(BUCKET_PHOTOS).remove([chemin])
+      throw erreur('Enregistrement de la photo', error)
+    }
+    // L'ancienne photo n'est plus affichee nulle part : un echec de menage ne
+    // change rien pour le professeur.
+    if (avant?.photo_chemin) await db.storage.from(BUCKET_PHOTOS).remove([avant.photo_chemin])
+  },
+
+  async retirerPhotoProf() {
+    const db = requireSupabase()
+    const { data: utilisateur } = await db.auth.getUser()
+    if (!utilisateur.user) throw new RepositoryError('Aucune session ouverte')
+    const id = utilisateur.user.id
+    const { data: avant } = await db.from('teachers').select('photo_chemin').eq('id', id).maybeSingle()
+    const { error } = await db.from('teachers').update({ photo_chemin: null }).eq('id', id)
+    if (error) throw erreur('Retrait de la photo', error)
+    if (avant?.photo_chemin) await db.storage.from(BUCKET_PHOTOS).remove([avant.photo_chemin])
   },
 
   async getInscrits(slotId) {
@@ -1146,6 +1180,7 @@ export const supabaseRepository: DataRepository = {
         niveaux: ligne.niveaux ?? [],
         // Avant 0018, aucune verification n'existe : tous visibles comme avant.
         verifie: ligne.verifie_le === undefined ? true : ligne.verifie_le !== null,
+        photo_url: ligne.photo_chemin ? db.storage.from(BUCKET_PHOTOS).getPublicUrl(ligne.photo_chemin).data.publicUrl : null,
       }
     })
 

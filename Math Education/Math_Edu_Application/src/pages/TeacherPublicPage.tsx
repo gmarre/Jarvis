@@ -53,7 +53,7 @@ export default function TeacherPublicPage() {
         <div className="flex flex-col gap-5">
           <Card>
             <div className="flex items-start gap-4">
-              <Avatar initials={initials(prof.prenom, prof.nom_court)} size="lg" />
+              <Avatar initials={initials(prof.prenom, prof.nom_court)} photo={prof.photo_url} size="xl" />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap gap-1.5">
                   {prof.niveaux.map((n) => (

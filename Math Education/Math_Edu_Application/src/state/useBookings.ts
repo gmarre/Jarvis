@@ -41,6 +41,7 @@ function teacherFor(catalog: Catalog, profId: string): Teacher {
   methode: '',
   niveaux: [],
   verifie: false,
+  photo_url: null,
   }
 }
 

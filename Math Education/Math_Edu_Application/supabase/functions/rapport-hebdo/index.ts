@@ -7,11 +7,12 @@
 //   { action: 'desinscrire', jeton }     un clic, effet immediat
 //
 // Deployee avec verify_jwt a false (le Cron et le lien n'ont pas de jeton
-// d'utilisateur). Secrets : RESEND_API_KEY, RESEND_FROM, APP_URL, CRON_SECRET
-// (le meme que pour rappel-revision).
+// d'utilisateur). Secrets : RESEND_API_KEY, RESEND_FROM, APP_URL ; le secret
+// du Cron est verifie par la base (_shared/cron.ts, migration 0028).
 
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
+import { appelDuCron } from '../_shared/cron.ts'
 import { emailRapport, lundiDe, resumer, type EmailRapport } from '../_shared/rapport.ts'
 
 const CORS = {
@@ -151,8 +152,7 @@ Deno.serve(async (requete) => {
   }
 
   if (corps.action === 'envoyer') {
-    const secret = Deno.env.get('CRON_SECRET')
-    if (!secret || requete.headers.get('x-cron-secret') !== secret) return repondre(401, { erreur: 'Réservé au Cron' })
+    if (!(await appelDuCron(admin, requete))) return repondre(401, { erreur: 'Réservé au Cron' })
     return envoyer()
   }
 

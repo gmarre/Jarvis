@@ -139,6 +139,7 @@ export const teachers: Teacher[] = [
     methode: 'Partir de ce que l’élève sait déjà, puis un exercice à la fois.',
     niveaux: ['6e', '5e', '4e', '3e'],
     verifie: true,
+    photo_url: null,
   },
   {
     id: 'prof-sarah',
@@ -152,6 +153,7 @@ export const teachers: Teacher[] = [
     methode: '',
     niveaux: ['CM1', 'CM2', '6e'],
     verifie: true,
+    photo_url: null,
   },
   {
     id: 'prof-ines',
@@ -165,6 +167,7 @@ export const teachers: Teacher[] = [
     methode: '',
     niveaux: ['5e', '4e'],
     verifie: true,
+    photo_url: null,
   },
 ]
 
