@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 import { domains, getSkill } from '@/content'
 import { repository, RepositoryError } from '@/data'
-import { domainProgress, type ProgressMap } from '@/lib/dag'
+import { domainProgress, type ProgressMap, isCleared } from '@/lib/dag'
 import { seancesCetteSemaine } from '@/lib/serie'
 import { telechargerJson } from '@/lib/telecharger'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
@@ -13,7 +13,8 @@ import { TextInput, Toggle } from '@/components/ui/Field'
 import { EmptyState, LoadingScreen, Notice } from '@/components/ui/Misc'
 import { ProgressBar } from '@/components/ui/Progress'
 import { useAuthenticatedSession } from '@/state/session'
-import type { Enfant, ExerciseAttempt, Suivi } from '@/types/domain'
+import type { Devoir, Enfant, ExerciseAttempt, ObjectifPeriode, Suivi } from '@/types/domain'
+import { DevoirsEtObjectif } from '@/components/suivi/DevoirsEtObjectif'
 
 // Espace parent (sprint 4, migration 0019).
 //
@@ -108,6 +109,8 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
   const [progress, setProgress] = useState<ProgressMap | null>(null)
   const [suivis, setSuivis] = useState<Suivi[]>([])
   const [tentatives, setTentatives] = useState<ExerciseAttempt[]>([])
+  const [devoirs, setDevoirs] = useState<Devoir[]>([])
+  const [objectifs, setObjectifs] = useState<ObjectifPeriode[]>([])
   const [rapport, setRapport] = useState(enfant.rapport_hebdo)
   const [message, setMessage] = useState<{ ton: 'mastered' | 'progress'; texte: string } | null>(null)
   const [suppression, setSuppression] = useState(false)
@@ -120,11 +123,16 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
       repository.getProgressionEleve(enfant.eleve_id),
       repository.getTentativesEleve(enfant.eleve_id),
       repository.getMesSuivis(),
+      // Avant la migration 0027, ces tables n'existent pas : rien a montrer.
+      repository.getDevoirsEleve(enfant.eleve_id).catch(() => [] as Devoir[]),
+      repository.getObjectifsEleve(enfant.eleve_id).catch(() => [] as ObjectifPeriode[]),
     ])
-      .then(([p, t, s]) => {
+      .then(([p, t, s, d, o]) => {
         if (annule) return
         setProgress(p ?? {})
         setTentatives(t)
+        setDevoirs(d)
+        setObjectifs(o)
         setSuivis(s.filter((x) => x.eleve_id === enfant.eleve_id && (x.etat === 'actif' || x.etat === 'termine')))
       })
       .catch(() => !annule && setMessage({ ton: 'progress', texte: 'La progression n’a pas pu être lue.' }))
@@ -164,6 +172,14 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
           ? 'Pas encore de séance cette semaine.'
           : `${semaine} jour${semaine > 1 ? 's' : ''} de travail depuis lundi.`}
       </p>
+
+      <DevoirsEtObjectif
+        className="mb-4"
+        devoirs={devoirs}
+        objectifs={objectifs}
+        estAcquise={(id) => isCleared(progress ?? {}, id)}
+        pour="parent"
+      />
 
       {progress && (
         <div className="mb-4 flex flex-col gap-2.5">

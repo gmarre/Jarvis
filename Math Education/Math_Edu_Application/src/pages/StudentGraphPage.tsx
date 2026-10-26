@@ -12,6 +12,9 @@ import { Card } from '@/components/ui/Card'
 import { Select } from '@/components/ui/Field'
 import { EmptyState, LoadingScreen, Notice } from '@/components/ui/Misc'
 import { NiveauMaitrise } from '@/components/ui/NiveauMaitrise'
+import { SuiviEleveCard } from '@/components/prof/SuiviEleveCard'
+import type { SchoolLevel } from '@/types/content'
+import type { SuiviProf } from '@/types/domain'
 
 // Graphe d'un eleve inscrit a un cours, vu par son professeur (sprint 3,
 // point 4). Lecture seule. La base ne rend la progression que si l'eleve est
@@ -26,9 +29,15 @@ export default function StudentGraphPage() {
   const [erreur, setErreur] = useState<string | null>(null)
   const [domaine, setDomaine] = useState(domains[0]?.id ?? 'A')
   const [choisie, setChoisie] = useState<string | null>(null)
+  const [suivi, setSuivi] = useState<SuiviProf | null>(null)
 
   useEffect(() => {
     let annule = false
+    // Devoirs, objectif et note n'existent que dans un suivi (sprint C2).
+    repository
+      .getSuivisProf()
+      .then((s) => !annule && setSuivi(s.find((x) => x.eleve_id === eleveId && (x.etat === 'actif' || x.etat === 'termine')) ?? null))
+      .catch(() => undefined)
     repository
       .getProgressionEleve(eleveId)
       .then((p) => !annule && setProgress(p))
@@ -117,6 +126,15 @@ export default function StudentGraphPage() {
               </Card>
             </div>
           </>
+        )}
+        {suivi && (
+          <SuiviEleveCard
+            eleveId={eleveId}
+            prenom={suivi.prenom || prenom}
+            niveau={suivi.niveau_scolaire as SchoolLevel | null}
+            actif={suivi.etat === 'actif'}
+            progress={progress}
+          />
         )}
       </PageBody>
     </AppShell>

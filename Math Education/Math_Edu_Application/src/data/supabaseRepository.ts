@@ -50,6 +50,9 @@ import type {
   MessageSuivi,
   Suivi,
   SuiviProf,
+  Devoir,
+  NoteProf,
+  ObjectifPeriode,
 } from '@/types/domain'
 
 // =============================================================================
@@ -162,6 +165,27 @@ function versProgression(lignes: LigneProgression[]): ProgressMap {
  * dans CLAUDE.md section 5bis, l'app affiche "pas de donnees" alors que la base
  * est remplie. Le distinguer fait gagner des heures.
  */
+async function utilisateurConnecte(db: ReturnType<typeof requireSupabase>): Promise<string> {
+  const { data } = await db.auth.getUser()
+  if (!data.user) throw new RepositoryError('Aucune session ouverte')
+  return data.user.id
+}
+
+/**
+ * Une ecriture refusee par la RLS de 0027 : le suivi n'est plus actif, ou
+ * l'echeance est passee. On le dit au prof, sans jargon.
+ */
+function erreurSuivi(objet: string, cause: PostgrestError): RepositoryError {
+  if (cause.code === '42501') {
+    return new RepositoryError(
+      `${objet} n'a pas été enregistré : le suivi de cet élève n'est plus actif, ou la date est déjà passée.`,
+      cause,
+      true,
+    )
+  }
+  return erreur(`${objet} : écriture`, cause)
+}
+
 function erreur(operation: string, cause: PostgrestError | Error | null): RepositoryError {
   if (!cause) return new RepositoryError(operation)
 
@@ -262,7 +286,7 @@ async function chargerSession(userId: string): Promise<Session | null> {
   // fois connecte, et toute session rendue doit le trouver installe (le moteur
   // et versProgression le lisent). Il ne se charge qu'une fois par appareil et
   // par publication, voir content/chargement.ts.
-  const [, profil, progression, tentatives, positionnement, reservations, defis, passages] = await Promise.all([
+  const [, profil, progression, tentatives, positionnement, reservations, defis, passages, devoirs, objectifs] = await Promise.all([
     assurerContenu(() => chargerContenuSupabase(db)).catch((cause: unknown) => {
       throw erreur('Lecture du contenu', cause instanceof Error ? cause : null)
     }),
@@ -289,6 +313,8 @@ async function chargerSession(userId: string): Promise<Session | null> {
       .eq('user_id', userId)
       .order('created_at', { ascending: false })
       .limit(100),
+    db.from('devoirs').select('*').eq('eleve_id', userId).order('echeance'),
+    db.from('objectifs_periode').select('*').eq('eleve_id', userId),
   ])
 
   if (profil.error) throw erreur('Lecture du profil', profil.error)
@@ -306,6 +332,10 @@ async function chargerSession(userId: string): Promise<Session | null> {
   // Idem pour les super exercices avant la migration 0016.
   const passagesAbsents = passages.error && ['42P01', 'PGRST205'].includes(passages.error.code ?? '')
   if (passages.error && !passagesAbsents) throw erreur('Lecture des super exercices', passages.error)
+  // Idem pour les devoirs et objectifs avant la migration 0027.
+  const absente = (e: PostgrestError | null) => Boolean(e && ['42P01', 'PGRST205'].includes(e.code ?? ''))
+  if (devoirs.error && !absente(devoirs.error)) throw erreur('Lecture des devoirs', devoirs.error)
+  if (objectifs.error && !absente(objectifs.error)) throw erreur('Lecture des objectifs', objectifs.error)
 
   const placement: PlacementResult | null = positionnement.data
     ? {
@@ -327,6 +357,8 @@ async function chargerSession(userId: string): Promise<Session | null> {
     attempts: (tentatives.data ?? []) as ExerciseAttempt[],
     defis: versDefis(tableAbsente ? [] : ((defis.data ?? []) as FlashcardProgress[])),
     superAttempts: passagesAbsents ? [] : ((passages.data ?? []) as SuperAttempt[]),
+    devoirs: devoirs.error ? [] : ((devoirs.data ?? []) as Devoir[]),
+    objectifs: objectifs.error ? [] : ((objectifs.data ?? []) as ObjectifPeriode[]),
   }
 }
 
@@ -864,6 +896,86 @@ export const supabaseRepository: DataRepository = {
     const { data, error } = await db.rpc('terminer_suivi', { suivi: suiviId })
     if (error) throw erreur('Fin du suivi', error)
     if (!data) throw new RepositoryError('Ce suivi est déjà terminé.', undefined, true)
+  },
+
+  // --- Devoirs, objectif de periode, note privee (migration 0027) ----------
+  // La RLS fait le tri : le prof d'un suivi actif ecrit, l'eleve et son parent
+  // lisent, la note reste au seul prof.
+
+  async getDevoirsEleve(eleveId) {
+    const db = requireSupabase()
+    const { data, error } = await db.from('devoirs').select('*').eq('eleve_id', eleveId).order('echeance')
+    if (error) throw erreur('Lecture des devoirs', error)
+    return (data ?? []) as Devoir[]
+  },
+
+  async donnerDevoir(eleveId, skillId, echeance) {
+    const db = requireSupabase()
+    const prof = await utilisateurConnecte(db)
+    const { data, error } = await db
+      .from('devoirs')
+      .upsert({ prof_id: prof, eleve_id: eleveId, skill_id: skillId, echeance }, { onConflict: 'prof_id,eleve_id,skill_id' })
+      .select('*')
+      .single()
+    if (error) throw erreurSuivi('Le devoir', error)
+    return data as Devoir
+  },
+
+  async retirerDevoir(devoirId) {
+    const db = requireSupabase()
+    const { error } = await db.from('devoirs').delete().eq('id', devoirId)
+    if (error) throw erreur('Retrait du devoir', error)
+  },
+
+  async getObjectifsEleve(eleveId) {
+    const db = requireSupabase()
+    const { data, error } = await db.from('objectifs_periode').select('*').eq('eleve_id', eleveId)
+    if (error) throw erreur('Lecture des objectifs', error)
+    return (data ?? []) as ObjectifPeriode[]
+  },
+
+  async fixerObjectif(eleveId, texte, echeance) {
+    const db = requireSupabase()
+    const prof = await utilisateurConnecte(db)
+    const { data, error } = await db
+      .from('objectifs_periode')
+      .upsert(
+        { prof_id: prof, eleve_id: eleveId, texte: texte.trim(), echeance, modifie_le: new Date().toISOString() },
+        { onConflict: 'prof_id,eleve_id' },
+      )
+      .select('*')
+      .single()
+    if (error) throw erreurSuivi("L'objectif", error)
+    return data as ObjectifPeriode
+  },
+
+  async retirerObjectif(objectifId) {
+    const db = requireSupabase()
+    const { error } = await db.from('objectifs_periode').delete().eq('id', objectifId)
+    if (error) throw erreur("Retrait de l'objectif", error)
+  },
+
+  async getNoteProf(eleveId) {
+    const db = requireSupabase()
+    const { data, error } = await db
+      .from('notes_prof')
+      .select('eleve_id, texte, modifie_le')
+      .eq('eleve_id', eleveId)
+      .maybeSingle()
+    if (error) throw erreur('Lecture de la note', error)
+    return (data ?? null) as NoteProf | null
+  },
+
+  async enregistrerNoteProf(eleveId, texte) {
+    const db = requireSupabase()
+    const prof = await utilisateurConnecte(db)
+    const { data, error } = await db
+      .from('notes_prof')
+      .upsert({ prof_id: prof, eleve_id: eleveId, texte, modifie_le: new Date().toISOString() }, { onConflict: 'prof_id,eleve_id' })
+      .select('eleve_id, texte, modifie_le')
+      .single()
+    if (error) throw erreurSuivi('La note', error)
+    return data as NoteProf
   },
 
   async getMessages(suiviId) {

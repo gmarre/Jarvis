@@ -10,6 +10,8 @@ import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card, CardTitle, SectionLabel } from '@/components/ui/Card'
 import { Avatar, EmptyState, Level } from '@/components/ui/Misc'
 import { ConsentementNotice } from '@/components/compte/ConsentementNotice'
+import { DevoirsEtObjectif } from '@/components/suivi/DevoirsEtObjectif'
+import { isCleared } from '@/lib/dag'
 import { ProgressRing } from '@/components/ui/Progress'
 import { IconArrowRight, IconChevronRight, IconMindmap, IconVideo } from '@/components/ui/icons'
 import { useAuthenticatedSession } from '@/state/session'
@@ -82,6 +84,13 @@ export default function WorkspacePage() {
         />
 
         <ConsentementNotice className="mb-5" />
+        <DevoirsEtObjectif
+          className="mb-5"
+          devoirs={session.devoirs ?? []}
+          objectifs={session.objectifs ?? []}
+          estAcquise={(id) => isCleared(session.progress, id)}
+          pour="eleve"
+        />
 
         {plan.needsPlacement ? (
           <PlacementInvite />

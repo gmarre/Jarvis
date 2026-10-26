@@ -334,3 +334,31 @@ export interface Recette {
   relecteur: boolean
   reviews: ContentReview[]
 }
+
+/** Competence a travailler avant une date, donnee par le professeur d'un suivi actif (migration 0027). */
+export interface Devoir {
+  id: string
+  prof_id: string
+  eleve_id: string
+  skill_id: string
+  /** « 2026-11-02 ». */
+  echeance: string
+  cree_le: string
+}
+
+/** Objectif de periode fixe ensemble, lu par l'eleve, son parent et le prof (migration 0027). */
+export interface ObjectifPeriode {
+  id: string
+  prof_id: string
+  eleve_id: string
+  texte: string
+  echeance: string
+  modifie_le: string
+}
+
+/** Note privee du professeur sur un eleve : lue par ce professeur seul (migration 0027). */
+export interface NoteProf {
+  eleve_id: string
+  texte: string
+  modifie_le: string
+}

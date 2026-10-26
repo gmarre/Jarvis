@@ -43,6 +43,9 @@ import type {
   CourseOffer,
   MessageSuivi,
   Suivi,
+  Devoir,
+  NoteProf,
+  ObjectifPeriode,
 } from '@/types/domain'
 
 const STORAGE_KEY = 'racine.session.v2'
@@ -140,6 +143,10 @@ function profileFromSignUp(input: SignUpInput): Profile {
   }
 }
 
+let devoirsMock: Devoir[] = []
+let objectifsMock: ObjectifPeriode[] = []
+const notesMock = new Map<string, NoteProf>()
+
 function reviveSession(raw: string): Session | null {
   try {
     const parsed = JSON.parse(raw) as Session
@@ -151,6 +158,8 @@ function reviveSession(raw: string): Session | null {
       bookings: parsed.bookings ?? [],
       defis: parsed.defis ?? {},
       superAttempts: parsed.superAttempts ?? [],
+      devoirs: parsed.devoirs ?? [],
+      objectifs: parsed.objectifs ?? [],
     }
   } catch {
     return null
@@ -247,7 +256,7 @@ export const mockRepository: DataRepository = {
         ? buildNewAccountSnapshot(profMarcProfile)
         : buildLeaSnapshot()
 
-    courante = { ...snapshot, attempts: [], defis: {}, superAttempts: [] }
+    courante = { ...snapshot, attempts: [], defis: {}, superAttempts: [], devoirs: [], objectifs: [] }
     persister()
     notifier()
     return wait(courante)
@@ -255,7 +264,7 @@ export const mockRepository: DataRepository = {
 
   async signUp(input) {
     await contenu()
-    courante = { ...buildNewAccountSnapshot(profileFromSignUp(input)), attempts: [], defis: {}, superAttempts: [] }
+    courante = { ...buildNewAccountSnapshot(profileFromSignUp(input)), attempts: [], defis: {}, superAttempts: [], devoirs: [], objectifs: [] }
     persister()
     notifier()
     return wait(courante)
@@ -710,6 +719,70 @@ export const mockRepository: DataRepository = {
     exigerSession()
     suivisMock = suivisMock.map((s) => (s.id === suiviId ? { ...s, etat: 'termine', termine_le: new Date().toISOString() } : s))
     await wait(undefined)
+  },
+
+  // Devoirs, objectif, note : en demonstration, aucun eleve n'est suivi, ces
+  // ecrans restent vides ; les ecritures sont gardees en memoire.
+  async getDevoirsEleve(eleveId) {
+    exigerSession()
+    return wait(devoirsMock.filter((d) => d.eleve_id === eleveId))
+  },
+
+  async donnerDevoir(eleveId, skillId, echeance) {
+    const session = exigerSession()
+    const devoir: Devoir = {
+      id: newId(),
+      prof_id: session.profile.id,
+      eleve_id: eleveId,
+      skill_id: skillId,
+      echeance,
+      cree_le: new Date().toISOString(),
+    }
+    devoirsMock = [...devoirsMock.filter((d) => !(d.eleve_id === eleveId && d.skill_id === skillId)), devoir]
+    return wait(devoir)
+  },
+
+  async retirerDevoir(devoirId) {
+    exigerSession()
+    devoirsMock = devoirsMock.filter((d) => d.id !== devoirId)
+    await wait(undefined)
+  },
+
+  async getObjectifsEleve(eleveId) {
+    exigerSession()
+    return wait(objectifsMock.filter((o) => o.eleve_id === eleveId))
+  },
+
+  async fixerObjectif(eleveId, texte, echeance) {
+    const session = exigerSession()
+    const objectif: ObjectifPeriode = {
+      id: newId(),
+      prof_id: session.profile.id,
+      eleve_id: eleveId,
+      texte: texte.trim(),
+      echeance,
+      modifie_le: new Date().toISOString(),
+    }
+    objectifsMock = [...objectifsMock.filter((o) => o.eleve_id !== eleveId), objectif]
+    return wait(objectif)
+  },
+
+  async retirerObjectif(objectifId) {
+    exigerSession()
+    objectifsMock = objectifsMock.filter((o) => o.id !== objectifId)
+    await wait(undefined)
+  },
+
+  async getNoteProf(eleveId) {
+    exigerSession()
+    return wait(notesMock.get(eleveId) ?? null)
+  },
+
+  async enregistrerNoteProf(eleveId, texte) {
+    exigerSession()
+    const note: NoteProf = { eleve_id: eleveId, texte, modifie_le: new Date().toISOString() }
+    notesMock.set(eleveId, note)
+    return wait(note)
   },
 
   async getMessages(suiviId) {

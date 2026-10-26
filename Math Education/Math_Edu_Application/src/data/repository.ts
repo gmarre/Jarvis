@@ -46,6 +46,9 @@ import type {
   SkillProgress,
   Teacher,
   UserRole,
+  Devoir,
+  NoteProf,
+  ObjectifPeriode,
 } from '@/types/domain'
 import type { SchoolLevel } from '@/types/content'
 
@@ -62,6 +65,10 @@ export interface Session {
   defis: DefiProgressMap
   /** Passages des super exercices, du plus recent au plus ancien (migration 0016). */
   superAttempts: SuperAttempt[]
+  /** Devoirs de l'eleve, tous professeurs confondus (migration 0027). */
+  devoirs: Devoir[]
+  /** Objectifs de periode de l'eleve (migration 0027). */
+  objectifs: ObjectifPeriode[]
 }
 
 /**
@@ -276,6 +283,21 @@ export interface DataRepository {
   repondreSuivi(suiviId: string, accepte: boolean): Promise<void>
   terminerSuivi(suiviId: string): Promise<void>
   getMessages(suiviId: string): Promise<MessageSuivi[]>
+
+  // --- Devoirs, objectif de periode, note privee (migration 0027) ----------
+
+  /** Devoirs d'un eleve, lus par son professeur ou son parent. */
+  getDevoirsEleve(eleveId: string): Promise<Devoir[]>
+  /** Le prof d'un suivi actif donne (ou redonne, nouvelle echeance) une competence a travailler. */
+  donnerDevoir(eleveId: string, skillId: string, echeance: string): Promise<Devoir>
+  retirerDevoir(devoirId: string): Promise<void>
+  getObjectifsEleve(eleveId: string): Promise<ObjectifPeriode[]>
+  /** Remplace l'objectif en cours de ce prof pour cet eleve. */
+  fixerObjectif(eleveId: string, texte: string, echeance: string): Promise<ObjectifPeriode>
+  retirerObjectif(objectifId: string): Promise<void>
+  /** Note privee du prof connecte sur cet eleve, ou null. */
+  getNoteProf(eleveId: string): Promise<NoteProf | null>
+  enregistrerNoteProf(eleveId: string, texte: string): Promise<NoteProf>
   envoyerMessage(suiviId: string, texte: string): Promise<MessageSuivi>
   signalerMessage(messageId: string): Promise<void>
 

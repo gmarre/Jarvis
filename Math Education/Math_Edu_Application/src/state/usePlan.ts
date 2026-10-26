@@ -7,6 +7,7 @@ import {
   emptyProgress,
   findPrimaryRootGap,
   findRootGaps,
+  isCleared,
   overallProgress,
   reviewLabel,
   statusOf,
@@ -17,9 +18,10 @@ import {
 import { startOfDay } from '@/lib/format'
 import { prioriteDesChemins, proposerChemins, type Chemin } from '@/lib/chemins'
 import { defiDu, type DefiProgressMap } from '@/lib/defis'
+import { devoirsOuverts } from '@/lib/devoirs'
 import { useSession } from './session'
 import type { Mindmap, Skill } from '@/types/content'
-import type { SkillProgress } from '@/types/domain'
+import type { Devoir, SkillProgress } from '@/types/domain'
 
 export interface ReviewItem {
   /**
@@ -70,6 +72,11 @@ export interface DailyPlan {
    * priorite vient de l'objectif du test de positionnement.
    */
   cheminActif: Chemin | null
+  /**
+   * Devoirs non faits (competence pas encore acquise), le plus proche de son
+   * echeance d'abord. Le premier fixe la priorite du jour (sprint C2).
+   */
+  devoirs: Devoir[]
 }
 
 const ORDRE_DES_REVISIONS: Record<ReviewItem['kind'], number> = { controle: 0, defi: 1, carte: 2 }
@@ -167,6 +174,7 @@ export function useDailyPlan(): DailyPlan {
       totalMinutes: 0,
       chemins: [],
       cheminActif: null,
+      devoirs: [],
     }
 
     if (!session) return empty
@@ -199,7 +207,10 @@ export function useDailyPlan(): DailyPlan {
     const objectifId = cheminActif
       ? cheminActif.etapes[cheminActif.etapes.length - 1].skill.id
       : (objectifSkillId as string)
-    const priorityId = prioriteChemin ?? findPrimaryRootGap(progress, objectifId)
+    // Un devoir passe avant tout : on commence par ce qui lui manque.
+    const devoirs = devoirsOuverts(session.devoirs ?? [], (id) => isCleared(progress, id))
+    const prioriteDevoir = devoirs.length > 0 ? findPrimaryRootGap(progress, devoirs[0].skill_id) : null
+    const priorityId = prioriteDevoir ?? prioriteChemin ?? findPrimaryRootGap(progress, objectifId)
     const priority = priorityId ? requireSkill(priorityId) : null
     const allRootGaps = findRootGaps(progress, objectifId)
     const priorityExercises = priorityId ? getExercisesForSkill(priorityId) : []
@@ -233,6 +244,7 @@ export function useDailyPlan(): DailyPlan {
       totalMinutes: Math.max(1, Math.round((priorityDurationS + reviewSeconds) / 60)),
       chemins,
       cheminActif,
+      devoirs,
     }
   }, [session])
 }
