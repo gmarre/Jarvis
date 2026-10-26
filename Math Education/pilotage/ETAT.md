@@ -57,9 +57,9 @@ React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (inst
 
 ## 3. Base en ligne (projet Supabase `crazwnfjyzaxirbmwnkn`)
 
-**Migrations :** 0001 à 0027 appliquées (0026 refus du consentement, 0027 devoirs, objectif, note privée : 26 octobre 2026, vérifiées en base) ; (0025 le 25 octobre 2026 : corrigés du parent limités aux exercices tentés, un passage de super exercice par 24 h ; vérifiée en base).
+**Migrations :** 0001 à 0028 appliquées (0026 refus du consentement, 0027 devoirs, objectif, note privée, 0028 photo du professeur et secret du Cron géré par la base : 26 octobre 2026, vérifiées en base) ; (0025 le 25 octobre 2026 : corrigés du parent limités aux exercices tentés, un passage de super exercice par 24 h ; vérifiée en base).
 - **Professeurs :** Jean-Marc vérifié (23 octobre 2026) ; le compte de test `+prof1` de Gauthier ne l'est pas, ses créneaux restent cachés des élèves. Requête : `update teachers set verifie_le = now() where id = (select id from profiles where email = '...');`
-- **Cron :** `supabase/cron/rappels.sql` pas appliqué (`pg_cron` absent ; secret `CRON_SECRET` à créer, mode d'emploi en tête du fichier).
+- **Cron :** `supabase/cron/rappels.sql` appliqué le 26 octobre 2026 (rappels toutes les 30 min, rapport le dimanche 16 h UTC, comptes refusés à 3 h UTC). Secret tiré par la base dans le coffre et vérifié par `verifier_secret_cron` (0028) ; personne ne le connaît.
 
 **Edge Functions déployées :**
 
@@ -68,8 +68,8 @@ React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (inst
 | `corriger` | v21 | oui | correction (modes « exercice » et « positionnement » ; sans mode : relecteurs du contenu seulement), écrit tentative et progression ; réussite comptée du premier coup ou 24 h après un échec |
 | `rendre-super` | v7 | oui | corrige la copie d'un super exercice, écrit `super_attempts` et la progression ; 24 h entre deux passages, sans-faute au tout premier |
 | `accord-parental` | v3 | non | consentement et modifications de profil d'un mineur |
-| `rapport-hebdo` | v1 | non | résumé du dimanche au parent (`CRON_SECRET`) |
-| `rappel-revision` | v1 | non | rappels de travail par email (`RESEND_*`, `APP_URL`, `CRON_SECRET`) |
+| `rapport-hebdo` | v3 | non | résumé du dimanche au parent (secret du Cron vérifié par la base) |
+| `rappel-revision` | v3 | non | rappels de travail par email (`RESEND_*`, `APP_URL` ; secret du Cron vérifié par la base) |
 | `supprimer-compte` | v1 | oui | suppression définitive (mot SUPPRIMER) |
 
-**Secrets posés :** `RESEND_API_KEY` (et `RESEND_FROM`, `APP_URL`). À créer : `CRON_SECRET`.
+**Secrets posés :** `RESEND_API_KEY` (et `RESEND_FROM`, `APP_URL`). `CRON_SECRET` ne sert plus depuis 0028 : à supprimer.
