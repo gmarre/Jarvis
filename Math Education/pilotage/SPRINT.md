@@ -6,16 +6,16 @@
 
 ## Reste à faire
 
-- [ ] Arbitrages d'ouverture (questions ci-dessous) ; plan présenté avant de coder.
+- [x] Arbitrages d'ouverture : séance avec réponses en direct, page « Mon mois » (`DECISIONS.md`, 26/10).
 - [ ] **Cron** avec Gauthier : extension `pg_cron`, secret `CRON_SECRET`, `supabase/cron/rappels.sql` (rappels, rapport du dimanche, comptes refusés) ; vérifier après la première nuit.
 - [ ] **Page « Séance » en temps réel** : le professeur choisit une carte ou un exercice, il s'affiche chez les élèves de la séance (Supabase Realtime) ; migration, RLS, tests.
-- [ ] **Bilan mensuel** dans l'application (élève, parent, professeur) ; par email après le bloc D.
+- [ ] **Bilan mensuel** : page « Mon mois » pour l'élève, son parent et ses professeurs (compétences acquises, jours de travail, contrôles réussis, devoirs faits), calculée à l'affichage ; par email au bloc D.
 - [ ] **Photo du profil professeur** (stockage Supabase) ; migration, RLS, tests.
 - [ ] Revue de sécurité indépendante, tests, lint, build, `test:sql`, `test:e2e` ; mise en ligne.
 
 ## Questions ouvertes pour Gauthier
 
-À poser à l'ouverture (voir le message de clôture de C2).
+Aucune.
 
 ## Blocages
 
