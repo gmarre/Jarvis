@@ -46,6 +46,8 @@ import type {
   Devoir,
   NoteProf,
   ObjectifPeriode,
+  ReponseSeance,
+  SeanceDirect,
 } from '@/types/domain'
 
 const STORAGE_KEY = 'racine.session.v2'
@@ -183,6 +185,14 @@ let modifications: ModificationEnAttente[] = []
  */
 let relecteurMock = false
 let verdicts: ContentReview[] = []
+
+// Seance en demonstration : en memoire, dans cet onglet seulement.
+const seances = new Map<string, SeanceDirect>()
+let reponsesSeance: ReponseSeance[] = []
+const ecouteursSeance = new Map<string, Set<() => void>>()
+function signalerSeance(slotId: string) {
+  for (const f of ecouteursSeance.get(slotId) ?? []) f()
+}
 const abonnes = new Set<(session: Session | null) => void>()
 
 function notifier() {
@@ -696,6 +706,68 @@ export const mockRepository: DataRepository = {
     exigerSession()
     // Un lien fictif : en demonstration, aucune salle n'est reservee.
     return wait(`https://meet.jit.si/Racine-demo-${slotId.replace(/[^a-z0-9]/gi, '').slice(0, 12)}`)
+  },
+
+  async getSeance(slotId) {
+    exigerSession()
+    return wait(seances.get(slotId) ?? null)
+  },
+
+  async pousserEnSeance(slotId, type, elementId) {
+    const session = exigerSession()
+    if (session.profile.role !== 'prof') throw new RepositoryError('Séance réservée à son professeur', undefined, true)
+    const tour = (seances.get(slotId)?.tour ?? 0) + 1
+    seances.set(slotId, {
+      slot_id: slotId,
+      tour,
+      element_type: type,
+      element_id: type ? elementId : null,
+      pousse_le: new Date().toISOString(),
+    })
+    signalerSeance(slotId)
+    return wait(tour)
+  },
+
+  async getReponsesSeance(slotId) {
+    const session = exigerSession()
+    const toutes = reponsesSeance.filter((r) => r.slot_id === slotId)
+    return wait(session.profile.role === 'prof' ? toutes : toutes.filter((r) => r.eleve_id === session.profile.id))
+  },
+
+  async repondreEnSeance(slotId, exerciseId, reponse) {
+    const session = exigerSession()
+    const etat = seances.get(slotId)
+    if (etat?.element_type !== 'exercice' || etat.element_id !== exerciseId) {
+      throw new RepositoryError('Le professeur est passé à autre chose.', undefined, true)
+    }
+    if (reponsesSeance.some((r) => r.slot_id === slotId && r.tour === etat.tour && r.eleve_id === session.profile.id)) {
+      throw new RepositoryError('Tu as déjà répondu à cet exercice.', undefined, true)
+    }
+    const correction = await mockRepository.corriger(exerciseId, reponse)
+    reponsesSeance = [
+      ...reponsesSeance,
+      {
+        id: `rep-${reponsesSeance.length + 1}`,
+        slot_id: slotId,
+        tour: etat.tour,
+        eleve_id: session.profile.id,
+        exercise_id: exerciseId,
+        reponse,
+        juste: correction.isCorrect,
+        cree_le: new Date().toISOString(),
+      },
+    ]
+    signalerSeance(slotId)
+    return { ...correction, tour: etat.tour }
+  },
+
+  ecouterSeance(slotId, surChangement) {
+    const ecouteurs = ecouteursSeance.get(slotId) ?? new Set()
+    ecouteurs.add(surChangement)
+    ecouteursSeance.set(slotId, ecouteurs)
+    return () => {
+      ecouteurs.delete(surChangement)
+    }
   },
 
   async getProgressionEleve() {

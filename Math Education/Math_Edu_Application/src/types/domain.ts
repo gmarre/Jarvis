@@ -252,6 +252,28 @@ export interface Teacher {
 }
 
 /** Ce que le professeur ecrit de son profil public. */
+/** Ce que le professeur montre pendant la seance (migration 0029). */
+export interface SeanceDirect {
+  slot_id: string
+  /** Augmente a chaque envoi : une reponse vaut pour un tour. */
+  tour: number
+  element_type: 'carte' | 'exercice' | null
+  element_id: string | null
+  pousse_le: string
+}
+
+/** Reponse d'un eleve pendant la seance, corrigee par le serveur. */
+export interface ReponseSeance {
+  id: string
+  slot_id: string
+  tour: number
+  eleve_id: string
+  exercise_id: string
+  reponse: string
+  juste: boolean
+  cree_le: string
+}
+
 export type ProfilProf = Pick<Teacher, 'titre' | 'experience' | 'methode' | 'niveaux' | 'domaines'>
 
 /** Table `course_offers` (migration 0018) : un type de cours propose par un professeur. */

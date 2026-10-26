@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { cn } from '@/lib/cn'
+import { seanceOuverte } from '@/lib/seance'
 import {
   addDays,
   formatDateShort,
@@ -422,6 +423,11 @@ export default function SchedulePage() {
                   {selected.isBooked ? (
                     <>
                       <LienVisio slotId={selected.slot.id} />
+                      {seanceOuverte(selected.slot.start_at, selected.slot.duree_min) && (
+                        <ButtonLink to={`/seance/${selected.slot.id}`} variant="secondary" fullWidth className="mb-2">
+                          Séance en direct
+                        </ButtonLink>
+                      )}
                       <div className="mb-2 flex items-center justify-center gap-2 rounded-xl bg-muted py-3.5 text-[13.5px] font-semibold text-ink-faint">
                         <IconVideo size={16} />
                         Déjà réservé

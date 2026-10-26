@@ -444,6 +444,38 @@ describe('correction', () => {
   })
 })
 
+describe('seance en temps reel', () => {
+  it('le professeur envoie, l eleve repond une fois, le professeur voit le verdict', async () => {
+    const { exercises } = await import('@/content')
+    const exercise = exercises.find((e) => e.type === 'qcm')
+    if (!exercise) throw new Error('Aucun QCM dans le contenu')
+    const signaux = vi.fn()
+
+    await mockRepository.signInWithPassword('marc.b@email.fr', 'demo')
+    const arret = mockRepository.ecouterSeance('creneau-seance', signaux)
+    expect(await mockRepository.pousserEnSeance('creneau-seance', 'exercice', exercise.id)).toBe(1)
+
+    await mockRepository.signInWithPassword('lea.d@email.fr', 'x')
+    await expect(mockRepository.pousserEnSeance('creneau-seance', 'carte', 'MM-A-01')).rejects.toThrow(RepositoryError)
+    const correction = await mockRepository.repondreEnSeance('creneau-seance', exercise.id, 'z')
+    expect(correction).toMatchObject({ isCorrect: false, tour: 1 })
+    await expect(mockRepository.repondreEnSeance('creneau-seance', exercise.id, 'a')).rejects.toThrow('déjà répondu')
+
+    await mockRepository.signInWithPassword('marc.b@email.fr', 'demo')
+    const reponses = await mockRepository.getReponsesSeance('creneau-seance')
+    expect(reponses).toHaveLength(1)
+    expect(reponses[0]).toMatchObject({ tour: 1, juste: false, reponse: 'z' })
+    expect(signaux).toHaveBeenCalledTimes(2)
+    arret()
+
+    // Un nouvel envoi ouvre un nouveau tour : l'ancien exercice ne se repond plus.
+    await mockRepository.pousserEnSeance('creneau-seance', 'carte', 'MM-A-01')
+    await mockRepository.signInWithPassword('lea.d@email.fr', 'x')
+    await expect(mockRepository.repondreEnSeance('creneau-seance', exercise.id, 'b')).rejects.toThrow('autre chose')
+    expect(signaux).toHaveBeenCalledTimes(2)
+  })
+})
+
 describe('recette du contenu', () => {
   beforeEach(async () => {
     await mockRepository.signInWithPassword('lea.d@email.fr', 'x')

@@ -171,5 +171,6 @@
 - 25/10/2026, ouverture de C2 (Gauthier) : page « Séance » en temps réel, oui ; propositions du sprint 5 retenues toutes avant la bêta (devoirs assignés, bilan mensuel, objectif de période et note privée du professeur) ; refus du consentement par le parent : travail bloqué tout de suite, compte supprimé au bout de 30 jours sauf nouvel accord.
 - 26/10/2026 (Gauthier) : un élève qui a 15 ans avant la fin des 30 jours n'est plus bloqué ni supprimé, l'accord du parent n'étant plus requis.
 - 26/10/2026, ouverture de C3 (Gauthier) : séance en temps réel avec réponses vues en direct par le professeur (il pousse une carte mentale ou un exercice, chaque élève répond, le prof voit qui a juste ou faux) ; bilan mensuel en page « Mon mois » pour l'élève, son parent et ses professeurs (compétences acquises, jours de travail, contrôles réussis, devoirs faits), calculé à l'affichage, par email au bloc D.
+- 26/10/2026 (chef de projet) : une réponse donnée pendant une séance en direct ne compte pas dans la progression (le professeur explique en direct, l'élève n'est pas seul face à l'exercice) ; une seule réponse par élève et par envoi ; la séance s'ouvre 30 min avant le cours et se ferme 1 h après.
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.

@@ -4,12 +4,13 @@ import { Link } from 'react-router-dom'
 import { getSkill } from '@/content'
 import { repository, RepositoryError } from '@/data'
 import { addDays, formatDateShort, formatWeekday, isSameDay, startOfDay } from '@/lib/format'
+import { seanceOuverte } from '@/lib/seance'
 import { dureeLisible, formatMinutes, minutesOf } from '@/lib/schedule'
 import { lacunesCommunes, type Suggestion } from '@/lib/suggestions'
 import type { ProgressMap } from '@/lib/dag'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
+import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Segmented } from '@/components/ui/Field'
 import { EmptyState, Notice } from '@/components/ui/Misc'
@@ -182,6 +183,11 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
       )}
 
       <div className="mt-3 flex flex-wrap gap-2">
+        {seanceOuverte(slot.start_at, slot.duree_min) && (
+          <ButtonLink to={`/seance/${slot.id}`} size="sm">
+            Séance en direct
+          </ButtonLink>
+        )}
         {lien && (
           <a
             href={lien}

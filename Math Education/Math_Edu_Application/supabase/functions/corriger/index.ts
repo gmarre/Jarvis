@@ -23,7 +23,10 @@
 //     `tentative` ;
 //   - "positionnement" : le verdict est garde dans placement_reponses ; la
 //     fonction SQL enregistrer_positionnement n'acceptera comme acquises que
-//     les competences reussies ici et leurs prerequis.
+//     les competences reussies ici et leurs prerequis ;
+//   - "seance" (sprint C3, migration 0029) : reponse a l'exercice que le
+//     professeur vient d'envoyer pendant un cours (corps.creneau). Gardee dans
+//     seance_reponses, une par tour, sans toucher a la progression.
 // Le navigateur ne peut plus ecrire ni ses tentatives ni sa progression.
 //
 // Deux reponses envoyees en meme temps sur la meme competence pourraient se
@@ -120,6 +123,44 @@ async function questionDeSuper(
   return exercice ?? { statut: 500, erreur: `Cle absente pour ${superId}#${cle}` }
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+// Reponse pendant une seance : l'eleve est inscrit, la seance est ouverte, et
+// c'est bien l'exercice que le professeur montre. Le verdict ne part qu'une
+// fois la reponse enregistree : un second essai sur le meme tour est refuse.
+async function repondreEnSeance(
+  userId: string,
+  creneau: string,
+  exerciseId: string,
+  reponse: string,
+  correction: ReturnType<typeof checkAnswer>,
+): Promise<Response> {
+  const [ouverte, inscription, etat] = await Promise.all([
+    admin.rpc('seance_ouverte', { creneau }),
+    admin.from('bookings').select('id').eq('slot_id', creneau).eq('eleve_id', userId).maybeSingle(),
+    admin.from('seances_direct').select('tour, element_type, element_id').eq('slot_id', creneau).maybeSingle(),
+  ])
+  if (ouverte.error || inscription.error || etat.error) {
+    throw new ErreurProgression('Lecture de la séance impossible')
+  }
+  if (ouverte.data !== true) return repondre(403, { erreur: 'La séance est fermée.' })
+  if (!inscription.data) return repondre(403, { erreur: 'Tu n’es pas inscrit à cette séance.' })
+  if (etat.data?.element_type !== 'exercice' || etat.data.element_id !== exerciseId) {
+    return repondre(409, { erreur: 'Le professeur est passé à autre chose.' })
+  }
+  const { error } = await admin.from('seance_reponses').insert({
+    slot_id: creneau,
+    tour: etat.data.tour,
+    eleve_id: userId,
+    exercise_id: exerciseId,
+    reponse,
+    juste: correction.isCorrect,
+  })
+  if (error?.code === '23505') return repondre(409, { erreur: 'Tu as déjà répondu à cet exercice.' })
+  if (error) throw new ErreurProgression(`Ecriture de la réponse : ${error.message}`)
+  return repondre(200, { ...correction, tour: etat.data.tour })
+}
+
 Deno.serve(async (requete) => {
   if (requete.method === 'OPTIONS') return new Response('ok', { headers: CORS })
   if (requete.method !== 'POST') return repondre(405, { erreur: 'POST attendu' })
@@ -130,7 +171,7 @@ Deno.serve(async (requete) => {
   const { data: utilisateur, error: erreurAuth } = await admin.auth.getUser(jeton)
   if (erreurAuth || !utilisateur.user) return repondre(401, { erreur: 'Connexion requise' })
 
-  let corps: { exercise_id?: unknown; reponse?: unknown; mode?: unknown; duree_s?: unknown }
+  let corps: { exercise_id?: unknown; reponse?: unknown; mode?: unknown; duree_s?: unknown; creneau?: unknown }
   try {
     corps = await requete.json()
   } catch {
@@ -139,9 +180,11 @@ Deno.serve(async (requete) => {
 
   const { exercise_id: id, reponse } = corps
   const mode = corps.mode ?? null
-  if (mode !== null && mode !== 'exercice' && mode !== 'positionnement') {
+  if (mode !== null && mode !== 'exercice' && mode !== 'positionnement' && mode !== 'seance') {
     return repondre(400, { erreur: 'mode invalide' })
   }
+  const creneau = typeof corps.creneau === 'string' && UUID.test(corps.creneau) ? corps.creneau : null
+  if (mode === 'seance' && !creneau) return repondre(400, { erreur: 'creneau invalide' })
   const duree =
     typeof corps.duree_s === 'number' && Number.isFinite(corps.duree_s)
       ? Math.min(Math.max(Math.round(corps.duree_s), 0), 86_400)
@@ -207,6 +250,8 @@ Deno.serve(async (requete) => {
       return repondre(403, { erreur: 'Seul un compte élève enregistre ses réponses' })
     }
     if (await travailBloque(admin, userId)) return repondre(403, { erreur: MESSAGE_REFUS })
+
+    if (mode === 'seance') return await repondreEnSeance(userId, creneau as string, id, reponse, correction)
 
     if (mode === 'positionnement') {
       const { error: erreurPos } = await admin.from('placement_reponses').insert({

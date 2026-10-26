@@ -40,6 +40,7 @@ const RapportPage = lazy(() => import('@/pages/RapportPage'))
 const SuiviPage = lazy(() => import('@/pages/SuiviPage'))
 const MesProfsPage = lazy(() => import('@/pages/MesProfsPage'))
 const MesElevesPage = lazy(() => import('@/pages/MesElevesPage'))
+const SeancePage = lazy(() => import('@/pages/SeancePage'))
 
 /** Accueil propre a chaque role. */
 function homeFor(role: UserRole): string {
@@ -93,6 +94,7 @@ function HomeRedirect() {
 
 const ELEVE: UserRole[] = ['eleve']
 const PROF: UserRole[] = ['prof']
+const ELEVE_OU_PROF: UserRole[] = ['eleve', 'prof']
 const PARENT: UserRole[] = ['parent']
 
 /** Notifications programmees sur le telephone (application Capacitor seulement). */
@@ -228,6 +230,14 @@ export default function App() {
           element={
             <RequireAuth>
               <SuiviPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/seance/:slotId"
+          element={
+            <RequireAuth roles={ELEVE_OU_PROF}>
+              <SeancePage />
             </RequireAuth>
           }
         />

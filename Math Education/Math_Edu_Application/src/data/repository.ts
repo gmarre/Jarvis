@@ -31,6 +31,8 @@ import type {
   SuiviProf,
   NewCourseOffer,
   ProfilProf,
+  ReponseSeance,
+  SeanceDirect,
   ChampModifiable,
   ContentReview,
   ExerciseAttempt,
@@ -235,6 +237,18 @@ export interface DataRepository {
   getInscrits(slotId: string): Promise<Inscrit[]>
   /** Lien de visio d'une seance, pour son professeur et ses inscrits ; null sinon. */
   getLienVisio(slotId: string): Promise<string | null>
+
+  // --- Seance en temps reel (migration 0029) ---------------------------------
+  /** Ce que le professeur montre en ce moment ; null avant le premier envoi. */
+  getSeance(slotId: string): Promise<SeanceDirect | null>
+  /** Professeur : montre une carte, envoie un exercice, ou retire tout (null). Rend le tour. */
+  pousserEnSeance(slotId: string, type: 'carte' | 'exercice' | null, elementId: string | null): Promise<number>
+  /** Professeur : toutes les reponses ; eleve : les siennes. */
+  getReponsesSeance(slotId: string): Promise<ReponseSeance[]>
+  /** Eleve : reponse a l'exercice envoye, corrigee et gardee par le serveur. */
+  repondreEnSeance(slotId: string, exerciseId: string, reponse: string): Promise<Correction & { tour: number }>
+  /** Appelle `surChangement` a chaque envoi ou reponse ; rend la fonction d'arret. */
+  ecouterSeance(slotId: string, surChangement: () => void): () => void
   /** Progression d'un eleve, si elle est partagee avec le professeur connecte ; null sinon. */
   getProgressionEleve(eleveId: string): Promise<ProgressMap | null>
 

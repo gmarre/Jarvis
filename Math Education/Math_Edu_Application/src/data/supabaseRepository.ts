@@ -53,6 +53,8 @@ import type {
   Devoir,
   NoteProf,
   ObjectifPeriode,
+  ReponseSeance,
+  SeanceDirect,
 } from '@/types/domain'
 
 // =============================================================================
@@ -773,6 +775,66 @@ export const supabaseRepository: DataRepository = {
       throw erreur('Lecture du lien de visio', error)
     }
     return (data?.lien as string | undefined) ?? null
+  },
+
+  async getSeance(slotId) {
+    const db = requireSupabase()
+    const { data, error } = await db.from('seances_direct').select('*').eq('slot_id', slotId).maybeSingle()
+    if (error) throw erreur('Lecture de la séance', error)
+    return (data as SeanceDirect | null) ?? null
+  },
+
+  async pousserEnSeance(slotId, type, elementId) {
+    const db = requireSupabase()
+    const { data, error } = await db.rpc('pousser_en_seance', {
+      creneau: slotId,
+      type_element: type,
+      element: elementId,
+    })
+    if (error) {
+      if (error.message.includes('Seance fermee')) {
+        throw new RepositoryError('La séance est fermée : elle s’ouvre 30 min avant le cours et se ferme 1 h après.', error, true)
+      }
+      throw erreur('Envoi aux élèves', error)
+    }
+    return data as number
+  },
+
+  async getReponsesSeance(slotId) {
+    const db = requireSupabase()
+    const { data, error } = await db
+      .from('seance_reponses')
+      .select('*')
+      .eq('slot_id', slotId)
+      .order('cree_le', { ascending: true })
+    if (error) throw erreur('Lecture des réponses', error)
+    return (data ?? []) as ReponseSeance[]
+  },
+
+  async repondreEnSeance(slotId, exerciseId, reponse) {
+    return appelerCorrection<Correction & { tour: number }>('corriger', {
+      exercise_id: exerciseId,
+      reponse,
+      mode: 'seance',
+      creneau: slotId,
+    })
+  },
+
+  ecouterSeance(slotId, surChangement) {
+    const db = requireSupabase()
+    // Realtime applique les politiques RLS : chacun ne recoit que ce qu'il
+    // peut lire. Le filtre limite l'ecoute a ce creneau.
+    const filtre = `slot_id=eq.${slotId}`
+    const canal = db
+      .channel(`seance-${slotId}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'seances_direct', filter: filtre }, () => surChangement())
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'seance_reponses', filter: filtre }, () =>
+        surChangement(),
+      )
+      .subscribe()
+    return () => {
+      void db.removeChannel(canal)
+    }
   },
 
   async getProgressionEleve(eleveId) {

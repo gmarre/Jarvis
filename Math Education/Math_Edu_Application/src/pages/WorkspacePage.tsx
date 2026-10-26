@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import { cn } from '@/lib/cn'
+import { seanceOuverte } from '@/lib/seance'
 import { formatDuration, formatEuros, formatHour, formatWeekday, initials } from '@/lib/format'
 import { AppShell, PageBody, PageHeader, StreakCard } from '@/components/layout/AppShell'
 import { seancesCetteSemaine, serieDeJours } from '@/lib/serie'
@@ -420,6 +421,11 @@ function NextLessonCard({ booking }: { booking: ReturnType<typeof useBookings>['
             </div>
             <IconVideo size={18} className="shrink-0 text-ink-faint" />
           </div>
+          {seanceOuverte(booking.slot.start_at, booking.slot.duree_min) && (
+            <ButtonLink to={`/seance/${booking.slot.id}`} fullWidth className="mb-2">
+              Séance en direct
+            </ButtonLink>
+          )}
           <ButtonLink to="/cours" variant="secondary" fullWidth>
             Voir le calendrier
           </ButtonLink>
