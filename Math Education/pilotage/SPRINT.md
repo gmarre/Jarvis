@@ -14,7 +14,8 @@
 - [x] Revue de sécurité indépendante (`_travail/revue_securite_C2.md`) ; corrigés : adresse du parent figée pendant le refus (un mineur la remplaçait par la sienne et confirmait lui-même), déclencheur qui refuse toute écriture d'un compte bloqué (9 tables), accord-parental écrit le profil avant le lien, « supprimé à partir du », devoirs et objectifs dans l'export ; tests SQL 216 et 217.
 - Laissés (bas) : le prof retire encore devoirs et objectif après la fin du suivi ; il peut déplacer un devoir vers un autre de ses élèves suivis ; un devoir peut viser un élève bloqué ; le shim des tests SQL donne tous les droits à `authenticated` (à reprendre).
 - [x] 15 ans entre le refus et la suppression : le refus ne s'applique plus, compte débloqué et gardé (Gauthier, 26/10) ; `refus_en_vigueur` (0026), serveur, écran ; tests SQL 218 et lib (5).
-- [ ] Mise en ligne : Gauthier colle 0026 puis 0027 ; redéploiement d'`accord-parental`, `corriger` et `rendre-super` APRÈS 0026 (feu vert) ; vérification en base et en ligne.
+- [x] Migrations 0026 et 0027 collées par Gauthier, vérifiées en base (26/10).
+- [ ] Redéploiement d'`accord-parental`, `corriger` et `rendre-super` : refusé par le classifieur (26/10), feu vert explicite de Gauthier attendu ; puis contrôle 401 et `comparer-correction.mjs`.
 
 ## Questions ouvertes pour Gauthier
 

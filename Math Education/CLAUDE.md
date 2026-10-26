@@ -21,7 +21,7 @@ Application web d'apprentissage adaptatif des mathématiques, CP à Terminale à
 
 - **Contenu :** 331 compétences, 2 002 exercices, 79 cartes mentales, 1 801 cartes défi, 478 super exercices, tous `relu_agent`, recette de Marius à venir. Bloc A clos : tout est publié et vérifié en base (25 octobre 2026).
 - **Application :** React, Supabase, application Android par Capacitor (installée par câble) ; **rien n'est déployé ni sur les stores.** Progression écrite côté serveur (`corriger` v20, `rendre-super` v6, 25 octobre 2026), failles du sprint 6 fermées.
-- **En attente de Gauthier :** Cron `supabase/cron/rappels.sql` (`pg_cron` absent, secret `CRON_SECRET` à créer). Dernière migration appliquée : 0025 (25 octobre 2026, vérifiée en base).
+- **En attente de Gauthier :** Cron `supabase/cron/rappels.sql` (`pg_cron` absent, secret `CRON_SECRET` à créer). Dernière migration appliquée : 0027 (26 octobre 2026, vérifiée en base).
 
 ## 3. Règles de travail (à respecter sans qu'on les redise)
 
