@@ -67,17 +67,22 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  // Hydratation : session persistee et catalogue, en parallele.
+  /** Compte dont le catalogue est deja charge : pas de seconde lecture. */
+  const dejaCharge = useRef<string | null>(null)
+
+  // Hydratation : la session persistee, puis le catalogue si quelqu'un est
+  // connecte. Le catalogue (professeurs, creneaux, offres) n'est lisible que
+  // connecte (RLS, migration 0018) : le lire sur la page de connexion
+  // affichait un refus de la base comme une panne.
   useEffect(() => {
     let annule = false
 
     void (async () => {
       try {
-        const [restauree, catalogueCharge] = await Promise.all([
-          repository.getSession(),
-          repository.getCatalog(),
-        ])
+        const restauree = await repository.getSession()
+        const catalogueCharge = restauree ? await repository.getCatalog() : EMPTY_CATALOG
         if (annule) return
+        dejaCharge.current = restauree?.profile.id ?? null
         setCatalog(catalogueCharge)
         setSession(restauree)
         setStatus(restauree ? 'authenticated' : 'anonymous')
@@ -92,6 +97,23 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       annule = true
     }
   }, [])
+
+  // A chaque connexion (mot de passe, inscription, retour de Google), le
+  // catalogue du compte ; a la deconnexion, plus rien.
+  const connecte = session?.profile.id ?? null
+  useEffect(() => {
+    if (!connecte) {
+      dejaCharge.current = null
+      setCatalog(EMPTY_CATALOG)
+      return
+    }
+    if (dejaCharge.current === connecte) return
+    dejaCharge.current = connecte
+    repository
+      .getCatalog()
+      .then(setCatalog)
+      .catch((cause: unknown) => setSyncError(echec('Les cours n’ont pas pu être chargés.', cause)))
+  }, [connecte])
 
   // Changements d'authentification : deconnexion depuis un autre onglet,
   // rafraichissement de jeton, et surtout retour de redirection Google.
