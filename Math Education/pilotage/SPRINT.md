@@ -19,7 +19,7 @@
 - [x] Écran du test : accueil (classe, date de naissance, lien vers /profil), « Domaine k / N », bouton « Pause » visible sur téléphone, reprise depuis l'appareil ; e2e ajouté.
 - [x] Serveur : migration 0033 réécrite après deux relectures (`_travail/revue_test_entree_C4.md`) : session à classe figée, acquis calculé par le serveur, une réponse par compétence, refus explicite d'un test vide, compétences supposées marquées et montrées au parent et au professeur, absentes du rapport du dimanche (v5) ; collée et vérifiée le 27/10. Application réinstallée sur le téléphone de Gauthier.
 - [x] Mode démonstration, tests e2e ; revue indépendante faite deux fois.
-- [ ] Classe d'un mineur changée avec l'accord du parent (décision du 27/10) : migration 0034, `accord-parental`, profil ; TEST 247 et 248. Reste : collage de 0034, redéploiement d'`accord-parental`, tests manuels n° 25 et 26.
+- [x] Classe d'un mineur changée avec l'accord du parent (décision du 27/10) : migration 0034, `accord-parental`, profil ; TEST 247 et 248. 0034 en base, `accord-parental` v6 identique au local. Reste : tests manuels n° 25 et 26.
 
 ## Questions ouvertes pour Gauthier
 
