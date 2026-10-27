@@ -146,4 +146,23 @@ select 'TEST 246 ni un visiteur ni un client n ecrivent une session' as test,
         and not has_function_privilege('anon', 'commencer_positionnement()', 'execute')
         and not has_table_privilege('authenticated', 'placement_sessions', 'insert')) as ok;
 
+-- --- La classe d'un mineur se change avec l'accord du parent (0034) --------------------
+
+set role authenticated;
+set request.jwt.claim.role = 'authenticated';
+set request.jwt.claim.sub = 'e0d60000-0000-0000-0000-000000000006';
+\echo '--- Un mineur ne change pas sa classe seul ---'
+\set ON_ERROR_STOP off
+update profiles set niveau_scolaire = '3e' where id = 'e0d60000-0000-0000-0000-000000000006';
+\set ON_ERROR_STOP on
+reset role;
+select 'TEST 247 un mineur ne change pas sa classe sans son parent' as test,
+       ((select niveau_scolaire from profiles where id = 'e0d60000-0000-0000-0000-000000000006') = '6e') as ok;
+-- Accord du parent : la fonction accord-parental ecrit avec la cle service_role.
+set request.jwt.claim.role = 'service_role';
+update profiles set niveau_scolaire = '5e' where id = 'e0d60000-0000-0000-0000-000000000006';
+reset role;
+select 'TEST 248 avec l accord du parent, la classe change' as test,
+       ((select niveau_scolaire from profiles where id = 'e0d60000-0000-0000-0000-000000000006') = '5e') as ok;
+
 select 'TEST FIN 21 le fichier est alle jusqu au bout' as test, true as ok;

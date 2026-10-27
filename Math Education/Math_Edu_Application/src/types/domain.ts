@@ -110,7 +110,7 @@ export interface RappelPublic {
 }
 
 /** Ce qu'un mineur ne change qu'avec l'accord de son parent (migration 0011). */
-export type ChampModifiable = 'date_naissance' | 'email'
+export type ChampModifiable = 'date_naissance' | 'email' | 'niveau_scolaire'
 
 /** Demande de modification envoyee au parent, pas encore tranchee. */
 export interface ModificationEnAttente {

@@ -76,6 +76,9 @@ export default function ProfilePage() {
   const save = async () => {
     const naissanceChangee = draft.naissance !== (profile.date_naissance ?? '')
     const viaParent = naissanceChangee && mineur
+    // La classe d'un mineur aussi passe par son parent, une fois saisie (0034).
+    const classeChangee = (draft.niveau || null) !== profile.niveau_scolaire
+    const classeViaParent = classeChangee && mineur && profile.niveau_scolaire !== null
     const emailParent = draft.emailParent.trim()
 
     const suivantes: Record<string, string> = {}
@@ -100,18 +103,27 @@ export default function ProfilePage() {
         prenom: draft.prenom.trim(),
         ...(isStudent
           ? {
-              niveau_scolaire: (draft.niveau || null) as SchoolLevel | null,
+              ...(classeViaParent ? {} : { niveau_scolaire: (draft.niveau || null) as SchoolLevel | null }),
               email_parent: emailParent || null,
               ...(naissanceChangee && !viaParent ? { date_naissance: draft.naissance } : {}),
             }
           : {}),
       })
+      const enAttenteDe: string[] = []
+      let destinataire = ''
       if (viaParent) {
-        const { envoye_a } = await demanderModification('date_naissance', draft.naissance)
+        destinataire = (await demanderModification('date_naissance', draft.naissance)).envoye_a
+        enAttenteDe.push('de date de naissance')
+      }
+      if (classeViaParent && draft.niveau) {
+        destinataire = (await demanderModification('niveau_scolaire', draft.niveau)).envoye_a
+        enAttenteDe.push('de classe')
+      }
+      if (enAttenteDe.length > 0) {
         relireEnAttente()
         setRetour({
           ton: 'mastered',
-          texte: `Profil enregistré. Le changement de date de naissance attend l'accord de ${envoye_a}.`,
+          texte: `Profil enregistré. Le changement ${enAttenteDe.join(' et ')} attend l'accord de ${destinataire}.`,
         })
       } else {
         setRetour({ ton: 'mastered', texte: 'Profil enregistré.' })
@@ -291,7 +303,9 @@ export default function ProfilePage() {
                 <Notice key={demande.id} tone="progress" icon="!" className="mt-5">
                   {demande.champ === 'email'
                     ? `Nouvelle adresse ${demande.nouvelle_valeur}`
-                    : `Nouvelle date de naissance (${formatDateLong(demande.nouvelle_valeur)})`}{' '}
+                    : demande.champ === 'niveau_scolaire'
+                      ? `Passage en ${demande.nouvelle_valeur}`
+                      : `Nouvelle date de naissance (${formatDateLong(demande.nouvelle_valeur)})`}{' '}
                   en attente de l'accord de {demande.email_parent}, jusqu'au{' '}
                   {formatDateLong(demande.expire_le)}.
                 </Notice>

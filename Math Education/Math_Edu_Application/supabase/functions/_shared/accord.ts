@@ -12,7 +12,10 @@ export const DELAI_ENTRE_ENVOIS_S = 120
 /** Plafond d'envois par eleve sur 24 heures. */
 export const ENVOIS_MAX_PAR_JOUR = 5
 
-export type ChampModifiable = 'date_naissance' | 'email'
+export type ChampModifiable = 'date_naissance' | 'email' | 'niveau_scolaire'
+
+/** Classes acceptees (type school_level de la base). */
+export const CLASSES = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1ere', 'Terminale'] as const
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const DATE_ISO = /^\d{4}-\d{2}-\d{2}$/
@@ -43,6 +46,9 @@ export function verifierValeur(
   if (champ === 'email') {
     if (valeur.length > 254 || !EMAIL.test(valeur)) return 'Cette adresse semble incomplète.'
     return null
+  }
+  if (champ === 'niveau_scolaire') {
+    return (CLASSES as readonly string[]).includes(valeur) ? null : "Cette classe n'existe pas."
   }
   const age = ageAu(valeur, aujourdhui)
   if (age === null) return "Cette date n'est pas valide."
@@ -121,7 +127,9 @@ export function emailModification(
   const quoi =
     champ === 'email'
       ? `changer l'adresse email de son compte pour : ${valeur}`
-      : `changer sa date de naissance pour le ${formaterDate(valeur)}`
+      : champ === 'niveau_scolaire'
+        ? `passer en classe de ${valeur} (son parcours et son test d'entrée en dépendent)`
+        : `changer sa date de naissance pour le ${formaterDate(valeur)}`
   const paragraphes = [
     'Bonjour,',
     `${prenom} demande à ${quoi}.`,

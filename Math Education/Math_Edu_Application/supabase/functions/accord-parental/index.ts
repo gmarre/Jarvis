@@ -189,7 +189,9 @@ async function demanderConsentement(eleve: Eleve): Promise<Response> {
 }
 
 async function demanderModification(eleve: Eleve, champ: unknown, valeur: unknown): Promise<Response> {
-  if (champ !== 'email' && champ !== 'date_naissance') return repondre(400, { erreur: 'Champ invalide' })
+  if (champ !== 'email' && champ !== 'date_naissance' && champ !== 'niveau_scolaire') {
+    return repondre(400, { erreur: 'Champ invalide' })
+  }
   if (typeof valeur !== 'string') return repondre(400, { erreur: 'Valeur invalide' })
   const propre = champ === 'email' ? valeur.trim().toLowerCase() : valeur.trim()
   const invalide = verifierValeur(champ, propre)
@@ -335,9 +337,11 @@ async function confirmer(demande: Demande): Promise<Response> {
       })
     }
   } else {
+    // Date de naissance ou classe (0034) : le parent l'a lue dans son email.
+    const colonne = demande.champ === 'niveau_scolaire' ? 'niveau_scolaire' : 'date_naissance'
     const { error } = await admin
       .from('profiles')
-      .update({ date_naissance: demande.nouvelle_valeur })
+      .update({ [colonne]: demande.nouvelle_valeur })
       .eq('id', demande.eleve_id)
     if (error) return repondre(500, { erreur: error.message })
   }

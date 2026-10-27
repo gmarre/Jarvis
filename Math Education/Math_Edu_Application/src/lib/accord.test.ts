@@ -29,6 +29,8 @@ describe('verifierValeur', () => {
   it('accepte une adresse et une date plausibles', () => {
     expect(verifierValeur('email', 'lea@test.fr', AUJOURDHUI)).toBeNull()
     expect(verifierValeur('date_naissance', '2013-05-01', AUJOURDHUI)).toBeNull()
+    expect(verifierValeur('niveau_scolaire', '6e', AUJOURDHUI)).toBeNull()
+    expect(verifierValeur('niveau_scolaire', '7e', AUJOURDHUI)).not.toBeNull()
   })
 
   it('refuse une adresse incomplete et une date absurde', () => {
@@ -69,5 +71,7 @@ describe('emails', () => {
     const email = emailModification('Lea', 'date_naissance', '2013-05-01', 'http://x/accord/abc')
     expect(email.texte).toContain('01/05/2013')
     expect(emailModification('Lea', 'email', 'lea2@test.fr', 'http://x').texte).toContain('lea2@test.fr')
+    // Classe (0034) : le parent lit la nouvelle classe dans l'email.
+    expect(emailModification('Lea', 'niveau_scolaire', '3e', 'http://x').texte).toContain('classe de 3e')
   })
 })

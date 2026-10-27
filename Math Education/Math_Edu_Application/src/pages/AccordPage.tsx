@@ -134,6 +134,11 @@ function Demande({
               Nouvelle adresse email du compte : <strong>{accord.nouvelle_valeur}</strong>. Votre
               enfant se connectera désormais avec cette adresse.
             </>
+          ) : accord.champ === 'niveau_scolaire' ? (
+            <>
+              Nouvelle classe : <strong>{accord.nouvelle_valeur}</strong>. Son parcours et son test
+              d'entrée partent de sa classe.
+            </>
           ) : (
             <>
               Nouvelle date de naissance :{' '}
