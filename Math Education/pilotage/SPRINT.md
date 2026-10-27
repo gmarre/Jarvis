@@ -17,8 +17,9 @@
 
 - [x] Moteur `lib/placement.ts` réécrit (`deduireAcquises`), testé sur les 9 classes et 3 façons de répondre ; lycée ramené à la 3e tant que le contenu s'arrête là.
 - [x] Écran du test : accueil (classe, date de naissance, lien vers /profil), « Domaine k / N », bouton « Pause » visible sur téléphone, reprise depuis l'appareil ; e2e ajouté.
-- [ ] Serveur : migration 0033 réécrite après la revue (`_travail/revue_test_entree_C4.md`, 11 problèmes) : session de test à classe figée (`commencer_positionnement`), acquis calculé par le serveur (`terminer_positionnement`, deux réponses par domaine dans la fenêtre, jamais une ratée ni ce qui en dépend, tout le dessous d'un domaine testé), compétences supposées marquées `suppose` et sans contrôle programmé ; écran qui attend le serveur avant le résultat, exercice jamais vu, reprise datée ; TEST 238 à 246. Reste : seconde relecture, puis collage de 0033.
-- [ ] Mode démonstration, tests e2e, test manuel ; revue indépendante du moteur.
+- [x] Serveur : migration 0033 réécrite après deux relectures (`_travail/revue_test_entree_C4.md`) : session à classe figée, acquis calculé par le serveur, une réponse par compétence, refus explicite d'un test vide, compétences supposées marquées et montrées au parent et au professeur, absentes du rapport du dimanche (v5) ; collée et vérifiée le 27/10. Application réinstallée sur le téléphone de Gauthier.
+- [x] Mode démonstration, tests e2e ; revue indépendante faite deux fois.
+- [ ] Classe d'un mineur changée avec l'accord du parent (décision du 27/10) : migration 0034, `accord-parental`, profil ; TEST 247 et 248. Reste : collage de 0034, redéploiement d'`accord-parental`, tests manuels n° 25 et 26.
 
 ## Questions ouvertes pour Gauthier
 
