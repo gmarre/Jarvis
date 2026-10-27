@@ -349,7 +349,7 @@ export default function ProfilePage() {
                   <div className="rounded-card border border-dashed border-locked-200 py-8">
                     <EmptyState
                       title="Pas encore de progression"
-                      description="Fais le test de positionnement (environ 8 minutes) pour créer ton graphe de compétences."
+                      description="Fais le test de positionnement (10 à 15 minutes, une ou deux questions par domaine) pour créer ton graphe de compétences."
                       action={
                         <ButtonLink to="/test" size="lg">
                           Faire le test

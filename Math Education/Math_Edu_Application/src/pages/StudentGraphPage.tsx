@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { estSupposee } from '@/lib/placement'
 import { useParams, useSearchParams } from 'react-router-dom'
 
 import { domains, getSkill } from '@/content'
@@ -120,6 +121,7 @@ export default function StudentGraphPage() {
                     <div className="mt-3 flex items-center gap-2 text-[12.5px] text-ink-soft">
                       <NiveauMaitrise niveau={(entree?.niveau ?? 0) as Niveau} />
                       {libelleNiveau((entree?.niveau ?? 0) as Niveau)}
+                      {estSupposee(entree) && ' (supposée au test d’entrée, pas encore vérifiée)'}
                     </div>
                     <p className="mt-2 text-[12px] text-ink-subtle">
                       {statusOf(progress, skill.id) === 'locked'

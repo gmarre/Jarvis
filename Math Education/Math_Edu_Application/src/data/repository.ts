@@ -219,6 +219,20 @@ export interface DataRepository {
    * pendant le test et leurs prerequis.
    */
   savePlacement(result: PlacementResult, progress: SkillProgress[]): Promise<void>
+  /**
+   * Test d'entree par domaine (migration 0033) : ouvre la session, classe
+   * figee ; rend la classe du test et les exercices deja vus.
+   */
+  commencerPositionnement(): Promise<{ niveau: SchoolLevel; debut: string; vus: string[] }>
+  /**
+   * Clot le test : le serveur calcule lui-meme ce qui est acquis a partir des
+   * reponses qu'il a corrigees, et le rend. `etat` ne sert qu'au mode
+   * demonstration, qui n'a pas de serveur.
+   */
+  terminerPositionnement(
+    result: PlacementResult,
+    etat: { asked: string[]; correct: string[]; failed: string[] },
+  ): Promise<string[]>
   createBooking(slotId: string, skillId: string | null): Promise<Booking>
   deleteBooking(bookingId: string): Promise<void>
   createSlots(slots: NewSlot[]): Promise<AvailabilitySlot[]>

@@ -206,7 +206,7 @@ function PlacementInvite() {
     <Card tone="dashed" className="py-10">
       <EmptyState
         title="Pas encore de parcours"
-        description="Fais le test de positionnement (environ 8 minutes) pour créer ton graphe de compétences. Rien n'est noté."
+        description="Fais le test de positionnement (10 à 15 minutes, une ou deux questions par domaine) pour créer ton graphe de compétences. Rien n'est noté."
         action={
           <ButtonLink to="/test" size="lg">
             Faire le test

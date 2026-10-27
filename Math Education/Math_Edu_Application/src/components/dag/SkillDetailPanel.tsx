@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 
+import { estSupposee } from '@/lib/placement'
 import { getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSkill, getSuperForSkill } from '@/content'
 import { cn } from '@/lib/cn'
 import { statusOf, unlockCount, type ProgressMap } from '@/lib/dag'
@@ -74,6 +75,7 @@ export function SkillDetailPanel({
             <span className="inline-flex items-center gap-2">
               <NiveauMaitrise niveau={entry?.niveau ?? 0} />
               {entry?.niveau ?? 0} / 5
+              {estSupposee(entry) && <span className="text-[11.5px] font-normal text-ink-faint">supposée au test d’entrée</span>}
             </span>
           }
           tone={status === 'mastered' ? 'text-mastered' : 'text-progress'}

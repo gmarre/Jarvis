@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { RepositoryError, repository, useMockData, type Catalog, type Session } from '@/data'
+import { getSkill } from '@/content'
 import { needsParentalConsent } from '@/lib/age'
-import { descenteVers, nextReviewDate, type ProgressMap } from '@/lib/dag'
+import { descenteVers, emptyProgress, nextReviewDate, type ProgressMap } from '@/lib/dag'
 import { apresDefi } from '@/lib/defis'
+import { valideeParLeTest } from '@/lib/maitrise'
 import { atMinutes } from '@/lib/schedule'
 import type { PublicExercise } from '@/types/content'
 import type { Profile, SkillProgress } from '@/types/domain'
@@ -144,6 +146,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     await repository.signOut()
+    // Un test d'entree en pause (reponses et corriges d'un mineur) ne reste
+    // pas sur un appareil partage (revue C4, R6).
+    try {
+      for (const cle of Object.keys(window.localStorage)) {
+        if (cle.startsWith('racine.positionnement.')) window.localStorage.removeItem(cle)
+      }
+    } catch {
+      // Stockage indisponible : rien a effacer.
+    }
     setSession(null)
     setStatus('anonymous')
   }, [])
@@ -275,32 +286,41 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  const completePlacement = useCallback<SessionValue['completePlacement']>(
-    (result, progress) => {
+  const terminerPositionnement = useCallback<SessionValue['terminerPositionnement']>(
+    async (result, etat) => {
       const current = session
-      if (!current) return
+      if (!current) throw new RepositoryError('Aucune session ouverte')
+      const acquises = await repository.terminerPositionnement(result, etat)
 
-      // Meme regle que enregistrer_positionnement (migration 0021) : le test
-      // acquiert une competence, il ne touche pas a une competence deja
-      // acquise par le travail ni n'efface une competence en cours.
-      const fusion: ProgressMap = { ...progress, ...current.progress }
-      for (const ligne of Object.values(progress)) {
-        if (ligne.status === 'mastered' && (current.progress[ligne.skill_id]?.niveau ?? 0) < 4) {
-          fusion[ligne.skill_id] = ligne
+      // Meme ecriture que terminer_positionnement : niveau 4 valide par le test ;
+      // controle a J+14 pour une reussite, aucun pour une supposition ; une
+      // competence deja acquise par le travail n'est pas touchee.
+      const maintenant = new Date()
+      const fusion: ProgressMap = { ...current.progress }
+      for (const id of acquises) {
+        if ((current.progress[id]?.niveau ?? 0) >= 4) continue
+        const reussie = etat.correct.includes(id)
+        const skill = getSkill(id)
+        fusion[id] = {
+          ...emptyProgress(id),
+          status: 'mastered',
+          score: skill?.mastery_threshold.required ?? 0,
+          attempts: skill?.mastery_threshold.out_of ?? 0,
+          review_box: 1,
+          updated_at: maintenant.toISOString(),
+          ...valideeParLeTest(maintenant),
+          ...(reussie ? {} : { prochain_controle: null, suppose: true }),
         }
       }
       setSession({
         ...current,
-        placement: result,
+        placement: { ...result, competences_maitrisees: acquises.length },
         progress: fusion,
         objectifSkillId: result.objectif_skill_id,
       })
-      ecrire(
-        () => repository.savePlacement(result, Object.values(progress)),
-        'Ton test de positionnement',
-      )
+      return acquises
     },
-    [session, ecrire],
+    [session],
   )
 
   const bookSlot = useCallback(
@@ -460,7 +480,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       reviewSkill,
       reviserDefi,
       rendreSuper,
-      completePlacement,
+      terminerPositionnement,
       bookSlot,
       cancelBooking,
       updateProfile,
@@ -493,7 +513,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       reviewSkill,
       reviserDefi,
       rendreSuper,
-      completePlacement,
+      terminerPositionnement,
       bookSlot,
       cancelBooking,
       updateProfile,

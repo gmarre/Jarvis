@@ -11,12 +11,16 @@
 // Deux questions au plus par domaine, jamais plus de deux classes sous la
 // sienne : un eleve de 6e ne voit jamais de CP.
 //
-// A la fin, tout ce qui est en dessous d'une question posee est suppose
-// acquis, sauf les competences ratees et ce qui en depend. Une competence
-// reussie est acquise, avec ses prerequis.
+// A la fin (meme regle que terminer_positionnement, migration 0033, qui fait
+// foi) : une competence reussie du premier coup est acquise ; sont supposees
+// acquises les prerequis des questions posees et, dans chaque domaine teste,
+// tout ce qui est sous la classe de sa question la plus basse ; jamais une
+// competence ratee ni ce qui en depend. Une reponse juste a un exercice deja
+// vu ne prouve rien (0023) : la competence compte alors comme posee, sans plus.
 
 import { domains, getDependents, getExercisesForSkill, getSkill, levelRank, skills } from '@/content'
 import type { PublicExercise, SchoolLevel, Skill } from '@/types/content'
+import type { SkillProgress } from '@/types/domain'
 
 /** Questions au plus par domaine. */
 export const QUESTIONS_PAR_DOMAINE = 2
@@ -39,6 +43,8 @@ export interface PlacementState {
   failed: string[]
   /** Competences posees, dans l'ordre. */
   asked: string[]
+  /** Exercices deja vus par l'eleve (rendus par le serveur au debut, puis ceux du test). */
+  vus: string[]
   /** Competences jugees acquises (reussies, ou supposees, voir l'en-tete). */
   mastered: string[]
   questionIndex: number
@@ -113,7 +119,20 @@ function premiereQuestion(domaine: string, rang: number): Skill | null {
   for (const r of [rang - 1, rang, rang - PLANCHER]) {
     if (r < 0 || r < rang - PLANCHER || r > rang) continue
     const candidates = aRang(domaine, r)
-    if (candidates.length > 0) return candidates[candidates.length - 1]
+    if (candidates.length === 0) continue
+    // De preference une competence qui a un chemin dans le domaine : une
+    // suite a la classe de l'eleve et un prerequis plus bas dans la fenetre,
+    // pour que la seconde question soit sur le meme chemin (revue C4, P8).
+    const note = (s: Skill) => {
+      const suite = r < rang && aRang(domaine, rang).some((x) => descendants(s.id).has(x.id))
+      const dessous = [r - 1, r - 2]
+        .filter((b) => b >= rang - PLANCHER && b >= 0)
+        .some((b) => aRang(domaine, b).some((x) => ancestors(s.id).has(x.id)))
+      return (suite ? 2 : 0) + (dessous ? 1 : 0)
+    }
+    const meilleure = Math.max(...candidates.map(note))
+    const retenues = candidates.filter((s) => note(s) === meilleure)
+    return retenues[retenues.length - 1]
   }
   return null
 }
@@ -142,10 +161,19 @@ function questionSuivante(state: PlacementState, domaine: string): Skill | null 
     if (rangPremiere >= state.rang) return null
     return surLeChemin(domaine, state.rang, descendants(premiere.skillId), posees)
   }
-  // Faux : on descend d'une classe, sur ce dont elle depend, jamais sous le plancher.
-  const rangBas = rangPremiere - 1
-  if (rangBas < 0 || rangBas < state.rang - PLANCHER) return null
-  return surLeChemin(domaine, rangBas, ancestors(premiere.skillId), posees)
+  // Faux : on descend, sur ce dont elle depend, d'une classe puis jusqu'au
+  // plancher (un 5e sans 6e dans le domaine descend au CM2, revue C4, P10).
+  const prerequis = ancestors(premiere.skillId)
+  const rangs = [rangPremiere - 1, rangPremiere - 2].filter((r) => r >= 0 && r >= state.rang - PLANCHER)
+  for (const r of rangs) {
+    const surChemin = aRang(domaine, r).filter((s) => prerequis.has(s.id) && !posees.has(s.id))
+    if (surChemin.length > 0) return surChemin[surChemin.length - 1]
+  }
+  for (const r of rangs) {
+    const ailleurs = surLeChemin(domaine, r, prerequis, posees)
+    if (ailleurs) return ailleurs
+  }
+  return null
 }
 
 /**
@@ -159,16 +187,31 @@ export function deduireAcquises(asked: string[], correct: string[], failed: stri
     bloquees.add(id)
     for (const d of descendants(id)) bloquees.add(d)
   }
-  const acquises = new Set<string>()
+  const supposees = new Set<string>()
+  for (const id of asked) for (const a of ancestors(id)) supposees.add(a)
+  // Dans chaque domaine teste, tout ce qui est sous sa question la plus basse.
+  const plusBas = new Map<string, number>()
   for (const id of asked) {
-    for (const a of ancestors(id)) if (!bloquees.has(a)) acquises.add(a)
+    const s = getSkill(id)
+    if (!s) continue
+    const r = levelRank(s.school_level)
+    plusBas.set(s.domain, Math.min(plusBas.get(s.domain) ?? r, r))
   }
-  for (const id of correct) {
-    acquises.add(id)
-    // Une reussite prouve ses prerequis, sauf ceux rates explicitement.
-    for (const a of ancestors(id)) if (!rates.has(a)) acquises.add(a)
+  for (const s of skills) {
+    const bas = plusBas.get(s.domain)
+    if (bas !== undefined && levelRank(s.school_level) < bas) supposees.add(s.id)
   }
+  const acquises = new Set([...supposees].filter((id) => !bloquees.has(id)))
+  for (const id of correct) acquises.add(id)
   return [...acquises]
+}
+
+/**
+ * Supposee acquise au test d'entree, et pas encore travaillee depuis : des
+ * qu'un exercice de la competence est fait, elle n'est plus « supposee ».
+ */
+export function estSupposee(ligne: SkillProgress | undefined): boolean {
+  return Boolean(ligne?.suppose) && ligne?.niveau === 4 && (ligne?.recent.length ?? 0) === 0
 }
 
 function avecQuestion(state: PlacementState, domaineIndex: number): PlacementState {
@@ -182,8 +225,12 @@ function avecQuestion(state: PlacementState, domaineIndex: number): PlacementSta
   return { ...state, current: null, enCours: [], done: true }
 }
 
-/** Debut du test : les domaines qui ont du contenu pres de la classe de l'eleve. */
-export function startPlacement(niveau: SchoolLevel | null): PlacementState {
+/**
+ * Debut du test : les domaines qui ont du contenu pres de la classe de
+ * l'eleve. `vus` : exercices deja vus (rendus par commencer_positionnement),
+ * pour en poser de nouveaux.
+ */
+export function startPlacement(niveau: SchoolLevel | null, vus: string[] = []): PlacementState {
   const rang = rangDe(niveau)
   const testes = domains.map((d) => d.id).filter((d) => premiereQuestion(d, rang) !== null)
   const vide: PlacementState = {
@@ -195,6 +242,7 @@ export function startPlacement(niveau: SchoolLevel | null): PlacementState {
     correct: [],
     failed: [],
     asked: [],
+    vus,
     mastered: [],
     questionIndex: 1,
     maxQuestions: testes.length * QUESTIONS_PAR_DOMAINE,
@@ -203,14 +251,21 @@ export function startPlacement(niveau: SchoolLevel | null): PlacementState {
   return avecQuestion(vide, 0)
 }
 
-/** Applique une reponse et choisit la question suivante. */
-export function answerPlacement(state: PlacementState, isCorrect: boolean): PlacementState {
+/**
+ * Applique une reponse et choisit la question suivante. `exerciceId` :
+ * l'exercice pose ; s'il etait deja vu, une reponse juste ne prouve rien
+ * (meme regle que le serveur) : le test avance comme si c'etait juste, mais
+ * la competence n'est que posee.
+ */
+export function answerPlacement(state: PlacementState, isCorrect: boolean, exerciceId?: string): PlacementState {
   if (!state.current || state.done) return state
 
+  const probante = !exerciceId || !state.vus.includes(exerciceId)
   const enCours = [...state.enCours, { skillId: state.current, juste: isCorrect }]
-  const correct = isCorrect ? [...state.correct, state.current] : state.correct
+  const correct = isCorrect && probante ? [...state.correct, state.current] : state.correct
   const failed = isCorrect ? state.failed : [...state.failed, state.current]
-  let next: PlacementState = { ...state, enCours, correct, failed, current: null }
+  const vus = exerciceId && !state.vus.includes(exerciceId) ? [...state.vus, exerciceId] : state.vus
+  let next: PlacementState = { ...state, enCours, correct, failed, vus, current: null }
 
   const domaine = state.domaines[state.domaineIndex]
   const suivante = questionSuivante(next, domaine)
@@ -227,10 +282,16 @@ export function answerPlacement(state: PlacementState, isCorrect: boolean): Plac
   }
 }
 
-/** Exercice servant de question : niveau entrainement de preference. */
-export function placementExercise(skillId: string): PublicExercise | null {
+/**
+ * Exercice servant de question : un exercice jamais vu de preference (une
+ * reponse juste a un exercice deja corrige ne prouve rien), d'entrainement si
+ * possible.
+ */
+export function placementExercise(skillId: string, vus: string[] = []): PublicExercise | null {
   const list = getExercisesForSkill(skillId)
-  return list.find((e) => e.level === 'entrainement') ?? list[0] ?? null
+  const neufs = list.filter((e) => !vus.includes(e.id))
+  const pool = neufs.length > 0 ? neufs : list
+  return pool.find((e) => e.level === 'entrainement') ?? pool[0] ?? null
 }
 
 /**

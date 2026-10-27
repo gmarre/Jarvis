@@ -1,7 +1,6 @@
 import { createContext, useContext } from 'react'
 
 import type { Catalog, ProfileCompletion, Session, SignUpInput } from '@/data'
-import type { ProgressMap } from '@/lib/dag'
 import type { Correction } from '@/lib/exercise'
 import type { Flashcard, PublicExercise, SuperExercise } from '@/types/content'
 import type {
@@ -114,8 +113,15 @@ export interface SessionValue {
     reponses: Record<string, string>,
     dureeS: number,
   ) => Promise<{ corrections: Record<string, Correction>; effet: EffetSuper }>
-  /** Cloture le test de positionnement. */
-  completePlacement: (result: PlacementResult, progress: ProgressMap) => void
+  /**
+   * Cloture le test d'entree (migration 0033) : attend le serveur, qui rend
+   * les competences acquises, et n'installe la progression qu'apres. Rejette
+   * si l'enregistrement echoue : rien n'est affiche comme acquis.
+   */
+  terminerPositionnement: (
+    result: PlacementResult,
+    etat: { asked: string[]; correct: string[]; failed: string[] },
+  ) => Promise<string[]>
   bookSlot: (slotId: string, skillId: string | null) => void
   cancelBooking: (bookingId: string) => void
   updateProfile: (patch: Partial<Profile>) => void

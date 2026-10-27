@@ -109,7 +109,72 @@ describe('test d entree par domaine', () => {
   })
 })
 
+/** Prerequis, directs ou non, et dependants d'une competence, sur le contenu reel. */
+function fermeture(id: string, sens: 'bas' | 'haut'): Set<string> {
+  const vus = new Set<string>()
+  const file = [id]
+  while (file.length > 0) {
+    const courant = file.shift() as string
+    const voisins =
+      sens === 'bas'
+        ? (getSkill(courant)?.prerequisites ?? [])
+        : skills.filter((s) => s.prerequisites.includes(courant)).map((s) => s.id)
+    for (const v of voisins) if (!vus.has(v)) { vus.add(v); file.push(v) }
+  }
+  return vus
+}
+
+describe('le meme chemin du graphe (revue C4, P8 et P10)', () => {
+  it.each(cas)('$classe, $strategie : la seconde question suit la premiere quand un chemin existe', ({ classe, strategie }) => {
+    const { reponses } = derouler(classe, strategie)
+    const r = levelRank(classe)
+    for (let i = 0; i + 1 < reponses.length; i++) {
+      const premiere = reponses[i]
+      const seconde = reponses[i + 1]
+      if (domaine(premiere.skillId) !== domaine(seconde.skillId)) continue
+      const d = domaine(premiere.skillId)
+      const sens = premiere.juste ? 'haut' : 'bas'
+      const chemin = fermeture(premiere.skillId, sens)
+      // Un candidat sur le chemin existait-il dans la fenetre permise ?
+      const rangs = premiere.juste ? [r] : [rang(premiere.skillId) - 1, rang(premiere.skillId) - 2].filter((x) => x >= r - 2)
+      const possible = skills.some(
+        (s) => s.domain === d && chemin.has(s.id) && rangs.includes(levelRank(s.school_level)) && placementExercise(s.id) !== null,
+      )
+      if (possible) expect(chemin.has(seconde.skillId)).toBe(true)
+      i += 1
+    }
+  })
+})
+
 describe('deduireAcquises', () => {
+  it('dans un domaine teste, tout ce qui est sous la question la plus basse est suppose acquis', () => {
+    const sixieme = skills.find((s) => s.domain === 'G' && s.school_level === '6e')
+    if (!sixieme) throw new Error('Pas de geometrie de 6e')
+    const acquises = deduireAcquises([sixieme.id], [sixieme.id], [])
+    for (const s of skills.filter((x) => x.domain === 'G' && levelRank(x.school_level) < levelRank('6e'))) {
+      expect(acquises).toContain(s.id)
+    }
+  })
+
+  it('une reponse juste a un exercice deja vu ne prouve rien', () => {
+    const debut = startPlacement('6e', [])
+    const exo = placementExercise(debut.current as string)
+    if (!exo) throw new Error('Pas d exercice')
+    const dejaVu = { ...debut, vus: [exo.id] }
+    const apres = answerPlacement(dejaVu, true, exo.id)
+    expect(apres.correct).not.toContain(debut.current)
+    expect(apres.asked).toContain(debut.current)
+  })
+
+  it('le test pose de preference un exercice jamais vu', () => {
+    const debut = startPlacement('6e', [])
+    const id = debut.current as string
+    const premier = placementExercise(id)
+    if (!premier) throw new Error('Pas d exercice')
+    const autre = placementExercise(id, [premier.id])
+    expect(autre?.id).not.toBe(premier.id)
+  })
+
   const avecPrerequis = skills.find((s) => s.prerequisites.length > 0 && s.school_level === '6e')
 
   it('une reussite valide la competence et ses prerequis', () => {

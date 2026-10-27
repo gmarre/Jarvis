@@ -17,6 +17,7 @@ import { messageAuth } from '@/lib/authErreurs'
 import { emptyProgress, type ProgressMap } from '@/lib/dag'
 import type { DefiProgressMap } from '@/lib/defis'
 import type { Correction } from '@/lib/exercise'
+import type { SchoolLevel } from '@/types/content'
 import { skills } from '@/content'
 import { assurerContenu, chargerContenuSupabase } from '@/content/chargement'
 import {
@@ -665,6 +666,34 @@ export const supabaseRepository: DataRepository = {
       p_estimation: result.estimation_semaines,
     })
     if (error) throw erreur('Enregistrement du positionnement', error)
+  },
+
+  async commencerPositionnement() {
+    const db = requireSupabase()
+    const { data, error } = await db.rpc('commencer_positionnement')
+    if (error) {
+      if (error.message.includes('indique ta classe')) {
+        throw new RepositoryError('Indique d’abord ta classe dans ton profil.', error, true)
+      }
+      throw erreur('Début du test', error)
+    }
+    return data as { niveau: SchoolLevel; debut: string; vus: string[] }
+  },
+
+  async terminerPositionnement(result) {
+    const db = requireSupabase()
+    const { data, error } = await db.rpc('terminer_positionnement', {
+      p_lacunes: result.lacunes_racines,
+      p_objectif: result.objectif_skill_id,
+      p_estimation: result.estimation_semaines,
+    })
+    if (error) {
+      if (error.message.includes('plus de 7 jours') || error.message.includes('aucun test en cours')) {
+        throw new RepositoryError('Ce test a été commencé il y a trop longtemps : recommence-le.', error, true)
+      }
+      throw erreur('Enregistrement du test', error)
+    }
+    return (data ?? []) as string[]
   },
 
   async createBooking(slotId, skillId) {

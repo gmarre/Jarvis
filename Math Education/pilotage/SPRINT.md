@@ -17,7 +17,7 @@
 
 - [x] Moteur `lib/placement.ts` réécrit (`deduireAcquises`), testé sur les 9 classes et 3 façons de répondre ; lycée ramené à la 3e tant que le contenu s'arrête là.
 - [x] Écran du test : accueil (classe, date de naissance, lien vers /profil), « Domaine k / N », bouton « Pause » visible sur téléphone, reprise depuis l'appareil ; e2e ajouté.
-- [ ] Serveur : migration 0033 (`enregistrer_positionnement` accepte aussi les prérequis d'une compétence ratée pendant le test, si elle n'est pas au-dessus de la classe ; TEST 238 à 240). Reste : collage de 0033.
+- [ ] Serveur : migration 0033 réécrite après la revue (`_travail/revue_test_entree_C4.md`, 11 problèmes) : session de test à classe figée (`commencer_positionnement`), acquis calculé par le serveur (`terminer_positionnement`, deux réponses par domaine dans la fenêtre, jamais une ratée ni ce qui en dépend, tout le dessous d'un domaine testé), compétences supposées marquées `suppose` et sans contrôle programmé ; écran qui attend le serveur avant le résultat, exercice jamais vu, reprise datée ; TEST 238 à 246. Reste : seconde relecture, puis collage de 0033.
 - [ ] Mode démonstration, tests e2e, test manuel ; revue indépendante du moteur.
 
 ## Questions ouvertes pour Gauthier

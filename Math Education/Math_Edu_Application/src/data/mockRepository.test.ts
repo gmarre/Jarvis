@@ -568,3 +568,29 @@ describe('accord parental', () => {
     expect(session?.profile.email).toBe('nina.adulte@test.fr')
   })
 })
+
+describe('test d entree par domaine', () => {
+  it('ouvre une session a la classe de l eleve et rend ce qui est acquis', async () => {
+    await mockRepository.signInWithPassword('lea.d@email.fr', 'x')
+    const ouverture = await mockRepository.commencerPositionnement()
+    expect(ouverture.niveau).toBe('4e')
+    expect(Array.isArray(ouverture.vus)).toBe(true)
+
+    const { skills } = await import('@/content')
+    const posee = skills.find((s) => s.school_level === '5e' && s.prerequisites.length > 0)
+    if (!posee) throw new Error('Aucune competence de 5e avec prerequis')
+    const acquises = await mockRepository.terminerPositionnement(
+      {
+        questions_posees: 1,
+        competences_maitrisees: 0,
+        competences_totales: skills.length,
+        lacunes_racines: [],
+        objectif_skill_id: posee.id,
+        estimation_semaines: 1,
+      },
+      { asked: [posee.id], correct: [], failed: [posee.id] },
+    )
+    expect(acquises).not.toContain(posee.id)
+    for (const p of posee.prerequisites) expect(acquises).toContain(p)
+  })
+})

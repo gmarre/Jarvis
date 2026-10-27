@@ -175,5 +175,6 @@
 - 26/10/2026 (Gauthier) : la photo d'un professeur n'est visible des élèves qu'une fois validée par l'administrateur, comme le profil (migration 0031).
 - 26/10/2026 (Gauthier) : on ne s'inscrit pas à un cours déjà commencé (migration 0032 ; le bouton disparaît du calendrier).
 - 26/10/2026 (Gauthier), test d'entrée : situer l'élève domaine par domaine en supposant qu'il sait, puis faire machine arrière pendant les exercices. Classe et âge demandés dès le départ ; au moins une question par domaine ; pour un élève de 6e, d'abord une compétence de CM2, puis de 6e si c'est juste, ou de CM1 sur le même chemin si c'est faux ; deux questions au plus par domaine ; jamais plus de deux classes sous la sienne (jamais de CP pour un 6e) ; ce qui est en dessous est supposé acquis. Sprint C4.
+- 27/10/2026 (Gauthier) : dans chaque domaine testé, tout ce qui est sous la question la plus basse est supposé acquis ; une erreur ensuite en exercice remet la supposition en question. Arbitrage du chef de projet : une compétence supposée n'a pas de contrôle programmé (des centaines tomberaient le même jour) ; c'est une erreur en exercice qui la rouvre, et elle est marquée « supposée » pour le parent et le professeur.
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.

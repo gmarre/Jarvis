@@ -9,6 +9,7 @@
 // ne fasse pas perdre la demonstration en cours. Rien de sensible n'y transite :
 // aucun mot de passe n'est conserve.
 
+import { deduireAcquises } from '@/lib/placement'
 import {
   buildCatalog,
   buildLeaSnapshot,
@@ -436,6 +437,24 @@ export const mockRepository: DataRepository = {
     courante = { ...session, defis: { ...session.defis, [progress.card_id]: progress } }
     persister()
     await wait(undefined)
+  },
+
+  async commencerPositionnement() {
+    const session = exigerSession()
+    if (!session.profile.niveau_scolaire) {
+      throw new RepositoryError('Indique d’abord ta classe dans ton profil.', undefined, true)
+    }
+    return wait({
+      niveau: session.profile.niveau_scolaire,
+      debut: new Date().toISOString(),
+      vus: [...new Set(session.attempts.map((a) => a.exercise_id))],
+    })
+  },
+
+  async terminerPositionnement(_result, etat) {
+    exigerSession()
+    // Pas de serveur en demonstration : la regle du moteur, la meme qu'en SQL.
+    return wait(deduireAcquises(etat.asked, etat.correct, etat.failed))
   },
 
   async savePlacement(result, progress) {

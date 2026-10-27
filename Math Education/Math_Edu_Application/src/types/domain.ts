@@ -206,6 +206,8 @@ export interface SkillProgress {
   prochain_controle: string | null
   /** Acquise par le test d'entree : controles plus espaces. */
   valide_par_test: boolean
+  /** Supposee acquise au test d'entree, sans y avoir ete posee (migration 0033). */
+  suppose?: boolean
 }
 
 /** Table `exercise_attempts`. */

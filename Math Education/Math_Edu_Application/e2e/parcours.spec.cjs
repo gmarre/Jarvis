@@ -96,6 +96,11 @@ test('eleve : test d entree par domaine, pause puis reprise', async ({ page }) =
 
   // Jusqu'au bout, en passant chaque question : deux au plus par domaine.
   for (let i = 0; i < 30; i++) {
+    // Pendant la correction, le bouton est desactive : on attend la suite.
+    await page.waitForFunction(() => {
+      const bouton = [...document.querySelectorAll('button')].find((x) => x.textContent?.includes('Je ne sais pas encore'))
+      return !bouton || !bouton.disabled
+    })
     const passer = page.getByRole('button', { name: 'Je ne sais pas encore' })
     if (!(await passer.isVisible().catch(() => false))) break
     await passer.click()
@@ -124,6 +129,11 @@ test('eleve de CM1 neuf : aucun onglet ne deborde de l ecran', async ({ page }) 
   await page.goto('/test')
   await page.getByRole('button', { name: 'Commencer' }).click()
   for (let i = 0; i < 30; i++) {
+    // Pendant la correction, le bouton est desactive : on attend la suite.
+    await page.waitForFunction(() => {
+      const bouton = [...document.querySelectorAll('button')].find((x) => x.textContent?.includes('Je ne sais pas encore'))
+      return !bouton || !bouton.disabled
+    })
     const passer = page.getByRole('button', { name: 'Je ne sais pas encore' })
     if (!(await passer.isVisible().catch(() => false))) break
     await passer.click()
