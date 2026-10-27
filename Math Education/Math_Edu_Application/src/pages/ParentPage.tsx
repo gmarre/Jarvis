@@ -202,7 +202,7 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
                 <div className="mb-1 flex justify-between text-[12px] text-ink-soft">
                   <span>{d.name}</span>
                   <span className="text-ink-faint">
-                    {dp.mastered} / {dp.total} acquises
+                    {dp.mastered} / {dp.total} acquises{dp.supposees > 0 && `, dont ${dp.supposees} supposées au test`}
                   </span>
                 </div>
                 <ProgressBar value={dp.total === 0 ? 0 : dp.mastered / dp.total} />

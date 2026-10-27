@@ -96,6 +96,8 @@ export default function StudentGraphPage() {
                 {domains.map((d) => (
                   <option key={d.id} value={d.id}>
                     {d.name} · {domainProgress(progress, d.id).mastered} / {d.skills.length} acquises
+                    {domainProgress(progress, d.id).supposees > 0 &&
+                      `, dont ${domainProgress(progress, d.id).supposees} supposées au test`}
                   </option>
                 ))}
               </Select>

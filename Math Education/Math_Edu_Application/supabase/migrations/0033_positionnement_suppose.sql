@@ -64,7 +64,8 @@ language sql
 stable
 set search_path = public, pg_temp
 as $$
-  select array_position(enum_range(null::school_level), niveau::school_level);
+  -- Sans conversion : une valeur hors liste rend null au lieu d'une erreur.
+  select array_position(enum_range(null::school_level)::text[], niveau);
 $$;
 
 revoke execute on function rang_niveau(text) from public, anon;
@@ -166,8 +167,16 @@ begin
   end if;
   v_rang := rang_niveau(v_session.niveau::text);
 
-  -- Les deux premieres reponses de chaque domaine, dans la fenetre de classes.
-  with r as (
+  -- Les deux premieres competences de chaque domaine, dans la fenetre de
+  -- classes ; pour chacune, sa premiere reponse seulement (une reponse
+  -- renvoyee apres une erreur reseau ne prend pas la place de la suivante).
+  with premieres as (
+    select distinct on (pr.skill_id) pr.*
+    from placement_reponses pr
+    where pr.user_id = v_uid and pr.created_at >= v_session.debut
+    order by pr.skill_id, pr.created_at, pr.id
+  ),
+  r as (
     select pr.skill_id, pr.juste,
            pr.juste
              and not exists (
@@ -179,17 +188,22 @@ begin
                where t.user_id = pr.user_id and t.exercise_id = pr.exercise_id and t.created_at < pr.created_at
              ) as premier_coup,
            row_number() over (partition by s.domain order by pr.created_at, pr.id) as n
-    from placement_reponses pr
+    from premieres pr
     join content_skills s on s.id = pr.skill_id
-    where pr.user_id = v_uid
-      and pr.created_at >= v_session.debut
-      and rang_niveau(s.school_level) between v_rang - 2 and v_rang
+    where rang_niveau(s.school_level) between v_rang - 2 and v_rang
   )
   select coalesce(array_agg(distinct skill_id), '{}'),
          coalesce(array_agg(distinct skill_id) filter (where premier_coup), '{}'),
          coalesce(array_agg(distinct skill_id) filter (where not juste), '{}')
   into v_poses, v_justes, v_rates
   from r where n <= 2;
+
+  -- Aucune reponse retenue : rien a enregistrer. C'est aussi le cas d'un test
+  -- dont la session a ete remplacee par une autre, ouverte ailleurs : on le
+  -- dit plutot que d'enregistrer un graphe vide.
+  if cardinality(v_poses) = 0 then
+    raise exception 'positionnement : aucune reponse dans ce test, a recommencer' using errcode = '22023';
+  end if;
 
   -- Une competence ratee puis reussie du premier coup (deux exercices) reste reussie.
   v_rates := array(select x from unnest(v_rates) x where x <> all(v_justes));

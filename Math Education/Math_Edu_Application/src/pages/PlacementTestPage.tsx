@@ -292,13 +292,8 @@ export default function PlacementTestPage() {
         <span className="shrink-0 text-[12.5px] font-semibold text-ink-subtle">
           Domaine {state.domaineIndex + 1} / {state.domaines.length}
         </span>
-        {correcting ? (
-          // Pendant la correction, la reponse part au serveur : on attend qu'elle soit gardee.
-          <span className="flex min-h-[44px] shrink-0 items-center rounded-[10px] border border-line px-3.5 text-[12.5px] font-semibold text-ink-faint">
-            <span className="sm:hidden">Pause</span>
-            <span className="hidden sm:inline">Reprendre plus tard</span>
-          </span>
-        ) : (
+        {/* Pendant la correction, la reponse part au serveur : pas de pause avant qu'elle soit gardee. */}
+        {!correcting && (
           <Link
             to="/travail"
             className="flex min-h-[44px] shrink-0 items-center rounded-[10px] border border-line px-3.5 text-[12.5px] font-semibold text-ink-muted hover:bg-muted"
@@ -363,8 +358,8 @@ export default function PlacementTestPage() {
           <SectionLabel className="mb-4">Ce que le test cherche</SectionLabel>
           <p className="mb-6 text-[13px] leading-relaxed text-ink-muted">
             Une ou deux questions par domaine, autour de ta classe. Après une réponse fausse, la
-            suivante est plus simple. Ce qui est en dessous, on suppose que tu le sais : tes
-            exercices le vérifieront.
+            suivante est plus simple. Ce qui est en dessous, on suppose que tu le sais : si tu te
+            trompes ensuite dans un exercice, on y revient.
           </p>
 
           <TestTrace trace={trace} currentSkill={currentSkill} />
@@ -597,7 +592,7 @@ function PlacementResultView({
           <StatCard
             value={String(result.competences_maitrisees)}
             tone="text-mastered"
-            label={`compétences maîtrisées sur ${result.competences_totales}`}
+            label={`compétences acquises ou supposées sur ${result.competences_totales}`}
           />
           <StatCard
             value={String(result.lacunes_racines.length)}

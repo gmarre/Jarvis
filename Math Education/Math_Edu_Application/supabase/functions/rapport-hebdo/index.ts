@@ -96,7 +96,9 @@ async function envoyer(): Promise<Response> {
       admin.from('profiles').select('email').eq('id', lien.parent_id).maybeSingle(),
       admin.from('profiles').select('prenom').eq('id', lien.eleve_id).maybeSingle(),
       admin.from('exercise_attempts').select('created_at, is_correct').eq('user_id', lien.eleve_id).gte('created_at', depuis),
-      admin.from('skill_progress').select('skill_id').eq('user_id', lien.eleve_id).gte('niveau', 4).gte('updated_at', depuis),
+      // Les competences seulement supposees au test d'entree (0033) ne sont pas annoncees acquises.
+      admin.from('skill_progress').select('skill_id').eq('user_id', lien.eleve_id).gte('niveau', 4).eq('suppose', false)
+        .gte('updated_at', depuis),
       admin.from('flashcard_progress').select('card_id').eq('user_id', lien.eleve_id).gte('updated_at', depuis),
       admin.from('super_attempts').select('id').eq('user_id', lien.eleve_id).eq('reussi', true).gte('created_at', depuis),
     ])

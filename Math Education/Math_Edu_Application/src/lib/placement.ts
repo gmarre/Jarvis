@@ -20,7 +20,6 @@
 
 import { domains, getDependents, getExercisesForSkill, getSkill, levelRank, skills } from '@/content'
 import type { PublicExercise, SchoolLevel, Skill } from '@/types/content'
-import type { SkillProgress } from '@/types/domain'
 
 /** Questions au plus par domaine. */
 export const QUESTIONS_PAR_DOMAINE = 2
@@ -206,13 +205,7 @@ export function deduireAcquises(asked: string[], correct: string[], failed: stri
   return [...acquises]
 }
 
-/**
- * Supposee acquise au test d'entree, et pas encore travaillee depuis : des
- * qu'un exercice de la competence est fait, elle n'est plus « supposee ».
- */
-export function estSupposee(ligne: SkillProgress | undefined): boolean {
-  return Boolean(ligne?.suppose) && ligne?.niveau === 4 && (ligne?.recent.length ?? 0) === 0
-}
+export { estSupposee } from '@/lib/dag'
 
 function avecQuestion(state: PlacementState, domaineIndex: number): PlacementState {
   // Premier domaine, a partir de domaineIndex, qui a une question a poser.

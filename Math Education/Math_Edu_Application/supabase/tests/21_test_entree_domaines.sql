@@ -63,6 +63,8 @@ insert into placement_reponses (user_id, exercise_id, skill_id, juste, created_a
   ('e0d30000-0000-0000-0000-000000000003', 'EX-L910-E-02', 'L910', false, now() + interval '2 seconds'),
   -- Quatre : CM2 et 6e justes, puis une troisieme reponse du domaine, ignoree.
   ('e0d40000-0000-0000-0000-000000000004', 'EX-L902-E-01', 'L902', true,  now() + interval '1 second'),
+  -- Meme reponse renvoyee apres une erreur reseau : ne prend pas la place de la seconde question.
+  ('e0d40000-0000-0000-0000-000000000004', 'EX-L902-E-01', 'L902', true,  now() + interval '1500 milliseconds'),
   ('e0d40000-0000-0000-0000-000000000004', 'EX-L903-E-01', 'L903', true,  now() + interval '2 seconds'),
   ('e0d40000-0000-0000-0000-000000000004', 'EX-L901-E-01', 'L901', false, now() + interval '3 seconds');
 
@@ -86,16 +88,26 @@ select 'TEST 240 faux puis faux : la competence ratee n est pas acquise, ce qui 
                         where user_id = 'e0d20000-0000-0000-0000-000000000002' and skill_id in ('L901', 'L902', 'L903'))) as ok;
 
 set request.jwt.claim.sub = 'e0d30000-0000-0000-0000-000000000003';
-select 'TEST 241 des reponses hors de la fenetre de classes ne valident rien' as test,
-       (cardinality(terminer_positionnement('{}', 'L902', 3)) = 0) as ok;
+\echo '--- Des reponses hors de la fenetre de classes : refuse, rien n est retenu ---'
+\set ON_ERROR_STOP off
+select terminer_positionnement('{}', 'L902', 3);
+\set ON_ERROR_STOP on
 
 set request.jwt.claim.sub = 'e0d40000-0000-0000-0000-000000000004';
 select 'TEST 242 au-dela de deux reponses par domaine, la suivante est ignoree' as test,
        (terminer_positionnement('{}', 'L903', 3) @> array['L903', 'L902', 'L901', 'L900']) as ok;
 
 set request.jwt.claim.sub = 'e0d50000-0000-0000-0000-000000000005';
-select 'TEST 243 la classe changee pendant le test ne change pas la fenetre' as test,
-       (cardinality(terminer_positionnement('{}', 'L902', 3)) = 0) as ok;
+\echo '--- Classe changee pendant le test : la fenetre reste celle de 6e, rien n est retenu ---'
+\set ON_ERROR_STOP off
+select terminer_positionnement('{}', 'L902', 3);
+\set ON_ERROR_STOP on
+reset role;
+select 'TEST 241 des reponses hors de la fenetre ne valident rien, meme apres un changement de classe' as test,
+       (not exists (select 1 from skill_progress where user_id in ('e0d30000-0000-0000-0000-000000000003', 'e0d50000-0000-0000-0000-000000000005'))
+        and not exists (select 1 from placement_results where user_id in ('e0d30000-0000-0000-0000-000000000003', 'e0d50000-0000-0000-0000-000000000005'))) as ok;
+set role authenticated;
+set request.jwt.claim.role = 'authenticated';
 
 \echo '--- Terminer sans test en cours : refuse ---'
 set request.jwt.claim.sub = 'e0d60000-0000-0000-0000-000000000006';

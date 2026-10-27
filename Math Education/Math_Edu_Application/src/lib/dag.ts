@@ -363,18 +363,31 @@ export interface DomainProgress {
   total: number
   mastered: number
   inProgress: number
+  /** Parmi les acquises, celles seulement supposees au test d'entree. */
+  supposees: number
   locked: number
   ratio: number
+}
+
+/**
+ * Supposee acquise au test d'entree (migration 0033), et pas encore travaillee
+ * depuis : des qu'un exercice de la competence est fait, elle n'est plus
+ * « supposee ». Une erreur la rouvre.
+ */
+export function estSupposee(ligne: SkillProgress | undefined): boolean {
+  return Boolean(ligne?.suppose) && ligne?.niveau === 4 && (ligne?.recent.length ?? 0) === 0
 }
 
 export function domainProgress(progress: ProgressMap, domainId: string): DomainProgress {
   const list = skills.filter((s) => s.domain === domainId)
   let mastered = 0
   let inProgress = 0
+  let supposees = 0
   for (const skill of list) {
     const status = statusOf(progress, skill.id)
     if (status === 'mastered') mastered += 1
     else if (status === 'in_progress') inProgress += 1
+    if (status === 'mastered' && estSupposee(progress[skill.id])) supposees += 1
   }
   return {
     id: domainId,
@@ -382,6 +395,7 @@ export function domainProgress(progress: ProgressMap, domainId: string): DomainP
     total: list.length,
     mastered,
     inProgress,
+    supposees,
     locked: list.length - mastered - inProgress,
     ratio: list.length === 0 ? 0 : mastered / list.length,
   }

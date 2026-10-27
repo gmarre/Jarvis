@@ -688,8 +688,15 @@ export const supabaseRepository: DataRepository = {
       p_estimation: result.estimation_semaines,
     })
     if (error) {
-      if (error.message.includes('plus de 7 jours') || error.message.includes('aucun test en cours')) {
-        throw new RepositoryError('Ce test a été commencé il y a trop longtemps : recommence-le.', error, true)
+      if (error.message.includes('plus de 7 jours')) {
+        throw new RepositoryError('Ce test a été commencé il y a plus de 7 jours : recommence-le.', error, true)
+      }
+      if (error.message.includes('aucun test en cours') || error.message.includes('aucune reponse dans ce test')) {
+        throw new RepositoryError(
+          'Aucune réponse de ce test n’a été retrouvée (un autre test a peut-être été commencé sur un autre appareil) : recommence-le.',
+          error,
+          true,
+        )
       }
       throw erreur('Enregistrement du test', error)
     }
