@@ -2,6 +2,14 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## C6. Parcours refondu (2 novembre 2026)
+
+- Livré : /parcours en trois onglets (Mon chemin avec un seul chemin actif, J'ai un contrôle, Ma classe avec le graphe du domaine) ; révision ciblée (0036 `controles_prevus`, TEST 251 à 260, `lib/revisionCiblee.ts`) : contrôle annoncé par chapitres et date, prioritaire dans /travail, cartes défi d'abord, révision éclair et super exercice la veille, vu du parent et du professeur ; cartes défi en tête de /travail ; résultat du test d'entrée par domaine ; reprise du test depuis le serveur (`rejouerPositionnement`).
+- Corrigé en passant : places des élèves factices effacées à la première réservation en démonstration (tests qui échouaient selon l'heure).
+- Tests : 544 unitaires, SQL jusqu'au TEST 260, 14 parcours e2e. 0036 collée par Gauthier et vérifiée en base.
+- Reporté : tests manuels n° 28 et 29 (avec ceux de 25 à 27).
+- Leçon : un test qui dépend de l'heure finit par casser ; chercher la cause avant d'accuser le dernier changement (vérifié par `git stash`).
+
 ## C5. Retours de Gauthier du 2 novembre 2026 (corrections rapides, 2 novembre 2026)
 
 - Livré : nom de famille demandé, affiché et modifiable (0035 : le nom affiché du professeur suit son nom, TEST 249 et 250) ; profil du professeur enfin ouvrable par l'élève (la jointure `profiles!inner` vidait la liste à cause de la RLS) ; carte mentale visible du professeur en séance ; icône, écran de démarrage et notifications Android au logo Racine ; lacune racine repliable ; `$` visibles corrigés (explications d'erreur et 725 gras des cartes mentales) ; « Ma progression » mesurée sur la classe ; sauvegarde du test qui libère le cache du contenu quand le stockage est plein.

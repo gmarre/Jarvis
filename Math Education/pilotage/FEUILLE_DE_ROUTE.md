@@ -26,19 +26,17 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 
 ## Bloc C : application
 
-C1 à C5 clos (`archive/sprints.md`) ; C6 en cours (`SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
+C1 à C6 clos (`archive/sprints.md`) ; C7 en cours (`SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
 
 ### Retours de Gauthier du 2 novembre 2026 (25 points, tous rangés ici)
+
+Fait en C6 : parcours en trois espaces (10), résultat du test par domaine (19), un seul chemin actif (20), cartes défi en tête (21, écran), reprise du test depuis le serveur (17).
 
 Fait en C5 : nom de famille (1), profil du professeur depuis /cours (2), carte mentale visible du professeur en séance (3), logo Racine dans l'application et les notifications (5, en partie 15), lacune racine repliable (7), « Ma progression » sur la classe (9), `$` visibles (18), parade à la perte du test en pause (17, en partie). Le reste :
 
 | # | Retour | Sprint |
 |---|---|---|
-| 10 | Parcours en trois espaces : révision du jour, révision ciblée (« j'ai un contrôle »), progression de ma classe | C6 |
-| 19 | Résultat du test : par domaine, compétences maîtrisées ou non (plus une seule lacune racine) | C6 |
-| 20 | Plusieurs chemins choisis : le chemin du jour reste le premier ; repenser le « chemin du jour » | C6 |
-| 21 | Cartes défi mises en avant (réviser par les défis plutôt que par le cours) | C6 (écran), contenu en continu |
-| 17 | Reprise du test d'entrée depuis le serveur (réponses déjà en base) | C6 |
+| 21 | Cartes défi mises en avant (réviser par les défis plutôt que par le cours) | fait en C6 (écran) ; contenu en continu (Marius) |
 | 11 | Graphe : identité de l'application, premier écran, plus gros, plus coloré, interactif, liens entre domaines et entre compétences acquises ou non | C7 (itératif) |
 | 12, 22 | Barre de recherche (compétence, carte mentale, défi : « quel cours réviser pour cette compétence ») ; filtres par domaine et compétence dans les cartes | C8 |
 | 4 | Cartes mentales et cartes défi en PDF et imprimables (fiches de cours) | C8 |
@@ -47,8 +45,6 @@ Fait en C5 : nom de famille (1), profil du professeur depuis /cours (2), carte m
 | 13, 14 | Professeurs disponibles pour un élève ; élèves d'un niveau pour un professeur ; demandes de mentorat dans les deux sens, selon l'abonnement | C10 |
 | 3 bis | Séance : aperçu de la carte chez le professeur avant de la montrer | C10 |
 | 8 | Connexion Google sur téléphone : normal, Google refuse une vue web intégrée ; connexion native prévue au bloc D (B, point 1) | D |
-
-**C6, parcours refondu (priorité 1).** /parcours en trois onglets : (a) **Révision du jour**, cartes défi d'abord, puis contrôles et exercices de la priorité ; (b) **Révision ciblée** : l'élève choisit un chapitre ou des compétences et la date de son contrôle, l'application étale défis, exercices et un super exercice jusqu'à la date ; (c) **Ma classe** : domaines de sa classe, acquis ou non, avec le graphe en entrée. Un seul chemin actif à la fois, qui pilote la révision du jour (décision du 2 novembre). Résultat du test d'entrée par domaine. Reprise du test depuis le serveur. Tests du moteur (`lib/chemins.ts`, nouveau `lib/revisionCiblee.ts`), e2e.
 
 **C7, graphe v2 (priorité 2, itératif).** Trois maquettes en artefacts d'abord (constellation par domaines, carte de métro, arbre-racines), Gauthier choisit ; puis le code : zoom et déplacement au doigt, couleurs par domaine, liens qui s'allument au survol, compétences acquises pleines et non acquises en creux, animation à la réussite, premier écran du parcours. Deux allers-retours prévus.
 
