@@ -46,7 +46,9 @@ export function renderInlineHtml(text: string): string {
         return renderMath(chunk.slice(1, -1))
       }
       if (chunk.startsWith('**') && chunk.endsWith('**')) {
-        return `<strong>${escapeHtml(chunk.slice(2, -2))}</strong>`
+        // Le gras contient souvent une formule (725 cas dans les cartes) :
+        // l'echapper tel quel laissait voir les $ a l'eleve.
+        return `<strong>${renderInlineHtml(chunk.slice(2, -2))}</strong>`
       }
       if (chunk.startsWith('`') && chunk.endsWith('`') && chunk.length > 2) {
         return `<code>${escapeHtml(chunk.slice(1, -1))}</code>`

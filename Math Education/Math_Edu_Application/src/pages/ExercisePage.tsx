@@ -321,9 +321,7 @@ function CorrectionPanel({
             )}
           </p>
           {result.misconception && (
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-progress-900/80">
-              {result.misconception}
-            </p>
+            <RichText className="mt-1.5 text-[12.5px] leading-relaxed text-progress-900/80">{result.misconception}</RichText>
           )}
           {result.justMastered && (
             <p className="mt-1.5 text-[12.5px] font-medium leading-relaxed text-mastered-700">

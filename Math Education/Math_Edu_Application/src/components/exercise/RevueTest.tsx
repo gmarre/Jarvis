@@ -87,9 +87,7 @@ function QuestionDetail({ numero, question }: { numero: number; question: Questi
         </dl>
 
         {correction?.misconception && reponse !== null && !juste && (
-          <p className="mt-2 text-[12.5px] leading-relaxed text-progress-900/80">
-            {correction.misconception}
-          </p>
+          <RichText className="mt-2 text-[12.5px] leading-relaxed text-progress-900/80">{correction.misconception}</RichText>
         )}
 
         {correction ? (

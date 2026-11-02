@@ -189,9 +189,7 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
                         )}
                       </p>
                       {r.correction.misconception && (
-                        <p className="mt-1.5 text-[12.5px] leading-relaxed text-progress-900/80">
-                          {r.correction.misconception}
-                        </p>
+                        <RichText className="mt-1.5 text-[12.5px] leading-relaxed text-progress-900/80">{r.correction.misconception}</RichText>
                       )}
                       <details className="mt-3" open={!r.correction.isCorrect}>
                         <summary className="cursor-pointer text-[12.5px] font-semibold text-ink marker:text-ink-faint">
