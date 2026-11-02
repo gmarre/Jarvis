@@ -354,11 +354,14 @@ function ReviewList({ reviews }: { reviews: ReviewItem[] }) {
 }
 
 function ProgressCard({ plan }: { plan: ReturnType<typeof useDailyPlan> }) {
-  const { overall } = plan
+  // Mesuree sur la classe de l'eleve : sur tout le programme, un eleve de 6e
+  // voyait 300 competences « a venir » (decourageant).
+  const overall = plan.overallClasse
+  const niveau = plan.niveauProgression
 
   return (
     <Card>
-      <CardTitle>Ma progression</CardTitle>
+      <CardTitle>{niveau ? <>Ma progression en <Level value={niveau} /></> : 'Ma progression'}</CardTitle>
       <div className="mb-4 flex items-center gap-5">
         <ProgressRing
           mastered={overall.mastered}

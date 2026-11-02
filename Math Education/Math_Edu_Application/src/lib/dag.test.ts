@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { getExercisesForSkill, skills } from '@/content'
+import { domains, getExercisesForSkill, skills } from '@/content'
 import {
   REVIEW_INTERVALS_DAYS,
   applyAttempt,
@@ -10,6 +10,7 @@ import {
   findRootGaps,
   isExercisable,
   nextReviewDate,
+  overallProgress,
   statusOf,
   type ProgressMap,
 } from './dag'
@@ -195,5 +196,17 @@ describe('fenetreDuChemin (sprint C2)', () => {
     const f = fenetreDuChemin(avance)
     expect(f.tete[0].n).toBe(20)
     expect(f.tete[1].n).toBe(21)
+  })
+})
+
+describe('overallProgress', () => {
+  it("se mesure sur la seule classe demandee", () => {
+    const sixieme = skills.filter((s) => s.school_level === '6e')
+    const ids = domains.map((d) => d.id)
+    const progress = masteredMap(sixieme.slice(0, 3).map((s) => s.id))
+    const classe = overallProgress(progress, ids, '6e')
+    expect(classe.total).toBe(sixieme.length)
+    expect(classe.mastered).toBe(3)
+    expect(overallProgress(progress, ids).total).toBe(skills.length)
   })
 })

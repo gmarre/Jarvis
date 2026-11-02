@@ -20,7 +20,7 @@ import { prioriteDesChemins, proposerChemins, type Chemin } from '@/lib/chemins'
 import { defiDu, type DefiProgressMap } from '@/lib/defis'
 import { devoirsOuverts } from '@/lib/devoirs'
 import { useSession } from './session'
-import type { Mindmap, Skill } from '@/types/content'
+import type { Mindmap, SchoolLevel, Skill } from '@/types/content'
 import type { Devoir, SkillProgress } from '@/types/domain'
 
 export interface ReviewItem {
@@ -53,6 +53,12 @@ export interface DailyPlan {
   path: PathStep[]
   rootGaps: Skill[]
   overall: ReturnType<typeof overallProgress>
+  /**
+   * Progression sur la seule classe de l'eleve (« Ma progression »), et la
+   * classe mesuree ; null si sa classe n'a pas encore de contenu (lycee).
+   */
+  overallClasse: ReturnType<typeof overallProgress>
+  niveauProgression: SchoolLevel | null
   perDomain: ReturnType<typeof domainProgress>[]
   /** Vrai quand il n'y a ni exercice ni carte a faire aujourd'hui. */
   isDayDone: boolean
@@ -167,6 +173,8 @@ export function useDailyPlan(): DailyPlan {
       path: [],
       rootGaps: [],
       overall: overallProgress({}, []),
+      overallClasse: overallProgress({}, []),
+      niveauProgression: null,
       perDomain: [],
       isDayDone: false,
       blockedOnMissingContent: false,
@@ -184,6 +192,10 @@ export function useDailyPlan(): DailyPlan {
     const reviews = collectReviews(progress, session.defis, now)
     const domainIds = domains.map((d) => d.id)
     const overall = overallProgress(progress, domainIds)
+    const niveauEleve = session.profile.niveau_scolaire
+    const surLaClasse = niveauEleve ? overallProgress(progress, domainIds, niveauEleve) : null
+    const niveauProgression = surLaClasse && surLaClasse.total > 0 ? niveauEleve : null
+    const overallClasse = niveauProgression && surLaClasse ? surLaClasse : overall
     const perDomain = domainIds
       .map((id) => domainProgress(progress, id))
       .sort((a, b) => a.ratio - b.ratio)
@@ -191,7 +203,7 @@ export function useDailyPlan(): DailyPlan {
     const needsPlacement = !session.placement || !objectifSkillId
 
     if (needsPlacement) {
-      return { ...empty, overall, perDomain, reviews, needsPlacement: true }
+      return { ...empty, overall, overallClasse, niveauProgression, perDomain, reviews, needsPlacement: true }
     }
 
     // Chemins proposes pour la classe declaree ; a defaut, celle de l'objectif.
@@ -237,6 +249,8 @@ export function useDailyPlan(): DailyPlan {
       path: cheminActif ? cheminActif.etapes : buildPathToTarget(progress, objectifId),
       rootGaps: allRootGaps.map((id) => getSkill(id)).filter((s): s is Skill => Boolean(s)),
       overall,
+      overallClasse,
+      niveauProgression,
       perDomain,
       isDayDone: reviews.length === 0 && priority === null,
       blockedOnMissingContent: priority === null && allRootGaps.length > 0,

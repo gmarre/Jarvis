@@ -16,7 +16,7 @@ import {
   requireSkill,
   skills,
 } from '@/content'
-import type { Skill } from '@/types/content'
+import type { SchoolLevel, Skill } from '@/types/content'
 import { apresPassageSuper, apresTentative, SANS_EPREUVE, type Epreuve } from './maitrise'
 import type { SkillProgress, SkillStatus } from '@/types/domain'
 
@@ -378,8 +378,13 @@ export function estSupposee(ligne: SkillProgress | undefined): boolean {
   return Boolean(ligne?.suppose) && ligne?.niveau === 4 && (ligne?.recent.length ?? 0) === 0
 }
 
-export function domainProgress(progress: ProgressMap, domainId: string): DomainProgress {
-  const list = skills.filter((s) => s.domain === domainId)
+/**
+ * `niveau` restreint le compte aux competences d'une classe : « Ma progression »
+ * se mesure a la classe de l'eleve, pas au programme du CP a la 3e, ce qui
+ * decourageait (Gauthier, 2 novembre 2026).
+ */
+export function domainProgress(progress: ProgressMap, domainId: string, niveau?: SchoolLevel): DomainProgress {
+  const list = skills.filter((s) => s.domain === domainId && (!niveau || s.school_level === niveau))
   let mastered = 0
   let inProgress = 0
   let supposees = 0
@@ -411,8 +416,8 @@ export interface OverallProgress {
   weakestDomain: DomainProgress | null
 }
 
-export function overallProgress(progress: ProgressMap, domainIds: string[]): OverallProgress {
-  const perDomain = domainIds.map((id) => domainProgress(progress, id))
+export function overallProgress(progress: ProgressMap, domainIds: string[], niveau?: SchoolLevel): OverallProgress {
+  const perDomain = domainIds.map((id) => domainProgress(progress, id, niveau)).filter((d) => d.total > 0)
   const total = perDomain.reduce((sum, d) => sum + d.total, 0)
   const mastered = perDomain.reduce((sum, d) => sum + d.mastered, 0)
   const inProgress = perDomain.reduce((sum, d) => sum + d.inProgress, 0)
