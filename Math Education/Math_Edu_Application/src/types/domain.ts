@@ -374,6 +374,24 @@ export interface Devoir {
   cree_le: string
 }
 
+/**
+ * Controle de classe annonce par l'eleve (migration 0036) : des chapitres
+ * (cartes mentales) et les competences qu'il en garde, avant une date. Lu par
+ * son parent et le professeur qui le suit.
+ */
+export interface ControlePrevu {
+  id: string
+  eleve_id: string
+  /** « 2026-11-12 ». */
+  date_controle: string
+  chapitres: string[]
+  competences: string[]
+  cree_le: string
+}
+
+/** Ce que l'eleve saisit pour prevoir ou modifier un controle. */
+export type NouveauControle = Pick<ControlePrevu, 'date_controle' | 'chapitres' | 'competences'>
+
 /** Objectif de periode fixe ensemble, lu par l'eleve, son parent et le prof (migration 0027). */
 export interface ObjectifPeriode {
   id: string

@@ -16,9 +16,10 @@ import {
   type ProgressMap,
 } from '@/lib/dag'
 import { startOfDay } from '@/lib/format'
-import { prioriteDesChemins, proposerChemins, type Chemin } from '@/lib/chemins'
+import { cheminActifParmi, proposerChemins, type Chemin } from '@/lib/chemins'
 import { defiDu, type DefiProgressMap } from '@/lib/defis'
 import { devoirsOuverts } from '@/lib/devoirs'
+import { dureeDesEtapes, planDuControle, prochainControle, type PlanControle } from '@/lib/revisionCiblee'
 import { useSession } from './session'
 import type { Mindmap, SchoolLevel, Skill } from '@/types/content'
 import type { Devoir, SkillProgress } from '@/types/domain'
@@ -74,8 +75,8 @@ export interface DailyPlan {
   /** Chemins proposes pour la classe de l'eleve (lib/chemins.ts). */
   chemins: Chemin[]
   /**
-   * Chemin choisi qui porte la priorite du jour, ou null : sans choix, la
-   * priorite vient de l'objectif du test de positionnement.
+   * Le chemin actif, qui porte la priorite du jour (un seul a la fois), ou
+   * null : sans choix, la priorite vient de l'objectif du test d'entree.
    */
   cheminActif: Chemin | null
   /**
@@ -83,9 +84,14 @@ export interface DailyPlan {
    * echeance d'abord. Le premier fixe la priorite du jour (sprint C2).
    */
   devoirs: Devoir[]
+  /**
+   * Controle de classe le plus proche et son travail du jour (migration 0036).
+   * Il passe avant tout le reste (decision de Gauthier du 2 novembre 2026).
+   */
+  controle: PlanControle | null
 }
 
-const ORDRE_DES_REVISIONS: Record<ReviewItem['kind'], number> = { controle: 0, defi: 1, carte: 2 }
+const ORDRE_DES_REVISIONS: Record<ReviewItem['kind'], number> = { defi: 0, controle: 1, carte: 2 }
 
 function collectReviews(progress: ProgressMap, defis: DefiProgressMap, now: Date): ReviewItem[] {
   const today = startOfDay(now).getTime()
@@ -145,9 +151,9 @@ function collectReviews(progress: ProgressMap, defis: DefiProgressMap, now: Date
     })
   }
 
-  // Les controles d'abord (ils peuvent rouvrir une competence), puis les
-  // cartes defi, puis les cartes mentales ; dans chaque groupe, les retards,
-  // puis les moins avancees.
+  // Les cartes defi d'abord : on revise par les defis plutot que par le cours
+  // (Gauthier, 2 novembre 2026) ; puis les controles, puis les cartes
+  // mentales. Dans chaque groupe, les retards, puis les moins avancees.
   return items.sort((a, b) => {
     if (a.kind !== b.kind) return ORDRE_DES_REVISIONS[a.kind] - ORDRE_DES_REVISIONS[b.kind]
     if (a.overdue !== b.overdue) return a.overdue ? -1 : 1
@@ -183,6 +189,7 @@ export function useDailyPlan(): DailyPlan {
       chemins: [],
       cheminActif: null,
       devoirs: [],
+      controle: null,
     }
 
     if (!session) return empty
@@ -200,20 +207,29 @@ export function useDailyPlan(): DailyPlan {
       .map((id) => domainProgress(progress, id))
       .sort((a, b) => a.ratio - b.ratio)
 
+    // Le controle ne depend pas du test d'entree : on le prepare des l'annonce.
+    const prochain = prochainControle(session.controles ?? [], now)
+    const controle = prochain
+      ? planDuControle(
+          prochain,
+          { progress, defis: session.defis, attempts: session.attempts, superAttempts: session.superAttempts },
+          now,
+        )
+      : null
+    const controleSeconds = controle ? dureeDesEtapes(controle.aujourdhui) : 0
+
     const needsPlacement = !session.placement || !objectifSkillId
 
     if (needsPlacement) {
-      return { ...empty, overall, overallClasse, niveauProgression, perDomain, reviews, needsPlacement: true }
+      return { ...empty, overall, overallClasse, niveauProgression, perDomain, reviews, needsPlacement: true, controle }
     }
 
     // Chemins proposes pour la classe declaree ; a defaut, celle de l'objectif.
     const classe = session.profile.niveau_scolaire ?? getSkill(objectifSkillId as string)?.school_level
     const chemins = classe ? proposerChemins(progress, classe) : []
     const choisis = session.profile.chemins_choisis ?? []
-    const prioriteChemin = prioriteDesChemins(chemins, choisis)
-    const cheminActif = prioriteChemin
-      ? chemins.find((c) => choisis.includes(c.id) && c.priorite === prioriteChemin) ?? null
-      : null
+    const cheminActif = cheminActifParmi(chemins, choisis)
+    const prioriteChemin = cheminActif?.priorite ?? null
 
     // L'objectif devient le bout du chemin actif, s'il y en a un.
     const objectifId = cheminActif
@@ -252,13 +268,14 @@ export function useDailyPlan(): DailyPlan {
       overallClasse,
       niveauProgression,
       perDomain,
-      isDayDone: reviews.length === 0 && priority === null,
+      isDayDone: reviews.length === 0 && priority === null && (controle?.aujourdhui.length ?? 0) === 0,
       blockedOnMissingContent: priority === null && allRootGaps.length > 0,
       needsPlacement: false,
-      totalMinutes: Math.max(1, Math.round((priorityDurationS + reviewSeconds) / 60)),
+      totalMinutes: Math.max(1, Math.round((priorityDurationS + reviewSeconds + controleSeconds) / 60)),
       chemins,
       cheminActif,
       devoirs,
+      controle,
     }
   }, [session])
 }

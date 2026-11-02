@@ -14,6 +14,8 @@ import { ConsentementNotice } from '@/components/compte/ConsentementNotice'
 import { DevoirsEtObjectif } from '@/components/suivi/DevoirsEtObjectif'
 import { BilanMoisCard } from '@/components/suivi/BilanMoisCard'
 import { isCleared } from '@/lib/dag'
+import { getFlashcardsForSkill } from '@/content'
+import { ControleDuJourCard } from '@/components/parcours/RevisionCiblee'
 import { ProgressRing } from '@/components/ui/Progress'
 import { IconArrowRight, IconChevronRight, IconMindmap, IconVideo } from '@/components/ui/icons'
 import { useAuthenticatedSession } from '@/state/session'
@@ -66,6 +68,7 @@ export default function WorkspacePage() {
                       plan.reviews.filter((r) => r.kind === 'controle').length,
                       plan.reviews.filter((r) => r.kind === 'carte').length,
                       plan.reviews.reduce((n, r) => n + (r.cartesDefi ?? 0), 0),
+                      (plan.controle?.aujourdhui.length ?? 0) > 0,
                     )}.`
           }
           actions={
@@ -93,6 +96,9 @@ export default function WorkspacePage() {
           estAcquise={(id) => isCleared(session.progress, id)}
           pour="eleve"
         />
+
+        {/* Un controle annonce passe avant tout (decision de Gauthier, 2 novembre 2026). */}
+        {plan.controle && <ControleDuJourCard plan={plan.controle} className="mb-5" />}
 
         {plan.needsPlacement ? (
           <PlacementInvite />
@@ -134,8 +140,10 @@ function describePlan(
   controleCount: number,
   carteCount: number,
   defiCount = 0,
+  revisionControle = false,
 ): string {
   const parts: string[] = []
+  if (revisionControle) parts.push('la révision de ton contrôle')
   if (exerciseCount > 0) {
     parts.push(exerciseCount === 1 ? '1 exercice ciblé' : `${exerciseCount} exercices ciblés`)
   }
@@ -185,6 +193,16 @@ function PriorityCard({ plan }: { plan: ReturnType<typeof useDailyPlan> }) {
           <Button size="lg" onClick={() => navigate(`/exercice/${skill.id}`)}>
             Commencer
           </Button>
+          {/* Reviser par les defis plutot que par le cours (Gauthier, 2 novembre 2026). */}
+          {getFlashcardsForSkill(skill.id).length > 0 && (
+            <ButtonLink
+              to={`/defi/${skill.id}`}
+              variant="ghost"
+              className="border border-ink-soft text-locked-200 hover:bg-white/5"
+            >
+              Cartes défi
+            </ButtonLink>
+          )}
           {skill.mindmap_id && (
             <ButtonLink
               to={`/cartes/${skill.mindmap_id}`}

@@ -78,6 +78,24 @@ export function cartesDeLaSeance(
   return [...dues, ...nouvelles]
 }
 
+/**
+ * Avant un controle (revision ciblee), toutes les cartes de la competence
+ * repassent, meme celles qui tiennent : d'abord celles de la seance normale,
+ * puis les autres, les moins solides (boite la plus basse) en premier.
+ */
+export function cartesPourUnControle(
+  cartes: Flashcard[],
+  progression: DefiProgressMap,
+  maintenant: Date,
+): Flashcard[] {
+  const seance = cartesDeLaSeance(cartes, progression, maintenant)
+  const dejaLa = new Set(seance.map((c) => c.id))
+  const autres = cartes
+    .filter((c) => !dejaLa.has(c.id))
+    .sort((a, b) => (progression[a.id]?.box ?? 0) - (progression[b.id]?.box ?? 0))
+  return [...seance, ...autres]
+}
+
 /** Nombre de cartes a revoir aujourd'hui, par competence (cartes deja vues seulement). */
 export function defisDusParCompetence(progression: DefiProgressMap, maintenant: Date): Map<string, number> {
   const parCompetence = new Map<string, number>()

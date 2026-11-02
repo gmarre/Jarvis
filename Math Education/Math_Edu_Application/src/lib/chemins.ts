@@ -7,7 +7,7 @@
 // autres domaines (un chemin traverse les domaines). Rien n'est ecrit a la
 // main : les chemins sont recalcules depuis la progression a chaque affichage.
 
-import { domains, getSkill, levelRank, requireSkill } from '@/content'
+import { domains, levelRank, requireSkill } from '@/content'
 import {
   ancestorsOf,
   byCursus,
@@ -103,13 +103,16 @@ export function proposerChemins(progress: ProgressMap, classe: SchoolLevel): Che
 }
 
 /**
- * Priorite du jour parmi les chemins choisis par l'eleve : la lacune la plus
- * ancienne dans le cursus. Null si aucun chemin choisi n'a de priorite.
+ * Le chemin actif : un seul a la fois (decision de Gauthier du 2 novembre
+ * 2026). Avec plusieurs chemins choisis, la priorite allait toujours a la
+ * lacune la plus ancienne et le second choix ne changeait rien au travail du
+ * jour. Le profil peut encore en garder plusieurs (avant cette decision) : le
+ * dernier choisi qui a encore du travail l'emporte. Null sans choix.
  */
-export function prioriteDesChemins(chemins: Chemin[], choisis: string[]): string | null {
-  const candidates = chemins
-    .filter((c) => choisis.includes(c.id))
-    .map((c) => c.priorite)
-    .filter((id): id is string => id !== null && Boolean(getSkill(id)))
-  return candidates.sort(byCursus)[0] ?? null
+export function cheminActifParmi(chemins: Chemin[], choisis: string[]): Chemin | null {
+  for (const id of [...choisis].reverse()) {
+    const chemin = chemins.find((c) => c.id === id)
+    if (chemin) return chemin
+  }
+  return null
 }

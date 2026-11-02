@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
-import { getDomain, getExercise, getSkill, levelRank, requireSkill, skills as allSkills } from '@/content'
+import { domains, getDomain, getExercise, getSkill, levelRank, skills as allSkills } from '@/content'
 import { libererCacheContenu } from '@/content/chargement'
 import { repository } from '@/data'
-import { buildPathToTarget, emptyProgress, fenetreDuChemin, findRootGaps, type ProgressMap } from '@/lib/dag'
+import { emptyProgress, findRootGaps, overallProgress, type ProgressMap } from '@/lib/dag'
 import {
   answerPlacement,
   estimateWeeks,
@@ -20,6 +20,7 @@ import { RevueTest } from '@/components/exercise/RevueTest'
 import type { QuestionRevue } from '@/lib/revue'
 import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
 import { Wordmark } from '@/components/layout/AppShell'
+import { MaClasse } from '@/components/parcours/MaClasse'
 import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card, SectionLabel } from '@/components/ui/Card'
@@ -522,7 +523,12 @@ function TraceDot({ color }: { color: string }) {
   )
 }
 
-/** Ecran 1e : la lacune racine est trouvee, on montre la chaine jusqu'a l'objectif. */
+/**
+ * Fin du test d'entree : par domaine, ce qui est acquis dans la classe et ce
+ * qui reste (retour de Gauthier du 2 novembre 2026). Avant, l'ecran montrait
+ * seulement la premiere lacune racine, souvent la premiere question ratee, et
+ * rien du reste.
+ */
 function PlacementResultView({
   result,
   prenom,
@@ -533,13 +539,8 @@ function PlacementResultView({
   revue: QuestionRevue[]
 }) {
   const { session } = useAuthenticatedSession()
-  const path = buildPathToTarget(session.progress, result.objectif_skill_id)
-  const fenetre = fenetreDuChemin(path, 3)
-  const resume = [...fenetre.tete, ...(fenetre.cachees.length > 0 ? [null] : []), ...fenetre.fin]
-  const objectif = requireSkill(result.objectif_skill_id)
-  const premiereLacune = result.lacunes_racines[0]
-    ? requireSkill(result.lacunes_racines[0])
-    : null
+  const classe = session.profile.niveau_scolaire ?? getSkill(result.objectif_skill_id)?.school_level ?? null
+  const surLaClasse = classe ? overallProgress(session.progress, domains.map((d) => d.id), classe) : null
 
   return (
     <div className="flex min-h-full items-center justify-center bg-canvas px-5 py-12">
@@ -549,71 +550,41 @@ function PlacementResultView({
             Diagnostic terminé · {result.questions_posees} questions
           </Badge>
           <h1 className="font-display text-[28px] font-medium leading-tight tracking-[-0.015em] text-ink sm:text-[34px]">
-            {prenom}, on a trouvé le point de départ
+            {prenom}, voici où tu en es
           </h1>
           <p className="mx-auto mt-3 max-w-[520px] text-sm leading-relaxed text-ink-subtle">
-            {premiereLacune ? (
+            {classe && surLaClasse && surLaClasse.total > 0 ? (
               <>
-                Le blocage sur « {objectif.label} » vient de « {premiereLacune.label} », une
-                compétence de <Level value={premiereLacune.school_level} />. On la répare, le
-                reste suivra.
+                Domaine par domaine, ce que tu sais déjà en <Level value={classe} /> et ce qui reste à travailler.
+                Ton parcours commence par ce qui bloque le plus.
               </>
             ) : (
-              <>Tout est acquis jusqu'à « {objectif.label} ». On peut attaquer directement.</>
+              'Ton parcours commence par ce qui bloque le plus.'
             )}
           </p>
         </div>
 
-        <Card className="mb-6 overflow-x-auto scroll-slim">
-          <ol className="flex min-w-[560px] items-start">
-            {resume.map((element, index) => (
-              <li key={element === null ? 'replie' : element.skill.id} className="flex flex-1 items-center">
-                {element === null ? (
-                  // Le milieu d'un long chemin, replie (sprint C2) : /parcours le montre en entier.
-                  <div className="flex-1 text-center">
-                    <span className="mx-auto mb-2 grid h-[52px] w-[52px] place-items-center rounded-full border border-dashed border-line text-[13px] font-semibold text-ink-muted">
-                      +{fenetre.cachees.length}
-                    </span>
-                    <p className="text-[12px] leading-snug text-ink-subtle">étapes, à voir dans ton parcours</p>
-                  </div>
-                ) : (
-                  <div className="flex-1 text-center">
-                    <PathNodeCircle step={element} />
-                    <p className="text-[13px] font-semibold leading-snug text-ink">
-                      {element.skill.label}
-                    </p>
-                    <p className={cn('text-[11.5px] font-semibold leading-relaxed', nodeCaptionTone(element))}>
-                      {nodeCaption(element)}
-                    </p>
-                  </div>
-                )}
-                {index < resume.length - 1 && (
-                  <span className="relative mx-1 h-0.5 w-8 shrink-0 self-start bg-line" style={{ marginTop: 26 }}>
-                    <span className="absolute -top-[3px] right-[-1px] h-0 w-0 border-y-4 border-l-[7px] border-y-transparent border-l-line" />
-                  </span>
-                )}
-              </li>
-            ))}
-          </ol>
-        </Card>
+        {classe && surLaClasse && surLaClasse.total > 0 && (
+          <div className="mb-7 grid gap-4 sm:grid-cols-3">
+            <StatCard
+              value={String(surLaClasse.mastered)}
+              tone="text-mastered"
+              label={`compétences de ta classe acquises ou supposées, sur ${surLaClasse.total}`}
+            />
+            <StatCard
+              value={String(surLaClasse.total - surLaClasse.mastered)}
+              tone="text-progress"
+              label="compétences de ta classe à travailler"
+            />
+            <StatCard
+              value={`~${result.estimation_semaines} sem.`}
+              tone="text-ink"
+              label="estimation à 15 min / jour"
+            />
+          </div>
+        )}
 
-        <div className="mb-7 grid gap-4 sm:grid-cols-3">
-          <StatCard
-            value={String(result.competences_maitrisees)}
-            tone="text-mastered"
-            label={`compétences acquises ou supposées sur ${result.competences_totales}`}
-          />
-          <StatCard
-            value={String(result.lacunes_racines.length)}
-            tone="text-progress"
-            label="lacune(s) racine à réparer d'abord"
-          />
-          <StatCard
-            value={`~${result.estimation_semaines} sem.`}
-            tone="text-ink"
-            label="estimation à 15 min / jour"
-          />
-        </div>
+        {classe && <MaClasse progress={session.progress} classe={classe} className="mb-7" />}
 
         <RevueTest questions={revue} />
 
@@ -622,51 +593,12 @@ function PlacementResultView({
             Commencer mon parcours
           </ButtonLink>
           <ButtonLink to="/parcours" size="lg" variant="secondary">
-            Voir tout mon graphe
+            Choisir mon chemin
           </ButtonLink>
         </div>
       </div>
     </div>
   )
-}
-
-function PathNodeCircle({ step }: { step: ReturnType<typeof buildPathToTarget>[number] }) {
-  const tone = step.isTarget
-    ? 'border-dashed border-locked-200 bg-surface text-ink-subtle'
-    : step.isRootGap
-      ? 'border-accent bg-accent-50 text-accent-700'
-      : step.status === 'mastered'
-        ? 'border-mastered bg-mastered-50 text-mastered-700'
-        : step.status === 'in_progress'
-          ? 'border-progress bg-progress-50 text-progress-700'
-          : 'border-locked-200 bg-muted text-ink-subtle'
-
-  return (
-    <span
-      className={cn(
-        'mx-auto mb-2.5 flex h-[52px] w-[52px] items-center justify-center rounded-full border-2 text-[13px] font-semibold',
-        tone,
-      )}
-    >
-      <Level value={step.skill.school_level} />
-    </span>
-  )
-}
-
-function nodeCaption(step: ReturnType<typeof buildPathToTarget>[number]): string {
-  if (step.isTarget) return 'Objectif'
-  if (step.isRootGap) return 'Lacune racine'
-  if (step.status === 'mastered') return 'Acquis'
-  if (step.status === 'in_progress') return 'Fragile'
-  return 'Verrouillé'
-}
-
-function nodeCaptionTone(step: ReturnType<typeof buildPathToTarget>[number]): string {
-  if (step.isTarget) return 'text-ink-faint'
-  if (step.isRootGap) return 'text-accent'
-  if (step.status === 'mastered') return 'text-mastered-700'
-  if (step.status === 'in_progress') return 'text-progress-700'
-  return 'text-ink-faint'
 }
 
 function StatCard({ value, label, tone }: { value: string; label: string; tone: string }) {

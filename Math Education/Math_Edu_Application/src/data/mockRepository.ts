@@ -18,6 +18,7 @@ import {
 } from '@/mocks/mockData'
 import { applyAttempt, applySuper, emptyProgress } from '@/lib/dag'
 import { epreuveDe, prochainPassage, resultatSuper, sansFauteDuPassage } from '@/lib/super'
+import { jourLocal } from '@/lib/devoirs'
 import { newId } from '@/lib/id'
 import { getSuperForSkill, skills } from '@/content'
 import { assurerContenu, chargerContenuLocal, versContenuPublic } from '@/content/chargement'
@@ -44,6 +45,7 @@ import type {
   CourseOffer,
   MessageSuivi,
   Suivi,
+  ControlePrevu,
   Devoir,
   NoteProf,
   ObjectifPeriode,
@@ -163,6 +165,7 @@ function reviveSession(raw: string): Session | null {
       superAttempts: parsed.superAttempts ?? [],
       devoirs: parsed.devoirs ?? [],
       objectifs: parsed.objectifs ?? [],
+      controles: parsed.controles ?? [],
     }
   } catch {
     return null
@@ -277,7 +280,7 @@ export const mockRepository: DataRepository = {
         ? buildNewAccountSnapshot(profMarcProfile)
         : buildLeaSnapshot()
 
-    courante = { ...snapshot, attempts: [], defis: {}, superAttempts: [], devoirs: [], objectifs: [] }
+    courante = { ...snapshot, attempts: [], defis: {}, superAttempts: [], devoirs: [], objectifs: [], controles: [] }
     persister()
     notifier()
     return wait(courante)
@@ -285,7 +288,7 @@ export const mockRepository: DataRepository = {
 
   async signUp(input) {
     await contenu()
-    courante = { ...buildNewAccountSnapshot(profileFromSignUp(input)), attempts: [], defis: {}, superAttempts: [], devoirs: [], objectifs: [] }
+    courante = { ...buildNewAccountSnapshot(profileFromSignUp(input)), attempts: [], defis: {}, superAttempts: [], devoirs: [], objectifs: [], controles: [] }
     persister()
     notifier()
     return wait(courante)
@@ -855,6 +858,40 @@ export const mockRepository: DataRepository = {
     exigerSession()
     suivisMock = suivisMock.map((s) => (s.id === suiviId ? { ...s, etat: 'termine', termine_le: new Date().toISOString() } : s))
     await wait(undefined)
+  },
+
+  // Controles prevus : gardes dans la session de demonstration, avec la meme
+  // regle de date que la RLS de 0036.
+  async prevoirControle(controle, id) {
+    const session = exigerSession()
+    if (controle.date_controle < jourLocal()) {
+      throw new RepositoryError('La date du contrôle est déjà passée.', undefined, true)
+    }
+    const avant = id ? session.controles.find((c) => c.id === id) : undefined
+    const enregistre: ControlePrevu = {
+      id: avant?.id ?? newId(),
+      eleve_id: session.profile.id,
+      cree_le: avant?.cree_le ?? new Date().toISOString(),
+      ...controle,
+    }
+    const controles = [...session.controles.filter((c) => c.id !== enregistre.id), enregistre].sort((a, b) =>
+      a.date_controle.localeCompare(b.date_controle),
+    )
+    courante = { ...session, controles }
+    persister()
+    return wait(enregistre)
+  },
+
+  async retirerControle(id) {
+    const session = exigerSession()
+    courante = { ...session, controles: session.controles.filter((c) => c.id !== id) }
+    persister()
+    await wait(undefined)
+  },
+
+  async getControlesEleve(eleveId) {
+    const session = exigerSession()
+    return wait(session.profile.id === eleveId ? session.controles : [])
   },
 
   // Devoirs, objectif, note : en demonstration, aucun eleve n'est suivi, ces

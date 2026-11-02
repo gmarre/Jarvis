@@ -7,6 +7,8 @@ import type {
   CourseOffer,
   AccordPublic,
   ChampModifiable,
+  ControlePrevu,
+  NouveauControle,
   ModificationEnAttente,
   PlacementResult,
   Profile,
@@ -131,6 +133,12 @@ export interface SessionValue {
    * Rejette en cas d'echec, pour que le formulaire l'affiche.
    */
   modifierProfil: (patch: Partial<Profile>) => Promise<Profile>
+  /**
+   * Prevoit (sans id) ou modifie un controle de classe (migration 0036). Attend
+   * le serveur : rejette en cas d'echec, pour que le formulaire l'affiche.
+   */
+  prevoirControle: (controle: NouveauControle, id?: string) => Promise<ControlePrevu>
+  retirerControle: (id: string) => Promise<void>
 
   // --- Compte et accord parental -----------------------------------------
 

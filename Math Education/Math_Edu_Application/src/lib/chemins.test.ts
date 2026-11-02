@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { getSkill, levelRank, skills } from '@/content'
 import { emptyProgress, type ProgressMap } from './dag'
-import { prioriteDesChemins, proposerChemins } from './chemins'
+import { cheminActifParmi, proposerChemins } from './chemins'
 
 function vierge(): ProgressMap {
   const p: ProgressMap = {}
@@ -60,16 +60,15 @@ describe('proposerChemins', () => {
   })
 })
 
-describe('prioriteDesChemins', () => {
-  it('prend la lacune la plus ancienne parmi les chemins choisis, et rien sans choix', () => {
+describe('cheminActifParmi', () => {
+  it('garde un seul chemin : le dernier choisi qui a encore du travail', () => {
     const chemins = proposerChemins(vierge(), 'CE2')
-    const choisis = chemins.slice(0, 2).map((c) => c.id)
-    const priorite = prioriteDesChemins(chemins, choisis)
-    expect(priorite).not.toBeNull()
-    const rangs = chemins
-      .filter((c) => choisis.includes(c.id) && c.priorite)
-      .map((c) => levelRank(getSkill(c.priorite!)!.school_level))
-    expect(levelRank(getSkill(priorite!)!.school_level)).toBe(Math.min(...rangs))
-    expect(prioriteDesChemins(chemins, [])).toBeNull()
+    const [premier, second] = chemins
+    expect(cheminActifParmi(chemins, [premier.id])?.id).toBe(premier.id)
+    // Deux chemins choisis avant la decision du 2 novembre : le plus recent pilote.
+    expect(cheminActifParmi(chemins, [premier.id, second.id])?.id).toBe(second.id)
+    // Un chemin fini (absent des propositions) ne pilote plus rien.
+    expect(cheminActifParmi(chemins, [premier.id, 'Z'])?.id).toBe(premier.id)
+    expect(cheminActifParmi(chemins, [])).toBeNull()
   })
 })

@@ -48,7 +48,9 @@ import type {
   SkillProgress,
   Teacher,
   UserRole,
+  ControlePrevu,
   Devoir,
+  NouveauControle,
   NoteProf,
   ObjectifPeriode,
 } from '@/types/domain'
@@ -71,6 +73,8 @@ export interface Session {
   devoirs: Devoir[]
   /** Objectifs de periode de l'eleve (migration 0027). */
   objectifs: ObjectifPeriode[]
+  /** Controles de classe annonces par l'eleve, le plus proche d'abord (migration 0036). */
+  controles: ControlePrevu[]
 }
 
 /**
@@ -317,6 +321,14 @@ export interface DataRepository {
   getMessages(suiviId: string): Promise<MessageSuivi[]>
 
   // --- Devoirs, objectif de periode, note privee (migration 0027) ----------
+
+  // --- Controles prevus (migration 0036) ---------------------------------
+
+  /** Prevoit (sans id) ou modifie un controle de l'eleve connecte. */
+  prevoirControle(controle: NouveauControle, id?: string): Promise<ControlePrevu>
+  retirerControle(id: string): Promise<void>
+  /** Controles a venir d'un eleve, lus par son parent ou son professeur. */
+  getControlesEleve(eleveId: string): Promise<ControlePrevu[]>
 
   /** Devoirs d'un eleve, lus par son professeur ou son parent. */
   getDevoirsEleve(eleveId: string): Promise<Devoir[]>

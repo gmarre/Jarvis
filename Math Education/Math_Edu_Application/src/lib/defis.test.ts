@@ -5,6 +5,7 @@ import {
   BOITE_MAX,
   apresDefi,
   cartesDeLaSeance,
+  cartesPourUnControle,
   defiDu,
   defisDusParCompetence,
   nombreDeNouvelles,
@@ -92,5 +93,34 @@ describe('defisDusParCompetence et nombreDeNouvelles', () => {
     expect(dues.get('C012')).toBe(2)
     expect(dues.has('A001')).toBe(false)
     expect(nombreDeNouvelles([carte('FC-C012-01'), carte('FC-C012-05')], progression)).toBe(1)
+  })
+})
+
+describe('cartesPourUnControle', () => {
+  it('fait repasser toutes les cartes, la seance normale d abord, puis les moins solides', () => {
+    const maintenant = new Date(2030, 10, 4, 12)
+    const carte = (id: string) => ({ id, skill_id: 'C012' }) as Flashcard
+    const suivi = (id: string, box: number, echeance: Date) => ({
+      card_id: id,
+      skill_id: 'C012',
+      box,
+      next_review_at: echeance.toISOString(),
+      reviews: 1,
+      last_knew: true,
+      updated_at: maintenant.toISOString(),
+    })
+    const plusTard = new Date(2030, 10, 20)
+    const progression = {
+      solide: suivi('solide', 5, plusTard),
+      moyenne: suivi('moyenne', 2, plusTard),
+      due: suivi('due', 1, new Date(2030, 10, 3)),
+    }
+    const cartes = [carte('solide'), carte('nouvelle'), carte('moyenne'), carte('due')]
+    expect(cartesPourUnControle(cartes, progression, maintenant).map((c) => c.id)).toEqual([
+      'due',
+      'nouvelle',
+      'moyenne',
+      'solide',
+    ])
   })
 })

@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 
 import { getExercisesForSkill, getFlashcardsForSkill, getSkill } from '@/content'
-import { cartesDeLaSeance } from '@/lib/defis'
+import { cartesDeLaSeance, cartesPourUnControle } from '@/lib/defis'
 import { formatDateLong } from '@/lib/format'
 import { FocusFrame } from '@/components/layout/FocusFrame'
 import { Badge } from '@/components/ui/Badge'
@@ -22,6 +22,10 @@ import type { Flashcard } from '@/types/content'
 
 export default function DefiPage() {
   const { skillId = '' } = useParams()
+  // « ?controle=1 » : revision ciblee avant un controle, toutes les cartes
+  // repassent, meme celles qui tiennent (lib/revisionCiblee.ts).
+  const [parametres] = useSearchParams()
+  const avantControle = parametres.get('controle') === '1'
   const navigate = useNavigate()
   const { session, reviserDefi } = useAuthenticatedSession()
   const skill = getSkill(skillId)
@@ -29,7 +33,7 @@ export default function DefiPage() {
   // La file est figee a l'ouverture : une carte revue pendant la seance ne
   // doit pas disparaitre ou reapparaitre sous les yeux de l'eleve.
   const [file, setFile] = useState<Flashcard[]>(() =>
-    cartesDeLaSeance(getFlashcardsForSkill(skillId), session.defis, new Date()),
+    (avantControle ? cartesPourUnControle : cartesDeLaSeance)(getFlashcardsForSkill(skillId), session.defis, new Date()),
   )
   const [rejouees] = useState(() => new Set<string>())
   const [index, setIndex] = useState(0)

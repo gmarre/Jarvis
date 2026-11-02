@@ -419,6 +419,26 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [envoyerConsentementSiRequis],
   )
 
+  const prevoirControle = useCallback<SessionValue['prevoirControle']>(async (controle, id) => {
+    const enregistre = await repository.prevoirControle(controle, id)
+    setSession((current) =>
+      current
+        ? {
+            ...current,
+            controles: [...current.controles.filter((c) => c.id !== enregistre.id), enregistre].sort((a, b) =>
+              a.date_controle.localeCompare(b.date_controle),
+            ),
+          }
+        : current,
+    )
+    return enregistre
+  }, [])
+
+  const retirerControle = useCallback<SessionValue['retirerControle']>(async (id) => {
+    await repository.retirerControle(id)
+    setSession((current) => (current ? { ...current, controles: current.controles.filter((c) => c.id !== id) } : current))
+  }, [])
+
   const aUnMotDePasse = useCallback(() => repository.aUnMotDePasse(), [])
   const changerMotDePasse = useCallback(
     (ancien: string, nouveau: string) => repository.changerMotDePasse(ancien, nouveau),
@@ -507,6 +527,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       cancelBooking,
       updateProfile,
       modifierProfil,
+      prevoirControle,
+      retirerControle,
       aUnMotDePasse,
       changerMotDePasse,
       changerEmail,
@@ -540,6 +562,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       cancelBooking,
       updateProfile,
       modifierProfil,
+      prevoirControle,
+      retirerControle,
       aUnMotDePasse,
       changerMotDePasse,
       changerEmail,

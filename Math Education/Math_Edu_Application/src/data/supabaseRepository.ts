@@ -15,6 +15,7 @@ import { FunctionsHttpError, type PostgrestError } from '@supabase/supabase-js'
 import { requireSupabase } from '@/lib/supabase'
 import { messageAuth } from '@/lib/authErreurs'
 import { emptyProgress, type ProgressMap } from '@/lib/dag'
+import { jourLocal } from '@/lib/devoirs'
 import type { DefiProgressMap } from '@/lib/defis'
 import type { Correction } from '@/lib/exercise'
 import type { SchoolLevel } from '@/types/content'
@@ -51,6 +52,7 @@ import type {
   MessageSuivi,
   Suivi,
   SuiviProf,
+  ControlePrevu,
   Devoir,
   NoteProf,
   ObjectifPeriode,
@@ -292,7 +294,7 @@ async function chargerSession(userId: string): Promise<Session | null> {
   // fois connecte, et toute session rendue doit le trouver installe (le moteur
   // et versProgression le lisent). Il ne se charge qu'une fois par appareil et
   // par publication, voir content/chargement.ts.
-  const [, profil, progression, tentatives, positionnement, reservations, defis, passages, devoirs, objectifs] = await Promise.all([
+  const [, profil, progression, tentatives, positionnement, reservations, defis, passages, devoirs, objectifs, controles] = await Promise.all([
     assurerContenu(() => chargerContenuSupabase(db)).catch((cause: unknown) => {
       throw erreur('Lecture du contenu', cause instanceof Error ? cause : null)
     }),
@@ -321,6 +323,12 @@ async function chargerSession(userId: string): Promise<Session | null> {
       .limit(100),
     db.from('devoirs').select('*').eq('eleve_id', userId).order('echeance'),
     db.from('objectifs_periode').select('*').eq('eleve_id', userId),
+    db
+      .from('controles_prevus')
+      .select('*')
+      .eq('eleve_id', userId)
+      .gte('date_controle', jourLocal())
+      .order('date_controle'),
   ])
 
   if (profil.error) throw erreur('Lecture du profil', profil.error)
@@ -342,6 +350,8 @@ async function chargerSession(userId: string): Promise<Session | null> {
   const absente = (e: PostgrestError | null) => Boolean(e && ['42P01', 'PGRST205'].includes(e.code ?? ''))
   if (devoirs.error && !absente(devoirs.error)) throw erreur('Lecture des devoirs', devoirs.error)
   if (objectifs.error && !absente(objectifs.error)) throw erreur('Lecture des objectifs', objectifs.error)
+  // Et pour les controles prevus avant la migration 0036.
+  if (controles.error && !absente(controles.error)) throw erreur('Lecture des contrôles prévus', controles.error)
 
   const placement: PlacementResult | null = positionnement.data
     ? {
@@ -365,6 +375,7 @@ async function chargerSession(userId: string): Promise<Session | null> {
     superAttempts: passagesAbsents ? [] : ((passages.data ?? []) as SuperAttempt[]),
     devoirs: devoirs.error ? [] : ((devoirs.data ?? []) as Devoir[]),
     objectifs: objectifs.error ? [] : ((objectifs.data ?? []) as ObjectifPeriode[]),
+    controles: controles.error ? [] : ((controles.data ?? []) as ControlePrevu[]),
   }
 }
 
@@ -1044,6 +1055,54 @@ export const supabaseRepository: DataRepository = {
     if (!data) throw new RepositoryError('Ce suivi est déjà terminé.', undefined, true)
   },
 
+  // --- Controles prevus (migration 0036) ---------------------------------
+  // L'eleve ecrit les siens ; son parent et le professeur qui le suit lisent.
+
+  async prevoirControle(controle, id) {
+    const db = requireSupabase()
+    const eleve = await utilisateurConnecte(db)
+    const requete = id
+      ? db.from('controles_prevus').update(controle).eq('id', id)
+      : db.from('controles_prevus').insert({ ...controle, eleve_id: eleve })
+    const { data, error } = await requete.select('*').single()
+    if (error) {
+      // Deux refus possibles sous le meme code : le compte bloque par le refus
+      // du consentement (0026), ou une date passee (RLS).
+      if (error.code === '42501') {
+        throw new RepositoryError(
+          /Compte bloque/.test(error.message)
+            ? 'Ton compte est bloqué : ton parent a refusé le consentement.'
+            : 'La date du contrôle est déjà passée.',
+          error,
+          true,
+        )
+      }
+      throw erreur('Enregistrement du contrôle', error)
+    }
+    return data as ControlePrevu
+  },
+
+  async retirerControle(id) {
+    const db = requireSupabase()
+    const { error } = await db.from('controles_prevus').delete().eq('id', id)
+    if (error) throw erreur('Retrait du contrôle', error)
+  },
+
+  async getControlesEleve(eleveId) {
+    const db = requireSupabase()
+    const { data, error } = await db
+      .from('controles_prevus')
+      .select('*')
+      .eq('eleve_id', eleveId)
+      .gte('date_controle', jourLocal())
+      .order('date_controle')
+    if (error) {
+      if (['42P01', 'PGRST205'].includes(error.code ?? '')) return []
+      throw erreur('Lecture des contrôles prévus', error)
+    }
+    return (data ?? []) as ControlePrevu[]
+  },
+
   // --- Devoirs, objectif de periode, note privee (migration 0027) ----------
   // La RLS fait le tri : le prof d'un suivi actif ecrit, l'eleve et son parent
   // lisent, la note reste au seul prof.
@@ -1216,9 +1275,10 @@ export const supabaseRepository: DataRepository = {
       // la note privee du professeur n'est pas lisible, donc pas exportee ici.
       'devoirs',
       'objectifs_periode',
+      'controles_prevus',
     ] as const
     const colonne = (t: (typeof tables)[number]) =>
-      t === 'profiles' ? 'id' : t === 'devoirs' || t === 'objectifs_periode' ? 'eleve_id' : 'user_id'
+      t === 'profiles' ? 'id' : t === 'devoirs' || t === 'objectifs_periode' || t === 'controles_prevus' ? 'eleve_id' : 'user_id'
     const resultats = await Promise.all(tables.map((t) => db.from(t).select('*').eq(colonne(t), eleveId)))
     const export_: Record<string, unknown> = { exporte_le: new Date().toISOString() }
     tables.forEach((t, i) => {

@@ -17,6 +17,7 @@ import { SuiviEleveCard } from '@/components/prof/SuiviEleveCard'
 import type { SchoolLevel } from '@/types/content'
 import type { Devoir, ExerciseAttempt, SuiviProf } from '@/types/domain'
 import { BilanMoisCard } from '@/components/suivi/BilanMoisCard'
+import { ControlesDeLEleve } from '@/components/parcours/RevisionCiblee'
 
 // Graphe d'un eleve inscrit a un cours, vu par son professeur (sprint 3,
 // point 4). Lecture seule. La base ne rend la progression que si l'eleve est
@@ -138,6 +139,7 @@ export default function StudentGraphPage() {
             </div>
           </>
         )}
+        <ControlesDeLEleve className="mt-5" eleveId={eleveId} prenom={suivi?.prenom || prenom} />
         {progress && (
           <BilanMoisCard
             className="mt-5"

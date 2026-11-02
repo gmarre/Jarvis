@@ -16,6 +16,7 @@ import { useAuthenticatedSession } from '@/state/session'
 import type { Devoir, Enfant, ExerciseAttempt, ObjectifPeriode, Suivi } from '@/types/domain'
 import { DevoirsEtObjectif } from '@/components/suivi/DevoirsEtObjectif'
 import { BilanMoisCard } from '@/components/suivi/BilanMoisCard'
+import { ControlesDeLEleve } from '@/components/parcours/RevisionCiblee'
 
 // Espace parent (sprint 4, migration 0019).
 //
@@ -181,6 +182,7 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
         estAcquise={(id) => isCleared(progress ?? {}, id)}
         pour="parent"
       />
+      <ControlesDeLEleve className="mb-4" eleveId={enfant.eleve_id} prenom={enfant.prenom} />
       {progress && (
         <BilanMoisCard
           className="mb-4"

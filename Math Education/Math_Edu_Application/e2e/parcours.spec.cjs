@@ -34,6 +34,34 @@ test('eleve : connexion, exercice corrige, parcours et cartes', async ({ page })
   await expect(page.getByRole('heading').first()).toBeVisible()
 })
 
+test('eleve : parcours en trois onglets, chemin actif et controle prevu', async ({ page }) => {
+  await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
+  await expect(page).toHaveURL(/\/travail/)
+  await page.goto('/parcours')
+
+  // Mon chemin : prendre un chemin le rend actif (un seul a la fois).
+  await page.getByRole('button', { name: /Prendre ce chemin/ }).first().click()
+  await expect(page.getByText('Mon chemin actif')).toBeVisible()
+
+  // Ma classe : les domaines de la classe, acquis ou a travailler.
+  await page.getByRole('tab', { name: 'Ma classe' }).click()
+  await expect(page.getByRole('button', { name: 'Voir le graphe' }).first()).toBeVisible()
+
+  // J'ai un controle : un chapitre, une date dans une semaine.
+  await page.getByRole('tab', { name: "J'ai un contrôle" }).click()
+  await page.getByRole('button', { name: "J'ai un contrôle" }).click()
+  const dans7 = new Date(Date.now() + 7 * 86400000)
+  const jour = `${dans7.getFullYear()}-${String(dans7.getMonth() + 1).padStart(2, '0')}-${String(dans7.getDate()).padStart(2, '0')}`
+  await page.getByLabel('Date du contrôle').fill(jour)
+  await page.getByRole('button', { name: 'Ajouter' }).first().click()
+  await page.getByRole('button', { name: 'Préparer ce contrôle' }).click()
+  await expect(page.getByText(/^Contrôle du /)).toBeVisible()
+
+  // Le travail du jour commence par lui.
+  await page.goto('/travail')
+  await expect(page.getByText(/Contrôle dans 7 jours/)).toBeVisible()
+})
+
 test('eleve : super exercice rendu d un bloc, score et passage', async ({ page }) => {
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)
