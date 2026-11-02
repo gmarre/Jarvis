@@ -273,8 +273,16 @@ function Affiche({ seance }: { seance: SeanceDirect | null }) {
     return <p className="text-[12.5px] text-ink-subtle">Rien pour l’instant. Choisis une carte ou un exercice ci-dessous.</p>
   }
   if (seance.element_type === 'carte') {
+    // Le professeur voit la carte comme ses eleves : il la commente en direct
+    // (Gauthier, 2 novembre 2026 ; avant, seul son titre s'affichait).
     const carte = getMindmap(seance.element_id)
-    return <p className="text-[13px] text-ink">Carte mentale · {carte?.title ?? seance.element_id}</p>
+    if (!carte) return <p className="text-[13px] text-ink">Carte mentale · {seance.element_id}</p>
+    return (
+      <div>
+        <p className="mb-2 text-[13px] font-semibold text-ink">Carte mentale · {carte.title}</p>
+        <MindmapView markdown={carte.markdown} title={carte.title} className="h-[420px]" />
+      </div>
+    )
   }
   const ex = getExercise(seance.element_id)
   return (
