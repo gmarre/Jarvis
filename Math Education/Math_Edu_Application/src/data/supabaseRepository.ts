@@ -472,7 +472,7 @@ export const supabaseRepository: DataRepository = {
       options: {
         // Lues par le trigger creer_profil_pour_nouvel_utilisateur. Rien d'autre :
         // ces metadonnees finissent dans le JWT.
-        data: { role: input.role, prenom: input.prenom.trim() },
+        data: { role: input.role, prenom: input.prenom.trim(), nom: input.nom.trim() },
         // Le lien de confirmation ramene a la racine, d'ou RequireAuth oriente
         // vers /bienvenue tant que le profil est incomplet.
         emailRedirectTo: `${window.location.origin}/`,

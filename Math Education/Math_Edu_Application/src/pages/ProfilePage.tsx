@@ -43,6 +43,7 @@ export default function ProfilePage() {
   const [editing, setEditing] = useState(false)
   const brouillonDe = () => ({
     prenom: profile.prenom,
+    nom: profile.nom,
     niveau: profile.niveau_scolaire ?? '',
     naissance: profile.date_naissance ?? '',
     emailParent: profile.email_parent ?? '',
@@ -83,6 +84,7 @@ export default function ProfilePage() {
 
     const suivantes: Record<string, string> = {}
     if (!draft.prenom.trim()) suivantes.prenom = 'Indique ton prénom.'
+    if (!draft.nom.trim()) suivantes.nom = 'Indique ton nom de famille.'
     if (isStudent && naissanceChangee && ageFrom(draft.naissance) === null) {
       suivantes.naissance = 'Cette date ne semble pas valide.'
     }
@@ -101,6 +103,7 @@ export default function ProfilePage() {
     try {
       await modifierProfil({
         prenom: draft.prenom.trim(),
+        nom: draft.nom.trim(),
         ...(isStudent
           ? {
               ...(classeViaParent ? {} : { niveau_scolaire: (draft.niveau || null) as SchoolLevel | null }),
@@ -196,6 +199,14 @@ export default function ProfilePage() {
                       onChange={(e) => setDraft({ ...draft, prenom: e.target.value })}
                     />
                   </Field>
+                  <Field label="Nom" htmlFor="p-nom" error={erreurs.nom}>
+                    <TextInput
+                      id="p-nom"
+                      autoComplete="family-name"
+                      value={draft.nom}
+                      onChange={(e) => setDraft({ ...draft, nom: e.target.value })}
+                    />
+                  </Field>
                   {isStudent && (
                     <Field label="Niveau scolaire" htmlFor="p-niveau">
                       <Select
@@ -265,6 +276,7 @@ export default function ProfilePage() {
               ) : (
                 <dl className="grid gap-4 sm:grid-cols-2">
                   <ReadOnlyField label="Prénom" value={profile.prenom} />
+                  <ReadOnlyField label="Nom" value={profile.nom || 'À renseigner'} muted={!profile.nom} />
                   {isStudent && (
                     <ReadOnlyField
                       label="Niveau scolaire"

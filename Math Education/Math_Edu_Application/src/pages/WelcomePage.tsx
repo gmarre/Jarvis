@@ -45,9 +45,9 @@ function WelcomeForm({ profile }: { profile: Profile }) {
 
   const [role, setRole] = useState<UserRole>(profile.role)
   const [prenom, setPrenom] = useState(profile.prenom)
-  // Le nom de famille n'est pas demande ici : Google le fournit quand il le
-  // connait, et il n'est pas necessaire au parcours. Minimisation des donnees.
-  const [nom] = useState(profile.nom)
+  // Le nom de famille est demande (decision du 02/11/2026) : il s'affiche sur
+  // le profil. Google le pre-remplit quand il le connait.
+  const [nom, setNom] = useState(profile.nom)
   const [niveau, setNiveau] = useState<SchoolLevel | ''>('')
   const [naissance, setNaissance] = useState('')
   const [emailParent, setEmailParent] = useState('')
@@ -73,6 +73,7 @@ function WelcomeForm({ profile }: { profile: Profile }) {
     const next: Record<string, string> = {}
 
     if (!prenom.trim()) next.prenom = 'Indique ton prénom.'
+    if (!nom.trim()) next.nom = 'Indique ton nom de famille.'
     if (isStudent && !niveau) next.niveau = 'Choisis ton niveau scolaire.'
     if (isStudent && !naissance) next.naissance = 'Indique ta date de naissance.'
     else if (isStudent && age === null) next.naissance = 'Cette date ne semble pas valide.'
@@ -97,9 +98,7 @@ function WelcomeForm({ profile }: { profile: Profile }) {
     void completeProfile({
       role,
       prenom,
-      // Un nom inconnu reste vide. Le remplacer par le prenom affichait
-      // « Gauthier G. » (recette du 3 octobre 2026).
-      nom,
+      nom: nom.trim(),
       niveau_scolaire: niveau || null,
       date_naissance: naissance || null,
       email_parent: needsConsent ? emailParent : null,
@@ -161,6 +160,15 @@ function WelcomeForm({ profile }: { profile: Profile }) {
                   autoComplete="given-name"
                   value={prenom}
                   onChange={(e) => setPrenom(e.target.value)}
+                />
+              </Field>
+
+              <Field label="Nom" htmlFor="w-nom" error={errors.nom}>
+                <TextInput
+                  id="w-nom"
+                  autoComplete="family-name"
+                  value={nom}
+                  onChange={(e) => setNom(e.target.value)}
                 />
               </Field>
 

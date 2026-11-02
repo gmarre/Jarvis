@@ -87,6 +87,7 @@ export interface Session {
 export interface SignUpInput {
   role: UserRole
   prenom: string
+  nom: string
   email: string
   motDePasse: string
 }

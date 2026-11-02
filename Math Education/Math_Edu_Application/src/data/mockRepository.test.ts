@@ -29,6 +29,7 @@ vi.stubGlobal('window', { localStorage: globalThis.localStorage })
 const INSCRIPTION: SignUpInput = {
   role: 'eleve',
   prenom: 'Nina',
+  nom: 'Martin',
   email: 'nina@test.fr',
   motDePasse: 'motdepasse123',
 }
@@ -303,11 +304,16 @@ describe('mutations granulaires', () => {
   it('ne fabrique pas de nom de famille a partir du prenom', async () => {
     // Recette du 3 octobre 2026 : le nom recevait le prenom quand il etait
     // inconnu, et l'ecran affichait "Gauthier G.". Un nom absent reste vide.
-    const session = await inscrire()
-    expect(session.profile.nom).toBe('')
+    const session = await mockRepository.signUp({ ...INSCRIPTION, nom: '' })
+    expect(session?.profile.nom).toBe('')
 
     const profile = await mockRepository.completeProfile(COMPLETION)
     expect(profile.nom).toBe('')
+  })
+
+  it("garde le nom de famille donne a l'inscription", async () => {
+    const session = await inscrire()
+    expect(session.profile.nom).toBe('Martin')
   })
 })
 
@@ -400,7 +406,7 @@ describe('ouverture de creneaux', () => {
   it('cree les creneaux demandes', async () => {
     await mockRepository.signInWithPassword('marc.b@email.fr', 'demo')
     const session = await mockRepository.getSession()
-    const start = new Date('2026-11-02T14:00:00.000Z').toISOString()
+    const start = new Date('2030-11-04T14:07:00.000Z').toISOString()
 
     const crees = await mockRepository.createSlots([
       {
@@ -423,7 +429,7 @@ describe('ouverture de creneaux', () => {
     const session = await mockRepository.getSession()
     const slot = {
       prof_id: session!.profile.id,
-      start_at: new Date('2026-11-03T15:00:00.000Z').toISOString(),
+      start_at: new Date('2030-11-05T15:07:00.000Z').toISOString(),
       duree_min: 90,
       capacite: 3,
       prix_eur: 20,

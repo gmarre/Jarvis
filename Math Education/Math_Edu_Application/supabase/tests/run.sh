@@ -139,6 +139,7 @@ verifier "Photo du professeur, secret du Cron" 18_photo_prof_secret_cron.sql
 verifier "Seance en temps reel" 19_seance_direct.sql
 verifier "Revue de securite C3" 20_revue_securite_c3.sql
 verifier "Test d entree par domaine" 21_test_entree_domaines.sql
+verifier "Nom affiche d un professeur" 22_nom_professeur.sql
 
 echo
 if [ "$echec" -ne 0 ]; then

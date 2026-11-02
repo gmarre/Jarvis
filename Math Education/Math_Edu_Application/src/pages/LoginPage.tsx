@@ -27,6 +27,7 @@ type Mode = 'inscription' | 'connexion'
 interface FormState {
   role: UserRole
   prenom: string
+  nom: string
   email: string
   motDePasse: string
   /** Seconde saisie : une faute de frappe dans un champ masque bloque le compte. */
@@ -36,6 +37,7 @@ interface FormState {
 const INITIAL: FormState = {
   role: 'eleve',
   prenom: '',
+  nom: '',
   email: '',
   motDePasse: '',
   confirmation: '',
@@ -75,6 +77,7 @@ export default function LoginPage() {
     const next: Partial<Record<keyof FormState, string>> = {}
 
     if (!form.prenom.trim()) next.prenom = 'Indique ton prénom.'
+    if (!form.nom.trim()) next.nom = 'Indique ton nom de famille.'
     if (!form.email.trim()) next.email = 'Indique une adresse email.'
     else if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) next.email = 'Cette adresse semble incomplète.'
     Object.assign(next, verifierMotDePasse(form.motDePasse, form.confirmation))
@@ -114,6 +117,7 @@ export default function LoginPage() {
       const issue = await signUp({
         role: form.role,
         prenom: form.prenom,
+        nom: form.nom,
         email: form.email,
         motDePasse: form.motDePasse,
       })
@@ -261,6 +265,16 @@ export default function LoginPage() {
                       placeholder="Léa"
                       value={form.prenom}
                       onChange={(e) => set('prenom', e.target.value)}
+                    />
+                  </Field>
+
+                  <Field label="Nom" htmlFor="nom" error={errors.nom}>
+                    <TextInput
+                      id="nom"
+                      autoComplete="family-name"
+                      placeholder="Durand"
+                      value={form.nom}
+                      onChange={(e) => set('nom', e.target.value)}
                     />
                   </Field>
 

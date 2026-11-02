@@ -124,7 +124,7 @@ function profileFromSignUp(input: SignUpInput): Profile {
     id: `local-${newId()}`,
     role: input.role,
     prenom: input.prenom.trim(),
-    nom: '',
+    nom: input.nom.trim(),
     email: input.email.trim(),
     // Comme en production : l'inscription ne porte que l'identite, le reste se
     // complete sur /bienvenue.
