@@ -2,6 +2,13 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## C4. Test d'entrée par domaine (26 octobre au 2 novembre 2026)
+
+- Livré : moteur `lib/placement.ts` réécrit (`deduireAcquises`, une à deux questions par domaine, jamais plus de deux classes sous celle de l'élève), testé sur les 9 classes ; écran avec accueil (classe, date de naissance), « Domaine k / N », pause et reprise sur l'appareil.
+- Serveur : 0033 (session à classe figée, acquis calculé par le serveur, compétences « supposées » montrées au parent et au professeur, absentes du rapport du dimanche, `rapport-hebdo` v5) ; 0034 et `accord-parental` v6 (classe d'un mineur changée avec l'accord du parent). Deux revues indépendantes.
+- Reporté : tests manuels n° 25 et 26 ; reprise du test depuis le serveur (C6, après la perte d'un test en pause constatée par Gauthier le 2 novembre).
+- Leçon : un état gardé seulement sur l'appareil se perd ; le serveur a déjà les réponses, c'est lui qui doit permettre la reprise.
+
 ## C3. Séance en temps réel, bilan mensuel, photo, Cron (26 octobre 2026)
 
 - Cron posé par Gauthier (rappels, rapport du dimanche, comptes refusés) ; secret désormais tiré et vérifié par la base (0028, `verifier_secret_cron`), l'ancien apparaissait dans les journaux ; `rappel-revision` et `rapport-hebdo` v3.

@@ -1,29 +1,30 @@
-# Sprint en cours : C4, test d'entrée par domaine
+# Sprint en cours : C5, retours de Gauthier du 2 novembre 2026 (corrections rapides)
 
-> Ouvert le 26 octobre 2026. Bloc C (application), dernier sprint avant le bloc D. Plafond de ce fichier : 6 Ko. Règles : `.claude/rules/app.md`, skills `migration` et `deployer-fonction`. Décision de Gauthier du 26/10 dans `DECISIONS.md`.
+> Ouvert et codé le 2 novembre 2026. Bloc C (application). Plafond de ce fichier : 6 Ko. Règles : `.claude/rules/app.md`, skill `migration`. La liste complète des 25 retours du 2 novembre et leur sprint est dans `FEUILLE_DE_ROUTE.md` (bloc C, « Retours du 2 novembre »).
 
-**But :** situer l'élève domaine par domaine, en supposant qu'il sait, sans jamais le vexer avec une question trop facile ; les erreurs pendant les exercices font ensuite machine arrière dans le graphe (déjà en place, `lib/dag.ts`).
+**But :** traiter tout de suite ce qui est rapide, et poser le plan des gros chantiers (parcours, graphe, identité visuelle, mise en relation).
 
-## Règles (exemple d'un élève de 6e)
+## Fait le 2 novembre
 
-- Classe et date de naissance confirmées au début du test (modifiables depuis /profil).
-- Un domaine est testé s'il a une compétence entre deux classes sous celle de l'élève et sa classe (11 domaines au plus).
-- Question 1 : la compétence la plus avancée du domaine en CM2 (classe d'en dessous ; pour un CP, sa classe ; à défaut, la plus proche au-dessus du plancher).
-- Juste : question 2 en 6e, sur le même chemin (une compétence qui en dépend). Faux : question 2 en CM1, sur le même chemin (un prérequis). Jamais en dessous du CM1.
-- Ce qui est en dessous d'une compétence réussie est acquis (niveau 4, comme aujourd'hui) ; en dessous d'une compétence ratée, supposé acquis aussi ; la compétence ratée est le point de départ du domaine.
-- 11 à 22 questions ; pause et reprise (état gardé sur l'appareil, réponses déjà au serveur).
+- [x] Nom de famille demandé à l'inscription (email et Google), affiché et modifiable dans /profil ; migration **0035** : le nom affiché d'un professeur (« Marc B. ») suit son nom (TEST 249, 250).
+- [x] Profil du professeur depuis /cours : la jointure `profiles!inner` vidait la liste des professeurs côté élève (RLS), la page du professeur renvoyait aussitôt à /cours ; lien ajouté aussi sur la ligne de créneau du téléphone.
+- [x] Séance en direct : le professeur voit la carte mentale qu'il montre (avant : son titre seul).
+- [x] Icône Android, écran de démarrage et notifications au logo Racine (petite icône blanche teintée du bleu, grand logo en couleur).
+- [x] Parcours : l'explication de la lacune racine est repliée par défaut, « Voir l'explication » la déplie.
+- [x] `$` visibles : explications d'erreur (test d'entrée, exercice, super exercice) et gras des cartes mentales (725 passages) passent par KaTeX ; aucun `$` non apparié dans le contenu.
+- [x] « Ma progression » (/travail) mesurée sur la classe de l'élève, plus sur tout le programme CP à 3e.
+- [x] Test d'entrée : quand le stockage du téléphone est plein, le cache du contenu cède la place à la sauvegarde du test (cause probable de la perte après la mise en veille).
+- [x] Deux tests datés du 2 novembre 2026 en dur (créneaux du mode démonstration) rendus indépendants de la date.
 
 ## Reste à faire
 
-- [x] Moteur `lib/placement.ts` réécrit (`deduireAcquises`), testé sur les 9 classes et 3 façons de répondre ; lycée ramené à la 3e tant que le contenu s'arrête là.
-- [x] Écran du test : accueil (classe, date de naissance, lien vers /profil), « Domaine k / N », bouton « Pause » visible sur téléphone, reprise depuis l'appareil ; e2e ajouté.
-- [x] Serveur : migration 0033 réécrite après deux relectures (`_travail/revue_test_entree_C4.md`) : session à classe figée, acquis calculé par le serveur, une réponse par compétence, refus explicite d'un test vide, compétences supposées marquées et montrées au parent et au professeur, absentes du rapport du dimanche (v5) ; collée et vérifiée le 27/10. Application réinstallée sur le téléphone de Gauthier.
-- [x] Mode démonstration, tests e2e ; revue indépendante faite deux fois.
-- [x] Classe d'un mineur changée avec l'accord du parent (décision du 27/10) : migration 0034, `accord-parental`, profil ; TEST 247 et 248. 0034 en base, `accord-parental` v6 identique au local. Reste : tests manuels n° 25 et 26.
+- [ ] Gauthier : coller **0035** dans le SQL Editor, puis vérification en ligne et `ETAT.md`.
+- [ ] Gauthier : réinstaller l'application Android (nouvelle icône) et refaire le test d'entrée avec pause, mise en veille et retour (test manuel n° 27).
+- [ ] Clôture de C5 et ouverture de C6 (parcours), après les réponses aux questions ouvertes.
 
 ## Questions ouvertes pour Gauthier
 
-Aucune (tranchées le 26/10).
+Voir `DECISIONS.md`, « Questions ouvertes du 2 novembre ».
 
 ## Blocages
 

@@ -177,5 +177,14 @@
 - 26/10/2026 (Gauthier), test d'entrée : situer l'élève domaine par domaine en supposant qu'il sait, puis faire machine arrière pendant les exercices. Classe et âge demandés dès le départ ; au moins une question par domaine ; pour un élève de 6e, d'abord une compétence de CM2, puis de 6e si c'est juste, ou de CM1 sur le même chemin si c'est faux ; deux questions au plus par domaine ; jamais plus de deux classes sous la sienne (jamais de CP pour un 6e) ; ce qui est en dessous est supposé acquis. Sprint C4.
 - 27/10/2026 (Gauthier) : dans chaque domaine testé, tout ce qui est sous la question la plus basse est supposé acquis ; une erreur ensuite en exercice remet la supposition en question. Arbitrage du chef de projet : une compétence supposée n'a pas de contrôle programmé (des centaines tomberaient le même jour) ; c'est une erreur en exercice qui la rouvre, et elle est marquée « supposée » pour le parent et le professeur.
 - 27/10/2026 (Gauthier) : la classe d'un mineur se change avec l'accord de son parent, comme sa date de naissance (migration 0034) ; la première saisie reste libre.
+- 02/11/2026 (Gauthier) : le nom de famille est demandé à l'inscription et affiché sur le profil (il ne l'était plus depuis la minimisation du sprint 1) ; « Ma progression » se mesure sur la classe de l'élève ; l'explication de la lacune racine est repliée par défaut ; le professeur voit en séance la carte qu'il montre ; logo Racine pour l'icône et les notifications. Priorité suivante : parcours (C6), puis graphe (C7) ; identité visuelle et tableaux de bord par itérations.
+- 02/11/2026 (chef de projet) : la reprise du test d'entrée passera par le serveur (C6), qui a déjà toutes les réponses ; d'ici là, le cache du contenu cède la place à la sauvegarde du test quand le stockage est plein. Le nom affiché d'un professeur suit son nom sauf s'il a été changé à la main (0035).
+
+## Questions ouvertes du 2 novembre 2026
+
+1. **Série (flammes)** : la règle du sprint 2 est « encourager sans jamais menacer » (pas de « tu vas perdre ta série »). Gauthier demande un rappel de la série et de sa perte : jusqu'où ?
+2. **Élèves vus par un professeur (C10)** : un professeur verrait la liste des élèves d'un niveau, mineurs compris. Que voit-il avant que l'élève accepte ?
+3. **Plusieurs chemins choisis (C6)** : lequel pilote la révision du jour ?
+4. **Mentorat et abonnement (C10)** : quelle formule ouvre le choix d'un professeur ?
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.

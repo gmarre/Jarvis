@@ -1,6 +1,6 @@
 # Feuille de route, du sprint en cours jusqu'à la bêta
 
-> Mise à jour le 26 octobre 2026 (clôture de C2). Ordre validé par Gauthier : **bloc A (contenu, clos), puis B (mobile, B1 clos), puis C (application), puis D (sprint final)**. Sprints courts numérotés A1, A2… ; un sprint dure environ 2 semaines à 4 h par semaine. Le sprint en cours est détaillé dans `SPRINT.md` ; ce fichier ne garde que ce qui reste à faire.
+> Mise à jour le 2 novembre 2026 (clôture de C4, retours de Gauthier). Ordre validé par Gauthier : **bloc A (contenu, clos), puis B (mobile, B1 clos), puis C (application), puis D (sprint final)**. Sprints courts numérotés A1, A2… ; un sprint dure environ 2 semaines à 4 h par semaine. Le sprint en cours est détaillé dans `SPRINT.md` ; ce fichier ne garde que ce qui reste à faire.
 
 ---
 
@@ -28,8 +28,37 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 
 C1 à C3 clos (`archive/sprints.md`). Après le bloc D : bilan mensuel aussi par email.
 
-**C4 (en cours, voir `SPRINT.md`), test d'entrée par domaine** (demande de Gauthier du 26 octobre 2026, règles dans `DECISIONS.md`) : réécrire `lib/placement.ts`. Classe et date de naissance confirmées au début du test ; une question obligatoire par domaine qui a du contenu près de la classe de l'élève (11 domaines) ; par domaine, deux questions au plus : la classe d'en dessous, puis sa classe si c'est juste, ou deux classes en dessous sur le même chemin du graphe si c'est faux ; jamais plus bas ; tout ce qui est en dessous du dernier succès, et sous la compétence ratée, est supposé acquis (niveau 4). Pause et reprise possibles (une vingtaine de questions). Garder la règle serveur (`enregistrer_positionnement` n'accepte que les compétences réussies pendant le test et leurs prérequis), en vérifiant qu'elle couvre « supposé acquis sous la compétence ratée ». Tests du moteur sur les 9 classes, e2e, test manuel. Les erreurs ensuite pendant les exercices déclenchent la recherche de la lacune dans le graphe (déjà en place, `lib/dag.ts`).
+C1 à C4 clos (`archive/sprints.md`) ; C5 en cours (`SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
 
+### Retours de Gauthier du 2 novembre 2026 (25 points, tous rangés ici)
+
+Fait en C5 : nom de famille (1), profil du professeur depuis /cours (2), carte mentale visible du professeur en séance (3), logo Racine dans l'application et les notifications (5, en partie 15), lacune racine repliable (7), « Ma progression » sur la classe (9), `$` visibles (18), parade à la perte du test en pause (17, en partie). Le reste :
+
+| # | Retour | Sprint |
+|---|---|---|
+| 10 | Parcours en trois espaces : révision du jour, révision ciblée (« j'ai un contrôle »), progression de ma classe | C6 |
+| 19 | Résultat du test : par domaine, compétences maîtrisées ou non (plus une seule lacune racine) | C6 |
+| 20 | Plusieurs chemins choisis : le chemin du jour reste le premier ; repenser le « chemin du jour » | C6 |
+| 21 | Cartes défi mises en avant (réviser par les défis plutôt que par le cours) | C6 (écran), contenu en continu |
+| 17 | Reprise du test d'entrée depuis le serveur (réponses déjà en base) | C6 |
+| 11 | Graphe : identité de l'application, premier écran, plus gros, plus coloré, interactif, liens entre domaines et entre compétences acquises ou non | C7 (itératif) |
+| 12, 22 | Barre de recherche (compétence, carte mentale, défi : « quel cours réviser pour cette compétence ») ; filtres par domaine et compétence dans les cartes | C8 |
+| 4 | Cartes mentales et cartes défi en PDF et imprimables (fiches de cours) | C8 |
+| 6, 23 | Thèmes de couleurs au choix, dont des thèmes vifs pour les jeunes ; tableaux de bord préconçus au choix | C9 (itératif) |
+| 15, 16, 24 | Notifications colorées et engageantes ; rappel de la série (flammes) et de sa perte | C9 |
+| 13, 14 | Professeurs disponibles pour un élève ; élèves d'un niveau pour un professeur ; demandes de mentorat dans les deux sens, selon l'abonnement | C10 |
+| 3 bis | Séance : aperçu de la carte chez le professeur avant de la montrer | C10 |
+| 8 | Connexion Google sur téléphone : normal, Google refuse une vue web intégrée ; connexion native prévue au bloc D (B, point 1) | D |
+
+**C6, parcours refondu (priorité 1).** /parcours en trois onglets : (a) **Révision du jour**, cartes défi d'abord, puis contrôles et exercices de la priorité ; (b) **Révision ciblée** : l'élève choisit un chapitre ou des compétences et la date de son contrôle, l'application étale défis, exercices et un super exercice jusqu'à la date ; (c) **Ma classe** : domaines de sa classe, acquis ou non, avec le graphe en entrée. Le chemin choisi pilote la révision du jour (règle à trancher, question 3). Résultat du test d'entrée par domaine. Reprise du test depuis le serveur. Tests du moteur (`lib/chemins.ts`, nouveau `lib/revisionCiblee.ts`), e2e.
+
+**C7, graphe v2 (priorité 2, itératif).** Trois maquettes en artefacts d'abord (constellation par domaines, carte de métro, arbre-racines), Gauthier choisit ; puis le code : zoom et déplacement au doigt, couleurs par domaine, liens qui s'allument au survol, compétences acquises pleines et non acquises en creux, animation à la réussite, premier écran du parcours. Deux allers-retours prévus.
+
+**C8, recherche et fiches.** Recherche plein texte locale (contenu déjà sur l'appareil : libellés, cartes, défis), accessible partout ; filtres des cartes mémoire ; vue « fiche » imprimable d'une carte mentale avec ses défis (impression du navigateur, et sur Android un module d'impression à choisir).
+
+**C9, thèmes, tableaux de bord, notifications.** Jetons de couleur par thème (`tailwind.config.js` passe à des variables CSS), 3 ou 4 thèmes dont 2 vifs, choix dans /profil ; 2 ou 3 tableaux de bord préconçus pour /travail ; textes des notifications retravaillés, rappel de la série.
+
+**C10, mise en relation et mentorat.** Annuaire des professeurs filtré pour l'élève (classe, domaines faibles) ; liste des élèves d'un niveau pour le professeur, avec ce qu'il a le droit d'en voir (RGPD, mineurs, question 2) ; demande dans les deux sens, acceptée par l'autre (s'appuie sur les suivis de 0020) ; condition d'abonnement (question 4).
 
 ---
 
