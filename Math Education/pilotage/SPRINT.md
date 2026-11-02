@@ -8,15 +8,19 @@
 
 ## Cases
 
-- [ ] **Un seul chemin actif** : choisir un chemin remplace l'actif, les autres restent en réserve (« Prendre ce chemin ») ; le chemin du jour suit l'actif (`lib/chemins.ts`, tests).
-- [ ] **/parcours en trois onglets** : Mon chemin, J'ai un contrôle, Ma classe.
-- [ ] **Ma classe** : par domaine de la classe, compétences acquises et à travailler, accès au graphe du domaine.
-- [ ] **Résultat du test d'entrée par domaine** (même présentation que Ma classe), à la place de la seule lacune racine.
-- [ ] **/travail, cartes défi d'abord** : bloc « Cartes défi du jour » en tête des révisions, nouvelles cartes des compétences en cours.
-- [ ] **Migration 0036** `controles_prevus` (élève : écrire et lire ; parent rattaché et professeur d'un suivi actif : lire), tests SQL.
-- [ ] **Révision ciblée** `lib/revisionCiblee.ts` (tests) : chaque jour des cartes défi des chapitres, puis des exercices des compétences non acquises, un super exercice la veille ; priorité du jour avant tout le reste ; vu sur /parent et la fiche élève du professeur.
-- [ ] **Reprise du test d'entrée depuis le serveur** : session ouverte et réponses déjà en base rejouées, sans sauvegarde sur l'appareil.
-- [ ] e2e des trois onglets et du contrôle ; tests manuels ajoutés ; Gauthier colle 0036.
+- [x] **Un seul chemin actif** : choisir un chemin remplace l'actif, les autres restent en réserve (« Prendre ce chemin ») ; le chemin du jour suit l'actif (`lib/chemins.ts`, tests).
+- [x] **/parcours en trois onglets** : Mon chemin, J'ai un contrôle, Ma classe.
+- [x] **Ma classe** : par domaine de la classe, compétences acquises et à travailler, accès au graphe du domaine.
+- [x] **Résultat du test d'entrée par domaine** (même présentation que Ma classe), à la place de la seule lacune racine.
+- [x] **/travail, cartes défi d'abord** : cartes défi en tête des révisions, bouton « Cartes défi » sur la priorité du jour.
+- [x] **Migration 0036** `controles_prevus` (élève : écrire et lire ; parent rattaché et professeur d'un suivi actif : lire), TEST 251 à 260.
+- [x] **Révision ciblée** `lib/revisionCiblee.ts` (tests) : chaque jour des cartes défi des chapitres, puis des exercices des compétences non acquises, un super exercice la veille ; priorité du jour avant tout le reste ; vu sur /parent et la fiche élève du professeur.
+- [x] **Reprise du test d'entrée depuis le serveur** : session ouverte et réponses déjà en base rejouées, sans sauvegarde sur l'appareil.
+- [x] e2e des trois onglets et du contrôle (14 parcours verts) ; tests manuels n° 28 et 29.
+- [ ] Gauthier colle **0036** dans le SQL Editor, puis vérification en ligne et `ETAT.md`.
+- [ ] Gauthier essaie les écrans (test manuel n° 28) ; ses retours ferment le sprint.
+
+**Corrigé en passant :** en démonstration, réserver remettait à zéro les places des autres élèves (deux tests échouaient selon l'heure).
 
 ## Questions ouvertes pour Gauthier
 
