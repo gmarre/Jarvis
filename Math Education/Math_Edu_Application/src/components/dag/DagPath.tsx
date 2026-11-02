@@ -116,30 +116,7 @@ function StepCard({ step, onStart }: { step: PathStep; onStart?: (skillId: strin
     )
   }
 
-  if (step.isRootGap) {
-    return (
-      <div className="min-w-0 flex-1 rounded-card border-2 border-accent bg-surface p-4 shadow-accent sm:p-5">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="min-w-0">
-            <Badge tone="accent" className="mb-2">
-              Lacune racine · tu es ici
-            </Badge>
-            <h3 className="font-display text-[17px] font-medium leading-snug text-ink sm:text-lg">
-              {skill.label}
-            </h3>
-            <p className="mt-1.5 max-w-[380px] text-xs leading-relaxed text-ink-subtle">
-              {skill.description}
-            </p>
-          </div>
-          {onStart && (
-            <Button className="shrink-0" onClick={() => onStart(skill.id)}>
-              Commencer
-            </Button>
-          )}
-        </div>
-      </div>
-    )
-  }
+  if (step.isRootGap) return <RootGapCard step={step} onStart={onStart} />
 
   if (step.status === 'mastered') {
     return (
@@ -174,6 +151,53 @@ function StepCard({ step, onStart }: { step: PathStep; onStart?: (skillId: strin
       <p className="text-[11.5px] leading-relaxed text-ink-faint">
         Verrouillé · dépend de ce qui précède
       </p>
+    </div>
+  )
+}
+
+/**
+ * Carte de la lacune racine. L'explication est souvent longue (plusieurs
+ * lignes sur telephone) : repliee par defaut, l'eleve la deplie s'il veut
+ * (demande de Gauthier du 2 novembre 2026).
+ */
+function RootGapCard({ step, onStart }: { step: PathStep; onStart?: (skillId: string) => void }) {
+  const { skill } = step
+  const [ouvert, setOuvert] = useState(false)
+  return (
+    <div className="min-w-0 flex-1 rounded-card border-2 border-accent bg-surface p-4 shadow-accent sm:p-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <Badge tone="accent" className="mb-2">
+            Lacune racine · tu es ici
+          </Badge>
+          <h3 className="font-display text-[17px] font-medium leading-snug text-ink sm:text-lg">
+            {skill.label}
+          </h3>
+          {skill.description && (
+            <>
+              <button
+                type="button"
+                aria-expanded={ouvert}
+                onClick={() => setOuvert((o) => !o)}
+                className="-ml-1 mt-1 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-1 text-[12.5px] font-semibold text-accent hover:text-accent-600"
+              >
+                <span aria-hidden className={cn('inline-block transition-transform', ouvert && 'rotate-90')}>
+                  ›
+                </span>
+                {ouvert ? 'Masquer l’explication' : 'Voir l’explication'}
+              </button>
+              {ouvert && (
+                <p className="mt-0.5 max-w-[380px] text-xs leading-relaxed text-ink-subtle">{skill.description}</p>
+              )}
+            </>
+          )}
+        </div>
+        {onStart && (
+          <Button className="shrink-0" onClick={() => onStart(skill.id)}>
+            Commencer
+          </Button>
+        )}
+      </div>
     </div>
   )
 }
