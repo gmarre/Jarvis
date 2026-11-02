@@ -1254,7 +1254,10 @@ export const supabaseRepository: DataRepository = {
     const db = requireSupabase()
 
     const [professeurs, creneaux, offres, rattachements] = await Promise.all([
-      db.from('teachers').select('*, profiles!inner(prenom)'),
+      // Sans jointure sur profiles : un eleve n'a pas le droit de lire le profil
+      // d'un professeur (peut_lire_eleve), et `profiles!inner` retirait alors
+      // tous les professeurs de son catalogue (lien vers leur page inerte).
+      db.from('teachers').select('*'),
       // La vue, pas la table : places_prises y est calcule depuis bookings.
       db.from('slots_disponibles').select('*').order('start_at', { ascending: true }),
       db.from('course_offers').select('*').eq('active', true).order('cree_le', { ascending: true }),
@@ -1277,11 +1280,10 @@ export const supabaseRepository: DataRepository = {
     const rattache = new Map((lignes ?? []).map((l) => [l.id, l]))
 
     const teachers: Teacher[] = (professeurs.data ?? []).map((ligne) => {
-      const joint = ligne as { profiles?: { prenom?: string } | { prenom?: string }[] }
-      const profil = Array.isArray(joint.profiles) ? joint.profiles[0] : joint.profiles
       return {
         id: ligne.id,
-        prenom: profil?.prenom ?? ligne.nom_court,
+        // nom_court vaut « Marc B. » (0002) : le prenom en est le premier mot.
+        prenom: String(ligne.nom_court ?? '').split(' ')[0] || ligne.nom_court,
         nom_court: ligne.nom_court,
         titre: ligne.titre,
         note: ligne.note ?? 0,

@@ -603,7 +603,11 @@ function SlotRow({
             item.isFull && !item.isBooked ? 'text-ink-faint' : 'text-ink',
           )}
         >
-          {item.teacher.nom_court} · {formatHour(item.slot.start_at)}
+          {/* Sur telephone, c'est le seul endroit ou l'eleve voit le professeur. */}
+          <Link to={`/profs/${item.teacher.id}`} className="text-accent underline-offset-2 hover:underline">
+            {item.teacher.nom_court}
+          </Link>{' '}
+          · {formatHour(item.slot.start_at)}
         </p>
         <p className="truncate text-[11.5px] leading-relaxed text-ink-faint">
           {item.isFull && !item.isBooked
