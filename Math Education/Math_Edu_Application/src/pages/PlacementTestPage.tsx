@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { getDomain, getExercise, getSkill, levelRank, requireSkill, skills as allSkills } from '@/content'
+import { libererCacheContenu } from '@/content/chargement'
 import { repository } from '@/data'
 import { buildPathToTarget, emptyProgress, fenetreDuChemin, findRootGaps, type ProgressMap } from '@/lib/dag'
 import {
@@ -74,7 +75,15 @@ function ecrireSauvegarde(userId: string, s: Sauvegarde | null) {
     if (s) window.localStorage.setItem(cleSauvegarde(userId), JSON.stringify(s))
     else window.localStorage.removeItem(cleSauvegarde(userId))
   } catch {
-    // Navigation privee : le test continue, sans reprise possible.
+    // Stockage plein : le cache du contenu (plusieurs Mo) en prend presque
+    // tout. On le sacrifie, il se relit du serveur ; le test, lui, se perdait
+    // a la remise en route de l'application (Gauthier, 2 novembre 2026).
+    libererCacheContenu()
+    try {
+      if (s) window.localStorage.setItem(cleSauvegarde(userId), JSON.stringify(s))
+    } catch {
+      // Navigation privee : le test continue, sans reprise possible.
+    }
   }
 }
 

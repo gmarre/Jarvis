@@ -168,6 +168,19 @@ function effacerAnciensCaches() {
   }
 }
 
+/**
+ * Libere la place du cache du contenu (plusieurs Mo). Le cache se relit du
+ * serveur ; une sauvegarde de l'eleve (test d'entree en pause), elle, est
+ * irremplacable : c'est elle qui passe en premier quand le stockage est plein.
+ */
+export function libererCacheContenu() {
+  try {
+    window.localStorage.removeItem(CLE_CACHE)
+  } catch {
+    // sans importance
+  }
+}
+
 function lireCache(publication: number): ContenuPedagogique | null {
   try {
     const brut = window.localStorage.getItem(CLE_CACHE)
