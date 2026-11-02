@@ -1,31 +1,27 @@
-# Sprint en cours : C5, retours de Gauthier du 2 novembre 2026 (corrections rapides)
+# Sprint en cours : C6, parcours refondu
 
-> Ouvert et codé le 2 novembre 2026. Bloc C (application). Plafond de ce fichier : 6 Ko. Règles : `.claude/rules/app.md`, skill `migration`. La liste complète des 25 retours du 2 novembre et leur sprint est dans `FEUILLE_DE_ROUTE.md` (bloc C, « Retours du 2 novembre »).
+> Ouvert le 2 novembre 2026. Bloc C (application). Plafond de ce fichier : 6 Ko. Règles : `.claude/rules/app.md`, skill `migration`. Retours d'origine : n° 10, 17, 19, 20, 21 de `FEUILLE_DE_ROUTE.md`.
 
-**But :** traiter tout de suite ce qui est rapide, et poser le plan des gros chantiers (parcours, graphe, identité visuelle, mise en relation).
+**But :** l'élève sait chaque jour quoi réviser (cartes défi d'abord), peut préparer un contrôle à une date donnée, et voit où il en est dans sa classe.
 
-## Fait le 2 novembre
+**Décisions d'ouverture (Gauthier, 2 novembre) :** la révision du jour reste dans /travail ; /parcours a trois onglets (Mon chemin, J'ai un contrôle, Ma classe) ; le contrôle se décrit par chapitres (cartes mentales de la classe), compétences décochables, plus la date ; il est gardé au serveur, vu du parent et du professeur qui suit l'élève ; jusqu'à la date, il passe avant tout dans le travail du jour.
 
-- [x] Nom de famille demandé à l'inscription (email et Google), affiché et modifiable dans /profil ; migration **0035** : le nom affiché d'un professeur (« Marc B. ») suit son nom (TEST 249, 250).
-- [x] Profil du professeur depuis /cours : la jointure `profiles!inner` vidait la liste des professeurs côté élève (RLS), la page du professeur renvoyait aussitôt à /cours ; lien ajouté aussi sur la ligne de créneau du téléphone.
-- [x] Séance en direct : le professeur voit la carte mentale qu'il montre (avant : son titre seul).
-- [x] Icône Android, écran de démarrage et notifications au logo Racine (petite icône blanche teintée du bleu, grand logo en couleur).
-- [x] Parcours : l'explication de la lacune racine est repliée par défaut, « Voir l'explication » la déplie.
-- [x] `$` visibles : explications d'erreur (test d'entrée, exercice, super exercice) et gras des cartes mentales (725 passages) passent par KaTeX ; aucun `$` non apparié dans le contenu.
-- [x] « Ma progression » (/travail) mesurée sur la classe de l'élève, plus sur tout le programme CP à 3e.
-- [x] Test d'entrée : quand le stockage du téléphone est plein, le cache du contenu cède la place à la sauvegarde du test (cause probable de la perte après la mise en veille).
-- [x] Deux tests datés du 2 novembre 2026 en dur (créneaux du mode démonstration) rendus indépendants de la date.
+## Cases
 
-## Reste à faire
-
-- [ ] Gauthier : coller **0035** dans le SQL Editor, puis vérification en ligne et `ETAT.md`.
-- [ ] Gauthier : réinstaller l'application Android (nouvelle icône) et refaire le test d'entrée avec pause, mise en veille et retour (test manuel n° 27).
-- [ ] Clôture de C5 et ouverture de C6 (parcours) à la prochaine session.
+- [ ] **Un seul chemin actif** : choisir un chemin remplace l'actif, les autres restent en réserve (« Prendre ce chemin ») ; le chemin du jour suit l'actif (`lib/chemins.ts`, tests).
+- [ ] **/parcours en trois onglets** : Mon chemin, J'ai un contrôle, Ma classe.
+- [ ] **Ma classe** : par domaine de la classe, compétences acquises et à travailler, accès au graphe du domaine.
+- [ ] **Résultat du test d'entrée par domaine** (même présentation que Ma classe), à la place de la seule lacune racine.
+- [ ] **/travail, cartes défi d'abord** : bloc « Cartes défi du jour » en tête des révisions, nouvelles cartes des compétences en cours.
+- [ ] **Migration 0036** `controles_prevus` (élève : écrire et lire ; parent rattaché et professeur d'un suivi actif : lire), tests SQL.
+- [ ] **Révision ciblée** `lib/revisionCiblee.ts` (tests) : chaque jour des cartes défi des chapitres, puis des exercices des compétences non acquises, un super exercice la veille ; priorité du jour avant tout le reste ; vu sur /parent et la fiche élève du professeur.
+- [ ] **Reprise du test d'entrée depuis le serveur** : session ouverte et réponses déjà en base rejouées, sans sauvegarde sur l'appareil.
+- [ ] e2e des trois onglets et du contrôle ; tests manuels ajoutés ; Gauthier colle 0036.
 
 ## Questions ouvertes pour Gauthier
 
-Aucune (les quatre du 2 novembre tranchées le jour même, `DECISIONS.md`).
+Aucune (quatre tranchées à l'ouverture, `DECISIONS.md`).
 
 ## Blocages
 
-Aucun.
+Aucun. En attente côté Gauthier, sans bloquer : réinstallation Android et tests manuels n° 25 à 27.

@@ -26,9 +26,7 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 
 ## Bloc C : application
 
-C1 à C3 clos (`archive/sprints.md`). Après le bloc D : bilan mensuel aussi par email.
-
-C1 à C4 clos (`archive/sprints.md`) ; C5 en cours (`SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
+C1 à C5 clos (`archive/sprints.md`) ; C6 en cours (`SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
 
 ### Retours de Gauthier du 2 novembre 2026 (25 points, tous rangés ici)
 

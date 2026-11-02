@@ -2,6 +2,13 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## C5. Retours de Gauthier du 2 novembre 2026 (corrections rapides, 2 novembre 2026)
+
+- Livré : nom de famille demandé, affiché et modifiable (0035 : le nom affiché du professeur suit son nom, TEST 249 et 250) ; profil du professeur enfin ouvrable par l'élève (la jointure `profiles!inner` vidait la liste à cause de la RLS) ; carte mentale visible du professeur en séance ; icône, écran de démarrage et notifications Android au logo Racine ; lacune racine repliable ; `$` visibles corrigés (explications d'erreur et 725 gras des cartes mentales) ; « Ma progression » mesurée sur la classe ; sauvegarde du test qui libère le cache du contenu quand le stockage est plein.
+- Planifié : les 25 retours rangés en C6 à C10 et D (`FEUILLE_DE_ROUTE.md`) ; quatre décisions de Gauthier (`DECISIONS.md`).
+- Reporté : test manuel n° 27 et réinstallation Android (Gauthier, quand il aura le temps).
+- Leçon : une jointure sur une table protégée par la RLS ne lève pas d'erreur, elle vide le résultat ; deux tests portaient une date en dur et ont cassé le jour venu.
+
 ## C4. Test d'entrée par domaine (26 octobre au 2 novembre 2026)
 
 - Livré : moteur `lib/placement.ts` réécrit (`deduireAcquises`, une à deux questions par domaine, jamais plus de deux classes sous celle de l'élève), testé sur les 9 classes ; écran avec accueil (classe, date de naissance), « Domaine k / N », pause et reprise sur l'appareil.
