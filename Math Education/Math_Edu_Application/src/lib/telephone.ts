@@ -48,6 +48,10 @@ export async function programmerNotifications(prevues: NotificationPrevue[]): Pr
       title: p.titre,
       body: p.corps,
       schedule: { at: p.quand, allowWhileIdle: true },
+      // Logo Racine en couleur dans la notification (res/drawable-nodpi).
+      largeIcon: 'ic_notif_racine',
+      smallIcon: 'ic_stat_racine',
+      iconColor: '#0265C8',
     })),
   })
 }
