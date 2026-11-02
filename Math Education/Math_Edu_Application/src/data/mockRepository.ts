@@ -464,6 +464,13 @@ export const mockRepository: DataRepository = {
     })
   },
 
+  async reprendrePositionnement() {
+    // Pas de serveur en demonstration : la reprise passe par la sauvegarde
+    // gardee sur l'appareil.
+    exigerSession()
+    return wait(null)
+  },
+
   async terminerPositionnement(_result, etat) {
     exigerSession()
     // Pas de serveur en demonstration : la regle du moteur, la meme qu'en SQL.

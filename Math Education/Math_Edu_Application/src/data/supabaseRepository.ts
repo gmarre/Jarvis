@@ -691,6 +691,39 @@ export const supabaseRepository: DataRepository = {
     return data as { niveau: SchoolLevel; debut: string; vus: string[] }
   },
 
+  async reprendrePositionnement() {
+    const db = requireSupabase()
+    const eleve = await utilisateurConnecte(db)
+    const [dernierResultat, derniereSession] = await Promise.all([
+      db.from('placement_results').select('created_at').eq('user_id', eleve).order('created_at', { ascending: false }).limit(1).maybeSingle(),
+      db.from('placement_sessions').select('niveau, debut').eq('user_id', eleve).order('debut', { ascending: false }).limit(1).maybeSingle(),
+    ])
+    if (dernierResultat.error) throw erreur('Lecture du test d’entrée', dernierResultat.error)
+    if (derniereSession.error) throw erreur('Lecture du test d’entrée', derniereSession.error)
+    const ouverte = derniereSession.data as { niveau: SchoolLevel; debut: string } | null
+    if (!ouverte) return null
+    const debut = Date.parse(ouverte.debut)
+    // Meme regles que terminer_positionnement (0033) : un test termine depuis,
+    // ou commence il y a presque 7 jours, ne se reprend pas.
+    if (dernierResultat.data && Date.parse(dernierResultat.data.created_at as string) >= debut) return null
+    if (Date.now() - debut > 7 * 24 * 3600 * 1000 - 3600 * 1000) return null
+
+    const [reponses, avantTest, exercices] = await Promise.all([
+      db.from('placement_reponses').select('exercise_id, skill_id, juste').eq('user_id', eleve).gte('created_at', ouverte.debut).order('created_at'),
+      db.from('placement_reponses').select('exercise_id').eq('user_id', eleve).lt('created_at', ouverte.debut),
+      db.from('exercise_attempts').select('exercise_id').eq('user_id', eleve).lt('created_at', ouverte.debut),
+    ])
+    for (const r of [reponses, avantTest, exercices]) if (r.error) throw erreur('Lecture du test d’entrée', r.error)
+    // Les exercices vus avant le test, comme commencer_positionnement les a rendus.
+    const vus = [...new Set([...(avantTest.data ?? []), ...(exercices.data ?? [])].map((l) => l.exercise_id as string))]
+    return {
+      niveau: ouverte.niveau,
+      debut: ouverte.debut,
+      vus,
+      reponses: (reponses.data ?? []) as { exercise_id: string; skill_id: string; juste: boolean }[],
+    }
+  },
+
   async terminerPositionnement(result) {
     const db = requireSupabase()
     const { data, error } = await db.rpc('terminer_positionnement', {

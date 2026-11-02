@@ -10,6 +10,7 @@ import {
   estimateWeeks,
   pickObjectif,
   placementExercise,
+  rejouerPositionnement,
   startPlacement,
   type PlacementState,
 } from '@/lib/placement'
@@ -95,7 +96,7 @@ export default function PlacementTestPage() {
 
   const userId = session.profile.id
   const classe = session.profile.niveau_scolaire
-  const [reprise] = useState(() => lireSauvegarde(userId, classe))
+  const [reprise, setReprise] = useState(() => lireSauvegarde(userId, classe))
   const [debut, setDebut] = useState<string | null>(reprise?.debut ?? null)
   const [state, setState] = useState<PlacementState>(() => reprise?.state ?? startPlacement(classe))
   const [answer, setAnswer] = useState('')
@@ -106,7 +107,12 @@ export default function PlacementTestPage() {
   /** Correction ou enregistrement en cours : le serveur n'a pas encore repondu. */
   const [correcting, setCorrecting] = useState(false)
   const [correctionError, setCorrectionError] = useState<string | null>(null)
-  const [demarrage, setDemarrage] = useState<{ enCours: boolean; erreur: string | null }>({ enCours: false, erreur: null })
+  // Sans sauvegarde sur l'appareil, on demande d'abord au serveur s'il y a un
+  // test en cours : le bouton attend sa reponse.
+  const [demarrage, setDemarrage] = useState<{ enCours: boolean; erreur: string | null }>(() => ({
+    enCours: reprise === null,
+    erreur: null,
+  }))
   const [enregistrement, setEnregistrement] = useState<{ erreur: string | null; recommencer: boolean }>({
     erreur: null,
     recommencer: false,
@@ -130,6 +136,39 @@ export default function PlacementTestPage() {
       revue: revue.map((q) => ({ exerciseId: q.exercise.id, reponse: q.reponse, correction: q.correction })),
     })
   }, [phase, userId, classe, debut, state, trace, revue])
+
+  // Reprise depuis le serveur (sprint C6) : la sauvegarde locale se perdait
+  // quand le telephone vidait le stockage ou fermait l'application.
+  useEffect(() => {
+    if (reprise !== null) return
+    let actif = true
+    repository
+      .reprendrePositionnement()
+      .then((ouvert) => {
+        if (!actif || !ouvert || ouvert.reponses.length === 0) return
+        // Une classe changee depuis fait recommencer, comme pour la sauvegarde
+        // locale ; un eleve de lycee passe le test de la plus haute classe.
+        const classeDuContenu = allSkills.some((s) => s.school_level === classe)
+        if (classeDuContenu && ouvert.niveau !== classe) return
+        const rejoue = rejouerPositionnement(ouvert.niveau, ouvert.vus, ouvert.reponses)
+        if (!rejoue || rejoue.state.done) return
+        setState(rejoue.state)
+        setTrace(rejoue.trace)
+        setDebut(ouvert.debut)
+        // La correction detaillee des questions deja passees n'est pas gardee
+        // au serveur : la revue de fin ne montrera que les suivantes.
+        setReprise({ classe, debut: ouvert.debut, state: rejoue.state, trace: rejoue.trace, revue: [] })
+      })
+      .catch(() => {
+        // Serveur injoignable : le test commence normalement, rien n'est perdu.
+      })
+      .finally(() => actif && setDemarrage((d) => ({ ...d, enCours: false })))
+    return () => {
+      actif = false
+    }
+    // Une seule fois, a l'ouverture de l'ecran.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const exercise = state.current ? placementExercise(state.current, state.vus) : null
   const currentSkill = state.current ? getSkill(state.current) : null

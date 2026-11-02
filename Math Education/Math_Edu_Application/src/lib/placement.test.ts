@@ -7,6 +7,7 @@ import {
   pickObjectif,
   placementExercise,
   QUESTIONS_PAR_DOMAINE,
+  rejouerPositionnement,
   startPlacement,
   type PlacementState,
 } from './placement'
@@ -207,5 +208,26 @@ describe('pickObjectif', () => {
     expect(objectif).not.toBeNull()
     expect(state.mastered).not.toContain(objectif)
     expect(levelRank(getSkill(objectif as string)?.school_level ?? 'CP')).toBeLessThanOrEqual(levelRank('6e'))
+  })
+})
+
+describe('rejouerPositionnement', () => {
+  it('retrouve exactement l etat du test a partir des reponses gardees par le serveur', () => {
+    let state = startPlacement('6e')
+    const reponses = []
+    for (let i = 0; i < 5 && state.current; i++) {
+      const exercice = placementExercise(state.current, state.vus)!
+      const juste = i % 2 === 0
+      reponses.push({ exercise_id: exercice.id, skill_id: state.current, juste })
+      state = answerPlacement(state, juste, exercice.id)
+    }
+    const rejoue = rejouerPositionnement('6e', [], reponses)
+    expect(rejoue?.state).toEqual(state)
+    expect(rejoue?.trace.map((t) => t.correct)).toEqual([true, false, true, false, true])
+  })
+
+  it('refuse des reponses qui ne suivent pas le deroule du test', () => {
+    const autre = skills.find((s) => s.id !== startPlacement('6e').current)!
+    expect(rejouerPositionnement('6e', [], [{ exercise_id: 'EX-A001-D-01', skill_id: autre.id, juste: true }])).toBeNull()
   })
 })

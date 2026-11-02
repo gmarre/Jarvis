@@ -244,6 +244,35 @@ export function startPlacement(niveau: SchoolLevel | null, vus: string[] = []): 
   return avecQuestion(vide, 0)
 }
 
+/** Une reponse du test gardee par le serveur (placement_reponses, migration 0021). */
+export interface ReponseGardee {
+  exercise_id: string
+  skill_id: string
+  juste: boolean
+}
+
+/**
+ * Reprise d'un test en cours depuis le serveur (sprint C6) : on rejoue ses
+ * reponses, dans l'ordre, sur le meme moteur. La sauvegarde sur l'appareil se
+ * perdait (stockage plein, application fermee : Gauthier, 2 novembre 2026) ;
+ * le serveur, lui, a deja toutes les reponses. Null si les reponses ne suivent
+ * pas le deroule du moteur (contenu change depuis) : le test recommence.
+ */
+export function rejouerPositionnement(
+  niveau: SchoolLevel,
+  vus: string[],
+  reponses: ReponseGardee[],
+): { state: PlacementState; trace: { skillId: string; correct: boolean }[] } | null {
+  let state = startPlacement(niveau, vus)
+  const trace: { skillId: string; correct: boolean }[] = []
+  for (const r of reponses) {
+    if (state.done || state.current !== r.skill_id) return null
+    trace.push({ skillId: r.skill_id, correct: r.juste })
+    state = answerPlacement(state, r.juste, r.exercise_id)
+  }
+  return { state, trace }
+}
+
 /**
  * Applique une reponse et choisit la question suivante. `exerciceId` :
  * l'exercice pose ; s'il etait deja vu, une reponse juste ne prouve rien

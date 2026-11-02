@@ -230,6 +230,18 @@ export interface DataRepository {
    */
   commencerPositionnement(): Promise<{ niveau: SchoolLevel; debut: string; vus: string[] }>
   /**
+   * Test d'entree commence et pas termine, de moins de 7 jours : sa classe,
+   * son debut, les exercices vus avant lui et ses reponses dans l'ordre, pour
+   * le reprendre sur un autre appareil ou apres la perte de la sauvegarde
+   * locale (sprint C6). Null s'il n'y en a pas.
+   */
+  reprendrePositionnement(): Promise<{
+    niveau: SchoolLevel
+    debut: string
+    vus: string[]
+    reponses: { exercise_id: string; skill_id: string; juste: boolean }[]
+  } | null>
+  /**
    * Clot le test : le serveur calcule lui-meme ce qui est acquis a partir des
    * reponses qu'il a corrigees, et le rend. `etat` ne sert qu'au mode
    * demonstration, qui n'a pas de serveur.
