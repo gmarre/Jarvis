@@ -8,7 +8,7 @@
 
 ## Cases
 
-- [ ] **Trois maquettes interactives** en artefact, sur le vrai graphe et un élève de 5e fictif : constellation par domaines, carte de métro, arbre à racines.
+- [x] **Trois maquettes interactives** en artefact (https://claude.ai/artifact/SCnYTmRBc8uAMnEUPo3hf7), sur le vrai graphe et une élève de 5e fictive : constellation, métro, arbre à racines.
 - [ ] Gauthier choisit (ou combine) ; décision dans `DECISIONS.md`.
 - [ ] **Deuxième aller-retour** sur la maquette retenue (couleurs, densité, téléphone).
 - [ ] **Code** du graphe retenu : zoom et déplacement au doigt, couleurs par domaine, liens qui s'allument au toucher, acquises pleines et non acquises en creux, animation à la réussite ; dans « Ma classe » d'abord, puis en premier écran du parcours si Gauthier le veut.
