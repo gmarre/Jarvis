@@ -220,11 +220,21 @@ function catalogueCourant(): Catalog {
   return catalogue
 }
 
+/**
+ * Places prises par les eleves factices de la demonstration, par creneau. Sans
+ * elles, la premiere reservation remettait a zero un creneau deja entame, et
+ * les tests ne passaient que si le premier creneau a venir etait vide (selon
+ * l'heure de la journee).
+ */
+let placesDesAutres: Map<string, number> | null = null
+
 /** Recalcule les places prises depuis les reservations, comme le fait la vue SQL. */
 function recalculerPlaces(slots: AvailabilitySlot[], bookings: Booking[]): AvailabilitySlot[] {
+  if (!placesDesAutres) placesDesAutres = new Map(buildCatalog().slots.map((s) => [s.id, s.places_prises]))
+  const autres = placesDesAutres
   return slots.map((slot) => ({
     ...slot,
-    places_prises: bookings.filter((b) => b.slot_id === slot.id).length,
+    places_prises: (autres.get(slot.id) ?? 0) + bookings.filter((b) => b.slot_id === slot.id).length,
   }))
 }
 
@@ -1047,6 +1057,7 @@ export function resetMockRepository() {
   courante = null
   modifications = []
   catalogue = null
+  placesDesAutres = null
   relecteurMock = false
   verdicts = []
   abonnes.clear()
