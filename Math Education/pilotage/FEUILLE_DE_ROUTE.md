@@ -50,15 +50,15 @@ Fait en C5 : nom de famille (1), profil du professeur depuis /cours (2), carte m
 | 3 bis | Séance : aperçu de la carte chez le professeur avant de la montrer | C10 |
 | 8 | Connexion Google sur téléphone : normal, Google refuse une vue web intégrée ; connexion native prévue au bloc D (B, point 1) | D |
 
-**C6, parcours refondu (priorité 1).** /parcours en trois onglets : (a) **Révision du jour**, cartes défi d'abord, puis contrôles et exercices de la priorité ; (b) **Révision ciblée** : l'élève choisit un chapitre ou des compétences et la date de son contrôle, l'application étale défis, exercices et un super exercice jusqu'à la date ; (c) **Ma classe** : domaines de sa classe, acquis ou non, avec le graphe en entrée. Le chemin choisi pilote la révision du jour (règle à trancher, question 3). Résultat du test d'entrée par domaine. Reprise du test depuis le serveur. Tests du moteur (`lib/chemins.ts`, nouveau `lib/revisionCiblee.ts`), e2e.
+**C6, parcours refondu (priorité 1).** /parcours en trois onglets : (a) **Révision du jour**, cartes défi d'abord, puis contrôles et exercices de la priorité ; (b) **Révision ciblée** : l'élève choisit un chapitre ou des compétences et la date de son contrôle, l'application étale défis, exercices et un super exercice jusqu'à la date ; (c) **Ma classe** : domaines de sa classe, acquis ou non, avec le graphe en entrée. Un seul chemin actif à la fois, qui pilote la révision du jour (décision du 2 novembre). Résultat du test d'entrée par domaine. Reprise du test depuis le serveur. Tests du moteur (`lib/chemins.ts`, nouveau `lib/revisionCiblee.ts`), e2e.
 
 **C7, graphe v2 (priorité 2, itératif).** Trois maquettes en artefacts d'abord (constellation par domaines, carte de métro, arbre-racines), Gauthier choisit ; puis le code : zoom et déplacement au doigt, couleurs par domaine, liens qui s'allument au survol, compétences acquises pleines et non acquises en creux, animation à la réussite, premier écran du parcours. Deux allers-retours prévus.
 
 **C8, recherche et fiches.** Recherche plein texte locale (contenu déjà sur l'appareil : libellés, cartes, défis), accessible partout ; filtres des cartes mémoire ; vue « fiche » imprimable d'une carte mentale avec ses défis (impression du navigateur, et sur Android un module d'impression à choisir).
 
-**C9, thèmes, tableaux de bord, notifications.** Jetons de couleur par thème (`tailwind.config.js` passe à des variables CSS), 3 ou 4 thèmes dont 2 vifs, choix dans /profil ; 2 ou 3 tableaux de bord préconçus pour /travail ; textes des notifications retravaillés, rappel de la série.
+**C9, thèmes, tableaux de bord, notifications.** Jetons de couleur par thème (`tailwind.config.js` passe à des variables CSS), 3 ou 4 thèmes dont 2 vifs, choix dans /profil ; 2 ou 3 tableaux de bord préconçus pour /travail ; textes des notifications retravaillés ; alerte le jour où la série est en jeu et message après une perte (décision du 2 novembre).
 
-**C10, mise en relation et mentorat.** Annuaire des professeurs filtré pour l'élève (classe, domaines faibles) ; liste des élèves d'un niveau pour le professeur, avec ce qu'il a le droit d'en voir (RGPD, mineurs, question 2) ; demande dans les deux sens, acceptée par l'autre (s'appuie sur les suivis de 0020) ; condition d'abonnement (question 4).
+**C10, mise en relation et mentorat.** Annuaire des professeurs filtré pour l'élève (classe, domaines faibles) ; liste des élèves d'un niveau pour le professeur, seulement les élèves « visibles des professeurs » (accord du parent avant 15 ans), prénom, classe et domaines à travailler ; demande dans les deux sens, acceptée par l'autre (s'appuie sur les suivis de 0020) ; ouvert à tous pendant la bêta.
 
 ---
 

@@ -20,11 +20,11 @@
 
 - [ ] Gauthier : coller **0035** dans le SQL Editor, puis vérification en ligne et `ETAT.md`.
 - [ ] Gauthier : réinstaller l'application Android (nouvelle icône) et refaire le test d'entrée avec pause, mise en veille et retour (test manuel n° 27).
-- [ ] Clôture de C5 et ouverture de C6 (parcours), après les réponses aux questions ouvertes.
+- [ ] Clôture de C5 et ouverture de C6 (parcours) à la prochaine session.
 
 ## Questions ouvertes pour Gauthier
 
-Voir `DECISIONS.md`, « Questions ouvertes du 2 novembre ».
+Aucune (les quatre du 2 novembre tranchées le jour même, `DECISIONS.md`).
 
 ## Blocages
 

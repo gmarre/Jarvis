@@ -180,11 +180,10 @@
 - 02/11/2026 (Gauthier) : le nom de famille est demandé à l'inscription et affiché sur le profil (il ne l'était plus depuis la minimisation du sprint 1) ; « Ma progression » se mesure sur la classe de l'élève ; l'explication de la lacune racine est repliée par défaut ; le professeur voit en séance la carte qu'il montre ; logo Racine pour l'icône et les notifications. Priorité suivante : parcours (C6), puis graphe (C7) ; identité visuelle et tableaux de bord par itérations.
 - 02/11/2026 (chef de projet) : la reprise du test d'entrée passera par le serveur (C6), qui a déjà toutes les réponses ; d'ici là, le cache du contenu cède la place à la sauvegarde du test quand le stockage est plein. Le nom affiché d'un professeur suit son nom sauf s'il a été changé à la main (0035).
 
-## Questions ouvertes du 2 novembre 2026
-
-1. **Série (flammes)** : la règle du sprint 2 est « encourager sans jamais menacer » (pas de « tu vas perdre ta série »). Gauthier demande un rappel de la série et de sa perte : jusqu'où ?
-2. **Élèves vus par un professeur (C10)** : un professeur verrait la liste des élèves d'un niveau, mineurs compris. Que voit-il avant que l'élève accepte ?
-3. **Plusieurs chemins choisis (C6)** : lequel pilote la révision du jour ?
-4. **Mentorat et abonnement (C10)** : quelle formule ouvre le choix d'un professeur ?
+- 02/11/2026 (Gauthier), réponses aux questions du jour :
+  1. Série (flammes) : alerte le jour où la série est en jeu (« ta flamme de N jours s'éteint ce soir ») et message le lendemain d'une perte (« relance-la ») ; toujours une notification par jour au plus, jamais la nuit. Remplace la règle « jamais menacer » du sprint 2. C9.
+  2. Élèves vus par un professeur : seulement ceux qui ont coché « visible des professeurs » (accord du parent avant 15 ans) ; prénom, classe et domaines à travailler ; ni nom, ni photo, ni graphe avant que l'élève accepte le suivi. C10.
+  3. Chemins : un seul chemin actif à la fois ; les autres restent en réserve, repris d'un clic ; le travail du jour suit le chemin actif. C6.
+  4. Mentorat : ouvert à tous pendant la bêta (l'écran le dit) ; la formule se tranche avec de vrais élèves, avant le paiement. C10.
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
