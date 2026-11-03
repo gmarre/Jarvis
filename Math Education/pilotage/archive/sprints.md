@@ -2,6 +2,15 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## C9. Ambiances, tableaux de bord, notifications (3 novembre 2026)
+
+- Livré : cinq ambiances (Racine clair, Nuit, Vif et coloré, Océan, Forêt) en variables CSS (`styles/themes.css`, source unique, contrastes testés), réglées par « Apparence » en haut à droite et gardées sur le compte (0037, vérifiée en base) ; Vif et coloré par défaut du CP au CM2 ; graphe qui suit l'ambiance, étoilé en Nuit ; fiche à imprimer toujours en clair.
+- Quatre tableaux de bord de /travail (Complet, Essentiel, Progrès, Semaine) ; notifications « ta flamme de N jours s'éteint ce soir » puis « relance ta flamme ».
+- Retour de Gauthier le soir même : les ambiances se ressemblaient. Repris au plus près des maquettes (bouton « Commencer » et pastilles du bandeau à la couleur de l'ambiance, flamme orange, arrondis par ambiance, trait sous l'onglet courant).
+- Tests : 580 unitaires, 20 parcours e2e, SQL jusqu'au TEST 264.
+- Reporté : test n° 33 à refaire sur la version fidèle aux maquettes, n° 34 sur téléphone ; Gauthier a demandé de passer à C10 sans attendre.
+- Leçon : une palette reprise seule ne suffit pas, ce sont les éléments de décor des maquettes (bouton du bandeau, flamme, arrondis) qui font reconnaître une ambiance ; comparer les captures aux maquettes avant de livrer.
+
 ## C8. Recherche, filtres des cartes, fiches imprimables (3 novembre 2026)
 
 - Livré : /recherche (loupe dans l'en-tête élève) sur le contenu déjà sur l'appareil, sans accents ni majuscules, formules lues comme à la main (`lib/recherche.ts`) ; chaque compétence trouvée propose ses cartes défi, sa carte mentale, ses exercices ; /cartes filtré par domaine et par mot ; fiche A4 d'une carte mentale (`/cartes/:id/fiche`), plan puis cartes défi question et réponse côte à côte.

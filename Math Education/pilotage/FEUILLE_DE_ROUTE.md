@@ -26,7 +26,7 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 
 ## Bloc C : application
 
-C1 à C8 clos (`archive/sprints.md`) ; C9 en cours (`SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
+C1 à C9 clos (`archive/sprints.md`) ; C10 en cours (`SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
 
 ### Retours de Gauthier du 2 novembre 2026 (25 points, tous rangés ici)
 
@@ -41,13 +41,11 @@ Fait en C5 : nom de famille (1), profil du professeur depuis /cours (2), carte m
 | # | Retour | Sprint |
 |---|---|---|
 | 21 | Cartes défi mises en avant (réviser par les défis plutôt que par le cours) | fait en C6 (écran) ; contenu en continu (Marius) |
-| 6, 23 | Thèmes de couleurs au choix, dont des thèmes vifs pour les jeunes ; tableaux de bord préconçus au choix | C9 (itératif) |
-| 15, 16, 24 | Notifications colorées et engageantes ; rappel de la série (flammes) et de sa perte | C9 |
+| 6, 23 | Thèmes de couleurs au choix, dont des thèmes vifs pour les jeunes ; tableaux de bord préconçus au choix | fait en C9 (itératif) |
+| 15, 16, 24 | Notifications colorées et engageantes ; rappel de la série (flammes) et de sa perte | fait en C9 |
 | 13, 14 | Professeurs disponibles pour un élève ; élèves d'un niveau pour un professeur ; demandes de mentorat dans les deux sens, selon l'abonnement | C10 |
 | 3 bis | Séance : aperçu de la carte chez le professeur avant de la montrer | C10 |
 | 8 | Connexion Google sur téléphone : normal, Google refuse une vue web intégrée ; connexion native prévue au bloc D (B, point 1) | D |
-
-**C9, thèmes, tableaux de bord, notifications.** Jetons de couleur par thème (`tailwind.config.js` passe à des variables CSS), 5 ambiances (Racine clair, Nuit, Vif et coloré, Océan, Forêt : décisions du 3 novembre), réglables en haut à droite, le graphe suit l'ambiance ; 2 ou 3 tableaux de bord préconçus pour /travail ; textes des notifications retravaillés ; alerte le jour où la série est en jeu et message après une perte (décision du 2 novembre).
 
 **C10, mise en relation et mentorat.** Annuaire des professeurs filtré pour l'élève (classe, domaines faibles) ; liste des élèves d'un niveau pour le professeur, seulement les élèves « visibles des professeurs » (accord du parent avant 15 ans), prénom, classe et domaines à travailler ; demande dans les deux sens, acceptée par l'autre (s'appuie sur les suivis de 0020) ; ouvert à tous pendant la bêta.
 
