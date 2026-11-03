@@ -26,9 +26,11 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 
 ## Bloc C : application
 
-C1 à C6 clos (`archive/sprints.md`) ; C7 en cours (`SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
+C1 à C7 clos (`archive/sprints.md`) ; C8 en cours (`SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
 
 ### Retours de Gauthier du 2 novembre 2026 (25 points, tous rangés ici)
+
+Fait en C7 : graphe v2, trois dessins au choix dans « Mon graphe » (11).
 
 Fait en C6 : parcours en trois espaces (10), résultat du test par domaine (19), un seul chemin actif (20), cartes défi en tête (21, écran), reprise du test depuis le serveur (17).
 
@@ -37,7 +39,6 @@ Fait en C5 : nom de famille (1), profil du professeur depuis /cours (2), carte m
 | # | Retour | Sprint |
 |---|---|---|
 | 21 | Cartes défi mises en avant (réviser par les défis plutôt que par le cours) | fait en C6 (écran) ; contenu en continu (Marius) |
-| 11 | Graphe : identité de l'application, premier écran, plus gros, plus coloré, interactif, liens entre domaines et entre compétences acquises ou non | C7 (itératif) |
 | 12, 22 | Barre de recherche (compétence, carte mentale, défi : « quel cours réviser pour cette compétence ») ; filtres par domaine et compétence dans les cartes | C8 |
 | 4 | Cartes mentales et cartes défi en PDF et imprimables (fiches de cours) | C8 |
 | 6, 23 | Thèmes de couleurs au choix, dont des thèmes vifs pour les jeunes ; tableaux de bord préconçus au choix | C9 (itératif) |
@@ -46,11 +47,9 @@ Fait en C5 : nom de famille (1), profil du professeur depuis /cours (2), carte m
 | 3 bis | Séance : aperçu de la carte chez le professeur avant de la montrer | C10 |
 | 8 | Connexion Google sur téléphone : normal, Google refuse une vue web intégrée ; connexion native prévue au bloc D (B, point 1) | D |
 
-**C7, graphe v2 (priorité 2, itératif).** Trois maquettes en artefacts d'abord (constellation par domaines, carte de métro, arbre-racines), Gauthier choisit ; puis le code : zoom et déplacement au doigt, couleurs par domaine, liens qui s'allument au survol, compétences acquises pleines et non acquises en creux, animation à la réussite, premier écran du parcours. Deux allers-retours prévus.
-
 **C8, recherche et fiches.** Recherche plein texte locale (contenu déjà sur l'appareil : libellés, cartes, défis), accessible partout ; filtres des cartes mémoire ; vue « fiche » imprimable d'une carte mentale avec ses défis (impression du navigateur, et sur Android un module d'impression à choisir).
 
-**C9, thèmes, tableaux de bord, notifications.** Jetons de couleur par thème (`tailwind.config.js` passe à des variables CSS), 3 ou 4 thèmes dont 2 vifs, choix dans /profil ; 2 ou 3 tableaux de bord préconçus pour /travail ; textes des notifications retravaillés ; alerte le jour où la série est en jeu et message après une perte (décision du 2 novembre).
+**C9, thèmes, tableaux de bord, notifications.** Jetons de couleur par thème (`tailwind.config.js` passe à des variables CSS), 4 thèmes (Racine clair par défaut, Nuit, Vif et coloré, Océan ou Forêt : décision du 3 novembre), maquettes d'abord, choix dans /profil, le graphe suit le thème ; 2 ou 3 tableaux de bord préconçus pour /travail ; textes des notifications retravaillés ; alerte le jour où la série est en jeu et message après une perte (décision du 2 novembre).
 
 **C10, mise en relation et mentorat.** Annuaire des professeurs filtré pour l'élève (classe, domaines faibles) ; liste des élèves d'un niveau pour le professeur, seulement les élèves « visibles des professeurs » (accord du parent avant 15 ans), prénom, classe et domaines à travailler ; demande dans les deux sens, acceptée par l'autre (s'appuie sur les suivis de 0020) ; ouvert à tous pendant la bêta.
 

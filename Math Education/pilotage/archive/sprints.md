@@ -2,6 +2,14 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## C7. Graphe v2 (2 et 3 novembre 2026)
+
+- Trois maquettes interactives en artefact (constellation, métro, arbre à racines) sur le vrai graphe ; Gauthier garde les trois, au choix de l'élève.
+- Livré : onglet « Mon graphe » de /parcours, tout le programme par défaut, filtre « Ma classe et ses racines », une couleur par domaine (jetons `domaine`, `racine`, `sol`, `ciel`), racines allumées en orange et suite (deux crans) en bleu, panneau de la compétence avec ses actions, déplacement et zoom au doigt ; placement pur et testé (`lib/grapheVues.ts`) ; lien depuis /travail.
+- Tests : 554 unitaires, 16 parcours e2e ; test manuel n° 30 fait sur le web par Gauthier.
+- Reporté : n° 30 sur le téléphone Android (fluidité du zoom), avec n° 25 à 29.
+- Leçon : allumer toute la descendance d'une lacune ancienne recouvre le dessin ; deux crans suffisent.
+
 ## C6. Parcours refondu (2 novembre 2026)
 
 - Livré : /parcours en trois onglets (Mon chemin avec un seul chemin actif, J'ai un contrôle, Ma classe avec le graphe du domaine) ; révision ciblée (0036 `controles_prevus`, TEST 251 à 260, `lib/revisionCiblee.ts`) : contrôle annoncé par chapitres et date, prioritaire dans /travail, cartes défi d'abord, révision éclair et super exercice la veille, vu du parent et du professeur ; cartes défi en tête de /travail ; résultat du test d'entrée par domaine ; reprise du test depuis le serveur (`rejouerPositionnement`).
