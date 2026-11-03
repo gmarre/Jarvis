@@ -9,14 +9,15 @@
 ## Cases
 
 - [x] **Trois maquettes interactives** en artefact (https://claude.ai/artifact/SCnYTmRBc8uAMnEUPo3hf7), sur le vrai graphe et une élève de 5e fictive : constellation, métro, arbre à racines.
-- [ ] Gauthier choisit (ou combine) ; décision dans `DECISIONS.md`.
-- [ ] **Deuxième aller-retour** sur la maquette retenue (couleurs, densité, téléphone).
-- [ ] **Code** du graphe retenu : zoom et déplacement au doigt, couleurs par domaine, liens qui s'allument au toucher, acquises pleines et non acquises en creux, animation à la réussite ; dans « Ma classe » d'abord, puis en premier écran du parcours si Gauthier le veut.
-- [ ] Tests (moteur de placement des nœuds), e2e, test manuel ; performance vérifiée sur le téléphone Android.
+- [x] Gauthier garde les trois, au choix de l'élève, dans un onglet « Mon graphe » ; tout le programme par défaut ; lien depuis /travail (`DECISIONS.md`, 3 novembre).
+- [ ] **Deuxième aller-retour** dans l'application (couleurs, densité, téléphone).
+- [x] **Code** du graphe retenu : zoom et déplacement au doigt, couleurs par domaine, liens qui s'allument au toucher, acquises pleines et non acquises en creux, animation à la réussite ; onglet « Mon graphe », choix du dessin, filtre « Ma classe et ses racines », panneau de la compétence avec ses actions.
+- [x] Tests du placement (`lib/grapheVues.test.ts`), e2e (16 parcours), test manuel n° 30.
+- [ ] Gauthier essaie sur ordinateur et sur le téléphone Android (fluidité du zoom au doigt), test manuel n° 30 ; ses retours font le deuxième aller-retour.
 
 ## Questions ouvertes pour Gauthier
 
-À poser avec les maquettes : laquelle, quel premier écran (graphe avant le chemin ?), et le graphe montre-t-il tout le programme ou la classe et ses racines.
+Aucune (tranchées le 3 novembre).
 
 ## Blocages
 

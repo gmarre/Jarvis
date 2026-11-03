@@ -186,5 +186,6 @@
   3. Chemins : un seul chemin actif à la fois ; les autres restent en réserve, repris d'un clic ; le travail du jour suit le chemin actif. C6.
   4. Mentorat : ouvert à tous pendant la bêta (l'écran le dit) ; la formule se tranche avec de vrais élèves, avant le paiement. C10.
 - 02/11/2026 (Gauthier), ouverture de C6 : la révision du jour reste dans /travail (cartes défi en tête) ; /parcours a trois onglets, Mon chemin, J'ai un contrôle, Ma classe. Un contrôle se décrit par chapitres (les cartes mentales de la classe), compétences décochables, et sa date ; il est gardé au serveur et vu du parent et du professeur qui suit l'élève ; jusqu'à sa date, il passe avant tout dans le travail du jour (devoirs compris).
+- 03/11/2026 (Gauthier), maquettes du graphe (C7) : les trois dessins (constellation, métro, arbre à racines) entrent dans l'application, au choix de l'élève, dans un quatrième onglet « Mon graphe » de /parcours (avec Mon chemin, J'ai un contrôle, Ma classe) ; tout le programme affiché par défaut ; un lien depuis /travail. Arbitrage du chef de projet : le choix du dessin est gardé sur l'appareil (simple confort d'affichage), le panneau de la compétence touchée reprend celui du parcours (actions réelles).
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.

@@ -26,11 +26,11 @@
 
 ## 2. Application
 
-React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (installée par câble, rien sur les stores) ; Supabase (Postgres, Auth Google et email, RLS, Edge Functions) ; Vitest, tests SQL sous PGlite, Playwright (14 parcours en mode démonstration, ordinateur et téléphone ; 544 tests unitaires, SQL jusqu'au TEST 260). **Tourne en local seulement : rien n'est déployé.**
+React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (installée par câble, rien sur les stores) ; Supabase (Postgres, Auth Google et email, RLS, Edge Functions) ; Vitest, tests SQL sous PGlite, Playwright (16 parcours en mode démonstration, ordinateur et téléphone ; 554 tests unitaires, SQL jusqu'au TEST 260). **Tourne en local seulement : rien n'est déployé.**
 
 **Écrans :**
 - publics : `/connexion`, `/accord/:jeton` (consentement et modifications du parent), `/rappels/:jeton`, `/rapport/:jeton` ;
-- élève : `/bienvenue`, `/test` (positionnement), `/travail` (plan du jour), `/parcours` (trois onglets : mon chemin, j'ai un contrôle, ma classe et graphe), `/exercice/:skillId`, `/defi/:skillId`, `/super/:superId`, `/cartes`, `/cartes/:mindmapId`, `/cours`, `/mes-profs`, `/profs/:profId`, `/suivi/:suiviId` ;
+- élève : `/bienvenue`, `/test` (positionnement), `/travail` (plan du jour), `/parcours` (quatre onglets : mon chemin, j'ai un contrôle, ma classe, mon graphe en constellation, métro ou racines), `/exercice/:skillId`, `/defi/:skillId`, `/super/:superId`, `/cartes`, `/cartes/:mindmapId`, `/cours`, `/mes-profs`, `/profs/:profId`, `/suivi/:suiviId` ;
 - professeur : `/prof/cours`, `/prof/agenda`, `/prof/eleves`, `/prof/eleves/:eleveId` ;
 - parent : `/parent`, `/parent/revision/:skillId` ;
 - communs : `/profil`, `/abonnement` (informatif), `/recette` (Marius).
