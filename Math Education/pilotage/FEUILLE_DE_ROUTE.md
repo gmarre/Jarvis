@@ -47,7 +47,7 @@ Fait en C5 : nom de famille (1), profil du professeur depuis /cours (2), carte m
 | 3 bis | Séance : aperçu de la carte chez le professeur avant de la montrer | C10 |
 | 8 | Connexion Google sur téléphone : normal, Google refuse une vue web intégrée ; connexion native prévue au bloc D (B, point 1) | D |
 
-**C9, thèmes, tableaux de bord, notifications.** Jetons de couleur par thème (`tailwind.config.js` passe à des variables CSS), 4 thèmes (Racine clair par défaut, Nuit, Vif et coloré, Océan ou Forêt : décision du 3 novembre), maquettes d'abord, choix dans /profil, le graphe suit le thème ; 2 ou 3 tableaux de bord préconçus pour /travail ; textes des notifications retravaillés ; alerte le jour où la série est en jeu et message après une perte (décision du 2 novembre).
+**C9, thèmes, tableaux de bord, notifications.** Jetons de couleur par thème (`tailwind.config.js` passe à des variables CSS), 5 ambiances (Racine clair, Nuit, Vif et coloré, Océan, Forêt : décisions du 3 novembre), réglables en haut à droite, le graphe suit l'ambiance ; 2 ou 3 tableaux de bord préconçus pour /travail ; textes des notifications retravaillés ; alerte le jour où la série est en jeu et message après une perte (décision du 2 novembre).
 
 **C10, mise en relation et mentorat.** Annuaire des professeurs filtré pour l'élève (classe, domaines faibles) ; liste des élèves d'un niveau pour le professeur, seulement les élèves « visibles des professeurs » (accord du parent avant 15 ans), prénom, classe et domaines à travailler ; demande dans les deux sens, acceptée par l'autre (s'appuie sur les suivis de 0020) ; ouvert à tous pendant la bêta.
 
