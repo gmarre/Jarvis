@@ -26,12 +26,12 @@
 
 ## 2. Application
 
-React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (installée par câble, rien sur les stores) ; Supabase (Postgres, Auth Google et email, RLS, Edge Functions) ; Vitest, tests SQL sous PGlite, Playwright (20 parcours en mode démonstration, ordinateur et téléphone ; 580 tests unitaires, SQL jusqu'au TEST 264). **Tourne en local seulement : rien n'est déployé.**
+React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (installée par câble, rien sur les stores) ; Supabase (Postgres, Auth Google et email, RLS, Edge Functions) ; Vitest, tests SQL sous PGlite, Playwright (24 parcours en mode démonstration, ordinateur et téléphone ; 584 tests unitaires, SQL jusqu'au TEST 276). **Tourne en local seulement : rien n'est déployé.**
 
 **Écrans :**
 - publics : `/connexion`, `/accord/:jeton` (consentement et modifications du parent), `/rappels/:jeton`, `/rapport/:jeton` ;
-- élève : `/bienvenue`, `/test` (positionnement), `/travail` (plan du jour), `/parcours` (quatre onglets : mon chemin, j'ai un contrôle, ma classe, mon graphe en constellation, métro ou racines), `/exercice/:skillId`, `/defi/:skillId`, `/super/:superId`, `/cartes` (filtres par domaine et loupe), `/cartes/:mindmapId`, `/cartes/:mindmapId/fiche` (fiche à imprimer), `/recherche`, `/cours`, `/mes-profs`, `/profs/:profId`, `/suivi/:suiviId` ;
-- professeur : `/prof/cours`, `/prof/agenda`, `/prof/eleves`, `/prof/eleves/:eleveId` ;
+- élève : `/bienvenue`, `/test` (positionnement), `/travail` (plan du jour), `/parcours` (quatre onglets : mon chemin, j'ai un contrôle, ma classe, mon graphe en constellation, métro ou racines), `/exercice/:skillId`, `/defi/:skillId`, `/super/:superId`, `/cartes` (filtres par domaine et loupe), `/cartes/:mindmapId`, `/cartes/:mindmapId/fiche` (fiche à imprimer), `/recherche`, `/cours`, `/mes-profs`, `/profs` (annuaire des professeurs, C10), `/profs/:profId`, `/suivi/:suiviId` ;
+- professeur : `/prof/cours`, `/prof/agenda`, `/prof/eleves`, `/prof/trouver` (élèves visibles, C10), `/prof/eleves/:eleveId` ;
 - parent : `/parent`, `/parent/revision/:skillId` ;
 - communs : `/profil`, `/abonnement` (informatif), `/recette` (Marius) ; réglage « Apparence » en haut à droite de chaque écran (cinq ambiances ; pour l'élève, quatre tableaux de bord de /travail).
 
@@ -57,7 +57,7 @@ React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (inst
 
 ## 3. Base en ligne (projet Supabase `crazwnfjyzaxirbmwnkn`)
 
-**Migrations :** 0001 à 0037 appliquées (0037 ambiance et tableau de bord : 3 novembre 2026, vérifiée en base ; 0036 contrôles prévus : 2 novembre 2026, vérifiée en base ; 0035 nom affiché du professeur qui suit son nom : 2 novembre 2026, vérifiée en base ; 0033 test d'entrée par domaine, 0034 classe d'un mineur avec l'accord du parent : 27 octobre 2026 ; 0030 corrections de la revue de sécurité C3, 0031 photo validée par l'administrateur, 0032 inscription fermée au début du cours ; 0026 refus du consentement, 0027 devoirs, objectif, note privée, 0028 photo du professeur et secret du Cron géré par la base, 0029 séance en temps réel : 26 octobre 2026, vérifiées en base) ; (0025 le 25 octobre 2026 : corrigés du parent limités aux exercices tentés, un passage de super exercice par 24 h ; vérifiée en base).
+**Migrations :** 0001 à 0037 appliquées, **0038 (mise en relation) à coller** (0037 ambiance et tableau de bord : 3 novembre 2026, vérifiée en base ; 0036 contrôles prévus : 2 novembre 2026, vérifiée en base ; 0035 nom affiché du professeur qui suit son nom : 2 novembre 2026, vérifiée en base ; 0033 test d'entrée par domaine, 0034 classe d'un mineur avec l'accord du parent : 27 octobre 2026 ; 0030 corrections de la revue de sécurité C3, 0031 photo validée par l'administrateur, 0032 inscription fermée au début du cours ; 0026 refus du consentement, 0027 devoirs, objectif, note privée, 0028 photo du professeur et secret du Cron géré par la base, 0029 séance en temps réel : 26 octobre 2026, vérifiées en base) ; (0025 le 25 octobre 2026 : corrigés du parent limités aux exercices tentés, un passage de super exercice par 24 h ; vérifiée en base).
 - **Professeurs :** Jean-Marc vérifié (23 octobre 2026) ; le compte de test `+prof1` de Gauthier ne l'est pas, ses créneaux restent cachés des élèves. Requête : `update teachers set verifie_le = now() where id = (select id from profiles where email = '...');`
 - **Cron :** `supabase/cron/rappels.sql` appliqué le 26 octobre 2026 (rappels toutes les 30 min, rapport le dimanche 16 h UTC, comptes refusés à 3 h UTC). Secret tiré par la base dans le coffre et vérifié par `verifier_secret_cron` (0028) ; personne ne le connaît.
 
@@ -67,7 +67,7 @@ React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (inst
 |---|---|---|---|
 | `corriger` | v25 | oui | correction (modes « exercice », « positionnement » et « seance », ce dernier sans progression ; sans mode : relecteurs du contenu seulement), écrit tentative et progression ; réussite comptée du premier coup ou 24 h après un échec |
 | `rendre-super` | v7 | oui | corrige la copie d'un super exercice, écrit `super_attempts` et la progression ; 24 h entre deux passages, sans-faute au tout premier |
-| `accord-parental` | v6 | non | consentement et modifications de profil d'un mineur |
+| `accord-parental` | v7 | non | consentement et modifications de profil d'un mineur, dont « visible des professeurs » (4 novembre 2026, contrôle 401 fait) |
 | `rapport-hebdo` | v5 | non | résumé du dimanche au parent (secret du Cron vérifié par la base ; compétences supposées au test non annoncées acquises) |
 | `rappel-revision` | v3 | non | rappels de travail par email (`RESEND_*`, `APP_URL` ; secret du Cron vérifié par la base) |
 | `supprimer-compte` | v1 | oui | suppression définitive (mot SUPPRIMER) |

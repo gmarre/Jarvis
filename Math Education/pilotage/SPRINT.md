@@ -8,14 +8,14 @@
 
 ## Cases
 
-- [ ] **Migration 0038** : `visible_profs` sur le profil (activé directement à 15 ans et plus, par l'accord du parent avant, retiré librement) ; suivi proposé par l'élève ou par le professeur (`demande_par`), accepté par l'autre ; `proposer_suivi` (professeur vérifié, élève visible, 10 propositions par jour au plus, pas de relance avant 30 jours après un refus) ; `eleves_visibles` (prénom, classe, trois domaines à travailler). Tests SQL.
+- [x] **Migration 0038** : `visible_profs` sur le profil (activé directement à 15 ans et plus, par l'accord du parent avant, retiré librement) ; suivi proposé par l'élève ou par le professeur (`demande_par`), accepté par l'autre ; `proposer_suivi` (professeur vérifié, élève visible, 10 propositions par jour au plus, pas de relance avant 30 jours après un refus) ; `eleves_visibles` (prénom, classe, trois domaines à travailler). Tests SQL.
 - [ ] Gauthier colle 0038 dans le SQL Editor.
-- [ ] **`accord-parental` v7** : champ « visible des professeurs » (email au parent, page /accord), déployée par l'outil `deploy_edge_function`.
-- [ ] **Élève** : « Visible des professeurs » dans /profil (demande au parent avant 15 ans) ; annuaire /profs filtré par classe et domaines à travailler, tri par domaines couverts ; propositions reçues dans « Mes professeurs », à accepter ou refuser.
-- [ ] **Professeur** : « Trouver des élèves » (/prof/trouver) par classe, proposer un suivi ; « Mes élèves » sépare demandes reçues et propositions envoyées.
-- [ ] **Séance** : aperçu d'une carte mentale chez le professeur avant de la montrer.
-- [ ] Bandeau « ouvert à tous pendant la bêta » sur les deux annuaires.
-- [ ] Tests (unitaires, e2e en démonstration), test manuel n° 35.
+- [x] **`accord-parental` v7** : champ « visible des professeurs » (email au parent, page /accord), déployée par l'outil `deploy_edge_function` (v7, 4 novembre, contrôle 401 fait).
+- [x] **Élève** : « Visible des professeurs » dans /profil (demande au parent avant 15 ans) ; annuaire /profs filtré par classe et domaines à travailler, tri par domaines couverts ; propositions reçues dans « Mes professeurs », à accepter ou refuser.
+- [x] **Professeur** : « Trouver des élèves » (/prof/trouver) par classe, proposer un suivi ; « Mes élèves » sépare demandes reçues et propositions envoyées.
+- [x] **Séance** : aperçu d'une carte mentale chez le professeur avant de la montrer.
+- [x] Bandeau « ouvert à tous pendant la bêta » sur les deux annuaires.
+- [x] Tests (584 unitaires, 24 parcours e2e, SQL jusqu'au TEST 276), test manuel n° 35.
 - [ ] Gauthier essaie (n° 35, et n° 33 refait) ; ses retours ferment le sprint.
 
 ## Questions ouvertes pour Gauthier
