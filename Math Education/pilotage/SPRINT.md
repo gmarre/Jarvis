@@ -1,24 +1,24 @@
-# Sprint en cours : C7, graphe v2 (identité de l'application)
+# Sprint en cours : C8, recherche, filtres des cartes, fiches imprimables
 
-> Ouvert le 2 novembre 2026. Bloc C (application). Plafond de ce fichier : 6 Ko. Règles : `.claude/rules/app.md`. Retour d'origine : n° 11 de `FEUILLE_DE_ROUTE.md`.
+> Ouvert le 3 novembre 2026. Bloc C (application). Plafond de ce fichier : 6 Ko. Règles : `.claude/rules/app.md`. Retours d'origine : n° 4, 12, 22 de `FEUILLE_DE_ROUTE.md`.
 
-**But :** le graphe des compétences devient l'image de Racine : plus grand, coloré, interactif, didactique ; on y voit les liens entre domaines et ce qui est acquis ou non. Itératif : maquettes d'abord, code ensuite.
+**But :** l'élève retrouve en quelques lettres ce qu'il doit réviser pour une compétence (cours, cartes défi, exercices), filtre ses cartes mémoire, et imprime une fiche de chapitre toute prête.
 
-**Matière :** 331 compétences, 698 liens de prérequis dont 262 entre deux domaines (les plus nombreux : calcul vers grandeurs, décimaux vers grandeurs, numération vers calcul).
+**Décisions d'ouverture (Gauthier, 3 novembre) :** C8 avant C9 ; sur la fiche, chaque carte défi s'imprime avec sa question et sa réponse côte à côte.
 
 ## Cases
 
-- [x] **Trois maquettes interactives** en artefact (https://claude.ai/artifact/SCnYTmRBc8uAMnEUPo3hf7), sur le vrai graphe et une élève de 5e fictive : constellation, métro, arbre à racines.
-- [x] Gauthier garde les trois, au choix de l'élève, dans un onglet « Mon graphe » ; tout le programme par défaut ; lien depuis /travail (`DECISIONS.md`, 3 novembre).
-- [ ] **Deuxième aller-retour** dans l'application (couleurs, densité, téléphone).
-- [x] **Code** du graphe retenu : zoom et déplacement au doigt, couleurs par domaine, liens qui s'allument au toucher, acquises pleines et non acquises en creux, animation à la réussite ; onglet « Mon graphe », choix du dessin, filtre « Ma classe et ses racines », panneau de la compétence avec ses actions.
-- [x] Tests du placement (`lib/grapheVues.test.ts`), e2e (16 parcours), test manuel n° 30.
-- [ ] Gauthier essaie sur ordinateur et sur le téléphone Android (fluidité du zoom au doigt), test manuel n° 30 ; ses retours font le deuxième aller-retour.
+- [ ] **Moteur de recherche** `lib/recherche.ts` (pur, testé) sur le contenu déjà sur l'appareil : compétences (libellé, description), cartes mentales (titre, texte), cartes défi (question, réponse) ; sans accents ni majuscules, formules comprises (« pythagore », « 3/4 », « fraction »).
+- [ ] **Écran /recherche**, ouvert par une loupe dans l'en-tête de chaque écran élève : une ligne par compétence trouvée avec ses actions (cartes défi, carte mentale, exercices), puis les cartes mentales et les cartes défi.
+- [ ] **/cartes : filtres** par domaine (pastilles) et loupe sur les titres et les compétences des cartes.
+- [ ] **Fiche de chapitre** `/cartes/:id/fiche` : la carte mentale en plan, puis ses cartes défi, question et réponse côte à côte ; mise en page A4 ; bouton « Imprimer ou enregistrer en PDF » (navigateur).
+- [ ] **Impression sur Android** : petit module natif de l'application (impression Android du contenu, « Enregistrer en PDF » compris) ; sans lui, le bouton ne s'affiche pas sur le téléphone.
+- [ ] Tests, e2e, test manuel ; Gauthier essaie sur le web.
 
 ## Questions ouvertes pour Gauthier
 
-Aucune (tranchées le 3 novembre).
+Aucune.
 
 ## Blocages
 
-Aucun. En attente côté Gauthier, sans bloquer : réinstallation Android et tests manuels n° 25 à 29.
+Aucun. En attente côté Gauthier, sans bloquer : réinstallation Android et tests manuels sur téléphone (n° 25 à 29, n° 30 côté téléphone, avec le deuxième aller-retour du graphe).

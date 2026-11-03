@@ -7,7 +7,7 @@
 - Trois maquettes interactives en artefact (constellation, métro, arbre à racines) sur le vrai graphe ; Gauthier garde les trois, au choix de l'élève.
 - Livré : onglet « Mon graphe » de /parcours, tout le programme par défaut, filtre « Ma classe et ses racines », une couleur par domaine (jetons `domaine`, `racine`, `sol`, `ciel`), racines allumées en orange et suite (deux crans) en bleu, panneau de la compétence avec ses actions, déplacement et zoom au doigt ; placement pur et testé (`lib/grapheVues.ts`) ; lien depuis /travail.
 - Tests : 554 unitaires, 16 parcours e2e ; test manuel n° 30 fait sur le web par Gauthier.
-- Reporté : n° 30 sur le téléphone Android (fluidité du zoom), avec n° 25 à 29.
+- Reporté : n° 30 sur le téléphone Android (fluidité du zoom), avec n° 25 à 29 ; deuxième aller-retour (couleurs, densité) et animation à la réussite, après l'essai sur téléphone.
 - Leçon : allumer toute la descendance d'une lacune ancienne recouvre le dessin ; deux crans suffisent.
 
 ## C6. Parcours refondu (2 novembre 2026)
