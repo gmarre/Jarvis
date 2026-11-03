@@ -135,6 +135,9 @@ function VueProf({
     [offre, inscrits],
   )
   const [choix, setChoix] = useState<string>('')
+  // Carte ouverte en apercu chez le professeur seul, avant de la montrer
+  // (retour n° 3 bis de Gauthier, sprint C10).
+  const [apercu, setApercu] = useState<string | null>(null)
   const competence = choix || cibles[0] || ''
   const skill = getSkill(competence)
   const carte = getMindmap(skill?.mindmap_id)
@@ -239,11 +242,42 @@ function VueProf({
         {skill && (
           <div className="mt-4 flex flex-col gap-2">
             {carte && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-divider px-3 py-2.5">
-                <span className="text-[13px] text-ink">Carte mentale · {carte.title}</span>
-                <Button size="sm" disabled={envoi} onClick={() => void pousser('carte', carte.id)}>
-                  Montrer
-                </Button>
+              <div className="rounded-xl border border-divider px-3 py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[13px] text-ink">Carte mentale · {carte.title}</span>
+                  <span className="flex gap-2">
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      aria-expanded={apercu === carte.id}
+                      onClick={() => setApercu(apercu === carte.id ? null : carte.id)}
+                    >
+                      {apercu === carte.id ? 'Fermer l’aperçu' : 'Aperçu'}
+                    </Button>
+                    <Button size="sm" disabled={envoi} onClick={() => void pousser('carte', carte.id)}>
+                      Montrer
+                    </Button>
+                  </span>
+                </div>
+                {apercu === carte.id && (
+                  <div className="mt-3">
+                    <p className="mb-2 text-[11.5px] font-semibold text-ink-subtle">
+                      Aperçu pour toi seul : les élèves ne la voient pas encore.
+                    </p>
+                    <MindmapView markdown={carte.markdown} title={carte.title} className="h-[360px]" />
+                    <Button
+                      size="sm"
+                      className="mt-3"
+                      disabled={envoi}
+                      onClick={() => {
+                        setApercu(null)
+                        void pousser('carte', carte.id)
+                      }}
+                    >
+                      Montrer aux élèves
+                    </Button>
+                  </div>
+                )}
               </div>
             )}
             {exercices.map((ex) => (
