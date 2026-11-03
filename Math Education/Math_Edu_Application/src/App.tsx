@@ -41,6 +41,8 @@ const RapportPage = lazy(() => import('@/pages/RapportPage'))
 const SuiviPage = lazy(() => import('@/pages/SuiviPage'))
 const MesProfsPage = lazy(() => import('@/pages/MesProfsPage'))
 const MesElevesPage = lazy(() => import('@/pages/MesElevesPage'))
+const TrouverElevesPage = lazy(() => import('@/pages/TrouverElevesPage'))
+const AnnuaireProfsPage = lazy(() => import('@/pages/AnnuaireProfsPage'))
 const SeancePage = lazy(() => import('@/pages/SeancePage'))
 const RecherchePage = lazy(() => import('@/pages/RecherchePage'))
 const FichePage = lazy(() => import('@/pages/FichePage'))
@@ -259,6 +261,14 @@ export default function App() {
           }
         />
         <Route
+          path="/prof/trouver"
+          element={
+            <RequireAuth roles={PROF}>
+              <TrouverElevesPage />
+            </RequireAuth>
+          }
+        />
+        <Route
           path="/suivi/:suiviId"
           element={
             <RequireAuth>
@@ -287,6 +297,14 @@ export default function App() {
           element={
             <RequireAuth roles={PROF}>
               <StudentGraphPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/profs"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <AnnuaireProfsPage />
             </RequireAuth>
           }
         />

@@ -26,6 +26,7 @@ import type {
   CorrigeParent,
   Enfant,
   Inscrit,
+  EleveVisible,
   MessageSuivi,
   Suivi,
   SuiviProf,
@@ -328,6 +329,11 @@ export interface DataRepository {
   /** Suivis et demandes du professeur connecte, eleves nommes. */
   getSuivisProf(): Promise<SuiviProf[]>
   demanderSuivi(profId: string): Promise<void>
+  /** Le professeur verifie propose un suivi a un eleve visible (0038). */
+  proposerSuivi(eleveId: string): Promise<void>
+  /** Annuaire du professeur verifie : eleves visibles d'une classe (null : ses classes). */
+  getElevesVisibles(classe: string | null): Promise<EleveVisible[]>
+  /** Repond a la demande de l'autre : l'eleve a une proposition, le prof a une demande. */
   repondreSuivi(suiviId: string, accepte: boolean): Promise<void>
   terminerSuivi(suiviId: string): Promise<void>
   getMessages(suiviId: string): Promise<MessageSuivi[]>

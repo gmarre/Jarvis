@@ -248,3 +248,46 @@ test('eleve : apparence en haut a droite, ambiance et tableau de bord gardes', a
   await expect(page.locator('[data-theme="clair"]').first()).toBeVisible()
 })
 
+
+test('eleve : annuaire des professeurs, proposition recue puis acceptee', async ({ page }) => {
+  await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
+  await expect(page).toHaveURL(/\/travail/)
+
+  // Lea est visible des professeurs (accord du parent donne en demonstration).
+  await page.goto('/profil')
+  await expect(page.getByRole('switch', { name: 'Visible des professeurs' })).toHaveAttribute('aria-checked', 'true')
+
+  // Un professeur lui propose un suivi : elle l'accepte.
+  await page.goto('/mes-profs')
+  await expect(page.getByText('Te propose un suivi')).toBeVisible()
+  await page.getByRole('button', { name: 'Accepter' }).click()
+  await expect(page.getByText('Suivi en cours')).toBeVisible()
+
+  // L'annuaire : les professeurs de 4e seulement, la demande part d'ici.
+  await page.getByRole('link', { name: 'Trouver un professeur' }).first().click()
+  await expect(page.getByRole('heading', { name: 'Trouver un professeur' })).toBeVisible()
+  await expect(page.getByText(/ouverte à tous/)).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Marc B.' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Sarah K.' })).toHaveCount(0)
+  await expect(page.getByText('Te suit déjà')).toBeVisible()
+  await page.getByRole('button', { name: 'Demander un suivi' }).first().click()
+  await expect(page.getByText('Demande envoyée')).toBeVisible()
+})
+
+test('professeur : trouver des eleves et proposer un suivi', async ({ page }) => {
+  await connexionDemo(page, 'Espace professeur')
+  await expect(page).toHaveURL(/\/prof\//)
+
+  await page.goto('/prof/trouver')
+  await expect(page.getByRole('heading', { name: 'Trouver des élèves' })).toBeVisible()
+  // Ni nom ni photo : un prenom et une classe.
+  await expect(page.getByText('Inès', { exact: false }).first()).toBeVisible()
+  await page.getByLabel('Classe').selectOption('3e')
+  await expect(page.getByText('Nora')).toBeVisible()
+  await expect(page.getByText('Hugo')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Proposer un suivi' }).click()
+  await expect(page.getByText('Proposition envoyée, en attente de sa réponse')).toBeVisible()
+
+  await page.getByRole('link', { name: 'Mes élèves' }).first().click()
+  await expect(page.getByRole('heading', { name: 'Propositions envoyées' })).toBeVisible()
+})

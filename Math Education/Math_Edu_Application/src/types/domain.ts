@@ -28,6 +28,8 @@ export interface Profile {
   cree_le: string
   /** Preferences de confidentialite, ecran Profil. */
   partage_progression_prof: boolean
+  /** Montre dans l'annuaire des professeurs (0038), avec l'accord du parent avant 15 ans. */
+  visible_profs: boolean
   resume_hebdo_parent: boolean
   rappels_revision: boolean
   abonnement: Abonnement | null
@@ -67,6 +69,8 @@ export interface Suivi {
   prof_id: string
   eleve_id: string
   etat: 'demande' | 'actif' | 'refuse' | 'termine'
+  /** Qui a fait le premier pas (0038) : l'autre repond. */
+  demande_par: 'eleve' | 'prof'
   demande_le: string
   accepte_le: string | null
   termine_le: string | null
@@ -81,6 +85,19 @@ export interface SuiviProf {
   etat: Suivi['etat']
   partage: boolean
   demande_le: string
+  demande_par: Suivi['demande_par']
+}
+
+/** Un eleve de l'annuaire du professeur (eleves_visibles, 0038) : ni nom, ni photo. */
+export interface EleveVisible {
+  eleve_id: string
+  prenom: string
+  niveau_scolaire: string | null
+  /** Jusqu'a trois domaines a travailler, du plus faible au moins faible ; vide sans test d'entree. */
+  domaines: string[]
+  /** Suivi deja noue avec ce professeur, s'il y en a un. */
+  etat_suivi: Suivi['etat'] | null
+  demande_par: Suivi['demande_par'] | null
 }
 
 /** Un message du fil d'un suivi, lu par le professeur, l'eleve et son parent. */
@@ -120,7 +137,7 @@ export interface RappelPublic {
 }
 
 /** Ce qu'un mineur ne change qu'avec l'accord de son parent (migration 0011). */
-export type ChampModifiable = 'date_naissance' | 'email' | 'niveau_scolaire'
+export type ChampModifiable = 'date_naissance' | 'email' | 'niveau_scolaire' | 'visible_profs'
 
 /** Demande de modification envoyee au parent, pas encore tranchee. */
 export interface ModificationEnAttente {

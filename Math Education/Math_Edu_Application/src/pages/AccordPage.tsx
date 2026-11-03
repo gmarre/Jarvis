@@ -134,6 +134,13 @@ function Demande({
               Nouvelle adresse email du compte : <strong>{accord.nouvelle_valeur}</strong>. Votre
               enfant se connectera désormais avec cette adresse.
             </>
+          ) : accord.champ === 'visible_profs' ? (
+            <>
+              Être <strong>visible des professeurs</strong> de Racine. Ils verront son prénom, sa
+              classe et ses domaines à travailler, jamais son nom ni sa photo, et pourront lui
+              proposer un suivi, que votre enfant reste libre d'accepter. Vous verrez tous leurs
+              échanges et pourrez y mettre fin.
+            </>
           ) : accord.champ === 'niveau_scolaire' ? (
             <>
               Nouvelle classe : <strong>{accord.nouvelle_valeur}</strong>. Son parcours et son test

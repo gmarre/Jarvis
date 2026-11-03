@@ -11,7 +11,8 @@ import type { SuiviProf } from '@/types/domain'
 
 // « Mes élèves » du professeur (sprint 5) : les demandes de suivi a accepter
 // ou refuser, puis les eleves suivis, avec leur graphe (s'ils partagent) et le
-// fil de messages, que leur parent lit aussi.
+// fil de messages, que leur parent lit aussi. Depuis C10, les propositions
+// envoyees depuis l'annuaire (/prof/trouver) attendent la reponse de l'eleve.
 
 export default function MesElevesPage() {
   const [suivis, setSuivis] = useState<SuiviProf[] | null>(null)
@@ -46,7 +47,8 @@ export default function MesElevesPage() {
 
   if (suivis === null) return <LoadingScreen label="Lecture de tes élèves…" />
 
-  const demandes = suivis.filter((s) => s.etat === 'demande')
+  const demandes = suivis.filter((s) => s.etat === 'demande' && s.demande_par === 'eleve')
+  const propositions = suivis.filter((s) => s.etat === 'demande' && s.demande_par === 'prof')
   const actifs = suivis.filter((s) => s.etat === 'actif')
   const anciens = suivis.filter((s) => s.etat === 'termine')
 
@@ -56,6 +58,11 @@ export default function MesElevesPage() {
         <PageHeader
           title="Mes élèves"
           subtitle="Les élèves que tu suis. Leurs parents voient vos échanges et peuvent t'écrire."
+          actions={
+            <ButtonLink to="/prof/trouver" variant="secondary" size="sm">
+              Trouver des élèves
+            </ButtonLink>
+          }
         />
         {erreur && (
           <Notice tone="progress" className="mb-4">
@@ -93,11 +100,36 @@ export default function MesElevesPage() {
           </Card>
         )}
 
+        {propositions.length > 0 && (
+          <Card className="mb-5">
+            <CardTitle>Propositions envoyées</CardTitle>
+            <ul className="flex flex-col gap-3">
+              {propositions.map((s) => (
+                <li key={s.suivi_id} className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[13px] text-ink">
+                    <span className="font-semibold">{s.prenom || 'Élève'}</span>
+                    {s.niveau_scolaire ? ` · ${s.niveau_scolaire}` : ''}
+                    <span className="text-ink-faint"> · le {formatDateShort(s.demande_le)}, en attente de sa réponse</span>
+                  </span>
+                  <Button size="sm" variant="ghost" disabled={enCours} onClick={() => void agir(() => repository.terminerSuivi(s.suivi_id))}>
+                    Annuler
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        )}
+
         {actifs.length === 0 && demandes.length === 0 ? (
           <Card tone="dashed" className="py-10">
             <EmptyState
               title="Aucun élève suivi"
-              description="Un élève demande un suivi depuis ton profil public. Tu retrouveras ici sa demande."
+              description="Un élève demande un suivi depuis ton profil public, ou tu lui en proposes un depuis l’annuaire des élèves."
+              action={
+                <ButtonLink to="/prof/trouver" size="sm">
+                  Trouver des élèves
+                </ButtonLink>
+              }
             />
           </Card>
         ) : (

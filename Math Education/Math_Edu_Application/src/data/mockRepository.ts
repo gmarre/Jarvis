@@ -43,8 +43,10 @@ import type {
   Profile,
   Rappel,
   CourseOffer,
+  EleveVisible,
   MessageSuivi,
   Suivi,
+  SuiviProf,
   ControlePrevu,
   Devoir,
   NoteProf,
@@ -119,6 +121,23 @@ let rappelMock: Rappel | null = null
 /** Suivis et messages simules du mode demonstration. */
 let suivisMock: Suivi[] = []
 let messagesMock: MessageSuivi[] = []
+/** Propositions envoyees par le professeur de demonstration (0038). */
+let propositionsMock: SuiviProf[] = []
+
+/**
+ * Annuaire du professeur de demonstration : des eleves factices, sans nom ni
+ * photo, comme eleves_visibles (0038).
+ */
+const ELEVES_VISIBLES_DEMO: Omit<EleveVisible, 'etat_suivi' | 'demande_par'>[] = [
+  { eleve_id: 'demo-ines', prenom: 'Inès', niveau_scolaire: '4e', domaines: ['C', 'G', 'E'] },
+  { eleve_id: 'demo-hugo', prenom: 'Hugo', niveau_scolaire: '4e', domaines: ['F', 'A'] },
+  { eleve_id: 'demo-nora', prenom: 'Nora', niveau_scolaire: '3e', domaines: ['J', 'G', 'K'] },
+  { eleve_id: 'demo-malo', prenom: 'Malo', niveau_scolaire: '6e', domaines: ['C', 'D'] },
+  { eleve_id: 'demo-zelie', prenom: 'Zélie', niveau_scolaire: '5e', domaines: [] },
+]
+
+/** Professeur qui propose un suivi a Lea, visible des professeurs, en demonstration. */
+const PROF_QUI_PROPOSE = 'prof-ines'
 
 function profileFromSignUp(input: SignUpInput): Profile {
   const now = new Date().toISOString()
@@ -147,6 +166,7 @@ function profileFromSignUp(input: SignUpInput): Profile {
     jours_travail: [],
     theme: null,
     tableau: null,
+    visible_profs: false,
   }
 }
 
@@ -337,6 +357,12 @@ export const mockRepository: DataRepository = {
 
   async updateProfile(patch) {
     const session = exigerSession()
+    // Meme regle que le trigger de 0038 : avant 15 ans, se rendre visible des
+    // professeurs passe par le parent ; se retirer reste libre.
+    const age = session.profile.date_naissance ? ageFrom(session.profile.date_naissance) : null
+    if (patch.visible_profs && !session.profile.visible_profs && (age === null || age < MINIMUM_AGE_WITHOUT_CONSENT)) {
+      throw new RepositoryError('Avant 15 ans, ton parent doit donner son accord.', undefined, true)
+    }
     const profile: Profile = { ...session.profile, ...patch }
     courante = { ...session, profile }
     persister()
@@ -613,7 +639,11 @@ export const mockRepository: DataRepository = {
     const { profile } = exigerSession()
     const invalide = verifierValeur(champ, valeur.trim())
     if (invalide) throw new RepositoryError(invalide, undefined, true)
-    if (!estMineur(profile.date_naissance)) {
+    // Visible des professeurs : l'accord n'est demande qu'avant 15 ans (0038).
+    const age = profile.date_naissance ? ageFrom(profile.date_naissance) : null
+    const sansAccord =
+      champ === 'visible_profs' ? age !== null && age >= MINIMUM_AGE_WITHOUT_CONSENT : !estMineur(profile.date_naissance)
+    if (sansAccord) {
       throw new RepositoryError("Pas besoin de l'accord d'un parent : modifie-le directement.", undefined, true)
     }
     if (!profile.email_parent) {
@@ -831,25 +861,49 @@ export const mockRepository: DataRepository = {
 
   // Suivi : en demonstration, un fil local, sans professeur reel.
   async getMesSuivis() {
-    exigerSession()
+    const { profile } = exigerSession()
+    // Un eleve visible des professeurs recoit, en demonstration, une
+    // proposition d'un professeur du catalogue (une seule fois).
+    if (profile.role === 'eleve' && profile.visible_profs && !suivisMock.some((s) => s.prof_id === PROF_QUI_PROPOSE)) {
+      suivisMock = [
+        ...suivisMock,
+        {
+          id: newId(),
+          prof_id: PROF_QUI_PROPOSE,
+          eleve_id: profile.id,
+          etat: 'demande',
+          demande_par: 'prof',
+          demande_le: new Date().toISOString(),
+          accepte_le: null,
+          termine_le: null,
+        },
+      ]
+    }
     return wait([...suivisMock])
   },
 
   async getSuivisProf() {
     exigerSession()
-    return wait([])
+    return wait([...propositionsMock])
   },
 
   async demanderSuivi(profId) {
     const session = exigerSession()
-    if (!suivisMock.some((s) => s.prof_id === profId && (s.etat === 'demande' || s.etat === 'actif'))) {
+    const existant = suivisMock.find((s) => s.prof_id === profId)
+    if (existant?.etat === 'demande' && existant.demande_par === 'prof') {
+      // Proposition deja recue : la demande l'accepte, comme demander_suivi.
+      suivisMock = suivisMock.map((s) =>
+        s.id === existant.id ? { ...s, etat: 'actif', accepte_le: new Date().toISOString() } : s,
+      )
+    } else if (!existant || existant.etat === 'refuse' || existant.etat === 'termine') {
       suivisMock = [
-        ...suivisMock,
+        ...suivisMock.filter((s) => s.prof_id !== profId),
         {
           id: newId(),
           prof_id: profId,
           eleve_id: session.profile.id,
           etat: 'demande',
+          demande_par: 'eleve',
           demande_le: new Date().toISOString(),
           accepte_le: null,
           termine_le: null,
@@ -859,8 +913,56 @@ export const mockRepository: DataRepository = {
     await wait(undefined)
   },
 
-  async repondreSuivi() {
-    throw new RepositoryError('Aucune demande en mode démonstration.', undefined, true)
+  async proposerSuivi(eleveId) {
+    const { profile } = exigerSession()
+    if (profile.role !== 'prof') throw new RepositoryError('Seul un professeur propose un suivi.', undefined, true)
+    const eleve = ELEVES_VISIBLES_DEMO.find((e) => e.eleve_id === eleveId)
+    if (!eleve) throw new RepositoryError('Cet élève n’est plus visible des professeurs.', undefined, true)
+    if (propositionsMock.some((p) => p.eleve_id === eleveId)) return wait(undefined)
+    const depuis = Date.now() - 24 * 3600 * 1000
+    if (propositionsMock.filter((p) => new Date(p.demande_le).getTime() > depuis).length >= 10) {
+      throw new RepositoryError('Dix propositions par jour au plus : tu pourras en envoyer d’autres demain.', undefined, true)
+    }
+    propositionsMock = [
+      ...propositionsMock,
+      {
+        suivi_id: newId(),
+        eleve_id: eleveId,
+        prenom: eleve.prenom,
+        niveau_scolaire: eleve.niveau_scolaire,
+        etat: 'demande',
+        partage: false,
+        demande_le: new Date().toISOString(),
+        demande_par: 'prof',
+      },
+    ]
+    await wait(undefined)
+  },
+
+  async getElevesVisibles(classe) {
+    const { profile } = exigerSession()
+    if (profile.role !== 'prof') throw new RepositoryError('Réservé aux professeurs.', undefined, true)
+    const classes = classe ? [classe] : (catalogueCourant().teachers.find((t) => t.id === profile.id)?.niveaux ?? [])
+    return wait(
+      ELEVES_VISIBLES_DEMO.filter((e) => classes.length === 0 || classes.includes(e.niveau_scolaire ?? '')).map((e) => {
+        const suivi = propositionsMock.find((p) => p.eleve_id === e.eleve_id)
+        return { ...e, etat_suivi: suivi?.etat ?? null, demande_par: suivi?.demande_par ?? null }
+      }),
+    )
+  },
+
+  async repondreSuivi(suiviId, accepte) {
+    const { profile } = exigerSession()
+    const suivi = suivisMock.find((s) => s.id === suiviId && s.etat === 'demande' && s.demande_par === 'prof')
+    if (profile.role !== 'eleve' || !suivi) {
+      throw new RepositoryError('Cette demande a déjà reçu une réponse ou a été annulée.', undefined, true)
+    }
+    suivisMock = suivisMock.map((s) =>
+      s.id === suiviId
+        ? { ...s, etat: accepte ? 'actif' : 'refuse', accepte_le: accepte ? new Date().toISOString() : null }
+        : s,
+    )
+    await wait(undefined)
   },
 
   async terminerSuivi(suiviId) {

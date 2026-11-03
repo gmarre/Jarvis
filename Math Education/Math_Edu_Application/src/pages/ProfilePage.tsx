@@ -16,6 +16,7 @@ import { Field, Select, TextInput, Toggle } from '@/components/ui/Field'
 import { Avatar, EmptyState, Level, Notice } from '@/components/ui/Misc'
 import { ProgressBar } from '@/components/ui/Progress'
 import { IconCheck } from '@/components/ui/icons'
+import { VisibiliteProfs } from '@/components/relation/MiseEnRelation'
 import { useAuthenticatedSession } from '@/state/session'
 import { repository, RepositoryError } from '@/data'
 import { telechargerJson } from '@/lib/telecharger'
@@ -317,7 +318,9 @@ export default function ProfilePage() {
                     ? `Nouvelle adresse ${demande.nouvelle_valeur}`
                     : demande.champ === 'niveau_scolaire'
                       ? `Passage en ${demande.nouvelle_valeur}`
-                      : `Nouvelle date de naissance (${formatDateLong(demande.nouvelle_valeur)})`}{' '}
+                      : demande.champ === 'visible_profs'
+                        ? 'Visible des professeurs'
+                        : `Nouvelle date de naissance (${formatDateLong(demande.nouvelle_valeur)})`}{' '}
                   en attente de l'accord de {demande.email_parent}, jusqu'au{' '}
                   {formatDateLong(demande.expire_le)}.
                 </Notice>
@@ -404,6 +407,7 @@ export default function ProfilePage() {
                   checked={profile.partage_progression_prof}
                   onChange={(value) => updateProfile({ partage_progression_prof: value })}
                 />
+                {isStudent && <VisibiliteProfs onDemandeEnvoyee={relireEnAttente} />}
                 {/* « Résumé hebdo au parent » reviendra avec son envoi (sprint 4) :
                     un reglage qui n'envoie rien est un texte mensonger (regle 2).
                     Les rappels par email sont dans la carte « Mon rythme ». */}

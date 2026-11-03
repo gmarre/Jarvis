@@ -41,6 +41,8 @@ const STUDENT_NAV: NavItem[] = [
 const TEACHER_NAV: NavItem[] = [
   { to: '/prof/agenda', label: 'Mon agenda', shortLabel: 'Agenda', icon: IconWorkspace },
   { to: '/prof/eleves', label: 'Mes élèves', shortLabel: 'Élèves', icon: IconPath },
+  // Annuaire des eleves visibles (sprint C10).
+  { to: '/prof/trouver', label: 'Trouver des élèves', shortLabel: 'Trouver', icon: IconSearch },
   { to: '/prof/cours', label: 'Mes créneaux', shortLabel: 'Créneaux', icon: IconCalendar },
   { to: '/profil', label: 'Mon profil', shortLabel: 'Profil', icon: IconUser },
 ]

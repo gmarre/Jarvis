@@ -92,7 +92,26 @@ export default function TeacherPublicPage() {
               Un suivi ouvre un fil de messages pour tes questions de cours, et des créneaux réservés aux élèves
               suivis. Ton parent voit tous vos échanges.
             </p>
-            {suivi === undefined ? null : suivi ? (
+            {suivi === undefined ? null : suivi?.etat === 'demande' && suivi.demande_par === 'prof' ? (
+              // Le professeur a propose le premier (0038) : l'eleve repond ici aussi.
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <p className="w-full text-[12.5px] font-semibold text-accent-700">{prof.prenom} te propose un suivi.</p>
+                <Button
+                  size="sm"
+                  onClick={() =>
+                    void repository
+                      .repondreSuivi(suivi.id, true)
+                      .then(() => setSuivi({ ...suivi, etat: 'actif' }))
+                      .catch((cause) => setMessage(cause instanceof RepositoryError ? cause.message : 'La réponse a échoué.'))
+                  }
+                >
+                  Accepter
+                </Button>
+                <ButtonLink to="/mes-profs" size="sm" variant="secondary">
+                  Voir dans Mes professeurs
+                </ButtonLink>
+              </div>
+            ) : suivi ? (
               <p className="mt-3 text-[12.5px] font-semibold text-mastered-700">
                 {suivi.etat === 'actif' ? 'Ce professeur te suit.' : 'Demande envoyée, en attente de sa réponse.'}
               </p>

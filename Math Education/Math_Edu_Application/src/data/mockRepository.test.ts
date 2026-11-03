@@ -172,6 +172,7 @@ describe('isProfileComplete', () => {
     jours_travail: [],
     theme: null,
     tableau: null,
+    visible_profs: false,
   }
 
   it('accepte un eleve renseigne', () => {

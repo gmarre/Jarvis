@@ -264,6 +264,8 @@ function buildLeaProfile(now: Date): Profile {
     jours_travail: [],
     theme: null,
     tableau: null,
+    // Accord du parent deja donne : la demonstration montre une proposition recue.
+    visible_profs: true,
   }
 }
 
@@ -290,6 +292,7 @@ export const profMarcProfile: Profile = {
   jours_travail: [],
   theme: null,
   tableau: null,
+  visible_profs: false,
 }
 
 export interface MockSnapshot {

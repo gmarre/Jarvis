@@ -52,6 +52,7 @@ import type {
   MessageSuivi,
   Suivi,
   SuiviProf,
+  EleveVisible,
   ControlePrevu,
   Devoir,
   NoteProf,
@@ -90,6 +91,7 @@ interface LigneProfil {
   jours_travail?: number[] | null
   theme?: Profile['theme']
   tableau?: Profile['tableau']
+  visible_profs?: boolean
 }
 
 function versProfil(ligne: LigneProfil): Profile {
@@ -121,6 +123,8 @@ function versProfil(ligne: LigneProfil): Profile {
     // Absentes tant que la migration 0037 n'est pas appliquee.
     theme: ligne.theme ?? null,
     tableau: ligne.tableau ?? null,
+    // Absente tant que la migration 0038 n'est pas appliquee.
+    visible_profs: ligne.visible_profs ?? false,
   }
 }
 
@@ -194,6 +198,21 @@ function erreurSuivi(objet: string, cause: PostgrestError): RepositoryError {
     )
   }
   return erreur(`${objet} : écriture`, cause)
+}
+
+/** Refus de la mise en relation (0038) : des regles, dites a l'ecran telles quelles. */
+function erreurMiseEnRelation(operation: string, cause: PostgrestError): RepositoryError {
+  const regles: [string, string][] = [
+    ['Dix propositions par jour', 'Dix propositions par jour au plus : tu pourras en envoyer d’autres demain.'],
+    ['moins de 30 jours', 'Cet élève a refusé ta proposition il y a moins de 30 jours.'],
+    ['Eleve introuvable', 'Cet élève n’est plus visible des professeurs.'],
+    ['professeurs verifies', 'L’annuaire des élèves s’ouvre quand l’équipe Racine a vérifié ton profil.'],
+    ['professeur verifie', 'L’annuaire des élèves s’ouvre quand l’équipe Racine a vérifié ton profil.'],
+    ['Professeur inconnu', 'Ce professeur n’est plus disponible.'],
+    ['Demande introuvable', 'Cette demande a déjà reçu une réponse ou a été annulée.'],
+  ]
+  const regle = regles.find(([motif]) => cause.message?.includes(motif))
+  return regle ? new RepositoryError(regle[1], cause, true) : erreur(operation, cause)
 }
 
 function erreur(operation: string, cause: PostgrestError | Error | null): RepositoryError {
@@ -586,6 +605,9 @@ export const supabaseRepository: DataRepository = {
       'jours_travail',
       'theme',
       'tableau',
+      // Libre a 15 ans et plus ; avant, la base refuse et l'ecran passe par le
+      // parent (demanderModification). Le retrait est toujours libre (0038).
+      'visible_profs',
     ] as const
 
     for (const champ of autorisees) {
@@ -1063,29 +1085,58 @@ export const supabaseRepository: DataRepository = {
       if (['42P01', 'PGRST205'].includes(error.code)) return []
       throw erreur('Lecture des suivis', error)
     }
-    return (data ?? []) as Suivi[]
+    // Avant 0038, toutes les demandes venaient de l'eleve.
+    return ((data ?? []) as Suivi[]).map((s) => ({ ...s, demande_par: s.demande_par ?? 'eleve' }))
   },
 
   async getSuivisProf() {
     const db = requireSupabase()
-    const { data, error } = await db.rpc('mes_suivis_prof')
-    if (error) {
-      if (error.code === 'PGRST202' || error.code === '42883') return []
-      throw erreur('Lecture des élèves suivis', error)
+    // mes_suivis_prof (0020) nomme les eleves ; qui a demande se lit dans
+    // suivis (0038), que la politique de 0020 ouvre deja au professeur.
+    const [suivis, sens] = await Promise.all([
+      db.rpc('mes_suivis_prof'),
+      db.from('suivis').select('id, demande_par'),
+    ])
+    if (suivis.error) {
+      if (suivis.error.code === 'PGRST202' || suivis.error.code === '42883') return []
+      throw erreur('Lecture des élèves suivis', suivis.error)
     }
-    return (data ?? []) as SuiviProf[]
+    // Avant 0038, la colonne manque : toutes les demandes venaient de l'eleve.
+    const demandePar = new Map(
+      ((sens.error ? [] : sens.data) as { id: string; demande_par: Suivi['demande_par'] }[]).map((l) => [
+        l.id,
+        l.demande_par,
+      ]),
+    )
+    return ((suivis.data ?? []) as Omit<SuiviProf, 'demande_par'>[]).map((s) => ({
+      ...s,
+      demande_par: demandePar.get(s.suivi_id) ?? 'eleve',
+    }))
   },
 
   async demanderSuivi(profId) {
     const db = requireSupabase()
     const { error } = await db.rpc('demander_suivi', { prof: profId })
-    if (error) throw erreur('Demande de suivi', error)
+    if (error) throw erreurMiseEnRelation('Demande de suivi', error)
+  },
+
+  async proposerSuivi(eleveId) {
+    const db = requireSupabase()
+    const { error } = await db.rpc('proposer_suivi', { eleve: eleveId })
+    if (error) throw erreurMiseEnRelation('Proposition de suivi', error)
+  },
+
+  async getElevesVisibles(classe) {
+    const db = requireSupabase()
+    const { data, error } = await db.rpc('eleves_visibles', { classe })
+    if (error) throw erreurMiseEnRelation('Lecture de l’annuaire des élèves', error)
+    return (data ?? []) as EleveVisible[]
   },
 
   async repondreSuivi(suiviId, accepte) {
     const db = requireSupabase()
     const { error } = await db.rpc('repondre_suivi', { suivi: suiviId, accepte })
-    if (error) throw erreur('Réponse à la demande', error)
+    if (error) throw erreurMiseEnRelation('Réponse à la demande', error)
   },
 
   async terminerSuivi(suiviId) {

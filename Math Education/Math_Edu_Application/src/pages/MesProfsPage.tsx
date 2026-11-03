@@ -12,18 +12,19 @@ import { useAuthenticatedSession } from '@/state/session'
 import type { Suivi } from '@/types/domain'
 
 // « Mes professeurs » (sprint 5) : les suivis de l'eleve, demandes comprises,
-// avec le fil de messages de chacun. Un suivi se demande depuis le profil
-// public d'un professeur (/profs/:id).
+// avec le fil de messages de chacun. Un suivi se demande depuis l'annuaire
+// (/profs) ou le profil public d'un professeur ; depuis C10, un professeur
+// peut aussi le proposer, et l'eleve repond ici.
 
-const ETAT: Record<Suivi['etat'], string> = {
-  demande: 'Demande envoyée',
-  actif: 'Suivi en cours',
-  refuse: 'Demande refusée',
-  termine: 'Terminé',
+function etatDe(s: Suivi): string {
+  if (s.etat === 'demande') return s.demande_par === 'prof' ? 'Te propose un suivi' : 'Demande envoyée'
+  if (s.etat === 'refuse') return s.demande_par === 'prof' ? 'Proposition refusée' : 'Demande refusée'
+  return s.etat === 'actif' ? 'Suivi en cours' : 'Terminé'
 }
 
 export default function MesProfsPage() {
-  const { catalog } = useAuthenticatedSession()
+  const { session, catalog } = useAuthenticatedSession()
+  const [enCours, setEnCours] = useState(false)
   const [suivis, setSuivis] = useState<Suivi[] | null>(null)
   const [erreur, setErreur] = useState<string | null>(null)
 
@@ -40,6 +41,19 @@ export default function MesProfsPage() {
     void charger()
   }, [])
 
+  async function agir(action: () => Promise<void>) {
+    setEnCours(true)
+    setErreur(null)
+    try {
+      await action()
+      await charger()
+    } catch (cause) {
+      setErreur(cause instanceof RepositoryError ? cause.message : 'L’opération a échoué.')
+    } finally {
+      setEnCours(false)
+    }
+  }
+
   if (suivis === null) return <LoadingScreen label="Lecture de tes suivis…" />
 
   return (
@@ -49,7 +63,7 @@ export default function MesProfsPage() {
           title="Mes professeurs"
           subtitle="Les professeurs qui te suivent, et vos messages. Ton parent voit vos échanges."
           actions={
-            <ButtonLink to="/cours" variant="secondary" size="sm">
+            <ButtonLink to="/profs" variant="secondary" size="sm">
               Trouver un professeur
             </ButtonLink>
           }
@@ -59,11 +73,26 @@ export default function MesProfsPage() {
             {erreur}
           </Notice>
         )}
+        {!session.profile.visible_profs && (
+          <Notice tone="accent" className="mb-4">
+            Les professeurs ne te voient pas : seuls ceux à qui tu demandes un suivi te connaissent. Pour qu’ils
+            puissent te proposer un suivi, rends-toi visible dans{' '}
+            <Link to="/profil" className="font-semibold underline">
+              ton profil
+            </Link>
+            .
+          </Notice>
+        )}
         {suivis.length === 0 ? (
           <Card tone="dashed" className="py-10">
             <EmptyState
               title="Aucun professeur ne te suit encore"
-              description="Ouvre le profil d’un professeur depuis « Cours particuliers » et demande-lui un suivi."
+              description="Trouve un professeur qui couvre tes domaines à travailler, et demande-lui un suivi."
+              action={
+                <ButtonLink to="/profs" size="sm">
+                  Trouver un professeur
+                </ButtonLink>
+              }
             />
           </Card>
         ) : (
@@ -83,30 +112,44 @@ export default function MesProfsPage() {
                         <Link to={`/profs/${s.prof_id}`} className="text-[14px] font-semibold text-accent hover:text-accent-600">
                           {prof?.nom_court ?? 'Professeur'}
                         </Link>
-                        <p className="text-[11.5px] text-ink-faint">Demandé le {formatDateShort(s.demande_le)}</p>
+                        <p className="text-[11.5px] text-ink-faint">
+                          {s.demande_par === 'prof' ? 'Proposé' : 'Demandé'} le {formatDateShort(s.demande_le)}
+                        </p>
                       </div>
                     </div>
-                    <Badge tone={s.etat === 'actif' ? 'mastered' : 'neutral'}>{ETAT[s.etat]}</Badge>
+                    <Badge tone={s.etat === 'actif' ? 'mastered' : s.etat === 'demande' && s.demande_par === 'prof' ? 'accent' : 'neutral'}>
+                      {etatDe(s)}
+                    </Badge>
                   </div>
+                  {s.etat === 'demande' && s.demande_par === 'prof' && (
+                    <p className="mt-3 text-[12.5px] leading-relaxed text-ink-subtle">
+                      Ce professeur a vu ton prénom, ta classe et tes domaines à travailler. En acceptant, il voit ta
+                      progression si tu la partages, et un fil de messages s’ouvre, que ton parent lit aussi.
+                    </p>
+                  )}
                   <div className="mt-3 flex flex-wrap gap-2">
+                    {s.etat === 'demande' && s.demande_par === 'prof' && (
+                      <>
+                        <Button size="sm" disabled={enCours} onClick={() => void agir(() => repository.repondreSuivi(s.id, true))}>
+                          Accepter
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          disabled={enCours}
+                          onClick={() => void agir(() => repository.repondreSuivi(s.id, false))}
+                        >
+                          Refuser
+                        </Button>
+                      </>
+                    )}
                     {(s.etat === 'actif' || s.etat === 'termine') && (
                       <ButtonLink to={`/suivi/${s.id}`} size="sm">
                         Messages
                       </ButtonLink>
                     )}
-                    {(s.etat === 'actif' || s.etat === 'demande') && (
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() =>
-                          void repository
-                            .terminerSuivi(s.id)
-                            .then(charger)
-                            .catch((cause) =>
-                              setErreur(cause instanceof RepositoryError ? cause.message : 'L’opération a échoué.'),
-                            )
-                        }
-                      >
+                    {(s.etat === 'actif' || (s.etat === 'demande' && s.demande_par === 'eleve')) && (
+                      <Button size="sm" variant="ghost" disabled={enCours} onClick={() => void agir(() => repository.terminerSuivi(s.id))}>
                         {s.etat === 'demande' ? 'Annuler la demande' : 'Mettre fin au suivi'}
                       </Button>
                     )}
