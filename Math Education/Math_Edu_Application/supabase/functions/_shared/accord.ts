@@ -12,7 +12,7 @@ export const DELAI_ENTRE_ENVOIS_S = 120
 /** Plafond d'envois par eleve sur 24 heures. */
 export const ENVOIS_MAX_PAR_JOUR = 5
 
-export type ChampModifiable = 'date_naissance' | 'email' | 'niveau_scolaire'
+export type ChampModifiable = 'date_naissance' | 'email' | 'niveau_scolaire' | 'visible_profs'
 
 /** Classes acceptees (type school_level de la base). */
 export const CLASSES = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1ere', 'Terminale'] as const
@@ -50,6 +50,9 @@ export function verifierValeur(
   if (champ === 'niveau_scolaire') {
     return (CLASSES as readonly string[]).includes(valeur) ? null : "Cette classe n'existe pas."
   }
+  // Visible des professeurs (0038) : seule l'activation demande l'accord,
+  // se retirer est libre.
+  if (champ === 'visible_profs') return valeur === 'true' ? null : 'Valeur invalide'
   const age = ageAu(valeur, aujourdhui)
   if (age === null) return "Cette date n'est pas valide."
   if (age < 4 || age > 120) return 'Cette date de naissance semble impossible.'
@@ -129,7 +132,9 @@ export function emailModification(
       ? `changer l'adresse email de son compte pour : ${valeur}`
       : champ === 'niveau_scolaire'
         ? `passer en classe de ${valeur} (son parcours et son test d'entrée en dépendent)`
-        : `changer sa date de naissance pour le ${formaterDate(valeur)}`
+        : champ === 'visible_profs'
+          ? "être visible des professeurs de Racine : ils verront son prénom, sa classe et ses domaines à travailler (jamais son nom ni sa photo) et pourront lui proposer un suivi, que votre enfant restera libre d'accepter ; vous verrez tous leurs échanges"
+          : `changer sa date de naissance pour le ${formaterDate(valeur)}`
   const paragraphes = [
     'Bonjour,',
     `${prenom} demande à ${quoi}.`,

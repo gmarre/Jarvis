@@ -31,6 +31,9 @@ describe('verifierValeur', () => {
     expect(verifierValeur('date_naissance', '2013-05-01', AUJOURDHUI)).toBeNull()
     expect(verifierValeur('niveau_scolaire', '6e', AUJOURDHUI)).toBeNull()
     expect(verifierValeur('niveau_scolaire', '7e', AUJOURDHUI)).not.toBeNull()
+    // Visible des professeurs (0038) : seule l'activation passe par le parent.
+    expect(verifierValeur('visible_profs', 'true', AUJOURDHUI)).toBeNull()
+    expect(verifierValeur('visible_profs', 'false', AUJOURDHUI)).not.toBeNull()
   })
 
   it('refuse une adresse incomplete et une date absurde', () => {
@@ -73,5 +76,9 @@ describe('emails', () => {
     expect(emailModification('Lea', 'email', 'lea2@test.fr', 'http://x').texte).toContain('lea2@test.fr')
     // Classe (0034) : le parent lit la nouvelle classe dans l'email.
     expect(emailModification('Lea', 'niveau_scolaire', '3e', 'http://x').texte).toContain('classe de 3e')
+    // Le parent sait ce que les professeurs verront, et ce qu'ils ne verront pas.
+    const visible = emailModification('Lea', 'visible_profs', 'true', 'http://x').texte
+    expect(visible).toContain('visible des professeurs')
+    expect(visible).toContain('jamais son nom ni sa photo')
   })
 })

@@ -189,7 +189,7 @@ async function demanderConsentement(eleve: Eleve): Promise<Response> {
 }
 
 async function demanderModification(eleve: Eleve, champ: unknown, valeur: unknown): Promise<Response> {
-  if (champ !== 'email' && champ !== 'date_naissance' && champ !== 'niveau_scolaire') {
+  if (champ !== 'email' && champ !== 'date_naissance' && champ !== 'niveau_scolaire' && champ !== 'visible_profs') {
     return repondre(400, { erreur: 'Champ invalide' })
   }
   if (typeof valeur !== 'string') return repondre(400, { erreur: 'Valeur invalide' })
@@ -198,7 +198,8 @@ async function demanderModification(eleve: Eleve, champ: unknown, valeur: unknow
   if (invalide) return repondre(400, { erreur: invalide })
 
   const age = eleve.date_naissance ? ageAu(eleve.date_naissance) : null
-  if (age === null || age >= 18) {
+  // Visible des professeurs : l'accord n'est demande qu'avant 15 ans (0038).
+  if (age === null || age >= (champ === 'visible_profs' ? 15 : 18)) {
     return repondre(400, { erreur: "Pas besoin de l'accord d'un parent : modifie-le directement." })
   }
   if (!eleve.email_parent) return repondre(400, { erreur: "Indique d'abord l'email d'un parent." })
@@ -337,12 +338,13 @@ async function confirmer(demande: Demande): Promise<Response> {
       })
     }
   } else {
-    // Date de naissance ou classe (0034) : le parent l'a lue dans son email.
-    const colonne = demande.champ === 'niveau_scolaire' ? 'niveau_scolaire' : 'date_naissance'
-    const { error } = await admin
-      .from('profiles')
-      .update({ [colonne]: demande.nouvelle_valeur })
-      .eq('id', demande.eleve_id)
+    // Date de naissance, classe (0034) ou visible des professeurs (0038) : le
+    // parent l'a lue dans son email.
+    const changement =
+      demande.champ === 'visible_profs'
+        ? { visible_profs: demande.nouvelle_valeur === 'true' }
+        : { [demande.champ === 'niveau_scolaire' ? 'niveau_scolaire' : 'date_naissance']: demande.nouvelle_valeur }
+    const { error } = await admin.from('profiles').update(changement).eq('id', demande.eleve_id)
     if (error) return repondre(500, { erreur: error.message })
   }
 
