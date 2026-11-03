@@ -16,6 +16,8 @@ import { BilanMoisCard } from '@/components/suivi/BilanMoisCard'
 import { isCleared } from '@/lib/dag'
 import { getFlashcardsForSkill } from '@/content'
 import { ControleDuJourCard } from '@/components/parcours/RevisionCiblee'
+import { DomainesCard, SemaineCard, SerieCard } from '@/components/travail/BlocsDuTableau'
+import { tableauDe } from '@/lib/themes'
 import { ProgressRing } from '@/components/ui/Progress'
 import { IconArrowRight, IconChevronRight, IconMindmap, IconVideo } from '@/components/ui/icons'
 import { useAuthenticatedSession } from '@/state/session'
@@ -26,12 +28,18 @@ import type { Skill } from '@/types/content'
 // Ecran 4, variante A "plan du jour" (maquettes 1f desktop, 1h mobile + etat
 // vide). La journee est deja decidee pour l'eleve : priorite, puis revisions,
 // puis progression. Il n'a pas a choisir quoi travailler, c'est le role du DAG.
+//
+// Quatre tableaux de bord au choix (sprint C9, reglage en haut a droite) :
+// Complet (l'ecran d'origine), Essentiel (le travail du jour seul), Progres
+// (serie et domaines d'abord), Semaine (controles, devoirs et cours a venir).
+// Le controle annonce et les devoirs restent en tete dans les quatre.
 
 export default function WorkspacePage() {
   const { session } = useAuthenticatedSession()
   const plan = useDailyPlan()
   const { next: nextBooking } = useBookings()
   const { profile } = session
+  const tableau = tableauDe(profile)
 
   const serie = useMemo(
     () => serieDeJours(session.attempts.map((a) => a.created_at)),
@@ -100,6 +108,16 @@ export default function WorkspacePage() {
         {/* Un controle annonce passe avant tout (decision de Gauthier, 2 novembre 2026). */}
         {plan.controle && <ControleDuJourCard plan={plan.controle} className="mb-5" />}
 
+        {tableau === 'semaine' && <SemaineCard className="mb-5" />}
+        {/* Sur ordinateur, la serie est deja dans le rail. */}
+        {tableau === 'essentiel' && <SerieCard compacte className="mb-5 lg:hidden" />}
+        {tableau === 'progres' && !plan.needsPlacement && (
+          <div className="mb-5 grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
+            <SerieCard />
+            <DomainesCard niveau={plan.niveauProgression} />
+          </div>
+        )}
+
         {plan.needsPlacement ? (
           <PlacementInvite />
         ) : plan.blockedOnMissingContent ? (
@@ -110,7 +128,7 @@ export default function WorkspacePage() {
           <PriorityCard plan={plan} />
         )}
 
-        {!plan.needsPlacement && (
+        {!plan.needsPlacement && tableau === 'complet' && (
           <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
             <ReviewList reviews={plan.reviews} />
 
@@ -120,7 +138,19 @@ export default function WorkspacePage() {
             </div>
           </div>
         )}
-        {!plan.needsPlacement && (
+        {/* Essentiel : seulement ce qui reste a faire aujourd'hui. */}
+        {!plan.needsPlacement && tableau === 'essentiel' && plan.reviews.length > 0 && (
+          <div className="mt-5">
+            <ReviewList reviews={plan.reviews} />
+          </div>
+        )}
+        {!plan.needsPlacement && (tableau === 'progres' || tableau === 'semaine') && (
+          <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+            <ReviewList reviews={plan.reviews} />
+            {tableau === 'progres' ? <ProgressCard plan={plan} /> : <NextLessonCard booking={nextBooking} />}
+          </div>
+        )}
+        {!plan.needsPlacement && (tableau === 'complet' || tableau === 'progres') && (
           <BilanMoisCard
             className="mt-5"
             titre="Mon mois"
@@ -170,20 +200,20 @@ function PriorityCard({ plan }: { plan: ReturnType<typeof useDailyPlan> }) {
     <Card tone="dark" className="animate-fade-up p-6 sm:p-7">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-[600px]">
-          <SectionLabel className="mb-2.5 text-accent-300">
+          <SectionLabel className="mb-2.5 text-on-hero-soft">
             Priorité du jour · lacune racine
           </SectionLabel>
-          <h2 className="font-display text-[21px] font-medium leading-snug text-white sm:text-2xl">
+          <h2 className="font-display text-[21px] font-medium leading-snug text-on-hero sm:text-2xl">
             {skill.label}
           </h2>
-          <p className="mt-2 text-[13px] leading-relaxed text-ink-faint">
+          <p className="mt-2 text-[13px] leading-relaxed text-on-hero-soft">
             Compétence de <Level value={skill.school_level} /> qui bloque{' '}
             {plan.objectif ? `« ${plan.objectif.label} »` : 'la suite de ton programme'}.{' '}
             {plan.priorityExerciseCount} exercices, environ{' '}
             {formatDuration(plan.priorityDurationS)}.
           </p>
           {plan.priorityUnlocks > 0 && (
-            <p className="mt-3 inline-flex rounded-full bg-white/10 px-3 py-1.5 text-[11.5px] font-semibold text-accent-200">
+            <p className="mt-3 inline-flex rounded-full bg-on-hero/10 px-3 py-1.5 text-[11.5px] font-semibold text-on-hero">
               Débloque {plan.priorityUnlocks} compétence{plan.priorityUnlocks > 1 ? 's' : ''}
             </p>
           )}
@@ -198,7 +228,7 @@ function PriorityCard({ plan }: { plan: ReturnType<typeof useDailyPlan> }) {
             <ButtonLink
               to={`/defi/${skill.id}`}
               variant="ghost"
-              className="border border-ink-soft text-locked-200 hover:bg-white/5"
+              className="border border-on-hero/25 text-on-hero-soft hover:bg-on-hero/5"
             >
               Cartes défi
             </ButtonLink>
@@ -207,7 +237,7 @@ function PriorityCard({ plan }: { plan: ReturnType<typeof useDailyPlan> }) {
             <ButtonLink
               to={`/cartes/${skill.mindmap_id}`}
               variant="ghost"
-              className="border border-ink-soft text-locked-200 hover:bg-white/5"
+              className="border border-on-hero/25 text-on-hero-soft hover:bg-on-hero/5"
             >
               Revoir la carte mentale
             </ButtonLink>

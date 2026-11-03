@@ -222,3 +222,29 @@ test('eleve de CM1 neuf : aucun onglet ne deborde de l ecran', async ({ page }) 
     expect(deborde, `${chemin} deborde de ${deborde} px`).toBeLessThanOrEqual(0)
   }
 })
+
+test('eleve : apparence en haut a droite, ambiance et tableau de bord gardes', async ({ page }) => {
+  await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
+  await expect(page).toHaveURL(/\/travail/)
+
+  await page.getByRole('button', { name: 'Apparence' }).click()
+  const panneau = page.getByRole('dialog', { name: 'Apparence' })
+  await panneau.getByRole('button', { name: /^Nuit/ }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'nuit')
+  await panneau.getByRole('button', { name: /^Semaine/ }).click()
+  await page.keyboard.press('Escape')
+  await expect(panneau).toBeHidden()
+  await expect(page.getByRole('heading', { name: 'Ma semaine' })).toBeVisible()
+
+  // Le choix est garde sur le compte : il revient apres un rechargement.
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Ma semaine' })).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'nuit')
+
+  // La fiche a imprimer reste en clair, faite pour le papier.
+  await page.goto('/cartes')
+  await page.locator('a[href^="/cartes/MM-"]').first().click()
+  await page.getByRole('link', { name: 'Fiche à imprimer' }).click()
+  await expect(page.locator('[data-theme="clair"]').first()).toBeVisible()
+})
+
