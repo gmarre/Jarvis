@@ -80,7 +80,7 @@ export function Checkbox({ checked, onChange, children, className }: CheckboxPro
         aria-hidden
         className={cn(
           'mt-0.5 grid h-[18px] w-[18px] shrink-0 cursor-pointer place-items-center rounded-[5px] border text-[11px] font-bold leading-none transition peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2',
-          checked ? 'border-accent bg-accent text-white' : 'border-locked-200 bg-surface',
+          checked ? 'border-accent bg-accent text-on-accent' : 'border-locked-200 bg-surface',
         )}
       >
         {checked ? '✓' : ''}

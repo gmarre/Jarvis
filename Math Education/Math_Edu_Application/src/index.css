@@ -52,21 +52,21 @@
   }
 }
 
-/* Carte mentale (markmap) : on force la palette Studio Clair, la librairie
+/* Carte mentale (markmap) : on force la palette de l'ambiance, la librairie
    applique sinon ses propres couleurs categorielles. */
 .markmap-root {
   @apply h-full w-full;
 }
 
 .markmap-root text {
-  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
-  fill: #0f172a;
+  fill: rgb(var(--c-ink));
 }
 
 .markmap-root .markmap-foreign {
-  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  color: #0f172a;
+  font-family: var(--font-sans);
+  color: rgb(var(--c-ink));
 }
 
 .markmap-root .markmap-foreign code {
@@ -80,7 +80,7 @@
 /* Ascenseurs discrets, l'application est dense en listes. */
 .scroll-slim {
   scrollbar-width: thin;
-  scrollbar-color: #e2e0d9 transparent;
+  scrollbar-color: rgb(var(--c-line)) transparent;
 }
 
 .scroll-slim::-webkit-scrollbar {
@@ -96,7 +96,9 @@
   background: transparent;
 }
 
-/* Fiches de revision (sprint C8) : page A4, fond blanc, sans l'habillage de l'ecran. */
+/* Fiches de revision (sprint C8) : page A4, fond blanc, sans l'habillage de
+   l'ecran. La fiche porte data-theme="clair" : elle s'imprime en clair dans
+   toutes les ambiances. */
 @media print {
   @page {
     size: A4;
@@ -104,6 +106,6 @@
   }
   html,
   body {
-    background: theme('colors.surface');
+    background: #fff;
   }
 }

@@ -9,6 +9,11 @@ import { SessionProvider } from '@/state/SessionProvider'
 // aucune adresse IP d'eleve transmise a un tiers (RGPD).
 import '@fontsource-variable/inter'
 import '@fontsource-variable/fraunces/opsz.css'
+// Polices rondes de Vif et colore (sprint C9), chargees seulement si
+// l'ambiance les demande (le navigateur ne telecharge une police qu'utilisee).
+import '@fontsource-variable/fredoka'
+import '@fontsource-variable/nunito'
+import '@/styles/themes.css'
 import '@/index.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

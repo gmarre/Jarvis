@@ -37,7 +37,17 @@ export interface Profile {
   rythme_jours: number
   /** Jours de travail choisis, 1 lundi a 7 dimanche ; les rappels ne partent que ces jours-la. */
   jours_travail: number[]
+  /** Ambiance choisie (migration 0037) ; null = le defaut selon la classe (lib/themes.ts). */
+  theme: ThemeId | null
+  /** Tableau de bord de /travail (migration 0037) ; null = Complet. */
+  tableau: TableauId | null
 }
+
+/** Les cinq ambiances (decision de Gauthier du 3 novembre 2026). */
+export type ThemeId = 'clair' | 'nuit' | 'vif' | 'ocean' | 'foret'
+
+/** Les quatre tableaux de bord de /travail. */
+export type TableauId = 'complet' | 'essentiel' | 'progres' | 'semaine'
 
 /** Rappel de travail par email (migration 0017), ecrit par le serveur seul. */
 export interface Rappel {

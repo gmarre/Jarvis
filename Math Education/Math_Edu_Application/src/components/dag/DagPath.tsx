@@ -87,7 +87,7 @@ function StepDot({ step }: { step: PathStep }) {
     <span
       aria-hidden
       className={cn(
-        'z-10 -ml-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-[3px] border-white',
+        'z-10 -ml-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-[3px] border-surface',
         step.isTarget && 'border-2 border-ink bg-surface',
       )}
       style={
@@ -104,14 +104,14 @@ function StepCard({ step, onStart }: { step: PathStep; onStart?: (skillId: strin
 
   if (step.isTarget) {
     return (
-      <div className="flex min-w-0 flex-1 items-center justify-between gap-4 rounded-card bg-ink px-4 py-4">
+      <div className="flex min-w-0 flex-1 items-center justify-between gap-4 rounded-card bg-hero px-4 py-4">
         <div className="min-w-0">
-          <p className="break-words text-sm font-semibold leading-snug text-white">{skill.label}</p>
+          <p className="break-words text-sm font-semibold leading-snug text-on-hero">{skill.label}</p>
           <p className="text-[11.5px] leading-relaxed text-ink-faint">
             Ton objectif · niveau <Level value={skill.school_level} />
           </p>
         </div>
-        <span className="shrink-0 text-[11px] font-semibold text-accent-300">OBJECTIF</span>
+        <span className="shrink-0 text-[11px] font-semibold text-on-hero-soft">OBJECTIF</span>
       </div>
     )
   }

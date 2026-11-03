@@ -262,6 +262,8 @@ function buildLeaProfile(now: Date): Profile {
     chemins_choisis: [],
     rythme_jours: 3,
     jours_travail: [],
+    theme: null,
+    tableau: null,
   }
 }
 
@@ -286,6 +288,8 @@ export const profMarcProfile: Profile = {
   chemins_choisis: [],
   rythme_jours: 3,
   jours_travail: [],
+  theme: null,
+  tableau: null,
 }
 
 export interface MockSnapshot {

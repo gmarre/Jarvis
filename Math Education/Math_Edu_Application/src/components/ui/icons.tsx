@@ -43,6 +43,16 @@ export const IconSearch = (props: IconProps) => (
   </Icon>
 )
 
+/** Apparence (sprint C9) : une palette de peintre, l'ambiance et le tableau de bord. */
+export const IconPalette = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6h2a4.1 4.1 0 0 0 4.1-4.1C20.5 6.9 16.7 3.5 12 3.5Z" />
+    <circle cx="7.8" cy="11.2" r="1" fill="currentColor" />
+    <circle cx="10.4" cy="7.4" r="1" fill="currentColor" />
+    <circle cx="15" cy="7.6" r="1" fill="currentColor" />
+  </Icon>
+)
+
 /** Mon parcours : trois noeuds relies, le DAG en miniature. */
 export const IconPath = (props: IconProps) => (
   <Icon {...props}>

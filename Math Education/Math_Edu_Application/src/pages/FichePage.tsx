@@ -40,7 +40,8 @@ export default function FichePage() {
   }
 
   return (
-    <div className="min-h-full bg-canvas print:bg-white">
+    // Toujours en clair, quelle que soit l'ambiance : la fiche est faite pour le papier.
+    <div data-theme="clair" className="min-h-full bg-canvas text-ink print:bg-white">
       <div className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-divider bg-surface px-4 py-3 print:hidden sm:px-6">
         <Link
           to={`/cartes/${carte.id}`}

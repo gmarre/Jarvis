@@ -149,7 +149,10 @@ export default function LoginPage() {
       {/* Colonne d'accroche : bandeau en haut sur mobile, colonne a gauche en
           desktop. La photo est un decor ; le voile bleu garantit la lisibilite
           du texte blanc, quelle que soit la photo. */}
-      <aside className="relative flex h-[200px] shrink-0 flex-col justify-between overflow-hidden bg-accent p-5 lg:h-auto lg:w-[46%] lg:max-w-[560px] lg:p-10">
+      <aside
+        // Photo voilee de bleu, texte blanc : toujours dans l'ambiance claire.
+        data-theme="clair"
+        className="relative flex h-[200px] shrink-0 flex-col justify-between overflow-hidden bg-accent p-5 lg:h-auto lg:w-[46%] lg:max-w-[560px] lg:p-10">
         <img
           src="/images/connexion.webp"
           alt="Des collégiens travaillent leurs mathématiques sur un cahier, à côté d'un téléphone qui affiche leur progression."

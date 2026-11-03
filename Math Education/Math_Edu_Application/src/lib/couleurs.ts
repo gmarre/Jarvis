@@ -1,40 +1,34 @@
 // Couleurs pour les rendus qui ne passent pas par une classe Tailwind
-// (traits SVG du graphe, branches des cartes mentales, dégradé conique).
+// (traits SVG du graphe, branches des cartes mentales, degrade conique).
 //
-// Miroir exact des jetons de tailwind.config.js : une couleur changée là-bas
-// se change ici, sinon le graphe garderait l'ancienne palette (c'est arrivé
-// lors du passage de l'indigo au bleu du logo, le 19 octobre 2026).
+// Depuis le sprint C9, ce ne sont plus des #hex mais des references aux
+// variables de styles/themes.css : le graphe suit l'ambiance choisie sans etre
+// redessine par React, et une couleur ne se change plus qu'a un seul endroit.
+// Une variable CSS marche dans un attribut SVG (fill, stroke, stop-color) :
+// verifie dans Chromium, donc dans la WebView Android, le 3 novembre 2026.
+
+const c = (nom: string) => `rgb(var(--c-${nom}))`
 
 export const COULEURS = {
-  ink: '#0F172A',
-  accent: '#0265C8',
-  accent700: '#034A8F',
-  mastered: '#10B981',
-  progress: '#F59E0B',
-  locked200: '#CBD5E1',
-  wrong: '#EF4444',
-  line: '#E2E0D9',
-  divider: '#EDEAE3',
-  surface: '#FFFFFF',
-  inkFaint: '#94A3B8',
-  accent50: '#EAF3FC',
-  racine: '#C2410C',
-  solHaut: '#F3E9DC',
-  solBas: '#E4D2BC',
-  ciel: '#EEF5FD',
+  ink: c('ink'),
+  accent: c('accent'),
+  accent700: c('accent-700'),
+  mastered: c('mastered'),
+  progress: c('progress'),
+  locked200: c('locked-200'),
+  wrong: c('wrong'),
+  line: c('line'),
+  divider: c('divider'),
+  surface: c('surface'),
+  inkFaint: c('ink-faint'),
+  accent50: c('accent-50'),
+  racine: c('racine'),
+  solHaut: c('sol-haut'),
+  solBas: c('sol-bas'),
+  ciel: c('ciel'),
 } as const
 
-/** Une couleur par domaine (graphe v2, sprint C7), miroir de `domaine` dans tailwind.config.js. */
-export const COULEURS_DOMAINES: Record<string, string> = {
-  A: '#2B8FE0',
-  B: '#2F5BD8',
-  C: '#7048E8',
-  D: '#0FA3B1',
-  E: '#F07B2B',
-  F: '#A142D9',
-  G: '#E5484D',
-  J: '#D6409F',
-  K: '#6FA319',
-  L: '#A0673A',
-  P: '#C99A06',
-}
+/** Une couleur par domaine (graphe v2, sprint C7), `domaine` de themes.css. */
+export const COULEURS_DOMAINES: Record<string, string> = Object.fromEntries(
+  ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'J', 'K', 'L', 'P'].map((d) => [d, c(`domaine-${d}`)]),
+)

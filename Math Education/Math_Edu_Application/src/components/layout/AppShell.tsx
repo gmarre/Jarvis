@@ -6,6 +6,7 @@ import { initials } from '@/lib/format'
 import type { UserRole } from '@/types/domain'
 import { useRecette } from '@/state/recette'
 import { useSession } from '@/state/session'
+import { ReglageApparence } from './ReglageApparence'
 import { Avatar, Level } from '@/components/ui/Misc'
 import {
   IconCalendar,
@@ -149,10 +150,18 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
       </nav>
 
       <div className="flex min-w-0 flex-1 flex-col">
+        {/* Desktop : l'apparence en haut a droite (sprint C9), sur une barre a
+            elle pour ne jamais recouvrir les actions d'un en-tete de page. */}
+        {profile && (
+          <div className="hidden justify-end px-9 pt-4 lg:flex">
+            <ReglageApparence avecLibelle />
+          </div>
+        )}
         {/* En-tete mobile */}
         <header className="flex items-center justify-between border-b border-divider bg-surface px-5 py-3.5 lg:hidden">
           <Wordmark className="text-base" />
           <div className="flex items-center gap-1">
+            <ReglageApparence />
             {profile?.role === 'eleve' && (
               <Link
                 to="/recherche"

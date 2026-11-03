@@ -167,7 +167,7 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
                     <span
                       aria-hidden
                       className={cn(
-                        'grid h-7 w-7 shrink-0 place-items-center rounded-full text-white',
+                        'grid h-7 w-7 shrink-0 place-items-center rounded-full text-on-accent',
                         r.correction.isCorrect ? 'bg-mastered' : 'bg-progress',
                       )}
                     >

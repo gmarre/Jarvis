@@ -193,7 +193,7 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
             href={lien}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex min-h-[44px] items-center rounded-xl bg-accent px-4 text-[13px] font-semibold text-white hover:bg-accent-600"
+            className="inline-flex min-h-[44px] items-center rounded-xl bg-accent px-4 text-[13px] font-semibold text-on-accent hover:bg-accent-600"
           >
             Ouvrir la visio
           </a>

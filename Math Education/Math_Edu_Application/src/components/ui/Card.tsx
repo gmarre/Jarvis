@@ -10,7 +10,7 @@ type CardTone = 'default' | 'flat' | 'dark' | 'accent' | 'dashed'
 const TONES: Record<CardTone, string> = {
   default: 'bg-surface border border-line shadow-card',
   flat: 'bg-surface border border-line',
-  dark: 'bg-ink border border-ink',
+  dark: 'bg-hero border border-hero',
   accent: 'bg-accent-50 border border-accent-100',
   dashed: 'bg-surface border border-dashed border-locked-200',
 }
@@ -43,7 +43,7 @@ export function CardTitle({ children, action, className, invert }: CardTitleProp
       <h2
         className={cn(
           'font-display text-[17px] font-medium leading-tight',
-          invert ? 'text-white' : 'text-ink',
+          invert ? 'text-on-hero' : 'text-ink',
         )}
       >
         {children}

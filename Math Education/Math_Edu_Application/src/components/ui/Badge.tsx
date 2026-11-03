@@ -22,8 +22,8 @@ const TONES: Record<BadgeTone, string> = {
   locked: 'bg-locked-50 text-ink-subtle',
   accent: 'bg-accent-50 text-accent-700',
   neutral: 'bg-muted text-ink-subtle',
-  wrong: 'bg-red-50 text-wrong-600',
-  dark: 'bg-ink text-white',
+  wrong: 'bg-wrong-50 text-wrong-600',
+  dark: 'bg-ink text-on-ink',
 }
 
 const DOTS: Partial<Record<BadgeTone, string>> = {

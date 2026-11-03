@@ -77,7 +77,7 @@ function EtapesDuJour({ etapes }: { etapes: EtapeDuJour[] }) {
                   className={cn(
                     'inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] px-3.5 text-[12.5px] font-semibold transition',
                     etape.kind === 'defis'
-                      ? 'bg-accent text-white hover:bg-accent-600'
+                      ? 'bg-accent text-on-accent hover:bg-accent-600'
                       : 'border border-line text-ink-muted hover:bg-muted',
                   )}
                 >
@@ -316,7 +316,7 @@ function ControleForm({ avant, onFini }: { avant: ControlePrevu | null; onFini: 
                       <span
                         className={cn(
                           'shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold',
-                          coche ? 'bg-accent text-white' : 'bg-muted text-ink-muted',
+                          coche ? 'bg-accent text-on-accent' : 'bg-muted text-ink-muted',
                         )}
                       >
                         {coche ? 'Au contrôle' : 'Ajouter'}

@@ -66,8 +66,8 @@ export function AnswerInput({
               <span
                 className={cn(
                   'grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[12px] font-semibold uppercase leading-none',
-                  selected ? 'border-transparent bg-accent text-white' : 'border-line text-ink-faint',
-                  revealed && isExpected && 'border-transparent bg-mastered text-white',
+                  selected ? 'border-transparent bg-accent text-on-accent' : 'border-line text-ink-faint',
+                  revealed && isExpected && 'border-transparent bg-mastered text-on-accent',
                 )}
               >
                 {choice.key}
@@ -139,7 +139,7 @@ export function AnswerInput({
             revealed
               ? feedback === 'correct'
                 ? 'border-mastered bg-mastered-50'
-                : 'border-wrong bg-red-50'
+                : 'border-wrong bg-wrong-50'
               : 'border-line focus:border-accent focus:shadow-focus',
           )}
         />
@@ -173,6 +173,6 @@ function choiceTone(selected: boolean, isExpected: boolean, revealed: boolean): 
       : 'border-line bg-surface hover:bg-muted'
   }
   if (isExpected) return 'border-[1.5px] border-mastered bg-mastered-50'
-  if (selected) return 'border-[1.5px] border-wrong bg-red-50'
+  if (selected) return 'border-[1.5px] border-wrong bg-wrong-50'
   return 'border-line bg-surface opacity-60'
 }

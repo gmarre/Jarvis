@@ -157,7 +157,7 @@ function LigneCompetence({ skill }: { skill: Skill }) {
       </p>
       <div className="mt-2.5 flex flex-wrap gap-2">
         {defis > 0 && (
-          <Link to={`/defi/${skill.id}?controle=1`} className={`${action} bg-accent text-white hover:bg-accent-600`}>
+          <Link to={`/defi/${skill.id}?controle=1`} className={`${action} bg-accent text-on-accent hover:bg-accent-600`}>
             {defis} carte{defis > 1 ? 's' : ''} défi
           </Link>
         )}

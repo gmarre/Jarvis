@@ -29,7 +29,7 @@ export function LienVisio({ slotId }: { slotId: string }) {
       href={lien}
       target="_blank"
       rel="noreferrer noopener"
-      className="mb-2 flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent text-[13.5px] font-semibold text-white hover:bg-accent-600"
+      className="mb-2 flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent text-[13.5px] font-semibold text-on-accent hover:bg-accent-600"
     >
       <IconVideo size={16} />
       Rejoindre la visio

@@ -1,4 +1,4 @@
-import { Suspense, lazy, type ReactNode } from 'react'
+import { Suspense, lazy, useEffect, type ReactNode } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 import { LoadingScreen } from '@/components/ui/Misc'
@@ -6,6 +6,7 @@ import { ConsentementRefuse } from '@/components/compte/ConsentementRefuse'
 import { SyncErrorBanner } from '@/components/layout/SyncErrorBanner'
 import { isProfileComplete } from '@/data'
 import { travailBloque } from '@/lib/consentement'
+import { appliquerTheme, themeDe } from '@/lib/themes'
 import { useProgrammationNotifications } from '@/state/notifications'
 import { useSession } from '@/state/session'
 import type { UserRole } from '@/types/domain'
@@ -105,11 +106,25 @@ function ProgrammationNotifications() {
   return null
 }
 
+/**
+ * Ambiance du compte (sprint C9) : posee sur <html> des que le profil est la,
+ * et a chaque changement. Deconnecte, la derniere ambiance reste (index.html).
+ */
+function AmbianceDuCompte() {
+  const { session } = useSession()
+  const theme = session ? themeDe(session.profile) : null
+  useEffect(() => {
+    if (theme) appliquerTheme(theme)
+  }, [theme])
+  return null
+}
+
 export default function App() {
   return (
     <Suspense fallback={<LoadingScreen />}>
       <SyncErrorBanner />
       <ProgrammationNotifications />
+      <AmbianceDuCompte />
       <Routes>
         <Route path="/" element={<HomeRedirect />} />
         <Route path="/connexion" element={<LoginPage />} />

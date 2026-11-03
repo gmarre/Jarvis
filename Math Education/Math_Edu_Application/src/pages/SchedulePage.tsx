@@ -281,7 +281,7 @@ export default function SchedulePage() {
                         key={`${hour}-${day.toISOString()}`}
                         className={cn(
                           'flex flex-col gap-1.5 border-l border-divider p-1.5',
-                          rowIndex < hours.length - 1 && 'border-b border-[#F5F3EE]',
+                          rowIndex < hours.length - 1 && 'border-b border-divider/60',
                         )}
                         style={{ gridColumn: columnIndex + 2, gridRow: rowIndex + 1 }}
                       >
@@ -316,7 +316,7 @@ export default function SchedulePage() {
                       className={cn(
                         'w-14 shrink-0 rounded-xl border py-2.5 text-center transition',
                         isSelected
-                          ? 'border-transparent bg-accent text-white'
+                          ? 'border-transparent bg-accent text-on-accent'
                           : count === 0
                             ? 'border-transparent bg-muted text-ink-faint opacity-70'
                             : 'border-line bg-surface',
@@ -325,7 +325,7 @@ export default function SchedulePage() {
                       <span
                         className={cn(
                           'block text-[10.5px] capitalize',
-                          isSelected ? 'text-accent-200' : 'text-ink-faint',
+                          isSelected ? 'text-on-accent/80' : 'text-ink-faint',
                         )}
                       >
                         {formatWeekdayShort(day.toISOString())}
@@ -333,7 +333,7 @@ export default function SchedulePage() {
                       <span
                         className={cn(
                           'block text-[15px] font-semibold',
-                          isSelected ? 'text-white' : 'text-ink',
+                          isSelected ? 'text-on-accent' : 'text-ink',
                         )}
                       >
                         {day.getDate()}
@@ -526,7 +526,7 @@ function SlotCell({
 }) {
   if (item.isFull && !item.isBooked) {
     return (
-      <div className="flex min-h-[44px] flex-1 flex-col justify-center rounded-[10px] border border-dashed border-[#D7D3C8] bg-muted px-2.5 py-2">
+      <div className="flex min-h-[44px] flex-1 flex-col justify-center rounded-[10px] border border-dashed border-line bg-muted px-2.5 py-2">
         <p className="text-[12px] font-semibold leading-tight text-ink-faint">Complet</p>
         <p className="truncate text-[10.5px] text-ink-faint">{item.teacher.nom_court}</p>
       </div>
@@ -549,7 +549,7 @@ function SlotCell({
       <p
         className={cn(
           'truncate text-[12px] font-semibold leading-tight',
-          item.isBooked ? 'text-white' : 'text-ink',
+          item.isBooked ? 'text-on-accent' : 'text-ink',
         )}
       >
         {item.teacher.nom_court}
@@ -558,7 +558,7 @@ function SlotCell({
       <p
         className={cn(
           'truncate text-[10.5px] leading-relaxed',
-          item.isBooked ? 'text-accent-200' : 'text-ink-subtle',
+          item.isBooked ? 'text-on-accent/80' : 'text-ink-subtle',
         )}
       >
         {item.isBooked
@@ -586,7 +586,7 @@ function SlotRow({
         item.isBooked
           ? 'border-accent-100 bg-accent-50'
           : item.isFull
-            ? 'border-dashed border-[#D7D3C8] bg-canvas opacity-75'
+            ? 'border-dashed border-line bg-canvas opacity-75'
             : 'border-line bg-surface',
       )}
     >

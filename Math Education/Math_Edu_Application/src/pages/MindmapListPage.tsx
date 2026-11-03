@@ -114,7 +114,7 @@ export default function MindmapListPage() {
                 onClick={() => setDomaine(null)}
                 className={cn(
                   'min-h-[40px] rounded-full border px-3.5 text-[12.5px] font-semibold transition',
-                  domaine === null ? 'border-ink bg-ink text-white' : 'border-line bg-surface text-ink-muted hover:bg-muted',
+                  domaine === null ? 'border-ink bg-ink text-on-ink' : 'border-line bg-surface text-ink-muted hover:bg-muted',
                 )}
               >
                 Tous
@@ -128,7 +128,7 @@ export default function MindmapListPage() {
                   onClick={() => setDomaine(domaine === d ? null : d)}
                   className={cn(
                     'inline-flex min-h-[40px] items-center gap-2 rounded-full border px-3.5 text-[12.5px] font-semibold transition',
-                    domaine === d ? 'border-ink bg-ink text-white' : 'border-line bg-surface text-ink-muted hover:bg-muted',
+                    domaine === d ? 'border-ink bg-ink text-on-ink' : 'border-line bg-surface text-ink-muted hover:bg-muted',
                   )}
                 >
                   <span className="h-2 w-2 rounded-full" style={{ background: COULEURS_DOMAINES[d] }} aria-hidden />

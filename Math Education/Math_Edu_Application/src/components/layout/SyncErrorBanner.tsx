@@ -21,12 +21,12 @@ export function SyncErrorBanner() {
     <div
       role="alert"
       aria-live="assertive"
-      className="fixed inset-x-0 top-0 z-50 border-b border-wrong-600/30 bg-red-50 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))]"
+      className="fixed inset-x-0 top-0 z-50 border-b border-wrong-600/30 bg-wrong-50 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))]"
     >
       <div className="mx-auto flex w-full max-w-[1180px] items-start gap-3">
         <span
           aria-hidden
-          className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-wrong-600 text-[12px] font-bold leading-none text-white"
+          className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-wrong-600 text-[12px] font-bold leading-none text-on-accent"
         >
           !
         </span>
@@ -46,7 +46,7 @@ export function SyncErrorBanner() {
           type="button"
           onClick={dismissSyncError}
           aria-label="Masquer l'avertissement"
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-wrong-600 transition hover:bg-red-100"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-wrong-600 transition hover:bg-wrong-100"
         >
           <IconClose size={16} />
         </button>

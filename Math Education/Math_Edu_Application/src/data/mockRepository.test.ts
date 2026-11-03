@@ -170,6 +170,8 @@ describe('isProfileComplete', () => {
     chemins_choisis: [],
     rythme_jours: 3,
     jours_travail: [],
+    theme: null,
+    tableau: null,
   }
 
   it('accepte un eleve renseigne', () => {

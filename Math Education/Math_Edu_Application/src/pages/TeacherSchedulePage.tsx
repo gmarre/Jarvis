@@ -225,7 +225,7 @@ export default function TeacherSchedulePage() {
                     type="button"
                     onClick={() => removeStart(minutes)}
                     aria-label={`Retirer ${formatMinutes(minutes)}`}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-accent px-4 text-[12.5px] font-semibold text-white transition hover:bg-accent-600"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-accent px-4 text-[12.5px] font-semibold text-on-accent transition hover:bg-accent-600"
                   >
                     {formatMinutes(minutes)} – {formatMinutes(minutes + duree)}
                     <IconClose size={13} />

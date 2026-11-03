@@ -161,7 +161,7 @@ export function Notice({
       <span
         aria-hidden
         className={cn(
-          'mt-px grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full text-[11px] font-bold text-white',
+          'mt-px grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full text-[11px] font-bold text-on-accent',
           marks[tone],
         )}
       >

@@ -556,7 +556,7 @@ function TraceDot({ color }: { color: string }) {
   return (
     <span
       aria-hidden
-      className="absolute left-[-22px] top-1 h-3 w-3 rounded-full border-2 border-white"
+      className="absolute left-[-22px] top-1 h-3 w-3 rounded-full border-2 border-surface"
       style={{ background: color, boxShadow: `0 0 0 2px ${color}` }}
     />
   )

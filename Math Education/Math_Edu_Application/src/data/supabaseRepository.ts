@@ -88,6 +88,8 @@ interface LigneProfil {
   chemins_choisis?: string[] | null
   rythme_jours?: number | null
   jours_travail?: number[] | null
+  theme?: Profile['theme']
+  tableau?: Profile['tableau']
 }
 
 function versProfil(ligne: LigneProfil): Profile {
@@ -116,6 +118,9 @@ function versProfil(ligne: LigneProfil): Profile {
     // Absentes tant que la migration 0017 n'est pas appliquee.
     rythme_jours: ligne.rythme_jours ?? 3,
     jours_travail: ligne.jours_travail ?? [],
+    // Absentes tant que la migration 0037 n'est pas appliquee.
+    theme: ligne.theme ?? null,
+    tableau: ligne.tableau ?? null,
   }
 }
 
@@ -579,6 +584,8 @@ export const supabaseRepository: DataRepository = {
       'chemins_choisis',
       'rythme_jours',
       'jours_travail',
+      'theme',
+      'tableau',
     ] as const
 
     for (const champ of autorisees) {

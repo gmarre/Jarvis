@@ -11,10 +11,10 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'dark' | 'disabl
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-white hover:bg-accent-600 active:bg-accent-700',
+  primary: 'bg-accent text-on-accent hover:bg-accent-600 active:bg-accent-700',
   secondary: 'bg-surface border border-line text-ink hover:bg-muted',
   ghost: 'bg-transparent text-ink-muted hover:bg-muted',
-  dark: 'bg-ink text-white hover:bg-ink-soft',
+  dark: 'bg-ink text-on-ink hover:bg-ink-soft',
   disabled: 'bg-muted text-ink-faint cursor-not-allowed',
 }
 

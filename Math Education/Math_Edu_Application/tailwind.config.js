@@ -1,120 +1,121 @@
 /** @type {import('tailwindcss').Config} */
 
+/** Une couleur d'ambiance : canaux r g b de themes.css, opacite de Tailwind. */
+const v = (nom) => `rgb(var(--c-${nom}) / <alpha-value>)`
+
 // Direction artistique "Studio Clair" (cf. Brief_Design_MVP.md et maquettes
-// Claude Design). Regle de fond : la couleur porte un etat de maitrise, jamais
-// une decoration. Toute nouvelle couleur doit se justifier ici avant d'arriver
-// dans un composant.
+// Claude Design), declinee en cinq ambiances depuis le sprint C9.
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      // Toutes les couleurs viennent de src/styles/themes.css, une valeur par
+      // ambiance (sprint C9) : jamais de #hex ici. Regle de fond inchangee :
+      // la couleur porte un etat de maitrise, jamais une decoration ; toute
+      // nouvelle couleur se justifie dans themes.css, dans les cinq ambiances.
       colors: {
         // Fonds et surfaces
-        canvas: '#FAFAF8', // fond d'application
-        surface: '#FFFFFF', // cartes, panneaux
-        muted: '#F1F0EC', // fond secondaire, boutons neutres
-        line: '#E2E0D9', // bordure de carte
-        divider: '#EDEAE3', // separateur interne, plus discret
+        canvas: v('canvas'), // fond d'application
+        surface: v('surface'), // cartes, panneaux
+        muted: v('muted'), // fond secondaire, boutons neutres
+        line: v('line'), // bordure de carte
+        divider: v('divider'), // separateur interne, plus discret
 
-        // Encre
+        // Encre, et le texte pose sur un fond d'encre (pastille choisie)
         ink: {
-          DEFAULT: '#0F172A', // titres, texte fort
-          soft: '#334155',
-          muted: '#475569', // corps de texte
-          subtle: '#64748B', // texte secondaire
-          faint: '#94A3B8', // meta, legendes
+          DEFAULT: v('ink'), // titres, texte fort
+          soft: v('ink-soft'),
+          muted: v('ink-muted'), // corps de texte
+          subtle: v('ink-subtle'), // texte secondaire
+          faint: v('ink-faint'), // meta, legendes (4,5 au moins depuis C9)
         },
+        'on-ink': v('on-ink'),
 
-        // Accent produit : le bleu du logo (#0265C8), adopte le 19 octobre
-        // 2026 a la place de l'indigo #6366F1. Contrastes : blanc sur accent
-        // 5,7 ; accent sur canvas 5,4 ; accent-700 sur accent-50 7,9 (AA).
-        // L'orange, le jaune, le vert et le bleu ciel du logo ne servent qu'en
-        // decor (jetons brand) : aucun n'atteint 4,5 sur fond blanc.
+        // Accent produit : le bleu du logo en Racine clair. `on-accent` est le
+        // texte pose sur l'accent (blanc, ou fonce en Nuit).
         accent: {
-          50: '#EAF3FC',
-          100: '#D3E5F8',
-          200: '#A9CDF1',
-          300: '#5C9FE2',
-          DEFAULT: '#0265C8',
-          600: '#0257AD',
-          700: '#034A8F',
+          50: v('accent-50'),
+          100: v('accent-100'),
+          200: v('accent-200'),
+          300: v('accent-300'),
+          DEFAULT: v('accent'),
+          600: v('accent-600'),
+          700: v('accent-700'),
+        },
+        'on-accent': v('on-accent'),
+
+        // Carte mise en avant (priorite du jour) : fond fonce dans chaque ambiance.
+        hero: v('hero'),
+        'on-hero': {
+          DEFAULT: v('on-hero'),
+          soft: v('on-hero-soft'),
         },
 
         // Couleurs du logo, decor seulement (jamais pour du texte).
         brand: {
-          pi: '#F8B810',
-          vert: '#91D94F',
-          orange: '#FC7243',
-          ciel: '#88D0F8',
-          jaune: '#FCD05A',
+          pi: v('brand-pi'),
+          vert: v('brand-vert'),
+          orange: v('brand-orange'),
+          ciel: v('brand-ciel'),
+          jaune: v('brand-jaune'),
         },
 
         // Etats de maitrise : le coeur du langage visuel
         mastered: {
-          50: '#ECFDF5',
-          200: '#A7F3D0',
-          DEFAULT: '#10B981',
-          700: '#047857',
-          900: '#065F46',
+          50: v('mastered-50'),
+          200: v('mastered-200'),
+          DEFAULT: v('mastered'),
+          700: v('mastered-700'),
+          900: v('mastered-900'),
         },
         progress: {
-          50: '#FFFBEB',
-          200: '#FDE68A',
-          DEFAULT: '#F59E0B',
-          700: '#B45309',
-          900: '#92400E',
+          50: v('progress-50'),
+          200: v('progress-200'),
+          DEFAULT: v('progress'),
+          700: v('progress-700'),
+          900: v('progress-900'),
         },
         locked: {
-          50: '#F8FAFC',
-          200: '#CBD5E1',
-          DEFAULT: '#94A3B8',
+          50: v('locked-50'),
+          200: v('locked-200'),
+          DEFAULT: v('locked'),
         },
         wrong: {
-          DEFAULT: '#EF4444',
-          600: '#DC2626',
+          50: v('wrong-50'),
+          100: v('wrong-100'),
+          DEFAULT: v('wrong'),
+          600: v('wrong-600'),
         },
 
         // Graphe v2 (sprint C7) : une couleur par domaine, l'orange des
-        // racines (prerequis allumes), la terre et le ciel de l'arbre. Miroir
-        // dans lib/couleurs.ts pour le SVG.
-        domaine: {
-          A: '#2B8FE0',
-          B: '#2F5BD8',
-          C: '#7048E8',
-          D: '#0FA3B1',
-          E: '#F07B2B',
-          F: '#A142D9',
-          G: '#E5484D',
-          J: '#D6409F',
-          K: '#6FA319',
-          L: '#A0673A',
-          P: '#C99A06',
-        },
+        // racines, la terre et le ciel de l'arbre.
+        domaine: Object.fromEntries(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'J', 'K', 'L', 'P'].map((d) => [d, v(`domaine-${d}`)])),
         racine: {
-          50: '#FFF1E8',
-          DEFAULT: '#C2410C',
+          50: v('racine-50'),
+          DEFAULT: v('racine'),
         },
         sol: {
-          haut: '#F3E9DC',
-          bas: '#E4D2BC',
+          haut: v('sol-haut'),
+          bas: v('sol-bas'),
         },
-        ciel: '#EEF5FD',
+        ciel: v('ciel'),
       },
       fontFamily: {
-        // Titres : serif douce. UI et corps de texte : Inter.
-        display: ['Fraunces Variable', 'Fraunces', 'Georgia', 'serif'],
-        sans: ['Inter Variable', 'Inter', 'system-ui', 'sans-serif'],
+        // Titres : serif douce ; UI et corps : Inter. Vif et colore passe a
+        // des polices rondes (Fredoka, Nunito) : themes.css.
+        display: ['var(--font-display)'],
+        sans: ['var(--font-sans)'],
         mono: ['ui-monospace', 'Menlo', 'monospace'],
       },
       borderRadius: {
-        card: '16px',
-        panel: '18px',
+        card: 'var(--radius-card)',
+        panel: 'var(--radius-panel)',
       },
       boxShadow: {
         card: '0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.04)',
         panel: '0 1px 2px rgba(15,23,42,.04), 0 12px 32px rgba(15,23,42,.05)',
-        focus: '0 0 0 4px rgba(2,101,200,.14)',
-        accent: '0 8px 22px rgba(2,101,200,.16)',
+        focus: '0 0 0 4px rgb(var(--c-accent) / .14)',
+        accent: '0 8px 22px rgb(var(--c-accent) / .16)',
       },
       keyframes: {
         'fade-up': {

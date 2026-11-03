@@ -160,7 +160,7 @@ function OngletsParcours({ onglet, onChange }: { onglet: Onglet; onChange: (ongl
           onClick={() => onChange(valeur)}
           className={cn(
             'min-h-[44px] flex-1 whitespace-nowrap rounded-[9px] px-3 text-[13px] font-semibold transition sm:px-4',
-            onglet === valeur ? 'bg-ink text-white' : 'text-ink-muted hover:bg-muted',
+            onglet === valeur ? 'bg-ink text-on-ink' : 'text-ink-muted hover:bg-muted',
           )}
         >
           <span className="sm:hidden">{court}</span>

@@ -145,6 +145,8 @@ function profileFromSignUp(input: SignUpInput): Profile {
     chemins_choisis: [],
     rythme_jours: 3,
     jours_travail: [],
+    theme: null,
+    tableau: null,
   }
 }
 
