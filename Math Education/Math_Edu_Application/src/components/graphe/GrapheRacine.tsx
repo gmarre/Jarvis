@@ -325,6 +325,29 @@ function BoutonZoom({ label, onClick, children }: { label: string; onClick: () =
   )
 }
 
+/**
+ * Un ciel etoile, visible seulement en Nuit (--etoiles vaut 1 dans cette
+ * ambiance, 0 ailleurs, themes.css) comme sur la maquette C9. Positions fixes,
+ * pour que le dessin ne bouge pas d'un affichage a l'autre.
+ */
+function Etoiles({ x, y, largeur, hauteur }: { x: number; y: number; largeur: number; hauteur: number }) {
+  const nombre = Math.min(90, Math.round((largeur * hauteur) / 9000))
+  return (
+    <g aria-hidden style={{ opacity: 'var(--etoiles)' }}>
+      {Array.from({ length: nombre }, (_, i) => (
+        <circle
+          key={i}
+          cx={x + (((i * 9733) % 1000) / 1000) * largeur}
+          cy={y + (((i * 6151) % 1000) / 1000) * hauteur}
+          r={i % 5 === 0 ? 1.6 : 1}
+          fill="#FFFFFF"
+          opacity={0.25 + (i % 4) * 0.12}
+        />
+      ))}
+    </g>
+  )
+}
+
 /** Anneaux et secteurs, colonnes et lignes, ou terre et ciel : le fond de chaque dessin. */
 function Decor({ placement, rangClasse }: { placement: Placement; rangClasse: number }) {
   const { decor } = placement
@@ -335,6 +358,7 @@ function Decor({ placement, rangClasse }: { placement: Placement; rangClasse: nu
     const rMax = decor.rayonExterieur + 18
     return (
       <g>
+        <Etoiles x={-rMax - 60} y={-rMax - 60} largeur={2 * rMax + 120} hauteur={2 * rMax + 120} />
         {decor.anneaux.map(({ rang, r }) => (
           <g key={rang}>
             <circle
@@ -416,6 +440,7 @@ function Decor({ placement, rangClasse }: { placement: Placement; rangClasse: nu
         </linearGradient>
       </defs>
       <rect x={decor.gauche} y={decor.haut} width={largeur} height={decor.sol - decor.haut} fill={COULEURS.ciel} />
+      <Etoiles x={decor.gauche} y={decor.haut} largeur={largeur} hauteur={decor.sol - decor.haut} />
       <rect x={decor.gauche} y={decor.sol} width={largeur} height={decor.bas - decor.sol} fill="url(#graphe-sol)" />
       <line x1={decor.gauche} x2={decor.droite} y1={decor.sol} y2={decor.sol} stroke={COULEURS.racine} strokeWidth={1.4} opacity={0.55} />
       {decor.etages.map(({ rang, y }) => (

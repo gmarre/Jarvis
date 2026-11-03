@@ -9,6 +9,14 @@
  * Tailwind marchent : bg-accent/10 devient rgb(var(--c-accent) / 0.1). Le
  * #hex est rappele en commentaire.
  *
+ * Le bouton du bandeau (hero-btn), ses pastilles (deco-*), la flamme de la
+ * serie et les arrondis (--radius-*) reprennent les maquettes validees : sans
+ * eux, Racine clair, Ocean et Foret ne se distinguaient presque pas (Gauthier,
+ * 3 novembre 2026, « je ne trouve pas de differences »). La navigation (nav-*)
+ * suit la maquette, sur la surface ; ses jetons a part permettent de la
+ * colorer un jour sans toucher aux composants. --nav-logo-* choisit le
+ * symbole du logo selon que la navigation est claire ou foncee.
+ *
  * L'ambiance s'applique a tout element qui porte data-theme : <html> pour
  * l'application, une vignette d'apercu, ou la fiche a imprimer (toujours en
  * clair, faite pour le papier).
@@ -18,6 +26,7 @@
 :root,
 [data-theme='clair'] {
   color-scheme: light;
+  --etoiles: 0;
   --c-canvas: 250 250 248; /* #FAFAF8 */
   --c-surface: 255 255 255; /* #FFFFFF */
   --c-muted: 241 240 236; /* #F1F0EC */
@@ -78,15 +87,31 @@
   --c-sol-haut: 243 233 220; /* #F3E9DC */
   --c-sol-bas: 228 210 188; /* #E4D2BC */
   --c-ciel: 238 245 253; /* #EEF5FD */
+  --c-nav: 255 255 255; /* #FFFFFF */
+  --c-nav-ink: 15 23 42; /* #0F172A */
+  --c-nav-ink-soft: 71 85 105; /* #475569 */
+  --c-nav-line: 226 224 217; /* #E2E0D9 */
+  --c-nav-active: 234 243 252; /* #EAF3FC */
+  --c-nav-active-ink: 3 74 143; /* #034A8F */
+  --c-hero-btn: 255 255 255; /* #FFFFFF */
+  --c-on-hero-btn: 15 23 42; /* #0F172A */
+  --c-deco-1: 30 42 68; /* #1E2A44 */
+  --c-deco-2: 248 184 16; /* #F8B810 */
+  --c-flamme: 252 114 67; /* #FC7243 */
+  --c-flamme-50: 255 241 232; /* #FFF1E8 */
+  --nav-logo-clair: block;
+  --nav-logo-fonce: none;
   --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
   --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --radius-card: 16px;
   --radius-panel: 18px;
+  --radius-btn: 12px;
 }
 
 /* Nuit : bleu nuit, couleurs eclaircies pour rester lisibles sur fond sombre */
 [data-theme='nuit'] {
   color-scheme: dark;
+  --etoiles: 1;
   --c-canvas: 13 19 32; /* #0D1320 */
   --c-surface: 21 28 44; /* #151C2C */
   --c-muted: 31 40 57; /* #1F2839 */
@@ -147,15 +172,31 @@
   --c-sol-haut: 42 35 32; /* #2A2320 */
   --c-sol-bas: 58 46 37; /* #3A2E25 */
   --c-ciel: 15 26 46; /* #0F1A2E */
+  --c-nav: 21 28 44; /* #151C2C */
+  --c-nav-ink: 238 242 248; /* #EEF2F8 */
+  --c-nav-ink-soft: 182 194 211; /* #B6C2D3 */
+  --c-nav-line: 42 52 71; /* #2A3447 */
+  --c-nav-active: 22 39 63; /* #16273F */
+  --c-nav-active-ink: 168 208 250; /* #A8D0FA */
+  --c-hero-btn: 91 168 245; /* #5BA8F5 */
+  --c-on-hero-btn: 7 17 31; /* #07111F */
+  --c-deco-1: 34 64 107; /* #22406B */
+  --c-deco-2: 245 211 107; /* #F5D36B */
+  --c-flamme: 255 138 91; /* #FF8A5B */
+  --c-flamme-50: 51 32 26; /* #33201A */
+  --nav-logo-clair: none;
+  --nav-logo-fonce: block;
   --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
   --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --radius-card: 16px;
   --radius-panel: 18px;
+  --radius-btn: 12px;
 }
 
 /* Vif et colore (CP a CM2) : creme ensoleille, violet, polices rondes, coins plus arrondis */
 [data-theme='vif'] {
   color-scheme: light;
+  --etoiles: 0;
   --c-canvas: 255 246 229; /* #FFF6E5 */
   --c-surface: 255 255 255; /* #FFFFFF */
   --c-muted: 255 235 199; /* #FFEBC7 */
@@ -216,15 +257,31 @@
   --c-sol-haut: 251 227 195; /* #FBE3C3 */
   --c-sol-bas: 242 207 158; /* #F2CF9E */
   --c-ciel: 255 240 212; /* #FFF0D4 */
+  --c-nav: 255 255 255; /* #FFFFFF */
+  --c-nav-ink: 36 22 74; /* #24164A */
+  --c-nav-ink-soft: 69 56 111; /* #45386F */
+  --c-nav-line: 242 215 166; /* #F2D7A6 */
+  --c-nav-active: 241 233 254; /* #F1E9FE */
+  --c-nav-active-ink: 91 33 182; /* #5B21B6 */
+  --c-hero-btn: 255 201 60; /* #FFC93C */
+  --c-on-hero-btn: 36 22 74; /* #24164A */
+  --c-deco-1: 255 122 69; /* #FF7A45 */
+  --c-deco-2: 145 217 79; /* #91D94F */
+  --c-flamme: 255 107 61; /* #FF6B3D */
+  --c-flamme-50: 255 228 214; /* #FFE4D6 */
+  --nav-logo-clair: block;
+  --nav-logo-fonce: none;
   --font-display: 'Fredoka Variable', 'Fredoka', 'Nunito Variable', sans-serif;
   --font-sans: 'Nunito Variable', 'Nunito', system-ui, sans-serif;
-  --radius-card: 22px;
-  --radius-panel: 24px;
+  --radius-card: 24px;
+  --radius-panel: 26px;
+  --radius-btn: 18px;
 }
 
 /* Ocean : bleu-vert doux, fond d eau claire */
 [data-theme='ocean'] {
   color-scheme: light;
+  --etoiles: 0;
   --c-canvas: 239 247 249; /* #EFF7F9 */
   --c-surface: 255 255 255; /* #FFFFFF */
   --c-muted: 223 239 243; /* #DFEFF3 */
@@ -285,15 +342,31 @@
   --c-sol-haut: 220 235 232; /* #DCEBE8 */
   --c-sol-bas: 194 218 214; /* #C2DAD6 */
   --c-ciel: 230 243 248; /* #E6F3F8 */
+  --c-nav: 255 255 255; /* #FFFFFF */
+  --c-nav-ink: 10 42 53; /* #0A2A35 */
+  --c-nav-ink-soft: 47 86 100; /* #2F5664 */
+  --c-nav-line: 201 225 232; /* #C9E1E8 */
+  --c-nav-active: 224 242 246; /* #E0F2F6 */
+  --c-nav-active-ink: 21 94 117; /* #155E75 */
+  --c-hero-btn: 136 208 248; /* #88D0F8 */
+  --c-on-hero-btn: 10 42 53; /* #0A2A35 */
+  --c-deco-1: 20 82 103; /* #145267 */
+  --c-deco-2: 252 208 90; /* #FCD05A */
+  --c-flamme: 249 115 82; /* #F97352 */
+  --c-flamme-50: 253 235 230; /* #FDEBE6 */
+  --nav-logo-clair: block;
+  --nav-logo-fonce: none;
   --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
   --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --radius-card: 18px;
   --radius-panel: 20px;
+  --radius-btn: 14px;
 }
 
 /* Foret : vert pin et mousse, ambre en accent du decor */
 [data-theme='foret'] {
   color-scheme: light;
+  --etoiles: 0;
   --c-canvas: 243 245 238; /* #F3F5EE */
   --c-surface: 255 255 255; /* #FFFFFF */
   --c-muted: 230 235 221; /* #E6EBDD */
@@ -354,8 +427,23 @@
   --c-sol-haut: 234 223 201; /* #EADFC9 */
   --c-sol-bas: 214 195 162; /* #D6C3A2 */
   --c-ciel: 238 242 230; /* #EEF2E6 */
+  --c-nav: 255 255 255; /* #FFFFFF */
+  --c-nav-ink: 26 42 30; /* #1A2A1E */
+  --c-nav-ink-soft: 62 82 68; /* #3E5244 */
+  --c-nav-line: 211 219 198; /* #D3DBC6 */
+  --c-nav-active: 227 240 232; /* #E3F0E8 */
+  --c-nav-active-ink: 31 77 57; /* #1F4D39 */
+  --c-hero-btn: 233 196 106; /* #E9C46A */
+  --c-on-hero-btn: 26 42 30; /* #1A2A1E */
+  --c-deco-1: 47 84 64; /* #2F5440 */
+  --c-deco-2: 233 196 106; /* #E9C46A */
+  --c-flamme: 224 122 46; /* #E07A2E */
+  --c-flamme-50: 251 235 221; /* #FBEBDD */
+  --nav-logo-clair: block;
+  --nav-logo-fonce: none;
   --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
   --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --radius-card: 18px;
   --radius-panel: 20px;
+  --radius-btn: 14px;
 }

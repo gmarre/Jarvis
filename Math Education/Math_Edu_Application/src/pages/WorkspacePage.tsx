@@ -197,8 +197,11 @@ function PriorityCard({ plan }: { plan: ReturnType<typeof useDailyPlan> }) {
   if (!skill) return null
 
   return (
-    <Card tone="dark" className="animate-fade-up p-6 sm:p-7">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+    <Card tone="dark" className="relative animate-fade-up overflow-hidden p-6 sm:p-7">
+      {/* Deux pastilles de decor, aux couleurs de l'ambiance (maquettes C9). */}
+      <span aria-hidden className="absolute -right-8 -top-8 h-[120px] w-[120px] rounded-full bg-deco-1" />
+      <span aria-hidden className="absolute right-[60px] top-5 h-[18px] lg:right-[250px] lg:top-7 w-[18px] rounded-full bg-deco-2" />
+      <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-[600px]">
           <SectionLabel className="mb-2.5 text-on-hero-soft">
             Priorité du jour · lacune racine
@@ -220,7 +223,7 @@ function PriorityCard({ plan }: { plan: ReturnType<typeof useDailyPlan> }) {
         </div>
 
         <div className="flex shrink-0 flex-col gap-2.5">
-          <Button size="lg" onClick={() => navigate(`/exercice/${skill.id}`)}>
+          <Button variant="hero" size="lg" onClick={() => navigate(`/exercice/${skill.id}`)}>
             Commencer
           </Button>
           {/* Reviser par les defis plutot que par le cours (Gauthier, 2 novembre 2026). */}

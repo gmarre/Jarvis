@@ -11,7 +11,7 @@ import { useSession } from '@/state/session'
 // ne concerne que l'espace de travail de l'eleve. Le choix part sur le compte
 // (migration 0037) : le meme sur le telephone et l'ordinateur.
 
-export function ReglageApparence({ avecLibelle = false }: { avecLibelle?: boolean }) {
+export function ReglageApparence({ avecLibelle = false, surNav = false }: { avecLibelle?: boolean; surNav?: boolean }) {
   const { session, updateProfile } = useSession()
   const [ouvert, setOuvert] = useState(false)
   const zone = useRef<HTMLDivElement>(null)
@@ -47,9 +47,11 @@ export function ReglageApparence({ avecLibelle = false }: { avecLibelle?: boolea
         aria-label={avecLibelle ? undefined : 'Apparence'}
         onClick={() => setOuvert((o) => !o)}
         className={cn(
-          'flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl text-ink-muted transition-colors hover:bg-muted',
+          'flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl transition-colors',
+          // Dans l'en-tete du telephone, la navigation porte la couleur de l'ambiance.
+          surNav ? 'text-nav-ink-soft hover:bg-nav-active hover:text-nav-active-ink' : 'text-ink-muted hover:bg-muted',
           avecLibelle && 'border border-line bg-surface px-3.5 text-[13px] font-semibold',
-          ouvert && 'bg-muted',
+          ouvert && (surNav ? 'bg-nav-active text-nav-active-ink' : 'bg-muted'),
         )}
       >
         <IconPalette size={avecLibelle ? 18 : 21} />
@@ -91,7 +93,7 @@ export function ReglageApparence({ avecLibelle = false }: { avecLibelle?: boolea
                       <span className="flex gap-1">
                         <span className="h-3 w-3 rounded-full bg-accent" />
                         <span className="h-3 w-3 rounded-full bg-mastered" />
-                        <span className="h-3 w-3 rounded-full bg-progress" />
+                        <span className="h-3 w-3 rounded-full bg-flamme" />
                       </span>
                     </span>
                     <span className="mt-1.5 flex items-center gap-1 px-0.5 text-[12.5px] font-semibold text-ink">
@@ -122,7 +124,7 @@ export function ReglageApparence({ avecLibelle = false }: { avecLibelle?: boolea
                           aria-hidden
                           className={cn(
                             'h-[18px] w-[18px] shrink-0 rounded-full',
-                            actif ? 'border-[5px] border-accent' : 'border-2 border-locked-200',
+                            actif ? 'border-[5px] border-accent' : 'border-2 border-ink-subtle',
                           )}
                         />
                         <span>

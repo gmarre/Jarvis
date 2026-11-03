@@ -139,8 +139,8 @@ export function SerieCard({ className, compacte = false }: { className?: string;
   return (
     <Card className={cn(compacte ? 'p-4' : undefined, className)}>
       <div className="flex items-center gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-progress-50">
-          <IconStreak size={20} className={serie.jours > 0 ? 'text-progress' : 'text-ink-faint'} />
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-flamme-50">
+          <IconStreak size={20} className={serie.jours > 0 ? 'text-flamme' : 'text-ink-faint'} />
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-[15px] font-semibold leading-tight text-ink">{titre}</p>
@@ -154,7 +154,7 @@ export function SerieCard({ className, compacte = false }: { className?: string;
         <ol className="mt-4 grid grid-cols-7 gap-1.5" aria-label="Les 7 derniers jours">
           {jours.map((j, i) => (
             <li key={i} className="flex flex-col items-center gap-1.5">
-              <span aria-hidden className={cn('block h-8 w-full max-w-[28px] rounded-lg', j.travaille ? 'bg-progress' : 'bg-muted')} />
+              <span aria-hidden className={cn('block h-8 w-full max-w-[28px] rounded-lg', j.travaille ? 'bg-flamme' : 'bg-muted')} />
               <span className={cn('text-[11px] font-semibold', j.aujourdhui ? 'text-ink' : 'text-ink-subtle')}>
                 {j.lettre}
                 <span className="sr-only">{j.travaille ? ', travaillé' : ', pas travaillé'}</span>

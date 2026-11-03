@@ -67,9 +67,41 @@ function navFor(role: UserRole | undefined): NavItem[] {
 
 /**
  * Symbole du logo et nom. Sur fond fonce ou sur photo (`surFonce`), le symbole
- * garde ses racines blanches ; sur fond clair, elles passent en bleu.
+ * garde ses racines blanches ; sur fond clair, elles passent en bleu. Dans la
+ * navigation (`surNav`), c'est l'ambiance qui decide (--nav-logo-*, themes.css).
  */
-export function Wordmark({ className, surFonce = false }: { className?: string; surFonce?: boolean }) {
+export function Wordmark({
+  className,
+  surFonce = false,
+  surNav = false,
+}: {
+  className?: string
+  surFonce?: boolean
+  surNav?: boolean
+}) {
+  if (surNav) {
+    return (
+      <span className={cn('inline-flex items-center gap-2 font-display text-lg font-semibold leading-none text-nav-ink', className)}>
+        <img
+          src="/brand/racine-symbole-fond-clair.png"
+          alt=""
+          width={28}
+          height={28}
+          className="h-[1.6em] w-[1.6em] shrink-0"
+          style={{ display: 'var(--nav-logo-clair)' }}
+        />
+        <img
+          src="/brand/racine-symbole.png"
+          alt=""
+          width={28}
+          height={28}
+          className="h-[1.6em] w-[1.6em] shrink-0"
+          style={{ display: 'var(--nav-logo-fonce)' }}
+        />
+        Racine
+      </span>
+    )
+  }
   return (
     <span
       className={cn(
@@ -111,14 +143,14 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
       {/* Rail lateral, desktop uniquement */}
       <nav
         aria-label="Navigation principale"
-        className="hidden w-[232px] shrink-0 flex-col border-r border-divider bg-surface px-4 py-6 lg:flex"
+        className="hidden w-[232px] shrink-0 flex-col border-r border-nav-line bg-nav px-4 py-6 lg:flex"
       >
-        <Wordmark className="px-2.5 pb-6" />
+        <Wordmark surNav className="px-2.5 pb-6" />
         {profile?.role === 'eleve' && (
           // La recherche, a un geste de chaque ecran eleve (sprint C8).
           <Link
             to="/recherche"
-            className="mb-4 flex min-h-[44px] items-center gap-2.5 rounded-[10px] border border-line bg-canvas px-3 text-[13px] font-medium text-ink-faint transition hover:border-accent-200 hover:text-ink-muted"
+            className="mb-4 flex min-h-[44px] items-center gap-2.5 rounded-[10px] border border-nav-line px-3 text-[13px] font-medium text-nav-ink-soft transition hover:bg-nav-active hover:text-nav-active-ink"
           >
             <IconSearch size={17} />
             Rechercher
@@ -133,8 +165,8 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
                   cn(
                     'flex items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-[13.5px] transition-colors',
                     isActive
-                      ? 'bg-accent-50 font-semibold text-accent-700'
-                      : 'font-medium text-ink-muted hover:bg-muted',
+                      ? 'bg-nav-active font-semibold text-nav-active-ink'
+                      : 'font-medium text-nav-ink-soft hover:bg-nav-active/60 hover:text-nav-ink',
                   )
                 }
               >
@@ -144,7 +176,9 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
             </li>
           ))}
         </ul>
-        {railTop && <div className="mt-7 px-2.5">{railTop}</div>}
+        {/* Sur une carte : la navigation peut etre foncee, le contenu du rail
+            (filtres) garde les couleurs de la page. */}
+        {railTop && <div className="mt-7 rounded-card border border-divider bg-surface p-3.5">{railTop}</div>}
         <div className="flex-1" />
         {railBottom}
       </nav>
@@ -158,15 +192,15 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
           </div>
         )}
         {/* En-tete mobile */}
-        <header className="flex items-center justify-between border-b border-divider bg-surface px-5 py-3.5 lg:hidden">
-          <Wordmark className="text-base" />
+        <header className="flex items-center justify-between border-b border-nav-line bg-nav px-5 py-3.5 lg:hidden">
+          <Wordmark surNav className="text-base" />
           <div className="flex items-center gap-1">
-            <ReglageApparence />
+            <ReglageApparence surNav />
             {profile?.role === 'eleve' && (
               <Link
                 to="/recherche"
                 aria-label="Rechercher"
-                className="grid min-h-[44px] min-w-[44px] place-items-center rounded-xl text-ink-muted transition-colors hover:bg-muted"
+                className="grid min-h-[44px] min-w-[44px] place-items-center rounded-xl text-nav-ink-soft transition-colors hover:bg-nav-active hover:text-nav-active-ink"
               >
                 <IconSearch size={21} />
               </Link>
@@ -177,10 +211,10 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
               <Link
                 to="/profil"
                 aria-label="Mon profil"
-                className="-mr-1.5 flex min-h-[44px] items-center gap-2.5 rounded-xl px-1.5 transition-colors hover:bg-muted"
+                className="-mr-1.5 flex min-h-[44px] items-center gap-2.5 rounded-xl px-1.5 transition-colors hover:bg-nav-active"
               >
                 {profile.niveau_scolaire && (
-                  <span className="rounded-[10px] border border-line px-2.5 py-1.5 text-xs font-semibold text-ink-muted">
+                  <span className="rounded-[10px] border border-nav-line px-2.5 py-1.5 text-xs font-semibold text-nav-ink-soft">
                     <Level value={profile.niveau_scolaire} />
                   </span>
                 )}
@@ -195,7 +229,7 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
         {/* Barre du bas, mobile uniquement */}
         <nav
           aria-label="Navigation principale"
-          className="fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-divider bg-surface px-2 pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5 lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-nav-line bg-nav px-2 pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5 lg:hidden"
         >
           {nav.map((item) => {
             const isActive = current?.to === item.to
@@ -206,11 +240,13 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
                   'flex min-h-[52px] w-full max-w-[76px] flex-col items-center justify-center gap-1.5 rounded-xl transition-colors',
-                  isActive ? 'text-accent-700' : 'text-ink-faint',
+                  isActive ? 'text-accent' : 'text-ink-subtle',
                 )}
               >
+                {/* Le trait des maquettes C9 : a l'accent sur l'onglet courant. */}
+                <span aria-hidden className={cn('block h-1 w-[22px] rounded', isActive ? 'bg-accent' : 'bg-locked-200')} />
                 <item.icon size={21} strokeWidth={isActive ? 2 : 1.6} />
-                <span className={cn('text-[10.5px] leading-none', isActive ? 'font-semibold' : 'font-medium')}>
+                <span className={cn('text-[10.5px] leading-none', isActive ? 'font-bold' : 'font-semibold')}>
                   {item.shortLabel}
                 </span>
               </NavLink>
@@ -253,7 +289,7 @@ export function StreakCard({
   return (
     <div className="rounded-card border border-divider bg-canvas p-3.5">
       <div className="mb-1 flex items-center gap-2 text-[12.5px] font-semibold leading-snug text-ink">
-        <IconStreak size={16} className={days > 0 ? 'text-progress' : 'text-ink-faint'} />
+        <IconStreak size={16} className={days > 0 ? 'text-flamme' : 'text-ink-faint'} />
         {titre}
       </div>
       <p className="text-[11.5px] leading-relaxed text-ink-subtle">{message}</p>

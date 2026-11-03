@@ -50,6 +50,23 @@ export default {
           DEFAULT: v('on-hero'),
           soft: v('on-hero-soft'),
         },
+        'hero-btn': v('hero-btn'),
+        'on-hero-btn': v('on-hero-btn'),
+        deco: { 1: v('deco-1'), 2: v('deco-2') },
+
+        // Serie de jours : la flamme, orange dans chaque ambiance (maquettes C9).
+        flamme: { 50: v('flamme-50'), DEFAULT: v('flamme') },
+
+        // Navigation (rail, en-tete et barre du bas), sur la surface comme
+        // dans les maquettes ; des jetons a part pour pouvoir la colorer.
+        nav: {
+          DEFAULT: v('nav'),
+          ink: v('nav-ink'),
+          'ink-soft': v('nav-ink-soft'),
+          line: v('nav-line'),
+          active: v('nav-active'),
+          'active-ink': v('nav-active-ink'),
+        },
 
         // Couleurs du logo, decor seulement (jamais pour du texte).
         brand: {
@@ -110,6 +127,7 @@ export default {
       borderRadius: {
         card: 'var(--radius-card)',
         panel: 'var(--radius-panel)',
+        btn: 'var(--radius-btn)',
       },
       boxShadow: {
         card: '0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.04)',

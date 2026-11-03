@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn'
 // Hauteur minimale 44px sur toutes les variantes : le public commence a 6 ans,
 // on ne descend jamais sous la cible tactile recommandee.
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'dark' | 'disabled'
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'dark' | 'hero' | 'disabled'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const VARIANTS: Record<ButtonVariant, string> = {
@@ -15,13 +15,17 @@ const VARIANTS: Record<ButtonVariant, string> = {
   secondary: 'bg-surface border border-line text-ink hover:bg-muted',
   ghost: 'bg-transparent text-ink-muted hover:bg-muted',
   dark: 'bg-ink text-on-ink hover:bg-ink-soft',
+  // Bouton principal d'un bandeau (fond hero) : sa couleur change avec l'ambiance.
+  hero: 'bg-hero-btn text-on-hero-btn hover:bg-hero-btn/90 active:bg-hero-btn/80',
   disabled: 'bg-muted text-ink-faint cursor-not-allowed',
 }
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'min-h-[40px] px-4 text-[12.5px] rounded-[10px]',
-  md: 'min-h-[44px] px-5 text-[13.5px] rounded-xl',
-  lg: 'min-h-[52px] px-7 text-[15px] rounded-[14px]',
+  // Arrondi de l'ambiance (--radius-btn, themes.css) : 10, 12 et 14 px en
+  // Racine clair, plus rond en Vif et colore.
+  sm: 'min-h-[40px] px-4 text-[12.5px] rounded-[calc(var(--radius-btn)-2px)]',
+  md: 'min-h-[44px] px-5 text-[13.5px] rounded-btn',
+  lg: 'min-h-[52px] px-7 text-[15px] rounded-[calc(var(--radius-btn)+2px)]',
 }
 
 const BASE =
