@@ -5,7 +5,10 @@
 // d'exercice.
 //
 // Une serie qui pardonne (etude engagement, sprint 2 point 8) : un jour manque
-// ne la rompt pas, deux jours manques d'affilee la terminent, sans message.
+// ne la rompt pas, deux jours manques d'affilee la terminent. Depuis le sprint
+// C9 (decision de Gauthier du 2 novembre 2026), une notification previent le
+// jour ou elle est en jeu et propose de la relancer le lendemain
+// (lib/notificationsTelephone.ts) ; l'ecran, lui, ne menace toujours pas.
 // Une serie cassee fait decrocher a comportement egal (Silverman et Barasch,
 // 2023), et une habitude survit a un oubli (Lally et al., 2010). Pas de
 // mecanique punitive (recommandations CNIL pour les mineurs).

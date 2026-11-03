@@ -24,6 +24,7 @@ export function prevuesPourSession(session: Session, journeeFaite: boolean, heur
     controles,
     journeeFaite,
     maintenant: new Date(),
+    datesTravail: session.attempts.map((a) => a.created_at),
   })
 }
 

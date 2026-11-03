@@ -81,4 +81,40 @@ describe('planifierNotifications', () => {
     const [premiere] = planifierNotifications(entree())
     expect(premiere.id).toBe(20261021)
   })
+
+  it('previent le second jour manque que la flamme s eteint, meme un jour de repos, puis propose de la relancer', () => {
+    // Serie de 3 jours (sam 17, dim 18, lun 19) ; mardi 20 manque, pardonne.
+    const prevues = planifierNotifications(entree({ datesTravail: [le(17), le(18), le(19)] }))
+    const parJour = Object.fromEntries(prevues.map((p) => [p.quand.getDate(), p]))
+    expect(parJour[21].titre).toBe('🔥 Ta flamme de 3 jours s’éteint ce soir')
+    // Jeudi 22 n'est pas un jour de travail : le message part quand meme.
+    expect(parJour[22].titre).toBe('Relance ta flamme')
+    expect(parJour[22].corps).toContain('série de 3 jours')
+    expect(parJour[23].corps).toBe('15 minutes pour avancer sur ton parcours.')
+    // Toujours une seule notification par jour.
+    expect(new Set(prevues.map((p) => p.id)).size).toBe(prevues.length)
+  })
+
+  it('parle de la flamme encore vivante avant le jour ou elle est en jeu', () => {
+    const prevues = planifierNotifications(
+      entree({ datesTravail: [le(18), le(19), new Date(2026, 9, 20, 8).toISOString()], journeeFaite: true }),
+    )
+    const parJour = Object.fromEntries(prevues.map((p) => [p.quand.getDate(), p]))
+    expect(parJour[21].corps).toBe('Ta flamme de 3 jours t’attend : 15 minutes pour la prolonger.')
+    expect(parJour[22].titre).toBe('🔥 Ta flamme de 3 jours s’éteint ce soir')
+    expect(parJour[23].titre).toBe('Relance ta flamme')
+  })
+
+  it('n alerte pas pour une serie de moins de 3 jours', () => {
+    const prevues = planifierNotifications(entree({ datesTravail: [le(18), le(19)] }))
+    expect(prevues.some((p) => p.titre.includes('flamme'))).toBe(false)
+  })
+
+  it('l alerte du jour mentionne le controle qui tombe ce jour-la', () => {
+    const prevues = planifierNotifications(
+      entree({ datesTravail: [le(17), le(18), le(19)], controles: [{ competence: 'Fractions', echeance: le(21) }] }),
+    )
+    const mercredi = prevues.find((p) => p.quand.getDate() === 21)
+    expect(mercredi?.corps).toBe('Ton contrôle du jour suffit pour la garder allumée.')
+  })
 })
