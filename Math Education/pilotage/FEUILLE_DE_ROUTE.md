@@ -26,9 +26,11 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 
 ## Bloc C : application
 
-C1 à C7 clos (`archive/sprints.md`) ; C8 en cours (`SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
+C1 à C8 clos (`archive/sprints.md`) ; C9 en cours (`SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
 
 ### Retours de Gauthier du 2 novembre 2026 (25 points, tous rangés ici)
+
+Fait en C8 : recherche, filtres des cartes (12, 22), fiches imprimables, Android compris (4).
 
 Fait en C7 : graphe v2, trois dessins au choix dans « Mon graphe » (11).
 
@@ -39,15 +41,11 @@ Fait en C5 : nom de famille (1), profil du professeur depuis /cours (2), carte m
 | # | Retour | Sprint |
 |---|---|---|
 | 21 | Cartes défi mises en avant (réviser par les défis plutôt que par le cours) | fait en C6 (écran) ; contenu en continu (Marius) |
-| 12, 22 | Barre de recherche (compétence, carte mentale, défi : « quel cours réviser pour cette compétence ») ; filtres par domaine et compétence dans les cartes | C8 |
-| 4 | Cartes mentales et cartes défi en PDF et imprimables (fiches de cours) | C8 |
 | 6, 23 | Thèmes de couleurs au choix, dont des thèmes vifs pour les jeunes ; tableaux de bord préconçus au choix | C9 (itératif) |
 | 15, 16, 24 | Notifications colorées et engageantes ; rappel de la série (flammes) et de sa perte | C9 |
 | 13, 14 | Professeurs disponibles pour un élève ; élèves d'un niveau pour un professeur ; demandes de mentorat dans les deux sens, selon l'abonnement | C10 |
 | 3 bis | Séance : aperçu de la carte chez le professeur avant de la montrer | C10 |
 | 8 | Connexion Google sur téléphone : normal, Google refuse une vue web intégrée ; connexion native prévue au bloc D (B, point 1) | D |
-
-**C8, recherche et fiches.** Recherche plein texte locale (contenu déjà sur l'appareil : libellés, cartes, défis), accessible partout ; filtres des cartes mémoire ; vue « fiche » imprimable d'une carte mentale avec ses défis (impression du navigateur, et sur Android un module d'impression à choisir).
 
 **C9, thèmes, tableaux de bord, notifications.** Jetons de couleur par thème (`tailwind.config.js` passe à des variables CSS), 4 thèmes (Racine clair par défaut, Nuit, Vif et coloré, Océan ou Forêt : décision du 3 novembre), maquettes d'abord, choix dans /profil, le graphe suit le thème ; 2 ou 3 tableaux de bord préconçus pour /travail ; textes des notifications retravaillés ; alerte le jour où la série est en jeu et message après une perte (décision du 2 novembre).
 

@@ -1,6 +1,6 @@
 # État détaillé du projet
 
-> Mis à jour le 2 novembre 2026. Photo de ce qui existe, pas d'historique (l'historique est dans `archive/`). Mettre à jour en fin de sprint (skill `cloture-sprint`).
+> Mis à jour le 3 novembre 2026 (clôture de C8). Photo de ce qui existe, pas d'historique (l'historique est dans `archive/`). Mettre à jour en fin de sprint (skill `cloture-sprint`).
 
 ## 1. Contenu
 

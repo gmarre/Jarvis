@@ -2,6 +2,14 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## C8. Recherche, filtres des cartes, fiches imprimables (3 novembre 2026)
+
+- Livré : /recherche (loupe dans l'en-tête élève) sur le contenu déjà sur l'appareil, sans accents ni majuscules, formules lues comme à la main (`lib/recherche.ts`) ; chaque compétence trouvée propose ses cartes défi, sa carte mentale, ses exercices ; /cartes filtré par domaine et par mot ; fiche A4 d'une carte mentale (`/cartes/:id/fiche`), plan puis cartes défi question et réponse côte à côte.
+- Impression : navigateur sur le web ; sur Android, module natif local `ImpressionPlugin` (l'application ignore `window.print`), compilé, pas encore essayé sur téléphone.
+- Tests : 560 unitaires, 18 parcours e2e. Aucune migration.
+- Reporté : test manuel n° 31 (web) et n° 32 (Android), Gauthier ayant demandé d'ouvrir C9 sans attendre.
+- Leçon : l'outil d'écriture transforme les `\uXXXX` en caractères ; prettier n'est pas appliqué au code existant, ne jamais le lancer sur un fichier entier.
+
 ## C7. Graphe v2 (2 et 3 novembre 2026)
 
 - Trois maquettes interactives en artefact (constellation, métro, arbre à racines) sur le vrai graphe ; Gauthier garde les trois, au choix de l'élève.

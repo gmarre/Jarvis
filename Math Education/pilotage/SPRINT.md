@@ -1,25 +1,26 @@
-# Sprint en cours : C8, recherche, filtres des cartes, fiches imprimables
+# Sprint en cours : C9, thèmes, tableaux de bord, notifications
 
-> Ouvert le 3 novembre 2026. Bloc C (application). Plafond de ce fichier : 6 Ko. Règles : `.claude/rules/app.md`. Retours d'origine : n° 4, 12, 22 de `FEUILLE_DE_ROUTE.md`.
+> Ouvert le 3 novembre 2026. Bloc C (application). Plafond de ce fichier : 6 Ko. Règles : `.claude/rules/app.md`. Retours d'origine : n° 6, 15, 16, 23, 24 de `FEUILLE_DE_ROUTE.md`.
 
-**But :** l'élève retrouve en quelques lettres ce qu'il doit réviser pour une compétence (cours, cartes défi, exercices), filtre ses cartes mémoire, et imprime une fiche de chapitre toute prête.
+**But :** l'élève choisit l'ambiance de son application (quatre thèmes), la disposition de son tableau de bord, et reçoit des notifications plus vivantes, dont l'alerte le jour où sa série est en jeu.
 
-**Décisions d'ouverture (Gauthier, 3 novembre) :** C8 avant C9 ; sur la fiche, chaque carte défi s'imprime avec sa question et sa réponse côte à côte.
+**Décisions déjà prises :** quatre thèmes, Racine clair (actuel, par défaut), Nuit, Vif et coloré (CP à CM2), Océan ou Forêt, maquettes d'abord (3 novembre) ; série : alerte le jour où elle est en jeu, message le lendemain d'une perte, une notification par jour au plus, jamais la nuit (2 novembre).
 
 ## Cases
 
-- [x] **Moteur de recherche** `lib/recherche.ts` (pur, testé) sur le contenu déjà sur l'appareil : compétences (libellé, description), cartes mentales (titre, texte), cartes défi (question, réponse) ; sans accents ni majuscules, formules comprises (« pythagore », « 3/4 », « fraction »).
-- [x] **Écran /recherche**, ouvert par une loupe dans l'en-tête de chaque écran élève : une ligne par compétence trouvée avec ses actions (cartes défi, carte mentale, exercices), puis les cartes mentales et les cartes défi.
-- [x] **/cartes : filtres** par domaine (pastilles) et loupe sur les titres et les compétences des cartes.
-- [x] **Fiche de chapitre** `/cartes/:id/fiche` : la carte mentale en plan, puis ses cartes défi, question et réponse côte à côte ; mise en page A4 ; bouton « Imprimer ou enregistrer en PDF » (navigateur).
-- [x] **Impression sur Android** : module natif `ImpressionPlugin` (impression Android, « Enregistrer au format PDF » compris), compilé ; à essayer sur le téléphone.
-- [x] Tests (560 unitaires, 18 parcours e2e), tests manuels n° 31 (web) et 32 (téléphone).
-- [ ] Gauthier essaie sur le web (n° 31) ; ses retours ferment le sprint.
+- [ ] **Maquettes des quatre thèmes** (artefact) sur de vrais écrans : /travail, une question d'exercice, le graphe ; Gauthier choisit et ajuste avant tout code.
+- [ ] **Jetons en variables CSS** : `tailwind.config.js` lit `var(--…)`, un jeu de valeurs par thème, posé sur `<html data-theme>` avant le premier affichage (pas d'éclair blanc en Nuit) ; `lib/couleurs.ts` suit le thème pour le SVG du graphe.
+- [ ] **Contrastes vérifiés par un test** : texte sur fond au moins 4,5 dans chaque thème, et les états de maîtrise distinguables.
+- [ ] **Choix du thème dans /profil**, avec un aperçu de chacun.
+- [ ] **Tableaux de bord préconçus** pour /travail, au choix (2 ou 3 dispositions).
+- [ ] **Notifications** (`lib/notificationsTelephone.ts`, testé) : textes retravaillés ; « ta flamme de N jours s'éteint ce soir » le second jour manqué (la série pardonne un jour) ; « relance-la » le lendemain d'une perte ; couleur Racine sur Android.
+- [ ] Tests unitaires et e2e, test manuel n° 33.
+- [ ] Gauthier essaie (n° 33) ; ses retours ferment le sprint.
 
 ## Questions ouvertes pour Gauthier
 
-Aucune.
+Posées à l'ouverture (3 novembre) : où garder le thème choisi, thème par défaut des plus jeunes, dispositions du tableau de bord, jours de l'alerte de série.
 
 ## Blocages
 
-Aucun. En attente côté Gauthier, sans bloquer : réinstallation Android et tests manuels sur téléphone (n° 25 à 29, n° 30 côté téléphone, avec le deuxième aller-retour du graphe).
+Aucun. En attente côté Gauthier, sans bloquer : test n° 31 (web, C8) ; réinstallation Android et tests sur téléphone (n° 25 à 29, n° 30 côté téléphone, n° 32).
