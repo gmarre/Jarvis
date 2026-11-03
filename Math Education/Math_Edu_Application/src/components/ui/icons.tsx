@@ -35,6 +35,14 @@ export const IconWorkspace = (props: IconProps) => (
   </Icon>
 )
 
+/** Recherche : une loupe. */
+export const IconSearch = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="10.5" cy="10.5" r="6.5" />
+    <path d="M15.5 15.5 20 20" />
+  </Icon>
+)
+
 /** Mon parcours : trois noeuds relies, le DAG en miniature. */
 export const IconPath = (props: IconProps) => (
   <Icon {...props}>

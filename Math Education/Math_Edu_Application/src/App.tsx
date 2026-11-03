@@ -41,6 +41,7 @@ const SuiviPage = lazy(() => import('@/pages/SuiviPage'))
 const MesProfsPage = lazy(() => import('@/pages/MesProfsPage'))
 const MesElevesPage = lazy(() => import('@/pages/MesElevesPage'))
 const SeancePage = lazy(() => import('@/pages/SeancePage'))
+const RecherchePage = lazy(() => import('@/pages/RecherchePage'))
 
 /** Accueil propre a chaque role. */
 function homeFor(role: UserRole): string {
@@ -172,6 +173,14 @@ export default function App() {
           element={
             <RequireAuth roles={ELEVE}>
               <RecettePage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/recherche"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <RecherchePage />
             </RequireAuth>
           }
         />

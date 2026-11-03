@@ -84,6 +84,25 @@ test('eleve : mon graphe, trois dessins et une competence touchee', async ({ pag
   expect(id).toMatch(/^[A-P][0-9]{3}$/)
 })
 
+test('eleve : recherche et filtres des cartes', async ({ page }) => {
+  await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
+  await expect(page).toHaveURL(/\/travail/)
+
+  // La loupe de l'en-tete (telephone) ou du rail (ordinateur).
+  await page.getByRole('link', { name: 'Rechercher' }).first().click()
+  await page.getByLabel('Rechercher dans le cours').fill('fraction')
+  const competences = page.getByRole('region', { name: 'Compétences' })
+  await expect(competences).toBeVisible()
+  await competences.getByRole('link', { name: 'Carte mentale' }).first().click()
+  await expect(page).toHaveURL(/\/cartes\/MM-/)
+
+  // /cartes : un domaine, puis un mot.
+  await page.goto('/cartes')
+  await page.getByRole('button', { name: 'Fractions' }).click()
+  await page.getByLabel('Chercher une carte').fill('zzzz')
+  await expect(page.getByText('Aucune carte ne correspond.', { exact: false })).toBeVisible()
+})
+
 test('eleve : super exercice rendu d un bloc, score et passage', async ({ page }) => {
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)

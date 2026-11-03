@@ -12,6 +12,7 @@ import {
   IconCards,
   IconCheck,
   IconPath,
+  IconSearch,
   IconStreak,
   IconUser,
   IconWorkspace,
@@ -112,6 +113,16 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
         className="hidden w-[232px] shrink-0 flex-col border-r border-divider bg-surface px-4 py-6 lg:flex"
       >
         <Wordmark className="px-2.5 pb-6" />
+        {profile?.role === 'eleve' && (
+          // La recherche, a un geste de chaque ecran eleve (sprint C8).
+          <Link
+            to="/recherche"
+            className="mb-4 flex min-h-[44px] items-center gap-2.5 rounded-[10px] border border-line bg-canvas px-3 text-[13px] font-medium text-ink-faint transition hover:border-accent-200 hover:text-ink-muted"
+          >
+            <IconSearch size={17} />
+            Rechercher
+          </Link>
+        )}
         <ul className="flex flex-col gap-0.5">
           {nav.map((item) => (
             <li key={item.to}>
@@ -141,22 +152,33 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
         {/* En-tete mobile */}
         <header className="flex items-center justify-between border-b border-divider bg-surface px-5 py-3.5 lg:hidden">
           <Wordmark className="text-base" />
-          {profile && (
-            // L'avatar est la porte d'entree attendue vers le profil : un rond
-            // d'initiales qui ne reagit pas au toucher passe pour un bug.
-            <Link
-              to="/profil"
-              aria-label="Mon profil"
-              className="-mr-1.5 flex min-h-[44px] items-center gap-2.5 rounded-xl px-1.5 transition-colors hover:bg-muted"
-            >
-              {profile.niveau_scolaire && (
-                <span className="rounded-[10px] border border-line px-2.5 py-1.5 text-xs font-semibold text-ink-muted">
-                  <Level value={profile.niveau_scolaire} />
-                </span>
-              )}
-              <Avatar initials={initials(profile.prenom, profile.nom)} size="sm" />
-            </Link>
-          )}
+          <div className="flex items-center gap-1">
+            {profile?.role === 'eleve' && (
+              <Link
+                to="/recherche"
+                aria-label="Rechercher"
+                className="grid min-h-[44px] min-w-[44px] place-items-center rounded-xl text-ink-muted transition-colors hover:bg-muted"
+              >
+                <IconSearch size={21} />
+              </Link>
+            )}
+            {profile && (
+              // L'avatar est la porte d'entree attendue vers le profil : un rond
+              // d'initiales qui ne reagit pas au toucher passe pour un bug.
+              <Link
+                to="/profil"
+                aria-label="Mon profil"
+                className="-mr-1.5 flex min-h-[44px] items-center gap-2.5 rounded-xl px-1.5 transition-colors hover:bg-muted"
+              >
+                {profile.niveau_scolaire && (
+                  <span className="rounded-[10px] border border-line px-2.5 py-1.5 text-xs font-semibold text-ink-muted">
+                    <Level value={profile.niveau_scolaire} />
+                  </span>
+                )}
+                <Avatar initials={initials(profile.prenom, profile.nom)} size="sm" />
+              </Link>
+            )}
+          </div>
         </header>
 
         <main className="flex-1 pb-[86px] lg:pb-0">{children}</main>
