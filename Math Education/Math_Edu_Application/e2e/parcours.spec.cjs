@@ -62,6 +62,28 @@ test('eleve : parcours en trois onglets, chemin actif et controle prevu', async 
   await expect(page.getByText(/Contrôle dans 7 jours/)).toBeVisible()
 })
 
+test('eleve : mon graphe, trois dessins et une competence touchee', async ({ page }) => {
+  await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
+  await expect(page).toHaveURL(/\/travail/)
+  await page.getByRole('link', { name: 'Voir mon graphe' }).click()
+  await expect(page).toHaveURL(/onglet=graphe/)
+
+  for (const dessin of ['Métro', 'Racines', 'Constellation']) {
+    await page.getByRole('radio', { name: dessin, exact: true }).click()
+    await expect(page.locator('svg [data-id]').first()).toBeAttached()
+  }
+  await page.getByRole('radio', { name: 'Ma classe et ses racines' }).click()
+
+  // Une competence touchee ouvre son panneau, avec ses actions.
+  const noeud = page.locator('svg [data-id]').nth(3)
+  const id = await noeud.getAttribute('data-id')
+  await noeud.dispatchEvent('pointerdown', { pointerId: 1, clientX: 0, clientY: 0 })
+  await noeud.dispatchEvent('pointerup', { pointerId: 1, clientX: 0, clientY: 0 })
+  const libelle = await noeud.locator('title').textContent()
+  await expect(page.getByRole('complementary').getByRole('heading', { name: libelle })).toBeVisible()
+  expect(id).toMatch(/^[A-P][0-9]{3}$/)
+})
+
 test('eleve : super exercice rendu d un bloc, score et passage', async ({ page }) => {
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)

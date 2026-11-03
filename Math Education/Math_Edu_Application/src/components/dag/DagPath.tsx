@@ -206,7 +206,7 @@ function RootGapCard({ step, onStart }: { step: PathStep; onStart?: (skillId: st
 export function GraphHint({ onOpen }: { onOpen: () => void }) {
   return (
     <p className="mt-4 rounded-card border border-line bg-surface px-4 py-3.5 text-[12.5px] leading-relaxed text-ink-subtle">
-      Vue par défaut après le test. Le graphe complet du domaine reste accessible{' '}
+      Tout ton programme, et comment tes compétences se tiennent, est dans ton graphe,{' '}
       <button
         type="button"
         onClick={onOpen}

@@ -73,6 +73,32 @@ export default {
           DEFAULT: '#EF4444',
           600: '#DC2626',
         },
+
+        // Graphe v2 (sprint C7) : une couleur par domaine, l'orange des
+        // racines (prerequis allumes), la terre et le ciel de l'arbre. Miroir
+        // dans lib/couleurs.ts pour le SVG.
+        domaine: {
+          A: '#2B8FE0',
+          B: '#2F5BD8',
+          C: '#7048E8',
+          D: '#0FA3B1',
+          E: '#F07B2B',
+          F: '#A142D9',
+          G: '#E5484D',
+          J: '#D6409F',
+          K: '#6FA319',
+          L: '#A0673A',
+          P: '#C99A06',
+        },
+        racine: {
+          50: '#FFF1E8',
+          DEFAULT: '#C2410C',
+        },
+        sol: {
+          haut: '#F3E9DC',
+          bas: '#E4D2BC',
+        },
+        ciel: '#EEF5FD',
       },
       fontFamily: {
         // Titres : serif douce. UI et corps de texte : Inter.

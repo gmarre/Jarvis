@@ -399,9 +399,17 @@ function ProgressCard({ plan }: { plan: ReturnType<typeof useDailyPlan> }) {
             <span className="font-semibold text-ink">{overall.weakestDomain.name}</span>
           </>
         ) : (
-          'Le contenu pilote couvre la numération, le calcul et les fractions.'
+          'Aucun domaine commencé pour l’instant : ton chemin te dit par où commencer.'
         )}
       </p>
+      {/* Le graphe, identite de Racine, a un toucher de l'espace de travail (Gauthier, 3 novembre 2026). */}
+      <Link
+        to="/parcours?onglet=graphe"
+        className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-accent hover:text-accent-600"
+      >
+        Voir mon graphe
+        <IconArrowRight size={14} />
+      </Link>
     </Card>
   )
 }

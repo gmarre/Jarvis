@@ -1,98 +1,92 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
-import { domains, getSkill, skills } from '@/content'
+import { getSkill, skills } from '@/content'
 import type { Chemin } from '@/lib/chemins'
 import { cn } from '@/lib/cn'
-import { domainProgress, statusOf } from '@/lib/dag'
+import { statusOf } from '@/lib/dag'
+import { rangDeLaClasse, type FiltreGraphe, type VueGraphe } from '@/lib/grapheVues'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
-import { DagGraph } from '@/components/dag/DagGraph'
+import { GrapheRacine, LegendeGraphe } from '@/components/graphe/GrapheRacine'
 import { MaClasse } from '@/components/parcours/MaClasse'
 import { JaiUnControle } from '@/components/parcours/RevisionCiblee'
 import { DagPath, GraphHint } from '@/components/dag/DagPath'
 import { SkillDetailPanel } from '@/components/dag/SkillDetailPanel'
-import { StatusLegend } from '@/components/ui/Badge'
-import { Button, ButtonLink } from '@/components/ui/Button'
+import { ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
+import { Segmented } from '@/components/ui/Field'
 import { EmptyState, Level } from '@/components/ui/Misc'
 import { ProgressBar } from '@/components/ui/Progress'
 import { useAuthenticatedSession } from '@/state/session'
 import { useBookings } from '@/state/useBookings'
 import { useDailyPlan } from '@/state/usePlan'
 
-// Ecran « Mon parcours », en trois onglets (sprint C6, decision de Gauthier
-// du 2 novembre 2026) :
+// Ecran « Mon parcours », en quatre onglets :
 //  - Mon chemin : un seul chemin actif, qui pilote le travail du jour ; les
-//    autres restent en reserve, repris d'un clic ;
-//  - J'ai un controle : la revision ciblee avant un controle de classe ;
-//  - Ma classe : domaine par domaine, ce qui est acquis dans la classe, et le
-//    graphe complet d'un domaine.
+//    autres restent en reserve, repris d'un clic (C6) ;
+//  - J'ai un controle : la revision ciblee avant un controle de classe (C6) ;
+//  - Ma classe : domaine par domaine, ce qui est acquis dans la classe (C6) ;
+//  - Mon graphe : tout le programme, dessine en constellation, en metro ou en
+//    arbre a racines, au choix de l'eleve (C7, decision de Gauthier du
+//    3 novembre 2026).
 // La revision du jour, elle, reste dans /travail.
 
-type Onglet = 'chemin' | 'controle' | 'classe'
+type Onglet = 'chemin' | 'controle' | 'classe' | 'graphe'
 
-const ONGLETS: [Onglet, string][] = [
-  ['chemin', 'Mon chemin'],
-  ['controle', "J'ai un contrôle"],
-  ['classe', 'Ma classe'],
+// Libelle long, et court pour un telephone (quatre onglets sur 360 px).
+const ONGLETS: [Onglet, string, string][] = [
+  ['chemin', 'Mon chemin', 'Chemin'],
+  ['controle', "J'ai un contrôle", 'Contrôle'],
+  ['classe', 'Ma classe', 'Classe'],
+  ['graphe', 'Mon graphe', 'Graphe'],
 ]
+
+const SOUS_TITRES: Record<Onglet, string> = {
+  chemin: 'Un chemin à la fois : ton travail du jour le suit.',
+  controle: 'Prépare un contrôle de classe, jour après jour.',
+  classe: 'Ce que tu sais déjà dans ta classe, et ce qui reste.',
+  graphe: 'Tout le programme, et comment tes compétences se tiennent.',
+}
 
 export default function PathPage() {
   const { session, updateProfile } = useAuthenticatedSession()
   const plan = useDailyPlan()
-  const { next: nextBooking } = useBookings()
   const navigate = useNavigate()
   const [parametres, setParametres] = useSearchParams()
   const demande = parametres.get('onglet')
-  const onglet: Onglet = demande === 'controle' || demande === 'classe' ? demande : 'chemin'
-
-  const [grapheDe, setGrapheDe] = useState<string | null>(null)
-  const [selectedId, setSelectedId] = useState<string | null>(null)
-  const domain = grapheDe ? domains.find((d) => d.id === grapheDe) ?? null : null
-  const rootGapIds = useMemo(() => plan.rootGaps.map((s) => s.id), [plan.rootGaps])
+  const onglet: Onglet = ONGLETS.some(([o]) => o === demande) ? (demande as Onglet) : 'chemin'
   const classe = session.profile.niveau_scolaire ?? plan.objectif?.school_level ?? null
 
-  const changerOnglet = (suivant: Onglet) => {
-    setGrapheDe(null)
+  // Competence touchee dans le graphe ; au depart, la priorite du jour.
+  const [selectedId, setSelectedId] = useState<string | null>(() => plan.priority?.id ?? null)
+
+  const changerOnglet = (suivant: Onglet) =>
     setParametres(suivant === 'chemin' ? {} : { onglet: suivant }, { replace: true })
-  }
 
   // Un seul chemin actif : en prendre un remplace le precedent.
   const prendreChemin = (id: string) => updateProfile({ chemins_choisis: [id] })
 
-  const selectedSkill =
-    (selectedId ? getSkill(selectedId) : null) ??
-    (plan.priority?.domain === grapheDe ? plan.priority : null) ??
-    domain?.skills[0] ??
-    null
-
   const startSkill = (skillId: string) => {
-    const status = statusOf(session.progress, skillId)
-    if (status === 'locked') {
+    if (statusOf(session.progress, skillId) === 'locked') {
       setSelectedId(skillId)
+      changerOnglet('graphe')
       return
     }
     navigate(`/exercice/${skillId}`)
   }
 
+  // Depuis « Ma classe » : le graphe, sur la premiere competence a travailler du domaine.
   const ouvrirGraphe = (domainId: string) => {
-    setSelectedId(null)
-    setGrapheDe(domainId)
+    const duDomaine = skills.filter((s) => s.domain === domainId && s.school_level === classe)
+    const premiere = duDomaine.find((s) => statusOf(session.progress, s.id) !== 'mastered') ?? duDomaine[0]
+    if (premiere) setSelectedId(premiere.id)
+    changerOnglet('graphe')
   }
 
   return (
     <AppShell>
       <PageBody>
-        <PageHeader
-          title="Mon parcours"
-          subtitle={
-            onglet === 'chemin'
-              ? 'Un chemin à la fois : ton travail du jour le suit.'
-              : onglet === 'controle'
-                ? 'Prépare un contrôle de classe, jour après jour.'
-                : 'Ce que tu sais déjà dans ta classe, et ce qui reste.'
-          }
-        />
+        <PageHeader title="Mon parcours" subtitle={SOUS_TITRES[onglet]} />
         <OngletsParcours onglet={onglet} onChange={changerOnglet} />
 
         {onglet === 'controle' ? (
@@ -129,51 +123,12 @@ export default function PathPage() {
                 )}
               </p>
               <DagPath path={plan.path} onStart={startSkill} />
-              <GraphHint onOpen={() => changerOnglet('classe')} />
+              <GraphHint onOpen={() => changerOnglet('graphe')} />
             </div>
             <DomainSummary />
           </div>
-        ) : domain ? (
-          <>
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <Button variant="secondary" size="sm" onClick={() => setGrapheDe(null)}>
-                  Retour à ma classe
-                </Button>
-                <h2 className="font-display text-[19px] font-medium text-ink">{domain.name}</h2>
-              </div>
-              <StatusLegend />
-            </div>
-            <DomainChips current={domain.id} onChange={ouvrirGraphe} />
-            <p className="mb-4 mt-3 text-[12.5px] leading-relaxed text-ink-subtle">
-              {domain.skills.length} compétences · {domainProgress(session.progress, domain.id).mastered} maîtrisées.
-              Rangées par niveau scolaire.
-            </p>
-
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
-              <div className="h-[440px] sm:h-[560px] lg:h-[620px]">
-                <DagGraph
-                  skills={domain.skills}
-                  progress={session.progress}
-                  rootGapIds={rootGapIds}
-                  targetId={plan.objectif?.id ?? null}
-                  selectedId={selectedSkill?.id ?? null}
-                  onSelect={setSelectedId}
-                />
-              </div>
-
-              {selectedSkill && (
-                <SkillDetailPanel
-                  skill={selectedSkill}
-                  progress={session.progress}
-                  passagesSuper={session.superAttempts}
-                  isRootGap={rootGapIds.includes(selectedSkill.id)}
-                  onStart={startSkill}
-                  teacherName={nextBooking?.teacher.nom_court ?? null}
-                />
-              )}
-            </div>
-          </>
+        ) : onglet === 'graphe' ? (
+          <OngletGraphe selectedId={selectedId} onSelect={setSelectedId} onStart={startSkill} />
         ) : classe ? (
           <MaClasse progress={session.progress} classe={classe} onOuvrirGraphe={ouvrirGraphe} />
         ) : (
@@ -195,59 +150,118 @@ function OngletsParcours({ onglet, onChange }: { onglet: Onglet; onChange: (ongl
       aria-label="Espaces du parcours"
       className="mb-5 flex overflow-x-auto rounded-[12px] border border-line bg-surface p-1"
     >
-      {ONGLETS.map(([valeur, libelle]) => (
+      {ONGLETS.map(([valeur, libelle, court]) => (
         <button
           key={valeur}
           type="button"
           role="tab"
           aria-selected={onglet === valeur}
+          aria-label={libelle}
           onClick={() => onChange(valeur)}
           className={cn(
-            'min-h-[44px] flex-1 whitespace-nowrap rounded-[9px] px-4 text-[13px] font-semibold transition',
+            'min-h-[44px] flex-1 whitespace-nowrap rounded-[9px] px-3 text-[13px] font-semibold transition sm:px-4',
             onglet === valeur ? 'bg-ink text-white' : 'text-ink-muted hover:bg-muted',
           )}
         >
-          {libelle}
+          <span className="sm:hidden">{court}</span>
+          <span className="hidden sm:inline">{libelle}</span>
         </button>
       ))}
     </div>
   )
 }
 
-function DomainChips({
-  current,
-  onChange,
+const VUES: { value: VueGraphe; label: string }[] = [
+  { value: 'constellation', label: 'Constellation' },
+  { value: 'metro', label: 'Métro' },
+  { value: 'racines', label: 'Racines' },
+]
+
+const CLE_VUE = 'racine.graphe.vue'
+
+/** Le dessin choisi est un confort d'affichage : garde sur l'appareil (arbitrage du 3 novembre 2026). */
+function lireVue(): VueGraphe {
+  try {
+    const v = window.localStorage.getItem(CLE_VUE)
+    return v === 'metro' || v === 'racines' ? v : 'constellation'
+  } catch {
+    return 'constellation'
+  }
+}
+
+function OngletGraphe({
+  selectedId,
+  onSelect,
+  onStart,
 }: {
-  current: string
-  onChange: (id: string) => void
+  selectedId: string | null
+  onSelect: (id: string | null) => void
+  onStart: (skillId: string) => void
 }) {
   const { session } = useAuthenticatedSession()
+  const plan = useDailyPlan()
+  const { next: nextBooking } = useBookings()
+  const [vue, setVue] = useState<VueGraphe>(lireVue)
+  // Tout le programme par defaut (decision de Gauthier du 3 novembre 2026).
+  const [filtre, setFiltre] = useState<FiltreGraphe>('tout')
+  const rangClasse = rangDeLaClasse(session.profile.niveau_scolaire ?? plan.objectif?.school_level ?? null)
+  const rootGapIds = useMemo(() => new Set(plan.rootGaps.map((s) => s.id)), [plan.rootGaps])
+  const choisie = selectedId ? getSkill(selectedId) : undefined
+
+  const choisirVue = (v: VueGraphe) => {
+    setVue(v)
+    try {
+      window.localStorage.setItem(CLE_VUE, v)
+    } catch {
+      // Navigation privee : le choix vaut pour cette visite.
+    }
+  }
 
   return (
-    <div className="flex flex-wrap gap-2">
-      {domains.map((domain) => {
-        const stats = domainProgress(session.progress, domain.id)
-        const tone =
-          stats.ratio >= 0.8 ? 'bg-mastered' : stats.mastered > 0 ? 'bg-progress' : 'bg-locked'
-        const active = domain.id === current
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <Segmented size="sm" ariaLabel="Dessin du graphe" value={vue} onChange={choisirVue} options={VUES} className="min-w-[280px] flex-1 sm:flex-none" />
+        <Segmented
+          size="sm"
+          ariaLabel="Ce que montre le graphe"
+          value={filtre}
+          onChange={setFiltre}
+          options={[
+            { value: 'tout', label: 'Tout le programme' },
+            { value: 'classe', label: 'Ma classe et ses racines' },
+          ]}
+          className="min-w-[280px] flex-1 sm:min-w-[400px] sm:flex-none"
+        />
+      </div>
 
-        return (
-          <button
-            key={domain.id}
-            type="button"
-            onClick={() => onChange(domain.id)}
-            className={cn(
-              'inline-flex min-h-[40px] items-center gap-2 rounded-[10px] border px-3.5 text-[12.5px] font-medium transition',
-              active
-                ? 'border-transparent bg-muted font-semibold text-ink'
-                : 'border-line bg-surface text-ink-muted hover:bg-muted',
-            )}
-          >
-            {domain.name}
-            <span className={cn('h-2 w-2 rounded-full', tone)} aria-hidden />
-          </button>
-        )
-      })}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <GrapheRacine
+          vue={vue}
+          filtre={filtre}
+          progress={session.progress}
+          rangClasse={rangClasse}
+          selectedId={selectedId}
+          onSelect={onSelect}
+          className="h-[460px] sm:h-[560px] lg:h-[640px]"
+        />
+        {choisie ? (
+          <SkillDetailPanel
+            skill={choisie}
+            progress={session.progress}
+            passagesSuper={session.superAttempts}
+            isRootGap={rootGapIds.has(choisie.id)}
+            onStart={onStart}
+            teacherName={nextBooking?.teacher.nom_court ?? null}
+          />
+        ) : (
+          <Card tone="flat">
+            <p className="text-[13px] leading-relaxed text-ink-subtle">
+              Touche une compétence : ses racines s'allument en orange, ce qu'elle débloque en bleu.
+            </p>
+          </Card>
+        )}
+      </div>
+      <LegendeGraphe />
     </div>
   )
 }
