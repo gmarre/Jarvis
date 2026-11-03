@@ -95,3 +95,15 @@
 .scroll-slim::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* Fiches de revision (sprint C8) : page A4, fond blanc, sans l'habillage de l'ecran. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: theme('colors.surface');
+  }
+}

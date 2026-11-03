@@ -84,7 +84,7 @@ test('eleve : mon graphe, trois dessins et une competence touchee', async ({ pag
   expect(id).toMatch(/^[A-P][0-9]{3}$/)
 })
 
-test('eleve : recherche et filtres des cartes', async ({ page }) => {
+test('eleve : recherche, filtres des cartes et fiche a imprimer', async ({ page }) => {
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)
 
@@ -95,6 +95,11 @@ test('eleve : recherche et filtres des cartes', async ({ page }) => {
   await expect(competences).toBeVisible()
   await competences.getByRole('link', { name: 'Carte mentale' }).first().click()
   await expect(page).toHaveURL(/\/cartes\/MM-/)
+
+  // La fiche : la carte en plan, les cartes defi cote a cote, le bouton d'impression.
+  await page.getByRole('link', { name: 'Fiche à imprimer' }).click()
+  await expect(page.getByText("L'essentiel")).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Imprimer ou enregistrer en PDF' })).toBeVisible()
 
   // /cartes : un domaine, puis un mot.
   await page.goto('/cartes')

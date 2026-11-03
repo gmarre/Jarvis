@@ -212,6 +212,10 @@ export default function MindmapPage() {
                 S'entraîner sur ces notions
               </ButtonLink>
             )}
+            {/* Fiche a imprimer : la carte en plan et ses cartes defi (sprint C8). */}
+            <ButtonLink to={`/cartes/${mindmap.id}/fiche`} variant="secondary" fullWidth>
+              Fiche à imprimer
+            </ButtonLink>
             <ButtonLink to="/travail" variant="ghost" fullWidth>
               Retour à mon espace
             </ButtonLink>

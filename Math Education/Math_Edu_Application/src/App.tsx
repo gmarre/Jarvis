@@ -42,6 +42,7 @@ const MesProfsPage = lazy(() => import('@/pages/MesProfsPage'))
 const MesElevesPage = lazy(() => import('@/pages/MesElevesPage'))
 const SeancePage = lazy(() => import('@/pages/SeancePage'))
 const RecherchePage = lazy(() => import('@/pages/RecherchePage'))
+const FichePage = lazy(() => import('@/pages/FichePage'))
 
 /** Accueil propre a chaque role. */
 function homeFor(role: UserRole): string {
@@ -197,6 +198,14 @@ export default function App() {
           element={
             <RequireAuth roles={ELEVE}>
               <MindmapPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/cartes/:mindmapId/fiche"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <FichePage />
             </RequireAuth>
           }
         />
