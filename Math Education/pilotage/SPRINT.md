@@ -9,7 +9,7 @@
 ## Cases
 
 - [x] **Migration 0038** : `visible_profs` sur le profil (activé directement à 15 ans et plus, par l'accord du parent avant, retiré librement) ; suivi proposé par l'élève ou par le professeur (`demande_par`), accepté par l'autre ; `proposer_suivi` (professeur vérifié, élève visible, 10 propositions par jour au plus, pas de relance avant 30 jours après un refus) ; `eleves_visibles` (prénom, classe, trois domaines à travailler). Tests SQL.
-- [ ] Gauthier colle 0038 dans le SQL Editor.
+- [x] Gauthier colle 0038 dans le SQL Editor (vérifiée en base le 5 novembre).
 - [x] **`accord-parental` v7** : champ « visible des professeurs » (email au parent, page /accord), déployée par l'outil `deploy_edge_function` (v7, 4 novembre, contrôle 401 fait).
 - [x] **Élève** : « Visible des professeurs » dans /profil (demande au parent avant 15 ans) ; annuaire /profs filtré par classe et domaines à travailler, tri par domaines couverts ; propositions reçues dans « Mes professeurs », à accepter ou refuser.
 - [x] **Professeur** : « Trouver des élèves » (/prof/trouver) par classe, proposer un suivi ; « Mes élèves » sépare demandes reçues et propositions envoyées.
