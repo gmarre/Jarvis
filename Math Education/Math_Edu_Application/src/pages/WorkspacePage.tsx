@@ -10,6 +10,9 @@ import {
   BandeauDomaines,
   BandeauFlammes,
   BarreAction,
+  EnsuiteCard,
+  SeanceDuJour,
+  SeptJoursCard,
 } from '@/components/travail/Bandeaux'
 import { cn } from '@/lib/cn'
 import { MOTS } from '@/lib/mots'
@@ -35,7 +38,7 @@ export default function WorkspacePage() {
   return (
     <AppShell>
       {/* La barre d'action fixe du telephone ne doit rien cacher : place en bas. */}
-      <PageBody className="max-w-[720px] pb-[104px] pt-3 lg:pb-8 lg:pt-8">
+      <PageBody className="max-w-[720px] pb-[104px] pt-3 lg:max-w-[1180px] lg:pb-8 lg:pt-8">
         {/* Titre pour les lecteurs d'ecran : le « Bonjour » visible est retire. */}
         <h1 className="sr-only">{MOTS.travail}</h1>
 
@@ -47,19 +50,29 @@ export default function WorkspacePage() {
             <BarreAction pas={plan.pas} lecon={null} />
           </div>
         ) : (
-          <div className="flex flex-col gap-2">
-            <BandeauFlammes />
-            <BandeauControle plan={plan} prochainCours={prochainCours} primaire={primaire} />
-            <BandeauADebloquer plan={plan} />
-            {/* Sur ordinateur, la barre se place ici, sous le bandeau 3. */}
-            <div className="lg:my-1.5">
-              <BarreAction pas={plan.pas} lecon={leconDuPas(plan)} />
+          // Telephone : une colonne, dans l'ordre des bandeaux. Ordinateur : la
+          // meme colonne a gauche, suivie de la seance du jour ; a droite, les
+          // domaines nommes, la suite et les sept jours (Gauthier, 7 novembre).
+          <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-5">
+            <div className="flex flex-col gap-2 lg:gap-3">
+              <BandeauFlammes />
+              <BandeauControle plan={plan} prochainCours={prochainCours} primaire={primaire} />
+              <BandeauADebloquer plan={plan} />
+              {/* Sur ordinateur, la barre se place ici, sous le bandeau 3. */}
+              <div className="lg:my-1">
+                <BarreAction pas={plan.pas} lecon={leconDuPas(plan)} />
+              </div>
+              <SeanceDuJour plan={plan} className="hidden lg:block" />
             </div>
-            <BandeauDomaines
-              niveau={plan.niveauProgression ?? profile.niveau_scolaire}
-              primaire={primaire}
-              premierJour={session.attempts.length === 0}
-            />
+            <div className="flex flex-col gap-2 lg:gap-3">
+              <BandeauDomaines
+                niveau={plan.niveauProgression ?? profile.niveau_scolaire}
+                primaire={primaire}
+                premierJour={session.attempts.length === 0}
+              />
+              <EnsuiteCard plan={plan} className="hidden lg:block" />
+              <SeptJoursCard primaire={primaire} className="hidden lg:block" />
+            </div>
           </div>
         )}
 

@@ -74,6 +74,8 @@ export interface ProchainPas {
   adresse: string
   /** Rappels qui restent dans la seance. */
   rappels: RappelDuJour[]
+  /** Rappels deja faits aujourd'hui, comptes dans la seance (trois au plus). */
+  rappelsFaits: number
   /** Le travail de la competence reste a faire aujourd'hui. */
   travailAFaire: boolean
   journeeFinie: boolean
@@ -96,7 +98,7 @@ export function adresseEtapeControle(e: EtapeDuJour): string {
 }
 
 export function prochainPas(e: EntreePas): ProchainPas {
-  const base = { rappels: [] as RappelDuJour[], travailAFaire: false, journeeFinie: false, rang: null, continuer: '/parcours' }
+  const base = { rappels: [] as RappelDuJour[], rappelsFaits: 0, travailAFaire: false, journeeFinie: false, rang: null, continuer: '/parcours' }
 
   if (e.testAFaire) {
     return { ...base, etat: 'test', libelle: e.testEnPause ? 'Reprendre le test' : 'Faire le test', adresse: '/test' }
@@ -126,7 +128,7 @@ export function prochainPas(e: EntreePas): ProchainPas {
   const faits = Math.min(RAPPELS_PAR_SEANCE, e.rappelsFaits)
   const total = Math.min(RAPPELS_PAR_SEANCE, e.rappelsFaits + e.rappels.length) + (travail ? 1 : 0)
   const rang = { prochaine: faits + (travail && e.jeuFini ? 1 : 0) + 1, total }
-  const seance = { ...base, rappels, travailAFaire, rang, continuer }
+  const seance = { ...base, rappels, rappelsFaits: faits, travailAFaire, rang, continuer }
 
   // Un devoir passe avant les rappels : il a une echeance.
   if (e.devoir && travail && travailAFaire) {

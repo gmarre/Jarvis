@@ -4,21 +4,21 @@ import { Link } from 'react-router-dom'
 import { domains, getDependents, getSkill } from '@/content'
 import { cn } from '@/lib/cn'
 import { COULEURS_DOMAINES } from '@/lib/couleurs'
-import { domainProgress } from '@/lib/dag'
+import { domainProgress, isCleared } from '@/lib/dag'
 import { formatHour } from '@/lib/format'
 import { compte, MOTS } from '@/lib/mots'
 import { seanceOuverte } from '@/lib/seance'
 import { prochainJourDeTravail, texteFlamme } from '@/lib/serie'
-import { semaineDeTravail } from '@/lib/tableauDeBord'
-import type { ProchainPas } from '@/lib/prochainPas'
+import { evenementsAVenir, semaineDeTravail, type TypeEvenement } from '@/lib/tableauDeBord'
+import { adresseEtapeControle, adresseRappel, type ProchainPas, type RappelDuJour } from '@/lib/prochainPas'
 import { echeance, titreDesChapitres } from '@/lib/revisionCiblee'
 import { Button, ButtonLink } from '@/components/ui/Button'
-import { SectionLabel } from '@/components/ui/Card'
+import { Card, CardTitle, SectionLabel } from '@/components/ui/Card'
 import { Level } from '@/components/ui/Misc'
 import { NiveauMaitrise } from '@/components/ui/NiveauMaitrise'
-import { IconChevronRight, IconStreak } from '@/components/ui/icons'
+import { IconCheck, IconChevronRight, IconStreak } from '@/components/ui/icons'
 import { useAuthenticatedSession } from '@/state/session'
-import type { useBookings } from '@/state/useBookings'
+import { useBookings } from '@/state/useBookings'
 import type { DailyPlan } from '@/state/usePlan'
 import type { SchoolLevel } from '@/types/content'
 import type { Niveau } from '@/lib/maitrise'
@@ -57,14 +57,18 @@ export function BandeauFlammes() {
   const dates = useMemo(() => session.attempts.map((a) => a.created_at), [session.attempts])
   const maintenant = new Date()
   const jours = semaineDeTravail(dates, maintenant)
-  const { titre } = texteFlamme(dates, session.profile.rythme_jours, maintenant)
+  const { titre, message } = texteFlamme(dates, session.profile.rythme_jours, maintenant)
   const allumee = jours.some((j) => j.travaille)
 
   return (
     <Bandeau label="Mes flammes">
       <div className="flex items-center gap-3">
         <IconStreak size={20} className={cn('shrink-0', allumee ? 'text-flamme' : 'text-ink-faint')} />
-        <p className="min-w-0 flex-1 text-[14px] font-semibold leading-snug text-ink">{titre}</p>
+        <p className="min-w-0 flex-1 text-[14px] font-semibold leading-snug text-ink">
+          {titre}
+          {/* Sur ordinateur, la place permet la phrase qui accompagne le compte. */}
+          <span className="hidden text-[12.5px] font-normal text-ink-subtle lg:block">{message}</span>
+        </p>
       </div>
       <ol className="mt-2 grid grid-cols-7 gap-1.5" aria-label="Cette semaine">
         {jours.map((j, i) => (
@@ -72,7 +76,7 @@ export function BandeauFlammes() {
             <span
               aria-hidden
               className={cn(
-                'grid h-5 w-full max-w-[30px] place-items-center rounded-md',
+                'grid h-5 w-full max-w-[30px] place-items-center rounded-md lg:h-8 lg:max-w-[48px]',
                 j.travaille ? 'bg-flamme-50' : 'bg-muted',
                 j.futur && 'opacity-50',
                 j.aujourdhui && !j.travaille && 'ring-1 ring-inset ring-flamme',
@@ -237,7 +241,7 @@ export function BandeauADebloquer({ plan }: { plan: DailyPlan }) {
   const pour = getDependents(skill.id)
     .map((id) => getSkill(id)?.label)
     .filter((l): l is string => Boolean(l))
-    .slice(0, 1)
+    .slice(0, 3)
     .map(minusculeInitiale)
   const autres = Math.max(0, plan.rootGaps.filter((s) => s.id !== skill.id).length)
   const ligne = reste(pas, plan.priorityExerciseCount)
@@ -250,16 +254,23 @@ export function BandeauADebloquer({ plan }: { plan: DailyPlan }) {
         </SectionLabel>
         <p className="font-display text-[18px] font-medium leading-tight text-ink">{skill.label}</p>
         {pour.length > 0 && (
-          <p className="mt-0.5 truncate text-[12.5px] leading-snug text-ink-subtle">
-            {MOTS.tuEnAsBesoinPour} : {pour[0]}
+          <p className="mt-0.5 truncate text-[12.5px] leading-snug text-ink-subtle lg:whitespace-normal">
+            {MOTS.tuEnAsBesoinPour} : <span className="lg:hidden">{pour[0]}</span>
+            <span className="hidden lg:inline">{pour.join(', ')}</span>
           </p>
         )}
-        {ligne && <p className="mt-1 text-[12.5px] font-semibold text-ink-muted">{ligne}</p>}
+        <div className="mt-1 flex items-center gap-3">
+          {ligne && <p className="text-[12.5px] font-semibold text-ink-muted">{ligne}</p>}
+          <NiveauMaitrise
+            niveau={(session.progress[skill.id]?.niveau ?? 0) as Niveau}
+            className="ml-auto hidden lg:inline-flex"
+          />
+        </div>
       </Bandeau>
       {autres > 0 && (
         <Link
           to="/parcours"
-          className="flex min-h-[44px] items-center justify-between rounded-xl px-4 text-[12.5px] font-semibold text-ink-muted hover:bg-muted"
+          className="flex min-h-[44px] items-center justify-between rounded-xl px-4 text-[12.5px] font-semibold text-ink-muted hover:bg-muted lg:hidden"
         >
           Puis {compte(autres, 'autre')} à débloquer
           <IconChevronRight size={16} className="text-ink-faint" />
@@ -301,7 +312,7 @@ export function BandeauDomaines({ niveau, primaire, premierJour }: { niveau: Sch
           </span>
         )}
       </p>
-      <ul className="mt-2.5 flex gap-1" aria-label="Avancée par domaine">
+      <ul className="mt-2.5 flex gap-1 lg:hidden" aria-label="Avancée par domaine">
         {lignes.map((d) => {
           const travaillees = d.mastered - d.supposees
           return (
@@ -318,6 +329,21 @@ export function BandeauDomaines({ niveau, primaire, premierJour }: { niveau: Sch
             </li>
           )
         })}
+      </ul>
+      {/* Sur ordinateur, la place permet le nom et le compte de chaque domaine. */}
+      <ul className="mt-2.5 hidden flex-col gap-1.5 lg:flex">
+        {lignes.map((d) => (
+          <li key={d.id} className="grid grid-cols-[minmax(0,1fr)_96px_56px] items-center gap-3 text-[12.5px]">
+            <span className="truncate font-medium text-ink">{d.name}</span>
+            <span className="flex h-2 overflow-hidden rounded-full bg-muted">
+              <span className="h-full" style={{ width: `${((d.mastered - d.supposees) / d.total) * 100}%`, background: COULEURS_DOMAINES[d.id] }} />
+              <span className="h-full opacity-40" style={{ width: `${(d.supposees / d.total) * 100}%`, background: COULEURS_DOMAINES[d.id] }} />
+            </span>
+            <span className="text-right text-ink-subtle">
+              {d.mastered} / {d.total}
+            </span>
+          </li>
+        ))}
       </ul>
     </Bandeau>
   )
@@ -399,5 +425,183 @@ export function SuiteDeSeance({
       )}
       {terminer}
     </div>
+  )
+}
+
+// --- Ordinateur seulement : ce que la largeur permet de montrer en plus ---------------
+//
+// Gauthier, 7 novembre 2026 : sur ordinateur, la colonne du telephone laissait
+// l'ecran vide. Rien de neuf a decider : le detail des bandeaux (la seance du
+// bouton, les competences suivantes, les sept jours), sans second bouton plein.
+
+const LIGNE = 'flex min-h-[44px] items-center gap-3 rounded-xl px-3 py-2 text-[13px] transition hover:bg-muted'
+
+function Puce({ faite }: { faite: boolean }) {
+  return faite ? (
+    <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-mastered text-on-accent">
+      <IconCheck size={12} />
+    </span>
+  ) : (
+    <span aria-hidden className="h-5 w-5 shrink-0 rounded-full border-2 border-locked-200" />
+  )
+}
+
+const LIBELLE_RAPPEL: Record<RappelDuJour['kind'], string> = {
+  controle: 'Rappel',
+  defi: 'Cartes défi',
+  carte: 'Leçon à relire',
+}
+
+/** Ce que fera le bouton, dans l'ordre : la seance du jour. */
+export function SeanceDuJour({ plan, className }: { plan: DailyPlan; className?: string }) {
+  const { pas } = plan
+  const skill = plan.priority
+  if (plan.needsPlacement) return null
+
+  return (
+    <Card className={className}>
+      <CardTitle>Ta séance d’aujourd’hui</CardTitle>
+      <ol className="flex flex-col gap-0.5">
+        {pas.etat === 'controle' &&
+          (plan.controle?.aujourdhui ?? []).map((e, i) => (
+            <li key={i}>
+              <Link to={adresseEtapeControle(e)} className={LIGNE}>
+                <Puce faite={false} />
+                <span className="min-w-0 flex-1 truncate">
+                  <span className="font-semibold text-ink">
+                    {e.kind === 'defis' ? 'Cartes défi' : e.kind === 'super' ? MOTS.GrandProbleme : 'Exercices'}
+                  </span>
+                  <span className="text-ink-subtle"> · {e.kind === 'super' ? e.superExercise.title : e.skill.label}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        {pas.etat !== 'controle' && pas.rappelsFaits > 0 && (
+          <li className={cn(LIGNE, 'hover:bg-transparent')}>
+            <Puce faite />
+            <span className="text-ink-subtle">
+              {pas.rappelsFaits === 1 ? '1 rappel fait' : `${pas.rappelsFaits} rappels faits`}
+            </span>
+          </li>
+        )}
+        {pas.etat !== 'controle' &&
+          pas.rappels.map((r) => (
+            <li key={`${r.kind}-${r.skill.id}`}>
+              <Link to={adresseRappel(r)} className={LIGNE}>
+                <Puce faite={false} />
+                <span className="min-w-0 flex-1 truncate">
+                  <span className="font-semibold text-ink">{LIBELLE_RAPPEL[r.kind]}</span>
+                  <span className="text-ink-subtle"> · {r.skill.label}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        {pas.etat !== 'controle' && skill && pas.etat !== 'contenu' && (
+          <li>
+            <Link to={pas.continuer} className={LIGNE}>
+              <Puce faite={!pas.travailAFaire} />
+              <span className="min-w-0 flex-1 truncate">
+                <span className={cn('font-semibold', pas.travailAFaire ? 'text-ink' : 'text-ink-subtle')}>
+                  {pas.etat === 'super' ? MOTS.GrandProbleme : compte(plan.priorityExerciseCount, 'exercice')}
+                </span>
+                <span className="text-ink-subtle"> · {skill.label}</span>
+              </span>
+            </Link>
+          </li>
+        )}
+      </ol>
+      <p className="mt-3 border-t border-divider pt-3 text-[12px] leading-relaxed text-ink-subtle">
+        {pas.journeeFinie
+          ? 'Tout est fait pour aujourd’hui. Ce que tu as appris revient de plus en plus espacé : c’est ce qui le fait tenir.'
+          : 'Trois rappels au plus par séance : les autres attendent les jours suivants, sans rien perdre.'}
+      </p>
+    </Card>
+  )
+}
+
+/** Les competences a debloquer apres celle du jour, dans l'ordre. */
+export function EnsuiteCard({ plan, className }: { plan: DailyPlan; className?: string }) {
+  const suivantes = plan.rootGaps.filter((s) => s.id !== plan.priority?.id)
+  if (plan.needsPlacement || suivantes.length === 0) return null
+  return (
+    <Card className={className}>
+      <CardTitle
+        action={
+          <Link to="/parcours" className="text-xs font-semibold text-accent hover:text-accent-600">
+            Mon chemin
+          </Link>
+        }
+      >
+        À débloquer ensuite
+      </CardTitle>
+      <ol className="flex flex-col gap-0.5">
+        {suivantes.slice(0, 5).map((s, i) => (
+          <li key={s.id}>
+            <Link to={`/parcours?onglet=graphe&competence=${s.id}`} className={LIGNE}>
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-muted text-[11px] font-semibold text-ink-muted">
+                {i + 1}
+              </span>
+              <span className="min-w-0 flex-1 truncate font-medium text-ink">{s.label}</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+      {suivantes.length > 5 && (
+        <p className="mt-2 px-3 text-[12px] text-ink-subtle">Et {compte(suivantes.length - 5, 'autre')} après.</p>
+      )}
+    </Card>
+  )
+}
+
+const PASTILLE: Record<TypeEvenement, string> = { controle: 'bg-progress', devoir: 'bg-accent', cours: 'bg-ink-subtle' }
+const NATURE: Record<TypeEvenement, string> = { controle: 'Contrôle', devoir: 'Devoir', cours: 'Cours' }
+const JOUR_LONG = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric' })
+
+/** Contrôles, devoirs et cours (college) des sept jours a venir. */
+export function SeptJoursCard({ primaire, className }: { primaire: boolean; className?: string }) {
+  const { session } = useAuthenticatedSession()
+  const { upcoming } = useBookings()
+  const evenements = evenementsAVenir({
+    maintenant: new Date(),
+    controles: (session.controles ?? []).map((c) => ({ date_controle: c.date_controle, titre: titreDesChapitres(c.chapitres) })),
+    devoirs: (session.devoirs ?? []).map((d) => ({
+      echeance: d.echeance,
+      titre: getSkill(d.skill_id)?.label ?? d.skill_id,
+      skillId: d.skill_id,
+      fait: isCleared(session.progress, d.skill_id),
+    })),
+    cours: primaire
+      ? []
+      : upcoming.map((b) => ({ debut: b.slot.start_at, titre: `${b.teacher.nom_court}${b.skill ? ` · ${b.skill.label}` : ''}` })),
+  })
+
+  return (
+    <Card className={className}>
+      <CardTitle>Dans les 7 jours</CardTitle>
+      {evenements.length === 0 ? (
+        <p className="text-[13px] leading-relaxed text-ink-subtle">
+          Rien de prévu{primaire ? '' : ' : ni contrôle, ni devoir, ni cours'}.
+        </p>
+      ) : (
+        <ul className="flex flex-col gap-0.5">
+          {evenements.map((e, i) => (
+            <li key={i}>
+              <Link to={e.lien} className={LIGNE}>
+                <span aria-hidden className={cn('h-2.5 w-2.5 shrink-0 rounded-full', PASTILLE[e.type])} />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[11.5px] font-semibold capitalize text-ink-subtle">
+                    {JOUR_LONG.format(e.jour)}
+                    {e.heure && `, ${formatHour(e.heure.toISOString())}`}
+                  </span>
+                  <span className="block truncate font-semibold text-ink">
+                    {NATURE[e.type]} : {e.titre}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
   )
 }
