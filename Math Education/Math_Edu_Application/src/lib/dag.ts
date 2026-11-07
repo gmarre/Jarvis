@@ -383,8 +383,23 @@ export function estSupposee(ligne: SkillProgress | undefined): boolean {
  * se mesure a la classe de l'eleve, pas au programme du CP a la 3e, ce qui
  * decourageait (Gauthier, 2 novembre 2026).
  */
-export function domainProgress(progress: ProgressMap, domainId: string, niveau?: SchoolLevel): DomainProgress {
-  const list = skills.filter((s) => s.domain === domainId && (!niveau || s.school_level === niveau))
+export function domainProgress(
+  progress: ProgressMap,
+  domainId: string,
+  niveau?: SchoolLevel,
+  /**
+   * Toutes les classes jusqu'a `niveau` compris, au lieu de `niveau` seul : le
+   * bandeau des domaines de /travail (audit UX, Q1). Mesuree sur sa seule
+   * classe, la barre restait vide des semaines pour l'eleve en difficulte.
+   */
+  jusqua = false,
+): DomainProgress {
+  const plafond = niveau ? levelRank(niveau) : 0
+  const list = skills.filter(
+    (s) =>
+      s.domain === domainId &&
+      (!niveau || (jusqua ? levelRank(s.school_level) <= plafond : s.school_level === niveau)),
+  )
   let mastered = 0
   let inProgress = 0
   let supposees = 0

@@ -16,6 +16,8 @@ const PORT = 5199
 module.exports = defineConfig({
   testDir: './e2e',
   testMatch: '**/*.spec.cjs',
+  // La planche de captures a sa propre commande (npm run planche).
+  testIgnore: '**/planche.spec.cjs',
   fullyParallel: false,
   workers: 1,
   retries: 0,

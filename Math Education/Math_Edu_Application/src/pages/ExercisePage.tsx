@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 
-import { getDependents, getExercisesForSkill, getFlashcardsForSkill, getSkill, getSuperForSkill } from '@/content'
+import { getDependents, getExercisesForSkill, getSkill, getSuperForSkill } from '@/content'
 import { cn } from '@/lib/cn'
 import { isCleared, type ProgressMap } from '@/lib/dag'
 import { formatDateLong } from '@/lib/format'
@@ -18,6 +18,8 @@ import { NiveauMaitrise } from '@/components/ui/NiveauMaitrise'
 import { RichText } from '@/components/ui/RichText'
 import { IconCheck, IconClose, IconHint } from '@/components/ui/icons'
 import { useAuthenticatedSession, type AnswerResult } from '@/state/session'
+import { useDailyPlan } from '@/state/usePlan'
+import { SuiteDeSeance } from '@/components/travail/Bandeaux'
 import type { Skill } from '@/types/content'
 
 /**
@@ -185,8 +187,7 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
         score={score}
         mastered={masteredDuringSession}
         descendTo={descendTo}
-        mindmapId={skill.mindmap_id}
-        defiSkillId={getFlashcardsForSkill(skill.id).length > 0 ? skill.id : null}
+        skillId={skill.id}
         superId={getSuperForSkill(skill.id)[0]?.id ?? null}
         niveauAvant={niveauAvant}
         niveauApres={(session.progress[skillId]?.niveau ?? niveauAvant) as Niveau}
@@ -391,8 +392,7 @@ function SessionSummary({
   score,
   mastered,
   descendTo,
-  mindmapId,
-  defiSkillId,
+  skillId,
   superId,
   niveauAvant,
   niveauApres,
@@ -404,9 +404,7 @@ function SessionSummary({
   score: { correct: number; total: number }
   mastered: boolean
   descendTo: string[]
-  mindmapId: string | null
-  /** Competence dont les cartes defi sont a proposer ensuite, ou null. */
-  defiSkillId: string | null
+  skillId: string
   /** Super exercice de la competence : il la fait acquerir, puis compte pour le niveau 5. */
   superId: string | null
   niveauAvant: Niveau
@@ -417,6 +415,7 @@ function SessionSummary({
   onReprendre: () => void
 }) {
   const navigate = useNavigate()
+  const plan = useDailyPlan()
   const prerequisite = descendTo[0] ? getSkill(descendTo[0]) : null
   // Exercices faits, super exercice a passer (decision de Gauthier du
   // 20 octobre 2026 : c'est lui qui fait passer au niveau 4).
@@ -458,8 +457,8 @@ function SessionSummary({
         )}
 
         <p className="mx-auto mt-3 max-w-[420px] text-[13.5px] leading-relaxed text-ink-subtle">
-          {score.correct} bonne{score.correct > 1 ? 's' : ''} réponse
-          {score.correct > 1 ? 's' : ''} sur {score.total}.{' '}
+          {/* L'effort d'abord, pas « 0 bonne réponse sur 6 » (audit UX, C12). */}
+          {score.total === 1 ? '1 exercice fait.' : `${score.total} exercices faits.`}{' '}
           {dernier?.controle === 'reussi'
             ? dernier.niveau === 5
               ? 'Complètement acquise : niveau 5 sur 5, plus besoin de rappel.'
@@ -474,11 +473,6 @@ function SessionSummary({
                   ? 'Les exercices sont réussis. Pour acquérir la compétence et ouvrir les suivantes, il reste son grand problème.'
                   : "Ce n'est pas encore solide, on y revient bientôt."}
         </p>
-        {dernier?.controle === 'rate' && (
-          <Button size="sm" className="mt-4" onClick={onReprendre}>
-            Consolider maintenant
-          </Button>
-        )}
 
         {prerequisite && (
           <div className="mt-6 rounded-card border border-accent-100 bg-accent-50 p-4 text-left">
@@ -490,7 +484,7 @@ function SessionSummary({
               travailler d'abord.
             </p>
             <Button
-              size="sm"
+              size="lg"
               className="mt-3"
               onClick={() => navigate(`/exercice/${prerequisite.id}`, { replace: true })}
             >
@@ -499,45 +493,17 @@ function SessionSummary({
           </div>
         )}
 
-        {superId && (niveauApres >= 4 || attendEpreuve) && !prerequisite && (
-          <div className="mt-6 rounded-card border border-mastered-200 bg-mastered-50 p-4 text-left">
-            <p className="text-[12.5px] font-semibold text-mastered-900">Dernière marche : le grand problème</p>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-mastered-900/80">
-              Un problème long qui fait travailler cette compétence avec d'autres. Prévois 15 minutes et
-              un brouillon.{' '}
-              {attendEpreuve
-                ? 'Réussi, il fait acquérir la compétence (niveau 4).'
-                : 'Réussi sans faute, il compte pour le niveau 5.'}
-            </p>
-            <ButtonLink to={`/super/${superId}`} size="sm" className="mt-3">
-              Faire le grand problème
-            </ButtonLink>
-          </div>
-        )}
-
-        {defiSkillId && !prerequisite && (
-          <div className="mt-6 rounded-card border border-accent-100 bg-accent-50 p-4 text-left">
-            <p className="text-[12.5px] font-semibold text-accent-700">Défi : retrouve-le de tête</p>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-accent-700/80">
-              Quelques cartes question et réponse pour vérifier que l'essentiel tient en mémoire.
-            </p>
-            <ButtonLink to={`/defi/${defiSkillId}`} size="sm" className="mt-3">
-              Faire les cartes défi
-            </ButtonLink>
-          </div>
-        )}
-
-        <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-          {/* replace : le retour d'Android ne rouvre pas l'exercice fini. */}
-          <ButtonLink to="/travail" replace size="lg">
-            Retour au travail
-          </ButtonLink>
-          {mindmapId && (
-            <ButtonLink to={`/cartes/${mindmapId}`} variant="secondary" size="lg">
-              Revoir la leçon
-            </ButtonLink>
-          )}
-        </div>
+        {/* Une seule suite (audit UX, C12) : le prochain pas de /travail, qui
+            porte aussi le grand probleme quand il est la derniere marche, et
+            les cartes defi dans la file des rappels. Plus de defi propose
+            apres un echec. Si l'on redescend vers un prerequis, c'est lui la
+            suite : il ne reste alors que « Terminer ». */}
+        <SuiteDeSeance
+          plan={plan}
+          ici={`/exercice/${skillId}`}
+          onMemeEcran={onReprendre}
+          sansSuite={Boolean(prerequisite)}
+        />
         {/* « Voir l'effet sur mon graphe » est retire : le graphe ne change
             que quand une competence est acquise, le lien promettait autre chose. */}
       </Card>

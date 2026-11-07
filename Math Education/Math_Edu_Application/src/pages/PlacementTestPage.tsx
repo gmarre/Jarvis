@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
 import { domains, getExercise, getSkill, levelRank, skills as allSkills } from '@/content'
-import { libererCacheContenu } from '@/content/chargement'
 import { repository } from '@/data'
 import { emptyProgress, findRootGaps, overallProgress, type ProgressMap } from '@/lib/dag'
 import {
@@ -18,6 +17,7 @@ import { cn } from '@/lib/cn'
 import { AnswerInput } from '@/components/exercise/AnswerInput'
 import { RevueTest } from '@/components/exercise/RevueTest'
 import type { QuestionRevue } from '@/lib/revue'
+import { ecrireSauvegarde, lireSauvegarde } from '@/lib/sauvegardeTest'
 import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
 import { Wordmark } from '@/components/layout/AppShell'
 import { MaClasse } from '@/components/parcours/MaClasse'
@@ -29,7 +29,6 @@ import { StepProgress } from '@/components/ui/Progress'
 import { RichText } from '@/components/ui/RichText'
 import { useAuthenticatedSession } from '@/state/session'
 import { useDailyPlan } from '@/state/usePlan'
-import type { SchoolLevel } from '@/types/content'
 import type { PlacementResult, Profile } from '@/types/domain'
 
 // Ecran 2 des maquettes : 1d (test en cours) et 1e (resultat).
@@ -40,53 +39,6 @@ import type { PlacementResult, Profile } from '@/types/domain'
 // sont deja au serveur.
 
 type Phase = 'accueil' | 'test' | 'enregistrement' | 'resultat'
-
-/** Une session de test se termine dans les 7 jours (terminer_positionnement, 0033). */
-const DUREE_SESSION_MS = 7 * 24 * 3600 * 1000
-
-/** Ce qui est garde sur l'appareil pour reprendre le test plus tard. */
-interface Sauvegarde {
-  /** Classe du profil au debut : changee depuis, le test recommence. */
-  classe: SchoolLevel | null
-  /** Debut de la session au serveur : au-dela de 7 jours, le test recommence. */
-  debut: string
-  state: PlacementState
-  trace: { skillId: string; correct: boolean }[]
-  revue: { exerciseId: string; reponse: string | null; correction: QuestionRevue['correction'] }[]
-}
-
-const cleSauvegarde = (userId: string) => `racine.positionnement.${userId}`
-
-function lireSauvegarde(userId: string, classe: SchoolLevel | null): Sauvegarde | null {
-  try {
-    const brut = window.localStorage.getItem(cleSauvegarde(userId))
-    const s = brut ? (JSON.parse(brut) as Sauvegarde) : null
-    // Une sauvegarde de l'ancien test, d'une autre classe ou trop ancienne ne se reprend pas.
-    if (!s || !s.debut || !Array.isArray(s.state?.domaines) || !Array.isArray(s.state?.vus) || s.state.done) return null
-    if (s.classe !== classe) return null
-    if (Date.now() - new Date(s.debut).getTime() > DUREE_SESSION_MS - 3600 * 1000) return null
-    return s
-  } catch {
-    return null
-  }
-}
-
-function ecrireSauvegarde(userId: string, s: Sauvegarde | null) {
-  try {
-    if (s) window.localStorage.setItem(cleSauvegarde(userId), JSON.stringify(s))
-    else window.localStorage.removeItem(cleSauvegarde(userId))
-  } catch {
-    // Stockage plein : le cache du contenu (plusieurs Mo) en prend presque
-    // tout. On le sacrifie, il se relit du serveur ; le test, lui, se perdait
-    // a la remise en route de l'application (Gauthier, 2 novembre 2026).
-    libererCacheContenu()
-    try {
-      if (s) window.localStorage.setItem(cleSauvegarde(userId), JSON.stringify(s))
-    } catch {
-      // Navigation privee : le test continue, sans reprise possible.
-    }
-  }
-}
 
 const message = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause))
 

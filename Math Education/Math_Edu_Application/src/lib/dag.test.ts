@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { domains, getExercisesForSkill, skills } from '@/content'
+import { domains, getExercisesForSkill, levelRank, skills } from '@/content'
 import {
   REVIEW_INTERVALS_DAYS,
   applyAttempt,
+  domainProgress,
   emptyProgress,
   fenetreDuChemin,
   findPrimaryRootGap,
@@ -208,5 +209,18 @@ describe('overallProgress', () => {
     expect(classe.total).toBe(sixieme.length)
     expect(classe.mastered).toBe(3)
     expect(overallProgress(progress, ids).total).toBe(skills.length)
+  })
+})
+
+describe('domainProgress jusqu’a une classe', () => {
+  it('compte toutes les classes jusqu’a la sienne, jamais au-dela', () => {
+    const domaine = skills[0].domain
+    const seule = domainProgress({}, domaine, 'CM2')
+    const jusqua = domainProgress({}, domaine, 'CM2', true)
+    const tout = domainProgress({}, domaine)
+    expect(jusqua.total).toBeGreaterThanOrEqual(seule.total)
+    expect(jusqua.total).toBeLessThanOrEqual(tout.total)
+    const attendu = skills.filter((s) => s.domain === domaine && levelRank(s.school_level) <= levelRank('CM2')).length
+    expect(jusqua.total).toBe(attendu)
   })
 })

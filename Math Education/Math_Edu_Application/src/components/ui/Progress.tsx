@@ -1,7 +1,6 @@
 import { cn } from '@/lib/cn'
-import { COULEURS } from '@/lib/couleurs'
 
-// Barres et anneaux de progression. La couleur suit toujours le meme code que
+// Barres de progression. La couleur suit toujours le meme code que
 // les etats de maitrise : vert quand c'est solide, ambre quand ca progresse.
 
 interface ProgressBarProps {
@@ -35,42 +34,6 @@ export function ProgressBar({ value, max = 1, className, tone, label }: Progress
         className={cn('h-full rounded-full transition-[width] duration-500', colors[resolved])}
         style={{ width: `${ratio * 100}%` }}
       />
-    </div>
-  )
-}
-
-interface ProgressRingProps {
-  mastered: number
-  inProgress: number
-  total: number
-  size?: number
-}
-
-/**
- * Anneau de progression de l'espace de travail : la part verte est acquise,
- * l'ambre en cours, le reste a venir.
- */
-export function ProgressRing({ mastered, inProgress, total, size = 92 }: ProgressRingProps) {
-  const safeTotal = Math.max(total, 1)
-  const masteredPct = (mastered / safeTotal) * 100
-  const inProgressPct = ((mastered + inProgress) / safeTotal) * 100
-  const percent = Math.round(masteredPct)
-
-  return (
-    <div
-      className="relative shrink-0 rounded-full"
-      style={{
-        width: size,
-        height: size,
-        background: `conic-gradient(${COULEURS.mastered} 0 ${masteredPct}%, ${COULEURS.progress} ${masteredPct}% ${inProgressPct}%, ${COULEURS.line} ${inProgressPct}% 100%)`,
-      }}
-      role="img"
-      aria-label={`${percent}% du niveau maîtrisé, ${mastered} compétences sur ${total}`}
-    >
-      <div className="absolute inset-[11px] flex flex-col items-center justify-center rounded-full bg-surface">
-        <div className="font-display text-xl leading-none text-ink">{percent}%</div>
-        <div className="mt-1 text-[10px] leading-tight text-ink-faint">du niveau</div>
-      </div>
     </div>
   )
 }

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 
 import { formatDateLong, formatEuros, initials } from '@/lib/format'
 import { ageFrom, estMineur, needsParentalConsent } from '@/lib/age'
 import { ConnexionCard } from '@/components/compte/ConnexionCard'
+import { AmbianceCard } from '@/components/compte/AmbianceCard'
 import { ConsentementNotice } from '@/components/compte/ConsentementNotice'
 import { RythmeCard } from '@/components/compte/RythmeCard'
 import { travailBloque } from '@/lib/consentement'
@@ -14,8 +15,7 @@ import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card, CardTitle } from '@/components/ui/Card'
 import { Field, Select, TextInput, Toggle } from '@/components/ui/Field'
-import { Avatar, EmptyState, Level, Notice } from '@/components/ui/Misc'
-import { ProgressBar } from '@/components/ui/Progress'
+import { Avatar, Level, Notice } from '@/components/ui/Misc'
 import { IconCheck } from '@/components/ui/icons'
 import { VisibiliteProfs } from '@/components/relation/MiseEnRelation'
 import { useAuthenticatedSession } from '@/state/session'
@@ -347,52 +347,9 @@ export default function ProfilePage() {
               )}
             </Card>
 
-            {/* Progression */}
-            {isStudent && (
-              <Card>
-                <CardTitle
-                  action={
-                    <Link to="/parcours" className="text-[12.5px] font-semibold text-accent">
-                      Voir mon parcours
-                    </Link>
-                  }
-                >
-                  Où j'en suis
-                </CardTitle>
-
-                {hasProgress ? (
-                  <div className="flex flex-col gap-4">
-                    {plan.perDomain.map((domain) => (
-                      <div key={domain.id}>
-                        <div className="mb-1.5 flex items-baseline justify-between text-[12.5px] font-medium text-ink-soft">
-                          <span>{domain.name}</span>
-                          <span className="text-ink-faint">
-                            {domain.mastered} / {domain.total}
-                          </span>
-                        </div>
-                        <ProgressBar
-                          value={domain.mastered}
-                          max={domain.total}
-                          label={`${domain.name} : ${domain.mastered} sur ${domain.total}`}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="rounded-card border border-dashed border-locked-200 py-8">
-                    <EmptyState
-                      title="Pas encore de progression"
-                      description="Fais le test de départ (10 à 15 minutes, rien n'est noté) : Racine saura par où commencer."
-                      action={
-                        <ButtonLink to="/test" size="lg">
-                          Faire le test
-                        </ButtonLink>
-                      }
-                    />
-                  </div>
-                )}
-              </Card>
-            )}
+            {/* « Où j'en suis » est retire : le bandeau des domaines de /travail
+                le dit deja (audit UX, C12). L'ambiance, elle, quitte l'en-tete. */}
+            <AmbianceCard />
           </div>
 
           <div className="flex flex-col gap-5">

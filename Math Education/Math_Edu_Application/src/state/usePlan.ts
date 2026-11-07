@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 
-import { domains, getExercisesForSkill, getMindmap, getSkill, requireSkill } from '@/content'
+import { domains, getExercisesForSkill, getMindmap, getSkill, getSuperForSkill, requireSkill } from '@/content'
 import {
   buildPathToTarget,
   domainProgress,
@@ -19,6 +19,15 @@ import { startOfDay } from '@/lib/format'
 import { cheminActifParmi, proposerChemins, type Chemin } from '@/lib/chemins'
 import { defiDu, type DefiProgressMap } from '@/lib/defis'
 import { devoirsOuverts } from '@/lib/devoirs'
+import { attendEpreuve, epreuveDe, prochainPassage } from '@/lib/maitrise'
+import {
+  jeuFiniAujourdhui,
+  prochainPas,
+  rappelsFaitsAujourdhui,
+  type EntreePas,
+  type ProchainPas,
+} from '@/lib/prochainPas'
+import { lireSauvegarde } from '@/lib/sauvegardeTest'
 import { dureeDesEtapes, planDuControle, prochainControle, type PlanControle } from '@/lib/revisionCiblee'
 import { useSession } from './session'
 import type { Mindmap, SchoolLevel, Skill } from '@/types/content'
@@ -61,8 +70,10 @@ export interface DailyPlan {
   overallClasse: ReturnType<typeof overallProgress>
   niveauProgression: SchoolLevel | null
   perDomain: ReturnType<typeof domainProgress>[]
-  /** Vrai quand il n'y a ni exercice ni carte a faire aujourd'hui. */
+  /** La journee est finie (lib/prochainPas.ts) : controle, rappels de la seance et un jeu faits. */
   isDayDone: boolean
+  /** Ce que fait le bouton de /travail, et la suite apres chaque exercice. */
+  pas: ProchainPas
   /**
    * Vrai quand l'eleve a bien des lacunes a reparer, mais qu'aucune n'a encore
    * d'exercice dans le contenu. On ne lui dit alors pas que tout est a jour :
@@ -89,6 +100,22 @@ export interface DailyPlan {
    * Il passe avant tout le reste (decision de Gauthier du 2 novembre 2026).
    */
   controle: PlanControle | null
+}
+
+const PAS_VIDE: EntreePas = {
+  testAFaire: true,
+  testEnPause: false,
+  controle: [],
+  rappels: [],
+  rappelsFaits: 0,
+  priorite: null,
+  devoir: false,
+  exercices: 0,
+  superAPasser: null,
+  superBloque: false,
+  jeuFini: false,
+  contenuManquant: false,
+  leconEnAttente: null,
 }
 
 const ORDRE_DES_REVISIONS: Record<ReviewItem['kind'], number> = { defi: 0, controle: 1, carte: 2 }
@@ -183,6 +210,7 @@ export function useDailyPlan(): DailyPlan {
       niveauProgression: null,
       perDomain: [],
       isDayDone: false,
+      pas: prochainPas(PAS_VIDE),
       blockedOnMissingContent: false,
       needsPlacement: true,
       totalMinutes: 0,
@@ -221,7 +249,9 @@ export function useDailyPlan(): DailyPlan {
     const needsPlacement = !session.placement || !objectifSkillId
 
     if (needsPlacement) {
-      return { ...empty, overall, overallClasse, niveauProgression, perDomain, reviews, needsPlacement: true, controle }
+      const enPause = lireSauvegarde(session.profile.id, session.profile.niveau_scolaire) !== null
+      const pas = prochainPas({ ...PAS_VIDE, testEnPause: enPause })
+      return { ...empty, overall, overallClasse, niveauProgression, perDomain, reviews, needsPlacement: true, controle, pas }
     }
 
     // Chemins proposes pour la classe declaree ; a defaut, celle de l'objectif.
@@ -255,6 +285,31 @@ export function useDailyPlan(): DailyPlan {
       0,
     )
 
+    // Le grand probleme, derniere marche : exercices faits, pas encore reussi.
+    const superIds = priorityId ? getSuperForSkill(priorityId).map((sx) => sx.id) : []
+    const superAPasser =
+      priorityId && superIds.length > 0 &&
+      attendEpreuve(progress[priorityId] ?? emptyProgress(priorityId), epreuveDe(superIds, session.superAttempts))
+        ? superIds[0]
+        : null
+    const blockedOnMissingContent = priority === null && allRootGaps.length > 0
+    const enAttente = blockedOnMissingContent ? getSkill(allRootGaps[0]) : undefined
+    const pas = prochainPas({
+      testAFaire: false,
+      testEnPause: false,
+      controle: controle?.aujourdhui ?? [],
+      rappels: reviews,
+      rappelsFaits: rappelsFaitsAujourdhui(session.attempts, session.defis, progress, now),
+      priorite: priority,
+      devoir: prioriteDevoir !== null && priorityId === prioriteDevoir,
+      exercices: priorityExercises.length,
+      superAPasser,
+      superBloque: superAPasser !== null && prochainPassage(superAPasser, session.superAttempts, now) !== null,
+      jeuFini: jeuFiniAujourdhui(session.attempts, progress, (id) => getExercisesForSkill(id).length, now),
+      contenuManquant: blockedOnMissingContent,
+      leconEnAttente: enAttente?.mindmap_id ?? null,
+    })
+
     return {
       priority,
       priorityExerciseCount: priorityExercises.length,
@@ -268,8 +323,9 @@ export function useDailyPlan(): DailyPlan {
       overallClasse,
       niveauProgression,
       perDomain,
-      isDayDone: reviews.length === 0 && priority === null && (controle?.aujourdhui.length ?? 0) === 0,
-      blockedOnMissingContent: priority === null && allRootGaps.length > 0,
+      isDayDone: pas.journeeFinie,
+      pas,
+      blockedOnMissingContent,
       needsPlacement: false,
       totalMinutes: Math.max(1, Math.round((priorityDurationS + reviewSeconds + controleSeconds) / 60)),
       chemins,

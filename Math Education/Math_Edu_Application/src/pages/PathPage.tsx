@@ -4,7 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { getSkill, skills } from '@/content'
 import type { Chemin } from '@/lib/chemins'
 import { cn } from '@/lib/cn'
-import { statusOf } from '@/lib/dag'
+import { isCleared, statusOf } from '@/lib/dag'
 import { palierDe } from '@/lib/palier'
 import { rangDeLaClasse, type FiltreGraphe, type VueGraphe } from '@/lib/grapheVues'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
@@ -13,6 +13,8 @@ import { MaClasse } from '@/components/parcours/MaClasse'
 import { JaiUnControle } from '@/components/parcours/RevisionCiblee'
 import { DagPath, GraphHint } from '@/components/dag/DagPath'
 import { SkillDetailPanel } from '@/components/dag/SkillDetailPanel'
+import { BilanMoisCard } from '@/components/suivi/BilanMoisCard'
+import { DevoirsEtObjectif } from '@/components/suivi/DevoirsEtObjectif'
 import { ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Segmented } from '@/components/ui/Field'
@@ -30,7 +32,8 @@ import { useDailyPlan } from '@/state/usePlan'
 //  - Mon graphe : tout le programme, dessine en constellation, en metro ou en
 //    arbre a racines, au choix de l'eleve (C7, decision de Gauthier du
 //    3 novembre 2026).
-// La revision du jour, elle, reste dans /travail.
+// La revision du jour, elle, reste dans /travail ; « Mon mois », les devoirs et
+// l'objectif du professeur sont en bas de Mon chemin depuis C12.
 
 type Onglet = 'chemin' | 'controle' | 'classe' | 'graphe'
 
@@ -59,8 +62,12 @@ export default function PathPage() {
   const classe = session.profile.niveau_scolaire ?? plan.objectif?.school_level ?? null
   const primaire = palierDe(session.profile) === 'primaire'
 
-  // Competence touchee dans le graphe ; au depart, la priorite du jour.
-  const [selectedId, setSelectedId] = useState<string | null>(() => plan.priority?.id ?? null)
+  // Competence touchee dans le graphe ; au depart, celle demandee par le
+  // bandeau « À débloquer » de /travail, sinon la priorite du jour.
+  const [selectedId, setSelectedId] = useState<string | null>(() => {
+    const demandee = parametres.get('competence')
+    return demandee && getSkill(demandee) ? demandee : (plan.priority?.id ?? null)
+  })
 
   const changerOnglet = (suivant: Onglet) =>
     setParametres(suivant === 'chemin' ? {} : { onglet: suivant }, { replace: true })
@@ -130,6 +137,23 @@ export default function PathPage() {
               <GraphHint onOpen={() => changerOnglet('graphe')} />
             </div>
             <DomainSummary />
+            {/* Quittent /travail (audit UX, C12) : les devoirs et l'objectif du
+                professeur, et « Mon mois », en bas du chemin. */}
+            <div className="flex flex-col gap-5 lg:col-span-2">
+              <DevoirsEtObjectif
+                devoirs={session.devoirs ?? []}
+                objectifs={session.objectifs ?? []}
+                estAcquise={(id) => isCleared(session.progress, id)}
+                pour="eleve"
+              />
+              <BilanMoisCard
+                titre="Mon mois"
+                tentatives={session.attempts}
+                passagesSuper={session.superAttempts}
+                progress={session.progress}
+                devoirs={session.devoirs ?? []}
+              />
+            </div>
           </div>
         ) : onglet === 'graphe' ? (
           <OngletGraphe selectedId={selectedId} onSelect={setSelectedId} onStart={startSkill} />

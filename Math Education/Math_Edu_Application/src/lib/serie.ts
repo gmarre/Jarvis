@@ -95,3 +95,49 @@ export function texteSemaine(faites: number, visees: number, aujourdhui: boolean
         : 'Une séance aujourd’hui te rapproche de ta semaine.',
   }
 }
+
+/** Absence au-dela de laquelle on accueille l'eleve plutot que de compter (09_arbitrage.md, E7). */
+export const JOURS_D_ABSENCE = 5
+
+/**
+ * Le texte du bandeau des flammes de /travail. Deux cas s'ajoutent a la
+ * semaine : aucune seance encore (« Ta première flamme t'attend », le
+ * lendemain du test) et un retour apres cinq jours ou plus (« Content de te
+ * revoir », sans compter ce qui a manque).
+ */
+export function texteFlamme(
+  dates: string[],
+  visees: number,
+  maintenant: Date = new Date(),
+): { titre: string; message: string } {
+  const auj = startOfDay(maintenant)
+  const derniere = dates.reduce<number | null>((d, x) => {
+    const t = startOfDay(new Date(x)).getTime()
+    return d === null || t > d ? t : d
+  }, null)
+  if (derniere === null) {
+    return { titre: 'Ta première flamme t’attend', message: 'Une séance aujourd’hui l’allume.' }
+  }
+  const faites = seancesCetteSemaine(dates, maintenant)
+  const aujourdhui = derniere === auj.getTime()
+  if (!aujourdhui && faites === 0 && auj.getTime() - derniere >= JOURS_D_ABSENCE * 86_400_000) {
+    return { titre: 'Content de te revoir', message: 'On reprend en douceur : trois rappels au plus aujourd’hui.' }
+  }
+  return texteSemaine(faites, visees, aujourdhui)
+}
+
+const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
+
+/**
+ * « demain » ou « lundi » : le prochain de ses jours de travail (1 lundi a 7
+ * dimanche, « Mon rythme »), pour « La suite t'attend lundi ». Sans jours
+ * choisis, demain.
+ */
+export function prochainJourDeTravail(joursTravail: number[], maintenant: Date = new Date()): string {
+  for (let ecart = 1; ecart <= 7; ecart++) {
+    const jour = addDays(startOfDay(maintenant), ecart)
+    const numero = ((jour.getDay() + 6) % 7) + 1
+    if (joursTravail.length === 0 || joursTravail.includes(numero)) return ecart === 1 ? 'demain' : JOURS[jour.getDay()]
+  }
+  return 'demain'
+}

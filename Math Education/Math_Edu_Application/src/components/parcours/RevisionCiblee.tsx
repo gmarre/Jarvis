@@ -1,23 +1,22 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 
-import { getMindmap, getSkill } from '@/content'
+import { getSkill } from '@/content'
 import { repository } from '@/data'
 import { cn } from '@/lib/cn'
 import { jourLocal } from '@/lib/devoirs'
 import {
   chapitresDeLaClasse,
+  dateDuControle,
+  echeance,
   planDuControle,
-  type EtapeDuJour,
-  type PlanControle,
+  titreDesChapitres,
 } from '@/lib/revisionCiblee'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
-import { Card, CardTitle, SectionLabel } from '@/components/ui/Card'
+import { Card, CardTitle } from '@/components/ui/Card'
 import { Field, TextInput } from '@/components/ui/Field'
 import { Level } from '@/components/ui/Misc'
-import { ProgressBar } from '@/components/ui/Progress'
-import { IconChevronRight } from '@/components/ui/icons'
 import { useAuthenticatedSession } from '@/state/session'
 import type { ControlePrevu } from '@/types/domain'
 
@@ -25,122 +24,14 @@ import type { ControlePrevu } from '@/types/domain'
 // l'eleve annonce un controle de classe par chapitres et par date ; jusqu'a la
 // date, le travail du jour commence par lui (lib/revisionCiblee.ts).
 
-const DATE_LONGUE = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
-
-/** « 2026-11-12 » lu comme un jour local, pas comme minuit UTC. */
-function dateDuControle(jour: string): string {
-  const [y, m, j] = jour.split('-').map(Number)
-  return DATE_LONGUE.format(new Date(y, m - 1, j))
-}
-
-function echeance(jours: number): string {
-  if (jours === 0) return "aujourd'hui"
-  if (jours === 1) return 'demain'
-  return `dans ${jours} jours`
-}
-
-function titreDesChapitres(chapitres: string[]): string {
-  return chapitres.map((id) => getMindmap(id)?.title ?? id).join(', ')
-}
-
-/**
- * La liste du jour d'un controle, une ligne par competence : ses cartes defi
- * d'abord, puis ses exercices si elle n'est pas acquise. Deux lignes au meme
- * libelle se lisaient comme un doublon.
- */
-function EtapesDuJour({ etapes }: { etapes: EtapeDuJour[] }) {
-  const parCompetence = new Map<string, EtapeDuJour[]>()
-  for (const etape of etapes) {
-    const cle = etape.kind === 'super' ? `super-${etape.superExercise.id}` : etape.skill.id
-    parCompetence.set(cle, [...(parCompetence.get(cle) ?? []), etape])
-  }
-  return (
-    <ul className="flex flex-col gap-2.5">
-      {[...parCompetence.entries()].map(([cle, groupe]) => {
-        const premiere = groupe[0]
-        return (
-          <li key={cle} className="rounded-xl border border-divider bg-surface px-3.5 py-3">
-            <p className="text-[13.5px] font-semibold leading-snug text-ink">
-              {premiere.kind === 'super' ? premiere.superExercise.title : premiere.skill.label}
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {groupe.map((etape) => (
-                <Link
-                  key={etape.kind}
-                  to={
-                    etape.kind === 'defis'
-                      ? `/defi/${etape.skill.id}?controle=1`
-                      : etape.kind === 'super'
-                        ? `/super/${etape.superExercise.id}`
-                        : `/exercice/${etape.skill.id}`
-                  }
-                  className={cn(
-                    'inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] px-3.5 text-[12.5px] font-semibold transition',
-                    etape.kind === 'defis'
-                      ? 'bg-accent text-on-accent hover:bg-accent-600'
-                      : 'border border-line text-ink-muted hover:bg-muted',
-                  )}
-                >
-                  {etape.kind === 'defis'
-                    ? `${etape.cartes} carte${etape.cartes > 1 ? 's' : ''} défi`
-                    : etape.kind === 'super'
-                      ? `Grand problème · ${etape.superExercise.duree_estimee_min} min`
-                      : 'Exercices, pas encore acquise'}
-                  <IconChevronRight size={14} />
-                </Link>
-              ))}
-            </div>
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
-
-/** En tete de /travail : le controle le plus proche passe avant tout. */
-export function ControleDuJourCard({ plan, className }: { plan: PlanControle; className?: string }) {
-  const total = plan.competences.length
-  return (
-    <Card tone="accent" className={className}>
-      <SectionLabel className="mb-2 text-accent-700">
-        Contrôle {echeance(plan.joursRestants)} · {dateDuControle(plan.controle.date_controle)}
-      </SectionLabel>
-      <h2 className="font-display text-[19px] font-medium leading-snug text-ink">
-        {titreDesChapitres(plan.controle.chapitres)}
-      </h2>
-      <div className="mb-4 mt-3 flex items-center gap-3">
-        <ProgressBar
-          value={plan.pretes}
-          max={total}
-          className="flex-1"
-          label={`${plan.pretes} compétences prêtes sur ${total}`}
-        />
-        <span className="shrink-0 text-[12px] font-semibold text-ink-muted">
-          {plan.pretes} / {total} prêtes
-        </span>
-      </div>
-      {plan.aujourdhui.length > 0 ? (
-        <EtapesDuJour etapes={plan.aujourdhui} />
-      ) : (
-        <p className="rounded-card border border-divider bg-surface p-4 text-[13px] leading-relaxed text-ink-subtle">
-          Rien de plus pour ce contrôle aujourd'hui : tout ce qui était prévu est révisé.
-          {plan.joursRestants > 1 && ' La veille, une révision éclair et un grand problème t’attendent.'}
-        </p>
-      )}
-      <Link
-        to="/parcours?onglet=controle"
-        className="mt-4 inline-flex min-h-[44px] items-center text-[12.5px] font-semibold text-accent hover:text-accent-600"
-      >
-        Modifier mon contrôle
-      </Link>
-    </Card>
-  )
-}
-
 /** Onglet « J'ai un contrôle » de /parcours. */
 export function JaiUnControle() {
   const { session, retirerControle } = useAuthenticatedSession()
-  const [edition, setEdition] = useState<ControlePrevu | 'nouveau' | null>(null)
+  // « Un contrôle bientôt ? Dis-le ici » sur /travail ouvre le formulaire d'office.
+  const [parametres] = useSearchParams()
+  const [edition, setEdition] = useState<ControlePrevu | 'nouveau' | null>(() =>
+    parametres.get('nouveau') === '1' ? 'nouveau' : null,
+  )
   const [erreur, setErreur] = useState<string | null>(null)
   const aujourdhui = jourLocal()
   const controles = session.controles.filter((c) => c.date_controle >= aujourdhui)

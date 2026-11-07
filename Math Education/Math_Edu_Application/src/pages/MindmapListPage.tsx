@@ -10,6 +10,7 @@ import { NOM_COURT } from '@/lib/grapheVues'
 import { MOTS } from '@/lib/mots'
 import { normaliser } from '@/lib/recherche'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
+import { ARevoir } from '@/components/cartes/ARevoir'
 import { Badge } from '@/components/ui/Badge'
 import { ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -99,6 +100,8 @@ export default function MindmapListPage() {
             />
           </Card>
         )}
+
+        {!plan.needsPlacement && <ARevoir rappels={plan.reviews} className="mb-6" />}
 
         <div className="mb-6 flex flex-col gap-3">
           <div className="relative">

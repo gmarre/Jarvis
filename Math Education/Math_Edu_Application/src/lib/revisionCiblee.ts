@@ -15,6 +15,7 @@
 import {
   getExercisesForSkill,
   getFlashcardsForSkill,
+  getMindmap,
   getSkill,
   getSuperForSkill,
   mindmaps,
@@ -198,4 +199,24 @@ export function chapitresDeLaClasse(classe: SchoolLevel): Chapitre[] {
     })
     .filter((c) => c.competences.length > 0)
     .sort((a, b) => a.mindmap.id.localeCompare(b.mindmap.id))
+}
+
+// --- Textes du controle (carte du controle, bandeau de /travail) -------------------
+
+const DATE_LONGUE = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
+
+/** « 2026-11-12 » lu comme un jour local, pas comme minuit UTC. */
+export function dateDuControle(jour: string): string {
+  const [y, m, j] = jour.split('-').map(Number)
+  return DATE_LONGUE.format(new Date(y, m - 1, j))
+}
+
+export function echeance(jours: number): string {
+  if (jours === 0) return "aujourd'hui"
+  if (jours === 1) return 'demain'
+  return `dans ${jours} jours`
+}
+
+export function titreDesChapitres(chapitres: string[]): string {
+  return chapitres.map((id) => getMindmap(id)?.title ?? id).join(', ')
 }

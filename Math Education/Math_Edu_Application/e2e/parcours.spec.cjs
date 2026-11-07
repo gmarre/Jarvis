@@ -8,14 +8,31 @@ async function connexionDemo(page, bouton) {
   await page.getByRole('button', { name: bouton }).click()
 }
 
+/** La competence du bandeau « À débloquer » de /travail. */
+async function competenceADebloquer(page) {
+  const href = await page.locator('a[href*="competence="]').first().getAttribute('href')
+  return new URL(href, 'http://x').searchParams.get('competence')
+}
+
+/** Tout /travail tient sans defiler : chaque bandeau finit au-dessus de la barre d'action. */
+async function toutTient(page) {
+  await expect(page.locator('[data-prochain-pas]')).toBeInViewport()
+  const ecart = await page.evaluate(() => {
+    const barre = document.querySelector('[data-prochain-pas]').parentElement.getBoundingClientRect()
+    const bas = Math.max(...[...document.querySelectorAll('main .rounded-panel')].map((e) => e.getBoundingClientRect().bottom))
+    return bas - barre.top
+  })
+  expect(ecart, 'un bandeau passe sous la barre d action').toBeLessThanOrEqual(1)
+}
+
 test('eleve : connexion, exercice corrige, parcours et cartes', async ({ page }) => {
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)
 
-  // La priorite du jour ouvre un exercice ; une reponse vide n'est pas envoyee,
+  // Un seul bouton plein (C12) ; la competence a debloquer ouvre un exercice ;
   // une reponse fausse est corrigee avec la bonne reponse.
-  await page.getByRole('button', { name: 'Commencer' }).first().click()
-  await expect(page).toHaveURL(/\/exercice\//)
+  await expect(page.getByRole('link', { name: 'Commencer', exact: true })).toBeVisible()
+  await page.goto(`/exercice/${await competenceADebloquer(page)}`)
   // La page d'exercice se charge a la demande : attendre son bouton.
   await expect(page.getByRole('button', { name: 'Valider' })).toBeVisible()
   const champ = page.getByPlaceholder(/Ta réponse/)
@@ -59,14 +76,17 @@ test('eleve : parcours en trois onglets, chemin actif et controle prevu', async 
 
   // Le travail du jour commence par lui.
   await page.goto('/travail')
-  await expect(page.getByText(/Contrôle dans 7 jours/)).toBeVisible()
+  await expect(page.getByText(/^Contrôle .* · dans 7 jours$/)).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Réviser mon contrôle' })).toBeVisible()
 })
 
 test('eleve : mon graphe, trois dessins et une competence touchee', async ({ page }) => {
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)
-  await page.getByRole('link', { name: 'Voir mon graphe' }).click()
-  await expect(page).toHaveURL(/onglet=graphe/)
+  // Le bandeau « À débloquer » mene a la fiche de la competence, dans le graphe.
+  const id = await competenceADebloquer(page)
+  await page.locator('a[href*="competence="]').first().click()
+  await expect(page).toHaveURL(new RegExp(`onglet=graphe&competence=${id}`))
 
   for (const dessin of ['Métro', 'Racines', 'Constellation']) {
     await page.getByRole('radio', { name: dessin, exact: true }).click()
@@ -76,12 +96,12 @@ test('eleve : mon graphe, trois dessins et une competence touchee', async ({ pag
 
   // Une competence touchee ouvre son panneau, avec ses actions.
   const noeud = page.locator('svg [data-id]').nth(3)
-  const id = await noeud.getAttribute('data-id')
+  const touche = await noeud.getAttribute('data-id')
   await noeud.dispatchEvent('pointerdown', { pointerId: 1, clientX: 0, clientY: 0 })
   await noeud.dispatchEvent('pointerup', { pointerId: 1, clientX: 0, clientY: 0 })
   const libelle = await noeud.locator('title').textContent()
   await expect(page.getByRole('complementary').getByRole('heading', { name: libelle })).toBeVisible()
-  expect(id).toMatch(/^[A-P][0-9]{3}$/)
+  expect(touche).toMatch(/^[A-P][0-9]{3}$/)
 })
 
 test('eleve : recherche, filtres des cartes et fiche a imprimer', async ({ page }) => {
@@ -236,22 +256,19 @@ test('eleve de CM1 neuf : aucun onglet ne deborde de l ecran', async ({ page }) 
   }
 })
 
-test('eleve : apparence en haut a droite, ambiance et tableau de bord gardes', async ({ page }) => {
+test('eleve : l ambiance dans Profil, gardee sur le compte ; plus de reglage en haut', async ({ page }) => {
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)
+  // En-tete reduit au logo (audit UX, C12) : ni palette, ni tableau de bord.
+  await expect(page.getByRole('link', { name: 'Commencer', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Apparence' })).toHaveCount(0)
 
-  await page.getByRole('button', { name: 'Apparence' }).click()
-  const panneau = page.getByRole('dialog', { name: 'Apparence' })
-  await panneau.getByRole('button', { name: /^Nuit/ }).click()
+  await page.goto('/profil')
+  await page.getByRole('button', { name: /^Nuit/ }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'nuit')
-  await panneau.getByRole('button', { name: /^Semaine/ }).click()
-  await page.keyboard.press('Escape')
-  await expect(panneau).toBeHidden()
-  await expect(page.getByRole('heading', { name: 'Ma semaine' })).toBeVisible()
 
   // Le choix est garde sur le compte : il revient apres un rechargement.
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Ma semaine' })).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'nuit')
 
   // La fiche a imprimer reste en clair, faite pour le papier.
@@ -261,6 +278,53 @@ test('eleve : apparence en haut a droite, ambiance et tableau de bord gardes', a
   await expect(page.locator('[data-theme="clair"]').first()).toBeVisible()
 })
 
+test.describe('travail a 360 x 640 : tout tient sans defiler', () => {
+  test.use({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true })
+
+  test('E1 normal', async ({ page }) => {
+    await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
+    await expect(page).toHaveURL(/\/travail/)
+    await expect(page.getByText('Un contrôle bientôt ?')).toBeVisible()
+    await toutTient(page)
+  })
+
+  test('E2 controle avec travail aujourd hui', async ({ page }) => {
+    await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
+    await expect(page).toHaveURL(/\/travail/)
+    // « Dis-le ici » ouvre le formulaire d'office.
+    await page.getByText('Un contrôle bientôt ?').click()
+    const dans7 = new Date(Date.now() + 7 * 86400000)
+    const jour = `${dans7.getFullYear()}-${String(dans7.getMonth() + 1).padStart(2, '0')}-${String(dans7.getDate()).padStart(2, '0')}`
+    await page.getByLabel('Date du contrôle').fill(jour)
+    await page.getByRole('button', { name: 'Ajouter' }).first().click()
+    await page.getByRole('button', { name: 'Préparer ce contrôle' }).click()
+    await page.goto('/travail')
+    await expect(page.getByRole('link', { name: 'Réviser mon contrôle' })).toBeVisible()
+    await toutTient(page)
+  })
+
+  test('E5 journee finie : un jeu et trois rappels faits', async ({ page }) => {
+    await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
+    await expect(page).toHaveURL(/\/travail/)
+    const id = await competenceADebloquer(page)
+    await page.evaluate((competence) => {
+      const s = JSON.parse(window.localStorage.getItem('racine.session.v2'))
+      const now = new Date().toISOString()
+      for (let i = 0; i < 6; i++) {
+        s.attempts.push({ id: `e5-${i}`, exercise_id: `${competence}-x${i}`, skill_id: competence, answer: '1', is_correct: i % 2 === 0, duration_s: 30, created_at: now })
+      }
+      const demain = new Date(Date.now() + 86400000).toISOString()
+      ;['A001', 'A002', 'A003'].forEach((k, i) => {
+        s.defis[`e5-${i}`] = { card_id: `e5-${i}`, skill_id: k, box: 2, next_review_at: demain, reviews: 1, last_knew: true, updated_at: now }
+      })
+      window.localStorage.setItem('racine.session.v2', JSON.stringify(s))
+    }, id)
+    await page.goto('/travail')
+    await expect(page.getByText('C’est fini pour aujourd’hui.')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Continuer quand même' })).toBeVisible()
+    await toutTient(page)
+  })
+})
 
 test('eleve : annuaire des professeurs, proposition recue puis acceptee', async ({ page }) => {
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')

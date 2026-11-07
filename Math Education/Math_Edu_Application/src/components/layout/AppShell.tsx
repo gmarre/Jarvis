@@ -1,16 +1,12 @@
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import type { ComponentType, ReactNode, SVGProps } from 'react'
 
 import { cn } from '@/lib/cn'
-import { initials } from '@/lib/format'
 import { MOTS } from '@/lib/mots'
-import { texteSemaine } from '@/lib/serie'
 import { palierDe, type Palier } from '@/lib/palier'
 import type { UserRole } from '@/types/domain'
 import { useRecette } from '@/state/recette'
 import { useSession } from '@/state/session'
-import { ReglageApparence } from './ReglageApparence'
-import { Avatar, Level } from '@/components/ui/Misc'
 import {
   IconArrowLeft,
   IconCalendar,
@@ -18,7 +14,6 @@ import {
   IconCheck,
   IconPath,
   IconSearch,
-  IconStreak,
   IconUser,
   IconWorkspace,
 } from '@/components/ui/icons'
@@ -197,35 +192,11 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
       </nav>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Desktop : l'apparence en haut a droite (sprint C9), sur une barre a
-            elle pour ne jamais recouvrir les actions d'un en-tete de page. */}
-        {profile && (
-          <div className="hidden justify-end px-9 pt-4 lg:flex">
-            <ReglageApparence avecLibelle />
-          </div>
-        )}
-        {/* En-tete mobile */}
-        <header className="flex items-center justify-between border-b border-nav-line bg-nav px-5 py-3.5 lg:hidden">
+        {/* En-tete mobile, reduit au logo (audit UX, sprint C12) : l'ambiance
+            est dans Profil, la recherche en tete de Lecons, le profil a son
+            onglet ; la palette, le badge de classe et l'avatar sont retires. */}
+        <header className="flex items-center border-b border-nav-line bg-nav px-5 py-3 lg:hidden">
           <Wordmark surNav className="text-base" />
-          <div className="flex items-center gap-1">
-            <ReglageApparence surNav />
-            {profile && (
-              // L'avatar est la porte d'entree attendue vers le profil : un rond
-              // d'initiales qui ne reagit pas au toucher passe pour un bug.
-              <Link
-                to="/profil"
-                aria-label="Mon profil"
-                className="-mr-1.5 flex min-h-[44px] items-center gap-2.5 rounded-xl px-1.5 transition-colors hover:bg-nav-active"
-              >
-                {profile.niveau_scolaire && (
-                  <span className="rounded-[10px] border border-nav-line px-2.5 py-1.5 text-xs font-semibold text-nav-ink-soft">
-                    <Level value={profile.niveau_scolaire} />
-                  </span>
-                )}
-                <Avatar initials={initials(profile.prenom, profile.nom)} size="sm" />
-              </Link>
-            )}
-          </div>
         </header>
 
         <main className="flex-1 pb-[86px] lg:pb-0">{children}</main>
@@ -259,37 +230,6 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
           })}
         </nav>
       </div>
-    </div>
-  )
-}
-
-/**
- * Encart de la flamme, en bas du rail sur ordinateur (maquette 1f). Depuis
- * l'audit UX, le chiffre principal est la semaine sur le rythme choisi
- * (lib/serie.ts, texteSemaine) ; la serie de jours reste en second. Le texte
- * encourage sans jamais menacer.
- */
-export function StreakCard({
-  days,
-  today,
-  semaine,
-}: {
-  days: number
-  today: boolean
-  /** Seances faites cette semaine et seances visees (rythme choisi, migration 0017). */
-  semaine: { faites: number; visees: number }
-}) {
-  const { titre, message } = texteSemaine(semaine.faites, semaine.visees, today)
-  return (
-    <div className="rounded-card border border-divider bg-canvas p-3.5">
-      <div className="mb-1 flex items-center gap-2 text-[12.5px] font-semibold leading-snug text-ink">
-        <IconStreak size={16} className={semaine.faites > 0 ? 'text-flamme' : 'text-ink-faint'} />
-        {titre}
-      </div>
-      <p className="text-[11.5px] leading-relaxed text-ink-subtle">{message}</p>
-      {days > 1 && (
-        <p className="mt-1.5 text-[11.5px] font-medium leading-relaxed text-ink-muted">{days} jours de travail</p>
-      )}
     </div>
   )
 }

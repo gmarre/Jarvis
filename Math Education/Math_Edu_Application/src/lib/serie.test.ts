@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { seancesCetteSemaine, serieDeJours, texteSemaine } from './serie'
+import { prochainJourDeTravail, seancesCetteSemaine, serieDeJours, texteFlamme, texteSemaine } from './serie'
 
 // Horloge fixee : mardi 20 octobre 2026, 18 h (heure locale).
 const MAINTENANT = new Date(2026, 9, 20, 18, 0)
@@ -76,5 +76,29 @@ describe('texteSemaine', () => {
       const { titre, message } = texteSemaine(f, v, a)
       expect(`${titre} ${message}`).not.toMatch(/perd|éteint|arrêt/)
     }
+  })
+})
+
+describe('texteFlamme', () => {
+  const jour = (j: number) => new Date(2026, 9, j, 17, 0).toISOString()
+  it('aucune seance encore : la premiere flamme attend', () => {
+    expect(texteFlamme([], 3, MAINTENANT).titre).toBe('Ta première flamme t’attend')
+  })
+  it('retour apres cinq jours : un accueil, pas un compte', () => {
+    expect(texteFlamme([jour(14)], 3, MAINTENANT).titre).toBe('Content de te revoir')
+  })
+  it('sinon, la semaine sur le rythme', () => {
+    expect(texteFlamme([jour(19), jour(20)], 3, MAINTENANT).titre).toBe('2 séances sur 3 cette semaine')
+    expect(texteFlamme([jour(17)], 3, MAINTENANT).titre).toBe('0 séance sur 3 cette semaine')
+  })
+})
+
+describe('prochainJourDeTravail', () => {
+  it('le prochain de ses jours, ou demain', () => {
+    // MAINTENANT est un mardi.
+    expect(prochainJourDeTravail([], MAINTENANT)).toBe('demain')
+    expect(prochainJourDeTravail([3, 5], MAINTENANT)).toBe('demain')
+    expect(prochainJourDeTravail([1, 5], MAINTENANT)).toBe('vendredi')
+    expect(prochainJourDeTravail([2], MAINTENANT)).toBe('mardi')
   })
 })

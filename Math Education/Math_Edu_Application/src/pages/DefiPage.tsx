@@ -11,6 +11,8 @@ import { Card } from '@/components/ui/Card'
 import { EmptyState } from '@/components/ui/Misc'
 import { RichText } from '@/components/ui/RichText'
 import { useAuthenticatedSession } from '@/state/session'
+import { useDailyPlan } from '@/state/usePlan'
+import { SuiteDeSeance } from '@/components/travail/Bandeaux'
 import type { Flashcard } from '@/types/content'
 
 // Cartes defi, recto et verso (sprint 2, point 4).
@@ -28,6 +30,7 @@ export default function DefiPage() {
   const avantControle = parametres.get('controle') === '1'
   const navigate = useNavigate()
   const { session, reviserDefi } = useAuthenticatedSession()
+  const plan = useDailyPlan()
   const skill = getSkill(skillId)
 
   // La file est figee a l'ouverture : une carte revue pendant la seance ne
@@ -90,16 +93,8 @@ export default function DefiPage() {
               ? 'Elles reviendront de plus en plus espacées.'
               : 'Celles qui ne tenaient pas encore reviennent dès demain : c’est en les retrouvant plusieurs fois qu’on les retient.'}
           </p>
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            {aDesExercices && (
-              <ButtonLink to={`/exercice/${skillId}`} size="lg">
-                Continuer avec les exercices
-              </ButtonLink>
-            )}
-            <ButtonLink to="/travail" replace variant={aDesExercices ? 'secondary' : 'primary'} size="lg">
-              Terminer pour aujourd'hui
-            </ButtonLink>
-          </div>
+          {/* Une seule suite : le prochain pas de /travail (audit UX, C12). */}
+          <SuiteDeSeance plan={plan} ici={`/defi/${skillId}`} />
         </Card>
       </FocusFrame>
     )

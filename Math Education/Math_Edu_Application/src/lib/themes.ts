@@ -1,13 +1,13 @@
-// Ambiances et tableaux de bord (sprint C9, decisions de Gauthier du
-// 3 novembre 2026) : cinq ambiances, quatre tableaux de bord pour /travail,
-// reglables en haut a droite de l'application et gardes sur le compte
-// (migration 0037).
+// Ambiances (sprint C9, decisions de Gauthier du 3 novembre 2026) : cinq
+// ambiances gardees sur le compte (migration 0037). Depuis l'audit UX (C12),
+// elles se reglent dans Profil, plus en haut a droite ; les quatre tableaux de
+// bord de /travail sont supprimes (la colonne `tableau` reste en base, ignoree).
 //
 // Les couleurs elles-memes sont dans styles/themes.css ; ce module dit
 // seulement laquelle s'applique, et la pose sur <html data-theme>.
 
 import { palierDe } from '@/lib/palier'
-import type { Profile, TableauId, ThemeId } from '@/types/domain'
+import type { Profile, ThemeId } from '@/types/domain'
 
 export interface ThemeInfo {
   id: ThemeId
@@ -23,19 +23,6 @@ export const THEMES: ThemeInfo[] = [
   { id: 'foret', nom: 'Forêt', description: 'Vert pin et mousse' },
 ]
 
-export interface TableauInfo {
-  id: TableauId
-  nom: string
-  description: string
-}
-
-export const TABLEAUX: TableauInfo[] = [
-  { id: 'complet', nom: 'Complet', description: 'Tout ton espace de travail' },
-  { id: 'essentiel', nom: 'Essentiel', description: 'La tâche du jour, en grand' },
-  { id: 'progres', nom: 'Progrès', description: 'Ta série, tes domaines, ton graphe' },
-  { id: 'semaine', nom: 'Semaine', description: 'Contrôles, devoirs et cours à venir' },
-]
-
 /**
  * L'ambiance a appliquer : celle choisie, sinon Vif et colore pour un eleve
  * du CP au CM2 et Racine clair pour les autres. Le defaut se calcule ici, pas
@@ -45,10 +32,6 @@ export function themeDe(profile: Pick<Profile, 'theme' | 'role' | 'niveau_scolai
   if (profile?.theme) return profile.theme
   if (palierDe(profile) === 'primaire') return 'vif'
   return 'clair'
-}
-
-export function tableauDe(profile: Pick<Profile, 'tableau'> | null | undefined): TableauId {
-  return profile?.tableau ?? 'complet'
 }
 
 /**
