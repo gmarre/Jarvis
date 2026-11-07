@@ -130,12 +130,14 @@ export default function TeacherSchedulePage() {
       <PageBody className="max-w-[900px]">
         <PageHeader
           title="Ouvrir des créneaux"
-          subtitle="Choisis une de tes offres de cours (ou un cours libre de 1 h 30), puis tes horaires. Les élèves dont les lacunes correspondent les verront en priorité."
+          // Vrai seulement une fois le profil verifie : avant, aucun eleve ne voit
+          // les creneaux (audit UX, texte faux). On le dit, sans promettre de priorite.
+          subtitle="Choisis une de tes offres de cours (ou un cours libre de 1 h 30), puis tes horaires. Les élèves les voient dès que l’équipe a vérifié ton profil."
         />
 
         {published !== null && (
           <Notice tone="mastered" className="mb-5">
-            {published} créneau{published > 1 ? 'x' : ''} publié
+            {published} créneau{published > 1 ? 'x' : ''} ouvert
             {published > 1 ? 's' : ''} pour le {formatWeekday(day.toISOString())}{' '}
             {formatDateShort(day.toISOString())}.
           </Notice>

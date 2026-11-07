@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom'
 
 import { estSupposee } from '@/lib/placement'
-import { getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSkill, getSuperForSkill } from '@/content'
+import { getDependents, getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSkill, getSuperForSkill } from '@/content'
 import { cn } from '@/lib/cn'
-import { statusOf, unlockCount, type ProgressMap } from '@/lib/dag'
+import { statusOf, type ProgressMap } from '@/lib/dag'
+import { MOTS } from '@/lib/mots'
 import { attendEpreuve, viseSansFaute } from '@/lib/maitrise'
 import { epreuveDe } from '@/lib/super'
 import type { SuperAttempt } from '@/types/domain'
 import { Badge, StatusBadge } from '@/components/ui/Badge'
 import { Button, ButtonLink } from '@/components/ui/Button'
-import { Level } from '@/components/ui/Misc'
 import type { Skill } from '@/types/content'
 import { NiveauMaitrise } from '@/components/ui/NiveauMaitrise'
 
@@ -42,7 +42,11 @@ export function SkillDetailPanel({
   const entry = progress[skill.id]
   const exercises = getExercisesForSkill(skill.id)
   const mindmap = getMindmap(skill.mindmap_id)
-  const unlocks = unlockCount(skill.id)
+  const dependants = getDependents(skill.id)
+  const ouvre = dependants
+    .slice(0, 2)
+    .map((id) => getSkill(id))
+    .filter((s): s is Skill => !!s)
   const superEx = getSuperForSkill(skill.id)[0]
   const epreuve = epreuveDe(superEx ? [superEx.id] : [], passagesSuper)
   const pourAcquerir = entry ? attendEpreuve(entry, epreuve) : false
@@ -56,17 +60,23 @@ export function SkillDetailPanel({
     <aside className={cn('rounded-panel border border-line bg-surface p-5 sm:p-6', className)}>
       {isRootGap ? (
         <Badge tone="accent" className="mb-3">
-          Lacune racine
+          {MOTS.aDebloquer}
         </Badge>
       ) : (
         <StatusBadge status={status} className="mb-3" />
       )}
 
       <h2 className="font-display text-[19px] font-medium leading-snug text-ink">{skill.label}</h2>
-      <p className="mb-5 mt-2 text-[12.5px] leading-relaxed text-ink-subtle">
-        {skill.description}. Compétence de <Level value={skill.school_level} />
-        {unlocks > 0 && <> dont dépendent {unlocks} compétences</>}.
-      </p>
+      {/* Ni la classe ni « dont dépendent 254 compétences » chez l'eleve (audit
+          UX) : le nom de ce qu'elle ouvre parle, le nombre ecrase. */}
+      <p className="mt-2 text-[12.5px] leading-relaxed text-ink-subtle">{skill.description}.</p>
+      {ouvre.length > 0 && (
+        <p className="mb-5 mt-1.5 text-[12.5px] leading-relaxed text-ink-subtle">
+          {MOTS.tuEnAsBesoinPour} : {ouvre.map((s) => s.label).join(', ')}
+          {dependants.length > ouvre.length && '…'}
+        </p>
+      )}
+      {ouvre.length === 0 && <div className="mb-5" />}
 
       <dl className="mb-5 flex flex-col gap-2.5">
         <DetailRow
@@ -75,7 +85,7 @@ export function SkillDetailPanel({
             <span className="inline-flex items-center gap-2">
               <NiveauMaitrise niveau={entry?.niveau ?? 0} />
               {entry?.niveau ?? 0} / 5
-              {estSupposee(entry) && <span className="text-[11.5px] font-normal text-ink-faint">supposée au test d’entrée</span>}
+              {estSupposee(entry) && <span className="text-[11.5px] font-normal text-ink-faint">supposée au test de départ</span>}
             </span>
           }
           tone={status === 'mastered' ? 'text-mastered' : 'text-progress'}
@@ -86,7 +96,7 @@ export function SkillDetailPanel({
           tone="text-ink"
         />
         <DetailRow
-          label="Carte mentale"
+          label="Leçon"
           value={mindmap ? '1 liée' : 'aucune'}
           tone="text-ink"
         />
@@ -137,7 +147,7 @@ export function SkillDetailPanel({
 
       {mindmap && (
         <ButtonLink to={`/cartes/${mindmap.id}`} variant="secondary" fullWidth>
-          Voir la carte mentale
+          Revoir la leçon
         </ButtonLink>
       )}
 
@@ -146,7 +156,7 @@ export function SkillDetailPanel({
           faute, elle compte pour le niveau 5. */}
       {superEx && (pourAcquerir || pourLe5) && (
         <ButtonLink to={`/super/${superEx.id}`} fullWidth className="mt-2.5">
-          {pourAcquerir ? 'Super exercice : pour acquérir la compétence' : 'Super exercice : vise le sans-faute'}
+          {pourAcquerir ? `${MOTS.GrandProbleme} : pour acquérir la compétence` : `${MOTS.GrandProbleme} : vise le sans-faute`}
         </ButtonLink>
       )}
 

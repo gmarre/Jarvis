@@ -26,13 +26,21 @@ import type { Profile, UserRole } from '@/types/domain'
 
 export default function WelcomePage() {
   const { status, session } = useSession()
+  // Vrai des l'envoi du formulaire : le profil complet fait quitter l'ecran
+  // avant meme que la promesse de l'envoi soit resolue.
+  const [vientDeFinir, setVientDeFinir] = useState(false)
 
   if (status === 'loading') return <LoadingScreen label="Ouverture de ton espace…" />
   if (status === 'anonymous' || !session) return <Navigate to="/connexion" replace />
-  // Deja complet : cet ecran n'a plus rien a demander.
-  if (isProfileComplete(session.profile)) return <Navigate to="/" replace />
+  // Deja complet : cet ecran n'a plus rien a demander. Un eleve qui vient de
+  // le remplir part droit au test de depart : /travail n'aurait rien d'autre a
+  // lui proposer (audit UX, AUDIT_UX.md §2.3).
+  if (isProfileComplete(session.profile)) {
+    const versLeTest = vientDeFinir && session.profile.role === 'eleve'
+    return <Navigate to={versLeTest ? '/test' : '/'} replace />
+  }
 
-  return <WelcomeForm profile={session.profile} />
+  return <WelcomeForm profile={session.profile} onEnvoi={setVientDeFinir} />
 }
 
 /**
@@ -40,7 +48,7 @@ export default function WelcomePage() {
  * les valeurs initiales viennent alors directement de Google, sans avoir a
  * corriger l'etat apres coup.
  */
-function WelcomeForm({ profile }: { profile: Profile }) {
+function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye: boolean) => void }) {
   const { completeProfile } = useSession()
 
   const [role, setRole] = useState<UserRole>(profile.role)
@@ -48,6 +56,8 @@ function WelcomeForm({ profile }: { profile: Profile }) {
   // Le nom de famille est demande (decision du 02/11/2026) : il s'affiche sur
   // le profil. Google le pre-remplit quand il le connait.
   const [nom, setNom] = useState(profile.nom)
+  // Deja donnes a l'inscription ou par Google : on ne les redemande pas.
+  const [identiteConnue] = useState(() => Boolean(profile.prenom.trim() && profile.nom.trim()))
   const [niveau, setNiveau] = useState<SchoolLevel | ''>('')
   const [naissance, setNaissance] = useState('')
   const [emailParent, setEmailParent] = useState('')
@@ -95,6 +105,7 @@ function WelcomeForm({ profile }: { profile: Profile }) {
 
     setServerError(null)
     setPending(true)
+    onEnvoi(true)
     void completeProfile({
       role,
       prenom,
@@ -104,6 +115,7 @@ function WelcomeForm({ profile }: { profile: Profile }) {
       email_parent: needsConsent ? emailParent : null,
     })
       .catch((cause: unknown) => {
+        onEnvoi(false)
         setServerError(
           cause instanceof Error ? cause.message : "L'enregistrement a échoué.",
         )
@@ -117,10 +129,10 @@ function WelcomeForm({ profile }: { profile: Profile }) {
         <Wordmark className="mb-6 text-base" />
 
         <h1 className="font-display text-[26px] font-medium leading-tight tracking-[-0.015em] text-ink sm:text-[30px]">
-          Encore deux questions
+          Dernière étape
         </h1>
         <p className="mb-6 mt-2 text-[13.5px] leading-relaxed text-ink-subtle">
-          Connecté avec {profile.email}. Il nous manque juste de quoi construire ton parcours.
+          Connecté avec {profile.email}. Il nous manque de quoi construire ton parcours.
         </p>
 
         {serverError && (
@@ -154,23 +166,27 @@ function WelcomeForm({ profile }: { profile: Profile }) {
             )}
 
             <div className="grid gap-3">
-              <Field label="Prénom" htmlFor="w-prenom" error={errors.prenom}>
-                <TextInput
-                  id="w-prenom"
-                  autoComplete="given-name"
-                  value={prenom}
-                  onChange={(e) => setPrenom(e.target.value)}
-                />
-              </Field>
+              {!identiteConnue && (
+                <>
+                  <Field label="Prénom" htmlFor="w-prenom" error={errors.prenom}>
+                    <TextInput
+                      id="w-prenom"
+                      autoComplete="given-name"
+                      value={prenom}
+                      onChange={(e) => setPrenom(e.target.value)}
+                    />
+                  </Field>
 
-              <Field label="Nom" htmlFor="w-nom" error={errors.nom}>
-                <TextInput
-                  id="w-nom"
-                  autoComplete="family-name"
-                  value={nom}
-                  onChange={(e) => setNom(e.target.value)}
-                />
-              </Field>
+                  <Field label="Nom" htmlFor="w-nom" error={errors.nom}>
+                    <TextInput
+                      id="w-nom"
+                      autoComplete="family-name"
+                      value={nom}
+                      onChange={(e) => setNom(e.target.value)}
+                    />
+                  </Field>
+                </>
+              )}
 
               {isStudent && (
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -209,8 +225,8 @@ function WelcomeForm({ profile }: { profile: Profile }) {
               <div className="mt-4 rounded-card border border-accent-100 bg-accent-50 p-4">
                 <p className="mb-2.5 text-[12.5px] font-semibold leading-none text-accent-700">
                   {age === null
-                    ? "Moins de 15 ans — accord d'un parent requis"
-                    : `${age} ans — accord d'un parent requis`}
+                    ? "Moins de 15 ans : accord d'un parent requis"
+                    : `${age} ans : accord d'un parent requis`}
                 </p>
                 <Field label="Email du parent" htmlFor="w-parent" error={errors.emailParent}>
                   <TextInput

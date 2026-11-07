@@ -1,11 +1,14 @@
-import { Suspense, lazy, useEffect, type ReactNode } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { App as CapApp } from '@capacitor/app'
+import { Capacitor } from '@capacitor/core'
+import { Suspense, lazy, useEffect, useRef, type ReactNode } from 'react'
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import { LoadingScreen } from '@/components/ui/Misc'
 import { ConsentementRefuse } from '@/components/compte/ConsentementRefuse'
 import { SyncErrorBanner } from '@/components/layout/SyncErrorBanner'
 import { isProfileComplete } from '@/data'
 import { travailBloque } from '@/lib/consentement'
+import { actionRetour } from '@/lib/retourAndroid'
 import { appliquerTheme, themeDe } from '@/lib/themes'
 import { useProgrammationNotifications } from '@/state/notifications'
 import { useSession } from '@/state/session'
@@ -109,6 +112,45 @@ function ProgrammationNotifications() {
 }
 
 /**
+ * Chaque changement d'ecran repart du haut (audit UX, AUDIT_UX.md §2.3) :
+ * sans cela, l'eleve qui sortait du test arrivait au milieu de /travail, sur
+ * « Mon mois » et ses zeros. Un changement de requete seule (?onglet=) garde
+ * la position : c'est le meme ecran.
+ */
+function RemonteeEnHaut() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
+/**
+ * Bouton retour d'Android (lib/retourAndroid.ts). Dans un navigateur, rien
+ * n'est ecoute : le navigateur gere son propre retour.
+ */
+function RetourAndroid() {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const chemin = useRef(pathname)
+  chemin.current = pathname
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return
+    const ecoute = CapApp.addListener('backButton', ({ canGoBack }) => {
+      const peutRevenir = canGoBack && (window.history.state?.idx ?? 0) > 0
+      const action = actionRetour(chemin.current, peutRevenir)
+      if (action === 'reduire') void CapApp.minimizeApp()
+      else if (action === 'revenir') navigate(-1)
+      else navigate('/', { replace: true })
+    })
+    return () => {
+      void ecoute.then((e) => e.remove())
+    }
+  }, [navigate])
+  return null
+}
+
+/**
  * Ambiance du compte (sprint C9) : posee sur <html> des que le profil est la,
  * et a chaque changement. Deconnecte, la derniere ambiance reste (index.html).
  */
@@ -125,6 +167,8 @@ export default function App() {
   return (
     <Suspense fallback={<LoadingScreen />}>
       <SyncErrorBanner />
+      <RemonteeEnHaut />
+      <RetourAndroid />
       <ProgrammationNotifications />
       <AmbianceDuCompte />
       <Routes>

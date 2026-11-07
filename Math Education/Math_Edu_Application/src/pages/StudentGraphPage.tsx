@@ -124,7 +124,7 @@ export default function StudentGraphPage() {
                     <div className="mt-3 flex items-center gap-2 text-[12.5px] text-ink-soft">
                       <NiveauMaitrise niveau={(entree?.niveau ?? 0) as Niveau} />
                       {libelleNiveau((entree?.niveau ?? 0) as Niveau)}
-                      {estSupposee(entree) && ' (supposée au test d’entrée, pas encore vérifiée)'}
+                      {estSupposee(entree) && ' (supposée au test de départ, pas encore vérifiée)'}
                     </div>
                     <p className="mt-2 text-[12px] text-ink-subtle">
                       {statusOf(progress, skill.id) === 'locked'
@@ -133,7 +133,7 @@ export default function StudentGraphPage() {
                     </p>
                   </>
                 ) : (
-                  <p className="text-[12.5px] text-ink-subtle">Touche une compétence pour voir son niveau.</p>
+                  <p className="text-[12.5px] text-ink-subtle">Choisis une compétence pour voir son niveau.</p>
                 )}
               </Card>
             </div>

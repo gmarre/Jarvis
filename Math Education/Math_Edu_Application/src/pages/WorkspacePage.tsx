@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 
 import { cn } from '@/lib/cn'
 import { seanceOuverte } from '@/lib/seance'
-import { formatDuration, formatEuros, formatHour, formatWeekday, initials } from '@/lib/format'
+import { formatEuros, formatHour, formatWeekday, initials } from '@/lib/format'
 import { AppShell, PageBody, PageHeader, StreakCard } from '@/components/layout/AppShell'
 import { seancesCetteSemaine, serieDeJours } from '@/lib/serie'
 import { Badge } from '@/components/ui/Badge'
@@ -18,6 +18,8 @@ import { getFlashcardsForSkill } from '@/content'
 import { ControleDuJourCard } from '@/components/parcours/RevisionCiblee'
 import { DomainesCard, SemaineCard, SerieCard } from '@/components/travail/BlocsDuTableau'
 import { tableauDe } from '@/lib/themes'
+import { compte, MOTS } from '@/lib/mots'
+import { palierDe } from '@/lib/palier'
 import { ProgressRing } from '@/components/ui/Progress'
 import { IconArrowRight, IconChevronRight, IconMindmap, IconVideo } from '@/components/ui/icons'
 import { useAuthenticatedSession } from '@/state/session'
@@ -40,6 +42,7 @@ export default function WorkspacePage() {
   const { next: nextBooking } = useBookings()
   const { profile } = session
   const tableau = tableauDe(profile)
+  const primaire = palierDe(profile) === 'primaire'
 
   const serie = useMemo(
     () => serieDeJours(session.attempts.map((a) => a.created_at)),
@@ -53,12 +56,7 @@ export default function WorkspacePage() {
   return (
     <AppShell
       railBottom={
-        <StreakCard
-          days={serie.jours}
-          today={serie.aujourdhui}
-          surSept={serie.surSept}
-          semaine={{ faites, visees: profile.rythme_jours }}
-        />
+        <StreakCard days={serie.jours} today={serie.aujourdhui} semaine={{ faites, visees: profile.rythme_jours }} />
       }
     >
       <PageBody>
@@ -66,12 +64,14 @@ export default function WorkspacePage() {
           title={`Bonjour ${profile.prenom}`}
           subtitle={
             plan.needsPlacement
-              ? 'Fais le test de positionnement pour que ton parcours se construise.'
+              ? 'Fais le test de départ pour que ton parcours se construise.'
               : plan.blockedOnMissingContent
                 ? 'Tes révisions sont à jour. Les exercices de ta prochaine compétence arrivent très bientôt.'
                 : plan.isDayDone
                   ? "Tout est à jour. Repasse demain, ou prends de l'avance."
-                  : `${plan.totalMinutes} minutes aujourd'hui : ${describePlan(
+                  : // Plus de minutes (audit UX) : recalculees a chaque affichage, elles
+                    // revenaient identiques apres la seance.
+                    `Aujourd'hui : ${describePlan(
                       plan.priorityExerciseCount,
                       plan.reviews.filter((r) => r.kind === 'controle').length,
                       plan.reviews.filter((r) => r.kind === 'carte').length,
@@ -134,7 +134,7 @@ export default function WorkspacePage() {
 
             <div className="flex flex-col gap-5">
               <ProgressCard plan={plan} />
-              <NextLessonCard booking={nextBooking} />
+              {!primaire && <NextLessonCard booking={nextBooking} />}
             </div>
           </div>
         )}
@@ -147,7 +147,7 @@ export default function WorkspacePage() {
         {!plan.needsPlacement && (tableau === 'progres' || tableau === 'semaine') && (
           <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
             <ReviewList reviews={plan.reviews} />
-            {tableau === 'progres' ? <ProgressCard plan={plan} /> : <NextLessonCard booking={nextBooking} />}
+            {tableau === 'progres' ? <ProgressCard plan={plan} /> : !primaire && <NextLessonCard booking={nextBooking} />}
           </div>
         )}
         {!plan.needsPlacement && (tableau === 'complet' || tableau === 'progres') && (
@@ -178,13 +178,13 @@ function describePlan(
     parts.push(exerciseCount === 1 ? '1 exercice ciblé' : `${exerciseCount} exercices ciblés`)
   }
   if (controleCount > 0) {
-    parts.push(controleCount === 1 ? '1 contrôle' : `${controleCount} contrôles`)
+    parts.push(controleCount === 1 ? '1 rappel' : `${controleCount} rappels`)
   }
   if (defiCount > 0) {
     parts.push(defiCount === 1 ? '1 carte défi' : `${defiCount} cartes défi`)
   }
   if (carteCount > 0) {
-    parts.push(carteCount === 1 ? '1 carte à revoir' : `${carteCount} cartes à revoir`)
+    parts.push(carteCount === 1 ? '1 leçon à revoir' : `${carteCount} leçons à revoir`)
   }
   if (parts.length === 0) return 'rien de prévu'
   return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} et ${parts[parts.length - 1]}`
@@ -203,23 +203,19 @@ function PriorityCard({ plan }: { plan: ReturnType<typeof useDailyPlan> }) {
       <span aria-hidden className="absolute right-[60px] top-5 h-[18px] lg:right-[250px] lg:top-7 w-[18px] rounded-full bg-deco-2" />
       <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-[600px]">
-          <SectionLabel className="mb-2.5 text-on-hero-soft">
-            Priorité du jour · lacune racine
-          </SectionLabel>
+          <SectionLabel className="mb-2.5 text-on-hero-soft">{MOTS.aDebloquer}</SectionLabel>
           <h2 className="font-display text-[21px] font-medium leading-snug text-on-hero sm:text-2xl">
             {skill.label}
           </h2>
+          {/* Ni la classe de la competence (« de CP » chez une 4e fait honte), ni
+              « Débloque 254 compétences » (ecrasant) : ce dont elle a besoin, en
+              clair (audit UX, AUDIT_UX.md §3.5). */}
           <p className="mt-2 text-[13px] leading-relaxed text-on-hero-soft">
-            Compétence de <Level value={skill.school_level} /> qui bloque{' '}
-            {plan.objectif ? `« ${plan.objectif.label} »` : 'la suite de ton programme'}.{' '}
-            {plan.priorityExerciseCount} exercices, environ{' '}
-            {formatDuration(plan.priorityDurationS)}.
+            {plan.objectif && plan.objectif.id !== skill.id
+              ? `${MOTS.tuEnAsBesoinPour} : ${plan.objectif.label.charAt(0).toLowerCase()}${plan.objectif.label.slice(1)}. `
+              : ''}
+            {compte(plan.priorityExerciseCount, 'exercice')}.
           </p>
-          {plan.priorityUnlocks > 0 && (
-            <p className="mt-3 inline-flex rounded-full bg-on-hero/10 px-3 py-1.5 text-[11.5px] font-semibold text-on-hero">
-              Débloque {plan.priorityUnlocks} compétence{plan.priorityUnlocks > 1 ? 's' : ''}
-            </p>
-          )}
         </div>
 
         <div className="flex shrink-0 flex-col gap-2.5">
@@ -242,7 +238,7 @@ function PriorityCard({ plan }: { plan: ReturnType<typeof useDailyPlan> }) {
               variant="ghost"
               className="border border-on-hero/25 text-on-hero-soft hover:bg-on-hero/5"
             >
-              Revoir la carte mentale
+              Revoir la leçon
             </ButtonLink>
           )}
         </div>
@@ -256,8 +252,8 @@ function PlacementInvite() {
   return (
     <Card tone="dashed" className="py-10">
       <EmptyState
-        title="Pas encore de parcours"
-        description="Fais le test de positionnement (10 à 15 minutes, une ou deux questions par domaine) pour créer ton graphe de compétences. Rien n'est noté."
+        title="On fait le point ?"
+        description={`${MOTS.promesse} Pour commencer : un test de 10 à 15 minutes. Rien n'est noté.`}
         action={
           <ButtonLink to="/test" size="lg">
             Faire le test
@@ -280,12 +276,12 @@ function ContentComingSoon({ nextSkill }: { nextSkill: Skill | null }) {
         title="Les exercices arrivent"
         description={
           nextSkill
-            ? `Ta prochaine compétence est « ${nextSkill.label} ». Ses exercices sont en cours d'écriture. En attendant, revois tes cartes mémoire ou explore ton parcours.`
-            : "Les exercices de ta prochaine compétence sont en cours d'écriture. En attendant, revois tes cartes mémoire ou explore ton parcours."
+            ? `Ta prochaine compétence est « ${nextSkill.label} ». Ses exercices sont en cours d'écriture. En attendant, revois tes leçons ou explore ton parcours.`
+            : "Les exercices de ta prochaine compétence sont en cours d'écriture. En attendant, revois tes leçons ou explore ton parcours."
         }
         action={
           <ButtonLink to="/cartes" size="lg">
-            Revoir mes cartes
+            Revoir mes leçons
           </ButtonLink>
         }
         secondaryAction={
@@ -370,7 +366,7 @@ function ReviewList({ reviews }: { reviews: ReviewItem[] }) {
                   </span>
                   <span className="block text-[11.5px] leading-relaxed text-ink-faint">
                     {item.kind === 'controle'
-                      ? 'Contrôle : un exercice pour vérifier que c’est toujours acquis'
+                      ? 'Rappel : un exercice pour vérifier que c’est toujours acquis'
                       : item.kind === 'defi'
                         ? `${item.label} : retrouve la réponse de tête`
                         : `${item.mindmap ? item.mindmap.title : 'Carte mentale'} · ${item.label}`}
@@ -387,8 +383,9 @@ function ReviewList({ reviews }: { reviews: ReviewItem[] }) {
       )}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-divider pt-4">
+        {/* « J+3, J+10… » retire : incomprehensible pour un eleve (audit UX). */}
         <p className="text-[12.5px] leading-snug text-ink-subtle">
-          Contrôles à J+3, J+10, J+30 · défis de J+1 à J+30 · cartes mentales à J+1, J+3, J+7, J+21
+          Ce que tu as appris revient de plus en plus espacé : c’est ce qui le fait tenir.
         </p>
         {first?.kind === 'carte' && first.mindmap && (
           <Link

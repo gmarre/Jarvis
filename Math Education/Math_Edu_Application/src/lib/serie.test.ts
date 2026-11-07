@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { seancesCetteSemaine, serieDeJours } from './serie'
+import { seancesCetteSemaine, serieDeJours, texteSemaine } from './serie'
 
 // Horloge fixee : mardi 20 octobre 2026, 18 h (heure locale).
 const MAINTENANT = new Date(2026, 9, 20, 18, 0)
@@ -60,5 +60,21 @@ describe('seancesCetteSemaine', () => {
   })
   it('lundi matin, rien encore', () => {
     expect(seancesCetteSemaine([], new Date(2026, 9, 19, 8))).toBe(0)
+  })
+})
+
+describe('texteSemaine', () => {
+  it('compte les seances sur le rythme choisi', () => {
+    expect(texteSemaine(1, 3, false).titre).toBe('1 séance sur 3 cette semaine')
+    expect(texteSemaine(0, 3, false).message).toMatch(/première flamme/)
+  })
+  it('une semaine tenue le dit, sans rien exiger de plus', () => {
+    expect(texteSemaine(3, 3, true).titre).toBe('Semaine tenue : 3 séances')
+  })
+  it('ne menace jamais', () => {
+    for (const [f, v, a] of [[0, 3, false], [1, 3, false], [2, 3, true], [3, 3, false]] as const) {
+      const { titre, message } = texteSemaine(f, v, a)
+      expect(`${titre} ${message}`).not.toMatch(/perd|éteint|arrêt/)
+    }
   })
 })

@@ -6,8 +6,8 @@ import { cn } from '@/lib/cn'
 import { COULEURS_DOMAINES } from '@/lib/couleurs'
 import { domainProgress, isCleared } from '@/lib/dag'
 import { formatHour } from '@/lib/format'
-import { serieDeJours } from '@/lib/serie'
-import { evenementsAVenir, semaineEnCours, septDerniersJours, type TypeEvenement } from '@/lib/tableauDeBord'
+import { seancesCetteSemaine, texteSemaine } from '@/lib/serie'
+import { evenementsAVenir, semaineDeTravail, semaineEnCours, type TypeEvenement } from '@/lib/tableauDeBord'
 import { Card, CardTitle } from '@/components/ui/Card'
 import { Level } from '@/components/ui/Misc'
 import { IconChevronRight, IconStreak } from '@/components/ui/icons'
@@ -127,42 +127,52 @@ export function SemaineCard({ className }: { className?: string }) {
   )
 }
 
-/** La serie et les sept derniers jours, en barres. */
+/**
+ * La flamme, comptee a la semaine sur le rythme choisi (audit UX,
+ * AUDIT_UX.md §2.8) : une flamme par jour travaille, du lundi au dimanche.
+ * Un jour de repos n'eteint rien.
+ */
 export function SerieCard({ className, compacte = false }: { className?: string; compacte?: boolean }) {
   const { session } = useAuthenticatedSession()
   const dates = useMemo(() => session.attempts.map((a) => a.created_at), [session.attempts])
-  const serie = serieDeJours(dates)
-  const jours = septDerniersJours(dates, new Date())
-  // Une serie pardonne un jour manque (lib/serie.ts) : on dit « jours de travail ».
-  const titre = serie.jours === 0 ? 'Pas encore de série' : `${serie.jours} jour${serie.jours > 1 ? 's' : ''} de travail`
+  const maintenant = new Date()
+  const jours = semaineDeTravail(dates, maintenant)
+  const faites = seancesCetteSemaine(dates, maintenant)
+  const aujourdhui = jours.some((j) => j.aujourdhui && j.travaille)
+  const { titre, message } = texteSemaine(faites, session.profile.rythme_jours, aujourdhui)
 
   return (
     <Card className={cn(compacte ? 'p-4' : undefined, className)}>
       <div className="flex items-center gap-3">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-flamme-50">
-          <IconStreak size={20} className={serie.jours > 0 ? 'text-flamme' : 'text-ink-faint'} />
+          <IconStreak size={20} className={faites > 0 ? 'text-flamme' : 'text-ink-faint'} />
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-[15px] font-semibold leading-tight text-ink">{titre}</p>
-          <p className="mt-0.5 text-[12px] text-ink-subtle">
-            {serie.surSept} jour{serie.surSept > 1 ? 's' : ''} sur les 7 derniers
-            {serie.jours > 0 && !serie.aujourdhui && ' · un exercice aujourd’hui la prolonge'}
-          </p>
+          <p className="mt-0.5 text-[12px] text-ink-subtle">{message}</p>
         </div>
       </div>
-      {!compacte && (
-        <ol className="mt-4 grid grid-cols-7 gap-1.5" aria-label="Les 7 derniers jours">
-          {jours.map((j, i) => (
-            <li key={i} className="flex flex-col items-center gap-1.5">
-              <span aria-hidden className={cn('block h-8 w-full max-w-[28px] rounded-lg', j.travaille ? 'bg-flamme' : 'bg-muted')} />
-              <span className={cn('text-[11px] font-semibold', j.aujourdhui ? 'text-ink' : 'text-ink-subtle')}>
-                {j.lettre}
-                <span className="sr-only">{j.travaille ? ', travaillé' : ', pas travaillé'}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-      )}
+      <ol className={cn('grid grid-cols-7 gap-1.5', compacte ? 'mt-3' : 'mt-4')} aria-label="Cette semaine">
+        {jours.map((j, i) => (
+          <li key={i} className="flex flex-col items-center gap-1">
+            <span
+              aria-hidden
+              className={cn(
+                'grid w-full max-w-[32px] place-items-center rounded-lg',
+                compacte ? 'h-7' : 'h-8',
+                j.travaille ? 'bg-flamme-50' : 'bg-muted',
+                j.futur && 'opacity-50',
+              )}
+            >
+              {j.travaille && <IconStreak size={15} className="text-flamme" />}
+            </span>
+            <span className={cn('text-[11px] font-semibold', j.aujourdhui ? 'text-ink' : 'text-ink-subtle')}>
+              {j.lettre}
+              <span className="sr-only">{j.travaille ? ', travaillé' : j.futur ? ', à venir' : ', repos'}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
     </Card>
   )
 }

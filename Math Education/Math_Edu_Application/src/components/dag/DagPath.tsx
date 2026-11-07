@@ -6,7 +6,8 @@ import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Level } from '@/components/ui/Misc'
 import { IconCheck } from '@/components/ui/icons'
-import { fenetreDuChemin, type PathStep } from '@/lib/dag'
+import { estSupposee, fenetreDuChemin, type PathStep, type ProgressMap } from '@/lib/dag'
+import { MOTS } from '@/lib/mots'
 import { COULEURS } from '@/lib/couleurs'
 
 // Vue DAG, variante B des maquettes (1j) : la meme donnee que le graphe, mais
@@ -18,10 +19,12 @@ import { COULEURS } from '@/lib/couleurs'
 
 interface DagPathProps {
   path: PathStep[]
+  /** Pour distinguer l'acquis du simplement supposé par le test de départ. */
+  progress: ProgressMap
   onStart?: (skillId: string) => void
 }
 
-export function DagPath({ path, onStart }: DagPathProps) {
+export function DagPath({ path, progress, onStart }: DagPathProps) {
   // Jusqu'a 90 etapes pour un eleve tres en retard : le milieu se replie
   // (sprint C2), l'eleve peut le deplier.
   const [toutVoir, setToutVoir] = useState(false)
@@ -34,13 +37,16 @@ export function DagPath({ path, onStart }: DagPathProps) {
   }
 
   const fenetre = fenetreDuChemin(path)
+  // Un seul « tu es ici » (audit UX) : la premiere competence a debloquer.
+  // Les autres le sont aussi, mais l'eleve n'est qu'a un endroit a la fois.
+  const ici = path.find((e) => e.isRootGap)?.skill.id
   const etape = (step: PathStep) => (
     <li key={step.skill.id} className="flex items-center gap-3 sm:gap-5">
       <span className="hidden w-14 shrink-0 text-right text-[11px] font-semibold text-ink-faint sm:block">
         <Level value={step.skill.school_level} />
       </span>
       <StepDot step={step} />
-      <StepCard step={step} onStart={onStart} />
+      <StepCard step={step} ici={step.skill.id === ici} suppose={estSupposee(progress[step.skill.id])} onStart={onStart} />
     </li>
   )
 
@@ -99,7 +105,17 @@ function StepDot({ step }: { step: PathStep }) {
   )
 }
 
-function StepCard({ step, onStart }: { step: PathStep; onStart?: (skillId: string) => void }) {
+function StepCard({
+  step,
+  ici,
+  suppose,
+  onStart,
+}: {
+  step: PathStep
+  ici: boolean
+  suppose: boolean
+  onStart?: (skillId: string) => void
+}) {
   const { skill } = step
 
   if (step.isTarget) {
@@ -116,7 +132,7 @@ function StepCard({ step, onStart }: { step: PathStep; onStart?: (skillId: strin
     )
   }
 
-  if (step.isRootGap) return <RootGapCard step={step} onStart={onStart} />
+  if (step.isRootGap) return <RootGapCard step={step} ici={ici} onStart={onStart} />
 
   if (step.status === 'mastered') {
     return (
@@ -125,8 +141,9 @@ function StepCard({ step, onStart }: { step: PathStep; onStart?: (skillId: strin
           <p className="truncate text-sm font-semibold leading-snug text-mastered-900">
             {skill.label}
           </p>
+          {/* Supposé n'est pas acquis : le test n'a pas pose de question dessus. */}
           <p className="text-[11.5px] leading-relaxed text-mastered-700">
-            Acquis · rien à refaire
+            {suppose ? 'Supposé acquis · un rappel le vérifiera' : 'Acquis'}
           </p>
         </div>
         <IconCheck size={16} className="shrink-0 text-mastered-700" />
@@ -160,7 +177,15 @@ function StepCard({ step, onStart }: { step: PathStep; onStart?: (skillId: strin
  * lignes sur telephone) : repliee par defaut, l'eleve la deplie s'il veut
  * (demande de Gauthier du 2 novembre 2026).
  */
-function RootGapCard({ step, onStart }: { step: PathStep; onStart?: (skillId: string) => void }) {
+function RootGapCard({
+  step,
+  ici,
+  onStart,
+}: {
+  step: PathStep
+  ici: boolean
+  onStart?: (skillId: string) => void
+}) {
   const { skill } = step
   const [ouvert, setOuvert] = useState(false)
   return (
@@ -168,7 +193,7 @@ function RootGapCard({ step, onStart }: { step: PathStep; onStart?: (skillId: st
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <Badge tone="accent" className="mb-2">
-            Lacune racine · tu es ici
+            {ici ? `${MOTS.aDebloquer} · tu es ici` : MOTS.aDebloquer}
           </Badge>
           <h3 className="font-display text-[17px] font-medium leading-snug text-ink sm:text-lg">
             {skill.label}
@@ -192,9 +217,11 @@ function RootGapCard({ step, onStart }: { step: PathStep; onStart?: (skillId: st
             </>
           )}
         </div>
+        {/* Un seul bouton plein sur le chemin : les autres competences a
+            debloquer restent demarrables, en contour. */}
         {onStart && (
-          <Button className="shrink-0" onClick={() => onStart(skill.id)}>
-            Commencer
+          <Button className="shrink-0" variant={ici ? 'primary' : 'secondary'} onClick={() => onStart(skill.id)}>
+            {ici ? 'Commencer' : 'Commencer par celle-ci'}
           </Button>
         )}
       </div>
@@ -216,7 +243,7 @@ export function GraphHint({ onOpen }: { onOpen: () => void }) {
       </button>
       .{' '}
       <Link to="/cartes" className="font-semibold text-accent hover:text-accent-600">
-        Voir les cartes mentales
+        Voir les leçons
       </Link>
     </p>
   )

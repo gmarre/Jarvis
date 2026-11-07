@@ -88,8 +88,9 @@ test('eleve : recherche, filtres des cartes et fiche a imprimer', async ({ page 
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)
 
-  // La loupe de l'en-tete (telephone) ou du rail (ordinateur).
-  await page.getByRole('link', { name: 'Rechercher' }).first().click()
+  // La recherche part de l'onglet Lecons depuis l'audit UX (plus de loupe dans l'en-tete).
+  await page.goto('/cartes')
+  await page.getByRole('link', { name: 'Tout rechercher' }).click()
   await page.getByLabel('Rechercher dans le cours').fill('fraction')
   const competences = page.getByRole('region', { name: 'Compétences' })
   await expect(competences).toBeVisible()
@@ -104,8 +105,8 @@ test('eleve : recherche, filtres des cartes et fiche a imprimer', async ({ page 
   // /cartes : un domaine, puis un mot.
   await page.goto('/cartes')
   await page.getByRole('button', { name: 'Fractions' }).click()
-  await page.getByLabel('Chercher une carte').fill('zzzz')
-  await expect(page.getByText('Aucune carte ne correspond.', { exact: false })).toBeVisible()
+  await page.getByLabel('Chercher une leçon').fill('zzzz')
+  await expect(page.getByText('Aucune leçon ne correspond.', { exact: false })).toBeVisible()
 })
 
 test('eleve : super exercice rendu d un bloc, score et passage', async ({ page }) => {
@@ -161,7 +162,7 @@ test('eleve : test d entree par domaine, pause puis reprise', async ({ page }) =
   // Accueil : la classe est confirmee avant la premiere question.
   await expect(page.getByText('Ta classe', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Commencer' }).click()
-  await expect(page.getByText(/Domaine 1 \//)).toBeVisible()
+  await expect(page.getByText(/Étape 1 sur/)).toBeVisible()
   await page.getByRole('button', { name: 'Je ne sais pas encore' }).click()
 
   // Pause : en revenant, le test reprend ou il en etait.
@@ -200,10 +201,11 @@ test('eleve de CM1 neuf : aucun onglet ne deborde de l ecran', async ({ page }) 
   await page.getByLabel('Email du parent').fill('parent.jules@example.com')
   await page.getByText('Mon parent autorise').click()
   await page.getByRole('button', { name: 'Continuer' }).click()
-  await expect(page).toHaveURL(/\/travail/)
+  // Le profil rempli mene droit au test de depart (audit UX).
+  await expect(page).toHaveURL(/\/test/)
 
-  await page.goto('/test')
   await page.getByRole('button', { name: 'Commencer' }).click()
+  await expect(page.getByText(/Étape 1 sur/)).toBeVisible()
   for (let i = 0; i < 30; i++) {
     // Pendant la correction, le bouton est desactive : on attend la suite.
     await page.waitForFunction(() => {
@@ -214,6 +216,17 @@ test('eleve de CM1 neuf : aucun onglet ne deborde de l ecran', async ({ page }) 
     if (!(await passer.isVisible().catch(() => false))) break
     await passer.click()
   }
+
+  // Le resultat tient en un ecran : le bouton est visible sans defiler.
+  await expect(page.getByRole('heading', { name: /on sait par où commencer/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Commencer', exact: true })).toBeInViewport()
+
+  // Au primaire, ni onglet Profs ni abonnement (audit UX, paliers).
+  await page.goto('/travail')
+  await expect(page.getByRole('link', { name: 'Leçons' }).first()).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Profs' })).toHaveCount(0)
+  await page.goto('/profil')
+  await expect(page.getByText('Abonnement, pour mon parent')).toHaveCount(0)
 
   for (const chemin of ['/travail', '/parcours', '/cartes', '/cours', '/profil']) {
     await page.goto(chemin)

@@ -3,6 +3,8 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 
 import { getSkill, getSuper } from '@/content'
 import { cn } from '@/lib/cn'
+import { MOTS } from '@/lib/mots'
+import { palierDe } from '@/lib/palier'
 import { prochainPassage, resultatSuper, type ResultatQuestion } from '@/lib/super'
 import { AnswerInput } from '@/components/exercise/AnswerInput'
 import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
@@ -17,7 +19,8 @@ import type { Niveau } from '@/lib/maitrise'
 import { useAuthenticatedSession, type EffetSuper } from '@/state/session'
 import { questionCommeExercice, type SuperExercise } from '@/types/content'
 
-// Super exercice (sprint 2, point 7) : un probleme long porte par une
+// Super exercice, « grand problème » pour l'eleve (lib/mots.ts) (sprint 2,
+// point 7) : un probleme long porte par une
 // competence, qui en est l'epreuve finale. Ce qu'il travaille d'abord : lire
 // un enonce long, trier les donnees (certaines ne servent a rien), et faire
 // converger des notions de plusieurs domaines.
@@ -52,7 +55,11 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
 
   const porteuse = getSkill(sx.skill_id)
   const total = sx.questions.reduce((n, q) => n + q.points, 0)
-  const quitter = () => navigate('/travail')
+  // replace : le retour d'Android ne rouvre pas l'epreuve quittee.
+  const quitter = () => navigate('/travail', { replace: true })
+  // Au primaire, pas de points (audit UX, AUDIT_UX.md §5) : « noté sur 9
+  // points » fait d'un probleme une interrogation.
+  const primaire = palierDe(session.profile) === 'primaire'
 
   if (phase === 'consigne') {
     // 24 h entre deux passages (sprint C1) : au second, les corriges sont connus.
@@ -62,14 +69,14 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
       <FocusFrame title={sx.title} onQuit={quitter}>
         <Card className="animate-fade-up p-7 sm:p-9">
           <Badge tone="accent" className="mb-4">
-            Super exercice · épreuve finale
+            {MOTS.GrandProbleme} · dernière marche
           </Badge>
           <h1 className="font-display text-[24px] font-medium leading-snug text-ink sm:text-[28px]">
             {sx.title}
           </h1>
           <p className="mt-3 text-[13.5px] leading-relaxed text-ink-subtle">
             Un problème d'environ {sx.duree_estimee_min} minutes, en {sx.questions.length} questions
-            notées sur {total} points. Il porte sur « {porteuse?.label ?? sx.skill_id} » et fait aussi appel
+            {primaire ? '' : ` notées sur ${total} points`}. Il porte sur « {porteuse?.label ?? sx.skill_id} » et fait aussi appel
             à {autres.length === 1 ? 'une autre compétence' : `${autres.length} autres compétences`} :{' '}
             {autres.map((s) => s?.label).filter(Boolean).join(', ')}.
           </p>
@@ -113,12 +120,14 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
             {bilan.reussi ? 'Épreuve réussie' : 'Pas encore'}
           </Badge>
           <h1 className="font-display text-[24px] font-medium leading-snug text-ink sm:text-[28px]">
-            {bilan.score} / {bilan.total} points
+            {primaire
+              ? `${resultats.filter((r) => r.correction.isCorrect).length} questions réussies sur ${resultats.length}`
+              : `${bilan.score} / ${bilan.total} points`}
           </h1>
           <p className="mx-auto mt-3 max-w-[460px] text-[13.5px] leading-relaxed text-ink-subtle">
             {bilan.reussi
               ? 'Tu as su lire un énoncé long et faire travailler ensemble plusieurs notions : c’est exactement ce qui est demandé.'
-              : `Il faut ${bilan.seuil} points pour réussir. Relis les corrigés ci-dessous, puis retravaille ${
+              : `${primaire ? 'Il en faut encore un peu pour réussir' : `Il faut ${bilan.seuil} points pour réussir`}. Relis les corrigés ci-dessous, puis retravaille ${
                   bilan.aRetravailler.length === 1 ? 'la compétence' : 'les compétences'
                 } en cause avant de retenter.`}
           </p>
@@ -132,13 +141,13 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
           )}
           {effet?.justMastered && (
             <p className="mx-auto mt-1.5 max-w-[460px] text-[12.5px] font-medium leading-relaxed text-mastered-700">
-              Compétence acquise : elle ouvre la voie aux suivantes. Un premier contrôle dans 3 jours
+              Compétence acquise : elle ouvre la voie aux suivantes. Un premier rappel dans 3 jours
               vérifiera qu'elle tient.
             </p>
           )}
           {effet?.niveauApres === 5 && effet.niveauAvant !== 5 && (
             <p className="mx-auto mt-1.5 max-w-[460px] text-[12.5px] font-medium leading-relaxed text-mastered-700">
-              Sans faute, après tous les contrôles : complètement acquise.
+              Sans faute, après tous les rappels : complètement acquise.
             </p>
           )}
           {bilan.reussi && bilan.score < bilan.total && effet && effet.niveauApres >= 4 && effet.niveauApres < 5 && (
@@ -175,8 +184,8 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="text-[12px] font-semibold text-ink-subtle">
-                        Question {i + 1} · {r.correction.isCorrect ? q.points : 0} / {q.points} point
-                        {q.points > 1 ? 's' : ''}
+                        Question {i + 1}
+                        {!primaire && ` · ${r.correction.isCorrect ? q.points : 0} / ${q.points} point${q.points > 1 ? 's' : ''}`}
                       </p>
                       <RichText className="mt-1 text-[14px] leading-snug text-ink">{q.statement}</RichText>
                       <p className="mt-2 text-[12.5px] leading-relaxed text-ink-muted">
@@ -213,7 +222,7 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
 
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <ButtonLink to="/travail" size="lg">
-            Retour à mon espace
+            Retour au travail
           </ButtonLink>
           <ButtonLink to="/parcours" variant="secondary" size="lg">
             Voir mon parcours
@@ -279,7 +288,8 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
 
       <Card key={q.key} className="animate-fade-up p-6 sm:p-7">
         <p className="mb-2 text-[12px] font-semibold text-ink-subtle">
-          Question {index + 1} · {q.points} point{q.points > 1 ? 's' : ''}
+          Question {index + 1}
+          {!primaire && ` · ${q.points} point${q.points > 1 ? 's' : ''}`}
         </p>
         <RichText className="mb-6 font-display text-[19px] font-medium leading-snug text-ink sm:text-[22px]">
           {q.statement}

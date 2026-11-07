@@ -84,7 +84,7 @@ function EtapesDuJour({ etapes }: { etapes: EtapeDuJour[] }) {
                   {etape.kind === 'defis'
                     ? `${etape.cartes} carte${etape.cartes > 1 ? 's' : ''} défi`
                     : etape.kind === 'super'
-                      ? `Super exercice · ${etape.superExercise.duree_estimee_min} min`
+                      ? `Grand problème · ${etape.superExercise.duree_estimee_min} min`
                       : 'Exercices, pas encore acquise'}
                   <IconChevronRight size={14} />
                 </Link>
@@ -124,7 +124,7 @@ export function ControleDuJourCard({ plan, className }: { plan: PlanControle; cl
       ) : (
         <p className="rounded-card border border-divider bg-surface p-4 text-[13px] leading-relaxed text-ink-subtle">
           Rien de plus pour ce contrôle aujourd'hui : tout ce qui était prévu est révisé.
-          {plan.joursRestants > 1 && ' La veille, une révision éclair et un super exercice t’attendent.'}
+          {plan.joursRestants > 1 && ' La veille, une révision éclair et un grand problème t’attendent.'}
         </p>
       )}
       <Link

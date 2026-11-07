@@ -21,10 +21,10 @@ const PRIX_MENSUEL = 9.99
 const PRIX_COURS = 20
 
 const INCLUS = [
-  'Test de positionnement sur le graphe de compétences',
+  'Test de départ sur le graphe de compétences',
   'Exercices adaptés illimités, trois niveaux de difficulté',
-  'Remontée à la lacune racine, même deux classes en arrière',
-  'Cartes mémoire et révision espacée',
+  'Remontée à la lacune racine, jusqu’à deux classes en arrière',
+  'Leçons en cartes mentales, cartes défi et rappels espacés',
   'Suivi de progression par domaine',
   'Partage de la progression avec le professeur, si vous l’autorisez',
 ]
@@ -122,7 +122,8 @@ export default function SubscriptionPage() {
                 />
                 <Etape
                   titre="Ensuite"
-                  detail="Résiliation en un clic depuis cette page, sans pénalité."
+                  // Au futur : il n'y a encore rien a resilier (audit UX, texte faux).
+                  detail="Il sera possible de résilier en un clic, sans pénalité."
                 />
               </ol>
             </Card>

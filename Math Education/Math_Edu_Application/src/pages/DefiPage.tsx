@@ -44,7 +44,8 @@ export default function DefiPage() {
 
   const toutes = getFlashcardsForSkill(skillId)
   const aDesExercices = getExercisesForSkill(skillId).length > 0
-  const quitter = () => navigate('/travail')
+  // replace : le retour d'Android ne rouvre pas le defi quitte.
+  const quitter = () => navigate('/travail', { replace: true })
 
   if (toutes.length === 0 || file.length === 0) {
     const prochaine = toutes
@@ -62,7 +63,7 @@ export default function DefiPage() {
           }
           action={
             <ButtonLink to={aDesExercices ? `/exercice/${skillId}` : '/travail'} size="lg">
-              {aDesExercices ? 'Faire les exercices' : 'Retour à mon espace'}
+              {aDesExercices ? 'Faire les exercices' : 'Retour au travail'}
             </ButtonLink>
           }
         />
@@ -71,7 +72,9 @@ export default function DefiPage() {
   }
 
   if (index >= file.length) {
-    const vues = file.length
+    // Les cartes distinctes, pas les passages : une carte ratee revient une
+    // fois, et « 0 carte sur 10 » pour 5 cartes doublait le denominateur.
+    const vues = new Set(file.map((c) => c.id)).size
     return (
       <FocusFrame title={skill.label} onQuit={quitter}>
         <Card className="animate-fade-up p-7 text-center sm:p-9">
@@ -82,7 +85,7 @@ export default function DefiPage() {
             {skill.label}
           </h1>
           <p className="mx-auto mt-3 max-w-[420px] text-[13.5px] leading-relaxed text-ink-subtle">
-            Tu savais {sues} carte{sues > 1 ? 's' : ''} sur {vues}.{' '}
+            Tu savais {sues} carte{sues > 1 ? 's' : ''} sur {vues} du premier coup.{' '}
             {sues === vues
               ? 'Elles reviendront de plus en plus espacées.'
               : 'Celles qui ne tenaient pas encore reviennent dès demain : c’est en les retrouvant plusieurs fois qu’on les retient.'}
@@ -93,7 +96,7 @@ export default function DefiPage() {
                 Continuer avec les exercices
               </ButtonLink>
             )}
-            <ButtonLink to="/travail" variant={aDesExercices ? 'secondary' : 'primary'} size="lg">
+            <ButtonLink to="/travail" replace variant={aDesExercices ? 'secondary' : 'primary'} size="lg">
               Terminer pour aujourd'hui
             </ButtonLink>
           </div>
@@ -106,7 +109,10 @@ export default function DefiPage() {
 
   function repondre(savait: boolean) {
     reviserDefi(carte, savait)
-    if (savait) setSues((n) => n + 1)
+    // Seul le premier passage compte : la carte rejouee a deja vu sa reponse.
+    // Les cartes rejouees sont ajoutees en fin de file, une par carte ratee.
+    const premierPassage = index < file.length - rejouees.size
+    if (savait && premierPassage) setSues((n) => n + 1)
     // Une carte ratee revient une seule fois a la fin de la seance.
     if (!savait && !rejouees.has(carte.id)) {
       rejouees.add(carte.id)

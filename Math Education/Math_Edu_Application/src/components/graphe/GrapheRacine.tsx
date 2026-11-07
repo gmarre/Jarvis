@@ -304,7 +304,9 @@ export function GrapheRacine({ vue, filtre, progress, rangClasse, selectedId, on
         </BoutonZoom>
       </div>
       <p className="pointer-events-none absolute bottom-2.5 left-3 rounded-lg bg-surface/85 px-2 py-1 text-[11.5px] text-ink-faint">
-        Glisse pour te déplacer · pince pour zoomer · touche une compétence
+        {/* Pas de doigts a la souris : le geste depend de l'ecran. */}
+        <span className="lg:hidden">Glisse pour te déplacer · pince pour zoomer · touche une compétence</span>
+        <span className="hidden lg:inline">Fais glisser pour te déplacer · molette pour zoomer · clique une compétence</span>
       </p>
     </div>
   )

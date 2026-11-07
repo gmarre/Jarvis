@@ -7,6 +7,7 @@ import { ConnexionCard } from '@/components/compte/ConnexionCard'
 import { ConsentementNotice } from '@/components/compte/ConsentementNotice'
 import { RythmeCard } from '@/components/compte/RythmeCard'
 import { travailBloque } from '@/lib/consentement'
+import { palierDe } from '@/lib/palier'
 import { ProfilPublicCard } from '@/components/prof/ProfilPublicCard'
 import type { ModificationEnAttente } from '@/types/domain'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
@@ -73,6 +74,9 @@ export default function ProfilePage() {
   // ne concernent que l'eleve. Un parent qui ouvre cet ecran ne doit pas se voir
   // proposer un test de positionnement de mathematiques.
   const isStudent = profile.role === 'eleve'
+  // Au primaire, l'abonnement et « visible des professeurs » sont l'affaire du
+  // parent (audit UX, AUDIT_UX.md §5) : l'eleve ne les voit pas.
+  const primaire = palierDe(profile) === 'primaire'
   const hasProgress = !plan.needsPlacement
 
   const save = async () => {
@@ -378,7 +382,7 @@ export default function ProfilePage() {
                   <div className="rounded-card border border-dashed border-locked-200 py-8">
                     <EmptyState
                       title="Pas encore de progression"
-                      description="Fais le test de positionnement (10 à 15 minutes, une ou deux questions par domaine) pour créer ton graphe de compétences."
+                      description="Fais le test de départ (10 à 15 minutes, rien n'est noté) : Racine saura par où commencer."
                       action={
                         <ButtonLink to="/test" size="lg">
                           Faire le test
@@ -392,7 +396,7 @@ export default function ProfilePage() {
           </div>
 
           <div className="flex flex-col gap-5">
-            {isStudent && <SubscriptionCard abonnement={profile.abonnement} />}
+            {isStudent && !primaire && <SubscriptionCard abonnement={profile.abonnement} />}
 
             {isStudent && <RythmeCard />}
             {profile.role === 'prof' && <ProfilPublicCard />}
@@ -407,7 +411,7 @@ export default function ProfilePage() {
                   checked={profile.partage_progression_prof}
                   onChange={(value) => updateProfile({ partage_progression_prof: value })}
                 />
-                {isStudent && <VisibiliteProfs onDemandeEnvoyee={relireEnAttente} />}
+                {isStudent && !primaire && <VisibiliteProfs onDemandeEnvoyee={relireEnAttente} />}
                 {/* « Résumé hebdo au parent » reviendra avec son envoi (sprint 4) :
                     un reglage qui n'envoie rien est un texte mensonger (regle 2).
                     Les rappels par email sont dans la carte « Mon rythme ». */}
@@ -473,13 +477,14 @@ function SubscriptionCard({
 }) {
   const features = [
     'Exercices adaptés illimités',
-    'Cartes mémoire & révision espacée',
+    'Leçons, cartes défi et rappels',
     'Graphe de compétences personnalisé',
   ]
 
   return (
     <Card>
-      <CardTitle>Mon abonnement</CardTitle>
+      {/* Au college, l'abonnement est presente pour ce qu'il est : une affaire du parent. */}
+      <CardTitle>Abonnement, pour mon parent</CardTitle>
 
       {abonnement ? (
         <>

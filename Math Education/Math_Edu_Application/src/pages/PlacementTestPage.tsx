@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
-import { domains, getDomain, getExercise, getSkill, levelRank, skills as allSkills } from '@/content'
+import { domains, getExercise, getSkill, levelRank, skills as allSkills } from '@/content'
 import { libererCacheContenu } from '@/content/chargement'
 import { repository } from '@/data'
 import { emptyProgress, findRootGaps, overallProgress, type ProgressMap } from '@/lib/dag'
@@ -15,7 +15,6 @@ import {
   type PlacementState,
 } from '@/lib/placement'
 import { cn } from '@/lib/cn'
-import { formatDateLong } from '@/lib/format'
 import { AnswerInput } from '@/components/exercise/AnswerInput'
 import { RevueTest } from '@/components/exercise/RevueTest'
 import type { QuestionRevue } from '@/lib/revue'
@@ -29,9 +28,9 @@ import { Level, LoadingScreen } from '@/components/ui/Misc'
 import { StepProgress } from '@/components/ui/Progress'
 import { RichText } from '@/components/ui/RichText'
 import { useAuthenticatedSession } from '@/state/session'
-import type { SchoolLevel, Skill } from '@/types/content'
+import { useDailyPlan } from '@/state/usePlan'
+import type { SchoolLevel } from '@/types/content'
 import type { PlacementResult, Profile } from '@/types/domain'
-import { COULEURS } from '@/lib/couleurs'
 
 // Ecran 2 des maquettes : 1d (test en cours) et 1e (resultat).
 //
@@ -217,6 +216,9 @@ export default function PlacementTestPage() {
         competences_totales: allSkills.length,
         lacunes_racines: objectif ? findRootGaps(progress, objectif) : [],
         objectif_skill_id: objectif ?? allSkills[allSkills.length - 1].id,
+        // Gardee en base (colonne de 0033), plus jamais affichee : comptee sur
+        // tout le programme jusqu'a la 3e, elle annoncait ~80 semaines a un CM2
+        // (audit UX, texte faux).
         estimation_semaines: estimateWeeks(allSkills.length - finalState.mastered.length),
       }
       try {
@@ -298,7 +300,6 @@ export default function PlacementTestPage() {
       <AccueilTest
         prenom={session.profile.prenom}
         classe={classe}
-        naissance={session.profile.date_naissance}
         domaines={state.domaines.length}
         reprise={reprise !== null}
         enCours={demarrage.enCours}
@@ -339,7 +340,7 @@ export default function PlacementTestPage() {
         <Wordmark className="hidden text-base sm:block" />
         <StepProgress current={state.domaineIndex} total={state.domaines.length} />
         <span className="shrink-0 text-[12.5px] font-semibold text-ink-subtle">
-          Domaine {state.domaineIndex + 1} / {state.domaines.length}
+          Étape {state.domaineIndex + 1} sur {state.domaines.length}
         </span>
         {/* Pendant la correction, la reponse part au serveur : pas de pause avant qu'elle soit gardee. */}
         {!correcting && (
@@ -356,11 +357,10 @@ export default function PlacementTestPage() {
       <div className="flex flex-1 flex-col lg:flex-row">
         <div className="flex flex-1 items-center justify-center px-5 py-8 sm:px-10 sm:py-12">
           <div className="w-full max-w-[560px]">
+            {/* Ni classe ni niveau : un CM2 a qui l'on annonce « Niveau CE1 »
+                comprend qu'il est en retard (audit UX, AUDIT_UX.md §2.3). */}
             <div className="mb-5 flex flex-wrap gap-2">
               <Badge tone="accent">{currentSkill.domain_name}</Badge>
-              <Badge tone="neutral">
-                Niveau <Level value={currentSkill.school_level} />
-              </Badge>
             </div>
 
             <RichText className="mb-7 font-display text-[22px] font-medium leading-snug text-ink sm:text-[27px]">
@@ -404,14 +404,15 @@ export default function PlacementTestPage() {
         </div>
 
         <aside className="w-full shrink-0 border-t border-divider bg-surface px-6 py-8 lg:w-[360px] lg:border-l lg:border-t-0 lg:px-7">
+          {/* Plus de fil « Juste » ou « Pas encore » pendant le test : l'enfant
+              qui ne sait pas le voyait a chaque question (audit UX). La
+              correction se lit a la fin, repliee, pour qui la veut. */}
           <SectionLabel className="mb-4">Ce que le test cherche</SectionLabel>
-          <p className="mb-6 text-[13px] leading-relaxed text-ink-muted">
-            Une ou deux questions par domaine, autour de ta classe. Après une réponse fausse, la
-            suivante est plus simple. Ce qui est en dessous, on suppose que tu le sais : si tu te
-            trompes ensuite dans un exercice, on y revient.
+          <p className="text-[13px] leading-relaxed text-ink-muted">
+            Une ou deux questions par domaine des maths. Si une question est difficile, la suivante
+            est plus simple. Tu ne sais pas ? Touche « Je ne sais pas encore » : c’est normal, et ça
+            aide à trouver par où commencer.
           </p>
-
-          <TestTrace trace={trace} currentSkill={currentSkill} />
 
           <p className="mt-7 rounded-card border border-divider bg-canvas p-4 text-xs leading-relaxed text-ink-subtle">
             Environ 10 à 15 minutes, avec une pause si tu veux : en revenant dans les 7 jours, tu
@@ -423,11 +424,10 @@ export default function PlacementTestPage() {
   )
 }
 
-/** Avant la premiere question : la classe et l'age, d'ou part tout le test. */
+/** Avant la premiere question : la classe, d'ou part tout le test, et la duree. */
 function AccueilTest({
   prenom,
   classe,
-  naissance,
   domaines,
   reprise,
   enCours,
@@ -436,7 +436,6 @@ function AccueilTest({
 }: {
   prenom: string
   classe: Profile['niveau_scolaire']
-  naissance: string | null
   domaines: number
   reprise: boolean
   enCours: boolean
@@ -457,18 +456,16 @@ function AccueilTest({
             <dd className="text-[15px] font-semibold text-ink">{classe ? <Level value={classe} /> : 'Pas indiquée'}</dd>
           </div>
           <div className="rounded-xl bg-canvas p-3">
-            <dt className="text-[11.5px] text-ink-subtle">Ta date de naissance</dt>
-            <dd className="text-[15px] font-semibold text-ink">{naissance ? formatDateLong(naissance) : 'Pas indiquée'}</dd>
+            <dt className="text-[11.5px] text-ink-subtle">Durée</dt>
+            <dd className="text-[15px] font-semibold text-ink">10 à 15 minutes</dd>
           </div>
         </dl>
         {classe ? (
           <>
             <p className="mt-4 text-[13.5px] leading-relaxed text-ink-subtle">
-              {lycee
-                ? 'Le contenu va pour l’instant jusqu’à la 3e : le test porte sur le programme de 3e.'
-                : 'Le test part de ta classe.'}{' '}
-              {domaines} domaines des maths, une ou deux questions chacun. On suppose que tu sais ce qui
-              vient avant ; s'il te manque quelque chose, tes exercices iront le chercher. Rien n'est noté.
+              {lycee && 'Le contenu va pour l’instant jusqu’à la 3e : le test porte sur le programme de 3e. '}
+              {domaines} étapes, une par domaine des maths, avec une ou deux questions chacune. Rien
+              n’est noté, et tu peux faire une pause.
             </p>
             <p className="mt-2 text-[12.5px] text-ink-faint">
               Ce n'est pas ta classe ?{' '}
@@ -502,71 +499,12 @@ function AccueilTest({
   )
 }
 
-/** Fil des competences deja evaluees, plus celle en cours. */
-function TestTrace({
-  trace,
-  currentSkill,
-}: {
-  trace: { skillId: string; correct: boolean }[]
-  currentSkill: Skill
-}) {
-  const recent = trace.slice(-3)
-
-  return (
-    <ol className="relative pl-[22px]">
-      <span className="absolute bottom-2 left-[5px] top-2 w-0.5 bg-divider" aria-hidden />
-      {recent.map((entry, index) => {
-        const skill = getSkill(entry.skillId)
-        if (!skill) return null
-        return (
-          <li key={`${entry.skillId}-${index}`} className="relative mb-5">
-            <TraceDot color={entry.correct ? COULEURS.mastered : COULEURS.wrong} />
-            <p className="text-[13px] font-semibold leading-snug text-ink">{skill.label}</p>
-            <p
-              className={cn(
-                'text-[11.5px] leading-relaxed',
-                entry.correct ? 'text-mastered' : 'text-wrong-600',
-              )}
-            >
-              {entry.correct ? 'Juste' : 'Pas encore'} · {getDomain(skill.domain)?.name ?? skill.domain_name} ·{' '}
-              <Level value={skill.school_level} />
-            </p>
-          </li>
-        )
-      })}
-
-      <li className="relative mb-5">
-        <TraceDot color={COULEURS.accent} />
-        <p className="text-[13px] font-semibold leading-snug text-ink">{currentSkill.label}</p>
-        <p className="text-[11.5px] leading-relaxed text-accent">
-          En cours · <Level value={currentSkill.school_level} />
-        </p>
-      </li>
-
-      <li className="relative opacity-50">
-        <TraceDot color={COULEURS.locked200} />
-        <p className="text-[13px] font-semibold leading-snug text-ink">Domaines suivants</p>
-        <p className="text-[11.5px] leading-relaxed text-ink-faint">Une ou deux questions chacun</p>
-      </li>
-    </ol>
-  )
-}
-
-function TraceDot({ color }: { color: string }) {
-  return (
-    <span
-      aria-hidden
-      className="absolute left-[-22px] top-1 h-3 w-3 rounded-full border-2 border-surface"
-      style={{ background: color, boxShadow: `0 0 0 2px ${color}` }}
-    />
-  )
-}
-
 /**
- * Fin du test d'entree : par domaine, ce qui est acquis dans la classe et ce
- * qui reste (retour de Gauthier du 2 novembre 2026). Avant, l'ecran montrait
- * seulement la premiere lacune racine, souvent la premiere question ratee, et
- * rien du reste.
+ * Fin du test : un seul ecran, sans defilement au telephone (audit UX,
+ * AUDIT_UX.md §2.3, idee « trois cases » de l'imaginatif). L'eleve lit par
+ * quoi il commence et pourquoi, puis un seul bouton ouvre son premier
+ * exercice. Le detail par domaine et la correction du test passent dans
+ * « Pour ton parent », replie : ils faisaient 6 a 8 ecrans avant le bouton.
  */
 function PlacementResultView({
   result,
@@ -578,73 +516,84 @@ function PlacementResultView({
   revue: QuestionRevue[]
 }) {
   const { session } = useAuthenticatedSession()
+  const plan = useDailyPlan()
   const classe = session.profile.niveau_scolaire ?? getSkill(result.objectif_skill_id)?.school_level ?? null
   const surLaClasse = classe ? overallProgress(session.progress, domains.map((d) => d.id), classe) : null
 
-  return (
-    <div className="flex min-h-full items-center justify-center bg-canvas px-5 py-12">
-      <div className="w-full max-w-[840px] animate-fade-up">
-        <div className="mb-8 text-center">
-          <Badge tone="accent" className="mb-4">
-            Diagnostic terminé · {result.questions_posees} questions
-          </Badge>
-          <h1 className="font-display text-[28px] font-medium leading-tight tracking-[-0.015em] text-ink sm:text-[34px]">
-            {prenom}, voici où tu en es
-          </h1>
-          <p className="mx-auto mt-3 max-w-[520px] text-sm leading-relaxed text-ink-subtle">
-            {classe && surLaClasse && surLaClasse.total > 0 ? (
-              <>
-                Domaine par domaine, ce que tu sais déjà en <Level value={classe} /> et ce qui reste à travailler.
-                Ton parcours commence par ce qui bloque le plus.
-              </>
-            ) : (
-              'Ton parcours commence par ce qui bloque le plus.'
-            )}
-          </p>
-        </div>
+  const objectif = plan.objectif
+  const depart = plan.priority
+  // L'etape d'entre deux : ce que la competence de depart ouvre sur le chemin
+  // de l'objectif. Absente quand le depart ouvre directement l'objectif.
+  const indexDepart = depart ? plan.path.findIndex((e) => e.skill.id === depart.id) : -1
+  const entreDeux =
+    indexDepart >= 0
+      ? plan.path.slice(indexDepart + 1).find((e) => !e.isTarget && e.status !== 'mastered')?.skill
+      : undefined
+  const marche = depart !== null && objectif !== null && depart.id !== objectif.id
 
-        {classe && surLaClasse && surLaClasse.total > 0 && (
-          <div className="mb-7 grid gap-4 sm:grid-cols-3">
-            <StatCard
-              value={String(surLaClasse.mastered)}
-              tone="text-mastered"
-              label={`compétences de ta classe acquises ou supposées, sur ${surLaClasse.total}`}
-            />
-            <StatCard
-              value={String(surLaClasse.total - surLaClasse.mastered)}
-              tone="text-progress"
-              label="compétences de ta classe à travailler"
-            />
-            <StatCard
-              value={`~${result.estimation_semaines} sem.`}
-              tone="text-ink"
-              label="estimation à 15 min / jour"
-            />
-          </div>
+  return (
+    <div className="flex min-h-full items-center justify-center bg-canvas px-5 py-8 sm:py-12">
+      <div className="w-full max-w-[560px] animate-fade-up">
+        <h1 className="font-display text-[26px] font-medium leading-tight tracking-[-0.015em] text-ink sm:text-[30px]">
+          {prenom}, on sait par où commencer
+        </h1>
+
+        {depart && objectif && (
+          <ol className="mt-6 flex flex-col gap-2.5">
+            <EtapeResultat titre={classe ? <>En <Level value={classe} /></> : 'Ton objectif'} nom={objectif.label} />
+            {entreDeux && <EtapeResultat titre="Il faut" nom={entreDeux.label} />}
+            {marche && <EtapeResultat titre="Et d’abord" nom={depart.label} active />}
+          </ol>
         )}
 
-        {classe && <MaClasse progress={session.progress} classe={classe} className="mb-7" />}
+        <p className="mt-5 text-[14px] leading-relaxed text-ink-subtle">
+          {!depart
+            ? 'Le test est fini. Ton travail du jour t’attend.'
+            : marche
+              ? 'Il te manque une marche : on va la construire, puis tu avanceras.'
+              : 'Tu commences directement par là.'}
+        </p>
 
-        <RevueTest questions={revue} />
+        <ButtonLink to={depart ? `/exercice/${depart.id}` : '/travail'} size="lg" fullWidth className="mt-6">
+          Commencer
+        </ButtonLink>
 
-        <div className="flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink to="/travail" size="lg">
-            Commencer mon parcours
-          </ButtonLink>
-          <ButtonLink to="/parcours" size="lg" variant="secondary">
-            Choisir mon chemin
-          </ButtonLink>
-        </div>
+        <details className="group mt-8 rounded-card border border-divider bg-surface">
+          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-4 text-[13.5px] font-semibold text-ink-muted">
+            Pour ton parent : le détail du test
+            <span aria-hidden className="text-ink-faint transition group-open:rotate-90">
+              ›
+            </span>
+          </summary>
+          <div className="border-t border-divider p-4">
+            <p className="mb-4 text-[12.5px] leading-relaxed text-ink-subtle">
+              {result.questions_posees} questions, une ou deux par domaine, jusqu’à deux classes sous la sienne. Ce
+              qui est en dessous est supposé acquis, puis vérifié par des rappels.
+              {classe && surLaClasse && surLaClasse.total > 0 && (
+                <>
+                  {' '}
+                  En <Level value={classe} /> : {surLaClasse.mastered} compétences acquises ou supposées sur{' '}
+                  {surLaClasse.total}.
+                </>
+              )}
+            </p>
+            {classe && <MaClasse progress={session.progress} classe={classe} className="mb-5" />}
+            <RevueTest questions={revue} />
+          </div>
+        </details>
       </div>
     </div>
   )
 }
 
-function StatCard({ value, label, tone }: { value: string; label: string; tone: string }) {
+/** Une case de la chaine du resultat : un titre court, le nom de la competence. */
+function EtapeResultat({ titre, nom, active = false }: { titre: ReactNode; nom: string; active?: boolean }) {
   return (
-    <Card tone="flat" className="p-5">
-      <p className={cn('font-display text-[26px] leading-none', tone)}>{value}</p>
-      <p className="mt-2 text-[12.5px] leading-relaxed text-ink-subtle">{label}</p>
-    </Card>
+    <li
+      className={cn('rounded-card border px-4 py-3', active ? 'border-accent bg-accent-50' : 'border-divider bg-surface')}
+    >
+      <p className={cn('text-[12px] font-semibold', active ? 'text-accent-700' : 'text-ink-subtle')}>{titre}</p>
+      <p className="mt-0.5 text-[15px] font-semibold leading-snug text-ink">{nom}</p>
+    </li>
   )
 }

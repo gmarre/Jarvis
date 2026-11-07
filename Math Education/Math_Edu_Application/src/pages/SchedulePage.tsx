@@ -86,8 +86,14 @@ export default function SchedulePage() {
     return [...set].sort((a, b) => a - b)
   }, [weekSlots])
 
+  // Le detail suit le jour choisi dans le bandeau du telephone (audit UX,
+  // 01 n° 24) : samedi choisi, il montrait jeudi ou lundi.
+  const jourChoisi = days[selectedDayIndex] ?? days[0]
+  const duJour = weekSlots.filter((item) => isSameDay(new Date(item.slot.start_at), jourChoisi))
   const selected =
     weekSlots.find((item) => item.slot.id === selectedId) ??
+    duJour.find((item) => item.isBooked) ??
+    duJour[0] ??
     weekSlots.find((item) => item.isBooked) ??
     weekSlots[0] ??
     null
@@ -107,9 +113,7 @@ export default function SchedulePage() {
     return [...counts.values()].sort((a, b) => b.free - a.free).slice(0, 3)
   }, [weekSlots])
 
-  const daySlots = weekSlots.filter((item) =>
-    isSameDay(new Date(item.slot.start_at), days[selectedDayIndex] ?? days[0]),
-  )
+  const daySlots = duJour
 
   return (
     <AppShell
@@ -118,7 +122,7 @@ export default function SchedulePage() {
           <SectionLabel className="mb-3">Filtrer</SectionLabel>
           <div className="flex flex-col gap-3">
             <Checkbox checked={onlyGaps} onChange={setOnlyGaps}>
-              Sur mes lacunes
+              Sur ce que je dois débloquer
             </Checkbox>
             <Checkbox checked={afterFive} onChange={setAfterFive}>
               Après 17h
@@ -130,7 +134,7 @@ export default function SchedulePage() {
       <PageBody>
         <PageHeader
           title="Réserver un cours"
-          subtitle="Jusqu'à 3 élèves par cours. Le professeur reçoit ton graphe et prépare la séance sur tes lacunes."
+          subtitle="Jusqu'à 3 élèves par cours. Le professeur reçoit ton graphe et prépare la séance sur ce que tu dois débloquer."
           actions={
             <div className="flex flex-wrap items-center gap-2">
             {/* Les suivis et leurs messages (sprint 5). */}
@@ -166,7 +170,7 @@ export default function SchedulePage() {
         {/* Filtres mobiles */}
         <div className="mb-5 flex flex-wrap gap-4 lg:hidden">
           <Checkbox checked={onlyGaps} onChange={setOnlyGaps}>
-            Sur mes lacunes
+            Sur ce que je dois débloquer
           </Checkbox>
           <Checkbox checked={afterFive} onChange={setAfterFive}>
             Après 17h
@@ -187,7 +191,7 @@ export default function SchedulePage() {
               title="Aucun créneau cette semaine"
               description={
                 onlyGaps
-                  ? "Aucun professeur ne couvre tes lacunes sur cette semaine. Élargis le filtre ou regarde la semaine suivante."
+                  ? "Aucun professeur ne couvre ce que tu dois débloquer cette semaine. Élargis le filtre ou regarde la semaine suivante."
                   : 'Aucune disponibilité publiée. Reviens dans quelques jours.'
               }
               action={
@@ -302,7 +306,8 @@ export default function SchedulePage() {
 
             {/* Bandeau de jours + liste, mobile */}
             <div className="lg:hidden">
-              <div className="mb-4 flex gap-2 overflow-x-auto scroll-slim pb-1">
+              {/* Sept colonnes egales : a 360 px, samedi etait coupe et dimanche hors ecran. */}
+              <div className="mb-4 grid grid-cols-7 gap-1">
                 {days.map((day, index) => {
                   const isSelected = index === selectedDayIndex
                   const count = weekSlots.filter(
@@ -312,9 +317,12 @@ export default function SchedulePage() {
                     <button
                       key={day.toISOString()}
                       type="button"
-                      onClick={() => setSelectedDayIndex(index)}
+                      onClick={() => {
+                        setSelectedDayIndex(index)
+                        setSelectedId(null)
+                      }}
                       className={cn(
-                        'w-14 shrink-0 rounded-xl border py-2.5 text-center transition',
+                        'min-h-[52px] min-w-0 rounded-xl border py-2.5 text-center transition',
                         isSelected
                           ? 'border-transparent bg-accent text-on-accent'
                           : count === 0
@@ -416,7 +424,7 @@ export default function SchedulePage() {
 
                   {plan.priority && (
                     <p className="my-3.5 rounded-[11px] bg-accent-50 p-3 text-[11.5px] leading-relaxed text-accent-700">
-                      Séance préparée sur <b>{plan.priority.label}</b> — ta lacune racine du moment.
+                      Séance préparée sur <b>{plan.priority.label}</b>, ce que tu as à débloquer en ce moment.
                     </p>
                   )}
 
@@ -462,7 +470,7 @@ export default function SchedulePage() {
               <Card>
                 <CardTitle>Profs conseillés</CardTitle>
                 <p className="mb-3.5 text-[11.5px] leading-relaxed text-ink-subtle">
-                  Ceux qui couvrent tes lacunes actuelles.
+                  Ceux qui couvrent ce que tu dois débloquer.
                 </p>
                 {recommendedTeachers.length === 0 ? (
                   <p className="text-[12.5px] text-ink-faint">

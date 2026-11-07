@@ -196,6 +196,10 @@ function buildSlots(now: Date): AvailabilitySlot[] {
     [4, 18, 'prof-sarah', 0],
     [5, 14, 'prof-marc', 3],
     [5, 15, 'prof-sarah', 3],
+    // La semaine suivante : le week-end, il restait sinon zero creneau libre a
+    // venir, et la demonstration comme les tests de reservation tombaient a vide.
+    [7, 15, 'prof-marc', 0],
+    [8, 16, 'prof-ines', 1],
   ]
 
   for (const [dayOffset, hour, profId, taken] of grid) {

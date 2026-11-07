@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 
 import { Wordmark } from '@/components/layout/AppShell'
-import { Button } from '@/components/ui/Button'
+import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { LoadingScreen, Notice } from '@/components/ui/Misc'
 import { formatDateLong } from '@/lib/format'
@@ -144,7 +144,7 @@ function Demande({
           ) : accord.champ === 'niveau_scolaire' ? (
             <>
               Nouvelle classe : <strong>{accord.nouvelle_valeur}</strong>. Son parcours et son test
-              d'entrée partent de sa classe.
+              de départ partent de sa classe.
             </>
           ) : (
             <>
@@ -184,6 +184,21 @@ function Demande({
             ? `C'est noté : ${prenom} peut utiliser son compte. Merci.`
             : 'C’est noté : la modification est faite.'}
         </Notice>
+      )}
+      {/* Le parent decouvre son role (audit UX, AUDIT_UX.md §2.3) : sans cette
+          invitation, il ne savait pas qu'un espace l'attendait. Le compte se
+          rattache par l'adresse qui a recu l'email (ParentPage). */}
+      {accord.etat === 'confirme' && consentement && (
+        <div className="mt-5 rounded-card border border-divider bg-canvas p-4">
+          <p className="text-[13.5px] font-semibold text-ink">Suivez les progrès de {prenom}</p>
+          <p className="mt-1 text-[12.5px] leading-relaxed text-ink-subtle">
+            Créez votre espace parent avec l’adresse qui a reçu ce message : vous y verrez sa progression, ses
+            exercices et leurs corrigés.
+          </p>
+          <ButtonLink to="/connexion" variant="secondary" className="mt-3">
+            Créer mon espace parent
+          </ButtonLink>
+        </div>
       )}
       {accord.etat === 'annule' && (
         <Notice tone="progress" icon="!" className="mt-5">

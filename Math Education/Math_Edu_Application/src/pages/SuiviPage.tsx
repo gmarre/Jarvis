@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom'
 import { repository, RepositoryError } from '@/data'
 import { formatDateShort } from '@/lib/format'
 import { cn } from '@/lib/cn'
-import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
+import { AppShell, BoutonRetour, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { EmptyState, LoadingScreen, Notice } from '@/components/ui/Misc'
@@ -93,6 +93,7 @@ export default function SuiviPage() {
   return (
     <AppShell>
       <PageBody className="max-w-[760px]">
+        <BoutonRetour secours={moi.role === 'parent' ? '/parent' : moi.role === 'prof' ? '/prof/eleves' : '/mes-profs'} />
         <PageHeader
           title="Messages du suivi"
           subtitle={

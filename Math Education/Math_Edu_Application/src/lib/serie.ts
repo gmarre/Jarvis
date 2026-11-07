@@ -74,3 +74,24 @@ export function seancesCetteSemaine(dates: string[], maintenant: Date = new Date
   for (let j = lundi; j.getTime() <= auj.getTime(); j = addDays(j, 1)) if (jours.has(j.getTime())) n += 1
   return n
 }
+
+/**
+ * Le chiffre principal de la flamme depuis l'audit UX (7 novembre 2026) : les
+ * seances de la semaine sur le rythme choisi, pas la serie calendaire, qui
+ * punissait l'eleve a trois seances par semaine respectant son rythme. Jamais
+ * de menace, jamais de perte.
+ */
+export function texteSemaine(faites: number, visees: number, aujourdhui: boolean): { titre: string; message: string } {
+  const seances = (n: number) => `${n} séance${n > 1 ? 's' : ''}`
+  if (visees > 0 && faites >= visees) {
+    return { titre: `Semaine tenue : ${seances(faites)}`, message: 'Bravo. Tout ce que tu fais en plus compte aussi.' }
+  }
+  return {
+    titre: `${seances(faites)} sur ${visees} cette semaine`,
+    message: aujourdhui
+      ? 'Tu as travaillé aujourd’hui. À la prochaine séance !'
+      : faites === 0
+        ? 'Une séance aujourd’hui allume ta première flamme de la semaine.'
+        : 'Une séance aujourd’hui te rapproche de ta semaine.',
+  }
+}

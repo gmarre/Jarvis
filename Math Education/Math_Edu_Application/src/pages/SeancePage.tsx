@@ -5,7 +5,7 @@ import { getExercise, getExercisesForSkill, getMindmap, getSkill, skills } from 
 import { repository, RepositoryError } from '@/data'
 import { formatHour, formatWeekday } from '@/lib/format'
 import { tableauDuTour } from '@/lib/seance'
-import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
+import { AppShell, BoutonRetour, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { LienVisio } from '@/components/cours/LienVisio'
 import { AnswerInput } from '@/components/exercise/AnswerInput'
 import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
@@ -72,6 +72,7 @@ export default function SeancePage() {
   return (
     <AppShell>
       <PageBody>
+        <BoutonRetour secours={prof ? '/prof/agenda' : '/cours'} />
         <PageHeader
           title="Séance en direct"
           subtitle={

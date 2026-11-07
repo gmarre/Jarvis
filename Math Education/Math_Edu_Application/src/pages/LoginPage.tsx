@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core'
 import { useState, type FormEvent } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 
@@ -8,6 +9,7 @@ import { safeRedirect } from '@/lib/redirect'
 import { LONGUEUR_MIN_MOT_DE_PASSE, verifierMotDePasse } from '@/lib/authErreurs'
 import { Wordmark } from '@/components/layout/AppShell'
 import { GoogleMark } from '@/components/ui/icons'
+import { MOTS } from '@/lib/mots'
 import { useSession } from '@/state/session'
 import type { UserRole } from '@/types/domain'
 
@@ -166,7 +168,9 @@ export default function LoginPage() {
         />
         <Wordmark surFonce className="relative text-lg lg:text-xl" />
         <p className="relative max-w-[360px] font-display text-[15px] font-medium leading-snug text-white lg:text-[19px] lg:leading-relaxed">
-          On remonte à la racine de la difficulté, puis on ne travaille que ça.
+          {/* La promesse vraie (audit UX, Q14) : le test ne descend que deux
+              classes sous celle de l'eleve. */}
+          {MOTS.promesse}
         </p>
       </aside>
 
@@ -190,23 +194,30 @@ export default function LoginPage() {
             </button>
           </p>
 
-          <Button
-            variant="secondary"
-            size="lg"
-            fullWidth
-            disabled={pending}
-            onClick={() => void tenter(signInWithGoogle)}
-            className="mb-5"
-          >
-            <GoogleMark size={17} />
-            Continuer avec Google
-          </Button>
+          {/* Google refuse la connexion dans la vue web de l'application
+              Android : le bouton y echouait toujours. Il revient avec la
+              connexion native (bloc D). Regle 1 : pas de bouton qui ne marche pas. */}
+          {!Capacitor.isNativePlatform() && (
+            <>
+              <Button
+                variant="secondary"
+                size="lg"
+                fullWidth
+                disabled={pending}
+                onClick={() => void tenter(signInWithGoogle)}
+                className="mb-5"
+              >
+                <GoogleMark size={17} />
+                Continuer avec Google
+              </Button>
 
-          <div className="mb-5 flex items-center gap-3">
-            <span className="h-px flex-1 bg-line" />
-            <span className="text-[11.5px] text-ink-faint">ou par email</span>
-            <span className="h-px flex-1 bg-line" />
-          </div>
+              <div className="mb-5 flex items-center gap-3">
+                <span className="h-px flex-1 bg-line" />
+                <span className="text-[11.5px] text-ink-faint">ou par email</span>
+                <span className="h-px flex-1 bg-line" />
+              </div>
+            </>
+          )}
 
           {aConfirmer && (
             // Formulation conditionnelle volontaire : Supabase repond pareil quand

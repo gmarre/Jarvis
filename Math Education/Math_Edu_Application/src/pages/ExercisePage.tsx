@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 
-import { countUnlockedBy, getExercisesForSkill, getFlashcardsForSkill, getSkill, getSuperForSkill } from '@/content'
+import { getDependents, getExercisesForSkill, getFlashcardsForSkill, getSkill, getSuperForSkill } from '@/content'
 import { cn } from '@/lib/cn'
-import { exerciseLevelLabel } from '@/lib/exercise'
-import { formatDateLong, formatDuration } from '@/lib/format'
+import { isCleared, type ProgressMap } from '@/lib/dag'
+import { formatDateLong } from '@/lib/format'
 import { controleDu, exerciceDeControle, type Niveau } from '@/lib/maitrise'
 import { AnswerInput } from '@/components/exercise/AnswerInput'
 import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
@@ -13,11 +13,24 @@ import { FocusFrame } from '@/components/layout/FocusFrame'
 import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
-import { EmptyState, Level } from '@/components/ui/Misc'
+import { EmptyState } from '@/components/ui/Misc'
 import { NiveauMaitrise } from '@/components/ui/NiveauMaitrise'
 import { RichText } from '@/components/ui/RichText'
 import { IconCheck, IconClose, IconHint } from '@/components/ui/icons'
 import { useAuthenticatedSession, type AnswerResult } from '@/state/session'
+import type { Skill } from '@/types/content'
+
+/**
+ * Ce qu'une competence acquise vient d'ouvrir : les suivantes dont tous les
+ * prerequis sont maintenant franchis. Un nom parle a l'eleve, « 254
+ * competences » l'ecrase (audit UX, texte « Débloque N » cache a l'eleve).
+ */
+function ouvertesPar(skillId: string, progress: ProgressMap): Skill[] {
+  return getDependents(skillId)
+    .map((id) => getSkill(id))
+    .filter((s): s is Skill => !!s && !isCleared(progress, s.id) && s.prerequisites.every((p) => isCleared(progress, p)))
+    .slice(0, 3)
+}
 
 // Ecran 5 : lecteur d'exercice. Absent des maquettes Claude Design, dessine
 // ici dans le meme systeme (memes couleurs, meme typo, memes cartes).
@@ -25,8 +38,13 @@ import { useAuthenticatedSession, type AnswerResult } from '@/state/session'
 // Deux partis pris pedagogiques :
 //  - la correction n'est jamais une sanction : on montre le corrige etape par
 //    etape, et la mauvaise reponse d'un QCM explique l'erreur de raisonnement ;
-//  - trois echecs de suite ne s'acharnent pas : le moteur propose de redescendre
-//    sur le prerequis fautif, c'est la regle 3 du DAG.
+//  - quatre echecs sans aucune reussite ne s'acharnent pas : le moteur propose
+//    de redescendre sur le prerequis fautif, c'est la regle 3 du DAG
+//    (lib/dag.ts, descenteVers).
+//
+// Ni etiquette Decouverte, Entrainement ou Maitrise, ni classe, ni duree
+// estimee sur l'exercice (audit UX, AUDIT_UX.md §6) : de la pression et de la
+// honte, sans rien qui aide a repondre.
 
 type Phase = 'question' | 'correction' | 'bilan'
 
@@ -98,11 +116,11 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
 
   if (exercises.length === 0) {
     return (
-      <FocusFrame title={skill.label} onQuit={() => navigate('/parcours')}>
+      <FocusFrame title={skill.label} onQuit={() => navigate('/parcours', { replace: true })}>
         <Card tone="dashed" className="py-12">
           <EmptyState
             title="Pas encore d'exercices"
-            description="Cette compétence attend sa banque d'exercices. Le contenu pilote couvre pour l'instant la numération et les fractions."
+            description="Les exercices de cette compétence sont en cours d'écriture."
             action={
               <ButtonLink to="/parcours" variant="secondary" size="lg">
                 Retour au parcours
@@ -172,7 +190,7 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
         superId={getSuperForSkill(skill.id)[0]?.id ?? null}
         niveauAvant={niveauAvant}
         niveauApres={(session.progress[skillId]?.niveau ?? niveauAvant) as Niveau}
-        debloque={countUnlockedBy(skill.id)}
+        ouvertes={ouvertesPar(skill.id, session.progress)}
         dernier={dernier}
         onReprendre={onReprendre}
       />
@@ -182,20 +200,13 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
   return (
     <FocusFrame
       title={skill.label}
-      onQuit={() => navigate('/travail')}
+      onQuit={() => navigate('/travail', { replace: true })}
       progress={{ current: index + (phase === 'correction' ? 1 : 0), total: exercises.length }}
       counter={`Exercice ${index + 1} / ${exercises.length}`}
     >
       <Card className="animate-fade-in p-6 sm:p-8">
         <div className="mb-5 flex flex-wrap items-center gap-2">
           <Badge tone="accent">{skill.domain_name}</Badge>
-          <Badge tone="neutral">{exerciseLevelLabel(exercise.level)}</Badge>
-          <Badge tone="neutral">
-            Niveau <Level value={skill.school_level} />
-          </Badge>
-          <span className="ml-auto text-[11.5px] text-ink-faint">
-            ≈ {formatDuration(exercise.estimated_duration_s)}
-          </span>
         </div>
 
         <RichText className="mb-7 font-display text-[20px] font-medium leading-snug text-ink sm:text-[24px]">
@@ -231,7 +242,7 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
                   <button
                     type="button"
                     onClick={() => setShowHint(true)}
-                    className="inline-flex items-center gap-2 text-[13px] font-semibold text-ink-subtle underline underline-offset-4 hover:text-ink"
+                    className="inline-flex min-h-[44px] items-center gap-2 text-[13px] font-semibold text-ink-subtle underline underline-offset-4 hover:text-ink"
                   >
                     <IconHint size={16} />
                     Un coup de pouce
@@ -246,7 +257,8 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
               </p>
             )}
 
-            <div className="mt-7 flex justify-end">
+            {/* Collee en bas au telephone : le clavier ouvert ne cache pas Valider. */}
+            <div className="sticky bottom-0 -mx-6 mt-7 flex justify-end border-t border-divider bg-surface px-6 py-3 sm:static sm:mx-0 sm:border-0 sm:p-0">
               <Button
                 size="lg"
                 onClick={() => void validate()}
@@ -267,6 +279,11 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
           />
         )}
       </Card>
+
+      {/* Ecrit en clair, et pas seulement dans l'infobulle de la croix (audit UX). */}
+      <p className="mt-3 text-center text-[12px] text-ink-faint">
+        Tu peux quitter quand tu veux : tes réponses sont déjà enregistrées.
+      </p>
 
       {/* Relecteurs seulement : ne rend rien pour un eleve. */}
       <RecettePanel itemType="exercise" itemId={exercise.id} className="mt-4" />
@@ -325,19 +342,19 @@ function CorrectionPanel({
           )}
           {result.justMastered && (
             <p className="mt-1.5 text-[12.5px] font-medium leading-relaxed text-mastered-700">
-              Compétence acquise : niveau 4 sur 5. Un premier contrôle dans 3 jours vérifiera
+              Compétence acquise : niveau 4 sur 5. Un premier rappel dans 3 jours vérifiera
               qu'elle tient.
             </p>
           )}
           {result.isCorrect && result.attendEpreuve && (
             <p className="mt-1.5 text-[12.5px] font-medium leading-relaxed text-mastered-700">
-              Exercices réussis. Dernière marche pour acquérir la compétence : son super exercice.
+              Exercices réussis. Dernière marche pour acquérir la compétence : son grand problème.
             </p>
           )}
           {result.isCorrect && result.nonComptee && (
             <p className="mt-1.5 text-[12.5px] font-medium leading-relaxed text-progress-700">
-              Tu avais raté cet exercice il y a moins de 24 h : cette réussite ne compte pas encore pour
-              la compétence. Réussis-en un autre, ou refais celui-ci demain.
+              Tu l’avais raté il y a peu. Pour que ça compte pour la compétence, réussis un autre
+              exercice, ou refais celui-ci demain.
             </p>
           )}
         </div>
@@ -379,7 +396,7 @@ function SessionSummary({
   superId,
   niveauAvant,
   niveauApres,
-  debloque,
+  ouvertes,
   dernier,
   onReprendre,
 }: {
@@ -394,8 +411,8 @@ function SessionSummary({
   superId: string | null
   niveauAvant: Niveau
   niveauApres: Niveau
-  /** Competences debloquees en cascade une fois celle-ci acquise. */
-  debloque: number
+  /** Competences que celle-ci, acquise, vient d'ouvrir (tous leurs prerequis franchis). */
+  ouvertes: Skill[]
   dernier: AnswerResult | null
   onReprendre: () => void
 }) {
@@ -406,11 +423,11 @@ function SessionSummary({
   const attendEpreuve = Boolean(superId && dernier?.attendEpreuve)
 
   return (
-    <FocusFrame title={skillLabel} onQuit={() => navigate('/travail')}>
+    <FocusFrame title={skillLabel} onQuit={() => navigate('/travail', { replace: true })}>
       <Card className="animate-fade-up p-7 text-center sm:p-9">
         <Badge tone={mastered || dernier?.controle === 'reussi' ? 'mastered' : 'accent'} className="mb-4">
           {dernier?.controle === 'reussi'
-            ? 'Contrôle réussi'
+            ? 'Rappel réussi'
             : dernier?.controle === 'rate'
               ? 'À consolider'
               : mastered
@@ -434,9 +451,9 @@ function SessionSummary({
               : `Niveau ${niveauAvant} → ${niveauApres} sur 5`}
           </span>
         </div>
-        {mastered && debloque > 0 && (
+        {mastered && ouvertes.length > 0 && (
           <p className="mt-1.5 text-[12.5px] font-medium text-mastered-700">
-            Elle ouvre la voie à {debloque} compétence{debloque > 1 ? 's' : ''}.
+            Tu viens d’ouvrir : {ouvertes.map((s) => s.label).join(', ')}.
           </p>
         )}
 
@@ -445,16 +462,16 @@ function SessionSummary({
           {score.correct > 1 ? 's' : ''} sur {score.total}.{' '}
           {dernier?.controle === 'reussi'
             ? dernier.niveau === 5
-              ? 'Complètement acquise : niveau 5 sur 5, plus besoin de contrôle.'
-              : `C'est toujours acquis. Prochain contrôle le ${
+              ? 'Complètement acquise : niveau 5 sur 5, plus besoin de rappel.'
+              : `C'est toujours acquis. Prochain rappel le ${
                   dernier.prochainControle ? formatDateLong(dernier.prochainControle) : 'bientôt'
                 }.`
             : dernier?.controle === 'rate'
               ? 'Cette compétence a besoin d’être consolidée : elle revient dans ton travail, un exercice de maîtrise réussi la validera de nouveau.'
               : mastered
-                ? 'La compétence passe au vert. Un premier contrôle dans 3 jours vérifiera qu’elle tient : la retrouver après quelques jours, c’est ce qui la fixe.'
+                ? 'La compétence passe au vert. Un premier rappel dans 3 jours vérifiera qu’elle tient : la retrouver après quelques jours, c’est ce qui la fixe.'
                 : attendEpreuve
-                  ? 'Les exercices sont réussis. Pour acquérir la compétence et ouvrir les suivantes, il reste son super exercice.'
+                  ? 'Les exercices sont réussis. Pour acquérir la compétence et ouvrir les suivantes, il reste son grand problème.'
                   : "Ce n'est pas encore solide, on y revient bientôt."}
         </p>
         {dernier?.controle === 'rate' && (
@@ -469,13 +486,13 @@ function SessionSummary({
               On remonte d'un cran plutôt que d'insister
             </p>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-accent-700/80">
-              Les erreurs viennent probablement de « {prerequisite.label} » (
-              {prerequisite.school_level}). C'est là qu'il faut travailler d'abord.
+              Les erreurs viennent probablement de « {prerequisite.label} ». C'est là qu'il faut
+              travailler d'abord.
             </p>
             <Button
               size="sm"
               className="mt-3"
-              onClick={() => navigate(`/exercice/${prerequisite.id}`)}
+              onClick={() => navigate(`/exercice/${prerequisite.id}`, { replace: true })}
             >
               Travailler ce prérequis
             </Button>
@@ -484,7 +501,7 @@ function SessionSummary({
 
         {superId && (niveauApres >= 4 || attendEpreuve) && !prerequisite && (
           <div className="mt-6 rounded-card border border-mastered-200 bg-mastered-50 p-4 text-left">
-            <p className="text-[12.5px] font-semibold text-mastered-900">L'épreuve finale t'attend</p>
+            <p className="text-[12.5px] font-semibold text-mastered-900">Dernière marche : le grand problème</p>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-mastered-900/80">
               Un problème long qui fait travailler cette compétence avec d'autres. Prévois 15 minutes et
               un brouillon.{' '}
@@ -493,7 +510,7 @@ function SessionSummary({
                 : 'Réussi sans faute, il compte pour le niveau 5.'}
             </p>
             <ButtonLink to={`/super/${superId}`} size="sm" className="mt-3">
-              Faire le super exercice
+              Faire le grand problème
             </ButtonLink>
           </div>
         )}
@@ -511,22 +528,18 @@ function SessionSummary({
         )}
 
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink to="/travail" size="lg">
-            Retour à mon espace
+          {/* replace : le retour d'Android ne rouvre pas l'exercice fini. */}
+          <ButtonLink to="/travail" replace size="lg">
+            Retour au travail
           </ButtonLink>
           {mindmapId && (
             <ButtonLink to={`/cartes/${mindmapId}`} variant="secondary" size="lg">
-              Revoir la carte mentale
+              Revoir la leçon
             </ButtonLink>
           )}
         </div>
-
-        <Link
-          to="/parcours"
-          className="mt-5 inline-block text-[13px] font-semibold text-accent hover:text-accent-600"
-        >
-          Voir l'effet sur mon graphe
-        </Link>
+        {/* « Voir l'effet sur mon graphe » est retire : le graphe ne change
+            que quand une competence est acquise, le lien promettait autre chose. */}
       </Card>
     </FocusFrame>
   )

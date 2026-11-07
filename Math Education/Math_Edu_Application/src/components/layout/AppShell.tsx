@@ -1,14 +1,18 @@
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import type { ComponentType, ReactNode, SVGProps } from 'react'
 
 import { cn } from '@/lib/cn'
 import { initials } from '@/lib/format'
+import { MOTS } from '@/lib/mots'
+import { texteSemaine } from '@/lib/serie'
+import { palierDe, type Palier } from '@/lib/palier'
 import type { UserRole } from '@/types/domain'
 import { useRecette } from '@/state/recette'
 import { useSession } from '@/state/session'
 import { ReglageApparence } from './ReglageApparence'
 import { Avatar, Level } from '@/components/ui/Misc'
 import {
+  IconArrowLeft,
   IconCalendar,
   IconCards,
   IconCheck,
@@ -28,14 +32,19 @@ interface NavItem {
   label: string
   shortLabel: string
   icon: ComponentType<SVGProps<SVGSVGElement> & { size?: number }>
+  /** Onglet du collège seulement (audit UX, AUDIT_UX.md §5). */
+  college?: boolean
 }
 
+// Les memes mots sur ordinateur et au telephone (lib/mots.ts) : « Espace de
+// travail » et « Travail » designaient le meme ecran.
 const STUDENT_NAV: NavItem[] = [
-  { to: '/travail', label: 'Espace de travail', shortLabel: 'Travail', icon: IconWorkspace },
-  { to: '/parcours', label: 'Mon parcours', shortLabel: 'Parcours', icon: IconPath },
-  { to: '/cartes', label: 'Cartes mémoire', shortLabel: 'Cartes', icon: IconCards },
-  { to: '/cours', label: 'Cours particuliers', shortLabel: 'Cours', icon: IconCalendar },
-  { to: '/profil', label: 'Mon profil', shortLabel: 'Profil', icon: IconUser },
+  { to: '/travail', label: MOTS.travail, shortLabel: MOTS.travail, icon: IconWorkspace },
+  { to: '/parcours', label: MOTS.monParcours, shortLabel: MOTS.parcours, icon: IconPath },
+  { to: '/cartes', label: MOTS.lecons, shortLabel: MOTS.lecons, icon: IconCards },
+  // Les cours particuliers payants : au primaire, c'est l'affaire du parent.
+  { to: '/cours', label: MOTS.profs, shortLabel: MOTS.profs, icon: IconCalendar, college: true },
+  { to: '/profil', label: MOTS.monProfil, shortLabel: MOTS.profil, icon: IconUser },
 ]
 
 const TEACHER_NAV: NavItem[] = [
@@ -61,10 +70,19 @@ const RECETTE_NAV: NavItem = {
 }
 
 /** La navigation depend du role : personne ne voit l'espace d'un autre. */
-function navFor(role: UserRole | undefined): NavItem[] {
+function navFor(role: UserRole | undefined, palier: Palier = 'college'): NavItem[] {
   if (role === 'prof') return TEACHER_NAV
   if (role === 'parent') return PARENT_NAV
-  return STUDENT_NAV
+  return palier === 'primaire' ? STUDENT_NAV.filter((item) => !item.college) : STUDENT_NAV
+}
+
+/**
+ * Second toucher d'un onglet deja ouvert : retour en haut de l'ecran, le
+ * reflexe des applications de telephone. Le changement d'adresse, lui, remonte
+ * deja tout seul (RemonteeEnHaut, App.tsx).
+ */
+function remonterSiActif(actif: boolean) {
+  if (actif) window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 /**
@@ -137,7 +155,9 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
   const location = useLocation()
   const profile = session?.profile
   const { relecteur } = useRecette()
-  const nav = relecteur && profile?.role === 'eleve' ? [...navFor('eleve'), RECETTE_NAV] : navFor(profile?.role)
+  const palier = palierDe(profile)
+  const nav =
+    relecteur && profile?.role === 'eleve' ? [...navFor('eleve', palier), RECETTE_NAV] : navFor(profile?.role, palier)
   const current = nav.find((item) => location.pathname.startsWith(item.to))
 
   return (
@@ -148,21 +168,12 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
         className="hidden w-[232px] shrink-0 flex-col border-r border-nav-line bg-nav px-4 py-6 lg:flex"
       >
         <Wordmark surNav className="px-2.5 pb-6" />
-        {profile?.role === 'eleve' && (
-          // La recherche, a un geste de chaque ecran eleve (sprint C8).
-          <Link
-            to="/recherche"
-            className="mb-4 flex min-h-[44px] items-center gap-2.5 rounded-[10px] border border-nav-line px-3 text-[13px] font-medium text-nav-ink-soft transition hover:bg-nav-active hover:text-nav-active-ink"
-          >
-            <IconSearch size={17} />
-            Rechercher
-          </Link>
-        )}
         <ul className="flex flex-col gap-0.5">
           {nav.map((item) => (
             <li key={item.to}>
               <NavLink
                 to={item.to}
+                onClick={() => remonterSiActif(current?.to === item.to)}
                 className={({ isActive }) =>
                   cn(
                     'flex items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-[13.5px] transition-colors',
@@ -198,15 +209,6 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
           <Wordmark surNav className="text-base" />
           <div className="flex items-center gap-1">
             <ReglageApparence surNav />
-            {profile?.role === 'eleve' && (
-              <Link
-                to="/recherche"
-                aria-label="Rechercher"
-                className="grid min-h-[44px] min-w-[44px] place-items-center rounded-xl text-nav-ink-soft transition-colors hover:bg-nav-active hover:text-nav-active-ink"
-              >
-                <IconSearch size={21} />
-              </Link>
-            )}
             {profile && (
               // L'avatar est la porte d'entree attendue vers le profil : un rond
               // d'initiales qui ne reagit pas au toucher passe pour un bug.
@@ -240,6 +242,7 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
                 key={item.to}
                 to={item.to}
                 aria-current={isActive ? 'page' : undefined}
+                onClick={() => remonterSiActif(isActive)}
                 className={cn(
                   'flex min-h-[52px] w-full max-w-[76px] flex-col items-center justify-center gap-1.5 rounded-xl transition-colors',
                   isActive ? 'text-accent' : 'text-ink-subtle',
@@ -261,52 +264,56 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
 }
 
 /**
- * Encart « serie de N jours » du bas de rail (maquette 1f). La serie est
- * calculee depuis les tentatives (lib/serie.ts). Le texte encourage sans
- * jamais menacer : pas de « tu vas perdre ta serie ».
+ * Encart de la flamme, en bas du rail sur ordinateur (maquette 1f). Depuis
+ * l'audit UX, le chiffre principal est la semaine sur le rythme choisi
+ * (lib/serie.ts, texteSemaine) ; la serie de jours reste en second. Le texte
+ * encourage sans jamais menacer.
  */
 export function StreakCard({
   days,
   today,
-  surSept,
   semaine,
 }: {
   days: number
   today: boolean
-  /** Jours travailles sur les 7 derniers (lib/serie.ts). */
-  surSept?: number
   /** Seances faites cette semaine et seances visees (rythme choisi, migration 0017). */
-  semaine?: { faites: number; visees: number }
+  semaine: { faites: number; visees: number }
 }) {
-  // Une serie pardonne un jour manque (lib/serie.ts) : on parle de jours de
-  // travail, pas de jours « de suite ».
-  const titre =
-    days === 0 ? 'Pas encore de série' : days === 1 ? '1 jour de travail' : `${days} jours de travail`
-  const message =
-    days === 0
-      ? 'Un exercice aujourd’hui lance ta série.'
-      : today
-        ? 'Tu as travaillé aujourd’hui. À demain !'
-        : 'Un exercice aujourd’hui prolonge ta série.'
+  const { titre, message } = texteSemaine(semaine.faites, semaine.visees, today)
   return (
     <div className="rounded-card border border-divider bg-canvas p-3.5">
       <div className="mb-1 flex items-center gap-2 text-[12.5px] font-semibold leading-snug text-ink">
-        <IconStreak size={16} className={days > 0 ? 'text-flamme' : 'text-ink-faint'} />
+        <IconStreak size={16} className={semaine.faites > 0 ? 'text-flamme' : 'text-ink-faint'} />
         {titre}
       </div>
       <p className="text-[11.5px] leading-relaxed text-ink-subtle">{message}</p>
-      {surSept !== undefined && surSept > 0 && (
-        <p className="mt-1.5 text-[11.5px] font-medium leading-relaxed text-ink-muted">
-          {surSept} jour{surSept > 1 ? 's' : ''} sur les 7 derniers
-        </p>
-      )}
-      {semaine && (
-        <p className="mt-1.5 text-[11.5px] font-medium leading-relaxed text-ink-muted">
-          {Math.min(semaine.faites, semaine.visees)} séance{semaine.faites > 1 ? 's' : ''} sur {semaine.visees}{' '}
-          cette semaine
-        </p>
+      {days > 1 && (
+        <p className="mt-1.5 text-[11.5px] font-medium leading-relaxed text-ink-muted">{days} jours de travail</p>
       )}
     </div>
+  )
+}
+
+/**
+ * Fleche retour des ecrans ouverts depuis un autre (fil de suivi, seance) :
+ * sans elle, l'eleve n'avait que le bouton du telephone. Sans historique (lien
+ * ouvert depuis un email), elle mene a `secours`.
+ */
+export function BoutonRetour({ secours, className }: { secours: string; className?: string }) {
+  const navigate = useNavigate()
+  const avecHistorique = typeof window !== 'undefined' && (window.history.state?.idx ?? 0) > 0
+  return (
+    <button
+      type="button"
+      onClick={() => (avecHistorique ? navigate(-1) : navigate(secours))}
+      className={cn(
+        '-ml-2 mb-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] px-2 text-[13px] font-semibold text-ink-muted hover:bg-muted hover:text-ink',
+        className,
+      )}
+    >
+      <IconArrowLeft size={16} />
+      Retour
+    </button>
   )
 }
 

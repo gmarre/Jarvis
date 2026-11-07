@@ -34,7 +34,7 @@ export interface ReviewItem {
   skill: Skill
   mindmap: Mindmap | undefined
   progress: SkillProgress
-  /** "J+3" pour une carte, "Contrôle" pour un exercice. */
+  /** "J+3" pour une carte, "Rappel" pour un exercice (lib/mots.ts). */
   label: string
   /** En retard sur son echeance : a traiter en premier. */
   overdue: boolean
@@ -110,7 +110,7 @@ function collectReviews(progress: ProgressMap, defis: DefiProgressMap, now: Date
         skill,
         mindmap,
         progress: entry,
-        label: 'Contrôle',
+        label: 'Rappel',
         overdue: enRetard(entry.prochain_controle as string),
       })
     }

@@ -5,6 +5,7 @@ import { getSkill, skills } from '@/content'
 import type { Chemin } from '@/lib/chemins'
 import { cn } from '@/lib/cn'
 import { statusOf } from '@/lib/dag'
+import { palierDe } from '@/lib/palier'
 import { rangDeLaClasse, type FiltreGraphe, type VueGraphe } from '@/lib/grapheVues'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { GrapheRacine, LegendeGraphe } from '@/components/graphe/GrapheRacine'
@@ -56,6 +57,7 @@ export default function PathPage() {
   const demande = parametres.get('onglet')
   const onglet: Onglet = ONGLETS.some(([o]) => o === demande) ? (demande as Onglet) : 'chemin'
   const classe = session.profile.niveau_scolaire ?? plan.objectif?.school_level ?? null
+  const primaire = palierDe(session.profile) === 'primaire'
 
   // Competence touchee dans le graphe ; au depart, la priorite du jour.
   const [selectedId, setSelectedId] = useState<string | null>(() => plan.priority?.id ?? null)
@@ -95,7 +97,7 @@ export default function PathPage() {
           <Card tone="dashed" className="py-12">
             <EmptyState
               title="Ton graphe n'existe pas encore"
-              description="Le test d'entrée place ta frontière de maîtrise dans le graphe des compétences. C'est lui qui construit ce parcours."
+              description="Fais le test de départ (10 à 15 minutes, rien n'est noté) : Racine saura par où commencer, et ton parcours se construira."
               action={
                 <ButtonLink to="/test" size="lg">
                   Faire le test
@@ -106,8 +108,10 @@ export default function PathPage() {
         ) : onglet === 'chemin' ? (
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
             <div>
-              <MonChemin chemins={plan.chemins} actif={plan.cheminActif} onPrendre={prendreChemin} />
-              <h2 className="mb-1 mt-7 font-display text-[19px] font-medium text-ink">
+              {/* Au primaire, pas de chemins a choisir (audit UX, AUDIT_UX.md §5) :
+                  un CM2 n'a pas a arbitrer entre des objectifs. */}
+              {!primaire && <MonChemin chemins={plan.chemins} actif={plan.cheminActif} onPrendre={prendreChemin} />}
+              <h2 className={cn('mb-1 font-display text-[19px] font-medium text-ink', !primaire && 'mt-7')}>
                 Les étapes de ton chemin
               </h2>
               <p className="mb-4 text-[13px] leading-relaxed text-ink-subtle">
@@ -115,14 +119,14 @@ export default function PathPage() {
                   <>Ce qui manque sur « {plan.cheminActif.titre} », dans l'ordre.</>
                 ) : plan.objectif ? (
                   <>
-                    Vers l'objectif de ton test (<Level value={plan.objectif.school_level} /> :{' '}
+                    Vers ton objectif (<Level value={plan.objectif.school_level} /> :{' '}
                     {plan.objectif.label.toLowerCase()}), dans l'ordre.
                   </>
                 ) : (
                   'Aucun objectif défini.'
                 )}
               </p>
-              <DagPath path={plan.path} onStart={startSkill} />
+              <DagPath path={plan.path} progress={session.progress} onStart={startSkill} />
               <GraphHint onOpen={() => changerOnglet('graphe')} />
             </div>
             <DomainSummary />
@@ -256,7 +260,8 @@ function OngletGraphe({
         ) : (
           <Card tone="flat">
             <p className="text-[13px] leading-relaxed text-ink-subtle">
-              Touche une compétence : ses racines s'allument en orange, ce qu'elle débloque en bleu.
+              Choisis une compétence : ce qu’il faut savoir avant, et ce qu’elle ouvre ensuite, s’allument
+              sur le dessin.
             </p>
           </Card>
         )}
@@ -291,8 +296,7 @@ function DomainSummary() {
         ))}
       </div>
       <p className="mt-5 border-t border-divider pt-4 text-[11.5px] leading-relaxed text-ink-faint">
-        Le contenu couvre aujourd'hui {skills.length} compétences, du CP au début du collège. Le
-        reste du collège arrive au fil des livraisons de contenu.
+        Le contenu couvre aujourd'hui {skills.length} compétences, du CP à la 3e.
       </p>
     </Card>
   )
@@ -336,7 +340,7 @@ function MonChemin({
       ) : (
         <Card tone="flat" className="mb-5">
           <p className="text-[13px] leading-relaxed text-ink-subtle">
-            Choisis un chemin ci-dessous. En attendant, ton travail du jour suit l'objectif de ton test d'entrée.
+            Choisis un chemin ci-dessous. En attendant, ton travail du jour suit l'objectif de ton test de départ.
           </p>
         </Card>
       )}

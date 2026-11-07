@@ -23,7 +23,8 @@ const VARIANTS: Record<ButtonVariant, string> = {
 const SIZES: Record<ButtonSize, string> = {
   // Arrondi de l'ambiance (--radius-btn, themes.css) : 10, 12 et 14 px en
   // Racine clair, plus rond en Vif et colore.
-  sm: 'min-h-[40px] px-4 text-[12.5px] rounded-[calc(var(--radius-btn)-2px)]',
+  // 44 px au moins, meme en petit : la cible tactile minimale (audit UX).
+  sm: 'min-h-[44px] px-4 text-[12.5px] rounded-[calc(var(--radius-btn)-2px)]',
   md: 'min-h-[44px] px-5 text-[13.5px] rounded-btn',
   lg: 'min-h-[52px] px-7 text-[15px] rounded-[calc(var(--radius-btn)+2px)]',
 }

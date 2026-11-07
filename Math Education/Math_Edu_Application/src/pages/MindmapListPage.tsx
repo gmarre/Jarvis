@@ -7,6 +7,7 @@ import { statusOf } from '@/lib/dag'
 import { relativeDays } from '@/lib/format'
 import { COULEURS_DOMAINES } from '@/lib/couleurs'
 import { NOM_COURT } from '@/lib/grapheVues'
+import { MOTS } from '@/lib/mots'
 import { normaliser } from '@/lib/recherche'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { Badge } from '@/components/ui/Badge'
@@ -18,8 +19,10 @@ import { IconChevronRight, IconMindmap, IconSearch } from '@/components/ui/icons
 import { useAuthenticatedSession } from '@/state/session'
 import { useDailyPlan } from '@/state/usePlan'
 
-// Liste des cartes memoire. C'est l'entree "Cartes mémoire" de la navigation :
-// les cartes du jour d'abord, puis le reste de la bibliotheque.
+// Liste des cartes mentales. C'est l'onglet « Leçons » de la navigation
+// (lib/mots.ts) : les lecons du jour d'abord, puis le reste de la bibliotheque.
+// La recherche dans tout le contenu part d'ici, depuis que la loupe a quitte
+// l'en-tete (audit UX, Q11).
 
 export default function MindmapListPage() {
   const { session } = useAuthenticatedSession()
@@ -73,18 +76,24 @@ export default function MindmapListPage() {
     <AppShell>
       <PageBody>
         <PageHeader
-          title="Cartes mémoire"
-          subtitle="Une carte par groupe de compétences. Les revoir au bon moment, c'est ce qui les ancre : J+1, J+3, J+7, J+21."
+          title={MOTS.lecons}
+          subtitle="Une leçon par groupe de compétences, en carte mentale. La revoir au bon moment, c'est ce qui l'ancre."
+          actions={
+            <ButtonLink to="/recherche" variant="secondary" size="sm">
+              <IconSearch size={16} />
+              Tout rechercher
+            </ButtonLink>
+          }
         />
 
         {plan.needsPlacement && (
           <Card tone="dashed" className="mb-6 py-10">
             <EmptyState
-              title="Aucune carte programmée"
-              description="Les échéances de révision se créent au fur et à mesure que tu valides des compétences."
+              title="Aucune leçon à revoir pour l'instant"
+              description="Les leçons à revoir arrivent au fur et à mesure que tu réussis des compétences."
               action={
                 <ButtonLink to="/test" size="lg">
-                  Faire le test de positionnement
+                  Faire le test de départ
                 </ButtonLink>
               }
             />
@@ -94,7 +103,7 @@ export default function MindmapListPage() {
         <div className="mb-6 flex flex-col gap-3">
           <div className="relative">
             <label htmlFor="filtre-cartes" className="sr-only">
-              Chercher une carte
+              Chercher une leçon
             </label>
             <IconSearch size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-faint" />
             <input
@@ -102,7 +111,7 @@ export default function MindmapListPage() {
               type="search"
               value={texte}
               onChange={(event) => setTexte(event.target.value)}
-              placeholder="Chercher une carte ou une compétence"
+              placeholder="Chercher une leçon ou une compétence"
               className="min-h-[46px] w-full rounded-card border border-line bg-surface pl-10 pr-4 text-[14px] text-ink outline-none placeholder:text-ink-faint focus:border-accent focus:ring-2 focus:ring-accent-100"
             />
           </div>
@@ -142,7 +151,7 @@ export default function MindmapListPage() {
         {filtre && filtrees.length === 0 && (
           <Card tone="flat" className="mb-6">
             <p className="text-[13px] leading-relaxed text-ink-subtle">
-              Aucune carte ne correspond. Essaie un autre mot, ou{' '}
+              Aucune leçon ne correspond. Essaie un autre mot, ou{' '}
               <Link to={`/recherche?q=${encodeURIComponent(texte)}`} className="font-semibold text-accent">
                 cherche dans tout le cours
               </Link>
@@ -167,7 +176,7 @@ export default function MindmapListPage() {
         {otherCards.length > 0 && (
           <section>
             <h2 className="mb-3 font-display text-[17px] font-medium text-ink">
-              {filtre ? `${filtrees.length} carte${filtrees.length > 1 ? 's' : ''}` : dueCards.length > 0 ? 'Toutes les cartes' : 'Bibliothèque'}
+              {filtre ? `${filtrees.length} leçon${filtrees.length > 1 ? 's' : ''}` : 'Toutes les leçons'}
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {otherCards.map((card) => (

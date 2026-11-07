@@ -6,6 +6,7 @@
 // Les couleurs elles-memes sont dans styles/themes.css ; ce module dit
 // seulement laquelle s'applique, et la pose sur <html data-theme>.
 
+import { palierDe } from '@/lib/palier'
 import type { Profile, TableauId, ThemeId } from '@/types/domain'
 
 export interface ThemeInfo {
@@ -35,8 +36,6 @@ export const TABLEAUX: TableauInfo[] = [
   { id: 'semaine', nom: 'Semaine', description: 'Contrôles, devoirs et cours à venir' },
 ]
 
-const PRIMAIRE = new Set(['CP', 'CE1', 'CE2', 'CM1', 'CM2'])
-
 /**
  * L'ambiance a appliquer : celle choisie, sinon Vif et colore pour un eleve
  * du CP au CM2 et Racine clair pour les autres. Le defaut se calcule ici, pas
@@ -44,7 +43,7 @@ const PRIMAIRE = new Set(['CP', 'CE1', 'CE2', 'CM1', 'CM2'])
  */
 export function themeDe(profile: Pick<Profile, 'theme' | 'role' | 'niveau_scolaire'> | null | undefined): ThemeId {
   if (profile?.theme) return profile.theme
-  if (profile?.role === 'eleve' && profile.niveau_scolaire && PRIMAIRE.has(profile.niveau_scolaire)) return 'vif'
+  if (palierDe(profile) === 'primaire') return 'vif'
   return 'clair'
 }
 

@@ -125,6 +125,8 @@ export function AnswerInput({
           value={value}
           disabled={disabled}
           autoComplete="off"
+          // La touche Entree du clavier du telephone valide la reponse.
+          enterKeyHint="done"
           inputMode={exercise.type === 'numerique' ? 'decimal' : 'text'}
           placeholder={exercise.type === 'numerique' ? 'Ta réponse en chiffres' : 'Ta réponse'}
           onChange={(event) => onChange(event.target.value)}
@@ -139,7 +141,7 @@ export function AnswerInput({
             revealed
               ? feedback === 'correct'
                 ? 'border-mastered bg-mastered-50'
-                : 'border-wrong bg-wrong-50'
+                : 'border-progress bg-progress-50'
               : 'border-line focus:border-accent focus:shadow-focus',
           )}
         />
@@ -173,6 +175,7 @@ function choiceTone(selected: boolean, isExpected: boolean, revealed: boolean): 
       : 'border-line bg-surface hover:bg-muted'
   }
   if (isExpected) return 'border-[1.5px] border-mastered bg-mastered-50'
-  if (selected) return 'border-[1.5px] border-wrong bg-wrong-50'
+  // Ambre et non rouge : une erreur est une etape, pas une faute (audit UX).
+  if (selected) return 'border-[1.5px] border-progress bg-progress-50'
   return 'border-line bg-surface opacity-60'
 }

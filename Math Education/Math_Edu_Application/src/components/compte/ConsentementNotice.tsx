@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { Notice } from '@/components/ui/Misc'
+import { cn } from '@/lib/cn'
 import { needsParentalConsent } from '@/lib/age'
 import { dateSuppression } from '@/lib/consentement'
 import { formatDateLong } from '@/lib/format'
@@ -61,32 +62,36 @@ export function ConsentementNotice({
       )
   }
 
+  const boutonRenvoi =
+    envoi.etat === 'envoye' ? (
+      <span className="font-semibold">Email renvoyé à {envoi.a}.</span>
+    ) : (
+      <button
+        type="button"
+        onClick={renvoyer}
+        disabled={envoi.etat === 'envoi'}
+        className="min-h-[44px] font-semibold underline underline-offset-2"
+      >
+        {envoi.etat === 'envoi' ? 'Envoi…' : "Renvoyer l'email"}
+      </button>
+    )
+
+  if (suppression) {
+    return (
+      <Notice tone="progress" icon="!" className={className}>
+        Ton parent a refusé son accord : ton travail n'est plus enregistré, et sans accord ton compte sera supprimé
+        à partir du {formatDateLong(suppression.toISOString())}. {boutonRenvoi}
+        {envoi.etat === 'erreur' && <span className="mt-1 block">{envoi.message}</span>}
+      </Notice>
+    )
+  }
+
+  // Accord attendu : une ligne neutre, pas un encadre d'alerte. L'enfant ne
+  // peut rien y faire de plus que travailler, et il le peut (audit UX).
   return (
-    <Notice tone="progress" icon="!" className={className}>
-      {suppression ? (
-        <>
-          Ton parent a refusé son accord : ton travail n'est plus enregistré, et sans accord
-          ton compte sera supprimé à partir du {formatDateLong(suppression.toISOString())}.{' '}
-        </>
-      ) : (
-        <>
-          En attente de l'accord de {profile.email_parent}. Tu peux travailler normalement en
-          attendant.{' '}
-        </>
-      )}
-      {envoi.etat === 'envoye' ? (
-        <span className="font-semibold">Email renvoyé à {envoi.a}.</span>
-      ) : (
-        <button
-          type="button"
-          onClick={renvoyer}
-          disabled={envoi.etat === 'envoi'}
-          className="min-h-[44px] font-semibold underline underline-offset-2"
-        >
-          {envoi.etat === 'envoi' ? 'Envoi…' : "Renvoyer l'email"}
-        </button>
-      )}
-      {envoi.etat === 'erreur' && <span className="mt-1 block">{envoi.message}</span>}
-    </Notice>
+    <p className={cn('text-[12.5px] leading-relaxed text-ink-subtle', className)}>
+      En attente de l'accord de {profile.email_parent}. Tu peux travailler normalement en attendant. {boutonRenvoi}
+      {envoi.etat === 'erreur' && <span className="mt-1 block text-progress-700">{envoi.message}</span>}
+    </p>
   )
 }

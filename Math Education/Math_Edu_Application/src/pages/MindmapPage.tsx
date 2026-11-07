@@ -13,6 +13,7 @@ import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card, SectionLabel } from '@/components/ui/Card'
 import { Level } from '@/components/ui/Misc'
 import { IconCheck, IconClose } from '@/components/ui/icons'
+import { useRecette } from '@/state/recette'
 import { useAuthenticatedSession } from '@/state/session'
 
 // Ecran 6 : carte mentale. Absent des maquettes, dessine dans le meme systeme.
@@ -28,6 +29,7 @@ export default function MindmapPage() {
   const { mindmapId = '' } = useParams()
   const navigate = useNavigate()
   const { session, reviewSkill } = useAuthenticatedSession()
+  const { relecteur } = useRecette()
 
   const mindmap = getMindmap(mindmapId)
   const [reviewed, setReviewed] = useState(false)
@@ -118,7 +120,8 @@ export default function MindmapPage() {
             {!astuceVue && (
               <div className="pointer-events-none absolute inset-x-3 top-3 flex justify-center">
                 <p className="pointer-events-auto flex items-center gap-2 rounded-card border border-accent-100 bg-accent-50 px-3.5 py-2.5 text-[12.5px] font-medium leading-snug text-accent-700 shadow-card">
-                  Touche un rond pour déplier une branche.
+                  <span className="lg:hidden">Touche un rond pour déplier une branche.</span>
+                  <span className="hidden lg:inline">Clique un rond pour déplier une branche.</span>
                   <button
                     type="button"
                     onClick={fermerAstuce}
@@ -132,7 +135,8 @@ export default function MindmapPage() {
             )}
           </div>
           <p className="mt-3 text-center text-[11.5px] text-ink-faint">
-            Touche un rond pour déplier ou replier une branche.
+            <span className="lg:hidden">Touche un rond pour déplier ou replier une branche.</span>
+            <span className="hidden lg:inline">Clique un rond pour déplier ou replier une branche.</span>
           </p>
         </div>
 
@@ -161,10 +165,9 @@ export default function MindmapPage() {
           </ul>
 
           <Card tone="flat" className="p-4">
-            <p className="mb-1 text-[13px] font-semibold text-ink">Révision espacée</p>
+            <p className="mb-1 text-[13px] font-semibold text-ink">Revoir la leçon</p>
             <p className="mb-4 text-[12px] leading-relaxed text-ink-subtle">
-              Rythme : J+1 · J+3 · J+7 · J+21. Revoir la carte fait avancer les compétences
-              acquises d'un cran.
+              La revoir au bon moment, de plus en plus espacé, c’est ce qui la fait tenir.
             </p>
 
             {reviewable.length === 0 ? (
@@ -217,14 +220,16 @@ export default function MindmapPage() {
               Fiche à imprimer
             </ButtonLink>
             <ButtonLink to="/travail" variant="ghost" fullWidth>
-              Retour à mon espace
+              Retour au travail
             </ButtonLink>
           </div>
 
           {/* Relecteurs seulement : ne rend rien pour un eleve. */}
           <RecettePanel itemType="mindmap" itemId={mindmap.id} className="mt-5" />
 
-          {mindmap.review_status !== 'valide' && (
+          {/* Message pour la recette (Marius) : tout le contenu a ce statut, un
+              eleve le lisait sur chaque carte (audit UX, texte faux). */}
+          {relecteur && mindmap.review_status !== 'valide' && (
             <p className="mt-5 text-[11px] leading-relaxed text-ink-faint">
               <Badge tone="neutral" className="mr-1.5 align-middle">
                 {mindmap.review_status}
