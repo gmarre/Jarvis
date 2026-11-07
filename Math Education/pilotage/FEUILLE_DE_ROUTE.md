@@ -26,7 +26,7 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 
 ## Bloc C : application
 
-C1 à C9 clos (`archive/sprints.md`) ; C10 codé, en attente des essais de Gauthier (n° 35 et 33) ; C11 en cours (`SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
+C1 à C9 clos (`archive/sprints.md`) ; C10 codé, en attente des essais de Gauthier (n° 35 et 33) ; C11 codé, en attente des essais (n° 36) ; C12 codé, en attente des essais (n° 37, `SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
 
 ### Suite de l'audit UX du 7 novembre 2026 (`AUDIT_UX.md` §10, recommandations acceptées)
 
