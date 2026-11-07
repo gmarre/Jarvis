@@ -12,6 +12,7 @@
 - [x] **Fin de journée** : contrôle du jour fait, rappels de la séance faits, un jeu de six réponses (réussi ou non) ; `isDayDone` la suit (notifications comprises).
 - [x] **Quatre bandeaux** (`components/travail/Bandeaux.tsx`) : flammes (« Ta première flamme t'attend », « Content de te revoir ») ; contrôle, devoir ou cours, ou « Un contrôle bientôt ? » ; à débloquer (« Tu en as besoin pour », « 2 rappels puis 6 exercices », « Puis N autres ») ; domaines du CP à sa classe.
 - [x] **Un seul bouton plein**, fixé au-dessus des onglets au téléphone, sous le bandeau 3 sur ordinateur ; « Ma leçon » en contour.
+- [x] **Ordinateur en deux colonnes** (retour de Gauthier : la colonne du téléphone laissait l'écran vide) : à gauche les trois bandeaux, le bouton et « Ta séance d'aujourd'hui » ; à droite les domaines nommés, « À débloquer ensuite », « Dans les 7 jours ». Téléphone inchangé.
 - [x] **Retraits** : Bonjour, minutes, anneau, « Mon mois » (en bas de Mon chemin), quatre tableaux de bord, palette et avatar de l'en-tête (ambiance dans Profil), carte de série du rail, « Où j'en suis » de Profil ; « À revoir aujourd'hui » en tête de Leçons.
 - [x] **Bilan d'exercice et fin de défi** : une seule suite, « Terminer pour aujourd'hui » ; l'effort (« 6 exercices faits »), plus « 0 bonne réponse sur 6 ».
 - [x] **Planche de captures** : `npm run planche`, 9 états à 360 x 640 dans `Management de Projet/captures/c12/` (non suivi par git).
