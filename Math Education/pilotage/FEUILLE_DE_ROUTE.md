@@ -26,7 +26,17 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 
 ## Bloc C : application
 
-C1 à C9 clos (`archive/sprints.md`) ; C10 en cours (`SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
+C1 à C9 clos (`archive/sprints.md`) ; C10 codé, en attente des essais de Gauthier (n° 35 et 33) ; C11 en cours (`SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
+
+### Suite de l'audit UX du 7 novembre 2026 (`AUDIT_UX.md` §10, recommandations acceptées)
+
+| Sprint | Contenu | Taille |
+|---|---|---|
+| C11 | Vérité et premier jour : textes faux, premier contact, lexique, exercice, masquages du primaire, flamme à la semaine, retour Android | S |
+| C12 | /travail en quatre bandeaux, `prochainPas`, fin de journée, tableaux supprimés, ambiance dans Profil, planche de captures | M |
+| Test | Cinq enfants (`AUDIT_UX.md` §9), rien de nouveau construit avant | |
+| C13 | Moteur : redescente, exercices jamais vus d'abord, verrou du grand problème, notifications de perte | M |
+| C14 | Parcours en trois onglets, vue Programme, réparations du graphe sur ordinateur, Leçons filtrées, Profs regroupés | M |
 
 ### Retours de Gauthier du 2 novembre 2026 (25 points, tous rangés ici)
 
@@ -81,7 +91,7 @@ Fait en C5 : nom de famille (1), profil du professeur depuis /cours (2), carte m
 
 ## Plus tard
 
-- **Lycée** (seconde, première et terminale spécialité, programmes déjà extraits dans `_travail/programmes/`) : domaines H (géométrie analytique), I (trigonométrie), J (fonctions), M (suites), N (analyse), O (espace et vecteurs), K et L. **À ne pas commencer avant que le collège soit fini et testé par de vrais élèves.**
+- **Lycée** (seconde, première et terminale spécialité, programmes déjà extraits dans `_travail/programmes/`) : domaines H (géométrie analytique), I (trigonométrie), J (fonctions), M (suites), N (analyse), O (espace et vecteurs), K et L. **À ne pas commencer avant que le collège soit fini et testé par de vrais élèves.** Un plan qui reviendrait sur cette règle est proposé dans `PLAN_LYCEE.md` (7 novembre 2026), en attente de la réponse de Gauthier.
 - **Version « classe »** pour les professeurs de mathématiques (niveau de chaque élève, forces et faiblesses, devoirs personnalisés). Vente aux établissements par le **GAR** et contraintes RGPD fortes. C'est un autre produit : rien avant que l'offre élève fonctionne.
 - Rien de l'« itération 2 » (paiement, classe entière) avant de vrais élèves. Pas de paiement tant que la progression n'est pas entièrement côté serveur.
 

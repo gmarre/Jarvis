@@ -21,7 +21,7 @@ Application web d'apprentissage adaptatif des mathématiques, CP à Terminale à
 
 - **Contenu :** 331 compétences, 2 002 exercices, 79 cartes mentales, 1 801 cartes défi, 478 super exercices, tous `relu_agent`, recette de Marius à venir. Bloc A clos : tout est publié et vérifié en base (25 octobre 2026).
 - **Application :** React, Supabase, application Android par Capacitor (installée par câble) ; **rien n'est déployé ni sur les stores.** Progression écrite côté serveur (`corriger` v25, `rendre-super` v7, `accord-parental` v7, 4 novembre 2026).
-- **Cron** posé (rappels, rapport du dimanche, comptes refusés), secret géré par la base. Dernière migration appliquée : 0038 (5 novembre 2026). Bloc C : C1 à C9 clos ; C10 (mise en relation et mentorat) codé, en essai.
+- **Cron** posé (rappels, rapport du dimanche, comptes refusés), secret géré par la base. Dernière migration appliquée : 0038 (5 novembre 2026). Bloc C : C1 à C9 clos ; C10 (mise en relation et mentorat) codé, en essai ; C11 (vérité et premier jour, suite de l'audit UX) en cours.
 
 ## 3. Règles de travail (à respecter sans qu'on les redise)
 
@@ -64,6 +64,8 @@ Application web d'apprentissage adaptatif des mathématiques, CP à Terminale à
 | Reste à faire jusqu'à la fin, étape par étape | `pilotage/FEUILLE_DE_ROUTE.md` | pour planifier, ouvrir ou clore un sprint |
 | État détaillé (compteurs, écrans, migrations, fonctions en ligne, limites) | `pilotage/ETAT.md` | pour un bilan ou avant de toucher la base |
 | Décisions prises et questions ouvertes | `pilotage/DECISIONS.md` | avant de trancher ou de reposer une question |
+| Plan du lycée (bloc L, proposé, mode autonome) | `pilotage/PLAN_LYCEE.md` | avant tout travail sur le lycée |
+| Audit UX du 7 novembre 2026 (synthèse, décisions C11 à C14) | `pilotage/AUDIT_UX.md` ; rapports dans `_travail/audit_ux/` | avant de toucher aux écrans élève |
 | Tests manuels à faire avec Gauthier | `pilotage/TESTS_MANUELS.md` | séance de test, fin de sprint |
 | Règles de l'application (architecture, base, pièges) | `.claude/rules/app.md` | avant de toucher `Math_Edu_Application/` |
 | Règles du contenu (circuit, validateur, recette) | `.claude/rules/contenu.md` | avant de toucher le contenu, `scripts/` ou `_travail/` |

@@ -10,6 +10,9 @@
 - Les **8 hypothèses du business plan** (`Management de Projet/Business_plan.md`, §9).
 - Supabase Pro, ou ping hebdomadaire (bloc D).
 
+**Lycée**
+- Les **8 questions du plan du lycée** (`pilotage/PLAN_LYCEE.md`, §2, posées le 7 novembre 2026), dont le lancement avant la bêta du collège.
+
 ---
 
 ## 2. Décisions prises
@@ -22,6 +25,7 @@
 - 20/10/2026 : avancer sans s'arrêter, tests manuels gardés pour une séance commune (`TESTS_MANUELS.md`).
 - 21/10/2026 : « continuer à coder le reste en suivant les sprints ».
 - 23/10/2026 : ordre de la suite : bloc A contenu, B mobile, C application, D sprint final ; sprints courts A1, A2… ; une session, un seul bloc.
+- 07/11/2026 : **audit UX : les 15 recommandations acceptées** (« commence C11 en respectant tes recommandations », `AUDIT_UX.md` §11) : Q1 à Q15 à oui. Donc : bandeau domaines jusqu'à sa classe, 4 tableaux supprimés, ambiance dans Profil, rappels dans le bouton Commencer, un seul bouton plein, onglets Travail, Parcours, Leçons, Profs (collège), Profil, notifications de perte retirées sous 15 ans (C13), verrou du super exercice levé sous la classe (C13, à confirmer par le test T8), bêta du CE2 à la 3e, vue Programme au téléphone et Racines retiré, loupe hors de l'en-tête, inscription par le parent après la bêta, lycée après le test des enfants et C13, promesse « jusqu'à deux classes en arrière », test avec cinq enfants entre C12 et C13. Ordre : C11, C12, test, C13, C14, bloc D. Revient sur les décisions des 02/11 et 03/11 citées en §11.
 - 23/10/2026 : CLAUDE.md découpé (socle, `pilotage/`, `.claude/rules/`, skills) ; `_travail/` des étapes closes archivé ; fiches RELECTURE archivées (la recette passe par `/recette`), `build_review_sheet.py` ne garde que le contrôle de coordination.
 
 ### Compte, profil, parents
