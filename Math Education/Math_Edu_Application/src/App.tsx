@@ -21,6 +21,7 @@ import WorkspacePage from '@/pages/WorkspacePage'
 // react-flow pour le graphe, markmap pour les cartes mentales. La majorite du
 // trafic sera mobile, le premier chargement doit rester leger.
 const PathPage = lazy(() => import('@/pages/PathPage'))
+const GraphePage = lazy(() => import('@/pages/GraphePage'))
 const MindmapPage = lazy(() => import('@/pages/MindmapPage'))
 const MindmapListPage = lazy(() => import('@/pages/MindmapListPage'))
 const ExercisePage = lazy(() => import('@/pages/ExercisePage'))
@@ -202,6 +203,23 @@ export default function App() {
           element={
             <RequireAuth roles={ELEVE}>
               <PathPage />
+            </RequireAuth>
+          }
+        />
+        {/* Graphe par domaine (sprint C17). */}
+        <Route
+          path="/graphe"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <GraphePage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/graphe/:domaine"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <GraphePage />
             </RequireAuth>
           }
         />

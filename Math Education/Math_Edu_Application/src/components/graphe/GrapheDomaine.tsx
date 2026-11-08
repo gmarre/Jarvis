@@ -1,0 +1,343 @@
+import { Link, useNavigate } from 'react-router-dom'
+
+import { getExercisesForSkill, getFlashcardsForSkill, getMindmap, levelRank, skills } from '@/content'
+import { cn } from '@/lib/cn'
+import { statusOf, type ProgressMap } from '@/lib/dag'
+import {
+  LIBELLE_ETAT,
+  nomCourt,
+  nomCourtDomaine,
+  nomDeClasse,
+  typeDeLien,
+  type EtatPoint,
+  type FichePoint,
+  type GraphePlace,
+  type Grille,
+  type Surbrillance,
+} from '@/lib/grapheDomaine'
+import { IconCheck, IconClose } from '@/components/ui/icons'
+
+// Dessin du graphe d'un domaine et fiche du point touche (maquettes Graphe et
+// Ord-Graphe, 8 novembre 2026). Le placement vient de lib/grapheDomaine.ts ;
+// ici, seulement le dessin et les gestes.
+
+/** Le rond de chaque etat, celui de la legende (couleurs de maitrise de themes.css). */
+const ROND: Record<EtatPoint, string> = {
+  acquis: 'border-2 border-mastered bg-mastered',
+  cours: 'border-2 border-progress bg-progress',
+  debloquer: 'border-[3px] border-racine bg-racine-50',
+  faire: 'border-2 border-locked bg-surface',
+}
+
+/** Pastille d'etat ecrite (fiche, listes) : texte a l'encre fonce de chaque etat. */
+const PASTILLE: Record<EtatPoint, string> = {
+  acquis: 'bg-mastered-50 text-mastered-700',
+  cours: 'bg-progress-50 text-progress-900',
+  // L'orange sur orange pale ne tient pas 4,5 de contraste en Vif : encre et bord orange.
+  debloquer: 'bg-racine-50 text-ink ring-1 ring-racine',
+  faire: 'bg-muted text-ink-soft',
+}
+
+export function Rond({ etat, className }: { etat: EtatPoint; className?: string }) {
+  return <span aria-hidden className={cn('block shrink-0 rounded-full', ROND[etat], className)} />
+}
+
+/** La legende sous l'en-tete : quatre etats, et la pastille des autres domaines. */
+export function LegendeDomaine({ className, longue = false }: { className?: string; longue?: boolean }) {
+  const etats: EtatPoint[] = ['acquis', 'cours', 'debloquer', 'faire']
+  return (
+    <div className={cn('flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink-soft lg:text-[12px]', className)}>
+      {etats.map((e) => (
+        <span key={e} className="inline-flex items-center gap-1">
+          <Rond etat={e} className="h-2.5 w-2.5 border-2" />
+          {LIBELLE_ETAT[e].toLowerCase()}
+        </span>
+      ))}
+      <span className="inline-flex items-center gap-1">
+        <span className="rounded-lg bg-lien-50 px-1 text-[10px] font-bold text-lien">+1</span>
+        {longue ? 'prérequis dans un autre domaine' : 'autre domaine'}
+      </span>
+    </div>
+  )
+}
+
+interface DessinProps {
+  graphe: GraphePlace
+  grille: Grille
+  /** Diametre du point visible : 36 px au telephone, 40 a l'ordinateur. */
+  taillePoint: number
+  choix: string | null
+  surbrillance: Surbrillance | null
+  onChoisir: (skillId: string) => void
+  /** Marge sous le dessin (la feuille du telephone couvre le bas). */
+  margeBas?: number
+}
+
+const TRAIT: Record<'chemin' | 'ouvre' | 'neutre', string> = {
+  chemin: 'stroke-racine',
+  ouvre: 'stroke-accent',
+  neutre: 'stroke-locked-200',
+}
+
+/**
+ * Le graphe d'un domaine. Toute la cellule est la zone a toucher (82 px au
+ * telephone, bien au-dela des 44 px) ; le rond visible reste petit pour que
+ * le nom tienne dessous (retour de Gauthier du 8 novembre).
+ */
+export function DessinDomaine({ graphe, grille, taillePoint, choix, surbrillance, onChoisir, margeBas = 0 }: DessinProps) {
+  const actif = choix !== null && surbrillance !== null
+  const hauteurBouton = grille.hauteurLigne - 8
+  return (
+    <div className="relative mx-auto" style={{ width: graphe.largeur, height: graphe.hauteur + margeBas }}>
+      {graphe.titres.map((t) => (
+        <div key={t.rang} className="absolute inset-x-0 flex h-[26px] items-center gap-2" style={{ top: t.y }}>
+          <span className={cn('text-[12px] font-bold lg:text-[13px]', t.saClasse ? 'text-accent' : 'text-ink-muted')}>{t.texte}</span>
+          <span aria-hidden className="h-px flex-1 bg-line" />
+        </div>
+      ))}
+
+      <svg aria-hidden className="pointer-events-none absolute inset-0" width={graphe.largeur} height={graphe.hauteur}>
+        {graphe.liens.map((l) => {
+          const type = actif ? typeDeLien(l, choix, surbrillance) : 'neutre'
+          const fort = type !== 'neutre'
+          return (
+            <line
+              key={`${l.de}-${l.vers}`}
+              x1={l.x1}
+              y1={l.y1}
+              x2={l.x2}
+              y2={l.y2}
+              className={TRAIT[type]}
+              strokeWidth={fort ? 3 : 1.5}
+              strokeLinecap="round"
+              opacity={actif && !fort ? 0.2 : 1}
+            />
+          )
+        })}
+      </svg>
+
+      {graphe.points.map((p) => {
+        const id = p.skill.id
+        const estChoisi = id === choix
+        const allume = !actif || estChoisi || surbrillance.chemin.has(id) || surbrillance.ouvre.has(id)
+        const nAutres = p.autres.length
+        const aria = [
+          p.skill.label,
+          LIBELLE_ETAT[p.etat].toLowerCase(),
+          nAutres > 0 ? `${nAutres} prérequis dans d'autres domaines` : null,
+        ]
+          .filter(Boolean)
+          .join(', ')
+        return (
+          <button
+            key={id}
+            type="button"
+            data-point={id}
+            aria-label={aria}
+            aria-pressed={estChoisi}
+            title={p.skill.label}
+            onClick={() => onChoisir(id)}
+            className={cn(
+              'absolute flex flex-col items-center gap-[3px] rounded-xl transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent',
+              allume ? 'opacity-100' : 'opacity-30',
+            )}
+            style={{ left: p.x - grille.cellule / 2, top: p.y - 22, width: grille.cellule, height: hauteurBouton }}
+          >
+            <span
+              className={cn(
+                'relative mt-1 flex shrink-0 items-center justify-center rounded-full',
+                ROND[p.etat],
+                estChoisi && 'ring-[5px] ring-accent-200',
+              )}
+              style={{ width: taillePoint, height: taillePoint, marginTop: 22 - taillePoint / 2 }}
+            >
+              {p.etat === 'acquis' && <IconCheck size={15} strokeWidth={3} className="text-surface" />}
+              {nAutres > 0 && (
+                <span
+                  className={cn(
+                    'absolute -right-4 -top-[7px] h-4 min-w-5 rounded-lg px-1 text-center text-[10px] font-bold leading-4',
+                    p.autreADebloquer ? 'bg-racine-50 text-ink ring-1 ring-racine' : 'bg-lien-50 text-lien',
+                  )}
+                >
+                  +{nAutres}
+                </span>
+              )}
+            </span>
+            <span
+              className={cn(
+                'line-clamp-3 shrink-0 rounded bg-canvas px-0.5 text-center text-[10.5px] leading-[12.5px] text-ink lg:bg-surface lg:text-[11.5px] lg:leading-[13.5px]',
+                p.etat === 'debloquer' || estChoisi ? 'font-bold' : 'font-medium',
+              )}
+              style={{ maxWidth: grille.cellule - 2 }}
+            >
+              {p.nomCourt}
+            </span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+interface FicheProps {
+  fiche: FichePoint
+  progress: ProgressMap
+  /** Rang de la classe de l'eleve : « (3e) » apres ce qui est au-dessus. */
+  rangClasse: number
+  onChoisir: (skillId: string) => void
+  onFermer?: () => void
+  large: boolean
+}
+
+/** Les actions reelles du point : seulement ce qui existe et s'ouvre (jamais de bouton inerte). */
+function actionsDe(skillId: string, mindmapId: string | null, progress: ProgressMap) {
+  const ouverte = statusOf(progress, skillId) !== 'locked'
+  const actions: { libelle: string; adresse: string }[] = []
+  const lecon = getMindmap(mindmapId)
+  if (lecon) actions.push({ libelle: 'Leçon', adresse: `/cartes/${lecon.id}` })
+  const exercices = getExercisesForSkill(skillId).length
+  if (ouverte && exercices > 0) actions.push({ libelle: 'Exercices', adresse: `/exercice/${skillId}` })
+  if (ouverte && getFlashcardsForSkill(skillId).length > 0) actions.push({ libelle: 'Défis', adresse: `/defi/${skillId}` })
+  return actions
+}
+
+const plusHauteClasse = () => Math.max(...skills.map((s) => levelRank(s.school_level)))
+
+/** La fiche du point touche : feuille en bas au telephone, colonne de gauche a l'ordinateur. */
+export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer, large }: FicheProps) {
+  const navigate = useNavigate()
+  const { skill, racine } = fiche
+  const actions = actionsDe(skill.id, skill.mindmap_id, progress)
+  const racineAilleurs = racine !== null && racine.domain !== skill.domain
+  const allerALaRacine = () => {
+    if (!racine) return
+    if (racineAilleurs) navigate(`/graphe/${racine.domain}?point=${racine.id}`)
+    else onChoisir(racine.id)
+  }
+  const ouvre = fiche.ouvre.map((d) => {
+    const precisions = [
+      d.domain !== skill.domain ? nomCourtDomaine(d.domain) : null,
+      levelRank(d.school_level) > rangClasse ? nomDeClasse(levelRank(d.school_level)) : null,
+    ].filter(Boolean)
+    return nomCourt(d.label) + (precisions.length > 0 ? ` (${precisions.join(', ')})` : '')
+  })
+  const derniereClasse = levelRank(skill.school_level) >= plusHauteClasse()
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-start gap-2">
+        <div className="flex flex-1 flex-col gap-1">
+          <span className={cn('self-start rounded-full px-2 py-0.5 text-[11px] font-bold lg:text-[12px]', PASTILLE[fiche.etat])}>
+            {LIBELLE_ETAT[fiche.etat]}
+          </span>
+          <h2 className={cn('font-semibold text-ink', large ? 'font-display text-[20px] leading-[26px]' : 'text-[16px] leading-[21px]')}>
+            {skill.label}
+          </h2>
+        </div>
+        {onFermer && (
+          <button
+            type="button"
+            onClick={onFermer}
+            aria-label="Fermer la fiche"
+            className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-muted hover:bg-muted"
+          >
+            <IconClose size={20} />
+          </button>
+        )}
+      </div>
+
+      {racine && large && (
+        <div className="flex flex-col gap-2 rounded-xl bg-racine-50 px-3 py-2.5">
+          <p className="text-[13px] leading-[18px] text-ink">
+            Pour l’atteindre, commence par <strong>{nomCourt(racine.label)}</strong>
+            {racineAilleurs && ` (${nomCourtDomaine(racine.domain)})`} : c’est la racine qui bloque.
+          </p>
+          <button
+            type="button"
+            onClick={allerALaRacine}
+            className="min-h-[44px] rounded-[10px] bg-accent px-3 text-[14px] font-bold text-on-accent hover:bg-accent-600"
+          >
+            {racineAilleurs ? `Aller en ${nomCourtDomaine(racine.domain)}` : 'Aller à la racine'}
+          </button>
+        </div>
+      )}
+
+      <div className="flex flex-col gap-1.5">
+        <span className="text-[12px] font-bold text-racine lg:text-[12px]">Il faut d’abord{large ? ', dans ce domaine' : ''}</span>
+        {fiche.avant.length === 0 ? (
+          <span className="text-[13px] text-ink-muted">Rien : c’est un point de départ du domaine.</span>
+        ) : (
+          <div className={cn('flex gap-1.5', large ? 'flex-col' : 'flex-wrap')}>
+            {fiche.avant.map((p) => (
+              <button
+                key={p.skill.id}
+                type="button"
+                onClick={() => onChoisir(p.skill.id)}
+                className="flex min-h-[44px] items-center gap-2 rounded-[10px] border border-line bg-surface px-2.5 py-1.5 text-left hover:bg-muted"
+              >
+                <Rond etat={p.etat} className="h-3 w-3" />
+                <span className="flex-1 text-[13px] text-ink">{nomCourt(p.skill.label)}</span>
+                <span className="text-[11px] text-ink-muted">{LIBELLE_ETAT[p.etat].toLowerCase()}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {fiche.autres.length > 0 && (
+        <div className="flex flex-col gap-1.5">
+          <span className="text-[12px] font-bold text-lien lg:text-[12px]">Il faut aussi, dans d’autres domaines</span>
+          {fiche.autres.map((o) => (
+            <div key={o.skill.id} className="flex min-h-[48px] items-center gap-2 rounded-xl border border-lien/30 py-0.5 pl-2.5 pr-0.5">
+              <Rond etat={o.etat} className="h-2.5 w-2.5" />
+              <span className="flex min-w-0 flex-1 flex-col text-[13px] leading-4">
+                <span className="font-semibold text-ink">{nomCourt(o.skill.label)}</span>
+                <span className="text-[11px] text-ink-muted">
+                  {o.skill.domain_name} ({o.skill.school_level}), {LIBELLE_ETAT[o.etat].toLowerCase()}
+                </span>
+              </span>
+              <Link
+                to={`/graphe/${o.skill.domain}?point=${o.skill.id}`}
+                className="flex h-11 shrink-0 items-center rounded-[10px] bg-lien-50 px-2.5 text-[12px] font-bold text-lien"
+              >
+                Voir en {nomCourtDomaine(o.skill.domain)}
+              </Link>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {(ouvre.length > 0 || derniereClasse) && (
+        <div className="flex flex-col gap-1">
+          <span className="text-[12px] font-bold text-accent-700">Ça ouvre</span>
+          <span className="text-[13px] leading-[19px] text-ink">{ouvre.length > 0 ? ouvre.join(', ') : 'la suite au lycée.'}</span>
+        </div>
+      )}
+
+      {racine && !large && (
+        <button
+          type="button"
+          onClick={allerALaRacine}
+          className="min-h-[48px] rounded-xl bg-accent px-3 text-[14px] font-bold text-on-accent hover:bg-accent-600"
+        >
+          Commencer par : {nomCourt(racine.label)}
+          {racineAilleurs && ` (${nomCourtDomaine(racine.domain)})`}
+        </button>
+      )}
+
+      {actions.length > 0 && (
+        <div className={cn('gap-1.5', large ? 'grid grid-cols-2' : 'flex')}>
+          {actions.map((a) => (
+            <Link
+              key={a.libelle}
+              to={a.adresse}
+              className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-accent-200 bg-surface text-[13px] font-semibold text-accent-700 hover:bg-accent-50"
+            >
+              {a.libelle}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
