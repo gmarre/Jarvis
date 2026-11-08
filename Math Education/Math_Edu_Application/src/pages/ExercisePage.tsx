@@ -6,6 +6,7 @@ import { cn } from '@/lib/cn'
 import { isCleared, type ProgressMap } from '@/lib/dag'
 import { formatDateLong } from '@/lib/format'
 import { controleDu, exerciceDeControle, type Niveau } from '@/lib/maitrise'
+import { etatRedescente, jamaisVusDabord, marcheEnDessous, type EtatRedescente } from '@/lib/redescente'
 import { AnswerInput } from '@/components/exercise/AnswerInput'
 import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
 import { RecettePanel } from '@/components/recette/RecettePanel'
@@ -40,9 +41,11 @@ function ouvertesPar(skillId: string, progress: ProgressMap): Skill[] {
 // Deux partis pris pedagogiques :
 //  - la correction n'est jamais une sanction : on montre le corrige etape par
 //    etape, et la mauvaise reponse d'un QCM explique l'erreur de raisonnement ;
-//  - quatre echecs sans aucune reussite ne s'acharnent pas : le moteur propose
-//    de redescendre sur le prerequis fautif, c'est la regle 3 du DAG
-//    (lib/dag.ts, descenteVers).
+//  - on ne s'acharne pas : deux erreurs de suite font regarder le corrige
+//    comme un exemple resolu, trois proposent une marche avant, un prerequis
+//    suspect (lib/redescente.ts, refonte du 8 novembre 2026) ; la regle 3 du
+//    DAG (lib/dag.ts, descenteVers) reste pour la fenetre pleine sans reussite.
+//  - les exercices jamais tentes passent devant (lib/redescente.ts).
 //
 // Ni etiquette Decouverte, Entrainement ou Maitrise, ni classe, ni duree
 // estimee sur l'exercice (audit UX, AUDIT_UX.md §6) : de la pression et de la
@@ -82,7 +85,7 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
   const [niveauAvant] = useState<Niveau>(() => (session.progress[skillId]?.niveau ?? 0) as Niveau)
   const exercises = useMemo(() => {
     const tous = getExercisesForSkill(skillId)
-    if (!modeControle) return tous
+    if (!modeControle) return jamaisVusDabord(tous, session.attempts.filter((a) => a.skill_id === skillId))
     const choisi = exerciceDeControle(
       tous,
       session.attempts.filter((a) => a.skill_id === skillId),
@@ -104,6 +107,9 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
   const [score, setScore] = useState({ correct: 0, total: 0 })
   const [masteredDuringSession, setMasteredDuringSession] = useState(false)
   const [descendTo, setDescendTo] = useState<string[]>([])
+  /** Erreurs de suite dans cette seance : deux font montrer un exemple, trois une marche avant. */
+  const [erreursDeSuite, setErreursDeSuite] = useState(0)
+  const [marche, setMarche] = useState<Skill | null>(null)
   /** Dernier resultat utile au bilan : controle et niveau atteint. */
   const [dernier, setDernier] = useState<AnswerResult | null>(null)
   const startedAt = useRef(Date.now())
@@ -159,6 +165,14 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
     if (outcome.justMastered) setMasteredDuringSession(true)
     setDernier(outcome)
     if (outcome.shouldDescend) setDescendTo(outcome.descendTo)
+    const erreurs = outcome.isCorrect ? 0 : erreursDeSuite + 1
+    setErreursDeSuite(erreurs)
+    if (etatRedescente(erreurs) === 'marche') {
+      const id = outcome.shouldDescend ? outcome.descendTo[0] : marcheEnDessous(session.progress, skillId)
+      setMarche(id ? (getSkill(id) ?? null) : null)
+    } else {
+      setMarche(null)
+    }
     setPhase('correction')
   }
 
@@ -275,6 +289,9 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
           <CorrectionPanel
             result={result}
             solutionSteps={result.solutionSteps}
+            redescente={result.isCorrect ? 'aucune' : etatRedescente(erreursDeSuite)}
+            marche={marche}
+            skillLabel={skill.label}
             onNext={next}
             isLast={index + 1 >= exercises.length || result.justMastered || versEpreuve}
           />
@@ -296,14 +313,21 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
 function CorrectionPanel({
   result,
   solutionSteps,
+  redescente,
+  marche,
+  skillLabel,
   onNext,
   isLast,
 }: {
   result: AnswerResult
   solutionSteps: string[]
+  redescente: EtatRedescente
+  marche: Skill | null
+  skillLabel: string
   onNext: () => void
   isLast: boolean
 }) {
+  const exemple = redescente === 'exemple' || (redescente === 'marche' && !marche)
   return (
     <div className="mt-6 animate-fade-up">
       <div
@@ -361,9 +385,25 @@ function CorrectionPanel({
         </div>
       </div>
 
+      {exemple && (
+        <p className="mt-4 rounded-card bg-accent-50 p-4 text-[13.5px] leading-relaxed text-ink">
+          Deux erreurs de suite : ce n’est pas grave. Regarde le corrigé ci-dessous comme un exemple résolu, étape par
+          étape, puis on réessaie sur un autre exercice.
+        </p>
+      )}
+      {redescente === 'marche' && marche && (
+        <div className="mt-4 flex flex-col gap-2 rounded-card border border-progress-200 bg-surface p-4">
+          <p className="text-[14px] font-semibold text-ink">On consolide une marche avant</p>
+          <p className="text-[13.5px] leading-relaxed text-ink-muted">
+            Il manque sûrement une marche juste avant : « {marche.label} ». Pour « {skillLabel} », il faut d’abord
+            celle-ci. On la prend, puis on revient ici.
+          </p>
+        </div>
+      )}
+
       <details className="mt-4 rounded-card border border-divider bg-canvas p-4" open={!result.isCorrect}>
         <summary className="cursor-pointer text-[13px] font-semibold text-ink marker:text-ink-faint">
-          Le corrigé, étape par étape
+          {exemple ? 'Exemple résolu : regarde comment on fait' : 'Le corrigé, étape par étape'}
         </summary>
         <ol className="mt-3 flex flex-col gap-2.5">
           {solutionSteps.map((step, stepIndex) => (
@@ -377,10 +417,21 @@ function CorrectionPanel({
         </ol>
       </details>
 
-      <div className="mt-6 flex justify-end">
-        <Button size="lg" onClick={onNext}>
-          {isLast ? 'Voir le bilan' : 'Exercice suivant'}
-        </Button>
+      <div className="mt-6 flex flex-wrap justify-end gap-2">
+        {redescente === 'marche' && marche ? (
+          <>
+            <Button size="lg" variant="secondary" onClick={onNext}>
+              Continuer ici
+            </Button>
+            <ButtonLink size="lg" to={`/exercice/${marche.id}`}>
+              On y va
+            </ButtonLink>
+          </>
+        ) : (
+          <Button size="lg" onClick={onNext}>
+            {isLast ? 'Voir le bilan' : 'Exercice suivant'}
+          </Button>
+        )}
       </div>
     </div>
   )
