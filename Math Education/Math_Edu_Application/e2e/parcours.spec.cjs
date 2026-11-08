@@ -8,30 +8,31 @@ async function connexionDemo(page, bouton) {
   await page.getByRole('button', { name: bouton }).click()
 }
 
-/** La competence du bandeau « À débloquer » de /travail. */
+/** La competence du bandeau « À débloquer » de l'accueil. */
 async function competenceADebloquer(page) {
-  const href = await page.locator('a[href*="competence="]').first().getAttribute('href')
-  return new URL(href, 'http://x').searchParams.get('competence')
+  return page.locator('[data-competence]').first().getAttribute('data-competence')
 }
 
-/** Tout /travail tient sans defiler : chaque bandeau finit au-dessus de la barre d'action. */
+/** Tout l'accueil tient sans defiler : chaque bandeau finit au-dessus de la barre d'onglets. */
 async function toutTient(page) {
-  await expect(page.locator('[data-prochain-pas]')).toBeInViewport()
   const ecart = await page.evaluate(() => {
-    const barre = document.querySelector('[data-prochain-pas]').parentElement.getBoundingClientRect()
+    const onglets = [...document.querySelectorAll('nav[aria-label="Navigation principale"]')].find(
+      (n) => n.getBoundingClientRect().height > 0 && getComputedStyle(n).position === 'fixed',
+    )
+    const haut = onglets ? onglets.getBoundingClientRect().top : window.innerHeight
     const bas = Math.max(...[...document.querySelectorAll('main .rounded-panel')].map((e) => e.getBoundingClientRect().bottom))
-    return bas - barre.top
+    return bas - haut
   })
-  expect(ecart, 'un bandeau passe sous la barre d action').toBeLessThanOrEqual(1)
+  expect(ecart, 'un bandeau passe sous la barre d onglets').toBeLessThanOrEqual(1)
 }
 
 test('eleve : connexion, exercice corrige, parcours et cartes', async ({ page }) => {
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)
 
-  // Un seul bouton plein (C12) ; la competence a debloquer ouvre un exercice ;
-  // une reponse fausse est corrigee avec la bonne reponse.
-  await expect(page.getByRole('link', { name: 'Commencer', exact: true })).toBeVisible()
+  // Le bandeau revision et son bouton Go (refonte de l'accueil) ; la competence
+  // a debloquer ouvre un exercice ; une reponse fausse est corrigee.
+  await expect(page.getByRole('link', { name: 'Go', exact: true })).toBeVisible()
   await page.goto(`/exercice/${await competenceADebloquer(page)}`)
   // La page d'exercice se charge a la demande : attendre son bouton.
   await expect(page.getByRole('button', { name: 'Valider' })).toBeVisible()
@@ -74,18 +75,31 @@ test('eleve : parcours en trois onglets, chemin actif et controle prevu', async 
   await page.getByRole('button', { name: 'Préparer ce contrôle' }).click()
   await expect(page.getByText(/^Contrôle du /)).toBeVisible()
 
-  // Le travail du jour commence par lui.
+  // Le bandeau revision bascule sur lui : il passe avant tout.
   await page.goto('/travail')
-  await expect(page.getByText(/^Contrôle .* · dans 7 jours$/)).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Réviser mon contrôle' })).toBeVisible()
+  await expect(page.getByText('Mon contrôle', { exact: true })).toBeVisible()
+  await expect(page.getByText(/^Dans 7 jours\./)).toBeVisible()
+
+  // Go commence par le test du controle : 15 questions au plus, puis le plan.
+  await page.getByRole('link', { name: 'Go : le test' }).click()
+  await page.getByRole('button', { name: /^Commencer/ }).click()
+  for (let i = 0; i < 15; i++) {
+    const passer = page.getByRole('button', { name: 'Je ne sais pas encore' })
+    if (!(await passer.isVisible().catch(() => false))) break
+    await passer.click()
+  }
+  await expect(page.getByRole('heading', { name: /^Ton plan pour / })).toBeVisible()
+  await expect(page.getByText('On commence par')).toBeVisible()
+  await page.goto('/travail')
+  await expect(page.getByRole('link', { name: 'Go', exact: true })).toBeVisible()
 })
 
 test('eleve : mon graphe, trois dessins et une competence touchee', async ({ page }) => {
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)
-  // Le bandeau « À débloquer » mene a la fiche de la competence, dans le graphe.
+  // La competence a debloquer s'ouvre dans le graphe.
   const id = await competenceADebloquer(page)
-  await page.locator('a[href*="competence="]').first().click()
+  await page.goto(`/parcours?onglet=graphe&competence=${id}`)
   await expect(page).toHaveURL(new RegExp(`onglet=graphe&competence=${id}`))
 
   for (const dessin of ['Métro', 'Racines', 'Constellation']) {
@@ -221,7 +235,12 @@ test('eleve de CM1 neuf : aucun onglet ne deborde de l ecran', async ({ page }) 
   await page.getByLabel('Email du parent').fill('parent.jules@example.com')
   await page.getByText('Mon parent autorise').click()
   await page.getByRole('button', { name: 'Continuer' }).click()
-  // Le profil rempli mene droit au test de depart (audit UX).
+  // Le profil rempli demande le rythme, puis mene au test de depart.
+  await expect(page).toHaveURL(/\/rythme/)
+  await page.getByRole('radio', { name: /^3/ }).click()
+  await page.getByRole('button', { name: 'Suivant' }).click()
+  await expect(page.getByText('3 jours choisis sur 3')).toBeVisible()
+  await page.getByRole('button', { name: 'C’est noté' }).click()
   await expect(page).toHaveURL(/\/test/)
 
   await page.getByRole('button', { name: 'Commencer' }).click()
@@ -260,7 +279,7 @@ test('eleve : l ambiance dans Profil, gardee sur le compte ; plus de reglage en 
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)
   // En-tete reduit au logo (audit UX, C12) : ni palette, ni tableau de bord.
-  await expect(page.getByRole('link', { name: 'Commencer', exact: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Go', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Apparence' })).toHaveCount(0)
 
   await page.goto('/profil')
@@ -278,7 +297,17 @@ test('eleve : l ambiance dans Profil, gardee sur le compte ; plus de reglage en 
   await expect(page.locator('[data-theme="clair"]').first()).toBeVisible()
 })
 
-test.describe('travail a 360 x 640 : tout tient sans defiler', () => {
+test('eleve : Go ouvre la seance, son pourquoi et son plan', async ({ page }) => {
+  await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
+  await expect(page).toHaveURL(/\/travail/)
+  await page.getByRole('link', { name: 'Go', exact: true }).click()
+  await expect(page).toHaveURL(/\/go$/)
+  await expect(page.getByText('Pourquoi ?')).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Aujourd’hui : / })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'C’est parti' })).toBeVisible()
+})
+
+test.describe('accueil a 360 x 640 : tout tient sans defiler', () => {
   test.use({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true })
 
   test('E1 normal', async ({ page }) => {
@@ -291,7 +320,7 @@ test.describe('travail a 360 x 640 : tout tient sans defiler', () => {
   test('E2 controle avec travail aujourd hui', async ({ page }) => {
     await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
     await expect(page).toHaveURL(/\/travail/)
-    // « Dis-le ici » ouvre le formulaire d'office.
+    // « Ajoute-le » ouvre le formulaire d'office.
     await page.getByText('Un contrôle bientôt ?').click()
     const dans7 = new Date(Date.now() + 7 * 86400000)
     const jour = `${dans7.getFullYear()}-${String(dans7.getMonth() + 1).padStart(2, '0')}-${String(dans7.getDate()).padStart(2, '0')}`
@@ -299,7 +328,8 @@ test.describe('travail a 360 x 640 : tout tient sans defiler', () => {
     await page.getByRole('button', { name: 'Ajouter' }).first().click()
     await page.getByRole('button', { name: 'Préparer ce contrôle' }).click()
     await page.goto('/travail')
-    await expect(page.getByRole('link', { name: 'Réviser mon contrôle' })).toBeVisible()
+    await expect(page.getByText('Mon contrôle', { exact: true })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Go : le test' })).toBeVisible()
     await toutTient(page)
   })
 
@@ -320,7 +350,7 @@ test.describe('travail a 360 x 640 : tout tient sans defiler', () => {
       window.localStorage.setItem('racine.session.v2', JSON.stringify(s))
     }, id)
     await page.goto('/travail')
-    await expect(page.getByText('C’est fini pour aujourd’hui.')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'C’est fait pour aujourd’hui' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Continuer quand même' })).toBeVisible()
     await toutTient(page)
   })

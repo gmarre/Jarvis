@@ -20,6 +20,9 @@ import WorkspacePage from '@/pages/WorkspacePage'
 // Les ecrans qui embarquent une grosse dependance sont charges a la demande :
 // react-flow pour le graphe, markmap pour les cartes mentales. La majorite du
 // trafic sera mobile, le premier chargement doit rester leger.
+const GoPage = lazy(() => import('@/pages/GoPage'))
+const RythmePage = lazy(() => import('@/pages/RythmePage'))
+const TestControlePage = lazy(() => import('@/pages/TestControlePage'))
 const PathPage = lazy(() => import('@/pages/PathPage'))
 const MindmapPage = lazy(() => import('@/pages/MindmapPage'))
 const MindmapListPage = lazy(() => import('@/pages/MindmapListPage'))
@@ -194,6 +197,30 @@ export default function App() {
           element={
             <RequireAuth roles={ELEVE}>
               <WorkspacePage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/controle/test"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <TestControlePage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/rythme"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <RythmePage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/go"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <GoPage />
             </RequireAuth>
           }
         />

@@ -1,106 +1,144 @@
 import { AppShell, PageBody } from '@/components/layout/AppShell'
 import { Badge } from '@/components/ui/Badge'
-import { Card } from '@/components/ui/Card'
-import { EmptyState } from '@/components/ui/Misc'
 import { IconMindmap } from '@/components/ui/icons'
 import { ConsentementNotice } from '@/components/compte/ConsentementNotice'
 import {
-  BandeauADebloquer,
-  BandeauControle,
-  BandeauDomaines,
-  BandeauFlammes,
-  BarreAction,
-  EnsuiteCard,
-  SeanceDuJour,
-  SeptJoursCard,
-} from '@/components/travail/Bandeaux'
+  BandeauCours,
+  BandeauRevision,
+  BarrePlanning,
+  CarteTestDepart,
+  CheminCompact,
+  PlanningSemaines,
+  type MarcheCompacte,
+} from '@/components/accueil/Accueil'
+import { BandeauDomaines } from '@/components/travail/Bandeaux'
 import { cn } from '@/lib/cn'
 import { MOTS } from '@/lib/mots'
 import { palierDe } from '@/lib/palier'
+import { jourDuControle } from '@/lib/revision'
+import { getDomain, getMindmap } from '@/content'
+import { useState } from 'react'
+import { controleSansRessenti, QuestionLendemain } from '@/components/accueil/QuestionLendemain'
+import { jourLocal } from '@/lib/devoirs'
+import { addDays } from '@/lib/format'
+import { useAccueil } from '@/state/useAccueil'
 import { useAuthenticatedSession } from '@/state/session'
 import { useBookings } from '@/state/useBookings'
-import { useDailyPlan, type DailyPlan } from '@/state/usePlan'
+import { useEcranLarge } from '@/state/useEcranLarge'
+import type { DailyPlan } from '@/state/usePlan'
 
-// /travail en quatre bandeaux et un bouton (sprint C12, audit UX, AUDIT_UX.md
-// §3 ; etats dans _travail/audit_ux/09_arbitrage.md §3.3) : flammes, controle,
-// a debloquer, domaines. Le bouton fait le prochain pas (lib/prochainPas.ts) :
-// la journee est decidee pour l'eleve, il n'a pas a choisir quoi travailler.
-// Plus de « Bonjour », de minutes, de tableaux de bord au choix : un bon ecran
-// vaut mieux que quatre reglages. Tout tient sans defiler a 360 x 640.
+// L'accueil (refonte du 8 novembre 2026, PLAN_ACCUEIL.md §2 ; maquettes
+// Main.dc.html et Ordinateur.dc.html validees par Gauthier). Telephone : le
+// planning, le bandeau revision (le controle s'il y en a un, sinon la
+// competence a debloquer) et la reservation de cours au college, sans defiler
+// a 360 x 640. Ordinateur : la semaine complete, et a droite le chemin et les
+// domaines. Les statistiques vivent dans Profil.
 
 export default function WorkspacePage() {
   const { session } = useAuthenticatedSession()
-  const plan = useDailyPlan()
+  const { plan, planning, semaines, bandeau, aDejaTravaille } = useAccueil()
   const { next: prochainCours } = useBookings()
-  const { profile } = session
-  const primaire = palierDe(profile) === 'primaire'
+  const large = useEcranLarge()
+  // Le controle d'hier qui attend son ressenti, fixe a l'arrivee : la carte
+  // reste apres la reponse, pour la note facultative.
+  const [lendemainId] = useState(() => controleSansRessenti(session.controles, jourLocal(), jourLocal(addDays(new Date(), -7)))?.id ?? null)
+  const lendemain = lendemainId ? (session.controles.find((c) => c.id === lendemainId) ?? null) : null
+  const question = lendemain && <QuestionLendemain controle={lendemain} nom={nomDuControle(lendemain.chapitres[0])} />
+  const bandeauVisible = !(lendemain && !lendemain.ressenti)
+  const primaire = palierDe(session.profile) === 'primaire'
+  const cours = !primaire && <BandeauCours prochainCours={prochainCours} />
+  const principal = plan.needsPlacement ? (
+    <CarteTestDepart adresse={plan.pas.adresse} libelle={plan.pas.libelle} />
+  ) : (
+    bandeau && <BandeauRevision bandeau={bandeau} go={adresseGo(plan)} competence={plan.priority?.id} />
+  )
 
   return (
     <AppShell>
-      {/* La barre d'action fixe du telephone ne doit rien cacher : place en bas. */}
-      <PageBody className="max-w-[720px] pb-[104px] pt-3 lg:max-w-[1180px] lg:pb-8 lg:pt-8">
-        {/* Titre pour les lecteurs d'ecran : le « Bonjour » visible est retire. */}
+      <PageBody className="max-w-[720px] pt-2 lg:max-w-[1240px] lg:pt-6">
         <h1 className="sr-only">{MOTS.travail}</h1>
 
-        {plan.needsPlacement ? (
-          <div className="flex flex-col gap-2">
-            {/* Un controle deja annonce reste visible avant le test. */}
-            {plan.controle && <BandeauControle plan={plan} prochainCours={prochainCours} primaire={primaire} />}
-            <PremierPas />
-            <BarreAction pas={plan.pas} lecon={null} />
-          </div>
-        ) : (
-          // Telephone : une colonne, dans l'ordre des bandeaux. Ordinateur : la
-          // meme colonne a gauche, suivie de la seance du jour ; a droite, les
-          // domaines nommes, la suite et les sept jours (Gauthier, 7 novembre).
-          <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-5">
-            <div className="flex flex-col gap-2 lg:gap-3">
-              <BandeauFlammes />
-              <BandeauControle plan={plan} prochainCours={prochainCours} primaire={primaire} />
-              <BandeauADebloquer plan={plan} />
-              {/* Sur ordinateur, la barre se place ici, sous le bandeau 3. */}
-              <div className="lg:my-1">
-                <BarreAction pas={plan.pas} lecon={leconDuPas(plan)} />
-              </div>
-              <SeanceDuJour plan={plan} className="hidden lg:block" />
+        {large ? (
+          // Ordinateur : la semaine complete, puis le chemin et les domaines a droite.
+          <div className="flex flex-wrap items-start gap-6">
+            <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-4">
+              <PlanningSemaines semaines={semaines} planning={planning} aDejaTravaille={aDejaTravaille} />
+              {question}
+            {plan.needsPlacement ? principal : bandeauVisible && bandeau && <BandeauRevision bandeau={bandeau} go={adresseGo(plan)} competence={plan.priority?.id} grand />}
+              {cours}
             </div>
-            <div className="flex flex-col gap-2 lg:gap-3">
+            <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-4">
+              {!plan.needsPlacement && <CheminDuJour plan={plan} />}
               <BandeauDomaines
-                niveau={plan.niveauProgression ?? profile.niveau_scolaire}
+                niveau={plan.niveauProgression ?? session.profile.niveau_scolaire}
                 primaire={primaire}
                 premierJour={session.attempts.length === 0}
               />
-              <EnsuiteCard plan={plan} className="hidden lg:block" />
-              <SeptJoursCard primaire={primaire} className="hidden lg:block" />
             </div>
+          </div>
+        ) : (
+          // Telephone : une colonne, sans defiler a 360 x 640.
+          <div className="flex flex-col gap-2">
+            <BarrePlanning planning={planning} aDejaTravaille={aDejaTravaille} />
+            {question}
+            {bandeauVisible && principal}
+            {cours}
           </div>
         )}
 
-        {/* E12 : l'accord du parent attendu, en une ligne neutre tout en bas. */}
         <ConsentementNotice className={cn('mt-4')} />
       </PageBody>
     </AppShell>
   )
 }
 
-/** La carte mentale de l'etape que fera le bouton, ou null. */
-function leconDuPas(plan: DailyPlan): string | null {
-  const { pas } = plan
-  if (pas.etat === 'controle') return plan.controle?.aujourdhui[0]?.skill.mindmap_id ?? null
-  if (pas.etat === 'rappel') return pas.rappels[0]?.skill.mindmap_id ?? null
-  return plan.priority?.mindmap_id ?? null
+/** Go ouvre la seance (/go), sauf une fois la journee finie : on continue directement. */
+const adresseGo = (plan: DailyPlan) =>
+  plan.controle && !plan.controle.controle.test_fait_le ? '/controle/test' : plan.pas.journeeFinie ? plan.pas.adresse : '/go'
+
+/** « Fractions » : le domaine du premier chapitre d'un controle. */
+function nomDuControle(chapitre: string | undefined): string {
+  const m = getMindmap(chapitre)
+  return (m && getDomain(m.domain)?.name) ?? 'maths'
 }
 
-/** E0 : compte neuf, une seule carte avant le test. */
-function PremierPas() {
-  return (
-    <Card tone="dashed" className="py-8">
-      <EmptyState
-        title="On fait le point ?"
-        description={`10 à 15 minutes. Rien n'est noté. ${MOTS.promesse}`}
-      />
-    </Card>
-  )
+const minuscule = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
+
+/** Le chemin en quelques marches : celui du controle s'il y en a un, sinon celui de la priorite. */
+function CheminDuJour({ plan }: { plan: DailyPlan }) {
+  const c = plan.controle
+  if (c) {
+    const chapitre = getMindmap(c.controle.chapitres[0])
+    const nom = (chapitre && getDomain(chapitre.domain)?.name) ?? 'Mon contrôle'
+    const marches: MarcheCompacte[] = [
+      { nom: `Ton contrôle : ${nom}`, etat: 'cible', pourquoi: `Le ${jourDuControle(c.controle.date_controle)}.` },
+      ...c.competences
+        .filter((x) => x.etat !== 'prete')
+        .slice(0, 4)
+        .map(
+          (x): MarcheCompacte => ({
+            nom: x.skill.label,
+            etat: x.etat === 'a_revoir' ? 'cours' : 'faire',
+            pourquoi: x.etat === 'a_revoir' ? 'Acquise : une révision suffit.' : 'Demandée par ton contrôle.',
+          }),
+        ),
+    ]
+    return <CheminCompact titre="Le chemin de mon contrôle" marches={marches} />
+  }
+  const i = plan.priority ? plan.path.findIndex((s) => s.skill.id === plan.priority?.id) : -1
+  if (i < 0) return null
+  const etapes = plan.path.slice(i, i + 5)
+  const marches = etapes
+    .map((s, k): MarcheCompacte => {
+      const suivante = etapes[k + 1]?.skill
+      return {
+        nom: s.skill.label,
+        etat: s.isTarget ? 'cible' : k === 0 ? 'racine' : s.status === 'mastered' ? 'acquis' : 'faire',
+        pourquoi: suivante ? `Pour ${minuscule(suivante.label)}, il faut d’abord celle-ci.` : 'Ce que demande ta classe.',
+      }
+    })
+    .reverse()
+  return <CheminCompact titre="Mon chemin" marches={marches} />
 }
 
 /** Petit rappel visuel des cartes mentales, utilise par la liste des cartes. */

@@ -33,11 +33,12 @@ export default function WelcomePage() {
   if (status === 'loading') return <LoadingScreen label="Ouverture de ton espace…" />
   if (status === 'anonymous' || !session) return <Navigate to="/connexion" replace />
   // Deja complet : cet ecran n'a plus rien a demander. Un eleve qui vient de
-  // le remplir part droit au test de depart : /travail n'aurait rien d'autre a
-  // lui proposer (audit UX, AUDIT_UX.md §2.3).
+  // le remplir choisit son rythme (/rythme), puis part au test de depart :
+  // /travail n'aurait rien d'autre a lui proposer (audit UX, AUDIT_UX.md §2.3 ;
+  // refonte de l'accueil, 8 novembre 2026).
   if (isProfileComplete(session.profile)) {
-    const versLeTest = vientDeFinir && session.profile.role === 'eleve'
-    return <Navigate to={versLeTest ? '/test' : '/'} replace />
+    const versLeRythme = vientDeFinir && session.profile.role === 'eleve'
+    return <Navigate to={versLeRythme ? '/rythme' : '/'} replace />
   }
 
   return <WelcomeForm profile={session.profile} onEnvoi={setVientDeFinir} />
