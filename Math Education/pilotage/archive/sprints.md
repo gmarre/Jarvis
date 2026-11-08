@@ -2,6 +2,20 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## C13. Maquettes de la refonte de l'accueil (8 novembre 2026)
+
+- Livré : 55 écrans cliquables, téléphone et ordinateur, dans un artefact (https://claude.ai/artifact/3YrNrxsDZerFYBLZ9QscGX ; sources `Management de Projet/maquettes/refonte/project/`) : accueil et ses 11 états ; séance Go, test du contrôle, contrôle blanc, rythme à l'arrivée ; graphe par domaine (les 65 vraies compétences de géométrie, liens vers les autres domaines) et Comprendre ma révision animé ; Cartable et Profil sur les vrais contenus des Fractions.
+- Validé par Gauthier lot par lot le même jour, avec ses retouches (onglet Cartable, leçon en deux parties partout, points plus petits, liens entre domaines, fiche à gauche sur ordinateur, onglet « Problèmes », « Les dessins t'aident »).
+- Leçon : une maquette nourrie des vraies données (DAG, contenus) fait remonter des questions que des données inventées cachent (les liens entre domaines).
+
+## C12. /travail en quatre bandeaux (7 et 8 novembre 2026)
+
+- Livré : `lib/prochainPas.ts` (pur, 18 tests), fin de journée réelle (contrôle du jour, rappels de la séance, un jeu de six réponses), quatre bandeaux (flammes, contrôle, à débloquer, domaines), un seul bouton plein, ordinateur en deux colonnes ; retraits (Bonjour, minutes, anneau, quatre tableaux de bord, palette et avatar de l'en-tête, « Où j'en suis » de Profil) ; ambiance dans Profil ; planche de captures (`npm run planche`).
+- Tests : 612 unitaires, lint à zéro, build, 30 parcours e2e. Aucune migration.
+- Clos sans essai le 8 novembre à la demande de Gauthier : l'écran est remplacé par la refonte de l'accueil (`PLAN_ACCUEIL.md`). Test n° 37 retiré.
+- Gardé pour la suite : `prochainPas` et la fin de journée servent de base au moteur de séance de C14.
+- Leçon : faire valider les maquettes de l'écran entier avant de coder ; la demande de Gauthier a évolué entre l'audit et son premier regard sur l'écran.
+
 ## C9. Ambiances, tableaux de bord, notifications (3 novembre 2026)
 
 - Livré : cinq ambiances (Racine clair, Nuit, Vif et coloré, Océan, Forêt) en variables CSS (`styles/themes.css`, source unique, contrastes testés), réglées par « Apparence » en haut à droite et gardées sur le compte (0037, vérifiée en base) ; Vif et coloré par défaut du CP au CM2 ; graphe qui suit l'ambiance, étoilé en Nuit ; fiche à imprimer toujours en clair.

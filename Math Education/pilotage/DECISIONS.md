@@ -206,4 +206,26 @@
   5. Garde-fous : 10 propositions par jour au plus pour un professeur ; une proposition refusée ne se renvoie pas avant 30 jours ; pas de message joint à une proposition (la messagerie s'ouvre avec le suivi, sous les yeux du parent).
   6. Séance : « Aperçu » d'une carte mentale chez le professeur seul, puis « Montrer aux élèves ».
 
+- 08/11/2026 (Gauthier), refonte de l'accueil (`PLAN_ACCUEIL.md`, remplace C13 et C14 de l'audit UX) :
+  1. C12 clos sans essai (n° 37 retiré) ; le test avec cinq enfants se fait sur le nouvel accueil, après C17.
+  2. Un seul bandeau révision qui bascule : le contrôle le plus proche s'il y en a un (plus « 1 autre contrôle »), sinon « À débloquer » ; toujours Go et Comprendre ma révision. Le mot élève reste « À débloquer ».
+  3. Barre planning : 2 ou 3 séances passées (flamme par séance faite, semaine tenue au bout) et 2 ou 3 à venir avec « environ N min », calculé sur le contenu prévu et figé une fois la séance faite.
+  4. Rythme demandé à l'arrivée : nombre de séances par semaine, puis jours. Sans contrôle, les séances font remonter les compétences à débloquer ; avec un contrôle, toutes les séances jusqu'à sa date le travaillent.
+  5. Premier Go d'un contrôle : test de 15 questions, toujours 15, dégressif, des notions les plus dures de la classe jusqu'à la racine sans limite de classe (le test de départ garde sa limite de deux classes).
+  6. Grand problème : un par chapitre du contrôle et un contrôle blanc à la dernière séance avant la date. Le lendemain, « Comment s'est passé ton contrôle ? » (bien, moyen, difficile, note facultative).
+  7. Séance Go : 2 ou 3 rappels, leçon si la notion est nouvelle, cartes défi, 6 exercices avec redescente ; une phrase « pourquoi » avant chaque notion.
+  8. Comprendre ma révision : chemin animé à étapes, plein écran, de la racine au contrôle.
+  9. Graphe au téléphone : par domaine, plein écran, points de 44 px au moins, sans zoom ; le tableau Programme de l'audit est abandonné.
+  10. Onglets : Accueil, Graphe, Leçons, Profil (plus de Parcours ni de Profs). Réserver un cours en bandeau, de la 6e à la 3e seulement.
+  11. Leçons devient la bibliothèque : recherche, domaines, chapitres jusqu'à sa classe, chapitre en quatre onglets (Leçon, Exercices, Défis, Grands problèmes).
+  12. Toutes les statistiques dans Profil, dont « ce qui marche pour lui » (réussite par type de travail, puis par méthode).
+  13. Ordinateur : planning sur la semaine complète, barres par domaine, chemin du contrôle en colonne de droite.
+  14. Pédagogies (Montessori, Singapour, Japon, Chine, Taïwan) : veille et charte, puis pilote sur les Fractions ; manipulables hors pilote.
+  15. Maquettes cliquables de tous les écrans avant le code (C13).
+  Arbitrages du chef de projet, acceptés par Gauthier le même jour (« c'est parti ») : si le test de 15 questions n'a pas trouvé la racine d'une branche, ce sont les exercices de Go qui continuent la descente ; graphe par domaine en grand aussi sur ordinateur ; exercices manipulables hors du pilote des pédagogies. C12 clos, C13 ouvert.
+- 08/11/2026 (Gauthier), maquettes de l'accueil (C13, lot 1) validées sur téléphone, sans retouche : « il faut qu'à la fin l'application mobile ressemble à ça ». L'onglet Leçons devient **Cartable** (titre « Mon cartable ») : il contient leçons, exercices, défis et grands problèmes.
+- 08/11/2026 (Gauthier), maquettes du lot 2 (séance Go, test du contrôle, contrôle blanc, rythme à l'arrivée) validées telles quelles, dont la redescente sans le mot « erreur », la note du contrôle blanc, l'absence de correction pendant le test et « Voir autrement » dans la leçon. Demande : les mêmes écrans sur ordinateur, avec plus d'informations quand elles sont utiles.
+- 08/11/2026 (Gauthier), maquettes du lot 3 et du lot 2 sur ordinateur validées. Retours : (1) **toutes les leçons** auront la règle et une méthode « Voir autrement » montrées ensemble, comme sur l'ordinateur (au téléphone, l'une sous l'autre) ; (2) graphe au téléphone gardé (défilement vertical, noms sous les points), points un peu plus petits à l'œil, la zone à toucher restant de 44 px au moins ; (3) les liens vers les autres domaines doivent se voir (ex. Pythagore demande « carrés et cubes » en Calcul) : pastille « +N » sur le point, liste dans la fiche avec « Voir en Calcul », et la racine peut être dans un autre domaine ; (4) sur ordinateur, la fiche passe à gauche avec les domaines pour laisser au graphe toute la largeur.
+- 08/11/2026 (Gauthier), lot 4 validé : « Les dessins t'aident » reste une phrase, sans changer l'ordre de la leçon pour l'instant ; onglet « Problèmes » au téléphone ; le chapitre s'ouvre sur Exercices. C13 clos. Demande : coder tout ce qui a été maquetté, le plus fidèlement possible, en avançant au maximum ; les questions à la fin, sauf blocage. Arbitrage du chef de projet : C14 à C18 sont menés dans un même sprint de code, un commit par fonctionnalité ; C17 (graphe, Comprendre) et C18 (Cartable, Profil) confiés à deux agents dans des copies séparées du dépôt, fusionnées ensuite.
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.

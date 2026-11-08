@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil Racine sur ordinateur</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#034A8F}a:hover{color:#0265C8}
+</style>
+</helmet>
+<div style="min-height: 860px; background: #FAFAF8; color: #0F172A; font-family: Inter, system-ui, sans-serif">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #EDEAE3">
+    <div style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <img src="/_blob/147ee5d8b539caf2115348b7de4c3793" alt="" style="width: 40px; height: 40px">
+        <span style="font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 600; color: #034A8F">Racine</span>
+      </div>
+      <nav aria-label="Navigation" style="display: flex; flex-wrap: wrap; gap: 4px">
+        <a href="#" aria-current="page" style="padding: 12px 16px; border-radius: 12px; background: #EAF3FC; color: #034A8F; font-size: 14px; font-weight: 600; text-decoration: none">Accueil</a>
+        <a href="#" style="padding: 12px 16px; border-radius: 12px; color: #475569; font-size: 14px; font-weight: 500; text-decoration: none">Graphe</a>
+        <a href="#" style="padding: 12px 16px; border-radius: 12px; color: #475569; font-size: 14px; font-weight: 500; text-decoration: none">Cartable</a>
+        <a href="#" style="padding: 12px 16px; border-radius: 12px; color: #475569; font-size: 14px; font-weight: 500; text-decoration: none">Profil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+      <section aria-label="Mon planning" style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">Mon planning</h2>
+          <span style="display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: #9A3412; background: #FFF1E8; border-radius: 999px; padding: 4px 10px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#EA580C" aria-hidden="true"><path d="M12 2c1 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.6 2.2 3 .2-3.1-.6-5.6.3-8.5z"></path></svg>
+            3 sur 3 cette semaine
+          </span>
+        </div>
+        <sc-for list="{{semaines}}" as="s" hint-placeholder-count="2">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12px; font-weight: 600; color: #475569">{{s.titre}}</span>
+            <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+              <sc-for list="{{s.jours}}" as="c" hint-placeholder-count="7">
+                <button type="button" onClick="{{c.pick}}" aria-label="{{c.detail}}" style="min-width: 0; height: 72px; box-sizing: border-box; padding: 0; border-radius: 12px; border: {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer">
+                  <span style="font-size: 12px; font-weight: 500">{{c.jourAff}}</span>
+                  <span style="font-size: 16px; font-weight: 700; line-height: 19px">{{c.d}}</span>
+                  <sc-if value="{{c.isFait}}" hint-placeholder-val="{{false}}">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="#EA580C" aria-hidden="true"><path d="M12 2c1 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.6 2.2 3 .2-3.1-.6-5.6.3-8.5z"></path></svg>
+                  </sc-if>
+                  <sc-if value="{{c.hasMin}}" hint-placeholder-val="{{false}}">
+                    <span style="font-size: 12px; font-weight: 600">{{c.min}}</span>
+                  </sc-if>
+                  <sc-if value="{{c.isControle}}" hint-placeholder-val="{{false}}">
+                    <span style="font-size: 12px; font-weight: 600">Contrôle</span>
+                  </sc-if>
+                  <sc-if value="{{c.isRepos}}" hint-placeholder-val="{{false}}">
+                    <span style="font-size: 12px">repos</span>
+                  </sc-if>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+        <p style="margin: 0; font-size: 13px; line-height: 18px; color: #475569">{{detail}}</p>
+      </section>
+
+      <section aria-label="Ma révision" style="background: #FFFFFF; border: 2px solid #0265C8; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <span style="font-size: 12px; font-weight: 600; color: #FFFFFF; background: #0265C8; border-radius: 999px; padding: 3px 10px">Mon contrôle</span>
+          <span style="font-size: 13px; font-weight: 500; color: #475569">+ 1 autre contrôle, mardi 17</span>
+        </div>
+        <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 32px; font-weight: 600">Fractions, vendredi 13</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #475569">Dans 5 jours. 2 notions à débloquer avant.</p>
+        <div style="display: flex; flex-direction: column; gap: 6px; max-width: 420px">
+          <span style="font-size: 13px; font-weight: 500; color: #334155">1 chapitre prêt sur 3</span>
+          <div style="display: flex; gap: 4px" aria-hidden="true">
+            <span style="flex: 1 1 0; height: 7px; border-radius: 4px; background: #10B981"></span>
+            <span style="flex: 1 1 0; height: 7px; border-radius: 4px; background: #F59E0B"></span>
+            <span style="flex: 1 1 0; height: 7px; border-radius: 4px; background: #E2E0D9"></span>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
+          <button type="button" style="flex: 1 1 200px; height: 50px; border: 0; border-radius: 12px; background: #EAF3FC; color: #034A8F; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Comprendre ma révision</button>
+          <button type="button" style="flex: 1 1 200px; height: 50px; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer">Go</button>
+        </div>
+      </section>
+
+      <section aria-label="Réserver un cours" style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">Réserver un cours</h2>
+          <span style="font-size: 12px; color: #475569">Rien n'est encaissé pendant la bêta</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <button type="button" style="min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 1px solid #E2E0D9; border-radius: 12px; background: #FFFFFF; text-align: left; font-family: inherit; color: #0F172A; display: flex; flex-direction: column; gap: 2px; cursor: pointer">
+            <span style="font-size: 14px; font-weight: 600">Mardi 10, 17 h</span>
+            <span style="font-size: 12px; color: #475569">M. Martin, Fractions, 2 places</span>
+          </button>
+          <button type="button" style="min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 1px solid #E2E0D9; border-radius: 12px; background: #FFFFFF; text-align: left; font-family: inherit; color: #0F172A; display: flex; flex-direction: column; gap: 2px; cursor: pointer">
+            <span style="font-size: 14px; font-weight: 600">Jeudi 12, 18 h</span>
+            <span style="font-size: 12px; color: #475569">Mme Diallo, Calcul, 1 place</span>
+          </button>
+          <button type="button" style="min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 1px solid #E2E0D9; border-radius: 12px; background: #FFFFFF; text-align: left; font-family: inherit; color: #0F172A; display: flex; flex-direction: column; gap: 2px; cursor: pointer">
+            <span style="font-size: 14px; font-weight: 600">Mardi 17, 17 h</span>
+            <span style="font-size: 12px; color: #475569">M. Martin, Fractions, 3 places</span>
+          </button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px">
+          <a href="#" style="font-size: 14px; font-weight: 600">Voir les 3 prochaines semaines</a>
+          <a href="#" style="font-size: 14px; font-weight: 600">Ajouter un prof tuteur</a>
+        </div>
+      </section>
+    </div>
+
+    <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+      <section aria-label="Le chemin de mon contrôle" style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Le chemin de mon contrôle</h2>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+          <sc-for list="{{chemin}}" as="p" hint-placeholder-count="4">
+            <li style="display: flex; gap: 12px">
+              <div style="width: 22px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center">
+                <span style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; margin-top: 2px; background: {{p.pointBg}}; border: {{p.pointBd}}"></span>
+                <sc-if value="{{p.trait}}" hint-placeholder-val="{{true}}">
+                  <span style="width: 2px; flex-grow: 1; min-height: 18px; background: #E2E0D9"></span>
+                </sc-if>
+              </div>
+              <div style="flex-grow: 1; min-width: 0; padding-bottom: 14px; display: flex; flex-direction: column; gap: 3px">
+                <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px">
+                  <span style="font-size: 14px; font-weight: 600">{{p.nom}}</span>
+                  <span style="font-size: 11px; font-weight: 600; color: {{p.etatFg}}; background: {{p.etatBg}}; border-radius: 999px; padding: 1px 7px">{{p.etat}}</span>
+                </div>
+                <span style="font-size: 13px; line-height: 18px; color: #475569">{{p.pourquoi}}</span>
+              </div>
+            </li>
+          </sc-for>
+        </ol>
+        <button type="button" style="height: 44px; border: 0; border-radius: 12px; background: #EAF3FC; color: #034A8F; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Voir le chemin en grand</button>
+      </section>
+
+      <section aria-label="Mes domaines" style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">Mes domaines jusqu'à la 4e</h2>
+          <span style="font-size: 12px; color: #475569">exemple</span>
+        </div>
+        <sc-for list="{{domaines}}" as="dm" hint-placeholder-count="11">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px">
+              <span style="font-weight: 500">{{dm.nom}}</span>
+              <span style="color: #475569">{{dm.texte}}</span>
+            </div>
+            <div style="height: 7px; border-radius: 4px; background: #EDEAE3; overflow: hidden" aria-hidden="true">
+              <div style="height: 7px; border-radius: 4px; background: #10B981; width: {{dm.largeur}}"></div>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var J = function (j, d, kind, min, detail) { return { j: j, d: d, kind: kind, min: min, detail: detail }; };
+    var brut = [
+      { titre: 'Cette semaine', jours: [
+        J('lun.', '2', 'fait', null, 'Lundi 2 : 22 min, 2 rappels, 3 défis, 6 exercices.'),
+        J('mar.', '3', 'repos', null, 'Mardi 3 : repos.'),
+        J('mer.', '4', 'fait', null, 'Mercredi 4 : 18 min, 6 exercices.'),
+        J('jeu.', '5', 'repos', null, 'Jeudi 5 : repos.'),
+        J('ven.', '6', 'repos', null, 'Vendredi 6 : repos.'),
+        J('sam.', '7', 'fait', null, 'Samedi 7 : 14 min, le test de ton contrôle (15 questions).'),
+        J('dim.', '8', 'aujrepos', null, "Aujourd'hui : repos. Prochaine séance lundi 9.")
+      ] },
+      { titre: 'Semaine prochaine', jours: [
+        J('lun.', '9', 'avenir', '20 min', 'Lundi 9 : 2 rappels, la leçon Fractions égales, 3 défis, 6 exercices. 20 min environ.'),
+        J('mar.', '10', 'repos', null, 'Mardi 10 : repos. Un cours est possible à 17 h.'),
+        J('mer.', '11', 'avenir', '30 min', 'Mercredi 11 : contrôle blanc, 2 grands problèmes. 30 min environ.'),
+        J('jeu.', '12', 'repos', null, 'Jeudi 12 : repos.'),
+        J('ven.', '13', 'controle', null, 'Vendredi 13 : ton contrôle de Fractions.'),
+        J('sam.', '14', 'avenir', '20 min', 'Samedi 14 : retour à ce qui reste à débloquer. 20 min environ.'),
+        J('dim.', '15', 'repos', null, 'Dimanche 15 : repos.')
+      ] }
+    ];
+    var K = {
+      fait: { bg: '#FFF1E8', fg: '#0F172A', bd: '1px solid #FFE0CC' },
+      repos: { bg: '#FFFFFF', fg: '#64748B', bd: '1px dashed #E2E0D9' },
+      aujrepos: { bg: '#EAF3FC', fg: '#034A8F', bd: '1px solid #A9CDF1' },
+      avenir: { bg: '#FFFFFF', fg: '#0F172A', bd: '1px solid #E2E0D9' },
+      controle: { bg: '#0F172A', fg: '#FFFFFF', bd: '1px solid #0F172A' }
+    };
+    var sel = st.sel || '1-0';
+    var detail = '';
+    var semaines = brut.map(function (s, si) {
+      return {
+        titre: s.titre,
+        jours: s.jours.map(function (c, ci) {
+          var cle = si + '-' + ci;
+          var k = K[c.kind];
+          if (cle === sel) { detail = c.detail; }
+          return {
+            jourAff: c.kind === 'aujrepos' ? 'auj.' : c.j,
+            d: c.d, min: c.min, detail: c.detail,
+            hasMin: !!c.min,
+            isFait: c.kind === 'fait',
+            isControle: c.kind === 'controle',
+            isRepos: c.kind === 'repos' || c.kind === 'aujrepos',
+            bg: k.bg, fg: k.fg,
+            bd: cle === sel ? '2px solid #0265C8' : k.bd,
+            pick: function () { self.setState({ sel: cle }); }
+          };
+        })
+      };
+    });
+
+    var E = {
+      acquis: { etatBg: '#ECFDF5', etatFg: '#047857', pointBg: '#10B981', pointBd: '2px solid #10B981' },
+      cours: { etatBg: '#FFFBEB', etatFg: '#B45309', pointBg: '#F59E0B', pointBd: '2px solid #F59E0B' },
+      faire: { etatBg: '#F1F0EC', etatFg: '#475569', pointBg: '#FFFFFF', pointBd: '2px solid #94A3B8' },
+      cible: { etatBg: '#0265C8', etatFg: '#FFFFFF', pointBg: '#0265C8', pointBd: '2px solid #0265C8' }
+    };
+    var C = function (nom, etat, cle, pourquoi) { var e = E[cle]; return { nom: nom, etat: etat, pourquoi: pourquoi, etatBg: e.etatBg, etatFg: e.etatFg, pointBg: e.pointBg, pointBd: e.pointBd }; };
+    var chemin = [
+      C('Ton contrôle', 'vendredi 13', 'cible', 'Fractions : additionner, multiplier, problèmes.'),
+      C('Additionner des fractions', 'à faire', 'faire', 'Le premier chapitre de ton contrôle.'),
+      C('Fractions égales', 'en cours', 'cours', 'Pour additionner, on met les fractions au même dénominateur.'),
+      C('Multiples communs', 'racine', 'faire', 'Pour trouver ce dénominateur commun. On commence ici.')
+    ].map(function (p, i, t) { p.trait = i < t.length - 1; return p; });
+
+    var D = function (nom, a, n) { return { nom: nom, texte: a + ' sur ' + n, largeur: Math.round(100 * a / n) + '%' }; };
+    var domaines = [
+      D('Numération', 28, 34), D('Calcul', 30, 36), D('Fractions', 14, 24), D('Décimaux', 18, 20),
+      D('Proportionnalité', 15, 21), D('Algèbre', 9, 19), D('Fonctions', 4, 9), D('Géométrie', 38, 52),
+      D('Grandeurs et mesures', 26, 32), D('Statistiques', 12, 16), D('Probabilités', 6, 10)
+    ];
+    return { semaines: semaines, detail: detail, chemin: chemin, domaines: domaines };
+  }
+}
+</script>
+</body>
+</html>

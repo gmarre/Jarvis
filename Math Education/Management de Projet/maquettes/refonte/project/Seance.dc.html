@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Séance Go</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 360px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; background: #FAFAF8; color: #0F172A; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+
+  <header style="flex-shrink: 0; background: #FFFFFF; border-bottom: 1px solid #EDEAE3">
+    <div style="height: 52px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; gap: 4px">
+      <button type="button" aria-label="Quitter la séance" style="width: 44px; height: 44px; border: 0; background: transparent; color: #475569; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+      </button>
+      <span style="flex-grow: 1; font-size: 15px; font-weight: 600">{{haut}}</span>
+      <span style="padding-right: 10px; font-size: 12px; color: #475569">20 min environ</span>
+    </div>
+    <div style="height: 4px; background: #EDEAE3" aria-hidden="true">
+      <div style="height: 4px; background: #0265C8; width: {{avance}}"></div>
+    </div>
+  </header>
+
+  <main style="flex-grow: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+
+    <sc-if value="{{e.intro}}" hint-placeholder-val="{{true}}">
+      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 24px; line-height: 29px; font-weight: 600">Aujourd'hui : les fractions égales</h1>
+      <div style="background: #EAF3FC; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; font-weight: 700; color: #034A8F">Pourquoi ?</span>
+        <span style="font-size: 14px; line-height: 20px; color: #0F172A">Ton contrôle de vendredi demande d'additionner des fractions. Pour ça, il faut savoir écrire des fractions égales.</span>
+      </div>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{plan}}" as="p" hint-placeholder-count="4">
+          <li style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 12px; padding: 10px 12px">
+            <span style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: #F1F0EC; color: #334155; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{p.n}}</span>
+            <span style="flex-grow: 1; font-size: 14px; font-weight: 500">{{p.quoi}}</span>
+            <span style="font-size: 12px; color: #475569">{{p.duree}}</span>
+          </li>
+        </sc-for>
+      </ol>
+      <div style="flex-grow: 1"></div>
+      <button type="button" onClick="{{va.rappel}}" style="height: 52px; flex-shrink: 0; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">C'est parti</button>
+    </sc-if>
+
+    <sc-if value="{{e.rappel}}" hint-placeholder-val="{{false}}">
+      <span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #475569; background: #F1F0EC; border-radius: 999px; padding: 3px 10px">Vu il y a 10 jours</span>
+      <div style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 17px; line-height: 24px; font-weight: 500">Simplifie la fraction
+          <span style="display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.15; margin: 0 3px; font-weight: 700"><span>6</span><span style="border-top: 2px solid #0F172A; padding: 0 4px">8</span></span>
+        </span>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #475569">Ta réponse
+          <input type="text" value="3/4" style="height: 48px; box-sizing: border-box; border: 2px solid #A9CDF1; border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 18px; color: #0F172A; background: #FFFFFF">
+        </label>
+        <sc-if value="{{rappelJuste}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; align-items: center; gap: 8px; background: #ECFDF5; border-radius: 12px; padding: 10px 12px; color: #047857; font-size: 14px; font-weight: 600">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="5 12.5 10 17 19 7"></polyline></svg>
+            Juste. Tu t'en souviens bien.
+          </div>
+        </sc-if>
+      </div>
+      <div style="flex-grow: 1"></div>
+      <sc-if value="{{rappelJuste}}" hint-placeholder-val="{{false}}">
+        <button type="button" onClick="{{va.lecon}}" style="height: 52px; flex-shrink: 0; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Suivant</button>
+      </sc-if>
+      <sc-if value="{{rappelAValider}}" hint-placeholder-val="{{true}}">
+        <button type="button" onClick="{{validerRappel}}" style="height: 52px; flex-shrink: 0; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Valider</button>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{e.lecon}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 24px; line-height: 29px; font-weight: 600">Fractions égales</h1>
+        <span style="font-size: 13px; color: #475569">Pourquoi : pour additionner des fractions dans ton contrôle.</span>
+      </div>
+      <sc-if value="{{vrai}}" hint-placeholder-val="{{true}}">
+        <div style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 700">La règle</h2>
+          <p style="margin: 0; font-size: 15px; line-height: 22px">Une fraction ne change pas si on <strong>multiplie le haut et le bas par le même nombre</strong>.</p>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 20px; font-weight: 700; background: #F1F0EC; border-radius: 12px; padding: 14px 8px">
+            <span style="display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15"><span>3</span><span style="border-top: 2px solid #0F172A; padding: 0 4px">4</span></span>
+            <span>=</span>
+            <span style="display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; font-size: 16px"><span>3 × 3</span><span style="border-top: 2px solid #0F172A; padding: 0 4px">4 × 3</span></span>
+            <span>=</span>
+            <span style="display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15"><span>9</span><span style="border-top: 2px solid #0F172A; padding: 0 4px">12</span></span>
+          </div>
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #475569">On peut aussi diviser le haut et le bas par le même nombre : c'est simplifier.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{vrai}}" hint-placeholder-val="{{true}}">
+        <div style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 700">Voir autrement</h2>
+          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; color: #6D28D9; background: #F3E8FF; border-radius: 999px; padding: 3px 9px">Méthode de Singapour : le modèle en barres</span>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 13px; font-weight: 600">3 sur 4</span>
+            <div style="display: flex; gap: 2px" aria-hidden="true">
+              <sc-for list="{{barre4}}" as="b" hint-placeholder-count="4">
+                <span style="flex: 1 1 0; height: 30px; border-radius: 4px; background: {{b.bg}}"></span>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 13px; font-weight: 600">9 sur 12</span>
+            <div style="display: flex; gap: 2px" aria-hidden="true">
+              <sc-for list="{{barre12}}" as="b" hint-placeholder-count="12">
+                <span style="flex: 1 1 0; height: 30px; border-radius: 4px; background: {{b.bg}}"></span>
+              </sc-for>
+            </div>
+          </div>
+          <p style="margin: 0; font-size: 14px; line-height: 20px">La même longueur est coloriée : <strong>3/4 et 9/12 sont égales</strong>. Chaque quart a été coupé en 3.</p>
+        </div>
+      </sc-if>
+      <div style="flex-grow: 1"></div>
+      <button type="button" onClick="{{va.defi}}" style="height: 52px; flex-shrink: 0; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">J'ai compris</button>
+    </sc-if>
+
+    <sc-if value="{{e.defi}}" hint-placeholder-val="{{false}}">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center">
+        <sc-if value="{{recto}}" hint-placeholder-val="{{true}}">
+          <div style="min-height: 260px; box-sizing: border-box; background: #0F172A; color: #FFFFFF; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
+            <span style="font-size: 12px; font-weight: 600; color: #C9D3E0">Vrai ou faux ?</span>
+            <span style="font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 34px; font-weight: 600">2/5 est égale à 4/10.</span>
+            <span style="font-size: 13px; color: #C9D3E0">Réfléchis, puis retourne la carte.</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{verso}}" hint-placeholder-val="{{false}}">
+          <div style="min-height: 260px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #0F172A; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
+            <span style="font-size: 12px; font-weight: 600; color: #475569">Réponse</span>
+            <span style="font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 34px; font-weight: 600">Vrai.</span>
+            <span style="font-size: 15px; line-height: 22px">2 × 2 = 4 et 5 × 2 = 10 : on a multiplié le haut et le bas par 2.</span>
+          </div>
+        </sc-if>
+      </div>
+      <sc-if value="{{recto}}" hint-placeholder-val="{{true}}">
+        <button type="button" onClick="{{retourner}}" style="height: 52px; flex-shrink: 0; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Retourner la carte</button>
+      </sc-if>
+      <sc-if value="{{verso}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; gap: 8px; flex-shrink: 0">
+          <button type="button" onClick="{{va.erreur}}" style="flex: 1 1 0; height: 52px; border: 2px solid #0265C8; border-radius: 12px; background: #FFFFFF; color: #0265C8; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Pas encore</button>
+          <button type="button" onClick="{{va.erreur}}" style="flex: 1 1 0; height: 52px; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Je savais</button>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{e.erreur}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; gap: 4px" aria-label="Exercice 2 sur 6">
+        <sc-for list="{{points}}" as="pt" hint-placeholder-count="6">
+          <span style="flex: 1 1 0; height: 6px; border-radius: 3px; background: {{pt.bg}}"></span>
+        </sc-for>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 17px; line-height: 24px; font-weight: 500; display: flex; align-items: center; gap: 6px; flex-wrap: wrap">Complète :
+          <span style="display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; font-weight: 700"><span>2</span><span style="border-top: 2px solid #0F172A; padding: 0 4px">3</span></span>
+          =
+          <span style="display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; font-weight: 700"><span>?</span><span style="border-top: 2px solid #0F172A; padding: 0 4px">12</span></span>
+        </span>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #475569">Ta réponse
+          <input type="text" value="6" style="height: 48px; box-sizing: border-box; border: 2px solid #E2E0D9; border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 18px; color: #0F172A; background: #FFFFFF">
+        </label>
+        <div style="background: #FFFBEB; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 14px; font-weight: 700; color: #92400E">Pas encore</span>
+          <span style="font-size: 14px; line-height: 20px; color: #0F172A">On passe de 3 à 12 en multipliant par 4. Le haut aussi : 2 × 4 = 8.</span>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 18px; color: #475569">Deux erreurs sur ce type d'exercice : on regarde un exemple ensemble.</p>
+      <div style="flex-grow: 1"></div>
+      <button type="button" onClick="{{va.exemple}}" style="height: 52px; flex-shrink: 0; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Voir un exemple</button>
+    </sc-if>
+
+    <sc-if value="{{e.exemple}}" hint-placeholder-val="{{false}}">
+      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 22px; line-height: 28px; font-weight: 600">Regarde comment on fait</h1>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{etapesExemple}}" as="x" hint-placeholder-count="3">
+          <li style="display: flex; gap: 12px; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 12px; padding: 12px">
+            <span style="width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; background: #0265C8; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{x.n}}</span>
+            <span style="font-size: 15px; line-height: 22px">{{x.texte}}</span>
+          </li>
+        </sc-for>
+      </ol>
+      <div style="background: #EAF3FC; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 20px">À toi, un exercice du même type : <strong>3/5 = ?/20</strong></div>
+      <div style="flex-grow: 1"></div>
+      <button type="button" onClick="{{va.marche}}" style="height: 52px; flex-shrink: 0; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Essayer</button>
+    </sc-if>
+
+    <sc-if value="{{e.marche}}" hint-placeholder-val="{{false}}">
+      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 22px; line-height: 28px; font-weight: 600">On consolide une marche avant</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 22px">Ce n'est pas grave : il manque sûrement une marche juste avant. On la prend, puis on revient aux fractions égales.</p>
+      <div style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 12px; height: 12px; border-radius: 50%; background: #F59E0B"></span>
+          <span style="font-size: 15px; font-weight: 600">Multiples d'un nombre</span>
+        </div>
+        <span style="font-size: 14px; line-height: 20px; color: #475569">Pourquoi : pour trouver par quoi multiplier (3 × 4 = 12), il faut reconnaître les multiples.</span>
+        <div style="height: 1px; background: #EDEAE3"></div>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; border: 2px solid #94A3B8"></span>
+          <span style="font-size: 14px; color: #475569">Puis retour : Fractions égales</span>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #475569">3 exercices courts, 4 min environ.</p>
+      <div style="flex-grow: 1"></div>
+      <button type="button" onClick="{{va.fin}}" style="height: 52px; flex-shrink: 0; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">On y va</button>
+    </sc-if>
+
+    <sc-if value="{{e.fin}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 8px">
+        <span style="width: 64px; height: 64px; border-radius: 50%; background: #FFF1E8; display: flex; align-items: center; justify-content: center">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#EA580C" aria-hidden="true"><path d="M12 2c1 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.6 2.2 3 .2-3.1-.6-5.6.3-8.5z"></path></svg>
+        </span>
+        <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 24px; line-height: 30px; font-weight: 600; text-align: center">C'est fait pour aujourd'hui</h1>
+        <span style="font-size: 14px; font-weight: 600; color: #9A3412">1 séance sur 3 cette semaine</span>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{bilan}}" as="b" hint-placeholder-count="4">
+          <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px">
+            <span style="color: #475569">{{b.quoi}}</span>
+            <span style="font-weight: 600">{{b.valeur}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background: #EAF3FC; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 20px">Pour ton contrôle : Fractions égales est en bonne voie. Mercredi 11, contrôle blanc, 30 min environ.</div>
+      <div style="flex-grow: 1"></div>
+      <div style="display: flex; gap: 8px; flex-shrink: 0">
+        <button type="button" onClick="{{va.intro}}" style="flex: 1 1 0; height: 52px; border: 2px solid #0265C8; border-radius: 12px; background: #FFFFFF; color: #0265C8; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Continuer quand même</button>
+        <button type="button" style="flex: 1 1 0; height: 52px; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Terminer</button>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"etape":{"editor":"enum","default":"intro","options":["intro","rappel","lecon","defi","erreur","exemple","marche","fin"]},"$preview":{"width":360,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var etape = st.etape || this.props.etape || 'intro';
+    var noms = ['intro', 'rappel', 'lecon', 'defi', 'erreur', 'exemple', 'marche', 'fin'];
+    var hauts = {
+      intro: 'Séance du lundi 9', rappel: 'Rappel 1 sur 2', lecon: 'Leçon', defi: 'Carte défi 1 sur 3',
+      erreur: 'Exercice 2 sur 6', exemple: 'Exemple résolu', marche: 'Une marche avant', fin: 'Séance finie'
+    };
+    var avances = { intro: '0%', rappel: '10%', lecon: '28%', defi: '42%', erreur: '58%', exemple: '64%', marche: '70%', fin: '100%' };
+    var e = {};
+    var va = {};
+    noms.forEach(function (n) {
+      e[n] = etape === n;
+      va[n] = function () { self.setState({ etape: n, rappelJuste: false, retourne: false, autrement: false }); };
+    });
+    var autrement = !!st.autrement || (this.props.autrement === true && st.autrement === undefined);
+    var actif = { bd: '2px solid #0265C8', bg: '#EAF3FC', fg: '#034A8F' };
+    var inactif = { bd: '1px solid #E2E0D9', bg: '#FFFFFF', fg: '#475569' };
+    var barre = function (n, pleines) {
+      var r = [];
+      for (var i = 0; i < n; i++) { r.push({ bg: i < pleines ? '#0265C8' : '#D3E5F8' }); }
+      return r;
+    };
+    var points = [];
+    for (var i = 0; i < 6; i++) { points.push({ bg: i === 0 ? '#10B981' : (i === 1 ? '#F59E0B' : '#E2E0D9') }); }
+    return {
+      haut: hauts[etape], avance: avances[etape], e: e, va: va,
+      plan: [
+        { n: '1', quoi: '2 rappels', duree: '3 min' },
+        { n: '2', quoi: 'La leçon : fractions égales', duree: '4 min' },
+        { n: '3', quoi: '3 cartes défi', duree: '3 min' },
+        { n: '4', quoi: '6 exercices', duree: '10 min' }
+      ],
+      vrai: true,
+      rappelJuste: !!st.rappelJuste,
+      rappelAValider: !st.rappelJuste,
+      validerRappel: function () { self.setState({ rappelJuste: true }); },
+      classique: !autrement,
+      autrement: autrement,
+      onglet1: autrement ? inactif : actif,
+      onglet2: autrement ? actif : inactif,
+      voirClassique: function () { self.setState({ autrement: false }); },
+      voirAutrement: function () { self.setState({ autrement: true }); },
+      barre4: barre(4, 3),
+      barre12: barre(12, 9),
+      recto: !st.retourne,
+      verso: !!st.retourne,
+      retourner: function () { self.setState({ retourne: true }); },
+      points: points,
+      etapesExemple: [
+        { n: '1', texte: 'Pour 3/5 = ?/20 : par quoi passe-t-on de 5 à 20 ? 5 × 4 = 20.' },
+        { n: '2', texte: 'On multiplie le haut par le même nombre : 3 × 4 = 12.' },
+        { n: '3', texte: 'Donc 3/5 = 12/20. On a la même part, coupée plus fin.' }
+      ],
+      bilan: [
+        { quoi: 'Temps', valeur: '21 min' },
+        { quoi: 'Rappels', valeur: '2 justes sur 2' },
+        { quoi: 'Cartes défi', valeur: '2 sues sur 3' },
+        { quoi: 'Exercices', valeur: '6 faits, 4 du premier coup' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

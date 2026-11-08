@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Contrôle blanc sur ordinateur</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#034A8F}a:hover{color:#0265C8}
+</style>
+</helmet>
+<div style="min-height: 860px; background: #FAFAF8; color: #0F172A; font-family: Inter, system-ui, sans-serif">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #EDEAE3">
+    <div style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+      <img src="/_blob/147ee5d8b539caf2115348b7de4c3793" alt="" style="width: 36px; height: 36px">
+      <span style="flex-grow: 1; font-size: 16px; font-weight: 600">Contrôle blanc · Fractions · 30 min environ</span>
+      <button type="button" style="height: 44px; padding: 0 16px; border: 1px solid #E2E0D9; border-radius: 12px; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Quitter</button>
+    </div>
+  </header>
+
+  <main style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+    <sc-if value="{{e.probleme}}" hint-placeholder-val="{{true}}">
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <section style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+          <span style="font-size: 13px; font-weight: 700; color: #475569">Problème 1 sur 2 · 9 points</span>
+          <p style="margin: 0; font-size: 17px; line-height: 26px">Pour un gâteau, Léa utilise <strong>1/4</strong> d'un sac de farine le matin et <strong>1/3</strong> du sac l'après-midi.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px">
+            <label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">a) Quelle fraction du sac a-t-elle utilisée ?
+              <input type="text" value="7/12" style="height: 48px; box-sizing: border-box; border: 2px solid #A9CDF1; border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 18px; color: #0F172A; background: #FFFFFF">
+            </label>
+            <label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">b) Quelle fraction du sac reste-t-il ?
+              <input type="text" placeholder="Ta réponse" style="height: 48px; box-sizing: border-box; border: 2px solid #E2E0D9; border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 18px; color: #0F172A; background: #FFFFFF">
+            </label>
+          </div>
+        </section>
+        <section style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; opacity: 0.6">
+          <span style="font-size: 13px; font-weight: 700; color: #475569">Problème 2 sur 2 · 9 points</span>
+          <p style="margin: 0; font-size: 15px; line-height: 22px">Un jardin est partagé : 2/5 pour les légumes, 1/3 du reste pour les fleurs… (s'ouvre quand tu passes au problème 2)</p>
+        </section>
+        <div style="display: flex; justify-content: flex-end">
+          <button type="button" onClick="{{va.resultat}}" style="height: 52px; min-width: 240px; padding: 0 24px; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Problème suivant</button>
+        </div>
+      </div>
+      <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <section style="background: #EAF3FC; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 12px; font-weight: 700; color: #034A8F">Comme le jour du contrôle</span>
+          <span style="font-size: 14px; line-height: 20px">2 problèmes, 18 points, environ 30 minutes. Pas de leçon ni d'indice pendant le contrôle blanc.</span>
+        </section>
+        <section style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 700">Ce qu'il vérifie</h2>
+          <span style="font-size: 14px">Multiplier des fractions</span>
+          <span style="font-size: 14px">Additionner des fractions</span>
+          <span style="font-size: 14px">Problèmes avec des fractions</span>
+        </section>
+        <section style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 700">Un conseil</h2>
+          <span style="font-size: 14px; line-height: 20px">Avant de rendre, relis chaque réponse : est-ce une fraction du sac entier ?</span>
+        </section>
+      </aside>
+    </sc-if>
+
+    <sc-if value="{{e.resultat}}" hint-placeholder-val="{{false}}">
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+          <span style="width: 68px; height: 68px; flex-shrink: 0; border-radius: 50%; background: #ECFDF5; color: #047857; display: flex; align-items: center; justify-content: center">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="5 12.5 10 17 19 7"></polyline></svg>
+          </span>
+          <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+            <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 28px; line-height: 34px; font-weight: 600">Tu es prêt pour vendredi</h1>
+            <span style="font-size: 15px; color: #475569">Contrôle blanc : 15 points sur 18, en 27 minutes</span>
+          </div>
+        </div>
+        <section style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
+          <h2 style="margin: 0 0 6px; font-size: 15px; font-weight: 700">Question par question</h2>
+          <sc-for list="{{questions}}" as="q" hint-placeholder-count="5">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid #EDEAE3; font-size: 14px">
+              <span style="width: 64px; font-weight: 600">{{q.num}}</span>
+              <span style="flex-grow: 1; color: #334155">{{q.quoi}}</span>
+              <span style="font-weight: 600; color: {{q.fg}}">{{q.points}}</span>
+            </div>
+          </sc-for>
+        </section>
+        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px">
+          <button type="button" style="height: 52px; padding: 0 24px; border: 2px solid #0265C8; border-radius: 12px; background: #FFFFFF; color: #0265C8; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Voir le corrigé</button>
+          <button type="button" onClick="{{va.probleme}}" style="height: 52px; min-width: 200px; padding: 0 24px; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Terminer</button>
+        </div>
+      </div>
+      <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <section style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 700">Tes chapitres</h2>
+          <sc-for list="{{chapitres}}" as="ch" hint-placeholder-count="3">
+            <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px">
+              <span>{{ch.nom}}</span>
+              <span style="font-weight: 600; color: {{ch.fg}}">{{ch.etat}}</span>
+            </div>
+          </sc-for>
+        </section>
+        <section style="background: #FFFBEB; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; font-weight: 700; color: #92400E">Si tu veux, jeudi 12</span>
+          <span style="font-size: 14px; line-height: 20px">Ce qui <strong>reste</strong> d'un tout (1 − 7/12) : 5 exercices, 8 min environ.</span>
+          <button type="button" style="height: 44px; border: 0; border-radius: 10px; background: #FFFFFF; color: #92400E; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Ajouter à jeudi</button>
+        </section>
+      </aside>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"etape":{"editor":"enum","default":"probleme","options":["probleme","resultat"]},"$preview":{"width":1366,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var etape = st.etape || this.props.etape || 'probleme';
+    var vert = '#047857';
+    var orange = '#B45309';
+    return {
+      e: { probleme: etape === 'probleme', resultat: etape === 'resultat' },
+      va: {
+        probleme: function () { self.setState({ etape: 'probleme' }); },
+        resultat: function () { self.setState({ etape: 'resultat' }); }
+      },
+      questions: [
+        { num: '1 a', quoi: 'Additionner 1/4 et 1/3', points: '4 sur 4', fg: vert },
+        { num: '1 b', quoi: 'Ce qui reste du sac', points: '2 sur 5', fg: orange },
+        { num: '2 a', quoi: 'Fraction du reste', points: '3 sur 3', fg: vert },
+        { num: '2 b', quoi: 'Multiplier deux fractions', points: '3 sur 3', fg: vert },
+        { num: '2 c', quoi: 'Comparer les parts', points: '3 sur 3', fg: vert }
+      ],
+      chapitres: [
+        { nom: 'Multiplier des fractions', etat: 'Prêt', fg: vert },
+        { nom: 'Additionner des fractions', etat: 'Prêt', fg: vert },
+        { nom: 'Problèmes avec des fractions', etat: 'Presque', fg: orange }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mon profil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 360px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; background: #FAFAF8; color: #0F172A; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+
+  <header style="height: 52px; flex-shrink: 0; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 8px; background: #FFFFFF; border-bottom: 1px solid #EDEAE3">
+    <img src="/_blob/147ee5d8b539caf2115348b7de4c3793" alt="" style="width: 34px; height: 34px">
+    <span style="font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600; color: #034A8F">Racine</span>
+  </header>
+
+  <main style="flex-grow: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 12px">
+    <div style="flex-shrink: 0; display: flex; align-items: center; gap: 12px">
+      <span style="width: 48px; height: 48px; border-radius: 50%; background: #EAF3FC; color: #034A8F; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center">L</span>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 18px; font-weight: 700">Léa</span>
+        <span style="font-size: 13px; color: #475569">4e · 3 séances par semaine</span>
+      </div>
+    </div>
+    <div role="tablist" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #F1F0EC; border-radius: 12px; padding: 4px">
+      <sc-for list="{{onglets}}" as="o" hint-placeholder-count="2">
+        <button type="button" role="tab" aria-selected="{{o.choisi}}" onClick="{{o.pick}}" style="height: 44px; border: 0; border-radius: 9px; background: {{o.fond}}; color: {{o.fg}}; box-shadow: {{o.ombre}}; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{o.nom}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{progres}}" hint-placeholder-val="{{true}}">
+      <div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{tuiles}}" as="t" hint-placeholder-count="4">
+          <div style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 12px; font-weight: 500; color: #475569">{{t.nom}}</span>
+            <span style="font-size: 22px; font-weight: 700; line-height: 28px">{{t.valeur}}</span>
+            <span style="font-size: 11px; color: #475569">{{t.sous}}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <section style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 700">Mes semaines</h2>
+          <span style="font-size: 11px; color: #475569">séances faites sur 3</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px">
+          <sc-for list="{{semaines}}" as="s" hint-placeholder-count="8">
+            <div title="{{s.aide}}" style="display: flex; flex-direction: column; align-items: center; gap: 3px">
+              <sc-for list="{{s.cases}}" as="c" hint-placeholder-count="3">
+                <span style="width: 22px; height: 12px; box-sizing: border-box; border-radius: 4px; background: {{c.bg}}; border: {{c.bd}}"></span>
+              </sc-for>
+              <span style="font-size: 10px; color: #475569">{{s.date}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 700">Ce qui marche pour toi</h2>
+        <span style="font-size: 11px; color: #475569">Réponses justes du premier coup, ces 4 semaines</span>
+        <sc-for list="{{groupes}}" as="g" hint-placeholder-count="2">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12px; font-weight: 600; color: #334155">{{g.titre}}</span>
+            <sc-for list="{{g.barres}}" as="b" hint-placeholder-count="3">
+              <div title="{{b.aide}}" style="display: grid; grid-template-columns: 116px minmax(0, 1fr) 36px; align-items: center; gap: 8px; font-size: 12px">
+                <span>{{b.nom}}</span>
+                <span style="height: 10px; border-radius: 0 4px 4px 0; background: #EDEAE3; overflow: hidden"><span style="display: block; height: 10px; border-radius: 0 4px 4px 0; background: #0265C8; width: {{b.largeur}}"></span></span>
+                <span style="font-weight: 600; text-align: right">{{b.valeur}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+        <div style="background: #F3E8FF; border-radius: 10px; padding: 8px 10px; font-size: 12px; line-height: 17px; color: #0F172A">Les dessins t'aident : regarde « Voir autrement » dans chaque leçon.</div>
+      </section>
+
+      <section style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 700">Mes domaines jusqu'à la 4e</h2>
+        <sc-for list="{{domaines}}" as="d" hint-placeholder-count="11">
+          <div title="{{d.aide}}" style="display: grid; grid-template-columns: 116px minmax(0, 1fr) 44px; align-items: center; gap: 8px; font-size: 12px">
+            <span>{{d.nom}}</span>
+            <span style="height: 8px; border-radius: 0 4px 4px 0; background: #EDEAE3; overflow: hidden"><span style="display: block; height: 8px; border-radius: 0 4px 4px 0; background: #10B981; width: {{d.largeur}}"></span></span>
+            <span style="color: #475569; text-align: right">{{d.texte}}</span>
+          </div>
+        </sc-for>
+      </section>
+
+      <section style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 700">Mes contrôles</h2>
+        <sc-for list="{{controles}}" as="c" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 10px; padding-top: 6px; border-top: 1px solid #EDEAE3">
+            <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px">
+              <span style="font-size: 13px; font-weight: 600">{{c.nom}}</span>
+              <span style="font-size: 12px; color: #475569">{{c.date}}</span>
+            </div>
+            <span style="font-size: 11px; font-weight: 700; color: {{c.fg}}; background: {{c.bg}}; border-radius: 999px; padding: 2px 8px">{{c.etat}}</span>
+          </div>
+        </sc-for>
+      </section>
+
+      <section style="flex-shrink: 0; background: #EAF3FC; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 700">Mon mois d'octobre</h2>
+        <span style="font-size: 13px; line-height: 19px">12 séances, 9 notions acquises, 2 contrôles, 1 devoir fait.</span>
+        <span style="font-size: 12px; color: #334155">Ton parent et ton prof voient le même résumé.</span>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{reglages}}" hint-placeholder-val="{{false}}">
+      <sc-for list="{{lignes}}" as="l" hint-placeholder-count="6">
+        <section style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 10px">
+          <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 14px; font-weight: 600">{{l.titre}}</span>
+            <span style="font-size: 12px; line-height: 16px; color: #475569">{{l.detail}}</span>
+          </div>
+          <sc-if value="{{l.bouton}}" hint-placeholder-val="{{true}}">
+            <button type="button" style="height: 40px; flex-shrink: 0; padding: 0 12px; border: 1px solid #A9CDF1; border-radius: 10px; background: #FFFFFF; color: #034A8F; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{l.action}}</button>
+          </sc-if>
+          <sc-if value="{{l.bascule}}" hint-placeholder-val="{{false}}">
+            <button type="button" role="switch" aria-checked="{{l.actifTxt}}" aria-label="{{l.titre}}" onClick="{{l.pick}}" style="width: 52px; height: 32px; flex-shrink: 0; padding: 3px; border: 0; border-radius: 16px; background: {{l.fondBascule}}; display: flex; justify-content: {{l.cote}}; cursor: pointer">
+              <span style="width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25)"></span>
+            </button>
+          </sc-if>
+        </section>
+      </sc-for>
+      <section style="flex-shrink: 0; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 14px; font-weight: 600">Ambiance</span>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{ambiances}}" as="a" hint-placeholder-count="5">
+            <button type="button" onClick="{{a.pick}}" aria-pressed="{{a.choisieTxt}}" style="height: 56px; padding: 4px 0; border-radius: 12px; border: {{a.bord}}; background: #FFFFFF; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer">
+              <span style="width: 22px; height: 22px; border-radius: 50%; background: {{a.couleur}}"></span>
+              <span style="font-size: 10px; color: #334155">{{a.nom}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+      <button type="button" style="flex-shrink: 0; height: 44px; border: 1px solid #E2E0D9; border-radius: 12px; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Se déconnecter</button>
+    </sc-if>
+  </main>
+
+  <nav aria-label="Navigation" style="height: 60px; flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #EDEAE3">
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z"></path></svg>
+      Accueil
+    </a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><circle cx="12" cy="6" r="2.5"></circle><line x1="7.3" y1="15.9" x2="10.8" y2="8.2"></line><line x1="16.7" y1="15.9" x2="13.2" y2="8.2"></line></svg>
+      Graphe
+    </a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"></path></svg>
+      Cartable
+    </a>
+    <a href="#" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #0265C8; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"></path></svg>
+      Profil
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onglet":{"editor":"enum","default":"progres","options":["progres","reglages"]},"$preview":{"width":360,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var onglet = st.onglet || this.props.onglet || 'progres';
+    var onglets = [['progres', 'Mes progrès'], ['reglages', 'Mes réglages']].map(function (o) {
+      var c = onglet === o[0];
+      return { nom: o[1], choisi: c ? 'true' : 'false', fond: c ? '#FFFFFF' : 'transparent', fg: c ? '#034A8F' : '#475569', ombre: c ? '0 1px 3px rgba(15, 23, 42, 0.12)' : 'none', pick: function () { self.setState({ onglet: o[0] }); } };
+    });
+    var faites = [3, 2, 3, 3, 1, 3, 3, 3];
+    var dates = ['15/9', '22/9', '29/9', '6/10', '13/10', '20/10', '27/10', '3/11'];
+    var semaines = faites.map(function (f, i) {
+      var cases = [];
+      for (var k = 2; k >= 0; k--) { cases.push(k < f ? { bg: '#EA580C', bd: '1px solid #EA580C' } : { bg: '#FFFFFF', bd: '1px solid #CBD5E1' }); }
+      return { date: dates[i], cases: cases, aide: 'Semaine du ' + dates[i] + ' : ' + f + ' séances sur 3' };
+    });
+    var B = function (nom, v, aide) { return { nom: nom, valeur: v + ' %', largeur: v + '%', aide: aide }; };
+    var D = function (nom, a, n) { return { nom: nom, texte: a + '/' + n, largeur: Math.round(100 * a / n) + '%', aide: nom + ' : ' + a + ' notions acquises sur ' + n }; };
+    var bascule = function (titre, detail, cle, defaut) {
+      var actif = st[cle] === undefined ? defaut : st[cle];
+      return {
+        titre: titre, detail: detail, bouton: false, bascule: true, actifTxt: actif ? 'true' : 'false',
+        fondBascule: actif ? '#0265C8' : '#CBD5E1', cote: actif ? 'flex-end' : 'flex-start',
+        pick: function () { var m = {}; m[cle] = !actif; self.setState(m); }
+      };
+    };
+    var ligne = function (titre, detail, action) { return { titre: titre, detail: detail, action: action, bouton: true, bascule: false }; };
+    var amb = st.ambiance || 'Racine clair';
+    var ambiances = [['Racine clair', '#0265C8'], ['Nuit', '#0F172A'], ['Vif', '#7C3AED'], ['Océan', '#0E7490'], ['Forêt', '#15803D']].map(function (a) {
+      var c = amb === a[0];
+      return { nom: a[0] === 'Racine clair' ? 'Clair' : a[0], couleur: a[1], choisieTxt: c ? 'true' : 'false', bord: c ? '2px solid #0265C8' : '1px solid #E2E0D9', pick: function () { self.setState({ ambiance: a[0] }); } };
+    });
+    return {
+      onglets: onglets,
+      progres: onglet === 'progres',
+      reglages: onglet === 'reglages',
+      tuiles: [
+        { nom: 'Séances tenues', valeur: '11 sur 12', sous: 'ces 4 semaines' },
+        { nom: 'Semaines tenues', valeur: '3 d’affilée', sous: 'ta flamme' },
+        { nom: 'Justes du 1er coup', valeur: '68 %', sous: 'ces 4 semaines' },
+        { nom: 'Notions acquises', valeur: '9', sous: 'en octobre' }
+      ],
+      semaines: semaines,
+      groupes: [
+        { titre: 'Selon le travail', barres: [B('Cartes défi', 81, 'Cartes défi : 81 % sues du premier coup'), B('Exercices', 68, 'Exercices : 68 % justes du premier coup'), B('Grands problèmes', 60, 'Grands problèmes : 60 % des points')] },
+        { titre: 'Selon l’explication', barres: [B('Voir autrement', 79, 'Après « Voir autrement » : 79 %'), B('La règle seule', 62, 'Après la règle seule : 62 %')] }
+      ],
+      domaines: [D('Numération', 28, 34), D('Calcul', 30, 36), D('Fractions', 14, 24), D('Décimaux', 18, 20), D('Proportionnalité', 15, 21), D('Algèbre', 9, 19), D('Fonctions', 4, 9), D('Géométrie', 42, 54), D('Grandeurs', 26, 32), D('Statistiques', 12, 16), D('Probabilités', 6, 10)],
+      controles: [
+        { nom: 'Fractions', date: 'vendredi 13 novembre', etat: '1 chapitre prêt sur 3', fg: '#FFFFFF', bg: '#0265C8' },
+        { nom: 'Calcul littéral', date: '16 octobre', etat: 'Bien · 15/20', fg: '#047857', bg: '#ECFDF5' },
+        { nom: 'Angles et parallèles', date: '2 octobre', etat: 'Moyen', fg: '#92400E', bg: '#FFFBEB' }
+      ],
+      lignes: [
+        ligne('Mon rythme', '3 séances : lundi, mercredi, samedi', 'Changer'),
+        bascule('Rappel les jours de séance', 'Une notification à 17 h', 'rappel', true),
+        bascule('Rappel avant un contrôle', 'La veille et le jour du contrôle blanc', 'rappelCtrl', true),
+        ligne('Mes profs', 'M. Martin suit ta progression', 'Voir'),
+        ligne('Mon parent', 'Accord donné le 12 octobre', 'Voir'),
+        bascule('Visible des professeurs', 'Ton parent doit l’accepter avant tes 15 ans', 'visible', false),
+        ligne('Abonnement', 'Pour ton parent. Rien n’est payé pendant la bêta', 'Voir'),
+        ligne('Mes données', 'Les télécharger ou supprimer ton compte', 'Gérer')
+      ],
+      ambiances: ambiances
+    };
+  }
+}
+</script>
+</body>
+</html>

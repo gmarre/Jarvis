@@ -1,32 +1,39 @@
-# Sprint en cours : C12, /travail en quatre bandeaux
+# Sprint en cours : C14 à C18, le code de la refonte
 
-> Ouvert le 7 novembre 2026. Bloc C (application). Plafond de ce fichier : 6 Ko. Règles : `.claude/rules/app.md`. Source : `AUDIT_UX.md` §3, `_travail/audit_ux/09_arbitrage.md` §3.2 à §3.5 ; recommandations acceptées le 7 novembre, arbitrages du sprint dans `DECISIONS.md`.
+> Ouvert le 8 novembre 2026. Bloc C (application). Plafond de ce fichier : 6 Ko. Source : `PLAN_ACCUEIL.md` et les maquettes validées (artefact https://claude.ai/artifact/3YrNrxsDZerFYBLZ9QscGX, sources `Management de Projet/maquettes/refonte/project/`). Règles : `.claude/rules/app.md`.
 
-**But :** /travail tient en quatre bandeaux et un bouton, sans défiler à 360 x 640 ; le bouton fait le prochain pas ; la journée finit vraiment. Aucune migration, aucune fonction serveur redéployée.
-
-**Hors sprint :** le test avec cinq enfants (avant C13) ; C13 moteur (redescente, verrou du grand problème, notifications de perte) ; C14 parcours et graphe (vue Programme, étapes pliées par classe, Racines retiré).
+**But :** l'application ressemble aux maquettes, téléphone et ordinateur. Un commit par fonctionnalité ; tests, lint et build verts avant chaque commit.
 
 ## Cases
 
-- [x] **`lib/prochainPas.ts`** (pur, 18 tests) : test, contrôle, devoir, trois rappels au plus par séance, compétence à débloquer ou grand problème, sinon fin ; « Continuer (2 sur 4) ».
-- [x] **Fin de journée** : contrôle du jour fait, rappels de la séance faits, un jeu de six réponses (réussi ou non) ; `isDayDone` la suit (notifications comprises).
-- [x] **Quatre bandeaux** (`components/travail/Bandeaux.tsx`) : flammes (« Ta première flamme t'attend », « Content de te revoir ») ; contrôle, devoir ou cours, ou « Un contrôle bientôt ? » ; à débloquer (« Tu en as besoin pour », « 2 rappels puis 6 exercices », « Puis N autres ») ; domaines du CP à sa classe.
-- [x] **Un seul bouton plein**, fixé au-dessus des onglets au téléphone, sous le bandeau 3 sur ordinateur ; « Ma leçon » en contour.
-- [x] **Ordinateur en deux colonnes** (retour de Gauthier : la colonne du téléphone laissait l'écran vide) : à gauche les trois bandeaux, le bouton et « Ta séance d'aujourd'hui » ; à droite les domaines nommés, « À débloquer ensuite », « Dans les 7 jours ». Téléphone inchangé.
-- [x] **Retraits** : Bonjour, minutes, anneau, « Mon mois » (en bas de Mon chemin), quatre tableaux de bord, palette et avatar de l'en-tête (ambiance dans Profil), carte de série du rail, « Où j'en suis » de Profil ; « À revoir aujourd'hui » en tête de Leçons.
-- [x] **Bilan d'exercice et fin de défi** : une seule suite, « Terminer pour aujourd'hui » ; l'effort (« 6 exercices faits »), plus « 0 bonne réponse sur 6 ».
-- [x] **Planche de captures** : `npm run planche`, 9 états à 360 x 640 dans `Management de Projet/captures/c12/` (non suivi par git).
-- [x] Tests : 612 unitaires, lint à zéro, build, 30 parcours e2e (dont E1, E2, E5 à 360 x 640 : tout tient sans défiler) ; test manuel n° 37.
-- [ ] Gauthier regarde la planche et essaie (n° 37) ; ses retours ferment le sprint, puis le test avec cinq enfants.
+**C14, moteur de séance (Claude)**
+- [ ] Planning : séances passées (jours travaillés, flammes) et à venir (jours du rythme, « environ N min »), semaine tenue.
+- [ ] Bandeau révision : mode contrôle ou « à débloquer », chapitres prêts, phrase « pourquoi ».
+- [ ] Exercices jamais vus d'abord ; redescente (exemple résolu après deux erreurs, marche d'en dessous après trois, d'un domaine à l'autre).
+- [ ] Notifications sans message de perte avant 15 ans (Q7).
+
+**C15, le contrôle de bout en bout (Claude)**
+- [ ] Test de 15 questions dégressif jusqu'à la racine ; plan jusqu'à la date ; contrôle blanc ; question du lendemain (ressenti, note).
+- [ ] Migration 0039 (résultat du test, ressenti, note), à coller par Gauthier.
+
+**C16, l'accueil (Claude)**
+- [ ] Logo, planning, bandeau révision (Go, Comprendre ma révision), Réserver un cours (collège) ; ordinateur plus riche.
+- [ ] Onglets Accueil, Graphe, Cartable, Profil ; rythme demandé à l'arrivée.
+
+**C17, graphe par domaine et Comprendre ma révision (agent)**
+- [ ] Graphe d'un domaine en plein écran, liens vers les autres domaines, fiche ; ordinateur avec fiche à gauche.
+- [ ] Comprendre ma révision : chemin animé de la racine à la cible.
+
+**C18, Cartable et Profil (agent)**
+- [ ] Cartable : recherche, domaines, chapitres, chapitre en quatre onglets.
+- [ ] Profil : « Mes progrès » et « Mes réglages ».
+
+**Fin**
+- [ ] Fusion, planche de captures, tests manuels ajoutés, questions pour Gauthier.
 
 ## Questions ouvertes pour Gauthier
 
-Aucune : recommandations acceptées le 7 novembre. Deux choix restent au test des enfants (`AUDIT_UX.md` §3.6) : forme du bandeau 4, ce qu'annonce le bandeau 3.
-
-## Limites connues
-
-- Pas encore d'état sur la planche pour E8 (grand problème), E9 (contenu manquant), E11 (cours dans 30 min) : codés et testés dans `prochainPas`, pas photographiés.
-- Le rythme demandé sur /bienvenue (reporté de C11) n'est pas fait : le défaut de 3 jours s'applique.
+Gardées pour la fin du sprint (demande du 8 novembre), sauf blocage.
 
 ## Blocages
 

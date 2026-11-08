@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Comprendre ma révision sur ordinateur</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#034A8F}a:hover{color:#0265C8}
+</style>
+</helmet>
+<div style="min-height: 860px; background: #FAFAF8; color: #0F172A; font-family: Inter, system-ui, sans-serif">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #EDEAE3">
+    <div style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <img src="/_blob/147ee5d8b539caf2115348b7de4c3793" alt="" style="width: 40px; height: 40px">
+        <span style="font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 600; color: #034A8F">Racine</span>
+      </div>
+      <nav aria-label="Navigation" style="display: flex; flex-wrap: wrap; gap: 4px">
+        <a href="#" aria-current="page" style="padding: 12px 16px; border-radius: 12px; background: #EAF3FC; color: #034A8F; font-size: 14px; font-weight: 600; text-decoration: none">Accueil</a>
+        <a href="#" style="padding: 12px 16px; border-radius: 12px; color: #475569; font-size: 14px; font-weight: 500; text-decoration: none">Graphe</a>
+        <a href="#" style="padding: 12px 16px; border-radius: 12px; color: #475569; font-size: 14px; font-weight: 500; text-decoration: none">Cartable</a>
+        <a href="#" style="padding: 12px 16px; border-radius: 12px; color: #475569; font-size: 14px; font-weight: 500; text-decoration: none">Profil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <a href="#" style="font-size: 13px; font-weight: 600">Retour à l'accueil</a>
+        <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 28px; line-height: 34px; font-weight: 600">Comprendre ma révision</h1>
+        <p style="margin: 0; font-size: 15px; color: #475569">Contrôle de Fractions, vendredi 13. De ta racine jusqu'à ce que demande ton contrôle.</p>
+      </div>
+      <button type="button" onClick="{{rejouer}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #E2E0D9; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Rejouer le chemin</button>
+    </div>
+
+    <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
+      <sc-for list="{{marches}}" as="m" hint-placeholder-count="5">
+        <li style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 8px; opacity: {{m.op}}; transform: translateY({{m.dy}}); transition: opacity 450ms ease, transform 450ms ease">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <span style="width: 30px; height: 30px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; background: {{m.fond}}; border: {{m.bord}}"></span>
+            <span style="flex-grow: 1; height: 3px; border-radius: 2px; background: {{m.trait}}"></span>
+          </div>
+          <div style="flex-grow: 1; box-sizing: border-box; padding: 14px; border-radius: 16px; border: {{m.carteBord}}; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.04em">{{m.marche}}</span>
+            <span style="font-size: 15px; line-height: 20px; font-weight: 600">{{m.nom}}</span>
+            <span style="align-self: flex-start; font-size: 11px; font-weight: 700; color: {{m.etatFg}}; background: {{m.etatBg}}; border-radius: 999px; padding: 2px 8px">{{m.etat}}</span>
+            <span style="font-size: 13px; line-height: 18px; color: #334155"><strong>Pourquoi :</strong> {{m.pourquoi}}</span>
+            <span style="font-size: 13px; line-height: 18px; color: #475569">{{m.travail}}</span>
+            <div style="flex-grow: 1"></div>
+            <div style="display: flex; gap: 6px">
+              <button type="button" style="flex: 1 1 0; height: 40px; border: 0; border-radius: 10px; background: #EAF3FC; color: #034A8F; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Leçon</button>
+              <button type="button" style="flex: 1 1 0; height: 40px; border: 0; border-radius: 10px; background: #EAF3FC; color: #034A8F; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Exercices</button>
+            </div>
+          </div>
+        </li>
+      </sc-for>
+    </ol>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px">
+      <section aria-label="Ce que dit ton test" style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Ce que dit ton test du samedi 7</h2>
+        <sc-for list="{{chapitres}}" as="c" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 14px">
+            <span style="width: 12px; height: 12px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; background: {{c.fond}}; border: {{c.bord}}"></span>
+            <span style="flex-grow: 1">{{c.nom}}</span>
+            <span style="font-size: 13px; color: #475569">{{c.etat}}</span>
+          </div>
+        </sc-for>
+        <p style="margin: 0; font-size: 13px; line-height: 18px; color: #475569">Le test est descendu jusqu'aux multiples communs : c'est là que le chemin commence.</p>
+      </section>
+      <section aria-label="Ton plan jusqu'au contrôle" style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Ton plan jusqu'à vendredi</h2>
+        <sc-for list="{{seances}}" as="s" hint-placeholder-count="3">
+          <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 8px 10px; border-radius: 10px; background: {{s.fond}}">
+            <span style="font-weight: 600">{{s.jour}}</span>
+            <span style="color: #334155; text-align: right">{{s.quoi}}</span>
+          </div>
+        </sc-for>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
+          <a href="#" style="flex: 1 1 160px; height: 48px; border-radius: 12px; background: #EAF3FC; color: #034A8F; font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Voir dans le graphe</a>
+          <button type="button" style="flex: 1 1 160px; height: 48px; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer">Go</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":860}}'>
+class Component extends DCLogic {
+  componentDidMount() { this.lancer(); }
+  componentWillUnmount() { if (this.minuteur) { clearInterval(this.minuteur); } }
+  lancer() {
+    var self = this;
+    if (this.minuteur) { clearInterval(this.minuteur); }
+    this.setState({ allume: 0 });
+    this.minuteur = setInterval(function () {
+      var a = (self.state && self.state.allume) || 0;
+      if (a >= 5) { clearInterval(self.minuteur); self.minuteur = null; return; }
+      self.setState({ allume: a + 1 });
+    }, 600);
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var allume = st.allume === undefined ? 5 : st.allume;
+    var E = {
+      racine: { fond: '#EA580C', bord: '2px solid #EA580C', etatFg: '#9A3412', etatBg: '#FFF1E8', carte: '2px solid #EA580C' },
+      cours: { fond: '#F59E0B', bord: '2px solid #F59E0B', etatFg: '#92400E', etatBg: '#FFFBEB', carte: '2px solid #F59E0B' },
+      faire: { fond: '#FFFFFF', bord: '3px solid #94A3B8', etatFg: '#334155', etatBg: '#F1F0EC', carte: '1px solid #E2E0D9' },
+      cible: { fond: '#0265C8', bord: '2px solid #0265C8', etatFg: '#FFFFFF', etatBg: '#0265C8', carte: '2px solid #0265C8' }
+    };
+    var brut = [
+      { marche: 'Marche 1 · ta racine', nom: 'Diviseurs et multiples communs', etat: 'à débloquer', cle: 'racine', pourquoi: 'pour trouver un dénominateur commun, il faut les multiples communs.', travail: 'Lundi 9 : 3 exercices, 5 min environ.' },
+      { marche: 'Marche 2 · tu es ici', nom: 'Fractions égales', etat: 'en cours', cle: 'cours', pourquoi: 'pour additionner, on transforme les fractions en fractions égales.', travail: 'Lundi 9 : la leçon, 3 défis, 6 exercices.' },
+      { marche: 'Marche 3', nom: 'Réduire au même dénominateur', etat: 'à faire', cle: 'faire', pourquoi: "c'est la marche juste avant l'addition.", travail: 'Lundi 9 ou mercredi 11, selon tes réussites.' },
+      { marche: 'Marche 4 · chapitre 1', nom: 'Additionner des fractions de dénominateurs différents', etat: 'à faire', cle: 'faire', pourquoi: 'le premier chapitre de ton contrôle.', travail: 'Mercredi 11, avant le contrôle blanc.' },
+      { marche: 'Ton contrôle', nom: 'Enchaîner des opérations avec des fractions', etat: 'vendredi 13', cle: 'cible', pourquoi: 'ce que demande ta classe de 4e pour ce contrôle.', travail: 'Mercredi 11 : contrôle blanc, 30 min environ.' }
+    ];
+    var marches = brut.map(function (b, i) {
+      var e = E[b.cle];
+      var lit = i < allume;
+      return {
+        marche: b.marche, nom: b.nom, etat: b.etat, pourquoi: b.pourquoi, travail: b.travail,
+        fond: e.fond, bord: e.bord, etatFg: e.etatFg, etatBg: e.etatBg, carteBord: e.carte,
+        trait: i === brut.length - 1 ? 'transparent' : (i + 1 < allume ? '#EA580C' : '#E2E0D9'),
+        op: lit ? '1' : '0.15', dy: lit ? '0px' : '10px'
+      };
+    });
+    var P = {
+      pret: { fond: '#10B981', bord: '2px solid #10B981' },
+      deb: { fond: '#F59E0B', bord: '2px solid #F59E0B' },
+      faire: { fond: '#FFFFFF', bord: '2px solid #94A3B8' }
+    };
+    return {
+      marches: marches,
+      rejouer: function () { self.lancer(); },
+      chapitres: [
+        { nom: 'Multiplier des fractions', etat: 'prêt', fond: P.pret.fond, bord: P.pret.bord },
+        { nom: 'Additionner des fractions', etat: '2 notions à débloquer', fond: P.deb.fond, bord: P.deb.bord },
+        { nom: 'Problèmes avec des fractions', etat: 'après l’addition', fond: P.faire.fond, bord: P.faire.bord }
+      ],
+      seances: [
+        { jour: 'Lundi 9, 20 min', quoi: 'Marches 1 et 2', fond: '#EAF3FC' },
+        { jour: 'Mercredi 11, 30 min', quoi: 'Marches 3 et 4, puis contrôle blanc', fond: '#F1F0EC' },
+        { jour: 'Vendredi 13', quoi: 'Ton contrôle', fond: '#F1F0EC' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

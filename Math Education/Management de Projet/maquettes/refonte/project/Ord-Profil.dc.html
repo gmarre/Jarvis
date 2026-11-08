@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Profil sur ordinateur</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#034A8F}a:hover{color:#0265C8}
+</style>
+</helmet>
+<div style="min-height: 1150px; background: #FAFAF8; color: #0F172A; font-family: Inter, system-ui, sans-serif">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #EDEAE3">
+    <div style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 0 24px; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <img src="/_blob/147ee5d8b539caf2115348b7de4c3793" alt="" style="width: 40px; height: 40px">
+        <span style="font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 600; color: #034A8F">Racine</span>
+      </div>
+      <nav aria-label="Navigation" style="display: flex; flex-wrap: wrap; gap: 4px">
+        <a href="#" style="padding: 12px 16px; border-radius: 12px; color: #475569; font-size: 14px; font-weight: 500; text-decoration: none">Accueil</a>
+        <a href="#" style="padding: 12px 16px; border-radius: 12px; color: #475569; font-size: 14px; font-weight: 500; text-decoration: none">Graphe</a>
+        <a href="#" style="padding: 12px 16px; border-radius: 12px; color: #475569; font-size: 14px; font-weight: 500; text-decoration: none">Cartable</a>
+        <a href="#" aria-current="page" style="padding: 12px 16px; border-radius: 12px; background: #EAF3FC; color: #034A8F; font-size: 14px; font-weight: 600; text-decoration: none">Profil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 24px 24px 40px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+    <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: center; gap: 14px">
+        <span style="width: 56px; height: 56px; border-radius: 50%; background: #EAF3FC; color: #034A8F; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center">L</span>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600">Mes progrès</h1>
+          <span style="font-size: 14px; color: #475569">Léa · 4e · depuis le 2 septembre</span>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{tuiles}}" as="t" hint-placeholder-count="4">
+          <div style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 13px; font-weight: 500; color: #475569">{{t.nom}}</span>
+            <span style="font-size: 28px; font-weight: 700; line-height: 34px">{{t.valeur}}</span>
+            <span style="font-size: 12px; color: #475569">{{t.sous}}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <section style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+            <h2 style="margin: 0; font-size: 15px; font-weight: 700">Mes 12 dernières semaines</h2>
+            <span style="font-size: 12px; color: #475569">séances faites sur 3</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px">
+            <sc-for list="{{semaines}}" as="s" hint-placeholder-count="12">
+              <div title="{{s.aide}}" style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+                <sc-for list="{{s.cases}}" as="c" hint-placeholder-count="3"><span style="width: 100%; max-width: 28px; height: 14px; box-sizing: border-box; border-radius: 4px; background: {{c.bg}}; border: {{c.bd}}"></span></sc-for>
+                <span style="font-size: 10px; color: #475569">{{s.date}}</span>
+              </div>
+            </sc-for>
+          </div>
+          <span style="font-size: 13px; color: #334155">32 séances sur 36, en moyenne 19 minutes chacune.</span>
+        </section>
+
+        <section style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 700">Ce qui marche pour toi</h2>
+          <span style="font-size: 12px; color: #475569">Réponses justes du premier coup, ces 4 semaines</span>
+          <sc-for list="{{groupes}}" as="g" hint-placeholder-count="2">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 13px; font-weight: 600; color: #334155">{{g.titre}}</span>
+              <sc-for list="{{g.barres}}" as="b" hint-placeholder-count="3">
+                <div title="{{b.aide}}" style="display: grid; grid-template-columns: 140px minmax(0, 1fr) 44px; align-items: center; gap: 10px; font-size: 13px">
+                  <span>{{b.nom}}</span>
+                  <span style="height: 12px; border-radius: 0 4px 4px 0; background: #EDEAE3; overflow: hidden"><span style="display: block; height: 12px; border-radius: 0 4px 4px 0; background: #0265C8; width: {{b.largeur}}"></span></span>
+                  <span style="font-weight: 600; text-align: right">{{b.valeur}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+          <div style="background: #F3E8FF; border-radius: 10px; padding: 8px 12px; font-size: 13px; line-height: 18px">Les dessins t'aident : regarde « Voir autrement » dans chaque leçon.</div>
+        </section>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <section style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+          <h2 style="margin: 0 0 4px; font-size: 15px; font-weight: 700">Mes domaines jusqu'à la 4e</h2>
+          <sc-for list="{{domaines}}" as="d" hint-placeholder-count="11">
+            <div title="{{d.aide}}" style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 52px; align-items: center; gap: 10px; font-size: 13px">
+              <span>{{d.nom}}</span>
+              <span style="height: 9px; border-radius: 0 4px 4px 0; background: #EDEAE3; overflow: hidden"><span style="display: block; height: 9px; border-radius: 0 4px 4px 0; background: #10B981; width: {{d.largeur}}"></span></span>
+              <span style="color: #475569; text-align: right">{{d.texte}}</span>
+            </div>
+          </sc-for>
+        </section>
+
+        <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <section style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+            <h2 style="margin: 0; font-size: 15px; font-weight: 700">Mes contrôles</h2>
+            <sc-for list="{{controles}}" as="c" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px solid #EDEAE3">
+                <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 14px; font-weight: 600">{{c.nom}}</span>
+                  <span style="font-size: 12px; color: #475569">{{c.detail}}</span>
+                </div>
+                <span style="font-size: 11px; font-weight: 700; color: {{c.fg}}; background: {{c.bg}}; border-radius: 999px; padding: 2px 8px">{{c.etat}}</span>
+              </div>
+            </sc-for>
+          </section>
+          <section style="background: #EAF3FC; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+            <h2 style="margin: 0; font-size: 15px; font-weight: 700">Mon mois d'octobre</h2>
+            <span style="font-size: 14px; line-height: 20px">12 séances, 9 notions acquises, 2 contrôles, 1 devoir fait.</span>
+            <span style="font-size: 13px; color: #334155">Ton parent et ton prof voient le même résumé.</span>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <aside aria-label="Mes réglages" style="flex: 1 1 280px; max-width: 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700">Mes réglages</h2>
+      <sc-for list="{{reglages}}" as="r" hint-placeholder-count="7">
+        <div style="display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid #EDEAE3">
+          <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 14px; font-weight: 600">{{r.titre}}</span>
+            <span style="font-size: 12px; line-height: 16px; color: #475569">{{r.detail}}</span>
+          </div>
+          <a href="#" style="flex-shrink: 0; font-size: 13px; font-weight: 600">{{r.action}}</a>
+        </div>
+      </sc-for>
+      <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid #EDEAE3">
+        <span style="font-size: 14px; font-weight: 600">Ambiance</span>
+        <div style="display: flex; gap: 8px">
+          <sc-for list="{{ambiances}}" as="a" hint-placeholder-count="5">
+            <button type="button" aria-label="{{a.nom}}" title="{{a.nom}}" style="width: 44px; height: 44px; border-radius: 12px; border: {{a.bord}}; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><span style="width: 24px; height: 24px; border-radius: 50%; background: {{a.couleur}}"></span></button>
+          </sc-for>
+        </div>
+      </div>
+      <button type="button" style="height: 44px; border: 1px solid #E2E0D9; border-radius: 12px; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Se déconnecter</button>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":1150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var faites = [2, 3, 3, 3, 2, 3, 3, 3, 1, 3, 3, 3];
+    var dates = ['18/8', '25/8', '1/9', '8/9', '15/9', '22/9', '29/9', '6/10', '13/10', '20/10', '27/10', '3/11'];
+    var semaines = faites.map(function (f, i) {
+      var cases = [];
+      for (var k = 2; k >= 0; k--) { cases.push(k < f ? { bg: '#EA580C', bd: '1px solid #EA580C' } : { bg: '#FFFFFF', bd: '1px solid #CBD5E1' }); }
+      return { date: dates[i], cases: cases, aide: 'Semaine du ' + dates[i] + ' : ' + f + ' séances sur 3' };
+    });
+    var B = function (nom, v, aide) { return { nom: nom, valeur: v + ' %', largeur: v + '%', aide: aide }; };
+    var D = function (nom, a, n) { return { nom: nom, texte: a + ' sur ' + n, largeur: Math.round(100 * a / n) + '%', aide: nom + ' : ' + a + ' notions acquises sur ' + n }; };
+    return {
+      tuiles: [
+        { nom: 'Séances tenues', valeur: '11 sur 12', sous: 'ces 4 semaines' },
+        { nom: 'Semaines tenues', valeur: '3 d’affilée', sous: 'ta flamme' },
+        { nom: 'Justes du premier coup', valeur: '68 %', sous: 'ces 4 semaines' },
+        { nom: 'Notions acquises', valeur: '9', sous: 'en octobre' }
+      ],
+      semaines: semaines,
+      groupes: [
+        { titre: 'Selon le travail', barres: [B('Cartes défi', 81, 'Cartes défi : 81 % sues du premier coup'), B('Exercices', 68, 'Exercices : 68 % justes du premier coup'), B('Grands problèmes', 60, 'Grands problèmes : 60 % des points')] },
+        { titre: 'Selon l’explication', barres: [B('Voir autrement', 79, 'Après « Voir autrement » : 79 %'), B('La règle seule', 62, 'Après la règle seule : 62 %')] }
+      ],
+      domaines: [D('Numération', 28, 34), D('Calcul', 30, 36), D('Fractions', 14, 24), D('Décimaux', 18, 20), D('Proportionnalité', 15, 21), D('Algèbre', 9, 19), D('Fonctions', 4, 9), D('Espace et géométrie', 42, 54), D('Grandeurs et mesures', 26, 32), D('Statistiques', 12, 16), D('Probabilités', 6, 10)],
+      controles: [
+        { nom: 'Fractions', detail: 'vendredi 13 novembre · test fait le 7', etat: '1 chapitre prêt sur 3', fg: '#FFFFFF', bg: '#0265C8' },
+        { nom: 'Calcul littéral', detail: '16 octobre · 5 séances avant', etat: 'Bien · 15/20', fg: '#047857', bg: '#ECFDF5' },
+        { nom: 'Angles et parallèles', detail: '2 octobre · 2 séances avant', etat: 'Moyen', fg: '#92400E', bg: '#FFFBEB' }
+      ],
+      reglages: [
+        { titre: 'Mon rythme', detail: '3 séances : lundi, mercredi, samedi', action: 'Changer' },
+        { titre: 'Rappels', detail: 'Jours de séance à 17 h, et avant un contrôle', action: 'Régler' },
+        { titre: 'Mes profs', detail: 'M. Martin suit ta progression', action: 'Voir' },
+        { titre: 'Mon parent', detail: 'Accord donné le 12 octobre', action: 'Voir' },
+        { titre: 'Visible des professeurs', detail: 'Non. Ton parent doit l’accepter avant tes 15 ans', action: 'Changer' },
+        { titre: 'Abonnement', detail: 'Pour ton parent. Rien n’est payé pendant la bêta', action: 'Voir' },
+        { titre: 'Mes données', detail: 'Les télécharger ou supprimer ton compte', action: 'Gérer' }
+      ],
+      ambiances: [['Racine clair', '#0265C8', true], ['Nuit', '#0F172A'], ['Vif et coloré', '#7C3AED'], ['Océan', '#0E7490'], ['Forêt', '#15803D']].map(function (a) {
+        return { nom: a[0], couleur: a[1], bord: a[2] ? '2px solid #0265C8' : '1px solid #E2E0D9' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil Racine au téléphone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 360px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; background: #FAFAF8; color: #0F172A; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+
+  <header style="height: 52px; flex-shrink: 0; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 8px; background: #FFFFFF; border-bottom: 1px solid #EDEAE3">
+    <img src="/_blob/147ee5d8b539caf2115348b7de4c3793" alt="" style="width: 34px; height: 34px">
+    <span style="font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600; color: #034A8F">Racine</span>
+  </header>
+
+  <main style="flex-grow: 1; min-height: 0; box-sizing: border-box; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px">
+
+    <section aria-label="Mon planning" style="background: #FFFFFF; border: 1px solid #E2E0D9; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 600">{{titrePlanning}}</h2>
+        <span style="display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #9A3412; background: #FFF1E8; border-radius: 999px; padding: 3px 8px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="#EA580C" aria-hidden="true"><path d="M12 2c1 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.6 2.2 3 .2-3.1-.6-5.6.3-8.5z"></path></svg>
+          {{semaine}}
+        </span>
+      </div>
+      <div style="display: flex; gap: 6px">
+        <sc-for list="{{planning}}" as="c" hint-placeholder-count="6">
+          <button type="button" onClick="{{c.pick}}" aria-label="{{c.aria}}" style="flex: 1 1 0; min-width: 0; height: 58px; box-sizing: border-box; padding: 0; border-radius: 12px; border: {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer">
+            <span style="font-size: 11px; font-weight: 500">{{c.jourAff}}</span>
+            <span style="font-size: 15px; font-weight: 700; line-height: 18px">{{c.date}}</span>
+            <sc-if value="{{c.isFait}}" hint-placeholder-val="{{false}}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#EA580C" aria-hidden="true"><path d="M12 2c1 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.6 2.2 3 .2-3.1-.6-5.6.3-8.5z"></path></svg>
+            </sc-if>
+            <sc-if value="{{c.isManque}}" hint-placeholder-val="{{false}}">
+              <span style="font-size: 11px">raté</span>
+            </sc-if>
+            <sc-if value="{{c.hasMin}}" hint-placeholder-val="{{false}}">
+              <span style="font-size: 11px; font-weight: 600">{{c.min}}</span>
+            </sc-if>
+            <sc-if value="{{c.isControle}}" hint-placeholder-val="{{false}}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r="1" fill="#FFFFFF"></circle></svg>
+            </sc-if>
+          </button>
+        </sc-for>
+      </div>
+      <p style="margin: 0; min-height: 32px; font-size: 12px; line-height: 16px; color: #475569">{{detail}}</p>
+    </section>
+
+    <sc-if value="{{montrerTest}}" hint-placeholder-val="{{false}}">
+      <section aria-label="Test de départ" style="background: #FFFFFF; border: 2px solid #0265C8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #FFFFFF; background: #0265C8; border-radius: 999px; padding: 3px 10px">Pour commencer</span>
+        <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 22px; line-height: 26px; font-weight: 600">On fait le point ?</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #475569">Un test de départ, 15 minutes environ. Rien n'est noté : il sert à ne te faire travailler que ce qui te manque.</p>
+        <button type="button" style="height: 48px; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Faire le test</button>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{montrerQuestion}}" hint-placeholder-val="{{false}}">
+      <section aria-label="Mon contrôle d'hier" style="background: #FFFFFF; border: 2px solid #0265C8; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 16px; line-height: 21px; font-weight: 600">Comment s'est passé ton contrôle de Fractions ?</h2>
+        <div style="display: flex; gap: 8px">
+          <sc-for list="{{ressentis}}" as="r" hint-placeholder-count="3">
+            <button type="button" onClick="{{r.pick}}" style="flex: 1 1 0; height: 44px; border-radius: 12px; border: {{r.bd}}; background: {{r.bg}}; color: {{r.fg}}; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{r.label}}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ressentiChoisi}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <span style="font-size: 13px; color: #475569">Merci. Ton parent et ton prof le verront.</span>
+            <button type="button" style="height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid #A9CDF1; background: #FFFFFF; color: #034A8F; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Ajouter ma note</button>
+          </div>
+        </sc-if>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{montrerRevision}}" hint-placeholder-val="{{true}}">
+      <section aria-label="Ma révision" style="background: #FFFFFF; border: {{rev.bd}}; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <span style="font-size: 12px; font-weight: 600; color: {{rev.pillFg}}; background: {{rev.pillBg}}; border-radius: 999px; padding: 3px 10px">{{rev.label}}</span>
+          <sc-if value="{{rev.hasAutre}}" hint-placeholder-val="{{false}}">
+            <span style="font-size: 12px; font-weight: 500; color: #475569">{{rev.autre}}</span>
+          </sc-if>
+        </div>
+        <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 21px; line-height: 26px; font-weight: 600">{{rev.titre}}</h2>
+        <p style="margin: 0; font-size: 13px; line-height: 18px; color: #475569">{{rev.sous}}</p>
+        <sc-if value="{{rev.hasEtapes}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 5px">
+            <span style="font-size: 12px; font-weight: 500; color: #334155">{{rev.etapesTexte}}</span>
+            <div style="display: flex; gap: 4px" aria-hidden="true">
+              <sc-for list="{{rev.etapes}}" as="e" hint-placeholder-count="3">
+                <span style="flex: 1 1 0; height: 6px; border-radius: 3px; background: {{e.bg}}"></span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{rev.hasNote}}" hint-placeholder-val="{{false}}">
+          <p style="margin: 0; font-size: 13px; line-height: 18px; color: #0F172A; background: #F1F0EC; border-radius: 10px; padding: 6px 10px">{{rev.note}}</p>
+        </sc-if>
+        <div style="display: flex; gap: 8px; margin-top: 2px">
+          <button type="button" style="flex: 1 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 0; border-radius: 12px; background: #EAF3FC; color: #034A8F; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Comprendre ma révision</button>
+          <button type="button" style="flex: 1 1 0; min-width: 0; height: 48px; padding: 0 8px; border-radius: 12px; border: {{rev.goBd}}; background: {{rev.goBg}}; color: {{rev.goFg}}; font-family: inherit; font-size: {{rev.goTaille}}; font-weight: 700; cursor: pointer">{{rev.go}}</button>
+        </div>
+        <sc-if value="{{rev.ajout}}" hint-placeholder-val="{{false}}">
+          <button type="button" style="height: 32px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: space-between; font-family: inherit; font-size: 13px; font-weight: 500; color: #034A8F; cursor: pointer; border-top: 1px solid #EDEAE3">
+            <span>Un contrôle bientôt ? Ajoute-le</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>
+          </button>
+        </sc-if>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{coursNormal}}" hint-placeholder-val="{{false}}">
+      <button type="button" style="flex-shrink: 0; height: 58px; box-sizing: border-box; padding: 0 12px; border: 1px solid #E2E0D9; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; gap: 12px; font-family: inherit; text-align: left; color: #0F172A; cursor: pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0265C8" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect><line x1="3.5" y1="10" x2="20.5" y2="10"></line><line x1="8" y1="3" x2="8" y2="7"></line><line x1="16" y1="3" x2="16" y2="7"></line></svg>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 14px; font-weight: 600">Réserver un cours</span>
+          <span style="font-size: 12px; color: #475569">Créneaux des 3 semaines, ajouter un prof</span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>
+      </button>
+    </sc-if>
+
+    <sc-if value="{{coursLive}}" hint-placeholder-val="{{false}}">
+      <div style="flex-shrink: 0; box-sizing: border-box; padding: 10px 12px; border-radius: 16px; background: #0F172A; color: #FFFFFF; display: flex; align-items: center; gap: 10px">
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 14px; font-weight: 600">Ton cours commence à 17 h</span>
+          <span style="font-size: 12px; color: #C9D3E0">Avec M. Martin, Fractions, 3 élèves</span>
+        </span>
+        <button type="button" style="height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: #FFFFFF; color: #0F172A; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Rejoindre</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{montrerAccord}}" hint-placeholder-val="{{false}}">
+      <p style="margin: 0; font-size: 12px; line-height: 16px; color: #475569; text-align: center">Ton parent n'a pas encore validé ton compte. Tu peux travailler en attendant.</p>
+    </sc-if>
+  </main>
+
+  <nav aria-label="Navigation" style="height: 60px; flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #EDEAE3">
+    <a href="#" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #0265C8; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z"></path></svg>
+      Accueil
+    </a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><circle cx="12" cy="6" r="2.5"></circle><line x1="7.3" y1="15.9" x2="10.8" y2="8.2"></line><line x1="16.7" y1="15.9" x2="13.2" y2="8.2"></line></svg>
+      Graphe
+    </a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"></path></svg>
+      Cartable
+    </a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"></path></svg>
+      Profil
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;etat&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;controle&quot;,&quot;options&quot;:[&quot;test&quot;,&quot;sans&quot;,&quot;nouveauControle&quot;,&quot;controle&quot;,&quot;blanc&quot;,&quot;lendemain&quot;,&quot;fait&quot;,&quot;retour&quot;,&quot;jules&quot;,&quot;devoir&quot;,&quot;cours&quot;]},&quot;$preview&quot;:{&quot;width&quot;:360,&quot;height&quot;:640}}">
+class Component extends DCLogic {
+  donnees(etat) {
+    var P = function (jour, date, kind, min, detail) { return { jour: jour, date: date, kind: kind, min: min, detail: detail }; };
+    var passeLea = [
+      P('lun.', '2', 'fait', null, 'Lundi 2 : 22 min, 2 rappels, 3 défis, 6 exercices.'),
+      P('mer.', '4', 'fait', null, 'Mercredi 4 : 18 min, la leçon Priorités de calcul, 6 exercices.'),
+      P('sam.', '7', 'fait', null, 'Samedi 7 : 20 min, 3 rappels, 6 exercices.')
+    ];
+    var debloquer = {
+      type: 'debloquer', label: 'À débloquer', titre: 'Priorités de calcul',
+      sous: 'Tu en as besoin pour : développer une expression.',
+      etapes: ['cours', 'faire', 'faire'], etapesTexte: 'Étape 1 sur 3 avant ce que demande ta classe',
+      autre: 'Puis 2 autres', note: null, go: 'Go', goPlein: true, ajout: true
+    };
+    var copie = function (o, m) { var r = {}; var k; for (k in o) { r[k] = o[k]; } for (k in m) { r[k] = m[k]; } return r; };
+    var D = {
+      test: {
+        semaine: "Ta première flamme t'attend",
+        planning: [
+          P('lun.', '9', 'auj', '15 min', "Aujourd'hui : le test de départ. 15 min environ."),
+          P('mer.', '11', 'avenir', null, 'Mercredi 11 : le contenu se décide après le test.'),
+          P('sam.', '14', 'avenir', null, 'Samedi 14 : le contenu se décide après le test.')
+        ],
+        top: 'test', cours: 'normal'
+      },
+      sans: {
+        planning: passeLea.concat([
+          P('lun.', '9', 'avenir', '20 min', 'Lundi 9 : 2 rappels, 3 défis, 6 exercices sur les priorités de calcul. 20 min environ.'),
+          P('mer.', '11', 'avenir', '20 min', 'Mercredi 11 : 2 rappels, 6 exercices. 20 min environ.'),
+          P('sam.', '14', 'avenir', '15 min', 'Samedi 14 : 3 rappels, 6 exercices. 15 min environ.')
+        ]),
+        rev: debloquer, cours: 'normal'
+      },
+      nouveauControle: {
+        planning: passeLea.concat([
+          P('lun.', '9', 'avenir', '15 min', 'Lundi 9 : le test de ton contrôle, 15 questions. 15 min environ.'),
+          P('mer.', '11', 'avenir', null, 'Mercredi 11 : le contenu se décide après le test.'),
+          P('ven.', '13', 'controle', null, 'Vendredi 13 : ton contrôle de Fractions.')
+        ]),
+        rev: {
+          type: 'controle', label: 'Mon contrôle', titre: 'Fractions, vendredi 13',
+          sous: 'Dans 5 jours. Go commence par un test de 15 questions pour savoir quoi réviser.',
+          etapes: null, autre: null, note: null, go: 'Go : le test', goPlein: true, ajout: false
+        },
+        cours: 'normal'
+      },
+      controle: {
+        planning: [
+          P('lun.', '2', 'fait', null, 'Lundi 2 : 22 min, 2 rappels, 3 défis, 6 exercices.'),
+          P('mer.', '4', 'fait', null, 'Mercredi 4 : 18 min, 6 exercices.'),
+          P('sam.', '7', 'fait', null, 'Samedi 7 : 14 min, le test de ton contrôle (15 questions).'),
+          P('lun.', '9', 'avenir', '20 min', 'Lundi 9 : 2 rappels, la leçon Fractions égales, 3 défis, 6 exercices. 20 min environ.'),
+          P('mer.', '11', 'avenir', '30 min', 'Mercredi 11 : contrôle blanc, 2 grands problèmes. 30 min environ.'),
+          P('ven.', '13', 'controle', null, 'Vendredi 13 : ton contrôle de Fractions.')
+        ],
+        rev: {
+          type: 'controle', label: 'Mon contrôle', titre: 'Fractions, vendredi 13',
+          sous: 'Dans 5 jours. 2 notions à débloquer avant.',
+          etapes: ['pret', 'cours', 'faire'], etapesTexte: '1 chapitre prêt sur 3',
+          autre: '+ 1 autre contrôle', note: null, go: 'Go', goPlein: true, ajout: false
+        },
+        cours: 'normal'
+      },
+      blanc: {
+        planning: [
+          P('mer.', '4', 'fait', null, 'Mercredi 4 : 18 min, 6 exercices.'),
+          P('sam.', '7', 'fait', null, 'Samedi 7 : 14 min, le test de ton contrôle (15 questions).'),
+          P('lun.', '9', 'fait', null, 'Lundi 9 : 21 min, Fractions égales, grand problème du chapitre réussi.'),
+          P('mer.', '11', 'auj', '30 min', "Aujourd'hui : contrôle blanc, 2 grands problèmes. 30 min environ."),
+          P('ven.', '13', 'controle', null, 'Vendredi 13 : ton contrôle de Fractions.'),
+          P('sam.', '14', 'avenir', '20 min', 'Samedi 14 : retour à ce qui reste à débloquer. 20 min environ.')
+        ],
+        rev: {
+          type: 'controle', label: 'Mon contrôle', titre: 'Fractions, vendredi 13',
+          sous: 'Dernière séance avant ton contrôle.',
+          etapes: ['pret', 'pret', 'pret'], etapesTexte: '3 chapitres prêts sur 3',
+          autre: null, note: 'Le contrôle blanc : 2 grands problèmes, comme le jour J.',
+          go: 'Go : contrôle blanc', goPlein: true, ajout: false
+        },
+        cours: null
+      },
+      lendemain: {
+        planning: [
+          P('mer.', '11', 'fait', null, 'Mercredi 11 : 31 min, contrôle blanc, 2 grands problèmes.'),
+          P('ven.', '13', 'controle', null, 'Vendredi 13 : ton contrôle de Fractions.'),
+          P('sam.', '14', 'auj', '20 min', "Aujourd'hui : 2 rappels, 6 exercices sur les priorités de calcul. 20 min environ."),
+          P('lun.', '16', 'avenir', '20 min', 'Lundi 16 : 2 rappels, 3 défis, 6 exercices. 20 min environ.'),
+          P('mer.', '18', 'avenir', '20 min', 'Mercredi 18 : 2 rappels, 6 exercices. 20 min environ.')
+        ],
+        top: 'question', rev: copie(debloquer, { ajout: false, etapes: null }), cours: null
+      },
+      fait: {
+        semaine: '1 sur 3 cette semaine',
+        planning: [
+          P('mer.', '4', 'fait', null, 'Mercredi 4 : 18 min, 6 exercices.'),
+          P('sam.', '7', 'fait', null, 'Samedi 7 : 20 min, 3 rappels, 6 exercices.'),
+          P('lun.', '9', 'aujfait', null, "Aujourd'hui : 19 min, 2 rappels, 3 défis, 6 exercices."),
+          P('mer.', '11', 'avenir', '20 min', 'Mercredi 11 : 2 rappels, 6 exercices. 20 min environ.'),
+          P('sam.', '14', 'avenir', '20 min', 'Samedi 14 : 3 rappels, 6 exercices. 20 min environ.')
+        ],
+        rev: {
+          type: 'fait', label: 'Séance faite', titre: "C'est fait pour aujourd'hui",
+          sous: 'Prochaine séance mercredi 11, 20 min environ.',
+          etapes: null, autre: null, note: null, go: 'Continuer quand même', goPlein: false, ajout: false
+        },
+        cours: 'normal'
+      },
+      retour: {
+        titrePlanning: 'Content de te revoir', semaine: '0 sur 3 cette semaine',
+        planning: [
+          P('lun.', '26', 'fait', null, 'Lundi 26 octobre : 20 min, 6 exercices.'),
+          P('mer.', '28', 'fait', null, 'Mercredi 28 octobre : 17 min, 2 rappels, 6 exercices.'),
+          P('sam.', '31', 'manque', null, 'Samedi 31 octobre : pas de séance.'),
+          P('lun.', '2', 'manque', null, 'Lundi 2 : pas de séance.'),
+          P('mer.', '4', 'auj', '15 min', "Aujourd'hui : séance de reprise, 3 rappels au plus, puis 6 exercices. 15 min environ."),
+          P('sam.', '7', 'avenir', '20 min', 'Samedi 7 : 2 rappels, 6 exercices. 20 min environ.')
+        ],
+        rev: debloquer, cours: 'normal'
+      },
+      jules: {
+        planning: [
+          P('mar.', '3', 'fait', null, 'Mardi 3 : 16 min, 2 rappels, 6 exercices.'),
+          P('jeu.', '5', 'fait', null, 'Jeudi 5 : 14 min, 3 défis, 6 exercices.'),
+          P('sam.', '7', 'fait', null, 'Samedi 7 : 15 min, 6 exercices.'),
+          P('mar.', '10', 'avenir', '15 min', 'Mardi 10 : 2 rappels, la leçon Tables de 7 et de 8, 3 défis, 6 exercices. 15 min environ.'),
+          P('jeu.', '12', 'avenir', '15 min', 'Jeudi 12 : 2 rappels, 6 exercices. 15 min environ.'),
+          P('sam.', '14', 'avenir', '15 min', 'Samedi 14 : 3 rappels, 6 exercices. 15 min environ.')
+        ],
+        rev: {
+          type: 'debloquer', label: 'À débloquer', titre: 'Tables de 7 et de 8',
+          sous: 'Tu en as besoin pour : la division.',
+          etapes: ['pret', 'cours', 'faire'], etapesTexte: 'Étape 2 sur 3 avant ce que demande ta classe',
+          autre: 'Puis 1 autre', note: null, go: 'Go', goPlein: true, ajout: true
+        },
+        cours: null, accord: true
+      },
+      devoir: {
+        planning: passeLea.concat([
+          P('lun.', '9', 'avenir', '25 min', 'Lundi 9 : 2 rappels, le devoir de M. Martin, 6 exercices sur les priorités de calcul. 25 min environ.'),
+          P('mer.', '11', 'avenir', '20 min', 'Mercredi 11 : 2 rappels, 6 exercices. 20 min environ.'),
+          P('sam.', '14', 'avenir', '15 min', 'Samedi 14 : 3 rappels, 6 exercices. 15 min environ.')
+        ]),
+        rev: copie(debloquer, { etapes: null, note: 'Go fait aussi le devoir de M. Martin pour jeudi : 6 exercices.' }),
+        cours: 'normal'
+      },
+      cours: {
+        semaine: '0 sur 3 cette semaine',
+        planning: [
+          P('mer.', '4', 'fait', null, 'Mercredi 4 : 18 min, 6 exercices.'),
+          P('sam.', '7', 'fait', null, 'Samedi 7 : 14 min, le test de ton contrôle (15 questions).'),
+          P('lun.', '9', 'auj', '20 min', "Aujourd'hui : 2 rappels, la leçon Fractions égales, 3 défis, 6 exercices. 20 min environ."),
+          P('mer.', '11', 'avenir', '30 min', 'Mercredi 11 : contrôle blanc, 2 grands problèmes. 30 min environ.'),
+          P('ven.', '13', 'controle', null, 'Vendredi 13 : ton contrôle de Fractions.')
+        ],
+        rev: {
+          type: 'controle', label: 'Mon contrôle', titre: 'Fractions, vendredi 13',
+          sous: 'Dans 4 jours. 2 notions à débloquer avant.',
+          etapes: ['pret', 'cours', 'faire'], etapesTexte: '1 chapitre prêt sur 3',
+          autre: null, note: null, go: 'Go', goPlein: true, ajout: false
+        },
+        cours: 'live'
+      }
+    };
+    return D[etat] || D.controle;
+  }
+
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var etat = this.props.etat ?? 'controle';
+    var d = this.donnees(etat);
+
+    var K = {
+      fait: { bg: '#FFF1E8', fg: '#0F172A', bd: '1px solid #FFE0CC' },
+      aujfait: { bg: '#FFF1E8', fg: '#0F172A', bd: '1px solid #FFE0CC' },
+      manque: { bg: '#F1F0EC', fg: '#475569', bd: '1px solid #F1F0EC' },
+      avenir: { bg: '#FFFFFF', fg: '#0F172A', bd: '1px solid #E2E0D9' },
+      auj: { bg: '#EAF3FC', fg: '#034A8F', bd: '1px solid #A9CDF1' },
+      controle: { bg: '#0F172A', fg: '#FFFFFF', bd: '1px solid #0F172A' }
+    };
+    var defaut = 0;
+    var i;
+    for (i = 0; i < d.planning.length; i++) {
+      if (d.planning[i].kind === 'auj' || d.planning[i].kind === 'aujfait') { defaut = i; break; }
+    }
+    if (defaut === 0) {
+      for (i = 0; i < d.planning.length; i++) {
+        if (d.planning[i].kind === 'avenir') { defaut = i; break; }
+      }
+    }
+    var sel = (st.sel === undefined || st.sel === null || st.sel >= d.planning.length) ? defaut : st.sel;
+
+    var planning = d.planning.map(function (c, idx) {
+      var k = K[c.kind];
+      var estAuj = c.kind === 'auj' || c.kind === 'aujfait';
+      return {
+        jourAff: estAuj ? 'auj.' : c.jour,
+        date: c.date,
+        min: c.min,
+        hasMin: !!c.min && (c.kind === 'avenir' || c.kind === 'auj'),
+        isFait: c.kind === 'fait' || c.kind === 'aujfait',
+        isManque: c.kind === 'manque',
+        isControle: c.kind === 'controle',
+        bg: k.bg,
+        fg: k.fg,
+        bd: idx === sel ? '2px solid #0265C8' : k.bd,
+        aria: c.detail,
+        pick: function () { self.setState({ sel: idx }); }
+      };
+    });
+
+    var r = d.rev || null;
+    var rev = null;
+    if (r) {
+      var styles = {
+        controle: { bd: '2px solid #0265C8', pillBg: '#0265C8', pillFg: '#FFFFFF' },
+        debloquer: { bd: '1px solid #E2E0D9', pillBg: '#FFFBEB', pillFg: '#B45309' },
+        fait: { bd: '1px solid #A7F3D0', pillBg: '#ECFDF5', pillFg: '#047857' }
+      }[r.type];
+      var couleurs = { pret: '#10B981', cours: '#F59E0B', faire: '#E2E0D9' };
+      rev = {
+        label: r.label, titre: r.titre, sous: r.sous,
+        bd: styles.bd, pillBg: styles.pillBg, pillFg: styles.pillFg,
+        hasAutre: !!r.autre, autre: r.autre,
+        hasEtapes: !!r.etapes, etapesTexte: r.etapesTexte,
+        etapes: (r.etapes || []).map(function (e) { return { bg: couleurs[e] }; }),
+        hasNote: !!r.note, note: r.note,
+        go: r.go,
+        goBg: r.goPlein ? '#0265C8' : '#FFFFFF',
+        goFg: r.goPlein ? '#FFFFFF' : '#0265C8',
+        goBd: r.goPlein ? '2px solid #0265C8' : '2px solid #0265C8',
+        goTaille: r.go.length > 4 ? '14px' : '18px',
+        ajout: !!r.ajout
+      };
+    }
+
+    var ressenti = st.ressenti || null;
+    var ressentis = ['Bien', 'Moyen', 'Difficile'].map(function (l) {
+      var choisi = ressenti === l;
+      return {
+        label: l,
+        bg: choisi ? '#0265C8' : '#FFFFFF',
+        fg: choisi ? '#FFFFFF' : '#0F172A',
+        bd: choisi ? '2px solid #0265C8' : '1px solid #CBD5E1',
+        pick: function () { self.setState({ ressenti: l }); }
+      };
+    });
+
+    var question = d.top === 'question';
+    return {
+      titrePlanning: d.titrePlanning || 'Mon planning',
+      semaine: d.semaine || '3 sur 3 cette semaine',
+      planning: planning,
+      detail: d.planning[sel].detail,
+      montrerTest: d.top === 'test',
+      montrerQuestion: question,
+      ressentis: ressentis,
+      ressentiChoisi: !!ressenti,
+      montrerRevision: !!rev && (!question || !!ressenti),
+      rev: rev || {},
+      coursNormal: d.cours === 'normal',
+      coursLive: d.cours === 'live',
+      montrerAccord: !!d.accord
+    };
+  }
+}
+</script>
+</body>
+</html>

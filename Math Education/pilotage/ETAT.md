@@ -1,6 +1,6 @@
 # État détaillé du projet
 
-> Mis à jour le 3 novembre 2026 (C9 clos, C10 ouvert). Photo de ce qui existe, pas d'historique (l'historique est dans `archive/`). Mettre à jour en fin de sprint (skill `cloture-sprint`).
+> Mis à jour le 8 novembre 2026 (C12 clos, C13 ouvert ; C10 et C11 en attente des essais). Photo de ce qui existe, pas d'historique (l'historique est dans `archive/`). Mettre à jour en fin de sprint (skill `cloture-sprint`).
 
 ## 1. Contenu
 
@@ -26,14 +26,14 @@
 
 ## 2. Application
 
-React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (installée par câble, rien sur les stores) ; Supabase (Postgres, Auth Google et email, RLS, Edge Functions) ; Vitest, tests SQL sous PGlite, Playwright (24 parcours en mode démonstration, ordinateur et téléphone ; 584 tests unitaires, SQL jusqu'au TEST 276). **Tourne en local seulement : rien n'est déployé.**
+React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (installée par câble, rien sur les stores) ; Supabase (Postgres, Auth Google et email, RLS, Edge Functions) ; Vitest, tests SQL sous PGlite, Playwright (30 parcours en mode démonstration, ordinateur et téléphone ; 612 tests unitaires, SQL jusqu'au TEST 276). **Tourne en local seulement : rien n'est déployé.**
 
 **Écrans :**
 - publics : `/connexion`, `/accord/:jeton` (consentement et modifications du parent), `/rappels/:jeton`, `/rapport/:jeton` ;
-- élève : `/bienvenue`, `/test` (positionnement), `/travail` (plan du jour), `/parcours` (quatre onglets : mon chemin, j'ai un contrôle, ma classe, mon graphe en constellation, métro ou racines), `/exercice/:skillId`, `/defi/:skillId`, `/super/:superId`, `/cartes` (filtres par domaine et loupe), `/cartes/:mindmapId`, `/cartes/:mindmapId/fiche` (fiche à imprimer), `/recherche`, `/cours`, `/mes-profs`, `/profs` (annuaire des professeurs, C10), `/profs/:profId`, `/suivi/:suiviId` ;
+- élève : `/bienvenue`, `/test` (positionnement), `/travail` (quatre bandeaux et un bouton, C12 ; à remplacer par l'accueil de `PLAN_ACCUEIL.md`), `/parcours` (quatre onglets : mon chemin, j'ai un contrôle, ma classe, mon graphe en constellation, métro ou racines), `/exercice/:skillId`, `/defi/:skillId`, `/super/:superId`, `/cartes` (filtres par domaine et loupe), `/cartes/:mindmapId`, `/cartes/:mindmapId/fiche` (fiche à imprimer), `/recherche`, `/cours`, `/mes-profs`, `/profs` (annuaire des professeurs, C10), `/profs/:profId`, `/suivi/:suiviId` ;
 - professeur : `/prof/cours`, `/prof/agenda`, `/prof/eleves`, `/prof/trouver` (élèves visibles, C10), `/prof/eleves/:eleveId` ;
 - parent : `/parent`, `/parent/revision/:skillId` ;
-- communs : `/profil`, `/abonnement` (informatif), `/recette` (Marius) ; réglage « Apparence » en haut à droite de chaque écran (cinq ambiances ; pour l'élève, quatre tableaux de bord de /travail).
+- communs : `/profil`, `/abonnement` (informatif), `/recette` (Marius) ; cinq ambiances, réglées dans Profil depuis C12 (les quatre tableaux de bord de /travail sont supprimés).
 
 **Ce qui marche :**
 - authentification Google et email (email confirmé, mot de passe saisi deux fois), rôle choisi une seule fois, profil modifiable (accord du parent pour un mineur) ;

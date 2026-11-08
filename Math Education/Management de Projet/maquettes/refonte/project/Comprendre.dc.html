@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Comprendre ma révision</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 360px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; background: #FAFAF8; color: #0F172A; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+
+  <header style="height: 52px; flex-shrink: 0; box-sizing: border-box; padding: 0 8px 0 4px; display: flex; align-items: center; gap: 2px; background: #FFFFFF; border-bottom: 1px solid #EDEAE3">
+    <button type="button" aria-label="Retour à l'accueil" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F172A; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg>
+    </button>
+    <span style="flex-grow: 1; font-size: 16px; font-weight: 600">Comprendre ma révision</span>
+    <button type="button" onClick="{{rejouer}}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #E2E0D9; background: #FFFFFF; color: #334155; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Rejouer</button>
+  </header>
+
+  <main style="flex-grow: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px">
+    <p style="margin: 0; font-size: 14px; line-height: 20px; color: #334155">Pour réussir ton contrôle, on part de ta racine (en bas) et on monte marche par marche.</p>
+    <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+      <sc-for list="{{marches}}" as="m" hint-placeholder-count="5">
+        <li style="display: flex; gap: 12px; opacity: {{m.op}}; transform: translateY({{m.dy}}); transition: opacity 450ms ease, transform 450ms ease">
+          <div style="width: 30px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center">
+            <span style="width: 3px; height: 8px; background: {{m.traitHaut}}"></span>
+            <span style="width: 30px; height: 30px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; background: {{m.fond}}; border: {{m.bord}}; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 12px; font-weight: 700">{{m.signe}}</span>
+            <span style="width: 3px; flex-grow: 1; min-height: 10px; background: {{m.traitBas}}"></span>
+          </div>
+          <button type="button" onClick="{{m.ouvrir}}" style="flex-grow: 1; min-width: 0; margin: 4px 0 6px; box-sizing: border-box; padding: 9px 12px; border-radius: 14px; border: {{m.carteBord}}; background: #FFFFFF; font-family: inherit; color: #0F172A; text-align: left; display: flex; flex-direction: column; gap: 4px; cursor: pointer">
+            <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+              <span style="font-size: 14px; font-weight: 600; line-height: 18px">{{m.nom}}</span>
+              <span style="font-size: 11px; font-weight: 700; color: {{m.etatFg}}; background: {{m.etatBg}}; border-radius: 999px; padding: 1px 7px">{{m.etat}}</span>
+            </span>
+            <span style="font-size: 12.5px; line-height: 17px; color: #475569">{{m.pourquoi}}</span>
+            <sc-if value="{{m.ouverte}}" hint-placeholder-val="{{false}}">
+              <span style="font-size: 12.5px; line-height: 17px; color: #0F172A; font-weight: 500">{{m.travail}}</span>
+              <span style="display: flex; gap: 6px; margin-top: 2px">
+                <span style="flex: 1 1 0; height: 36px; border-radius: 10px; background: #EAF3FC; color: #034A8F; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">Leçon</span>
+                <span style="flex: 1 1 0; height: 36px; border-radius: 10px; background: #EAF3FC; color: #034A8F; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">Exercices</span>
+                <span style="flex: 1 1 0; height: 36px; border-radius: 10px; background: #EAF3FC; color: #034A8F; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">Défis</span>
+              </span>
+            </sc-if>
+          </button>
+        </li>
+      </sc-for>
+    </ol>
+  </main>
+
+  <div style="flex-shrink: 0; padding: 10px 16px 14px; background: #FFFFFF; border-top: 1px solid #EDEAE3; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 12px; color: #475569; text-align: center">Prochaine séance : lundi 9, 20 min environ</span>
+    <button type="button" style="height: 52px; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer">Go</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tout":{"editor":"enum","default":"non","options":["non","oui"]},"$preview":{"width":360,"height":640}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    if (this.props.tout !== 'oui') { this.lancer(); }
+  }
+  componentWillUnmount() {
+    if (this.minuteur) { clearInterval(this.minuteur); }
+  }
+  lancer() {
+    var self = this;
+    if (this.minuteur) { clearInterval(this.minuteur); }
+    this.setState({ allume: 0, ouverte: -1, joue: true });
+    this.minuteur = setInterval(function () {
+      var a = (self.state && self.state.allume) || 0;
+      if (a >= 5) { clearInterval(self.minuteur); self.minuteur = null; return; }
+      self.setState({ allume: a + 1 });
+    }, 700);
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var tout = this.props.tout === 'oui' && !st.joue;
+    var allume = tout ? 5 : (st.allume || 0);
+    var ouverte = st.ouverte !== undefined ? st.ouverte : (tout ? 1 : -1);
+    var E = {
+      cible: { fond: '#0265C8', bord: '2px solid #0265C8', etatFg: '#FFFFFF', etatBg: '#0265C8', signe: '' },
+      faire: { fond: '#FFFFFF', bord: '3px solid #94A3B8', etatFg: '#334155', etatBg: '#F1F0EC', signe: '' },
+      cours: { fond: '#F59E0B', bord: '2px solid #F59E0B', etatFg: '#92400E', etatBg: '#FFFBEB', signe: '' },
+      racine: { fond: '#EA580C', bord: '2px solid #EA580C', etatFg: '#9A3412', etatBg: '#FFF1E8', signe: '1' }
+    };
+    var brut = [
+      { nom: 'Diviseurs et multiples communs', etat: 'ta racine', cle: 'racine', pourquoi: 'Pour trouver un dénominateur commun, il faut les multiples communs.', travail: 'Lundi 9 : 3 exercices, 5 min environ.' },
+      { nom: 'Fractions égales', etat: 'tu es ici', cle: 'cours', pourquoi: 'Pour additionner, on transforme les fractions en fractions égales.', travail: 'Lundi 9 : la leçon, 3 défis, 6 exercices.' },
+      { nom: 'Réduire au même dénominateur', etat: 'à faire', cle: 'faire', pourquoi: "C'est la marche juste avant l'addition.", travail: 'Lundi 9 ou mercredi 11, selon tes réussites.' },
+      { nom: 'Additionner des fractions de dénominateurs différents', etat: 'à faire', cle: 'faire', pourquoi: 'Le premier chapitre de ton contrôle.', travail: 'Mercredi 11, avant le contrôle blanc.' },
+      { nom: 'Ton contrôle : Fractions', etat: 'vendredi 13', cle: 'cible', pourquoi: 'Enchaîner des opérations avec des fractions, et des problèmes.', travail: 'Mercredi 11 : le contrôle blanc, 30 min environ.' }
+    ];
+    var marches = brut.map(function (b, i) {
+      var e = E[b.cle];
+      var lit = i < allume;
+      var suivanteLit = i + 1 < allume;
+      return {
+        idx: i, nom: b.nom, etat: b.etat, pourquoi: b.pourquoi, travail: b.travail,
+        fond: e.fond, bord: e.bord, etatFg: e.etatFg, etatBg: e.etatBg,
+        signe: b.cle === 'racine' ? '' : '',
+        op: lit ? '1' : '0.18',
+        dy: lit ? '0px' : '8px',
+        traitHaut: i === brut.length - 1 ? 'transparent' : (suivanteLit ? '#EA580C' : '#E2E0D9'),
+        traitBas: i === 0 ? 'transparent' : (lit ? '#EA580C' : '#E2E0D9'),
+        carteBord: ouverte === i ? '2px solid #0265C8' : (b.cle === 'cours' ? '2px solid #F59E0B' : '1px solid #E2E0D9'),
+        ouverte: ouverte === i,
+        ouvrir: function () { self.setState({ ouverte: ouverte === i ? -1 : i }); }
+      };
+    }).reverse();
+    return {
+      marches: marches,
+      rejouer: function () { self.lancer(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -26,7 +26,7 @@ Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recet
 
 ## Bloc C : application
 
-C1 à C9 clos (`archive/sprints.md`) ; C10 codé, en attente des essais de Gauthier (n° 35 et 33) ; C11 codé, en attente des essais (n° 36) ; C12 codé, en attente des essais (n° 37, `SPRINT.md`). Après le bloc D : bilan mensuel aussi par email.
+C1 à C9 clos (`archive/sprints.md`) ; C10 codé, en attente des essais de Gauthier (n° 35 et 33) ; C11 codé, en attente des essais (n° 36) ; C12 codé, clos sans essai le 8 novembre (remplacé par la refonte de l'accueil). Après le bloc D : bilan mensuel aussi par email.
 
 ### Suite de l'audit UX du 7 novembre 2026 (`AUDIT_UX.md` §10, recommandations acceptées)
 
@@ -34,9 +34,21 @@ C1 à C9 clos (`archive/sprints.md`) ; C10 codé, en attente des essais de Gauth
 |---|---|---|
 | C11 | Vérité et premier jour : textes faux, premier contact, lexique, exercice, masquages du primaire, flamme à la semaine, retour Android | S |
 | C12 | /travail en quatre bandeaux, `prochainPas`, fin de journée, tableaux supprimés, ambiance dans Profil, planche de captures | M |
-| Test | Cinq enfants (`AUDIT_UX.md` §9), rien de nouveau construit avant | |
-| C13 | Moteur : redescente, exercices jamais vus d'abord, verrou du grand problème, notifications de perte | M |
-| C14 | Parcours en trois onglets, vue Programme, réparations du graphe sur ordinateur, Leçons filtrées, Profs regroupés | M |
+
+### Refonte de l'accueil du 8 novembre 2026 (`PLAN_ACCUEIL.md`, remplace C13 et C14 ci-dessus)
+
+C12 clos sans essai (l'écran disparaît) ; le test avec cinq enfants passe après C17.
+
+| Sprint | Contenu | Taille |
+|---|---|---|
+| C13 | Maquettes cliquables de tous les écrans et états, aucun code | S |
+| C14 | Moteur de séance : `composerSeance`, mode contrôle ou à débloquer, redescente, jamais vus d'abord, « environ N min », planning, phrase « pourquoi », Q7, Q8 | M |
+| C15 | Contrôle de bout en bout : test de 15 questions jusqu'à la racine, séances jusqu'à la date, grands problèmes et contrôle blanc, question du lendemain (0039, `corriger` v26) | M |
+| C16 | Accueil : logo, planning, bandeau révision (Go, Comprendre), Réserver un cours, onglets Accueil, Graphe, Leçons, Profil, rythme à l'arrivée | M |
+| C17 | Graphe par domaine plein écran et Comprendre ma révision ; réparations sur ordinateur | M |
+| Test | Cinq enfants (`AUDIT_UX.md` §9, consignes réécrites) | |
+| C18 | Leçons en bibliothèque, Profil et statistiques, planning des cours, « Voir autrement » | M |
+| A6 à A8 | Contenu en parallèle : phrases « pourquoi », pédagogies (veille, charte, pilote Fractions) | |
 
 ### Retours de Gauthier du 2 novembre 2026 (25 points, tous rangés ici)
 

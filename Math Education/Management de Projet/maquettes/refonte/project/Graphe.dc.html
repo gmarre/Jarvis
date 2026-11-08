@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Graphe par domaine</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; background: #FAFAF8; color: #0F172A; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+
+  <sc-if value="{{e.domaines}}" hint-placeholder-val="{{false}}">
+    <header style="height: 52px; flex-shrink: 0; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 8px; background: #FFFFFF; border-bottom: 1px solid #EDEAE3">
+      <img src="/_blob/147ee5d8b539caf2115348b7de4c3793" alt="" style="width: 34px; height: 34px">
+      <span style="font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600; color: #034A8F">Racine</span>
+    </header>
+    <main style="flex-grow: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+      <h1 style="margin: 0 0 2px; font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 600">Mon graphe</h1>
+      <p style="margin: 0 0 4px; font-size: 13px; color: #475569">Choisis un domaine. Tout ce qui mène jusqu'à la 4e.</p>
+      <sc-for list="{{domaines}}" as="d" hint-placeholder-count="11">
+        <button type="button" onClick="{{d.pick}}" style="flex-shrink: 0; box-sizing: border-box; min-height: 56px; padding: 8px 12px; border: 1px solid #E2E0D9; border-radius: 14px; background: #FFFFFF; font-family: inherit; color: #0F172A; text-align: left; display: flex; flex-direction: column; gap: 5px; cursor: pointer">
+          <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%">
+            <span style="font-size: 14px; font-weight: 600">{{d.nom}}</span>
+            <span style="display: flex; align-items: center; gap: 6px">
+              <sc-if value="{{d.debloquer}}" hint-placeholder-val="{{false}}">
+                <span style="font-size: 11px; font-weight: 600; color: #9A3412; background: #FFF1E8; border-radius: 999px; padding: 2px 7px">à débloquer</span>
+              </sc-if>
+              <span style="font-size: 12px; color: #475569">{{d.texte}}</span>
+            </span>
+          </span>
+          <span style="display: block; width: 100%; height: 6px; border-radius: 3px; background: #EDEAE3; overflow: hidden"><span style="display: block; height: 6px; background: #10B981; width: {{d.largeur}}"></span></span>
+        </button>
+      </sc-for>
+    </main>
+    <nav aria-label="Navigation" style="height: 60px; flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #EDEAE3">
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z"></path></svg>
+        Accueil
+      </a>
+      <a href="#" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #0265C8; font-size: 11px; font-weight: 600">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><circle cx="12" cy="6" r="2.5"></circle><line x1="7.3" y1="15.9" x2="10.8" y2="8.2"></line><line x1="16.7" y1="15.9" x2="13.2" y2="8.2"></line></svg>
+        Graphe
+      </a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"></path></svg>
+        Cartable
+      </a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"></path></svg>
+        Profil
+      </a>
+    </nav>
+  </sc-if>
+
+  <sc-if value="{{e.graphe}}" hint-placeholder-val="{{true}}">
+    <header style="flex-shrink: 0; background: #FFFFFF; border-bottom: 1px solid #EDEAE3">
+      <div style="height: 52px; box-sizing: border-box; padding: 0 8px 0 4px; display: flex; align-items: center; gap: 2px">
+        <button type="button" onClick="{{versDomaines}}" aria-label="Retour aux domaines" style="width: 44px; height: 44px; border: 0; background: transparent; color: #0F172A; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg>
+        </button>
+        <span style="flex-grow: 1; font-size: 16px; font-weight: 600">Espace et géométrie</span>
+        <button type="button" onClick="{{basculerTout}}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #A9CDF1; background: #EAF3FC; color: #034A8F; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">{{filtreTexte}}</button>
+      </div>
+      <div style="display: flex; gap: 12px; padding: 0 16px 8px; font-size: 11px; color: #334155">
+        <span style="display: flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #10B981"></span>acquis</span>
+        <span style="display: flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F59E0B"></span>en cours</span>
+        <span style="display: flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: #FFF1E8; border: 2px solid #EA580C"></span>à débloquer</span>
+        <span style="display: flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; border: 2px solid #94A3B8"></span>à faire</span>
+        <span style="display: flex; align-items: center; gap: 3px"><span style="font-size: 10px; font-weight: 700; color: #6D28D9; background: #F3E8FF; border-radius: 8px; padding: 0 4px">+1</span>autre domaine</span>
+      </div>
+    </header>
+    <div style="flex-grow: 1; min-height: 0; overflow-y: auto; overflow-x: hidden">
+      <div style="position: relative; margin: 0 16px; height: {{hauteur}}">
+        <sc-for list="{{titres}}" as="t" hint-placeholder-count="8">
+          <div style="position: absolute; left: 0; right: 0; top: {{t.top}}; height: 26px; display: flex; align-items: center; gap: 8px">
+            <span style="font-size: 12px; font-weight: 700; color: {{t.fg}}">{{t.texte}}</span>
+            <span style="flex-grow: 1; height: 1px; background: #E2E0D9"></span>
+          </div>
+        </sc-for>
+        <sc-for list="{{liens}}" as="l" hint-placeholder-count="20">
+          <span style="position: absolute; left: {{l.x}}; top: {{l.y}}; width: {{l.long}}; height: {{l.epais}}; background: {{l.couleur}}; opacity: {{l.op}}; transform-origin: 0 50%; transform: rotate({{l.angle}})"></span>
+        </sc-for>
+        <sc-for list="{{noeuds}}" as="n" hint-placeholder-count="20">
+          <button type="button" onClick="{{n.pick}}" aria-label="{{n.aria}}" style="position: absolute; left: {{n.x}}; top: {{n.y}}; width: 82px; height: 84px; padding: 0; border: 0; background: transparent; font-family: inherit; color: #0F172A; display: flex; flex-direction: column; align-items: center; gap: 3px; opacity: {{n.op}}; cursor: pointer">
+            <span style="position: relative; width: 36px; height: 36px; flex-shrink: 0; margin-top: 4px; box-sizing: border-box; border-radius: 50%; background: {{n.fond}}; border: {{n.bord}}; box-shadow: {{n.anneau}}; display: flex; align-items: center; justify-content: center">
+              <sc-if value="{{n.acquis}}" hint-placeholder-val="{{false}}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true"><polyline points="5 12.5 10 17 19 7"></polyline></svg>
+              </sc-if>
+              <sc-if value="{{n.aAutres}}" hint-placeholder-val="{{false}}">
+                <span style="position: absolute; top: -7px; right: -16px; min-width: 20px; height: 16px; box-sizing: border-box; padding: 0 4px; border-radius: 8px; background: {{n.badgeFond}}; color: {{n.badgeFg}}; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center">+{{n.nbAutres}}</span>
+              </sc-if>
+            </span>
+            <span style="max-width: 80px; font-size: 10.5px; line-height: 12.5px; font-weight: {{n.poids}}; text-align: center; background: #FAFAF8; border-radius: 4px; padding: 0 2px">{{n.court}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-if value="{{choisi}}" hint-placeholder-val="{{false}}">
+      <section aria-label="Fiche de la compétence" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 78%; overflow-y: auto; box-sizing: border-box; padding: 14px 16px 16px; background: #FFFFFF; border-radius: 20px 20px 0 0; box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.14); display: flex; flex-direction: column; gap: 9px">
+        <div style="display: flex; align-items: flex-start; gap: 8px">
+          <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+            <span style="align-self: flex-start; font-size: 11px; font-weight: 700; color: {{fiche.etatFg}}; background: {{fiche.etatBg}}; border-radius: 999px; padding: 2px 8px">{{fiche.etat}}</span>
+            <h2 style="margin: 0; font-size: 16px; line-height: 21px; font-weight: 600">{{fiche.nom}}</h2>
+          </div>
+          <button type="button" onClick="{{fermer}}" aria-label="Fermer la fiche" style="width: 44px; height: 44px; flex-shrink: 0; margin: -8px -8px 0 0; border: 0; background: transparent; color: #475569; display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+          </button>
+        </div>
+        <div style="font-size: 13px; line-height: 18px"><span style="font-weight: 700; color: #9A3412">Il faut d'abord : </span>{{fiche.avant}}</div>
+        <div style="font-size: 13px; line-height: 18px"><span style="font-weight: 700; color: #034A8F">Ça ouvre : </span>{{fiche.apres}}</div>
+        <sc-if value="{{fiche.aAutres}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 13px; font-weight: 700; color: #6D28D9">Il faut aussi, dans d'autres domaines :</span>
+            <sc-for list="{{fiche.autres}}" as="o" hint-placeholder-count="2">
+              <div style="display: flex; align-items: center; gap: 8px; min-height: 48px; box-sizing: border-box; padding: 2px 2px 2px 10px; border: 1px solid #E9D5FF; border-radius: 12px">
+                <span style="width: 10px; height: 10px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; background: {{o.fond}}; border: {{o.bord}}"></span>
+                <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; font-size: 13px; line-height: 16px"><span style="font-weight: 600">{{o.court}}</span><span style="font-size: 11px; color: #475569">{{o.dom}}, {{o.etat}}</span></span>
+                <button type="button" style="height: 44px; flex-shrink: 0; padding: 0 10px; border: 0; border-radius: 10px; background: #F3E8FF; color: #6D28D9; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer">Voir en {{o.domCourt}}</button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{fiche.aRacine}}" hint-placeholder-val="{{false}}">
+          <button type="button" onClick="{{fiche.versRacine}}" style="height: 48px; border: 0; border-radius: 12px; background: #0265C8; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{fiche.racineTexte}}</button>
+        </sc-if>
+        <div style="display: flex; gap: 6px">
+          <button type="button" style="flex: 1 1 0; height: 44px; border: 1px solid #A9CDF1; border-radius: 12px; background: #FFFFFF; color: #034A8F; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Leçon</button>
+          <button type="button" style="flex: 1 1 0; height: 44px; border: 1px solid #A9CDF1; border-radius: 12px; background: #FFFFFF; color: #034A8F; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Exercices</button>
+          <button type="button" style="flex: 1 1 0; height: 44px; border: 1px solid #A9CDF1; border-radius: 12px; background: #FFFFFF; color: #034A8F; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Défis</button>
+        </div>
+      </section>
+    </sc-if>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"etape":{"editor":"enum","default":"graphe","options":["domaines","graphe"]},"point":{"editor":"text","default":""},"$preview":{"width":360,"height":640}}'>
+class Component extends DCLogic {
+  donnees() {
+    return [
+      ['G001', 0, 'Se repérer', 'Se repérer : positions relatives et plan', [], []],
+      ['G002', 0, 'Coder un déplacement', 'Suivre et coder un déplacement sur un quadrillage', ['G001'], ['Numération']],
+      ['G003', 0, 'Figures usuelles', 'Carré, rectangle, triangle, disque : reconnaître et nommer', [], ['Numération']],
+      ['G004', 0, 'Points alignés', 'Points alignés et droite passant par deux points', [], []],
+      ['G005', 0, 'Solides usuels', 'Reconnaître et nommer les solides usuels', ['G003'], []],
+      ['G006', 0, 'Compléter sur quadrillage', 'Compléter un carré ou un rectangle sur quadrillage', ['G003', 'G004'], []],
+      ['G007', 1, 'Faces, arêtes, sommets', 'Cube, pavé, pyramide : faces, arêtes et sommets', ['G005'], ['Numération']],
+      ['G008', 1, 'Point, droite, segment', 'Point, droite, segment, milieu, cercle et centre', ['G004'], ['Calcul', 'Grandeurs et mesures']],
+      ['G009', 1, "L'angle droit", "L'angle droit : le reconnaître, le coder ; aigu ou obtus", ['G003', 'G008'], []],
+      ['G010', 1, 'Carré, rectangle : propriétés', 'Carré, rectangle, triangle rectangle : propriétés', ['G009', 'G006'], []],
+      ['G011', 2, 'Patron de cube', 'Reconnaître un patron de cube', ['G007'], []],
+      ['G012', 2, 'Polygones, figure codée', 'Losange, quadrilatère, polygones ; lire une figure codée', ['G010'], []],
+      ['G013', 2, 'Cercle, rayon, diamètre', 'Le cercle : centre, rayon et diamètre', ['G008'], ['Calcul']],
+      ['G014', 2, 'Axes de symétrie', 'Axes de symétrie ; compléter une figure symétrique', ['G008', 'G006'], []],
+      ['G015', 3, 'Comparer des angles', 'Comparer des angles', ['G009'], []],
+      ['G016', 3, 'Perpendiculaires, parallèles', 'Droites perpendiculaires et droites parallèles', ['G009'], []],
+      ['G017', 3, 'Triangles particuliers', 'Triangles particuliers : rectangle, isocèle, équilatéral', ['G012', 'G015'], []],
+      ['G018', 3, 'Carré, rectangle, losange', 'Carré, rectangle, losange : définitions et propriétés', ['G012', 'G016'], []],
+      ['G019', 3, 'Solides en perspective', 'Solides en perspective ; le prisme droit', ['G007', 'G012'], []],
+      ['G020', 3, 'Assemblages de cubes', 'Assemblages de cubes : dénombrer, cubes cachés', ['G007'], ['Calcul']],
+      ['G021', 3, 'Programme de construction', 'Lire un programme de construction', ['G018', 'G013'], []],
+      ['G022', 4, 'Le degré', "Le degré : l'angle droit mesure 90°", ['G015'], ['Calcul', 'Numération']],
+      ['G023', 4, 'Trapèze, polygones', 'Trapèze, pentagone, hexagone : reconnaître par la définition', ['G018'], []],
+      ['G024', 4, 'Symétrique sur quadrillage', "Symétrique d'une figure sur quadrillage, axe en diagonale", ['G014', 'G016'], []],
+      ['G025', 5, 'Le rapporteur', 'Mesurer un angle avec un rapporteur', ['G022'], []],
+      ['G026', 5, 'Angles associés', 'Angles plat, adjacents, supplémentaires, opposés ; bissectrice', ['G025'], ['Calcul']],
+      ['G027', 5, 'Somme des angles', "Somme des angles d'un triangle", ['G026', 'G017'], []],
+      ['G028', 5, 'Distances, cercle', "Distances : milieu d'un segment, cercle, disque, corde", ['G013'], ['Décimaux']],
+      ['G029', 5, 'Médiatrice', "La médiatrice d'un segment", ['G028', 'G016'], []],
+      ['G030', 5, 'Symétrie axiale', "Symétrie axiale : symétrique d'un point, propriétés", ['G029', 'G024'], []],
+      ['G038', 6, 'Symétrie centrale', "Symétrie centrale (demi-tour) : symétrique d'un point, d'une figure", ['G030', 'G026'], []],
+      ['G045', 6, 'Le demi-tour', "Propriétés du demi-tour ; centre de symétrie d'une figure", ['G038', 'G023'], []],
+      ['G046', 6, 'Alternes-internes', 'Angles alternes-internes et correspondants : les reconnaître', ['G026', 'G016'], []],
+      ['G047', 6, 'Calculer un angle', 'Droites parallèles : calculer un angle par les angles alternes-internes', ['G046', 'G023'], []],
+      ['G048', 6, 'Prouver le parallélisme', 'Prouver que deux droites sont parallèles, ou ne le sont pas, par les angles', ['G047'], []],
+      ['G049', 6, 'Parallélogramme', 'Le parallélogramme : définition et propriétés', ['G045', 'G018'], []],
+      ['G050', 6, 'Démonstration courte', 'Démonstration courte : données, propriété, conclusion', ['G047', 'G049'], []],
+      ['G051', 6, 'Démontrer la somme des angles', "Somme des angles d'un triangle : la démontrer, l'utiliser", ['G027', 'G050'], []],
+      ['G052', 6, 'Construire un triangle', 'Construire un triangle à partir de données partielles', ['G051', 'G021'], []],
+      ['G053', 6, 'Hauteurs, médianes', "Hauteurs et médianes d'un triangle", ['G029', 'G017'], []],
+      ['G054', 6, 'Droites remarquables', 'Droites remarquables des triangles isocèle et équilatéral', ['G053', 'G026'], []],
+      ['G055', 6, 'Reconnaître un parallélogramme', 'Reconnaître un parallélogramme par une propriété caractéristique', ['G050', 'G023'], []],
+      ['G056', 6, 'Parallélogrammes particuliers', 'Rectangle, losange, carré : parallélogrammes particuliers', ['G055'], []],
+      ['G070', 6, 'Empilements de cubes', "Vues d'un empilement de cubes ; dénombrer ses cubes", ['G020'], ['Calcul']],
+      ['G071', 6, 'Perspective cavalière', 'Perspective cavalière : pavé, cube, prisme droit, cylindre', ['G019', 'G016'], ['Calcul']],
+      ['G072', 6, 'Patrons de solides', 'Patrons du pavé, du prisme droit et du cylindre', ['G071', 'G011'], ['Grandeurs et mesures']],
+      ['G040', 7, 'Pythagore', 'Théorème de Pythagore : calculer une longueur', ['G017'], ['Calcul', 'Décimaux', 'Numération']],
+      ['G041', 7, 'Réciproque de Pythagore', 'Réciproque et contraposée de Pythagore : le triangle est-il rectangle ?', ['G040', 'G060'], []],
+      ['G057', 7, 'Symétrie ou demi-tour', 'Symétrie axiale ou demi-tour : reconnaître, trouver les images', ['G045', 'G049'], []],
+      ['G058', 7, 'Translation', 'Translation : effet sur une figure, propriétés de conservation', ['G057', 'G049'], []],
+      ['G059', 7, 'Droite des milieux', 'Les trois théorèmes de la droite des milieux', ['G055'], []],
+      ['G060', 7, 'Réciproque, contraposée', 'Théorème, réciproque, contraposée', ['G050', 'G048'], []],
+      ['G061', 7, 'Cercle circonscrit', 'Triangle rectangle et cercle circonscrit', ['G056', 'G040', 'G060', 'G053'], []],
+      ['G073', 7, 'Pyramide et cône', 'Pyramide et cône de révolution : reconnaître, décrire, représenter', ['G072'], []],
+      ['G042', 8, 'Thalès', 'Théorème de Thalès : calculer une longueur (triangles emboîtés)', ['G059'], ['Proportionnalité']],
+      ['G043', 8, 'Réciproque de Thalès', 'Réciproque et contraposée de Thalès : les droites sont-elles parallèles ?', ['G062', 'G060'], []],
+      ['G062', 8, 'Thalès papillon', 'Théorème de Thalès dans la configuration du papillon', ['G042'], []],
+      ['G063', 8, 'Cosinus, sinus, tangente', "Cosinus, sinus, tangente d'un angle aigu d'un triangle rectangle", ['G040', 'G051'], ['Proportionnalité']],
+      ['G064', 8, 'Trigo : une longueur', 'Trigonométrie : calculer une longueur dans un triangle rectangle', ['G063'], ['Algèbre']],
+      ['G065', 8, 'Trigo : un angle', 'Trigonométrie : calculer un angle dans un triangle rectangle', ['G063'], []],
+      ['G066', 8, 'Vecteurs', 'Translation et vecteur : parallélogramme, vecteurs égaux, opposés', ['G058', 'G055'], []],
+      ['G067', 8, 'Relation de Chasles', 'Somme de deux vecteurs ; relation de Chasles', ['G066'], []],
+      ['G074', 8, 'Pyramide, patrons', 'Pyramide en perspective : nature des faces, patrons', ['G073', 'G017'], []],
+      ['G075', 8, 'Sphère et boule', 'Sphère et boule : centre, rayon, diamètre, grands cercles', ['G028', 'G071'], []],
+      ['G076', 8, 'Sections planes', "Sections planes d'un pavé, d'un cylindre et d'une boule", ['G075', 'G040'], []]
+    ];
+  }
+
+  etatDe(id, niveau) {
+    var cours = { G040: 1, G058: 1, G051: 1 };
+    var debloquer = { G050: 1 };
+    var acquis5e = { G038: 1, G045: 1, G046: 1, G047: 1, G048: 1, G049: 1, G053: 1, G054: 1, G070: 1, G071: 1, G072: 1, G057: 1 };
+    if (debloquer[id]) { return 'debloquer'; }
+    if (cours[id]) { return 'cours'; }
+    if (niveau <= 5 || acquis5e[id]) { return 'acquis'; }
+    return 'faire';
+  }
+
+  autresDomaines() {
+    // Prérequis hors du domaine G, tirés du DAG (content/dag) le 8 novembre 2026.
+    return {
+      G002: [['A001', 'Numération', 'Compter jusqu’à 10', 'CP']],
+      G003: [['A001', 'Numération', 'Compter jusqu’à 10', 'CP']],
+      G007: [['A002', 'Numération', 'Compter jusqu’à 100', 'CP']],
+      G008: [['P001', 'Grandeurs et mesures', 'Mesurer des longueurs', 'CP'], ['B036', 'Calcul', 'Partage équitable', 'CP']],
+      G013: [['B005', 'Calcul', 'Multiplication à un chiffre', 'CE1']],
+      G020: [['B006', 'Calcul', 'Tables de multiplication', 'CE2']],
+      G022: [['B016', 'Calcul', 'Diviser par 2, 4 ou 8', 'CM2'], ['A012', 'Numération', 'Multiple', 'CM1']],
+      G026: [['B004', 'Calcul', 'Soustraction posée', 'CE1']],
+      G028: [['D007', 'Décimaux', 'Division décimale', 'CM2']],
+      G040: [['B052', 'Calcul', 'Carrés et cubes', '5e'], ['A035', 'Numération', 'Encadrer une racine carrée', '4e'], ['D009', 'Décimaux', 'Arrondir au dixième', '6e']],
+      G042: [['E005', 'Proportionnalité', 'Quatrième proportionnelle', '4e']],
+      G063: [['E034', 'Proportionnalité', 'Coefficient de proportionnalité', '5e']],
+      G064: [['F023', 'Algèbre', 'Équations simples', '5e']],
+      G070: [['B013', 'Calcul', 'Additions de tête', 'CP']],
+      G071: [['B013', 'Calcul', 'Additions de tête', 'CP']],
+      G072: [['P023', 'Grandeurs et mesures', 'Périmètre d’un disque', '6e']]
+    };
+  }
+
+  etatAutre(id) {
+    return { B052: 'debloquer', A035: 'cours', E005: 'faire' }[id] || 'acquis';
+  }
+
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var etape = st.etape || this.props.etape || 'graphe';
+    var AUT = this.autresDomaines();
+    var tout = !!st.tout;
+    var choix = st.point !== undefined ? st.point : (this.props.point || '');
+    var NIV = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e'];
+    var classe = 7;
+    var max = tout ? 8 : classe;
+    var brut = this.donnees();
+    var parId = {};
+    brut.forEach(function (r) { parId[r[0]] = { id: r[0], niv: r[1], court: r[2], nom: r[3], avant: r[4], autres: r[5], etat: self.etatDe(r[0], r[1]) }; });
+    var vis = brut.filter(function (r) { return r[1] <= max; }).map(function (r) { return parId[r[0]]; });
+    var visible = {};
+    vis.forEach(function (n) { visible[n.id] = true; });
+
+    var enfants = {};
+    brut.forEach(function (r) { r[4].forEach(function (p) { (enfants[p] = enfants[p] || []).push(r[0]); }); });
+    var anc = {};
+    var desc = {};
+    if (choix && parId[choix]) {
+      var pile = [choix];
+      while (pile.length) { var c = pile.pop(); parId[c].avant.forEach(function (p) { if (!anc[p]) { anc[p] = true; pile.push(p); } }); }
+      (enfants[choix] || []).forEach(function (k) { desc[k] = true; });
+    }
+    var actif = !!(choix && parId[choix]);
+
+    var cell = 82;
+    var parLigne = 4;
+    var pos = {};
+    var titres = [];
+    var y = 4;
+    for (var n = max; n >= 0; n--) {
+      var duNiveau = vis.filter(function (v) { return v.niv === n; });
+      if (!duNiveau.length) { continue; }
+      titres.push({ texte: NIV[n] + (n === classe ? ' · ta classe' : ''), top: y + 'px', fg: n === classe ? '#0265C8' : '#475569' });
+      y += 30;
+      for (var i = 0; i < duNiveau.length; i += parLigne) {
+        var ligne = duNiveau.slice(i, i + parLigne);
+        var decal = (parLigne - ligne.length) * cell / 2;
+        ligne.forEach(function (v, k) { pos[v.id] = { cx: decal + k * cell + cell / 2, cy: y + 22 }; });
+        y += 92;
+      }
+      y += 4;
+    }
+
+    var liens = [];
+    vis.forEach(function (v) {
+      v.avant.forEach(function (p) {
+        if (!visible[p]) { return; }
+        var a = pos[p];
+        var b = pos[v.id];
+        var dx = b.cx - a.cx;
+        var dy = b.cy - a.cy;
+        var chemin = actif && ((anc[p] && (anc[v.id] || v.id === choix)));
+        var suite = actif && p === choix && desc[v.id];
+        liens.push({
+          x: a.cx + 'px', y: (a.cy - 1) + 'px',
+          long: Math.sqrt(dx * dx + dy * dy) + 'px',
+          angle: Math.atan2(dy, dx) * 180 / Math.PI + 'deg',
+          couleur: chemin ? '#EA580C' : (suite ? '#0265C8' : '#CBD5E1'),
+          epais: (chemin || suite) ? '3px' : '1.5px',
+          op: actif ? ((chemin || suite) ? '1' : '0.2') : '1'
+        });
+      });
+    });
+
+    var S = {
+      acquis: { fond: '#10B981', bord: '2px solid #10B981', txt: 'Acquis', fg: '#047857', bg: '#ECFDF5' },
+      cours: { fond: '#F59E0B', bord: '2px solid #F59E0B', txt: 'En cours', fg: '#92400E', bg: '#FFFBEB' },
+      debloquer: { fond: '#FFF1E8', bord: '3px solid #EA580C', txt: 'À débloquer', fg: '#9A3412', bg: '#FFF1E8' },
+      faire: { fond: '#FFFFFF', bord: '2px solid #94A3B8', txt: 'À faire', fg: '#334155', bg: '#F1F0EC' }
+    };
+    var noeuds = vis.map(function (v) {
+      var s = S[v.etat];
+      var allume = !actif || v.id === choix || anc[v.id] || desc[v.id];
+      var au = AUT[v.id] || [];
+      var auDeb = au.some(function (o) { return self.etatAutre(o[0]) === 'debloquer'; });
+      return {
+        aAutres: au.length > 0, nbAutres: String(au.length),
+        badgeFond: auDeb ? '#FFF1E8' : '#F3E8FF', badgeFg: auDeb ? '#9A3412' : '#6D28D9',
+        x: (pos[v.id].cx - 41) + 'px', y: (pos[v.id].cy - 22) + 'px',
+        court: v.court, aria: v.nom + ', ' + s.txt.toLowerCase(),
+        fond: s.fond, bord: s.bord, acquis: v.etat === 'acquis',
+        anneau: v.id === choix ? '0 0 0 5px #A9CDF1' : 'none',
+        poids: (v.etat === 'debloquer' || v.id === choix) ? '700' : '500',
+        op: allume ? '1' : '0.28',
+        pick: function () { self.setState({ point: v.id }); }
+      };
+    });
+
+    var fiche = {};
+    if (actif) {
+      var f = parId[choix];
+      var s2 = S[f.etat];
+      var nomsAvant = f.avant.map(function (p) { return parId[p].court + ' (' + S[parId[p].etat].txt.toLowerCase() + ')'; });
+      var autresF = (AUT[choix] || []).map(function (o) {
+        var e2 = S[self.etatAutre(o[0])];
+        return { court: o[2], dom: o[1] + ' (' + o[3] + ')', domCourt: o[1].split(' ')[0], etat: e2.txt.toLowerCase(), fond: e2.fond, bord: e2.bord };
+      });
+      var racineAutre = null;
+      [choix].concat(Object.keys(anc)).forEach(function (a) {
+        (AUT[a] || []).forEach(function (o) { if (self.etatAutre(o[0]) === 'debloquer') { racineAutre = o; } });
+      });
+      var nomsApres = (enfants[choix] || []).map(function (k) { return parId[k].court; });
+      var racine = null;
+      Object.keys(anc).forEach(function (a) { if (parId[a].etat === 'debloquer') { racine = a; } });
+      fiche = {
+        nom: f.nom, etat: s2.txt, etatFg: s2.fg, etatBg: s2.bg,
+        avant: nomsAvant.length ? nomsAvant.join(', ') : 'rien, c’est un point de départ.',
+        apres: nomsApres.length ? nomsApres.join(', ') : 'la suite au lycée.',
+        aRacine: !!(racine || racineAutre),
+        racineTexte: racine ? 'Commencer par : ' + parId[racine].court : (racineAutre ? 'Commencer par : ' + racineAutre[2] + ' (' + racineAutre[1] + ')' : ''),
+        versRacine: function () { if (racine) { self.setState({ point: racine }); } },
+        aAutres: autresF.length > 0,
+        autres: autresF
+      };
+    }
+
+    var D = function (nom, a, n, deb, cle) { return { nom: nom, texte: a + ' sur ' + n, largeur: Math.round(100 * a / n) + '%', debloquer: !!deb, pick: function () { if (cle) { self.setState({ etape: 'graphe', point: '' }); } } }; };
+    var acquisG = vis.filter(function (v) { return v.etat === 'acquis'; }).length;
+    return {
+      e: { domaines: etape === 'domaines', graphe: etape === 'graphe' },
+      domaines: [
+        D('Numération', 28, 34), D('Calcul', 30, 36), D('Fractions', 14, 24, true), D('Décimaux', 18, 20),
+        D('Proportionnalité', 15, 21), D('Algèbre', 9, 19), D('Fonctions', 4, 9),
+        D('Espace et géométrie', acquisG, 54, true, 'G'), D('Grandeurs et mesures', 26, 32),
+        D('Statistiques', 12, 16), D('Probabilités', 6, 10)
+      ],
+      versDomaines: function () { self.setState({ etape: 'domaines', point: '' }); },
+      basculerTout: function () { self.setState({ tout: !tout, point: '' }); },
+      filtreTexte: tout ? 'Jusqu’à la 3e' : 'Jusqu’à ma classe',
+      hauteur: (y + 8 + (actif ? 440 : 0)) + 'px',
+      titres: titres, liens: liens, noeuds: noeuds,
+      choisi: actif, fiche: fiche,
+      fermer: function () { self.setState({ point: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
