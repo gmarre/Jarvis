@@ -52,6 +52,8 @@ import type {
   ControlePrevu,
   Devoir,
   NouveauControle,
+  ResultatTestControle,
+  Ressenti,
   NoteProf,
   ObjectifPeriode,
 } from '@/types/domain'
@@ -345,6 +347,10 @@ export interface DataRepository {
   /** Prevoit (sans id) ou modifie un controle de l'eleve connecte. */
   prevoirControle(controle: NouveauControle, id?: string): Promise<ControlePrevu>
   retirerControle(id: string): Promise<void>
+  /** Resultat du test de 15 questions d'un controle (migration 0039). */
+  enregistrerTestControle(id: string, resultat: ResultatTestControle): Promise<ControlePrevu>
+  /** Le lendemain du controle : ressenti, et la note si l'eleve la donne (0039). */
+  noterControle(id: string, ressenti: Ressenti, note: number | null, noteSur: number | null): Promise<void>
   /** Controles a venir d'un eleve, lus par son parent ou son professeur. */
   getControlesEleve(eleveId: string): Promise<ControlePrevu[]>
 

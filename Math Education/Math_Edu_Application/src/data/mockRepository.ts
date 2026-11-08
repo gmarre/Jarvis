@@ -993,6 +993,30 @@ export const mockRepository: DataRepository = {
     return wait(enregistre)
   },
 
+  async enregistrerTestControle(id, resultat) {
+    const session = exigerSession()
+    const avant = session.controles.find((c) => c.id === id)
+    if (!avant) throw new RepositoryError('Contrôle introuvable.', undefined, true)
+    const enregistre = { ...avant, test_fait_le: new Date().toISOString(), test_resultat: resultat }
+    courante = { ...session, controles: session.controles.map((c) => (c.id === id ? enregistre : c)) }
+    persister()
+    return wait(enregistre)
+  },
+
+  // Meme regle que noter_controle (0039) : le jour meme ou apres seulement.
+  async noterControle(id, ressenti, note, noteSur) {
+    const session = exigerSession()
+    const avant = session.controles.find((c) => c.id === id)
+    if (!avant || avant.date_controle > jourLocal()) {
+      throw new RepositoryError('Contrôle introuvable, ou pas encore passé.', undefined, true)
+    }
+    const note_ = note ?? null
+    const maj = { ...avant, ressenti, note: note_, note_sur: note_ === null ? null : (noteSur ?? 20), ressenti_le: new Date().toISOString() }
+    courante = { ...session, controles: session.controles.map((c) => (c.id === id ? maj : c)) }
+    persister()
+    await wait(undefined)
+  },
+
   async retirerControle(id) {
     const session = exigerSession()
     courante = { ...session, controles: session.controles.filter((c) => c.id !== id) }

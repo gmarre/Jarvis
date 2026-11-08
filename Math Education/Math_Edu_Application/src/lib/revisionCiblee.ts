@@ -105,7 +105,10 @@ function etapesPour(c: CompetenceDuControle): EtapeDuJour[] {
 export function planDuControle(controle: ControlePrevu, h: Historique, maintenant: Date): PlanControle {
   const aujourdhui = jourLocal(maintenant)
   const joursRestants = Math.max(0, joursEntre(aujourdhui, controle.date_controle))
-  const competences: CompetenceDuControle[] = controle.competences
+  // Les racines trouvees par le test du controle (0039) passent devant : ce
+  // sont elles qui manquent pour la suite (PLAN_ACCUEIL.md §3).
+  const racines = (controle.test_resultat?.racines ?? []).filter((id) => !controle.competences.includes(id))
+  const competences: CompetenceDuControle[] = [...racines, ...controle.competences]
     .map((id) => getSkill(id))
     .filter((s): s is Skill => Boolean(s))
     .sort((a, b) => byCursus(a.id, b.id))

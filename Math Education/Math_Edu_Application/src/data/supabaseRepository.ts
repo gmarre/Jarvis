@@ -351,7 +351,9 @@ async function chargerSession(userId: string): Promise<Session | null> {
       .from('controles_prevus')
       .select('*')
       .eq('eleve_id', userId)
-      .gte('date_controle', jourLocal())
+      // Les controles des 30 derniers jours aussi : la question du lendemain
+      // et « Mes contrôles » du profil (0039).
+      .gte('date_controle', jourLocal(new Date(Date.now() - 30 * 86_400_000)))
       .order('date_controle'),
   ])
 
@@ -1171,6 +1173,35 @@ export const supabaseRepository: DataRepository = {
       throw erreur('Enregistrement du contrôle', error)
     }
     return data as ControlePrevu
+  },
+
+  async enregistrerTestControle(id, resultat) {
+    const db = requireSupabase()
+    const { data, error } = await db
+      .from('controles_prevus')
+      .update({ test_fait_le: new Date().toISOString(), test_resultat: resultat })
+      .eq('id', id)
+      .select('*')
+      .single()
+    if (error) {
+      // Colonne absente : la migration 0039 n'est pas encore collee.
+      if (['42703', 'PGRST204'].includes(error.code ?? '')) {
+        throw new RepositoryError('Le résultat du test ne peut pas encore être gardé (mise à jour de la base en attente).', error, true)
+      }
+      throw erreur('Enregistrement du test du contrôle', error)
+    }
+    return data as ControlePrevu
+  },
+
+  async noterControle(id, ressenti, note, noteSur) {
+    const db = requireSupabase()
+    const { error } = await db.rpc('noter_controle', {
+      controle: id,
+      ressenti_choisi: ressenti,
+      note_obtenue: note,
+      note_sur_choisie: noteSur,
+    })
+    if (error) throw erreur('Enregistrement du ressenti', error)
   },
 
   async retirerControle(id) {

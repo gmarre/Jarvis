@@ -439,6 +439,31 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setSession((current) => (current ? { ...current, controles: current.controles.filter((c) => c.id !== id) } : current))
   }, [])
 
+  const enregistrerTestControle = useCallback<SessionValue['enregistrerTestControle']>(async (id, resultat) => {
+    const enregistre = await repository.enregistrerTestControle(id, resultat)
+    setSession((current) =>
+      current ? { ...current, controles: current.controles.map((c) => (c.id === id ? enregistre : c)) } : current,
+    )
+    return enregistre
+  }, [])
+
+  const noterControle = useCallback<SessionValue['noterControle']>(async (id, ressenti, note, noteSur) => {
+    await repository.noterControle(id, ressenti, note, noteSur)
+    const maintenant = new Date().toISOString()
+    setSession((current) =>
+      current
+        ? {
+            ...current,
+            controles: current.controles.map((c) =>
+              c.id === id
+                ? { ...c, ressenti, note, note_sur: note === null ? null : (noteSur ?? 20), ressenti_le: maintenant }
+                : c,
+            ),
+          }
+        : current,
+    )
+  }, [])
+
   const aUnMotDePasse = useCallback(() => repository.aUnMotDePasse(), [])
   const changerMotDePasse = useCallback(
     (ancien: string, nouveau: string) => repository.changerMotDePasse(ancien, nouveau),
@@ -529,6 +554,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       modifierProfil,
       prevoirControle,
       retirerControle,
+      enregistrerTestControle,
+      noterControle,
       aUnMotDePasse,
       changerMotDePasse,
       changerEmail,
@@ -564,6 +591,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       modifierProfil,
       prevoirControle,
       retirerControle,
+      enregistrerTestControle,
+      noterControle,
       aUnMotDePasse,
       changerMotDePasse,
       changerEmail,

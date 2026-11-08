@@ -9,6 +9,8 @@ import type {
   ChampModifiable,
   ControlePrevu,
   NouveauControle,
+  ResultatTestControle,
+  Ressenti,
   ModificationEnAttente,
   PlacementResult,
   Profile,
@@ -139,6 +141,10 @@ export interface SessionValue {
    */
   prevoirControle: (controle: NouveauControle, id?: string) => Promise<ControlePrevu>
   retirerControle: (id: string) => Promise<void>
+  /** Garde le resultat du test du controle (0039). */
+  enregistrerTestControle: (id: string, resultat: ResultatTestControle) => Promise<ControlePrevu>
+  /** Le lendemain du controle : ressenti et note facultative (0039). */
+  noterControle: (id: string, ressenti: Ressenti, note: number | null, noteSur: number | null) => Promise<void>
 
   // --- Compte et accord parental -----------------------------------------
 

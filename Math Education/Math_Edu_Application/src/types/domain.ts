@@ -414,7 +414,27 @@ export interface ControlePrevu {
   chapitres: string[]
   competences: string[]
   cree_le: string
+  /** Test du controle (migration 0039) : quand il a ete passe, et ce qu'il a trouve. */
+  test_fait_le?: string | null
+  test_resultat?: ResultatTestControle | null
+  /** Le lendemain : comment il s'est passe (0039). */
+  ressenti?: 'bien' | 'moyen' | 'difficile' | null
+  note?: number | null
+  note_sur?: number | null
+  ressenti_le?: string | null
 }
+
+/** Ce que garde le test de 15 questions d'un controle (lib/testControle.ts). */
+export interface ResultatTestControle {
+  /** Competences reussies pendant le test. */
+  reussies: string[]
+  /** Competences ratees ou « je ne sais pas encore ». */
+  ratees: string[]
+  /** Les racines trouvees : ratees, et dont les prerequis testes sont reussis. */
+  racines: string[]
+}
+
+export type Ressenti = NonNullable<ControlePrevu['ressenti']>
 
 /** Ce que l'eleve saisit pour prevoir ou modifier un controle. */
 export type NouveauControle = Pick<ControlePrevu, 'date_controle' | 'chapitres' | 'competences'>
