@@ -22,6 +22,7 @@ import WorkspacePage from '@/pages/WorkspacePage'
 // trafic sera mobile, le premier chargement doit rester leger.
 const PathPage = lazy(() => import('@/pages/PathPage'))
 const GraphePage = lazy(() => import('@/pages/GraphePage'))
+const ComprendrePage = lazy(() => import('@/pages/ComprendrePage'))
 const MindmapPage = lazy(() => import('@/pages/MindmapPage'))
 const MindmapListPage = lazy(() => import('@/pages/MindmapListPage'))
 const ExercisePage = lazy(() => import('@/pages/ExercisePage'))
@@ -206,7 +207,7 @@ export default function App() {
             </RequireAuth>
           }
         />
-        {/* Graphe par domaine (sprint C17). */}
+        {/* Graphe par domaine et Comprendre ma revision (sprint C17). */}
         <Route
           path="/graphe"
           element={
@@ -220,6 +221,14 @@ export default function App() {
           element={
             <RequireAuth roles={ELEVE}>
               <GraphePage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/comprendre"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <ComprendrePage />
             </RequireAuth>
           }
         />

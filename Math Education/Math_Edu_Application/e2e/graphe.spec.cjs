@@ -85,3 +85,61 @@ test('graphe : un domaine inconnu ramene a la liste', async ({ page }) => {
   await page.goto('/graphe/Z')
   await expect(page).toHaveURL(/\/graphe$/)
 })
+
+/** Toutes les marches allumees, l'une apres l'autre (environ 700 ms chacune). */
+async function toutAllume(page) {
+  await expect(page.locator('[data-marche]').first()).toBeVisible({ timeout: 20_000 })
+  await expect(page.locator('[data-allumee="false"]')).toHaveCount(0, { timeout: 20_000 })
+}
+
+test('comprendre : le chemin s allume marche par marche, une marche s ouvre, Go', async ({ page }, testInfo) => {
+  const telephone = testInfo.project.name === 'telephone'
+  await lea(page)
+  await page.goto('/comprendre')
+  await expect(page.getByRole('heading', { name: 'Comprendre ma révision' })).toBeVisible({ timeout: 20_000 })
+  if (telephone) await expect(page.locator('nav[aria-label="Navigation principale"]:visible')).toHaveCount(0)
+  await toutAllume(page)
+  const n = await page.locator('[data-marche]').count()
+  // Sans controle, la cible est l'objectif du test de depart.
+  await expect(page.getByText(/ton objectif|ta priorité/).first()).toBeVisible()
+  await capture(page, testInfo, '5-comprendre')
+
+  // Rejouer eteint le chemin et le rallume.
+  await page.getByRole('button', { name: /^Rejouer/ }).click()
+  if (n > 1) await expect(page.locator(`[data-marche="${n - 1}"]`)).toHaveAttribute('data-allumee', 'false')
+  await toutAllume(page)
+
+  // Une marche touchee dit ce qu'on y fera (telephone) ; a l'ordinateur, c'est ecrit d'office.
+  if (telephone) {
+    await page.locator('[data-marche="0"]').getByRole('button').first().click()
+    await expect(page.locator('[data-marche="0"]').getByRole('button').first()).toHaveAttribute('aria-expanded', 'true')
+  }
+  await expect(page.locator('[data-marche="0"]').getByText(/Ce que tu y feras|Elle s’ouvre|Pas encore d’exercice/)).toBeVisible()
+
+  // Go mene au prochain pas du plan.
+  const go = page.getByRole('link', { name: 'Go', exact: true })
+  await expect(go).toBeVisible()
+  expect(await go.getAttribute('href')).toBeTruthy()
+})
+
+test('comprendre : avec un controle prevu, le chemin monte jusqu au controle', async ({ page }, testInfo) => {
+  await lea(page)
+  const dans7 = new Date(Date.now() + 7 * 86400000)
+  const jour = `${dans7.getFullYear()}-${String(dans7.getMonth() + 1).padStart(2, '0')}-${String(dans7.getDate()).padStart(2, '0')}`
+  await page.evaluate((date) => {
+    const s = JSON.parse(window.localStorage.getItem('racine.session.v2'))
+    s.controles = [
+      { id: 'c17', eleve_id: s.profile.id, date_controle: date, chapitres: [], competences: ['G017', 'G040'], cree_le: new Date().toISOString() },
+    ]
+    window.localStorage.setItem('racine.session.v2', JSON.stringify(s))
+  }, jour)
+  await page.goto('/comprendre')
+  await toutAllume(page)
+  await expect(page.getByText(/^ton contrôle, /).first()).toBeVisible()
+  await expect(page.getByText(/Pythagore/).first()).toBeVisible()
+  if (testInfo.project.name === 'ordinateur') {
+    await expect(page.getByRole('heading', { name: 'Ton contrôle, notion par notion' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Voir dans le graphe' })).toHaveAttribute('href', '/graphe/G?point=G040')
+  }
+  await capture(page, testInfo, '6-comprendre-controle')
+})
