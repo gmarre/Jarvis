@@ -25,7 +25,14 @@ export function prevuesPourSession(session: Session, journeeFaite: boolean, heur
     journeeFaite,
     maintenant: new Date(),
     datesTravail: session.attempts.map((a) => a.created_at),
+    sansPerte: moinsDe15(session),
   })
+}
+
+/** Moins de 15 ans, ou age inconnu : on ne parle pas de perte (Q7 de l'audit UX). */
+function moinsDe15(session: Session): boolean {
+  const age = session.profile.date_naissance ? ageFrom(session.profile.date_naissance) : null
+  return age === null || age < 15
 }
 
 /** Avant 15 ans, le parent doit avoir accepte les rappels (meme regle que l'email). */

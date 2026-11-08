@@ -95,6 +95,15 @@ describe('planifierNotifications', () => {
     expect(new Set(prevues.map((p) => p.id)).size).toBe(prevues.length)
   })
 
+  it('avant 15 ans, ne parle jamais de perte : seulement la semaine a tenir (Q7)', () => {
+    const prevues = planifierNotifications(entree({ datesTravail: [le(17), le(18), le(19)], sansPerte: true }))
+    const textes = prevues.map((p) => `${p.titre} ${p.corps}`).join(' | ')
+    expect(textes).not.toMatch(/s’éteint|arrêtée|Relance/)
+    // Jeudi 22 n'est pas un jour de travail : plus de message ce jour-la.
+    expect(prevues.some((p) => p.quand.getDate() === 22)).toBe(false)
+    expect(prevues.find((p) => p.quand.getDate() === 21)?.corps).toBe('Une séance aujourd’hui et ta semaine est tenue.')
+  })
+
   it('parle de la flamme encore vivante avant le jour ou elle est en jeu', () => {
     const prevues = planifierNotifications(
       entree({ datesTravail: [le(18), le(19), new Date(2026, 9, 20, 8).toISOString()], journeeFaite: true }),

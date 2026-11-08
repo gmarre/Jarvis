@@ -50,6 +50,13 @@ export interface EntreePlanification {
   maintenant: Date
   /** Horodatages des reponses d'exercice (la serie) ; sans eux, pas d'alerte de serie. */
   datesTravail?: string[]
+  /**
+   * Eleve de moins de 15 ans (ou age inconnu) : pas de message de perte
+   * (« ta flamme s'éteint », « ta série s'est arrêtée »), seulement la semaine
+   * a tenir. Recommandation Q7 de l'audit UX, acceptee le 7 novembre 2026 :
+   * l'etude d'engagement interdit la perte punitive pour les mineurs.
+   */
+  sansPerte?: boolean
 }
 
 export interface EcheancesDeLaSerie {
@@ -90,7 +97,7 @@ export function planifierNotifications(entree: EntreePlanification): Notificatio
   const minutes = enMinutes(heureBornee(entree.heure))
   const aujourdhui = startOfDay(entree.maintenant)
   const prevues: NotificationPrevue[] = []
-  const serie = echeancesDeLaSerie(entree.datesTravail ?? [])
+  const serie = entree.sansPerte ? null : echeancesDeLaSerie(entree.datesTravail ?? [])
   // Le premier jour notifiable recueille aussi les controles en retard.
   let premier = true
 
@@ -142,7 +149,11 @@ export function planifierNotifications(entree: EntreePlanification): Notificatio
         id,
         quand,
         titre: 'C’est ton jour de maths',
-        corps: flamme ? `Ta flamme de ${serie.longueur} jours t’attend : 15 minutes pour la prolonger.` : '15 minutes pour avancer sur ton parcours.',
+        corps: flamme
+          ? `Ta flamme de ${serie.longueur} jours t’attend : 15 minutes pour la prolonger.`
+          : entree.sansPerte
+            ? 'Une séance aujourd’hui et ta semaine est tenue.'
+            : '15 minutes pour avancer sur ton parcours.',
       })
     }
   }
