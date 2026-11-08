@@ -49,6 +49,7 @@ const AnnuaireProfsPage = lazy(() => import('@/pages/AnnuaireProfsPage'))
 const SeancePage = lazy(() => import('@/pages/SeancePage'))
 const RecherchePage = lazy(() => import('@/pages/RecherchePage'))
 const FichePage = lazy(() => import('@/pages/FichePage'))
+const CartablePage = lazy(() => import('@/pages/CartablePage'))
 
 /** Accueil propre a chaque role. */
 function homeFor(role: UserRole): string {
@@ -267,6 +268,39 @@ export default function App() {
           element={
             <RequireAuth roles={ELEVE}>
               <FichePage />
+            </RequireAuth>
+          }
+        />
+        {/* Le Cartable (sprint C18) : bibliotheque des lecons, exercices, defis et grands problemes. */}
+        <Route
+          path="/cartable"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <CartablePage vue="accueil" />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/cartable/recherche"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <CartablePage vue="recherche" />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/cartable/chapitre/:mindmapId"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <CartablePage vue="chapitre" />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/cartable/:domaine"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <CartablePage vue="domaine" />
             </RequireAuth>
           }
         />

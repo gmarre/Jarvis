@@ -43,7 +43,7 @@ describe('rechercher', () => {
   })
 
   it('ne cherche rien sous deux caracteres', () => {
-    expect(rechercher('a', index)).toEqual({ competences: [], cartes: [], defis: [] })
+    expect(rechercher('a', index)).toEqual({ competences: [], cartes: [], defis: [], grands: [] })
     expect(rechercher('  ', index).competences).toHaveLength(0)
   })
 })
