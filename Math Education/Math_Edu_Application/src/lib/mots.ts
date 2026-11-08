@@ -17,6 +17,10 @@
 export const MOTS = {
   // Onglets
   travail: 'Travail',
+  // Les onglets de la refonte (8 novembre 2026) : Accueil, Graphe, Cartable, Profil.
+  accueil: 'Accueil',
+  graphe: 'Graphe',
+  cartable: 'Cartable',
   parcours: 'Parcours',
   monParcours: 'Mon parcours',
   lecons: 'Leçons',

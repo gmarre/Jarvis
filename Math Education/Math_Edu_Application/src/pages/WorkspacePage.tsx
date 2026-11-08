@@ -15,16 +15,16 @@ import { BandeauDomaines } from '@/components/travail/Bandeaux'
 import { cn } from '@/lib/cn'
 import { MOTS } from '@/lib/mots'
 import { palierDe } from '@/lib/palier'
-import { jourDuControle } from '@/lib/revision'
+import { controleSansRessenti, jourDuControle } from '@/lib/revision'
 import { getDomain, getMindmap } from '@/content'
 import { useState } from 'react'
-import { controleSansRessenti, QuestionLendemain } from '@/components/accueil/QuestionLendemain'
+import { QuestionLendemain } from '@/components/accueil/QuestionLendemain'
 import { jourLocal } from '@/lib/devoirs'
 import { addDays } from '@/lib/format'
 import { useAccueil } from '@/state/useAccueil'
 import { useAuthenticatedSession } from '@/state/session'
 import { useBookings } from '@/state/useBookings'
-import { useEcranLarge } from '@/state/useEcranLarge'
+import { useEcranLarge } from '@/state/useEcran'
 import type { DailyPlan } from '@/state/usePlan'
 
 // L'accueil (refonte du 8 novembre 2026, PLAN_ACCUEIL.md §2 ; maquettes
@@ -56,7 +56,7 @@ export default function WorkspacePage() {
   return (
     <AppShell>
       <PageBody className="max-w-[720px] pt-2 lg:max-w-[1240px] lg:pt-6">
-        <h1 className="sr-only">{MOTS.travail}</h1>
+        <h1 className="sr-only">{MOTS.accueil}</h1>
 
         {large ? (
           // Ordinateur : la semaine complete, puis le chemin et les domaines a droite.

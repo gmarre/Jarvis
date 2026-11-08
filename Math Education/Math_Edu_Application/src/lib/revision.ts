@@ -8,6 +8,7 @@
 // pour etre teste etat par etat.
 
 import type { EtatPas } from './prochainPas'
+import type { ControlePrevu } from '@/types/domain'
 
 export type EtatEtape = 'pret' | 'cours' | 'faire'
 
@@ -160,4 +161,13 @@ export function jourDuControle(dateControle: string): string {
   const d = new Date(a, m - 1, j)
   const noms = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
   return `${noms[d.getDay()]} ${d.getDate()}`
+}
+
+/** Le controle d'hier (ou des 7 derniers jours) qui attend son ressenti, le plus recent. */
+export function controleSansRessenti(controles: ControlePrevu[], aujourdhui: string, ilYA7Jours: string): ControlePrevu | null {
+  return (
+    controles
+      .filter((c) => c.date_controle < aujourdhui && c.date_controle >= ilYA7Jours && !c.ressenti)
+      .sort((a, b) => b.date_controle.localeCompare(a.date_controle))[0] ?? null
+  )
 }

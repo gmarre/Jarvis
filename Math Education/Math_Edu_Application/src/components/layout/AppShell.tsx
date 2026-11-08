@@ -31,14 +31,15 @@ interface NavItem {
   college?: boolean
 }
 
-// Les memes mots sur ordinateur et au telephone (lib/mots.ts) : « Espace de
-// travail » et « Travail » designaient le meme ecran.
+// Les memes mots sur ordinateur et au telephone (lib/mots.ts). Quatre onglets
+// depuis la refonte de l'accueil (decisions de Gauthier du 8 novembre 2026) :
+// les cours se reservent depuis le bandeau de l'accueil (college), les
+// contrôles s'ajoutent depuis le bandeau revision ; Parcours, Leçons et Profs
+// ne sont plus des onglets (les pages restent, atteintes par des liens).
 const STUDENT_NAV: NavItem[] = [
-  { to: '/travail', label: MOTS.travail, shortLabel: MOTS.travail, icon: IconWorkspace },
-  { to: '/parcours', label: MOTS.monParcours, shortLabel: MOTS.parcours, icon: IconPath },
-  { to: '/cartes', label: MOTS.lecons, shortLabel: MOTS.lecons, icon: IconCards },
-  // Les cours particuliers payants : au primaire, c'est l'affaire du parent.
-  { to: '/cours', label: MOTS.profs, shortLabel: MOTS.profs, icon: IconCalendar, college: true },
+  { to: '/travail', label: MOTS.accueil, shortLabel: MOTS.accueil, icon: IconWorkspace },
+  { to: '/graphe', label: MOTS.graphe, shortLabel: MOTS.graphe, icon: IconPath },
+  { to: '/cartable', label: MOTS.cartable, shortLabel: MOTS.cartable, icon: IconCards },
   { to: '/profil', label: MOTS.monProfil, shortLabel: MOTS.profil, icon: IconUser },
 ]
 

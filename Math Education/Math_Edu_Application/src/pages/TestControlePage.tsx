@@ -7,6 +7,7 @@ import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
 import { RichText } from '@/components/ui/RichText'
 import { IconClose } from '@/components/ui/icons'
 import { getDomain, getExercisesForSkill, getMindmap, getSkill } from '@/content'
+import { titreSansClasse } from '@/lib/cartable'
 import { cn } from '@/lib/cn'
 import { jamaisVusDabord } from '@/lib/redescente'
 import { jourDuControle } from '@/lib/revision'
@@ -29,9 +30,6 @@ import type { ResultatTestControle } from '@/types/domain'
 // descendent jusqu'a la racine (lib/testControle.ts), sans correction pendant
 // le test, puis le plan jusqu'a la date. Les reponses sont de vraies
 // tentatives d'exercice, corrigees par le serveur comme les autres.
-
-/** Le titre d'un chapitre, sans la classe entre parentheses (« … (5e) »). */
-export const titreSansClasse = (titre: string) => titre.replace(/\s*\([^)]*\)\s*$/, '')
 
 /** Un exercice d'entrainement jamais vu si possible : on mesure, on n'apprend pas encore. */
 function exercicePour(skillId: string, tentatives: { exercise_id: string; is_correct: boolean; skill_id: string }[]): PublicExercise | null {

@@ -262,12 +262,16 @@ test('eleve de CM1 neuf : aucun onglet ne deborde de l ecran', async ({ page }) 
 
   // Au primaire, ni onglet Profs ni abonnement (audit UX, paliers).
   await page.goto('/travail')
-  await expect(page.getByRole('link', { name: 'Leçons' }).first()).toBeVisible()
+  // Quatre onglets depuis la refonte : Accueil, Graphe, Cartable, Profil.
+  await expect(page.getByRole('link', { name: 'Cartable' }).first()).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Graphe' }).first()).toBeVisible()
   await expect(page.getByRole('link', { name: 'Profs' })).toHaveCount(0)
+  // Au primaire, pas de bandeau Réserver un cours.
+  await expect(page.getByRole('link', { name: /Réserver un cours/ })).toHaveCount(0)
   await page.goto('/profil')
   await expect(page.getByText('Abonnement, pour mon parent')).toHaveCount(0)
 
-  for (const chemin of ['/travail', '/parcours', '/cartes', '/cours', '/profil']) {
+  for (const chemin of ['/travail', '/graphe', '/cartable', '/comprendre', '/parcours', '/cours', '/profil']) {
     await page.goto(chemin)
     await expect(page.getByRole('heading').first()).toBeVisible()
     const deborde = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

@@ -31,7 +31,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { Level } from '@/components/ui/Misc'
 import { IconChevronLeft, IconChevronRight, IconSearch } from '@/components/ui/icons'
 import { useAuthenticatedSession } from '@/state/session'
-import { useOrdinateur } from '@/state/useOrdinateur'
+import { useEcranLarge } from '@/state/useEcran'
 import { useDailyPlan } from '@/state/usePlan'
 import type { Mindmap } from '@/types/content'
 
@@ -49,7 +49,7 @@ import type { Mindmap } from '@/types/content'
 export type VueCartable = 'accueil' | 'domaine' | 'chapitre' | 'recherche'
 
 export default function CartablePage({ vue }: { vue: VueCartable }) {
-  const ordinateur = useOrdinateur()
+  const ordinateur = useEcranLarge()
   const { domaine: domaineParam = '', mindmapId = '' } = useParams()
   const mindmap = vue === 'chapitre' ? getMindmap(mindmapId) : undefined
   const domaines = useMemo(() => domainesDuCartable(null).map((d) => d.id), [])

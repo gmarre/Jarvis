@@ -101,6 +101,8 @@ function Semaines({ semaines }: { semaines: Semaine[] }) {
   )
 }
 
+const RESSENTI = { bien: 'Bien', moyen: 'Moyen', difficile: 'Difficile' } as const
+
 const DATE_DU_CONTROLE = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
 
 function dateDuControle(jour: string): string {
@@ -242,6 +244,23 @@ export function MesProgres({ ordinateur }: { ordinateur: boolean }) {
               {c.aVenir ? (
                 <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-on-accent">
                   {c.pretes} notion{(c.pretes ?? 0) > 1 ? 's' : ''} prête{(c.pretes ?? 0) > 1 ? 's' : ''} sur {c.notions}
+                </span>
+              ) : c.controle.ressenti ? (
+                // Le ressenti du lendemain et la note facultative (C15, migration 0039).
+                <span
+                  className={cn(
+                    'shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold',
+                    c.controle.ressenti === 'bien'
+                      ? 'bg-mastered-50 text-mastered-700'
+                      : c.controle.ressenti === 'moyen'
+                        ? 'bg-progress-50 text-progress-700'
+                        : 'bg-muted text-ink-soft',
+                  )}
+                >
+                  {RESSENTI[c.controle.ressenti]}
+                  {c.controle.note != null && c.controle.note_sur != null
+                    ? ` · ${String(c.controle.note).replace('.', ',')}/${c.controle.note_sur}`
+                    : ''}
                 </span>
               ) : (
                 <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-bold text-ink-soft">Passé</span>

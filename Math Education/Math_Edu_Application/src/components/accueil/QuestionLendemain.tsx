@@ -126,12 +126,3 @@ export function QuestionLendemain({ controle, nom }: { controle: ControlePrevu; 
     </section>
   )
 }
-
-/** Le controle d'hier (ou des 7 derniers jours) qui attend son ressenti, le plus recent. */
-export function controleSansRessenti(controles: ControlePrevu[], aujourdhui: string, ilYA7Jours: string): ControlePrevu | null {
-  return (
-    controles
-      .filter((c) => c.date_controle < aujourdhui && c.date_controle >= ilYA7Jours && !c.ressenti)
-      .sort((a, b) => b.date_controle.localeCompare(a.date_controle))[0] ?? null
-  )
-}

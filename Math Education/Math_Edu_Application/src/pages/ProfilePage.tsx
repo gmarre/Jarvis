@@ -21,7 +21,7 @@ import { Avatar, Level, Notice } from '@/components/ui/Misc'
 import { IconCheck } from '@/components/ui/icons'
 import { VisibiliteProfs } from '@/components/relation/MiseEnRelation'
 import { useAuthenticatedSession } from '@/state/session'
-import { useOrdinateur } from '@/state/useOrdinateur'
+import { useEcranLarge } from '@/state/useEcran'
 import { repository, RepositoryError } from '@/data'
 import { telechargerJson } from '@/lib/telecharger'
 import { SCHOOL_LEVELS, type SchoolLevel } from '@/types/content'
@@ -41,7 +41,7 @@ type Onglet = 'progres' | 'reglages'
 
 export default function ProfilePage() {
   const { session } = useAuthenticatedSession()
-  const ordinateur = useOrdinateur()
+  const ordinateur = useEcranLarge()
   const [parametres, setParametres] = useSearchParams()
   const { profile } = session
   const isStudent = profile.role === 'eleve'
