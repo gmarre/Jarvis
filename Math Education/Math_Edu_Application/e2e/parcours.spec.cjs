@@ -282,7 +282,8 @@ test('eleve : l ambiance dans Profil, gardee sur le compte ; plus de reglage en 
   await expect(page.getByRole('link', { name: 'Go', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Apparence' })).toHaveCount(0)
 
-  await page.goto('/profil')
+  // L'ambiance est dans « Mes réglages » (C18) ; sur ordinateur, la colonne de droite.
+  await page.goto('/profil?onglet=reglages')
   await page.getByRole('button', { name: /^Nuit/ }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'nuit')
 
@@ -361,7 +362,7 @@ test('eleve : annuaire des professeurs, proposition recue puis acceptee', async 
   await expect(page).toHaveURL(/\/travail/)
 
   // Lea est visible des professeurs (accord du parent donne en demonstration).
-  await page.goto('/profil')
+  await page.goto('/profil?onglet=reglages')
   await expect(page.getByRole('switch', { name: 'Visible des professeurs' })).toHaveAttribute('aria-checked', 'true')
 
   // Un professeur lui propose un suivi : elle l'accepte.

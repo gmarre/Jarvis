@@ -9,7 +9,7 @@
 //
 // Module pur : l'index se construit a partir du contenu passe en argument.
 
-import type { Flashcard, Mindmap, Skill } from '@/types/content'
+import type { Flashcard, Mindmap, Skill, SuperExercise } from '@/types/content'
 
 /** Lettres sans accents, en minuscules, formules a plat, ponctuation en espaces. */
 export function normaliser(texte: string): string {
@@ -39,6 +39,8 @@ export interface IndexRecherche {
   competences: Entree<Skill>[]
   cartes: Entree<Mindmap>[]
   defis: Entree<Flashcard>[]
+  /** Grands problemes (Cartable, sprint C18) ; vide quand l'appelant ne les donne pas. */
+  grands: Entree<SuperExercise>[]
 }
 
 /** Le texte d'une carte mentale sans sa syntaxe Markdown. */
@@ -46,7 +48,12 @@ function texteDeLaCarte(markdown: string): string {
   return markdown.replace(/^\s*(#+|[-*+]|\d+\.)\s+/gm, ' ')
 }
 
-export function construireIndex(contenu: { skills: Skill[]; mindmaps: Mindmap[]; flashcards: Flashcard[] }): IndexRecherche {
+export function construireIndex(contenu: {
+  skills: Skill[]
+  mindmaps: Mindmap[]
+  flashcards: Flashcard[]
+  superExercises?: SuperExercise[]
+}): IndexRecherche {
   return {
     competences: contenu.skills.map((s) => ({
       objet: s,
@@ -70,6 +77,15 @@ export function construireIndex(contenu: { skills: Skill[]; mindmaps: Mindmap[];
         { texte: normaliser(f.verso), poids: 2 },
       ],
     })),
+    // Le titre d'abord ; l'enonce commun ensuite, pour « le memo des inverses »
+    // comme pour « inverse ».
+    grands: (contenu.superExercises ?? []).map((sx) => ({
+      objet: sx,
+      champs: [
+        { texte: normaliser(sx.title), poids: 6 },
+        { texte: normaliser(sx.contexte), poids: 1 },
+      ],
+    })),
   }
 }
 
@@ -82,6 +98,7 @@ export interface Resultats {
   competences: Trouve<Skill>[]
   cartes: Trouve<Mindmap>[]
   defis: Trouve<Flashcard>[]
+  grands: Trouve<SuperExercise>[]
 }
 
 /** Le terme commence un mot du texte (« frac » trouve « fraction », pas « refraction »). */
@@ -129,10 +146,11 @@ export function rechercher(requete: string, index: IndexRecherche): Resultats {
   const termes = normaliser(requete)
     .split(' ')
     .filter((t) => t.length > 0)
-  if (termes.join('').length < 2) return { competences: [], cartes: [], defis: [] }
+  if (termes.join('').length < 2) return { competences: [], cartes: [], defis: [], grands: [] }
   return {
     competences: trier(index.competences, termes, 20),
     cartes: trier(index.cartes, termes, 8),
     defis: trier(index.defis, termes, 12),
+    grands: trier(index.grands, termes, 8),
   }
 }

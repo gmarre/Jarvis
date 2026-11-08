@@ -1,14 +1,16 @@
-import { useCallback, useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
 import { formatDateLong, formatEuros, initials } from '@/lib/format'
 import { ageFrom, estMineur, needsParentalConsent } from '@/lib/age'
 import { ConnexionCard } from '@/components/compte/ConnexionCard'
-import { AmbianceCard } from '@/components/compte/AmbianceCard'
 import { ConsentementNotice } from '@/components/compte/ConsentementNotice'
 import { RythmeCard } from '@/components/compte/RythmeCard'
+import { LigneDeLEleve, MesProgres } from '@/components/profil/MesProgres'
+import { cn } from '@/lib/cn'
 import { travailBloque } from '@/lib/consentement'
 import { palierDe } from '@/lib/palier'
+import { THEMES, themeDe } from '@/lib/themes'
 import { ProfilPublicCard } from '@/components/prof/ProfilPublicCard'
 import type { ModificationEnAttente } from '@/types/domain'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
@@ -19,27 +21,435 @@ import { Avatar, Level, Notice } from '@/components/ui/Misc'
 import { IconCheck } from '@/components/ui/icons'
 import { VisibiliteProfs } from '@/components/relation/MiseEnRelation'
 import { useAuthenticatedSession } from '@/state/session'
+import { useOrdinateur } from '@/state/useOrdinateur'
 import { repository, RepositoryError } from '@/data'
 import { telechargerJson } from '@/lib/telecharger'
-import { useDailyPlan } from '@/state/usePlan'
 import { SCHOOL_LEVELS, type SchoolLevel } from '@/types/content'
 
-// Ecran 3 : profil. Maquettes 1k (desktop, compte rempli) et 1l (mobile,
-// compte neuf en etat vide). Les deux etats vivent dans le meme composant :
-// c'est la donnee qui decide, pas une page separee.
+// Profil (sprint C18, maquettes Profil.dc.html, Profil-2-reglages.dc.html et
+// Ord-Profil.dc.html). Pour l'eleve, deux onglets : « Mes progrès » (toutes
+// les statistiques, decision de Gauthier du 8 novembre 2026) et « Mes
+// réglages ». Sur ordinateur, les progres a gauche et les reglages dans une
+// colonne a droite. Le professeur et le parent n'ont que les reglages.
+//
+// Les reglages sont des lignes, comme la maquette ; chaque ligne ouvre sur
+// place la carte qui existait deja (rythme, connexion, abonnement, donnees...).
+// Aucune fonction du profil d'avant n'est perdue, et aucune ligne n'annonce ce
+// qui n'existe pas.
+
+type Onglet = 'progres' | 'reglages'
 
 export default function ProfilePage() {
-  const {
-    session,
-    updateProfile,
-    modifierProfil,
-    demanderModification,
-    getModificationsEnAttente,
-    signOut,
-    isDemo,
-  } = useAuthenticatedSession()
-  const plan = useDailyPlan()
+  const { session } = useAuthenticatedSession()
+  const ordinateur = useOrdinateur()
+  const [parametres, setParametres] = useSearchParams()
+  const { profile } = session
+  const isStudent = profile.role === 'eleve'
+  // L'onglet vit dans l'adresse (?onglet=reglages) : le retour d'un ecran ouvert
+  // depuis les reglages (abonnement, mes profs) y revient.
+  const onglet: Onglet = parametres.get('onglet') === 'reglages' ? 'reglages' : 'progres'
+  const choisir = (o: Onglet) => setParametres(o === 'progres' ? {} : { onglet: o }, { replace: true })
+
+  if (!isStudent) {
+    return (
+      <AppShell>
+        <PageBody className="max-w-[760px]">
+          <PageHeader title="Mon profil" />
+          <MesReglages />
+        </PageBody>
+      </AppShell>
+    )
+  }
+
+  const prenom = profile.prenom || 'Toi'
+  const avatar = (
+    <Avatar initials={initials(profile.prenom, profile.nom)} size={ordinateur ? 'xl' : 'lg'} tone="accent" />
+  )
+
+  if (ordinateur) {
+    return (
+      <AppShell>
+        <PageBody className="max-w-[1360px]">
+          <div className="flex flex-wrap items-start gap-5">
+            <div className="flex min-w-0 flex-[999_1_640px] flex-col gap-4">
+              <div className="flex items-center gap-3.5">
+                {avatar}
+                <div className="flex flex-col gap-0.5">
+                  <h1 className="font-display text-[26px] font-semibold text-ink">Mes progrès</h1>
+                  <span className="text-[14px] text-ink-subtle">
+                    {prenom}
+                    {profile.niveau_scolaire && (
+                      <>
+                        {' '}· <Level value={profile.niveau_scolaire} />
+                      </>
+                    )}{' '}
+                    · depuis le {formatDateLong(profile.cree_le)}
+                  </span>
+                </div>
+              </div>
+              <ConsentementNotice />
+              <MesProgres ordinateur />
+            </div>
+            <aside aria-label="Mes réglages" className="flex min-w-0 max-w-[340px] flex-[1_1_280px] flex-col gap-3 rounded-panel border border-line bg-surface px-[18px] py-4">
+              <h2 className="text-[16px] font-bold text-ink">Mes réglages</h2>
+              <MesReglages compact />
+            </aside>
+          </div>
+        </PageBody>
+      </AppShell>
+    )
+  }
+
+  return (
+    <AppShell>
+      <PageBody className="flex flex-col gap-3 px-4 py-3.5">
+        <div className="flex items-center gap-3">
+          {avatar}
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <h1 className="truncate text-[18px] font-bold text-ink">{prenom}</h1>
+            <span className="text-[13px] text-ink-subtle">
+              <LigneDeLEleve />
+            </span>
+          </div>
+        </div>
+        <ConsentementNotice />
+        <div role="tablist" aria-label="Mon profil" className="grid grid-cols-2 gap-1 rounded-card bg-muted p-1">
+          {(
+            [
+              ['progres', 'Mes progrès'],
+              ['reglages', 'Mes réglages'],
+            ] as const
+          ).map(([id, nom]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={onglet === id}
+              onClick={() => choisir(id)}
+              className={cn(
+                'min-h-[44px] rounded-[9px] text-[14px] font-semibold transition-colors',
+                onglet === id ? 'bg-surface text-accent-700 shadow-card' : 'text-ink-subtle hover:text-ink',
+              )}
+            >
+              {nom}
+            </button>
+          ))}
+        </div>
+        <div role="tabpanel">{onglet === 'progres' ? <MesProgres ordinateur={false} /> : <MesReglages />}</div>
+      </PageBody>
+    </AppShell>
+  )
+}
+
+// --- Les lignes de reglage ----------------------------------------------------
+
+/**
+ * Une ligne de la maquette : titre, detail, et une action. L'action ouvre la
+ * carte du reglage juste dessous (`panneau`), ou mene a un autre ecran (`lien`).
+ */
+function Ligne({
+  titre,
+  detail,
+  action,
+  ouvert,
+  onBasculer,
+  lien,
+  compact,
+  children,
+}: {
+  titre: string
+  detail?: ReactNode
+  action?: string
+  ouvert?: boolean
+  onBasculer?: () => void
+  lien?: string
+  compact: boolean
+  children?: ReactNode
+}) {
+  const bouton =
+    'min-h-[44px] shrink-0 rounded-[10px] border border-accent-200 bg-surface px-3 text-[13px] font-semibold text-accent-700 hover:bg-accent-50'
+  return (
+    <section
+      aria-label={titre}
+      className={cn(
+        'flex flex-col gap-2.5',
+        compact ? 'border-t border-divider pt-2.5' : 'rounded-card border border-line bg-surface px-3 py-2.5',
+      )}
+    >
+      <div className="flex items-center gap-2.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="text-[14px] font-semibold text-ink">{titre}</span>
+          {detail && <span className="text-[12px] leading-4 text-ink-subtle">{detail}</span>}
+        </div>
+        {lien && action && (
+          <Link to={lien} className={cn(bouton, 'inline-flex items-center')}>
+            {action}
+          </Link>
+        )}
+        {onBasculer && action && (
+          <button type="button" aria-expanded={ouvert} onClick={onBasculer} className={bouton}>
+            {ouvert ? 'Fermer' : action}
+          </button>
+        )}
+      </div>
+      {(ouvert || (!onBasculer && !lien)) && children}
+    </section>
+  )
+}
+
+const NOMS_DES_JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']
+
+function texteDuRythme(rythme: number, jours: number[]): string {
+  const seances = `${rythme} séance${rythme > 1 ? 's' : ''}`
+  if (jours.length === 0) return `${seances} par semaine, jours à choisir`
+  return `${seances} : ${jours.map((j) => NOMS_DES_JOURS[j - 1]).join(', ')}`
+}
+
+function texteDuParent(profile: ReturnType<typeof useAuthenticatedSession>['session']['profile']): string {
+  if (profile.consentement_parental_at) return `Accord donné le ${formatDateLong(profile.consentement_parental_at)}`
+  if (!profile.email_parent) {
+    return needsParentalConsent('eleve', profile.date_naissance ?? '') ? 'Aucun email de parent : il en faut un avant 15 ans' : 'Aucun email de parent'
+  }
+  if (needsParentalConsent('eleve', profile.date_naissance ?? '')) return `Accord attendu de ${profile.email_parent}`
+  return profile.email_parent
+}
+
+type Panneau = 'compte' | 'rythme' | 'parent' | 'connexion' | 'abonnement' | 'donnees' | 'fiche'
+
+function MesReglages({ compact = false }: { compact?: boolean }) {
+  const { session, updateProfile, getModificationsEnAttente, signOut } = useAuthenticatedSession()
   const navigate = useNavigate()
+  const { profile } = session
+  const isStudent = profile.role === 'eleve'
+  const isTeacher = profile.role === 'prof'
+  // Au primaire, l'abonnement, les profs et « visible des professeurs » sont
+  // l'affaire du parent (audit UX, AUDIT_UX.md §5) : l'eleve ne les voit pas.
+  const primaire = palierDe(profile) === 'primaire'
+  const [ouvert, setOuvert] = useState<Panneau | null>(null)
+  const basculer = (p: Panneau) => () => setOuvert((o) => (o === p ? null : p))
+
+  // Demandes soumises au parent, affichees tant qu'il n'a pas tranche.
+  const [enAttente, setEnAttente] = useState<ModificationEnAttente[]>([])
+  const relireEnAttente = useCallback(() => {
+    if (profile.role !== 'eleve') return
+    getModificationsEnAttente()
+      .then(setEnAttente)
+      .catch(() => setEnAttente([]))
+  }, [getModificationsEnAttente, profile.role])
+  useEffect(relireEnAttente, [relireEnAttente])
+
+  const commun = { compact }
+
+  return (
+    <div className={cn('flex flex-col', compact ? 'gap-2.5' : 'gap-2')}>
+      {/* Une demande en attente du parent se voit sans rien ouvrir. */}
+      {enAttente.map((demande) => (
+        <Notice key={demande.id} tone="progress" icon="!">
+          {demande.champ === 'email'
+            ? `Nouvelle adresse ${demande.nouvelle_valeur}`
+            : demande.champ === 'niveau_scolaire'
+              ? `Passage en ${demande.nouvelle_valeur}`
+              : demande.champ === 'visible_profs'
+                ? 'Visible des professeurs'
+                : `Nouvelle date de naissance (${formatDateLong(demande.nouvelle_valeur)})`}{' '}
+          en attente de l'accord de {demande.email_parent}, jusqu'au {formatDateLong(demande.expire_le)}.
+        </Notice>
+      ))}
+
+      <Ligne
+        {...commun}
+        titre="Mon compte"
+        detail={
+          <>
+            {profile.prenom} {profile.nom}
+            {isStudent && profile.niveau_scolaire && (
+              <>
+                {' '}· <Level value={profile.niveau_scolaire} />
+              </>
+            )}
+          </>
+        }
+        action="Modifier"
+        ouvert={ouvert === 'compte'}
+        onBasculer={basculer('compte')}
+      >
+        <MonCompte onDemandeEnvoyee={relireEnAttente} />
+      </Ligne>
+
+      {isStudent && (
+        <Ligne
+          {...commun}
+          titre="Mon rythme et mes rappels"
+          detail={texteDuRythme(profile.rythme_jours, profile.jours_travail)}
+          action="Changer"
+          ouvert={ouvert === 'rythme'}
+          onBasculer={basculer('rythme')}
+        >
+          <RythmeCard />
+        </Ligne>
+      )}
+
+      {isStudent && !primaire && (
+        <Ligne {...commun} titre="Mes profs" detail="Ceux qui te suivent, et vos messages" action="Voir" lien="/mes-profs" />
+      )}
+
+      {isStudent && (
+        <Ligne
+          {...commun}
+          titre="Mon parent"
+          detail={texteDuParent(profile)}
+          action="Voir"
+          ouvert={ouvert === 'parent'}
+          onBasculer={basculer('parent')}
+        >
+          <div className="flex flex-col gap-2.5">
+            <ConsentementNotice afficherConfirme />
+            <p className="text-[12.5px] leading-relaxed text-ink-subtle">
+              Son adresse : {profile.email_parent ?? 'aucune pour l’instant'}. Elle se change dans « Mon compte ».
+            </p>
+            <Button variant="secondary" size="sm" className="self-start" onClick={() => setOuvert('compte')}>
+              Changer son adresse
+            </Button>
+          </div>
+        </Ligne>
+      )}
+
+      {isStudent && !primaire && (
+        <Ligne {...commun} titre="Visible des professeurs">
+          <VisibiliteProfs onDemandeEnvoyee={relireEnAttente} />
+        </Ligne>
+      )}
+
+      <Ligne {...commun} titre="Partage avec mon professeur">
+        <Toggle
+          label="Partager ma progression avec mon professeur"
+          checked={profile.partage_progression_prof}
+          onChange={(value) => updateProfile({ partage_progression_prof: value })}
+        />
+        {/* « Résumé hebdo au parent » reviendra avec son envoi (sprint 4) :
+            un reglage qui n'envoie rien est un texte mensonger (regle 2). */}
+      </Ligne>
+
+      {isTeacher && (
+        <Ligne
+          {...commun}
+          titre="Ma fiche de professeur"
+          detail="Ce que voient les élèves et les parents"
+          action="Modifier"
+          ouvert={ouvert === 'fiche'}
+          onBasculer={basculer('fiche')}
+        >
+          <ProfilPublicCard />
+        </Ligne>
+      )}
+
+      <Ligne
+        {...commun}
+        titre="Connexion"
+        detail={profile.email}
+        action="Changer"
+        ouvert={ouvert === 'connexion'}
+        onBasculer={basculer('connexion')}
+      >
+        <ConnexionCard onDemandeEnvoyee={relireEnAttente} />
+      </Ligne>
+
+      {isStudent && !primaire && (
+        <Ligne
+          {...commun}
+          titre="Abonnement"
+          detail="Pour ton parent. Rien n’est payé pendant la bêta"
+          action="Voir"
+          ouvert={ouvert === 'abonnement'}
+          onBasculer={basculer('abonnement')}
+        >
+          <SubscriptionCard abonnement={profile.abonnement} />
+        </Ligne>
+      )}
+
+      <Ligne
+        {...commun}
+        titre="Mes données"
+        detail="Les télécharger ou supprimer ton compte"
+        action="Gérer"
+        ouvert={ouvert === 'donnees'}
+        onBasculer={basculer('donnees')}
+      >
+        <div>
+          <p className="text-[11.5px] leading-relaxed text-ink-subtle">
+            Données hébergées dans l'Union européenne. Seules les informations nécessaires au suivi pédagogique
+            sont conservées.
+          </p>
+          <DataRights />
+        </div>
+      </Ligne>
+
+      <Ambiances compact={compact} />
+
+      <p className="mt-1 text-[12px] text-ink-subtle">Connecté en tant que {profile.email}.</p>
+      <Button
+        variant="secondary"
+        fullWidth
+        onClick={() => {
+          void signOut()
+          navigate('/connexion')
+        }}
+      >
+        Se déconnecter
+      </Button>
+    </div>
+  )
+}
+
+/**
+ * L'ambiance en pastilles (maquette) : chaque pastille porte la vraie couleur
+ * de son ambiance (data-theme), sans couleur ecrite en dur. Le choix part sur
+ * le compte (migration 0037) : le meme sur le telephone et l'ordinateur.
+ */
+function Ambiances({ compact }: { compact: boolean }) {
+  const { session, updateProfile } = useAuthenticatedSession()
+  const theme = themeDe(session.profile)
+  return (
+    <section
+      aria-label="Ambiance"
+      className={cn('flex flex-col gap-2', compact ? 'border-t border-divider pt-2.5' : 'rounded-card border border-line bg-surface px-3 py-2.5')}
+    >
+      <span className="text-[14px] font-semibold text-ink">Ambiance</span>
+      <ul className={cn('grid gap-1.5', compact ? 'grid-cols-5' : 'grid-cols-5')}>
+        {THEMES.map((t) => {
+          const actif = t.id === theme
+          const court = t.id === 'clair' ? 'Clair' : t.id === 'vif' ? 'Vif' : t.nom
+          return (
+            <li key={t.id}>
+              <button
+                type="button"
+                aria-pressed={actif}
+                aria-label={t.nom}
+                title={t.description}
+                onClick={() => void updateProfile({ theme: t.id })}
+                className={cn(
+                  'flex min-h-[56px] w-full flex-col items-center justify-center gap-1 rounded-card bg-surface px-0.5',
+                  actif ? 'border-2 border-accent' : 'border border-line hover:border-accent-200',
+                )}
+              >
+                <span data-theme={t.id} aria-hidden className="h-[22px] w-[22px] rounded-full bg-accent" />
+                <span className="flex items-center gap-0.5 text-[10px] text-ink-soft">
+                  {court}
+                  {actif && <IconCheck size={10} className="text-accent" />}
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+// --- Mon compte (identite) ------------------------------------------------------
+
+function MonCompte({ onDemandeEnvoyee }: { onDemandeEnvoyee: () => void }) {
+  const { session, updateProfile, modifierProfil, demanderModification, isDemo } = useAuthenticatedSession()
   const { profile } = session
 
   const [editing, setEditing] = useState(false)
@@ -55,29 +465,12 @@ export default function ProfilePage() {
   const [retour, setRetour] = useState<{ ton: 'mastered' | 'progress'; texte: string } | null>(null)
   const [pending, setPending] = useState(false)
 
-  // Demandes soumises au parent, affichees tant qu'il n'a pas tranche.
-  const [enAttente, setEnAttente] = useState<ModificationEnAttente[]>([])
-  const relireEnAttente = useCallback(() => {
-    if (profile.role !== 'eleve') return
-    getModificationsEnAttente()
-      .then(setEnAttente)
-      .catch(() => setEnAttente([]))
-  }, [getModificationsEnAttente, profile.role])
-  useEffect(relireEnAttente, [relireEnAttente])
-
   // Un mineur ne change sa date de naissance qu'avec l'accord de son parent ;
   // la premiere saisie, elle, est libre (migration 0011).
   const mineur = estMineur(profile.date_naissance)
-
   const isTeacher = profile.role === 'prof'
-  // Les blocs scolaires (niveau, consentement parental, progression, abonnement)
-  // ne concernent que l'eleve. Un parent qui ouvre cet ecran ne doit pas se voir
-  // proposer un test de positionnement de mathematiques.
+  // Les blocs scolaires (niveau, consentement parental) ne concernent que l'eleve.
   const isStudent = profile.role === 'eleve'
-  // Au primaire, l'abonnement et « visible des professeurs » sont l'affaire du
-  // parent (audit UX, AUDIT_UX.md §5) : l'eleve ne les voit pas.
-  const primaire = palierDe(profile) === 'primaire'
-  const hasProgress = !plan.needsPlacement
 
   const save = async () => {
     const naissanceChangee = draft.naissance !== (profile.date_naissance ?? '')
@@ -128,7 +521,7 @@ export default function ProfilePage() {
         enAttenteDe.push('de classe')
       }
       if (enAttenteDe.length > 0) {
-        relireEnAttente()
+        onDemandeEnvoyee()
         setRetour({
           ton: 'mastered',
           texte: `Profil enregistré. Le changement ${enAttenteDe.join(' et ')} attend l'accord de ${destinataire}.`,
@@ -148,259 +541,159 @@ export default function ProfilePage() {
   }
 
   return (
-    <AppShell>
-      <PageBody>
-        <PageHeader title="Mon profil" />
+    <Card>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="min-w-0 text-[12.5px] leading-relaxed text-ink-subtle">
+          {isTeacher ? (
+            <>Professeur · inscrit depuis {formatDateLong(profile.cree_le)}</>
+          ) : isStudent && profile.niveau_scolaire ? (
+            <>
+              Élève · <Level value={profile.niveau_scolaire} /> · inscrit depuis {formatDateLong(profile.cree_le)}
+            </>
+          ) : isStudent ? (
+            <span className="text-ink-faint">Niveau scolaire à renseigner</span>
+          ) : (
+            <>Inscrit depuis {formatDateLong(profile.cree_le)}</>
+          )}
+        </p>
+        {!editing && (
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              setDraft(brouillonDe())
+              setErreurs({})
+              setRetour(null)
+              setEditing(true)
+            }}
+          >
+            Modifier
+          </Button>
+        )}
+      </div>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          <div className="flex flex-col gap-5">
-            {/* Identite */}
-            <Card>
-              <div className="mb-6 flex items-center gap-4">
-                <Avatar
-                  initials={hasProgress || isTeacher ? initials(profile.prenom, profile.nom) : '?'}
-                  size="xl"
-                  tone={hasProgress || isTeacher ? 'accent' : 'neutral'}
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="break-words font-display text-xl font-medium leading-tight text-ink">
-                    {profile.prenom} {profile.nom}
-                  </p>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-ink-subtle">
-                    {isTeacher ? (
-                      <>Professeur · inscrit depuis {formatDateLong(profile.cree_le)}</>
-                    ) : profile.niveau_scolaire ? (
-                      <>
-                        Élève · <Level value={profile.niveau_scolaire} /> · inscrit depuis{' '}
-                        {formatDateLong(profile.cree_le)}
-                      </>
-                    ) : (
-                      <span className="text-ink-faint">Niveau scolaire à renseigner</span>
-                    )}
-                  </p>
-                </div>
-                {!editing && (
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => {
-                      setDraft(brouillonDe())
-                      setErreurs({})
-                      setRetour(null)
-                      setEditing(true)
-                    }}
-                  >
-                    Modifier
-                  </Button>
-                )}
-              </div>
-
-              {editing ? (
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="Prénom" htmlFor="p-prenom" error={erreurs.prenom}>
-                    <TextInput
-                      id="p-prenom"
-                      value={draft.prenom}
-                      onChange={(e) => setDraft({ ...draft, prenom: e.target.value })}
-                    />
-                  </Field>
-                  <Field label="Nom" htmlFor="p-nom" error={erreurs.nom}>
-                    <TextInput
-                      id="p-nom"
-                      autoComplete="family-name"
-                      value={draft.nom}
-                      onChange={(e) => setDraft({ ...draft, nom: e.target.value })}
-                    />
-                  </Field>
-                  {isStudent && (
-                    <Field label="Niveau scolaire" htmlFor="p-niveau">
-                      <Select
-                        id="p-niveau"
-                        value={draft.niveau}
-                        onChange={(e) => setDraft({ ...draft, niveau: e.target.value })}
-                      >
-                        <option value="">Choisir…</option>
-                        {SCHOOL_LEVELS.map((level) => (
-                          <option key={level} value={level}>
-                            {level}
-                          </option>
-                        ))}
-                      </Select>
-                    </Field>
-                  )}
-                  {isStudent && (
-                    <Field
-                      label="Date de naissance"
-                      htmlFor="p-naissance"
-                      hint={mineur ? "Un changement attendra l'accord de ton parent." : undefined}
-                      error={erreurs.naissance}
-                    >
-                      <TextInput
-                        id="p-naissance"
-                        type="date"
-                        autoComplete="bday"
-                        value={draft.naissance}
-                        onChange={(e) => setDraft({ ...draft, naissance: e.target.value })}
-                      />
-                    </Field>
-                  )}
-                  {isStudent && (
-                    <Field
-                      label="Email du parent"
-                      htmlFor="p-parent"
-                      hint={
-                        travailBloque(profile)
-                          ? 'Ton parent a refusé : son adresse ne peut plus changer.'
-                          : 'Obligatoire avant 15 ans. Le changer redemande son accord.'
-                      }
-                      error={erreurs.emailParent}
-                    >
-                      <TextInput
-                        id="p-parent"
-                        type="email"
-                        readOnly={travailBloque(profile)}
-                        value={draft.emailParent}
-                        onChange={(e) => setDraft({ ...draft, emailParent: e.target.value })}
-                      />
-                    </Field>
-                  )}
-                  {retour && (
-                    <Notice tone={retour.ton} className="sm:col-span-2">
-                      {retour.texte}
-                    </Notice>
-                  )}
-                  <div className="flex gap-2.5 sm:col-span-2">
-                    <Button onClick={() => void save()} disabled={pending}>
-                      {pending ? 'Un instant…' : 'Enregistrer'}
-                    </Button>
-                    <Button variant="secondary" onClick={() => setEditing(false)} disabled={pending}>
-                      Annuler
-                    </Button>
-                  </div>
-                </div>
-              ) : (
-                <dl className="grid gap-4 sm:grid-cols-2">
-                  <ReadOnlyField label="Prénom" value={profile.prenom} />
-                  <ReadOnlyField label="Nom" value={profile.nom || 'À renseigner'} muted={!profile.nom} />
-                  {isStudent && (
-                    <ReadOnlyField
-                      label="Niveau scolaire"
-                      value={profile.niveau_scolaire ?? 'À renseigner'}
-                      muted={!profile.niveau_scolaire}
-                    />
-                  )}
-                  {isStudent && (
-                    <ReadOnlyField
-                      label="Date de naissance"
-                      value={
-                        profile.date_naissance
-                          ? formatDateLong(profile.date_naissance)
-                          : 'À renseigner'
-                      }
-                      muted={!profile.date_naissance}
-                    />
-                  )}
-                  {isStudent && (
-                    <ReadOnlyField
-                      label="Email du parent"
-                      value={profile.email_parent ?? 'À renseigner'}
-                      muted={!profile.email_parent}
-                    />
-                  )}
-                </dl>
-              )}
-
-              {!editing && retour && (
-                <Notice tone={retour.ton} className="mt-5">
-                  {retour.texte}
-                </Notice>
-              )}
-
-              {enAttente.map((demande) => (
-                <Notice key={demande.id} tone="progress" icon="!" className="mt-5">
-                  {demande.champ === 'email'
-                    ? `Nouvelle adresse ${demande.nouvelle_valeur}`
-                    : demande.champ === 'niveau_scolaire'
-                      ? `Passage en ${demande.nouvelle_valeur}`
-                      : demande.champ === 'visible_profs'
-                        ? 'Visible des professeurs'
-                        : `Nouvelle date de naissance (${formatDateLong(demande.nouvelle_valeur)})`}{' '}
-                  en attente de l'accord de {demande.email_parent}, jusqu'au{' '}
-                  {formatDateLong(demande.expire_le)}.
-                </Notice>
-              ))}
-
-              <ConsentementNotice className="mt-5" afficherConfirme />
-              {/* Raccourci de recette, mode demonstration uniquement. Contre la
-                  vraie base, un trigger refuse cette ecriture : un mineur ne doit
-                  pas pouvoir se confirmer a lui-meme l'accord de son parent. */}
-              {isDemo && isStudent && !profile.consentement_parental_at && profile.email_parent && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    updateProfile({ consentement_parental_at: new Date().toISOString() })
-                  }
-                  className="mt-2 min-h-[44px] text-[12px] font-semibold text-ink-subtle underline underline-offset-2"
-                >
-                  Simuler la confirmation du parent (démo)
-                </button>
-              )}
-            </Card>
-
-            {/* « Où j'en suis » est retire : le bandeau des domaines de /travail
-                le dit deja (audit UX, C12). L'ambiance, elle, quitte l'en-tete. */}
-            <AmbianceCard />
-          </div>
-
-          <div className="flex flex-col gap-5">
-            {isStudent && !primaire && <SubscriptionCard abonnement={profile.abonnement} />}
-
-            {isStudent && <RythmeCard />}
-            {profile.role === 'prof' && <ProfilPublicCard />}
-
-            <ConnexionCard onDemandeEnvoyee={relireEnAttente} />
-
-            <Card>
-              <CardTitle>Données &amp; confidentialité</CardTitle>
-              <div className="flex flex-col divide-y divide-divider">
-                <Toggle
-                  label="Partager ma progression avec mon professeur"
-                  checked={profile.partage_progression_prof}
-                  onChange={(value) => updateProfile({ partage_progression_prof: value })}
-                />
-                {isStudent && !primaire && <VisibiliteProfs onDemandeEnvoyee={relireEnAttente} />}
-                {/* « Résumé hebdo au parent » reviendra avec son envoi (sprint 4) :
-                    un reglage qui n'envoie rien est un texte mensonger (regle 2).
-                    Les rappels par email sont dans la carte « Mon rythme ». */}
-              </div>
-
-              <p className="mt-4 text-[11px] leading-relaxed text-ink-faint">
-                Données hébergées dans l'Union européenne. Seules les informations nécessaires au
-                suivi pédagogique sont conservées.
-              </p>
-
-              <DataRights />
-            </Card>
-
-            <Card tone="flat">
-              <p className="mb-3 text-[12.5px] leading-relaxed text-ink-subtle">
-                Connecté en tant que {profile.email}.
-              </p>
-              <Button
-                variant="secondary"
-                fullWidth
-                onClick={() => {
-                  void signOut()
-                  navigate('/connexion')
-                }}
-              >
-                Se déconnecter
-              </Button>
-            </Card>
+      {editing ? (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Prénom" htmlFor="p-prenom" error={erreurs.prenom}>
+            <TextInput id="p-prenom" value={draft.prenom} onChange={(e) => setDraft({ ...draft, prenom: e.target.value })} />
+          </Field>
+          <Field label="Nom" htmlFor="p-nom" error={erreurs.nom}>
+            <TextInput
+              id="p-nom"
+              autoComplete="family-name"
+              value={draft.nom}
+              onChange={(e) => setDraft({ ...draft, nom: e.target.value })}
+            />
+          </Field>
+          {isStudent && (
+            <Field label="Niveau scolaire" htmlFor="p-niveau">
+              <Select id="p-niveau" value={draft.niveau} onChange={(e) => setDraft({ ...draft, niveau: e.target.value })}>
+                <option value="">Choisir…</option>
+                {SCHOOL_LEVELS.map((level) => (
+                  <option key={level} value={level}>
+                    {level}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          )}
+          {isStudent && (
+            <Field
+              label="Date de naissance"
+              htmlFor="p-naissance"
+              hint={mineur ? "Un changement attendra l'accord de ton parent." : undefined}
+              error={erreurs.naissance}
+            >
+              <TextInput
+                id="p-naissance"
+                type="date"
+                autoComplete="bday"
+                value={draft.naissance}
+                onChange={(e) => setDraft({ ...draft, naissance: e.target.value })}
+              />
+            </Field>
+          )}
+          {isStudent && (
+            <Field
+              label="Email du parent"
+              htmlFor="p-parent"
+              hint={
+                travailBloque(profile)
+                  ? 'Ton parent a refusé : son adresse ne peut plus changer.'
+                  : 'Obligatoire avant 15 ans. Le changer redemande son accord.'
+              }
+              error={erreurs.emailParent}
+            >
+              <TextInput
+                id="p-parent"
+                type="email"
+                readOnly={travailBloque(profile)}
+                value={draft.emailParent}
+                onChange={(e) => setDraft({ ...draft, emailParent: e.target.value })}
+              />
+            </Field>
+          )}
+          {retour && (
+            <Notice tone={retour.ton} className="sm:col-span-2">
+              {retour.texte}
+            </Notice>
+          )}
+          <div className="flex gap-2.5 sm:col-span-2">
+            <Button onClick={() => void save()} disabled={pending}>
+              {pending ? 'Un instant…' : 'Enregistrer'}
+            </Button>
+            <Button variant="secondary" onClick={() => setEditing(false)} disabled={pending}>
+              Annuler
+            </Button>
           </div>
         </div>
-      </PageBody>
-    </AppShell>
+      ) : (
+        <dl className="grid gap-4 sm:grid-cols-2">
+          <ReadOnlyField label="Prénom" value={profile.prenom} />
+          <ReadOnlyField label="Nom" value={profile.nom || 'À renseigner'} muted={!profile.nom} />
+          {isStudent && (
+            <ReadOnlyField
+              label="Niveau scolaire"
+              value={profile.niveau_scolaire ?? 'À renseigner'}
+              muted={!profile.niveau_scolaire}
+            />
+          )}
+          {isStudent && (
+            <ReadOnlyField
+              label="Date de naissance"
+              value={profile.date_naissance ? formatDateLong(profile.date_naissance) : 'À renseigner'}
+              muted={!profile.date_naissance}
+            />
+          )}
+          {isStudent && (
+            <ReadOnlyField
+              label="Email du parent"
+              value={profile.email_parent ?? 'À renseigner'}
+              muted={!profile.email_parent}
+            />
+          )}
+        </dl>
+      )}
+
+      {!editing && retour && (
+        <Notice tone={retour.ton} className="mt-5">
+          {retour.texte}
+        </Notice>
+      )}
+
+      {/* Raccourci de recette, mode demonstration uniquement. Contre la
+          vraie base, un trigger refuse cette ecriture : un mineur ne doit
+          pas pouvoir se confirmer a lui-meme l'accord de son parent. */}
+      {isDemo && isStudent && !profile.consentement_parental_at && profile.email_parent && (
+        <button
+          type="button"
+          onClick={() => updateProfile({ consentement_parental_at: new Date().toISOString() })}
+          className="mt-2 min-h-[44px] text-[12px] font-semibold text-ink-subtle underline underline-offset-2"
+        >
+          Simuler la confirmation du parent (démo)
+        </button>
+      )}
+    </Card>
   )
 }
 
