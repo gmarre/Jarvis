@@ -24,6 +24,8 @@ const GoPage = lazy(() => import('@/pages/GoPage'))
 const RythmePage = lazy(() => import('@/pages/RythmePage'))
 const TestControlePage = lazy(() => import('@/pages/TestControlePage'))
 const PathPage = lazy(() => import('@/pages/PathPage'))
+const GraphePage = lazy(() => import('@/pages/GraphePage'))
+const ComprendrePage = lazy(() => import('@/pages/ComprendrePage'))
 const MindmapPage = lazy(() => import('@/pages/MindmapPage'))
 const MindmapListPage = lazy(() => import('@/pages/MindmapListPage'))
 const ExercisePage = lazy(() => import('@/pages/ExercisePage'))
@@ -229,6 +231,31 @@ export default function App() {
           element={
             <RequireAuth roles={ELEVE}>
               <PathPage />
+            </RequireAuth>
+          }
+        />
+        {/* Graphe par domaine et Comprendre ma revision (sprint C17). */}
+        <Route
+          path="/graphe"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <GraphePage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/graphe/:domaine"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <GraphePage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/comprendre"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <ComprendrePage />
             </RequireAuth>
           }
         />

@@ -143,9 +143,15 @@ interface AppShellProps {
   railTop?: ReactNode
   /** Encart cale en bas du rail lateral (serie de jours, rappel). */
   railBottom?: ReactNode
+  /**
+   * Ecran plein au telephone, sans en-tete ni barre d'onglets : l'ecran porte
+   * son propre en-tete avec un retour (graphe d'un domaine, Comprendre ma
+   * revision ; maquettes C13). Rien ne change sur ordinateur.
+   */
+  pleinEcranMobile?: boolean
 }
 
-export function AppShell({ children, railTop, railBottom }: AppShellProps) {
+export function AppShell({ children, railTop, railBottom, pleinEcranMobile = false }: AppShellProps) {
   const { session } = useSession()
   const location = useLocation()
   const profile = session?.profile
@@ -195,16 +201,19 @@ export function AppShell({ children, railTop, railBottom }: AppShellProps) {
         {/* En-tete mobile, reduit au logo (audit UX, sprint C12) : l'ambiance
             est dans Profil, la recherche en tete de Lecons, le profil a son
             onglet ; la palette, le badge de classe et l'avatar sont retires. */}
-        <header className="flex items-center border-b border-nav-line bg-nav px-5 py-3 lg:hidden">
+        <header className={cn('flex items-center border-b border-nav-line bg-nav px-5 py-3 lg:hidden', pleinEcranMobile && 'hidden')}>
           <Wordmark surNav className="text-base" />
         </header>
 
-        <main className="flex-1 pb-[86px] lg:pb-0">{children}</main>
+        <main className={cn('flex-1 lg:pb-0', !pleinEcranMobile && 'pb-[86px]')}>{children}</main>
 
         {/* Barre du bas, mobile uniquement */}
         <nav
           aria-label="Navigation principale"
-          className="fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-nav-line bg-nav px-2 pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5 lg:hidden"
+          className={cn(
+            'fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-nav-line bg-nav px-2 pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5 lg:hidden',
+            pleinEcranMobile && 'hidden',
+          )}
         >
           {nav.map((item) => {
             const isActive = current?.to === item.to

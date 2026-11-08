@@ -66,6 +66,13 @@ const PAIRES: [texte: string, fond: string][] = [
   ['progress-900', 'progress-50'],
   ['wrong-600', 'surface'],
   ['wrong-600', 'wrong-50'],
+  // Graphe par domaine (C17) : titres « Il faut d'abord » en orange sur la
+  // surface ; sur la pastille orange pale, le texte reste a l'encre (l'orange
+  // y tombe a 4,4 en Vif et colore). « Autre domaine » s'ecrit sur sa pastille.
+  ['racine', 'surface'],
+  ['ink', 'racine-50'],
+  ['lien', 'lien-50'],
+  ['lien', 'surface'],
 ]
 
 describe('styles/themes.css', () => {

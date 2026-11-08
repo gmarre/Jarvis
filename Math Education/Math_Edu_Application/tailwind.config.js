@@ -111,6 +111,12 @@ export default {
           50: v('racine-50'),
           DEFAULT: v('racine'),
         },
+        // Graphe par domaine (sprint C17) : un prerequis pris dans un autre
+        // domaine, pastille « +N » et liste « Voir en Calcul ».
+        lien: {
+          50: v('lien-50'),
+          DEFAULT: v('lien'),
+        },
         sol: {
           haut: v('sol-haut'),
           bas: v('sol-bas'),
