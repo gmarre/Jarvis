@@ -27,6 +27,9 @@ export type FormeAttendue =
   | 'equation'
   | 'inegalite'
   | 'solutions'
+  // Lycee (sprint L0b) : « ]-∞ ; 3] ∪ [5 ; +∞[ » et « (2 ; -3) ».
+  | 'intervalle'
+  | 'coordonnees'
 
 export interface ReponseAttendue {
   value: string | number | boolean
@@ -365,9 +368,59 @@ type Noeud =
   | { t: 'var'; nom: string }
   | { t: 'neg'; e: Noeud }
   | { t: 'racine'; e: Noeud }
+  // Lycee (sprint L0b) : ln, exp, sin, cos, tan, et la factorielle n!.
+  | { t: 'fn'; f: NomDeFonction; e: Noeud }
+  | { t: '!'; e: Noeud }
   | { t: '+' | '-' | '*' | '/' | '^'; g: Noeud; d: Noeud }
 
 const RACINE = car(0x221a)
+const INFINI = car(0x221e)
+const UNION = car(0x222a)
+const APPARTIENT = car(0x2208)
+const REELS = car(0x211d)
+
+// Fonctions du lycee. Chaque nom devient un signe a part (zone privee
+// d'Unicode) avant la lecture : sans cela, « exp » se lirait e × x × p, et le
+// x de « exp » deviendrait un signe fois dans un calcul numerique.
+type NomDeFonction = 'ln' | 'exp' | 'sin' | 'cos' | 'tan'
+const FONCTIONS: { nom: NomDeFonction; signe: string; calcul: (v: number) => number }[] = [
+  { nom: 'exp', signe: car(0xe001), calcul: Math.exp },
+  { nom: 'ln', signe: car(0xe002), calcul: Math.log },
+  { nom: 'sin', signe: car(0xe003), calcul: Math.sin },
+  { nom: 'cos', signe: car(0xe004), calcul: Math.cos },
+  { nom: 'tan', signe: car(0xe005), calcul: Math.tan },
+]
+
+/**
+ * Gamma de Lanczos : n! vaut Γ(n + 1). Les valeurs d'essai ne sont pas
+ * entieres (-1,5 ; 0,25…), il faut donc une factorielle definie partout pour
+ * comparer « (n + 1)! » et « (n + 1) × n! ». Exacte a 1e-13 pres.
+ */
+function gamma(z: number): number {
+  if (z < 0.5) return Math.PI / (Math.sin(Math.PI * z) * gamma(1 - z))
+  const g = 7
+  const c = [
+    0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059,
+    12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7,
+  ]
+  const x = z - 1
+  let a = c[0]
+  for (let k = 1; k < g + 2; k++) a += c[k] / (x + k)
+  const t = x + g + 0.5
+  return Math.sqrt(2 * Math.PI) * Math.pow(t, x + 0.5) * Math.exp(-t) * a
+}
+
+/** Factorielle : exacte pour un entier (5! = 120 sans arrondi), Γ(v + 1) sinon. */
+function factorielle(v: number): number {
+  // Γ n'est pas definie aux entiers negatifs : (-1)! n'existe pas.
+  if (Number.isInteger(v) && v < 0) return NaN
+  if (Number.isInteger(v) && v <= 170) {
+    let r = 1
+    for (let k = 2; k <= v; k++) r *= k
+    return r
+  }
+  return gamma(v + 1)
+}
 const PLUS_OU_MOINS = car(0xb1)
 const ENSEMBLE_VIDE = car(0x2205)
 const INFERIEUR_OU_EGAL = [car(0x2264), car(0x2a7d)]
@@ -414,11 +467,26 @@ function texteAlgebrique(raw: string): string {
  * signe fois (calcul numerique : « (7 + 5) x 3 »).
  */
 function lireExpression(texte: string, variables: string[]): Noeud | null {
-  const s = variables.includes('x') ? texte : texte.replace(/x/g, '*')
+  // Un nom de fonction fait entierement de lettres de l'expression reste un
+  // produit : avec les lettres t, a et n, « tan » vaut t × a × n.
+  let avecFonctions = texte
+  for (const f of FONCTIONS) {
+    if (![...f.nom].every((l) => variables.includes(l))) avecFonctions = avecFonctions.split(f.nom).join(f.signe)
+  }
+  const s = variables.includes('x') ? avecFonctions : avecFonctions.replace(/x/g, '*')
+  // e est la constante d'Euler, sauf si c'est une lettre de l'expression.
+  const constanteE = !variables.includes('e')
+  const fonctionDe = (c: string | undefined) => FONCTIONS.find((f) => f.signe === c)
   let i = 0
   const voir = (): string | undefined => s[i]
   const debutFacteur = (c: string | undefined) =>
-    c !== undefined && (/[\d(]/.test(c) || c === RACINE || c === PI || variables.includes(c))
+    c !== undefined &&
+    (/[\d(]/.test(c) ||
+      c === RACINE ||
+      c === PI ||
+      (constanteE && c === 'e') ||
+      fonctionDe(c) !== undefined ||
+      variables.includes(c))
 
   function primaire(): Noeud | null {
     const c = voir()
@@ -427,6 +495,17 @@ function lireExpression(texte: string, variables: string[]): Noeud | null {
     if (c === PI) {
       i += 1
       return { t: 'num', v: Math.PI }
+    }
+    if (constanteE && c === 'e') {
+      i += 1
+      return { t: 'num', v: Math.E }
+    }
+    const fonction = fonctionDe(c)
+    if (fonction) {
+      // « ln x », « ln(2x) », « e^x » : l'argument se lit comme celui de √.
+      i += 1
+      const e = puissance()
+      return e ? { t: 'fn', f: fonction.nom, e } : null
     }
     if (/\d/.test(c)) {
       const m = /^\d+(?:\.\d+)?/.exec(s.slice(i)) as RegExpExecArray
@@ -453,7 +532,12 @@ function lireExpression(texte: string, variables: string[]): Noeud | null {
   }
 
   function puissance(): Noeud | null {
-    const base = primaire()
+    let base = primaire()
+    // « n! », « (n + 1)! » : la factorielle se lit avant l'exposant.
+    while (base && voir() === '!') {
+      i += 1
+      base = { t: '!', e: base }
+    }
     if (!base || voir() !== '^') return base
     i += 1
     let negatif = false
@@ -528,6 +612,12 @@ function evaluer(n: Noeud, valeurs: Record<string, number>): number {
       return -evaluer(n.e, valeurs)
     case 'racine':
       return Math.sqrt(evaluer(n.e, valeurs))
+    case 'fn': {
+      const f = FONCTIONS.find((g) => g.nom === n.f) as (typeof FONCTIONS)[number]
+      return f.calcul(evaluer(n.e, valeurs))
+    }
+    case '!':
+      return factorielle(evaluer(n.e, valeurs))
     case '+':
       return evaluer(n.g, valeurs) + evaluer(n.d, valeurs)
     case '-':
@@ -558,7 +648,10 @@ function equivalentes(a: Noeud, b: Noeud, variables: string[], signe = 1): boole
     })
     const va = evaluer(a, valeurs)
     const vb = signe * evaluer(b, valeurs)
-    if (!Number.isFinite(va) && !Number.isFinite(vb)) continue
+    // Un point ou l'une des ecritures n'est pas definie ne tranche pas :
+    // (n + 1)! et (n + 1) × n! different en n = -1, ou (-1)! n'existe pas
+    // (lycee, L0b). Il faut toujours quatre points ou les deux se calculent.
+    if (!Number.isFinite(va) || !Number.isFinite(vb)) continue
     if (!egaux(va, vb)) return false
     essais += 1
   }
@@ -573,6 +666,8 @@ function lettresDe(n: Noeud): Set<string> {
       return new Set([n.nom])
     case 'neg':
     case 'racine':
+    case 'fn':
+    case '!':
       return lettresDe(n.e)
     default:
       return new Set([...lettresDe(n.g), ...lettresDe(n.d)])
@@ -587,6 +682,8 @@ function nombresDe(n: Noeud): number[] {
       return []
     case 'neg':
     case 'racine':
+    case 'fn':
+    case '!':
       return nombresDe(n.e)
     default:
       return [...nombresDe(n.g), ...nombresDe(n.d)]
@@ -843,8 +940,13 @@ function lireSolutions(texte: string): number[] | null {
  */
 function sansNom(raw: string, forme: FormeAttendue, variables: string[]): string {
   if (forme === 'equation' || forme === 'inegalite' || forme === 'solutions') return raw
+  if (forme === 'intervalle' || forme === 'coordonnees') return raw
+  // Lycee : « f'(x) = », « F(x) = » (primes comprises) et « u_n = », « u_{n+1} »
+  // non : seul l'indice simple, lettre de l'expression, est retire.
+  const suite = raw.match(/^\s*\p{L}\s*_\s*\{?\s*(\p{L})\s*\}?\s*=\s*([^=]+)$/u)
+  if (suite) return variables.includes(suite[1].toLowerCase()) ? suite[2] : raw
   const fonction =
-    raw.match(/^\s*\p{L}\s*\(\s*(\p{L})\s*\)\s*=\s*([^=]+)$/u) ??
+    raw.match(/^\s*\p{L}['’]*\s*\(\s*(\p{L})\s*\)\s*=\s*([^=]+)$/u) ??
     raw.match(/^\s*(\p{L})\s*(?:↦|→|\|->|->)\s*([^=]+)$/u)
   if (fonction) return variables.includes(fonction[1].toLowerCase()) ? fonction[2] : raw
   const m = raw.match(/^\s*(\p{L}+)\s*=\s*([^=]+)$/u)
@@ -874,8 +976,132 @@ function sansUnite(raw: string, unit: string | null | undefined): string {
   return raw
 }
 
+// =============================================================================
+// Lycee (sprint L0b) : infini, intervalles, coordonnees
+// =============================================================================
+
+/** Ecriture ramenee a l'ASCII pour l'infini, les intervalles et les coordonnees. */
+function texteLycee(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(DIACRITIQUES, '')
+    .replace(MOINS_VARIANTS, '-')
+    .replace(/[’‘`]/g, "'")
+    .replace(ESPACES_SPECIALES, ' ')
+    // « plus l'infini », « +infini », « +inf », « + ∞ » : tous valent +∞.
+    .replace(/\b(plus|moins)\s*l'?\s*infini/g, (_, signe) => (signe === 'plus' ? '+' : '-') + INFINI)
+    .replace(/infini|\binf\b/g, INFINI)
+    .replace(/\s+/g, '')
+}
+
+/** +1 pour +∞ (ou ∞ seul, ecriture frequente), -1 pour -∞, null sinon. */
+function signeInfini(texte: string): 1 | -1 | null {
+  if (texte === INFINI || texte === '+' + INFINI) return 1
+  if (texte === '-' + INFINI) return -1
+  return null
+}
+
+/** Valeur d'une borne ou d'une coordonnee : ±∞, ou une expression sans lettre. */
+function valeurDe(texte: string): number | null {
+  const infini = signeInfini(texte)
+  if (infini !== null) return infini * Infinity
+  const n = lireExpression(texteAlgebrique(texte), [])
+  if (!n) return null
+  const v = evaluer(n, {})
+  return Number.isFinite(v) ? v : null
+}
+
+/**
+ * « 2 ; 5 », « 2,5 ; 3 », « 2, 5 » : deux morceaux ou plus. Le point-virgule
+ * separe toujours ; sans lui, la virgule separe, comme sur les calculatrices,
+ * et un decimal s'ecrit alors avec un point.
+ */
+function morceaux(texte: string): string[] {
+  return texte.includes(';') ? texte.split(';') : texte.split(',')
+}
+
+interface Intervalle {
+  gauche: number
+  droite: number
+  gaucheFermee: boolean
+  droiteFermee: boolean
+}
+
+/**
+ * « ]-∞ ; 3] ∪ [5 ; +∞[ », « x ∈ [2 ; 5[ », « S = ∅ », « ℝ » : la liste des
+ * intervalles, triee. Null si l'ecriture n'est pas lisible, ou fausse en
+ * elle-meme (crochet ferme sur l'infini, bornes dans le desordre).
+ */
+function lireIntervalles(raw: string): Intervalle[] | null {
+  let texte = texteLycee(raw)
+    .replace(new RegExp(`^[a-z](?:_?[a-z])?(?:=|${APPARTIENT})`), '')
+    .replace(/^s=/, '')
+  if (texte === ENSEMBLE_VIDE || texte === '{}' || texte === 'ensemblevide') return []
+  if (texte === REELS || texte === 'r') texte = `]-${INFINI};+${INFINI}[`
+  // « ∪ », ou la lettre u tapee entre deux crochets.
+  const parties = texte.split(new RegExp(`${UNION}|(?<=[\\[\\]])u(?=[\\[\\]])`))
+  const liste: Intervalle[] = []
+  for (const partie of parties) {
+    const m = /^([[\]])(.+)([[\]])$/.exec(partie)
+    if (!m) return null
+    const bornes = morceaux(m[2])
+    if (bornes.length !== 2) return null
+    const [gauche, droite] = bornes.map(valeurDe)
+    if (gauche === null || droite === null || gauche >= droite) return null
+    const intervalle = { gauche, droite, gaucheFermee: m[1] === '[', droiteFermee: m[3] === ']' }
+    if ((intervalle.gaucheFermee && !Number.isFinite(gauche)) || (intervalle.droiteFermee && !Number.isFinite(droite))) {
+      return null
+    }
+    liste.push(intervalle)
+  }
+  return liste.sort((a, b) => a.gauche - b.gauche)
+}
+
+/** Deux bornes egales : la meme infinie, ou deux nombres proches. */
+function memeBorne(a: number, b: number, tolerance: number): boolean {
+  return Number.isFinite(a) || Number.isFinite(b) ? egaux(a, b, tolerance) : a === b
+}
+
+/**
+ * « (2 ; -3) », « A(2 ; -3) », « A = (1/2 ; √3) », « u(1 ; 0 ; 2) » : les
+ * coordonnees, dans l'ordre. Les crochets ou le nom du point sont facultatifs.
+ */
+function lireCoordonnees(raw: string): number[] | null {
+  const texte = texteLycee(raw)
+    .replace(/^[a-z]{1,2}'?(?:=(?=\())?/, '')
+    .replace(/^\((.*)\)$/, '$1')
+  const valeurs = morceaux(texte).map(valeurDe)
+  if (valeurs.length < 2 || valeurs.some((v) => v === null || !Number.isFinite(v))) return null
+  return valeurs as number[]
+}
+
 /** La saisie `raw` repond-elle a l'attendu `attendu`, sous la forme demandee ? */
 function algebreJuste(forme: FormeAttendue, attendu: string, raw: string, variables: string[], tolerance: number): boolean {
+  if (forme === 'intervalle') {
+    const a = lireIntervalles(raw)
+    const b = lireIntervalles(attendu)
+    return (
+      a !== null &&
+      b !== null &&
+      a.length === b.length &&
+      a.every(
+        (x, k) =>
+          memeBorne(x.gauche, b[k].gauche, tolerance) &&
+          memeBorne(x.droite, b[k].droite, tolerance) &&
+          x.gaucheFermee === b[k].gaucheFermee &&
+          x.droiteFermee === b[k].droiteFermee,
+      )
+    )
+  }
+
+  if (forme === 'coordonnees') {
+    const a = lireCoordonnees(raw)
+    const b = lireCoordonnees(attendu)
+    return a !== null && b !== null && a.length === b.length && a.every((v, k) => egaux(v, b[k], tolerance))
+  }
+
   const donne = texteAlgebrique(raw)
   const voulu = texteAlgebrique(attendu)
   if (donne === '') return false
@@ -975,6 +1201,9 @@ function estJuste(exercise: ExerciceACorriger, raw: string): boolean {
 
     case 'texte':
     default: {
+      // Une limite infinie : « +∞ », « plus l'infini », « +inf » (lycee).
+      const infini = signeInfini(texteLycee(String(expectedValue)))
+      if (infini !== null) return signeInfini(texteLycee(sansNom(raw, 'expression', []))) === infini
       const forme = exercise.answer.forme
       if (forme) {
         const variables = exercise.answer.variables ?? ['x']
