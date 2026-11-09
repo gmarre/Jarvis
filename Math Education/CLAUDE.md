@@ -12,14 +12,14 @@
 
 Application web d'apprentissage adaptatif des mathématiques, CP à Terminale à terme. Un DAG de compétences permet de trouver la lacune racine d'un élève (même deux classes en arrière) et de ne lui faire travailler que ce qui manque. Exercices sur 3 niveaux, cartes mentales, cartes défi, super exercices, révision espacée.
 
-- **Équipe :** Gauthier (dev et produit, il pilote avec Claude) et Marius (contenu mathématique ; il mène la recette du contenu dans l'app, Gauthier n'y valide rien).
+- **Équipe :** Gauthier, seul depuis le 9 novembre 2026 (dev, produit et contenu ; il pilote avec Claude). Les agents rédigent et relisent le contenu ; ne plus citer d'autre membre.
 - **Contraintes :** budget total **500 €**, **4 h par semaine et par personne**. Quand une option est plus propre mais plus longue, la plus courte gagne.
 - **Calendrier :** le déploiement vient en dernier (bloc D), une fois le contenu jusqu'à la 3e et le backlog terminés ; la bêta fermée (5 à 10 élèves) suit et sera replanifiée à ce moment.
 - **Modèle économique visé :** abonnement élève 9,99 €/mois ; cours avec professeur 20 € les 1 h 30, 3 élèves maximum. **Rien n'est encaissé pendant la bêta** (`/abonnement` est informatif).
 
 ## 2. État en bref (3 novembre 2026, détail dans `pilotage/ETAT.md`)
 
-- **Contenu :** 331 compétences, 2 002 exercices, 79 cartes mentales, 1 801 cartes défi, 478 super exercices, tous `relu_agent`, recette de Marius à venir. Bloc A clos : tout est publié et vérifié en base (25 octobre 2026).
+- **Contenu :** 331 compétences, 2 002 exercices, 79 cartes mentales, 1 801 cartes défi, 478 super exercices, tous `relu_agent`, recette à venir. Bloc A clos : tout est publié et vérifié en base (25 octobre 2026).
 - **Application :** React, Supabase, application Android par Capacitor (installée par câble) ; **rien n'est déployé ni sur les stores.** Progression écrite côté serveur (`corriger` v25, `rendre-super` v7, `accord-parental` v7, 4 novembre 2026).
 - **Cron** posé (rappels, rapport du dimanche, comptes refusés), secret géré par la base. Dernière migration appliquée : 0038 (5 novembre 2026). Bloc C : C1 à C9 et C12 clos ; C10 et C11 codés, en essai. **Refonte de l'accueil (8 novembre 2026, `pilotage/PLAN_ACCUEIL.md`) : C13 (maquettes) clos, C14 à C18 en code**, puis le test avec cinq enfants.
 
