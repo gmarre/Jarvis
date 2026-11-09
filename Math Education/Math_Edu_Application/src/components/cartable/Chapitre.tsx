@@ -18,6 +18,8 @@ import {
   type EtatGrand,
   type EtatNotion,
   type OngletChapitre,
+  prerequisManquants,
+  texteIlFautDabord,
 } from '@/lib/cartable'
 import { cn } from '@/lib/cn'
 import { palierDe } from '@/lib/palier'
@@ -37,7 +39,7 @@ const TON_ETAT: Record<EtatNotion, string> = {
   acquis: 'bg-mastered-50 text-mastered-700',
   en_cours: 'bg-progress-50 text-progress-700',
   a_faire: 'bg-muted text-ink-soft',
-  plus_tard: 'bg-muted text-ink-faint',
+  il_faut_dabord: 'bg-flamme-50 text-ink',
 }
 
 const TON_GRAND: Record<EtatGrand, string> = {
@@ -178,6 +180,8 @@ interface LigneNotion {
   faits: number
   justes: number
   total: number
+  /** Prerequis directs pas encore acquis : « Il faut d'abord … ». */
+  manquants: Skill[]
 }
 
 function useNotions(mindmap: Mindmap): LigneNotion[] {
@@ -187,20 +191,20 @@ function useNotions(mindmap: Mindmap): LigneNotion[] {
       notionsDuChapitre(mindmap).map((skill) => ({
         skill,
         etat: etatDeLaNotion(session.progress, skill.id),
+        manquants: prerequisManquants(session.progress, skill.id),
         ...exercicesDeLaNotion(skill.id, session.attempts),
       })),
     [mindmap, session.progress, session.attempts],
   )
 }
 
-/** Les exercices s'ouvrent quand la notion a des exercices et que ses prerequis sont acquis. */
+/** Tout s'ouvre des qu'il y a des exercices (Gauthier, 9 novembre) : pas de verrou dans le Cartable. */
 function ouvrable(n: LigneNotion): boolean {
-  return n.total > 0 && n.etat !== 'plus_tard'
+  return n.total > 0
 }
 
 function texteDesExercices(n: LigneNotion): string {
   if (n.total === 0) return 'Pas encore d’exercices'
-  if (n.etat === 'plus_tard') return 'Après ses prérequis'
   return `${n.faits} sur ${n.total} faits`
 }
 
@@ -226,6 +230,9 @@ function Exercices({ mindmap }: { mindmap: Mindmap }) {
           const contenu = (
             <>
               <span className="text-[13px] font-semibold leading-[18px] text-ink">{n.skill.label}</span>
+              {n.manquants.length > 0 && (
+                <span className="text-[12px] leading-4 text-ink-muted">{texteIlFautDabord(n.manquants)}</span>
+              )}
               <span className="flex w-full items-center gap-2">
                 {n.total > 0 && <Cases cases={n.cases} aide={aideDesCases(n)} />}
                 <span className="min-w-0 flex-1 text-[12px] text-ink-subtle">{texteDesExercices(n)}</span>
@@ -277,8 +284,11 @@ function TableauDesNotions({ mindmap }: { mindmap: Mindmap }) {
               <tr key={n.skill.id} className={cn(colonnes, 'min-h-[48px] border-b border-divider py-1.5')}>
                 <td className="min-w-0">
                   {ouvrable(n) ? (
-                    <Link to={`/exercice/${n.skill.id}`} className="inline-flex min-h-[44px] items-center font-semibold text-ink hover:text-accent">
+                    <Link to={`/exercice/${n.skill.id}`} className="inline-flex min-h-[44px] flex-col justify-center font-semibold text-ink hover:text-accent">
                       {n.skill.label}
+                      {n.manquants.length > 0 && (
+                        <span className="block text-[11.5px] font-normal text-ink-muted">{texteIlFautDabord(n.manquants)}</span>
+                      )}
                     </Link>
                   ) : (
                     <span className="font-semibold text-ink">

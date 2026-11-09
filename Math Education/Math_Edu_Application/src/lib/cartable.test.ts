@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
-import { flashcards, getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSuper, mindmaps, skills, superExercises } from '@/content'
+import { flashcards, getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSkill, getSuper, mindmaps, skills, superExercises } from '@/content'
 import {
   chapitreDeSaClasse,
   chapitresDuControle,
   chapitresDuDomaine,
   domainesDuCartable,
   etatDeLaNotion,
+  prerequisManquants,
+  texteIlFautDabord,
   etatDesDefis,
   etatDuGrand,
   exercicesDeLaNotion,
@@ -145,9 +147,13 @@ describe('exercices d une notion', () => {
     expect(exercicesDeLaNotion('C018', attempts).cases[0]).toBe('juste')
   })
 
-  it('dit l etat de la notion, et « plus tard » quand un prerequis manque', () => {
+  it('dit l etat de la notion, et « il faut d abord » quand un prerequis manque, sans rien fermer', () => {
     expect(etatDeLaNotion({ C018: { ...emptyProgress('C018'), status: 'mastered' } }, 'C018')).toBe('acquis')
-    expect(etatDeLaNotion({}, 'C037')).toBe('plus_tard')
+    expect(etatDeLaNotion({}, 'C037')).toBe('il_faut_dabord')
+    const manquants = prerequisManquants({}, 'C037')
+    expect(manquants.map((s) => s.id)).toEqual(getSkill('C037')?.prerequisites)
+    expect(texteIlFautDabord(manquants)).toMatch(/^Il faut d’abord : .+\.$/)
+    expect(texteIlFautDabord([])).toBe('')
   })
 })
 

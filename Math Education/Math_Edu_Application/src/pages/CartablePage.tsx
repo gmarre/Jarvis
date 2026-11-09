@@ -378,13 +378,13 @@ function ResultatsDeRecherche({ requete }: { requete: string }) {
         .filter(({ objet: s }) => getExercisesForSkill(s.id).length > 0)
         .map(({ objet: s }) => {
           const e = exercicesDeLaNotion(s.id, session.attempts)
-          const ouverte = etatDeLaNotion(session.progress, s.id) !== 'plus_tard'
+          const avant = etatDeLaNotion(session.progress, s.id) === 'il_faut_dabord'
           return {
             id: s.id,
             titre: s.label,
-            detail: `${e.total} exercice${e.total > 1 ? 's' : ''} · ${e.faits} fait${e.faits > 1 ? 's' : ''}${ouverte ? '' : ' · après ses prérequis'}`,
+            detail: `${e.total} exercice${e.total > 1 ? 's' : ''} · ${e.faits} fait${e.faits > 1 ? 's' : ''}${avant ? ' · il faut d’abord ses prérequis' : ''}`,
             // Le chapitre montre la notion parmi les autres ; sans chapitre, l'exercice directement.
-            lien: s.mindmap_id ? `/cartable/chapitre/${s.mindmap_id}` : ouverte ? `/exercice/${s.id}` : null,
+            lien: s.mindmap_id ? `/cartable/chapitre/${s.mindmap_id}` : `/exercice/${s.id}`,
           }
         }),
     ],

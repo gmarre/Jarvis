@@ -9,7 +9,7 @@
 // est lu dans les fonctions, jamais au chargement du fichier (content/index.ts).
 
 import { domains, getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSkill, getSuperForSkill, levelRank, mindmaps } from '@/content'
-import { statusOf, type ProgressMap } from './dag'
+import { isCleared, statusOf, type ProgressMap } from './dag'
 import { defiDu, type DefiProgressMap } from './defis'
 import { jourLocal } from './devoirs'
 import { NOM_COURT } from './grapheVues'
@@ -226,10 +226,12 @@ export function exercicesDeLaNotion(skillId: string, attempts: ExerciseAttempt[]
 }
 
 /**
- * Etat d'une notion pour l'eleve. « Plus tard » : un prerequis n'est pas
- * encore acquis ; les exercices ne s'ouvrent pas (comme dans la recherche).
+ * Etat d'une notion pour l'eleve. « Il faut d'abord » : un prerequis n'est pas
+ * encore acquis. Le Cartable reste ouvert sur tout (decision de Gauthier du
+ * 9 novembre 2026 : voir les cours des annees superieures peut donner envie) ;
+ * il dit seulement ce qu'il faudrait savoir avant (prerequisManquants).
  */
-export type EtatNotion = 'acquis' | 'en_cours' | 'a_faire' | 'plus_tard'
+export type EtatNotion = 'acquis' | 'en_cours' | 'a_faire' | 'il_faut_dabord'
 
 export function etatDeLaNotion(progress: ProgressMap, skillId: string): EtatNotion {
   switch (statusOf(progress, skillId)) {
@@ -240,15 +242,29 @@ export function etatDeLaNotion(progress: ProgressMap, skillId: string): EtatNoti
     case 'available':
       return 'a_faire'
     default:
-      return 'plus_tard'
+      return 'il_faut_dabord'
   }
+}
+
+/** Les prerequis directs pas encore acquis d'une notion, ses noms pour « Il faut d'abord … ». */
+export function prerequisManquants(progress: ProgressMap, skillId: string): Skill[] {
+  return (getSkill(skillId)?.prerequisites ?? [])
+    .filter((id) => !isCleared(progress, id))
+    .map((id) => getSkill(id))
+    .filter((s): s is Skill => Boolean(s))
+}
+
+/** « Il faut d'abord : Inverse d'un nombre, Diviser des fractions. » */
+export function texteIlFautDabord(manquants: Skill[]): string {
+  if (manquants.length === 0) return ''
+  return `Il faut d’abord : ${manquants.map((s) => s.label).join(', ')}.`
 }
 
 export const LIBELLE_ETAT: Record<EtatNotion, string> = {
   acquis: 'Acquis',
   en_cours: 'En cours',
   a_faire: 'À faire',
-  plus_tard: 'Plus tard',
+  il_faut_dabord: 'Il faut d’abord',
 }
 
 // --- Cartes defi ----------------------------------------------------------
