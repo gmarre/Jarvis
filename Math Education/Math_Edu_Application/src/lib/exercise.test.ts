@@ -162,6 +162,49 @@ describe('checkAnswer, QCM', () => {
   })
 })
 
+describe('checkAnswer, remettre les étapes dans l ordre', () => {
+  // Les étapes sont rangées dans le désordre : l'ordre stocké ne trahit rien.
+  const exercise: Exercise = {
+    id: 'EX-A900-M-01',
+    skill_id: 'A900',
+    level: 'maitrise',
+    type: 'ordre',
+    statement: 'Remets dans l ordre la preuve : la somme de deux nombres pairs est paire.',
+    image: null,
+    choices: [
+      { key: 'a', text: 'Donc $a + b = 2(k + m)$.', misconception: null },
+      { key: 'b', text: 'Soit $a = 2k$ et $b = 2m$, avec $k$ et $m$ entiers.', misconception: null },
+      { key: 'c', text: '$k + m$ est un entier, donc $a + b$ est pair.', misconception: null },
+    ],
+    answer: { value: 'b,a,c' },
+    solution_steps: ['On écrit les deux nombres, on factorise, on conclut.'],
+    hint: null,
+    estimated_duration_s: 60,
+    review_status: 'brouillon',
+    programme_ref: null,
+  }
+
+  it('valide la suite des clés, sans tenir compte des espaces ni des majuscules', () => {
+    expect(checkAnswer(exercise, 'b,a,c').isCorrect).toBe(true)
+    expect(checkAnswer(exercise, ' B, a ,C').isCorrect).toBe(true)
+    expect(checkAnswer(exercise, 'a,b,c').isCorrect).toBe(false)
+    expect(checkAnswer(exercise, 'b,a').isCorrect).toBe(false)
+  })
+
+  it('accepte un autre ordre juste quand le contenu le prévoit', () => {
+    const libre = { ...exercise, answer: { value: 'b,a,c', accepted: ['a,b,c'] } }
+    expect(checkAnswer(libre, 'a,b,c').isCorrect).toBe(true)
+  })
+
+  it('montre les étapes dans l ordre juste, et rend la suite attendue', () => {
+    const correction = checkAnswer(exercise, 'a,b,c')
+    expect(correction.expectedKey).toBe('b,a,c')
+    expect(correction.expected).toBe(
+      'Soit $a = 2k$ et $b = 2m$, avec $k$ et $m$ entiers. → Donc $a + b = 2(k + m)$. → $k + m$ est un entier, donc $a + b$ est pair.',
+    )
+  })
+})
+
 describe('formatExpected', () => {
   it('rend un libelle lisible pour chaque exercice du contenu', () => {
     for (const exercise of exercises) {

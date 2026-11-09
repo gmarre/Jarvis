@@ -27,7 +27,8 @@ export type SchoolLevel = (typeof SCHOOL_LEVELS)[number]
 export type ExerciseLevel = 'decouverte' | 'entrainement' | 'maitrise'
 
 /** Determine le composant de saisie et la facon de corriger. */
-export type ExerciseType = 'numerique' | 'qcm' | 'texte' | 'vrai_faux'
+/** `ordre` : remettre des etapes dans l'ordre (lycee, demonstrations). */
+export type ExerciseType = 'numerique' | 'qcm' | 'texte' | 'vrai_faux' | 'ordre'
 
 export type ReviewStatus = 'brouillon' | 'relu_agent' | 'relu_humain' | 'valide'
 

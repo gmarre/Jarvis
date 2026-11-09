@@ -6,6 +6,7 @@ import { cn } from '@/lib/cn'
 import { MOTS } from '@/lib/mots'
 import { palierDe } from '@/lib/palier'
 import { prochainPassage, resultatSuper, type ResultatQuestion } from '@/lib/super'
+import { etapesDansLOrdre } from '@/lib/revue'
 import { AnswerInput } from '@/components/exercise/AnswerInput'
 import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
 import { FocusFrame } from '@/components/layout/FocusFrame'
@@ -355,5 +356,6 @@ function afficherReponse(
 ): string {
   if (type === 'vrai_faux') return reponse === 'true' ? 'Vrai' : 'Faux'
   if (type === 'qcm') return choices?.find((c) => c.key === reponse)?.text ?? reponse
+  if (type === 'ordre') return etapesDansLOrdre(choices, reponse)
   return reponse
 }

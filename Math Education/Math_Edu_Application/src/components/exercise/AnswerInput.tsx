@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 
 import { cn } from '@/lib/cn'
 import { melanger } from '@/lib/melange'
@@ -6,8 +6,8 @@ import { basculerSigne, proposeLeSigne } from '@/lib/saisie'
 import { RichText } from '@/components/ui/RichText'
 import type { PublicExercise } from '@/types/content'
 
-// Saisie de la reponse, pour les 4 types du schema : QCM, vrai/faux, numerique
-// et texte libre. Le meme composant sert au test de positionnement et au
+// Saisie de la reponse, pour les 5 types du schema : QCM, vrai/faux, numerique,
+// texte libre et etapes a remettre dans l'ordre. Le meme composant sert au test de positionnement et au
 // lecteur d'exercice, pour que l'eleve retrouve exactement les memes gestes.
 
 export type AnswerFeedback = 'none' | 'correct' | 'wrong'
@@ -79,6 +79,20 @@ export function AnswerInput({
           )
         })}
       </div>
+    )
+  }
+
+  if (exercise.type === 'ordre') {
+    return (
+      <EtapesDansLOrdre
+        key={exercise.id}
+        etapes={choices}
+        value={value}
+        onChange={onChange}
+        disabled={disabled}
+        feedback={feedback}
+        expectedKey={expectedKey}
+      />
     )
   }
 
@@ -162,6 +176,107 @@ export function AnswerInput({
           <span aria-hidden className="font-mono text-[18px]">±</span>
           Signe moins
         </button>
+      )}
+    </div>
+  )
+}
+
+/**
+ * Remettre les etapes d'une demonstration dans l'ordre (lycee). L'eleve touche
+ * les etapes une a une : pas de glisser-deposer, peu fiable au doigt sur un
+ * petit ecran. Toucher une etape deja placee la remet en bas. La reponse n'est
+ * transmise qu'une fois toutes les etapes placees : « Valider » reste grise
+ * avant, une suite incomplete n'est jamais corrigee.
+ */
+function EtapesDansLOrdre({
+  etapes,
+  value,
+  onChange,
+  disabled,
+  feedback,
+  expectedKey,
+}: {
+  etapes: { key: string; text: string }[]
+  value: string
+  onChange: (value: string) => void
+  disabled: boolean
+  feedback: AnswerFeedback
+  expectedKey: string | null
+}) {
+  // Repart de la reponse deja donnee (super exercice : on revient en arriere).
+  const [placees, setPlacees] = useState<string[]>(() =>
+    value ? value.split(',').filter((cle) => etapes.some((e) => e.key === cle)) : [],
+  )
+  const revealed = feedback !== 'none'
+  const attendue = expectedKey ? expectedKey.split(',') : []
+  const texte = (cle: string) => etapes.find((e) => e.key === cle)?.text ?? cle
+  const restantes = etapes.filter((e) => !placees.includes(e.key))
+
+  function changer(suite: string[]) {
+    setPlacees(suite)
+    onChange(suite.length === etapes.length ? suite.join(',') : '')
+  }
+
+  return (
+    <div className="grid gap-4">
+      <div>
+        <p className="mb-2 text-[13px] font-semibold text-ink-muted">Ta démonstration</p>
+        {placees.length === 0 ? (
+          <p className="rounded-[14px] border border-dashed border-line p-4 text-[14px] text-ink-faint">
+            Touche les étapes ci-dessous dans l’ordre.
+          </p>
+        ) : (
+          <ol aria-label="Ta démonstration" className="grid gap-2">
+            {placees.map((cle, i) => {
+              const bienPlacee = feedback === 'correct' || attendue[i] === cle
+              return (
+                <li key={cle}>
+                  <button
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => changer(placees.filter((c) => c !== cle))}
+                    aria-label={`Étape ${i + 1}, toucher pour la retirer`}
+                    className={cn(
+                      'flex min-h-[56px] w-full items-center gap-3 rounded-[14px] border p-3 text-left transition',
+                      !revealed && 'border-[1.5px] border-accent bg-surface',
+                      revealed && bienPlacee && 'border-[1.5px] border-mastered bg-mastered-50',
+                      revealed && !bienPlacee && 'border-[1.5px] border-progress bg-progress-50',
+                      disabled && 'cursor-default',
+                    )}
+                  >
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-[13px] font-bold text-on-accent">
+                      {i + 1}
+                    </span>
+                    <RichText as="inline" className="text-[15px] text-ink">
+                      {texte(cle)}
+                    </RichText>
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+        )}
+      </div>
+      {restantes.length > 0 && (
+        <div>
+          <p className="mb-2 text-[13px] font-semibold text-ink-muted">Étapes à placer</p>
+          <ul aria-label="Étapes à placer" className="grid gap-2">
+            {restantes.map((etape) => (
+              <li key={etape.key}>
+                <button
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => changer([...placees, etape.key])}
+                  className="flex min-h-[56px] w-full items-center rounded-[14px] border border-line bg-surface p-3 text-left transition hover:bg-muted"
+                >
+                  <RichText as="inline" className="text-[15px] text-ink">
+                    {etape.text}
+                  </RichText>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   )

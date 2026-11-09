@@ -66,8 +66,8 @@
 
         "type": {
           "type": "string",
-          "enum": ["numerique", "qcm", "texte", "vrai_faux"],
-          "description": "Determine le composant de saisie affiche par ExercisePlayer et la facon de corriger."
+          "enum": ["numerique", "qcm", "texte", "vrai_faux", "ordre"],
+          "description": "Determine le composant de saisie affiche par ExercisePlayer et la facon de corriger. ordre (lycee) : remettre les etapes d'une demonstration dans l'ordre ; les etapes sont les choices (rangees dans le desordre), la reponse la suite de leurs cles, ex. \"c,a,d,b\" ; accepted liste les autres ordres justes."
         },
 
         "statement": {
@@ -90,7 +90,7 @@
             "required": ["key", "text"],
             "additionalProperties": false,
             "properties": {
-              "key": { "type": "string", "pattern": "^[a-d]$" },
+              "key": { "type": "string", "pattern": "^[a-h]$", "description": "a a d pour un QCM ; jusqu'a h pour les etapes d'un exercice ordre." },
               "text": { "type": "string", "minLength": 1 },
               "misconception": {
                 "type": ["string", "null"],
@@ -171,6 +171,13 @@
           "then": {
             "required": ["choices"],
             "description": "Un QCM sans propositions n'est pas affichable."
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "ordre" } }, "required": ["type"] },
+          "then": {
+            "required": ["choices"],
+            "properties": { "answer": { "properties": { "value": { "type": "string", "pattern": "^[a-h](,[a-h]){2,7}$" } } } }
           }
         },
         {

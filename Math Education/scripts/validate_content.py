@@ -201,6 +201,8 @@ def check_dag(dag: dict, exercises: dict | None, mindmaps: dict | None) -> None:
                 keys = {c["key"] for c in e.get("choices", [])}
                 if str(e["answer"]["value"]) not in keys:
                     err(f"Exercices : {e['id']} a pour reponse '{e['answer']['value']}', absente des propositions")
+            elif e["type"] == "ordre":
+                check_ordre(e, f"Exercices : {e['id']}")
 
     # --- references croisees vers les cartes mentales ---
     if mindmaps is not None:
@@ -947,6 +949,32 @@ def check_test_recopie(dag: dict, exercises: dict) -> None:
 # la bonne proposition se repete legitimement.
 
 
+def check_ordre(e: dict, nom: str) -> None:
+    """Un exercice « remettre les etapes dans l'ordre » (lycee, 9 novembre 2026).
+
+    Les etapes sont les `choices`, la reponse la suite de leurs cles (« c,a,d,b »).
+    L'ordre du fichier est public (l'eleve recoit les etapes, pas la reponse) :
+    ranger les etapes dans l'ordre juste, ou nommer leurs cles dans l'ordre
+    alphabetique de la solution, donnerait la reponse a qui lit les donnees.
+    """
+    cles = [c["key"] for c in e.get("choices", [])]
+    if not 3 <= len(cles) <= 8:
+        err(f"{nom} : {len(cles)} etapes ; 3 a 8 attendues")
+        return
+    if len(set(cles)) != len(cles):
+        err(f"{nom} : deux etapes ont la meme cle")
+        return
+    for suite in [e["answer"]["value"], *e["answer"].get("accepted", [])]:
+        ordre = str(suite).replace(" ", "").split(",")
+        if sorted(ordre) != sorted(cles):
+            err(f"{nom} : l'ordre « {suite} » ne place pas chaque etape une fois")
+    juste = str(e["answer"]["value"]).replace(" ", "").split(",")
+    if juste == cles or juste == sorted(cles):
+        err(f"{nom} : les etapes sont rangees dans l'ordre juste ; les melanger dans le fichier")
+    if any(c.get("misconception") for c in e.get("choices", [])):
+        warn(f"{nom} : une misconception sur une etape n'est jamais montree (type ordre)")
+
+
 def check_reponses_dupliquees(exercises: dict) -> None:
     par_comp: dict[str, dict[str, list[str]]] = {}
     for ex in exercises["exercises"]:
@@ -1221,6 +1249,8 @@ def check_super(dag: dict, sup: dict) -> None:
                 lettres = [c["key"] for c in q.get("choices", [])]
                 if str(q["answer"]["value"]) not in lettres:
                     err(f"Super exercice : {x['id']}#{q['key']} a une reponse hors des propositions")
+            elif q["type"] == "ordre":
+                check_ordre(q, f"Super exercice : {x['id']}#{q['key']}")
             elif q.get("choices"):
                 err(f"Super exercice : {x['id']}#{q['key']} a des propositions sans etre un QCM")
     if sup["metadata"]["total_super"] != len(sup["super"]):

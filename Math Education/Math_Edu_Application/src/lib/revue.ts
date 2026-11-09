@@ -18,5 +18,14 @@ export function reponseLisible(exercise: PublicExercise, reponse: string): strin
     return exercise.choices?.find((c) => c.key === reponse)?.text ?? reponse
   }
   if (exercise.type === 'vrai_faux') return reponse === 'true' ? 'Vrai' : 'Faux'
+  if (exercise.type === 'ordre') return etapesDansLOrdre(exercise.choices, reponse)
   return exercise.answer_unit ? `${reponse} ${exercise.answer_unit}` : reponse
+}
+
+/** Les etapes d'un exercice `ordre` dans l'ordre donne : « Soit… → Donc… ». */
+export function etapesDansLOrdre(choices: { key: string; text: string }[] | undefined, reponse: string): string {
+  return reponse
+    .split(',')
+    .map((cle) => choices?.find((c) => c.key === cle.trim())?.text ?? cle)
+    .join(' → ')
 }

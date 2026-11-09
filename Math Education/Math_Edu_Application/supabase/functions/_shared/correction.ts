@@ -39,7 +39,12 @@ export interface ReponseAttendue {
 }
 
 export interface ExerciceACorriger {
-  type: 'numerique' | 'qcm' | 'texte' | 'vrai_faux'
+  /**
+   * `ordre` (lycee, decision du 9 novembre 2026) : remettre les etapes d'une
+   * demonstration dans l'ordre. Les etapes sont les `choices`, la reponse est
+   * la suite de leurs cles, « c,a,d,b ».
+   */
+  type: 'numerique' | 'qcm' | 'texte' | 'vrai_faux' | 'ordre'
   choices?: ChoixACorriger[]
   answer: ReponseAttendue
   solution_steps: string[]
@@ -51,7 +56,8 @@ export interface Correction {
   expected: string
   /**
    * Cle de la bonne proposition, pour la mettre en evidence apres correction :
-   * la lettre d'un QCM, 'true' ou 'false' pour un vrai/faux, null sinon.
+   * la lettre d'un QCM, 'true' ou 'false' pour un vrai/faux, la suite des cles
+   * d'un exercice `ordre` (« c,a,d,b »), null sinon.
    */
   expectedKey: string | null
   /**
@@ -944,6 +950,13 @@ function estJuste(exercise: ExerciceACorriger, raw: string): boolean {
     case 'vrai_faux':
       return (raw === 'true') === Boolean(expectedValue)
 
+    case 'ordre':
+      // Deux etapes independantes peuvent s'echanger : `accepted` liste les
+      // autres ordres justes. Espaces et majuscules ne comptent pas.
+      return [expectedValue, ...(exercise.answer.accepted ?? [])].some(
+        (attendu) => suiteDeCles(String(attendu)) === suiteDeCles(raw),
+      )
+
     case 'numerique': {
       // « n = 13 » pour « Que vaut n ? » : l'eleve recopie la lettre de
       // l'enonce (releve en relecture, etape 6). Seule une lettre isolee est
@@ -994,7 +1007,9 @@ export function checkAnswer(exercise: ExerciceACorriger, raw: string): Correctio
     expectedKey:
       exercise.type === 'qcm'
         ? String(value)
-        : exercise.type === 'vrai_faux'
+        : exercise.type === 'ordre'
+          ? suiteDeCles(String(value))
+          : exercise.type === 'vrai_faux'
           ? String(Boolean(value))
           : null,
     misconception: chosen?.misconception ?? null,
@@ -1014,6 +1029,11 @@ export function checkAnswer(exercise: ExerciceACorriger, raw: string): Correctio
  */
 function floatNoise(target: number): number {
   return Math.max(Number.EPSILON, Math.abs(target) * 1e-9)
+}
+
+/** « C, a ,D » devient « c,a,d » : la suite des cles d'un exercice `ordre`. */
+function suiteDeCles(raw: string): string {
+  return raw.toLowerCase().replace(/\s+/g, '')
 }
 
 function matchesAccepted(exercise: ExerciceACorriger, raw: string): boolean {
@@ -1044,6 +1064,13 @@ export function formatExpected(exercise: ExerciceACorriger): string {
   if (exercise.type === 'qcm') {
     const choice = exercise.choices?.find((c) => c.key === String(value))
     return choice?.text ?? String(value)
+  }
+
+  if (exercise.type === 'ordre') {
+    return suiteDeCles(String(value))
+      .split(',')
+      .map((cle) => exercise.choices?.find((c) => c.key === cle)?.text ?? cle)
+      .join(' → ')
   }
 
   const unit = exercise.answer.unit
