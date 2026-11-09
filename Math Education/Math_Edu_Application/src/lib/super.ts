@@ -32,3 +32,17 @@ export function resultatSuper(
 export function superReussi(superId: string, passages: SuperAttempt[]): boolean {
   return passages.some((p) => p.super_id === superId && p.reussi)
 }
+
+/**
+ * Le grand probleme que Go propose (audit R4 du 9 novembre 2026, T2) : il
+ * reproposait toujours le premier, meme rate, alors qu'un deuxieme attendait.
+ * D'abord un probleme jamais tente (c'est un vrai premier passage, ou le
+ * sans-faute compte encore), sinon celui dont le dernier passage est le plus
+ * ancien. N'importe lequel reussi acquiert la competence (epreuveDe).
+ */
+export function superAProposer(superIds: string[], passages: { super_id: string; created_at: string }[]): string | null {
+  if (superIds.length === 0) return null
+  const dernier = (id: string) =>
+    Math.max(-Infinity, ...passages.filter((p) => p.super_id === id).map((p) => new Date(p.created_at).getTime()))
+  return [...superIds].sort((a, b) => dernier(a) - dernier(b))[0]
+}

@@ -20,6 +20,7 @@ import { cheminActifParmi, proposerChemins, type Chemin } from '@/lib/chemins'
 import { defiDu, type DefiProgressMap } from '@/lib/defis'
 import { devoirsOuverts } from '@/lib/devoirs'
 import { attendEpreuve, epreuveDe, prochainPassage } from '@/lib/maitrise'
+import { superAProposer } from '@/lib/super'
 import {
   jeuFiniAujourdhui,
   prochainPas,
@@ -290,7 +291,7 @@ export function useDailyPlan(): DailyPlan {
     const superAPasser =
       priorityId && superIds.length > 0 &&
       attendEpreuve(progress[priorityId] ?? emptyProgress(priorityId), epreuveDe(superIds, session.superAttempts))
-        ? superIds[0]
+        ? superAProposer(superIds, session.superAttempts)
         : null
     const blockedOnMissingContent = priority === null && allRootGaps.length > 0
     const enAttente = blockedOnMissingContent ? getSkill(allRootGaps[0]) : undefined

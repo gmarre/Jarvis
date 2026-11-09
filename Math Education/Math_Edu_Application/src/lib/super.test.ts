@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import type { Correction } from '@/lib/exercise'
 import type { SuperQuestion } from '@/types/content'
-import { epreuveDe, prochainPassage, resultatSuper, sansFauteDuPassage, seuilDeReussite, superReussi } from './super'
+import { epreuveDe, prochainPassage, resultatSuper, sansFauteDuPassage, seuilDeReussite, superAProposer, superReussi } from './super'
 
 function question(key: string, skill_id: string, points: number): SuperQuestion {
   return { key, skill_id, statement: 's', type: 'numerique', points }
@@ -96,5 +96,18 @@ describe('prochainPassage et sansFauteDuPassage', () => {
     expect(sansFauteDuPassage('SX-C012-01', plein, [passage('2026-10-19T08:00:00Z', false)])).toBe(false)
     expect(sansFauteDuPassage('SX-C012-01', plein, [passage('2026-10-19T08:00:00Z', true)])).toBe(false)
     expect(sansFauteDuPassage('SX-C012-01', { reussi: true, score: 9, total: 10 }, [])).toBe(false)
+  })
+})
+
+describe('superAProposer', () => {
+  const passage = (super_id: string, jour: number) => ({ super_id, created_at: new Date(2026, 10, jour).toISOString() })
+  it('un probleme jamais tente avant celui deja rate', () => {
+    expect(superAProposer(['S1', 'S2'], [passage('S1', 3)])).toBe('S2')
+    expect(superAProposer(['S1', 'S2'], [])).toBe('S1')
+  })
+  it('sinon le plus ancien passage', () => {
+    expect(superAProposer(['S1', 'S2'], [passage('S1', 5), passage('S2', 3), passage('S2', 1)])).toBe('S2')
+    expect(superAProposer(['S1'], [passage('S1', 5)])).toBe('S1')
+    expect(superAProposer([], [])).toBeNull()
   })
 })
