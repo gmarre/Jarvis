@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { getSkill, levelRank, skills } from '@/content'
 import {
   answerPlacement,
+  choixGraine,
   deduireAcquises,
   pickObjectif,
   placementExercise,
@@ -229,5 +230,63 @@ describe('rejouerPositionnement', () => {
   it('refuse des reponses qui ne suivent pas le deroule du test', () => {
     const autre = skills.find((s) => s.id !== startPlacement('6e').current)!
     expect(rejouerPositionnement('6e', [], [{ exercise_id: 'EX-A001-D-01', skill_id: autre.id, juste: true }])).toBeNull()
+  })
+})
+
+// Retours de Gauthier du 9 novembre 2026 : le test d'entree etait toujours le
+// meme. La graine (debut de la session) le fait varier, sans casser la reprise.
+describe('variation du test par la graine', () => {
+  function questions(niveau: SchoolLevel, graine: string): string[] {
+    let state = startPlacement(niveau, [], graine)
+    const posees: string[] = []
+    for (let i = 0; i < 40 && state.current; i++) {
+      const exercice = placementExercise(state.current, state.vus, state.graine)!
+      posees.push(exercice.id)
+      state = answerPlacement(state, i % 2 === 0, exercice.id)
+    }
+    return posees
+  }
+
+  it('choixGraine est stable, et sans graine rend le dernier element', () => {
+    expect(choixGraine(['a', 'b', 'c'], undefined, 'x')).toBe('c')
+    expect(choixGraine(['a', 'b', 'c'], 'g1', 'x')).toBe(choixGraine(['a', 'b', 'c'], 'g1', 'x'))
+    expect(choixGraine([], 'g1', 'x')).toBeUndefined()
+  })
+
+  it('deux sessions posent des questions differentes, une meme session les memes', () => {
+    for (const niveau of ['CM1', '6e', '4e'] as SchoolLevel[]) {
+      const a = questions(niveau, '2026-11-09T10:00:00.000Z')
+      expect(questions(niveau, '2026-11-09T10:00:00.000Z')).toEqual(a)
+      const graines = ['2026-11-09T11:00:00.000Z', '2026-11-10T08:30:00.000Z', '2026-11-12T17:45:12.000Z']
+      expect(graines.some((g) => questions(niveau, g).join() !== a.join())).toBe(true)
+    }
+  })
+
+  it('garde les regles du test : deux questions au plus par domaine, rien sous le plancher', () => {
+    for (const g of ['g1', 'g2', 'g3', 'g4']) {
+      let state = startPlacement('5e', [], g)
+      while (state.current) {
+        expect(rang(state.current)).toBeGreaterThanOrEqual(levelRank('5e') - 2)
+        expect(rang(state.current)).toBeLessThanOrEqual(levelRank('5e'))
+        const exercice = placementExercise(state.current, state.vus, state.graine)!
+        expect(exercice).not.toBeNull()
+        state = answerPlacement(state, false, exercice.id)
+      }
+      const parDomaine = new Map<string, number>()
+      for (const id of state.asked) parDomaine.set(domaine(id)!, (parDomaine.get(domaine(id)!) ?? 0) + 1)
+      for (const n of parDomaine.values()) expect(n).toBeLessThanOrEqual(QUESTIONS_PAR_DOMAINE)
+    }
+  })
+
+  it('la reprise depuis le serveur retombe sur le meme test avec la meme graine', () => {
+    const graine = '2026-11-09T10:00:00.000Z'
+    let state = startPlacement('6e', [], graine)
+    const reponses = []
+    for (let i = 0; i < 5 && state.current; i++) {
+      const exercice = placementExercise(state.current, state.vus, state.graine)!
+      reponses.push({ exercise_id: exercice.id, skill_id: state.current, juste: i % 2 === 1 })
+      state = answerPlacement(state, i % 2 === 1, exercice.id)
+    }
+    expect(rejouerPositionnement('6e', [], reponses, graine)?.state).toEqual(state)
   })
 })

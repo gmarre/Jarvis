@@ -102,7 +102,8 @@ test('eleve : mon graphe, trois dessins et une competence touchee', async ({ pag
   await page.goto(`/parcours?onglet=graphe&competence=${id}`)
   await expect(page).toHaveURL(new RegExp(`onglet=graphe&competence=${id}`))
 
-  for (const dessin of ['Métro', 'Racines', 'Constellation']) {
+  // « Racines » est retire (PLAN_ACCUEIL.md §4, retours du 9 novembre 2026).
+  for (const dessin of ['Métro', 'Constellation']) {
     await page.getByRole('radio', { name: dessin, exact: true }).click()
     await expect(page.locator('svg [data-id]').first()).toBeAttached()
   }
@@ -198,6 +199,9 @@ test('eleve : test d entree par domaine, pause puis reprise', async ({ page }) =
   await page.getByRole('button', { name: 'Commencer' }).click()
   await expect(page.getByText(/Étape 1 sur/)).toBeVisible()
   await page.getByRole('button', { name: 'Je ne sais pas encore' }).click()
+  // Le verdict donne la bonne reponse avant la question suivante.
+  await expect(page.getByText('Pas grave, voici la réponse')).toBeVisible()
+  await expect(page.getByText('Bonne réponse :')).toBeVisible()
 
   // Pause : en revenant, le test reprend ou il en etait.
   await page.goto('/travail')
@@ -214,6 +218,8 @@ test('eleve : test d entree par domaine, pause puis reprise', async ({ page }) =
     const passer = page.getByRole('button', { name: 'Je ne sais pas encore' })
     if (!(await passer.isVisible().catch(() => false))) break
     await passer.click()
+    // Le verdict de la question, puis la suite (retours du 9 novembre 2026).
+    await page.getByRole('button', { name: /^(Question suivante|Voir mon résultat)$/ }).click()
   }
   await expect(page.getByRole('button', { name: 'Je ne sais pas encore' })).toHaveCount(0)
   await expect(page.getByRole('heading').first()).toBeVisible()
@@ -254,11 +260,14 @@ test('eleve de CM1 neuf : aucun onglet ne deborde de l ecran', async ({ page }) 
     const passer = page.getByRole('button', { name: 'Je ne sais pas encore' })
     if (!(await passer.isVisible().catch(() => false))) break
     await passer.click()
+    // Le verdict de la question, puis la suite (retours du 9 novembre 2026).
+    await page.getByRole('button', { name: /^(Question suivante|Voir mon résultat)$/ }).click()
   }
 
   // Le resultat tient en un ecran : le bouton est visible sans defiler.
   await expect(page.getByRole('heading', { name: /on sait par où commencer/ })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Commencer', exact: true })).toBeInViewport()
+  await expect(page.getByRole('link', { name: 'Retour à l’accueil' })).toBeVisible()
 
   // Au primaire, ni onglet Profs ni abonnement (audit UX, paliers).
   await page.goto('/travail')
@@ -442,6 +451,8 @@ test('eleve de terminale : specialite annoncee, test d entree, clavier de maths'
     const passer = page.getByRole('button', { name: 'Je ne sais pas encore' })
     if (!(await passer.isVisible().catch(() => false))) break
     await passer.click()
+    // Le verdict de la question, puis la suite (retours du 9 novembre 2026).
+    await page.getByRole('button', { name: /^(Question suivante|Voir mon résultat)$/ }).click()
   }
   await expect(page.getByRole('heading', { name: /on sait par où commencer/ })).toBeVisible()
 

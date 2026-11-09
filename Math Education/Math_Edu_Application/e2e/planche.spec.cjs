@@ -143,6 +143,8 @@ test('E0 et E6 : CM1 neuf, avant puis après le test', async ({ page }) => {
     const passer = page.getByRole('button', { name: 'Je ne sais pas encore' })
     if (!(await passer.isVisible().catch(() => false))) break
     await passer.click()
+    // Le verdict de la question, puis la suite (retours du 9 novembre 2026).
+    await page.getByRole('button', { name: /^(Question suivante|Voir mon résultat)$/ }).click()
   }
   await expect(page.getByRole('heading', { name: /on sait par où commencer/ })).toBeVisible()
   await page.goto('/travail')

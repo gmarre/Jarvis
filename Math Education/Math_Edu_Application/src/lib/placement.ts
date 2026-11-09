@@ -26,6 +26,21 @@ export const QUESTIONS_PAR_DOMAINE = 2
 /** Classes au plus sous celle de l'eleve. */
 export const PLANCHER = 2
 
+/**
+ * Choix stable dans une liste, d'apres une graine (retours de Gauthier du
+ * 9 novembre 2026 : le test etait toujours le meme). La graine est l'heure de
+ * debut de la session de test, donnee par le serveur : deux tests different,
+ * mais une reprise (sauvegarde ou serveur) retombe sur les memes questions.
+ * Sans graine, le dernier element, comme avant (les tests du moteur en dependent).
+ */
+export function choixGraine<T>(liste: readonly T[], graine: string | undefined, sel: string): T | undefined {
+  if (liste.length === 0) return undefined
+  if (!graine) return liste[liste.length - 1]
+  let h = 2166136261
+  for (const c of `${graine}|${sel}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
+  return liste[(h >>> 0) % liste.length]
+}
+
 export interface PlacementState {
   /** Rang de la classe de l'eleve dans le cursus (levelRank). */
   rang: number
@@ -50,6 +65,8 @@ export interface PlacementState {
   /** Borne haute du nombre de questions : deux par domaine. */
   maxQuestions: number
   done: boolean
+  /** Debut de la session de test : fait varier les questions d'un test a l'autre (choixGraine). */
+  graine?: string
 }
 
 function byCursusAsc(a: Skill, b: Skill): number {
@@ -114,7 +131,7 @@ function rangDe(niveau: SchoolLevel | null): number {
  * classe de l'eleve ; a defaut, deux classes en dessous. Null si le domaine
  * n'a rien dans cette fenetre : il n'est pas teste.
  */
-function premiereQuestion(domaine: string, rang: number): Skill | null {
+function premiereQuestion(domaine: string, rang: number, graine?: string): Skill | null {
   for (const r of [rang - 1, rang, rang - PLANCHER]) {
     if (r < 0 || r < rang - PLANCHER || r > rang) continue
     const candidates = aRang(domaine, r)
@@ -130,8 +147,10 @@ function premiereQuestion(domaine: string, rang: number): Skill | null {
       return (suite ? 2 : 0) + (dessous ? 1 : 0)
     }
     const meilleure = Math.max(...candidates.map(note))
+    // Entre competences aussi bien placees, la graine choisit : le test varie
+    // sans perdre en qualite.
     const retenues = candidates.filter((s) => note(s) === meilleure)
-    return retenues[retenues.length - 1]
+    return choixGraine(retenues, graine, domaine) ?? null
   }
   return null
 }
@@ -210,7 +229,7 @@ export { estSupposee } from '@/lib/dag'
 function avecQuestion(state: PlacementState, domaineIndex: number): PlacementState {
   // Premier domaine, a partir de domaineIndex, qui a une question a poser.
   for (let i = domaineIndex; i < state.domaines.length; i++) {
-    const premiere = premiereQuestion(state.domaines[i], state.rang)
+    const premiere = premiereQuestion(state.domaines[i], state.rang, state.graine)
     if (premiere && !state.asked.includes(premiere.id)) {
       return { ...state, domaineIndex: i, current: premiere.id, enCours: [], asked: [...state.asked, premiere.id] }
     }
@@ -223,7 +242,7 @@ function avecQuestion(state: PlacementState, domaineIndex: number): PlacementSta
  * l'eleve. `vus` : exercices deja vus (rendus par commencer_positionnement),
  * pour en poser de nouveaux.
  */
-export function startPlacement(niveau: SchoolLevel | null, vus: string[] = []): PlacementState {
+export function startPlacement(niveau: SchoolLevel | null, vus: string[] = [], graine?: string): PlacementState {
   const rang = rangDe(niveau)
   const testes = domains.map((d) => d.id).filter((d) => premiereQuestion(d, rang) !== null)
   const vide: PlacementState = {
@@ -240,6 +259,7 @@ export function startPlacement(niveau: SchoolLevel | null, vus: string[] = []): 
     questionIndex: 1,
     maxQuestions: testes.length * QUESTIONS_PAR_DOMAINE,
     done: false,
+    graine,
   }
   return avecQuestion(vide, 0)
 }
@@ -257,13 +277,15 @@ export interface ReponseGardee {
  * perdait (stockage plein, application fermee : Gauthier, 2 novembre 2026) ;
  * le serveur, lui, a deja toutes les reponses. Null si les reponses ne suivent
  * pas le deroule du moteur (contenu change depuis) : le test recommence.
+ * `graine` : le debut de la session, pour retomber sur les memes questions.
  */
 export function rejouerPositionnement(
   niveau: SchoolLevel,
   vus: string[],
   reponses: ReponseGardee[],
+  graine?: string,
 ): { state: PlacementState; trace: { skillId: string; correct: boolean }[] } | null {
-  let state = startPlacement(niveau, vus)
+  let state = startPlacement(niveau, vus, graine)
   const trace: { skillId: string; correct: boolean }[] = []
   for (const r of reponses) {
     if (state.done || state.current !== r.skill_id) return null
@@ -307,12 +329,16 @@ export function answerPlacement(state: PlacementState, isCorrect: boolean, exerc
 /**
  * Exercice servant de question : un exercice jamais vu de preference (une
  * reponse juste a un exercice deja corrige ne prouve rien), d'entrainement si
- * possible.
+ * possible. Avec une graine, un exercice different d'un test a l'autre.
  */
-export function placementExercise(skillId: string, vus: string[] = []): PublicExercise | null {
+export function placementExercise(skillId: string, vus: string[] = [], graine?: string): PublicExercise | null {
   const list = getExercisesForSkill(skillId)
   const neufs = list.filter((e) => !vus.includes(e.id))
   const pool = neufs.length > 0 ? neufs : list
+  if (graine) {
+    const entrainement = pool.filter((e) => e.level === 'entrainement')
+    return choixGraine(entrainement.length > 0 ? entrainement : pool, graine, skillId) ?? null
+  }
   return pool.find((e) => e.level === 'entrainement') ?? pool[0] ?? null
 }
 

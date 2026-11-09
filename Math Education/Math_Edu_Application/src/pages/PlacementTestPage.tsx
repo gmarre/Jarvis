@@ -29,6 +29,7 @@ import { StepProgress } from '@/components/ui/Progress'
 import { RichText } from '@/components/ui/RichText'
 import { useAuthenticatedSession } from '@/state/session'
 import { useDailyPlan } from '@/state/usePlan'
+import type { PublicExercise } from '@/types/content'
 import type { PlacementResult, Profile } from '@/types/domain'
 
 // Ecran 2 des maquettes : 1d (test en cours) et 1e (resultat).
@@ -58,6 +59,13 @@ export default function PlacementTestPage() {
   /** Correction ou enregistrement en cours : le serveur n'a pas encore repondu. */
   const [correcting, setCorrecting] = useState(false)
   const [correctionError, setCorrectionError] = useState<string | null>(null)
+  /**
+   * Verdict de la question qui vient d'etre corrigee, montre avant la suivante
+   * (retours de Gauthier du 9 novembre 2026 : ne pas savoir si l'on a reussi
+   * etait frustrant). Le moteur a deja avance et la sauvegarde est faite : une
+   * pause sur cet ecran ne perd rien.
+   */
+  const [retour, setRetour] = useState<RetourQuestion | null>(null)
   // Sans sauvegarde sur l'appareil, on demande d'abord au serveur s'il y a un
   // test en cours : le bouton attend sa reponse.
   const [demarrage, setDemarrage] = useState<{ enCours: boolean; erreur: string | null }>(() => ({
@@ -101,7 +109,7 @@ export default function PlacementTestPage() {
         // locale ; un eleve de lycee passe le test de la plus haute classe.
         const classeDuContenu = allSkills.some((s) => s.school_level === classe)
         if (classeDuContenu && ouvert.niveau !== classe) return
-        const rejoue = rejouerPositionnement(ouvert.niveau, ouvert.vus, ouvert.reponses)
+        const rejoue = rejouerPositionnement(ouvert.niveau, ouvert.vus, ouvert.reponses, ouvert.debut)
         if (!rejoue || rejoue.state.done) return
         setState(rejoue.state)
         setTrace(rejoue.trace)
@@ -121,7 +129,7 @@ export default function PlacementTestPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const exercise = state.current ? placementExercise(state.current, state.vus) : null
+  const exercise = state.current ? placementExercise(state.current, state.vus, state.graine) : null
   const currentSkill = state.current ? getSkill(state.current) : null
 
   /** Commence une session au serveur (classe figee, exercices deja vus), ou reprend la sauvegarde. */
@@ -133,7 +141,7 @@ export default function PlacementTestPage() {
     setDemarrage({ enCours: true, erreur: null })
     try {
       const ouverture = await repository.commencerPositionnement()
-      setState(startPlacement(ouverture.niveau, ouverture.vus))
+      setState(startPlacement(ouverture.niveau, ouverture.vus, ouverture.debut))
       setDebut(ouverture.debut)
       setTrace([])
       setRevue([])
@@ -193,10 +201,12 @@ export default function PlacementTestPage() {
   // Filet de securite : si la competence courante n'a aucune question a poser
   // (contenu incomplet), on cloture avec ce qui a deja ete mesure. L'eleve ne
   // doit jamais se retrouver sur un ecran sans issue.
+  // C'est aussi lui qui clot le test apres la derniere question, une fois son
+  // verdict lu.
   useEffect(() => {
-    if (phase !== 'test' || exercise) return
+    if (phase !== 'test' || exercise || retour) return
     void finish(state)
-  }, [phase, exercise, state, finish])
+  }, [phase, exercise, state, finish, retour])
 
   /** Applique une reponse corrigee par le serveur, puis passe a la suite. */
   function avancer(isCorrect: boolean, exerciceId: string) {
@@ -204,7 +214,6 @@ export default function PlacementTestPage() {
     const next = answerPlacement(state, isCorrect, exerciceId)
     setAnswer('')
     setState(next)
-    if (next.done) void finish(next)
   }
 
   const validate = async () => {
@@ -214,6 +223,7 @@ export default function PlacementTestPage() {
     try {
       const correction = await corriger(exercise.id, answer, 'positionnement')
       setRevue((current) => [...current, { exercise, reponse: answer, correction }])
+      setRetour({ exercise, juste: correction.isCorrect, passee: false, attendu: correction.expected, erreur: correction.misconception })
       avancer(correction.isCorrect, exercise.id)
     } catch (cause) {
       // La reponse reste saisie : l'eleve n'a qu'a valider a nouveau.
@@ -235,6 +245,7 @@ export default function PlacementTestPage() {
     try {
       const correction = await corriger(exercise.id, '', 'positionnement')
       setRevue((current) => [...current, { exercise, reponse: null, correction }])
+      setRetour({ exercise, juste: false, passee: true, attendu: correction.expected, erreur: null })
       avancer(false, exercise.id)
     } catch (cause) {
       setCorrectionError(message(cause))
@@ -278,6 +289,10 @@ export default function PlacementTestPage() {
         </Card>
       </div>
     )
+  }
+
+  if (phase === 'test' && retour) {
+    return <VerdictQuestion retour={retour} dernier={state.done} onSuivant={() => setRetour(null)} />
   }
 
   // L'effet ci-dessus cloture le test dans la foulee : on n'affiche jamais
@@ -356,9 +371,8 @@ export default function PlacementTestPage() {
         </div>
 
         <aside className="w-full shrink-0 border-t border-divider bg-surface px-6 py-8 lg:w-[360px] lg:border-l lg:border-t-0 lg:px-7">
-          {/* Plus de fil « Juste » ou « Pas encore » pendant le test : l'enfant
-              qui ne sait pas le voyait a chaque question (audit UX). La
-              correction se lit a la fin, repliee, pour qui la veut. */}
+          {/* Le verdict de chaque question s'affiche apres elle (VerdictQuestion) ;
+              la correction detaillee se lit a la fin, repliee. */}
           <SectionLabel className="mb-4">Ce que le test cherche</SectionLabel>
           <p className="text-[13px] leading-relaxed text-ink-muted">
             Une ou deux questions par domaine des maths. Si une question est difficile, la suivante
@@ -372,6 +386,55 @@ export default function PlacementTestPage() {
           </p>
         </aside>
       </div>
+    </div>
+  )
+}
+
+interface RetourQuestion {
+  exercise: PublicExercise
+  juste: boolean
+  /** « Je ne sais pas encore » : pas de reponse a juger. */
+  passee: boolean
+  attendu: string
+  /** Erreur de raisonnement revelee par le distracteur choisi (QCM). */
+  erreur: string | null
+}
+
+/**
+ * Verdict d'une question du test, avant la suivante. Les mots restent doux
+ * (« Pas encore ») : le test situe, il ne note pas, et une question ratee
+ * fait descendre a une plus simple. La bonne reponse est donnee tout de suite.
+ */
+function VerdictQuestion({ retour, dernier, onSuivant }: { retour: RetourQuestion; dernier: boolean; onSuivant: () => void }) {
+  const { exercise, juste, passee, attendu, erreur } = retour
+  return (
+    <div className="flex min-h-full items-center justify-center bg-canvas px-5 py-10">
+      <Card className="w-full max-w-[560px] p-7" aria-live="polite">
+        <p
+          className={cn(
+            'inline-flex rounded-full px-3 py-1 text-[13px] font-bold',
+            juste ? 'bg-mastered-50 text-mastered-900' : 'bg-progress-50 text-progress-900',
+          )}
+        >
+          {juste ? 'Juste !' : passee ? 'Pas grave, voici la réponse' : 'Pas encore'}
+        </p>
+        <RichText className="mt-4 text-[15px] leading-relaxed text-ink-muted">{exercise.statement}</RichText>
+        {!juste && (
+          <p className="mt-4 text-[15px] leading-relaxed text-ink">
+            <span className="font-semibold">Bonne réponse : </span>
+            <RichText as="inline">{attendu}</RichText>
+          </p>
+        )}
+        {!juste && erreur && <RichText className="mt-2 text-[13px] leading-relaxed text-ink-subtle">{erreur}</RichText>}
+        <p className="mt-4 text-[12.5px] leading-relaxed text-ink-faint">
+          {juste
+            ? 'Bien vu, on continue.'
+            : 'C’est normal : la suite s’adapte, et la correction complète t’attend à la fin du test.'}
+        </p>
+        <Button size="lg" className="mt-6" onClick={onSuivant} autoFocus>
+          {dernier ? 'Voir mon résultat' : 'Question suivante'}
+        </Button>
+      </Card>
     </div>
   )
 }
@@ -509,6 +572,12 @@ function PlacementResultView({
         <ButtonLink to={depart ? `/exercice/${depart.id}` : '/travail'} size="lg" fullWidth className="mt-6">
           Commencer
         </ButtonLink>
+        {/* Retours du 9 novembre 2026 : on doit pouvoir rentrer sans commencer. */}
+        {depart && (
+          <ButtonLink to="/travail" variant="secondary" size="lg" fullWidth className="mt-2.5">
+            Retour à l’accueil
+          </ButtonLink>
+        )}
 
         <details className="group mt-8 rounded-card border border-divider bg-surface">
           <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-4 text-[13.5px] font-semibold text-ink-muted">
