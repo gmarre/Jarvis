@@ -67,6 +67,7 @@ Application web d'apprentissage adaptatif des mathématiques, CP à Terminale à
 | Plan du lycée (bloc L, proposé, mode autonome) | `pilotage/PLAN_LYCEE.md` | avant tout travail sur le lycée |
 | Refonte de l'accueil du 8 novembre 2026 (sprints C13 à C18, A6 à A8) | `pilotage/PLAN_ACCUEIL.md` | avant tout sprint C13 et suivants |
 | Audit UX du 7 novembre 2026 (synthèse, décisions C11 et C12 ; C13 et C14 remplacés par `PLAN_ACCUEIL.md`) | `pilotage/AUDIT_UX.md` ; rapports dans `_travail/audit_ux/` | avant de toucher aux écrans élève |
+| Retours de validation du 9 novembre 2026 (sprints R1 à R6, A10 à A12, questions Q1 à Q6) | `pilotage/PLAN_RETOURS_9NOV.md` | avant tout sprint R ou A10 et suivants |
 | Tests manuels à faire avec Gauthier | `pilotage/TESTS_MANUELS.md` | séance de test, fin de sprint |
 | Règles de l'application (architecture, base, pièges) | `.claude/rules/app.md` | avant de toucher `Math_Edu_Application/` |
 | Règles du contenu (circuit, validateur, recette) | `.claude/rules/contenu.md` | avant de toucher le contenu, `scripts/` ou `_travail/` |

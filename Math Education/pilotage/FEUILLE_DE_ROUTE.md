@@ -50,6 +50,10 @@ C12 clos sans essai (l'écran disparaît) ; le test avec cinq enfants passe apr�
 | L1… | Lycée, contenu, pilote 2nde d'abord (`PLAN_LYCEE.md` §6) | |
 | A9 | Collège : contenu de 4e (avant la rentrée 2027) puis de 3e (avant 2028) revu sur le programme 2026 du cycle 4 (`PLAN_LYCEE.md` §3, vérifié le 9 novembre 2026) | M |
 
+### Retours de validation du 9 novembre 2026 (`PLAN_RETOURS_9NOV.md`)
+
+R0 fait le 9 novembre (test d'entrée, graphe, réservation). Ordre proposé : R1 maquettes (leçon, bandeaux, accueil web), R2 leçon, R5 écrans, R4 maîtrise, R3 réservation, R6 accueil ; contenu A10 (plus d'exercices), A11 (devoirs blancs), A12 (annales) après les questions Q3 et Q4. M1 (mentorat) plus tard.
+
 ### Retours de Gauthier du 2 novembre 2026 (25 points, tous rangés ici)
 
 Fait en C8 : recherche, filtres des cartes (12, 22), fiches imprimables, Android compris (4).

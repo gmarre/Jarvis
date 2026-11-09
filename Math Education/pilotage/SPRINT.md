@@ -37,6 +37,13 @@ Aucune. La vérification Eduscol est faite (`PLAN_LYCEE.md` §3, 9 novembre).
 
 Aucun.
 
+## Hors sprint : retours de validation du 9 novembre (R0, `PLAN_RETOURS_9NOV.md`)
+
+- [x] Test d'entrée : verdict après chaque question, questions qui varient, « Retour à l'accueil ».
+- [x] Graphe : domaine ouvert d'office, niveau sur 5 dans les points et la fiche, pastilles « 1/2 », `/graphe/dessin` sans les anciens onglets, « à débloquer » sur une ligne.
+- [x] Réserver un cours : onglet en haut (ordinateur), tous les professeurs et leurs filtres, calendrier même vide.
+- [ ] Essai de Gauthier (n° 41) ; réponses aux questions Q1 à Q6 du plan.
+
 ## En attente de clôture
 
 - **Refonte (C14 à C20)** : tests manuels n° 38 et 39 ; test avec cinq enfants ; reste listé dans `FEUILLE_DE_ROUTE.md`.
