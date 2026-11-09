@@ -1,5 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+
+import { domains, type Domain } from '@/content'
+import { repository } from '@/data'
+import { FILTRES_PAR_DEFAUT, filtrerCreneaux, profRetenu, profsDeLaBarre, type FiltresCours } from '@/lib/filtreCours'
 
 import { cn } from '@/lib/cn'
 import { seanceOuverte } from '@/lib/seance'
@@ -18,13 +22,14 @@ import { dayLabel } from '@/lib/schedule'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonLink } from '@/components/ui/Button'
-import { Card, CardTitle, SectionLabel } from '@/components/ui/Card'
+import { Card, CardTitle } from '@/components/ui/Card'
 import { Checkbox } from '@/components/ui/Field'
 import { Avatar, EmptyState, Notice } from '@/components/ui/Misc'
 import { IconChevronLeft, IconChevronRight, IconVideo } from '@/components/ui/icons'
 import { LienVisio } from '@/components/cours/LienVisio'
 import { useAuthenticatedSession } from '@/state/session'
 import { useBookings, useSlots, type EnrichedSlot } from '@/state/useBookings'
+import type { Teacher } from '@/types/domain'
 import { useDailyPlan } from '@/state/usePlan'
 
 // Ecran 7 : calendrier de cours, vue eleve (maquettes 1m desktop, 1n mobile).
@@ -51,8 +56,31 @@ export default function SchedulePage() {
   const slots = useSlots(gapDomains)
 
   const [weekOffset, setWeekOffset] = useState(0)
-  const [onlyGaps, setOnlyGaps] = useState(true)
-  const [afterFive, setAfterFive] = useState(false)
+  // Tous les professeurs par defaut (retours de Gauthier du 9 novembre 2026) :
+  // l'eleve ne voyait que ceux qui couvraient ses lacunes.
+  const [filtres, setFiltres] = useState<FiltresCours>(FILTRES_PAR_DEFAUT)
+  const changer = (suite: Partial<FiltresCours>) => setFiltres((f) => ({ ...f, ...suite }))
+  const [tuteurs, setTuteurs] = useState<ReadonlySet<string>>(new Set())
+  useEffect(() => {
+    let actif = true
+    repository
+      .getMesSuivis()
+      .then((suivis) => actif && setTuteurs(new Set(suivis.filter((s) => s.etat === 'actif').map((s) => s.prof_id))))
+      // Sans la liste, le filtre « Mes professeurs » ne s'affiche pas : rien n'est cache a tort.
+      .catch(() => undefined)
+    return () => {
+      actif = false
+    }
+  }, [])
+  const filtresEffectifs = useMemo(
+    () => ({ ...filtres, tuteurs, aMesLacunes: gapDomains.length > 0 }),
+    [filtres, tuteurs, gapDomains],
+  )
+  const barre = useMemo(() => profsDeLaBarre(catalog.teachers, tuteurs), [catalog.teachers, tuteurs])
+  const domainesEnseignes = useMemo(() => {
+    const couverts = new Set(catalog.teachers.flatMap((t) => t.domaines))
+    return domains.filter((d) => couverts.has(d.id))
+  }, [catalog.teachers])
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [selectedDayIndex, setSelectedDayIndex] = useState(() => {
     const today = new Date()
@@ -70,14 +98,14 @@ export default function SchedulePage() {
 
   const weekSlots = useMemo(
     () =>
-      slots.filter((item) => {
-        const start = new Date(item.slot.start_at)
-        if (start < weekStart || start >= addDays(weekStart, DAYS_SHOWN)) return false
-        if (onlyGaps && gapDomains.length > 0 && !item.matchesGaps && !item.isBooked) return false
-        if (afterFive && start.getHours() < 17 && !item.isBooked) return false
-        return true
-      }),
-    [slots, weekStart, onlyGaps, afterFive, gapDomains],
+      filtrerCreneaux(
+        slots.filter((item) => {
+          const start = new Date(item.slot.start_at)
+          return start >= weekStart && start < addDays(weekStart, DAYS_SHOWN)
+        }),
+        filtresEffectifs,
+      ),
+    [slots, weekStart, filtresEffectifs],
   )
 
   const hours = useMemo(() => {
@@ -105,7 +133,7 @@ export default function SchedulePage() {
   const recommendedTeachers = useMemo(() => {
     const counts = new Map<string, { teacher: EnrichedSlot['teacher']; free: number }>()
     for (const item of weekSlots) {
-      if (item.isFull || item.isBooked) continue
+      if (item.isFull || item.isBooked || !item.matchesGaps) continue
       const entry = counts.get(item.teacher.id)
       if (entry) entry.free += 1
       else counts.set(item.teacher.id, { teacher: item.teacher, free: 1 })
@@ -116,21 +144,7 @@ export default function SchedulePage() {
   const daySlots = duJour
 
   return (
-    <AppShell
-      railTop={
-        <div>
-          <SectionLabel className="mb-3">Filtrer</SectionLabel>
-          <div className="flex flex-col gap-3">
-            <Checkbox checked={onlyGaps} onChange={setOnlyGaps}>
-              Sur ce que je dois débloquer
-            </Checkbox>
-            <Checkbox checked={afterFive} onChange={setAfterFive}>
-              Après 17h
-            </Checkbox>
-          </div>
-        </div>
-      }
-    >
+    <AppShell>
       <PageBody>
         <PageHeader
           title="Réserver un cours"
@@ -167,15 +181,14 @@ export default function SchedulePage() {
           }
         />
 
-        {/* Filtres mobiles */}
-        <div className="mb-5 flex flex-wrap gap-4 lg:hidden">
-          <Checkbox checked={onlyGaps} onChange={setOnlyGaps}>
-            Sur ce que je dois débloquer
-          </Checkbox>
-          <Checkbox checked={afterFive} onChange={setAfterFive}>
-            Après 17h
-          </Checkbox>
-        </div>
+        <FiltresDesProfs
+          filtres={filtres}
+          changer={changer}
+          barre={barre}
+          tuteurs={tuteurs}
+          domainesEnseignes={domainesEnseignes}
+          aDesLacunes={gapDomains.length > 0}
+        />
 
         {upcoming.length > 0 && (
           <Notice className="mb-5">
@@ -185,30 +198,21 @@ export default function SchedulePage() {
           </Notice>
         )}
 
-        {weekSlots.length === 0 ? (
-          <Card tone="dashed" className="py-12">
-            <EmptyState
-              title="Aucun créneau cette semaine"
-              description={
-                onlyGaps
-                  ? "Aucun professeur ne couvre ce que tu dois débloquer cette semaine. Élargis le filtre ou regarde la semaine suivante."
-                  : 'Aucune disponibilité publiée. Reviens dans quelques jours.'
-              }
-              action={
-                onlyGaps ? (
-                  <Button variant="secondary" size="lg" onClick={() => setOnlyGaps(false)}>
-                    Voir tous les créneaux
-                  </Button>
-                ) : (
-                  <Button variant="secondary" size="lg" onClick={() => setWeekOffset((c) => c + 1)}>
-                    Semaine suivante
-                  </Button>
-                )
-              }
-            />
-          </Card>
-        ) : (
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
+        {/* Le calendrier reste affiche, meme vide (retours du 9 novembre 2026). */}
+        {weekSlots.length === 0 && (
+          <Notice className="mb-4">
+            Aucun créneau cette semaine avec ces filtres.{' '}
+            <button type="button" onClick={() => setFiltres(FILTRES_PAR_DEFAUT)} className="font-semibold underline">
+              Tout montrer
+            </button>{' '}
+            ou{' '}
+            <button type="button" onClick={() => setWeekOffset((c) => c + 1)} className="font-semibold underline">
+              semaine suivante
+            </button>
+            .
+          </Notice>
+        )}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
             {/* Grille hebdomadaire, desktop */}
             <div className="hidden overflow-hidden rounded-panel border border-line bg-surface lg:block">
               <div
@@ -507,7 +511,6 @@ export default function SchedulePage() {
               </Card>
             </div>
           </div>
-        )}
       </PageBody>
     </AppShell>
   )
@@ -644,5 +647,110 @@ function SlotRow({
         )
       )}
     </div>
+  )
+}
+
+const initiales = (nom: string) => nom.replace(/[^A-ZÀ-Ý]/g, '').slice(0, 2)
+
+/** Une puce de la barre des professeurs : 44 px de haut, cochee ou non. */
+function Puce({ actif, onClick, children }: { actif: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={actif}
+      onClick={onClick}
+      className={cn(
+        'flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3 text-[13px] font-semibold transition',
+        actif ? 'border-accent bg-accent-50 text-accent-700' : 'border-line bg-surface text-ink-muted hover:bg-muted',
+      )}
+    >
+      {children}
+    </button>
+  )
+}
+
+/**
+ * Choisir ses professeurs (retours de Gauthier du 9 novembre 2026) : par nom,
+ * dans une barre qui defile (tuteurs en tete), ses seuls tuteurs, ou par
+ * domaine. La ville viendra avec une colonne en base.
+ */
+function FiltresDesProfs({
+  filtres,
+  changer,
+  barre,
+  tuteurs,
+  domainesEnseignes,
+  aDesLacunes,
+}: {
+  filtres: FiltresCours
+  changer: (suite: Partial<FiltresCours>) => void
+  barre: Teacher[]
+  tuteurs: ReadonlySet<string>
+  domainesEnseignes: Domain[]
+  aDesLacunes: boolean
+}) {
+  const basculer = (id: string) => {
+    const choisis = new Set(filtres.profs)
+    if (choisis.has(id)) choisis.delete(id)
+    else choisis.add(id)
+    changer({ profs: choisis })
+  }
+  // La barre suit la recherche par nom : avec des centaines de professeurs, on s'y retrouve.
+  const visibles = barre.filter((t) => profRetenu(t, { nom: filtres.nom, profs: new Set(), mesProfs: false, tuteurs }))
+  return (
+    <section aria-label="Choisir les professeurs" className="mb-5 flex min-w-0 flex-col gap-3 rounded-card border border-line bg-surface p-3.5">
+      <div className="flex flex-wrap items-center gap-2">
+        <input
+          type="search"
+          value={filtres.nom}
+          onChange={(e) => changer({ nom: e.target.value })}
+          placeholder="Chercher un professeur par son nom"
+          aria-label="Chercher un professeur par son nom"
+          className="min-h-[44px] min-w-0 flex-1 basis-[220px] rounded-[10px] border border-line bg-surface px-3 text-[14px] text-ink placeholder:text-ink-faint"
+        />
+        {domainesEnseignes.length > 1 && (
+          <select
+            value={filtres.domaine ?? ''}
+            onChange={(e) => changer({ domaine: e.target.value || null })}
+            aria-label="Domaine enseigné"
+            className="min-h-[44px] min-w-0 flex-1 basis-[180px] rounded-[10px] border border-line bg-surface px-3 text-[14px] text-ink sm:flex-none"
+          >
+            <option value="">Tous les domaines</option>
+            {domainesEnseignes.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.name}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
+      <div role="group" aria-label="Professeurs" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+        <Puce actif={filtres.profs.size === 0 && !filtres.mesProfs} onClick={() => changer({ profs: new Set(), mesProfs: false })}>
+          Tous ({barre.length})
+        </Puce>
+        {tuteurs.size > 0 && (
+          <Puce actif={filtres.mesProfs} onClick={() => changer({ mesProfs: !filtres.mesProfs })}>
+            Mes professeurs
+          </Puce>
+        )}
+        {visibles.map((t) => (
+          <Puce key={t.id} actif={filtres.profs.has(t.id)} onClick={() => basculer(t.id)}>
+            <Avatar initials={initiales(t.nom_court)} photo={t.photo_url} tone="neutral" size="sm" />
+            {t.nom_court}
+            {tuteurs.has(t.id) && <span className="text-[11px] font-medium text-ink-faint">tuteur</span>}
+          </Puce>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-4">
+        {aDesLacunes && (
+          <Checkbox checked={filtres.surMesLacunes} onChange={(v) => changer({ surMesLacunes: v })}>
+            Sur ce que je dois débloquer
+          </Checkbox>
+        )}
+        <Checkbox checked={filtres.apres17h} onChange={(v) => changer({ apres17h: v })}>
+          Après 17h
+        </Checkbox>
+      </div>
+    </section>
   )
 }

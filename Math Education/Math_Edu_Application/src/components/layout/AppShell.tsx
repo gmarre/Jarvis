@@ -29,6 +29,11 @@ interface NavItem {
   icon: ComponentType<SVGProps<SVGSVGElement> & { size?: number }>
   /** Onglet du collège seulement (audit UX, AUDIT_UX.md §5). */
   college?: boolean
+  /**
+   * Barre du haut de l'ordinateur seulement : au telephone, quatre onglets au
+   * pouce, et les cours se reservent depuis le bandeau de l'accueil.
+   */
+  ordinateurSeul?: boolean
 }
 
 // Les memes mots sur ordinateur et au telephone (lib/mots.ts). Quatre onglets
@@ -40,6 +45,9 @@ const STUDENT_NAV: NavItem[] = [
   { to: '/travail', label: MOTS.accueil, shortLabel: MOTS.accueil, icon: IconWorkspace },
   { to: '/graphe', label: MOTS.graphe, shortLabel: MOTS.graphe, icon: IconPath },
   { to: '/cartable', label: MOTS.cartable, shortLabel: MOTS.cartable, icon: IconCards },
+  // Retours de Gauthier du 9 novembre 2026 : un onglet en haut pour reserver
+  // un cours (nom provisoire). Au primaire, c'est le parent qui reserve.
+  { to: '/cours', label: MOTS.reserverUnCours, shortLabel: MOTS.cours, icon: IconCalendar, college: true, ordinateurSeul: true },
   { to: '/profil', label: MOTS.monProfil, shortLabel: MOTS.profil, icon: IconUser },
 ]
 
@@ -215,7 +223,7 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
             pleinEcranMobile && 'hidden',
           )}
         >
-          {nav.map((item) => {
+          {nav.filter((item) => !item.ordinateurSeul).map((item) => {
             const isActive = current?.to === item.to
             return (
               <NavLink

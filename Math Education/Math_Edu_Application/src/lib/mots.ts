@@ -27,6 +27,8 @@ export const MOTS = {
   profs: 'Profs',
   profil: 'Profil',
   monProfil: 'Mon profil',
+  reserverUnCours: 'Réserver un cours',
+  cours: 'Cours',
 
   // Le travail du jour
   aDebloquer: 'À débloquer',
