@@ -7,23 +7,27 @@
 ## Cases
 
 **Type « remettre les étapes dans l'ordre » (décision 5)**
-- [ ] Correction partagée (`correction.ts`, type `ordre`, ordres acceptés), schéma, validateur (étapes jamais rangées dans l'ordre juste), écran (toucher les étapes dans l'ordre, sans glisser), corrigé.
-- [ ] Migration 0040 (type `ordre` accepté en base), testée sous PGlite, à coller par Gauthier ; `corriger` et `rendre-super` redéployés.
+- [x] Correction partagée (`correction.ts`, type `ordre`, ordres acceptés), schéma, validateur (étapes jamais rangées dans l'ordre juste), écran (toucher les étapes dans l'ordre, sans glisser), corrigé (1d9430b).
+- [x] Migration 0040 (type `ordre` accepté en base), testée sous PGlite (TEST 282 à 284).
+- [ ] **0040 à coller par Gauthier**, puis vérifiée en base.
+- [ ] `corriger` et `rendre-super` redéployés une fois, en fin de L0b (décision CP du 9 novembre).
 
 **Correction des notations du lycée**
-- [ ] `e`, `exp`, `ln`, `sin`, `cos`, `tan`, `n!`, `∞` ; formes `intervalle` (réunions comprises) et `coordonnees` ; `f'(x) = …`, `u_n = …` ; tests ; redéploiement.
+- [x] `e`, `exp`, `ln`, `sin`, `cos`, `tan`, `n!`, `∞` ; formes `intervalle` (réunions comprises) et `coordonnees` ; `f'(x) = …`, `u_n = …` ; 17 tests (ba487db).
 
 **Saisie et affichage**
-- [ ] Clavier de maths sur téléphone (x, ², √, π, e, ln, ^, parenthèses, ∞, ;, crochets) avec aperçu de la formule.
-- [ ] Bloc de code dans `RichText` (Python en lecture).
+- [x] Clavier de maths (x, ², √, π, e, ln, ^, parenthèses, ∞, ;, crochets, ∪) avec aperçu « Tu as écrit : » ; algèbre dès la 5e, touches du lycée dès la 2nde.
+- [x] Bloc de code dans `RichText` (Python en lecture, 6d8004e).
 
 **Domaines et classes du lycée**
-- [ ] Domaines H, I, M, N, O : noms, ordre, couleurs dans les cinq ambiances, contrastes.
-- [ ] Test d'entrée et chemins vérifiés sur des élèves simulés de 2nde, 1re, Tle ; phrase « Racine suit la spécialité maths » ; libellé « Terminale » au téléphone.
-- [ ] Parcours e2e d'un élève de terminale.
+- [x] Domaines H, I, M, N, O : noms, ordre, couleurs dans les cinq ambiances, contrastes ; source unique `lib/domaines.ts` (6c9ace8).
+- [x] Test d'entrée et graphe vérifiés sur des élèves simulés de 2nde, 1re, Tle ; phrase « Racine suit la spécialité maths » ; « 1re » écrit en clair partout (af10baf).
+- [x] Parcours e2e d'un élève de terminale (inscription, test d'entrée, clavier).
 
 **Fin**
-- [ ] 20 exercices d'essai rejoués contre la correction ; ligne dans `TESTS_MANUELS.md` (15 minutes sur téléphone).
+- [x] 20 exercices d'essai rejoués contre la correction (`src/lib/essaisLycee.test.ts`, 242fc81) : un bug trouvé et corrigé (une borne infinie « égalait » tout nombre).
+- [x] Ligne n° 40 dans `TESTS_MANUELS.md`. Tests : 772 unitaires, lint, build, 58 parcours e2e, SQL jusqu'au TEST 284.
+- [ ] Essai de Gauthier sur téléphone (n° 40), puis clôture de L0b.
 
 ## Questions ouvertes pour Gauthier
 
