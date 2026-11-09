@@ -9,8 +9,8 @@
 **Type « remettre les étapes dans l'ordre » (décision 5)**
 - [x] Correction partagée (`correction.ts`, type `ordre`, ordres acceptés), schéma, validateur (étapes jamais rangées dans l'ordre juste), écran (toucher les étapes dans l'ordre, sans glisser), corrigé (1d9430b).
 - [x] Migration 0040 (type `ordre` accepté en base), testée sous PGlite (TEST 282 à 284).
-- [ ] **0040 à coller par Gauthier**, puis vérifiée en base.
-- [ ] `corriger` et `rendre-super` redéployés une fois, en fin de L0b (décision CP du 9 novembre).
+- [x] 0040 collée par Gauthier, vérifiée en base (contrainte du type).
+- [x] `corriger` v26 et `rendre-super` v10 redéployés, 401 sans compte ; banque entière comparée en ligne et en local : 25 530 saisies identiques. Application réinstallée sur le téléphone de Gauthier.
 
 **Correction des notations du lycée**
 - [x] `e`, `exp`, `ln`, `sin`, `cos`, `tan`, `n!`, `∞` ; formes `intervalle` (réunions comprises) et `coordonnees` ; `f'(x) = …`, `u_n = …` ; 17 tests (ba487db).
@@ -31,7 +31,7 @@
 
 ## Questions ouvertes pour Gauthier
 
-Aucune (tranchées le 9 novembre). À faire de son côté, sans urgence : la vérification Eduscol de `PLAN_LYCEE.md` §3.3 (10 minutes).
+Aucune. La vérification Eduscol est faite (`PLAN_LYCEE.md` §3, 9 novembre).
 
 ## Blocages
 

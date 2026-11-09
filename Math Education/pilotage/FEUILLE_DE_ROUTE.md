@@ -48,6 +48,7 @@ C12 clos sans essai (l'écran disparaît) ; le test avec cinq enfants passe apr�
 | L0b | Lycée, application : correction lycée, type « remettre les étapes dans l'ordre », clavier de maths, domaines H, I, M, N, O, test d'entrée 2nde à Tle, bloc de code (`PLAN_LYCEE.md` §5) | M |
 | L0a | Lycée, chaîne de contenu : sympy, notations, KaTeX, figures, consignes | M |
 | L1… | Lycée, contenu, pilote 2nde d'abord (`PLAN_LYCEE.md` §6) | |
+| A9 | Collège : contenu de 4e (avant la rentrée 2027) puis de 3e (avant 2028) revu sur le programme 2026 du cycle 4 (`PLAN_LYCEE.md` §3, vérifié le 9 novembre 2026) | M |
 
 ### Retours de Gauthier du 2 novembre 2026 (25 points, tous rangés ici)
 

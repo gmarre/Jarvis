@@ -31,6 +31,13 @@
 
 ## 3. Sources : trois pièges déjà repérés
 
+> **Vérifié le 9 novembre 2026** (agent de recherche, PDF officiels lus ; les pages HTML du BO refusent la lecture automatique). La vérification du §3.3 n'est plus à faire par Gauthier.
+> - Programmes rénovés du lycée : BO n° 14 du 2 avril 2026. Seconde et première à la rentrée 2026, terminale à la rentrée 2027. Les textes locaux de 2nde et de 1re spé (partie « Automatismes ») sont les versions 2026.
+> - Terminale spécialité : arrêté du 26 février 2026 (MENE2602919A), pour la rentrée 2027 ; en 2026-2027, le programme de 2019 s'applique encore. **Le fichier local `EDUSCOL_Term_General_Integree…pdf` est le texte 2026** (identique à la copie de l'académie d'Amiens), avec les mêmes chapitres que 2019. Ajouts par rapport à 2019 : parties transversales en tête (ensembles et logique, algorithmique), plans perpendiculaires et vecteurs normaux, sinus et cosinus (parité, périodicité, cercle, cos(x) = a sur [-π ; π]). Pas de partie « Automatismes » en terminale.
+> - Épreuve anticipée de première : note du 11 septembre 2026 (MENE2622640N, BO spécial n° 4 du 17 septembre 2026), pour l'épreuve de juin 2027. 2 h, coefficient 2, sans calculatrice ; partie 1 automatismes en questions à réponses courtes (6 points), partie 2 deux ou trois exercices (14 points) ; trois sujets (spécialité, enseignement scientifique, voie technologique) ; programme de première, automatismes compris.
+> - Collège : nouveau programme du cycle 4 au BO n° 10 du 5 mars 2026, en 5e à la rentrée 2026, **en 4e à la rentrée 2027, en 3e à la rentrée 2028**. Le PDF local « 5e » contient tout le cycle 4 année par année ; les PDF 4e et 3e de 2020 restent valables jusque-là, puis le contenu de 4e et de 3e sera à revoir.
+
+
 ### 3.1 Les fichiers de terminale sont inversés
 
 Vérifié dans le texte des fichiers. Un cartographe qui se fie aux noms produirait le mauvais programme.
