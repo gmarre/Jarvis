@@ -358,7 +358,7 @@ export function BandeauDomaines({ niveau, primaire, premierJour }: { niveau: Sch
  */
 export function BarreAction({ pas, lecon }: { pas: ProchainPas; lecon: string | null }) {
   return (
-    <div className="fixed inset-x-0 bottom-[calc(63px+max(12px,env(safe-area-inset-bottom)))] z-10 flex gap-2.5 border-t border-divider bg-canvas/95 px-5 py-2.5 backdrop-blur lg:static lg:z-auto lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+    <div className="fixed inset-x-0 bottom-[calc(63px+max(12px,env(safe-area-inset-bottom)))] z-10 flex gap-2.5 border-t border-divider bg-canvas/95 px-5 py-2.5 backdrop-blur md:static md:z-auto md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
       {lecon && pas.etat !== 'contenu' && (
         <ButtonLink to={`/cartes/${lecon}`} variant="secondary" size="lg" className="min-h-[56px] shrink-0 px-4">
           Ma leçon

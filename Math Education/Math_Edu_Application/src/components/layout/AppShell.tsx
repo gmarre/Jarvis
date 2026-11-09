@@ -172,8 +172,10 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
     <div className="flex min-h-full flex-col bg-canvas">
       {/* Ordinateur : une barre du haut, logo a gauche et onglets a droite
           (maquettes de la refonte ; decision de Gauthier du 9 novembre 2026,
-          a la place du rail lateral, pour laisser toute la largeur au contenu). */}
-      <header className="hidden border-b border-nav-line bg-nav lg:block">
+          a la place du rail lateral, pour laisser toute la largeur au contenu).
+          Des 768 px depuis l'audit des ecrans R5 du 9 novembre 2026 : une
+          tablette recevait la barre du bas du telephone, etiree. */}
+      <header className="hidden border-b border-nav-line bg-nav md:block">
         <div className="mx-auto flex min-h-16 w-full max-w-[1360px] flex-wrap items-center justify-between gap-3 px-6">
           <Wordmark surNav className="text-[22px]" />
           <nav aria-label="Navigation principale" className="flex flex-wrap gap-1">
@@ -184,7 +186,7 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
                 onClick={() => remonterSiActif(current?.to === item.to)}
                 className={({ isActive }) =>
                   cn(
-                    'flex min-h-11 items-center rounded-btn px-4 text-[14px] transition-colors',
+                    'flex min-h-11 items-center rounded-btn px-3 text-[14px] transition-colors lg:px-4',
                     isActive
                       ? 'bg-accent-50 font-semibold text-accent-700'
                       : 'font-medium text-nav-ink-soft hover:bg-nav-active/60 hover:text-nav-ink',
@@ -202,7 +204,7 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
         {/* En-tete mobile, reduit au logo (audit UX, sprint C12) : l'ambiance
             est dans Profil, la recherche en tete du Cartable, le profil a son
             onglet ; la palette, le badge de classe et l'avatar sont retires. */}
-        <header className={cn('flex items-center border-b border-nav-line bg-nav px-5 py-3 lg:hidden', pleinEcranMobile && 'hidden')}>
+        <header className={cn('flex items-center border-b border-nav-line bg-nav px-5 py-3 md:hidden', pleinEcranMobile && 'hidden')}>
           <Wordmark surNav className="text-base" />
         </header>
 
@@ -213,13 +215,13 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
           </div>
         )}
 
-        <main className={cn('flex-1 lg:pb-0', !pleinEcranMobile && 'pb-[86px]')}>{children}</main>
+        <main className={cn('flex-1 md:pb-0', !pleinEcranMobile && 'pb-[86px] md:pb-0')}>{children}</main>
 
         {/* Barre du bas, mobile uniquement */}
         <nav
           aria-label="Navigation principale"
           className={cn(
-            'fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-nav-line bg-nav px-2 pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5 lg:hidden',
+            'fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-nav-line bg-nav px-2 pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5 md:hidden',
             pleinEcranMobile && 'hidden',
           )}
         >

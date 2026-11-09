@@ -238,7 +238,7 @@ export default function SchedulePage() {
         )}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
             {/* Grille hebdomadaire, desktop */}
-            <div className="hidden overflow-hidden rounded-panel border border-line bg-surface lg:block">
+            <div className="hidden overflow-hidden rounded-panel border border-line bg-surface md:block">
               <div
                 className="grid border-b border-divider bg-canvas"
                 style={{ gridTemplateColumns: `64px repeat(${DAYS_SHOWN}, 1fr)` }}
@@ -333,7 +333,7 @@ export default function SchedulePage() {
             </div>
 
             {/* Bandeau de jours + liste, mobile */}
-            <div className="lg:hidden">
+            <div className="md:hidden">
               {/* Sept colonnes egales : a 360 px, samedi etait coupe et dimanche hors ecran. */}
               <div className="mb-4 grid grid-cols-7 gap-1">
                 {days.map((day, index) => {
