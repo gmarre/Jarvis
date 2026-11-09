@@ -632,6 +632,8 @@ function evaluer(n: Noeud, valeurs: Record<string, number>): number {
 }
 
 function egaux(a: number, b: number, tolerance = 0): boolean {
+  // Un infini n'egale que lui-meme : la marge relative ci-dessous deviendrait infinie.
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return a === b
   return Math.abs(a - b) <= tolerance + 1e-9 * Math.max(1, Math.abs(a), Math.abs(b))
 }
 
@@ -1059,9 +1061,13 @@ function lireIntervalles(raw: string): Intervalle[] | null {
   return liste.sort((a, b) => a.gauche - b.gauche)
 }
 
-/** Deux bornes egales : la meme infinie, ou deux nombres proches. */
+/**
+ * Deux bornes egales : la meme infinie, ou deux nombres proches. Jamais
+ * `egaux` avec un infini : sa marge relative devient infinie, et 1 « valait »
+ * -∞ (releve par l'essai 9 de fin de L0b, ]-∞ ; 1[ accepte pour ]1 ; +∞[).
+ */
 function memeBorne(a: number, b: number, tolerance: number): boolean {
-  return Number.isFinite(a) || Number.isFinite(b) ? egaux(a, b, tolerance) : a === b
+  return Number.isFinite(a) && Number.isFinite(b) ? egaux(a, b, tolerance) : a === b
 }
 
 /**
