@@ -18,6 +18,7 @@ import { Level } from '@/components/ui/Misc'
 import { NiveauMaitrise } from '@/components/ui/NiveauMaitrise'
 import { IconCheck, IconChevronRight, IconStreak } from '@/components/ui/icons'
 import { useAuthenticatedSession } from '@/state/session'
+import { useSeanceEnCours } from '@/state/useSeanceEnCours'
 import { useBookings } from '@/state/useBookings'
 import type { DailyPlan } from '@/state/usePlan'
 import type { SchoolLevel } from '@/types/content'
@@ -396,6 +397,28 @@ export function SuiteDeSeance({
   sansSuite?: boolean
 }) {
   const { pas } = plan
+  const seance = useSeanceEnCours(ici)
+  if (seance) {
+    // Seance Go en cours (C19) : la suite est son etape suivante, pas le prochain pas du moteur.
+    return (
+      <div className="mt-7 flex flex-col items-center gap-2">
+        {seance.suite ? (
+          <>
+            <ButtonLink to={seance.suite.etape.adresse} replace size="lg">
+              Continuer ({seance.suite.rang} sur {seance.suite.total})
+            </ButtonLink>
+            <ButtonLink to="/travail" replace variant="ghost" size="lg">
+              Terminer pour aujourd’hui
+            </ButtonLink>
+          </>
+        ) : (
+          <ButtonLink to="/travail" replace size="lg">
+            C’est fait pour aujourd’hui
+          </ButtonLink>
+        )}
+      </div>
+    )
+  }
   const terminer = (
     <ButtonLink to="/travail" replace variant={pas.journeeFinie || sansSuite ? 'primary' : 'ghost'} size="lg">
       Terminer pour aujourd’hui

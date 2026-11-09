@@ -112,7 +112,7 @@ describe('planDuControle', () => {
     expect(plan.aujourdhui.some((e) => e.kind === 'super')).toBe(avecSuper)
   })
 
-  it('tout est pret avant la veille : seules les cartes dues reviennent', () => {
+  it('tout est pret avant la veille : les cartes dues, et le grand probleme du chapitre pret', () => {
     const progress = acquises(ids)
     const attempts = ids.map((id, i) => ({
       id: `a${i}`,
@@ -123,8 +123,20 @@ describe('planDuControle', () => {
       duration_s: 30,
       created_at: new Date(2030, 10, 3).toISOString(),
     }))
-    const plan = planDuControle(controle(8, ids), { ...vide, progress, attempts }, MAINTENANT)
+    // Le controle porte sur le chapitre de ces competences.
+    const surLeChapitre = { ...controle(8, ids), chapitres: [chapitre.mindmap.id] }
+    const plan = planDuControle(surLeChapitre, { ...vide, progress, attempts }, MAINTENANT)
     expect(plan.pretes).toBe(ids.length)
-    expect(plan.aujourdhui).toEqual([])
+    // Le chapitre est pret : son grand probleme (s'il en a un), et rien d'autre.
+    const avecSuper = ids.some((id) => getSuperForSkill(id).length > 0)
+    expect(plan.aujourdhui.map((e) => e.kind)).toEqual(avecSuper ? ['super'] : [])
+    // Une fois tente depuis l'annonce, il ne revient pas le lendemain.
+    if (avecSuper) {
+      const sx = plan.aujourdhui[0]
+      const passe = sx.kind === 'super' ? sx.superExercise.id : ''
+      const superAttempts = [{ id: 's1', super_id: passe, skill_id: sx.skill.id, score: 3, total: 9, reussi: false, reponses: {}, duree_s: 600, created_at: new Date(2030, 10, 4, 9).toISOString() }]
+      const ensuite = planDuControle(surLeChapitre, { ...vide, progress, attempts, superAttempts }, MAINTENANT)
+      expect(ensuite.aujourdhui.some((e) => e.kind === 'super' && e.superExercise.id === passe)).toBe(false)
+    }
   })
 })

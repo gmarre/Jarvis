@@ -1,10 +1,11 @@
 import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 import { AppShell, PageBody } from '@/components/layout/AppShell'
 import { IconClose } from '@/components/ui/icons'
 import { getDomain, getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSuperForSkill } from '@/content'
-import { REPONSES_D_UN_JEU } from '@/lib/prochainPas'
+import { adresseEtapeControle, adresseRappel, REPONSES_D_UN_JEU } from '@/lib/prochainPas'
+import { ecrireSeance, nouvelleSeance, type EtapeSeance } from '@/lib/seanceEnCours'
 import { jourDuControle } from '@/lib/revision'
 import { seanceGo, type EntreeSeanceGo } from '@/lib/seanceGo'
 import { useAuthenticatedSession } from '@/state/session'
@@ -13,7 +14,31 @@ import type { Session } from '@/data/repository'
 
 // La premiere page d'une seance Go (refonte du 8 novembre 2026, maquette
 // Seance.dc.html) : le theme, le pourquoi, le plan et ses durees, puis
-// « C'est parti », qui fait le prochain pas du moteur (lib/prochainPas.ts).
+// « C'est parti », qui lance la seance : ses etapes s'enchainent d'un ecran a
+// l'autre (lib/seanceEnCours.ts, sprint C19).
+
+/**
+ * Les etapes concretes de la seance, dans l'ordre annonce : rappels, lecon si
+ * la notion est nouvelle, cartes defi, exercices (ou grand probleme). Avec un
+ * controle, son travail du jour. Elles suivent la meme entree que le plan
+ * affiche : la page ne promet rien que la seance ne fasse.
+ */
+function etapesDe(plan: DailyPlan, e: EntreeSeanceGo): EtapeSeance[] {
+  const c = plan.controle
+  if (c && c.aujourdhui.length > 0) {
+    return c.aujourdhui.map((x) => ({
+      quoi: x.kind === 'defis' ? `Cartes défi : ${x.skill.label}` : x.kind === 'super' ? 'Le grand problème' : `Exercices : ${x.skill.label}`,
+      adresse: adresseEtapeControle(x),
+    }))
+  }
+  const p = plan.priority
+  const etapes: EtapeSeance[] = plan.pas.rappels.map((r) => ({ quoi: 'Un rappel', adresse: adresseRappel(r) }))
+  if (p && e.lecon && p.mindmap_id) etapes.push({ quoi: 'La leçon', adresse: `/cartes/${p.mindmap_id}` })
+  if (p && e.cartesDefi > 0) etapes.push({ quoi: 'Les cartes défi', adresse: `/defi/${p.id}` })
+  if (p && e.grandProbleme && plan.pas.etat === 'super') etapes.push({ quoi: 'Le grand problème', adresse: plan.pas.adresse })
+  else if (p && e.exercices > 0) etapes.push({ quoi: 'Les exercices', adresse: `/exercice/${p.id}` })
+  return etapes
+}
 
 const minuscule = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
 
@@ -78,8 +103,18 @@ const JOUR = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric' 
 export default function GoPage() {
   const { session } = useAuthenticatedSession()
   const plan = useDailyPlan()
-  const seance = useMemo(() => seanceGo(entreeDe(plan, session)), [plan, session])
-  const depart = plan.pas.adresse
+  const navigate = useNavigate()
+  const entree = useMemo(() => entreeDe(plan, session), [plan, session])
+  const seance = useMemo(() => seanceGo(entree), [entree])
+  const etapes = useMemo(() => etapesDe(plan, entree), [plan, entree])
+  const partir = () => {
+    if (etapes.length === 0) {
+      navigate(plan.pas.adresse)
+      return
+    }
+    ecrireSeance(nouvelleSeance(etapes, new Date()))
+    navigate(etapes[0].adresse)
+  }
 
   return (
     <AppShell>
@@ -113,12 +148,13 @@ export default function GoPage() {
               </li>
             ))}
           </ol>
-          <Link
-            to={depart}
+          <button
+            type="button"
+            onClick={partir}
             className="mt-2 flex h-[52px] items-center justify-center rounded-btn bg-accent text-[17px] font-bold text-on-accent lg:max-w-[320px]"
           >
             C’est parti
-          </Link>
+          </button>
         </div>
       </PageBody>
     </AppShell>

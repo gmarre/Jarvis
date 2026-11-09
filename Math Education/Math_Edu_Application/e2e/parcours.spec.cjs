@@ -309,7 +309,12 @@ test('eleve : Go ouvre la seance, son pourquoi et son plan', async ({ page }) =>
   await expect(page).toHaveURL(/\/go$/)
   await expect(page.getByText('Pourquoi ?')).toBeVisible()
   await expect(page.getByRole('heading', { name: /^Aujourd’hui : / })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'C’est parti' })).toBeVisible()
+  // « C'est parti » lance la seance : la premiere etape s'ouvre, puis sa suite propose l'etape d'apres.
+  await page.getByRole('button', { name: 'C’est parti' }).click()
+  await expect(page).not.toHaveURL(/\/go$/)
+  const seance = await page.evaluate(() => JSON.parse(window.sessionStorage.getItem('racine.seance.v1')))
+  expect(seance.etapes.length).toBeGreaterThan(0)
+  expect(new URL(page.url()).pathname).toBe(seance.etapes[0].adresse.split('?')[0])
 })
 
 test.describe('accueil a 360 x 640 : tout tient sans defiler', () => {

@@ -150,9 +150,30 @@ export function planDuControle(controle: ControlePrevu, h: Historique, maintenan
         return dues > 0 ? [{ kind: 'defis' as const, skill: c.skill, cartes: dues }] : []
       })
     }
+    // Un grand probleme par chapitre pret (decision de Gauthier du 8 novembre
+    // 2026, sprint C19), en plus du controle blanc de la veille : un seul par
+    // jour, pas encore tente depuis l'annonce du controle.
+    const grand = grandDUnChapitrePret(controle.chapitres, competences, controle.cree_le, h.superAttempts)
+    if (grand) etapes.push(grand)
   }
 
   return { controle, joursRestants, competences, pretes, aujourdhui: etapes }
+}
+
+/** Le grand probleme du premier chapitre dont toutes les competences sont pretes. */
+function grandDUnChapitrePret(
+  chapitres: string[],
+  competences: CompetenceDuControle[],
+  depuis: string,
+  passages: SuperAttempt[],
+): EtapeDuJour | null {
+  for (const chapitre of chapitres) {
+    const siennes = competences.filter((c) => c.skill.mindmap_id === chapitre)
+    if (siennes.length === 0 || !siennes.every((c) => c.etat === 'prete')) continue
+    const etape = superAFaire(siennes, depuis, passages)
+    if (etape) return etape
+  }
+  return null
 }
 
 /** Un super exercice d'une competence du controle, pas encore tente depuis son annonce. */

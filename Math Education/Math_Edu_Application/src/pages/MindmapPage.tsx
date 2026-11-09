@@ -6,6 +6,7 @@ import { cn } from '@/lib/cn'
 import { REVIEW_INTERVALS_DAYS, reviewLabel, statusOf } from '@/lib/dag'
 import { relativeDays } from '@/lib/format'
 import { MindmapView } from '@/components/mindmap/MindmapView'
+import { BarreSeance } from '@/components/accueil/BarreSeance'
 import { RecettePanel } from '@/components/recette/RecettePanel'
 import { Wordmark } from '@/components/layout/AppShell'
 import { Badge, StatusBadge } from '@/components/ui/Badge'
@@ -239,6 +240,8 @@ export default function MindmapPage() {
           )}
         </aside>
       </div>
+      {/* Seance Go : la lecon est une etape, la suite est proposee en bas. */}
+      <BarreSeance ici={`/cartes/${mindmapId}`} />
     </div>
   )
 }
