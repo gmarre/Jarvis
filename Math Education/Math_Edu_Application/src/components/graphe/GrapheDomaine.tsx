@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { getExercisesForSkill, getFlashcardsForSkill, getMindmap, levelRank, skills } from '@/content'
 import { cn } from '@/lib/cn'
 import { statusOf, type ProgressMap } from '@/lib/dag'
+import { classeEnClair } from '@/lib/format'
 import {
   LIBELLE_ETAT,
   nomCourt,
@@ -293,7 +294,7 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
               <span className="flex min-w-0 flex-1 flex-col text-[13px] leading-4">
                 <span className="font-semibold text-ink">{nomCourt(o.skill.label)}</span>
                 <span className="text-[11px] text-ink-muted">
-                  {o.skill.domain_name} ({o.skill.school_level}), {LIBELLE_ETAT[o.etat].toLowerCase()}
+                  {o.skill.domain_name} ({classeEnClair(o.skill.school_level)}), {LIBELLE_ETAT[o.etat].toLowerCase()}
                 </span>
               </span>
               <Link

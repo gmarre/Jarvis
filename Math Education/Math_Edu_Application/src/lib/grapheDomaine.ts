@@ -16,6 +16,7 @@
 import { domains, getDependents, getSkill, levelRank, skills } from '@/content'
 import { ancestorsOf, byCursus, findRootGaps, isCleared, statusOf, type ProgressMap } from './dag'
 import { NOM_COURT, ORDRE_LISTE } from './domaines'
+import { classeEnClair } from './format'
 import type { Skill } from '@/types/content'
 import { SCHOOL_LEVELS } from '@/types/content'
 
@@ -56,7 +57,7 @@ export function rangDeClasse(classe: string | null | undefined): number {
 
 /** « 4e », « CM2 » : le nom de la classe d'un rang. */
 export function nomDeClasse(rang: number): string {
-  return SCHOOL_LEVELS[rang] ?? ''
+  return classeEnClair(SCHOOL_LEVELS[rang])
 }
 
 /**

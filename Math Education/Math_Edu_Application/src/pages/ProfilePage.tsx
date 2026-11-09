@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
-import { formatDateLong, formatEuros, initials } from '@/lib/format'
+import { classeEnClair, formatDateLong, formatEuros, initials, noteDeClasse } from '@/lib/format'
 import { ageFrom, estMineur, needsParentalConsent } from '@/lib/age'
 import { ConnexionCard } from '@/components/compte/ConnexionCard'
 import { ConsentementNotice } from '@/components/compte/ConsentementNotice'
@@ -586,12 +586,12 @@ function MonCompte({ onDemandeEnvoyee }: { onDemandeEnvoyee: () => void }) {
             />
           </Field>
           {isStudent && (
-            <Field label="Niveau scolaire" htmlFor="p-niveau">
+            <Field label="Niveau scolaire" htmlFor="p-niveau" hint={noteDeClasse(draft.niveau)}>
               <Select id="p-niveau" value={draft.niveau} onChange={(e) => setDraft({ ...draft, niveau: e.target.value })}>
                 <option value="">Choisir…</option>
                 {SCHOOL_LEVELS.map((level) => (
                   <option key={level} value={level}>
-                    {level}
+                    {classeEnClair(level)}
                   </option>
                 ))}
               </Select>

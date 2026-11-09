@@ -6,6 +6,7 @@ import { repository, RepositoryError } from '@/data'
 import { domainProgress, type ProgressMap, isCleared } from '@/lib/dag'
 import { seancesCetteSemaine } from '@/lib/serie'
 import { telechargerJson } from '@/lib/telecharger'
+import { classeEnClair } from '@/lib/format'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { Button } from '@/components/ui/Button'
 import { Card, CardTitle, SectionLabel } from '@/components/ui/Card'
@@ -166,7 +167,7 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
     <Card>
       <CardTitle>
         {enfant.prenom}
-        {enfant.niveau_scolaire ? ` · ${enfant.niveau_scolaire}` : ''}
+        {enfant.niveau_scolaire ? ` · ${classeEnClair(enfant.niveau_scolaire)}` : ''}
       </CardTitle>
 
       <p className="mb-4 text-[12.5px] text-ink-subtle">

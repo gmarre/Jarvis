@@ -3,6 +3,7 @@ import { useMemo, type ReactNode } from 'react'
 import { nomDuDomaine } from '@/lib/cartable'
 import { cn } from '@/lib/cn'
 import { NOM_COURT } from '@/lib/grapheVues'
+import { classeEnClair } from '@/lib/format'
 import {
   controlesDuProfil,
   domainesDuProfil,
@@ -208,7 +209,7 @@ export function MesProgres({ ordinateur }: { ordinateur: boolean }) {
 
   const blocDomaines = (
     <Section
-      titre={profile.niveau_scolaire ? `Mes domaines jusqu’à la ${profile.niveau_scolaire}` : 'Mes domaines'}
+      titre={profile.niveau_scolaire ? `Mes domaines jusqu’à la ${classeEnClair(profile.niveau_scolaire)}` : 'Mes domaines'}
       className={ordinateur ? 'flex-[1_1_360px] min-w-0' : undefined}
     >
       <div className="flex flex-col gap-[7px]">

@@ -16,7 +16,28 @@ export function splitLevel(level: SchoolLevel | null): { base: string; sup: stri
 
 /** Version texte simple, pour les attributs title et aria-label. */
 export function levelText(level: SchoolLevel | null): string {
-  return level ?? 'niveau non renseigne'
+  return level ? classeEnClair(level) : 'niveau non renseigne'
+}
+
+/**
+ * La classe ecrite pour l'eleve, sans exposant : « 1re » et non « 1ere », la
+ * valeur rangee en base (lycee, L0b). Les autres classes s'ecrivent telles quelles.
+ */
+export function classeEnClair(level: string | null | undefined): string {
+  if (!level) return ''
+  return level === '1ere' ? '1re' : level
+}
+
+/**
+ * Ce que Racine suit en 1re et en terminale (decision du 9 novembre 2026) :
+ * la specialite maths seulement. Un eleve sans specialite le lit avant de
+ * s'inscrire plutot que de decouvrir un programme qui n'est pas le sien.
+ */
+export function noteDeClasse(level: string | null | undefined): string | undefined {
+  if (level === '1ere' || level === 'Terminale') {
+    return 'Racine suit le programme de la spécialité maths. Les maths complémentaires et le tronc commun viendront plus tard.'
+  }
+  return undefined
 }
 
 export function initials(prenom: string, nom: string): string {

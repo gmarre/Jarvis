@@ -4,6 +4,7 @@ import { Navigate, useParams } from 'react-router-dom'
 import { getExercisesForSkill, getSkill } from '@/content'
 import { repository, RepositoryError } from '@/data'
 import { exerciseLevelLabel, formatExpected } from '@/lib/exercise'
+import { classeEnClair } from '@/lib/format'
 import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { Badge } from '@/components/ui/Badge'
@@ -52,7 +53,7 @@ export default function ParentRevisionPage() {
       <PageBody className="max-w-[820px]">
         <PageHeader
           title={skill.label}
-          subtitle={`${skill.school_level} · les exercices que votre enfant a déjà faits dans cette compétence, avec leurs réponses et leurs corrigés, pour réviser ensemble.`}
+          subtitle={`${classeEnClair(skill.school_level)} · les exercices que votre enfant a déjà faits dans cette compétence, avec leurs réponses et leurs corrigés, pour réviser ensemble.`}
           actions={
             <ButtonLink to="/parent" variant="secondary" size="sm">
               Retour

@@ -8,7 +8,7 @@ import { Field, Select, TextInput } from '@/components/ui/Field'
 import { Notice } from '@/components/ui/Misc'
 import { isCleared, isExercisable, type ProgressMap } from '@/lib/dag'
 import { etatDevoir, jourLocal } from '@/lib/devoirs'
-import { formatDateLong } from '@/lib/format'
+import { classeEnClair, formatDateLong } from '@/lib/format'
 import type { SchoolLevel } from '@/types/content'
 import type { Devoir, NoteProf, ObjectifPeriode } from '@/types/domain'
 
@@ -148,7 +148,7 @@ export function SuiviEleveCard({ eleveId, prenom, niveau, actif, progress }: Pro
                   <optgroup key={g.domaine.id} label={g.domaine.name}>
                     {g.skills.map((s) => (
                       <option key={s.id} value={s.id}>
-                        {s.school_level} · {s.label}
+                        {classeEnClair(s.school_level)} · {s.label}
                       </option>
                     ))}
                   </optgroup>

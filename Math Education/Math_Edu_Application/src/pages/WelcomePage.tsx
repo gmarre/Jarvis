@@ -3,6 +3,7 @@ import { Navigate } from 'react-router-dom'
 
 import { isProfileComplete } from '@/data'
 import { ageFrom, needsParentalConsent as consentementRequis } from '@/lib/age'
+import { classeEnClair, noteDeClasse } from '@/lib/format'
 import { Wordmark } from '@/components/layout/AppShell'
 import { Button } from '@/components/ui/Button'
 import { Checkbox, Field, Segmented, Select, TextInput } from '@/components/ui/Field'
@@ -68,7 +69,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
   const [serverError, setServerError] = useState<string | null>(null)
 
   const levelOptions = useMemo(
-    () => SCHOOL_LEVELS.map((level) => ({ value: level, label: level })),
+    () => SCHOOL_LEVELS.map((level) => ({ value: level, label: classeEnClair(level) })),
     [],
   )
 
@@ -191,7 +192,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
 
               {isStudent && (
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <Field label="Niveau scolaire" htmlFor="w-niveau" error={errors.niveau}>
+                  <Field label="Niveau scolaire" htmlFor="w-niveau" error={errors.niveau} hint={noteDeClasse(niveau)}>
                     <Select
                       id="w-niveau"
                       value={niveau}

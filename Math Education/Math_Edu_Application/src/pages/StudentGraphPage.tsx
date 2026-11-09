@@ -6,6 +6,7 @@ import { domains, getSkill } from '@/content'
 import { repository, RepositoryError } from '@/data'
 import { domainProgress, statusOf, type ProgressMap } from '@/lib/dag'
 import { libelleNiveau, type Niveau } from '@/lib/maitrise'
+import { classeEnClair } from '@/lib/format'
 import { DagGraph } from '@/components/dag/DagGraph'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { ButtonLink } from '@/components/ui/Button'
@@ -120,7 +121,7 @@ export default function StudentGraphPage() {
                 {skill ? (
                   <>
                     <p className="text-[14px] font-semibold text-ink">{skill.label}</p>
-                    <p className="mt-1 text-[12px] text-ink-faint">{skill.school_level}</p>
+                    <p className="mt-1 text-[12px] text-ink-faint">{classeEnClair(skill.school_level)}</p>
                     <div className="mt-3 flex items-center gap-2 text-[12.5px] text-ink-soft">
                       <NiveauMaitrise niveau={(entree?.niveau ?? 0) as Niveau} />
                       {libelleNiveau((entree?.niveau ?? 0) as Niveau)}

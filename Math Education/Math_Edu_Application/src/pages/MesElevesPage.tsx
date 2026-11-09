@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { repository, RepositoryError } from '@/data'
-import { formatDateShort } from '@/lib/format'
+import { classeEnClair, formatDateShort } from '@/lib/format'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonLink } from '@/components/ui/Button'
@@ -78,7 +78,7 @@ export default function MesElevesPage() {
                 <li key={s.suivi_id} className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-[13px] text-ink">
                     <span className="font-semibold">{s.prenom || 'Élève'}</span>
-                    {s.niveau_scolaire ? ` · ${s.niveau_scolaire}` : ''}
+                    {s.niveau_scolaire ? ` · ${classeEnClair(s.niveau_scolaire)}` : ''}
                     <span className="text-ink-faint"> · le {formatDateShort(s.demande_le)}</span>
                   </span>
                   <span className="flex gap-2">
@@ -108,7 +108,7 @@ export default function MesElevesPage() {
                 <li key={s.suivi_id} className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-[13px] text-ink">
                     <span className="font-semibold">{s.prenom || 'Élève'}</span>
-                    {s.niveau_scolaire ? ` · ${s.niveau_scolaire}` : ''}
+                    {s.niveau_scolaire ? ` · ${classeEnClair(s.niveau_scolaire)}` : ''}
                     <span className="text-ink-faint"> · le {formatDateShort(s.demande_le)}, en attente de sa réponse</span>
                   </span>
                   <Button size="sm" variant="ghost" disabled={enCours} onClick={() => void agir(() => repository.terminerSuivi(s.suivi_id))}>
@@ -139,7 +139,7 @@ export default function MesElevesPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-[14px] font-semibold text-ink">
                     {s.prenom || 'Élève'}
-                    {s.niveau_scolaire ? ` · ${s.niveau_scolaire}` : ''}
+                    {s.niveau_scolaire ? ` · ${classeEnClair(s.niveau_scolaire)}` : ''}
                   </p>
                   <Badge tone="mastered">Suivi en cours</Badge>
                 </div>

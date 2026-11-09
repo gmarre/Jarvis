@@ -9,6 +9,7 @@ import { Field, Select } from '@/components/ui/Field'
 import { EmptyState, LoadingScreen, Notice } from '@/components/ui/Misc'
 import { SCHOOL_LEVELS } from '@/types/content'
 import type { EleveVisible } from '@/types/domain'
+import { classeEnClair } from '@/lib/format'
 
 // Annuaire des eleves pour le professeur verifie (sprint C10, retour n° 14) :
 // seulement les eleves « visibles des professeurs », accord du parent avant
@@ -76,7 +77,7 @@ export default function TrouverElevesPage() {
             <option value={MES_CLASSES}>Mes classes</option>
             {SCHOOL_LEVELS.map((n) => (
               <option key={n} value={n}>
-                {n}
+                {classeEnClair(n)}
               </option>
             ))}
           </Select>
