@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 
+import { getSkill } from '@/content'
+import { apercuUtile, inserer, touchesPour, versLatex } from '@/lib/clavierMaths'
 import { cn } from '@/lib/cn'
 import { melanger } from '@/lib/melange'
 import { basculerSigne, proposeLeSigne } from '@/lib/saisie'
@@ -39,6 +41,8 @@ export function AnswerInput({
   onSubmit,
 }: AnswerInputProps) {
   const revealed = feedback !== 'none'
+  const champ = useRef<HTMLInputElement>(null)
+  const touches = touchesPour(exercise.type, getSkill(exercise.skill_id)?.school_level)
   // Tire une fois par exercice : l'ordre ne doit pas bouger quand l'eleve
   // clique ou quand la correction s'affiche.
   const choices = useMemo(() => melanger(exercise.choices ?? []), [exercise.choices])
@@ -136,6 +140,7 @@ export function AnswerInput({
       <div className="flex items-center gap-3">
         <input
           id="reponse"
+          ref={champ}
           value={value}
           disabled={disabled}
           autoComplete="off"
@@ -165,6 +170,43 @@ export function AnswerInput({
           </span>
         )}
       </div>
+      {touches.length > 0 && !disabled && (
+        // Les touches gardent le focus du champ : sur un telephone, le clavier
+        // ne se ferme pas a chaque touche (onPointerDown sans effet par defaut).
+        <div role="group" aria-label="Clavier de maths" className="mt-2.5 flex flex-wrap gap-1.5">
+          {touches.map((t) => (
+            <button
+              key={t.libelle}
+              type="button"
+              aria-label={t.nom}
+              onPointerDown={(event) => event.preventDefault()}
+              onClick={() => {
+                const el = champ.current
+                const actif = el !== null && document.activeElement === el
+                const debut = actif ? (el.selectionStart ?? value.length) : value.length
+                const fin = actif ? (el.selectionEnd ?? debut) : debut
+                const { valeur, curseur } = inserer(value, debut, fin, t.texte)
+                onChange(valeur)
+                requestAnimationFrame(() => {
+                  champ.current?.focus()
+                  champ.current?.setSelectionRange(curseur, curseur)
+                })
+              }}
+              className="inline-flex h-11 min-w-[44px] items-center justify-center rounded-[10px] border border-line bg-surface px-3 font-mono text-[17px] text-ink transition hover:bg-muted"
+            >
+              {t.libelle}
+            </button>
+          ))}
+        </div>
+      )}
+      {touches.length > 0 && apercuUtile(value) && (
+        <p className="mt-2.5 text-[14px] text-ink-muted" aria-live="polite">
+          Tu as écrit :{' '}
+          <RichText as="inline" className="text-[17px] text-ink">
+            {'$' + versLatex(value) + '$'}
+          </RichText>
+        </p>
+      )}
       {exercise.type === 'numerique' && proposeLeSigne(exercise.skill_id) && (
         <button
           type="button"

@@ -408,3 +408,53 @@ test('professeur : trouver des eleves et proposer un suivi', async ({ page }) =>
   await page.getByRole('link', { name: 'Mes élèves' }).first().click()
   await expect(page.getByRole('heading', { name: 'Propositions envoyées' })).toBeVisible()
 })
+
+test('eleve de terminale : specialite annoncee, test d entree, clavier de maths', async ({ page }) => {
+  // Sprint L0b (lycee) : un eleve de terminale s'inscrit, lit ce que Racine
+  // suit, passe le test d'entree, puis tape une racine avec le clavier de maths.
+  await page.goto('/connexion')
+  await page.getByLabel('Prénom').fill('Inès')
+  await page.getByLabel('Nom', { exact: true }).fill('Durand')
+  await page.getByLabel('Email').fill('ines.tle@example.com')
+  await page.getByLabel('Mot de passe', { exact: true }).fill('motdepasse-solide-42')
+  await page.getByLabel('Confirme le mot de passe').fill('motdepasse-solide-42')
+  await page.getByRole('button', { name: 'Créer mon compte' }).click()
+  await expect(page).toHaveURL(/\/bienvenue/)
+  await page.getByLabel('Niveau scolaire').selectOption({ label: 'Terminale' })
+  await expect(page.getByText(/Racine suit le programme de la spécialité maths/)).toBeVisible()
+  await page.getByLabel('Niveau scolaire').selectOption({ label: '1re' })
+  await expect(page.getByText(/spécialité maths/)).toBeVisible()
+  await page.getByLabel('Niveau scolaire').selectOption({ label: 'Terminale' })
+  await page.getByLabel('Date de naissance').fill('2008-05-01')
+  await page.getByRole('button', { name: 'Continuer' }).click()
+  await expect(page).toHaveURL(/\/rythme/)
+  await page.getByRole('radio', { name: /^3/ }).click()
+  await page.getByRole('button', { name: 'Suivant' }).click()
+  await page.getByRole('button', { name: 'C’est noté' }).click()
+  await expect(page).toHaveURL(/\/test/)
+  await page.getByRole('button', { name: 'Commencer' }).click()
+  await expect(page.getByText(/Étape 1 sur/)).toBeVisible()
+  for (let i = 0; i < 40; i++) {
+    await page.waitForFunction(() => {
+      const bouton = [...document.querySelectorAll('button')].find((x) => x.textContent?.includes('Je ne sais pas encore'))
+      return !bouton || !bouton.disabled
+    })
+    const passer = page.getByRole('button', { name: 'Je ne sais pas encore' })
+    if (!(await passer.isVisible().catch(() => false))) break
+    await passer.click()
+  }
+  await expect(page.getByRole('heading', { name: /on sait par où commencer/ })).toBeVisible()
+
+  // Une reponse d'algebre : le clavier de maths ecrit la racine et montre l'apercu.
+  await page.goto('/exercice/F012')
+  const clavier = page.getByRole('group', { name: 'Clavier de maths' })
+  await expect(clavier).toBeVisible()
+  await page.getByLabel('Ta réponse').fill('2')
+  await clavier.getByRole('button', { name: 'racine carrée' }).click()
+  await page.keyboard.type('x')
+  await clavier.getByRole('button', { name: 'parenthèse fermante' }).click()
+  await expect(page.getByLabel('Ta réponse')).toHaveValue('2√(x)')
+  await expect(page.getByText('Tu as écrit :')).toBeVisible()
+  // Exercice de 5e : pas de touche du lycee.
+  await expect(clavier.getByRole('button', { name: 'infini' })).toHaveCount(0)
+})
