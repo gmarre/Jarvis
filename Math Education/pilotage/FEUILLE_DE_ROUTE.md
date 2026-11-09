@@ -49,6 +49,9 @@ C12 clos sans essai (l'écran disparaît) ; le test avec cinq enfants passe apr�
 | Test | Cinq enfants (`AUDIT_UX.md` §9, consignes réécrites) | |
 | C18 | Leçons en bibliothèque, Profil et statistiques, planning des cours, « Voir autrement » | M |
 | A6 à A8 | Contenu en parallèle : phrases « pourquoi », pédagogies (veille, charte, pilote Fractions) | |
+| C19 | Séance Go complète : leçon, défis puis exercices enchaînés ; grand problème par chapitre du contrôle | S |
+| C20 | Chargement léger : cache IndexedDB, un fichier compressé par publication, contenu de sa classe d'abord ; temps d'ouverture mesuré | M |
+| L0, L1… | Lycée (`PLAN_LYCEE.md`) | |
 
 ### Retours de Gauthier du 2 novembre 2026 (25 points, tous rangés ici)
 

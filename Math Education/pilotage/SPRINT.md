@@ -28,6 +28,10 @@
 - [x] Cartable : recherche, domaines, chapitres, chapitre en quatre onglets (9002a9d).
 - [x] Profil : « Mes progrès » et « Mes réglages » (f651464) ; ressenti et note des contrôles passés ajoutés après la fusion.
 
+**C19, séance Go complète (ajoutée le 9 novembre)**
+- [x] La séance enchaîne ses étapes réelles (rappels, leçon si la notion est nouvelle, cartes défi, exercices ou grand problème) : « C'est parti » la lance, chaque écran propose « Continuer (2 sur 4) » ; /go n'annonce plus rien qu'elle ne fasse.
+- [x] Un grand problème par chapitre prêt du contrôle, en plus du contrôle blanc de la veille.
+
 **Fin**
 - [ ] Fusion, planche de captures, tests manuels ajoutés, questions pour Gauthier.
 
