@@ -513,11 +513,11 @@ function SessionSummary({
           {dernier?.controle === 'reussi'
             ? dernier.niveau === 5
               ? 'Complètement acquise : niveau 5 sur 5, plus besoin de rappel.'
-              : `C'est toujours acquis. Prochain rappel le ${
-                  dernier.prochainControle ? formatDateLong(dernier.prochainControle) : 'bientôt'
-                }.`
+              : dernier.prochainControle
+                ? `C'est toujours acquis. Prochain rappel le ${formatDateLong(dernier.prochainControle)}.`
+                : "C'est toujours acquis."
             : dernier?.controle === 'rate'
-              ? 'Cette compétence a besoin d’être consolidée : elle revient dans ton travail, un exercice de maîtrise réussi la validera de nouveau.'
+              ? 'Cette compétence a besoin d’être consolidée : elle revient dans ton travail.'
               : mastered
                 ? 'La compétence passe au vert. Un premier rappel dans 3 jours vérifiera qu’elle tient : la retrouver après quelques jours, c’est ce qui la fixe.'
                 : attendEpreuve

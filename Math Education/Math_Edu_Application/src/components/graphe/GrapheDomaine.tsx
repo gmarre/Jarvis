@@ -397,7 +397,7 @@ function NiveauDeMaitrise({ niveau, supposee }: { niveau: number; supposee: bool
         ))}
       </span>
       <span className="text-[12px] leading-[17px] text-ink-muted">
-        {supposee ? 'Supposée acquise par le test de départ : un rappel vérifiera.' : SENS_DU_NIVEAU[niveau]}
+        {supposee ? 'Supposée acquise par le test de départ : pas encore vérifiée par un exercice.' : SENS_DU_NIVEAU[niveau]}
       </span>
     </div>
   )

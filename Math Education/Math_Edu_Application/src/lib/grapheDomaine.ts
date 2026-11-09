@@ -369,8 +369,8 @@ export function ficheDe(skillId: string, progress: ProgressMap, lacunes: Set<str
 export const SENS_DU_NIVEAU: Record<number, string> = {
   0: 'Pas encore travaillée.',
   1: 'Un exercice réussi : c’est un début.',
-  2: 'Deux exercices réussis : il reste un exercice de maîtrise.',
+  2: 'Deux exercices réussis : il reste à la consolider.',
   3: 'Presque : un exercice de maîtrise ou un grand problème à réussir.',
-  4: 'Acquise. Des rappels espacés vérifient qu’elle le reste.',
+  4: 'Acquise.',
   5: 'Complètement acquise : plus de rappel.',
 }

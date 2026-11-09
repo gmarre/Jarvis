@@ -143,7 +143,7 @@ function StepCard({
           </p>
           {/* Supposé n'est pas acquis : le test n'a pas pose de question dessus. */}
           <p className="text-[11.5px] leading-relaxed text-mastered-700">
-            {suppose ? 'Supposé acquis · un rappel le vérifiera' : 'Acquis'}
+            {suppose ? 'Supposé acquis · pas encore vérifié' : 'Acquis'}
           </p>
         </div>
         <IconCheck size={16} className="shrink-0 text-mastered-700" />
