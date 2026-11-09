@@ -14,7 +14,7 @@
 
 **C15, le contrôle de bout en bout (Claude)**
 - [x] Test de 15 questions dégressif jusqu'à la racine ; plan jusqu'à la date ; contrôle blanc ; question du lendemain (ressenti, note). Commits 88d887a et c66534e.
-- [ ] Migration 0039 (résultat du test, ressenti, note) écrite et testée (TEST 277 à 281) : **à coller par Gauthier**.
+- [x] Migration 0039 (résultat du test, ressenti, note), testée (TEST 277 à 281), collée par Gauthier et vérifiée en base le 9 novembre.
 
 **C16, l'accueil (Claude)**
 - [x] Logo, planning, bandeau révision (Go, Comprendre ma révision), Réserver un cours (collège) ; ordinateur plus riche.
