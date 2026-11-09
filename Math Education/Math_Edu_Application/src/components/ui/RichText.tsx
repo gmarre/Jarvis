@@ -1,6 +1,7 @@
 import katex from 'katex'
 import { Fragment, type ReactNode } from 'react'
 
+import { decouperBlocsDeCode } from '@/lib/blocsDeCode'
 import { cn } from '@/lib/cn'
 
 // Rendu des textes du contenu pedagogique : enonces, corriges, indices.
@@ -93,15 +94,27 @@ export function RichText({ children, className, as = 'block' }: RichTextProps) {
     return <span className={className}>{renderInline(children, 'i')}</span>
   }
 
-  const paragraphs = children.split(/\n{2,}/)
-
+  // Un programme a lire (```python … ```) garde ses lignes : il est sorti du
+  // texte avant le decoupage en paragraphes (lib/blocsDeCode.ts).
   return (
     <div className={cn('space-y-3', className)}>
-      {paragraphs.map((paragraph, index) => (
-        <p key={index} className="whitespace-pre-line">
-          {renderInline(paragraph, `p${index}`)}
-        </p>
-      ))}
+      {decouperBlocsDeCode(children).map((morceau, m) =>
+        'code' in morceau ? (
+          <pre
+            key={m}
+            aria-label={morceau.langue === 'python' ? 'Programme en Python' : 'Programme'}
+            className="max-w-full overflow-x-auto rounded-[10px] border border-line bg-muted px-4 py-3 font-mono text-[14px] leading-relaxed text-ink"
+          >
+            <code>{morceau.code}</code>
+          </pre>
+        ) : (
+          morceau.texte.split(/\n{2,}/).map((paragraph, index) => (
+            <p key={`${m}-${index}`} className="whitespace-pre-line">
+              {renderInline(paragraph, `p${m}-${index}`)}
+            </p>
+          ))
+        ),
+      )}
     </div>
   )
 }
