@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
 import { getSkill, skills } from '@/content'
@@ -6,22 +6,18 @@ import type { Chemin } from '@/lib/chemins'
 import { cn } from '@/lib/cn'
 import { isCleared, statusOf } from '@/lib/dag'
 import { palierDe } from '@/lib/palier'
-import { rangDeLaClasse, type FiltreGraphe, type VueGraphe } from '@/lib/grapheVues'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
-import { GrapheRacine, LegendeGraphe } from '@/components/graphe/GrapheRacine'
+import { DessinComplet } from '@/components/graphe/DessinComplet'
 import { MaClasse } from '@/components/parcours/MaClasse'
 import { JaiUnControle } from '@/components/parcours/RevisionCiblee'
 import { DagPath, GraphHint } from '@/components/dag/DagPath'
-import { SkillDetailPanel } from '@/components/dag/SkillDetailPanel'
 import { BilanMoisCard } from '@/components/suivi/BilanMoisCard'
 import { DevoirsEtObjectif } from '@/components/suivi/DevoirsEtObjectif'
 import { ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
-import { Segmented } from '@/components/ui/Field'
 import { EmptyState, Level } from '@/components/ui/Misc'
 import { ProgressBar } from '@/components/ui/Progress'
 import { useAuthenticatedSession } from '@/state/session'
-import { useBookings } from '@/state/useBookings'
 import { useDailyPlan } from '@/state/usePlan'
 
 // Ecran « Mon parcours », en quatre onglets :
@@ -156,7 +152,7 @@ export default function PathPage() {
             </div>
           </div>
         ) : onglet === 'graphe' ? (
-          <OngletGraphe selectedId={selectedId} onSelect={setSelectedId} onStart={startSkill} />
+          <DessinComplet selectedId={selectedId} onSelect={setSelectedId} onStart={startSkill} />
         ) : classe ? (
           <MaClasse progress={session.progress} classe={classe} onOuvrirGraphe={ouvrirGraphe} />
         ) : (
@@ -195,102 +191,6 @@ function OngletsParcours({ onglet, onChange }: { onglet: Onglet; onChange: (ongl
           <span className="hidden sm:inline">{libelle}</span>
         </button>
       ))}
-    </div>
-  )
-}
-
-const VUES: { value: VueGraphe; label: string }[] = [
-  { value: 'constellation', label: 'Constellation' },
-  { value: 'metro', label: 'Métro' },
-  { value: 'racines', label: 'Racines' },
-]
-
-const CLE_VUE = 'racine.graphe.vue'
-
-/** Le dessin choisi est un confort d'affichage : garde sur l'appareil (arbitrage du 3 novembre 2026). */
-function lireVue(): VueGraphe {
-  try {
-    const v = window.localStorage.getItem(CLE_VUE)
-    return v === 'metro' || v === 'racines' ? v : 'constellation'
-  } catch {
-    return 'constellation'
-  }
-}
-
-function OngletGraphe({
-  selectedId,
-  onSelect,
-  onStart,
-}: {
-  selectedId: string | null
-  onSelect: (id: string | null) => void
-  onStart: (skillId: string) => void
-}) {
-  const { session } = useAuthenticatedSession()
-  const plan = useDailyPlan()
-  const { next: nextBooking } = useBookings()
-  const [vue, setVue] = useState<VueGraphe>(lireVue)
-  // Tout le programme par defaut (decision de Gauthier du 3 novembre 2026).
-  const [filtre, setFiltre] = useState<FiltreGraphe>('tout')
-  const rangClasse = rangDeLaClasse(session.profile.niveau_scolaire ?? plan.objectif?.school_level ?? null)
-  const rootGapIds = useMemo(() => new Set(plan.rootGaps.map((s) => s.id)), [plan.rootGaps])
-  const choisie = selectedId ? getSkill(selectedId) : undefined
-
-  const choisirVue = (v: VueGraphe) => {
-    setVue(v)
-    try {
-      window.localStorage.setItem(CLE_VUE, v)
-    } catch {
-      // Navigation privee : le choix vaut pour cette visite.
-    }
-  }
-
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <Segmented size="sm" ariaLabel="Dessin du graphe" value={vue} onChange={choisirVue} options={VUES} className="min-w-[280px] flex-1 sm:flex-none" />
-        <Segmented
-          size="sm"
-          ariaLabel="Ce que montre le graphe"
-          value={filtre}
-          onChange={setFiltre}
-          options={[
-            { value: 'tout', label: 'Tout le programme' },
-            { value: 'classe', label: 'Ma classe et ses racines' },
-          ]}
-          className="min-w-[280px] flex-1 sm:min-w-[400px] sm:flex-none"
-        />
-      </div>
-
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <GrapheRacine
-          vue={vue}
-          filtre={filtre}
-          progress={session.progress}
-          rangClasse={rangClasse}
-          selectedId={selectedId}
-          onSelect={onSelect}
-          className="h-[460px] sm:h-[560px] lg:h-[640px]"
-        />
-        {choisie ? (
-          <SkillDetailPanel
-            skill={choisie}
-            progress={session.progress}
-            passagesSuper={session.superAttempts}
-            isRootGap={rootGapIds.has(choisie.id)}
-            onStart={onStart}
-            teacherName={nextBooking?.teacher.nom_court ?? null}
-          />
-        ) : (
-          <Card tone="flat">
-            <p className="text-[13px] leading-relaxed text-ink-subtle">
-              Choisis une compétence : ce qu’il faut savoir avant, et ce qu’elle ouvre ensuite, s’allument
-              sur le dessin.
-            </p>
-          </Card>
-        )}
-      </div>
-      <LegendeGraphe />
     </div>
   )
 }

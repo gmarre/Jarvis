@@ -8,6 +8,7 @@ import { IconChevronLeft } from '@/components/ui/icons'
 import { Notice } from '@/components/ui/Misc'
 import { cn } from '@/lib/cn'
 import {
+  domaineAOuvrir,
   ficheDe,
   GRILLE_ORDINATEUR,
   GRILLE_TELEPHONE,
@@ -46,10 +47,27 @@ function useContexteGraphe() {
 
 export default function GraphePage() {
   const { domaine } = useParams()
-  if (!domaine) return <ChoixDuDomaine />
+  const [parametres] = useSearchParams()
+  // « Graphe » ouvre un domaine d'office ; la liste reste sous /graphe?liste=1
+  // (le retour du telephone, et le lien « Tous les domaines »).
+  if (!domaine) return parametres.has('liste') ? <ChoixDuDomaine /> : <OuvertureDuGraphe />
   if (!domains.some((d) => d.id === domaine)) return <Navigate to="/graphe" replace />
   // La cle remet l'ecran a zero d'un domaine a l'autre (« Voir en Calcul »).
   return <GrapheDuDomaine key={domaine} domaineId={domaine} />
+}
+
+/**
+ * Arrivee sur « Graphe » : le domaine de la priorite du jour s'ouvre. Sur
+ * ordinateur, la fiche montre deja ce point (ce qui le bloque, ce qu'il ouvre) ;
+ * au telephone, la fiche couvrirait le graphe : on la laisse fermee.
+ */
+function OuvertureDuGraphe() {
+  const { progress, rangClasse, lacunes, plan } = useContexteGraphe()
+  const large = useEcranLarge()
+  const id = domaineAOuvrir(resumeDesDomaines(progress, rangClasse, lacunes), plan.priority?.id ?? null)
+  if (!id) return <ChoixDuDomaine />
+  const point = large && plan.priority && plan.priority.domain === id ? `?point=${plan.priority.id}` : ''
+  return <Navigate to={`/graphe/${id}${point}`} replace />
 }
 
 /** La barre « acquises jusqu'à ma classe » d'un domaine. */
@@ -93,11 +111,13 @@ function ChoixDuDomaine() {
                 aria-label={`${d.nom}, ${d.acquises} sur ${d.total} acquises${d.aDebloquer ? ', à débloquer' : ''}`}
                 className="flex min-h-[56px] flex-col gap-[5px] rounded-card border border-line bg-surface px-3 py-2 hover:bg-muted"
               >
+                {/* Un nom de domaine sur deux lignes ne doit pas casser « à débloquer »
+                    (retours du 9 novembre 2026) : c'est le nom qui passe a la ligne. */}
                 <span className="flex w-full items-center justify-between gap-2">
-                  <span className="text-[14px] font-semibold text-ink">{d.nom}</span>
-                  <span className="flex items-center gap-1.5">
+                  <span className="min-w-0 text-[14px] font-semibold text-ink">{d.nom}</span>
+                  <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
                     {d.aDebloquer && (
-                      <span className="rounded-full bg-racine-50 px-[7px] py-0.5 text-[11px] font-semibold text-ink ring-1 ring-racine">
+                      <span className="whitespace-nowrap rounded-full bg-racine-50 px-[7px] py-0.5 text-[11px] font-semibold text-ink ring-1 ring-racine">
                         {MOTS.aDebloquer.toLowerCase()}
                       </span>
                     )}
@@ -192,7 +212,7 @@ function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
       <AppShell pleinEcranMobile>
         <header className="sticky top-0 z-20 border-b border-divider bg-surface">
           <div className="flex h-[52px] items-center gap-0.5 pl-1 pr-2">
-            <Link to="/graphe" aria-label="Retour aux domaines" className="flex h-11 w-11 items-center justify-center rounded-xl text-ink">
+            <Link to="/graphe?liste=1" aria-label="Retour aux domaines" className="flex h-11 w-11 items-center justify-center rounded-xl text-ink">
               <IconChevronLeft size={22} strokeWidth={2} />
             </Link>
             <h1 className="min-w-0 flex-1 truncate text-[16px] font-semibold text-ink">{domaine.name}</h1>
@@ -272,7 +292,7 @@ function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
             <h1 className="font-display text-[24px] font-semibold text-ink">{domaine.name}</h1>
             <div className="flex flex-wrap items-center gap-2">
               {filtre}
-              <Link to="/parcours?onglet=graphe" className="flex min-h-[44px] items-center px-1 text-[13px] font-semibold text-accent-700 hover:text-accent">
+              <Link to={`/graphe/dessin?depuis=${domaineId}`} className="flex min-h-[44px] items-center px-1 text-[13px] font-semibold text-accent-700 hover:text-accent">
                 Voir le dessin complet
               </Link>
             </div>

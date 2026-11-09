@@ -14,7 +14,7 @@
 // Teste dans grapheDomaine.test.ts.
 
 import { domains, getDependents, getSkill, levelRank, skills } from '@/content'
-import { ancestorsOf, byCursus, findRootGaps, isCleared, statusOf, type ProgressMap } from './dag'
+import { ancestorsOf, byCursus, estSupposee, findRootGaps, isCleared, statusOf, type ProgressMap } from './dag'
 import { NOM_COURT, ORDRE_LISTE } from './domaines'
 import { classeEnClair } from './format'
 import type { Skill } from '@/types/content'
@@ -125,6 +125,19 @@ export function resumeDesDomaines(progress: ProgressMap, rangClasse: number, lac
   })
 }
 
+/**
+ * Domaine ouvert d'office quand l'eleve touche « Graphe » (retours de Gauthier
+ * du 9 novembre 2026 : arriver sur un graphe ouvert, et savoir quoi faire) :
+ * celui de la priorite du jour, sinon le premier qui a quelque chose a
+ * debloquer, sinon le premier de la liste. Null si aucun domaine n'a de contenu.
+ */
+export function domaineAOuvrir(liste: ResumeDomaine[], prioriteId: string | null): string | null {
+  const avecContenu = liste.filter((d) => d.total > 0)
+  const domainePriorite = prioriteId ? getSkill(prioriteId)?.domain : undefined
+  if (domainePriorite && avecContenu.some((d) => d.id === domainePriorite)) return domainePriorite
+  return (avecContenu.find((d) => d.aDebloquer) ?? avecContenu[0])?.id ?? null
+}
+
 // --- Placement -------------------------------------------------------------------------
 
 export interface Grille {
@@ -155,6 +168,13 @@ export interface PointPlace {
   autres: Skill[]
   /** L'un d'eux est a debloquer : la pastille passe a l'orange. */
   autreADebloquer: boolean
+  /**
+   * Combien de ces prerequis sont acquis : la pastille dit « 1/2 » (retours de
+   * Gauthier du 9 novembre 2026 : savoir si le renvoi est reussi, ou en partie).
+   */
+  autresAcquis: number
+  /** Niveau de maitrise sur 5 (skill_progress, lib/maitrise.ts), ecrit dans le point. */
+  niveau: number
 }
 
 export interface TitreClasse {
@@ -244,6 +264,8 @@ export function placerDomaine(domaineId: string, progress: ProgressMap, options:
           y: cy,
           autres,
           autreADebloquer: autres.some((p) => etatPoint(progress, p.id, lacunes) === 'debloquer'),
+          autresAcquis: autres.filter((p) => etatPoint(progress, p.id, lacunes) === 'acquis').length,
+          niveau: progress[skill.id]?.niveau ?? 0,
         })
       })
       y += grille.hauteurLigne
@@ -307,6 +329,9 @@ export interface FichePoint {
    * point est acquis, ou s'il est lui-meme la prochaine marche.
    */
   racine: Skill | null
+  /** Niveau de maitrise sur 5, et s'il n'est que suppose par le test de depart. */
+  niveau: number
+  supposee: boolean
 }
 
 export function ficheDe(skillId: string, progress: ProgressMap, lacunes: Set<string>): FichePoint | null {
@@ -331,5 +356,21 @@ export function ficheDe(skillId: string, progress: ProgressMap, lacunes: Set<str
     autres: prerequis.filter((p) => p.skill.domain !== skill.domain),
     ouvre,
     racine: premiere ? (getSkill(premiere) ?? null) : null,
+    niveau: progress[skillId]?.niveau ?? 0,
+    supposee: estSupposee(progress[skillId]),
   }
+}
+
+/**
+ * Ce que veut dire chaque niveau, pour l'eleve (table de maitrise du
+ * 20 octobre 2026, supabase/functions/_shared/maitrise.ts) : une seule
+ * reussite ne suffit pas a dire qu'une competence est acquise.
+ */
+export const SENS_DU_NIVEAU: Record<number, string> = {
+  0: 'Pas encore travaillée.',
+  1: 'Un exercice réussi : c’est un début.',
+  2: 'Deux exercices réussis : il reste un exercice de maîtrise.',
+  3: 'Presque : un exercice de maîtrise ou un grand problème à réussir.',
+  4: 'Acquise. Des rappels espacés vérifient qu’elle le reste.',
+  5: 'Complètement acquise : plus de rappel.',
 }

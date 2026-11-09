@@ -25,7 +25,8 @@ async function capture(page, testInfo, nom) {
 test('graphe : les domaines, un graphe plein ecran, un point touche', async ({ page }, testInfo) => {
   const telephone = testInfo.project.name === 'telephone'
   await lea(page)
-  await page.goto('/graphe')
+  // La liste des domaines vit sous ?liste=1 : « Graphe » ouvre un domaine d'office.
+  await page.goto('/graphe?liste=1')
   await expect(page.getByRole('heading', { name: 'Mon graphe' })).toBeVisible({ timeout: 20_000 })
   // Les onze domaines, avec leur barre « acquises jusqu'à ma classe ».
   const domaines = page.locator('a[href^="/graphe/"]')
@@ -80,10 +81,38 @@ test('graphe : les domaines, un graphe plein ecran, un point touche', async ({ p
   await expect(page).toHaveURL(/\/graphe\/G$/)
 })
 
-test('graphe : un domaine inconnu ramene a la liste', async ({ page }) => {
+test('graphe : un domaine inconnu ramene au graphe', async ({ page }) => {
   await lea(page)
   await page.goto('/graphe/Z')
-  await expect(page).toHaveURL(/\/graphe$/)
+  await expect(page).toHaveURL(/\/graphe\/[A-Z]/, { timeout: 20_000 })
+})
+
+// Retours de Gauthier du 9 novembre 2026.
+test('graphe : « Graphe » ouvre un domaine, niveaux et dessin complet', async ({ page }, testInfo) => {
+  const telephone = testInfo.project.name === 'telephone'
+  await lea(page)
+  await page.goto('/graphe')
+  await expect(page).toHaveURL(/\/graphe\/[A-Z]/, { timeout: 20_000 })
+  await expect(page.locator('[data-point]').first()).toBeVisible()
+  if (telephone) {
+    // Le retour du telephone mene a la liste, pas a une nouvelle ouverture d'office.
+    await page.getByRole('link', { name: 'Retour aux domaines' }).click()
+    await expect(page.getByRole('heading', { name: 'Mon graphe' })).toBeVisible()
+    return
+  }
+  await page.goto('/graphe/G?point=G040')
+  const fiche = page.getByRole('region', { name: 'Fiche de la compétence' })
+  await expect(fiche.getByText(/Niveau \d sur 5/)).toBeVisible()
+  await expect(fiche.getByText(/Il faut aussi, dans d’autres domaines \(\d+ sur \d+ acquis\)/)).toBeVisible()
+  await page.getByRole('link', { name: 'Voir le dessin complet' }).click()
+  await expect(page).toHaveURL(/\/graphe\/dessin\?depuis=G$/)
+  await expect(page.getByRole('heading', { name: 'Tout le programme' })).toBeVisible({ timeout: 20_000 })
+  // Plus les anciens onglets du parcours, ni « Racines ».
+  await expect(page.getByRole('tab', { name: 'Ma classe' })).toHaveCount(0)
+  await expect(page.getByRole('tab', { name: "J'ai un contrôle" })).toHaveCount(0)
+  await expect(page.getByRole('radio', { name: 'Racines', exact: true })).toHaveCount(0)
+  await page.getByRole('link', { name: 'Retour au domaine' }).click()
+  await expect(page).toHaveURL(/\/graphe\/G$/)
 })
 
 /** Toutes les marches allumees, l'une apres l'autre (environ 700 ms chacune). */

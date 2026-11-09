@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { getSkill, levelRank, skills } from '@/content'
 import { ancestorsOf, emptyProgress, isCleared, type ProgressMap } from './dag'
 import {
+  domaineAOuvrir,
   etatPoint,
   ficheDe,
   GRILLE_ORDINATEUR,
@@ -213,5 +214,46 @@ describe('point touche', () => {
 
   it('une competence inconnue n a pas de fiche', () => {
     expect(ficheDe('Z999', {}, new Set())).toBeNull()
+  })
+})
+
+describe('domaineAOuvrir', () => {
+  const liste = [
+    { id: 'A', nom: 'A', acquises: 0, total: 3, aDebloquer: false },
+    { id: 'B', nom: 'B', acquises: 0, total: 0, aDebloquer: true },
+    { id: 'C', nom: 'C', acquises: 1, total: 4, aDebloquer: true },
+  ]
+  it('ouvre le domaine de la priorite du jour', () => {
+    const prio = skills.find((s) => s.domain === 'A')!
+    expect(domaineAOuvrir(liste, prio.id)).toBe('A')
+  })
+  it('sinon le premier domaine a debloquer qui a du contenu', () => {
+    expect(domaineAOuvrir(liste, null)).toBe('C')
+  })
+  it('ignore une priorite dans un domaine vide, et rend null sans contenu', () => {
+    const prio = skills.find((s) => s.domain === 'B')
+    expect(domaineAOuvrir(liste, prio?.id ?? null)).toBe('C')
+    expect(domaineAOuvrir([], null)).toBeNull()
+  })
+  it('sans rien a debloquer, le premier de la liste', () => {
+    expect(domaineAOuvrir([liste[0], { ...liste[2], aDebloquer: false }], null)).toBe('A')
+  })
+})
+
+describe('niveau de maitrise et renvois vers les autres domaines', () => {
+  it('le point porte son niveau sur 5, et compte les prerequis acquis ailleurs', () => {
+    const avecRenvoi = skills.find((s) => s.prerequisites.some((p) => getSkill(p)?.domain !== s.domain))!
+    const ailleurs = avecRenvoi.prerequisites.filter((p) => getSkill(p)?.domain !== avecRenvoi.domain)
+    const progress: ProgressMap = {}
+    for (const s of skills) progress[s.id] = emptyProgress(s.id)
+    progress[avecRenvoi.id] = { ...progress[avecRenvoi.id], niveau: 2, attempts: 2 }
+    // Le premier prerequis d'un autre domaine, et tout ce qui le precede, acquis.
+    for (const id of [...ancestorsOf(ailleurs[0]), ailleurs[0]]) progress[id] = { ...progress[id], status: 'mastered', niveau: 4 }
+    const graphe = placerDomaine(avecRenvoi.domain, progress, { rangClasse: rangDeClasse('3e'), tout: true, grille: GRILLE_ORDINATEUR, lacunes: new Set() })
+    const point = graphe.points.find((p) => p.skill.id === avecRenvoi.id)!
+    expect(point.niveau).toBe(2)
+    expect(point.autres).toHaveLength(ailleurs.length)
+    expect(point.autresAcquis).toBeGreaterThanOrEqual(1)
+    expect(ficheDe(avecRenvoi.id, progress, new Set())?.niveau).toBe(2)
   })
 })

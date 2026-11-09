@@ -26,6 +26,7 @@ const TestControlePage = lazy(() => import('@/pages/TestControlePage'))
 const PathPage = lazy(() => import('@/pages/PathPage'))
 const GraphePage = lazy(() => import('@/pages/GraphePage'))
 const ComprendrePage = lazy(() => import('@/pages/ComprendrePage'))
+const DessinCompletPage = lazy(() => import('@/pages/DessinCompletPage'))
 const MindmapPage = lazy(() => import('@/pages/MindmapPage'))
 const MindmapListPage = lazy(() => import('@/pages/MindmapListPage'))
 const ExercisePage = lazy(() => import('@/pages/ExercisePage'))
@@ -241,6 +242,15 @@ export default function App() {
           element={
             <RequireAuth roles={ELEVE}>
               <GraphePage />
+            </RequireAuth>
+          }
+        />
+        {/* Tout le programme, constellation ou metro (avant : /parcours?onglet=graphe). */}
+        <Route
+          path="/graphe/dessin"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <DessinCompletPage />
             </RequireAuth>
           }
         />

@@ -9,6 +9,7 @@ import {
   nomCourt,
   nomCourtDomaine,
   nomDeClasse,
+  SENS_DU_NIVEAU,
   typeDeLien,
   type EtatPoint,
   type FichePoint,
@@ -39,6 +40,26 @@ const PASTILLE: Record<EtatPoint, string> = {
   faire: 'bg-muted text-ink-soft',
 }
 
+/** Le chiffre du niveau dans le rond : blanc sur les ronds pleins, encre sur les clairs. */
+const CHIFFRE: Record<EtatPoint, string> = {
+  acquis: 'text-surface',
+  cours: 'text-surface',
+  debloquer: 'text-ink',
+  faire: 'text-ink-muted',
+}
+
+/**
+ * La pastille des prerequis pris dans d'autres domaines : « 1/2 » dit combien
+ * sont acquis. Tous acquis : vert ; en partie : orange clair ; aucun : bleu
+ * du lien, ou orange vif si l'un d'eux est a debloquer.
+ */
+function stylePastille(acquis: number, total: number, aDebloquer: boolean): string {
+  if (acquis === total) return 'bg-mastered-50 text-mastered-700 ring-1 ring-mastered-200'
+  if (aDebloquer) return 'bg-racine-50 text-ink ring-1 ring-racine'
+  if (acquis > 0) return 'bg-progress-50 text-progress-900 ring-1 ring-progress-200'
+  return 'bg-lien-50 text-lien'
+}
+
 export function Rond({ etat, className }: { etat: EtatPoint; className?: string }) {
   return <span aria-hidden className={cn('block shrink-0 rounded-full', ROND[etat], className)} />
 }
@@ -55,8 +76,12 @@ export function LegendeDomaine({ className, longue = false }: { className?: stri
         </span>
       ))}
       <span className="inline-flex items-center gap-1">
-        <span className="rounded-lg bg-lien-50 px-1 text-[10px] font-bold text-lien">+1</span>
-        {longue ? 'prérequis dans un autre domaine' : 'autre domaine'}
+        <span className="rounded-lg bg-progress-50 px-1 text-[10px] font-bold text-progress-900 ring-1 ring-progress-200">1/2</span>
+        {longue ? 'prérequis acquis dans d’autres domaines' : 'autres domaines'}
+      </span>
+      <span className="inline-flex items-center gap-1">
+        <span className="font-bold text-ink">3</span>
+        {longue ? 'niveau de maîtrise sur 5' : 'niveau sur 5'}
       </span>
     </div>
   )
@@ -125,7 +150,8 @@ export function DessinDomaine({ graphe, grille, taillePoint, choix, surbrillance
         const aria = [
           p.skill.label,
           LIBELLE_ETAT[p.etat].toLowerCase(),
-          nAutres > 0 ? `${nAutres} prérequis dans d'autres domaines` : null,
+          p.niveau > 0 ? `niveau ${p.niveau} sur 5` : null,
+          nAutres > 0 ? `${p.autresAcquis} sur ${nAutres} prérequis acquis dans d'autres domaines` : null,
         ]
           .filter(Boolean)
           .join(', ')
@@ -152,15 +178,20 @@ export function DessinDomaine({ graphe, grille, taillePoint, choix, surbrillance
               )}
               style={{ width: taillePoint, height: taillePoint, marginTop: 22 - taillePoint / 2 }}
             >
-              {p.etat === 'acquis' && <IconCheck size={15} strokeWidth={3} className="text-surface" />}
+              {/* Le niveau sur 5 (retours du 9 novembre 2026) ; un acquis sans niveau garde sa coche. */}
+              {p.niveau > 0 ? (
+                <span className={cn('text-[13px] font-bold leading-none', CHIFFRE[p.etat])}>{p.niveau}</span>
+              ) : (
+                p.etat === 'acquis' && <IconCheck size={15} strokeWidth={3} className="text-surface" />
+              )}
               {nAutres > 0 && (
                 <span
                   className={cn(
-                    'absolute -right-4 -top-[7px] h-4 min-w-5 rounded-lg px-1 text-center text-[10px] font-bold leading-4',
-                    p.autreADebloquer ? 'bg-racine-50 text-ink ring-1 ring-racine' : 'bg-lien-50 text-lien',
+                    'absolute -right-5 -top-[7px] h-4 min-w-5 whitespace-nowrap rounded-lg px-1 text-center text-[10px] font-bold leading-4',
+                    stylePastille(p.autresAcquis, nAutres, p.autreADebloquer),
                   )}
                 >
-                  +{nAutres}
+                  {p.autresAcquis}/{nAutres}
                 </span>
               )}
             </span>
@@ -247,6 +278,8 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
         )}
       </div>
 
+      <NiveauDeMaitrise niveau={fiche.niveau} supposee={fiche.supposee} />
+
       {racine && large && (
         <div className="flex flex-col gap-2 rounded-xl bg-racine-50 px-3 py-2.5">
           <p className="text-[13px] leading-[18px] text-ink">
@@ -287,7 +320,10 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
 
       {fiche.autres.length > 0 && (
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] font-bold text-lien lg:text-[12px]">Il faut aussi, dans d’autres domaines</span>
+          <span className="text-[12px] font-bold text-lien lg:text-[12px]">
+            Il faut aussi, dans d’autres domaines ({fiche.autres.filter((o) => o.etat === 'acquis').length} sur{' '}
+            {fiche.autres.length} acquis)
+          </span>
           {fiche.autres.map((o) => (
             <div key={o.skill.id} className="flex min-h-[48px] items-center gap-2 rounded-xl border border-lien/30 py-0.5 pl-2.5 pr-0.5">
               <Rond etat={o.etat} className="h-2.5 w-2.5" />
@@ -339,6 +375,30 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
           ))}
         </div>
       )}
+    </div>
+  )
+}
+
+/**
+ * Le niveau de maitrise sur 5, dans la fiche (retours de Gauthier du
+ * 9 novembre 2026 : une competence ne se maitrise pas sur un seul exercice,
+ * l'eleve doit voir ou il en est entre « commence » et « acquis »).
+ */
+function NiveauDeMaitrise({ niveau, supposee }: { niveau: number; supposee: boolean }) {
+  return (
+    <div className="flex flex-col gap-1.5 rounded-xl border border-divider px-3 py-2.5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[12px] font-bold text-ink-muted">Maîtrise</span>
+        <span className="text-[13px] font-semibold text-ink">Niveau {niveau} sur 5</span>
+      </div>
+      <span aria-hidden className="flex gap-1">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <span key={n} className={cn('h-1.5 flex-1 rounded', n <= niveau ? (niveau >= 4 ? 'bg-mastered' : 'bg-progress') : 'bg-divider')} />
+        ))}
+      </span>
+      <span className="text-[12px] leading-[17px] text-ink-muted">
+        {supposee ? 'Supposée acquise par le test de départ : un rappel vérifiera.' : SENS_DU_NIVEAU[niveau]}
+      </span>
     </div>
   )
 }
