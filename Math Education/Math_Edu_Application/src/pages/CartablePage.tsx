@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 
 import { flashcards, getExercisesForSkill, getMindmap, getSkill, mindmaps, skills, superExercises } from '@/content'
@@ -31,7 +31,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { Level } from '@/components/ui/Misc'
 import { IconChevronLeft, IconChevronRight, IconSearch } from '@/components/ui/icons'
 import { useAuthenticatedSession } from '@/state/session'
-import { useEcranLarge } from '@/state/useEcran'
+import { useEcranLarge, useLargeur } from '@/state/useEcran'
 import { useDailyPlan } from '@/state/usePlan'
 import type { Mindmap } from '@/types/content'
 
@@ -527,8 +527,14 @@ function ChapitreOrdinateur({ mindmap }: { mindmap: Mindmap }) {
   const { session } = useAuthenticatedSession()
   const [onglet, choisir] = useOnglet()
   const r = resumeDuChapitre(mindmap, session.progress)
+  // A 1024 px, le panneau ne fait que 450 px : le tableau des notions y
+  // cachait deux colonnes (audit R5, G1). En dessous de 640 px, la mise en
+  // page du telephone.
+  const panneau = useRef<HTMLDivElement>(null)
+  const largeur = useLargeur(panneau)
+  const large = largeur === null || largeur >= 640
   return (
-    <div className="flex flex-col gap-3.5">
+    <div ref={panneau} className="flex flex-col gap-3.5">
       <div className="flex flex-wrap items-start justify-between gap-2.5">
         <div className="flex flex-col gap-1">
           <h1 className="font-display text-[24px] font-semibold leading-[30px] text-ink">{titreSansClasse(mindmap.title)}</h1>
@@ -538,9 +544,9 @@ function ChapitreOrdinateur({ mindmap }: { mindmap: Mindmap }) {
           Fiche à imprimer
         </ButtonLink>
       </div>
-      <OngletsDuChapitre onglet={onglet} onChoisir={choisir} ordinateur />
+      <OngletsDuChapitre onglet={onglet} onChoisir={choisir} ordinateur={large} />
       <div role="tabpanel">
-        <ContenuDuChapitre mindmap={mindmap} onglet={onglet} ordinateur />
+        <ContenuDuChapitre mindmap={mindmap} onglet={onglet} ordinateur={large} />
       </div>
     </div>
   )

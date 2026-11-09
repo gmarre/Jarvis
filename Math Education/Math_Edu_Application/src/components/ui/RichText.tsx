@@ -1,3 +1,4 @@
+import { milliersInsecables } from '@/lib/format'
 import katex from 'katex'
 import { Fragment, type ReactNode } from 'react'
 
@@ -78,7 +79,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
       )
     }
 
-    return <Fragment key={key}>{chunk}</Fragment>
+    return <Fragment key={key}>{milliersInsecables(chunk)}</Fragment>
   })
 }
 

@@ -22,6 +22,9 @@ const BRANCH_COLORS = [
   COULEURS.accent700,
 ]
 
+/** Echelle sous laquelle le texte de la carte devient illisible (environ 11 px). */
+const ECHELLE_LISIBLE = 0.8
+
 interface MindmapViewProps {
   markdown: string
   title?: string
@@ -57,9 +60,20 @@ export function MindmapView({ markdown, title, className, toutDeplie = false }: 
       root,
     )
 
-    // Recadrage apres la mise en page initiale, sinon la carte deborde.
-    const timer = window.setTimeout(() => void markmap.fit(), 60)
-    const handleResize = () => void markmap.fit()
+    // Recadrage apres la mise en page initiale, sinon la carte deborde. Jamais
+    // sous ECHELLE_LISIBLE : mieux vaut faire glisser la carte que la lire en
+    // lettres de 6 px (audit R5 du 9 novembre 2026, G4 ; la vraie reponse est
+    // la lecon refaite en R2).
+    const cadrer = async () => {
+      await markmap.fit()
+      const k = (svg as SVGSVGElement & { __zoom?: { k: number } }).__zoom?.k ?? 1
+      if (k < ECHELLE_LISIBLE) {
+        await markmap.rescale(ECHELLE_LISIBLE / k)
+        if (markmap.state.data) await markmap.ensureVisible(markmap.state.data)
+      }
+    }
+    const timer = window.setTimeout(() => void cadrer(), 60)
+    const handleResize = () => void cadrer()
     window.addEventListener('resize', handleResize)
 
     return () => {

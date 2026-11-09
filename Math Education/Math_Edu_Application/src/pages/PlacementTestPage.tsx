@@ -313,7 +313,7 @@ export default function PlacementTestPage() {
   return (
     <div className="flex min-h-full flex-col bg-canvas">
       <header className="flex items-center gap-4 border-b border-divider bg-surface px-5 py-3.5 sm:gap-6 sm:px-8">
-        <Wordmark className="hidden text-base sm:block" />
+        <Wordmark className="hidden text-base sm:inline-flex" />
         <StepProgress current={state.domaineIndex} total={state.domaines.length} />
         <span className="shrink-0 text-[12.5px] font-semibold text-ink-subtle">
           Étape {state.domaineIndex + 1} sur {state.domaines.length}

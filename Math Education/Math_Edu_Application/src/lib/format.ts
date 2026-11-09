@@ -121,3 +121,13 @@ export function addDays(date: Date, days: number): Date {
   copy.setDate(copy.getDate() + days)
   return copy
 }
+
+/**
+ * Les milliers separes par une espace ne se coupent plus en fin de ligne
+ * (audit des ecrans R5 du 9 novembre 2026, G3 : « 1 » en bout de ligne,
+ * « 204 » a la suivante). L'espace devient une espace fine insecable, hors
+ * des formules (KaTeX gere les siennes).
+ */
+export function milliersInsecables(texte: string): string {
+  return texte.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u202F')
+}

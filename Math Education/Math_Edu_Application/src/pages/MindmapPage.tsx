@@ -82,7 +82,7 @@ export default function MindmapPage() {
   return (
     <div className="flex min-h-full flex-col bg-canvas">
       <header className="flex items-center gap-4 border-b border-divider bg-surface px-5 py-3.5 sm:px-8">
-        <Wordmark className="hidden text-base sm:block" />
+        <Wordmark className="hidden text-base sm:inline-flex" />
         <div className="min-w-0 flex-1">
           <p className="truncate font-display text-[15px] font-medium leading-tight text-ink">
             {mindmap.title}

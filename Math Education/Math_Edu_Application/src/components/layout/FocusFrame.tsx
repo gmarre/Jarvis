@@ -21,7 +21,7 @@ export function FocusFrame({
   return (
     <div className="flex min-h-full flex-col bg-canvas">
       <header className="flex items-center gap-4 border-b border-divider bg-surface px-5 py-3.5 sm:px-8">
-        <Wordmark className="hidden text-base sm:block" />
+        <Wordmark className="hidden text-base sm:inline-flex" />
         <span className="truncate text-[13px] font-semibold text-ink sm:hidden">{title}</span>
         {progress && <StepProgress current={progress.current} total={progress.total} />}
         {counter && (
@@ -32,7 +32,7 @@ export function FocusFrame({
           onClick={onQuit}
           aria-label="Quitter : tes réponses sont déjà enregistrées"
           title="Quitter : tes réponses sont déjà enregistrées"
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border border-line text-ink-muted transition hover:bg-muted"
+          className="ml-auto grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-line text-ink-muted transition hover:bg-muted"
         >
           <IconClose size={17} />
         </button>
