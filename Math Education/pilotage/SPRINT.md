@@ -32,6 +32,11 @@
 - [x] La séance enchaîne ses étapes réelles (rappels, leçon si la notion est nouvelle, cartes défi, exercices ou grand problème) : « C'est parti » la lance, chaque écran propose « Continuer (2 sur 4) » ; /go n'annonce plus rien qu'elle ne fasse.
 - [x] Un grand problème par chapitre prêt du contrôle, en plus du contrôle blanc de la veille.
 
+**C20, chargement léger (9 novembre)**
+- [x] Mesure sur le téléphone de Gauthier : le cache du stockage local (5 Mo) débordait, le contenu venait du réseau à chaque ouverture (0,9 à 1,3 s, trois sur trois).
+- [x] Cache dans IndexedDB, servi tout de suite ; nouvelle publication téléchargée en arrière-plan pour l'ouverture suivante : contenu prêt en 74 à 113 ms, ouverture hors ligne possible.
+- Écarté : ne charger que la classe de l'élève (le Cartable ouvre les années supérieures, décision du 9 novembre) ; fichier unique par publication (inutile après la mesure).
+
 **Fin**
 - [ ] Fusion, planche de captures, tests manuels ajoutés, questions pour Gauthier.
 

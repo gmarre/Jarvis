@@ -33,6 +33,7 @@ import type {
   SuperExerciseComplet,
 } from '@/types/content'
 import { toPublicExercise, toPublicSuper } from '@/types/content'
+import { ecrireCacheIndexe, lireCacheIndexe } from './cacheIndexe'
 import { contenuInstalle, installerContenu, type ContenuPedagogique } from './index'
 
 // =============================================================================
@@ -119,13 +120,14 @@ export async function chargerContenuLocal(): Promise<ContenuLocal> {
 const PAGE = 1000
 
 /** Change si la forme du cache change : l'ancien est alors ignore. */
-const CLE_CACHE = 'racine.contenu.v3'
+const CLE_CACHE = 'racine.contenu.v4'
 /**
  * Caches des versions precedentes, a effacer. La v1 (phase 2) contenait les
  * reponses : la laisser sur l'appareil annulerait la phase 3. La v2 n'avait
- * pas les cartes defi.
+ * pas les cartes defi. La v3, dans le stockage local, debordait son quota :
+ * le cache vit dans IndexedDB depuis C20 (content/cacheIndexe.ts).
  */
-const ANCIENS_CACHES = ['racine.contenu.v1', 'racine.contenu.v2']
+const ANCIENS_CACHES = ['racine.contenu.v1', 'racine.contenu.v2', 'racine.contenu.v3']
 
 interface Publication {
   id: number
@@ -169,43 +171,19 @@ function effacerAnciensCaches() {
 }
 
 /**
- * Libere la place du cache du contenu (plusieurs Mo). Le cache se relit du
- * serveur ; une sauvegarde de l'eleve (test d'entree en pause), elle, est
- * irremplacable : c'est elle qui passe en premier quand le stockage est plein.
+ * Libere le stockage local quand une sauvegarde de l'eleve (test d'entree en
+ * pause) a besoin de place : depuis C20, le contenu n'y est plus, seuls
+ * d'anciens caches peuvent y trainer.
  */
 export function libererCacheContenu() {
-  try {
-    window.localStorage.removeItem(CLE_CACHE)
-  } catch {
-    // sans importance
-  }
-}
-
-function lireCache(publication: number): ContenuPedagogique | null {
-  try {
-    const brut = window.localStorage.getItem(CLE_CACHE)
-    if (!brut) return null
-    const cache = JSON.parse(brut) as Cache
-    return cache.publication === publication ? cache.contenu : null
-  } catch {
-    return null
-  }
+  effacerAnciensCaches()
 }
 
 function ecrireCache(publication: number, contenu: ContenuPedagogique) {
-  try {
-    const cache: Cache = { publication, contenu }
-    window.localStorage.setItem(CLE_CACHE, JSON.stringify(cache))
-  } catch {
-    // Navigation privee ou quota depasse (environ 5 Mo) : le contenu sera
-    // relu au prochain chargement, rien de plus. Au-dela de quelques milliers
-    // d'exercices, ce cache devra passer sur IndexedDB.
-    try {
-      window.localStorage.removeItem(CLE_CACHE)
-    } catch {
-      // sans importance
-    }
-  }
+  // Sans attendre : l'eleve n'a pas a patienter pour l'ecriture du cache. Un
+  // echec rend seulement la prochaine ouverture plus lente.
+  const cache: Cache = { publication, contenu }
+  void ecrireCacheIndexe(CLE_CACHE, cache)
 }
 
 /** Lit une table entiere, toutes ses pages en parallele. */
@@ -250,7 +228,17 @@ function versExercice(ligne: LigneExercice): PublicExercise {
   }
 }
 
-export async function chargerContenuSupabase(db: SupabaseClient): Promise<ContenuPedagogique> {
+/**
+ * Le temps d'ouverture, dans la console (et le journal du telephone, sous
+ * « Capacitor/Console ») : sans mesure, impossible de savoir si le contenu
+ * pese a l'ouverture (sprint C20, chargement leger).
+ */
+function noterChargement(source: string, debut: number) {
+  console.info(`[racine] contenu prêt : ${source} en ${Math.round(performance.now() - debut)} ms`)
+}
+
+/** La derniere publication, ou une erreur. */
+async function dernierePublication(db: SupabaseClient): Promise<Publication> {
   const { data: publication, error } = await db
     .from('content_publications')
     // « * » plutot qu'une liste : nb_flashcards n'existe qu'apres la migration
@@ -264,11 +252,11 @@ export async function chargerContenuSupabase(db: SupabaseClient): Promise<Conten
   if (!publication) {
     throw new Error('Aucun contenu publié. Lancer scripts/publier.py --apply.')
   }
+  return publication
+}
 
-  effacerAnciensCaches()
-  const enCache = lireCache(publication.id)
-  if (enCache) return enCache
-
+/** Lit tout le contenu d'une publication, puis le met en cache. */
+async function telecharger(db: SupabaseClient, publication: Publication): Promise<ContenuPedagogique> {
   const nbDefis = publication.nb_flashcards ?? 0
   const nbSuper = publication.nb_super ?? 0
   const [skills, lignesExercices, mindmaps, defis, sup] = await Promise.all([
@@ -304,5 +292,39 @@ export async function chargerContenuSupabase(db: SupabaseClient): Promise<Conten
   }
 
   ecrireCache(publication.id, contenu)
+  return contenu
+}
+
+/**
+ * Apres une ouverture servie par le cache : une publication plus recente se
+ * telecharge en arriere-plan, pour l'ouverture suivante. Un echec (hors ligne)
+ * ne gene pas l'eleve : il garde le contenu en cache.
+ */
+async function rafraichirEnArrierePlan(db: SupabaseClient, publicationEnCache: number): Promise<void> {
+  try {
+    const publication = await dernierePublication(db)
+    if (publication.id !== publicationEnCache) await telecharger(db, publication)
+  } catch {
+    // sans importance : la prochaine ouverture reessaiera
+  }
+}
+
+/**
+ * Le contenu : celui du cache tout de suite s'il y en a un (sprint C20 : ni
+ * attente du reseau a l'ouverture, ni contenu relu a chaque fois), sinon
+ * celui du serveur. Une nouvelle publication prend effet a l'ouverture
+ * suivante.
+ */
+export async function chargerContenuSupabase(db: SupabaseClient): Promise<ContenuPedagogique> {
+  const debut = performance.now()
+  effacerAnciensCaches()
+  const enCache = await lireCacheIndexe<Cache>(CLE_CACHE)
+  if (enCache) {
+    noterChargement('cache', debut)
+    void rafraichirEnArrierePlan(db, enCache.publication)
+    return enCache.contenu
+  }
+  const contenu = await telecharger(db, await dernierePublication(db))
+  noterChargement('réseau', debut)
   return contenu
 }
