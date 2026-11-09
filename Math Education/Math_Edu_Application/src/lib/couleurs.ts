@@ -7,6 +7,8 @@
 // Une variable CSS marche dans un attribut SVG (fill, stroke, stop-color) :
 // verifie dans Chromium, donc dans la WebView Android, le 3 novembre 2026.
 
+import { LETTRES_DOMAINES } from './domaines'
+
 const c = (nom: string) => `rgb(var(--c-${nom}))`
 
 export const COULEURS = {
@@ -30,5 +32,5 @@ export const COULEURS = {
 
 /** Une couleur par domaine (graphe v2, sprint C7), `domaine` de themes.css. */
 export const COULEURS_DOMAINES: Record<string, string> = Object.fromEntries(
-  ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'J', 'K', 'L', 'P'].map((d) => [d, c(`domaine-${d}`)]),
+  LETTRES_DOMAINES.map((d) => [d, c(`domaine-${d}`)]),
 )

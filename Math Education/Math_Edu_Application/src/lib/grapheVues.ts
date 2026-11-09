@@ -12,6 +12,7 @@
 
 import { domains, getDependents, levelRank, skills } from '@/content'
 import { ancestorsOf } from './dag'
+import { NOM_COURT, ORDRE_DISQUE as ORDRE_DOMAINES } from './domaines'
 import type { SchoolLevel, Skill } from '@/types/content'
 import { SCHOOL_LEVELS } from '@/types/content'
 
@@ -23,25 +24,8 @@ export interface Point {
   y: number
 }
 
-/**
- * Ordre autour du disque et de haut en bas : les domaines qui se parlent le
- * plus sont voisins (calcul et grandeurs, decimaux et proportionnalite...).
- */
-export const ORDRE_DOMAINES = ['A', 'B', 'D', 'C', 'E', 'P', 'G', 'K', 'L', 'J', 'F'] as const
-
-export const NOM_COURT: Record<string, string> = {
-  A: 'Numération',
-  B: 'Calcul',
-  C: 'Fractions',
-  D: 'Décimaux',
-  E: 'Proportionnalité',
-  F: 'Algèbre',
-  G: 'Géométrie',
-  J: 'Fonctions',
-  K: 'Statistiques',
-  L: 'Probabilités',
-  P: 'Grandeurs',
-}
+// Noms courts et ordre du disque : lib/domaines.ts, source unique (L0b).
+export { NOM_COURT, ORDRE_DOMAINES }
 
 /** Domaines du contenu, dans l'ordre du dessin ; une lettre nouvelle se range a la fin. */
 function domainesDuDessin(): string[] {

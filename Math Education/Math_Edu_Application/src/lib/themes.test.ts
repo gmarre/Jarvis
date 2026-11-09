@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
+import { LETTRES_DOMAINES, ORDRE_DISQUE, ORDRE_LISTE } from './domaines'
 import { THEMES, themeDe } from './themes'
 
 // Les palettes sont lues dans styles/themes.css, la source unique : ce test
@@ -92,6 +93,16 @@ describe('styles/themes.css', () => {
       expect(illisibles).toEqual([])
     })
 
+    it(`${id} : chaque domaine, lycee compris, a sa couleur, visible sur le fond (3 au moins pour le lycee)`, () => {
+      const p = palettes[id]
+      for (const d of LETTRES_DOMAINES) expect(p[`domaine-${d}`], `domaine-${d}`).toBeDefined()
+      // Seules les cinq couleurs du lycee (L0b) sont tenues a 3 : celles du
+      // college, choisies avant, descendent a 2,2 en Vif et colore sur blanc.
+      for (const d of ['H', 'I', 'M', 'N', 'O']) {
+        expect(contraste(p[`domaine-${d}`], p.surface), `domaine-${d}`).toBeGreaterThanOrEqual(3)
+      }
+    })
+
     it(`${id} : acquis, en cours et a venir se distinguent`, () => {
       const p = palettes[id]
       const distance = (a: Rgb, b: Rgb) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
@@ -114,5 +125,12 @@ describe('themeDe', () => {
     expect(themeDe({ theme: null, role: 'eleve', niveau_scolaire: '6e' })).toBe('clair')
     expect(themeDe({ theme: null, role: 'parent', niveau_scolaire: null })).toBe('clair')
     expect(themeDe(null)).toBe('clair')
+  })
+})
+
+describe('lib/domaines.ts', () => {
+  it('range les seize domaines dans les deux ordres, sans doublon', () => {
+    expect(new Set(ORDRE_LISTE).size).toBe(16)
+    expect([...ORDRE_DISQUE].sort()).toEqual([...ORDRE_LISTE].sort())
   })
 })

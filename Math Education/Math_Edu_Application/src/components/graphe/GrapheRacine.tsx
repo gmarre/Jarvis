@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 
-import { levelRank } from '@/content'
+import { domains, levelRank } from '@/content'
 import { cn } from '@/lib/cn'
 import { COULEURS, COULEURS_DOMAINES } from '@/lib/couleurs'
 import { ancestorsOf, statusOf, type ProgressMap } from '@/lib/dag'
@@ -494,7 +494,8 @@ export function LegendeGraphe({ className }: { className?: string }) {
         ))}
       </ul>
       <ul className="flex flex-wrap gap-1.5">
-        {Object.entries(NOM_COURT).map(([domaine, nom]) => (
+        {/* Seuls les domaines du contenu publie : pas de pastille pour un domaine du lycee encore vide. */}
+        {Object.entries(NOM_COURT).filter(([domaine]) => domains.some((d) => d.id === domaine)).map(([domaine, nom]) => (
           <li key={domaine} className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-[11.5px] font-semibold text-ink-muted">
             <span className="h-2 w-2 rounded-full" style={{ background: couleurDe(domaine) }} aria-hidden />
             {nom}

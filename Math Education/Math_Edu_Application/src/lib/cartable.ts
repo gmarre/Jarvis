@@ -1,6 +1,6 @@
 // Le Cartable (sprint C18, maquettes Cartable.dc.html et Ord-Cartable.dc.html,
 // decision de Gauthier du 8 novembre 2026) : la bibliotheque de l'eleve. Les
-// onze domaines, leurs chapitres (les cartes mentales) jusqu'a sa classe, et
+// domaines, leurs chapitres (les cartes mentales) jusqu'a sa classe, et
 // pour chaque chapitre sa lecon, ses exercices, ses cartes defi et ses grands
 // problemes.
 //
@@ -12,7 +12,7 @@ import { domains, getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSk
 import { isCleared, statusOf, type ProgressMap } from './dag'
 import { defiDu, type DefiProgressMap } from './defis'
 import { jourLocal } from './devoirs'
-import { NOM_COURT } from './grapheVues'
+import { NOM_COURT, ORDRE_LISTE, rangDansLaListe } from './domaines'
 import type { Mindmap, SchoolLevel, Skill, SuperExercise } from '@/types/content'
 import type { ControlePrevu, ExerciseAttempt, SuperAttempt } from '@/types/domain'
 
@@ -23,7 +23,7 @@ import type { ControlePrevu, ExerciseAttempt, SuperAttempt } from '@/types/domai
  * geometrie et les mesures, enfin les donnees. Une lettre nouvelle se range a
  * la fin, par ordre alphabetique.
  */
-export const ORDRE_CARTABLE = ['A', 'B', 'C', 'D', 'E', 'F', 'J', 'G', 'P', 'K', 'L'] as const
+export const ORDRE_CARTABLE = ORDRE_LISTE
 
 /** Les noms courts du graphe, sauf deux que les maquettes ecrivent en entier. */
 export function nomDuDomaine(id: string): string {
@@ -32,10 +32,7 @@ export function nomDuDomaine(id: string): string {
   return NOM_COURT[id] ?? domains.find((d) => d.id === id)?.name ?? id
 }
 
-function rangDuDomaine(id: string): number {
-  const i = (ORDRE_CARTABLE as readonly string[]).indexOf(id)
-  return i === -1 ? ORDRE_CARTABLE.length : i
-}
+const rangDuDomaine = rangDansLaListe
 
 /** Lettres des domaines du contenu, dans l'ordre du Cartable. */
 export function domainesPresents(): string[] {

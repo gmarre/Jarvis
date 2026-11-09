@@ -15,7 +15,7 @@
 
 import { domains, getDependents, getSkill, levelRank, skills } from '@/content'
 import { ancestorsOf, byCursus, findRootGaps, isCleared, statusOf, type ProgressMap } from './dag'
-import { NOM_COURT } from './grapheVues'
+import { NOM_COURT, ORDRE_LISTE } from './domaines'
 import type { Skill } from '@/types/content'
 import { SCHOOL_LEVELS } from '@/types/content'
 
@@ -29,12 +29,6 @@ export const LIBELLE_ETAT: Record<EtatPoint, string> = {
   faire: 'À faire',
 }
 
-/**
- * Ordre de la liste des domaines, celui de la maquette : les nombres, puis
- * l'algebre et les fonctions, puis la geometrie et les mesures, puis les
- * donnees. Une lettre nouvelle se range a la fin.
- */
-const ORDRE_LISTE = ['A', 'B', 'C', 'D', 'E', 'F', 'J', 'G', 'P', 'K', 'L']
 
 /** Nom court d'un domaine pour « Voir en Calcul » ; a defaut, son nom complet. */
 export function nomCourtDomaine(domaineId: string): string {
@@ -116,7 +110,7 @@ export function resumeDesDomaines(progress: ProgressMap, rangClasse: number, lac
   const presents = domains.map((d) => d.id)
   const ordre = [
     ...ORDRE_LISTE.filter((id) => presents.includes(id)),
-    ...presents.filter((id) => !ORDRE_LISTE.includes(id)).sort(),
+    ...presents.filter((id) => !(ORDRE_LISTE as readonly string[]).includes(id)).sort(),
   ]
   return ordre.map((id) => {
     const liste = skills.filter((s) => s.domain === id && levelRank(s.school_level) <= rangClasse)
