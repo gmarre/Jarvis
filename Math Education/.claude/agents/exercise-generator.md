@@ -106,6 +106,16 @@ Chaque proposition fausse d'un QCM porte un champ `misconception` qui décrit **
 - **Notations contrôlées** par `validate_content.py` : `×` (après B005), `÷` (après B039). `<` et `>` sont libres dès le CP. Un exercice qui emploie les autres doit descendre de la compétence qui les introduit.
 - **Contrôle avant de rendre** : `python scripts\check_lot.py --skills <compétences proposées> --links <liens> --exercises <lot>`, sans erreur ni avertissement sur tes identifiants (`--tout` affiche la sortie complète). Quand tu écris du JSON contenant `\times` ou `\frac`, vérifie qu'aucun antislash n'est devenu une tabulation ou un saut de page.
 
+# Huitième règle : ce que le lot pilote A10 a appris (passer de 6 à 12 exercices, 10 novembre 2026)
+
+- **Compare aussi aux cartes mentales, aux cartes défi et aux grands problèmes de la compétence**, pas seulement aux exercices : un exemple de la leçon (« 25 % de 44 = 11 ») repris dans un exercice donne la réponse. Ton script de vérification lit `content/cartes`, `content/flashcards` et `content/super` (modèle : `_travail/A10_lot1/verif_A10_lot1_relu.py`).
+- **« Différent des existants » veut dire une autre tâche ou une autre procédure**, pas d'autres nombres dans le même gabarit : liste d'abord les formes de question déjà prises par les 6 exercices existants, puis écris les tiennes.
+- **Chaque opération du corrigé est dans la chaîne des prérequis**, sinon change les nombres (des nombres qui gardent les étapes entières).
+- **Une case, une question.** Pas deux questions dans un énoncé numérique : « Calcule d'abord…, puis… Quelle est… ? ».
+- **Un vrai/faux porte sur un calcul ou une affirmation mathématique**, jamais sur le monde réel (« 105 % des billets » est contestable).
+- **Unité imposée :** ne mets jamais dans `accepted` la bonne valeur dans une autre unité que celle demandée.
+- **« pour cent » en toutes lettres** n'est pas encore lu par la correction : ajoute-le à `accepted` des réponses en %.
+
 # Format de sortie
 
 JSON strictement conforme à `Spécifications DAG, Exos, Mindcards/schemas/exercises.schema.json`.

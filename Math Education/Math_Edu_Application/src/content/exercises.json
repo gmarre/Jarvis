@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 2002,
+    "total_exercises": 2044,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -22486,6 +22486,51 @@
       "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : représenter une situation de proportionnalité à l'aide d'un tableau ou de notations symboliques."
     },
     {
+      "id": "EX-E003-D-03",
+      "skill_id": "E003",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le volume d'eau qui coule d'un robinet est proportionnel à la durée pendant laquelle il reste ouvert. Voici un tableau à compléter :\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Durée (min)} & 1 & 3 & 5 \\\\ \\hline \\text{Volume (L)} & 12 & 36 & ? \\\\ \\hline \\end{array}$$\n\nLa première colonne donne le volume qui coule en 1 minute. Quel volume faut-il écrire à la place du point d'interrogation, en litres ?",
+      "image": null,
+      "answer": {
+        "value": 60,
+        "unit": "L",
+        "accepted": [
+          "60 L"
+        ]
+      },
+      "solution_steps": [
+        "La première colonne se lit : en 1 minute, il coule 12 L. C'est le volume pour une unité de durée.",
+        "5 minutes, c'est 5 fois 1 minute : il coule 5 fois plus d'eau. $5 \\times 12 = 60$, soit 60 L.",
+        "Contrôle avec une autre relation : 5 minutes, c'est 3 minutes plus 2 minutes. $36 + 2 \\times 12 = 36 + 24 = 60$. On retrouve 60 L."
+      ],
+      "hint": "Combien de litres coulent en 1 minute ? Et en 5 fois plus de temps ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : la recherche de données manquantes dans un tableau s'appuie sur le sens de la proportionnalité."
+    },
+    {
+      "id": "EX-E003-D-04",
+      "skill_id": "E003",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Pour faire 20 crêpes, il faut 500 mL de lait. La quantité de lait est proportionnelle au nombre de crêpes. Zoé complète ce tableau :\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Crêpes} & 20 & 10 & 5 \\\\ \\hline \\text{Lait (mL)} & 500 & 250 & ? \\\\ \\hline \\end{array}$$\n\nSous 5 crêpes, elle écrit 125 mL et explique : « 5 crêpes, c'est la moitié de 10 crêpes, donc il faut la moitié de 250 mL. » A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Quand on prend la moitié d'une grandeur, on prend la moitié de l'autre : c'est le sens de la proportionnalité.",
+        "10 crêpes, c'est la moitié de 20 crêpes : il faut la moitié de 500 mL, soit 250 mL. La deuxième colonne est juste.",
+        "5 crêpes, c'est la moitié de 10 crêpes : il faut la moitié de 250 mL. $250 \\div 2 = 125$, soit 125 mL.",
+        "Contrôle : 5 crêpes, c'est le quart de 20 crêpes, et $500 \\div 4 = 125$. Zoé a **raison** : c'est **vrai**."
+      ],
+      "hint": "Combien de fois 5 crêpes y a-t-il dans 10 crêpes ? Que devient alors la quantité de lait ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : l'élève sait repérer des relations multiplicatives simples entre des nombres (double, quadruple, moitié, tiers, quart)."
+    },
+    {
       "id": "EX-E003-E-01",
       "skill_id": "E003",
       "level": "entrainement",
@@ -22528,6 +22573,74 @@
       ],
       "hint": "Combien coûte 1 kg de lentilles ? Combien coûtent alors 3 kg de plus ?",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : la recherche de données manquantes dans un tableau s'appuie sur le sens de la proportionnalité."
+    },
+    {
+      "id": "EX-E003-E-03",
+      "skill_id": "E003",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le prix des clémentines est proportionnel à leur masse.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Masse (kg)} & 3 & 4 & 7 \\\\ \\hline \\text{Prix (euros)} & 5{,}40 & 7{,}20 & ? \\\\ \\hline \\end{array}$$\n\nQuel prix faut-il écrire sous 7 kg, en euros ?",
+      "image": null,
+      "answer": {
+        "value": 12.6,
+        "unit": "€",
+        "accepted": [
+          "12,60",
+          "12,6 €",
+          "12,60 €"
+        ]
+      },
+      "solution_steps": [
+        "7 kg, c'est 3 kg plus 4 kg. Le prix de 7 kg est donc la somme du prix de 3 kg et du prix de 4 kg : on additionne les deux colonnes.",
+        "$5{,}40 + 7{,}20 = 12{,}60$, soit 12,60 €.",
+        "Contrôle par la valeur pour une unité : 1 kg coûte $5{,}40 \\div 3 = 1{,}80$ €, et $7 \\times 1{,}80 = 12{,}60$ €."
+      ],
+      "hint": "Regarde la première ligne : peut-on obtenir 7 à partir des deux autres nombres ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : la recherche de données manquantes dans un tableau s'appuie sur le sens de la proportionnalité."
+    },
+    {
+      "id": "EX-E003-E-04",
+      "skill_id": "E003",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Pour fabriquer 6 bracelets identiques, Léna utilise 90 perles. Le nombre de perles est proportionnel au nombre de bracelets. Elle commence ce tableau :\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Bracelets} & 6 & 2 & 8 \\\\ \\hline \\text{Perles} & 90 & ? & ? \\\\ \\hline \\end{array}$$\n\nQuels nombres doit-elle écrire sous 2 bracelets, puis sous 8 bracelets ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "86, puis 92",
+          "misconception": "Modèle additif : de 6 à 2 bracelets, l'élève retire 4 et retire 4 perles ; de 6 à 8, il ajoute 2 et ajoute 2 perles. Or 4 bracelets de moins, c'est bien plus que 4 perles de moins : chaque bracelet en compte 15."
+        },
+        {
+          "key": "b",
+          "text": "45, puis 135",
+          "misconception": "L'élève divise 90 par 2, le nombre de bracelets de la colonne, au lieu de diviser par 3 (2 bracelets, c'est le tiers de 6). Il ajoute ensuite les colonnes de 6 et de 2 : 90 + 45 = 135. L'addition des colonnes est juste, c'est la valeur pour 2 bracelets qui est fausse."
+        },
+        {
+          "key": "c",
+          "text": "30, puis 120",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "30, puis 720",
+          "misconception": "L'élève trouve bien 30 perles pour 2 bracelets, mais calcule 90 × 8 = 720 pour 8 bracelets, comme si 90 perles faisaient un seul bracelet."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "2 bracelets, c'est le tiers de 6 bracelets ($6 \\div 3 = 2$). Il faut donc le tiers des perles : $90 \\div 3 = 30$ perles.",
+        "8 bracelets, c'est 6 bracelets plus 2 bracelets. On additionne les deux colonnes : $90 + 30 = 120$ perles.",
+        "Contrôle par la valeur pour une unité : un bracelet demande $90 \\div 6 = 15$ perles, et $8 \\times 15 = 120$. Réponse c."
+      ],
+      "hint": "Combien de fois 2 bracelets y a-t-il dans 6 bracelets ? Comment obtenir 8 à partir de 6 et de 2 ?",
+      "estimated_duration_s": 100,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : la recherche de données manquantes dans un tableau s'appuie sur le sens de la proportionnalité."
     },
@@ -22599,6 +22712,70 @@
         "Contrôle : 100 g coûtent 1,50 €, donc 500 g coûtent $5 \\times 1{,}50 = 7{,}50$ €."
       ],
       "hint": "Quelle masse paie-t-on avec 6 € ? Que reste-t-il à payer, et quelle masse cela représente-t-il ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : la recherche de données manquantes dans un tableau s'appuie sur le sens de la proportionnalité."
+    },
+    {
+      "id": "EX-E003-M-03",
+      "skill_id": "E003",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Quand un vélo roule, la distance parcourue est proportionnelle au nombre de tours de sa roue.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Tours de roue} & 10 & 34 \\\\ \\hline \\text{Distance (m)} & 15 & ? \\\\ \\hline \\end{array}$$\n\nQuelle distance parcourt le vélo quand sa roue fait 34 tours, en mètres ?",
+      "image": null,
+      "answer": {
+        "value": 51,
+        "unit": "m",
+        "accepted": [
+          "51 m"
+        ]
+      },
+      "solution_steps": [
+        "34 n'est pas un nombre simple de fois 10. On cherche une colonne plus petite qui aide : 2 tours, c'est 10 tours partagés en 5.",
+        "Pour 2 tours : $15 \\div 5 = 3$, soit 3 m.",
+        "34 tours, c'est 30 tours plus 4 tours. 30 tours, c'est 3 fois 10 tours : $3 \\times 15 = 45$ m. 4 tours, c'est 2 fois 2 tours : $2 \\times 3 = 6$ m.",
+        "En tout : $45 + 6 = 51$, soit 51 m.",
+        "Contrôle par la valeur pour une unité : un tour fait $15 \\div 10 = 1{,}5$ m, et $34 \\times 1{,}5 = 51$ m."
+      ],
+      "hint": "Quelle distance pour 2 tours ? Écris 34 comme une somme de nombres de tours commodes.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : la recherche de données manquantes dans un tableau s'appuie sur le sens de la proportionnalité."
+    },
+    {
+      "id": "EX-E003-M-04",
+      "skill_id": "E003",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Un papetier vend des stylos tous identiques. Il affiche ce tableau des prix :\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Stylos} & 4 & 6 & 9 \\\\ \\hline \\text{Prix (euros)} & 3{,}60 & 5{,}40 & 8{,}20 \\\\ \\hline \\end{array}$$\n\nLe prix payé est-il proportionnel au nombre de stylos ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Non : sous 9 stylos, il faudrait 8,10 €.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Non : sous 6 stylos, il faudrait 5,60 €.",
+          "misconception": "Modèle additif : de 4 à 6 stylos, l'élève ajoute 2 stylos et ajoute 2 € au prix. Or 2 stylos coûtent la moitié de 3,60 €, soit 1,80 € : la case 5,40 € est juste."
+        },
+        {
+          "key": "c",
+          "text": "Oui : le prix augmente chaque fois que le nombre de stylos augmente.",
+          "misconception": "L'élève confond « augmenter en même temps » et « être proportionnel ». Il faut vérifier chaque case : 9 stylos devraient coûter 8,10 €, et non 8,20 €."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On cherche le prix d'un stylo avec la première colonne : $3{,}60 \\div 4 = 0{,}90$, soit 0,90 € le stylo.",
+        "6 stylos : $6 \\times 0{,}90 = 5{,}40$ €, la case est juste. On le voit aussi sans le prix d'un stylo : 6 stylos, c'est 4 stylos plus 2 stylos, soit $3{,}60 + 1{,}80 = 5{,}40$ €.",
+        "9 stylos : $9 \\times 0{,}90 = 8{,}10$ €. Le tableau affiche 8,20 € : cette case ne respecte pas la proportionnalité. Contrôle sans le prix d'un stylo : 9 stylos, c'est 6 stylos plus 3 stylos, la moitié de 6, soit $5{,}40 + 2{,}70 = 8{,}10$ €.",
+        "Le prix de ce tableau n'est donc pas proportionnel au nombre de stylos. Réponse a."
+      ],
+      "hint": "Calcule le prix d'un stylo avec la première colonne, puis vérifie les deux autres cases.",
       "estimated_duration_s": 150,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : la recherche de données manquantes dans un tableau s'appuie sur le sens de la proportionnalité."
@@ -22823,6 +23000,70 @@
       "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : s'initier à la résolution de problèmes d'échelles."
     },
     {
+      "id": "EX-E006-D-03",
+      "skill_id": "E006",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Sur le plan d'une maison, 1 cm sur le plan représente 2 m en réalité. Sur ce plan, le salon mesure 4,5 cm de long. Noé dit : « En réalité, le salon mesure 9 m de long. »\n\nNoé a-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Du plan à la réalité, chaque centimètre du plan devient 2 m.",
+        "4 cm sur le plan représentent $4 \\times 2 = 8$ m. Le demi-centimètre qui reste, 0,5 cm, représente la moitié de 2 m, soit 1 m.",
+        "En tout : $8 + 1 = 9$ m. On peut aussi calculer directement $4{,}5 \\times 2 = 9$.",
+        "Noé a **raison** : c'est **vrai**."
+      ],
+      "hint": "Combien de mètres représentent 4 cm ? Et le demi-centimètre qui reste ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : s'initier à la résolution de problèmes d'échelles."
+    },
+    {
+      "id": "EX-E006-D-04",
+      "skill_id": "E006",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Sur le plan d'un jardin, 1 cm sur le plan représente 3 m en réalité.\n\nQuelle phrase est juste ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "3 cm sur le plan représentent 1 m en réalité.",
+          "misconception": "L'élève inverse l'échelle : il met le 3 du côté du plan et le 1 du côté de la réalité. Or c'est 1 cm du plan qui représente 3 m ; 3 cm représentent 3 fois 3 m, soit 9 m."
+        },
+        {
+          "key": "b",
+          "text": "4 cm sur le plan représentent 12 m en réalité.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "4 cm sur le plan représentent 7 m en réalité.",
+          "misconception": "L'élève additionne les deux nombres, 4 + 3 = 7, au lieu de prendre 4 fois 3 m. Chaque centimètre du plan représente 3 m : 4 cm représentent 4 × 3 = 12 m."
+        },
+        {
+          "key": "d",
+          "text": "3 cm sur le plan représentent 9 cm en réalité.",
+          "misconception": "L'élève fait le bon calcul, 3 × 3 = 9, mais garde l'unité du plan. 9 cm, c'est la longueur d'un doigt : sur ce plan, 3 cm représentent 9 m."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Chaque centimètre du plan représente 3 m en réalité. Du plan à la réalité, on multiplie : un nombre de centimètres sur le plan représente ce nombre de fois 3 m.",
+        "3 cm sur le plan représentent $3 \\times 3 = 9$ m : ni 1 m, ni 9 cm. Les propositions a et d sont fausses.",
+        "4 cm sur le plan représentent $4 \\times 3 = 12$ m, et non $4 + 3 = 7$ m. La proposition c est fausse, la proposition b est juste.",
+        "Réponse b."
+      ],
+      "hint": "Chaque centimètre du plan représente 3 m. Que représentent alors 3 cm ? Et 4 cm ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : s'initier à la résolution de problèmes d'échelles."
+    },
+    {
       "id": "EX-E006-E-01",
       "skill_id": "E006",
       "level": "entrainement",
@@ -22865,6 +23106,57 @@
       ],
       "hint": "Sur un plan, une longueur est-elle plus grande ou plus petite qu'en réalité ?",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : s'initier à la résolution de problèmes d'échelles."
+    },
+    {
+      "id": "EX-E006-E-03",
+      "skill_id": "E006",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Sur le plan d'un zoo, 1 cm sur le plan représente 15 m en réalité. L'enclos des girafes mesure 105 m de long.\n\nQuelle est la longueur de cet enclos sur le plan, en centimètres ?",
+      "image": null,
+      "answer": {
+        "value": 7,
+        "unit": "cm",
+        "accepted": [
+          "7 cm"
+        ]
+      },
+      "solution_steps": [
+        "On va de la réalité vers le plan : chaque fois qu'il y a 15 m en réalité, on dessine 1 cm. On cherche combien de fois 15 m il y a dans 105 m.",
+        "5 cm représentent $5 \\times 15 = 75$ m. Il reste $105 - 75 = 30$ m, et 30 m, c'est 2 fois 15 m : 2 cm de plus.",
+        "En tout : $5 + 2 = 7$ cm. Contrôle : 7 cm représentent $7 \\times 15 = 105$ m."
+      ],
+      "hint": "Combien de mètres représentent 5 cm ? Que reste-t-il pour arriver à 105 m ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : s'initier à la résolution de problèmes d'échelles."
+    },
+    {
+      "id": "EX-E006-E-04",
+      "skill_id": "E006",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Sur le plan d'un appartement, 1 cm sur le plan représente 40 cm en réalité. Sur ce plan, la chambre mesure 8,5 cm de long.\n\nQuelle est la longueur réelle de la chambre, en mètres ?",
+      "image": null,
+      "answer": {
+        "value": 3.4,
+        "unit": "m",
+        "accepted": [
+          "3,40",
+          "3,4 m",
+          "3,40 m"
+        ]
+      },
+      "solution_steps": [
+        "Chaque centimètre du plan représente 40 cm en réalité : 8,5 cm du plan représentent 8,5 fois 40 cm.",
+        "8 cm représentent $8 \\times 40 = 320$ cm. Le demi-centimètre, 0,5 cm, représente la moitié de 40 cm, soit 20 cm. En tout : $320 + 20 = 340$ cm.",
+        "La question demande des mètres : 100 cm = 1 m, donc 340 cm = 3,40 m, c'est-à-dire 3 m et 40 cm.",
+        "La chambre mesure 3,4 m de long."
+      ],
+      "hint": "Calcule d'abord la longueur réelle en centimètres, puis convertis-la en mètres.",
+      "estimated_duration_s": 100,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : s'initier à la résolution de problèmes d'échelles."
     },
@@ -22934,6 +23226,74 @@
       ],
       "hint": "Calcule la longueur du terrain sur chaque plan.",
       "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : s'initier à la résolution de problèmes d'échelles."
+    },
+    {
+      "id": "EX-E006-M-03",
+      "skill_id": "E006",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Sur le plan d'une gare, le quai, long de 180 m en réalité, est dessiné par un trait de 4 cm. Sur ce plan, le parking mesure 6 cm de long.\n\nQuelle est la longueur réelle du parking, en mètres ?",
+      "image": null,
+      "answer": {
+        "value": 270,
+        "unit": "m",
+        "accepted": [
+          "270 m"
+        ]
+      },
+      "solution_steps": [
+        "L'échelle n'est pas donnée : on la retrouve grâce au quai. 4 cm sur le plan représentent 180 m en réalité.",
+        "1 cm représente 4 fois moins : $180 \\div 4 = 45$. Sur ce plan, 1 cm représente 45 m.",
+        "6 cm représentent 6 fois 45 m : $6 \\times 45 = 270$, soit 270 m.",
+        "Autre chemin, sans passer par 1 cm : 6 cm, c'est 4 cm plus 2 cm, et 2 cm, c'est la moitié de 4 cm. $180 + 90 = 270$ m."
+      ],
+      "hint": "Que représente 1 cm sur ce plan ? Le quai permet de le trouver.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : s'initier à la résolution de problèmes d'échelles."
+    },
+    {
+      "id": "EX-E006-M-04",
+      "skill_id": "E006",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Louis mesure 6 cm entre deux villes, sur une carte où 1 cm représente 2 km. Inès mesure 18 cm entre deux autres villes, sur une carte où 1 cm représente 500 m.\n\nQuelles villes sont les plus éloignées l'une de l'autre en réalité ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Celles d'Inès, car 18 cm, c'est plus que 6 cm.",
+          "misconception": "L'élève compare les longueurs mesurées sur les cartes sans tenir compte des échelles. Sur une carte où 1 cm représente peu, un long trait peut représenter une petite distance."
+        },
+        {
+          "key": "b",
+          "text": "Celles d'Inès : 9 000 contre 12.",
+          "misconception": "L'élève calcule bien 18 × 500 = 9 000 et 6 × 2 = 12, mais compare 9 000 m et 12 km sans les écrire dans la même unité. 9 000 m, c'est 9 km."
+        },
+        {
+          "key": "c",
+          "text": "On ne peut pas savoir : les deux cartes n'ont pas la même échelle.",
+          "misconception": "L'élève croit qu'on ne compare que des mesures prises sur une seule carte. Or l'échelle de chaque carte donne la distance réelle, et deux distances réelles se comparent."
+        },
+        {
+          "key": "d",
+          "text": "Celles de Louis : 12 km contre 9 km.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "On ne compare pas les traits mesurés sur les cartes : on calcule d'abord chaque distance réelle avec l'échelle de sa carte.",
+        "Louis : 6 cm représentent $6 \\times 2 = 12$, soit 12 km.",
+        "Inès : 18 cm représentent $18 \\times 500 = 9\\,000$, soit 9 000 m. Comme 1 000 m = 1 km, 9 000 m = 9 km.",
+        "12 km, c'est plus que 9 km : les villes de Louis sont les plus éloignées. Réponse d."
+      ],
+      "hint": "Calcule la distance réelle de chaque côté, puis écris les deux dans la même unité.",
+      "estimated_duration_s": 150,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : s'initier à la résolution de problèmes d'échelles."
     },
@@ -23178,6 +23538,52 @@
       "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
     },
     {
+      "id": "EX-E010-D-03",
+      "skill_id": "E010",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Une boîte contient 56 crayons de couleur. 75 % de ces crayons sont neufs.\n\n75 %, c'est 3 fois 25 %, et 25 %, c'est le quart. Combien de crayons neufs y a-t-il dans la boîte ?",
+      "image": null,
+      "answer": {
+        "value": 42,
+        "unit": null,
+        "accepted": [
+          "42 crayons"
+        ]
+      },
+      "solution_steps": [
+        "25 %, c'est 25 pour 100, c'est-à-dire un quart : 4 fois 25 font 100.",
+        "25 % des crayons, c'est le quart des crayons : on partage 56 en 4 parts égales. $56 \\div 4 = 14$ crayons.",
+        "75 %, c'est 3 fois 25 % : $3 \\times 14 = 42$. Il y a 42 crayons neufs.",
+        "Contrôle : les crayons qui ne sont pas neufs font 25 %, soit 14 crayons, et $42 + 14 = 56$."
+      ],
+      "hint": "Calcule d'abord le quart de 56 crayons, puis prends-en 3 fois plus.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
+    },
+    {
+      "id": "EX-E010-D-04",
+      "skill_id": "E010",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Une randonnée à vélo fait 50 km. Le matin, Eva a parcouru 20 % du trajet. Elle dit : « Ce matin, j'ai fait 20 km. »\n\nEva a-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "20 %, c'est 20 pour 100 : sur un trajet de 100 km, cela ferait 20 km.",
+        "Le trajet ne fait que 50 km, moins que 100 km : 20 % de ce trajet font donc moins de 20 km.",
+        "Calcul : 10 % de 50 km, c'est le dixième, $50 \\div 10 = 5$ km. 20 %, c'est le double : $2 \\times 5 = 10$ km.",
+        "Eva a fait 10 km, et non 20 km : elle a pris le pourcentage pour un nombre de kilomètres. C'est **faux**."
+      ],
+      "hint": "20 %, c'est 20 km sur 100 km. Le trajet d'Eva fait-il 100 km ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
+    },
+    {
       "id": "EX-E010-E-01",
       "skill_id": "E010",
       "level": "entrainement",
@@ -23219,6 +23625,74 @@
       ],
       "hint": "À quelle fraction simple 25 % est-il égal ?",
       "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
+    },
+    {
+      "id": "EX-E010-E-03",
+      "skill_id": "E010",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une classe de 6e a récolté 1 250 € pour son voyage. 12 % de cette somme sert à payer l'assurance.\n\nQuel est le montant de l'assurance, en euros ?",
+      "image": null,
+      "answer": {
+        "value": 150,
+        "unit": "€",
+        "accepted": [
+          "150 €"
+        ]
+      },
+      "solution_steps": [
+        "12 %, c'est la fraction $\\frac{12}{100}$ : on prend 12 parts sur 100 parts égales de la somme.",
+        "1 % de 1 250 €, c'est $1\\,250 \\div 100 = 12{,}5$, soit 12,50 €.",
+        "12 %, c'est 12 fois plus : $12 \\times 12{,}50 = 150$, soit 150 €.",
+        "Contrôle : 10 % font 125 € et 2 % font 25 €, et $125 + 25 = 150$ €."
+      ],
+      "hint": "Combien d'euros représente 1 % de la somme ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
+    },
+    {
+      "id": "EX-E010-E-04",
+      "skill_id": "E010",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Un club de basket compte 240 licenciés. 15 % d'entre eux sont arbitres.\n\nQuel calcul donne le nombre d'arbitres ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$240 \\div 100 \\times 15$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$240 \\div 15$",
+          "misconception": "L'élève divise par le pourcentage, comme si 15 % voulait dire « un quinzième ». Un quinzième de 240, c'est 16, et non 15 % de 240."
+        },
+        {
+          "key": "c",
+          "text": "$240 - 15$",
+          "misconception": "L'élève confond « 15 % des licenciés » et « 15 licenciés de moins » : il retire 15."
+        },
+        {
+          "key": "d",
+          "text": "$240 \\times 15$",
+          "misconception": "L'élève oublie de diviser par 100 : il trouverait 3 600 arbitres, plus que le nombre de licenciés du club."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "15 %, c'est 15 pour 100 : on prend 15 parts sur 100 parts égales.",
+        "On partage d'abord 240 en 100 parts : $240 \\div 100 = 2{,}4$. C'est 1 % des licenciés.",
+        "On prend 15 de ces parts : $2{,}4 \\times 15 = 36$. Le club compte 36 arbitres.",
+        "Le bon calcul est $240 \\div 100 \\times 15$. Réponse a."
+      ],
+      "hint": "15 %, c'est 15 pour 100. Par quel nombre faut-il diviser d'abord ?",
+      "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
     },
@@ -23286,6 +23760,51 @@
         "Contrôle : le nombre de licenciés a augmenté, il doit dépasser 260, ce qui écarte 39 et 221. Et 15 % de 260 ne valent pas 15 : 10 % de 260 valent déjà 26. La bonne réponse est c."
       ],
       "hint": "Calcule d'abord le nombre de licenciés en plus.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
+    },
+    {
+      "id": "EX-E010-M-03",
+      "skill_id": "E010",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une trottinette coûte 180 € dans un premier magasin, qui fait une remise de 20 % sur ce prix. Dans un second magasin, la même trottinette coûte 150 €, sans remise.\n\nCalcule d'abord le prix payé dans le premier magasin, après la remise. Quel est l'écart, en euros, entre ce prix et celui du second magasin ?",
+      "image": null,
+      "answer": {
+        "value": 6,
+        "unit": "€",
+        "accepted": [
+          "6 €"
+        ]
+      },
+      "solution_steps": [
+        "On calcule d'abord la remise du premier magasin, 20 % de 180 €. 10 % de 180 €, c'est le dixième : $180 \\div 10 = 18$ €. 20 %, c'est le double : $2 \\times 18 = 36$ €.",
+        "Prix payé dans le premier magasin : $180 - 36 = 144$, soit 144 €.",
+        "Écart avec le second magasin : $150 - 144 = 6$, soit 6 €. Le premier magasin est le moins cher, malgré son prix affiché plus élevé."
+      ],
+      "hint": "Calcule le montant de la remise, puis le prix après la remise.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
+    },
+    {
+      "id": "EX-E010-M-04",
+      "skill_id": "E010",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Une console de jeux coûte 300 €. En janvier, son prix augmente de 10 %. En mars, le nouveau prix baisse de 10 %. Tom dit : « En mars, la console coûte 300 €, comme au début. »\n\nTom a-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Janvier : 10 % de 300 €, c'est le dixième, $300 \\div 10 = 30$ €. Le prix monte à $300 + 30 = 330$ €.",
+        "Mars : la baisse de 10 % se calcule sur le nouveau prix, 330 €. 10 % de 330 €, c'est $330 \\div 10 = 33$ €.",
+        "Le prix descend à $330 - 33 = 297$, soit 297 €.",
+        "La baisse (33 €) est plus grande que la hausse (30 €), car elle porte sur un prix plus grand. Tom a **tort** : c'est **faux**."
+      ],
+      "hint": "La baisse de mars se calcule-t-elle sur 300 € ou sur le prix de janvier ?",
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
@@ -24578,6 +25097,68 @@
       "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : connaître la définition de la proportionnalité entre deux grandeurs et la mettre en lien avec des expressions de la vie courante."
     },
     {
+      "id": "EX-E030-D-03",
+      "skill_id": "E030",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Une imprimante imprime 12 pages par minute, toujours au même rythme. « 12 pages par minute » veut dire : 12 pages pour 1 minute.\n\nCombien de pages imprime-t-elle en 4 minutes ?",
+      "image": null,
+      "answer": {
+        "value": 48,
+        "unit": null,
+        "accepted": [
+          "48 pages"
+        ]
+      },
+      "solution_steps": [
+        "« Par minute » donne la quantité pour une unité de temps : chaque minute, l'imprimante sort 12 pages, et ce nombre ne change pas.",
+        "Le nombre de pages est donc proportionnel à la durée : en 4 minutes, elle imprime 4 fois plus qu'en 1 minute.",
+        "$4 \\times 12 = 48$ : elle imprime 48 pages."
+      ],
+      "hint": "Combien de pages en 1 minute ? Et en 4 fois plus de temps ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : connaître la définition de la proportionnalité entre deux grandeurs et la mettre en lien avec des expressions de la vie courante."
+    },
+    {
+      "id": "EX-E030-D-04",
+      "skill_id": "E030",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Au marché, Lina paie 6 € pour 4 kg d'oranges. Max paie 3 € pour 2 kg de ces oranges.\n\nQuel est le prix au kilo de ces oranges ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "1,50 €",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "2 €",
+          "misconception": "L'élève soustrait la masse du prix : 6 − 4 = 2. Il mélange des euros et des kilogrammes au lieu de chercher le prix d'un seul kilogramme."
+        },
+        {
+          "key": "c",
+          "text": "6 €",
+          "misconception": "L'élève prend le prix payé par Lina pour le prix au kilo. Or 6 €, c'est le prix des 4 kg, pas celui d'un kilogramme."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Le prix au kilo, c'est le prix d'un seul kilogramme.",
+        "Lina : 4 kg pour 6 €, donc 1 kg coûte $6 \\div 4 = 1{,}50$ €.",
+        "Max : 2 kg pour 3 €, donc 1 kg coûte $3 \\div 2 = 1{,}50$ €.",
+        "Le prix d'un kilogramme est le même pour les deux achats : 1,50 € le kilo. Pour ces deux achats, le prix payé est proportionnel à la masse. Réponse a."
+      ],
+      "hint": "Combien coûte un seul kilogramme pour Max ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : connaître la définition de la proportionnalité entre deux grandeurs et la mettre en lien avec des expressions de la vie courante."
+    },
+    {
       "id": "EX-E030-E-01",
       "skill_id": "E030",
       "level": "entrainement",
@@ -24637,6 +25218,70 @@
         "Le prix payé n'est donc **pas proportionnel** au nombre de bouteilles : le pack est une promotion. C'est **faux**."
       ],
       "hint": "Combien coûteraient 6 bouteilles achetées une par une ? Compare avec le prix du pack.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : identifier si une situation relève du « modèle » de la proportionnalité."
+    },
+    {
+      "id": "EX-E030-E-03",
+      "skill_id": "E030",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Un marchand affiche ce tableau pour ses abricots :\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Masse (kg)} & 2 & 3 & 5 \\\\ \\hline \\text{Prix (euros)} & 7 & 10{,}50 & 17 \\\\ \\hline \\end{array}$$\n\nVrai ou faux : le prix payé est proportionnel à la masse d'abricots.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Le prix est proportionnel à la masse si le prix d'un kilogramme est le même pour chaque achat. On le calcule dans chaque colonne.",
+        "2 kg pour 7 € : $7 \\div 2 = 3{,}50$ €. 3 kg pour 10,50 € : $10{,}50 \\div 3 = 3{,}50$ €.",
+        "5 kg pour 17 € : $17 \\div 5 = 3{,}40$ €. Le prix d'un kilogramme n'est pas le même.",
+        "Une seule colonne qui ne colle pas suffit : le prix n'est pas proportionnel à la masse. C'est **faux**. À 3,50 € le kilo, 5 kg coûteraient 17,50 €."
+      ],
+      "hint": "Calcule le prix d'un kilogramme dans chacune des trois colonnes.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : identifier si une situation relève du « modèle » de la proportionnalité."
+    },
+    {
+      "id": "EX-E030-E-04",
+      "skill_id": "E030",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Voici les tarifs d'un parking :\n\n$$\\begin{array}{|l|c|c|c|c|} \\hline \\text{Durée (h)} & 1 & 2 & 3 & 4 \\\\ \\hline \\text{Prix (euros)} & 2 & 4 & 5 & 6 \\\\ \\hline \\end{array}$$\n\nLe prix payé est-il proportionnel à la durée ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Oui, car à partir de 2 h, chaque heure de plus coûte toujours 1 €.",
+          "misconception": "L'élève voit que le prix augmente régulièrement après 2 h et croit que cela suffit. Être proportionnel, c'est que chaque heure coûte le même prix que la première : 1 h coûte 2 €, donc 3 h devraient coûter 6 €, et non 5 €."
+        },
+        {
+          "key": "b",
+          "text": "Oui, car 2 h coûtent le double d'une heure.",
+          "misconception": "L'élève ne vérifie qu'un seul couple de colonnes. Pour 1 h et 2 h, cela marche, mais 3 h devraient coûter 3 fois 2 €, soit 6 €, et non 5 €."
+        },
+        {
+          "key": "c",
+          "text": "On ne peut pas savoir sans le prix de 5 h.",
+          "misconception": "L'élève croit qu'il faut plus de valeurs pour décider. Une seule colonne qui ne respecte pas le prix d'une heure suffit à répondre non."
+        },
+        {
+          "key": "d",
+          "text": "Non : 3 h coûtent 5 €, et non 3 fois 2 €.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Si le prix était proportionnel à la durée, chaque heure coûterait le même prix : celui d'une heure, 2 €.",
+        "2 h : $2 \\times 2 = 4$ €, cela correspond au tableau.",
+        "3 h : on devrait payer $3 \\times 2 = 6$ €. Le tableau indique 5 € : cela ne correspond pas.",
+        "Le prix n'est pas proportionnel à la durée : après deux heures, chaque heure de plus ne coûte que 1 €. Réponse d."
+      ],
+      "hint": "Combien coûte 1 h ? Combien coûteraient 3 h si chaque heure coûtait ce prix ?",
       "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : identifier si une situation relève du « modèle » de la proportionnalité."
@@ -24715,6 +25360,53 @@
       "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : identifier si une situation relève du « modèle » de la proportionnalité."
     },
     {
+      "id": "EX-E030-M-03",
+      "skill_id": "E030",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Un photographe scolaire fait payer 34 € pour 10 photos et 54 € pour 20 photos. Son prix n'est pas proportionnel au nombre de photos : il comprend une somme fixe, payée une seule fois, plus un prix identique pour chaque photo.\n\nCherche d'abord le prix d'une photo. Quelle est la somme fixe, en euros ?",
+      "image": null,
+      "answer": {
+        "value": 14,
+        "unit": "€",
+        "accepted": [
+          "14 €"
+        ]
+      },
+      "solution_steps": [
+        "Le prix n'est pas proportionnel : 20 photos, c'est le double de 10 photos, mais 54 €, ce n'est pas le double de 34 €.",
+        "D'une commande à l'autre, il y a $20 - 10 = 10$ photos de plus et $54 - 34 = 20$ € de plus. La somme fixe est payée dans les deux cas : ces 20 € de plus viennent seulement des 10 photos de plus.",
+        "Une photo coûte donc $20 \\div 10 = 2$ €.",
+        "Pour 10 photos, les photos elles-mêmes coûtent $10 \\times 2 = 20$ €. Le reste des 34 € est la somme fixe : $34 - 20 = 14$ €.",
+        "Contrôle avec 20 photos : $14 + 20 \\times 2 = 14 + 40 = 54$ €."
+      ],
+      "hint": "Que paie-t-on de plus quand on passe de 10 à 20 photos ? Ce supplément vient-il de la somme fixe ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : identifier si une situation relève du « modèle » de la proportionnalité."
+    },
+    {
+      "id": "EX-E030-M-04",
+      "skill_id": "E030",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Au marché, Sami paie 4,20 € pour 1,5 kg de raisin. Léa paie 7 € pour 2,5 kg de ce raisin.\n\nVrai ou faux : pour ces deux achats, le prix payé est proportionnel à la masse.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On compare le prix d'une masse commune. Ici, 0,5 kg convient : 1,5 kg et 2,5 kg sont des nombres entiers de fois 0,5 kg.",
+        "Sami : 1,5 kg, c'est 3 fois 0,5 kg. 0,5 kg lui coûte $4{,}20 \\div 3 = 1{,}40$ €.",
+        "Léa : 2,5 kg, c'est 5 fois 0,5 kg. 0,5 kg lui coûte $7 \\div 5 = 1{,}40$ €.",
+        "0,5 kg coûte 1,40 € dans les deux cas, donc 1 kg coûte 2,80 € dans les deux cas. Le prix est proportionnel à la masse : c'est **vrai**."
+      ],
+      "hint": "Combien de fois 0,5 kg y a-t-il dans 1,5 kg ? Et dans 2,5 kg ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : identifier si une situation relève du « modèle » de la proportionnalité."
+    },
+    {
       "id": "EX-E031-D-01",
       "skill_id": "E031",
       "level": "decouverte",
@@ -24785,6 +25477,68 @@
       "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : résoudre un problème de proportionnalité en choisissant une procédure adaptée : propriété de linéarité pour la multiplication ou l'addition, retour à l'unité."
     },
     {
+      "id": "EX-E031-D-03",
+      "skill_id": "E031",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "3 paquets identiques contiennent en tout 45 biscuits.\n\nCombien de biscuits y a-t-il dans 7 de ces paquets ?",
+      "image": null,
+      "answer": {
+        "value": 105,
+        "unit": null,
+        "accepted": [
+          "105 biscuits"
+        ]
+      },
+      "solution_steps": [
+        "7 paquets, ce n'est pas un nombre entier de fois 3 paquets : on passe par un seul paquet, l'unité.",
+        "Un paquet : $45 \\div 3 = 15$, soit 15 biscuits.",
+        "7 paquets : $7 \\times 15 = 105$, soit 105 biscuits.",
+        "Contrôle : 7 paquets, c'est 2 fois 3 paquets plus 1 paquet. $2 \\times 45 + 15 = 90 + 15 = 105$."
+      ],
+      "hint": "Combien de biscuits y a-t-il dans un seul paquet ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : résoudre un problème de proportionnalité en choisissant une procédure adaptée : propriété de linéarité pour la multiplication ou l'addition, retour à l'unité."
+    },
+    {
+      "id": "EX-E031-D-04",
+      "skill_id": "E031",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Pour 4 personnes, une recette de gâteau demande 3 œufs.\n\nCombien d'œufs faut-il pour 12 personnes ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "11 œufs",
+          "misconception": "Modèle additif : de 4 à 12 personnes, l'élève ajoute 8 personnes et ajoute 8 œufs : 3 + 8 = 11. Or 12 personnes, c'est 3 fois 4 personnes."
+        },
+        {
+          "key": "b",
+          "text": "9 œufs",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "36 œufs",
+          "misconception": "L'élève multiplie 3 œufs par 12, comme si 3 œufs suffisaient pour une seule personne. Or les 3 œufs sont pour 4 personnes."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Ici, passer par une personne est malcommode : pour une seule personne, il faudrait les trois quarts d'un œuf.",
+        "On compare plutôt les nombres de personnes : 12 personnes, c'est 3 fois 4 personnes ($3 \\times 4 = 12$).",
+        "Il faut donc 3 fois plus d'œufs : $3 \\times 3 = 9$ œufs. Réponse b."
+      ],
+      "hint": "Combien de fois 4 personnes y a-t-il dans 12 personnes ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : résoudre un problème de proportionnalité en choisissant une procédure adaptée : propriété de linéarité pour la multiplication ou l'addition, retour à l'unité."
+    },
+    {
       "id": "EX-E031-E-01",
       "skill_id": "E031",
       "level": "entrainement",
@@ -24828,6 +25582,53 @@
         "C'est **vrai**."
       ],
       "hint": "Combien de fois 12 croissants y a-t-il dans 36 croissants ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : résoudre un problème de proportionnalité en choisissant une procédure adaptée : propriété de linéarité pour la multiplication ou l'addition, retour à l'unité."
+    },
+    {
+      "id": "EX-E031-E-03",
+      "skill_id": "E031",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "9 tickets de bus coûtent 14,40 €.\n\nCombien coûtent 13 de ces tickets, en euros ?",
+      "image": null,
+      "answer": {
+        "value": 20.8,
+        "unit": "€",
+        "accepted": [
+          "20,80",
+          "20,8 €",
+          "20,80 €"
+        ]
+      },
+      "solution_steps": [
+        "On ne sait pas obtenir 13 tickets à partir de 9 tickets par un calcul simple : on passe par le prix d'un ticket.",
+        "Prix d'un ticket : $14{,}40 \\div 9 = 1{,}60$, soit 1,60 €. Contrôle : $9 \\times 1{,}60 = 14{,}40$.",
+        "Prix de 13 tickets : $13 \\times 1{,}60 = 20{,}80$, soit 20,80 €."
+      ],
+      "hint": "Combien coûte un seul ticket ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : résoudre un problème de proportionnalité en choisissant une procédure adaptée : propriété de linéarité pour la multiplication ou l'addition, retour à l'unité."
+    },
+    {
+      "id": "EX-E031-E-04",
+      "skill_id": "E031",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "8 places de concert coûtent 92 €. Inès cherche le prix de 2 places. Elle dit : « Je divise 92 € par 2 : 2 places coûtent 46 €. »\n\nInès a-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Diviser le prix par 2 donne le prix de la moitié des places, soit 4 places, et non 2 places.",
+        "2 places, c'est 4 fois moins que 8 places ($8 \\div 4 = 2$). On divise donc le prix par 4 : $92 \\div 4 = 23$, soit 23 €.",
+        "Contrôle par le prix d'une place : $92 \\div 8 = 11{,}50$ €, et $2 \\times 11{,}50 = 23$ €.",
+        "Inès a divisé par le nombre de places cherché, au lieu de chercher combien de fois 2 places entrent dans 8 places : c'est **faux**."
+      ],
+      "hint": "Combien de fois 2 places y a-t-il dans 8 places ?",
       "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : résoudre un problème de proportionnalité en choisissant une procédure adaptée : propriété de linéarité pour la multiplication ou l'addition, retour à l'unité."
@@ -24881,6 +25682,70 @@
         "Lou peut acheter au maximum **8 melons**."
       ],
       "hint": "Combien coûte un melon ? Et 2 melons ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : résoudre un problème de proportionnalité en choisissant une procédure adaptée : propriété de linéarité pour la multiplication ou l'addition, retour à l'unité."
+    },
+    {
+      "id": "EX-E031-M-03",
+      "skill_id": "E031",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une voiture consomme 18 L d'essence pour parcourir 300 km.\n\nEn roulant de la même façon, quelle quantité d'essence lui faut-il pour parcourir 450 km, en litres ?",
+      "image": null,
+      "answer": {
+        "value": 27,
+        "unit": "L",
+        "accepted": [
+          "27 L"
+        ]
+      },
+      "solution_steps": [
+        "Passer par 1 km demanderait de calculer $18 \\div 300$, un calcul malcommode. On cherche plutôt une relation simple entre 300 km et 450 km.",
+        "450 km, c'est 300 km plus 150 km, et 150 km, c'est la moitié de 300 km.",
+        "Pour 150 km, il faut la moitié de 18 L : $18 \\div 2 = 9$ L.",
+        "Pour 450 km : $18 + 9 = 27$, soit 27 L."
+      ],
+      "hint": "Combien d'essence pour 150 km ? Comment obtenir 450 km à partir de 300 km et de 150 km ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : résoudre un problème de proportionnalité en choisissant une procédure adaptée : propriété de linéarité pour la multiplication ou l'addition, retour à l'unité."
+    },
+    {
+      "id": "EX-E031-M-04",
+      "skill_id": "E031",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Au supermarché, un café est vendu en trois paquets : le petit paquet de 250 g coûte 3,50 € ; le paquet moyen de 500 g coûte 6,50 € ; le grand paquet de 1 kg coûte 13,50 €.\n\nQuel paquet fait payer le kilogramme le moins cher ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le petit paquet",
+          "misconception": "L'élève compare les prix affichés : 3,50 € est le plus petit prix, mais il ne paie que 250 g. 1 kg à ce prix coûterait 4 fois 3,50 €, soit 14 €."
+        },
+        {
+          "key": "b",
+          "text": "Le grand paquet",
+          "misconception": "L'élève croit que le plus gros paquet est toujours le moins cher au kilo. Ici, le kilogramme coûte 13,50 € dans le grand paquet, mais 13 € avec le paquet moyen."
+        },
+        {
+          "key": "c",
+          "text": "Le paquet moyen",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Pour comparer, on calcule le prix d'une masse commune, 1 kg, avec chaque paquet.",
+        "Petit paquet : 1 kg = 1 000 g, c'est 4 fois 250 g. $4 \\times 3{,}50 = 14$, soit 14 € le kilo.",
+        "Paquet moyen : 1 kg, c'est 2 fois 500 g. $2 \\times 6{,}50 = 13$, soit 13 € le kilo.",
+        "Grand paquet : 13,50 € le kilo.",
+        "Le kilogramme le moins cher est celui du paquet moyen, à 13 €. Réponse c."
+      ],
+      "hint": "Calcule le prix d'un kilogramme pour chaque paquet.",
       "estimated_duration_s": 150,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, classe de 6e, La proportionnalité : résoudre un problème de proportionnalité en choisissant une procédure adaptée : propriété de linéarité pour la multiplication ou l'addition, retour à l'unité."
@@ -24946,6 +25811,56 @@
       "programme_ref": "Cycle 3, 6e : connaître la définition d'un pourcentage ; associer et utiliser différentes écritures d'un nombre décimal : écriture à virgule, fraction, nombre mixte, pourcentage."
     },
     {
+      "id": "EX-E032-D-03",
+      "skill_id": "E032",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Sur une tablette de chocolat, on lit : « 45 % de cacao ». Cela signifie : 45 g de cacao pour une certaine masse de chocolat.\n\nQuelle est cette masse, en grammes ?",
+      "image": null,
+      "answer": {
+        "value": 100,
+        "unit": "g",
+        "accepted": [
+          "100 g"
+        ]
+      },
+      "solution_steps": [
+        "Le symbole % se lit « pour cent », c'est-à-dire « pour 100 » : 45 % signifie 45 pour 100.",
+        "Pour une masse, 45 % de cacao veut dire 45 g de cacao pour 100 g de chocolat.",
+        "C'est la fraction $\\frac{45}{100}$ de la masse du chocolat."
+      ],
+      "hint": "Comment se lit le symbole % ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : connaître la définition d'un pourcentage ; associer et utiliser différentes écritures d'un nombre décimal : écriture à virgule, fraction, nombre mixte, pourcentage."
+    },
+    {
+      "id": "EX-E032-D-04",
+      "skill_id": "E032",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Dans une classe, $\\frac{9}{10}$ des élèves ont rendu leur devoir à l'heure.\n\nÉcris cette fraction sous la forme d'un pourcentage.",
+      "image": null,
+      "answer": {
+        "value": 90,
+        "unit": "%",
+        "accepted": [
+          "90 %",
+          "90 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "Un pourcentage compte des parts sur 100 : il faut écrire la fraction avec le dénominateur 100.",
+        "1 dixième, c'est 10 centièmes. 9 dixièmes, c'est donc 90 centièmes : $\\frac{9}{10} = \\frac{90}{100}$.",
+        "« Sur 100 », c'est « pour cent » : $\\frac{90}{100}$ s'écrit 90 %. 90 % des élèves ont rendu leur devoir à l'heure.",
+        "Piège : 9 %, ce serait 9 élèves sur 100, presque personne. Or 9 élèves sur 10, c'est presque toute la classe."
+      ],
+      "hint": "Combien de centièmes y a-t-il dans 9 dixièmes ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : connaître la définition d'un pourcentage ; associer et utiliser différentes écritures d'un nombre décimal : écriture à virgule, fraction, nombre mixte, pourcentage."
+    },
+    {
       "id": "EX-E032-E-01",
       "skill_id": "E032",
       "level": "entrainement",
@@ -25003,6 +25918,73 @@
       ],
       "hint": "Cherche une fraction égale à $\\frac{1}{4}$ dont le dénominateur est 100.",
       "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : connaître la définition d'un pourcentage ; associer et utiliser différentes écritures d'un nombre décimal : écriture à virgule, fraction, nombre mixte, pourcentage."
+    },
+    {
+      "id": "EX-E032-E-03",
+      "skill_id": "E032",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Un jus d'orange contient 85 % d'eau. Le reste est de la pulpe, du sucre et des vitamines.\n\nQuel pourcentage du jus n'est pas de l'eau ?",
+      "image": null,
+      "answer": {
+        "value": 15,
+        "unit": "%",
+        "accepted": [
+          "15 %",
+          "15 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "Le jus entier, c'est 100 % du jus : 100 parts sur 100.",
+        "L'eau en représente 85 parts sur 100. Le reste représente $100 - 85 = 15$ parts sur 100.",
+        "15 % du jus n'est pas de l'eau."
+      ],
+      "hint": "Quel pourcentage représente le jus tout entier ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : connaître la définition d'un pourcentage ; associer et utiliser différentes écritures d'un nombre décimal : écriture à virgule, fraction, nombre mixte, pourcentage."
+    },
+    {
+      "id": "EX-E032-E-04",
+      "skill_id": "E032",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Le journal du collège écrit : « 60 % des élèves de 6e mangent à la cantine. »\n\nQuelle phrase dit la même chose ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "60 élèves de 6e mangent à la cantine.",
+          "misconception": "L'élève prend le pourcentage pour un nombre d'élèves. 60 % ne dit pas combien d'élèves mangent à la cantine, mais quelle part des élèves y mange."
+        },
+        {
+          "key": "b",
+          "text": "Un élève de 6e sur 60 mange à la cantine.",
+          "misconception": "L'élève lit 60 % comme « 1 sur 60 » : il prend le nombre écrit devant % pour un dénominateur."
+        },
+        {
+          "key": "c",
+          "text": "6 élèves de 6e sur 100 mangent à la cantine.",
+          "misconception": "L'élève lit 60 % comme 6 centièmes, soit 0,06 ou 6 %. Or 60 %, c'est 60 sur 100."
+        },
+        {
+          "key": "d",
+          "text": "6 élèves de 6e sur 10 mangent à la cantine.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "60 %, c'est 60 pour 100 : $\\frac{60}{100}$ des élèves de 6e.",
+        "60 centièmes, c'est 6 dixièmes : $\\frac{60}{100} = \\frac{6}{10}$. Si l'on range 100 élèves en 10 groupes de 10, chaque groupe compte 6 élèves qui mangent à la cantine.",
+        "Donc 6 élèves de 6e sur 10 mangent à la cantine. Réponse d."
+      ],
+      "hint": "Écris 60 % comme une fraction de dénominateur 100, puis cherche une fraction égale de dénominateur 10.",
+      "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, 6e : connaître la définition d'un pourcentage ; associer et utiliser différentes écritures d'un nombre décimal : écriture à virgule, fraction, nombre mixte, pourcentage."
     },
@@ -25065,6 +26047,54 @@
       "programme_ref": "Cycle 3, 6e : connaître la définition d'un pourcentage ; associer et utiliser différentes écritures d'un nombre décimal : écriture à virgule, fraction, nombre mixte, pourcentage."
     },
     {
+      "id": "EX-E032-M-03",
+      "skill_id": "E032",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Le réservoir d'un tracteur est rempli à 0,4 de sa capacité. L'agricultrice y verse de quoi remplir 15 % de la capacité.\n\nÀ quel pourcentage de sa capacité le réservoir est-il rempli après cela ?",
+      "image": null,
+      "answer": {
+        "value": 55,
+        "unit": "%",
+        "accepted": [
+          "55 %",
+          "55 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "Les deux parts ne sont pas écrites de la même façon : on écrit d'abord 0,4 sous la forme d'un pourcentage.",
+        "0,4, c'est 4 dixièmes, c'est-à-dire 40 centièmes : $0{,}4 = \\frac{40}{100}$, soit 40 %.",
+        "On ajoute les deux parts de la capacité : $40 + 15 = 55$. Le réservoir est rempli à 55 %.",
+        "Piège : lire 0,4 comme 4 % donnerait 19 %, une réponse fausse."
+      ],
+      "hint": "Écris 0,4 sous la forme d'un pourcentage avant d'ajouter.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : connaître la définition d'un pourcentage ; associer et utiliser différentes écritures d'un nombre décimal : écriture à virgule, fraction, nombre mixte, pourcentage."
+    },
+    {
+      "id": "EX-E032-M-04",
+      "skill_id": "E032",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Nina, Hugo et Léa partagent un gâteau. Nina en mange 30 %, Hugo en mange un quart et Léa un dixième. Nina dit : « À nous trois, nous avons mangé plus de la moitié du gâteau. »\n\nNina a-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Pour additionner les parts, on les écrit toutes de la même façon, en pourcentage du gâteau.",
+        "Le gâteau entier, c'est 100 %. Un quart, c'est 100 % partagé en 4 parts égales : $100 \\div 4 = 25$, soit 25 %.",
+        "Un dixième, c'est 100 % partagé en 10 parts égales : $100 \\div 10 = 10$, soit 10 %.",
+        "À eux trois : $30 + 25 + 10 = 65$, soit 65 % du gâteau. La moitié du gâteau, c'est 50 %, et 65 % est plus que 50 %.",
+        "Nina a **raison** : c'est **vrai**. Piège : lire un quart comme 4 % donnerait 44 %, moins de la moitié."
+      ],
+      "hint": "Écris un quart et un dixième du gâteau sous la forme de pourcentages. Combien de pour cent fait la moitié ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : connaître la définition d'un pourcentage ; associer et utiliser différentes écritures d'un nombre décimal : écriture à virgule, fraction, nombre mixte, pourcentage."
+    },
+    {
       "id": "EX-E033-D-01",
       "skill_id": "E033",
       "level": "decouverte",
@@ -25121,6 +26151,74 @@
         "Avec deux sachets, on aurait 100 bonbons, dont 18 à la menthe. C'est 18 pour 100, soit 18 %. La bonne réponse est b."
       ],
       "hint": "Imagine deux sachets identiques : combien de bonbons en tout, et combien à la menthe ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : calculer une proportion (rapport entre une partie et le tout) et l'exprimer sous forme de pourcentage dans des cas simples."
+    },
+    {
+      "id": "EX-E033-D-03",
+      "skill_id": "E033",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Un potager est partagé en 5 parcelles égales. 3 parcelles sont plantées de tomates.\n\nQuel pourcentage du potager est planté de tomates ? Pour répondre, cherche combien de parcelles sur 100 cela représenterait.",
+      "image": null,
+      "answer": {
+        "value": 60,
+        "unit": "%",
+        "accepted": [
+          "60 %",
+          "60 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "3 parcelles sur 5 sont plantées de tomates : c'est la fraction $\\frac{3}{5}$ du potager.",
+        "Pour écrire un pourcentage, on ramène le total à 100 : $5 \\times 20 = 100$.",
+        "On multiplie la partie par le même nombre : $3 \\times 20 = 60$. 3 sur 5, c'est 60 sur 100.",
+        "60 % du potager est planté de tomates."
+      ],
+      "hint": "Par combien faut-il multiplier 5 pour obtenir 100 ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : calculer une proportion (rapport entre une partie et le tout) et l'exprimer sous forme de pourcentage dans des cas simples."
+    },
+    {
+      "id": "EX-E033-D-04",
+      "skill_id": "E033",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Un club de natation compte 20 nageurs. 3 d'entre eux sont débutants.\n\nQuel pourcentage des nageurs sont débutants ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "3 %",
+          "misconception": "L'élève prend le nombre de débutants pour le pourcentage, comme si le club comptait 100 nageurs."
+        },
+        {
+          "key": "b",
+          "text": "60 %",
+          "misconception": "L'élève multiplie 3 par 20, le nombre de nageurs, au lieu de multiplier par 5, le nombre qui fait passer de 20 à 100."
+        },
+        {
+          "key": "c",
+          "text": "15 %",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "83 %",
+          "misconception": "L'élève passe de 20 à 100 en ajoutant 80, et ajoute 80 aux débutants : 3 + 80 = 83. Il faut multiplier, pas ajouter."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "On ramène le total à 100 : $20 \\times 5 = 100$.",
+        "On multiplie la partie par le même nombre : $3 \\times 5 = 15$. 3 sur 20, c'est 15 sur 100.",
+        "15 % des nageurs sont débutants. Réponse c."
+      ],
+      "hint": "Imagine 5 clubs comme celui-ci : combien de nageurs en tout, et combien de débutants ?",
       "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, 6e : calculer une proportion (rapport entre une partie et le tout) et l'exprimer sous forme de pourcentage dans des cas simples."
@@ -25188,6 +26286,51 @@
       "programme_ref": "Cycle 3, 6e : calculer une proportion (rapport entre une partie et le tout) et l'exprimer sous forme de pourcentage dans des cas simples."
     },
     {
+      "id": "EX-E033-E-03",
+      "skill_id": "E033",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Un parking compte 50 places. Ce matin, 37 places sont occupées.\n\nQuel pourcentage des places est occupé ?",
+      "image": null,
+      "answer": {
+        "value": 74,
+        "unit": "%",
+        "accepted": [
+          "74 %",
+          "74 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "37 places sur 50 sont occupées : c'est la fraction $\\frac{37}{50}$ des places.",
+        "On ramène le total à 100 en multipliant par 2 : $50 \\times 2 = 100$, et $37 \\times 2 = 74$.",
+        "37 sur 50, c'est 74 sur 100 : 74 % des places sont occupées."
+      ],
+      "hint": "Par combien faut-il multiplier 50 pour obtenir 100 ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : calculer une proportion (rapport entre une partie et le tout) et l'exprimer sous forme de pourcentage dans des cas simples."
+    },
+    {
+      "id": "EX-E033-E-04",
+      "skill_id": "E033",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Un club de théâtre compte 25 membres. 9 d'entre eux jouent d'un instrument de musique. Rayan dit : « 36 % des membres du club jouent d'un instrument. »\n\nRayan a-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "9 membres sur 25 jouent d'un instrument : c'est la fraction $\\frac{9}{25}$ des membres du club.",
+        "On ramène le total à 100 : $25 \\times 4 = 100$. On multiplie la partie par le même nombre : $9 \\times 4 = 36$.",
+        "9 sur 25, c'est 36 sur 100, soit 36 %. Rayan a **raison** : c'est **vrai**."
+      ],
+      "hint": "Par combien faut-il multiplier 25 pour obtenir 100 ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : calculer une proportion (rapport entre une partie et le tout) et l'exprimer sous forme de pourcentage dans des cas simples."
+    },
+    {
       "id": "EX-E033-M-01",
       "skill_id": "E033",
       "level": "maitrise",
@@ -25230,6 +26373,75 @@
       ],
       "hint": "Combien y a-t-il d'enfants dans le car ?",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : calculer une proportion (rapport entre une partie et le tout) et l'exprimer sous forme de pourcentage dans des cas simples."
+    },
+    {
+      "id": "EX-E033-M-03",
+      "skill_id": "E033",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "La 6e A compte 20 élèves, dont 7 externes. La 6e B compte 30 élèves, dont 12 externes. Les deux classes partent ensemble en sortie.\n\nQuel pourcentage des élèves de la sortie sont externes ?",
+      "image": null,
+      "answer": {
+        "value": 38,
+        "unit": "%",
+        "accepted": [
+          "38 %",
+          "38 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "On cherche la part des externes parmi tous les élèves de la sortie : on compte d'abord le tout, puis la partie.",
+        "Élèves de la sortie : $20 + 30 = 50$. Externes : $7 + 12 = 19$.",
+        "19 sur 50 : on ramène le total à 100 en multipliant par 2. $19 \\times 2 = 38$. 19 sur 50, c'est 38 sur 100, soit 38 %.",
+        "Piège : on ne réunit pas deux classes en ajoutant leurs pourcentages. On réunit d'abord les élèves, puis on calcule la proportion."
+      ],
+      "hint": "Combien d'élèves en tout dans la sortie, et combien d'externes ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, 6e : calculer une proportion (rapport entre une partie et le tout) et l'exprimer sous forme de pourcentage dans des cas simples."
+    },
+    {
+      "id": "EX-E033-M-04",
+      "skill_id": "E033",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Dans lequel de ces clubs les enfants sont-ils exactement 45 % des membres ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "45 enfants sur 50 membres",
+          "misconception": "L'élève cherche le nombre 45 dans la proportion. Or 45 sur 50, c'est 90 sur 100, soit 90 %."
+        },
+        {
+          "key": "b",
+          "text": "4 enfants sur 5 membres",
+          "misconception": "L'élève lit les chiffres 4 et 5 de 45 %. Or 4 sur 5, c'est 80 sur 100, soit 80 %."
+        },
+        {
+          "key": "c",
+          "text": "5 enfants sur 50 membres",
+          "misconception": "L'élève calcule l'écart entre les deux nombres : 50 − 5 = 45. Or 5 sur 50, c'est 10 sur 100, soit 10 %."
+        },
+        {
+          "key": "d",
+          "text": "9 enfants sur 20 membres",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Pour chaque club, on ramène le nombre de membres à 100 et on regarde le nombre d'enfants obtenu.",
+        "45 sur 50 : on multiplie par 2, cela fait 90 sur 100, soit 90 %.",
+        "4 sur 5 : on multiplie par 20, cela fait 80 sur 100, soit 80 %. 5 sur 50 : on multiplie par 2, cela fait 10 sur 100, soit 10 %.",
+        "9 sur 20 : on multiplie par 5, cela fait 45 sur 100, soit 45 %. Réponse d."
+      ],
+      "hint": "Pour chaque club, combien d'enfants y aurait-il sur 100 membres ?",
+      "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, 6e : calculer une proportion (rapport entre une partie et le tout) et l'exprimer sous forme de pourcentage dans des cas simples."
     },

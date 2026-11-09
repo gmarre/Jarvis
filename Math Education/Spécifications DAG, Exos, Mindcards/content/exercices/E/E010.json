@@ -66,6 +66,52 @@
     "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
   },
   {
+    "id": "EX-E010-D-03",
+    "skill_id": "E010",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Une boîte contient 56 crayons de couleur. 75 % de ces crayons sont neufs.\n\n75 %, c'est 3 fois 25 %, et 25 %, c'est le quart. Combien de crayons neufs y a-t-il dans la boîte ?",
+    "image": null,
+    "answer": {
+      "value": 42,
+      "unit": null,
+      "accepted": [
+        "42 crayons"
+      ]
+    },
+    "solution_steps": [
+      "25 %, c'est 25 pour 100, c'est-à-dire un quart : 4 fois 25 font 100.",
+      "25 % des crayons, c'est le quart des crayons : on partage 56 en 4 parts égales. $56 \\div 4 = 14$ crayons.",
+      "75 %, c'est 3 fois 25 % : $3 \\times 14 = 42$. Il y a 42 crayons neufs.",
+      "Contrôle : les crayons qui ne sont pas neufs font 25 %, soit 14 crayons, et $42 + 14 = 56$."
+    ],
+    "hint": "Calcule d'abord le quart de 56 crayons, puis prends-en 3 fois plus.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
+  },
+  {
+    "id": "EX-E010-D-04",
+    "skill_id": "E010",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Une randonnée à vélo fait 50 km. Le matin, Eva a parcouru 20 % du trajet. Elle dit : « Ce matin, j'ai fait 20 km. »\n\nEva a-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "20 %, c'est 20 pour 100 : sur un trajet de 100 km, cela ferait 20 km.",
+      "Le trajet ne fait que 50 km, moins que 100 km : 20 % de ce trajet font donc moins de 20 km.",
+      "Calcul : 10 % de 50 km, c'est le dixième, $50 \\div 10 = 5$ km. 20 %, c'est le double : $2 \\times 5 = 10$ km.",
+      "Eva a fait 10 km, et non 20 km : elle a pris le pourcentage pour un nombre de kilomètres. C'est **faux**."
+    ],
+    "hint": "20 %, c'est 20 km sur 100 km. Le trajet d'Eva fait-il 100 km ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
+  },
+  {
     "id": "EX-E010-E-01",
     "skill_id": "E010",
     "level": "entrainement",
@@ -107,6 +153,74 @@
     ],
     "hint": "À quelle fraction simple 25 % est-il égal ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
+  },
+  {
+    "id": "EX-E010-E-03",
+    "skill_id": "E010",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une classe de 6e a récolté 1 250 € pour son voyage. 12 % de cette somme sert à payer l'assurance.\n\nQuel est le montant de l'assurance, en euros ?",
+    "image": null,
+    "answer": {
+      "value": 150,
+      "unit": "€",
+      "accepted": [
+        "150 €"
+      ]
+    },
+    "solution_steps": [
+      "12 %, c'est la fraction $\\frac{12}{100}$ : on prend 12 parts sur 100 parts égales de la somme.",
+      "1 % de 1 250 €, c'est $1\\,250 \\div 100 = 12{,}5$, soit 12,50 €.",
+      "12 %, c'est 12 fois plus : $12 \\times 12{,}50 = 150$, soit 150 €.",
+      "Contrôle : 10 % font 125 € et 2 % font 25 €, et $125 + 25 = 150$ €."
+    ],
+    "hint": "Combien d'euros représente 1 % de la somme ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
+  },
+  {
+    "id": "EX-E010-E-04",
+    "skill_id": "E010",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Un club de basket compte 240 licenciés. 15 % d'entre eux sont arbitres.\n\nQuel calcul donne le nombre d'arbitres ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$240 \\div 100 \\times 15$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$240 \\div 15$",
+        "misconception": "L'élève divise par le pourcentage, comme si 15 % voulait dire « un quinzième ». Un quinzième de 240, c'est 16, et non 15 % de 240."
+      },
+      {
+        "key": "c",
+        "text": "$240 - 15$",
+        "misconception": "L'élève confond « 15 % des licenciés » et « 15 licenciés de moins » : il retire 15."
+      },
+      {
+        "key": "d",
+        "text": "$240 \\times 15$",
+        "misconception": "L'élève oublie de diviser par 100 : il trouverait 3 600 arbitres, plus que le nombre de licenciés du club."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "15 %, c'est 15 pour 100 : on prend 15 parts sur 100 parts égales.",
+      "On partage d'abord 240 en 100 parts : $240 \\div 100 = 2{,}4$. C'est 1 % des licenciés.",
+      "On prend 15 de ces parts : $2{,}4 \\times 15 = 36$. Le club compte 36 arbitres.",
+      "Le bon calcul est $240 \\div 100 \\times 15$. Réponse a."
+    ],
+    "hint": "15 %, c'est 15 pour 100. Par quel nombre faut-il diviser d'abord ?",
+    "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
   },
@@ -174,6 +288,51 @@
       "Contrôle : le nombre de licenciés a augmenté, il doit dépasser 260, ce qui écarte 39 et 221. Et 15 % de 260 ne valent pas 15 : 10 % de 260 valent déjà 26. La bonne réponse est c."
     ],
     "hint": "Calcule d'abord le nombre de licenciés en plus.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
+  },
+  {
+    "id": "EX-E010-M-03",
+    "skill_id": "E010",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une trottinette coûte 180 € dans un premier magasin, qui fait une remise de 20 % sur ce prix. Dans un second magasin, la même trottinette coûte 150 €, sans remise.\n\nCalcule d'abord le prix payé dans le premier magasin, après la remise. Quel est l'écart, en euros, entre ce prix et celui du second magasin ?",
+    "image": null,
+    "answer": {
+      "value": 6,
+      "unit": "€",
+      "accepted": [
+        "6 €"
+      ]
+    },
+    "solution_steps": [
+      "On calcule d'abord la remise du premier magasin, 20 % de 180 €. 10 % de 180 €, c'est le dixième : $180 \\div 10 = 18$ €. 20 %, c'est le double : $2 \\times 18 = 36$ €.",
+      "Prix payé dans le premier magasin : $180 - 36 = 144$, soit 144 €.",
+      "Écart avec le second magasin : $150 - 144 = 6$, soit 6 €. Le premier magasin est le moins cher, malgré son prix affiché plus élevé."
+    ],
+    "hint": "Calcule le montant de la remise, puis le prix après la remise.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
+  },
+  {
+    "id": "EX-E010-M-04",
+    "skill_id": "E010",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Une console de jeux coûte 300 €. En janvier, son prix augmente de 10 %. En mars, le nouveau prix baisse de 10 %. Tom dit : « En mars, la console coûte 300 €, comme au début. »\n\nTom a-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Janvier : 10 % de 300 €, c'est le dixième, $300 \\div 10 = 30$ €. Le prix monte à $300 + 30 = 330$ €.",
+      "Mars : la baisse de 10 % se calcule sur le nouveau prix, 330 €. 10 % de 330 €, c'est $330 \\div 10 = 33$ €.",
+      "Le prix descend à $330 - 33 = 297$, soit 297 €.",
+      "La baisse (33 €) est plus grande que la hausse (30 €), car elle porte sur un prix plus grand. Tom a **tort** : c'est **faux**."
+    ],
+    "hint": "La baisse de mars se calcule-t-elle sur 300 € ou sur le prix de janvier ?",
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e : appliquer un pourcentage à une grandeur ou à un nombre."
