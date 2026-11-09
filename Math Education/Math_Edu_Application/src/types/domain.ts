@@ -277,8 +277,10 @@ export interface Teacher {
   /** Profil public (migration 0018). */
   experience: string
   methode: string
-  /** Classes enseignees (CP a 3e). */
+  /** Classes enseignees (CP a terminale). */
   niveaux: string[]
+  /** Ville du professeur (0042), libre ; vide s'il ne l'a pas dite. */
+  ville: string
   /** Verifie par l'administrateur : seul un professeur verifie est visible des eleves. */
   verifie: boolean
   /** Adresse publique de la photo validee par l'administrateur (0028, 0031), null sans photo. */
@@ -310,7 +312,10 @@ export interface ReponseSeance {
   cree_le: string
 }
 
-export type ProfilProf = Pick<Teacher, 'titre' | 'experience' | 'methode' | 'niveaux' | 'domaines'>
+export type ProfilProf = Pick<Teacher, 'titre' | 'experience' | 'methode' | 'niveaux' | 'domaines'> & {
+  /** Envoyee seulement si elle change : un profil s'enregistre aussi avant la migration 0042. */
+  ville?: string
+}
 
 /** Table `course_offers` (migration 0018) : un type de cours propose par un professeur. */
 export interface CourseOffer {

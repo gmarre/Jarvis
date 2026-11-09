@@ -1489,6 +1489,8 @@ export const supabaseRepository: DataRepository = {
         experience: ligne.experience ?? '',
         methode: ligne.methode ?? '',
         niveaux: ligne.niveaux ?? [],
+        // Absente tant que la migration 0042 n'est pas appliquee.
+        ville: ligne.ville ?? '',
         // Avant 0018, aucune verification n'existe : tous visibles comme avant.
         verifie: ligne.verifie_le === undefined ? true : ligne.verifie_le !== null,
         photo_url: ligne.photo_chemin ? db.storage.from(BUCKET_PHOTOS).getPublicUrl(ligne.photo_chemin).data.publicUrl : null,

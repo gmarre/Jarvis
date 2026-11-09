@@ -40,6 +40,7 @@ function teacherFor(catalog: Catalog, profId: string): Teacher {
   experience: '',
   methode: '',
   niveaux: [],
+  ville: '',
   verifie: false,
   photo_url: null,
   photo_attente_url: null,

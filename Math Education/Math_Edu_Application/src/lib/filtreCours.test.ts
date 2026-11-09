@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { FILTRES_PAR_DEFAUT, filtrerCreneaux, profsDeLaBarre, type CreneauFiltrable } from './filtreCours'
+import { FILTRES_PAR_DEFAUT, filtrerCreneaux, profsDeLaBarre, villesDesProfs, type CreneauFiltrable } from './filtreCours'
 
-const prof = (id: string, nom: string, domaines: string[] = ['A']) => ({ id, nom_court: nom, prenom: nom.split(' ')[0], domaines })
-const MARIE = prof('m', 'Marie D.', ['C'])
-const ELOISE = prof('e', 'Éloïse R.', ['A', 'G'])
-const PAUL = prof('p', 'Paul T.', ['A'])
+const prof = (id: string, nom: string, domaines: string[] = ['A'], ville = '', niveaux: string[] = []) => ({ id, nom_court: nom, prenom: nom.split(' ')[0], domaines, ville, niveaux })
+const MARIE = prof('m', 'Marie D.', ['C'], 'Lyon', ['4e'])
+const ELOISE = prof('e', 'Éloïse R.', ['A', 'G'], 'Bordeaux', ['4e', '3e'])
+const PAUL = prof('p', 'Paul T.', ['A'], ' lyon ', ['6e'])
 
 function creneau(teacher: CreneauFiltrable['teacher'], heure: number, extra: Partial<CreneauFiltrable> = {}): CreneauFiltrable {
   return {
@@ -43,6 +43,20 @@ describe('filtrerCreneaux', () => {
     // Sans lacune connue, le filtre ne cache rien.
     expect(filtrerCreneaux(TOUS, { ...FILTRES_PAR_DEFAUT, surMesLacunes: true })).toHaveLength(4)
     expect(filtrerCreneaux(TOUS, { ...FILTRES_PAR_DEFAUT, apres17h: true }).filter((c) => !c.isBooked)).toHaveLength(1)
+  })
+})
+
+describe('ville et classe', () => {
+  it('la ville sans casse ni espace, la classe enseignee', () => {
+    const lyon = filtrerCreneaux(TOUS, { ...FILTRES_PAR_DEFAUT, ville: 'Lyon' })
+    expect(lyon.filter((c) => !c.isBooked).map((c) => c.teacher.id).sort()).toEqual(['m', 'p'])
+    const en4e = filtrerCreneaux(TOUS, { ...FILTRES_PAR_DEFAUT, maClasse: true, classe: '4e' })
+    expect(en4e.filter((c) => !c.isBooked).map((c) => c.teacher.id).sort()).toEqual(['e', 'm'])
+    // Sans classe connue, le filtre ne cache rien.
+    expect(filtrerCreneaux(TOUS, { ...FILTRES_PAR_DEFAUT, maClasse: true })).toHaveLength(4)
+  })
+  it('les villes sans doublon', () => {
+    expect(villesDesProfs([MARIE, ELOISE, PAUL, prof('x', 'X.')])).toEqual(['Bordeaux', 'Lyon'])
   })
 })
 

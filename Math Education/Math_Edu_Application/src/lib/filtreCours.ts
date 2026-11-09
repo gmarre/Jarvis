@@ -2,8 +2,8 @@
 //
 // Avec quelques professeurs, une grille suffit ; avec des centaines, l'eleve
 // doit pouvoir choisir : par nom, en cochant des professeurs dans la barre
-// qui defile, ses seuls professeurs tuteurs, ou ceux qui enseignent un domaine.
-// La ville viendra avec une colonne en base (plan du 9 novembre, R3).
+// qui defile, ses seuls professeurs tuteurs, ceux qui enseignent un domaine,
+// une notion a debloquer, sa classe, ou ceux de sa ville (0042, R3).
 // Un cours deja reserve reste toujours visible : le cacher ferait croire
 // qu'il a disparu.
 
@@ -11,7 +11,7 @@ import { normaliser } from './recherche'
 
 export interface CreneauFiltrable {
   slot: { start_at: string; domaines: string[] }
-  teacher: { id: string; nom_court: string; prenom: string; domaines: string[] }
+  teacher: { id: string; nom_court: string; prenom: string; domaines: string[]; ville?: string; niveaux?: string[] }
   isBooked: boolean
   matchesGaps: boolean
 }
@@ -25,8 +25,16 @@ export interface FiltresCours {
   mesProfs: boolean
   /** Identifiants des professeurs tuteurs. */
   tuteurs: ReadonlySet<string>
-  /** Un domaine du DAG, ou null pour tous. */
+  /** Un domaine du DAG, ou null pour tous ; une notion a debloquer donne son domaine. */
   domaine: string | null
+  /** La notion choisie (son domaine est dans `domaine`), pour l'affichage du choix. */
+  notion: string | null
+  /** Une ville, ou null pour toutes. */
+  ville: string | null
+  /** Seulement les professeurs qui enseignent dans la classe de l'eleve. */
+  maClasse: boolean
+  /** Classe de l'eleve, ou null. */
+  classe: string | null
   /** Seulement ce qui couvre ce que l'eleve doit debloquer (s'il y a des lacunes). */
   surMesLacunes: boolean
   aMesLacunes: boolean
@@ -40,6 +48,10 @@ export const FILTRES_PAR_DEFAUT: FiltresCours = {
   mesProfs: false,
   tuteurs: new Set(),
   domaine: null,
+  notion: null,
+  ville: null,
+  maClasse: false,
+  classe: null,
   surMesLacunes: false,
   aMesLacunes: false,
   apres17h: false,
@@ -48,8 +60,10 @@ export const FILTRES_PAR_DEFAUT: FiltresCours = {
 /** Le professeur correspond-il au nom, a la selection et aux tuteurs ? (sans les creneaux) */
 export function profRetenu(
   teacher: CreneauFiltrable['teacher'],
-  f: Pick<FiltresCours, 'nom' | 'profs' | 'mesProfs' | 'tuteurs'>,
+  f: Pick<FiltresCours, 'nom' | 'profs' | 'mesProfs' | 'tuteurs'> & Partial<Pick<FiltresCours, 'ville' | 'maClasse' | 'classe'>>,
 ): boolean {
+  if (f.ville && normaliser(teacher.ville ?? '').trim() !== normaliser(f.ville).trim()) return false
+  if (f.maClasse && f.classe && !(teacher.niveaux ?? []).includes(f.classe)) return false
   if (f.profs.size > 0 && !f.profs.has(teacher.id)) return false
   if (f.mesProfs && !f.tuteurs.has(teacher.id)) return false
   const cherche = normaliser(f.nom).trim()
@@ -75,4 +89,14 @@ export function profsDeLaBarre<P extends CreneauFiltrable['teacher']>(profs: P[]
     const t = Number(tuteurs.has(b.id)) - Number(tuteurs.has(a.id))
     return t !== 0 ? t : a.nom_court.localeCompare(b.nom_court, 'fr')
   })
+}
+
+/** Les villes dites par les professeurs, sans doublon (casse et accents compris), par ordre alphabetique. */
+export function villesDesProfs(profs: CreneauFiltrable['teacher'][]): string[] {
+  const parCle = new Map<string, string>()
+  for (const p of profs) {
+    const v = (p.ville ?? '').trim()
+    if (v && !parCle.has(normaliser(v))) parCle.set(normaliser(v), v)
+  }
+  return [...parCle.values()].sort((a, b) => a.localeCompare(b, 'fr'))
 }

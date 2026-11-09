@@ -16,6 +16,7 @@ const prof = (id: string, niveaux: string[], domaines: string[], autre: Partial<
   experience: '',
   methode: '',
   niveaux,
+  ville: '',
   verifie: true,
   photo_url: null,
   photo_attente_url: null,

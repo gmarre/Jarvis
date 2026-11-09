@@ -7,6 +7,7 @@ import { Card, CardTitle } from '@/components/ui/Card'
 import { Field, TextInput } from '@/components/ui/Field'
 import { Avatar, Notice } from '@/components/ui/Misc'
 import { cn } from '@/lib/cn'
+import { classeEnClair } from '@/lib/format'
 import { reduirePhoto } from '@/lib/photo'
 import { useSession } from '@/state/session'
 import type { ProfilProf } from '@/types/domain'
@@ -16,7 +17,8 @@ import type { ProfilProf } from '@/types/domain'
 // depuis le sprint C3 (migration 0028), reduite avant l'envoi (lib/photo.ts),
 // visible des eleves une fois validee par l'administrateur (0031).
 
-const NIVEAUX = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e']
+// Le lycee depuis le 9 novembre 2026 : Racine couvrira toutes ses classes.
+const NIVEAUX = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1ere', 'Terminale']
 
 export function ProfilPublicCard() {
   const { session, catalog, rechargerCatalogue } = useSession()
@@ -27,6 +29,7 @@ export function ProfilPublicCard() {
     methode: moi?.methode ?? '',
     niveaux: moi?.niveaux ?? [],
     domaines: moi?.domaines ?? [],
+    ville: moi?.ville ?? '',
   })
   const [enCours, setEnCours] = useState(false)
   const [retour, setRetour] = useState<{ ton: 'mastered' | 'progress'; texte: string } | null>(null)
@@ -60,7 +63,13 @@ export function ProfilPublicCard() {
     setEnCours(true)
     setRetour(null)
     try {
-      await repository.saveProfilProf({ ...profil, titre: profil.titre.trim() })
+      const { ville, ...reste } = profil
+      const villeNette = (ville ?? '').trim()
+      await repository.saveProfilProf({
+        ...reste,
+        titre: profil.titre.trim(),
+        ...(villeNette !== (moi?.ville ?? '') ? { ville: villeNette } : {}),
+      })
       await rechargerCatalogue()
       setRetour({ ton: 'mastered', texte: 'Profil public enregistré.' })
     } catch (cause) {
@@ -150,6 +159,15 @@ export function ProfilPublicCard() {
             onChange={(e) => setProfil((p) => ({ ...p, titre: e.target.value }))}
           />
         </Field>
+        <Field label="Ville" htmlFor="prof-ville" hint="Les élèves peuvent choisir un professeur de leur ville, même pour un cours en visio.">
+          <TextInput
+            id="prof-ville"
+            maxLength={60}
+            autoComplete="address-level2"
+            value={profil.ville ?? ''}
+            onChange={(e) => setProfil((p) => ({ ...p, ville: e.target.value.replace(/[<>]/g, '') }))}
+          />
+        </Field>
         <Field label="Expérience" htmlFor="prof-experience">
           <textarea
             id="prof-experience"
@@ -175,7 +193,7 @@ export function ProfilPublicCard() {
           <div className="flex flex-wrap gap-2">
             {NIVEAUX.map((n) => (
               <button key={n} type="button" aria-pressed={profil.niveaux.includes(n)} onClick={() => basculer('niveaux', n)} className={puce(profil.niveaux.includes(n))}>
-                {n}
+                {classeEnClair(n)}
               </button>
             ))}
           </div>

@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom'
 
 import { domains, type Domain } from '@/content'
 import { repository } from '@/data'
-import { FILTRES_PAR_DEFAUT, filtrerCreneaux, profRetenu, profsDeLaBarre, type FiltresCours } from '@/lib/filtreCours'
+import { FILTRES_PAR_DEFAUT, filtrerCreneaux, profRetenu, profsDeLaBarre, villesDesProfs, type FiltresCours } from '@/lib/filtreCours'
 
 import { cn } from '@/lib/cn'
 import { seanceOuverte } from '@/lib/seance'
 import {
   addDays,
+  classeEnClair,
   formatDateShort,
   formatEuros,
   formatHour,
@@ -73,8 +74,8 @@ export default function SchedulePage() {
     }
   }, [])
   const filtresEffectifs = useMemo(
-    () => ({ ...filtres, tuteurs, aMesLacunes: gapDomains.length > 0 }),
-    [filtres, tuteurs, gapDomains],
+    () => ({ ...filtres, tuteurs, aMesLacunes: gapDomains.length > 0, classe: session.profile.niveau_scolaire }),
+    [filtres, tuteurs, gapDomains, session.profile.niveau_scolaire],
   )
   const barre = useMemo(() => profsDeLaBarre(catalog.teachers, tuteurs), [catalog.teachers, tuteurs])
   const domainesEnseignes = useMemo(() => {
@@ -188,7 +189,30 @@ export default function SchedulePage() {
           tuteurs={tuteurs}
           domainesEnseignes={domainesEnseignes}
           aDesLacunes={gapDomains.length > 0}
+          lacunes={plan.rootGaps}
+          classe={session.profile.niveau_scolaire}
         />
+
+        {/* Un professeur choisi sans creneau cette semaine : on le dit, et sa page reste a un clic. */}
+        {[...filtres.profs]
+          .map((id) => barre.find((t) => t.id === id))
+          // Sur toute la semaine, sans les autres filtres : sinon le message accuserait le professeur d'un filtre.
+          .filter(
+            (t): t is Teacher =>
+              Boolean(t) &&
+              !slots.some((c) => {
+                const debut = new Date(c.slot.start_at)
+                return c.teacher.id === t?.id && debut >= weekStart && debut < addDays(weekStart, DAYS_SHOWN)
+              }),
+          )
+          .map((t) => (
+            <Notice key={t.id} className="mb-3">
+              {t.nom_court} n’a pas de créneau cette semaine.{' '}
+              <Link to={`/profs/${t.id}`} className="font-semibold underline">
+                Voir son profil
+              </Link>
+            </Notice>
+          ))}
 
         {upcoming.length > 0 && (
           <Notice className="mb-5">
@@ -681,6 +705,8 @@ function FiltresDesProfs({
   tuteurs,
   domainesEnseignes,
   aDesLacunes,
+  lacunes,
+  classe,
 }: {
   filtres: FiltresCours
   changer: (suite: Partial<FiltresCours>) => void
@@ -688,7 +714,21 @@ function FiltresDesProfs({
   tuteurs: ReadonlySet<string>
   domainesEnseignes: Domain[]
   aDesLacunes: boolean
+  /** Les notions a debloquer : la plus fine des recherches que les donnees permettent. */
+  lacunes: { id: string; label: string; domain: string }[]
+  classe: string | null
 }) {
+  const villes = villesDesProfs(barre)
+  // La case n'apparait que si des professeurs ont dit leurs classes : sinon elle viderait tout.
+  const classesDites = barre.some((t) => t.niveaux.length > 0)
+  const notions = lacunes.filter((k) => domainesEnseignes.some((d) => d.id === k.domain))
+  const valeurDuChoix = filtres.notion ? `s:${filtres.notion}` : filtres.domaine ? `d:${filtres.domaine}` : ''
+  const choisir = (v: string) => {
+    if (v.startsWith('s:')) {
+      const k = lacunes.find((x) => x.id === v.slice(2))
+      changer({ notion: k?.id ?? null, domaine: k?.domain ?? null })
+    } else changer({ notion: null, domaine: v.startsWith('d:') ? v.slice(2) : null })
+  }
   const basculer = (id: string) => {
     const choisis = new Set(filtres.profs)
     if (choisis.has(id)) choisis.delete(id)
@@ -696,7 +736,9 @@ function FiltresDesProfs({
     changer({ profs: choisis })
   }
   // La barre suit la recherche par nom : avec des centaines de professeurs, on s'y retrouve.
-  const visibles = barre.filter((t) => profRetenu(t, { nom: filtres.nom, profs: new Set(), mesProfs: false, tuteurs }))
+  const visibles = barre.filter((t) =>
+    profRetenu(t, { nom: filtres.nom, profs: new Set(), mesProfs: false, tuteurs, ville: filtres.ville, maClasse: filtres.maClasse, classe }),
+  )
   return (
     <section aria-label="Choisir les professeurs" className="mb-5 flex min-w-0 flex-col gap-3 rounded-card border border-line bg-surface p-3.5">
       <div className="flex flex-wrap items-center gap-2">
@@ -708,17 +750,43 @@ function FiltresDesProfs({
           aria-label="Chercher un professeur par son nom"
           className="min-h-[44px] min-w-0 flex-1 basis-[220px] rounded-[10px] border border-line bg-surface px-3 text-[14px] text-ink placeholder:text-ink-faint"
         />
-        {domainesEnseignes.length > 1 && (
+        {(domainesEnseignes.length > 1 || notions.length > 0) && (
           <select
-            value={filtres.domaine ?? ''}
-            onChange={(e) => changer({ domaine: e.target.value || null })}
-            aria-label="Domaine enseigné"
+            value={valeurDuChoix}
+            onChange={(e) => choisir(e.target.value)}
+            aria-label="Domaine ou notion"
             className="min-h-[44px] min-w-0 flex-1 basis-[180px] rounded-[10px] border border-line bg-surface px-3 text-[14px] text-ink sm:flex-none"
           >
             <option value="">Tous les domaines</option>
-            {domainesEnseignes.map((d) => (
-              <option key={d.id} value={d.id}>
-                {d.name}
+            {notions.length > 0 && (
+              <optgroup label="Ce que je dois débloquer">
+                {notions.map((k) => (
+                  <option key={k.id} value={`s:${k.id}`}>
+                    {k.label}
+                  </option>
+                ))}
+              </optgroup>
+            )}
+            <optgroup label="Domaines">
+              {domainesEnseignes.map((d) => (
+                <option key={d.id} value={`d:${d.id}`}>
+                  {d.name}
+                </option>
+              ))}
+            </optgroup>
+          </select>
+        )}
+        {villes.length > 1 && (
+          <select
+            value={filtres.ville ?? ''}
+            onChange={(e) => changer({ ville: e.target.value || null })}
+            aria-label="Ville du professeur"
+            className="min-h-[44px] min-w-0 flex-1 basis-[150px] rounded-[10px] border border-line bg-surface px-3 text-[14px] text-ink sm:flex-none"
+          >
+            <option value="">Toutes les villes</option>
+            {villes.map((v) => (
+              <option key={v} value={v}>
+                {v}
               </option>
             ))}
           </select>
@@ -745,6 +813,11 @@ function FiltresDesProfs({
         {aDesLacunes && (
           <Checkbox checked={filtres.surMesLacunes} onChange={(v) => changer({ surMesLacunes: v })}>
             Sur ce que je dois débloquer
+          </Checkbox>
+        )}
+        {classe && classesDites && (
+          <Checkbox checked={filtres.maClasse} onChange={(v) => changer({ maClasse: v })}>
+            Qui enseigne en {classeEnClair(classe)}
           </Checkbox>
         )}
         <Checkbox checked={filtres.apres17h} onChange={(v) => changer({ apres17h: v })}>
