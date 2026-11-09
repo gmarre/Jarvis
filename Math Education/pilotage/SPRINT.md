@@ -42,7 +42,9 @@ Aucun.
 - [x] Test d'entrée : verdict après chaque question, questions qui varient, « Retour à l'accueil ».
 - [x] Graphe : domaine ouvert d'office, niveau sur 5 dans les points et la fiche, pastilles « 1/2 », `/graphe/dessin` sans les anciens onglets, « à débloquer » sur une ligne.
 - [x] Réserver un cours : onglet en haut (ordinateur), tous les professeurs et leurs filtres, calendrier même vide.
-- [ ] Essai de Gauthier (n° 41) ; réponses aux questions Q1 à Q6 du plan.
+- [x] Réponses de Gauthier aux questions Q1 à Q6 (9 novembre au soir).
+- [x] Session autonome (9 et 10 novembre, `PLAN_RETOURS_9NOV.md` §7 et §8) : verdict au test du contrôle, onglet Calendrier, voie du lycée (0041), ville du professeur et filtres (0042), textes faux de la maîtrise, grand problème suivant, défauts d'écran R5 et palier tablette, maquettes R1, audits R4 et R5, A10 lot 1 fusionné, pilotes A12 et A7, propositions M1, outillage L0a.
+- [ ] Gauthier : coller 0041 puis 0042 ; essais n° 41 et 42 ; trancher la liste du §8 du plan.
 
 ## En attente de clôture
 

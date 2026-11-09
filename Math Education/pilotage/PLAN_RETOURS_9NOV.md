@@ -91,3 +91,41 @@ R1 (maquettes) d'abord, car R2 et R6 en dépendent et Gauthier veut choisir ; en
 | R4 maîtrise | `_travail/R4_maitrise/rapport.md` | Trancher les propositions |
 | R5 écrans | `Management de Projet/captures/R5/index.html`, rapport `_travail/R5_ecrans/rapport.md` | Regarder la planche |
 | A10, A12, M1 | voir §6 | Relire par échantillon |
+
+## 8. À trancher le 10 novembre (une recommandation pour chaque point)
+
+**À faire avant tout :** coller les migrations **0041** (voie du lycée) puis **0042** (ville du professeur) dans le SQL Editor. Avant 0041, l'inscription d'un élève de 1re ou de terminale échoue, en le disant.
+
+**R1, leçon** (`Management de Projet/maquettes/R1_lecon/index.html`, rapport `_travail/R1_maquettes/rapport_lecon.md`)
+- Option à retenir. Reco : **option 5, cartes recto-verso**, en deux temps : la fiche en cartes en R2 (M, 10 à 14 h), puis le verso « Voir autrement » après A8. Repli : option 1 (4 à 6 h, lisible sur ordinateur seulement). Le pas à pas (option 3) est trop long pour une leçon de 23 idées : à garder pour l'étape « leçon » de Go.
+- Questions éclair : cartes défi telles quelles (reco) ou QCM écrits exprès ?
+
+**R1, accueil** (`Management de Projet/maquettes/R1_accueil/index.html`, rapport `_travail/R1_maquettes/rapport_accueil.md`)
+- Téléphone : reco **combinaison A, « Ma séance » et « Ma semaine »** (environ 6 h, aucune donnée nouvelle).
+- Ordinateur : reco **trois colonnes** (environ 14 h) ; l'ordinateur 3 coûte 7 h.
+- « Ma semaine » ramène à l'accueil un résumé des statistiques mises dans Profil le 8 novembre : oui ou non ? « Mes cours » remplace-t-il la ligne « Réserver » au téléphone ? Largeur maximale 1440 ou 1680 px ?
+
+**R4, maîtrise** (`_travail/R4_maitrise/rapport.md`, simulation sur 300 élèves par profil) : aujourd'hui, **aucun élève simulé n'atteint le niveau 5**, et les supposées du test ne sont jamais vérifiées.
+- D1. Les contrôles avant les cartes défi dans les rappels (revient sur le 2 novembre). Reco : oui.
+- D2. Niveau 5 après trois rappels réussis, le sans-faute devient une étoile (revient sur les 20 et 25 octobre). Reco : oui.
+- D3. Deux chances au contrôle ; une erreur hors rappel avance le rappel au lieu de rouvrir la compétence. Reco : oui (cela règle aussi « Je ne sais pas encore » au test du contrôle).
+- D4. Une vérification par séance des supposées dont dépend le travail du jour. Reco : oui.
+- D5. Les mots des niveaux : Premier pas, En route, Presque, Acquise, Solide ?
+- Déjà fait sans attendre : les textes faux (« un rappel vérifiera »…) et le grand problème suivant proposé par Go.
+
+**R5, écrans** (`Management de Projet/captures/R5/index.html`, rapport `_travail/R5_ecrans/rapport.md`) : corrigés G1, G3, G4 (en attendant R2), M1, M2 ; barre du haut et grille du Calendrier dès 768 px (tablette). Reste : texte de 10 à 13 px (M4, plancher à 14 px ?), accueil et graphe sur tablette, petits défauts.
+
+**A10, exercices** (`_travail/A10_lot1/`) : le lot pilote (42 exercices de 6e, proportionnalité) est relu, corrigé et fusionné, à publier. Taux d'erreur avant relecture 11,9 % (seuil 5 %) : la consigne du rédacteur est complétée avant le lot 2 (ne jamais reprendre les données d'une carte mentale, d'une carte défi ou d'un grand problème). Suite proposée : un lot par domaine de 6e, puis 5e, 4e, 3e.
+
+**A12, annales** (`_travail/A12_annales/rapport.md`) : brevet 2018 transcrit et **4 sujets « type brevet »** avec corrigés, 98 points sur 100 corrigés par Racine.
+- D1. Sujets types d'abord, et une lettre au ministère pour la reprise du texte intégral des sujets officiels (reco). Les corrigés de l'APMEP ne sont pas réutilisables sans son accord.
+- D2. Les nouveaux sujets au format 2027, les annales 2018 à 2026 comme banque d'exercices. D3. Un sujet ne change pas les niveaux, il donne un bilan par compétence. D4. Les notions sorties du programme (homothétie, triangles semblables, latitude) écartées, et un domaine « pensée informatique » pour Scratch ? D5 à D8 dans le rapport.
+
+**A7, pédagogies** (`_travail/A7_pedagogies/`) : veille (25 sources), charte, format, deux chapitres de fractions écrits en entier.
+- 9 valeurs de l'étiquette « méthode » (mots, concret, image, barres, exemple résolu, variation, plusieurs méthodes, problème ouvert, autocontrôle) : à valider. Afficher l'origine (« méthode de Singapour ») ?
+- Densité : une idée sur deux, 10 au plus par leçon (environ 450 explications, reco) ou une par idée (environ 1 800) ?
+- Migration 0043 et publication réécrite avant la fusion (4 à 6 h) : d'accord ?
+
+**M1, mentorat** (`_travail/M1_mentorat/propositions.md`) : quatre formules (A mentor du trimestre, B entre pairs, C méthode, D objectif brevet ou bac). Reco : **A d'abord** (environ 80 % existe déjà, environ 8 h), gratuit pendant la bêta, onglet visible seulement avec un mentorat en cours. 12 questions dans le rapport, dont le prix (29,99 € par mois, 18 € au mentor) et la vérification des mentors.
+
+**Lycée, L0a** (`_travail/L0a_outillage/rapport.md`) : outillage fait (calcul symbolique, les 14 170 formules compilent sous KaTeX, notations du lycée au validateur). Les probabilités conditionnelles passent en 2nde (programme 2026). Reste de L0a : PDF de terminale, figures du lycée, consignes du rédacteur.
