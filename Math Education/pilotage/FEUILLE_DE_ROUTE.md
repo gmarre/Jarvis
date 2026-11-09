@@ -41,17 +41,13 @@ C12 clos sans essai (l'écran disparaît) ; le test avec cinq enfants passe apr�
 
 | Sprint | Contenu | Taille |
 |---|---|---|
-| C13 | Maquettes cliquables de tous les écrans et états, aucun code | S |
-| C14 | Moteur de séance : `composerSeance`, mode contrôle ou à débloquer, redescente, jamais vus d'abord, « environ N min », planning, phrase « pourquoi », Q7, Q8 | M |
-| C15 | Contrôle de bout en bout : test de 15 questions jusqu'à la racine, séances jusqu'à la date, grands problèmes et contrôle blanc, question du lendemain (0039, `corriger` v26) | M |
-| C16 | Accueil : logo, planning, bandeau révision (Go, Comprendre), Réserver un cours, onglets Accueil, Graphe, Leçons, Profil, rythme à l'arrivée | M |
-| C17 | Graphe par domaine plein écran et Comprendre ma révision ; réparations sur ordinateur | M |
+| C13 à C20 | **Faits** (8 et 9 novembre 2026, `archive/sprints.md`) | |
 | Test | Cinq enfants (`AUDIT_UX.md` §9, consignes réécrites) | |
-| C18 | Leçons en bibliothèque, Profil et statistiques, planning des cours, « Voir autrement » | M |
-| A6 à A8 | Contenu en parallèle : phrases « pourquoi », pédagogies (veille, charte, pilote Fractions) | |
-| C19 | Séance Go complète : leçon, défis puis exercices enchaînés ; grand problème par chapitre du contrôle | S |
-| C20 | Chargement léger : cache IndexedDB, un fichier compressé par publication, contenu de sa classe d'abord ; temps d'ouverture mesuré | M |
-| L0, L1… | Lycée (`PLAN_LYCEE.md`) | |
+| Reste de la refonte | Colonne de suivi de séance et créneaux de cours sur l'accueil ordinateur ; Q8 (grand problème sous la classe, `rendre-super`) ; réparations de « Voir le dessin » ; ouverture de « Voir autrement » enregistrée (avec le contenu) | S |
+| A6 à A8 | Contenu en parallèle : noms courts, phrases « pourquoi », « Voir autrement » pour chaque leçon, pédagogies (pilote Fractions) | |
+| L0b | Lycée, application : correction lycée, type « remettre les étapes dans l'ordre », clavier de maths, domaines H, I, M, N, O, test d'entrée 2nde à Tle, bloc de code (`PLAN_LYCEE.md` §5) | M |
+| L0a | Lycée, chaîne de contenu : sympy, notations, KaTeX, figures, consignes | M |
+| L1… | Lycée, contenu, pilote 2nde d'abord (`PLAN_LYCEE.md` §6) | |
 
 ### Retours de Gauthier du 2 novembre 2026 (25 points, tous rangés ici)
 

@@ -26,19 +26,19 @@
 
 ## 2. Application
 
-React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (installée par câble, rien sur les stores) ; Supabase (Postgres, Auth Google et email, RLS, Edge Functions) ; Vitest, tests SQL sous PGlite, Playwright (30 parcours en mode démonstration, ordinateur et téléphone ; 612 tests unitaires, SQL jusqu'au TEST 276). **Tourne en local seulement : rien n'est déployé.**
+React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (installée par câble, rien sur les stores) ; Supabase (Postgres, Auth Google et email, RLS, Edge Functions) ; Vitest, tests SQL sous PGlite, Playwright (56 parcours en mode démonstration, ordinateur et téléphone ; 706 tests unitaires, SQL jusqu'au TEST 281 ; 9 novembre 2026). **Tourne en local seulement : rien n'est déployé.**
 
 **Écrans :**
 - publics : `/connexion`, `/accord/:jeton` (consentement et modifications du parent), `/rappels/:jeton`, `/rapport/:jeton` ;
-- élève : `/bienvenue`, `/test` (positionnement), `/travail` (quatre bandeaux et un bouton, C12 ; à remplacer par l'accueil de `PLAN_ACCUEIL.md`), `/parcours` (quatre onglets : mon chemin, j'ai un contrôle, ma classe, mon graphe en constellation, métro ou racines), `/exercice/:skillId`, `/defi/:skillId`, `/super/:superId`, `/cartes` (filtres par domaine et loupe), `/cartes/:mindmapId`, `/cartes/:mindmapId/fiche` (fiche à imprimer), `/recherche`, `/cours`, `/mes-profs`, `/profs` (annuaire des professeurs, C10), `/profs/:profId`, `/suivi/:suiviId` ;
+- élève : `/bienvenue`, `/test` (positionnement), `/travail` (accueil de la refonte, C16 : logo, planning des séances, bandeau révision avec Go et Comprendre ma révision, Réserver un cours au collège), `/rythme`, `/go` (séance enchaînée, C19), `/controle/test` (15 questions, C15), `/comprendre`, `/graphe` et `/graphe/:domaine` (C17), `/cartable` (C18, tout ouvert avec « Il faut d'abord »), `/parcours` (quatre onglets : mon chemin, j'ai un contrôle, ma classe, mon graphe en constellation, métro ou racines), `/exercice/:skillId`, `/defi/:skillId`, `/super/:superId`, `/cartes` (filtres par domaine et loupe), `/cartes/:mindmapId`, `/cartes/:mindmapId/fiche` (fiche à imprimer), `/recherche`, `/cours`, `/mes-profs`, `/profs` (annuaire des professeurs, C10), `/profs/:profId`, `/suivi/:suiviId` ;
 - professeur : `/prof/cours`, `/prof/agenda`, `/prof/eleves`, `/prof/trouver` (élèves visibles, C10), `/prof/eleves/:eleveId` ;
 - parent : `/parent`, `/parent/revision/:skillId` ;
-- communs : `/profil`, `/abonnement` (informatif), `/recette` (Marius) ; cinq ambiances, réglées dans Profil depuis C12 (les quatre tableaux de bord de /travail sont supprimés).
+- communs : `/profil` (Mes progrès, Mes réglages, contrôles passés avec ressenti et note), `/abonnement` (informatif), `/recette` (Marius) ; cinq ambiances, réglées dans Profil depuis C12 (les quatre tableaux de bord de /travail sont supprimés).
 
 **Ce qui marche :**
 - authentification Google et email (email confirmé, mot de passe saisi deux fois), rôle choisi une seule fois, profil modifiable (accord du parent pour un mineur) ;
 - consentement parental avant 15 ans (fonction `accord-parental`, Resend sans domaine : n'écrit qu'à l'adresse du compte) ;
-- contenu lu depuis la base, cache local par publication ; **correction côté serveur** (`corriger`) : les réponses ne sont ni dans le bundle ni lisibles par l'élève ;
+- contenu lu depuis la base, cache IndexedDB par publication servi sans attendre le réseau (C20 : 74 à 113 ms sur le téléphone de Gauthier, hors ligne possible) ; **correction côté serveur** (`corriger`) : les réponses ne sont ni dans le bundle ni lisibles par l'élève ;
 - **progression écrite par le serveur** (0021) : maîtrise sur 5, contrôles espacés, super exercice qui fait passer au niveau 4 ; seule la relecture espacée des cartes mentales reste écrite par le navigateur (sans enjeu) ;
 - test de positionnement avec correction à la fin ; série de jours réelle ; rythme choisi ; chemins proposés ; cartes défi et super exercices ;
 - professeur : offres, créneaux, agenda, profil public, graphe des élèves qui partagent, suggestions, lien Jitsi par séance, vérification par l'administrateur ;

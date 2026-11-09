@@ -2,6 +2,13 @@
 
 > Le plus récent en haut. Un résumé de 5 à 10 lignes par sprint, écrit par le skill `cloture-sprint`.
 
+## C14 à C20. La refonte codée (8 et 9 novembre 2026)
+
+- Livré : moteur de séance (planning, bandeau contrôle ou à débloquer, jamais vus d'abord, redescente d'un domaine à l'autre, notifications sans perte avant 15 ans) ; contrôle de bout en bout (test de 15 questions jusqu'à la racine, contrôle blanc, question du lendemain, migration 0039 vérifiée en base) ; accueil et barre du haut sur ordinateur ; graphe par domaine et Comprendre ma révision (agent) ; Cartable sans verrou et Profil (agent) ; séance Go enchaînée (C19) ; cache IndexedDB (C20).
+- Tests : 706 unitaires, lint à zéro, build, 56 parcours e2e, SQL jusqu'au TEST 281.
+- Reporté : colonne de suivi de séance et créneaux de cours sur l'accueil ordinateur ; levée du verrou du grand problème sous la classe (Q8) ; contenu « Voir autrement », noms courts et phrases « pourquoi » (A6 à A8) ; réparations de « Voir le dessin » ; planche de captures ; test avec cinq enfants. Tests manuels n° 38 et 39 en attente.
+- Leçons : mesurer sur le vrai téléphone avant d'optimiser (le cache local débordait en silence depuis des semaines) ; un écran qui annonce une séance doit la lancer (/go mentait avant C19) ; deux agents dans des copies séparées du dépôt fusionnent bien si les fichiers ne se recouvrent pas.
+
 ## C13. Maquettes de la refonte de l'accueil (8 novembre 2026)
 
 - Livré : 55 écrans cliquables, téléphone et ordinateur, dans un artefact (https://claude.ai/artifact/3YrNrxsDZerFYBLZ9QscGX ; sources `Management de Projet/maquettes/refonte/project/`) : accueil et ses 11 états ; séance Go, test du contrôle, contrôle blanc, rythme à l'arrivée ; graphe par domaine (les 65 vraies compétences de géométrie, liens vers les autres domaines) et Comprendre ma révision animé ; Cartable et Profil sur les vrais contenus des Fractions.

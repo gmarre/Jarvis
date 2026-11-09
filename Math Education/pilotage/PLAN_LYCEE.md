@@ -1,6 +1,6 @@
 # Plan du lycée (bloc L)
 
-> Proposé le 7 novembre 2026, **à valider par Gauthier (§2). Rien n'est lancé.** But : qu'une session puisse ensuite produire seule les exercices, les cours et les cartes défi de la seconde à la terminale. Ce fichier sert de consigne à cette session. Circuit de chaque étape : skill `etape-contenu`, inchangé.
+> Proposé le 7 novembre 2026, **validé le 9 novembre 2026 (§2, réponses dans `DECISIONS.md`) ; sprint L0 ouvert.** But : qu'une session puisse ensuite produire seule les exercices, les cours et les cartes défi de la seconde à la terminale. Ce fichier sert de consigne à cette session. Circuit de chaque étape : skill `etape-contenu`, inchangé.
 
 ---
 
@@ -8,13 +8,13 @@
 
 - **Volume visé :** environ 210 compétences, 1 260 exercices, 1 050 cartes défi, 320 super exercices, 48 cartes mentales (estimations, §4).
 - **Découpage :** un sprint de préparation (L0, sans quoi le contenu n'est pas corrigeable), puis 10 sprints de contenu (L1 à L10), un pilote d'abord.
-- **Aucune migration nécessaire** si on garde le périmètre recommandé : domaines A à P, 12 classes et identifiants sont déjà acceptés en base.
+- **Une seule migration** (0040, le type « ordre ») : domaines A à P, 12 classes et identifiants sont déjà acceptés en base.
 - **Ce qu'il faut de toi :** répondre au §2, 10 minutes de téléchargement (§3.3), un essai sur téléphone à la fin de L0, un regard sur le pilote L1. Après, plus rien jusqu'à la fin, sauf arrêt prévu au §8.3.
 - **À savoir avant de dire oui :** ce plan contredit une règle écrite de ta feuille de route (question 1).
 
 ---
 
-## 2. Tes décisions (réponds « ok pour tes recos » si elles te vont)
+## 2. Tes décisions (tranchées le 9 novembre 2026, voir `DECISIONS.md` : recommandations suivies, sauf la question 5, où le type « remettre les étapes dans l'ordre » est retenu dès L0b)
 
 | # | Question | Ma recommandation | Pourquoi, et ce que ça change |
 |---|---|---|---|
