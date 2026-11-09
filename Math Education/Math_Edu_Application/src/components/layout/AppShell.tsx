@@ -47,7 +47,7 @@ const STUDENT_NAV: NavItem[] = [
   { to: '/cartable', label: MOTS.cartable, shortLabel: MOTS.cartable, icon: IconCards },
   // Retours de Gauthier du 9 novembre 2026 : un onglet en haut pour reserver
   // un cours (nom provisoire). Au primaire, c'est le parent qui reserve.
-  { to: '/cours', label: MOTS.reserverUnCours, shortLabel: MOTS.cours, icon: IconCalendar, college: true, ordinateurSeul: true },
+  { to: '/cours', label: MOTS.calendrier, shortLabel: MOTS.calendrier, icon: IconCalendar, college: true, ordinateurSeul: true },
   { to: '/profil', label: MOTS.monProfil, shortLabel: MOTS.profil, icon: IconUser },
 ]
 

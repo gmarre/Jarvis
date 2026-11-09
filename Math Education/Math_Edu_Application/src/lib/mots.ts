@@ -27,8 +27,8 @@ export const MOTS = {
   profs: 'Profs',
   profil: 'Profil',
   monProfil: 'Mon profil',
-  reserverUnCours: 'Réserver un cours',
-  cours: 'Cours',
+  // Onglet des cours avec un professeur (nom choisi par Gauthier le 9 novembre 2026).
+  calendrier: 'Calendrier',
 
   // Le travail du jour
   aDebloquer: 'À débloquer',

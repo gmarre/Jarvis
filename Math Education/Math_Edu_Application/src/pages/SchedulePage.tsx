@@ -147,7 +147,7 @@ export default function SchedulePage() {
     <AppShell>
       <PageBody>
         <PageHeader
-          title="Réserver un cours"
+          title="Calendrier des cours"
           subtitle="Jusqu'à 3 élèves par cours. Le professeur reçoit ton graphe et prépare la séance sur ce que tu dois débloquer."
           actions={
             <div className="flex flex-wrap items-center gap-2">

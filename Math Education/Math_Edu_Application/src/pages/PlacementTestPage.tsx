@@ -16,6 +16,7 @@ import {
 import { cn } from '@/lib/cn'
 import { AnswerInput } from '@/components/exercise/AnswerInput'
 import { RevueTest } from '@/components/exercise/RevueTest'
+import { VerdictQuestion, type RetourQuestion } from '@/components/exercise/VerdictQuestion'
 import type { QuestionRevue } from '@/lib/revue'
 import { ecrireSauvegarde, lireSauvegarde } from '@/lib/sauvegardeTest'
 import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
@@ -29,7 +30,6 @@ import { StepProgress } from '@/components/ui/Progress'
 import { RichText } from '@/components/ui/RichText'
 import { useAuthenticatedSession } from '@/state/session'
 import { useDailyPlan } from '@/state/usePlan'
-import type { PublicExercise } from '@/types/content'
 import type { PlacementResult, Profile } from '@/types/domain'
 
 // Ecran 2 des maquettes : 1d (test en cours) et 1e (resultat).
@@ -292,7 +292,16 @@ export default function PlacementTestPage() {
   }
 
   if (phase === 'test' && retour) {
-    return <VerdictQuestion retour={retour} dernier={state.done} onSuivant={() => setRetour(null)} />
+    return (
+      <div className="flex min-h-full items-center justify-center bg-canvas px-5 py-10">
+        <VerdictQuestion
+          retour={retour}
+          dernier={state.done}
+          onSuivant={() => setRetour(null)}
+          apresUneErreur="C’est normal : la suite s’adapte, et la correction complète t’attend à la fin du test."
+        />
+      </div>
+    )
   }
 
   // L'effet ci-dessus cloture le test dans la foulee : on n'affiche jamais
@@ -386,55 +395,6 @@ export default function PlacementTestPage() {
           </p>
         </aside>
       </div>
-    </div>
-  )
-}
-
-interface RetourQuestion {
-  exercise: PublicExercise
-  juste: boolean
-  /** « Je ne sais pas encore » : pas de reponse a juger. */
-  passee: boolean
-  attendu: string
-  /** Erreur de raisonnement revelee par le distracteur choisi (QCM). */
-  erreur: string | null
-}
-
-/**
- * Verdict d'une question du test, avant la suivante. Les mots restent doux
- * (« Pas encore ») : le test situe, il ne note pas, et une question ratee
- * fait descendre a une plus simple. La bonne reponse est donnee tout de suite.
- */
-function VerdictQuestion({ retour, dernier, onSuivant }: { retour: RetourQuestion; dernier: boolean; onSuivant: () => void }) {
-  const { exercise, juste, passee, attendu, erreur } = retour
-  return (
-    <div className="flex min-h-full items-center justify-center bg-canvas px-5 py-10">
-      <Card className="w-full max-w-[560px] p-7" aria-live="polite">
-        <p
-          className={cn(
-            'inline-flex rounded-full px-3 py-1 text-[13px] font-bold',
-            juste ? 'bg-mastered-50 text-mastered-900' : 'bg-progress-50 text-progress-900',
-          )}
-        >
-          {juste ? 'Juste !' : passee ? 'Pas grave, voici la réponse' : 'Pas encore'}
-        </p>
-        <RichText className="mt-4 text-[15px] leading-relaxed text-ink-muted">{exercise.statement}</RichText>
-        {!juste && (
-          <p className="mt-4 text-[15px] leading-relaxed text-ink">
-            <span className="font-semibold">Bonne réponse : </span>
-            <RichText as="inline">{attendu}</RichText>
-          </p>
-        )}
-        {!juste && erreur && <RichText className="mt-2 text-[13px] leading-relaxed text-ink-subtle">{erreur}</RichText>}
-        <p className="mt-4 text-[12.5px] leading-relaxed text-ink-faint">
-          {juste
-            ? 'Bien vu, on continue.'
-            : 'C’est normal : la suite s’adapte, et la correction complète t’attend à la fin du test.'}
-        </p>
-        <Button size="lg" className="mt-6" onClick={onSuivant} autoFocus>
-          {dernier ? 'Voir mon résultat' : 'Question suivante'}
-        </Button>
-      </Card>
     </div>
   )
 }

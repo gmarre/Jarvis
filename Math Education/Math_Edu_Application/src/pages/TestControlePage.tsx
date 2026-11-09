@@ -4,6 +4,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { AppShell, PageBody } from '@/components/layout/AppShell'
 import { AnswerInput } from '@/components/exercise/AnswerInput'
 import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
+import { VerdictQuestion, type RetourQuestion } from '@/components/exercise/VerdictQuestion'
 import { RichText } from '@/components/ui/RichText'
 import { IconClose } from '@/components/ui/icons'
 import { getDomain, getExercisesForSkill, getMindmap, getSkill } from '@/content'
@@ -27,9 +28,12 @@ import type { ResultatTestControle } from '@/types/domain'
 
 // Le test d'un controle (sprint C15, maquettes TestControle*.dc.html et
 // Ord-TestControle*.dc.html validees par Gauthier) : 15 questions qui
-// descendent jusqu'a la racine (lib/testControle.ts), sans correction pendant
-// le test, puis le plan jusqu'a la date. Les reponses sont de vraies
-// tentatives d'exercice, corrigees par le serveur comme les autres.
+// descendent jusqu'a la racine (lib/testControle.ts), puis le plan jusqu'a la
+// date. Les reponses sont de vraies tentatives d'exercice, corrigees par le
+// serveur comme les autres. Depuis le 9 novembre 2026, chaque question a son
+// verdict avec la bonne reponse (Gauthier : « les reponses dans tous les
+// cas ») ; « Je ne sais pas encore » est alors une tentative ratee, comme au
+// test d'entree, sinon le serveur ne rendrait pas la reponse attendue.
 
 /** Un exercice d'entrainement jamais vu si possible : on mesure, on n'apprend pas encore. */
 function exercicePour(skillId: string, tentatives: { exercise_id: string; is_correct: boolean; skill_id: string }[]): PublicExercise | null {
@@ -50,6 +54,8 @@ export default function TestControlePage() {
   const [answer, setAnswer] = useState('')
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState<string | null>(null)
+  /** Verdict de la question qui vient d'etre corrigee ; le test a deja avance. */
+  const [retour, setRetour] = useState<RetourQuestion | null>(null)
   const debut = useRef(Date.now())
 
   const question = prochaineQuestion(etat)
@@ -79,27 +85,32 @@ export default function TestControlePage() {
     }
   }
 
-  const suite = async (juste: boolean) => {
-    if (!question) return
-    const e2 = repondre(etat, question.skillId, juste, session.progress)
-    setEtat(e2)
-    setAnswer('')
-    debut.current = Date.now()
-    if (!prochaineQuestion(e2)) await finir(e2)
-  }
-
-  const valider = async () => {
-    if (!exercice || answer === '' || envoi) return
+  /** Envoie la reponse (vide pour « Je ne sais pas encore »), avance le test, montre le verdict. */
+  const envoyer = async (brute: string) => {
+    if (!exercice || !question || envoi) return
     setEnvoi(true)
     setErreur(null)
     try {
-      const r = await answerExercise(exercice, answer, Math.round((Date.now() - debut.current) / 1000))
-      await suite(r.isCorrect)
+      const r = await answerExercise(exercice, brute, Math.round((Date.now() - debut.current) / 1000))
+      const passee = brute === ''
+      setEtat(repondre(etat, question.skillId, !passee && r.isCorrect, session.progress))
+      setAnswer('')
+      setRetour({ exercise: exercice, juste: !passee && r.isCorrect, passee, attendu: r.expected, erreur: passee ? null : r.misconception })
     } catch (cause) {
       setErreur(cause instanceof Error ? cause.message : 'La réponse n’a pas pu être envoyée. Réessaie.')
     } finally {
       setEnvoi(false)
     }
+  }
+
+  const valider = () => {
+    if (answer !== '') void envoyer(answer)
+  }
+
+  const questionSuivante = () => {
+    setRetour(null)
+    debut.current = Date.now()
+    if (!prochaineQuestion(etat)) void finir(etat)
   }
 
   const commencer = () => {
@@ -108,7 +119,14 @@ export default function TestControlePage() {
     if (!prochaineQuestion(etat)) void finir(etat)
   }
 
-  const haut = phase === 'intro' ? 'Test du contrôle' : phase === 'question' && question ? `Question ${question.numero} sur ${QUESTIONS_DU_TEST}` : 'Résultat du test'
+  const haut =
+    phase === 'intro'
+      ? 'Test du contrôle'
+      : phase === 'question' && retour
+        ? `Question ${etat.posees.length} sur ${QUESTIONS_DU_TEST}`
+        : phase === 'question' && question
+          ? `Question ${question.numero} sur ${QUESTIONS_DU_TEST}`
+          : 'Résultat du test'
   const seances = planning.seances.filter((s) => s.type === 'avenir' || s.type === 'aujourdhui' || s.type === 'controle')
 
   return (
@@ -141,6 +159,7 @@ export default function TestControlePage() {
               {[
                 `${QUESTIONS_DU_TEST} questions sur les chapitres de ton contrôle.`,
                 'On commence par ce que ta classe demande, puis on remonte aux bases s’il le faut.',
+                'Après chaque question, tu sais si c’est juste, avec la bonne réponse.',
                 'Rien n’est noté. « Je ne sais pas encore » est une vraie réponse : elle nous dit où commencer.',
                 'À la fin, ton plan de révision jusqu’à ton contrôle.',
               ].map((r) => (
@@ -156,14 +175,23 @@ export default function TestControlePage() {
           </div>
         )}
 
-        {phase === 'question' && question && exercice && (
+        {phase === 'question' && retour && (
+          <VerdictQuestion
+            retour={retour}
+            dernier={!prochaineQuestion(etat)}
+            onSuivant={questionSuivante}
+            apresUneErreur="C’est normal : le test remonte aux bases, et ton plan de révision en tiendra compte."
+            className="max-w-none"
+          />
+        )}
+
+        {phase === 'question' && !retour && question && exercice && (
           <div className="flex flex-col gap-3">
             <div className="rounded-panel border border-line bg-surface p-5">
               <RichText className="mb-5 font-display text-[19px] font-medium leading-snug text-ink">{exercice.statement}</RichText>
               <ExerciseFigure image={exercice.image} className="mb-4" />
-              <AnswerInput exercise={exercice} value={answer} onChange={setAnswer} onSubmit={() => void valider()} disabled={envoi} />
+              <AnswerInput exercise={exercice} value={answer} onChange={setAnswer} onSubmit={valider} disabled={envoi} />
             </div>
-            <p className="text-[13px] text-ink-muted">La correction vient à la fin du test.</p>
             {erreur && (
               <p role="alert" className="text-[13px] font-medium text-wrong">
                 {erreur}
@@ -172,7 +200,7 @@ export default function TestControlePage() {
             <div className="flex flex-col gap-2 sm:flex-row">
               <button
                 type="button"
-                onClick={() => void valider()}
+                onClick={valider}
                 disabled={answer === '' || envoi}
                 className="h-[52px] flex-1 rounded-btn bg-accent text-[17px] font-bold text-on-accent disabled:opacity-50"
               >
@@ -180,7 +208,7 @@ export default function TestControlePage() {
               </button>
               <button
                 type="button"
-                onClick={() => void suite(false)}
+                onClick={() => void envoyer('')}
                 disabled={envoi}
                 className="h-12 flex-1 rounded-btn border-2 border-locked-200 bg-surface text-[15px] font-semibold text-ink-soft"
               >
