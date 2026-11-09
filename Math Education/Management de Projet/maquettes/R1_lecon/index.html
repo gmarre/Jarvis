@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon lisible, R1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="racine.css">
+<style>
+  body { background: var(--canvas); }
+  .page { max-width: 1480px; margin: 0 auto; padding: 28px 24px 60px; }
+  .entete { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .entete img { width: 48px; height: 48px; }
+  h1 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 34px; line-height: 1.2; }
+  .chapeau { max-width: 980px; font-size: 18px; line-height: 1.6; color: var(--ink-soft); }
+  .chapeau p { margin: 10px 0 0; }
+  .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
+  .opt { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: var(--ombre-card); overflow: hidden; }
+  .opt.reco { border: 2px solid var(--accent); box-shadow: 0 8px 22px rgba(2,101,200,.16); }
+  .vignettes { display: grid; grid-template-columns: 1fr 34%; gap: 6px; align-items: start; padding: 10px; background: var(--muted); }
+  .vignettes a { display: block; border-radius: 8px; overflow: hidden; outline: 1px solid var(--line); background: var(--surface); }
+  .vignettes img { display: block; width: 100%; height: auto; }
+  .opt-corps { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; font-size: 16px; line-height: 1.5; }
+  .opt h2 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.25; }
+  .opt h2 small { display: block; font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-subtle); margin-bottom: 2px; }
+  .opt .phrase { margin: 0; font-weight: 500; }
+  .opt h3 { margin: 4px 0 0; font-size: 14px; font-weight: 700; }
+  .opt ul { margin: 2px 0 0; padding-left: 20px; color: var(--ink-soft); }
+  .plus { color: var(--mastered-700); } .moins { color: var(--wrong-600); }
+  .taille { margin: 0; font-size: 15px; color: var(--ink-muted); }
+  .liens { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .etiq { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .etiq.reco { background: var(--accent); color: #fff; }
+  .etiq.repli { background: var(--muted); color: var(--ink-soft); }
+  .etiq.ajout { background: var(--lien-50); color: var(--lien); }
+  section.bloc-texte { margin-top: 36px; max-width: 1100px; }
+  section.bloc-texte h2 { font-family: var(--font-display); font-weight: 600; font-size: 26px; margin: 0 0 10px; }
+  .tableau { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 760px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-size: 15px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--divider); vertical-align: top; }
+  th { font-size: 14px; color: var(--ink-muted); }
+  td.b { color: var(--mastered-700); font-weight: 600; } td.m { color: var(--progress-700); font-weight: 600; } td.f { color: var(--wrong-600); font-weight: 600; }
+  .reco-bloc { background: var(--accent-50); border: 1px solid var(--accent-100); border-radius: var(--r-panel); padding: 20px 24px; font-size: 17px; line-height: 1.6; }
+  .reco-bloc p { margin: 8px 0 0; }
+  .notes { font-size: 15px; color: var(--ink-muted); line-height: 1.6; }
+  @media (max-width: 600px) { h1 { font-size: 27px; } .chapeau { font-size: 16px; } .page { padding: 20px 16px 40px; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="entete"><img src="racine-symbole.png" alt=""><h1>La leçon lisible : cinq façons de la montrer</h1></div>
+  <div class="chapeau">
+    <p>Sprint R1, retours n° 13 et 15 du 9 novembre 2026 : la carte mentale est illisible sur ordinateur (elle ne prend pas tout l’écran, le texte est trop petit) et illisible au téléphone. Voici cinq options, chacune sur ordinateur (1366 × 768) et au téléphone (390 × 844), toutes cliquables, avec une vraie leçon : <strong>« Additionner et soustraire des fractions » (5e, carte MM-C-05)</strong>, telle qu’elle est en base.</p>
+    <p>« Voir autrement » (les pédagogies alternatives d’A7 et A8, pas encore écrites) est inventé pour l’occasion et marqué « exemple ». Les questions éclair viennent de vraies cartes défi de la leçon.</p>
+  </div>
+
+  <div class="options">
+    <article class="opt">
+      <div class="vignettes"><a href="option1_plein_ecran.html?vue=ordi" aria-label="Option 1 sur ordinateur"><img src="option1_ordi.png" alt="Option 1, ordinateur"></a><a href="option1_plein_ecran.html?vue=tel" aria-label="Option 1 au téléphone"><img src="option1_tel.png" alt="Option 1, téléphone"></a></div>
+      <div class="opt-corps">
+        <span class="etiq repli">Solution de repli</span>
+        <h2><small>Option 1</small>Plein écran, carte agrandie</h2>
+        <p class="phrase">La carte mentale d’aujourd’hui, texte à taille fixe, zoom au bouton et un bouton « Plein écran ».</p>
+        <h3 class="plus">Forces</h3><ul><li>La plus courte à coder</li><li>Rien ne change pour le contenu ni pour la fiche à imprimer</li></ul>
+        <h3 class="moins">Faiblesses</h3><ul><li>Au téléphone, il faut se promener dans la carte dans les deux sens</li><li>Une leçon reste un dessin à explorer, pas un texte à lire</li><li>Pas de place naturelle pour « Voir autrement »</li></ul>
+        <p class="taille">Taille R2 : S (4 à 6 h)</p>
+        <div class="liens"><a class="btn petit" href="option1_plein_ecran.html">Ouvrir</a><a class="btn sec petit" href="option1_plein_ecran.html?vue=ordi">Ordinateur</a><a class="btn sec petit" href="option1_plein_ecran.html?vue=tel">Téléphone</a></div>
+      </div>
+    </article>
+
+    <article class="opt">
+      <div class="vignettes"><a href="option2_cartes.html?vue=ordi" aria-label="Option 2 sur ordinateur"><img src="option2_ordi.png" alt="Option 2, ordinateur"></a><a href="option2_cartes.html?vue=tel" aria-label="Option 2 au téléphone"><img src="option2_tel.png" alt="Option 2, téléphone"></a></div>
+      <div class="opt-corps">
+        <h2><small>Option 2</small>Fiche en cartes</h2>
+        <p class="phrase">La leçon se lit de haut en bas, une carte par idée (règle, méthode, exemple résolu, piège) ; la carte mentale devient un sommaire repliable.</p>
+        <h3 class="plus">Forces</h3><ul><li>La plus lisible au téléphone : on fait défiler, c’est tout</li><li>Les pièges et les exemples se voient du premier coup d’œil</li><li>La carte mentale reste là, en sommaire et en entier au bouton</li></ul>
+        <h3 class="moins">Faiblesses</h3><ul><li>Longue sur les grosses leçons (23 idées en moyenne, jusqu’à 47)</li><li>« Voir autrement » relégué à la fin, loin de la règle</li></ul>
+        <p class="taille">Taille R2 : M (10 à 14 h)</p>
+        <div class="liens"><a class="btn petit" href="option2_cartes.html">Ouvrir</a><a class="btn sec petit" href="option2_cartes.html?vue=ordi">Ordinateur</a><a class="btn sec petit" href="option2_cartes.html?vue=tel">Téléphone</a></div>
+      </div>
+    </article>
+
+    <article class="opt">
+      <div class="vignettes"><a href="option3_pas_a_pas.html?vue=ordi" aria-label="Option 3 sur ordinateur"><img src="option3_ordi_idee.png" alt="Option 3, ordinateur"></a><a href="option3_pas_a_pas.html?vue=tel" aria-label="Option 3 au téléphone"><img src="option3_tel_idee.png" alt="Option 3, téléphone"></a></div>
+      <div class="opt-corps">
+        <h2><small>Option 3</small>Pas à pas</h2>
+        <p class="phrase">Une idée par écran, en grand, comme des « stories », puis trois questions éclair corrigées.</p>
+        <h3 class="plus">Forces</h3><ul><li>La plus engageante pour un enfant ; texte très grand</li><li>Les questions éclair vérifient tout de suite</li><li>« Aller aux questions » : une révision express</li></ul>
+        <h3 class="moins">Faiblesses</h3><ul><li>Pas de vue d’ensemble ; relire une règle oblige à revenir en arrière</li><li>23 à 47 écrans sur une leçon moyenne ou grosse : trop long</li><li>Moins adaptée à l’ordinateur</li></ul>
+        <p class="taille">Taille R2 : M+ (14 à 18 h)</p>
+        <div class="liens"><a class="btn petit" href="option3_pas_a_pas.html">Ouvrir</a><a class="btn sec petit" href="option3_pas_a_pas.html?vue=ordi">Ordinateur</a><a class="btn sec petit" href="option3_pas_a_pas.html?vue=tel">Téléphone</a></div>
+      </div>
+    </article>
+
+    <article class="opt">
+      <div class="vignettes"><a href="option4_deux_colonnes.html?vue=ordi" aria-label="Option 4 sur ordinateur"><img src="option4_ordi.png" alt="Option 4, ordinateur"></a><a href="option4_deux_colonnes.html?vue=tel" aria-label="Option 4 au téléphone"><img src="option4_tel.png" alt="Option 4, téléphone"></a></div>
+      <div class="opt-corps">
+        <h2><small>Option 4</small>Deux colonnes</h2>
+        <p class="phrase">Sur ordinateur, la règle à gauche et « Voir autrement » à droite, qui suit l’idée choisie ; au téléphone, deux onglets reliés.</p>
+        <h3 class="plus">Forces</h3><ul><li>Remplit bien l’écran large</li><li>Suit la décision du 8 novembre (règle et « Voir autrement » côte à côte)</li></ul>
+        <h3 class="moins">Faiblesses</h3><ul><li>Avant A8, la colonne de droite serait vide : rien à mettre en ligne d’ici là</li><li>Au téléphone, la règle et l’autre explication sont dans deux onglets séparés</li></ul>
+        <p class="taille">Taille R2 : M (10 à 12 h)</p>
+        <div class="liens"><a class="btn petit" href="option4_deux_colonnes.html">Ouvrir</a><a class="btn sec petit" href="option4_deux_colonnes.html?vue=ordi">Ordinateur</a><a class="btn sec petit" href="option4_deux_colonnes.html?vue=tel">Téléphone</a></div>
+      </div>
+    </article>
+
+    <article class="opt reco">
+      <div class="vignettes"><a href="option5_recto_verso.html?vue=ordi" aria-label="Option 5 sur ordinateur"><img src="option5_ordi_autrement.png" alt="Option 5, ordinateur"></a><a href="option5_recto_verso.html?vue=tel" aria-label="Option 5 au téléphone"><img src="option5_tel_autrement.png" alt="Option 5, téléphone"></a></div>
+      <div class="opt-corps">
+        <span class="etiq reco">Recommandée</span>
+        <h2><small>Option 5 (ajoutée)</small>Cartes recto-verso</h2>
+        <p class="phrase">La fiche en cartes de l’option 2 ; chaque carte qui a une autre explication se retourne (en deux sur ordinateur, deux faces au téléphone), et trois questions éclair à la fin.</p>
+        <h3 class="plus">Forces</h3><ul><li>Lisible partout, comme l’option 2</li><li>« Voir autrement » juste à côté de la règle qu’il explique, sur les deux écrans</li><li>Se code en deux temps : la fiche d’abord, le verso quand A8 sera prêt</li></ul>
+        <h3 class="moins">Faiblesses</h3><ul><li>Même longueur que l’option 2 sur les grosses leçons</li><li>A8 doit rattacher chaque explication à une idée précise de la leçon</li></ul>
+        <p class="taille">Taille R2 : M (option 2, puis 4 à 6 h pour le verso et les questions)</p>
+        <div class="liens"><a class="btn petit" href="option5_recto_verso.html">Ouvrir</a><a class="btn sec petit" href="option5_recto_verso.html?vue=ordi">Ordinateur</a><a class="btn sec petit" href="option5_recto_verso.html?vue=tel">Téléphone</a></div>
+      </div>
+    </article>
+  </div>
+
+  <section class="bloc-texte">
+    <h2>En un coup d’œil</h2>
+    <div class="tableau"><table>
+      <thead><tr><th></th><th>1. Plein écran</th><th>2. Cartes</th><th>3. Pas à pas</th><th>4. Deux colonnes</th><th>5. Recto-verso</th></tr></thead>
+      <tbody>
+        <tr><th>Lisible sur ordinateur</th><td class="m">correct</td><td class="b">bien</td><td class="b">bien</td><td class="b">très bien</td><td class="b">très bien</td></tr>
+        <tr><th>Lisible au téléphone</th><td class="f">faible</td><td class="b">très bien</td><td class="b">très bien</td><td class="b">bien</td><td class="b">très bien</td></tr>
+        <tr><th>Vue d’ensemble de la leçon</th><td class="b">très bien</td><td class="b">bien (sommaire)</td><td class="f">faible</td><td class="m">correct</td><td class="b">bien (sommaire)</td></tr>
+        <tr><th>« Voir autrement » près de la règle</th><td class="f">absent</td><td class="m">à la fin</td><td class="b">sur l’écran</td><td class="b">en face</td><td class="b">dans la carte</td></tr>
+        <tr><th>Engagement, vérification</th><td class="f">non</td><td class="m">non</td><td class="b">questions éclair</td><td class="m">non</td><td class="b">questions éclair</td></tr>
+        <tr><th>Utile avant A8</th><td class="b">oui</td><td class="b">oui</td><td class="b">oui</td><td class="f">non</td><td class="b">oui (sans verso)</td></tr>
+        <tr><th>Taille R2</th><td>S</td><td>M</td><td>M+</td><td>M</td><td>M</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="bloc-texte">
+    <h2>Recommandation</h2>
+    <div class="reco-bloc">
+      <p style="margin:0"><strong>Option 5 en R2, en deux temps.</strong> D’abord la fiche en cartes (option 2) avec le sommaire, la carte mentale au bouton et les questions éclair tirées des cartes défi qui existent déjà : la leçon devient lisible partout. Puis le verso « Voir autrement », branché quand A8 aura écrit les explications ; d’ici là, il ne s’affiche pas (pas de bouton inerte).</p>
+      <p>L’option 1 reste la solution de repli si R2 doit attendre : quelques heures, et la carte d’aujourd’hui devient au moins lisible sur ordinateur. Le pas à pas (option 3) est une bonne idée pour l’étape « leçon » de la séance Go, plus tard, sur une sélection de 6 à 8 idées.</p>
+    </div>
+    <p class="notes">Les maquettes utilisent l’ambiance « Racine clair » (Fraunces pour les titres, Inter pour le texte) ; corps de texte de 19 px sur ordinateur et 17 px au téléphone, boutons d’au moins 44 px. Captures : un PNG par option et par écran à côté de chaque maquette, refaites par <code>_travail/R1_maquettes/captures.mjs</code>.</p>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Téléphone : l’accueil d’aujourd’hui · Racine, maquettes R1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Jetons de l'ambiance « Racine clair » (src/styles/themes.css, tailwind.config.js). */
+:root {
+  --canvas: #FAFAF8; --surface: #FFFFFF; --muted: #F1F0EC; --line: #E2E0D9; --divider: #EDEAE3;
+  --ink: #0F172A; --ink-soft: #334155; --ink-muted: #475569; --ink-subtle: #64748B; --ink-faint: #697282;
+  --accent-50: #EAF3FC; --accent-100: #D3E5F8; --accent-200: #A9CDF1; --accent-300: #5C9FE2;
+  --accent: #0265C8; --accent-600: #0257AD; --accent-700: #034A8F;
+  --hero: #0F172A; --on-hero-soft: #C9D3E0;
+  --mastered-50: #ECFDF5; --mastered-200: #A7F3D0; --mastered: #10B981; --mastered-700: #047857;
+  --progress-50: #FFFBEB; --progress-200: #FDE68A; --progress: #F59E0B; --progress-700: #B45309;
+  --locked-200: #CBD5E1; --locked: #94A3B8;
+  --flamme-50: #FFF1E8; --flamme: #FC7243; --racine: #C2410C;
+  --r-panel: 18px; --r-btn: 12px;
+  --display: 'Fraunces', Georgia, serif; --sans: 'Inter', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--canvas); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+button { font-family: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+button:focus-visible { outline: 3px solid var(--accent-300); outline-offset: 2px; }
+
+/* --- Carte commune --------------------------------------------------------- */
+.carte { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+.bloc { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
+.ord .bloc { padding: 16px 20px; gap: 12px; }
+.tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; min-height: 28px; }
+.tete h2 { font-size: 14px; font-weight: 600; }
+.ord .tete h2 { font-size: 16px; }
+.meta { font-size: 12px; color: var(--ink-muted); font-weight: 500; white-space: nowrap; }
+.ord .meta { font-size: 13px; }
+.mini { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: -8px -6px -8px 0; padding: 0 6px; border: 0; background: transparent; font-size: 13px; font-weight: 600; color: var(--accent-700); white-space: nowrap; }
+.mini svg { flex-shrink: 0; }
+.petit-titre { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+.note-bas { font-size: 11.5px; color: var(--ink-subtle); line-height: 16px; }
+.btn-doux { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--r-btn); background: var(--accent-50); color: var(--accent-700); font-size: 14px; font-weight: 600; }
+.btn-plein { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border: 2px solid var(--accent); border-radius: var(--r-btn); background: var(--accent); color: #fff; font-size: 16px; font-weight: 700; }
+.btn-contour { background: var(--surface); color: var(--accent); }
+.liens { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.liens .mini { margin: 0; padding: 0; }
+
+/* --- Planning ------------------------------------------------------------- */
+.pastille-flamme { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; border-radius: 999px; background: var(--flamme-50); padding: 3px 8px; font-size: 12px; font-weight: 600; color: var(--ink); }
+.jours { display: flex; gap: 6px; }
+.jour { flex: 1 1 0; min-width: 0; height: 54px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; position: relative; }
+.jour .j { font-size: 11px; font-weight: 500; line-height: 1; }
+.jour .n { font-size: 15px; font-weight: 700; line-height: 18px; }
+.jour .x { font-size: 11px; font-weight: 600; line-height: 1; }
+.k-fait, .k-aujfait { background: var(--flamme-50); border-color: var(--flamme-50); }
+.k-manque { background: var(--muted); border-color: var(--muted); color: var(--ink-muted); }
+.k-auj { background: var(--accent-50); border-color: var(--accent-200); color: var(--accent-700); }
+.k-controle { background: var(--hero); border-color: var(--hero); color: #fff; }
+.k-repos { border-style: dashed; color: var(--ink-subtle); }
+.jour.sel { box-shadow: 0 0 0 2px var(--accent); }
+.detail { min-height: 16px; font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.ord .detail { font-size: 13px; line-height: 18px; }
+.semaine-ord { display: flex; flex-direction: column; gap: 6px; }
+.grille7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.ord .jour { height: 72px; }
+.ord .jour .j { font-size: 12px; }
+.ord .jour .n { font-size: 16px; }
+.unifie .jour { height: 84px; justify-content: flex-start; padding-top: 9px; }
+.marques { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-top: 3px; }
+.marque-cours { font-size: 10.5px; font-weight: 700; color: #fff; background: var(--ink-soft); border-radius: 6px; padding: 1px 5px; }
+.marque-devoir { font-size: 10.5px; font-weight: 700; color: var(--accent-700); background: var(--accent-100); border-radius: 6px; padding: 1px 5px; }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--ink-muted); }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; }
+
+/* --- Bandeau revision ----------------------------------------------------- */
+.revision { gap: 8px; }
+.revision.m-controle { border: 2px solid var(--accent); }
+.revision.m-fait { border-color: var(--mastered-200); }
+.etiquette { align-self: flex-start; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+.m-controle .etiquette { background: var(--accent); color: #fff; }
+.m-debloquer .etiquette { background: var(--progress-50); color: var(--progress-700); }
+.m-fait .etiquette { background: var(--mastered-50); color: var(--mastered-700); }
+.revision h2.titre { font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 26px; }
+.revision.grand h2.titre { font-size: 26px; line-height: 32px; }
+.revision .sous { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.revision.grand .sous { font-size: 14px; line-height: 20px; }
+.etapes-txt { font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+.barres { display: flex; gap: 4px; }
+.barres span { flex: 1 1 0; height: 6px; border-radius: 3px; background: var(--line); }
+.barres .pret { background: var(--mastered); } .barres .cours { background: var(--progress); }
+.revision .note { font-size: 13px; line-height: 18px; background: var(--muted); border-radius: 10px; padding: 6px 10px; }
+.duo { display: flex; gap: 8px; margin-top: 2px; }
+.duo button { flex: 1 1 0; min-width: 0; height: 48px; }
+.revision.grand .duo { max-width: 520px; }
+.ajout { display: flex; align-items: center; justify-content: space-between; min-height: 44px; border: 0; border-top: 1px solid var(--divider); background: transparent; padding: 4px 0 0; font-size: 13px; font-weight: 500; color: var(--accent-700); }
+
+/* --- Reserver (une ligne, l'existant) --------------------------------------- */
+.ligne-cours { display: flex; align-items: center; gap: 12px; height: 58px; flex-shrink: 0; padding: 0 12px; text-align: left; }
+.ligne-cours .txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ligne-cours b { font-size: 14px; font-weight: 600; }
+.ligne-cours small { font-size: 12px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* --- Ma seance ------------------------------------------------------------ */
+.pas-rangee { position: relative; display: flex; }
+.pas-rangee::before { content: ''; position: absolute; left: 10%; right: 10%; top: 15px; height: 2px; background: var(--line); }
+.pas { position: relative; flex: 1 1 0; min-width: 0; min-height: 48px; border: 0; background: transparent; padding: 4px 0 0; display: flex; flex-direction: column; align-items: center; gap: 4px; border-radius: 10px; }
+.pas .rond { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: var(--surface); border: 2px solid var(--locked-200); color: var(--ink-subtle); }
+.pas.fait .rond { background: var(--mastered); border-color: var(--mastered); color: #fff; }
+.pas.suivant .rond { border-color: var(--accent); color: var(--accent-700); background: var(--accent-50); }
+.pas .lib { font-size: 11px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.pas.sel .lib { color: var(--accent-700); text-decoration: underline; text-underline-offset: 3px; }
+.ord .pas .lib { font-size: 12.5px; }
+.liste-etapes { display: flex; flex-direction: column; }
+.liste-etapes li { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--divider); }
+.liste-etapes li:last-child { border-bottom: 0; }
+.liste-etapes .rond { width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; border: 2px solid var(--locked-200); color: var(--ink-subtle); }
+.liste-etapes .fait .rond { background: var(--mastered); border-color: var(--mastered); color: #fff; }
+.liste-etapes .suivant .rond { border-color: var(--accent); background: var(--accent-50); color: var(--accent-700); }
+.liste-etapes .txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.liste-etapes b { font-size: 14px; font-weight: 600; }
+.liste-etapes .fait b { color: var(--ink-subtle); text-decoration: line-through; text-decoration-color: var(--locked); }
+.liste-etapes small { font-size: 12.5px; color: var(--ink-muted); }
+.maintenant { flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--accent-700); background: var(--accent-50); border-radius: 999px; padding: 2px 8px; }
+.jauge { display: flex; gap: 3px; }
+.jauge span { flex: 1 1 0; height: 5px; border-radius: 3px; background: var(--line); }
+.jauge .f { background: var(--mastered); }
+
+/* --- Ma semaine ----------------------------------------------------------- */
+.chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ord .chiffres.quatre { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.chiffres div { background: var(--muted); border-radius: 12px; padding: 7px 9px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.chiffres b { font-size: 20px; line-height: 24px; font-weight: 700; font-family: var(--display); }
+.chiffres span { font-size: 11.5px; line-height: 14px; color: var(--ink-muted); }
+.ord .chiffres div { padding: 10px 12px; }
+.ord .chiffres b { font-size: 24px; line-height: 28px; }
+.ord .chiffres span { font-size: 12.5px; line-height: 16px; }
+.niveaux { display: flex; flex-direction: column; gap: 2px; }
+.niv { display: grid; grid-template-columns: minmax(0, 1fr) auto 56px; align-items: center; gap: 10px; min-height: 26px; font-size: 13px; }
+button.niv { border: 0; background: transparent; padding: 0 4px; margin: 0 -4px; min-height: 44px; border-radius: 10px; text-align: left; }
+button.niv:hover { background: var(--muted); }
+.niv .nom { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.niv .pts { display: flex; gap: 3px; }
+.niv .pts i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.niv .pts i.on { background: var(--progress); }
+.niv .pts.acq i.on { background: var(--mastered); }
+.niv .sur5 { font-size: 12px; color: var(--ink-muted); text-align: right; white-space: nowrap; }
+
+/* --- Mes cours ------------------------------------------------------------ */
+.reserve { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 10px 6px 6px; border: 1px solid var(--accent-200); border-radius: 14px; background: var(--surface); text-align: left; }
+.date-bloc { flex-shrink: 0; width: 46px; height: 46px; border-radius: 10px; background: var(--accent-50); color: var(--accent-700); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.date-bloc small { font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.date-bloc b { font-size: 17px; line-height: 19px; font-weight: 700; }
+.reserve .txt, .creneau .txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.reserve b { font-size: 14px; font-weight: 600; }
+.reserve small, .creneau small { font-size: 12px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.creneaux { display: flex; flex-direction: column; gap: 6px; }
+.ord .creneaux.trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.creneau { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-align: left; }
+.creneau:hover, .reserve:hover, .ligne-cours:hover { border-color: var(--accent-200); }
+.creneau b { font-size: 13.5px; font-weight: 600; }
+.places { flex-shrink: 0; font-size: 11.5px; font-weight: 600; color: var(--mastered-700); background: var(--mastered-50); border-radius: 999px; padding: 2px 8px; }
+.cours-direct { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-panel); background: var(--hero); color: #fff; }
+
+/* --- Mon prof ------------------------------------------------------------- */
+.prof-haut { display: flex; align-items: center; gap: 10px; }
+.avatar { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-100); color: var(--accent-700); font-weight: 700; font-size: 14px; }
+.prof-haut .txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.prof-haut h2 { font-size: 14px; font-weight: 600; }
+.ord .prof-haut h2 { font-size: 16px; }
+.prof-haut small { font-size: 12px; color: var(--ink-muted); }
+.btn-ecrire { flex-shrink: 0; height: 44px; padding: 0 14px; border: 1px solid var(--accent-200); border-radius: var(--r-btn); background: var(--surface); color: var(--accent-700); font-size: 13px; font-weight: 600; }
+.objectif { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 18px; background: var(--muted); border-radius: 10px; padding: 7px 10px; }
+.objectif svg { flex-shrink: 0; margin-top: 1px; }
+.devoir { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; min-height: 44px; border: 0; background: transparent; padding: 0; text-align: left; width: 100%; }
+.devoir .txt { flex: 1 1 auto; min-width: 0; }
+.pill-afaire { flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--progress-700); background: var(--progress-50); border-radius: 999px; padding: 2px 8px; }
+.message-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; border: 0; border-top: 1px solid var(--divider); background: transparent; padding: 2px 0 0; font-size: 13px; font-weight: 500; color: var(--ink-soft); text-align: left; width: 100%; }
+.message { font-size: 13px; line-height: 19px; color: var(--ink); background: var(--accent-50); border-radius: 4px 14px 14px 14px; padding: 8px 12px; }
+
+/* --- Chemin et domaines (ordinateur) -------------------------------------- */
+.chemin li { display: flex; gap: 12px; }
+.chemin .rail { width: 22px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
+.chemin .pt { margin-top: 2px; width: 18px; height: 18px; border-radius: 50%; }
+.chemin .trait { flex: 1 1 auto; min-height: 16px; width: 2px; background: var(--line); }
+.chemin .corps { flex: 1 1 auto; min-width: 0; padding-bottom: 12px; display: flex; flex-direction: column; gap: 2px; }
+.chemin .corps b { font-size: 14px; font-weight: 600; }
+.chemin .corps small { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.chemin .pe { display: inline-block; margin-left: 6px; border-radius: 999px; padding: 0 6px; font-size: 11px; font-weight: 600; }
+.dom { display: grid; grid-template-columns: minmax(0, 1fr) 96px 52px; align-items: center; gap: 12px; font-size: 12.5px; }
+.dom .nom { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.dom .barre { height: 8px; border-radius: 4px; background: var(--muted); overflow: hidden; }
+.dom .barre span { display: block; height: 100%; }
+.dom .ct { text-align: right; color: var(--ink-subtle); }
+
+/* --- Telephone ------------------------------------------------------------ */
+.tel { position: relative; width: 390px; height: 844px; display: flex; flex-direction: column; background: var(--canvas); overflow: hidden; }
+.tel-tete { height: 52px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.marque-txt { font-family: var(--display); font-size: 20px; font-weight: 600; color: var(--accent-700); }
+.tel-main { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.tel-nav { height: 64px; flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border-top: 1px solid var(--line); }
+.tel-nav button { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: var(--ink-muted); }
+.tel-nav button.actif { color: var(--accent); font-weight: 600; }
+body.long .tel { height: auto; }
+body.long .tel-main { overflow: visible; }
+
+/* --- Ordinateur ----------------------------------------------------------- */
+.ord { min-height: 100vh; background: var(--canvas); }
+.ord-tete { background: var(--surface); border-bottom: 1px solid var(--line); }
+.ord-tete .dedans { margin: 0 auto; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px; }
+.ord-tete .gauche { display: flex; align-items: center; gap: 10px; }
+.ord-tete .marque-txt { font-size: 22px; }
+.ord-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.ord-nav button { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-btn); background: transparent; font-size: 14px; font-weight: 500; color: var(--ink-muted); }
+.ord-nav button.actif { background: var(--accent-50); color: var(--accent-700); font-weight: 600; }
+.ord-main { margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+.rangee { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.colonne { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.bonjour { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.bonjour h1 { font-family: var(--display); font-size: 26px; font-weight: 600; }
+.bonjour span { font-size: 14px; color: var(--ink-muted); }
+
+/* --- Feuille d'arrivee (le bouton mene quelque part) ------------------------ */
+.voile { position: absolute; inset: 0; z-index: 30; background: rgba(15, 23, 42, .38); display: flex; align-items: flex-end; justify-content: center; }
+.ord .voile { position: fixed; align-items: center; }
+.feuille { width: 100%; max-width: 460px; background: var(--surface); border-radius: 20px 20px 0 0; padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 -8px 30px rgba(15, 23, 42, .18); }
+.ord .feuille { border-radius: 20px; }
+.feuille .route { align-self: flex-start; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--accent-700); background: var(--accent-50); border-radius: 6px; padding: 2px 8px; }
+.feuille h2 { font-family: var(--display); font-size: 21px; font-weight: 600; }
+.feuille p { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+
+/* --- Habillage de la maquette (hors ecran, masque pour les captures) ------- */
+.scene { min-height: 100vh; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center; padding: 28px 16px; background: #E9E7E1; }
+.cadre { border-radius: 34px; padding: 10px; background: #1B2330; box-shadow: 0 20px 50px rgba(15, 23, 42, .25); }
+.cadre .tel { border-radius: 26px; }
+.panneau { width: 380px; max-width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 20px; color: var(--ink-soft); }
+.panneau h1 { font-family: var(--display); font-size: 22px; line-height: 28px; font-weight: 600; color: var(--ink); }
+.panneau h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-subtle); margin-top: 4px; }
+.panneau ul { display: flex; flex-direction: column; gap: 4px; padding-left: 16px; list-style: disc; }
+.panneau a { color: var(--accent-700); font-weight: 600; text-decoration: none; }
+.panneau a:hover { text-decoration: underline; }
+.panneau .etats { display: flex; flex-wrap: wrap; gap: 6px; }
+.panneau .etats button { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.panneau .etats button.actif { background: var(--accent); border-color: var(--accent); color: #fff; }
+.panneau .cache { background: var(--progress-50); color: var(--progress-700); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+.panneau .nav-props { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--divider); padding-top: 10px; }
+.bouton-maquette { position: fixed; right: 18px; bottom: 18px; z-index: 40; min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--hero); color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(15, 23, 42, .3); }
+.tiroir { position: fixed; right: 18px; bottom: 78px; z-index: 40; max-height: calc(100vh - 100px); overflow: auto; box-shadow: 0 16px 40px rgba(15, 23, 42, .25); }
+body.capture .bouton-maquette, body.capture .tiroir, body.capture .panneau { display: none; }
+body.capture .scene { padding: 0; background: none; display: block; min-height: 0; }
+body.capture .cadre { padding: 0; background: none; box-shadow: none; border-radius: 0; }
+body.capture .cadre .tel { border-radius: 0; }
+@media (max-width: 440px) {
+  .scene { padding: 0; background: none; }
+  .cadre { padding: 0; background: none; box-shadow: none; border-radius: 0; }
+  .cadre .tel { border-radius: 0; width: 100vw; height: 100vh; }
+  .panneau { width: 100%; margin: 0 16px 24px; }
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.LOGO = "data:image/png;base64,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";
+window.PAGE = {"id":"tel-0-actuel","type":"tel","titre":"Téléphone : l’accueil d’aujourd’hui","resume":"La référence : ce que montre l’application depuis la refonte (planning, bandeau révision, Réserver un cours). À 390 × 844, il reste environ 280 px vides sous Réserver.","blocs":["planning","revision","reserver"],"donnees":["Planning : <code>useAccueil().planning</code> (tentatives, cartes défi, grands problèmes, rythme).","Bandeau révision : <code>bandeauRevision</code> (contrôle prévu ou compétence à débloquer).","Réserver un cours : <code>useBookings().next</code>."],"precedent":null,"suivant":["tel-1-seance.html","Proposition 1"]};
+</script>
+<script>
+/* Moteur commun des maquettes R1 de l'accueil. Chaque page HTML porte
+   window.PAGE (quels bandeaux, dans quel ordre) ; tout le reste vient d'ici.
+   Les donnees sont celles de Lea, 4e, lundi 9 novembre 2026, comme dans les
+   maquettes validees de la refonte (Main.dc.html, Ordinateur.dc.html). */
+(function () {
+  'use strict';
+  var P = window.PAGE;
+  var Q = new URLSearchParams(location.search);
+  var CAPTURE = Q.has('capture');
+  var S = { etat: Q.get('etat') || P.etatDefaut || 'controle', jour: null, jourOrd: null, etape: null, avant: false, msg: !!P.msgOuvert, arrivee: null, panneau: false };
+  if (CAPTURE) document.body.classList.add('capture');
+  if (Q.has('long')) document.body.classList.add('long');
+
+  // --- Icones -----------------------------------------------------------------
+  function svg(d, s, extra) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || '') + '>' + d + '</svg>'; }
+  var I = {
+    flamme: function (s) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="#FC7243" aria-hidden="true"><path d="M12 2c1 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.6 2.2 3 .2-3.1-.6-5.6.3-8.5z"/></svg>'; },
+    chevron: function (s) { return svg('<polyline points="9 6 15 12 9 18"/>', s || 16); },
+    check: function (s) { return svg('<polyline points="5 12.5 10 17 19 7"/>', s || 14, ' stroke-width="3"'); },
+    calendrier: function (s) { return svg('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><line x1="3.5" y1="10" x2="20.5" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/>', s || 22); },
+    accueil: function () { return svg('<path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z"/>', 22); },
+    graphe: function () { return svg('<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="12" cy="6" r="2.5"/><line x1="7.3" y1="15.9" x2="10.8" y2="8.2"/><line x1="16.7" y1="15.9" x2="13.2" y2="8.2"/>', 22); },
+    cartable: function () { return svg('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>', 22); },
+    profil: function () { return svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/>', 22); },
+    cible: function (s) { return svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>', s || 16); },
+    crayon: function (s) { return svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><line x1="13.5" y1="6.5" x2="17.5" y2="10.5"/>', s || 16); },
+    bulle: function (s) { return svg('<path d="M4 5h16v11H9l-5 4z"/>', s || 16); }
+  };
+  function logo(s) { return window.LOGO ? '<img src="' + window.LOGO + '" width="' + s + '" height="' + s + '" alt="">' : ''; }
+
+  // --- Donnees ----------------------------------------------------------------
+  function J(jour, num, type, min, detail, extra) { return { jour: jour, num: num, type: type, min: min, detail: detail, extra: extra || null }; }
+  var DOMAINES = [
+    ['Numération', 30, 33, '#2B8FE0'], ['Calcul numérique', 27, 39, '#2F5BD8'], ['Fractions', 14, 26, '#7048E8'],
+    ['Nombres décimaux', 18, 20, '#0FA3B1'], ['Proportionnalité', 12, 24, '#F07B2B'], ['Algèbre', 6, 19, '#A142D9'],
+    ['Espace et géométrie', 31, 54, '#E5484D'], ['Fonctions', 1, 7, '#D6409F'], ['Statistiques', 9, 17, '#6FA319'],
+    ['Probabilités', 4, 12, '#A0673A'], ['Grandeurs et mesures', 25, 37, '#C99A06']
+  ];
+  var REPOS = function (j, n, nom) { return J(j, n, 'repos', null, nom + ' : repos.'); };
+  var SEMAINE2 = { titre: 'Semaine prochaine', jours: [
+    J('lun.', '16', 'avenir', '20 min', 'Lundi 16 : séance prévue, 20 min environ.'), REPOS('mar.', '17', 'Mardi 17'),
+    J('mer.', '18', 'avenir', '20 min', 'Mercredi 18 : séance prévue, 20 min environ.'), REPOS('jeu.', '19', 'Jeudi 19'),
+    REPOS('ven.', '20', 'Vendredi 20'), J('sam.', '21', 'avenir', '20 min', 'Samedi 21 : séance prévue, 20 min environ.'), REPOS('dim.', '22', 'Dimanche 22')
+  ] };
+  var PROF_SUIVI = function (objectif) {
+    return { type: 'suivi', nom: 'M. Martin', init: 'MM', depuis: 'Te suit depuis le 20 octobre', objectif: objectif,
+      devoir: { texte: 'Simplifier une fraction', pour: 'pour jeudi 12' },
+      message: { quand: 'samedi 7', texte: 'Bravo pour ton test. Mardi, on reprend les fractions égales ensemble.' } };
+  };
+  var COURS_RESERVE = { jour: 'MAR.', num: '10', titre: 'Mardi 10, 17 h', sous: 'Fractions avec M. Martin, 1 h 30' };
+  var CHEMIN_DEBLOQUER = { titre: 'Mon chemin', marches: [
+    { nom: 'Développer une expression', etat: 'cible', pourquoi: 'Ce que demande ta classe.' },
+    { nom: 'Distributivité', etat: 'faire', pourquoi: 'Pour développer une expression, il faut d’abord celle-ci.' },
+    { nom: 'Priorités de calcul', etat: 'racine', pourquoi: 'Pour la distributivité, il faut d’abord celle-ci.' }
+  ] };
+  var REV_DEBLOQUER = { mode: 'debloquer', etiquette: 'À débloquer', titre: 'Priorités de calcul', sous: 'Tu en as besoin pour : développer une expression.',
+    etapes: ['cours', 'faire', 'faire'], etapesTexte: 'Étape 1 sur 3 avant ce que demande ta classe', autre: 'Puis 2 autres', go: 'Go', goPlein: true, ajout: true };
+
+  var DATA = {
+    controle: {
+      libelle: 'Contrôle vendredi',
+      semaineTxt: '0 sur 3 cette semaine',
+      tel: [
+        J('mer.', '4', 'fait', null, 'Mercredi 4 : 18 min, 6 exercices.'),
+        J('sam.', '7', 'fait', null, 'Samedi 7 : 14 min, le test de ton contrôle (15 questions).'),
+        J('lun.', '9', 'auj', '20 min', 'Aujourd’hui : 2 rappels, la leçon Fractions égales, 3 défis, 6 exercices. 20 min environ.'),
+        J('mer.', '11', 'avenir', '30 min', 'Mercredi 11 : contrôle blanc, 2 grands problèmes. 30 min environ.'),
+        J('ven.', '13', 'controle', null, 'Vendredi 13 : ton contrôle de Fractions.')
+      ],
+      semaines: [{ titre: 'Cette semaine', jours: [
+        J('lun.', '9', 'auj', '20 min', 'Aujourd’hui : 2 rappels, la leçon Fractions égales, 3 défis, 6 exercices. 20 min environ.'),
+        J('mar.', '10', 'repos', null, 'Mardi 10 : repos.', { cours: '17 h', txt: 'Ton cours avec M. Martin à 17 h.' }),
+        J('mer.', '11', 'avenir', '30 min', 'Mercredi 11 : contrôle blanc, 2 grands problèmes. 30 min environ.'),
+        J('jeu.', '12', 'repos', null, 'Jeudi 12 : repos.', { devoir: true, txt: 'Le devoir de M. Martin est pour ce jour.' }),
+        J('ven.', '13', 'controle', null, 'Vendredi 13 : ton contrôle de Fractions.'),
+        J('sam.', '14', 'avenir', '20 min', 'Samedi 14 : retour à ce qui reste à débloquer. 20 min environ.'),
+        REPOS('dim.', '15', 'Dimanche 15')
+      ] }, SEMAINE2],
+      rev: { mode: 'controle', etiquette: 'Mon contrôle', titre: 'Fractions, vendredi 13', sous: 'Dans 4 jours. 2 notions à débloquer avant.',
+        etapes: ['pret', 'cours', 'faire'], etapesTexte: '1 chapitre prêt sur 3', go: 'Go', goPlein: true },
+      seance: { duree: '20 min environ', items: [
+        { court: 'Rappel', quoi: 'Un rappel', sur: 'Priorités de calcul' },
+        { court: 'Rappel', quoi: 'Un rappel', sur: 'Nombres relatifs : addition' },
+        { court: 'Leçon', quoi: 'La leçon', sur: 'Fractions égales' },
+        { court: 'Défis', quoi: 'Les cartes défi', sur: 'Fractions égales, 3 cartes' },
+        { court: 'Exercices', quoi: 'Les exercices', sur: 'Fractions égales, 6 exercices' }
+      ] },
+      semaine7: { cette: { jours: 2, exos: 27, justes: 21, acquises: 1, defis: 9 }, avant: { jours: 3, exos: 35, justes: 24, acquises: 2, defis: 6 },
+        niveaux: [['Fractions égales', 2], ['Simplifier une fraction', 3], ['Priorités de calcul', 4], ['Comparer des fractions', 1]] },
+      cours: { reserve: COURS_RESERVE, libres: [
+        { quand: 'Jeu. 12, 18 h', quoi: 'Fractions, Mme Diallo', places: '1 place' },
+        { quand: 'Mar. 17, 17 h', quoi: 'Fractions, M. Martin', places: '2 places' },
+        { quand: 'Sam. 21, 10 h', quoi: 'Calcul, Mme Diallo', places: '3 places' }
+      ] },
+      prof: PROF_SUIVI({ texte: 'Être prête pour le contrôle de Fractions', echeance: 'jusqu’au 13 novembre' }),
+      chemin: { titre: 'Le chemin de mon contrôle', marches: [
+        { nom: 'Ton contrôle : Fractions', etat: 'cible', pourquoi: 'Le vendredi 13.' },
+        { nom: 'Comparer des fractions', etat: 'faire', pourquoi: 'Demandée par ton contrôle.' },
+        { nom: 'Simplifier une fraction', etat: 'faire', pourquoi: 'Demandée par ton contrôle.' },
+        { nom: 'Fractions égales', etat: 'cours', pourquoi: 'Acquise : une révision suffit.' }
+      ] }
+    },
+    sans: {
+      libelle: 'Sans contrôle',
+      semaineTxt: '0 sur 3 cette semaine',
+      tel: [
+        J('mer.', '4', 'fait', null, 'Mercredi 4 : 18 min, la leçon Priorités de calcul, 6 exercices.'),
+        J('sam.', '7', 'fait', null, 'Samedi 7 : 20 min, 3 rappels, 6 exercices.'),
+        J('lun.', '9', 'auj', '20 min', 'Aujourd’hui : 2 rappels, 3 défis, 6 exercices sur les priorités de calcul. 20 min environ.'),
+        J('mer.', '11', 'avenir', '20 min', 'Mercredi 11 : séance prévue, 20 min environ.'),
+        J('sam.', '14', 'avenir', '15 min', 'Samedi 14 : séance prévue, 15 min environ.')
+      ],
+      semaines: [{ titre: 'Cette semaine', jours: [
+        J('lun.', '9', 'auj', '20 min', 'Aujourd’hui : 2 rappels, 3 défis, 6 exercices sur les priorités de calcul. 20 min environ.'),
+        J('mar.', '10', 'repos', null, 'Mardi 10 : repos.', { cours: '17 h', txt: 'Ton cours avec M. Martin à 17 h.' }),
+        J('mer.', '11', 'avenir', '20 min', 'Mercredi 11 : séance prévue, 20 min environ.'),
+        J('jeu.', '12', 'repos', null, 'Jeudi 12 : repos.', { devoir: true, txt: 'Le devoir de M. Martin est pour ce jour.' }),
+        REPOS('ven.', '13', 'Vendredi 13'),
+        J('sam.', '14', 'avenir', '15 min', 'Samedi 14 : séance prévue, 15 min environ.'),
+        REPOS('dim.', '15', 'Dimanche 15')
+      ] }, SEMAINE2],
+      rev: REV_DEBLOQUER,
+      seance: { duree: '20 min environ', items: [
+        { court: 'Rappel', quoi: 'Un rappel', sur: 'Fractions égales' },
+        { court: 'Rappel', quoi: 'Un rappel', sur: 'Nombres relatifs : addition' },
+        { court: 'Défis', quoi: 'Les cartes défi', sur: 'Priorités de calcul, 3 cartes' },
+        { court: 'Exercices', quoi: 'Les exercices', sur: 'Priorités de calcul, 6 exercices' }
+      ] },
+      semaine7: { cette: { jours: 2, exos: 24, justes: 17, acquises: 1, defis: 7 }, avant: { jours: 3, exos: 31, justes: 22, acquises: 0, defis: 5 },
+        niveaux: [['Priorités de calcul', 1], ['Nombres relatifs : addition', 3], ['Fractions égales', 4], ['Distributivité', 0]] },
+      cours: { reserve: COURS_RESERVE, libres: [
+        { quand: 'Mer. 11, 17 h', quoi: 'Calcul, Mme Diallo', places: '2 places' },
+        { quand: 'Sam. 14, 10 h', quoi: 'Calcul, M. Martin', places: '1 place' },
+        { quand: 'Mar. 17, 17 h', quoi: 'Algèbre, M. Martin', places: '3 places' }
+      ] },
+      prof: PROF_SUIVI({ texte: 'Les priorités de calcul sans erreur', echeance: 'jusqu’au 30 novembre' }),
+      chemin: CHEMIN_DEBLOQUER
+    },
+    fait: {
+      libelle: 'Séance faite',
+      semaineTxt: '1 sur 3 cette semaine',
+      tel: [
+        J('mer.', '4', 'fait', null, 'Mercredi 4 : 18 min, la leçon Priorités de calcul, 6 exercices.'),
+        J('sam.', '7', 'fait', null, 'Samedi 7 : 20 min, 3 rappels, 6 exercices.'),
+        J('lun.', '9', 'aujfait', null, 'Aujourd’hui : 19 min, 2 rappels, 3 défis, 6 exercices.'),
+        J('mer.', '11', 'avenir', '20 min', 'Mercredi 11 : séance prévue, 20 min environ.'),
+        J('sam.', '14', 'avenir', '20 min', 'Samedi 14 : séance prévue, 20 min environ.')
+      ],
+      semaines: [{ titre: 'Cette semaine', jours: [
+        J('lun.', '9', 'aujfait', null, 'Aujourd’hui : 19 min, 2 rappels, 3 défis, 6 exercices.'),
+        J('mar.', '10', 'repos', null, 'Mardi 10 : repos.', { cours: '17 h', txt: 'Ton cours avec M. Martin à 17 h.' }),
+        J('mer.', '11', 'avenir', '20 min', 'Mercredi 11 : séance prévue, 20 min environ.'),
+        J('jeu.', '12', 'repos', null, 'Jeudi 12 : repos.', { devoir: true, txt: 'Le devoir de M. Martin est pour ce jour.' }),
+        REPOS('ven.', '13', 'Vendredi 13'),
+        J('sam.', '14', 'avenir', '20 min', 'Samedi 14 : séance prévue, 20 min environ.'),
+        REPOS('dim.', '15', 'Dimanche 15')
+      ] }, SEMAINE2],
+      rev: { mode: 'fait', etiquette: 'Séance faite', titre: 'C’est fait pour aujourd’hui', sous: 'Prochaine séance mercredi 11, 20 min environ.', go: 'Continuer quand même', goPlein: false },
+      seance: { duree: 'Faite en 19 min', toutFait: true, items: [
+        { court: 'Rappel', quoi: 'Un rappel', sur: 'Fractions égales', fait: true },
+        { court: 'Rappel', quoi: 'Un rappel', sur: 'Nombres relatifs : addition', fait: true },
+        { court: 'Défis', quoi: 'Les cartes défi', sur: 'Priorités de calcul, 3 cartes', fait: true },
+        { court: 'Exercices', quoi: 'Les exercices', sur: 'Priorités de calcul, 6 exercices', fait: true }
+      ] },
+      semaine7: { cette: { jours: 3, exos: 30, justes: 23, acquises: 1, defis: 10 }, avant: { jours: 3, exos: 31, justes: 22, acquises: 0, defis: 5 },
+        niveaux: [['Priorités de calcul', 2], ['Nombres relatifs : addition', 3], ['Fractions égales', 4], ['Distributivité', 0]] },
+      cours: 'sans',
+      prof: PROF_SUIVI({ texte: 'Les priorités de calcul sans erreur', echeance: 'jusqu’au 30 novembre' }),
+      chemin: CHEMIN_DEBLOQUER
+    },
+    nouveau: {
+      libelle: 'Premier jour',
+      semaineTxt: 'Ta première flamme t’attend',
+      tel: [
+        J('lun.', '9', 'auj', '15 min', 'Aujourd’hui : la leçon Priorités de calcul, 3 défis, 6 exercices. 15 min environ.'),
+        J('mer.', '11', 'avenir', '15 min', 'Mercredi 11 : séance prévue, 15 min environ.'),
+        J('sam.', '14', 'avenir', '15 min', 'Samedi 14 : séance prévue, 15 min environ.')
+      ],
+      semaines: [{ titre: 'Cette semaine', jours: [
+        J('lun.', '9', 'auj', '15 min', 'Aujourd’hui : la leçon Priorités de calcul, 3 défis, 6 exercices. 15 min environ.'),
+        REPOS('mar.', '10', 'Mardi 10'),
+        J('mer.', '11', 'avenir', '15 min', 'Mercredi 11 : séance prévue, 15 min environ.'),
+        REPOS('jeu.', '12', 'Jeudi 12'), REPOS('ven.', '13', 'Vendredi 13'),
+        J('sam.', '14', 'avenir', '15 min', 'Samedi 14 : séance prévue, 15 min environ.'),
+        REPOS('dim.', '15', 'Dimanche 15')
+      ] }, SEMAINE2],
+      rev: REV_DEBLOQUER,
+      seance: { duree: '15 min environ', items: [
+        { court: 'Leçon', quoi: 'La leçon', sur: 'Priorités de calcul' },
+        { court: 'Défis', quoi: 'Les cartes défi', sur: 'Priorités de calcul, 3 cartes' },
+        { court: 'Exercices', quoi: 'Les exercices', sur: 'Priorités de calcul, 6 exercices' }
+      ] },
+      semaine7: null,
+      cours: { reserve: null, libres: [
+        { quand: 'Mer. 11, 17 h', quoi: 'Calcul, Mme Diallo', places: '2 places' },
+        { quand: 'Sam. 14, 10 h', quoi: 'Calcul, M. Martin', places: '1 place' },
+        { quand: 'Mar. 17, 17 h', quoi: 'Algèbre, M. Martin', places: '3 places' }
+      ] },
+      prof: { type: 'proposition', nom: 'Mme Diallo', init: 'AD', sous: 'Professeure de maths au collège, sur Racine.' },
+      chemin: CHEMIN_DEBLOQUER,
+      domainesBas: true
+    }
+  };
+  DATA.fait.cours = DATA.sans.cours;
+  var ORDRE_ETATS = ['controle', 'sans', 'fait', 'nouveau'];
+  function D() { return DATA[S.etat] || DATA.controle; }
+
+  // Ou mene chaque bouton dans l'application (la maquette l'affiche).
+  var ARRIVEES = {
+    go: ['Go : la séance commence', '/go', 'Les étapes s’enchaînent dans l’ordre : rappels, leçon, cartes défi, exercices. « Continuer (2 sur 5) » en bas de chaque écran.'],
+    continuer: ['La séance continue', '/go', 'La journée est finie : Go propose quand même un jeu d’exercices, sans rien changer au planning.'],
+    comprendre: ['Comprendre ma révision', '/comprendre', 'Le chemin de la racine jusqu’au contrôle (ou à ce que demande ta classe), étape par étape, avec le « pourquoi » de chacune.'],
+    ajoutControle: ['Un contrôle bientôt ?', '/parcours?onglet=controle&nouveau=1', 'Le formulaire du contrôle : la date et les chapitres.'],
+    cours: ['Calendrier des cours', '/cours', 'Tous les professeurs et leurs créneaux des prochaines semaines, avec leurs filtres. Rien n’est encaissé pendant la bêta.'],
+    coursReserve: ['Ton cours de mardi 10, 17 h', '/cours', 'Le cours réservé : le professeur, la notion préparée, et le bouton « Rejoindre » qui s’ouvre 30 minutes avant.'],
+    creneau: ['Réserver ce créneau', '/cours', 'Le calendrier s’ouvre sur ce jour, le créneau choisi : on le réserve en un geste.'],
+    profs: ['Ajouter un prof tuteur', '/profs', 'L’annuaire des professeurs : demander un suivi.'],
+    profil: ['Mes progrès', '/profil', 'Séances tenues, réussite par type, Mon mois, contrôles passés : toutes les statistiques sont dans Profil.'],
+    competence: ['La fiche de la compétence', '/graphe/:domaine', 'Le graphe du domaine, la compétence ouverte : son niveau sur 5, son chemin, sa leçon, ses exercices.'],
+    suivi: ['Mon suivi avec M. Martin', '/suivi/:id', 'Le fil de messages, le devoir et l’objectif fixé par le professeur.'],
+    devoir: ['Le devoir de M. Martin', '/exercice/:competence', 'Les exercices de la compétence donnée en devoir. Go les fait aussi, dans la séance.'],
+    mesProfs: ['La proposition de Mme Diallo', '/mes-profs', 'Accepter ou refuser son suivi. Avant 15 ans, ton parent est prévenu.'],
+    graphe: ['Graphe', '/graphe', 'Le graphe par domaine, ouvert sur la priorité du jour.'],
+    cartable: ['Cartable', '/cartable', 'La bibliothèque : leçons, exercices, défis, grands problèmes.'],
+    calendrierOnglet: ['Calendrier', '/cours', 'L’onglet des cours avec un professeur (ordinateur, collège).'],
+    profilOnglet: ['Mon profil', '/profil', 'Mes progrès et mes réglages.']
+  };
+
+  // --- Bandeaux existants -----------------------------------------------------
+  function selDefaut(liste) {
+    for (var i = 0; i < liste.length; i++) if (liste[i].type === 'auj' || liste[i].type === 'aujfait') return i;
+    for (i = 0; i < liste.length; i++) if (liste[i].type === 'avenir') return i;
+    return 0;
+  }
+  function contenuJour(c, grand) {
+    var auj = c.type === 'auj' || c.type === 'aujfait';
+    var x = '';
+    if (c.type === 'fait' || c.type === 'aujfait') x = I.flamme(14);
+    else if (c.type === 'manque') x = '<span class="x">raté</span>';
+    else if ((c.type === 'avenir' || c.type === 'auj') && c.min) x = '<span class="x">' + c.min + '</span>';
+    else if (c.type === 'controle') x = '<span class="x">' + (grand ? 'Contrôle' : '◎') + '</span>';
+    else if (c.type === 'repos') x = '<span class="x" style="font-weight:500">repos</span>';
+    return '<span class="j">' + (auj && !grand ? 'auj.' : c.jour) + '</span><span class="n">' + c.num + '</span>' + x;
+  }
+  function planningTel(d) {
+    var sel = S.jour === null || S.jour >= d.tel.length ? selDefaut(d.tel) : S.jour;
+    return '<section class="carte bloc" aria-label="Mon planning"><div class="tete"><h2>Mon planning</h2><span class="pastille-flamme">' + I.flamme(13) + d.semaineTxt + '</span></div>' +
+      '<div class="jours">' + d.tel.map(function (c, i) {
+        return '<button type="button" class="jour k-' + c.type + (i === sel ? ' sel' : '') + '" data-act="jour:' + i + '" aria-pressed="' + (i === sel) + '" aria-label="' + c.detail + '">' + contenuJour(c) + '</button>';
+      }).join('') + '</div><p class="detail" aria-live="polite">' + d.tel[sel].detail + '</p></section>';
+  }
+  function planningOrd(d, unifie) {
+    var tous = [];
+    d.semaines.forEach(function (s) { s.jours.forEach(function (j) { tous.push(j); }); });
+    var cle = S.jourOrd === null ? selDefaut(tous) : S.jourOrd;
+    var choisi = tous[cle] || tous[0];
+    var k = 0;
+    var detail = choisi.detail + (unifie && choisi.extra ? ' ' + choisi.extra.txt : '');
+    return '<section class="carte bloc' + (unifie ? ' unifie' : '') + '" aria-label="Mon planning"><div class="tete"><h2>' + (unifie ? 'Mon planning, mes cours et mes devoirs' : 'Mon planning') + '</h2><span class="pastille-flamme">' + I.flamme(13) + d.semaineTxt + '</span></div>' +
+      d.semaines.map(function (s) {
+        return '<div class="semaine-ord"><span class="petit-titre">' + s.titre + '</span><div class="grille7">' + s.jours.map(function (j) {
+          var i = k++;
+          var marques = '';
+          if (unifie && j.extra) marques = '<span class="marques">' + (j.extra.cours ? '<span class="marque-cours">Cours ' + j.extra.cours + '</span>' : '') + (j.extra.devoir ? '<span class="marque-devoir">Devoir</span>' : '') + '</span>';
+          return '<button type="button" class="jour k-' + j.type + (i === cle ? ' sel' : '') + '" data-act="jourOrd:' + i + '" aria-pressed="' + (i === cle) + '" aria-label="' + j.detail + '">' + contenuJour(j, true) + marques + '</button>';
+        }).join('') + '</div></div>';
+      }).join('') +
+      '<p class="detail" aria-live="polite">' + detail + '</p>' +
+      (unifie ? '<div class="legende"><span><i style="background:var(--accent-50);border:1px solid var(--accent-200)"></i>aujourd’hui</span><span><i style="background:var(--flamme-50)"></i>séance faite</span><span><i style="background:var(--hero)"></i>contrôle</span><span><i style="background:var(--ink-soft)"></i>cours réservé</span><span><i style="background:var(--accent-100)"></i>devoir à rendre</span></div>' : '') +
+      '</section>';
+  }
+  function revision(d, grand) {
+    var r = d.rev;
+    var go = r.mode === 'fait' ? 'continuer' : 'go';
+    return '<section class="carte bloc revision m-' + r.mode + (grand ? ' grand' : '') + '" aria-label="Ma révision">' +
+      '<div class="tete"><span class="etiquette">' + r.etiquette + '</span>' + (r.autre ? '<span class="meta">' + r.autre + '</span>' : '') + '</div>' +
+      '<h2 class="titre">' + r.titre + '</h2><p class="sous">' + r.sous + '</p>' +
+      (r.etapes ? '<div style="display:flex;flex-direction:column;gap:5px' + (grand ? ';max-width:420px' : '') + '"><span class="etapes-txt">' + r.etapesTexte + '</span><div class="barres" aria-hidden="true">' + r.etapes.map(function (e) { return '<span class="' + e + '"></span>'; }).join('') + '</div></div>' : '') +
+      '<div class="duo"><button type="button" class="btn-doux" data-go="comprendre">Comprendre ma révision</button>' +
+      '<button type="button" class="btn-plein' + (r.goPlein ? '' : ' btn-contour') + '" style="font-size:' + (r.go.length > 4 ? '14px' : '18px') + '" data-go="' + go + '">' + r.go + '</button></div>' +
+      (r.ajout ? '<button type="button" class="ajout" data-go="ajoutControle"><span>Un contrôle bientôt ? Ajoute-le</span>' + I.chevron(16) + '</button>' : '') +
+      '</section>';
+  }
+  function reserverLigne(d) {
+    var sous = d.cours && d.cours.reserve ? 'Prochain cours : mardi 10, 17 h' : 'Créneaux des prochaines semaines, ajouter un prof';
+    return '<button type="button" class="carte ligne-cours" data-go="cours"><span style="color:var(--accent)">' + I.calendrier(22) + '</span><span class="txt"><b>Réserver un cours</b><small>' + sous + '</small></span><span style="color:var(--ink-muted)">' + I.chevron(16) + '</span></button>';
+  }
+  var STYLE_MARCHE = {
+    racine: ['background:var(--flamme)', 'background:var(--flamme-50);color:var(--ink)', 'ta racine'],
+    cours: ['background:var(--progress)', 'background:var(--progress-50);color:var(--progress-700)', 'en cours'],
+    faire: ['background:var(--surface);border:3px solid var(--locked)', 'background:var(--muted);color:var(--ink-soft)', 'à faire'],
+    acquis: ['background:var(--mastered)', 'background:var(--mastered-50);color:var(--mastered-700)', 'acquis'],
+    cible: ['background:var(--accent)', 'background:var(--accent);color:#fff', 'le but']
+  };
+  function chemin(d) {
+    var c = d.chemin;
+    return '<section class="carte bloc" aria-label="' + c.titre + '"><div class="tete"><h2>' + c.titre + '</h2></div><ol class="chemin">' + c.marches.map(function (m, i) {
+      var s = STYLE_MARCHE[m.etat];
+      return '<li><div class="rail"><span class="pt" style="' + s[0] + '"></span>' + (i < c.marches.length - 1 ? '<span class="trait"></span>' : '') + '</div><div class="corps"><span><b>' + m.nom + '</b><span class="pe" style="' + s[1] + '">' + s[2] + '</span></span><small>' + m.pourquoi + '</small></div></li>';
+    }).join('') + '</ol><button type="button" class="btn-doux" data-go="comprendre">Voir le chemin en grand</button></section>';
+  }
+  function domaines(d) {
+    var tot = 0, acq = 0;
+    var lignes = DOMAINES.map(function (x) {
+      var m = d.domainesBas ? Math.round(x[1] * 0.55) : x[1];
+      tot += x[2]; acq += m;
+      return '<li class="dom"><span class="nom">' + x[0] + '</span><span class="barre"><span style="width:' + Math.round(m / x[2] * 100) + '%;background:' + x[3] + '"></span></span><span class="ct">' + m + ' / ' + x[2] + '</span></li>';
+    }).join('');
+    return '<section class="carte bloc" aria-label="Mes domaines"><div class="tete"><h2>Mes domaines jusqu’à la 4<sup>e</sup></h2><span class="meta">' + acq + ' sur ' + tot + '</span></div><ul style="display:flex;flex-direction:column;gap:7px">' + lignes + '</ul><button type="button" class="mini" style="margin:0;align-self:flex-start" data-go="graphe">Voir le graphe ' + I.chevron(14) + '</button></section>';
+  }
+
+  // --- Nouveaux bandeaux --------------------------------------------------------
+  function infosSeance(d) {
+    var s = d.seance, n = s.items.length, faites = 0, prochaine = -1;
+    s.items.forEach(function (it, i) { if (it.fait) faites++; else if (prochaine < 0) prochaine = i; });
+    return { s: s, n: n, faites: faites, prochaine: prochaine };
+  }
+  function seanceTel(d, large) {
+    var x = infosSeance(d);
+    var sel = S.etape === null || S.etape >= x.n ? (x.prochaine < 0 ? x.n - 1 : x.prochaine) : S.etape;
+    var it = x.s.items[sel];
+    var detail = it.quoi + ', ' + it.sur.charAt(0).toLowerCase() + it.sur.slice(1) + (it.fait ? ' : fait.' : sel === x.prochaine ? ' : c’est la prochaine étape.' : ' : ensuite.');
+    var meta = x.s.toutFait ? x.s.duree : (x.faites > 0 ? x.faites + ' sur ' + x.n + ', ' : x.n + ' étapes, ') + x.s.duree;
+    return '<section class="carte bloc" aria-label="Ma séance d’aujourd’hui"><div class="tete"><h2>Ma séance d’aujourd’hui</h2><span class="meta">' + meta + '</span></div>' +
+      '<div class="pas-rangee">' + x.s.items.map(function (p, i) {
+        var cls = p.fait ? ' fait' : i === x.prochaine ? ' suivant' : '';
+        return '<button type="button" class="pas' + cls + (i === sel ? ' sel' : '') + '" data-act="etape:' + i + '" aria-pressed="' + (i === sel) + '" aria-label="' + p.quoi + ', ' + p.sur + '"><span class="rond">' + (p.fait ? I.check(13) : i + 1) + '</span><span class="lib">' + (large ? p.quoi : p.court) + '</span></button>';
+      }).join('') + '</div><p class="detail" aria-live="polite">' + detail + '</p></section>';
+  }
+  function seanceListe(d) {
+    var x = infosSeance(d);
+    var meta = x.s.toutFait ? x.s.duree : x.s.duree;
+    return '<section class="carte bloc" aria-label="Ma séance d’aujourd’hui"><div class="tete"><h2>Ma séance d’aujourd’hui</h2><span class="meta">' + meta + '</span></div>' +
+      '<div class="jauge" aria-hidden="true">' + x.s.items.map(function (p) { return '<span class="' + (p.fait ? 'f' : '') + '"></span>'; }).join('') + '</div>' +
+      '<ol class="liste-etapes">' + x.s.items.map(function (p, i) {
+        var cls = p.fait ? 'fait' : i === x.prochaine ? 'suivant' : '';
+        return '<li class="' + cls + '"><span class="rond">' + (p.fait ? I.check(13) : i + 1) + '</span><span class="txt"><b>' + p.quoi + '</b><small>' + p.sur + '</small></span>' + (i === x.prochaine ? '<span class="maintenant">' + (x.faites ? 'la suite' : 'pour commencer') + '</span>' : '') + '</li>';
+      }).join('') + '</ol>' +
+      '<p class="note-bas">' + (x.s.toutFait ? 'Tout est fait pour aujourd’hui. Ce que tu as appris revient de plus en plus espacé : c’est ce qui le fait tenir.' : 'Go enchaîne ces étapes dans cet ordre. Trois rappels au plus par séance : les autres attendent, sans rien perdre.') + '</p></section>';
+  }
+  function pts(n) {
+    var h = '';
+    for (var i = 1; i <= 5; i++) h += '<i class="' + (i <= n ? 'on' : '') + '"></i>';
+    return '<span class="pts' + (n >= 4 ? ' acq' : '') + '" aria-hidden="true">' + h + '</span>';
+  }
+  function semaineBloc(d, ord) {
+    var w = d.semaine7;
+    if (!w) return '';
+    var c = S.avant ? w.avant : w.cette;
+    var titre = S.avant ? 'Les 7 jours d’avant' : 'Mes 7 derniers jours';
+    var bascule = '<button type="button" class="mini" data-act="avant">' + (S.avant ? 'Ces 7 jours-ci' : 'Les 7 jours d’avant') + '</button>';
+    var lien = '<button type="button" class="mini" data-go="profil">Mes progrès ' + I.chevron(14) + '</button>';
+    var chiffres = ord
+      ? '<div class="chiffres quatre"><div><b>' + c.jours + '</b><span>jours de travail</span></div><div><b>' + c.exos + '</b><span>exercices, dont ' + c.justes + ' justes</span></div><div><b>' + c.acquises + '</b><span>' + (c.acquises > 1 ? 'compétences acquises ou confirmées' : 'compétence acquise ou confirmée') + '</span></div><div><b>' + c.defis + '</b><span>cartes défi revues</span></div></div>'
+      : '<div class="chiffres"><div><b>' + c.jours + '</b><span>jours de travail</span></div><div><b>' + c.exos + '</b><span>exercices, ' + c.justes + ' justes</span></div><div><b>' + c.acquises + '</b><span>' + (c.acquises > 1 ? 'acquises' : 'acquise') + ' ou confirmée' + (c.acquises > 1 ? 's' : '') + '</span></div></div>';
+    var niv = w.niveaux.slice(0, ord ? 4 : 2).map(function (n) {
+      var inner = '<span class="nom">' + n[0] + '</span>' + pts(n[1]) + '<span class="sur5">' + n[1] + ' sur 5</span>';
+      return ord ? '<button type="button" class="niv" data-go="competence" aria-label="' + n[0] + ', niveau ' + n[1] + ' sur 5">' + inner + '</button>' : '<div class="niv">' + inner + '</div>';
+    }).join('');
+    return '<section class="carte bloc" aria-label="' + titre + '"><div class="tete"><h2>' + titre + '</h2>' + (ord ? '<span class="liens">' + bascule + lien + '</span>' : lien) + '</div>' + chiffres +
+      '<div class="niveaux"><span class="petit-titre">Tes niveaux aujourd’hui, sur ce que tu as travaillé</span>' + niv + '</div>' +
+      '</section>';
+  }
+  function coursBloc(d, ord, trois) {
+    var c = d.cours;
+    var nb = ord ? 3 : (c.reserve ? 1 : 2);
+    var reserve = c.reserve ? '<button type="button" class="reserve" data-go="coursReserve"><span class="date-bloc"><small>' + c.reserve.jour + '</small><b>' + c.reserve.num + '</b></span><span class="txt"><b>' + c.reserve.titre + '</b><small>' + c.reserve.sous + '</small></span><span style="color:var(--ink-muted)">' + I.chevron(16) + '</span></button>' : '';
+    var libres = '<span class="petit-titre">Places libres dans tes domaines à travailler</span><div class="creneaux' + (trois ? ' trois' : '') + '">' + c.libres.slice(0, nb).map(function (l) {
+      return '<button type="button" class="creneau" data-go="creneau"><span class="txt"><b>' + l.quand + '</b><small>' + l.quoi + '</small></span><span class="places">' + l.places + '</span></button>';
+    }).join('') + '</div>';
+    var pied = ord
+      ? '<div class="liens"><button type="button" class="mini" data-go="cours">Tout le calendrier ' + I.chevron(14) + '</button><button type="button" class="mini" data-go="profs">Ajouter un prof tuteur ' + I.chevron(14) + '</button></div><p class="note-bas">Rien n’est encaissé pendant la bêta.</p>'
+      : '<p class="note-bas">Rien n’est encaissé pendant la bêta.</p>';
+    return '<section class="carte bloc" aria-label="Mes cours"><div class="tete"><h2>Mes cours</h2><button type="button" class="mini" data-go="cours">Calendrier ' + I.chevron(14) + '</button></div>' +
+      (c.reserve ? (ord ? '<span class="petit-titre">Réservé</span>' : '') + reserve : '') + libres + pied + '</section>';
+  }
+  function profBloc(d, ord) {
+    var p = d.prof;
+    if (!p) return '';
+    if (p.type === 'proposition') {
+      return '<section class="carte bloc" aria-label="Une proposition de suivi"><div class="prof-haut"><span class="avatar">' + p.init + '</span><span class="txt"><h2>' + p.nom + ' te propose de te suivre</h2><small>' + p.sous + '</small></span><button type="button" class="btn-ecrire" data-go="mesProfs">Voir</button></div></section>';
+    }
+    return '<section class="carte bloc" aria-label="Mon prof"><div class="prof-haut"><span class="avatar">' + p.init + '</span><span class="txt"><h2>' + p.nom + '</h2><small>' + p.depuis + '</small></span><button type="button" class="btn-ecrire" data-go="suivi">Écrire</button></div>' +
+      '<div class="objectif"><span style="color:var(--accent)">' + I.cible(16) + '</span><span><b>Objectif</b> ' + p.objectif.echeance + ' : ' + p.objectif.texte + '.</span></div>' +
+      '<button type="button" class="devoir" data-go="devoir"><span style="color:var(--accent-700)">' + I.crayon(16) + '</span><span class="txt">Devoir ' + p.devoir.pour + ' : <b>' + p.devoir.texte + '</b></span><span class="pill-afaire">à faire</span></button>' +
+      '<button type="button" class="message-btn" data-act="msg" aria-expanded="' + S.msg + '"><span style="display:flex;align-items:center;gap:8px">' + I.bulle(16) + 'Dernier message, ' + p.message.quand + '</span><span style="transform:rotate(' + (S.msg ? 90 : 0) + 'deg);display:flex">' + I.chevron(16) + '</span></button>' +
+      (S.msg ? '<p class="message">« ' + p.message.texte + ' »</p>' : '') + '</section>';
+  }
+
+  var BLOCS = {
+    planning: planningTel, revision: function (d) { return revision(d, false); }, reserver: reserverLigne,
+    seance: function (d) { return seanceTel(d, false); }, semaine: function (d) { return semaineBloc(d, false); },
+    cours: function (d) { return coursBloc(d, false); }, prof: function (d) { return profBloc(d, false); },
+    planningOrd: function (d) { return planningOrd(d, false); }, planningUnifie: function (d) { return planningOrd(d, true); },
+    revisionGrand: function (d) { return revision(d, true); }, seanceListe: seanceListe, seanceLarge: function (d) { return seanceTel(d, true); },
+    semaineOrd: function (d) { return semaineBloc(d, true); }, coursOrd: function (d) { return coursBloc(d, true, false); },
+    coursOrdLarge: function (d) { return coursBloc(d, true, true); }, profOrd: function (d) { return profBloc(d, true); },
+    chemin: chemin, domaines: domaines
+  };
+  var NOMS_BLOCS = { semaine: 'Ma semaine', semaineOrd: 'Ma semaine', prof: 'Mon prof', profOrd: 'Mon prof', cours: 'Mes cours' };
+  var CACHES = {
+    semaine: 'aucune séance ces 7 jours-ci ni les 7 d’avant : rien à compter, le bandeau ne s’affiche pas (pas de « 0 » qui décourage).',
+    prof: 'aucun suivi ni proposition de professeur : le bandeau ne s’affiche pas.'
+  };
+
+  // --- Ecrans -------------------------------------------------------------------
+  function feuille() {
+    if (!S.arrivee) return '';
+    var a = ARRIVEES[S.arrivee];
+    return '<div class="voile" data-act="fermer"><div class="feuille" role="dialog" aria-modal="true" aria-label="' + a[0] + '" data-stop><span class="route">' + a[1] + '</span><h2>' + a[0] + '</h2><p>' + a[2] + '</p><p style="font-size:12.5px">Dans la maquette, ce bouton s’arrête ici ; dans l’application, il ouvre cet écran.</p><button type="button" class="btn-plein" data-act="fermer">Revenir à l’accueil</button></div></div>';
+  }
+  function ecranTel() {
+    var d = D();
+    var blocs = P.blocs.map(function (b) { return BLOCS[b](d); }).join('');
+    var nav = [['Accueil', I.accueil(), ''], ['Graphe', I.graphe(), 'graphe'], ['Cartable', I.cartable(), 'cartable'], ['Profil', I.profil(), 'profilOnglet']];
+    return '<div class="tel"><header class="tel-tete">' + logo(34) + '<span class="marque-txt">Racine</span></header><main class="tel-main"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Accueil</h1>' + blocs + '</main>' +
+      '<nav class="tel-nav" aria-label="Navigation">' + nav.map(function (n, i) { return '<button type="button" class="' + (i === 0 ? 'actif' : '') + '"' + (n[2] ? ' data-go="' + n[2] + '"' : ' aria-current="page"') + '>' + n[1] + n[0] + '</button>'; }).join('') + '</nav>' + feuille() + '</div>';
+  }
+  function ecranOrd() {
+    var d = D();
+    var onglets = [['Accueil', ''], ['Graphe', 'graphe'], ['Cartable', 'cartable'], ['Calendrier', 'calendrierOnglet'], ['Mon profil', 'profilOnglet']];
+    var tete = '<header class="ord-tete"><div class="dedans" style="max-width:' + (P.largeurTete || 1360) + 'px"><span class="gauche">' + logo(36) + '<span class="marque-txt">Racine</span></span><nav class="ord-nav" aria-label="Navigation principale">' +
+      onglets.map(function (o, i) { return '<button type="button" class="' + (i === 0 ? 'actif' : '') + '"' + (o[1] ? ' data-go="' + o[1] + '"' : ' aria-current="page"') + '>' + o[0] + '</button>'; }).join('') + '</nav></div></header>';
+    var corps = P.rangees.map(function (r) {
+      return '<div class="rangee"' + (r.style ? ' style="' + r.style + '"' : '') + '>' + r.colonnes.map(function (c) {
+        return '<div class="colonne" style="' + c.style + '">' + c.blocs.map(function (b) { return BLOCS[b](d); }).join('') + '</div>';
+      }).join('') + '</div>';
+    }).join('');
+    var bonjour = P.bonjour ? '<div class="bonjour"><h1>Bonjour Léa</h1><span>Lundi 9 novembre</span></div>' : '<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Accueil</h1>';
+    return '<div class="ord">' + tete + '<main class="ord-main" style="max-width:' + P.largeur + 'px">' + bonjour + corps + '</main>' + feuille() + '</div>';
+  }
+  function panneau() {
+    var d = D();
+    var caches = [];
+    P.blocs && P.blocs.forEach(function (b) { if (CACHES[b] && BLOCS[b](d) === '') caches.push('<b>' + NOMS_BLOCS[b] + '</b> : ' + CACHES[b]); });
+    if (P.rangees) P.rangees.forEach(function (r) { r.colonnes.forEach(function (c) { c.blocs.forEach(function (b) { var k = b.replace('Ord', ''); if (CACHES[k] && BLOCS[b](d) === '') caches.push('<b>' + NOMS_BLOCS[b] + '</b> : ' + CACHES[k]); }); }); });
+    return '<aside class="panneau' + (P.type === 'ord' ? ' tiroir' : '') + '" aria-label="À propos de cette maquette">' +
+      '<a href="index.html">← Toutes les propositions</a><h1>' + P.titre + '</h1><p>' + P.resume + '</p>' +
+      '<h3>État de l’élève</h3><div class="etats">' + ORDRE_ETATS.map(function (e) { return '<button type="button" class="' + (e === S.etat ? 'actif' : '') + '" data-act="etat:' + e + '" aria-pressed="' + (e === S.etat) + '">' + DATA[e].libelle + '</button>'; }).join('') + '</div>' +
+      (caches.length ? '<p class="cache">Dans cet état, ' + caches.join(' ; ') + '</p>' : '') +
+      '<h3>Données utilisées</h3><ul>' + P.donnees.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      (P.nouveau ? '<h3>Ce qu’il faut coder</h3><ul>' + P.nouveau.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
+      '<p style="font-size:13px;color:var(--ink-subtle)">Chaque bouton ouvre une feuille qui dit où il mène dans l’application. Les jours du planning et les étapes de la séance se touchent.</p>' +
+      '<div class="nav-props">' + (P.precedent ? '<a href="' + P.precedent[0] + '">← ' + P.precedent[1] + '</a>' : '<span></span>') + (P.suivant ? '<a href="' + P.suivant[0] + '">' + P.suivant[1] + ' →</a>' : '') + '</div></aside>';
+  }
+  function render() {
+    var app = document.getElementById('app');
+    if (P.type === 'tel') {
+      app.innerHTML = '<div class="scene"><div class="cadre">' + ecranTel() + '</div>' + panneau() + '</div>';
+    } else {
+      app.innerHTML = ecranOrd() + '<button type="button" class="bouton-maquette" data-act="panneau" aria-expanded="' + S.panneau + '">' + (S.panneau ? 'Fermer' : 'À propos de cette maquette') + '</button>' + (S.panneau ? panneau() : '');
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act],[data-go]');
+    if (!el) return;
+    var stop = e.target.closest('[data-stop]');
+    if (stop && !stop.contains(el)) return;
+    if (el.dataset.go) { S.arrivee = el.dataset.go; render(); var b = document.querySelector('.feuille .btn-plein'); if (b) b.focus(); return; }
+    var a = el.dataset.act.split(':');
+    if (a[0] === 'fermer') S.arrivee = null;
+    else if (a[0] === 'jour') S.jour = +a[1];
+    else if (a[0] === 'jourOrd') S.jourOrd = +a[1];
+    else if (a[0] === 'etape') S.etape = +a[1];
+    else if (a[0] === 'avant') S.avant = !S.avant;
+    else if (a[0] === 'msg') S.msg = !S.msg;
+    else if (a[0] === 'panneau') S.panneau = !S.panneau;
+    else if (a[0] === 'etat') { S.etat = a[1]; S.jour = null; S.jourOrd = null; S.etape = null; S.avant = false; }
+    render();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.arrivee) { S.arrivee = null; render(); } });
+  render();
+})();
+
+</script>
+</body>
+</html>

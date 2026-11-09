@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 4, deux colonnes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<link rel="stylesheet" href="racine.css">
+<script src="lecon.js"></script>
+<style>
+  .o4-corps { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; }
+  .o4-regle { padding: 26px 36px 50px 48px; font-size: 19px; line-height: 1.6; }
+  .o4-col-lib { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-subtle); }
+  .o4-regle h1 { margin: 6px 0 10px; font-family: var(--font-display); font-weight: 600; font-size: 32px; line-height: 1.2; }
+  .o4-regle h2 { margin: 28px 0 6px; font-family: var(--font-display); font-weight: 600; font-size: 24px; }
+  .idee-bloc { position: relative; margin: 0 -16px; padding: 12px 16px 14px; border-left: 4px solid transparent; border-radius: 0 12px 12px 0; scroll-margin-top: 20px; }
+  .idee-bloc + .idee-bloc { border-top: 1px solid var(--divider); }
+  .idee-bloc h3 { margin: 4px 0 0; font-size: 1.05em; font-weight: 700; }
+  .idee-bloc p { margin: 6px 0 0; }
+  .idee-bloc.a-autre { cursor: pointer; }
+  .idee-bloc.a-autre:hover { background: #FBF8FF; }
+  .idee-bloc.choisie { background: #F7F1FF; border-left-color: var(--lien); }
+  .idee-bloc .tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .lien-autre { min-height: 40px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--lien-50); color: var(--lien); font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; position: relative; }
+  .lien-autre::after { content: ''; position: absolute; inset: -4px 0; }
+  .idee-bloc.choisie .lien-autre { background: var(--lien); color: #fff; }
+  .o4-autre { background: #FBF8FF; border-left: 1px solid #E9DDFB; display: flex; flex-direction: column; min-height: 0; }
+  .o4-autre-haut { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 36px 10px; }
+  .o4-nav { display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; color: var(--ink-muted); }
+  .o4-autre-corps { flex: 1; min-height: 0; padding: 4px 36px 20px; font-size: 19px; line-height: 1.6; }
+  .o4-autre-corps .autre { background: var(--surface); padding: 24px 26px; }
+  .o4-autre-corps .pour { font-size: 16px; }
+  .o4-liste { flex-shrink: 0; padding: 12px 36px 18px; border-top: 1px solid #E9DDFB; }
+  .o4-liste p { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--ink-muted); }
+  .o4-liste div { display: flex; flex-wrap: wrap; gap: 6px; }
+  .o4-liste button { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid #E4D4FB; background: var(--surface); font-size: 14px; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+  .o4-liste button[aria-current="true"] { background: var(--lien); border-color: var(--lien); color: #fff; }
+  .o4-liste button:hover:not([aria-current="true"]) { background: var(--lien-50); }
+  .o4-regle .fin-lecon { margin-top: 28px; font-size: 17px; }
+  /* Téléphone : deux onglets */
+  .o4-onglets { flex-shrink: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 10px 12px 0; padding: 4px; background: var(--muted); border-radius: 12px; }
+  .o4-onglets button { min-height: 44px; border: 0; border-radius: 9px; background: transparent; font-size: 16px; font-weight: 600; color: var(--ink-muted); cursor: pointer; }
+  .o4-onglets button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(15,23,42,.12); }
+  .o4-onglets button[data-onglet="autre"][aria-selected="true"] { color: var(--lien); }
+  .o4-panneau { flex: 1; min-height: 0; padding: 14px 16px 40px; font-size: 17px; line-height: 1.55; }
+  .o4-panneau[hidden] { display: none; }
+  .o4-panneau h1 { margin: 4px 0 8px; font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.2; }
+  .o4-panneau h2 { margin: 22px 0 4px; font-family: var(--font-display); font-weight: 600; font-size: 21px; }
+  .o4-panneau .idee-bloc { margin: 0 -8px; padding: 12px 8px 14px; border-left: 0; border-radius: 12px; }
+  .o4-panneau .idee-bloc.vue, .o4-panneau .autre.vue { box-shadow: 0 0 0 3px var(--accent-200); }
+  .o4-panneau .autre { margin-top: 12px; scroll-margin-top: 12px; }
+  .o4-panneau .retour-regle { margin-top: 4px; }
+  .o4-panneau .fin-lecon { margin-top: 22px; }
+</style>
+</head>
+<body>
+<header class="planche-haut">
+  <a class="retour" href="index.html">‹ Toutes les options</a>
+  <h1>Option 4 · Deux colonnes : la règle, et « Voir autrement »</h1>
+  <nav><a href="#ordi">Ordinateur</a><a href="#tel">Téléphone</a><a href="?vue=ordi">Ordinateur seul</a><a href="?vue=tel">Téléphone seul</a></nav>
+</header>
+<main class="planche-corps">
+  <p class="planche-intro">Sur ordinateur, la règle à gauche (la leçon en texte continu), « Voir autrement » à droite, qui suit l’idée choisie : cliquez une idée marquée « Autrement » à gauche, ou les flèches et les pastilles à droite. Au téléphone, deux onglets, « La règle » et « Voir autrement », reliés : « Voir autrement » sous une idée ouvre le bon passage de l’autre onglet, et « Revenir à la règle » ramène à l’idée.</p>
+  <section class="bloc" id="ordi"><h2>Ordinateur, 1366 × 768</h2><div class="cadre cadre-ordi"></div></section>
+  <section class="bloc" id="tel"><h2>Téléphone, 390 × 844</h2><div class="cadre cadre-tel"></div></section>
+</main>
+<script>
+function option4(cadre, mode) {
+  const ordi = mode === 'ordi';
+  const ids = Object.keys(AUTREMENT);
+  const titreDe = (id) => toutesLesIdees().find((i) => i.id === id).titre;
+  const regle = (lienTexte) => `<span class="ariane">Cartable › Fractions › Leçon</span>
+    <h1>${LECON.titre}</h1>
+    <div class="f-puces"><span class="puce classe">${LECON.classe}</span><span class="puce domaine">${LECON.domaine}</span></div>
+    ${LECON.parties.map((p) => `<h2>${p.titre}</h2>${p.idees.map((i) => `<article class="idee-bloc ${AUTREMENT[i.id] ? 'a-autre' : ''}" id="r-${mode}-${i.id}" ${AUTREMENT[i.id] && ordi ? `data-choisir="${i.id}"` : ''}>
+        <div class="tete">${etiquette(i.type)}${AUTREMENT[i.id] ? `<button class="lien-autre" data-choisir="${i.id}">${lienTexte}</button>` : ''}</div>
+        <h3>${rt(i.titre)}</h3>${corpsIdee(i)}</article>`).join('')}`).join('')}
+    ${finLecon()}`;
+
+  if (ordi) {
+    cadre.innerHTML = `<div class="app">${enteteOrdi()}<div class="o4-corps">
+      <section class="o4-regle defile"><p class="o4-col-lib">La règle</p>${regle('Autrement')}</section>
+      <aside class="o4-autre">
+        <div class="o4-autre-haut"><p class="o4-col-lib" style="margin:0;color:var(--lien)">Voir autrement</p>
+          <div class="o4-nav"><button class="ic" data-act="prec" aria-label="Explication précédente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 6 9 12 15 18"/></svg></button><span class="o4-compte"></span><button class="ic" data-act="suiv" aria-label="Explication suivante"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg></button></div></div>
+        <div class="o4-autre-corps defile"></div>
+        <div class="o4-liste"><p>Toutes les autres explications de la leçon</p><div>${ids.map((id) => `<button data-choisir="${id}">${AUTREMENT[id].approche.replace(/ \(.*\)/, '')}</button>`).join('')}</div></div>
+      </aside></div></div>`;
+  } else {
+    cadre.innerHTML = `<div class="app">${enteteTel(LECON.titre)}
+      <div class="o4-onglets" role="tablist"><button role="tab" aria-selected="true" data-onglet="regle">La règle</button><button role="tab" aria-selected="false" data-onglet="autre">Voir autrement · ${ids.length}</button></div>
+      <section class="o4-panneau defile" data-panneau="regle">${regle('Voir autrement')}</section>
+      <section class="o4-panneau defile" data-panneau="autre" hidden>
+        <p style="margin:0;color:var(--ink-muted)">D’autres façons d’expliquer les idées de la leçon.</p>
+        ${ids.map((id) => `<div id="a-${id}">${blocAutrement(id, { petit: true, pour: true })}<button class="btn-texte retour-regle" data-regle="${id}">‹ Revenir à la règle</button></div>`).join('')}
+      </section></div>`;
+  }
+
+  let courant = ids[0];
+  const choisir = (id, defiler) => {
+    courant = id;
+    cadre.querySelector('.o4-autre-corps').innerHTML = blocAutrement(id, { pour: true });
+    cadre.querySelector('.o4-compte').textContent = `${ids.indexOf(id) + 1} sur ${ids.length}`;
+    cadre.querySelectorAll('.idee-bloc').forEach((b) => b.classList.toggle('choisie', b.id === `r-ordi-${id}`));
+    cadre.querySelectorAll('.o4-liste button').forEach((b) => b.setAttribute('aria-current', String(b.dataset.choisir === id)));
+    if (defiler) {
+      const zone = cadre.querySelector('.o4-regle'), b = cadre.querySelector(`#r-ordi-${id}`);
+      const z = zone.getBoundingClientRect(), r = b.getBoundingClientRect();
+      if (r.top < z.top + 40 || r.bottom > z.bottom - 20) zone.scrollTop += r.top - z.top - 40;
+    }
+  };
+  const onglet = (nom) => {
+    cadre.querySelectorAll('[data-onglet]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.onglet === nom)));
+    cadre.querySelectorAll('[data-panneau]').forEach((p) => (p.hidden = p.dataset.panneau !== nom));
+  };
+  const montrer = (el, panneau) => {
+    const p = cadre.querySelector(`[data-panneau="${panneau}"]`);
+    p.scrollTop = el.offsetTop - p.offsetTop - 12;
+    el.classList.add('vue'); setTimeout(() => el.classList.remove('vue'), 1500);
+  };
+
+  cadre.addEventListener('click', (ev) => {
+    const el = ev.target.closest('[data-act], [data-choisir], [data-onglet], [data-regle]');
+    if (!el) return;
+    if (el.dataset.act && actionCommune(el.dataset.act, el, cadre)) return;
+    if (el.dataset.act === 'prec') choisir(ids[(ids.indexOf(courant) - 1 + ids.length) % ids.length], true);
+    if (el.dataset.act === 'suiv') choisir(ids[(ids.indexOf(courant) + 1) % ids.length], true);
+    if (el.dataset.choisir) {
+      if (ordi) choisir(el.dataset.choisir, !el.closest('.idee-bloc'));
+      else { onglet('autre'); montrer(cadre.querySelector(`#a-${el.dataset.choisir} .autre`), 'autre'); }
+    }
+    if (el.dataset.onglet) onglet(el.dataset.onglet);
+    if (el.dataset.regle) { onglet('regle'); montrer(cadre.querySelector(`#r-tel-${el.dataset.regle}`), 'regle'); }
+  });
+  if (ordi) choisir(courant, false);
+}
+monter(option4);
+</script>
+</body>
+</html>

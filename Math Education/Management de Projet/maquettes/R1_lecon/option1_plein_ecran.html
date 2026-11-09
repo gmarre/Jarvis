@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 1, plein écran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<link rel="stylesheet" href="racine.css">
+<script src="lecon.js"></script>
+<style>
+  .o1-barre { flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--divider); }
+  .o1-barre .titres { flex: 1; min-width: 0; }
+  .o1-barre h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 24px; }
+  .o1-corps { flex: 1; min-height: 0; display: flex; }
+  .o1-carte { position: relative; flex: 1; min-width: 0; background: var(--surface); }
+  .o1-zone { position: absolute; inset: 0; overflow: auto; display: flex; padding-bottom: 60px; }
+  .o1-cote { width: 320px; flex-shrink: 0; border-left: 1px solid var(--divider); background: var(--surface); padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: 16px; }
+  .o1-cote h2 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-subtle); }
+  .o1-comp { border: 1px solid var(--divider); border-radius: 12px; padding: 10px 12px; font-size: 15px; font-weight: 600; line-height: 1.35; }
+  .o1-comp span { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--progress-700); }
+  .o1-zoom { position: absolute; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--ombre-card); z-index: 5; }
+  .o1-zoom .ic { font-size: 22px; font-weight: 600; }
+  .o1-zoom output { min-width: 58px; text-align: center; font-size: 15px; font-weight: 600; color: var(--ink-soft); }
+  .o1-zoom .sep { width: 1px; height: 28px; background: var(--divider); margin: 0 4px; }
+  /* Plein écran : la carte prend tout le cadre */
+  .plein .ent-ordi, .plein .o1-cote { display: none; }
+  .plein .o1-barre { padding: 8px 16px; }
+  .plein .o1-barre h1 { font-size: 20px; }
+  /* Téléphone */
+  .cadre-tel .o1-zone { --taille-carte: 16px; --larg-noeud: 250px; }
+  .cadre-tel .o1-zoom { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; }
+  .cadre-tel .o1-astuce { position: absolute; left: 12px; right: 12px; top: 10px; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: var(--r-card); background: var(--accent-50); border: 1px solid var(--accent-100); color: var(--accent-700); font-size: 15px; font-weight: 500; }
+  .cadre-tel .o1-astuce span { flex: 1; }
+  .tel-plein .ent-tel { display: none; }
+</style>
+</head>
+<body>
+<header class="planche-haut">
+  <a class="retour" href="index.html">‹ Toutes les options</a>
+  <h1>Option 1 · Plein écran, carte agrandie</h1>
+  <nav><a href="#ordi">Ordinateur</a><a href="#tel">Téléphone</a><a href="?vue=ordi">Ordinateur seul</a><a href="?vue=tel">Téléphone seul</a></nav>
+</header>
+<main class="planche-corps">
+  <p class="planche-intro">La carte mentale d’aujourd’hui, gardée telle quelle mais lisible : texte à taille fixe (18 px sur ordinateur, 16 px au téléphone) au lieu d’être réduit pour tout faire tenir, zoom au bouton, et un bouton « Plein écran » qui donne tout le cadre à la carte. Essayez : les ronds plient et déplient les branches, « Ajuster » fait tenir la carte entière, « Plein écran » masque le reste.</p>
+  <section class="bloc" id="ordi"><h2>Ordinateur, 1366 × 768</h2><div class="cadre cadre-ordi"></div></section>
+  <section class="bloc" id="tel"><h2>Téléphone, 390 × 844</h2><div class="cadre cadre-tel"></div></section>
+</main>
+<script>
+function option1(cadre, mode) {
+  const ordi = mode === 'ordi';
+  const zoomHtml = `<div class="o1-zoom">
+      <button class="ic" data-act="zoom-" aria-label="Réduire">−</button><output>100 %</output><button class="ic" data-act="zoom+" aria-label="Agrandir">+</button>
+      <span class="sep"></span><button class="btn-texte" data-act="ajuster">Ajuster</button>
+      <button class="btn-texte" data-act="deplier">Tout déplier</button></div>`;
+  if (ordi) {
+    cadre.innerHTML = `<div class="app">${enteteOrdi()}
+      <div class="o1-barre"><div class="titres"><span class="ariane">Cartable › Fractions › Leçon</span><h1>${LECON.titre}</h1></div>
+        <button class="btn petit" data-act="plein">Plein écran</button></div>
+      <div class="o1-corps"><div class="o1-carte"><div class="o1-zone">${arbreHtml(1)}</div>${zoomHtml}</div>
+        <aside class="o1-cote"><h2>Ce que couvre cette carte</h2>
+          ${LECON.competences.map((c) => `<div class="o1-comp">${c.label}<span>${c.etat}</span></div>`).join('')}
+          ${finLecon()}</aside></div></div>`;
+  } else {
+    cadre.innerHTML = `<div class="app">${enteteTel(LECON.titre, `<button class="ic" data-act="plein" aria-label="Plein écran" title="Plein écran"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>`)}
+      <div class="o1-carte" style="flex:1"><div class="o1-zone">${arbreHtml(1)}</div>
+        <div class="o1-astuce"><span>Touche un rond pour déplier une branche. Fais glisser pour te déplacer.</span><button class="ic" data-act="astuce" aria-label="Fermer l’astuce">✕</button></div>
+        ${zoomHtml.replace('<span class="sep"></span>', '')}</div></div>`;
+  }
+  const app = cadre.querySelector('.app');
+  const zone = cadre.querySelector('.o1-zone');
+  let zoom = 1, deplie = false;
+  const appliquer = () => { zone.querySelector('.arbre').style.zoom = zoom; cadre.querySelector('.o1-zoom output').textContent = Math.round(zoom * 100) + ' %'; };
+  cadre.addEventListener('click', (ev) => {
+    const el = ev.target.closest('[data-act]');
+    if (!el) return;
+    const act = el.dataset.act;
+    if (actionCommune(act, el, cadre)) return;
+    if (act === 'plier') {
+      plier(el);
+      // Branche ouverte : on l'amène sous les yeux (sinon, au téléphone, elle s'ouvre hors de l'écran).
+      const nd = el.closest('.nd');
+      if (nd.classList.contains('ouvert')) {
+        const enf = nd.querySelector(':scope > .enf'), z = zone.getBoundingClientRect(), b = enf.getBoundingClientRect(), l = el.closest('.lab').getBoundingClientRect();
+        zone.scrollBy({ left: l.left - z.left - 8, top: b.top - z.top - 12, behavior: 'smooth' });
+      }
+    }
+    if (act === 'zoom+') { zoom = Math.min(2, +(zoom + 0.1).toFixed(2)); appliquer(); }
+    if (act === 'zoom-') { zoom = Math.max(0.4, +(zoom - 0.1).toFixed(2)); appliquer(); }
+    if (act === 'ajuster') {
+      const a = zone.querySelector('.arbre'); a.style.zoom = 1;
+      zoom = Math.max(0.4, Math.min(1.5, (zone.clientWidth - 8) / a.offsetWidth, (zone.clientHeight - 70) / a.offsetHeight));
+      zoom = Math.floor(zoom * 100) / 100; appliquer(); zone.scrollTo(0, 0);
+    }
+    if (act === 'deplier') {
+      deplie = !deplie;
+      zone.innerHTML = arbreHtml(deplie ? 9 : 1); appliquer();
+      el.textContent = deplie ? 'Replier' : 'Tout déplier';
+    }
+    if (act === 'plein') {
+      const cls = ordi ? 'plein' : 'tel-plein';
+      app.classList.toggle(cls);
+      const on = app.classList.contains(cls);
+      if (ordi) el.textContent = on ? 'Quitter le plein écran' : 'Plein écran';
+      else if (on) toast(cadre, 'Plein écran : touche « Quitter » en bas pour revenir.');
+      if (!ordi) {
+        let q = cadre.querySelector('[data-act="quitter"]');
+        if (on && !q) cadre.querySelector('.o1-zoom').insertAdjacentHTML('beforeend', '<button class="btn-texte" data-act="quitter">Quitter</button>');
+        if (!on && q) q.remove();
+      }
+    }
+    if (act === 'quitter') { app.classList.remove('tel-plein'); el.remove(); }
+    if (act === 'astuce') el.closest('.o1-astuce').remove();
+  });
+  // Glisser pour se déplacer dans la carte (souris ou doigt).
+  let glisse = null;
+  zone.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; glisse = { x: e.clientX, y: e.clientY, l: zone.scrollLeft, t: zone.scrollTop }; zone.style.cursor = 'grabbing'; });
+  window.addEventListener('pointermove', (e) => { if (glisse) { zone.scrollLeft = glisse.l - (e.clientX - glisse.x); zone.scrollTop = glisse.t - (e.clientY - glisse.y); } });
+  window.addEventListener('pointerup', () => { glisse = null; zone.style.cursor = ''; });
+  zone.style.cursor = 'grab';
+}
+monter(option1);
+</script>
+</body>
+</html>

@@ -72,11 +72,22 @@ Recommandation du chef de projet : maquetter 2, 3 et 4, garder 1 comme solution 
 
 R1 (maquettes) d'abord, car R2 et R6 en dépendent et Gauthier veut choisir ; en parallèle, les agents lancent A7. Puis R2, R5, R4, R3, R6. Le lycée continue à son rythme (essai n° 40, puis L0a). A10 à A12 se planifient après la réponse à Q3 et Q4, car ce sont les plus gros chantiers du contenu.
 
-## 6. Questions pour Gauthier
+## 6. Réponses de Gauthier (9 novembre au soir, `DECISIONS.md`)
 
-- **Q1.** Le verdict après chaque question vaut-il aussi pour le **test du contrôle** (15 questions) ? Le 8 novembre, l'absence de correction y avait été validée. Proposition : oui, avec les mêmes mots.
-- **Q2.** Nom de l'onglet : « Réserver un cours », « Cours » ou « Mes cours » ?
-- **Q3.** Combien d'exercices par compétence ? Proposition : 12 (4 par niveau), pour les compétences de la 6e à la 3e d'abord.
-- **Q4.** Annales : les sujets officiels du brevet et du bac sont publics, mais leur reprise dans une application payante est à vérifier (et les corrigés de l'APMEP ne sont pas réutilisables sans accord). Proposition : sujets « type brevet » écrits par les agents d'après les sujets officiels, avec la référence du sujet d'origine.
-- **Q5.** Lycée, au-delà de 2nde, 1re spé et Tle spé : maths complémentaires, maths expertes, enseignement scientifique de 1re, séries technologiques ? Proposition : spé d'abord, puis expertes, puis complémentaires.
-- **Q6.** Mentorat : quel programme veux-tu y mettre ? (à écrire ensemble quand tu voudras l'ouvrir)
+- **Q1.** Oui : le verdict vaut pour tous les tests. **Fait** (test du contrôle).
+- **Q2.** « Calendrier ». **Fait** (onglet « Calendrier », écran « Calendrier des cours »).
+- **Q3.** 12 exercices par compétence, 4 par niveau, de la 6e à la 3e d'abord. A10 lancé : lot pilote dans `_travail/A10_lot1/`.
+- **Q4.** De vrais sujets pour s'entraîner, corrigés par Racine, et 4 ou 5 sujets « type brevet » ou « type bac » écrits d'après chacun. Pilote dans `_travail/A12_annales/` (droit, format, brevet 2018 et ses variantes).
+- **Q5.** Tout le lycée à terme ; l'élève dit sa voie, ses options et sa série. **Fait côté application** (migration 0041 à coller, `lib/parcoursLycee.ts`) ; le contenu des autres voies suit `PLAN_LYCEE.md`.
+- **Q6.** Propositions du chef de projet : `_travail/M1_mentorat/propositions.md`.
+
+## 7. Session autonome du 9 au 10 novembre
+
+| Chantier | Livrable | Pour Gauthier |
+|---|---|---|
+| R1 leçon | `Management de Projet/maquettes/R1_lecon/index.html` (5 options, ordinateur et téléphone), rapport `_travail/R1_maquettes/rapport_lecon.md` | Choisir |
+| R1 accueil | `Management de Projet/maquettes/R1_accueil/index.html` (4 bandeaux, 2 combinaisons, 3 mises en page ordinateur), rapport `_travail/R1_maquettes/rapport_accueil.md` | Choisir |
+| R3 réservation | Ville du professeur (migration 0042), classe enseignée, notion à débloquer, professeurs sans créneau | Coller 0041 et 0042 |
+| R4 maîtrise | `_travail/R4_maitrise/rapport.md` | Trancher les propositions |
+| R5 écrans | `Management de Projet/captures/R5/index.html`, rapport `_travail/R5_ecrans/rapport.md` | Regarder la planche |
+| A10, A12, M1 | voir §6 | Relire par échantillon |

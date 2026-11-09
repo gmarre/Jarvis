@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 3, pas à pas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<link rel="stylesheet" href="racine.css">
+<script src="lecon.js"></script>
+<style>
+  .pp { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--canvas); }
+  .pp-haut { flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--divider); }
+  .pp-haut .titre { font-size: 15px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pp-segs { display: flex; gap: 3px; flex: 1; min-width: 0; }
+  .pp-segs i { flex: 1; height: 5px; border-radius: 3px; background: var(--divider); }
+  .pp-segs i.fait { background: var(--accent); }
+  .pp-segs i.q { background: var(--accent-100); }
+  .pp-segs i.q.fait { background: var(--accent); }
+  .pp-compte { font-size: 14px; font-weight: 600; color: var(--ink-subtle); white-space: nowrap; }
+  .pp-scene { flex: 1; min-height: 0; display: flex; align-items: stretch; justify-content: center; gap: 20px; padding: 16px; }
+  .pp-ecran { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--ombre-card); overflow: hidden; }
+  .pp-ecran::before { content: ''; height: 6px; flex-shrink: 0; background: var(--bandeau, var(--accent)); }
+  .pp-contenu { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 22px 12px; font-size: 19px; line-height: 1.55; animation: entre .25s ease-out both; }
+  @keyframes entre { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+  .pp-contenu h2 { margin: 10px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.2; }
+  .pp-contenu p { margin: 12px 0 0; }
+  .pp-contenu .formule { margin-top: 16px; }
+  .pp-contenu .formule .katex { font-size: 1.35em; }
+  .pp-pied { flex-shrink: 0; display: flex; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid var(--divider); }
+  .pp-pied .suiv { flex: 1; }
+  .pp-autre-lien { margin-top: 18px; }
+  .pp-intro { display: flex; flex-direction: column; gap: 14px; }
+  .pp-intro .grand { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.2; margin: 6px 0 0; }
+  .pp-intro ul { margin: 0; padding-left: 22px; color: var(--ink-soft); }
+  .pp-fin { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .pp-score { width: 120px; height: 120px; border-radius: 50%; background: var(--mastered-50); color: var(--mastered-700); display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 38px; font-weight: 600; margin-top: 8px; }
+  .pp-score small { font-family: var(--font-sans); font-size: 14px; font-weight: 600; }
+  .pp-fin .fin-lecon { width: 100%; text-align: left; font-size: 17px; }
+  .pp-fleche { align-self: center; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--ombre-card); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--ink); flex-shrink: 0; }
+  .pp-fleche:hover:not([disabled]) { background: var(--accent-50); }
+  .pp-fleche[disabled] { opacity: .35; cursor: default; }
+  .pp-touche { position: absolute; top: 0; bottom: 0; width: 22%; z-index: 1; }
+  .pp-touche.g { left: 0; } .pp-touche.d { right: 0; }
+  .pp-contenu > * { position: relative; z-index: 2; }
+  .pp-contenu > .pp-touche { position: absolute; z-index: 1; }
+  /* Ordinateur : un grand écran au centre, flèches de part et d'autre */
+  .cadre-ordi .pp-haut { padding: 0 24px; height: 64px; gap: 20px; }
+  .cadre-ordi .pp-haut .marque img { width: 36px; height: 36px; }
+  .cadre-ordi .pp-haut .titre { width: 300px; flex-shrink: 0; font-size: 16px; }
+  .cadre-ordi .pp-scene { padding: 24px 40px 28px; gap: 28px; }
+  .cadre-ordi .pp-ecran { max-width: 860px; }
+  .cadre-ordi .pp-contenu { padding: 30px 48px 16px; font-size: 22px; line-height: 1.55; }
+  .cadre-ordi .pp-contenu h2 { font-size: 34px; }
+  .cadre-ordi .pp-pied { padding: 14px 48px 20px; justify-content: flex-end; }
+  .cadre-ordi .pp-pied .suiv { flex: 0 0 260px; }
+  .cadre-ordi .qe { border: 0; padding: 0; }
+  .cadre-ordi .choix button { min-height: 72px; font-size: 22px; }
+  .cadre-ordi .pp-touche { display: none; }
+  .cadre-tel .pp-contenu .qe { border: 0; padding: 0; }
+  .cadre-tel .pp-contenu .formule { padding: 12px 8px; }
+  .cadre-tel .pp-contenu .formule .katex { font-size: 1.12em; }
+</style>
+</head>
+<body>
+<header class="planche-haut">
+  <a class="retour" href="index.html">‹ Toutes les options</a>
+  <h1>Option 3 · Pas à pas, une idée par écran</h1>
+  <nav><a href="#ordi">Ordinateur</a><a href="#tel">Téléphone</a><a href="?vue=ordi">Ordinateur seul</a><a href="?vue=tel">Téléphone seul</a></nav>
+</header>
+<main class="planche-corps">
+  <p class="planche-intro">La leçon défile comme des « stories » : une idée par écran, en grand, une barre de progression en haut, et trois questions éclair corrigées à la fin. Essayez : « Suivant » (ou les flèches du clavier, ou un appui sur le bord droit de l’écran au téléphone), « Voir autrement » sur un écran qui en a une, « Aller aux questions » depuis le premier écran pour une révision rapide.</p>
+  <section class="bloc" id="ordi"><h2>Ordinateur, 1366 × 768</h2><div class="cadre cadre-ordi" tabindex="0"></div></section>
+  <section class="bloc" id="tel"><h2>Téléphone, 390 × 844</h2><div class="cadre cadre-tel"></div></section>
+</main>
+<script>
+const BANDEAU = { regle: 'var(--accent)', methode: 'var(--ink-soft)', exemple: 'var(--domaine-C)', astuce: 'var(--progress)', controle: 'var(--progress)', piege: 'var(--wrong)' };
+
+function option3(cadre, mode) {
+  const ordi = mode === 'ordi';
+  const idees = toutesLesIdees();
+  const ecrans = [{ k: 'intro' }, ...idees.map((i) => ({ k: 'idee', i })), ...QUESTIONS.map((q, n) => ({ k: 'q', q, n })), { k: 'fin' }];
+  const reponses = {};
+  let pos = 0, autre = false, etape = 1;
+
+  cadre.innerHTML = `<div class="pp">
+    <header class="pp-haut">
+      ${ordi ? '<div class="marque"><img src="racine-symbole.png" alt=""></div>' : ''}
+      ${ordi ? `<span class="titre">${LECON.titre}</span>` : ''}
+      <div class="pp-segs" aria-hidden="true">${ecrans.map((e) => `<i class="${e.k === 'q' ? 'q' : ''}"></i>`).join('')}</div>
+      <span class="pp-compte"></span>
+      <a class="ic" href="index.html" aria-label="Quitter la leçon" title="Quitter la leçon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></a>
+    </header>
+    <div class="pp-scene">
+      ${ordi ? '<button class="pp-fleche" data-act="precedent" aria-label="Écran précédent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 6 9 12 15 18"/></svg></button>' : ''}
+      <div class="pp-ecran"><div class="pp-contenu"></div><div class="pp-pied"></div></div>
+      ${ordi ? '<button class="pp-fleche" data-act="suivant-fleche" aria-label="Écran suivant"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg></button>' : ''}
+    </div></div>`;
+
+  const contenu = cadre.querySelector('.pp-contenu');
+  const pied = cadre.querySelector('.pp-pied');
+  const ecranEl = cadre.querySelector('.pp-ecran');
+
+  function rendre() {
+    const e = ecrans[pos];
+    cadre.querySelectorAll('.pp-segs i').forEach((s, k) => s.classList.toggle('fait', k <= pos));
+    cadre.querySelector('.pp-compte').textContent = `${pos + 1} / ${ecrans.length}`;
+    ecranEl.style.setProperty('--bandeau', e.k === 'idee' ? (autre ? 'var(--lien)' : BANDEAU[e.i.type]) : 'var(--accent)');
+    let h = '', p = '';
+    const prec = pos > 0 ? '<button class="btn neutre" data-act="precedent">Précédent</button>' : '';
+    if (e.k === 'intro') {
+      h = `<div class="pp-intro"><span class="ariane">Leçon · ${LECON.classe} · ${LECON.domaine}</span>
+        <p class="grand">${LECON.titre}</p>
+        <p style="margin:0">${idees.length} idées, une par écran, puis 3 questions éclair pour vérifier. Environ 5 minutes.</p>
+        <ul><li>Dénominateurs différents</li><li>Problèmes : des parts d’un même tout</li></ul></div>`;
+      p = `<button class="btn sec" data-saut="q1">Aller aux questions</button><button class="btn suiv" data-act="suivant">Commencer</button>`;
+    } else if (e.k === 'idee') {
+      const i = e.i, a = AUTREMENT[i.id];
+      if (autre) {
+        h = `${blocAutrement(i.id, { petit: !ordi, pour: true })}<button class="btn-texte pp-autre-lien" data-act="autre">Revenir à la règle</button>`;
+      } else {
+        h = `${etiquette(i.type)}<h2>${rt(i.titre)}</h2>${corpsIdee(i, { pas: false })}
+          ${a ? `<button class="btn sec petit pp-autre-lien" data-act="autre">Voir autrement</button>` : ''}`;
+      }
+      const reste = !autre && i.etapes && etape < i.etapes.length;
+      p = `${prec}<button class="btn suiv" data-act="suivant">${reste ? `Voir l’étape ${etape + 1}` : 'Suivant'}</button>`;
+    } else if (e.k === 'q') {
+      const r = reponses[e.q.id];
+      h = questionHtml(e.q, r ?? null, e.n + 1, QUESTIONS.length);
+      p = `${prec}<button class="btn suiv ${r === undefined ? 'sec' : ''}" data-act="suivant">${r === undefined ? 'Passer' : 'Suivant'}</button>`;
+    } else {
+      const justes = QUESTIONS.filter((q) => reponses[q.id] === q.bon).length;
+      h = `<div class="pp-fin"><div class="pp-score">${justes}/3<small>justes</small></div>
+        <h2 style="margin:0">${justes === 3 ? 'Bravo, tout est juste !' : justes ? 'C’est en bonne voie' : 'On revoit ça ensemble'}</h2>
+        <p style="margin:0">${justes === 3 ? 'Tu as compris l’essentiel de la leçon.' : 'Relis les écrans des pièges, puis entraîne-toi.'}</p>
+        ${finLecon()}</div>`;
+      p = `${prec}<button class="btn sec suiv" data-act="debut">Revoir depuis le début</button>`;
+    }
+    contenu.innerHTML = (ordi ? '' : '<span class="pp-touche g" data-act="precedent"></span><span class="pp-touche d" data-act="suivant"></span>') + h;
+    // Étapes de l'exemple dévoilées une à une.
+    contenu.querySelectorAll('.etapes li').forEach((li, k) => li.classList.toggle('cachee', k >= etape));
+    pied.innerHTML = p;
+    contenu.scrollTop = 0;
+    const fl = cadre.querySelectorAll('.pp-fleche');
+    if (fl.length) { fl[0].disabled = pos === 0; fl[1].disabled = pos === ecrans.length - 1; }
+  }
+  const aller = (n) => { pos = Math.max(0, Math.min(ecrans.length - 1, n)); autre = false; etape = 1; rendre(); };
+  const suivant = () => {
+    const e = ecrans[pos];
+    if (e.k === 'idee' && !autre && e.i.etapes && etape < e.i.etapes.length) {
+      etape++;
+      contenu.querySelectorAll('.etapes li').forEach((li, k) => li.classList.toggle('cachee', k >= etape));
+      pied.querySelector('[data-act="suivant"]').textContent = etape < e.i.etapes.length ? `Voir l’étape ${etape + 1}` : 'Suivant';
+      return;
+    }
+    aller(pos + 1);
+  };
+
+  cadre.addEventListener('click', (ev) => {
+    const saut = ev.target.closest('[data-saut]');
+    if (saut) { aller(ecrans.findIndex((e) => e.k === 'q' && e.q.id === saut.dataset.saut)); return; }
+    const el = ev.target.closest('[data-act]');
+    if (!el) return;
+    const act = el.dataset.act;
+    if (act === 'etapes-tout') { etape = 99; rendre(); return; }
+    if (actionCommune(act, el, cadre)) return;
+    if (act === 'suivant') suivant();
+    if (act === 'suivant-fleche') aller(pos + 1);
+    if (act === 'precedent') aller(pos - 1);
+    if (act === 'debut') aller(0);
+    if (act === 'autre') { autre = !autre; rendre(); }
+    if (act === 'repondre') { reponses[ecrans[pos].q.id] = +el.dataset.k; rendre(); }
+  });
+  cadre.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') suivant();
+    if (e.key === 'ArrowLeft') aller(pos - 1);
+  });
+  rendre();
+}
+monter(option3);
+// Les flèches du clavier marchent dès l'ouverture, sur le cadre ordinateur.
+const c3 = document.querySelector('.cadre-ordi'); if (c3) c3.focus({ preventScroll: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+[
+  {
+    "id": "tel-0-actuel",
+    "type": "tel",
+    "titre": "Téléphone : l’accueil d’aujourd’hui",
+    "resume": "La référence : ce que montre l’application depuis la refonte (planning, bandeau révision, Réserver un cours). À 390 × 844, il reste environ 280 px vides sous Réserver.",
+    "donnees": [
+      "Planning : <code>useAccueil().planning</code> (tentatives, cartes défi, grands problèmes, rythme).",
+      "Bandeau révision : <code>bandeauRevision</code> (contrôle prévu ou compétence à débloquer).",
+      "Réserver un cours : <code>useBookings().next</code>."
+    ]
+  },
+  {
+    "id": "tel-1-seance",
+    "type": "tel",
+    "titre": "Proposition 1 : Ma séance d’aujourd’hui",
+    "resume": "Les étapes que Go va enchaîner (rappels, leçon, cartes défi, exercices), cochées au fil de la séance. Toucher une étape la décrit. C’est la « colonne de suivi de séance » du reste de la refonte, en version téléphone.",
+    "donnees": [
+      "Étapes : <code>etapesDe(plan, entree)</code> de <code>GoPage.tsx</code> (rappels du jour <code>plan.pas.rappels</code>, leçon si nouvelle, cartes défi, exercices ou grand problème).",
+      "Étapes faites : <code>lireSeance()</code> (<code>lib/seanceEnCours.ts</code>, stockage de session du jour) ; à défaut, <code>plan.pas.rappelsFaits</code> et <code>jeuFiniAujourdhui</code>.",
+      "Durée : <code>minutesDeSeance(plan)</code>, déjà affichée dans le planning ; « Faite en 19 min » : durée des tentatives du jour."
+    ],
+    "nouveau": [
+      "Sortir <code>etapesDe</code> de <code>GoPage.tsx</code> vers <code>lib/</code> (fonction pure, testée) pour que l’accueil et Go montrent la même liste.",
+      "Composant <code>BandeauSeance</code> (variante rangée au téléphone, liste sur ordinateur)."
+    ]
+  },
+  {
+    "id": "tel-2-semaine",
+    "type": "tel",
+    "titre": "Proposition 2 : Ma semaine",
+    "resume": "Les 7 derniers jours en trois chiffres, avec la même règle que le résumé envoyé au parent le dimanche, et le niveau sur 5 des compétences travaillées. « Mes progrès » ouvre Profil ; sur ordinateur, un bouton montre aussi les 7 jours d’avant.",
+    "donnees": [
+      "Jours, exercices, justes : <code>session.attempts</code> des 7 derniers jours (même calcul que <code>resumer()</code> de <code>_shared/rapport.ts</code>).",
+      "Acquises ou confirmées : lignes de <code>session.progress</code> au niveau 4 ou plus, <code>updated_at</code> dans les 7 jours, hors <code>suppose</code> (règle de <code>rapport-hebdo</code>).",
+      "Cartes défi revues : <code>session.defis</code>, <code>updated_at</code> dans les 7 jours.",
+      "Niveaux : <code>skill_progress.niveau</code> (0 à 5) des compétences des tentatives de la semaine."
+    ],
+    "nouveau": [
+      "Fonction pure <code>resumeSemaine(session, maintenant, decalage)</code>, testée, qui reprend la règle du rapport du parent.",
+      "Composant <code>BandeauSemaine</code>. Il ne s’affiche pas tant qu’il n’y a rien à compter.",
+      "À trancher : la refonte du 8 novembre a mis toutes les statistiques dans Profil ; ce bandeau en ramène un résumé à l’accueil."
+    ]
+  },
+  {
+    "id": "tel-3-cours",
+    "type": "tel",
+    "titre": "Proposition 3 : Mes cours",
+    "resume": "Remplace la ligne « Réserver un cours » : le cours réservé (date, notion, professeur) et une place libre dans les domaines où l’élève a des lacunes, réservable en un geste. Collège seulement, comme aujourd’hui.",
+    "donnees": [
+      "Cours réservé : <code>useBookings().next</code> (créneau, professeur, compétence préparée).",
+      "Places libres : <code>useSlots(domainesDesLacunes)</code>, filtre <code>matchesGaps</code>, créneaux non complets et pas commencés.",
+      "« Rejoindre » quand le cours commence : déjà codé dans <code>BandeauCours</code> (<code>seanceOuverte</code>)."
+    ],
+    "nouveau": [
+      "Enrichir <code>BandeauCours</code> : cours réservé en carte, une ou deux places libres.",
+      "Ouvrir <code>/cours</code> sur le créneau touché (paramètre d’adresse), sans nouvelle donnée."
+    ]
+  },
+  {
+    "id": "tel-4-prof",
+    "type": "tel",
+    "titre": "Proposition 4 : Mon prof",
+    "resume": "Quand un professeur suit l’élève : son objectif, le devoir en cours et son dernier message ; « Écrire » ouvre le fil. Quand un professeur propose un suivi : une ligne « Voir ». Sinon, rien (pas de bandeau vide).",
+    "donnees": [
+      "Suivi actif ou proposé : <code>repository.getMesSuivis()</code> (<code>etat</code>, <code>demande_par</code>, <code>accepte_le</code>).",
+      "Objectif : <code>session.objectifs</code> (texte et échéance fixés par le professeur, migration 0027).",
+      "Devoir : <code>session.devoirs</code> et <code>isCleared</code> pour « à faire ».",
+      "Dernier message : <code>repository.getMessages(suiviId)</code>, le plus récent."
+    ],
+    "nouveau": [
+      "Lire les suivis et le dernier message à l’ouverture de l’accueil (deux lectures de plus, en arrière-plan ; le bandeau apparaît quand elles reviennent).",
+      "Composant <code>BandeauProf</code>. Pas de « nouveau message » : la base ne sait pas ce qui a été lu (donnée nouvelle, voir l’index)."
+    ]
+  },
+  {
+    "id": "tel-A-seance-semaine",
+    "type": "tel",
+    "titre": "Combinaison A : Ma séance et Ma semaine",
+    "resume": "Deux bandeaux pour tous les élèves, primaire compris : ce que je fais aujourd’hui, puis ce que j’ai fait cette semaine. Toutes les données sont déjà dans la session : aucune lecture en plus.",
+    "donnees": [
+      "Voir les propositions 1 et 2."
+    ],
+    "nouveau": [
+      "Propositions 1 et 2 ; Réserver un cours reste en bas, inchangé."
+    ]
+  },
+  {
+    "id": "tel-B-prof-cours",
+    "type": "tel",
+    "titre": "Combinaison B : Mon prof et Mes cours",
+    "resume": "Le côté humain, au collège : le professeur qui suit l’élève, puis ses cours. Plus utile quand l’élève a un tuteur ; sans suivi, Mon prof disparaît et il ne reste qu’un bandeau de plus.",
+    "donnees": [
+      "Voir les propositions 3 et 4."
+    ],
+    "nouveau": [
+      "Propositions 3 et 4."
+    ]
+  },
+  {
+    "id": "ord-0-actuel",
+    "type": "ord",
+    "titre": "Ordinateur : l’accueil d’aujourd’hui",
+    "resume": "La référence : planning de deux semaines, bandeau révision, Réserver un cours ; à droite, le chemin et les domaines. Au-delà de 1240 px, tout le reste est vide.",
+    "donnees": [
+      "Planning : <code>useAccueil().planning</code> (tentatives, cartes défi, grands problèmes, rythme).",
+      "Bandeau révision : <code>bandeauRevision</code> (contrôle prévu ou compétence à débloquer).",
+      "Chemin : <code>CheminDuJour</code> ; domaines : <code>BandeauDomaines</code>."
+    ]
+  },
+  {
+    "id": "ord-1-trois-colonnes",
+    "type": "ord",
+    "titre": "Ordinateur 1 : trois colonnes",
+    "resume": "Aujourd’hui à gauche (ma séance, cochée au fil de l’eau, et le chemin), la semaine au centre (planning, révision, ma semaine), les autres à droite (mes cours, mon prof, mes domaines). Tout tient sur 1920 × 1080 ; à 1366 × 768, le haut des trois colonnes est visible.",
+    "donnees": [
+      "Mêmes données que les propositions du téléphone 1 à 4, plus le chemin et les domaines déjà affichés."
+    ],
+    "nouveau": [
+      "Les quatre composants du téléphone, en variante ordinateur ; la grille de <code>WorkspacePage</code> passe de deux à trois colonnes.",
+      "Largeur portée à 1440 px (en-tête compris)."
+    ]
+  },
+  {
+    "id": "ord-2-tableau",
+    "type": "ord",
+    "titre": "Ordinateur 2 : tableau de bord",
+    "resume": "Trois rangées : en haut, ce qu’il faut faire (révision, séance du jour, mes cours) ; au milieu, un seul calendrier de deux semaines qui montre aussi les cours réservés et les devoirs ; à gauche sous la révision, ma semaine ; en bas, trois tuiles (mon prof, le chemin, les domaines). Le plus rempli, pensé pour les grands écrans.",
+    "donnees": [
+      "Mêmes données que l’ordinateur 1.",
+      "Calendrier : cours réservés (<code>useBookings().upcoming</code>) et échéances des devoirs (<code>session.devoirs</code>) posés sur les jours de <code>deuxSemaines</code>.",
+      "« Bonjour Léa » : <code>profile.prenom</code>."
+    ],
+    "nouveau": [
+      "Ordinateur 1, plus les marques « Cours 17 h » et « Devoir » dans <code>PlanningSemaines</code>.",
+      "Largeur fluide jusqu’à 1680 px."
+    ]
+  },
+  {
+    "id": "ord-3-enrichi",
+    "type": "ord",
+    "titre": "Ordinateur 3 : deux colonnes enrichies",
+    "resume": "Le plus court à coder : la mise en page d’aujourd’hui, avec ce que la feuille de route prévoyait déjà (la séance du jour sous la révision, les créneaux de cours à droite).",
+    "donnees": [
+      "Propositions 1 (Ma séance) et 3 (Mes cours) du téléphone."
+    ],
+    "nouveau": [
+      "<code>BandeauSeance</code> en rangée large, <code>BandeauCours</code> enrichi. Pas de nouvelle grille."
+    ]
+  }
+]
