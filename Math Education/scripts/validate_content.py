@@ -24,6 +24,8 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -622,6 +624,130 @@ NOTATIONS = {
 
 
 # ---------------------------------------------------------------------------
+#  Notations du lycee (L0a, PLAN_LYCEE.md §5)
+# ---------------------------------------------------------------------------
+# Meme regle que NOTATIONS : une notation ne s'emploie que dans les
+# descendants de la competence qui l'introduit. Mais ces competences
+# n'existent pas encore (le DAG s'arrete a la 3e) : le cartographe de chaque
+# etape L1 a L9 inscrit ici, dans le quatrieme champ, l'identifiant de la
+# competence qui introduit la notation. Le controle par le DAG s'applique alors
+# exactement comme pour le college (check_notations).
+# En attendant, et en plus ensuite, un plancher de classe tient lieu de garde-
+# fou : la notation est refusee avant la premiere classe ou le programme la
+# nomme (citation en commentaire). Sans lui, un exercice de 3e qui ecrirait ln
+# passerait : check_notations ignore une cle absente du DAG.
+# Le plancher est la PREMIERE classe ou le programme emploie la notation, meme
+# en passant : il ne doit jamais refuser un emploi legitime ; la precision
+# vient de la competence, une fois nommee.
+# (motif, libelle, premiere classe, competences introductrices)
+
+NOTATIONS_LYCEE = {
+    # 2nde : « Notations ℕ et ℤ. » ; « Ensemble 𝔻 des nombres décimaux. » ;
+    # « Ensemble ℚ des nombres rationnels. » ; « Ensemble ℝ des nombres réels,
+    # droite numérique. » KaTeX accepte aussi \R, \N, \Z, \Q et \reals.
+    "ensembles": (re.compile(r"[ℕℤℚℝ𝔻]|\\mathbb\s*\{?[NZQRD]\}?|\\(?:R|N|Z|Q|reals|Reals|natnums)(?![a-zA-Z])"),
+                  "les ensembles de nombres (ℕ, ℤ, 𝔻, ℚ, ℝ)", "2nde", ()),
+    # 2nde : « Intervalles de ℝ. Représentation graphique, notations du type
+    # [a, +∞[, ] –∞, a], [a, b], etc. »
+    "infini": (re.compile(r"∞|\\infty(?![a-zA-Z])"), "le symbole ∞", "2nde", ()),
+    # 2nde : « savoir utiliser les symboles de base correspondants : Ø, ∈, ⊂,
+    # ∩, ∪ » (∩, ∪ et Ø sont deja au college, L004).
+    "appartenance": (re.compile(r"[∈∉⊂⊄⊆]|\\(?:in|notin|subset|subseteq|not\s*\\in)(?![a-zA-Z])"),
+                     "les symboles ∈ et ⊂", "2nde", ()),
+    # 2nde : « Base orthonormée. Coordonnées d'un vecteur. Expression de la
+    # norme d'un vecteur. » En KaTeX : \| ou \lVert ... \rVert.
+    "norme": (re.compile(r"‖|\\\||\\[lr]?Vert(?![a-zA-Z])"), "la norme ‖u‖ d'un vecteur", "2nde", ()),
+    # 2nde : « on met en évidence les relations P(A) = Card(A)/Card(Ω) et
+    # PB(A) = Card(A∩B)/Card(B) » (programme 2026 ; en 2019, c'etait en 1re).
+    # 1re : « Distinguer P(A ∩ B), PA (B), PB (A). »
+    "proba_cond": (re.compile(r"(?<![A-Za-z\\])P_\s*\{?\s*(?:\\overline\s*\{?\s*|\\bar\s*\{?\s*)?[A-Z]"),
+                   "la notation P_A(B) d'une probabilité conditionnelle", "2nde", ()),
+    # 1re : « Notations : u(n), u_n, (u(n)), (u_n). » (u(n) seul est deja
+    # employe en 2nde : « La notation u(n) est alors utilisée. »)
+    "suite": (re.compile(r"(?<![A-Za-z\\])[uvw](?:_\s*\{?\s*(?:[nkp]|\d)|[ₙₖₚ₀₁₂₃₄₅₆₇₈₉])"),
+              "la notation indicielle u_n d'une suite", "1ere", ()),
+    # 1re : « Nombre dérivé d'une fonction en un point, comme limite du taux de
+    # variation. Notation ƒ '(a). » Une lettre isolee suivie d'une apostrophe
+    # droite ou d'un prime : l'elision du francais (l', d', qu') ne touche
+    # jamais f, g, h, u, v seuls. En majuscule, seul F'(x) compte (primitive,
+    # Tle) : A', G' sont des images de points au college (MM-G-07).
+    "derivee": (re.compile(r"(?<![A-Za-z\\])(?:[fghuv](?:'|′|\^\s*\{?\s*\\prime)|[FG](?:'|′)\s*\()"),
+                "la notation f' de la dérivée", "1ere", ()),
+    # 1re : « Sur des exemples, introduction intuitive de la notion de limite,
+    # finie ou infinie, ou l'absence de limite d'une suite » ; nombre dérivé
+    # « comme limite du taux de variation ». Le mot « limite » reste libre.
+    "limite": (re.compile(r"\\lim(?![a-zA-Z])|(?<![A-Za-z\\])lim(?![A-Za-z])"), "la notation lim", "1ere", ()),
+    # 1re : « Fonction exponentielle » ; « Définition de la fonction
+    # exponentielle comme unique fonction dérivable sur ℝ vérifiant ƒ ' = ƒ et
+    # ƒ (0) = 1 ». e^x avec une lettre dans l'exposant : e² ou e^{2}, avec un
+    # nombre seul, reste le carre d'une lettre (A029).
+    "exponentielle": (re.compile(r"\\exp(?![a-zA-Z])|(?<![A-Za-z\\])exp\s*\(|\\mathrm\s*\{\s*e\s*\}"
+                                 r"|(?<![A-Za-z\\])e\^(?:\{[^}]*[a-z\\][^}]*\}|[a-z(\\−-])"),
+                      "la fonction exponentielle (e^x, exp)", "1ere", ()),
+    # 1re, exemples d'algorithme des suites : « Calcul de factorielle. »
+    # Tle : « Définition de n! ». Sans espace avant « ! » : la ponctuation
+    # francaise en met une ; « != » est l'operateur de Python.
+    "factorielle": (re.compile(r"(?<![A-Za-z0-9_\\])(?:[nkpN]|\d+|\([^()$]*\))!(?![=!])"),
+                    "la factorielle n!", "1ere", ()),
+    # Tle : « Fonction logarithme népérien, notée ln ».
+    "logarithme": (re.compile(r"\\ln(?![a-zA-Z])|(?<![A-Za-z\\])ln(?![A-Za-z])"),
+                   "le logarithme népérien ln", "Terminale", ()),
+    # Tle : « comme aire sous la courbe représentative de ƒ. Notation ∫ ƒ(x)dx ».
+    "integrale": (re.compile(r"∫|\\i+nt(?![a-zA-Z])|\\oint(?![a-zA-Z])"), "le symbole ∫ de l'intégrale",
+                  "Terminale", ()),
+    # Tle : « Le symbole de somme ∑ peut être introduit et utilisé pour écrire
+    # certaines expressions de façon concise ».
+    "somme": (re.compile(r"[∑Σ]|\\(?:sum|Sigma)(?![a-zA-Z])"), "le symbole ∑", "Terminale", ()),
+    # Tle : « Pour 0 ⩽ k ⩽ n, formules : (n k) = ... » ; « Loi binomiale
+    # ℬ(n,p) [...] Expression à l'aide des coefficients binomiaux. »
+    "binomial": (re.compile(r"\\[dt]?binom(?![a-zA-Z])|\\choose(?![a-zA-Z])"),
+                 "le coefficient binomial (n k)", "Terminale", ()),
+}
+
+
+def _notations_lycee_nommees() -> dict:
+    """Les entrees du lycee dont la competence introductrice est nommee, au format de NOTATIONS."""
+    return {sources: (motif, libelle)
+            for motif, libelle, _, sources in NOTATIONS_LYCEE.values() if sources}
+
+
+def _zones_notation(ex: dict) -> list[tuple[str, str]]:
+    # L'eleve lit le corrige et l'indice autant que l'enonce : une notation
+    # non enseignee y est aussi bloquante qu'ailleurs. Trois relectures ont
+    # laisse passer cinq exercices de C026 parce que seules les zones
+    # "enonce / reponse / propositions" etaient vues.
+    zones = [("enonce", ex["statement"]), ("reponse", str(ex["answer"].get("value", "")))]
+    zones += [(f"proposition {c['key']}", c["text"]) for c in ex.get("choices", [])]
+    zones += [(f"corrige etape {i}", s) for i, s in enumerate(ex["solution_steps"], 1)]
+    if ex.get("hint"):
+        zones.append(("indice", ex["hint"]))
+    return zones
+
+
+def check_notations_lycee_classe(dag: dict, exercises: dict | None, mindmaps: dict | None) -> None:
+    """Plancher de classe des notations du lycee (exercices, cartes defi, super, cartes)."""
+    niveau = {s["id"]: s["school_level"] for s in dag["skills"]}
+    for ex in (exercises or {}).get("exercises", []):
+        nv = niveau.get(ex["skill_id"], "")
+        for motif, libelle, premiere, _ in NOTATIONS_LYCEE.values():
+            if not _avant(nv, premiere):
+                continue
+            touchees = [nom for nom, z in _zones_notation(ex) if motif.search(z)]
+            if touchees:
+                err(f"Notation : {ex['id']} ({nv}) emploie {libelle} dans {', '.join(touchees)} ; "
+                    f"permise a partir de la {premiere}")
+    for mm in (mindmaps or {}).get("mindmaps", []):
+        # Une carte est lue par l'eleve de sa plus petite classe.
+        classes = [c for c in mm.get("school_levels", []) if c in CURSUS]
+        if not classes:
+            continue
+        nv = min(classes, key=CURSUS.index)
+        for motif, libelle, premiere, _ in NOTATIONS_LYCEE.values():
+            if _avant(nv, premiere) and motif.search(mm.get("title", "") + "\n" + mm.get("markdown", "")):
+                err(f"Notation : carte {mm['id']} (des la {nv}) emploie {libelle} ; permise a partir de la {premiere}")
+
+
+# ---------------------------------------------------------------------------
 #  Vocabulaire de la proportionnalite, selon la classe
 # ---------------------------------------------------------------------------
 # Le programme est explicite (etape 3) : au cours moyen, « ni l'utilisation du
@@ -726,7 +852,9 @@ def check_notations(dag: dict, exercises: dict) -> None:
             if p in ids:
                 graph.add_edge(p, s["id"])
 
-    for cle, (motif, libelle) in NOTATIONS.items():
+    # Les notations du lycee rejoignent ce controle des que leur competence
+    # introductrice est nommee dans NOTATIONS_LYCEE.
+    for cle, (motif, libelle) in {**NOTATIONS, **_notations_lycee_nommees()}.items():
         sources = [s for s in (cle if isinstance(cle, tuple) else (cle,)) if s in graph]
         if not sources:
             continue
@@ -740,22 +868,99 @@ def check_notations(dag: dict, exercises: dict) -> None:
             # est enseignee, comme les competences qu'il peut y puiser.
             if ex.get("classes_anterieures") and rang_source < CURSUS.index(niveau[ex["skill_id"]]):
                 continue
-            # L'eleve lit le corrige et l'indice autant que l'enonce : une
-            # notation non enseignee y est aussi bloquante qu'ailleurs. Trois
-            # relectures ont laisse passer cinq exercices de C026 parce que
-            # seules les zones "enonce / reponse / propositions" etaient vues.
-            zones = [("enonce", ex["statement"]), ("reponse", str(ex["answer"].get("value", "")))]
-            zones += [(f"proposition {c['key']}", c["text"]) for c in ex.get("choices", [])]
-            zones += [(f"corrige etape {i}", s) for i, s in enumerate(ex["solution_steps"], 1)]
-            if ex.get("hint"):
-                zones.append(("indice", ex["hint"]))
-            touchees = [nom for nom, z in zones if motif.search(z)]
+            touchees = [nom for nom, z in _zones_notation(ex) if motif.search(z)]
             if touchees:
                 err(
                     f"Notation : {ex['id']} ({ex['skill_id']}) emploie {libelle} "
                     f"dans {', '.join(touchees)} ; introduits par {source}, "
                     f"qui n'est pas un prerequis de {ex['skill_id']}"
                 )
+    # Plancher de classe du lycee : il vaut aussi pour les cartes defi et les
+    # super exercices, qui passent par cette fonction.
+    check_notations_lycee_classe(dag, exercises, None)
+
+
+# ---------------------------------------------------------------------------
+#  Toute formule compile sous KaTeX (lycee, L0a)
+# ---------------------------------------------------------------------------
+# L'application rend les formules avec throwOnError: false : une formule
+# cassee s'affiche en rouge ou en texte brut, sans aucune alerte. Le decoupage
+# en formules et l'appel a KaTeX vivent dans scripts/verif_katex.mjs, en Node,
+# avec le KaTeX de l'application et ses propres expressions regulieres : un
+# decoupage recopie en Python pourrait deriver du rendu reel.
+# Chaque zone est marquee du rendu qu'elle recoit dans l'application :
+# « bloc » (<RichText>), « ligne » (<RichText as="inline">), « carte »
+# (carte mentale, mindmapTree.ts).
+
+VERIF_KATEX = Path(__file__).resolve().parent / "verif_katex.mjs"
+
+
+def _zones_katex_question(q: dict, prefixe: str) -> list[dict]:
+    zones = [{"lieu": f"{prefixe} enonce", "texte": q["statement"], "rendu": "bloc"}]
+    if q.get("hint"):
+        zones.append({"lieu": f"{prefixe} indice", "texte": q["hint"], "rendu": "bloc"})
+    for i, s in enumerate(q.get("solution_steps", []), 1):
+        zones.append({"lieu": f"{prefixe} corrige etape {i}", "texte": s, "rendu": "bloc"})
+    for c in q.get("choices", []):
+        zones.append({"lieu": f"{prefixe} proposition {c['key']}", "texte": c["text"], "rendu": "ligne"})
+        if c.get("misconception"):
+            zones.append({"lieu": f"{prefixe} erreur type {c['key']}", "texte": c["misconception"], "rendu": "bloc"})
+    # La reponse attendue est affichee apres une erreur (formatExpected).
+    if isinstance(q["answer"].get("value"), str):
+        zones.append({"lieu": f"{prefixe} reponse", "texte": q["answer"]["value"], "rendu": "ligne"})
+    return zones
+
+
+def zones_katex(exercises: dict | None, mindmaps: dict | None, defis: dict | None, sup: dict | None) -> list[dict]:
+    """Chaque texte lu par l'eleve, avec le rendu qu'il recoit dans l'application."""
+    zones: list[dict] = []
+    for ex in (exercises or {}).get("exercises", []):
+        zones += _zones_katex_question(ex, ex["id"])
+    for d in (defis or {}).get("flashcards", []):
+        zones.append({"lieu": f"{d['id']} recto", "texte": d["recto"], "rendu": "bloc"})
+        zones.append({"lieu": f"{d['id']} verso", "texte": d["verso"], "rendu": "bloc"})
+    for x in (sup or {}).get("super", []):
+        zones.append({"lieu": f"{x['id']} contexte", "texte": x["contexte"], "rendu": "bloc"})
+        for q in x["questions"]:
+            zones += _zones_katex_question(q, f"{x['id']}#{q['key']}")
+    for mm in (mindmaps or {}).get("mindmaps", []):
+        # Le titre devient la racine de la carte s'il n'y a pas de titre #.
+        zones.append({"lieu": f"carte {mm['id']} titre", "texte": mm["title"], "rendu": "carte"})
+        zones.append({"lieu": f"carte {mm['id']}", "texte": mm.get("markdown", ""), "rendu": "carte"})
+    return zones
+
+
+def _node() -> str | None:
+    """Le Node du projet (tools/, toolchain portable) ou, a defaut, celui du PATH."""
+    portable = PROJECT_ROOT / "tools" / "node" / ("node.exe" if os.name == "nt" else "bin/node")
+    return str(portable) if portable.is_file() else shutil.which("node")
+
+
+def verifier_formules(zones: list[dict]) -> tuple[int, list[dict]]:
+    """(nombre de formules, formules cassees) ; leve RuntimeError si Node echoue."""
+    node = _node()
+    if node is None:
+        raise RuntimeError("node introuvable (ni tools/node ni le PATH)")
+    r = subprocess.run([node, str(VERIF_KATEX)], input=json.dumps(zones, ensure_ascii=False),
+                       capture_output=True, text=True, encoding="utf-8", timeout=600)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr.strip().splitlines()[-1] if r.stderr.strip() else f"code {r.returncode}")
+    sortie = json.loads(r.stdout)
+    return sortie["formules"], sortie["erreurs"]
+
+
+def check_formules_katex(exercises: dict | None, mindmaps: dict | None, defis: dict | None, sup: dict | None) -> int:
+    """Une erreur par formule qui ne compile pas ; rend le nombre de formules lues."""
+    try:
+        total, cassees = verifier_formules(zones_katex(exercises, mindmaps, defis, sup))
+    except (RuntimeError, OSError, subprocess.TimeoutExpired, json.JSONDecodeError) as exc:
+        # Jamais d'echec silencieux : sans KaTeX, le controle n'a pas eu lieu.
+        err(f"Formules KaTeX : controle impossible ({exc}) ; installer les dependances de "
+            f"Math_Edu_Application (npm install) et Node")
+        return 0
+    for c in cassees:
+        err(f"Formule KaTeX cassee : {c['lieu']} : ${c['formule']}$ - {c['message']}")
+    return total
 
 
 # ---------------------------------------------------------------------------
@@ -1335,12 +1540,17 @@ def main() -> int:
 
         err_avant = len(errors)
         check_notations(dag, exercises)
+        check_notations_lycee_classe(dag, None, mindmaps)
         check_vocabulaire_proportionnalite(dag, exercises, mindmaps)
         print(f"  notations enseignees  {'OK' if len(errors) == err_avant else 'ANOMALIES'}")
 
         err_avant = len(errors)
         check_caracteres_controle(exercises)
         print(f"  caracteres de controle {'OK' if len(errors) == err_avant else 'ANOMALIES'}")
+
+        err_avant = len(errors)
+        nb_formules = check_formules_katex(exercises, mindmaps, defis, sup)
+        print(f"  formules KaTeX ({nb_formules}) {'OK' if len(errors) == err_avant else 'ANOMALIES'}")
 
         err_avant = len(errors)
         check_schema_ascii(exercises)
