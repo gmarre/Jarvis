@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
-import { classeEnClair, formatDateLong, formatEuros, initials, noteDeClasse } from '@/lib/format'
+import { classeEnClair, formatDateLong, formatEuros, initials } from '@/lib/format'
+import { erreurDeParcours, parcoursEnClair, parcoursPourLaClasse } from '@/lib/parcoursLycee'
+import { ChoixParcoursLycee } from '@/components/profil/ChoixParcoursLycee'
 import { ageFrom, estMineur, needsParentalConsent } from '@/lib/age'
 import { ConnexionCard } from '@/components/compte/ConnexionCard'
 import { ConsentementNotice } from '@/components/compte/ConsentementNotice'
@@ -265,6 +267,8 @@ function MesReglages({ compact = false }: { compact?: boolean }) {
             {isStudent && profile.niveau_scolaire && (
               <>
                 {' '}· <Level value={profile.niveau_scolaire} />
+                {parcoursEnClair(parcoursPourLaClasse(profile.niveau_scolaire, profile)) &&
+                  `, ${parcoursEnClair(parcoursPourLaClasse(profile.niveau_scolaire, profile))}`}
               </>
             )}
           </>
@@ -459,6 +463,7 @@ function MonCompte({ onDemandeEnvoyee }: { onDemandeEnvoyee: () => void }) {
     niveau: profile.niveau_scolaire ?? '',
     naissance: profile.date_naissance ?? '',
     emailParent: profile.email_parent ?? '',
+    parcours: { voie_lycee: profile.voie_lycee, serie_techno: profile.serie_techno, options_maths: profile.options_maths },
   })
   const [draft, setDraft] = useState(brouillonDe)
   const [erreurs, setErreurs] = useState<Record<string, string>>({})
@@ -483,6 +488,15 @@ function MonCompte({ onDemandeEnvoyee }: { onDemandeEnvoyee: () => void }) {
     const suivantes: Record<string, string> = {}
     if (!draft.prenom.trim()) suivantes.prenom = 'Indique ton prénom.'
     if (!draft.nom.trim()) suivantes.nom = 'Indique ton nom de famille.'
+    const erreurParcours = isStudent ? erreurDeParcours(draft.niveau, draft.parcours) : null
+    if (erreurParcours) suivantes.parcours = erreurParcours
+    // Voie et maths : libres, sans passer par le parent (0041). Envoyees
+    // seulement si elles changent, pour ne pas dependre de la migration.
+    const parcours = parcoursPourLaClasse(draft.niveau, draft.parcours)
+    const parcoursChange =
+      parcours.voie_lycee !== profile.voie_lycee ||
+      parcours.serie_techno !== profile.serie_techno ||
+      parcours.options_maths.join() !== profile.options_maths.join()
     if (isStudent && naissanceChangee && ageFrom(draft.naissance) === null) {
       suivantes.naissance = 'Cette date ne semble pas valide.'
     }
@@ -506,6 +520,7 @@ function MonCompte({ onDemandeEnvoyee }: { onDemandeEnvoyee: () => void }) {
           ? {
               ...(classeViaParent ? {} : { niveau_scolaire: (draft.niveau || null) as SchoolLevel | null }),
               email_parent: emailParent || null,
+              ...(parcoursChange ? parcours : {}),
               ...(naissanceChangee && !viaParent ? { date_naissance: draft.naissance } : {}),
             }
           : {}),
@@ -586,7 +601,7 @@ function MonCompte({ onDemandeEnvoyee }: { onDemandeEnvoyee: () => void }) {
             />
           </Field>
           {isStudent && (
-            <Field label="Niveau scolaire" htmlFor="p-niveau" hint={noteDeClasse(draft.niveau)}>
+            <Field label="Niveau scolaire" htmlFor="p-niveau">
               <Select id="p-niveau" value={draft.niveau} onChange={(e) => setDraft({ ...draft, niveau: e.target.value })}>
                 <option value="">Choisir…</option>
                 {SCHOOL_LEVELS.map((level) => (
@@ -596,6 +611,15 @@ function MonCompte({ onDemandeEnvoyee }: { onDemandeEnvoyee: () => void }) {
                 ))}
               </Select>
             </Field>
+          )}
+          {isStudent && (
+            <ChoixParcoursLycee
+              classe={draft.niveau}
+              value={draft.parcours}
+              onChange={(p) => setDraft({ ...draft, parcours: p })}
+              error={erreurs.parcours}
+              idPrefixe="p"
+            />
           )}
           {isStudent && (
             <Field

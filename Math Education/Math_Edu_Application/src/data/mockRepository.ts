@@ -9,6 +9,7 @@
 // ne fasse pas perdre la demonstration en cours. Rien de sensible n'y transite :
 // aucun mot de passe n'est conserve.
 
+import { PARCOURS_VIDE } from '@/lib/parcoursLycee'
 import { deduireAcquises } from '@/lib/placement'
 import {
   buildCatalog,
@@ -150,6 +151,9 @@ function profileFromSignUp(input: SignUpInput): Profile {
     // Comme en production : l'inscription ne porte que l'identite, le reste se
     // complete sur /bienvenue.
     niveau_scolaire: null,
+    voie_lycee: null,
+    serie_techno: null,
+    options_maths: [],
     date_naissance: null,
     email_parent: null,
     consentement_parental_at: null,
@@ -344,9 +348,11 @@ export const mockRepository: DataRepository = {
     if (session.profile.role_choisi_le !== null && completion.role !== session.profile.role) {
       throw new RepositoryError('Le role ne se modifie pas depuis le client', undefined, true)
     }
+    const { parcours, ...reste } = completion
     const profile: Profile = {
       ...session.profile,
-      ...completion,
+      ...reste,
+      ...(parcours ?? PARCOURS_VIDE),
       role_choisi_le: session.profile.role_choisi_le ?? new Date().toISOString(),
     }
     courante = { ...session, profile }

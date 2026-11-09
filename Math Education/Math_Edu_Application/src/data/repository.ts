@@ -15,6 +15,7 @@
 // le minimum et rend ce que le serveur a reellement enregistre.
 
 import type { ProgressMap } from '@/lib/dag'
+import type { ParcoursLycee } from '@/lib/parcoursLycee'
 import type { DefiProgressMap } from '@/lib/defis'
 import type { Correction } from '@/lib/exercise'
 import type { SuperExercise } from '@/types/content'
@@ -105,6 +106,8 @@ export interface ProfileCompletion {
   prenom: string
   nom: string
   niveau_scolaire: SchoolLevel | null
+  /** Voie et maths en 1re et en terminale ; absent ou vide ailleurs (parcoursPourLaClasse). */
+  parcours?: ParcoursLycee
   date_naissance: string | null
   email_parent: string | null
 }

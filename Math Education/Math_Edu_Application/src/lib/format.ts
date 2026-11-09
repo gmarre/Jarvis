@@ -28,18 +28,6 @@ export function classeEnClair(level: string | null | undefined): string {
   return level === '1ere' ? '1re' : level
 }
 
-/**
- * Ce que Racine suit en 1re et en terminale (decision du 9 novembre 2026) :
- * la specialite maths seulement. Un eleve sans specialite le lit avant de
- * s'inscrire plutot que de decouvrir un programme qui n'est pas le sien.
- */
-export function noteDeClasse(level: string | null | undefined): string | undefined {
-  if (level === '1ere' || level === 'Terminale') {
-    return 'Racine suit le programme de la spécialité maths. Les maths complémentaires et le tronc commun viendront plus tard.'
-  }
-  return undefined
-}
-
 export function initials(prenom: string, nom: string): string {
   return `${prenom.charAt(0)}${nom.charAt(0)}`.toUpperCase()
 }

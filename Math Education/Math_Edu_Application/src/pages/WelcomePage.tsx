@@ -3,8 +3,10 @@ import { Navigate } from 'react-router-dom'
 
 import { isProfileComplete } from '@/data'
 import { ageFrom, needsParentalConsent as consentementRequis } from '@/lib/age'
-import { classeEnClair, noteDeClasse } from '@/lib/format'
+import { classeEnClair } from '@/lib/format'
+import { erreurDeParcours, PARCOURS_VIDE, parcoursPourLaClasse, type ParcoursLycee } from '@/lib/parcoursLycee'
 import { Wordmark } from '@/components/layout/AppShell'
+import { ChoixParcoursLycee } from '@/components/profil/ChoixParcoursLycee'
 import { Button } from '@/components/ui/Button'
 import { Checkbox, Field, Segmented, Select, TextInput } from '@/components/ui/Field'
 import { Card } from '@/components/ui/Card'
@@ -61,6 +63,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
   // Deja donnes a l'inscription ou par Google : on ne les redemande pas.
   const [identiteConnue] = useState(() => Boolean(profile.prenom.trim() && profile.nom.trim()))
   const [niveau, setNiveau] = useState<SchoolLevel | ''>('')
+  const [parcours, setParcours] = useState<ParcoursLycee>(PARCOURS_VIDE)
   const [naissance, setNaissance] = useState('')
   const [emailParent, setEmailParent] = useState('')
   const [consentement, setConsentement] = useState(false)
@@ -87,6 +90,8 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
     if (!prenom.trim()) next.prenom = 'Indique ton prénom.'
     if (!nom.trim()) next.nom = 'Indique ton nom de famille.'
     if (isStudent && !niveau) next.niveau = 'Choisis ton niveau scolaire.'
+    const erreurParcours = isStudent ? erreurDeParcours(niveau, parcours) : null
+    if (erreurParcours) next.parcours = erreurParcours
     if (isStudent && !naissance) next.naissance = 'Indique ta date de naissance.'
     else if (isStudent && age === null) next.naissance = 'Cette date ne semble pas valide.'
 
@@ -113,6 +118,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
       prenom,
       nom: nom.trim(),
       niveau_scolaire: niveau || null,
+      parcours: isStudent ? parcoursPourLaClasse(niveau, parcours) : PARCOURS_VIDE,
       date_naissance: naissance || null,
       email_parent: needsConsent ? emailParent : null,
     })
@@ -192,7 +198,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
 
               {isStudent && (
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <Field label="Niveau scolaire" htmlFor="w-niveau" error={errors.niveau} hint={noteDeClasse(niveau)}>
+                  <Field label="Niveau scolaire" htmlFor="w-niveau" error={errors.niveau} >
                     <Select
                       id="w-niveau"
                       value={niveau}
@@ -219,6 +225,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
                       onChange={(e) => setNaissance(e.target.value)}
                     />
                   </Field>
+                  <ChoixParcoursLycee classe={niveau} value={parcours} onChange={setParcours} error={errors.parcours} idPrefixe="w" />
                 </div>
               )}
             </div>

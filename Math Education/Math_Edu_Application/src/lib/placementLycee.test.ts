@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 
 import { exercises, installerContenu, levelRank, mindmaps, skills } from '@/content'
 import { answerPlacement, placementExercise, startPlacement, type PlacementState } from './placement'
-import { classeEnClair, noteDeClasse } from './format'
+import { classeEnClair } from './format'
+import { ceQueRacineSuit, PARCOURS_VIDE } from './parcoursLycee'
 import { rangDeLaClasse } from './grapheVues'
 import type { PublicExercise, SchoolLevel, Skill } from '@/types/content'
 
@@ -118,8 +119,8 @@ describe('libellés de classe du lycée', () => {
   it('écrit 1re, et dit que Racine suit la spécialité en 1re et en terminale', () => {
     expect(classeEnClair('1ere')).toBe('1re')
     expect(classeEnClair('Terminale')).toBe('Terminale')
-    expect(noteDeClasse('2nde')).toBeUndefined()
-    expect(noteDeClasse('1ere')).toMatch(/spécialité maths/)
-    expect(noteDeClasse('Terminale')).toMatch(/spécialité maths/)
+    expect(ceQueRacineSuit('2nde', PARCOURS_VIDE)).toBeUndefined()
+    expect(ceQueRacineSuit('1ere', PARCOURS_VIDE)).toMatch(/spécialité maths/)
+    expect(ceQueRacineSuit('Terminale', PARCOURS_VIDE)).toMatch(/spécialité maths/)
   })
 })

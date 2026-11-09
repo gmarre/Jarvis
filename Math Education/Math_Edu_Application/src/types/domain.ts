@@ -3,6 +3,7 @@
 // et vit dans `types/content.ts`.
 
 import type { SchoolLevel } from './content'
+import type { OptionMaths, SerieTechno, VoieLycee } from '@/lib/parcoursLycee'
 
 export type UserRole = 'eleve' | 'prof' | 'parent'
 
@@ -14,6 +15,10 @@ export interface Profile {
   nom: string
   email: string
   niveau_scolaire: SchoolLevel | null
+  /** Voie et maths en 1re et en terminale (migration 0041, lib/parcoursLycee.ts) ; null et vide sinon. */
+  voie_lycee: VoieLycee | null
+  serie_techno: SerieTechno | null
+  options_maths: OptionMaths[]
   date_naissance: string | null
   email_parent: string | null
   /** Null tant que le parent n'a pas confirme (RGPD mineurs, < 15 ans). */

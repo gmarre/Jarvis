@@ -92,6 +92,9 @@ interface LigneProfil {
   theme?: Profile['theme']
   tableau?: Profile['tableau']
   visible_profs?: boolean
+  voie_lycee?: Profile['voie_lycee']
+  serie_techno?: Profile['serie_techno']
+  options_maths?: Profile['options_maths'] | null
 }
 
 function versProfil(ligne: LigneProfil): Profile {
@@ -125,6 +128,10 @@ function versProfil(ligne: LigneProfil): Profile {
     tableau: ligne.tableau ?? null,
     // Absente tant que la migration 0038 n'est pas appliquee.
     visible_profs: ligne.visible_profs ?? false,
+    // Absentes tant que la migration 0041 n'est pas appliquee.
+    voie_lycee: ligne.voie_lycee ?? null,
+    serie_techno: ligne.serie_techno ?? null,
+    options_maths: ligne.options_maths ?? [],
   }
 }
 
@@ -560,6 +567,10 @@ export const supabaseRepository: DataRepository = {
         date_naissance: completion.date_naissance,
         email_parent: completion.email_parent?.trim() || null,
         resume_hebdo_parent: Boolean(completion.email_parent),
+        // Colonnes de la migration 0041 : envoyees seulement quand l'eleve a
+        // une voie a dire, pour que les autres inscriptions ne dependent pas
+        // de la migration.
+        ...(completion.parcours && completion.parcours.voie_lycee ? completion.parcours : {}),
       })
       .eq('id', utilisateur.user.id)
       .select('*')
@@ -610,6 +621,10 @@ export const supabaseRepository: DataRepository = {
       // Libre a 15 ans et plus ; avant, la base refuse et l'ecran passe par le
       // parent (demanderModification). Le retrait est toujours libre (0038).
       'visible_profs',
+      // Voie et maths du lycee (0041) : libres, ce ne sont pas des donnees sensibles.
+      'voie_lycee',
+      'serie_techno',
+      'options_maths',
     ] as const
 
     for (const champ of autorisees) {

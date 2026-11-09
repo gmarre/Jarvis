@@ -83,10 +83,14 @@ test('eleve : parcours en trois onglets, chemin actif et controle prevu', async 
   // Go commence par le test du controle : 15 questions au plus, puis le plan.
   await page.getByRole('link', { name: 'Go : le test' }).click()
   await page.getByRole('button', { name: /^Commencer/ }).click()
+  // Apres chaque question, son verdict et la bonne reponse (retours du 9 novembre 2026, Q1).
   for (let i = 0; i < 15; i++) {
     const passer = page.getByRole('button', { name: 'Je ne sais pas encore' })
     if (!(await passer.isVisible().catch(() => false))) break
     await passer.click()
+    await expect(page.getByText('Pas grave, voici la réponse')).toBeVisible()
+    await expect(page.getByText('Bonne réponse :')).toBeVisible()
+    await page.getByRole('button', { name: /^(Question suivante|Voir mon résultat)$/ }).click()
   }
   await expect(page.getByRole('heading', { name: /^Ton plan pour / })).toBeVisible()
   await expect(page.getByText('On commence par')).toBeVisible()
@@ -226,6 +230,9 @@ test('eleve : test d entree par domaine, pause puis reprise', async ({ page }) =
 })
 
 test('eleve de CM1 neuf : aucun onglet ne deborde de l ecran', async ({ page }) => {
+  // Parcours long : inscription, test complet (un verdict par question depuis
+  // le 9 novembre 2026), puis sept ecrans.
+  test.slow()
   // Releve par Gauthier sur son telephone (26 octobre 2026) : sur /parcours,
   // la carte de l'objectif depassait l'ecran et toute la page glissait a droite.
   await page.goto('/connexion')
@@ -429,12 +436,22 @@ test('eleve de terminale : specialite annoncee, test d entree, clavier de maths'
   await page.getByLabel('Confirme le mot de passe').fill('motdepasse-solide-42')
   await page.getByRole('button', { name: 'Créer mon compte' }).click()
   await expect(page).toHaveURL(/\/bienvenue/)
-  await page.getByLabel('Niveau scolaire').selectOption({ label: 'Terminale' })
-  await expect(page.getByText(/Racine suit le programme de la spécialité maths/)).toBeVisible()
-  await page.getByLabel('Niveau scolaire').selectOption({ label: '1re' })
-  await expect(page.getByText(/spécialité maths/)).toBeVisible()
+  // Voie et maths en 1re et en terminale (retours du 9 novembre 2026, Q5) :
+  // obligatoires, et la phrase dit ce que Racine suit pour ce choix.
   await page.getByLabel('Niveau scolaire').selectOption({ label: 'Terminale' })
   await page.getByLabel('Date de naissance').fill('2008-05-01')
+  await page.getByRole('button', { name: 'Continuer' }).click()
+  await expect(page.getByText('Choisis ta voie et tes maths.')).toBeVisible()
+  await page.getByLabel('Ta voie et tes maths').selectOption({ label: 'Technologique' })
+  await page.getByRole('button', { name: 'Continuer' }).click()
+  await expect(page.getByText('Choisis ta série.')).toBeVisible()
+  await page.getByLabel('Ta série').selectOption('STMG')
+  await expect(page.getByText(/^Les maths de la voie technologique viendront plus tard/)).toBeVisible()
+  await page.getByLabel('Niveau scolaire').selectOption({ label: '1re' })
+  await expect(page.getByLabel('Ta voie et tes maths').locator('option', { hasText: 'expertes' })).toHaveCount(0)
+  await page.getByLabel('Niveau scolaire').selectOption({ label: 'Terminale' })
+  await page.getByLabel('Ta voie et tes maths').selectOption({ label: 'Générale, spécialité maths et maths expertes' })
+  await expect(page.getByText(/^Racine suit le programme de la spécialité maths ; les maths expertes viendront plus tard/)).toBeVisible()
   await page.getByRole('button', { name: 'Continuer' }).click()
   await expect(page).toHaveURL(/\/rythme/)
   await page.getByRole('radio', { name: /^3/ }).click()
