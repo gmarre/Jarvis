@@ -140,10 +140,8 @@ export function Wordmark({
 
 interface AppShellProps {
   children: ReactNode
-  /** Encart place juste sous la navigation (filtres, domaines). */
+  /** Filtres de l'ecran, places en tete du contenu sur ordinateur. */
   railTop?: ReactNode
-  /** Encart cale en bas du rail lateral (serie de jours, rappel). */
-  railBottom?: ReactNode
   /**
    * Ecran plein au telephone, sans en-tete ni barre d'onglets : l'ecran porte
    * son propre en-tete avec un retour (graphe d'un domaine, Comprendre ma
@@ -152,7 +150,7 @@ interface AppShellProps {
   pleinEcranMobile?: boolean
 }
 
-export function AppShell({ children, railTop, railBottom, pleinEcranMobile = false }: AppShellProps) {
+export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShellProps) {
   const { session } = useSession()
   const location = useLocation()
   const profile = session?.profile
@@ -163,48 +161,49 @@ export function AppShell({ children, railTop, railBottom, pleinEcranMobile = fal
   const current = nav.find((item) => location.pathname.startsWith(item.to))
 
   return (
-    <div className="flex min-h-full bg-canvas">
-      {/* Rail lateral, desktop uniquement */}
-      <nav
-        aria-label="Navigation principale"
-        className="hidden w-[232px] shrink-0 flex-col border-r border-nav-line bg-nav px-4 py-6 lg:flex"
-      >
-        <Wordmark surNav className="px-2.5 pb-6" />
-        <ul className="flex flex-col gap-0.5">
-          {nav.map((item) => (
-            <li key={item.to}>
+    <div className="flex min-h-full flex-col bg-canvas">
+      {/* Ordinateur : une barre du haut, logo a gauche et onglets a droite
+          (maquettes de la refonte ; decision de Gauthier du 9 novembre 2026,
+          a la place du rail lateral, pour laisser toute la largeur au contenu). */}
+      <header className="hidden border-b border-nav-line bg-nav lg:block">
+        <div className="mx-auto flex min-h-16 w-full max-w-[1360px] flex-wrap items-center justify-between gap-3 px-6">
+          <Wordmark surNav className="text-[22px]" />
+          <nav aria-label="Navigation principale" className="flex flex-wrap gap-1">
+            {nav.map((item) => (
               <NavLink
+                key={item.to}
                 to={item.to}
                 onClick={() => remonterSiActif(current?.to === item.to)}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-[13.5px] transition-colors',
+                    'flex min-h-11 items-center rounded-btn px-4 text-[14px] transition-colors',
                     isActive
-                      ? 'bg-nav-active font-semibold text-nav-active-ink'
+                      ? 'bg-accent-50 font-semibold text-accent-700'
                       : 'font-medium text-nav-ink-soft hover:bg-nav-active/60 hover:text-nav-ink',
                   )
                 }
               >
-                <item.icon size={18} />
                 {item.label}
               </NavLink>
-            </li>
-          ))}
-        </ul>
-        {/* Sur une carte : la navigation peut etre foncee, le contenu du rail
-            (filtres) garde les couleurs de la page. */}
-        {railTop && <div className="mt-7 rounded-card border border-divider bg-surface p-3.5">{railTop}</div>}
-        <div className="flex-1" />
-        {railBottom}
-      </nav>
+            ))}
+          </nav>
+        </div>
+      </header>
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* En-tete mobile, reduit au logo (audit UX, sprint C12) : l'ambiance
-            est dans Profil, la recherche en tete de Lecons, le profil a son
+            est dans Profil, la recherche en tete du Cartable, le profil a son
             onglet ; la palette, le badge de classe et l'avatar sont retires. */}
         <header className={cn('flex items-center border-b border-nav-line bg-nav px-5 py-3 lg:hidden', pleinEcranMobile && 'hidden')}>
           <Wordmark surNav className="text-base" />
         </header>
+
+        {/* Les filtres que certains ecrans placaient dans le rail : en tete du contenu, sur ordinateur. */}
+        {railTop && (
+          <div className="mx-auto hidden w-full max-w-[1180px] px-9 pt-6 lg:block">
+            <div className="rounded-card border border-divider bg-surface p-3.5">{railTop}</div>
+          </div>
+        )}
 
         <main className={cn('flex-1 lg:pb-0', !pleinEcranMobile && 'pb-[86px]')}>{children}</main>
 
