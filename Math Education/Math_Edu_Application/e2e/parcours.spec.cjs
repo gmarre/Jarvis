@@ -20,7 +20,11 @@ async function toutTient(page) {
       (n) => n.getBoundingClientRect().height > 0 && getComputedStyle(n).position === 'fixed',
     )
     const haut = onglets ? onglets.getBoundingClientRect().top : window.innerHeight
-    const bas = Math.max(...[...document.querySelectorAll('main .rounded-panel')].map((e) => e.getBoundingClientRect().bottom))
+    // Le coeur de l'accueil (planning et revision, ou le test de depart) tient sans defiler ;
+    // Ma seance et Ma semaine (combinaison A, R1 du 10 novembre) viennent dessous.
+    const coeur = ['Mon planning', 'Ma révision', 'Test de départ']
+      .flatMap((nom) => [...document.querySelectorAll(`main section[aria-label="${nom}"]`)])
+    const bas = Math.max(...coeur.map((e) => e.getBoundingClientRect().bottom))
     return bas - haut
   })
   expect(ecart, 'un bandeau passe sous la barre d onglets').toBeLessThanOrEqual(1)
@@ -342,6 +346,41 @@ test('eleve : la lecon en cartes, son sommaire et « Je vérifie »', async ({ p
   await expect(page.getByRole('dialog', { name: 'Carte mentale' })).toBeVisible()
 })
 
+test('eleve : accueil, ma seance cochee au fil de Go, mes 7 derniers jours, mes cours', async ({ page }) => {
+  await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
+  await expect(page).toHaveURL(/\/travail/)
+  const seance = page.getByRole('region', { name: 'Ma séance d’aujourd’hui' })
+  await expect(seance).toBeVisible()
+  await expect(seance.getByText(/^\d+ étapes?/)).toBeVisible()
+  // Une reponse hier : Mes 7 derniers jours apparait, avec les niveaux du travail recent.
+  await page.evaluate(() => {
+    const s = JSON.parse(window.localStorage.getItem('racine.session.v2'))
+    const hier = new Date(Date.now() - 86400000).toISOString()
+    s.attempts.push({ id: 'r6-1', exercise_id: 'EX-A001-E-01', skill_id: 'A001', answer: '1', is_correct: true, duration_s: 30, created_at: hier })
+    window.localStorage.setItem('racine.session.v2', JSON.stringify(s))
+  })
+  await page.reload()
+  const semaine = page.getByRole('region', { name: 'Mes 7 derniers jours' })
+  await expect(semaine).toBeVisible()
+  await expect(semaine.getByText('Tes niveaux aujourd’hui, sur ce que tu as travaillé')).toBeVisible()
+  // Go lance la seance ; revenu a l'accueil, la premiere etape faite est cochee.
+  await page.goto('/go')
+  await page.getByRole('button', { name: 'C’est parti' }).click()
+  await page.evaluate(() => {
+    const s = JSON.parse(window.sessionStorage.getItem('racine.seance.v1'))
+    s.faites = 1
+    window.sessionStorage.setItem('racine.seance.v1', JSON.stringify(s))
+  })
+  await page.goto('/travail')
+  const ordinateur = (page.viewportSize()?.width ?? 0) >= 1024
+  if (ordinateur) {
+    await expect(seance.getByText('Fait', { exact: true })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Mes cours' })).toBeVisible()
+  } else {
+    await expect(seance.getByRole('button', { name: /: fait\.$/ })).toHaveCount(1)
+  }
+})
+
 test('eleve : Go ouvre la seance, son pourquoi et son plan', async ({ page }) => {
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)
@@ -361,7 +400,7 @@ test('eleve : Go ouvre la seance, son pourquoi et son plan', async ({ page }) =>
   expect(new URL(page.url()).pathname).toBe(seance.etapes[0].adresse.split('?')[0])
 })
 
-test.describe('accueil a 360 x 640 : tout tient sans defiler', () => {
+test.describe('accueil a 360 x 640 : le coeur tient sans defiler', () => {
   test.use({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true })
 
   test('E1 normal', async ({ page }) => {

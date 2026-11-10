@@ -11,34 +11,38 @@ import {
   PlanningSemaines,
   type MarcheCompacte,
 } from '@/components/accueil/Accueil'
+import { BandeauMesCours, BandeauSeance, BandeauSemaine } from '@/components/accueil/BandeauxR6'
 import { BandeauDomaines } from '@/components/travail/Bandeaux'
 import { cn } from '@/lib/cn'
 import { MOTS } from '@/lib/mots'
 import { palierDe } from '@/lib/palier'
+import { seanceOuverte } from '@/lib/seance'
 import { controleSansRessenti, jourDuControle } from '@/lib/revision'
 import { getDomain, getMindmap } from '@/content'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { QuestionLendemain } from '@/components/accueil/QuestionLendemain'
 import { jourLocal } from '@/lib/devoirs'
 import { addDays } from '@/lib/format'
 import { useAccueil } from '@/state/useAccueil'
 import { useAuthenticatedSession } from '@/state/session'
-import { useBookings } from '@/state/useBookings'
-import { useEcranLarge } from '@/state/useEcran'
+import { useBookings, useSlots } from '@/state/useBookings'
+import { useEcranLarge, useEcranTresLarge } from '@/state/useEcran'
 import type { DailyPlan } from '@/state/usePlan'
 
-// L'accueil (refonte du 8 novembre 2026, PLAN_ACCUEIL.md §2 ; maquettes
-// Main.dc.html et Ordinateur.dc.html validees par Gauthier). Telephone : le
-// planning, le bandeau revision (le controle s'il y en a un, sinon la
-// competence a debloquer) et la reservation de cours au college, sans defiler
-// a 360 x 640. Ordinateur : la semaine complete, et a droite le chemin et les
-// domaines. Les statistiques vivent dans Profil.
+// L'accueil (refonte du 8 novembre 2026, PLAN_ACCUEIL.md §2 ; bandeaux et
+// mises en page retenus en R1 le 10 novembre, maquettes
+// `Management de Projet/maquettes/R1_accueil/`). Telephone (combinaison A) :
+// le planning et le bandeau revision, qui tiennent sans defiler a 360 x 640,
+// puis Ma seance d'aujourd'hui, Mes 7 derniers jours et la reservation de
+// cours au college. Ordinateur (ordinateur 1) : trois colonnes des 1280 px,
+// aujourd'hui, la semaine, les cours et les domaines ; deux en dessous.
 
 export default function WorkspacePage() {
   const { session } = useAuthenticatedSession()
-  const { plan, planning, semaines, bandeau, aDejaTravaille } = useAccueil()
+  const { plan, planning, semaines, bandeau, aDejaTravaille, seance, minutesSeance, minutesFaites, semaine } = useAccueil()
   const { next: prochainCours } = useBookings()
   const large = useEcranLarge()
+  const tresLarge = useEcranTresLarge()
   // Le controle d'hier qui attend son ressenti, fixe a l'arrivee : la carte
   // reste apres la reponse, pour la note facultative.
   const [lendemainId] = useState(() => controleSansRessenti(session.controles, jourLocal(), jourLocal(addDays(new Date(), -7)))?.id ?? null)
@@ -46,43 +50,85 @@ export default function WorkspacePage() {
   const question = lendemain && <QuestionLendemain controle={lendemain} nom={nomDuControle(lendemain.chapitres[0])} />
   const bandeauVisible = !(lendemain && !lendemain.ressenti)
   const primaire = palierDe(session.profile) === 'primaire'
-  const cours = !primaire && <BandeauCours prochainCours={prochainCours} />
-  const principal = plan.needsPlacement ? (
-    <CarteTestDepart adresse={plan.pas.adresse} libelle={plan.pas.libelle} />
-  ) : (
-    bandeau && <BandeauRevision bandeau={bandeau} go={adresseGo(plan)} competence={plan.priority?.id} ligne={plan.priority ? session.progress[plan.priority.id] : undefined} />
+  const ligne = plan.priority ? session.progress[plan.priority.id] : undefined
+  const revision = (grand?: boolean) =>
+    plan.needsPlacement ? (
+      <CarteTestDepart adresse={plan.pas.adresse} libelle={plan.pas.libelle} />
+    ) : (
+      bandeauVisible && bandeau && <BandeauRevision bandeau={bandeau} go={adresseGo(plan)} competence={plan.priority?.id} ligne={ligne} grand={grand} />
+    )
+
+  // Places libres dans les domaines a travailler, pour Mes cours (ordinateur) :
+  // pas les creneaux reserves aux eleves suivis, qu'on ne peut pas promettre.
+  const domainesLacunes = useMemo(() => [...new Set(plan.rootGaps.map((s) => s.domain))], [plan.rootGaps])
+  const creneaux = useSlots(domainesLacunes)
+  const places = creneaux.filter((c) => c.matchesGaps && !c.isFull && !c.isBooked && !c.isStarted && !c.slot.reserve_suivi).slice(0, 3)
+
+  const maSeance = !plan.needsPlacement && (
+    <BandeauSeance seance={seance} minutes={minutesSeance} minutesFaites={minutesFaites} liste={large} />
   )
+  const domaines = (
+    <BandeauDomaines niveau={plan.niveauProgression ?? session.profile.niveau_scolaire} primaire={primaire} premierJour={session.attempts.length === 0} />
+  )
+  const mesCours = !primaire && <BandeauMesCours prochain={prochainCours} places={places} />
+  // Sur ordinateur, le cours qui commence garde sa ligne « Rejoindre » en tete.
+  const rejoindre =
+    !primaire && prochainCours && seanceOuverte(prochainCours.slot.start_at, prochainCours.slot.duree_min) && (
+      <BandeauCours prochainCours={prochainCours} />
+    )
 
   return (
     <AppShell>
-      <PageBody className="max-w-[720px] pt-2 lg:max-w-[1240px] lg:pt-6">
+      <PageBody className="max-w-[720px] pt-2 lg:max-w-[1440px] lg:pt-6">
         <h1 className="sr-only">{MOTS.accueil}</h1>
 
-        {large ? (
-          // Ordinateur : la semaine complete, puis le chemin et les domaines a droite.
-          <div className="flex flex-wrap items-start gap-6">
-            <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-4">
+        {tresLarge ? (
+          // Ordinateur large (R6, ordinateur 1 des maquettes R1) : aujourd'hui a
+          // gauche, la semaine au centre, les cours et les domaines a droite.
+          <div className="grid grid-cols-[300px_minmax(0,1fr)_340px] items-start gap-5">
+            <div className="flex min-w-0 flex-col gap-4">
+              {maSeance}
+              {!plan.needsPlacement && <CheminDuJour plan={plan} />}
+            </div>
+            <div className="flex min-w-0 flex-col gap-4">
+              {rejoindre}
               <PlanningSemaines semaines={semaines} planning={planning} aDejaTravaille={aDejaTravaille} />
               {question}
-            {plan.needsPlacement ? principal : bandeauVisible && bandeau && <BandeauRevision bandeau={bandeau} go={adresseGo(plan)} competence={plan.priority?.id} ligne={plan.priority ? session.progress[plan.priority.id] : undefined} grand />}
-              {cours}
+              {revision(true)}
+              <BandeauSemaine semaine={semaine} grand />
             </div>
-            <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-4">
+            <div className="flex min-w-0 flex-col gap-4">
+              {mesCours}
+              {domaines}
+            </div>
+          </div>
+        ) : large ? (
+          // Ordinateur etroit (1024 a 1279 px) : deux colonnes, la seance et les cours a droite.
+          <div className="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-5">
+            <div className="flex min-w-0 flex-col gap-4">
+              {rejoindre}
+              <PlanningSemaines semaines={semaines} planning={planning} aDejaTravaille={aDejaTravaille} />
+              {question}
+              {revision(true)}
+              <BandeauSemaine semaine={semaine} grand />
+            </div>
+            <div className="flex min-w-0 flex-col gap-4">
+              {maSeance}
               {!plan.needsPlacement && <CheminDuJour plan={plan} />}
-              <BandeauDomaines
-                niveau={plan.niveauProgression ?? session.profile.niveau_scolaire}
-                primaire={primaire}
-                premierJour={session.attempts.length === 0}
-              />
+              {mesCours}
+              {domaines}
             </div>
           </div>
         ) : (
-          // Telephone : une colonne, sans defiler a 360 x 640.
+          // Telephone (R6, combinaison A) : le planning et la revision tiennent sans
+          // defiler a 360 x 640 ; Ma seance et Ma semaine viennent dessous.
           <div className="flex flex-col gap-2">
             <BarrePlanning planning={planning} aDejaTravaille={aDejaTravaille} />
             {question}
-            {bandeauVisible && principal}
-            {cours}
+            {revision()}
+            {maSeance}
+            <BandeauSemaine semaine={semaine} />
+            {!primaire && <BandeauCours prochainCours={prochainCours} />}
           </div>
         )}
 

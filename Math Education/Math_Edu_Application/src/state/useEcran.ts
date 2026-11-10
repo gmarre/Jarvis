@@ -6,6 +6,7 @@ import { useEffect, useState, type RefObject } from 'react'
 // CSS seul. Meme seuil que la coquille (lg de Tailwind, 1024 px).
 
 const ORDINATEUR = '(min-width: 1024px)'
+const TRES_LARGE = '(min-width: 1280px)'
 
 function correspond(requete: string): boolean {
   return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(requete).matches
@@ -17,6 +18,20 @@ export function useEcranLarge(): boolean {
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
     const liste = window.matchMedia(ORDINATEUR)
+    const suivre = () => setLarge(liste.matches)
+    suivre()
+    liste.addEventListener('change', suivre)
+    return () => liste.removeEventListener('change', suivre)
+  }, [])
+  return large
+}
+
+/** Vrai a partir de 1280 px : l'accueil passe a trois colonnes (R6). */
+export function useEcranTresLarge(): boolean {
+  const [large, setLarge] = useState(() => correspond(TRES_LARGE))
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
+    const liste = window.matchMedia(TRES_LARGE)
     const suivre = () => setLarge(liste.matches)
     suivre()
     liste.addEventListener('change', suivre)

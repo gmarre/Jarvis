@@ -96,7 +96,7 @@ export function BandeauDomaines({ niveau, primaire, premierJour }: { niveau: Sch
       {/* Sur ordinateur, la place permet le nom et le compte de chaque domaine. */}
       <ul className="mt-2.5 hidden flex-col gap-1.5 lg:flex">
         {lignes.map((d) => (
-          <li key={d.id} className="grid grid-cols-[minmax(0,1fr)_96px_56px] items-center gap-3 text-[12.5px]">
+          <li key={d.id} className="grid grid-cols-[minmax(0,1fr)_64px_48px] items-center gap-2 text-[12.5px]">
             <span className="truncate font-medium text-ink">{d.name}</span>
             <span className="flex h-2 overflow-hidden rounded-full bg-muted">
               <span className="h-full" style={{ width: `${((d.mastered - d.supposees) / d.total) * 100}%`, background: COULEURS_DOMAINES[d.id] }} />

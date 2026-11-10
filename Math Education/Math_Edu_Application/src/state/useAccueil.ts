@@ -5,6 +5,10 @@ import { arrondiCinq, deuxSemaines, planning, type EntreePlanning, type JourDeSe
 import { bandeauRevision, jourDuControle, type Bandeau, type EtatEtape } from '@/lib/revision'
 import { dureeDesEtapes, prochainControle } from '@/lib/revisionCiblee'
 import { RAPPELS_PAR_SEANCE, REPONSES_D_UN_JEU } from '@/lib/prochainPas'
+import { resumeSemaine, type SemaineDeLEleve } from '@/lib/resumeSemaine'
+import { entreeDe, etapesDe, maSeance, type MaSeance } from '@/lib/seanceDuJour'
+import { lireSeance } from '@/lib/seanceEnCours'
+import { seanceGo } from '@/lib/seanceGo'
 import { useAuthenticatedSession } from './session'
 import { useDailyPlan, type DailyPlan } from './usePlan'
 
@@ -24,6 +28,14 @@ export interface Accueil {
   bandeau: Bandeau | null
   /** L'eleve a deja travaille au moins une fois. */
   aDejaTravaille: boolean
+  /** Ma séance d'aujourd'hui (R6) : les etapes de Go et leur avancement. */
+  seance: MaSeance
+  /** Duree annoncee par Go, en minutes. */
+  minutesSeance: number | null
+  /** Minutes de travail comptees aujourd'hui (exercices, grands problemes), null si aucune. */
+  minutesFaites: number | null
+  /** Mes 7 derniers jours (R6). */
+  semaine: SemaineDeLEleve
 }
 
 /** Duree d'une seance Go, en minutes : les rappels, puis le controle ou un jeu d'exercices. */
@@ -112,7 +124,27 @@ export function useAccueil(): Accueil {
           devoir: devoir ? `pour ${jourDuControle(devoir.echeance)}` : null,
         })
 
-    return { plan, planning: p, semaines: deuxSemaines(entree), bandeau, aDejaTravaille: travaux.length > 0 }
+    const go = entreeDe(plan, session)
+    const seance = plan.needsPlacement
+      ? { etapes: [], faite: false, lancee: false }
+      : maSeance(etapesDe(plan, go), lireSeance(maintenant), plan.pas.journeeFinie)
+    const debutJour = new Date(maintenant)
+    debutJour.setHours(0, 0, 0, 0)
+    const secondesFaites = travaux
+      .filter((t) => new Date(t.date).getTime() >= debutJour.getTime())
+      .reduce((n, t) => n + (t.duree_s ?? 0), 0)
+
+    return {
+      plan,
+      planning: p,
+      semaines: deuxSemaines(entree),
+      bandeau,
+      aDejaTravaille: travaux.length > 0,
+      seance,
+      minutesSeance: seanceGo(go).minutes || null,
+      minutesFaites: secondesFaites >= 60 ? Math.round(secondesFaites / 60) : null,
+      semaine: resumeSemaine(session, maintenant),
+    }
   }, [session, plan])
 }
 
