@@ -35,7 +35,7 @@
 
 | Classe | Compétences | À écrire | Avancement |
 |---|---|---|---|
-| 3e | 43 | 258 | 0 |
+| 3e | 43 | 258 | 150 en ligne, 108 en rédaction |
 | 6e | 28 | 125 (42 déjà faits) | 42 |
 | 4e | 54 | 324 | 0 |
 | 5e | 75 | 450 | 0 |
@@ -44,32 +44,37 @@
 - [x] Lot pilote (6e, proportionnalité, 42 exercices) mis en ligne (10/11 ; correction en ligne identique au code sur tout le domaine E)
 - [x] Consigne du rédacteur complétée avec les leçons du lot pilote (`_travail/A10_3e/consigne_redacteur.md`)
 - [ ] 3e, lots par domaine (rédaction, relecture, contre-relecture, fusion, mise en ligne)
-  - [ ] Lot F, algèbre (7 compétences, 42 exercices) : rédaction en cours
-  - [ ] Lot J, fonctions (9 compétences, 54 exercices) : rédaction en cours
-  - [ ] Lot mixte (B023, C008, E013, K008, K013, K047, L008, L024, P038 ; 54 exercices) : rédaction en cours
-  - [ ] Lot A, numération (7 compétences, 42 exercices)
-  - [ ] Lot G1, géométrie (G042, G043, G062 à G065 ; 36 exercices)
-  - [ ] Lot G2, géométrie (G066, G067, G074 à G076 ; 30 exercices)
-- [ ] Taux d'erreur avant relecture sous 5 % (11,9 % au lot pilote)
+  - [x] Lot F, algèbre (7 compétences, 42 exercices) : relu (2,4 % d'erreurs avant relecture), en ligne le 10/11
+  - [x] Lot J, fonctions (9 compétences, 54 exercices) : relu (0 %), en ligne le 10/11
+  - [x] Lot mixte (B023, C008, E013, K008, K013, K047, L008, L024, P038 ; 54 exercices) : relu (3,7 %), en ligne le 10/11
+  - [ ] Lot A, numération (7 compétences, 42 exercices) : rédaction en cours
+  - [ ] Lot G1, géométrie (G042, G043, G062 à G065 ; 36 exercices) : rédaction en cours
+  - [ ] Lot G2, géométrie (G066, G067, G074 à G076 ; 30 exercices) : rédaction en cours
+- [x] Taux d'erreur avant relecture sous 5 % (11,9 % au lot pilote ; 2,4 %, 0 % et 3,7 % aux lots F, J, mixte)
+- [ ] Relecture de Gauthier : 10 exercices par lot (essai n° 49 de `TESTS_MANUELS.md`)
 
 ### A7, A8, pédagogies (« Voir autrement »)
 
-- [ ] Schémas, validateur, publication, fusion (`merge_autrement.py`) : en cours
+- [x] Schémas, validateur, publication, fusion (`merge_autrement.py`)
 - [ ] Migration 0044 écrite et testée (`supabase/migrations/0044_voir_autrement.sql`) : **à coller par Gauthier**
-- [ ] Figure en barres (méthode de Singapour) : en cours
+- [x] Figure en barres (méthode de Singapour)
 - [x] Verso « Voir autrement » dans les cartes de la leçon (10/11 : deux colonnes sur ordinateur, « La règle » et « Autrement » au téléphone, « Cherche d'abord » en tête de partie ; visible dès que le contenu existe)
-- [ ] Pilote Fractions écrit, relu, fusionné, en ligne
+- [x] Pilote Fractions écrit, relu (5,8 % d'explications bloquantes avant relecture, toutes corrigées), fusionné : 51 explications sur les 6 cartes du domaine C, 47 exercices et 35 cartes défi étiquetés
+- [ ] Pilote visible en ligne : **après le collage de 0044**, Claude republie (essai n° 47)
 
 ### A12, annales
 
 - [x] Lettre au ministère prête (`_travail/A12_annales/lettre_ministere.md`) : **à envoyer par Gauthier**
 - [x] Notions qui sortent du programme : vérifiées (décision 17 ci-dessus)
 - [ ] Format « sujet » au format 2027 (automatismes puis problèmes)
+- [x] Code des annales (avancé de la phase 2) : migration 0045, fonction `rendre-sujet`, chaîne du contenu, figure planisphère, écrans /annales et /sujet (épreuve chronométrée, mode guidé, corrigé, auto-évaluation, bilan), raccourci du Cartable dès la 3e
+- [x] 4 sujets « type brevet » d'après 2018, relus (3,3 % de questions bloquantes avant relecture), dans le contenu
+- [ ] Annales visibles en ligne : **après le collage de 0045**, Claude republie (essai n° 48)
 
 ## Phase 2 : ensuite
 
 - [ ] A10 : reste de la 6e, puis 4e, puis 5e
-- [ ] A12, code (environ 20 h) : base et migration, fonction qui corrige un sujet, écrans « Annales » (épreuve chronométrée, mode guidé, bilan par compétence), figures manquantes
+- [x] A12, code : fait en phase 1 (voir plus haut)
 - [ ] A12 : domaine « pensée informatique » (Scratch)
 - [ ] A12 : 10 sujets « type brevet » au format 2027, en variantes par exercice
 - [ ] Taille du texte à 14 px au moins
@@ -88,4 +93,5 @@ En parallèle, à son rythme : le lycée (`PLAN_LYCEE.md`), puis l'épreuve anti
 ## Journal
 
 - 10/11/2026 : plan validé. Application installée sur le téléphone.
+- 10/11/2026 (soir) : lots F, J et mixte de 3e en ligne (2 194 exercices) ; pilote « Voir autrement » et 4 sujets type brevet fusionnés, en attente de 0044 et 0045 ; code des annales fait ; lots A, G1, G2 en rédaction.
 - 10/11/2026 : lot pilote A10 en ligne (2 044 exercices publiés). Trois lots de 3e en rédaction. Migration 0044 et verso « Voir autrement » codés. Lettre au ministère prête. Brevets 2027 et 2028 : ancien programme.
