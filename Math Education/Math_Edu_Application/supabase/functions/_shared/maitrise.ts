@@ -2,8 +2,9 @@
 //
 // Table validee par Gauthier le 20 octobre 2026 (CLAUDE.md, sprint 2) :
 //   0  pas encore travaillee
-//   1  un exercice reussi
-//   2  deux exercices differents reussis, aucun de niveau maitrise
+//   1  un premier exercice reussi
+//   2  un exercice d'entrainement (ou de maitrise) reussi (P5, 10 novembre
+//      2026 ; avant : deux exercices differents, aucun de niveau maitrise)
 //   3  rouverte apres un controle rate : un exercice de maitrise reussi la
 //      remonte a 4
 //   4  acquise (deux exercices differents reussis, dont un de maitrise) ;
@@ -119,6 +120,24 @@ export const ETAT_INITIAL: EtatMaitrise = {
 /** Un exercice de niveau maitrise : son identifiant porte « -M- ». */
 export function estDeMaitrise(exerciseId: string): boolean {
   return /-M-\d+$/.test(exerciseId)
+}
+
+/** Exercice d'entrainement ou de maitrise : plus qu'une decouverte. */
+export function estAuDelaDeLaDecouverte(exerciseId: string): boolean {
+  return /-[EM]-\d+$/.test(exerciseId)
+}
+
+/**
+ * Niveaux 1 et 2 calques sur les marches de la seance (P5, accord de Gauthier
+ * le 10 novembre 2026) : 1 = un premier exercice reussi, 2 = un exercice
+ * d'entrainement (ou de maitrise) reussi. Le 3 reste « exercices faits, il
+ * reste le grand probleme ». Jamais en dessous du niveau d'avant : une ligne
+ * ecrite avec l'ancienne regle (deux decouvertes = 2) ne redescend pas sur
+ * une bonne reponse.
+ */
+function niveauDesMarches(avant: Niveau, exercices_reussis: string[]): Niveau {
+  const marche: Niveau = exercices_reussis.some(estAuDelaDeLaDecouverte) ? 2 : exercices_reussis.length > 0 ? 1 : 0
+  return Math.max(Math.min(avant, 2), marche) as Niveau
 }
 
 function dansJours(jours: number, depuis: Date): string {
@@ -313,8 +332,7 @@ export function apresReponse(
 
   // Exercices faits, super exercice a passer : la competence attend au
   // niveau 3, juste sous l'acquisition.
-  const niveau: Niveau =
-    avant.niveau === 3 || faits ? 3 : (Math.min(2, exercices_reussis.length) as Niveau)
+  const niveau: Niveau = avant.niveau === 3 || faits ? 3 : niveauDesMarches(avant.niveau, exercices_reussis)
   const etat = { ...avant, niveau, exercices_reussis }
   return { ...rien, etat, attendEpreuve: attendEpreuve(etat, epreuve) }
 }

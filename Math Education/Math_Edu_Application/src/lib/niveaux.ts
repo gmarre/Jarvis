@@ -5,8 +5,11 @@
 // le mot court (libelleNiveau, partage avec le serveur) et une phrase qui dit
 // ce qui reste a faire. Chaque phrase suit la regle de lib/maitrise.ts, pour
 // ne rien promettre que le serveur ne fasse :
-// - niveau 2 : il manque toujours un exercice de maitrise (deux exercices
-//   dont un de maitrise menent au niveau 3 ou a l'acquisition) ;
+// - niveau 1 : un premier exercice reussi, l'entrainement est la marche
+//   suivante (P5, 10 novembre 2026) ;
+// - niveau 2 : un entrainement reussi ; il manque un exercice de maitrise, ou
+//   un second exercice si la maitrise est deja reussie (deux exercices dont
+//   un de maitrise menent au niveau 3 ou a l'acquisition) ;
 // - niveau 3 « presque » : les exercices sont faits, reste le grand probleme ;
 // - niveau 3 « a revoir » : la competence a ete rouverte (sa liste d'exercices
 //   est remise a zero, aucun de maitrise dedans) ;
@@ -52,8 +55,9 @@ export function niveauEnMots(ligne: Ligne | undefined): NiveauEnMots {
 
   let phrase: string
   if (niveau === 0) phrase = 'Tu ne l’as pas encore travaillée.'
-  else if (niveau === 1) phrase = 'Un exercice réussi. Continue !'
-  else if (niveau === 2) phrase = 'Encore un exercice de maîtrise à réussir.'
+  else if (niveau === 1) phrase = 'Un premier exercice réussi. Prochaine marche : un exercice d’entraînement.'
+  else if (niveau === 2)
+    phrase = ligne!.exercices_reussis.some(estDeMaitrise) ? 'Encore un exercice réussi.' : 'Encore un exercice de maîtrise à réussir.'
   else if (niveau === 3) phrase = rouverte ? 'Recommence par un exercice de maîtrise.' : 'Il te reste le grand problème.'
   else if (niveau === 4) {
     if (supposee) phrase = 'Acquise d’après ton test de départ. Go la vérifie quand tu en as besoin.'

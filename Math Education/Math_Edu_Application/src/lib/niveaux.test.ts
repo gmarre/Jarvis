@@ -31,10 +31,12 @@ describe('le niveau en mots (P6)', () => {
     expect(ligneNiveau(n)).toBe('Niveau 0 sur 5, pas commencée')
   })
 
-  it('niveau 2 : il manque un exercice de maitrise', () => {
+  it('niveaux 1 et 2 calques sur les marches (P5)', () => {
+    expect(niveauEnMots(ligne({ niveau: 1, exercices_reussis: ['EX-A001-D-01'] })).phrase).toContain('un exercice d’entraînement')
     const n = niveauEnMots(ligne({ niveau: 2, exercices_reussis: ['EX-A001-D-01', 'EX-A001-E-01'] }))
     expect(ligneNiveau(n)).toBe('Niveau 2 sur 5, en route')
     expect(n.phrase).toBe('Encore un exercice de maîtrise à réussir.')
+    expect(niveauEnMots(ligne({ niveau: 2, exercices_reussis: ['EX-A001-M-01'] })).phrase).toBe('Encore un exercice réussi.')
   })
 
   it('niveau 3 : presque (exercices faits) ou a revoir (rouverte)', () => {

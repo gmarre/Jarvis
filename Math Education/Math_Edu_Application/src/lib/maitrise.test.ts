@@ -47,11 +47,18 @@ describe('estDeMaitrise', () => {
 })
 
 describe('apprendre une competence (niveaux 0 a 4)', () => {
-  it('un exercice reussi donne 1, deux exercices differents sans maitrise donnent 2', () => {
+  it('niveaux calques sur les marches (P5) : 1 apres une decouverte, 2 apres un entrainement', () => {
     const un = repond(ETAT_INITIAL, 'EX-B044-D-01', true).etat
     expect(un.niveau).toBe(1)
+    // Deux decouvertes restent au niveau 1 : la marche suivante est l'entrainement.
+    expect(repond(un, 'EX-B044-D-02', true).etat.niveau).toBe(1)
     const deux = repond(un, 'EX-B044-E-01', true).etat
     expect(deux.niveau).toBe(2)
+  })
+
+  it('une ligne a 2 de l ancienne regle (deux decouvertes) ne redescend pas', () => {
+    const ancienne = { ...ETAT_INITIAL, niveau: 2 as const, exercices_reussis: ['EX-B044-D-01', 'EX-B044-D-02'] }
+    expect(repond(ancienne, 'EX-B044-D-03', true).etat.niveau).toBe(2)
   })
 
   it('le meme exercice reussi deux fois ne compte qu une fois', () => {
@@ -68,8 +75,8 @@ describe('apprendre une competence (niveaux 0 a 4)', () => {
     expect(controleDu(evolution.etat, plus(3))).toBe(true)
   })
 
-  it('un seul exercice de maitrise ne suffit pas', () => {
-    expect(repond(ETAT_INITIAL, 'EX-B044-M-01', true).etat.niveau).toBe(1)
+  it('un seul exercice de maitrise ne suffit pas a l acquisition (niveau 2)', () => {
+    expect(repond(ETAT_INITIAL, 'EX-B044-M-01', true).etat.niveau).toBe(2)
   })
 
   it('une erreur pendant l apprentissage ne fait pas redescendre', () => {
