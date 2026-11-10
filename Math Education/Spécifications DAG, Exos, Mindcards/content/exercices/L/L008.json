@@ -45,6 +45,51 @@
     "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
   },
   {
+    "id": "EX-L008-D-03",
+    "skill_id": "L008",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Lors d'une expérience aléatoire, deux évènements $A$ et $B$ vérifient : $P(A) = 0{,}28$, $P(B) = 0{,}47$ et $P(A \\cup B) = 0{,}75$.\n\nVrai ou faux : $A$ et $B$ sont incompatibles.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La relation donne $P(A \\cap B) = P(A) + P(B) - P(A \\cup B) = 0{,}28 + 0{,}47 - 0{,}75 = 0$.",
+      "$P(A \\cap B) = 0$ : l'évènement $A \\cap B$ est impossible, aucune issue ne réalise à la fois $A$ et $B$.",
+      "$A$ et $B$ sont donc **incompatibles** : l'affirmation est vraie. On le voit aussi directement : $P(A \\cup B) = P(A) + P(B)$, ce qui n'arrive que si l'intersection a une probabilité nulle."
+    ],
+    "hint": "Calcule $P(A \\cap B)$ avec la relation entre les quatre probabilités.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+  },
+  {
+    "id": "EX-L008-D-04",
+    "skill_id": "L008",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Dans une classe de 25 élèves, 11 font du football, 9 font du basket, et 4 font les deux. On choisit un élève au hasard. Quelle est la probabilité qu'il fasse du football ou du basket ?",
+    "image": null,
+    "answer": {
+      "value": 0.64,
+      "accepted": [
+        "64 %",
+        "64 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "On note $A$ « il fait du football » et $B$ « il fait du basket » : $P(A) = \\frac{11}{25}$, $P(B) = \\frac{9}{25}$ et $P(A \\cap B) = \\frac{4}{25}$.",
+      "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = \\frac{11}{25} + \\frac{9}{25} - \\frac{4}{25} = \\frac{16}{25} = 0{,}64$.",
+      "On retire $\\frac{4}{25}$ parce que les 4 élèves qui font les deux sports sont comptés une fois avec le football et une fois avec le basket.",
+      "Piège : répondre $\\frac{20}{25} = 0{,}8$, en additionnant sans retirer les élèves comptés deux fois."
+    ],
+    "hint": "Combien d'élèves font au moins un des deux sports ? Attention à ceux qui font les deux.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+  },
+  {
     "id": "EX-L008-E-01",
     "skill_id": "L008",
     "level": "entrainement",
@@ -112,6 +157,73 @@
     "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
   },
   {
+    "id": "EX-L008-E-03",
+    "skill_id": "L008",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Pour un visiteur choisi au hasard dans un musée, la probabilité de visiter l'exposition de peinture est 0,56 ; celle de visiter la peinture ou la sculpture, 0,8 ; celle de visiter les deux, 0,17. Quelle est la probabilité de visiter l'exposition de sculpture ?",
+    "image": null,
+    "answer": {
+      "value": 0.41,
+      "accepted": [
+        "41 %",
+        "41 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "On note $A$ « il visite la peinture » et $B$ « il visite la sculpture » : $P(A) = 0{,}56$, $P(A \\cup B) = 0{,}8$ et $P(A \\cap B) = 0{,}17$. On cherche $P(B)$.",
+      "Relation : $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$, soit $0{,}8 + 0{,}17 = 0{,}56 + P(B)$, donc $0{,}97 = 0{,}56 + P(B)$.",
+      "$P(B) = 0{,}97 - 0{,}56 = 0{,}41$.",
+      "Contrôle : $0{,}56 + 0{,}41 - 0{,}17 = 0{,}8$. Piège : calculer $0{,}8 - 0{,}56 = 0{,}24$, en oubliant les visiteurs qui voient les deux expositions."
+    ],
+    "hint": "Remplace dans la relation les trois probabilités connues : c'est $P(B)$ qui manque.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+  },
+  {
+    "id": "EX-L008-E-04",
+    "skill_id": "L008",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On choisit au hasard un client d'une agence de voyages. $A$ : « il prend l'avion » ; $B$ : « il loue une voiture ». $P(A) = 0{,}48$, $P(B) = 0{,}32$ et $P(A \\cup B) = 0{,}61$. Quel calcul donne $P(A \\cap B)$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$0{,}61 - 0{,}48 - 0{,}32$",
+        "misconception": "L'élève retire P(A) et P(B) de P(A ∪ B) : le résultat est négatif, ce qui est impossible pour une probabilité. Il faut retirer P(A ∪ B) de la somme P(A) + P(B)."
+      },
+      {
+        "key": "b",
+        "text": "$0{,}48 + 0{,}32 - 0{,}61$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$0{,}48 + 0{,}32 + 0{,}61$",
+        "misconception": "L'élève additionne les trois probabilités et dépasse 1, ce qui est impossible ; P(A ∩ B) est plus petite que P(A) et que P(B)."
+      },
+      {
+        "key": "d",
+        "text": "$0{,}61 - 0{,}48$",
+        "misconception": "L'élève retire seulement P(A) de P(A ∪ B) : il obtient la probabilité qu'un client loue une voiture sans prendre l'avion, pas celle de « A et B »."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Relation : $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$. Pour isoler $P(A \\cap B)$, on retire $P(A \\cup B)$ des deux côtés : $P(A \\cap B) = P(A) + P(B) - P(A \\cup B)$.",
+      "$P(A \\cap B) = 0{,}48 + 0{,}32 - 0{,}61 = 0{,}19$. La bonne réponse est b.",
+      "Contrôle : 0,19 est plus petit que $P(A)$ et que $P(B)$, comme il se doit pour « $A$ et $B$ »."
+    ],
+    "hint": "Écris la relation entre les quatre probabilités, puis isole $P(A \\cap B)$.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+  },
+  {
     "id": "EX-L008-M-01",
     "skill_id": "L008",
     "level": "maitrise",
@@ -153,6 +265,56 @@
     ],
     "hint": "Suppose que personne n'a les deux. Que vaudrait alors $P(A \\cup B)$ ?",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+  },
+  {
+    "id": "EX-L008-M-03",
+    "skill_id": "L008",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un samedi, une médiathèque a reçu 240 visiteurs : 150 ont emprunté un livre, 108 ont emprunté un DVD, et 30 n'ont emprunté ni livre ni DVD. On choisit un de ces visiteurs au hasard. Calcule d'abord la probabilité qu'il ait emprunté un livre ou un DVD. Quelle est la probabilité qu'il ait emprunté à la fois un livre et un DVD ?",
+    "image": null,
+    "answer": {
+      "value": 0.2,
+      "accepted": [
+        "20 %",
+        "20 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "On note $A$ « il a emprunté un livre » et $B$ « il a emprunté un DVD » : $P(A) = \\frac{150}{240} = 0{,}625$ et $P(B) = \\frac{108}{240} = 0{,}45$.",
+      "« Ni livre ni DVD » est l'évènement contraire de $A \\cup B$ : $P(A \\cup B) = 1 - \\frac{30}{240} = \\frac{210}{240} = 0{,}875$.",
+      "$P(A \\cap B) = P(A) + P(B) - P(A \\cup B) = 0{,}625 + 0{,}45 - 0{,}875 = 0{,}2$.",
+      "Contrôle en effectifs : $150 + 108 - 210 = 48$ visiteurs ont emprunté les deux, et $48 \\div 240 = 0{,}2$. Piège : prendre $P(A \\cup B) = 1$ en oubliant les 30 visiteurs qui n'ont emprunté ni livre ni DVD, ce qui donnerait 0,075."
+    ],
+    "hint": "« Ni livre ni DVD » est le contraire de quel évènement ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
+  },
+  {
+    "id": "EX-L008-M-04",
+    "skill_id": "L008",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une plateforme propose deux séries. Pour un abonné choisi au hasard, la probabilité de regarder la première série est égale à celle de regarder la seconde. La probabilité de regarder au moins une des deux séries est 0,86, et celle de regarder les deux est 0,18. Quelle est la probabilité de regarder la première série ?",
+    "image": null,
+    "answer": {
+      "value": 0.52,
+      "accepted": [
+        "52 %",
+        "52 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "On note $A$ « il regarde la première série » et $B$ « il regarde la seconde » : $P(A) = P(B)$, $P(A \\cup B) = 0{,}86$ et $P(A \\cap B) = 0{,}18$.",
+      "Relation : $P(A) + P(B) = P(A \\cup B) + P(A \\cap B) = 0{,}86 + 0{,}18 = 1{,}04$.",
+      "$P(A)$ et $P(B)$ sont égales et ont pour somme 1,04 : chacune vaut $1{,}04 \\div 2 = 0{,}52$.",
+      "Contrôle : $0{,}52 + 0{,}52 - 0{,}18 = 0{,}86$. Piège : diviser 0,86 par 2 et répondre 0,43, en oubliant les abonnés qui regardent les deux séries."
+    ],
+    "hint": "Calcule d'abord la somme $P(A) + P(B)$ avec la relation.",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). »"
   }

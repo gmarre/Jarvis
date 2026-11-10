@@ -59,6 +59,68 @@
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
   },
   {
+    "id": "EX-F021-D-03",
+    "skill_id": "F021",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : pour tout nombre $x$, $9x^{2} - 25 = (3x - 5)(3x + 5)$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$9x^{2} = (3x)^{2}$ et $25 = 5^{2}$ : $9x^{2} - 25$ est une différence de deux carrés, $a^{2} - b^{2}$ avec $a = 3x$ et $b = 5$.",
+      "$a^{2} - b^{2} = (a - b)(a + b)$, donc $9x^{2} - 25 = (3x - 5)(3x + 5)$ : l'égalité est **vraie**.",
+      "Contrôle en développant : $(3x - 5)(3x + 5) = 9x^{2} + 15x - 15x - 25 = 9x^{2} - 25$."
+    ],
+    "hint": "De quoi $9x^{2}$ est-il le carré ? Et 25 ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
+  },
+  {
+    "id": "EX-F021-D-04",
+    "skill_id": "F021",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quelle est la forme factorisée de $16 - x^{2}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(x - 4)(x + 4)$",
+        "misconception": "L'élève inverse les rôles de 16 et de $x^{2}$ : $(x - 4)(x + 4) = x^{2} - 16$, l'opposé de $16 - x^{2}$. Pour $x = 0$, il vaut $-16$ au lieu de 16."
+      },
+      {
+        "key": "b",
+        "text": "$(16 - x)(16 + x)$",
+        "misconception": "L'élève prend 16 au lieu du nombre dont 16 est le carré : $(16 - x)(16 + x) = 256 - x^{2}$."
+      },
+      {
+        "key": "c",
+        "text": "$(4 - x)^{2}$",
+        "misconception": "L'élève confond avec l'identité $(a - b)^{2}$ : $(4 - x)^{2} = 16 - 8x + x^{2}$, avec un double produit qui n'est pas dans $16 - x^{2}$."
+      },
+      {
+        "key": "d",
+        "text": "$(4 - x)(4 + x)$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "$16 = 4^{2}$ : $16 - x^{2} = 4^{2} - x^{2}$ est une différence de deux carrés, avec $a = 4$ et $b = x$.",
+      "$a^{2} - b^{2} = (a - b)(a + b)$, donc $16 - x^{2} = (4 - x)(4 + x)$.",
+      "Contrôle en développant : $(4 - x)(4 + x) = 16 + 4x - 4x - x^{2} = 16 - x^{2}$. La bonne réponse est d."
+    ],
+    "hint": "De quel nombre 16 est-il le carré ? Lequel des deux carrés est retranché de l'autre ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
+  },
+  {
     "id": "EX-F021-E-01",
     "skill_id": "F021",
     "level": "entrainement",
@@ -98,6 +160,50 @@
     ],
     "hint": "Développe $(x + 4)^{2}$ et compare terme à terme.",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
+  },
+  {
+    "id": "EX-F021-E-03",
+    "skill_id": "F021",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "On veut que $x^{2} + 12x + \\ldots$ soit le développement de $(x + b)^{2}$, où $b$ est un nombre positif.\n\nCalcule d'abord $b$ à l'aide du double produit. Quel nombre faut-il écrire à la place des pointillés ?",
+    "image": null,
+    "answer": {
+      "value": 36
+    },
+    "solution_steps": [
+      "$(x + b)^{2} = x^{2} + 2 \\times x \\times b + b^{2}$ : le terme en $x$ est le double produit.",
+      "Il doit valoir $12x$ : $2 \\times b = 12$, donc $b = 6$.",
+      "Le terme constant est $b^{2} = 6^{2} = 36$. Donc $x^{2} + 12x + 36 = (x + 6)^{2}$.",
+      "Erreur à éviter : écrire 144, le carré de 12. Le double produit contient le facteur 2 : il faut d'abord diviser 12 par 2.",
+      "Contrôle avec $x = 1$ : $1 + 12 + 36 = 49$, et $(1 + 6)^{2} = 49$."
+    ],
+    "hint": "Dans $(x + b)^{2}$, le terme en $x$ est $2 \\times x \\times b$. Que vaut $b$ si ce terme est $12x$ ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
+  },
+  {
+    "id": "EX-F021-E-04",
+    "skill_id": "F021",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Factorise $4x^{2} + 20x + 25$ à l'aide d'une identité remarquable.",
+    "image": null,
+    "answer": {
+      "value": "(2x + 5)²",
+      "forme": "factorisee"
+    },
+    "solution_steps": [
+      "Trois termes, dont deux carrés : $4x^{2} = (2x)^{2}$ et $25 = 5^{2}$. On pense à $a^{2} + 2ab + b^{2}$ avec $a = 2x$ et $b = 5$.",
+      "On vérifie le double produit : $2 \\times 2x \\times 5 = 20x$. C'est bien le terme du milieu.",
+      "Donc $4x^{2} + 20x + 25 = (2x + 5)^{2}$.",
+      "Contrôle avec $x = 1$ : $4 + 20 + 25 = 49$, et $(2 + 5)^{2} = 49$."
+    ],
+    "hint": "Repère les deux carrés, puis vérifie que le terme du milieu est bien le double produit.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
   },
@@ -163,6 +269,52 @@
     ],
     "hint": "Ici, $a$ n'est pas $x$ : c'est toute la parenthèse $x + 3$.",
     "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
+  },
+  {
+    "id": "EX-F021-M-03",
+    "skill_id": "F021",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un panneau carré de 65 cm de côté est peint en bleu, sauf un carré central de 35 cm de côté, peint en blanc.\n\nSans calculatrice, écris d'abord l'aire de la partie bleue comme une différence de deux carrés, puis factorise-la. Quelle est l'aire de la partie bleue, en cm² ?",
+    "image": null,
+    "answer": {
+      "value": 3000,
+      "unit": "cm²"
+    },
+    "solution_steps": [
+      "Aire bleue = aire du panneau moins aire du carré blanc, soit $65^{2} - 35^{2}$.",
+      "C'est une différence de deux carrés : $a^{2} - b^{2} = (a - b)(a + b)$ avec $a = 65$ et $b = 35$.",
+      "$65^{2} - 35^{2} = (65 - 35)(65 + 35) = 30 \\times 100 = 3\\,000$.",
+      "L'aire bleue est de **3 000 cm²**. Contrôle : $65^{2} = 4\\,225$, $35^{2} = 1\\,225$, et $4\\,225 - 1\\,225 = 3\\,000$.",
+      "Erreur à éviter : $(65 - 35)^{2} = 30^{2} = 900$, qui n'est pas $65^{2} - 35^{2}$."
+    ],
+    "hint": "L'aire cherchée est une différence de deux carrés : que donne l'identité $a^{2} - b^{2}$ ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
+  },
+  {
+    "id": "EX-F021-M-04",
+    "skill_id": "F021",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Factorise $(2x + 1)^{2} - (x - 3)^{2}$, puis réduis chaque facteur.",
+    "image": null,
+    "answer": {
+      "value": "(x + 4)(3x − 2)",
+      "forme": "factorisee"
+    },
+    "solution_steps": [
+      "C'est une différence de deux carrés, $a^{2} - b^{2}$, avec $a = 2x + 1$ et $b = x - 3$.",
+      "$a^{2} - b^{2} = (a - b)(a + b)$ : on obtient $\\big[(2x + 1) - (x - 3)\\big]\\big[(2x + 1) + (x - 3)\\big]$. On garde les parenthèses de $b$ : le signe moins porte sur tout $x - 3$.",
+      "Premier facteur : $2x + 1 - x + 3 = x + 4$. Second facteur : $2x + 1 + x - 3 = 3x - 2$.",
+      "Donc $(2x + 1)^{2} - (x - 3)^{2} = (x + 4)(3x - 2)$.",
+      "Contrôle avec $x = 0$ : $1^{2} - (-3)^{2} = 1 - 9 = -8$, et $4 \\times (-2) = -8$."
+    ],
+    "hint": "Ici, $a$ et $b$ sont des expressions entières. Garde $b$ entre parenthèses quand tu calcules $a - b$.",
+    "estimated_duration_s": 180,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
   }

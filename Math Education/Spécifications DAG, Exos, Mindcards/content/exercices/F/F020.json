@@ -67,6 +67,73 @@
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
   },
   {
+    "id": "EX-F020-D-03",
+    "skill_id": "F020",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On développe $(5x + 4)^{2}$ avec l'identité $(a + b)^{2} = a^{2} + 2ab + b^{2}$, où $a = 5x$ et $b = 4$.\n\nQuel est le coefficient de $x^{2}$ dans le résultat ?",
+    "image": null,
+    "answer": {
+      "value": 25,
+      "accepted": [
+        "25x²"
+      ]
+    },
+    "solution_steps": [
+      "Le terme en $x^{2}$ vient de $a^{2}$, le carré de $a = 5x$.",
+      "$(5x)^{2} = 5x \\times 5x = 5 \\times 5 \\times x \\times x = 25x^{2}$ : le 5 est lui aussi élevé au carré.",
+      "Le coefficient de $x^{2}$ est 25. Le développement complet est $(5x + 4)^{2} = 25x^{2} + 40x + 16$.",
+      "Erreur à éviter : écrire $(5x)^{2} = 5x^{2}$, qui n'élève au carré que $x$. Contrôle avec $x = 1$ : $9^{2} = 81$, et $25 + 40 + 16 = 81$."
+    ],
+    "hint": "Écris $(5x)^{2}$ comme le produit $5x \\times 5x$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
+  },
+  {
+    "id": "EX-F020-D-04",
+    "skill_id": "F020",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quelle est la forme développée de $(10 - x)(10 + x)$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$x^{2} - 100$",
+        "misconception": "L'élève inverse les rôles : ici $a = 10$ et $b = x$, donc $a^{2} - b^{2} = 100 - x^{2}$. L'expression $x^{2} - 100$ en est l'opposé : pour $x = 0$, elle vaut $-100$ au lieu de 100."
+      },
+      {
+        "key": "b",
+        "text": "$100 - 20x + x^{2}$",
+        "misconception": "L'élève confond avec $(10 - x)^{2}$. Ici les deux facteurs sont différents : les produits $10x$ et $-10x$ s'annulent."
+      },
+      {
+        "key": "c",
+        "text": "$100 - x^{2}$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$100 + x^{2}$",
+        "misconception": "L'élève se trompe de signe : le produit $(-x) \\times x$ vaut $-x^{2}$."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "C'est l'identité $(a - b)(a + b) = a^{2} - b^{2}$, avec $a = 10$ et $b = x$ : ici, le nombre vient en premier.",
+      "$a^{2} = 100$ et $b^{2} = x^{2}$, donc $(10 - x)(10 + x) = 100 - x^{2}$.",
+      "Vérification par la double distributivité : $100 + 10x - 10x - x^{2} = 100 - x^{2}$.",
+      "Contrôle avec $x = 1$ : $9 \\times 11 = 99$, et $100 - 1 = 99$. La bonne réponse est c."
+    ],
+    "hint": "Repère $a$ et $b$ dans l'identité $(a - b)(a + b)$ : lequel est le nombre, lequel est $x$ ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
+  },
+  {
     "id": "EX-F020-E-01",
     "skill_id": "F020",
     "level": "entrainement",
@@ -132,6 +199,49 @@
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
   },
   {
+    "id": "EX-F020-E-03",
+    "skill_id": "F020",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Développe et réduis $(x + 1)^{2} + (x - 3)(x + 3)$ à l'aide de deux identités remarquables.",
+    "image": null,
+    "answer": {
+      "value": "2x² + 2x − 8",
+      "forme": "developpee"
+    },
+    "solution_steps": [
+      "$(x + 1)^{2} = x^{2} + 2 \\times x \\times 1 + 1^{2} = x^{2} + 2x + 1$ : identité $(a + b)^{2}$.",
+      "$(x - 3)(x + 3) = x^{2} - 9$ : identité $(a - b)(a + b)$.",
+      "On additionne : $x^{2} + 2x + 1 + x^{2} - 9 = 2x^{2} + 2x - 8$.",
+      "Contrôle avec $x = 2$ : $3^{2} + (-1) \\times 5 = 9 - 5 = 4$, et $8 + 4 - 8 = 4$."
+    ],
+    "hint": "Reconnais une identité dans chaque morceau, développe chacun, puis regroupe les termes de même nature.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
+  },
+  {
+    "id": "EX-F020-E-04",
+    "skill_id": "F020",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : pour tout nombre $x$, $(x - 5)^{2} = (5 - x)^{2}$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$(x - 5)^{2} = x^{2} - 2 \\times x \\times 5 + 5^{2} = x^{2} - 10x + 25$, avec $a = x$ et $b = 5$.",
+      "$(5 - x)^{2} = 5^{2} - 2 \\times 5 \\times x + x^{2} = 25 - 10x + x^{2}$, avec $a = 5$ et $b = x$.",
+      "On trouve les mêmes termes, dans un autre ordre : l'égalité est **vraie**.",
+      "Autre façon de voir : $5 - x$ est l'opposé de $x - 5$, et deux nombres opposés ont le même carré, comme $(-3)^{2} = 3^{2} = 9$."
+    ],
+    "hint": "Développe les deux membres avec l'identité $(a - b)^{2}$, puis compare.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
+  },
+  {
     "id": "EX-F020-M-01",
     "skill_id": "F020",
     "level": "maitrise",
@@ -171,6 +281,50 @@
     ],
     "hint": "Développe les deux carrés avec les identités, puis soustrais en gardant des parenthèses.",
     "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
+  },
+  {
+    "id": "EX-F020-M-03",
+    "skill_id": "F020",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un terrain carré a pour côté $x$ mètres, avec $x$ plus grand que 7. Son propriétaire le transforme en rectangle : il allonge un côté de 7 m et raccourcit l'autre de 7 m. Son voisin affirme que l'aire ne change pas.\n\nExprime d'abord l'aire du rectangle en fonction de $x$, à l'aide d'une identité remarquable. De combien de mètres carrés l'aire a-t-elle diminué ?",
+    "image": null,
+    "answer": {
+      "value": 49,
+      "unit": "m²"
+    },
+    "solution_steps": [
+      "Le rectangle mesure $x + 7$ mètres sur $x - 7$ mètres : son aire est $(x + 7)(x - 7)$.",
+      "Identité $(a + b)(a - b) = a^{2} - b^{2}$ : $(x + 7)(x - 7) = x^{2} - 49$.",
+      "Le carré avait pour aire $x^{2}$. L'aire passe de $x^{2}$ à $x^{2} - 49$ : elle diminue de **49 m²**, quel que soit $x$. Le voisin a tort.",
+      "Contrôle avec $x = 10$ : le carré mesure 100 m², le rectangle $17 \\times 3 = 51$ m², et $100 - 51 = 49$."
+    ],
+    "hint": "Écris les deux côtés du rectangle en fonction de $x$. Quelle identité reconnais-tu dans leur produit ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
+  },
+  {
+    "id": "EX-F020-M-04",
+    "skill_id": "F020",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Nina affirme : « Pour tout nombre $x$, $(2x - 3)^{2} - (2x + 3)(2x - 3) = -12x$. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$(2x - 3)^{2} = (2x)^{2} - 2 \\times 2x \\times 3 + 3^{2} = 4x^{2} - 12x + 9$ : identité $(a - b)^{2}$, avec $a = 2x$ et $b = 3$.",
+      "$(2x + 3)(2x - 3) = (2x)^{2} - 3^{2} = 4x^{2} - 9$ : identité $(a + b)(a - b)$.",
+      "On soustrait le produit, écrit entre parenthèses : $4x^{2} - 12x + 9 - (4x^{2} - 9) = 4x^{2} - 12x + 9 - 4x^{2} + 9 = -12x + 18$.",
+      "On obtient $-12x + 18$, et non $-12x$ : Nina a **tort**. Elle a changé le signe de $4x^{2}$ mais pas celui de $-9$ : le signe moins devant la parenthèse change **tous** ses signes.",
+      "Contre-exemple avec $x = 2$ : $(4 - 3)^{2} - (4 + 3)(4 - 3) = 1 - 7 = -6$, alors que $-12 \\times 2 = -24$."
+    ],
+    "hint": "Développe chaque morceau avec une identité remarquable. Devant la parenthèse du produit, le signe moins change tous les signes.",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Manipuler les trois identités remarquables pour développer et factoriser »"
   }

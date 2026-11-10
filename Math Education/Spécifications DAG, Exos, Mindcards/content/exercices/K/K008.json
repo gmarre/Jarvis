@@ -42,6 +42,51 @@
     "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
   },
   {
+    "id": "EX-K008-D-03",
+    "skill_id": "K008",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Au mini-golf, chaque joueur a noté le nombre de coups joués pour réussir le dernier trou. La colonne « Cumul » donne les effectifs cumulés croissants des 36 joueurs. Quel est le troisième quartile Q3 ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Coups} & \\text{Cumul} \\\\ \\hline 2 & 3 \\\\ \\hline 3 & 9 \\\\ \\hline 4 & 17 \\\\ \\hline 5 & 26 \\\\ \\hline 6 & 33 \\\\ \\hline 7 & 36 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 6,
+      "accepted": [
+        "6 coups"
+      ]
+    },
+    "solution_steps": [
+      "Q3 est la plus petite valeur telle qu'au moins les trois quarts des joueurs aient joué ce nombre de coups ou moins.",
+      "Les trois quarts de 36 : $36 \\times 3 \\div 4 = 27$. Q3 est la 27e valeur de la série rangée.",
+      "D'après les cumuls, les rangs 18 à 26 valent 5 coups et les rangs 27 à 33 valent 6 coups : **Q3 = 6**.",
+      "Piège : s'arrêter à la ligne dont le cumul, 26, est le plus proche de 27. Or 26 joueurs sur 36, c'est moins des trois quarts : il faut un cumul d'au moins 27."
+    ],
+    "hint": "Calcule les trois quarts de 36, puis cherche la première ligne dont le cumul atteint ce nombre.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+  },
+  {
+    "id": "EX-K008-D-04",
+    "skill_id": "K008",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Le tableau donne le nombre de cousins des 22 élèves d'une classe. Tom affirme : « La médiane est 3, la valeur écrite au milieu de la colonne. » A-t-il raison ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Cousins} & \\text{Effectif} \\\\ \\hline 0 & 2 \\\\ \\hline 1 & 6 \\\\ \\hline 2 & 7 \\\\ \\hline 3 & 3 \\\\ \\hline 4 & 2 \\\\ \\hline 5 & 1 \\\\ \\hline 6 & 1 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La médiane se cherche avec les rangs des élèves dans la série rangée, pas au milieu de la liste des valeurs.",
+      "22 est pair : la médiane est la moyenne des 11e et 12e valeurs. Effectifs cumulés croissants : 2 ; 8 ; 15 ; 18 ; 20 ; 21 ; 22.",
+      "Les rangs 9 à 15 valent 2 cousins : les 11e et 12e valeurs valent toutes les deux 2, et la médiane est $(2 + 2) \\div 2 = 2$.",
+      "Tom a **tort**. La valeur 3 est au milieu de la colonne, mais 15 élèves sur 22, plus de la moitié, ont au plus 2 cousins."
+    ],
+    "hint": "Calcule les effectifs cumulés croissants, puis cherche les deux valeurs du milieu.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+  },
+  {
     "id": "EX-K008-E-01",
     "skill_id": "K008",
     "level": "entrainement",
@@ -107,6 +152,73 @@
     "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
   },
   {
+    "id": "EX-K008-E-03",
+    "skill_id": "K008",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "En EPS, chaque élève a fait le plus de pompes possible en une minute. Calcule Q1 et Q3, puis réponds : que vaut Q3 − Q1 ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Pompes} & \\text{Effectif} \\\\ \\hline 10 & 3 \\\\ \\hline 15 & 4 \\\\ \\hline 20 & 8 \\\\ \\hline 25 & 8 \\\\ \\hline 30 & 4 \\\\ \\hline 35 & 3 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 5,
+      "accepted": [
+        "5 pompes"
+      ]
+    },
+    "solution_steps": [
+      "Effectif total : $3 + 4 + 8 + 8 + 4 + 3 = 30$. Effectifs cumulés croissants : 3 ; 7 ; 15 ; 23 ; 27 ; 30.",
+      "Q1 : le quart de 30 vaut 7,5 ; il faut au moins 7,5 valeurs, donc 8 : Q1 est la 8e valeur. Les rangs 8 à 15 valent 20 : **Q1 = 20**.",
+      "Q3 : les trois quarts de 30 valent 22,5 ; Q3 est donc la 23e valeur. Les rangs 16 à 23 valent 25 : **Q3 = 25**.",
+      "Q3 − Q1 = 25 − 20 = **5**. Piège : arrondir les rangs 7,5 et 22,5 au-dessous (7e et 22e valeurs) donne 15 et 25, et un écart de 10."
+    ],
+    "hint": "Si le quart ou les trois quarts de l'effectif ne sont pas entiers, prends le rang entier juste au-dessus.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+  },
+  {
+    "id": "EX-K008-E-04",
+    "skill_id": "K008",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Dans un jeu de mémoire, chaque élève devait retenir 8 mots. Le diagramme donne le nombre de mots retenus par les élèves. Quelles sont les valeurs du premier quartile, de la médiane et du troisième quartile ?",
+    "image": "figures/EX-K008-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Q1 = 4 ; médiane 5 ; Q3 = 6",
+        "misconception": "L'élève arrondit le rang 18,75 au-dessous et prend la 18e valeur, 6 : or 18 valeurs sur 25, c'est moins des trois quarts."
+      },
+      {
+        "key": "b",
+        "text": "Q1 = 6,25 ; médiane 13 ; Q3 = 18,75",
+        "misconception": "L'élève donne les rangs au lieu des valeurs : 6,25 et 18,75 sont le quart et les trois quarts de 25, et 13 est le rang de la médiane."
+      },
+      {
+        "key": "c",
+        "text": "Q1 = 4 ; médiane 5,5 ; Q3 = 7",
+        "misconception": "L'élève prend pour médiane le milieu entre la plus petite et la plus grande valeur, $(3 + 8) \\div 2 = 5{,}5$, au lieu de la valeur du milieu de la série rangée."
+      },
+      {
+        "key": "d",
+        "text": "Q1 = 4 ; médiane 5 ; Q3 = 7",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On lit les effectifs : 2 ; 5 ; 6 ; 5 ; 5 ; 2, soit 25 élèves. Effectifs cumulés croissants : 2 ; 7 ; 13 ; 18 ; 23 ; 25.",
+      "Q1 : le quart de 25 vaut 6,25, donc Q1 est la 7e valeur, 4 mots. Médiane : 25 est impair, c'est la 13e valeur, 5 mots.",
+      "Q3 : les trois quarts de 25 valent 18,75, donc Q3 est la 19e valeur. Les rangs 14 à 18 valent 6, les rangs 19 à 23 valent 7 : Q3 = 7 mots.",
+      "Bonne réponse : d."
+    ],
+    "hint": "Calcule les effectifs cumulés croissants, puis les rangs du quart, du milieu et des trois quarts.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+  },
+  {
     "id": "EX-K008-M-01",
     "skill_id": "K008",
     "level": "maitrise",
@@ -145,6 +257,54 @@
     ],
     "hint": "Le quart de l'effectif total n'est pas un nombre entier : quel rang faut-il prendre ?",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+  },
+  {
+    "id": "EX-K008-M-03",
+    "skill_id": "K008",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un cinéma a relevé le nombre de places de chacune des commandes faites en ligne un samedi. Le gérant offre un pot de pop-corn à chaque commande d'au moins Q3 places, Q3 étant le troisième quartile de la série.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Places} & \\text{Commandes} \\\\ \\hline 1 & 14 \\\\ \\hline 2 & 22 \\\\ \\hline 3 & 9 \\\\ \\hline 4 & 10 \\\\ \\hline 5 & 3 \\\\ \\hline 6 & 2 \\\\ \\hline \\end{array}$$\n\nCalcule d'abord Q3. Combien de commandes reçoivent un pot de pop-corn ?",
+    "image": null,
+    "answer": {
+      "value": 24,
+      "accepted": [
+        "24 commandes"
+      ]
+    },
+    "solution_steps": [
+      "Effectif total : $14 + 22 + 9 + 10 + 3 + 2 = 60$ commandes. Effectifs cumulés croissants : 14 ; 36 ; 45 ; 55 ; 58 ; 60.",
+      "Les trois quarts de 60 valent 45 : Q3 est la 45e valeur. Les rangs 37 à 45 valent 3 places : **Q3 = 3**.",
+      "Commandes d'au moins 3 places : $9 + 10 + 3 + 2 = 24$, ou bien $60 - 36 = 24$ avec le cumul de la valeur 2.",
+      "Piège : répondre 15, le quart des 60 commandes. Q3 garantit seulement qu'au moins un quart des commandes ont 3 places ou plus : ici, avec les 9 commandes de 3 places, il y en a bien davantage."
+    ],
+    "hint": "Quel est le rang de Q3 ? Compte ensuite les commandes de 3 places ou plus.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
+  },
+  {
+    "id": "EX-K008-M-04",
+    "skill_id": "K008",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un club de natation a relevé le nombre de longueurs de bassin nagées par chacun de ses membres pendant un entraînement. Pour chaque nombre de longueurs, le tableau donne le pourcentage des membres qui ont nagé ce nombre de longueurs ou moins. Quel est le troisième quartile Q3 de cette série ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Longueurs} & \\text{Membres (\\%)} \\\\ \\hline 4 & 12 \\\\ \\hline 6 & 30 \\\\ \\hline 8 & 55 \\\\ \\hline 10 & 75 \\\\ \\hline 12 & 92 \\\\ \\hline 14 & 100 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 10,
+      "accepted": [
+        "10 longueurs"
+      ]
+    },
+    "solution_steps": [
+      "Q3 est la plus petite valeur telle qu'au moins les trois quarts des membres, soit au moins 75 %, aient nagé ce nombre de longueurs ou moins.",
+      "Pour 8 longueurs, 55 % des membres en ont nagé 8 ou moins : c'est moins de 75 %. Pour 10 longueurs, 75 % des membres en ont nagé 10 ou moins : c'est exactement les trois quarts, la condition « au moins 75 % » est remplie.",
+      "Donc **Q3 = 10** longueurs.",
+      "Piège : prendre 12, en cherchant un pourcentage strictement supérieur à 75 %. La définition dit « au moins » : 75 % suffit."
+    ],
+    "hint": "Les trois quarts, c'est quel pourcentage ? Cherche la première ligne qui l'atteint.",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. »"
   }

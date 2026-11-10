@@ -72,6 +72,68 @@
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
   },
   {
+    "id": "EX-P038-D-03",
+    "skill_id": "P038",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Pour calculer le volume d'une boule de rayon 2 cm, Hugo écrit : $V = \\frac{4}{3} \\times \\pi \\times 2^3 = \\frac{4}{3} \\times \\pi \\times 6 = 8\\pi$, en cm³.\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Hugo a pris la bonne formule, $V = \\frac{4}{3} \\times \\pi \\times r^3$ avec $r = 2$ : son erreur est dans le calcul de $2^3$.",
+      "$2^3 = 2 \\times 2 \\times 2 = 8$ : l'exposant 3 indique combien de facteurs 2 on multiplie. Hugo a calculé $2 \\times 3 = 6$, comme si l'exposant était un facteur.",
+      "Le bon volume est $\\frac{4}{3} \\times \\pi \\times 8 = \\frac{32}{3}\\pi$ cm³, environ 33,5 cm³. Hugo a **tort**."
+    ],
+    "hint": "Que vaut $2^3$ ? Écris-le comme un produit de facteurs 2.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
+  },
+  {
+    "id": "EX-P038-D-04",
+    "skill_id": "P038",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Un saladier a la forme d'une demi-boule de 15 cm de rayon intérieur. Quel est son volume intérieur exact ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "4 500π cm³",
+        "misconception": "L'élève calcule le volume de la boule entière, $\\frac{4}{3} \\times \\pi \\times 15^3 = 4\\,500\\pi$, et oublie d'en prendre la moitié."
+      },
+      {
+        "key": "b",
+        "text": "18 000π cm³",
+        "misconception": "L'élève utilise le diamètre, 30 cm, au lieu du rayon : $\\frac{4}{3} \\times 30^3 \\div 2 = 18\\,000$."
+      },
+      {
+        "key": "c",
+        "text": "150π cm³",
+        "misconception": "L'élève élève le rayon au carré au lieu du cube : $\\frac{4}{3} \\times 15^2 \\div 2 = 150$."
+      },
+      {
+        "key": "d",
+        "text": "2 250π cm³",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Volume de la boule entière de rayon 15 cm : $\\frac{4}{3} \\times \\pi \\times 15^3$, avec $15^3 = 15 \\times 15 \\times 15 = 3\\,375$.",
+      "$\\frac{4}{3} \\times 3\\,375 = 4 \\times 3\\,375 \\div 3 = 13\\,500 \\div 3 = 4\\,500$ : la boule entière a un volume de $4\\,500\\pi$ cm³.",
+      "Le saladier est une demi-boule : son volume est la moitié, $4\\,500\\pi \\div 2 = 2\\,250\\pi$ cm³. La bonne réponse est d."
+    ],
+    "hint": "Calcule le volume de la boule entière, puis prends-en la moitié.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
+  },
+  {
     "id": "EX-P038-E-01",
     "skill_id": "P038",
     "level": "entrainement",
@@ -124,6 +186,78 @@
     ],
     "hint": "Calcule le volume en cm³, puis convertis-le en litres.",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
+  },
+  {
+    "id": "EX-P038-E-03",
+    "skill_id": "P038",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un bonbon a la forme d'une boule de 7 mm de rayon. Quel est son volume en cm³, arrondi au dixième ?",
+    "image": null,
+    "answer": {
+      "value": 1.4,
+      "unit": "cm³",
+      "tolerance": 0.05,
+      "accepted": [
+        "1,4 cm³",
+        "1,4 cm3",
+        "1,4",
+        "1,4 centimètres cubes"
+      ]
+    },
+    "solution_steps": [
+      "On convertit d'abord le rayon en centimètres : 7 mm = 0,7 cm.",
+      "$r^3 = 0{,}7 \\times 0{,}7 \\times 0{,}7 = 0{,}343$.",
+      "$V = \\frac{4}{3} \\times \\pi \\times 0{,}343$, soit 1,436… cm³ avec la touche π, et 1,436… aussi avec 3,14. Arrondi au dixième : **1,4 cm³**.",
+      "Piège : calculer avec 7 et obtenir environ 1 436,8 : c'est le volume en mm³, un nombre 1 000 fois plus grand, car 1 cm³ = 1 000 mm³."
+    ],
+    "hint": "Écris d'abord le rayon en centimètres.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
+  },
+  {
+    "id": "EX-P038-E-04",
+    "skill_id": "P038",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quel rayon doit avoir une boule pour que son volume soit d'environ 1 000 cm³ ? Calcule le volume de chaque boule proposée.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "3,1 cm",
+        "misconception": "L'élève trouve 6,2 cm, puis le divise par 2 comme s'il s'agissait d'un diamètre : une boule de 3,1 cm de rayon a un volume d'environ 125 cm³."
+      },
+      {
+        "key": "b",
+        "text": "6,2 cm",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "10 cm",
+        "misconception": "L'élève cherche un rayon dont le cube vaut 1 000 et oublie le facteur $\\frac{4}{3} \\times \\pi$ : une boule de 10 cm de rayon a un volume d'environ 4 189 cm³."
+      },
+      {
+        "key": "d",
+        "text": "15,5 cm",
+        "misconception": "L'élève élève le rayon au carré au lieu du cube : $\\frac{4}{3} \\times \\pi \\times 15{,}5^2 \\approx 1\\,006$, mais le volume de cette boule est d'environ 15 599 cm³."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On calcule le volume de chaque boule avec $\\frac{4}{3} \\times \\pi \\times r^3$.",
+      "Rayon 6,2 cm : $6{,}2^3 = 238{,}328$, et $\\frac{4}{3} \\times \\pi \\times 238{,}328 \\approx 998$ cm³, soit environ 1 000 cm³.",
+      "Rayon 3,1 cm : environ 125 cm³. Rayon 10 cm : environ 4 189 cm³. Rayon 15,5 cm : environ 15 599 cm³.",
+      "La bonne réponse est b. Quand le rayon est divisé par 2, le volume est divisé par $2^3 = 8$ : $998 \\div 8 \\approx 125$."
+    ],
+    "hint": "Calcule $r^3$ pour chaque rayon, puis multiplie par $\\frac{4}{3} \\times \\pi$.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
   },
@@ -210,6 +344,56 @@
     ],
     "hint": "Quand le rayon est multiplié par 2, par combien le cube du rayon est-il multiplié ?",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
+  },
+  {
+    "id": "EX-P038-M-03",
+    "skill_id": "P038",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un cornet de glace a la forme d'un cône de révolution de 4 cm de rayon et de 12 cm de hauteur. Il est rempli de glace et surmonté d'une demi-boule de glace de 4 cm de rayon. Calcule d'abord le volume de glace dans le cône. Quel est le volume total de glace, en cm³, arrondi à l'unité ?",
+    "image": null,
+    "answer": {
+      "value": 335,
+      "unit": "cm³",
+      "tolerance": 0.5,
+      "accepted": [
+        "335 cm³",
+        "335 cm3",
+        "335",
+        "335 centimètres cubes"
+      ]
+    },
+    "solution_steps": [
+      "Cône : $V = \\pi \\times r^2 \\times h \\div 3 = \\pi \\times 4^2 \\times 12 \\div 3 = \\pi \\times 16 \\times 4 = 64\\pi$ cm³.",
+      "Demi-boule : la moitié de $\\frac{4}{3} \\times \\pi \\times 4^3 = \\frac{256}{3}\\pi$, soit $\\frac{128}{3}\\pi$ cm³.",
+      "Avec la touche π : $64\\pi \\approx 201{,}06$ et $\\frac{128}{3}\\pi \\approx 134{,}04$, donc le volume total vaut environ 335,10 cm³ (334,93 cm³ avec 3,14). Arrondi à l'unité : **335 cm³**.",
+      "Pièges : compter la boule entière au lieu de la moitié, environ 469 cm³ ; ou oublier de diviser par 3 le volume du cône, environ 737 cm³."
+    ],
+    "hint": "Volume du cône : aire de la base × hauteur ÷ 3. Volume de la demi-boule : la moitié de celui de la boule.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
+  },
+  {
+    "id": "EX-P038-M-04",
+    "skill_id": "P038",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Une balle est formée d'une boule de mousse de 8 cm de rayon, recouverte d'une couche de caoutchouc de 2 cm d'épaisseur.\n\nLou affirme : « Le caoutchouc occupe un volume plus petit que la mousse. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La balle entière est une boule de rayon $8 + 2 = 10$ cm. Le caoutchouc occupe la balle entière, moins la mousse.",
+      "Mousse : $\\frac{4}{3} \\times \\pi \\times 8^3 = \\frac{4}{3} \\times \\pi \\times 512$. Balle : $\\frac{4}{3} \\times \\pi \\times 10^3 = \\frac{4}{3} \\times \\pi \\times 1\\,000$.",
+      "Caoutchouc : $\\frac{4}{3} \\times \\pi \\times (1\\,000 - 512) = \\frac{4}{3} \\times \\pi \\times 488$. Or 488 est plus petit que 512 : le caoutchouc occupe un volume plus petit que la mousse. Lou a **raison**.",
+      "Valeurs approchées : mousse environ 2 145 cm³, caoutchouc environ 2 044 cm³. Piège : calculer $\\frac{4}{3} \\times \\pi \\times 2^3$ pour le caoutchouc, comme si c'était une boule de 2 cm de rayon."
+    ],
+    "hint": "Calcule le volume de la balle entière et celui de la mousse, sans remplacer π par une valeur.",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre et utiliser la formule du volume d'une boule de rayon donné. »"
   }

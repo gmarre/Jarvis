@@ -66,6 +66,75 @@
     "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Définir et utiliser les fonctions linéaires. »"
   },
   {
+    "id": "EX-J006-D-03",
+    "skill_id": "J006",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "f est la fonction linéaire définie par $f(x) = 0{,}8x$.\n\nQuel nombre a pour image 12 par f ?",
+    "image": null,
+    "answer": {
+      "value": 15,
+      "accepted": [
+        "f(15) = 12",
+        "f(15)=12",
+        "x = 15"
+      ]
+    },
+    "solution_steps": [
+      "On cherche le nombre x dont l'image est 12, son antécédent : on résout $0{,}8x = 12$.",
+      "On divise par 0,8 : $x = 12 \\div 0{,}8 = 120 \\div 8 = 15$.",
+      "Contrôle : $f(15) = 0{,}8 \\times 15 = 12$. Le nombre cherché est 15.",
+      "Piège : calculer $f(12) = 0{,}8 \\times 12 = 9{,}6$, l'image de 12, alors qu'on cherche le nombre dont 12 est l'image."
+    ],
+    "hint": "Par quel nombre faut-il multiplier 0,8 pour obtenir 12 ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Définir et utiliser les fonctions linéaires. »"
+  },
+  {
+    "id": "EX-J006-D-04",
+    "skill_id": "J006",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Dans laquelle de ces situations la grandeur obtenue est-elle une fonction linéaire de x ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le prix de x mètres de tissu à 6,40 € le mètre",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Le prix d'une course de taxi de x km : 3 € de prise en charge, puis 1,50 € par kilomètre",
+        "misconception": "Le prix augmente avec la distance, mais il n'est pas proportionnel : les 3 € s'ajoutent toujours. Le prix vaut $1{,}5x + 3$, qui n'est pas de la forme ax."
+      },
+      {
+        "key": "c",
+        "text": "L'aire d'un carré de côté x cm",
+        "misconception": "L'aire augmente avec le côté, mais elle vaut $x^{2}$ : si le côté double, l'aire est multipliée par 4. Ce n'est pas une situation de proportionnalité."
+      },
+      {
+        "key": "d",
+        "text": "L'âge de Léa dans x années, sachant qu'elle a 12 ans aujourd'hui",
+        "misconception": "On ajoute x à l'âge de Léa : son âge vaut $x + 12$, qui n'est pas de la forme ax. Pour x = 0, il ne vaut pas 0."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Une fonction linéaire s'écrit $x \\mapsto ax$ : elle traduit une situation de proportionnalité, de coefficient a.",
+      "Le prix du tissu est proportionnel à la longueur : x mètres coûtent $6{,}4x$ euros. C'est la fonction linéaire $x \\mapsto 6{,}4x$, de coefficient 6,4, le prix d'un mètre.",
+      "Le taxi coûte $1{,}5x + 3$ euros : les 3 € de prise en charge empêchent la proportionnalité. L'aire du carré vaut $x^{2}$. L'âge de Léa vaut $x + 12$. Aucune de ces trois grandeurs n'est de la forme ax.",
+      "Bonne réponse : a. Qu'une grandeur augmente avec x ne suffit pas : il faut qu'elle soit proportionnelle à x."
+    ],
+    "hint": "Si x double, la grandeur double-t-elle ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Relier fonctions linéaires et proportionnalité. »"
+  },
+  {
     "id": "EX-J006-E-01",
     "skill_id": "J006",
     "level": "entrainement",
@@ -109,6 +178,70 @@
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Relier fonctions linéaires et proportionnalité. »"
+  },
+  {
+    "id": "EX-J006-E-03",
+    "skill_id": "J006",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "f est une fonction linéaire telle que $f(3) = 4{,}2$ et $f(5) = 7$.\n\nVrai ou faux : $f(8) = 11{,}2$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "f est linéaire : $f(x) = ax$. L'image d'une somme est alors la somme des images : $a \\times (3 + 5) = a \\times 3 + a \\times 5$, par distributivité.",
+      "8 = 3 + 5, donc $f(8) = f(3) + f(5) = 4{,}2 + 7 = 11{,}2$.",
+      "Contrôle par le coefficient : $a = 7 \\div 5 = 1{,}4$, et $4{,}2 \\div 3 = 1{,}4$ ; puis $f(8) = 1{,}4 \\times 8 = 11{,}2$.",
+      "L'affirmation est vraie."
+    ],
+    "hint": "Écris 8 comme la somme de deux nombres dont tu connais l'image.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Relier fonctions linéaires et proportionnalité. »"
+  },
+  {
+    "id": "EX-J006-E-04",
+    "skill_id": "J006",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Laquelle de ces fonctions est linéaire ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$x \\mapsto 3(x - 1)$",
+        "misconception": "L'élève voit un produit par 3 et conclut trop vite. En développant, $3(x - 1) = 3x - 3$ : on ajoute −3, la fonction n'est pas de la forme ax."
+      },
+      {
+        "key": "b",
+        "text": "$x \\mapsto x + 5$",
+        "misconception": "L'élève confond « augmenter avec x » et « être proportionnel à x » : on ajoute 5 à x, et l'image de 0 vaut 5, pas 0."
+      },
+      {
+        "key": "c",
+        "text": "$x \\mapsto 7$",
+        "misconception": "L'élève croit qu'une fonction sans nombre ajouté à x est linéaire. Cette fonction donne 7 pour tout nombre : l'image de 0 vaut 7, pas 0. Elle n'est pas de la forme ax."
+      },
+      {
+        "key": "d",
+        "text": "$x \\mapsto 2(x + 3) - 6$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Une fonction linéaire s'écrit $x \\mapsto ax$ ; l'image de 0 vaut alors $a \\times 0 = 0$.",
+      "On développe et on réduit la dernière : $2(x + 3) - 6 = 2x + 6 - 6 = 2x$. C'est la fonction linéaire de coefficient 2.",
+      "$3(x - 1) = 3x - 3$ n'est pas linéaire, ni $x + 5$, ni la fonction qui donne 7 pour tout nombre : leurs images de 0 valent −3, 5 et 7, et non 0.",
+      "Bonne réponse : d. Une écriture avec des parenthèses peut cacher une fonction linéaire : on développe avant de conclure."
+    ],
+    "hint": "Développe et réduis chaque expression avant de juger.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Définir et utiliser les fonctions linéaires. »"
   },
   {
     "id": "EX-J006-M-01",
@@ -173,6 +306,49 @@
     ],
     "hint": "Quel pourcentage de l'ancien prix reste-t-il après la baisse ?",
     "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Relier fonctions linéaires et proportionnalité. »"
+  },
+  {
+    "id": "EX-J006-M-03",
+    "skill_id": "J006",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans un magasin, le prix toutes taxes comprises (TTC) d'un article s'obtient en augmentant son prix hors taxes (HT) de 20 %. On note f la fonction qui, au prix HT x (en euros), associe le prix TTC.\n\nCherche d'abord le coefficient de la fonction linéaire f. Un vélo coûte 360 € TTC. Quel est son prix HT, en euros ?",
+    "image": null,
+    "answer": {
+      "value": 300,
+      "unit": "€"
+    },
+    "solution_steps": [
+      "Augmenter un prix de 20 %, c'est obtenir 100 % + 20 % = 120 % de ce prix : on le multiplie par 1,2. Donc $f(x) = 1{,}2x$ : f est linéaire, de coefficient multiplicateur 1,2.",
+      "Le prix TTC du vélo, 360 €, est une image : on cherche son antécédent x, tel que $1{,}2x = 360$.",
+      "$x = 360 \\div 1{,}2 = 3\\,600 \\div 12 = 300$. Le prix HT du vélo est 300 €.",
+      "Contrôle : $300 \\times 1{,}2 = 360$. Piège : retirer 20 % de 360 €, soit $360 \\times 0{,}8 = 288$, se trompe de prix de départ ; les 20 % portent sur le prix HT, pas sur le prix TTC."
+    ],
+    "hint": "360 € est-il le prix de départ ou le prix après la hausse ?",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Relier fonctions linéaires et proportionnalité. »"
+  },
+  {
+    "id": "EX-J006-M-04",
+    "skill_id": "J006",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "f est une fonction linéaire telle que $f(2) = 5$. Léo calcule $f(3) = 7{,}5$, puis écrit : « $6 = 2 \\times 3$, donc $f(6) = f(2) \\times f(3) = 37{,}5$ ».\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "f est linéaire, de coefficient $a = 5 \\div 2 = 2{,}5$ : $f(x) = 2{,}5x$. Le calcul $f(3) = 2{,}5 \\times 3 = 7{,}5$ est juste.",
+      "Pour f(6) : $f(6) = 2{,}5 \\times 6 = 15$. Autre chemin : 6 est le triple de 2, donc $f(6) = 3 \\times f(2) = 3 \\times 5 = 15$.",
+      "Léo trouve 37,5 au lieu de 15 : il a tort, la réponse est faux.",
+      "Quand x est multiplié par 3, son image est multipliée par 3. Mais l'image d'un produit n'est pas le produit des images : $f(2) \\times f(3) = (2{,}5 \\times 2) \\times (2{,}5 \\times 3)$ fait intervenir deux fois le coefficient."
+    ],
+    "hint": "Calcule le coefficient de f, puis f(6) directement.",
+    "estimated_duration_s": 80,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Relier fonctions linéaires et proportionnalité. »"
   }

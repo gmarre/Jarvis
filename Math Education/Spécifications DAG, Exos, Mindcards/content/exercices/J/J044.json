@@ -42,6 +42,52 @@
     "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Résoudre graphiquement des équations et des inéquations linéaires. »"
   },
   {
+    "id": "EX-J044-D-03",
+    "skill_id": "J044",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "La droite d représente une fonction affine f. Les pointillés partent du point de d d'ordonnée 4.\n\nRésous graphiquement l'équation $f(x) = 4$.",
+    "image": "figures/EX-J044-D-03",
+    "answer": {
+      "value": -2,
+      "accepted": [
+        "x = -2",
+        "x = −2",
+        "x=-2"
+      ]
+    },
+    "solution_steps": [
+      "Résoudre $f(x) = 4$, c'est chercher les nombres x dont l'image par f est 4 : les abscisses des points de d situés à la hauteur 4.",
+      "Les pointillés partent de 4 sur l'axe des ordonnées, rejoignent d, puis descendent sur l'axe des abscisses en −2.",
+      "La solution est −2 : $f(-2) = 4$. Piège : répondre 4, l'ordonnée du point, qui est la valeur imposée et non la solution."
+    ],
+    "hint": "La solution se lit sur l'axe des abscisses.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Résoudre graphiquement des équations et des inéquations linéaires. »"
+  },
+  {
+    "id": "EX-J044-D-04",
+    "skill_id": "J044",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Les droites d et e représentent les fonctions affines f et g.\n\nVrai ou faux : le nombre 3 est solution de l'inéquation $f(x) \\leqslant g(x)$.",
+    "image": "figures/EX-J044-D-04",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "3 est solution de $f(x) \\leqslant g(x)$ si, à l'abscisse 3, le point de d est en dessous du point de e, ou au même endroit.",
+      "À l'abscisse 3, d passe à la hauteur 4 et e à la hauteur 0 : $f(3) = 4$ et $g(3) = 0$.",
+      "4 n'est pas inférieur ou égal à 0 : 3 n'est pas solution, l'affirmation est fausse.",
+      "Les droites se coupent au point (1 ; 2) : les solutions de $f(x) \\leqslant g(x)$ sont les nombres $x \\leqslant 1$, et 3 n'en fait pas partie."
+    ],
+    "hint": "À l'abscisse 3, quelle droite est la plus haute ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Résoudre graphiquement des équations et des inéquations linéaires. »"
+  },
+  {
     "id": "EX-J044-E-01",
     "skill_id": "J044",
     "level": "entrainement",
@@ -102,6 +148,71 @@
     ],
     "hint": "Lis l'abscisse du point où les deux droites se coupent ; il tombe entre deux graduations.",
     "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Résoudre graphiquement des équations et des inéquations linéaires. »"
+  },
+  {
+    "id": "EX-J044-E-03",
+    "skill_id": "J044",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "La droite d représente une fonction affine f.\n\nRésous graphiquement l'inéquation $f(x) < 0$. Écris les solutions sous la forme d'une inégalité portant sur x.",
+    "image": "figures/EX-J044-E-03",
+    "answer": {
+      "value": "x > −1,5",
+      "forme": "inegalite"
+    },
+    "solution_steps": [
+      "$f(x) < 0$ : on cherche les abscisses des points de d strictement en dessous de l'axe des abscisses, formé des points d'ordonnée 0.",
+      "d coupe l'axe des abscisses au milieu entre −2 et −1, au point (−1,5 ; 0). Donc $f(-1{,}5) = 0$.",
+      "d descend : à gauche de ce point, elle est au-dessus de l'axe des abscisses ; à droite, en dessous.",
+      "Les solutions sont les nombres $x > -1{,}5$, sans −1,5, car l'inégalité est stricte. Pièges : $x < -1{,}5$ inverse le sens ; $x > -3$ prend l'ordonnée à l'origine."
+    ],
+    "hint": "Où d traverse-t-elle l'axe des abscisses ? De quel côté passe-t-elle en dessous ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Résoudre graphiquement des équations et des inéquations linéaires. »"
+  },
+  {
+    "id": "EX-J044-E-04",
+    "skill_id": "J044",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Les droites d et e représentent les fonctions affines f et g.\n\nPour laquelle de ces inéquations les solutions sont-elles les nombres $x < 2$ ?",
+    "image": "figures/EX-J044-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$f(x) > g(x)$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$f(x) < g(x)$",
+        "misconception": "L'élève inverse le sens : à gauche du point commun, d est au-dessus de e ; $f(x) < g(x)$ a pour solutions les nombres $x > 2$."
+      },
+      {
+        "key": "c",
+        "text": "$f(x) \\geqslant g(x)$",
+        "misconception": "L'inégalité large ajoute le nombre 2, pour lequel $f(2) = g(2) = 2$ : ses solutions sont les nombres $x \\leqslant 2$, pas $x < 2$."
+      },
+      {
+        "key": "d",
+        "text": "$f(x) > 2$",
+        "misconception": "L'élève se sert de la hauteur 2 du point commun : $f(x) > 2$ compare d à la droite horizontale d'ordonnée 2, et ses solutions sont les nombres $x > 2$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Les droites d et e se coupent au point (2 ; 2) : $f(2) = g(2)$.",
+      "e monte plus vite que d : à gauche de ce point, d est au-dessus de e ; à droite, d est en dessous.",
+      "Les nombres $x < 2$ sont donc ceux pour lesquels d est strictement au-dessus de e : ce sont les solutions de $f(x) > g(x)$, une inégalité stricte, car 2 n'en fait pas partie.",
+      "Bonne réponse : a."
+    ],
+    "hint": "Repère le point commun, puis la droite la plus haute à sa gauche.",
+    "estimated_duration_s": 80,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Résoudre graphiquement des équations et des inéquations linéaires. »"
   },
@@ -168,6 +279,54 @@
     ],
     "hint": "Compare de combien montent d et e quand $x$ augmente de 1.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Résoudre graphiquement des équations et des inéquations linéaires. »"
+  },
+  {
+    "id": "EX-J044-M-03",
+    "skill_id": "J044",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Lou et Max partent au même moment à vélo vers un lac situé à 8 km de chez Lou. Lou part de chez elle ; Max part de chez lui, sur la route du lac, à 3 km de chez Lou. On note f la fonction qui, à la durée x écoulée depuis le départ (en minutes), associe la distance (en km) entre Lou et chez elle, et g celle qui associe la distance (en km) entre Max et chez Lou ; la droite d représente f, la droite e représente g.\n\nRésous graphiquement $f(x) = 8$, puis $g(x) = 8$. Combien de minutes séparent l'arrivée de Lou au lac et celle de Max ?",
+    "image": "figures/EX-J044-M-03",
+    "answer": {
+      "value": 5,
+      "unit": "min",
+      "accepted": [
+        "cinq",
+        "cinq minutes"
+      ]
+    },
+    "solution_steps": [
+      "Une graduation vaut 5 minutes sur l'axe horizontal et 1 km sur l'axe vertical. Le lac est à 8 km de chez Lou : on suit l'horizontale à la hauteur 8.",
+      "Elle coupe d au point d'abscisse 20 : $f(20) = 8$, Lou arrive au lac au bout de 20 minutes. Contrôle : d part de O et monte de 2 km toutes les 5 minutes, soit 0,4 km par minute, et $0{,}4 \\times 20 = 8$.",
+      "Elle coupe e au point d'abscisse 25 : $g(25) = 8$, Max arrive au bout de 25 minutes. Contrôle : e part de 3 et monte de 1 km toutes les 5 minutes, soit 0,2 km par minute, et $3 + 0{,}2 \\times 25 = 8$.",
+      "Les deux arrivées sont séparées de $25 - 20 = 5$ minutes : Lou, partie de plus loin, arrive la première. Pièges : lire le point commun aux deux droites, (15 ; 6), où Lou rattrape Max ; ou répondre 3, l'avance de Max au départ."
+    ],
+    "hint": "Suis l'horizontale à la hauteur 8 jusqu'à chacune des deux droites.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Résoudre graphiquement des équations et des inéquations linéaires. »"
+  },
+  {
+    "id": "EX-J044-M-04",
+    "skill_id": "J044",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Les droites d et e représentent les fonctions affines f et g.\n\nRésous graphiquement l'inéquation $f(x) \\leqslant g(x)$. Écris les solutions sous la forme d'une inégalité portant sur x.",
+    "image": "figures/EX-J044-M-04",
+    "answer": {
+      "value": "x ⩽ −2,5",
+      "forme": "inegalite"
+    },
+    "solution_steps": [
+      "Les droites d et e se coupent au point (−2,5 ; −2), au milieu entre les graduations −3 et −2 de l'axe des abscisses : $f(-2{,}5) = g(-2{,}5) = -2$.",
+      "Les deux droites montent, mais d monte plus vite que e : à droite du point commun, d est au-dessus de e ; à gauche, d est en dessous.",
+      "$f(x) \\leqslant g(x)$ : on garde les abscisses où d est en dessous de e ou la coupe. Ce sont les nombres $x \\leqslant -2{,}5$ ; l'inégalité est large, et −2,5 est solution.",
+      "Pièges : $x \\geqslant -2{,}5$ inverse le sens ; $x \\leqslant -2$ prend l'ordonnée du point commun au lieu de son abscisse."
+    ],
+    "hint": "Repère le point commun, puis le côté où d passe sous e.",
+    "estimated_duration_s": 100,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Résoudre graphiquement des équations et des inéquations linéaires. »"
   }

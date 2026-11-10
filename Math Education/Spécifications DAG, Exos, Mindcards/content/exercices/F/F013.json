@@ -67,6 +67,70 @@
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Utiliser la double distributivité pour développer et factoriser des expressions dont le facteur est apparent. »"
   },
   {
+    "id": "EX-F013-D-03",
+    "skill_id": "F013",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : pour tout nombre $x$, $(x - 2)(x + 7) = x^{2} + 5x - 14$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On écrit les quatre produits, en gardant le signe de $-2$ : $x \\times x = x^{2}$ ; $x \\times 7 = 7x$ ; $(-2) \\times x = -2x$ ; $(-2) \\times 7 = -14$.",
+      "$(x - 2)(x + 7) = x^{2} + 7x - 2x - 14$.",
+      "On réduit les termes en $x$ : $7x - 2x = 5x$. On obtient $x^{2} + 5x - 14$ : l'égalité est **vraie**.",
+      "Contrôle avec $x = 1$ : $(1 - 2) \\times (1 + 7) = (-1) \\times 8 = -8$, et $1 + 5 - 14 = -8$."
+    ],
+    "hint": "Développe le membre de gauche (quatre produits), réduis, puis compare avec le membre de droite.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Utiliser la double distributivité pour développer et factoriser des expressions dont le facteur est apparent. »"
+  },
+  {
+    "id": "EX-F013-D-04",
+    "skill_id": "F013",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Pour développer $(2x + 3)(x + 6)$, on multiplie chaque terme de la première parenthèse par chaque terme de la seconde.\n\nQuels sont les produits obtenus ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$2x^{2}$ ; $18$",
+        "misconception": "L'élève ne multiplie que les premiers termes entre eux et les derniers entre eux : il oublie les produits $2x \\times 6$ et $3 \\times x$, et n'a que deux produits au lieu de quatre."
+      },
+      {
+        "key": "b",
+        "text": "$2x^{2}$ ; $12x$ ; $3x$ ; $18$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$2x^{2}$ ; $6x$ ; $3x$ ; $18$",
+        "misconception": "L'élève oublie le coefficient 2 dans le produit $2x \\times 6$ : il écrit $6x$ au lieu de $2 \\times 6 \\times x = 12x$."
+      },
+      {
+        "key": "d",
+        "text": "$2x^{2}$ ; $12x$ ; $3x$ ; $9$",
+        "misconception": "L'élève additionne les deux nombres au lieu de les multiplier : il écrit $3 + 6 = 9$, alors que le dernier produit est $3 \\times 6 = 18$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Chaque parenthèse a deux termes : on obtient $2 \\times 2 = 4$ produits.",
+      "$2x \\times x = 2x^{2}$ ; $2x \\times 6 = 12x$ ; $3 \\times x = 3x$ ; $3 \\times 6 = 18$.",
+      "Les quatre produits sont $2x^{2}$ ; $12x$ ; $3x$ ; $18$ : la bonne réponse est b.",
+      "En les additionnant, puis en réduisant $12x + 3x = 15x$, on obtient $(2x + 3)(x + 6) = 2x^{2} + 15x + 18$."
+    ],
+    "hint": "Combien de termes a chaque parenthèse ? Chaque terme de la première multiplie chaque terme de la seconde.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Utiliser la double distributivité pour développer et factoriser des expressions dont le facteur est apparent. »"
+  },
+  {
     "id": "EX-F013-E-01",
     "skill_id": "F013",
     "level": "entrainement",
@@ -132,6 +196,70 @@
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Utiliser la double distributivité pour développer et factoriser des expressions dont le facteur est apparent. »"
   },
   {
+    "id": "EX-F013-E-03",
+    "skill_id": "F013",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Pour calculer $103 \\times 98$ sans poser l'opération, Tom écrit :\n\n$103 \\times 98 = (100 + 3)(100 - 2) = 10\\,000 - 6 = 9\\,994$\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "L'écriture $(100 + 3)(100 - 2)$ est juste, mais Tom n'a fait que deux produits : $100 \\times 100$ et $3 \\times (-2)$.",
+      "La double distributivité en donne quatre : $100 \\times 100 = 10\\,000$ ; $100 \\times (-2) = -200$ ; $3 \\times 100 = 300$ ; $3 \\times (-2) = -6$.",
+      "$103 \\times 98 = 10\\,000 - 200 + 300 - 6 = 10\\,094$. Tom a **tort**.",
+      "C'est l'erreur qui consiste à écrire $(x + 3)(x - 2) = x^{2} - 6$ : il manque les deux produits croisés, ici $-200$ et $300$."
+    ],
+    "hint": "Combien de produits la double distributivité demande-t-elle ? Tom en a-t-il écrit autant ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Utiliser la double distributivité pour développer et factoriser des expressions dont le facteur est apparent. »"
+  },
+  {
+    "id": "EX-F013-E-04",
+    "skill_id": "F013",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quel produit a un développement réduit sans terme en $x$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(2x + 6)(x - 3)$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$(x + 6)(2x - 3)$",
+        "misconception": "L'élève croit que les termes en $x$ s'annulent dès que les deux parenthèses ont des signes contraires. Ici les produits en $x$ sont $x \\times (-3) = -3x$ et $6 \\times 2x = 12x$ : il reste $9x$."
+      },
+      {
+        "key": "c",
+        "text": "$(2x + 3)(x - 6)$",
+        "misconception": "L'élève ne regarde que les nombres 3 et 6 sans les associer aux bons termes. Les produits en $x$ sont $2x \\times (-6) = -12x$ et $3 \\times x = 3x$ : il reste $-9x$."
+      },
+      {
+        "key": "d",
+        "text": "$(2x - 6)(x - 3)$",
+        "misconception": "L'élève croit que les deux produits en $x$ s'annulent toujours. Ici ils ont le même signe, $2x \\times (-3) = -6x$ et $(-6) \\times x = -6x$, et ils s'ajoutent : $-12x$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Sur les quatre produits, deux seulement donnent un terme en $x$ : le terme en $x$ de la première parenthèse par le nombre de la seconde, et le nombre de la première par le terme en $x$ de la seconde.",
+      "$(2x + 6)(x - 3)$ : $2x \\times (-3) = -6x$ et $6 \\times x = 6x$, dont la somme est nulle. En effet, $(2x + 6)(x - 3) = 2x^{2} - 6x + 6x - 18 = 2x^{2} - 18$.",
+      "Les autres : $(x + 6)(2x - 3)$ donne $-3x + 12x = 9x$ ; $(2x + 3)(x - 6)$ donne $-12x + 3x = -9x$ ; $(2x - 6)(x - 3)$ donne $-6x - 6x = -12x$.",
+      "Seul $(2x + 6)(x - 3)$ n'a pas de terme en $x$ : la bonne réponse est a."
+    ],
+    "hint": "Pour chaque produit, calcule seulement les deux produits qui donnent des termes en $x$.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Utiliser la double distributivité pour développer et factoriser des expressions dont le facteur est apparent. »"
+  },
+  {
     "id": "EX-F013-M-01",
     "skill_id": "F013",
     "level": "maitrise",
@@ -174,5 +302,51 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Utiliser la double distributivité pour développer et factoriser des expressions dont le facteur est apparent. »"
+  },
+  {
+    "id": "EX-F013-M-03",
+    "skill_id": "F013",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Zoé et Hugo choisissent le même nombre de départ.\n\nProgramme de Zoé : ajouter 5 au nombre, puis multiplier le résultat par le nombre diminué de 1.\n\nProgramme de Hugo : multiplier le nombre par le nombre augmenté de 4.\n\nOn calcule le résultat de Zoé moins celui de Hugo. Écris d'abord les deux résultats en fonction du nombre de départ $x$, puis développe et réduis leur différence. Quel nombre obtient-on, quel que soit le nombre de départ ?",
+    "image": null,
+    "answer": {
+      "value": -5
+    },
+    "solution_steps": [
+      "Avec le nombre de départ $x$, Zoé obtient $(x + 5)(x - 1)$ et Hugo obtient $x(x + 4)$.",
+      "$(x + 5)(x - 1) = x^{2} - x + 5x - 5 = x^{2} + 4x - 5$, et $x(x + 4) = x^{2} + 4x$.",
+      "On soustrait le résultat de Hugo, écrit entre parenthèses : $x^{2} + 4x - 5 - (x^{2} + 4x) = x^{2} + 4x - 5 - x^{2} - 4x$.",
+      "On réduit : $x^{2} - x^{2} = 0$ et $4x - 4x = 0$. Il reste **−5**, quel que soit le nombre de départ.",
+      "Contrôle avec 2 : Zoé obtient $7 \\times 1 = 7$, Hugo $2 \\times 6 = 12$, et $7 - 12 = -5$."
+    ],
+    "hint": "Développe les deux résultats. Devant la parenthèse du résultat de Hugo, le signe moins change tous les signes.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Simplifier des expressions littérales. »"
+  },
+  {
+    "id": "EX-F013-M-04",
+    "skill_id": "F013",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Une photo rectangulaire mesure $x$ cm sur $x + 6$ cm. On la pose dans un cadre qui dépasse de 2 cm tout autour de la photo.\n\nExprime l'aire du cadre seul, sans la photo, en cm², en fonction de $x$, sous forme réduite.",
+    "image": null,
+    "answer": {
+      "value": "8x + 40",
+      "unit": "cm²",
+      "forme": "reduite"
+    },
+    "solution_steps": [
+      "Le cadre ajoute 2 cm de chaque côté, donc 4 cm à chaque dimension : la photo et son cadre mesurent ensemble $x + 4$ cm sur $x + 10$ cm.",
+      "Aire du cadre seul : aire de l'ensemble moins aire de la photo, soit $(x + 4)(x + 10) - x(x + 6)$.",
+      "$(x + 4)(x + 10) = x^{2} + 10x + 4x + 40 = x^{2} + 14x + 40$, et $x(x + 6) = x^{2} + 6x$.",
+      "$x^{2} + 14x + 40 - (x^{2} + 6x) = x^{2} + 14x + 40 - x^{2} - 6x = 8x + 40$.",
+      "Contrôle avec $x = 10$ : l'ensemble mesure $14 \\times 20 = 280$ cm², la photo $10 \\times 16 = 160$ cm², le cadre $280 - 160 = 120$ cm², et $8 \\times 10 + 40 = 120$."
+    ],
+    "hint": "Le cadre fait 2 cm à gauche et 2 cm à droite : de combien augmente chaque dimension ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Simplifier des expressions littérales. »"
   }
 ]

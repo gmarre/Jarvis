@@ -59,6 +59,48 @@
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Simplifier des expressions produits ou des rapports comportant des facteurs communs. »"
   },
   {
+    "id": "EX-F067-D-03",
+    "skill_id": "F067",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Factorise $(2x + 1)(x - 6) + (x + 3)(2x + 1)$, puis réduis le second facteur.\n\nLe facteur commun n'est pas à la même place dans les deux produits.",
+    "image": null,
+    "answer": {
+      "value": "(2x + 1)(2x − 3)",
+      "forme": "factorisee"
+    },
+    "solution_steps": [
+      "Le facteur $(2x + 1)$ est dans les deux produits : en premier dans l'un, en second dans l'autre. L'ordre des facteurs d'un produit ne compte pas : $(x + 3)(2x + 1) = (2x + 1)(x + 3)$.",
+      "On met $(2x + 1)$ en facteur : $(2x + 1)\\left[(x - 6) + (x + 3)\\right]$.",
+      "On réduit : $x - 6 + x + 3 = 2x - 3$. L'expression vaut donc $(2x + 1)(2x - 3)$.",
+      "Contrôle avec $x = 0$ : $1 \\times (-6) + 3 \\times 1 = -3$, et $1 \\times (-3) = -3$."
+    ],
+    "hint": "Quel facteur trouves-tu dans les deux produits ? Écris chaque produit avec ce facteur en premier.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Utiliser la double distributivité pour développer et factoriser des expressions dont le facteur est apparent. »"
+  },
+  {
+    "id": "EX-F067-D-04",
+    "skill_id": "F067",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : pour tout nombre $x$ non nul, $\\frac{2x + 8}{2x} = 8$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le numérateur $2x + 8$ est une somme : on ne peut pas y barrer le terme $2x$ avec le dénominateur.",
+      "Contre-exemple avec $x = 1$ : $\\frac{2 + 8}{2} = \\frac{10}{2} = 5$, et non 8. L'égalité est **fausse**.",
+      "On ne simplifie que par un facteur commun : $2x + 8 = 2(x + 4)$, donc $\\frac{2x + 8}{2x} = \\frac{2(x + 4)}{2x} = \\frac{x + 4}{x}$, qui ne se simplifie plus."
+    ],
+    "hint": "Remplace $x$ par 1 : que valent les deux membres ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Simplifier des expressions produits ou des rapports comportant des facteurs communs. »"
+  },
+  {
     "id": "EX-F067-E-01",
     "skill_id": "F067",
     "level": "entrainement",
@@ -100,6 +142,65 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Simplifier des expressions produits ou des rapports comportant des facteurs communs. »"
+  },
+  {
+    "id": "EX-F067-E-03",
+    "skill_id": "F067",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Pour $x$ différent de $-1{,}5$, on considère le quotient $\\frac{10x + 15}{2x + 3}$.\n\nFactorise d'abord le numérateur. Quel nombre obtiens-tu en simplifiant ?",
+    "image": null,
+    "answer": {
+      "value": 5
+    },
+    "solution_steps": [
+      "Le numérateur et le dénominateur sont des sommes : on ne peut rien barrer tant qu'ils ne sont pas écrits comme des produits.",
+      "$10x + 15 = 5 \\times 2x + 5 \\times 3 = 5(2x + 3)$.",
+      "$\\frac{10x + 15}{2x + 3} = \\frac{5(2x + 3)}{2x + 3} = 5$, car $2x + 3$ est un facteur commun, non nul quand $x$ est différent de $-1{,}5$.",
+      "Contrôle avec $x = 1$ : $\\frac{25}{5} = 5$."
+    ],
+    "hint": "Quel nombre divise à la fois 10 et 15 ? Mets-le en facteur au numérateur.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Simplifier des expressions produits ou des rapports comportant des facteurs communs. »"
+  },
+  {
+    "id": "EX-F067-E-04",
+    "skill_id": "F067",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quelle est la forme factorisée de $(x + 7)^{2} - 3(x + 7)$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(x + 7)(x + 4)$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$-2(x + 7)$",
+        "misconception": "L'élève traite $(x + 7)^{2}$ comme s'il valait $(x + 7) \\times 1$ et calcule $1 - 3 = -2$. Or $(x + 7)^{2} = (x + 7)(x + 7)$ : après la mise en facteur, il reste $(x + 7)$, pas 1."
+      },
+      {
+        "key": "c",
+        "text": "$(x + 7)(x + 10)$",
+        "misconception": "L'élève perd le signe moins devant 3 : il calcule $(x + 7) + 3$ au lieu de $(x + 7) - 3$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "$(x + 7)^{2} = (x + 7)(x + 7)$ : le facteur $(x + 7)$ apparaît dans les deux termes.",
+      "$(x + 7)(x + 7) - 3(x + 7) = (x + 7)\\left[(x + 7) - 3\\right]$.",
+      "On réduit : $x + 7 - 3 = x + 4$. La forme factorisée est $(x + 7)(x + 4)$ : la bonne réponse est a.",
+      "Contrôle avec $x = 0$ : $49 - 21 = 28$, et $7 \\times 4 = 28$."
+    ],
+    "hint": "Écris le carré comme un produit de deux facteurs. Quel facteur est commun aux deux termes ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Utiliser la double distributivité pour développer et factoriser des expressions dont le facteur est apparent. »"
   },
   {
     "id": "EX-F067-M-01",
@@ -165,5 +266,50 @@
     "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Utiliser la double distributivité pour développer et factoriser des expressions dont le facteur est apparent. »"
+  },
+  {
+    "id": "EX-F067-M-03",
+    "skill_id": "F067",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un terrain rectangulaire mesure $x - 4$ mètres de large et $2x + 9$ mètres de long, avec $x$ plus grand que 4. On y trace une aire de jeux rectangulaire de même largeur, $x - 4$ mètres, et de longueur $x + 3$ mètres. Le reste du terrain est gazonné.\n\nÉcris d'abord l'aire gazonnée comme une différence de deux produits, puis factorise-la en réduisant le second facteur. Quelle est l'aire gazonnée, en m², pour $x = 94$ ?",
+    "image": null,
+    "answer": {
+      "value": 9000,
+      "unit": "m²"
+    },
+    "solution_steps": [
+      "Aire gazonnée = aire du terrain moins aire de jeux : $A = (x - 4)(2x + 9) - (x - 4)(x + 3)$.",
+      "Le facteur $(x - 4)$ est commun : $A = (x - 4)\\left[(2x + 9) - (x + 3)\\right]$, avec des parenthèses, car le signe moins porte sur tout $x + 3$.",
+      "On réduit : $2x + 9 - x - 3 = x + 6$. Donc $A = (x - 4)(x + 6)$ : le gazon est un rectangle de $x - 4$ mètres sur $x + 6$ mètres.",
+      "Pour $x = 94$ : $A = 90 \\times 100 = 9\\,000$. L'aire gazonnée est de **9 000 m²**.",
+      "La forme factorisée évite deux grandes multiplications : avec la différence, il faudrait calculer $90 \\times 197 - 90 \\times 97 = 17\\,730 - 8\\,730$.",
+      "Erreur à éviter : oublier les parenthèses et écrire $2x + 9 - x + 3 = x + 12$, ce qui donne $90 \\times 106 = 9\\,540$."
+    ],
+    "hint": "Aire du terrain moins aire de jeux : quel facteur ont les deux produits ? Garde $(x + 3)$ entre parenthèses.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Utiliser la double distributivité pour développer et factoriser des expressions dont le facteur est apparent. »"
+  },
+  {
+    "id": "EX-F067-M-04",
+    "skill_id": "F067",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : pour tout nombre $x$ positif, $\\frac{x^{2} + 3x}{2x + 6} = \\frac{x}{2}$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le numérateur et le dénominateur sont des sommes : on ne peut rien simplifier tant qu'ils ne sont pas écrits comme des produits.",
+      "On factorise chacun : $x^{2} + 3x = x \\times x + 3 \\times x = x(x + 3)$, et $2x + 6 = 2 \\times x + 2 \\times 3 = 2(x + 3)$.",
+      "$\\frac{x^{2} + 3x}{2x + 6} = \\frac{x(x + 3)}{2(x + 3)} = \\frac{x}{2}$ : on simplifie par le facteur commun $x + 3$, qui n'est pas nul quand $x$ est positif. L'égalité est **vraie**.",
+      "Contrôle avec $x = 4$ : $\\frac{16 + 12}{8 + 6} = \\frac{28}{14} = 2$, et $\\frac{4}{2} = 2$."
+    ],
+    "hint": "Factorise le numérateur, puis le dénominateur. Quel facteur ont-ils en commun ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Calcul littéral et algébrique : « Simplifier des expressions produits ou des rapports comportant des facteurs communs. »"
   }
 ]

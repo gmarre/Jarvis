@@ -158,6 +158,8 @@ interface LigneExercice {
   estimated_duration_s: number | null
   review_status: PublicExercise['review_status']
   programme_ref: string | null
+  /** Migration 0044 ; absente avant elle. */
+  methode?: PublicExercise['methode']
 }
 
 function effacerAnciensCaches() {
@@ -225,6 +227,8 @@ function versExercice(ligne: LigneExercice): PublicExercise {
     estimated_duration_s: ligne.estimated_duration_s ?? 0,
     review_status: ligne.review_status,
     programme_ref: ligne.programme_ref,
+    // L'etiquette « methode » (A7) : absente veut dire classique.
+    ...(ligne.methode ? { methode: ligne.methode } : {}),
   }
 }
 

@@ -44,6 +44,74 @@
     "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
   },
   {
+    "id": "EX-K013-D-03",
+    "skill_id": "K013",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "La boîte à moustaches résume les âges des spectateurs d'un concert. De combien d'années le troisième quartile dépasse-t-il le premier quartile ?",
+    "image": "figures/EX-K013-D-03",
+    "answer": {
+      "value": 12,
+      "unit": "ans",
+      "accepted": [
+        "12 années"
+      ]
+    },
+    "solution_steps": [
+      "Les bords de la boîte marquent les quartiles : le bord gauche est Q1, le bord droit est Q3.",
+      "Une graduation vaut 4 ans. Le bord gauche est à mi-chemin entre 20 et 24, sur 22 ans ; le bord droit est à mi-chemin entre 32 et 36, sur 34 ans.",
+      "Largeur de la boîte : $34 - 22 = 12$ ans.",
+      "Piège : calculer l'étendue, $50 - 10 = 40$ ans, avec les bouts des moustaches. La largeur de la boîte ne concerne que les âges situés entre les deux quartiles, environ la moitié des spectateurs."
+    ],
+    "hint": "Repère les deux bords de la boîte et lis leur position sur l'axe.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
+  },
+  {
+    "id": "EX-K013-D-04",
+    "skill_id": "K013",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "La boîte à moustaches résume les masses des colis livrés un matin par un livreur. Quelles valeurs cette boîte représente-t-elle ?",
+    "image": "figures/EX-K013-D-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "min 2 ; Q1 = 5 ; médiane 7 ; Q3 = 9 ; max 14",
+        "misconception": "L'élève place la médiane au milieu de la boîte, $(5 + 9) \\div 2 = 7$, au lieu de lire le trait intérieur, qui est sur 6."
+      },
+      {
+        "key": "b",
+        "text": "min 2 ; Q1 = 5 ; médiane 6 ; Q3 = 9 ; max 14",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "min 0 ; Q1 = 5 ; médiane 6 ; Q3 = 9 ; max 16",
+        "misconception": "L'élève lit le début et la fin de l'axe gradué au lieu des bouts des moustaches."
+      },
+      {
+        "key": "d",
+        "text": "min 1 ; Q1 = 2,5 ; médiane 3 ; Q3 = 4,5 ; max 7",
+        "misconception": "L'élève compte une unité par graduation, alors qu'une graduation vaut 2 kg : toutes ses valeurs sont deux fois trop petites."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Une graduation vaut 2 kg : les nombres sont écrits une graduation sur deux, de 4 en 4.",
+      "Les bouts des moustaches sont sur 2 et 14 : minimum 2 kg, maximum 14 kg. Les bords de la boîte sont sur 5 et 9, à mi-chemin entre deux graduations : Q1 = 5 kg, Q3 = 9 kg.",
+      "Le trait intérieur est sur 6 : la médiane est 6 kg. Elle n'est pas au milieu de la boîte, qui serait 7.",
+      "Bonne réponse : b."
+    ],
+    "hint": "Quelle est la valeur d'une graduation ? Lis ensuite les bouts des moustaches, les bords de la boîte et le trait intérieur.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
+  },
+  {
     "id": "EX-K013-E-01",
     "skill_id": "K013",
     "level": "entrainement",
@@ -104,6 +172,70 @@
     ],
     "hint": "Que représente 52 min sur la boîte ? Rappelle-toi la définition du troisième quartile.",
     "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
+  },
+  {
+    "id": "EX-K013-E-03",
+    "skill_id": "K013",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Au 50 m nage libre, les temps des nageurs d'un club sont résumés par la boîte à moustaches. Vrai ou faux : environ un quart des nageurs, les plus rapides, ont un temps compris entre 44 s et 58 s.",
+    "image": "figures/EX-K013-E-03",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On lit la boîte : minimum 32 s, Q1 = 36 s, médiane 40 s, Q3 = 44 s, maximum 58 s.",
+      "Les temps de 44 s à 58 s vont du troisième quartile au maximum : c'est la moustache de droite. Elle regroupe environ le quart des nageurs les **plus lents**, ceux qui ont les plus grands temps.",
+      "Les plus rapides ont les plus petits temps : environ un quart des nageurs ont un temps compris entre 32 s et 36 s, du minimum à Q1. L'affirmation est **fausse**.",
+      "La moustache de droite est longue parce que les temps lents sont étalés, pas parce qu'elle contient plus de nageurs."
+    ],
+    "hint": "Un nageur rapide a-t-il un petit ou un grand temps ? Où se trouvent les plus petits temps sur la boîte ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre et interpréter des données statistiques. »"
+  },
+  {
+    "id": "EX-K013-E-04",
+    "skill_id": "K013",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le tableau donne la masse des cartables des 28 élèves d'une classe, arrondie au kilogramme. Quelles valeurs faut-il placer pour construire la boîte à moustaches de cette série ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Masse (kg)} & \\text{Effectif} \\\\ \\hline 3 & 2 \\\\ \\hline 4 & 5 \\\\ \\hline 5 & 9 \\\\ \\hline 6 & 6 \\\\ \\hline 7 & 4 \\\\ \\hline 8 & 2 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "min 3 ; Q1 = 4 ; médiane 5,5 ; Q3 = 6 ; max 8",
+        "misconception": "L'élève prend pour médiane le milieu de la plus petite et de la plus grande masse, $(3 + 8) \\div 2 = 5{,}5$, au lieu de la valeur du milieu de la série rangée."
+      },
+      {
+        "key": "b",
+        "text": "min 2 ; Q1 = 4 ; médiane 5 ; Q3 = 6 ; max 9",
+        "misconception": "L'élève lit le minimum et le maximum dans la colonne des effectifs : ce sont des nombres d'élèves, pas des masses."
+      },
+      {
+        "key": "c",
+        "text": "min 3 ; Q1 = 7 ; médiane 5 ; Q3 = 21 ; max 8",
+        "misconception": "L'élève donne les rangs de Q1 et de Q3, le quart et les trois quarts de 28, au lieu des masses qui ont ces rangs."
+      },
+      {
+        "key": "d",
+        "text": "min 3 ; Q1 = 4 ; médiane 5 ; Q3 = 6 ; max 8",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Minimum 3 kg et maximum 8 kg : on les lit dans la colonne des masses. Effectifs cumulés croissants : 2 ; 7 ; 16 ; 22 ; 26 ; 28.",
+      "Q1 : le quart de 28 vaut 7, Q1 est la 7e valeur, 4 kg. Q3 : les trois quarts de 28 valent 21, Q3 est la 21e valeur, 6 kg.",
+      "Médiane : 28 est pair, c'est la moyenne des 14e et 15e valeurs ; toutes deux valent 5 kg (rangs 8 à 16), donc la médiane est 5 kg.",
+      "Bonne réponse : d."
+    ],
+    "hint": "Calcule les effectifs cumulés croissants, puis les rangs de Q1, de la médiane et de Q3.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. »"
   },
@@ -171,6 +303,52 @@
     ],
     "hint": "Quel indicateur vaut 15 min ? Que dit sa définition sur le nombre de valeurs qui lui sont inférieures ou égales ?",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre et interpréter des données statistiques. »"
+  },
+  {
+    "id": "EX-K013-M-03",
+    "skill_id": "K013",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Deux collèges ont relevé le temps que leurs élèves de 3e ont passé à faire leurs devoirs un mardi soir : 140 élèves au collège Jean-Moulin, 100 au collège Camus. Les deux boîtes résument ces temps. Au moins combien d'élèves des deux collèges ont fait leurs devoirs en 12 min ou moins ?",
+    "image": "figures/EX-K013-M-03",
+    "answer": {
+      "value": 95,
+      "accepted": [
+        "95 élèves"
+      ]
+    },
+    "solution_steps": [
+      "Sur la boîte de Jean-Moulin, 12 min est le trait de la médiane : au moins la moitié des 140 élèves ont fait leurs devoirs en 12 min ou moins, soit au moins 70 élèves.",
+      "Sur la boîte de Camus, 12 min est le bord gauche de la boîte, Q1 : au moins le quart des 100 élèves ont fait leurs devoirs en 12 min ou moins, soit au moins 25 élèves.",
+      "En tout, au moins $70 + 25 = 95$ élèves ont fait leurs devoirs en 12 min ou moins.",
+      "Pièges : croire que 12 min est la médiane dans les deux collèges (on trouverait 120) ; ou prendre le quart des élèves à Jean-Moulin, ce qui donnerait 60."
+    ],
+    "hint": "Que représente 12 min sur chacune des deux boîtes ? Que garantit cet indicateur ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre et interpréter des données statistiques. »"
+  },
+  {
+    "id": "EX-K013-M-04",
+    "skill_id": "K013",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Lina a noté la durée de sa lecture du soir pendant 8 jours. La boîte à moustaches résume ces 8 durées. Elle en retrouve 7 : 5 min ; 8 min ; 9 min ; 12 min ; 14 min ; 16 min ; 18 min. Quelle est la durée manquante ?",
+    "image": "figures/EX-K013-M-04",
+    "answer": {
+      "value": 10,
+      "unit": "min"
+    },
+    "solution_steps": [
+      "On lit la boîte : minimum 5 min, Q1 = 8 min, médiane 11 min, Q3 = 14 min, maximum 18 min.",
+      "Avec 8 valeurs, la médiane est la moyenne des 4e et 5e valeurs de la série rangée. Pour qu'elle vaille 11, ces deux valeurs doivent avoir pour somme $2 \\times 11 = 22$.",
+      "Si la durée manquante valait 9 min ou moins, les 4e et 5e valeurs seraient 9 et 12, de moyenne 10,5 ; si elle valait 12 min ou plus, la médiane vaudrait au moins 12. Elle est donc entre 9 et 12 : c'est la 4e valeur, la 5e est 12, et elle vaut $22 - 12 = 10$ min.",
+      "Contrôle : 5 ; 8 ; 9 ; 10 ; 12 ; 14 ; 16 ; 18 donne Q1 = 8 (2e valeur), médiane $(10 + 12) \\div 2 = 11$ et Q3 = 14 (6e valeur). Piège : répondre 11 ; avec un nombre pair de valeurs, la médiane n'est pas forcément une valeur de la série."
+    ],
+    "hint": "Avec 8 valeurs, la médiane est la moyenne de quelles valeurs de la série rangée ?",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre et interpréter des données statistiques. »"
   }

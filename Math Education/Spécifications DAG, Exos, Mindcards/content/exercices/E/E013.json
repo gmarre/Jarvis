@@ -60,6 +60,49 @@
     "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
   },
   {
+    "id": "EX-E013-D-03",
+    "skill_id": "E013",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un manteau coûte 85 €. Pendant les soldes, son prix baisse de 20 %.\n\nQuel est son prix pendant les soldes, en euros ?",
+    "image": null,
+    "answer": {
+      "value": 68,
+      "unit": "€"
+    },
+    "solution_steps": [
+      "20 % de 85 € : $85 \\times 0{,}2 = 17$ €. C'est le montant de la baisse.",
+      "Prix pendant les soldes : $85 - 17 = 68$ €.",
+      "Avec le coefficient multiplicateur : baisser de 20 %, c'est multiplier par $1 - 0{,}2 = 0{,}8$ ; $85 \\times 0{,}8 = 68$. Le manteau coûte **68 €**.",
+      "Pièges : répondre 17 €, qui est la baisse et non le nouveau prix ; ou retirer 20 € au lieu de 20 %."
+    ],
+    "hint": "Calcule 20 % de 85 €, puis retire-le du prix de départ.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Automatismes : « Appliquer, dans des cas simples, une augmentation ou une diminution exprimée en pourcentages, en utilisant ou non le coefficient multiplicateur. »"
+  },
+  {
+    "id": "EX-E013-D-04",
+    "skill_id": "E013",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Le nombre d'inscrits d'un club de théâtre passe de 450 à 540.\n\nInès affirme : « C'est une hausse de 20 %. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La hausse vaut $540 - 450 = 90$ inscrits.",
+      "On la rapporte au nombre de départ : $90 \\div 450 = 0{,}2 = \\frac{20}{100}$, soit 20 %.",
+      "Avec le coefficient multiplicateur : $540 \\div 450 = 1{,}2 = 1 + 0{,}2$. Inès a **raison**.",
+      "Piège : diviser la hausse par le nombre d'arrivée, $90 \\div 540 \\approx 0{,}17$, donnerait environ 17 %."
+    ],
+    "hint": "Divise la hausse par le nombre d'inscrits de départ.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
+  },
+  {
     "id": "EX-E013-E-01",
     "skill_id": "E013",
     "level": "entrainement",
@@ -103,6 +146,75 @@
     ],
     "hint": "Par rapport à quel prix calcule-t-on le pourcentage de la baisse ?",
     "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
+  },
+  {
+    "id": "EX-E013-E-03",
+    "skill_id": "E013",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "En quelques années, le nombre d'habitants d'un village passe de 240 à 660.\n\nDe quel pourcentage a-t-il augmenté ?",
+    "image": null,
+    "answer": {
+      "value": 175,
+      "unit": "%",
+      "accepted": [
+        "175 pour cent",
+        "+175 %",
+        "+175"
+      ]
+    },
+    "solution_steps": [
+      "La hausse vaut $660 - 240 = 420$ habitants.",
+      "On la rapporte au nombre de départ : $420 \\div 240 = 1{,}75 = \\frac{175}{100}$, soit une hausse de **175 %**.",
+      "Avec le coefficient multiplicateur : $660 \\div 240 = 2{,}75 = 1 + 1{,}75$. Une hausse peut dépasser 100 % : ici, le nombre d'habitants a été multiplié par plus de 2.",
+      "Pièges : lire le coefficient 2,75 comme une hausse de 275 % ; ou diviser la hausse par le nombre d'arrivée, $420 \\div 660 \\approx 0{,}64$."
+    ],
+    "hint": "Calcule la hausse, puis divise-la par le nombre d'habitants de départ.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
+  },
+  {
+    "id": "EX-E013-E-04",
+    "skill_id": "E013",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Un abonnement mensuel passe de 45 € à 36 €.\n\nQuel calcul permet de trouver le pourcentage de la baisse ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{45 - 36}{36}$",
+        "misconception": "L'élève divise la baisse par le prix d'arrivée : $9 \\div 36 = 0{,}25$, soit 25 %. Le pourcentage d'une évolution se calcule par rapport à la valeur de départ, 45 €."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{36}{45}$",
+        "misconception": "Ce quotient est le coefficient multiplicateur, 0,8 : il dit qu'il reste 80 % du prix de départ. La baisse est ce qui manque pour aller jusqu'à 100 %."
+      },
+      {
+        "key": "c",
+        "text": "$45 - 36$",
+        "misconception": "Ce calcul donne la baisse en euros, 9 €, pas en pourcentage : il faut la comparer au prix de départ."
+      },
+      {
+        "key": "d",
+        "text": "$\\frac{45 - 36}{45}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "La baisse en euros vaut $45 - 36 = 9$ €. Un pourcentage d'évolution compare cette variation à la valeur de **départ**, 45 €.",
+      "$\\frac{45 - 36}{45} = \\frac{9}{45} = 0{,}2$, soit une baisse de 20 %. La bonne réponse est d.",
+      "Contrôle avec le coefficient multiplicateur : $36 \\div 45 = 0{,}8 = 1 - 0{,}2$."
+    ],
+    "hint": "Par rapport à quel prix calcule-t-on un pourcentage de baisse ?",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
   },
@@ -173,6 +285,52 @@
       "Le piège : calculer $40 - 30 = 10$ et répondre 10 %. La hausse de 30 % porte sur le prix déjà baissé (60 € dans l'exemple), plus petit que le prix de départ : elle rapporte 18 €, et non 30 €."
     ],
     "hint": "Écris le coefficient multiplicateur de chaque évolution, puis enchaîne-les.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
+  },
+  {
+    "id": "EX-E013-M-03",
+    "skill_id": "E013",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le budget mensuel d'une famille compte 350 € de courses et 150 € de loisirs. Le mois suivant, les courses augmentent de 20 % et les loisirs de 40 %.\n\nCalcule d'abord chaque nouvelle dépense. De quel pourcentage le total de ces deux dépenses a-t-il augmenté ?",
+    "image": null,
+    "answer": {
+      "value": 26,
+      "unit": "%",
+      "accepted": [
+        "26 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Courses : $350 \\times 1{,}2 = 420$ €. Loisirs : $150 \\times 1{,}4 = 210$ €.",
+      "Total : $350 + 150 = 500$ € au départ, $420 + 210 = 630$ € ensuite. La hausse vaut $630 - 500 = 130$ €.",
+      "$130 \\div 500 = 0{,}26$ : le total a augmenté de **26 %**.",
+      "Pièges : additionner les pourcentages, 20 % + 40 % = 60 % ; ou faire leur moyenne, 30 %. Les courses pèsent plus lourd que les loisirs dans le total : la hausse globale est plus proche de 20 % que de 40 %."
+    ],
+    "hint": "Calcule le total avant et après, puis compare la hausse au total de départ.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"
+  },
+  {
+    "id": "EX-E013-M-04",
+    "skill_id": "E013",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Un loyer augmente de 10 % une année, puis de 10 % l'année suivante.\n\nLina affirme : « En deux ans, le loyer a augmenté de 21 %. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Une hausse de 10 % multiplie le loyer par 1,1. Deux hausses successives le multiplient par $1{,}1 \\times 1{,}1 = 1{,}21$.",
+      "$1{,}21 = 1 + 0{,}21$ : en deux ans, le loyer a augmenté de 21 %. Lina a **raison**.",
+      "Exemple avec un loyer de 600 € : $600 \\times 1{,}1 = 660$ €, puis $660 \\times 1{,}1 = 726$ €, et $126 \\div 600 = 0{,}21$.",
+      "Piège : additionner les pourcentages et répondre 20 %. La seconde hausse porte sur le loyer déjà augmenté (660 € dans l'exemple) : elle rapporte 66 €, plus que les 60 € de la première."
+    ],
+    "hint": "Écris le coefficient multiplicateur d'une hausse de 10 %, puis enchaîne les deux hausses.",
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Traduire une augmentation ou une diminution en pourcentages. »"

@@ -50,6 +50,7 @@ function commeEnBase(exercises: Exercise[]) {
     estimated_duration_s: e.estimated_duration_s,
     review_status: e.review_status,
     programme_ref: e.programme_ref,
+    methode: e.methode ?? null,
   }))
   return { lisibles }
 }

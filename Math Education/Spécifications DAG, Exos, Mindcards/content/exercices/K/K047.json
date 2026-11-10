@@ -67,6 +67,72 @@
     "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
   },
   {
+    "id": "EX-K047-D-03",
+    "skill_id": "K047",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le tableau donne le nombre d'animaux de compagnie des élèves d'une classe. Quelle liste donne les effectifs cumulés croissants, dans l'ordre des valeurs 0 ; 1 ; 2 ; 3 ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Animaux} & \\text{Effectif} \\\\ \\hline 0 & 7 \\\\ \\hline 1 & 11 \\\\ \\hline 2 & 5 \\\\ \\hline 3 & 3 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "7 ; 18 ; 23 ; 26",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "26 ; 19 ; 8 ; 3",
+        "misconception": "L'élève cumule à partir de la plus grande valeur : il compte, pour chaque valeur, les élèves qui ont au moins ce nombre d'animaux."
+      },
+      {
+        "key": "c",
+        "text": "0 ; 1 ; 3 ; 6",
+        "misconception": "L'élève additionne les valeurs (0, puis 0 + 1, puis 0 + 1 + 2, puis 0 + 1 + 2 + 3) au lieu des effectifs."
+      },
+      {
+        "key": "d",
+        "text": "7 ; 18 ; 16 ; 8",
+        "misconception": "L'élève n'ajoute à chaque effectif que l'effectif de la ligne d'avant (11 + 5 = 16, 5 + 3 = 8), au lieu de tous les effectifs des valeurs plus petites."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "L'effectif cumulé croissant d'une valeur compte les élèves qui ont au plus ce nombre d'animaux : on additionne les effectifs en partant de la plus petite valeur.",
+      "Valeur 0 : 7. Valeur 1 : $7 + 11 = 18$. Valeur 2 : $18 + 5 = 23$. Valeur 3 : $23 + 3 = 26$.",
+      "Bonne réponse : a. Le dernier effectif cumulé, 26, est l'effectif total de la classe : c'est un contrôle."
+    ],
+    "hint": "À chaque ligne, ajoute l'effectif de la valeur à l'effectif cumulé de la ligne d'avant.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+  },
+  {
+    "id": "EX-K047-D-04",
+    "skill_id": "K047",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le diagramme donne le nombre de fautes faites par les élèves d'une classe à une dictée. Combien d'élèves ont fait moins de 3 fautes ?",
+    "image": "figures/EX-K047-D-04",
+    "answer": {
+      "value": 16,
+      "accepted": [
+        "16 élèves"
+      ]
+    },
+    "solution_steps": [
+      "On lit la hauteur des bâtons : 3 élèves n'ont fait aucune faute, 5 en ont fait 1, 8 en ont fait 2.",
+      "« Moins de 3 fautes » veut dire 0, 1 ou 2 fautes : la valeur 3 n'en fait pas partie. On cherche l'effectif cumulé croissant de la valeur 2.",
+      "$3 + 5 + 8 = 16$ : **16** élèves ont fait moins de 3 fautes.",
+      "Piège : ajouter aussi les 6 élèves qui ont fait exactement 3 fautes, et répondre 22 : c'est le nombre d'élèves qui ont fait au plus 3 fautes."
+    ],
+    "hint": "Quelles valeurs sont strictement plus petites que 3 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+  },
+  {
     "id": "EX-K047-E-01",
     "skill_id": "K047",
     "level": "entrainement",
@@ -108,6 +174,67 @@
     ],
     "hint": "Quels jours comptent dans « 18 °C ou moins » ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+  },
+  {
+    "id": "EX-K047-E-03",
+    "skill_id": "K047",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "La colonne « Cumul » donne les effectifs cumulés croissants des notes sur 10 obtenues par des élèves à un quiz. Combien d'élèves ont une note comprise entre 6 et 8, ces deux notes comprises ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Note} & \\text{Cumul} \\\\ \\hline 4 & 2 \\\\ \\hline 5 & 5 \\\\ \\hline 6 & 11 \\\\ \\hline 7 & 18 \\\\ \\hline 8 & 27 \\\\ \\hline 9 & 31 \\\\ \\hline 10 & 34 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 22,
+      "accepted": [
+        "22 élèves"
+      ]
+    },
+    "solution_steps": [
+      "Le cumul de la note 8, 27, compte les élèves qui ont 8 ou moins. Le cumul de la note 5, 5, compte ceux qui ont 5 ou moins.",
+      "Les élèves qui ont 6, 7 ou 8 sont dans le premier groupe mais pas dans le second : $27 - 5 = 22$.",
+      "**22** élèves ont une note comprise entre 6 et 8.",
+      "Piège : calculer $27 - 11 = 16$ avec le cumul de la note 6 : on retirerait aussi les élèves qui ont exactement 6, alors qu'ils comptent dans « entre 6 et 8 »."
+    ],
+    "hint": "Quel cumul compte les élèves qui ont 8 ou moins ? Lequel compte ceux qui ont moins de 6 ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+  },
+  {
+    "id": "EX-K047-E-04",
+    "skill_id": "K047",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On a relevé combien de jours par semaine chaque élève d'une classe mange à la cantine. Lina a calculé la colonne « Cumul », mais une de ses cases est fausse. Laquelle ?\n\n$$\\begin{array}{|c|c|c|} \\hline \\text{Jours} & \\text{Effectif} & \\text{Cumul} \\\\ \\hline 1 & 4 & 4 \\\\ \\hline 2 & 7 & 11 \\\\ \\hline 3 & 9 & 19 \\\\ \\hline 4 & 6 & 26 \\\\ \\hline 5 & 3 & 29 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "La case de la valeur 2 : il faudrait 7.",
+        "misconception": "L'élève confond l'effectif cumulé et l'effectif : 11 est juste, il compte les élèves qui mangent à la cantine 1 ou 2 jours, 4 + 7 = 11."
+      },
+      {
+        "key": "b",
+        "text": "La case de la valeur 4 : il faudrait 25.",
+        "misconception": "L'élève ajoute 6 à la case fausse, 19 + 6 = 25 : en partant du bon cumul de la valeur 3, 20, on trouve bien 26."
+      },
+      {
+        "key": "c",
+        "text": "La case de la valeur 3 : il faudrait 20.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On recalcule les cumuls en additionnant les effectifs depuis la plus petite valeur : 4 ; $4 + 7 = 11$ ; $11 + 9 = 20$ ; $20 + 6 = 26$ ; $26 + 3 = 29$.",
+      "Seule la case de la valeur 3 ne correspond pas : il faudrait 20, et non 19. Bonne réponse : c.",
+      "Contrôle : le dernier cumul, 29, est bien l'effectif total, $4 + 7 + 9 + 6 + 3 = 29$."
+    ],
+    "hint": "Recalcule chaque cumul à partir des effectifs, ligne par ligne.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
   },
@@ -175,6 +302,54 @@
     ],
     "hint": "Combien d'élèves ont été absents au plus 2 jours ? Et combien d'élèves y a-t-il en tout ?",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+  },
+  {
+    "id": "EX-K047-M-03",
+    "skill_id": "K047",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le club vélo du collège récompense les élèves venus au collège à vélo au moins 4 jours dans la semaine. Dans le tableau, la colonne « 3e A » donne les effectifs de cette classe, et la colonne « 3e B » les effectifs cumulés croissants de l'autre classe.\n\n$$\\begin{array}{|c|c|c|} \\hline \\text{Jours} & \\text{3e A} & \\text{3e B} \\\\ \\hline 0 & 9 & 7 \\\\ \\hline 1 & 3 & 11 \\\\ \\hline 2 & 4 & 16 \\\\ \\hline 3 & 5 & 20 \\\\ \\hline 4 & 3 & 25 \\\\ \\hline 5 & 2 & 28 \\\\ \\hline \\end{array}$$\n\nCombien d'élèves des deux classes seront récompensés ?",
+    "image": null,
+    "answer": {
+      "value": 13,
+      "accepted": [
+        "13 élèves"
+      ]
+    },
+    "solution_steps": [
+      "3e A : « au moins 4 jours » veut dire 4 ou 5 jours. On additionne leurs effectifs : $3 + 2 = 5$ élèves.",
+      "3e B : le cumul de 3 jours, 20, compte les élèves venus à vélo au plus 3 jours ; le dernier cumul, 28, est l'effectif de la classe. Au moins 4 jours : $28 - 20 = 8$ élèves.",
+      "En tout : $5 + 8 = 13$ élèves seront récompensés.",
+      "Pièges : en 3e B, calculer $28 - 25 = 3$, qui ne compte que les élèves venus 5 jours ; ou lire 25 et 28 comme des effectifs et les additionner."
+    ],
+    "hint": "Dans la colonne « 3e B », quel cumul compte les élèves venus au plus 3 jours ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
+  },
+  {
+    "id": "EX-K047-M-04",
+    "skill_id": "K047",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le tableau donne le nombre de billets de tombola achetés par les familles d'une école, mais l'effectif de la valeur 2 est effacé. On sait que l'effectif cumulé croissant de la valeur 3 est 27. Quel est l'effectif effacé ?\n\n$$\\begin{array}{|c|c|} \\hline \\text{Billets} & \\text{Effectif} \\\\ \\hline 0 & 4 \\\\ \\hline 1 & 7 \\\\ \\hline 2 & ? \\\\ \\hline 3 & 5 \\\\ \\hline 4 & 2 \\\\ \\hline \\end{array}$$",
+    "image": null,
+    "answer": {
+      "value": 11,
+      "accepted": [
+        "11 familles"
+      ]
+    },
+    "solution_steps": [
+      "L'effectif cumulé croissant de la valeur 3 compte les familles qui ont acheté 0, 1, 2 ou 3 billets : la somme de leurs effectifs vaut 27.",
+      "Les effectifs connus de ces valeurs font $4 + 7 + 5 = 16$. Il manque $27 - 16 = 11$ familles : l'effectif effacé est **11**.",
+      "Contrôle : les effectifs cumulés croissants sont 4 ; 11 ; 22 ; 27 ; 29.",
+      "Piège : ajouter aussi les 2 familles de la valeur 4, qui ne comptent pas dans le cumul de la valeur 3, et trouver $27 - 18 = 9$."
+    ],
+    "hint": "Quelles familles compte l'effectif cumulé de la valeur 3 ?",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs cumulés croissants. »"
   }

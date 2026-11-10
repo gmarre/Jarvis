@@ -67,6 +67,75 @@
     "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Définir et utiliser les fonctions affines. »"
   },
   {
+    "id": "EX-J005-D-03",
+    "skill_id": "J005",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Une fonction affine f est définie par $f(x) = ax + 7$, et on sait que $f(4) = 13$.\n\nQuel est son coefficient a ?",
+    "image": null,
+    "answer": {
+      "value": 1.5,
+      "accepted": [
+        "a = 1,5",
+        "a=1,5",
+        "3/2"
+      ]
+    },
+    "solution_steps": [
+      "$f(4) = 13$ veut dire : quand on remplace x par 4, on obtient 13. Donc $a \\times 4 + 7 = 13$.",
+      "On retranche 7 aux deux membres : $4a = 6$.",
+      "On divise par 4 : $a = 6 \\div 4 = 1{,}5$. Donc $f(x) = 1{,}5x + 7$.",
+      "Contrôle : $1{,}5 \\times 4 + 7 = 6 + 7 = 13$. Pièges : $13 \\div 4 = 3{,}25$ oublie le nombre b, ici 7 ; $13 - 7 = 6$ oublie de diviser par 4."
+    ],
+    "hint": "Écris l'égalité obtenue en remplaçant x par 4.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Définir et utiliser les fonctions affines. »"
+  },
+  {
+    "id": "EX-J005-D-04",
+    "skill_id": "J005",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Laquelle de ces fonctions n'est pas une fonction affine ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$x \\mapsto 3$",
+        "misconception": "L'élève croit qu'une fonction sans x n'est pas affine. C'est une fonction constante : a = 0 et b = 3, elle est affine."
+      },
+      {
+        "key": "b",
+        "text": "$x \\mapsto \\frac{2}{x} + 1$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$x \\mapsto -5x$",
+        "misconception": "L'élève croit qu'il faut un nombre ajouté. C'est une fonction linéaire, avec a = −5 et b = 0 : une fonction linéaire est affine."
+      },
+      {
+        "key": "d",
+        "text": "$x \\mapsto \\frac{x}{4} - 1$",
+        "misconception": "L'élève croit qu'une division empêche la forme ax + b. Or diviser x par 4, c'est le multiplier par 0,25 : a = 0,25 et b = −1."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Une fonction affine s'écrit $x \\mapsto ax + b$, avec a et b deux nombres fixés : on multiplie x par un nombre, puis on ajoute un nombre.",
+      "$x \\mapsto 3$ est affine, avec a = 0 et b = 3 : c'est une fonction constante. $x \\mapsto -5x$ est affine, avec a = −5 et b = 0 : c'est une fonction linéaire.",
+      "$\\frac{x}{4} - 1 = 0{,}25x - 1$ : cette fonction est affine, avec a = 0,25 et b = −1.",
+      "Dans $\\frac{2}{x} + 1$, x est au dénominateur : on divise 2 par x, on ne multiplie pas x par un nombre fixé. Cette fonction n'est pas affine. Bonne réponse : b."
+    ],
+    "hint": "Essaie d'écrire chaque fonction sous la forme ax + b.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Définir et utiliser les fonctions affines. »"
+  },
+  {
     "id": "EX-J005-E-01",
     "skill_id": "J005",
     "level": "entrainement",
@@ -114,6 +183,75 @@
     "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Définir et utiliser les fonctions affines. »"
   },
   {
+    "id": "EX-J005-E-03",
+    "skill_id": "J005",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Une citerne contient 800 L d'eau. Une pompe en retire 25 L par minute. On note f la fonction qui, à la durée x de pompage (en minutes), associe le volume d'eau restant dans la citerne (en L).\n\nÉcris l'expression de f(x).",
+    "image": null,
+    "answer": {
+      "value": "−25x + 800",
+      "forme": "expression",
+      "variables": [
+        "x"
+      ],
+      "unit": "L"
+    },
+    "solution_steps": [
+      "Au départ, la citerne contient 800 L : c'est le volume pour x = 0, le nombre b.",
+      "Chaque minute, le volume diminue de 25 L : en x minutes, la pompe retire $25 \\times x = 25x$ litres.",
+      "Il reste $800 - 25x$ litres : $f(x) = -25x + 800$. f est affine, avec a = −25, négatif car le volume diminue, et b = 800.",
+      "Contrôle avec 4 minutes : $800 - 100 = 700$ L, et $-25 \\times 4 + 800 = 700$. Pièges : $25x + 800$ fait augmenter le volume ; $800x - 25$ échange a et b."
+    ],
+    "hint": "Quel volume y a-t-il au départ ? De combien diminue-t-il chaque minute ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Définir et utiliser les fonctions affines. »"
+  },
+  {
+    "id": "EX-J005-E-04",
+    "skill_id": "J005",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Une fonction affine f vérifie $f(0) = -3$ et $f(2) = 4$.\n\nQuelle est l'expression de f(x) ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$7x - 3$",
+        "misconception": "L'élève prend la variation des images, 7, pour a, sans la diviser par la variation de x, qui vaut 2."
+      },
+      {
+        "key": "b",
+        "text": "$3{,}5x + 4$",
+        "misconception": "L'élève prend pour b l'image de 2. Or b est l'image de 0 : $f(0) = a \\times 0 + b = b$, donc b = −3."
+      },
+      {
+        "key": "c",
+        "text": "$0{,}5x - 3$",
+        "misconception": "L'élève additionne les images au lieu de les soustraire : $(4 + (-3)) \\div 2 = 0{,}5$. La variation des images est $4 - (-3) = 7$."
+      },
+      {
+        "key": "d",
+        "text": "$3{,}5x - 3$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "$f(0) = a \\times 0 + b = b$ : l'image de 0 est le nombre b. Donc b = −3.",
+      "Quand x passe de 0 à 2, il augmente de 2 ; l'image passe de −3 à 4, elle augmente de $4 - (-3) = 7$.",
+      "$a = 7 \\div 2 = 3{,}5$. Donc $f(x) = 3{,}5x - 3$.",
+      "Contrôle : $f(2) = 3{,}5 \\times 2 - 3 = 7 - 3 = 4$. Bonne réponse : d."
+    ],
+    "hint": "Que vaut f(0) pour une fonction affine x ↦ ax + b ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Définir et utiliser les fonctions affines. »"
+  },
+  {
     "id": "EX-J005-M-01",
     "skill_id": "J005",
     "level": "maitrise",
@@ -154,6 +292,49 @@
       "Piège : l'écriture avec des parenthèses cache la forme ax + b ; on développe et on réduit avant de conclure. À l'inverse, $x \\mapsto x^{2} + 1$ n'est pas affine : x y est multiplié par lui-même."
     ],
     "hint": "Développe et réduis l'expression de k(x).",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Définir et utiliser les fonctions affines. »"
+  },
+  {
+    "id": "EX-J005-M-03",
+    "skill_id": "J005",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour le permis de conduire, l'auto-école A demande 200 € d'inscription, puis 45 € par leçon. L'auto-école B ne demande pas d'inscription, mais 60 € par leçon. Lina prévoit 20 leçons.\n\nÉcris d'abord, pour chaque auto-école, la fonction qui donne le prix de x leçons, puis calcule le prix de 20 leçons. Combien d'euros Lina économise-t-elle en choisissant l'auto-école la moins chère ?",
+    "image": null,
+    "answer": {
+      "value": 100,
+      "unit": "€"
+    },
+    "solution_steps": [
+      "Auto-école A : 45 € par leçon, plus 200 € payés une seule fois. Pour x leçons : $f(x) = 45x + 200$, une fonction affine avec a = 45 et b = 200.",
+      "Auto-école B : 60 € par leçon, sans inscription : $g(x) = 60x$, une fonction linéaire, c'est-à-dire une fonction affine avec b = 0.",
+      "Pour 20 leçons : $f(20) = 45 \\times 20 + 200 = 900 + 200 = 1\\,100$ et $g(20) = 60 \\times 20 = 1\\,200$. L'auto-école A est la moins chère.",
+      "Lina économise $1\\,200 - 1\\,100 = 100$ €. Piège : $(45 + 200) \\times 20$ ferait payer l'inscription à chaque leçon."
+    ],
+    "hint": "Quelle somme est payée une seule fois, et laquelle à chaque leçon ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Définir et utiliser les fonctions affines. »"
+  },
+  {
+    "id": "EX-J005-M-04",
+    "skill_id": "J005",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "La fonction affine $f$ est définie par $f(x) = 4x + 3$.\n\nVrai ou faux : $f(6) = 3 \\times f(2)$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On calcule les deux images : $f(2) = 4 \\times 2 + 3 = 8 + 3 = 11$ et $f(6) = 4 \\times 6 + 3 = 24 + 3 = 27$.",
+      "Le triple de $f(2)$ vaut $3 \\times 11 = 33$, et $f(6) = 27$ : les deux nombres ne sont pas égaux. L'affirmation est fausse.",
+      "Pourquoi : dans $f(6) = 4 \\times 6 + 3$, le nombre b = 3 est ajouté une seule fois. Dans $3 \\times f(2) = 3 \\times (8 + 3) = 24 + 9$, il est compté trois fois : l'écart vaut $33 - 27 = 6$, deux fois b.",
+      "Piège : croire qu'une fonction affine traduit une situation de proportionnalité. Tripler x triple f(x) seulement pour une fonction linéaire (b = 0) ; ici b = 3, f n'est pas linéaire."
+    ],
+    "hint": "Calcule $f(2)$ et $f(6)$ séparément, puis compare.",
     "estimated_duration_s": 70,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Proportionnalité, fonctions, Fonctions : « Définir et utiliser les fonctions affines. »"
