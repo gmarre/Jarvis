@@ -107,6 +107,8 @@ export interface Exercise {
   estimated_duration_s: number
   review_status: ReviewStatus
   programme_ref: string | null
+  /** Methode principale (charte A7). Absente : exercice classique. */
+  methode?: Methode | null
 }
 
 /**
@@ -144,6 +146,39 @@ export interface ExercisesBank {
   exercises: Exercise[]
 }
 
+/**
+ * Methode d'une explication « Voir autrement » ou d'un exercice (etape A7,
+ * validee le 10 novembre 2026). Liste fermee, recopiee des schemas.
+ */
+export type Methode =
+  | 'mots'
+  | 'concret'
+  | 'image'
+  | 'barres'
+  | 'exemple_resolu'
+  | 'variation'
+  | 'plusieurs_methodes'
+  | 'probleme_ouvert'
+  | 'autocontrole'
+
+/**
+ * « Voir autrement » : une autre facon d'expliquer une idee de la lecon,
+ * rattachee par le debut exact de sa ligne ### (ou ## pour un probleme ouvert).
+ */
+export interface Autrement {
+  id: string
+  idee: string
+  methode: Methode
+  titre: string
+  /** Markdown leger et KaTeX. */
+  texte: string
+  /** Probleme ouvert seulement : devoilee au toucher, sans correction. */
+  reponse?: string | null
+  /** SVG deja dessine a la publication (ou reference "figures/<id>"). */
+  image?: string | null
+  review_status: ReviewStatus
+}
+
 export interface Mindmap {
   id: string
   title: string
@@ -154,6 +189,8 @@ export interface Mindmap {
   programme_ref: string | null
   /** Markdown hierarchique, rendu en carte mentale par l'application. */
   markdown: string
+  /** Explications « Voir autrement » (migration 0044) ; vide avant A8. */
+  autrement?: Autrement[]
 }
 
 /**
@@ -168,6 +205,8 @@ export interface Flashcard {
   /** Reponse, puis le pourquoi en une phrase. Markdown et KaTeX. */
   verso: string
   review_status: ReviewStatus
+  /** Methode principale (charte A7). Absente : carte classique. */
+  methode?: Methode | null
 }
 
 export interface FlashcardsBank {

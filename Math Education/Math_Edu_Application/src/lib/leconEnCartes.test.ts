@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { mindmaps } from '@/content'
 import { cartesAVerifier, couperTitre, leconEnCartes } from './leconEnCartes'
-import type { Flashcard } from '@/types/content'
+import type { Autrement, Flashcard } from '@/types/content'
 
 const MD = `# Additionner des fractions
 
@@ -66,5 +66,41 @@ describe('je verifie : les cartes defi de la lecon', () => {
     expect(cartesAVerifier([[carte('A001a'), carte('A001b')], [carte('A002a')]]).map((c) => c.id)).toEqual(['A001a', 'A002a', 'A001b'])
     expect(cartesAVerifier([[carte('A001a')], [carte('A002a')], [carte('A003a')], [carte('A004a')]])).toHaveLength(3)
     expect(cartesAVerifier([[], []])).toEqual([])
+  })
+})
+
+function autre(p: Partial<Autrement>): Autrement {
+  return { id: 'MM-C-05-A01', idee: '', methode: 'mots', titre: 'T', texte: 'x', review_status: 'brouillon', ...p }
+}
+
+describe('voir autrement : chaque explication sur son idee (A7)', () => {
+  it('rattache par le debut exact de la ligne ###, une seule par idee', () => {
+    const l = leconEnCartes(MD, 'Leçon', [
+      autre({ id: 'MM-C-05-A01', idee: 'Pour changer de dénominateur', methode: 'barres' }),
+      autre({ id: 'MM-C-05-A02', idee: 'Pour changer de dénominateur', methode: 'mots' }),
+      autre({ id: 'MM-C-05-A03', idee: 'Même dénominateur : on additionne les **numérateurs**' }),
+    ])
+    const [a, b] = l.parties[0].idees
+    expect(a.autrement?.id).toBe('MM-C-05-A03')
+    expect(b.autrement?.methode).toBe('barres')
+    expect(l.nbAutrement).toBe(2)
+  })
+
+  it('une ancre qui ne touche rien est ignoree, sans casser la lecon', () => {
+    const l = leconEnCartes(MD, 'Leçon', [autre({ idee: 'Une idée réécrite depuis' })])
+    expect(l.nbAutrement).toBe(0)
+    expect(l.nbIdees).toBe(5)
+  })
+
+  it('« Cherche d’abord » se pose en tete de sa partie ##', () => {
+    const l = leconEnCartes(MD, 'Leçon', [autre({ idee: 'Problèmes', methode: 'probleme_ouvert', reponse: 'r' })])
+    expect(l.parties[1].chercheDAbord?.reponse).toBe('r')
+    expect(l.parties[0].chercheDAbord).toBeUndefined()
+    expect(l.nbAutrement).toBe(0)
+  })
+
+  it('sans explication, aucune idee n’a de verso', () => {
+    const l = leconEnCartes(MD)
+    expect(l.parties.flatMap((p) => p.idees).some((i) => i.autrement)).toBe(false)
   })
 })

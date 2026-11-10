@@ -62,7 +62,7 @@ export default function MindmapPage() {
   const [sommaireOuvert, setSommaireOuvert] = useState(false)
   const fermerCarte = useCallback(() => setCarteMentale(false), [])
 
-  const lecon = useMemo(() => (mindmap ? leconEnCartes(mindmap.markdown, mindmap.title) : null), [mindmap])
+  const lecon = useMemo(() => (mindmap ? leconEnCartes(mindmap.markdown, mindmap.title, mindmap.autrement) : null), [mindmap])
   const ids = useMemo(() => lecon?.parties.flatMap((p) => p.idees.map((i) => i.id)) ?? [], [lecon])
   const active = useIdeeActive(ids)
 

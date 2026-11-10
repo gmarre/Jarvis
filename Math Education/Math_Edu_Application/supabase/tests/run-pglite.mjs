@@ -66,6 +66,7 @@ const FICHIERS_DE_TEST = [
   ['Voie et maths du lycee', '28_parcours_lycee.sql'],
   ['Ville du professeur', '29_ville_professeur.sql'],
   ['Maitrise revue (R4)', '30_maitrise_r4.sql'],
+  ['Voir autrement (A7)', '31_voir_autrement.sql'],
 ]
 
 /**

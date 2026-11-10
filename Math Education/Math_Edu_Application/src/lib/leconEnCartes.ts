@@ -11,12 +11,15 @@
 // des regles. Une idee qui commence par un nom court suivi de « : »
 // (« Même dénominateur : on additionne… ») prend ce nom pour titre.
 //
-// Le verso « Voir autrement » viendra avec A8 : tant qu'une idee n'en a pas,
-// rien ne s'affiche (regle : jamais de bouton inerte).
+// Le verso « Voir autrement » (A7, A8, migration 0044) : chaque explication
+// est rattachee a l'idee dont la ligne ### commence par son champ `idee` (le
+// premier qui correspond, une explication par idee) ; un « Cherche d'abord »
+// (probleme_ouvert) se rattache a une ligne ## et s'affiche en tete de partie.
+// Une idee sans explication n'a aucun bouton (regle : jamais de bouton inerte).
 //
 // Module pur.
 
-import type { Flashcard } from '@/types/content'
+import type { Autrement, Flashcard } from '@/types/content'
 
 export type TypeIdee = 'regle' | 'methode' | 'controle' | 'piege'
 
@@ -30,6 +33,10 @@ export interface Idee {
   texte: string
   /** Les lignes `####` sous l'idee : calculs, exemples. */
   calculs: string[]
+  /** La ligne ### telle qu'ecrite (Markdown brut) : ancre de « Voir autrement ». */
+  source: string
+  /** L'autre explication de l'idee, s'il y en a une. */
+  autrement?: Autrement
 }
 
 export interface Partie {
@@ -37,12 +44,18 @@ export interface Partie {
   /** « 5e » quand le titre de la partie le dit entre parentheses, sinon null. */
   classe: string | null
   idees: Idee[]
+  /** La ligne ## telle qu'ecrite : ancre d'un « Cherche d'abord ». */
+  source: string
+  /** « Cherche d'abord » : question posee avant les idees de la partie. */
+  chercheDAbord?: Autrement
 }
 
 export interface LeconEnCartes {
   titre: string
   parties: Partie[]
   nbIdees: number
+  /** Idees qui ont une autre explication (sommaire, compteur). */
+  nbAutrement: number
 }
 
 /** Etiquette affichee sur la carte, pour chaque type. */
@@ -101,19 +114,19 @@ function idee(id: string, ligne: string): Idee {
   for (const { type, motif } of PREFIXES) {
     if (motif.test(ligne)) {
       const reste = ligne.replace(motif, '')
-      return { id, type, titre: null, texte: finirPhrase(majuscule(reste)), calculs: [] }
+      return { id, type, titre: null, texte: finirPhrase(majuscule(reste)), calculs: [], source: ligne }
     }
   }
   const { titre, texte } = couperTitre(ligne)
-  return { id, type: 'regle', titre, texte: finirPhrase(texte), calculs: [] }
+  return { id, type: 'regle', titre, texte: finirPhrase(texte), calculs: [], source: ligne }
 }
 
 function partie(titre: string): Partie {
   const m = titre.match(/^(.*?)\s*\((CP|CE1|CE2|CM1|CM2|6e|5e|4e|3e|2nde|1re|Tle)\)\s*$/)
-  return { titre: m ? m[1] : titre, classe: m ? m[2] : null, idees: [] }
+  return { titre: m ? m[1] : titre, classe: m ? m[2] : null, idees: [], source: titre }
 }
 
-export function leconEnCartes(markdown: string, titreParDefaut = 'Leçon'): LeconEnCartes {
+export function leconEnCartes(markdown: string, titreParDefaut = 'Leçon', autrement: Autrement[] = []): LeconEnCartes {
   let titre = titreParDefaut
   const parties: Partie[] = []
   let courante: Partie | null = null
@@ -121,7 +134,7 @@ export function leconEnCartes(markdown: string, titreParDefaut = 'Leçon'): Leco
 
   const partieCourante = (): Partie => {
     if (!courante) {
-      courante = { titre: '', classe: null, idees: [] }
+      courante = { titre: '', classe: null, idees: [], source: '' }
       parties.push(courante)
     }
     return courante
@@ -151,7 +164,46 @@ export function leconEnCartes(markdown: string, titreParDefaut = 'Leçon'): Leco
   }
 
   const utiles = parties.filter((p) => p.idees.length > 0)
-  return { titre, parties: utiles, nbIdees: utiles.reduce((n, p) => n + p.idees.length, 0) }
+  const nbAutrement = rattacherAutrement(utiles, autrement)
+  return { titre, parties: utiles, nbIdees: utiles.reduce((n, p) => n + p.idees.length, 0), nbAutrement }
+}
+
+/**
+ * Pose chaque explication sur la premiere idee (ou partie, pour un « Cherche
+ * d'abord ») dont la ligne commence par son ancre. Une ancre qui ne touche
+ * rien (idee reecrite apres coup) est ignoree : mieux vaut pas de verso qu'un
+ * verso sous la mauvaise regle. Le validateur le signale a la publication.
+ */
+function rattacherAutrement(parties: Partie[], autrement: Autrement[]): number {
+  let n = 0
+  for (const a of autrement) {
+    const ancre = a.idee.trim()
+    if (!ancre) continue
+    if (a.methode === 'probleme_ouvert') {
+      const p = parties.find((x) => !x.chercheDAbord && x.source.startsWith(ancre))
+      if (p) p.chercheDAbord = a
+      continue
+    }
+    const i = parties.flatMap((p) => p.idees).find((x) => !x.autrement && x.source.startsWith(ancre))
+    if (i) {
+      i.autrement = a
+      n += 1
+    }
+  }
+  return n
+}
+
+/** Ce que l'eleve lit a cote de « Voir autrement » (charte A7, §2). */
+export const LIBELLE_METHODE: Record<Autrement['methode'], string> = {
+  mots: 'Avec des mots',
+  concret: 'Dans la vie',
+  image: 'En image',
+  barres: 'Avec des barres',
+  exemple_resolu: 'Pas à pas',
+  variation: 'Un cran à la fois',
+  plusieurs_methodes: 'Deux chemins',
+  probleme_ouvert: 'Cherche d’abord',
+  autocontrole: 'Je vérifie seul',
 }
 
 /** Ancre d'une idee dans la page (sommaire, defilement). */

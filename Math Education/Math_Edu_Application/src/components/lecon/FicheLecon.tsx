@@ -1,21 +1,24 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
+import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
 import { MindmapView } from '@/components/mindmap/MindmapView'
 import { Button } from '@/components/ui/Button'
 import { RichText } from '@/components/ui/RichText'
 import { IconClose } from '@/components/ui/icons'
 import { cn } from '@/lib/cn'
-import { LIBELLE_TYPE, ancreIdee, type Idee, type LeconEnCartes, type TypeIdee } from '@/lib/leconEnCartes'
+import { LIBELLE_METHODE, LIBELLE_TYPE, ancreIdee, type Idee, type LeconEnCartes, type TypeIdee } from '@/lib/leconEnCartes'
 import { allerA } from '@/state/useIdeeActive'
 import { renderInlineHtml } from '@/lib/mindmapTree'
-import type { Flashcard } from '@/types/content'
+import type { Autrement, Flashcard } from '@/types/content'
 
 // La lecon en cartes (R2 ; maquette option 5, `Management de
 // Projet/maquettes/R1_lecon/`, validee par Gauthier le 10 novembre 2026) :
 // une carte par idee, son type en etiquette, ses calculs dessous ; un
 // sommaire ; la carte mentale au bouton ; « Je vérifie » avec les cartes defi
-// de la lecon. Le verso « Voir autrement » attend le contenu d'A8 : aucun
-// bouton tant qu'il n'existe pas.
+// de la lecon. Le verso « Voir autrement » (A7, A8) : sur ordinateur, la carte
+// s'ouvre en deux (la regle a gauche, l'autre explication a droite) ; au
+// telephone, deux faces « La règle » et « Autrement ». Une idee sans
+// explication n'a aucun bouton.
 
 const STYLE_TYPE: Record<TypeIdee, { point: string; texte: string; carte: string }> = {
   regle: { point: 'bg-accent', texte: 'text-accent-700', carte: 'border-line' },
@@ -30,18 +33,46 @@ function EnLigne({ texte, className }: { texte: string; className?: string }) {
   return <span className={className} dangerouslySetInnerHTML={{ __html: html }} />
 }
 
-export function CarteIdee({ idee, grand }: { idee: Idee; grand?: boolean }) {
+/** L'autre explication d'une idee : sa methode, son texte, sa figure. */
+function BlocAutrement({ a, grand }: { a: Autrement; grand?: boolean }) {
+  const [reponse, setReponse] = useState(false)
+  return (
+    <div className="flex flex-col gap-2 rounded-[14px] border border-accent-200 bg-accent-50 px-4 py-3.5">
+      <span className="flex flex-wrap items-center gap-2 text-[12px] font-bold uppercase tracking-[0.04em] text-accent-700">
+        {a.methode === 'probleme_ouvert' ? 'Avant la règle' : 'Voir autrement'}
+        <span className="rounded-full bg-surface px-2 py-0.5 text-[12px] font-semibold normal-case tracking-normal text-accent-700">
+          {LIBELLE_METHODE[a.methode]}
+        </span>
+      </span>
+      <p className={cn('font-semibold text-ink', grand ? 'text-[18px] leading-6' : 'text-[16px] leading-[22px]')}>
+        <EnLigne texte={a.titre} />
+      </p>
+      <RichText className={cn('text-ink', grand ? 'text-[17px] leading-[28px]' : 'text-[16px] leading-[26px]')}>{a.texte}</RichText>
+      {a.image && <ExerciseFigure image={a.image} className="my-2" />}
+      {a.reponse &&
+        (reponse ? (
+          <RichText className="rounded-[10px] bg-surface px-3 py-2 text-[16px] leading-[26px] text-ink">{a.reponse}</RichText>
+        ) : (
+          <Button variant="secondary" size="sm" className="self-start" onClick={() => setReponse(true)}>
+            Voir la réponse
+          </Button>
+        ))}
+    </div>
+  )
+}
+
+/** Le recto d'une carte : type, titre, texte, calculs. */
+function RectoIdee({ idee, grand, bouton }: { idee: Idee; grand?: boolean; bouton?: ReactNode }) {
   const s = STYLE_TYPE[idee.type]
   return (
-    <article
-      id={ancreIdee(idee.id)}
-      data-idee={idee.id}
-      className={cn('flex scroll-mt-24 flex-col gap-2 rounded-panel border bg-surface', grand ? 'px-6 py-5' : 'px-4 py-3.5', s.carte)}
-    >
-      <span className={cn('flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.04em]', s.texte)}>
-        <span aria-hidden className={cn('h-2 w-2 rounded-full', s.point)} />
-        {LIBELLE_TYPE[idee.type]}
-      </span>
+    <div className="flex min-w-0 flex-col gap-2">
+      <div className="flex items-center justify-between gap-3">
+        <span className={cn('flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.04em]', s.texte)}>
+          <span aria-hidden className={cn('h-2 w-2 rounded-full', s.point)} />
+          {LIBELLE_TYPE[idee.type]}
+        </span>
+        {bouton}
+      </div>
       {idee.titre && (
         <h3 className={cn('font-semibold text-ink', grand ? 'text-[21px] leading-7' : 'text-[18px] leading-6')}>
           <EnLigne texte={idee.titre} />
@@ -60,6 +91,68 @@ export function CarteIdee({ idee, grand }: { idee: Idee; grand?: boolean }) {
           ))}
         </div>
       )}
+    </div>
+  )
+}
+
+export function CarteIdee({ idee, grand }: { idee: Idee; grand?: boolean }) {
+  const [ouvert, setOuvert] = useState(false)
+  const s = STYLE_TYPE[idee.type]
+  const a = idee.autrement
+  const cadre = cn('flex scroll-mt-24 flex-col gap-2 rounded-panel border bg-surface', grand ? 'px-6 py-5' : 'px-4 py-3.5', s.carte)
+
+  // Ordinateur : la carte s'ouvre en deux, la regle reste a gauche.
+  if (a && grand) {
+    const bouton = (
+      <button
+        type="button"
+        aria-expanded={ouvert}
+        onClick={() => setOuvert((o) => !o)}
+        className="min-h-[40px] shrink-0 rounded-btn px-2 text-[14px] font-semibold text-accent-700 hover:bg-accent-50"
+      >
+        {ouvert ? 'Masquer l’autre explication' : 'Voir autrement'}
+      </button>
+    )
+    return (
+      <article id={ancreIdee(idee.id)} data-idee={idee.id} className={cadre}>
+        <div className={cn(ouvert && 'grid grid-cols-2 items-start gap-6')}>
+          <RectoIdee idee={idee} grand bouton={bouton} />
+          {ouvert && <BlocAutrement a={a} grand />}
+        </div>
+      </article>
+    )
+  }
+
+  // Telephone : deux faces dans la carte.
+  if (a) {
+    const face = (autre: boolean, libelle: string) => (
+      <button
+        type="button"
+        role="tab"
+        aria-selected={ouvert === autre}
+        onClick={() => setOuvert(autre)}
+        className={cn(
+          'min-h-[40px] flex-1 rounded-[10px] text-[14px] font-semibold',
+          ouvert === autre ? 'bg-surface text-ink shadow-sm' : 'text-ink-muted',
+        )}
+      >
+        {libelle}
+      </button>
+    )
+    return (
+      <article id={ancreIdee(idee.id)} data-idee={idee.id} className={cadre}>
+        <div role="tablist" aria-label="Deux façons de lire l’idée" className="flex gap-1 rounded-[12px] bg-muted p-1">
+          {face(false, 'La règle')}
+          {face(true, 'Autrement')}
+        </div>
+        {ouvert ? <BlocAutrement a={a} /> : <RectoIdee idee={idee} />}
+      </article>
+    )
+  }
+
+  return (
+    <article id={ancreIdee(idee.id)} data-idee={idee.id} className={cadre}>
+      <RectoIdee idee={idee} grand={grand} />
     </article>
   )
 }
@@ -80,6 +173,7 @@ export function CartesDeLaLecon({ lecon, grand }: { lecon: LeconEnCartes; grand?
               )}
             </h2>
           )}
+          {p.chercheDAbord && <BlocAutrement a={p.chercheDAbord} grand={grand} />}
           {p.idees.map((i) => (
             <CarteIdee key={i.id} idee={i} grand={grand} />
           ))}
@@ -154,7 +248,12 @@ export function SommaireLecon({
                       )}
                     >
                       <span aria-hidden className={cn('mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full', STYLE_TYPE[i.type].point)} />
-                      <EnLigne texte={nomDansLeSommaire(i)} className="line-clamp-2" />
+                      <EnLigne texte={nomDansLeSommaire(i)} className="line-clamp-2 flex-1" />
+                      {i.autrement && (
+                        <span className="mt-0.5 shrink-0 rounded-full bg-accent-50 px-1.5 text-[12px] font-semibold text-accent-700">
+                          autrement
+                        </span>
+                      )}
                     </button>
                   </li>
                 ))}

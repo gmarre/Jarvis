@@ -146,7 +146,7 @@ export function ContenuDuChapitre({
 function Lecon({ mindmap, ordinateur }: { mindmap: Mindmap; ordinateur: boolean }) {
   const [carteMentale, setCarteMentale] = useState(false)
   const fermer = useCallback(() => setCarteMentale(false), [])
-  const lecon = useMemo(() => leconEnCartes(mindmap.markdown, mindmap.title), [mindmap])
+  const lecon = useMemo(() => leconEnCartes(mindmap.markdown, mindmap.title, mindmap.autrement), [mindmap])
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
