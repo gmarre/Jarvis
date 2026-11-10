@@ -79,8 +79,61 @@
         "programme_ref": {
           "type": ["string", "null"],
           "description": "Attendus du programme officiel couverts par la carte."
+        },
+
+        "autrement": {
+          "type": "array",
+          "maxItems": 10,
+          "description": "« Voir autrement » (etape A7) : d'autres facons d'expliquer une idee de la carte, chacune rattachee a une ligne ### (ou ## pour probleme_ouvert). Regles : _travail/A7_pedagogies/charte.md ; controles : check_autrement (validate_content.py).",
+          "items": { "$ref": "#/$defs/autrement" }
         }
       }
+    },
+
+    "autrement": {
+      "type": "object",
+      "required": ["id", "idee", "methode", "titre", "texte", "review_status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^MM-[A-P]-[0-9]{2}-A[0-9]{2}$",
+          "description": "Identifiant stable : carte, puis A01, A02... dans l'ordre de la carte. Sert a enregistrer l'ouverture et a la recette."
+        },
+        "idee": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 120,
+          "description": "Debut exact (Markdown brut, ** et $ compris) d'une seule ligne ### de la carte, sans le « ### ». Une ligne ## pour probleme_ouvert."
+        },
+        "methode": { "$ref": "#/$defs/methode" },
+        "titre": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "texte": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 700,
+          "description": "Markdown leger et KaTeX. Plafond affiche (420 caracteres) controle par le validateur."
+        },
+        "reponse": {
+          "type": ["string", "null"],
+          "maxLength": 500,
+          "description": "Seulement pour probleme_ouvert : devoilee au toucher, sans correction."
+        },
+        "image": {
+          "type": ["string", "null"],
+          "description": "\"figures/<id>\" : description dans content/figures/<id>.json, comme les exercices. Dessinee en SVG a la publication."
+        },
+        "review_status": {
+          "type": "string",
+          "enum": ["brouillon", "relu_agent", "relu_humain", "valide"]
+        }
+      }
+    },
+
+    "methode": {
+      "type": "string",
+      "enum": ["mots", "concret", "image", "barres", "exemple_resolu", "variation",
+               "plusieurs_methodes", "probleme_ouvert", "autocontrole"]
     }
   }
 }

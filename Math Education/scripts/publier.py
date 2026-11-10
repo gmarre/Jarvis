@@ -95,9 +95,13 @@ def main() -> int:
     dag, exos, cartes = contenu.charger()
     defis = contenu.charger_defis()
     sup = contenu.charger_super()
-    # Les figures sont dessinees ici : la base recoit le SVG, pas la description.
+    # Les figures sont dessinees ici : la base recoit le SVG, pas la description
+    # (exercices, super exercices, et explications « Voir autrement » des cartes).
+    # L'etiquette `methode` voyage dans l'objet exercice ou defi lui-meme ; la
+    # fonction publier_contenu() doit la lire (migration 0044), sinon elle est
+    # perdue sans erreur, comme `autrement`.
     payload = {"skills": dag["skills"], "exercises": contenu.avec_figures(exos["exercises"]),
-               "mindmaps": cartes["mindmaps"], "flashcards": defis["flashcards"],
+               "mindmaps": contenu.cartes_avec_figures(cartes["mindmaps"]), "flashcards": defis["flashcards"],
                "super": contenu.avec_figures(sup["super"])}
     taille = len(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
 
@@ -113,7 +117,9 @@ def main() -> int:
         commit += "-dirty"
 
     print(f"Contenu : {len(payload['skills'])} competences, {len(payload['exercises'])} exercices, "
-          f"{len(payload['mindmaps'])} cartes, {len(payload['flashcards'])} cartes defi, "
+          f"{len(payload['mindmaps'])} cartes "
+          f"({sum(len(m.get('autrement') or []) for m in payload['mindmaps'])} explications « Voir autrement »), "
+          f"{len(payload['flashcards'])} cartes defi, "
           f"{len(payload['super'])} super exercices "
           f"({taille / 1024:.0f} ko), commit {commit}")
 

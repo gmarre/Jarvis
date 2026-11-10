@@ -206,7 +206,27 @@ def avec_figures(exercices: list[dict], racine: Path = CONTENT) -> list[dict]:
     return sortie
 
 
-DEFIS_VIDES = {"metadata": {"version": "1.0", "scope": "Cartes defi, CP a 3e", "total_flashcards": 0},
+def cartes_avec_figures(cartes: list[dict], racine: Path = CONTENT) -> list[dict]:
+    """Copie des cartes ou chaque `autrement[].image` "figures/<nom>" devient le SVG.
+
+    Meme principe que `avec_figures` pour les explications « Voir autrement »
+    (etape A7) : en Git, la description ; en base et dans l'application, le
+    dessin. Une carte sans explication est rendue telle quelle.
+    """
+    import figures
+    dossiers = figures.dossiers_figures(racine)
+    sortie = []
+    for c in cartes:
+        if any(a.get("image") for a in c.get("autrement") or []):
+            c = {**c, "autrement": [
+                {**a, "image": figures.svg_de_reference(a["image"], dossiers)} if a.get("image") else a
+                for a in c["autrement"]
+            ]}
+        sortie.append(c)
+    return sortie
+
+
+DEFIS_VIDES ={"metadata": {"version": "1.0", "scope": "Cartes defi, CP a 3e", "total_flashcards": 0},
                "flashcards": []}
 
 
@@ -286,7 +306,7 @@ def exporter_app(dag: dict, exercices: dict, cartes: dict, dest: Path = APP_CONT
     recalculer_compteurs(dag, exercices, cartes)
     _ecrire_json(Path(dest) / "skills_dag.json", dag)
     _ecrire_json(Path(dest) / "exercises.json", {**exercices, "exercises": avec_figures(exercices["exercises"])})
-    _ecrire_json(Path(dest) / "mindmaps.json", cartes)
+    _ecrire_json(Path(dest) / "mindmaps.json", {**cartes, "mindmaps": cartes_avec_figures(cartes["mindmaps"])})
     defis = defis if defis is not None else charger_defis()
     defis["metadata"]["total_flashcards"] = len(defis["flashcards"])
     _ecrire_json(Path(dest) / "flashcards.json", defis)

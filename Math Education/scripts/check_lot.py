@@ -17,7 +17,10 @@ Usage :
   --skills     tableau de competences (format skills_dag.schema.json)
   --links      prerequis a ajouter a des competences existantes, format de merge_dag.py
   --exercises  tableau d'exercices, ou objet {"exercises": [...]}
-  --mindmaps   tableau de cartes (format mindmaps.schema.json)
+  --mindmaps   tableau de cartes (format mindmaps.schema.json), ou lot « Voir autrement »
+               (etape A7, format de _travail/A7_pedagogies/exemples_C.json : {"exemples":
+               [{"mindmap_id", "autrement"}], "figures": {...}, "methodes": {...}}) ; une
+               carte qui ne porte que `autrement` est fusionnee dans la carte existante
   --figures    dossier(s) de descriptions de figures du lot (scripts/figures.py)
 """
 
@@ -54,10 +57,33 @@ def lire(p: Path):
     return data["exercises"] if isinstance(data, dict) and "exercises" in data else data
 
 
+def lire_cartes(chemins: list[Path]) -> tuple[list[dict], dict, dict, dict]:
+    """(cartes, figures, methodes d'exercices, methodes de defis) des fichiers --mindmaps.
+
+    Un fichier est un tableau de cartes, ou un lot « Voir autrement » (A7) :
+    {"exemples" | "cartes": [...], "figures": {nom: description}, "methodes":
+    {"exercices": {id: methode}, "defis": {id: methode}}}.
+    """
+    cartes: list[dict] = []
+    figs: dict = {}
+    m_exos: dict = {}
+    m_defis: dict = {}
+    for p in chemins:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            cartes += data
+            continue
+        cartes += data.get("exemples", []) + data.get("cartes", []) + data.get("mindmaps", [])
+        figs.update(data.get("figures") or {})
+        m_exos.update((data.get("methodes") or {}).get("exercices") or {})
+        m_defis.update((data.get("methodes") or {}).get("defis") or {})
+    return cartes, figs, m_exos, m_defis
+
+
 def main() -> int:
     skills_in = [s for f in fichiers("--skills") for s in lire(f)]
     exos_in = [e for f in fichiers("--exercises") for e in lire(f)]
-    mm_in = [m for f in fichiers("--mindmaps") for m in lire(f)]
+    mm_in, figs_in, m_exos_in, m_defis_in = lire_cartes(fichiers("--mindmaps"))
     liens_in = [lien for f in fichiers("--links") for lien in lire(f)]
     if not (skills_in or exos_in or mm_in or liens_in):
         print(__doc__)
@@ -83,25 +109,52 @@ def main() -> int:
         for s in dag["skills"]:
             if s["id"] in par_comp:
                 s["exercise_ids"] = par_comp[s["id"]]
-        mm["mindmaps"].extend(mm_in)
+        # Une carte du lot qui ne porte que `autrement` (lot A7, sans markdown)
+        # complete la carte existante ; une carte entiere s'ajoute.
+        existantes = {c["id"]: c for c in mm["mindmaps"]}
+        cartes_entieres = []
         for carte in mm_in:
+            cid = carte.get("mindmap_id") or carte.get("id")
+            if "markdown" not in carte and cid in existantes:
+                existantes[cid]["autrement"] = carte.get("autrement") or []
+            else:
+                cartes_entieres.append(carte)
+        mm["mindmaps"].extend(cartes_entieres)
+        for carte in cartes_entieres:
             for sid in carte["skill_ids"]:
                 if sid in skills:
                     skills[sid]["mindmap_id"] = carte["id"]
+        for e in exos["exercises"]:
+            if e["id"] in m_exos_in:
+                e["methode"] = m_exos_in[e["id"]]
 
         # Les compteurs des metadonnees sont recalcules par l'ecriture.
         contenu.ecrire(dag, exos, mm, tmp)
+        # Les cartes defi ne sont copiees que si le lot en etiquette.
+        if m_defis_in:
+            defis = contenu.charger_defis()
+            for d in defis["flashcards"]:
+                if d["id"] in m_defis_in:
+                    d["methode"] = m_defis_in[d["id"]]
+            contenu.ecrire_defis(defis, tmp)
 
         # Le contenu temporaire n'a pas de dossier figures : le validateur lit
-        # celles de la banque, plus celles du lot.
+        # celles de la banque, plus celles du lot (dossiers --figures, et
+        # descriptions d'un lot « Voir autrement », ecrites ici en premier).
         extra = [str(contenu.CONTENT / "figures")] + [str(d) for d in fichiers("--figures")]
+        if figs_in:
+            dossier_lot = tmp / "figures_lot"
+            dossier_lot.mkdir()
+            for nom, spec in figs_in.items():
+                (dossier_lot / f"{nom}.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+            extra.insert(0, str(dossier_lot))
         env = dict(os.environ, MATH_EDU_CONTENT_DIR=str(tmp), PYTHONIOENCODING="utf-8",
                    MATH_EDU_FIGURES_EXTRA=os.pathsep.join(extra))
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "validate_content.py")],
                            capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
 
     ids = {s["id"] for s in skills_in} | {e["id"] for e in exos_in} | {e["skill_id"] for e in exos_in}
-    ids |= {m["id"] for m in mm_in}
+    ids |= {m.get("mindmap_id") or m["id"] for m in mm_in} | set(figs_in) | set(m_exos_in) | set(m_defis_in)
     motif = re.compile("|".join(re.escape(i) for i in sorted(ids, key=len, reverse=True))) if ids else None
 
     # Un validateur qui plante n'ecrit rien sur stdout : sans ceci, l'echec
@@ -123,7 +176,9 @@ def main() -> int:
             dans_erreurs = False
         if dans_erreurs or (motif and motif.search(ligne)) or "Validation" in ligne:
             print(ligne)
-    print(f"\n(lot : {len(skills_in)} competence(s), {len(exos_in)} exercice(s), {len(mm_in)} carte(s))")
+    n_autrement = sum(len(m.get("autrement") or []) for m in mm_in)
+    print(f"\n(lot : {len(skills_in)} competence(s), {len(exos_in)} exercice(s), {len(mm_in)} carte(s)"
+          + (f", {n_autrement} explication(s) « Voir autrement »" if n_autrement else "") + ")")
     return r.returncode
 
 

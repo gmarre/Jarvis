@@ -608,6 +608,172 @@ def _bandes(p: dict) -> tuple[str, str]:
     return _svg(L, Ht, corps, alt), alt
 
 
+def _accolade(x1: float, x2: float, y: float, h: float) -> str:
+    """Accolade horizontale de x1 a x2 ; y est le pied, la pointe est a y - h
+    (h > 0 : pointe vers le haut ; h < 0 : vers le bas)."""
+    r = min(8.0, (x2 - x1) / 4)
+    xm, ym = (x1 + x2) / 2, y - h / 2
+    d = (f"M{x1:.1f},{y:.1f} Q{x1:.1f},{ym:.1f} {x1 + r:.1f},{ym:.1f} L{xm - r:.1f},{ym:.1f} "
+         f"Q{xm:.1f},{ym:.1f} {xm:.1f},{y - h:.1f} Q{xm:.1f},{ym:.1f} {xm + r:.1f},{ym:.1f} "
+         f"L{x2 - r:.1f},{ym:.1f} Q{x2:.1f},{ym:.1f} {x2:.1f},{y:.1f}")
+    return (f'<path d="{d}" fill="none" stroke="{ACCENT}" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def _modele_barres(p: dict) -> tuple[str, str]:
+    """Modele en barres (methode de Singapour, etape A7) : chaque quantite est
+    un rectangle de longueur donnee, partage ou non en morceaux egaux ; une
+    accolade porte une valeur (« 35 billes ») ou l'inconnue (« ? »).
+
+    Les longueurs sont proportionnelles aux valeurs donnees, alignees a gauche :
+    deux barres de meme longueur sont dessinees egales, une barre de longueur 3
+    et une de longueur 5 montrent l'ecart reel (la figure ne trompe pas l'oeil).
+
+    params :
+      barres     liste de 1 a 4 barres : {
+                   "longueur": nombre > 0 (defaut 1 ; relatif, la plus longue
+                               occupe toute la largeur),
+                   "parts": morceaux egaux (1 a 12, defaut 1),
+                   "coloriees": nombre de morceaux colories ou liste de rangs,
+                   "nom": nom a gauche (8 caracteres au plus : « A », « Léa »),
+                   "textes": liste d'un texte par morceau (null pour rien ;
+                             6 caracteres au plus : « 7 », « ? »)}
+      accolades  liste de 0 a 6 accolades : {
+                   "barre": rang de la barre (0 = premiere, defaut 0),
+                   "de", "a": premier morceau couvert et morceau de fin exclu
+                              (defaut : toute la barre),
+                   "texte": valeur ecrite (16 caracteres au plus : « 35 billes », « ? »),
+                   "cote": "haut" (defaut) ou "bas"}
+    """
+    barres = p.get("barres")
+    if not isinstance(barres, list) or not 1 <= len(barres) <= 4:
+        raise FigureInvalide("barres : liste de 1 a 4 barres")
+    accolades = p.get("accolades", [])
+    if not isinstance(accolades, list) or len(accolades) > 6:
+        raise FigureInvalide("accolades : liste de 0 a 6 accolades")
+
+    lues = []
+    for i, b in enumerate(barres):
+        if not isinstance(b, dict):
+            raise FigureInvalide(f"barre {i + 1} : objet attendu")
+        longueur = _nombre(b.get("longueur", 1), f"barre {i + 1} : longueur")
+        if longueur <= 0:
+            raise FigureInvalide(f"barre {i + 1} : longueur strictement positive attendue")
+        n = _entier(b, "parts", 1, 12, defaut=1)
+        col = b.get("coloriees", 0)
+        if isinstance(col, int) and not isinstance(col, bool):
+            if not 0 <= col <= n:
+                raise FigureInvalide(f"barre {i + 1} : coloriees entre 0 et le nombre de parts")
+            rangs = set(range(col))
+        elif isinstance(col, list) and all(isinstance(k, int) and not isinstance(k, bool) and 0 <= k < n for k in col):
+            rangs = set(col)
+        else:
+            raise FigureInvalide(f"barre {i + 1} : coloriees, nombre de parts ou liste de rangs")
+        nom = b.get("nom")
+        if nom is not None and (not isinstance(nom, str) or not 1 <= len(nom) <= 8):
+            raise FigureInvalide(f"barre {i + 1} : nom de 1 a 8 caracteres")
+        textes = b.get("textes")
+        if textes is not None:
+            if not isinstance(textes, list) or len(textes) != n:
+                raise FigureInvalide(f"barre {i + 1} : textes, un par morceau ({n} attendus)")
+            for t in textes:
+                if t is not None and (not isinstance(t, str) or not 1 <= len(t) <= 6):
+                    raise FigureInvalide(f"barre {i + 1} : texte de morceau de 1 a 6 caracteres, ou null")
+        lues.append({"longueur": longueur, "parts": n, "rangs": rangs, "nom": nom, "textes": textes or [None] * n})
+
+    acc_lues = []
+    for j, a in enumerate(accolades):
+        if not isinstance(a, dict):
+            raise FigureInvalide(f"accolade {j + 1} : objet attendu")
+        k = _entier(a, "barre", 0, len(lues) - 1, defaut=0)
+        n = lues[k]["parts"]
+        de = _entier(a, "de", 0, n - 1, defaut=0)
+        fin = _entier(a, "a", de + 1, n, defaut=n)
+        texte = a.get("texte")
+        if not isinstance(texte, str) or not 1 <= len(texte) <= 16:
+            raise FigureInvalide(f"accolade {j + 1} : texte de 1 a 16 caracteres attendu")
+        cote = a.get("cote", "haut")
+        if cote not in ("haut", "bas"):
+            raise FigureInvalide(f"accolade {j + 1} : cote \"haut\" ou \"bas\"")
+        acc_lues.append({"barre": k, "de": de, "a": fin, "texte": texte, "cote": cote})
+
+    # Mise en page : 360 px de large au plus, pour rester lisible sur telephone
+    # sans reduction ; la marge gauche suit le plus long nom.
+    m, H, ecart, haut_acc, taille = 14, 36, 12, 14, 14
+    noms = [b["nom"] for b in lues if b["nom"]]
+    marge_nom = (max(_largeur_texte(t, 15) for t in noms) + 10) if noms else 0
+    x0 = m + marge_nom
+    W = 360 - 2 * m - marge_nom
+    plus_longue = max(b["longueur"] for b in lues)
+    for b in lues:
+        b["largeur"] = float(W * b["longueur"] / plus_longue)
+        b["pas"] = b["largeur"] / b["parts"]
+        if b["pas"] < 14:
+            raise FigureInvalide("morceaux de moins de 14 px : barre trop courte ou trop de parts")
+
+    place_acc = haut_acc + 4 + taille + 2  # accolade, puis son texte
+    y = m
+    for k, b in enumerate(lues):
+        if any(a["barre"] == k and a["cote"] == "haut" for a in acc_lues):
+            y += place_acc
+        b["y"] = y
+        y += H
+        if any(a["barre"] == k and a["cote"] == "bas" for a in acc_lues):
+            y += place_acc
+        y += ecart
+    Ht = y - ecart + m
+    L = 360
+
+    corps = []
+    for k, b in enumerate(lues):
+        for r in range(b["parts"]):
+            x = x0 + r * b["pas"]
+            corps.append(f'<rect x="{x:.1f}" y="{b["y"]:.1f}" width="{b["pas"]:.1f}" height="{H}" '
+                         f'fill="{REMPLI_FORT if r in b["rangs"] else "#ffffff"}" stroke="{TRAIT}" stroke-width="1.6"/>')
+            t = b["textes"][r]
+            if t:
+                if _largeur_texte(t, taille) + 4 > b["pas"]:
+                    raise FigureInvalide(f"barre {k + 1} : texte « {t} » plus large que son morceau")
+                corps.append(_texte(x + b["pas"] / 2, b["y"] + H / 2 + 5, t, taille, gras=True))
+        if b["nom"]:
+            corps.append(_texte(m, b["y"] + H / 2 + 5, b["nom"], 15, ancre="start", gras=True))
+
+    boites: list[tuple] = []
+    for j, a in enumerate(acc_lues):
+        b = lues[a["barre"]]
+        x1 = x0 + a["de"] * b["pas"] + 2
+        x2 = x0 + a["a"] * b["pas"] - 2
+        if a["cote"] == "haut":
+            pied = b["y"] - 3
+            corps.append(_accolade(x1, x2, pied, haut_acc))
+            ty = pied - haut_acc - 5
+        else:
+            pied = b["y"] + H + 3
+            corps.append(_accolade(x1, x2, pied, -haut_acc))
+            ty = pied + haut_acc + 4 + taille - 2
+        w = _largeur_texte(a["texte"], taille)
+        tx = min(max((x1 + x2) / 2, w / 2 + 2), L - w / 2 - 2)
+        boite = (tx - w / 2, ty - taille, tx + w / 2, ty + 2)
+        for autre in boites:
+            if _se_touchent(boite, autre):
+                raise FigureInvalide(f"accolade {j + 1} : son texte chevauche celui d'une autre accolade")
+        # Deux accolades du meme cote d'une barre ne se recouvrent pas.
+        for autre in acc_lues[:j]:
+            if (autre["barre"], autre["cote"]) == (a["barre"], a["cote"]) and autre["de"] < a["a"] and a["de"] < autre["a"]:
+                raise FigureInvalide(f"accolade {j + 1} : recouvre une autre accolade du meme cote de la barre")
+        boites.append(boite)
+        corps.append(_texte(tx, ty, a["texte"], taille, couleur=ACCENT, gras=True))
+
+    morceaux = []
+    for k, b in enumerate(lues):
+        nom = b["nom"] or f"barre {k + 1}"
+        morceaux.append(f"{nom} en {b['parts']} morceau{'x' if b['parts'] > 1 else ''}")
+    alt = "Modèle en barres : " + " ; ".join(morceaux)
+    if acc_lues:
+        alt += " ; accolades : " + ", ".join(f"« {a['texte']} »" for a in acc_lues)
+    return _svg(L, Ht, corps, alt), alt
+
+
 def _monnaie(p: dict) -> tuple[str, str]:
     """Pieces et billets en euros, dessin schematique (pas une reproduction).
 
@@ -4118,6 +4284,7 @@ GENERATEURS = {
     "quadrillage": _quadrillage,
     "partage": _partage,
     "bandes": _bandes,
+    "modele_barres": _modele_barres,
     "monnaie": _monnaie,
     "geometrie": _geometrie,
     "rapporteur": _rapporteur,

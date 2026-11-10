@@ -53,6 +53,12 @@
         "review_status": {
           "type": "string",
           "enum": ["brouillon", "relu_agent", "relu_humain", "valide"]
+        },
+        "methode": {
+          "type": "string",
+          "enum": ["mots", "concret", "image", "barres", "exemple_resolu", "variation",
+                   "plusieurs_methodes", "probleme_ouvert", "autocontrole"],
+          "description": "Methode principale (etape A7, _travail/A7_pedagogies/charte.md). Absente : carte classique. Sur une carte defi, seules mots, concret, exemple_resolu, variation et autocontrole passent le validateur (pas de figure sur un defi)."
         }
       }
     }

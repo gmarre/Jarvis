@@ -927,6 +927,12 @@ def zones_katex(exercises: dict | None, mindmaps: dict | None, defis: dict | Non
         # Le titre devient la racine de la carte s'il n'y a pas de titre #.
         zones.append({"lieu": f"carte {mm['id']} titre", "texte": mm["title"], "rendu": "carte"})
         zones.append({"lieu": f"carte {mm['id']}", "texte": mm.get("markdown", ""), "rendu": "carte"})
+        # « Voir autrement » (A7) : titre sur une ligne, texte et reponse en bloc.
+        for a in mm.get("autrement") or []:
+            zones.append({"lieu": f"{a['id']} titre", "texte": a["titre"], "rendu": "ligne"})
+            zones.append({"lieu": f"{a['id']} texte", "texte": a["texte"], "rendu": "bloc"})
+            if a.get("reponse"):
+                zones.append({"lieu": f"{a['id']} reponse", "texte": a["reponse"], "rendu": "bloc"})
     return zones
 
 
@@ -1471,6 +1477,343 @@ def check_super(dag: dict, sup: dict) -> None:
     check_vocabulaire_proportionnalite(dag, comme_exos, None)
 
 
+# ---------------------------------------------------------------------------
+#  « Voir autrement » et etiquette methode (etape A7)
+# ---------------------------------------------------------------------------
+# Format : _travail/A7_pedagogies/format.md (§2 a §4) ; regles d'ecriture :
+# charte.md. Une explication s'ancre sur le debut exact d'une ligne ### de la
+# carte (## pour probleme_ouvert) : une idee reecrite casse l'ancre, et le
+# validateur le dit au lieu d'afficher l'explication sous la mauvaise regle.
+# Chaque explication est lue par l'eleve de la classe de SA partie : champ
+# numerique, notations et vocabulaire se jugent sur le titre ## qui la porte.
+
+METHODES = ("mots", "concret", "image", "barres", "exemple_resolu", "variation",
+            "plusieurs_methodes", "probleme_ouvert", "autocontrole")
+METHODES_AVEC_FIGURE = {"image", "barres"}
+FIGURES_BARRES = {"bandes", "partage", "quadrillage", "modele_barres"}
+# Pas de figure sur un defi, et un defi entraine la memoire, pas la recherche.
+METHODES_DEFI = {"mots", "concret", "exemple_resolu", "variation", "autocontrole"}
+PLAFONDS_AFFICHES = {"texte": 420, "reponse": 300}
+TIRET_LONG = chr(0x2014)
+
+_CLASSE_PARTIE = re.compile(r"(?<![\w])(CP|CE1|CE2|CM1|CM2|6e|5e|4e|3e|2nde|1ere|Terminale)(?![\w])")
+_FRAC_CMD = re.compile(r"\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}")
+_RELATION = re.compile(r"\\neq(?![a-zA-Z])|\\[lg]e(?:q(?:slant)?)?(?![a-zA-Z])|[=<>≤≥⩽⩾]")
+
+
+def affiche(texte: str) -> str:
+    """Le texte a peu pres tel qu'il s'affiche : formules reduites a ce
+    qu'elles montrent (\\frac{1}{7} compte 3 caracteres), sans gras."""
+    t = texte.replace("{,}", ",")
+    t = _FRAC_CMD.sub(r"\1/\2", t)
+    t = re.sub(r"\\(?:times|cdot)", "×", t)
+    t = re.sub(r"\\div", "÷", t)
+    t = re.sub(r"\\[a-zA-Z]+", "", t)
+    return t.replace("$", "").replace("**", "").replace("\\", "").replace("{", "").replace("}", "")
+
+
+def classe_partie(titre: str) -> str | None:
+    """Plus petite classe ecrite entre parentheses dans un titre ##."""
+    dans = " ".join(re.findall(r"\(([^)]*)\)", titre))
+    vues = [c for c in _CLASSE_PARTIE.findall(dans) if c in CURSUS]
+    return min(vues, key=CURSUS.index) if vues else None
+
+
+def parties_carte(markdown: str) -> list[dict]:
+    """Parties ## d'une carte : {"titre": ligne ##, "idees": lignes ###}."""
+    parties: list[dict] = []
+    for ln in markdown.splitlines():
+        if ln.startswith("## "):
+            parties.append({"titre": ln, "idees": []})
+        elif ln.startswith("### ") and parties:
+            parties[-1]["idees"].append(ln)
+    return parties
+
+
+def _vers_calcul(membre: str) -> str | None:
+    """Un membre de formule en expression Python exacte, ou None s'il n'est
+    pas un calcul simple (lettre, unite, points de suspension...)."""
+    f = _normalise(membre).replace("{,}", ".").replace(chr(0x2212), "-")
+    f = f.replace("\\left", "").replace("\\right", "")
+    f = re.sub(r"\\(?:times|cdot)|×", "*", f)
+    f = re.sub(r"\\div|÷", "/", f)
+    while True:
+        g = _FRAC_CMD.sub(r"((\1)/(\2))", f)
+        if g == f:
+            break
+        f = g
+    f = re.sub(r"\^\{(\d{1,2})\}|\^(\d)", lambda m: "**" + (m.group(1) or m.group(2)), f)
+    f = f.replace("{", "(").replace("}", ")")
+    if not re.fullmatch(r"[\d.\s+\-*/()]+", f) or not re.search(r"\d", f) or "***" in f:
+        return None
+    return re.sub(r"\d+(?:\.\d+)?", lambda m: f'F("{m.group()}")', f)
+
+
+def egalites(texte: str) -> tuple[list[str], list[str]]:
+    """(formules fausses, formules non recalculees) d'un texte.
+
+    Chaque formule $...$ qui porte une relation (=, <, >) est coupee en
+    membres ; deux membres voisins qui sont des calculs simples sont
+    recalcules en fractions exactes et compares.
+    """
+    from fractions import Fraction
+    fausses, illisibles = [], []
+    for formule in re.findall(r"\$([^$]+)\$", texte):
+        if "\\approx" in formule:
+            continue
+        morceaux = _RELATION.split(formule)
+        relations = _RELATION.findall(formule)
+        if not relations:
+            continue
+        valeurs = []
+        for m in morceaux:
+            calcul = _vers_calcul(m)
+            try:
+                valeurs.append(Fraction(eval(calcul, {"__builtins__": {}, "F": Fraction})) if calcul else None)  # noqa: S307
+            except (ZeroDivisionError, SyntaxError, TypeError, ValueError, OverflowError):
+                valeurs.append(None)
+        if any(v is None for v in valeurs):
+            illisibles.append(formule)
+            continue
+        for rel, a, b in zip(relations, valeurs, valeurs[1:]):
+            juste = {"=": a == b, "<": a < b, ">": a > b, "\\neq": a != b,
+                     "\\le": a <= b, "\\leq": a <= b, "\\leqslant": a <= b, "≤": a <= b, "⩽": a <= b,
+                     "\\ge": a >= b, "\\geq": a >= b, "\\geqslant": a >= b, "≥": a >= b, "⩾": a >= b}[rel]
+            if not juste:
+                fausses.append(formule)
+                break
+    return fausses, illisibles
+
+
+def valeurs_donnees(texte: str) -> set:
+    """Valeurs d'un texte, pour les donnees reprises : fractions (en valeur,
+    2/4 vaut 1/2) et entiers de plus de 10 ; les petits entiers isoles sont
+    exemptes (regle de l'etape 10)."""
+    from fractions import Fraction
+    t = _normalise(texte)
+    vals = {Fraction(int(a), int(b)) for a, b in _FRAC_LATEX.findall(t) + _FRAC_PLATE.findall(t) if int(b)}
+    reste = _FRAC_PLATE.sub(" ", _FRAC_LATEX.sub(" ", t))
+    vals |= {Fraction(int(n)) for n in re.findall(r"(?<![\d,{])\d+(?![\d,}])", reste) if int(n) > 10}
+    return vals
+
+
+def _champ_classe(classe: str, texte: str, ou: str) -> None:
+    """Champ numerique d'une classe (memes regles que check_champ_numerique)."""
+    plafond = MAX_ENTIER.get(classe)
+    if plafond is not None:
+        hors = sorted({n for n in _entiers(texte) if n > plafond})
+        if hors:
+            err(f"Champ numerique : {ou} ({classe}, plafond {plafond}) utilise {', '.join(str(n) for n in hors)}")
+    autorises = DENOMINATEURS_AUTORISES.get(classe)
+    max_den = MAX_DENOMINATEUR.get(classe)
+    for num, den in _fractions(texte):
+        if autorises is not None and den not in autorises:
+            err(f"Champ numerique : {ou} ({classe}) utilise le denominateur {den} ; autorises : {sorted(autorises)}")
+        elif _denominateur_hors_plafond(classe, den, max_den):
+            err(f"Champ numerique : {ou} ({classe}) utilise le denominateur {den} ; maximum {max_den}")
+        if classe in FRACTIONS_INFERIEURES_A_UN and num > den:
+            err(f"Champ numerique : {ou} ({classe}) utilise la fraction {num}/{den}, superieure a 1")
+
+
+def _sources_donnees(mm: dict, skills: dict, exercises: dict | None, defis: dict | None) -> list[tuple[str, set]]:
+    """(nom, valeurs) des exercices, tests et cartes defi des competences d'une carte."""
+    import figures
+    dossiers = figures.dossiers_figures(CONTENT_DIR)
+    sources = []
+    for e in (exercises or {}).get("exercises", []):
+        if e["skill_id"] not in mm["skill_ids"]:
+            continue
+        morceaux = [e.get("statement", ""), str(e.get("answer", {}).get("value", "")), e.get("hint") or ""]
+        morceaux += e.get("solution_steps", []) + [c.get("text", "") for c in e.get("choices") or []]
+        if e.get("image"):
+            try:
+                morceaux.append(json.dumps(json.loads(figures.trouver(e["image"], dossiers).read_text(encoding="utf-8")).get("params", {})))
+            except Exception:
+                pass  # une reference cassee est signalee par check_images
+        sources.append((e["id"], valeurs_donnees(" ".join(morceaux))))
+    for sid in mm["skill_ids"]:
+        if sid in skills:
+            sources.append((f"test {sid}", valeurs_donnees(skills[sid].get("validation_test") or "")))
+    for d in (defis or {}).get("flashcards", []):
+        if d["skill_id"] in mm["skill_ids"]:
+            sources.append((d["id"], valeurs_donnees(d["recto"] + " " + d["verso"])))
+    return sources
+
+
+def check_autrement(dag: dict, exercises: dict | None, mindmaps: dict | None, defis: dict | None) -> None:
+    """Controles 1 a 10 de format.md §4 sur le champ `autrement` des cartes."""
+    import figures
+    dossiers = figures.dossiers_figures(CONTENT_DIR)
+    skills = {s["id"]: s for s in dag["skills"]}
+    a_relire = 0
+    for mm in (mindmaps or {}).get("mindmaps", []):
+        autrement = mm.get("autrement") or []
+        if not autrement:
+            continue
+        parties = parties_carte(mm.get("markdown", ""))
+        classes_carte = [c for c in mm.get("school_levels", []) if c in CURSUS]
+        classe_carte = min(classes_carte, key=CURSUS.index) if classes_carte else None
+        donnees_lecon = valeurs_donnees(mm.get("markdown", ""))
+        sources = _sources_donnees(mm, skills, exercises, defis)
+        lignes_vues: set[str] = set()
+        parties_vues: set[int] = set()
+        methodes: list[str] = []
+        for rang, a in enumerate(autrement, start=1):
+            ou = f"Voir autrement : {a['id']}"
+            m = a.get("methode")
+            methodes.append(m)
+            if a.get("review_status") != "valide":
+                a_relire += 1
+            # 1. Identifiant : la carte, puis A01, A02... dans l'ordre de l'ecran.
+            attendu = f"{mm['id']}-A{rang:02d}"
+            if a["id"] != attendu:
+                err(f"{ou} : identifiant attendu {attendu} (rang {rang} de la carte)")
+            # 2. Ancre : exactement une ligne ### (## pour probleme_ouvert).
+            idee = a.get("idee", "")
+            touchees = []
+            for i, p in enumerate(parties):
+                if p["titre"][3:].startswith(idee):
+                    touchees.append((i, p["titre"]))
+                touchees += [(i, ln) for ln in p["idees"] if ln[4:].startswith(idee)]
+            partie = None
+            if len(touchees) != 1:
+                err(f"{ou} : l'ancre « {idee} » touche {len(touchees)} ligne(s) ## ou ### de la carte (1 attendue)")
+            else:
+                partie, ligne = touchees[0]
+                niveau = ligne.split(" ", 1)[0]
+                if m == "probleme_ouvert" and niveau != "##":
+                    err(f"{ou} : probleme_ouvert s'ancre sur un titre de partie (##)")
+                elif m != "probleme_ouvert" and niveau != "###":
+                    err(f"{ou} : seule une explication probleme_ouvert s'ancre sur un titre de partie (##)")
+                if ligne in lignes_vues:
+                    err(f"{ou} : deuxieme explication pour la meme ligne « {ligne} »")
+                lignes_vues.add(ligne)
+                parties_vues.add(partie)
+            classe = (classe_partie(parties[partie]["titre"]) if partie is not None else None) or classe_carte
+            # 4. Figure : exigee pour image et barres, et qui se dessine.
+            ref = a.get("image")
+            if m in METHODES_AVEC_FIGURE and not ref:
+                err(f"{ou} : la methode {m} demande une figure (image)")
+            if ref:
+                try:
+                    spec = json.loads(figures.trouver(ref, dossiers).read_text(encoding="utf-8"))
+                    figures.rendre(spec)
+                    if m == "barres" and spec.get("type") not in FIGURES_BARRES:
+                        err(f"{ou} : figure de type {spec.get('type')} pour la methode barres "
+                            f"({', '.join(sorted(FIGURES_BARRES))} attendus)")
+                except (figures.FigureInvalide, json.JSONDecodeError) as exc:
+                    err(f"{ou} : figure : {exc}")
+            # 5. Reponse si et seulement si probleme_ouvert, et pas avant la 6e.
+            if m == "probleme_ouvert":
+                if not a.get("reponse"):
+                    err(f"{ou} : probleme_ouvert sans reponse")
+                if classe is None or CURSUS.index(classe) < CURSUS.index("6e"):
+                    err(f"{ou} : probleme_ouvert seulement en 6e et apres (partie : {classe or 'sans classe'})")
+            elif a.get("reponse"):
+                err(f"{ou} : `reponse` reservee a probleme_ouvert")
+            # 6. Longueurs affichees, typographie, caracteres de controle.
+            for champ, plafond in PLAFONDS_AFFICHES.items():
+                n = len(affiche(a.get(champ) or ""))
+                if n > plafond:
+                    err(f"{ou} : {champ} de {n} caracteres affiches (plafond {plafond})")
+            for champ in ("titre", "texte", "reponse"):
+                v = a.get(champ) or ""
+                if TIRET_LONG in v:
+                    err(f"{ou} : tiret long dans {champ}")
+                if v.count("$") % 2 or v.count("**") % 2:
+                    err(f"{ou} : $ ou ** non apparies dans {champ}")
+            texte_eleve = "\n".join(x for x in (a.get("titre"), a.get("texte"), a.get("reponse")) if x)
+            check_caracteres_controle({"exercises": [{
+                "id": a["id"], "statement": a.get("titre", "") + "\n" + a.get("texte", ""),
+                "solution_steps": [a["reponse"]] if a.get("reponse") else [], "choices": []}]})
+            # 7. Champ numerique, notations et vocabulaire de la classe de la partie.
+            if classe is not None:
+                _champ_classe(classe, texte_eleve, a["id"])
+                for motif, libelle, premier in VOCABULAIRE_PROPORTIONNALITE:
+                    if _avant(classe, premier) and motif.search(texte_eleve):
+                        err(f"Vocabulaire : {a['id']} (partie de {classe}) emploie {libelle}")
+                for motif, libelle, premiere, _ in NOTATIONS_LYCEE.values():
+                    if _avant(classe, premiere) and motif.search(texte_eleve):
+                        err(f"Notation : {a['id']} (partie de {classe}) emploie {libelle} ; "
+                            f"permise a partir de la {premiere}")
+            # 8. Egalites recalculees.
+            fausses, illisibles = egalites((a.get("texte") or "") + " " + (a.get("reponse") or ""))
+            for f in fausses:
+                err(f"{ou} : egalite ou comparaison fausse « {f} »")
+            for f in illisibles:
+                warn(f"{ou} : formule non recalculee « {f} » (a verifier a la main)")
+            # 9. Donnees reprises : a juger a la main (« permet-il de répondre ? »).
+            mes = valeurs_donnees(texte_eleve)
+            for nom, vals in sources:
+                communs = mes & vals
+                if len(communs) >= 2 and not communs <= donnees_lecon:
+                    warn(f"{ou} : couple {sorted(str(x) for x in communs)} aussi dans {nom} (donnees reprises, a juger)")
+        # 3. Couverture et variete des methodes.
+        for i, p in enumerate(parties):
+            if i not in parties_vues:
+                err(f"Voir autrement : carte {mm['id']}, aucune explication pour la partie « {p['titre'][3:]} »")
+        if len(autrement) >= 3 and len(set(methodes)) < 2:
+            err(f"Voir autrement : carte {mm['id']}, {len(autrement)} explications d'une seule methode (2 au moins)")
+        if len(autrement) >= 4:
+            for meth in sorted(set(methodes), key=str):
+                if 2 * methodes.count(meth) > len(autrement):
+                    warn(f"Voir autrement : carte {mm['id']}, la methode {meth} prend "
+                         f"{methodes.count(meth)} explications sur {len(autrement)} (la moitie au plus)")
+    # 10. Etat de relecture, comme les exercices.
+    if a_relire:
+        warn(f"Voir autrement : {a_relire} explication(s) pas encore en etat 'valide'. "
+             "Aucune ne doit partir en production sans relecture humaine de Marius.")
+
+
+def check_methodes(dag: dict, exercises: dict | None, defis: dict | None) -> None:
+    """Controles 11 et 12 de format.md §4 : l'etiquette methode des exercices et des defis."""
+    niveau = {s["id"]: s["school_level"] for s in dag["skills"]}
+    for e in (exercises or {}).get("exercises", []):
+        m = e.get("methode")
+        if m is None:
+            continue
+        if m in METHODES_AVEC_FIGURE and not e.get("image"):
+            err(f"Methode : {e['id']} est etiquete {m} sans figure (image)")
+        if m == "probleme_ouvert":
+            nv = niveau.get(e["skill_id"])
+            if e["level"] != "decouverte":
+                err(f"Methode : {e['id']} est etiquete probleme_ouvert hors du niveau decouverte")
+            if nv not in CURSUS or CURSUS.index(nv) < CURSUS.index("6e"):
+                err(f"Methode : {e['id']} est etiquete probleme_ouvert pour une competence de {nv} (6e et apres)")
+    for d in (defis or {}).get("flashcards", []):
+        m = d.get("methode")
+        if m is not None and m not in METHODES_DEFI:
+            err(f"Methode : carte defi {d['id']} etiquetee {m} ; permises sur un defi : {', '.join(sorted(METHODES_DEFI))}")
+
+
+def compteur_methodes(exercises: dict | None, mindmaps: dict | None, defis: dict | None) -> list[str]:
+    """Controle 13 : ce qu'A8 a deja pose, pour suivre l'avancement."""
+    def resume(compte: dict) -> str:
+        return ", ".join(f"{k} {v}" for k, v in sorted(compte.items())) or "aucune"
+
+    par_carte = {mm["id"]: len(mm.get("autrement") or []) for mm in (mindmaps or {}).get("mindmaps", [])}
+    par_carte = {k: v for k, v in par_carte.items() if v}
+    meth_cartes: dict[str, int] = {}
+    for mm in (mindmaps or {}).get("mindmaps", []):
+        for a in mm.get("autrement") or []:
+            meth_cartes[a["methode"]] = meth_cartes.get(a["methode"], 0) + 1
+    meth_exos: dict[str, int] = {}
+    for e in (exercises or {}).get("exercises", []):
+        if e.get("methode"):
+            meth_exos[e["methode"]] = meth_exos.get(e["methode"], 0) + 1
+    meth_defis: dict[str, int] = {}
+    for d in (defis or {}).get("flashcards", []):
+        if d.get("methode"):
+            meth_defis[d["methode"]] = meth_defis.get(d["methode"], 0) + 1
+    return [
+        f"  explications : {sum(par_carte.values())} sur {len(par_carte)} carte(s)"
+        + (f" ({', '.join(f'{k} {v}' for k, v in sorted(par_carte.items()))})" if par_carte else ""),
+        f"  methodes des explications : {resume(meth_cartes)}",
+        f"  exercices etiquetes : {sum(meth_exos.values())} ({resume(meth_exos)})",
+        f"  cartes defi etiquetees : {sum(meth_defis.values())} ({resume(meth_defis)})",
+    ]
+
+
 def main() -> int:
     print("Validation du contenu MATH EDUCATION\n")
 
@@ -1506,6 +1849,13 @@ def main() -> int:
     err_avant = len(errors)
     check_super(dag, sup)
     print(f"  super exercices ({len(sup['super'])})   {'OK' if len(errors) == err_avant else 'ANOMALIES'}")
+
+    # « Voir autrement » et etiquette methode (etape A7).
+    err_avant = len(errors)
+    check_autrement(dag, exercises, mindmaps, defis)
+    check_methodes(dag, exercises, defis)
+    nb_autrement = sum(len(m.get("autrement") or []) for m in mindmaps["mindmaps"])
+    print(f"  voir autrement ({nb_autrement})   {'OK' if len(errors) == err_avant else 'ANOMALIES'}")
 
     print("\nConformite au programme")
     err_avant = len(errors)
@@ -1577,6 +1927,10 @@ def main() -> int:
         check_longueur_enonces(dag, exercises)
         check_cles_et_lettres(exercises)
         print(f"  longueur des enonces  {'OK' if len(warnings) == warn_avant else 'A VERIFIER'}")
+
+    print("\nVoir autrement et methodes (A7, A8)")
+    for ligne in compteur_methodes(exercises, mindmaps, defis):
+        print(ligne)
 
     print()
     if warnings:

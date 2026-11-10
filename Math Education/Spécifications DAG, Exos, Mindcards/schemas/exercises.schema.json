@@ -162,6 +162,13 @@
         "programme_ref": {
           "type": ["string", "null"],
           "description": "Attendu du programme officiel couvert par cet exercice."
+        },
+
+        "methode": {
+          "type": "string",
+          "enum": ["mots", "concret", "image", "barres", "exemple_resolu", "variation",
+                   "plusieurs_methodes", "probleme_ouvert", "autocontrole"],
+          "description": "Methode principale (etape A7, _travail/A7_pedagogies/charte.md). Absente : exercice classique. image et barres exigent une figure ; probleme_ouvert seulement en decouverte, a partir de la 6e (validate_content.py)."
         }
       },
 

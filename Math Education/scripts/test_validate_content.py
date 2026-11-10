@@ -2,6 +2,9 @@ r"""
 Tests des controles ajoutes au validateur en L0a (lycee) :
   - toute formule compile sous KaTeX (check_formules_katex, verif_katex.mjs) ;
   - notations du lycee (NOTATIONS_LYCEE : plancher de classe, puis DAG).
+Et ceux de l'etape A7 (_travail/A7_pedagogies/format.md, §4) : « Voir autrement »
+des cartes (check_autrement), etiquette methode (check_methodes), figure
+modele_barres, figures des explications a la publication (cartes_avec_figures).
 
 Chaque controle est essaye sur un piege ET sur un texte sain : un controle
 qui refuse tout est aussi inutile qu'un controle qui laisse tout passer.
@@ -194,6 +197,301 @@ class NotationsLycee(unittest.TestCase):
         self.assertEqual(len(v.errors), 1)
         self.assertIn("EX-N003-D-01", v.errors[0])
         self.assertIn("introduits par N001", v.errors[0])
+
+
+# ---------------------------------------------------------------------------
+#  Etape A7 : « Voir autrement », etiquette methode, figure modele_barres
+# ---------------------------------------------------------------------------
+
+import json  # noqa: E402
+import re  # noqa: E402
+import shutil  # noqa: E402
+import tempfile  # noqa: E402
+
+import contenu  # noqa: E402
+import figures  # noqa: E402
+
+CARTE_MD = "\n".join([
+    "# Fractions",
+    "",
+    "## Des fractions égales (CE2)",
+    "### Deux fractions sont **égales** quand elles désignent la même part",
+    "### Erreur à éviter : ajouter le même nombre en haut et en bas",
+    "",
+    "## Additionner des fractions (5e)",
+    "### Même dénominateur : on additionne les numérateurs",
+    "### Même dénominateur, erreur : additionner aussi les dénominateurs",
+])
+
+DAG_A7 = {"skills": [
+    {"id": "C006", "school_level": "CE2", "prerequisites": [], "validation_test": "Compare 1/3 et 2/6."},
+    {"id": "C013", "school_level": "5e", "prerequisites": ["C006"], "validation_test": "Calcule 1/5 + 2/5."},
+]}
+
+FIG_BANDES = {"type": "bandes", "params": {"bandes": [{"parts": 2, "coloriees": 1}, {"parts": 4, "coloriees": 2}]}}
+FIG_BARRES = {"type": "modele_barres", "params": {"barres": [{"parts": 5, "coloriees": 1}],
+                                                   "accolades": [{"texte": "35 billes"}]}}
+FIG_HORLOGE = {"type": "horloge", "params": {"heures": 3, "minutes": 0}}
+
+
+def explication(rang: int, idee: str, methode: str = "mots", **autres) -> dict:
+    return {"id": f"MM-C-09-A{rang:02d}", "idee": idee, "methode": methode, "titre": "Un titre",
+            "texte": autres.pop("texte", "Un texte qui explique autrement."), "review_status": "brouillon", **autres}
+
+
+def explications_saines() -> list[dict]:
+    return [
+        explication(1, "Deux fractions sont **égales**", "image", image="figures/T-BANDES",
+                    texte=r"En haut $\frac{1}{2}$, en bas $\frac{2}{4}$ : la même part, $\frac{1}{2} = \frac{2}{4}$."),
+        explication(2, "Erreur à éviter : ajouter le même", "autocontrole"),
+        explication(3, "Même dénominateur : on additionne", "barres", image="figures/T-BARRES",
+                    texte=r"Une barre : $35 \div 5 = 7$ billes par morceau."),
+    ]
+
+
+class VoirAutrement(unittest.TestCase):
+    def setUp(self):
+        v.errors.clear()
+        v.warnings.clear()
+        self.tmp = Path(tempfile.mkdtemp())
+        (self.tmp / "figures").mkdir()
+        for nom, spec in (("T-BANDES", FIG_BANDES), ("T-BARRES", FIG_BARRES), ("T-HORLOGE", FIG_HORLOGE)):
+            (self.tmp / "figures" / f"{nom}.json").write_text(json.dumps(spec), encoding="utf-8")
+        self.patch = mock.patch.object(v, "CONTENT_DIR", self.tmp)
+        self.patch.start()
+
+    def tearDown(self):
+        self.patch.stop()
+        shutil.rmtree(self.tmp, ignore_errors=True)
+        v.errors.clear()
+        v.warnings.clear()
+
+    def verifier(self, autrement: list[dict], exercices: list[dict] | None = None) -> list[str]:
+        carte = {"id": "MM-C-09", "skill_ids": ["C006", "C013"], "school_levels": ["CE2", "5e"],
+                 "markdown": CARTE_MD, "autrement": autrement}
+        v.check_autrement(DAG_A7, {"exercises": exercices or []}, {"mindmaps": [carte]}, {"flashcards": []})
+        return list(v.errors)
+
+    def test_carte_saine(self):
+        self.assertEqual(self.verifier(explications_saines()), [])
+
+    def test_carte_sans_explication(self):
+        self.assertEqual(self.verifier([]), [])
+        self.assertEqual(v.warnings, [])
+
+    def test_identifiants_dans_l_ordre(self):
+        a = explications_saines()
+        a[1]["id"], a[2]["id"] = a[2]["id"], a[1]["id"]
+        self.assertEqual(len([e for e in self.verifier(a) if "identifiant attendu" in e]), 2)
+
+    def test_ancre(self):
+        a = explications_saines()
+        a[1]["idee"] = "Même dénominateur"  # touche deux lignes
+        self.assertTrue(any("touche 2 ligne(s)" in e for e in self.verifier(a)))
+        v.errors.clear()
+        a = explications_saines()
+        a[1]["idee"] = "Deux fractions sont"  # meme ligne que A01
+        self.assertTrue(any("deuxieme explication" in e for e in self.verifier(a)))
+
+    def test_partie_sans_explication(self):
+        erreurs = self.verifier(explications_saines()[:2])
+        self.assertTrue(any("aucune explication pour la partie « Additionner" in e for e in erreurs), erreurs)
+
+    def test_deux_methodes_au_moins(self):
+        a = [explication(1, "Deux fractions sont **égales**"), explication(2, "Erreur à éviter : ajouter"),
+             explication(3, "Même dénominateur : on additionne")]
+        self.assertTrue(any("une seule methode" in e for e in self.verifier(a)))
+
+    def test_methode_majoritaire_avertie(self):
+        a = explications_saines() + [explication(4, "Même dénominateur, erreur", "autocontrole")]
+        a[0]["methode"] = "autocontrole"
+        self.assertEqual(self.verifier(a), [])
+        self.assertTrue(any("prend 3 explications sur 4" in w for w in v.warnings))
+
+    def test_figures(self):
+        a = explications_saines()
+        a[0]["image"] = None
+        a[2]["image"] = "figures/T-HORLOGE"
+        erreurs = self.verifier(a)
+        self.assertTrue(any("A01 : la methode image demande une figure" in e for e in erreurs), erreurs)
+        self.assertTrue(any("A03 : figure de type horloge" in e for e in erreurs), erreurs)
+        v.errors.clear()
+        a[2]["image"] = "figures/INCONNUE"
+        self.assertTrue(any("A03 : figure" in e and "introuvable" in e for e in self.verifier(a)))
+
+    def test_probleme_ouvert(self):
+        a = explications_saines() + [
+            explication(4, "Additionner des fractions (5e)", "probleme_ouvert", reponse="Trois quarts."),
+            explication(5, "Des fractions égales (CE2)", "probleme_ouvert", reponse="Oui."),
+            explication(6, "Même dénominateur, erreur", "probleme_ouvert"),
+        ]
+        a[1]["reponse"] = "Non."
+        erreurs = self.verifier(a)
+        self.assertFalse(any("A04" in e for e in erreurs), erreurs)
+        self.assertTrue(any("A05 : probleme_ouvert seulement en 6e" in e for e in erreurs))
+        self.assertTrue(any("A06 : probleme_ouvert s'ancre sur un titre" in e for e in erreurs))
+        self.assertTrue(any("A06 : probleme_ouvert sans reponse" in e for e in erreurs))
+        self.assertTrue(any("A02 : `reponse` reservee" in e for e in erreurs))
+
+    def test_forme(self):
+        a = explications_saines()
+        a[0]["texte"] = "x" * 400 + r" $\frac{1}{2}$ et $\frac{3}{4}$"  # 400 + 13 affiches : passe
+        a[1]["texte"] = "Un tiret " + chr(0x2014) + " long et un **gras."
+        a[2]["texte"] = "x" * 421
+        erreurs = self.verifier(a)
+        self.assertFalse(any("A01" in e for e in erreurs), erreurs)
+        self.assertTrue(any("A02 : tiret long" in e for e in erreurs))
+        self.assertTrue(any("A02 : $ ou ** non apparies" in e for e in erreurs))
+        self.assertTrue(any("A03 : texte de 421 caracteres affiches" in e for e in erreurs))
+
+    def test_classe_de_la_partie(self):
+        a = explications_saines()
+        a[1]["texte"] = r"Avec $\frac{1}{15}$ et 20 000 billes, le produit en croix ne sert pas ; $\frac{5}{3}$."
+        a[2]["texte"] = r"En 5e, $\frac{1}{7} + \frac{3}{7} = \frac{4}{7}$ et 20 000 billes."
+        erreurs = self.verifier(a)
+        a2 = [e for e in erreurs if "MM-C-09-A02" in e]
+        self.assertTrue(any("denominateur 15" in e for e in a2), a2)
+        self.assertTrue(any("plafond 10000" in e for e in a2))
+        self.assertTrue(any("superieure a 1" in e for e in a2))
+        self.assertTrue(any("produit en croix" in e for e in a2))
+        self.assertFalse(any("MM-C-09-A03" in e for e in erreurs), erreurs)
+
+    def test_egalite_fausse(self):
+        a = explications_saines()
+        a[2]["texte"] = r"$35 \div 5 = 8$ et $x = 3$."
+        erreurs = self.verifier(a)
+        self.assertTrue(any("A03 : egalite ou comparaison fausse « 35 \\div 5 = 8 »" in e for e in erreurs), erreurs)
+        self.assertTrue(any("A03 : formule non recalculee « x = 3 »" in w for w in v.warnings))
+
+    def test_donnees_reprises(self):
+        a = explications_saines()
+        a[2]["texte"] = r"On prend $\frac{3}{8}$ de 64 billes."
+        ex = {"id": "EX-C013-D-01", "skill_id": "C013", "statement": r"Calcule $\frac{6}{16}$ de 64.",
+              "answer": {"value": 24}, "solution_steps": ["."]}
+        self.assertEqual(self.verifier(a, [ex]), [])
+        self.assertTrue(any("A03 : couple" in w and "EX-C013-D-01" in w for w in v.warnings), v.warnings)
+
+
+class Egalites(unittest.TestCase):
+    def test_calculs(self):
+        fausses, illisibles = v.egalites(
+            r"$\frac{1}{2} + \frac{1}{4} = \frac{3}{4}$, $\frac{1+1}{2+2} = \frac{2}{4}$, $0{,}5 = \frac{1}{2}$, "
+            r"$6 \times \frac{7}{10} = \frac{42}{10}$, $\left(\frac{1}{2}\right)^2 < 1$, $4\,302 = 4302$, "
+            r"$\frac{1}{3} \approx 0{,}33$, $\frac{2}{5}$")
+        self.assertEqual((fausses, illisibles), ([], []))
+
+    def test_fausses_et_illisibles(self):
+        fausses, illisibles = v.egalites(r"$\frac{1}{2} + \frac{1}{2} = \frac{2}{4}$ ; $2 > 3$ ; $a = 3$ ; $1 \div 0 = 1$")
+        self.assertEqual(fausses, [r"\frac{1}{2} + \frac{1}{2} = \frac{2}{4}", "2 > 3"])
+        self.assertEqual(illisibles, ["a = 3", r"1 \div 0 = 1"])
+
+    def test_affiche(self):
+        self.assertEqual(v.affiche(r"**Un** $\frac{1}{7} + 0{,}5$"), "Un 1/7 + 0,5")
+
+
+class Methodes(unittest.TestCase):
+    def setUp(self):
+        v.errors.clear()
+
+    def tearDown(self):
+        v.errors.clear()
+
+    def test_exercices_et_defis(self):
+        exos = {"exercises": [
+            exercice("EX-C006-D-01", "C006", "a", level="decouverte", methode="barres"),
+            exercice("EX-C006-D-02", "C006", "a", level="decouverte", methode="barres", image="figures/x"),
+            exercice("EX-C006-D-03", "C006", "a", level="decouverte", methode="probleme_ouvert"),
+            exercice("EX-C013-E-01", "C013", "a", level="entrainement", methode="probleme_ouvert"),
+            exercice("EX-C013-D-01", "C013", "a", level="decouverte", methode="probleme_ouvert"),
+            exercice("EX-C013-D-02", "C013", "a", level="decouverte"),
+        ]}
+        defis = {"flashcards": [
+            {"id": "FC-C006-01", "skill_id": "C006", "methode": "image"},
+            {"id": "FC-C006-02", "skill_id": "C006", "methode": "plusieurs_methodes"},
+            {"id": "FC-C006-03", "skill_id": "C006", "methode": "autocontrole"},
+        ]}
+        v.check_methodes(DAG_A7, exos, defis)
+        fautifs = sorted({m for e in v.errors for m in re.findall(r"(?:EX|FC)-C\d{3}-[\w-]+", e)})
+        self.assertEqual(fautifs, ["EX-C006-D-01", "EX-C006-D-03", "EX-C013-E-01", "FC-C006-01", "FC-C006-02"])
+
+    def test_compteur(self):
+        cartes = {"mindmaps": [{"id": "MM-C-09", "autrement": [explication(1, "x" * 15, "mots")]}, {"id": "MM-C-10"}]}
+        lignes = v.compteur_methodes({"exercises": [{"methode": "variation"}, {}]}, cartes,
+                                     {"flashcards": [{"methode": "mots"}]})
+        self.assertIn("explications : 1 sur 1 carte(s) (MM-C-09 1)", lignes[0])
+        self.assertIn("variation 1", lignes[2])
+        self.assertIn("mots 1", lignes[3])
+
+    def test_schemas(self):
+        # Les trois schemas portent la meme liste fermee que le validateur.
+        from jsonschema import Draft202012Validator
+        for nom, objet in (("exercises", "exercise"), ("flashcards", "flashcard")):
+            schema = json.loads((v.SCHEMA_DIR / f"{nom}.schema.json").read_text(encoding="utf-8"))
+            self.assertEqual(tuple(schema["$defs"][objet]["properties"]["methode"]["enum"]), v.METHODES)
+        schema = json.loads((v.SCHEMA_DIR / "mindmaps.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(tuple(schema["$defs"]["methode"]["enum"]), v.METHODES)
+        carte = {"id": "MM-C-09", "title": "t", "domain": "C", "skill_ids": ["C006"], "school_levels": ["CE2"],
+                 "markdown": "# t", "review_status": "relu_agent", "autrement": explications_saines()}
+        donnees = {"metadata": {"version": "1.0", "total_mindmaps": 1}, "mindmaps": [carte]}
+        self.assertEqual(list(Draft202012Validator(schema).iter_errors(donnees)), [])
+        carte["autrement"][0]["methode"] = "classique"
+        carte["autrement"][1]["id"] = "MM-C-09-1"
+        self.assertEqual(len(list(Draft202012Validator(schema).iter_errors(donnees))), 2)
+
+
+class ModeleBarres(unittest.TestCase):
+    def test_dessin(self):
+        svg = figures.rendre({"type": "modele_barres", "params": {
+            "barres": [{"nom": "Léa", "longueur": 5, "parts": 5, "textes": ["7", None, None, None, None]},
+                       {"nom": "Tom", "longueur": 3, "parts": 3, "coloriees": 3}],
+            "accolades": [{"barre": 0, "de": 3, "a": 5, "texte": "?"}, {"barre": 1, "texte": "18 €", "cote": "bas"}]}})
+        self.assertIn("<title>Modèle en barres : Léa en 5 morceaux ; Tom en 3 morceaux", svg)
+        self.assertIn(">18 €</text>", svg)
+        self.assertIn('viewBox="0 0 360 ', svg)  # lisible a 360 px sans reduction
+        # Longueurs 5 et 3 en 5 et 3 parts : tous les morceaux ont la meme largeur.
+        largeurs = set(re.findall(r'<rect x="[^"]+" y="[^"]+" width="([^"]+)"', svg))
+        self.assertEqual(len(largeurs), 1)
+
+    def test_descriptions_refusees(self):
+        cas = [
+            {"barres": []},
+            {"barres": [{"longueur": 0}]},
+            {"barres": [{"parts": 13}]},
+            {"barres": [{"parts": 2}], "accolades": [{"de": 1, "a": 1, "texte": "?"}]},
+            {"barres": [{"parts": 2}], "accolades": [{"barre": 1, "texte": "?"}]},
+            {"barres": [{"parts": 2}], "accolades": [{"texte": ""}]},
+            {"barres": [{"parts": 4}], "accolades": [{"de": 0, "a": 3, "texte": "a"}, {"de": 2, "a": 4, "texte": "b"}]},
+            {"barres": [{"parts": 2, "textes": ["?"]}]},
+            {"barres": [{"longueur": 1, "parts": 1}, {"longueur": 30, "parts": 1}]},
+        ]
+        for params in cas:
+            with self.assertRaises(figures.FigureInvalide, msg=json.dumps(params)):
+                figures.rendre({"type": "modele_barres", "params": params})
+
+
+class FiguresDesExplications(unittest.TestCase):
+    def test_cartes_avec_figures(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "figures").mkdir()
+            (tmp / "figures" / "T-BARRES.json").write_text(json.dumps(FIG_BARRES), encoding="utf-8")
+            sans = {"id": "MM-C-01", "markdown": "# a"}
+            avec = {"id": "MM-C-02", "markdown": "# b", "autrement": [
+                explication(1, "x" * 15, "barres", image="figures/T-BARRES"), explication(2, "y" * 15)]}
+            sortie = contenu.cartes_avec_figures([sans, avec], tmp)
+            self.assertIs(sortie[0], sans)
+            self.assertTrue(sortie[1]["autrement"][0]["image"].startswith("<svg"))
+            self.assertNotIn("image", sortie[1]["autrement"][1])
+            self.assertEqual(avec["autrement"][0]["image"], "figures/T-BARRES")  # l'original n'est pas touche
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_zones_katex_des_explications(self):
+        a = explication(1, "x" * 15, "probleme_ouvert", reponse="r")
+        zones = v.zones_katex(None, {"mindmaps": [{"id": "MM-C-09", "title": "t", "markdown": "# m",
+                                                   "autrement": [a]}]}, None, None)
+        self.assertEqual([z["lieu"] for z in zones][2:],
+                         ["MM-C-09-A01 titre", "MM-C-09-A01 texte", "MM-C-09-A01 reponse"])
 
 
 if __name__ == "__main__":
