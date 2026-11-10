@@ -1593,7 +1593,12 @@ def valeurs_donnees(texte: str) -> set:
     t = _normalise(texte)
     vals = {Fraction(int(a), int(b)) for a, b in _FRAC_LATEX.findall(t) + _FRAC_PLATE.findall(t) if int(b)}
     reste = _FRAC_PLATE.sub(" ", _FRAC_LATEX.sub(" ", t))
-    vals |= {Fraction(int(n)) for n in re.findall(r"(?<![\d,{])\d+(?![\d,}])", reste) if int(n) > 10}
+    # Un nombre se lit d'un bloc, decimales comprises (« 15,5 », « 15{,}5 ») :
+    # seuls les entiers comptent. Une virgule suivie d'une espace (« 15, 18 »)
+    # est une ponctuation, et 15 reste un entier.
+    for n in re.findall(r"\d+(?:(?:,|\{,\})\d+)?", reste):
+        if n.isdigit() and int(n) > 10:
+            vals.add(Fraction(int(n)))
     return vals
 
 

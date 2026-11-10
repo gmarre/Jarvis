@@ -85,7 +85,8 @@ def main() -> int:
     exos_in = [e for f in fichiers("--exercises") for e in lire(f)]
     mm_in, figs_in, m_exos_in, m_defis_in = lire_cartes(fichiers("--mindmaps"))
     liens_in = [lien for f in fichiers("--links") for lien in lire(f)]
-    if not (skills_in or exos_in or mm_in or liens_in):
+    # Un lot A8 peut ne porter que des etiquettes « methode » (sans carte).
+    if not (skills_in or exos_in or mm_in or liens_in or m_exos_in or m_defis_in):
         print(__doc__)
         return 1
 
