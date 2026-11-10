@@ -189,9 +189,10 @@ function normaliseDuree(compact: string): string {
     // « 1 heure, 15 minutes » : la virgule entre deux unites se lit comme « et ».
     .replace(/(heures?|h|minutes?|mn|min),(?=\d)/g, '$1')
     .replace(/(heures?|h|minutes?|mn|min)et(?=\d)/g, '$1')
-    .replace(/(\d)heures?/g, '$1h')
-    .replace(/(\d)(?:minutes?|mn)/g, '$1min')
-    .replace(/(\d)(?:secondes?|sec)/g, '$1s')
+    // Un mot entier seulement : « 32 secteurs » n'est pas « 32 s » (A12).
+    .replace(/(\d)heures?(?![a-z])/g, '$1h')
+    .replace(/(\d)(?:minutes?|mn)(?![a-z])/g, '$1min')
+    .replace(/(\d)(?:secondes?|sec)(?![a-z])/g, '$1s')
     .replace(/^(\d+)h(\d+)$/, '$1h$2min')
     .replace(/^(\d+)min(\d+)$/, '$1min$2s')
 }

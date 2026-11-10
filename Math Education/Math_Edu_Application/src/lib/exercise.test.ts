@@ -437,6 +437,16 @@ describe('checkAnswer, durees et horaires', () => {
     }
   })
 
+  it('un mot qui commence par sec, min ou heure n est pas une duree (A12)', () => {
+    const secteurs: Exercise = { ...base(), answer: { value: 32, unit: 'secteurs' } }
+    expect(checkAnswer(secteurs, '32 secteurs').isCorrect).toBe(true)
+    expect(checkAnswer(secteurs, '32').isCorrect).toBe(true)
+    const secondes: Exercise = { ...base(), answer: { value: 45, unit: 's' } }
+    for (const saisie of ['45 s', '45 secondes', '45 sec', '45 seconde']) {
+      expect(checkAnswer(secondes, saisie).isCorrect).toBe(true)
+    }
+  })
+
   it('accepte un horaire ecrit avec h, heures ou deux-points', () => {
     const horaire: Exercise = { ...base(), type: 'texte', answer: { value: '14 h 35' } }
     for (const saisie of ['14 h 35', '14h35', '14:35', '14 heures 35', '14 heures et 35 minutes', '14 h 35 min', '14 heures, 35 minutes']) {
