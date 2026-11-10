@@ -113,12 +113,67 @@ export function ConnexionCard({ onDemandeEnvoyee }: { onDemandeEnvoyee: () => vo
       </form>
 
       {motDePasseActif === true && <MotDePasseForm />}
-      {motDePasseActif === false && (
-        <p className="mt-5 border-t border-divider pt-4 text-[12px] leading-relaxed text-ink-subtle">
-          Tu te connectes avec Google : ton mot de passe se gère dans ton compte Google.
-        </p>
-      )}
+      {motDePasseActif === false && <CreerMotDePasseForm onCree={() => setMotDePasseActif(true)} />}
     </Card>
+  )
+}
+
+/**
+ * Compte cree avec Google : l'application Android ne peut pas s'y connecter
+ * (Google refuse la vue web). Poser un mot de passe ici permet de se connecter
+ * sur le telephone avec son adresse et ce mot de passe (10 novembre 2026).
+ */
+function CreerMotDePasseForm({ onCree }: { onCree: () => void }) {
+  const { creerMotDePasse } = useAuthenticatedSession()
+  const [nouveau, setNouveau] = useState('')
+  const [confirmation, setConfirmation] = useState('')
+  const [erreurs, setErreurs] = useState<{ motDePasse?: string; confirmation?: string }>({})
+  const [retour, setRetour] = useState<Retour>(null)
+  const [pending, setPending] = useState(false)
+
+  const soumettre = (event: FormEvent) => {
+    event.preventDefault()
+    const suivantes = verifierMotDePasse(nouveau, confirmation)
+    setErreurs(suivantes)
+    if (Object.keys(suivantes).length > 0) return
+    setRetour(null)
+    setPending(true)
+    creerMotDePasse(nouveau)
+      .then(() => {
+        setRetour({ ton: 'mastered', texte: 'Mot de passe créé : sur le téléphone, connecte-toi avec ton adresse et ce mot de passe.' })
+        setNouveau('')
+        setConfirmation('')
+        window.setTimeout(onCree, 4000)
+      })
+      .catch((cause: unknown) =>
+        setRetour({ ton: 'progress', texte: cause instanceof Error ? cause.message : 'La création a échoué.' }),
+      )
+      .finally(() => setPending(false))
+  }
+
+  return (
+    <form onSubmit={soumettre} noValidate className="mt-5 flex flex-col gap-3 border-t border-divider pt-4">
+      <p className="text-[12.5px] leading-relaxed text-ink-subtle">
+        Tu te connectes avec Google. L’application du téléphone ne peut pas utiliser Google : crée un mot de passe
+        pour t’y connecter avec ton adresse. Google continue de marcher ici.
+      </p>
+      <Field label="Mot de passe" htmlFor="c-cree" hint="8 caractères minimum." error={erreurs.motDePasse}>
+        <TextInput id="c-cree" type="password" autoComplete="new-password" value={nouveau} onChange={(e) => setNouveau(e.target.value)} />
+      </Field>
+      <Field label="Confirme le mot de passe" htmlFor="c-cree-confirmation" error={erreurs.confirmation}>
+        <TextInput
+          id="c-cree-confirmation"
+          type="password"
+          autoComplete="new-password"
+          value={confirmation}
+          onChange={(e) => setConfirmation(e.target.value)}
+        />
+      </Field>
+      {retour && <Notice tone={retour.ton}>{retour.texte}</Notice>}
+      <Button type="submit" variant="secondary" disabled={pending}>
+        {pending ? 'Un instant…' : 'Créer un mot de passe'}
+      </Button>
+    </form>
   )
 }
 

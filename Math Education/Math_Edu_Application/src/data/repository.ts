@@ -302,6 +302,11 @@ export interface DataRepository {
    */
   changerMotDePasse(ancien: string, nouveau: string): Promise<void>
   /**
+   * Compte cree avec Google, sans mot de passe : en pose un, pour se connecter
+   * aussi dans l'application Android, ou Google refuse la vue web.
+   */
+  creerMotDePasse(nouveau: string): Promise<void>
+  /**
    * Majeur seulement : demande le changement d'adresse a Supabase Auth, qui
    * envoie un lien de confirmation a la nouvelle adresse. Rien ne change avant
    * le clic. Un mineur passe par demanderModification.

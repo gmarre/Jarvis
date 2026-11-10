@@ -470,6 +470,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     (ancien: string, nouveau: string) => repository.changerMotDePasse(ancien, nouveau),
     [],
   )
+  const creerMotDePasse = useCallback((nouveau: string) => repository.creerMotDePasse(nouveau), [])
   const changerEmail = useCallback(async (nouvelEmail: string) => {
     await repository.changerEmail(nouvelEmail)
     // Le mock change l'adresse tout de suite ; Supabase attend le clic sur le
@@ -559,6 +560,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       noterControle,
       aUnMotDePasse,
       changerMotDePasse,
+      creerMotDePasse,
       changerEmail,
       demanderConsentement,
       demanderModification,
@@ -596,6 +598,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       noterControle,
       aUnMotDePasse,
       changerMotDePasse,
+      creerMotDePasse,
       changerEmail,
       demanderConsentement,
       demanderModification,

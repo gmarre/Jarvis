@@ -153,6 +153,7 @@ export interface SessionValue {
 
   aUnMotDePasse: () => Promise<boolean>
   changerMotDePasse: (ancien: string, nouveau: string) => Promise<void>
+  creerMotDePasse: (nouveau: string) => Promise<void>
   changerEmail: (nouvelEmail: string) => Promise<void>
   demanderConsentement: () => Promise<{ envoye_a: string }>
   demanderModification: (champ: ChampModifiable, valeur: string) => Promise<{ envoye_a: string }>

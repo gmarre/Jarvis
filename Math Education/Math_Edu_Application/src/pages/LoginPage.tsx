@@ -194,6 +194,14 @@ export default function LoginPage() {
             </button>
           </p>
 
+          {/* Un compte cree avec Google n'a pas de mot de passe : il en pose un
+              dans Profil, sur ordinateur (10 novembre 2026). */}
+          {Capacitor.isNativePlatform() && mode !== 'inscription' && (
+            <p className="mt-3 text-center text-[12.5px] leading-relaxed text-ink-subtle">
+              Compte créé avec Google ? Sur ordinateur, dans Profil, crée d’abord un mot de passe.
+            </p>
+          )}
+
           {/* Google refuse la connexion dans la vue web de l'application
               Android : le bouton y echouait toujours. Il revient avec la
               connexion native (bloc D). Regle 1 : pas de bouton qui ne marche pas. */}

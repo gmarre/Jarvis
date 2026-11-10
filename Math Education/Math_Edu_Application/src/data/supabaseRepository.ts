@@ -1012,6 +1012,15 @@ export const supabaseRepository: DataRepository = {
     if (error) throw new RepositoryError(messageAuth(error, 'modification'), error, true)
   },
 
+  async creerMotDePasse(nouveau) {
+    const db = requireSupabase()
+    // Seulement pour un compte qui n'a pas encore de mot de passe : sinon,
+    // changerMotDePasse, qui verifie l'ancien.
+    if (await this.aUnMotDePasse()) throw new RepositoryError('Ce compte a déjà un mot de passe.', undefined, true)
+    const { error } = await db.auth.updateUser({ password: nouveau })
+    if (error) throw new RepositoryError(messageAuth(error, 'modification'), error, true)
+  },
+
   async changerEmail(nouvelEmail) {
     const db = requireSupabase()
     const { error } = await db.auth.updateUser(

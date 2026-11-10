@@ -617,6 +617,12 @@ export const mockRepository: DataRepository = {
     await wait(undefined)
   },
 
+  async creerMotDePasse(nouveau) {
+    exigerSession()
+    if (!nouveau) throw new RepositoryError('Mot de passe manquant', undefined, true)
+    await wait(undefined)
+  },
+
   async changerEmail(nouvelEmail) {
     const session = exigerSession()
     if (estMineur(session.profile.date_naissance)) {
