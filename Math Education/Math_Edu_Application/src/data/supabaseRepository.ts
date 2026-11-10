@@ -18,6 +18,7 @@ import { emptyProgress, type ProgressMap } from '@/lib/dag'
 import { jourLocal } from '@/lib/devoirs'
 import type { DefiProgressMap } from '@/lib/defis'
 import type { Correction } from '@/lib/exercise'
+import type { SujetAttempt, SujetPublic, SujetRendu, SujetResume } from '@/lib/sujet'
 import type { SchoolLevel } from '@/types/content'
 import { skills } from '@/content'
 import { assurerContenu, chargerContenuSupabase } from '@/content/chargement'
@@ -664,6 +665,59 @@ export const supabaseRepository: DataRepository = {
       rappelAvance: progression.rappelAvance ?? false,
       tentative,
     }
+  },
+
+  async getSujets() {
+    const db = requireSupabase()
+    const { data, error } = await db
+      .from('content_sujets')
+      .select('id, examen, serie, nature, school_level, titre, duree_min, calculatrice, parties, total_points, inspire_de')
+      .order('id')
+    if (error) {
+      // Avant 0045, pas de sujet : la liste est vide, sans erreur.
+      if (['42P01', 'PGRST205'].includes(error.code)) return []
+      throw erreur('Lecture des sujets', error)
+    }
+    return (data ?? []) as SujetResume[]
+  },
+
+  async getSujet(id) {
+    const db = requireSupabase()
+    const { data, error } = await db.from('content_sujets').select('*').eq('id', id).maybeSingle()
+    if (error) {
+      if (['42P01', 'PGRST205'].includes(error.code)) return null
+      throw erreur('Lecture du sujet', error)
+    }
+    return (data ?? null) as SujetPublic | null
+  },
+
+  async getMesPassagesSujets() {
+    const db = requireSupabase()
+    const { data, error } = await db.from('sujet_attempts').select('*').order('created_at', { ascending: false })
+    if (error) {
+      if (['42P01', 'PGRST205'].includes(error.code)) return []
+      throw erreur('Lecture des passages de sujets', error)
+    }
+    return (data ?? []) as SujetAttempt[]
+  },
+
+  async rendreSujet(sujetId, mode, exercice, reponses, dureeS) {
+    return appelerCorrection<SujetRendu>('rendre-sujet', {
+      sujet_id: sujetId,
+      mode,
+      ...(exercice ? { exercice } : {}),
+      reponses,
+      duree_s: dureeS,
+    })
+  },
+
+  async autoEvaluerSujet(passageId, coches) {
+    const r = await appelerCorrection<{ passage: SujetAttempt }>('rendre-sujet', {
+      action: 'auto_evaluation',
+      passage_id: passageId,
+      coches,
+    })
+    return r.passage
   },
 
   async rendreSuper(sx, reponses, dureeS) {

@@ -20,6 +20,7 @@ import type { DefiProgressMap } from '@/lib/defis'
 import type { Correction } from '@/lib/exercise'
 import type { IssueControle } from '@/lib/maitrise'
 import type { SuperExercise } from '@/types/content'
+import type { SujetAttempt, SujetPublic, SujetRendu, SujetResume } from '@/lib/sujet'
 import type {
   AvailabilitySlot,
   Booking,
@@ -216,6 +217,28 @@ export interface DataRepository {
    * competence porteuse.
    */
   rendreSuper(sx: SuperExercise, reponses: Record<string, string>, dureeS: number): Promise<SuperRendu>
+
+  // --- Sujets d'examen (A12, migration 0045) ------------------------------
+
+  /** Les sujets publies, sans leurs exercices (liste de /annales). */
+  getSujets(): Promise<SujetResume[]>
+  /** Un sujet, partie lisible seulement : ni reponse, ni corrige, ni grille. */
+  getSujet(id: string): Promise<SujetPublic | null>
+  /** Les passages de l'eleve connecte, du plus recent au plus ancien. */
+  getMesPassagesSujets(): Promise<SujetAttempt[]>
+  /**
+   * Copie rendue : le serveur corrige chaque etape, compte les points et
+   * renvoie corriges et grilles. Un sujet ne change aucun niveau.
+   */
+  rendreSujet(
+    sujetId: string,
+    mode: 'epreuve' | 'guide',
+    exercice: string | null,
+    reponses: Record<string, string>,
+    dureeS: number,
+  ): Promise<SujetRendu>
+  /** Auto-evaluation face au corrige, une seule fois par passage. */
+  autoEvaluerSujet(passageId: string, coches: Record<string, boolean>): Promise<SujetAttempt>
 
   // --- Mutations, une par intention --------------------------------------
 

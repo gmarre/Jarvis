@@ -24,6 +24,15 @@ import { newId } from '@/lib/id'
 import { getSuperForSkill, skills } from '@/content'
 import { assurerContenu, chargerContenuLocal, versContenuPublic } from '@/content/chargement'
 import { checkAnswer, type Correction } from '@/lib/exercise'
+import {
+  bilanSujet,
+  clesDesQuestions,
+  etapesDuSujet,
+  pointsAutoEvalues,
+  versSujetPublic,
+  type SujetAttempt,
+  type SujetComplet,
+} from '@/lib/sujet'
 import { MINIMUM_AGE_WITHOUT_CONSENT, ageFrom, estMineur } from '@/lib/age'
 import { verifierValeur } from '../../supabase/functions/_shared/accord'
 import { idQuestionSuper, type Exercise } from '@/types/content'
@@ -267,6 +276,19 @@ function recalculerPlaces(slots: AvailabilitySlot[], bookings: Booking[]): Avail
   }))
 }
 
+// Sujets d'examen en demonstration (A12) : forme complete, exportee par
+// `scripts/contenu.py export-app`, chargee a la premiere demande.
+let sujetsDemo: SujetComplet[] | null = null
+let passagesSujetsMock: SujetAttempt[] = []
+
+async function chargerSujets(): Promise<SujetComplet[]> {
+  if (!sujetsDemo) {
+    const m = await import('@/content/sujets.json')
+    sujetsDemo = (m.default as unknown as { sujets: SujetComplet[] }).sujets
+  }
+  return sujetsDemo
+}
+
 export const mockRepository: DataRepository = {
   async getSession() {
     await contenu()
@@ -425,6 +447,80 @@ export const mockRepository: DataRepository = {
       rappelAvance: r.rappelAvance,
       tentative,
     }
+  },
+
+  async getSujets() {
+    return wait(
+      (await chargerSujets()).map(({ id, examen, serie, nature, school_level, titre, duree_min, calculatrice, parties, total_points, inspire_de }) => ({
+        id, examen, serie, nature, school_level, titre, duree_min, calculatrice, parties, total_points, inspire_de,
+      })),
+    )
+  },
+
+  async getSujet(id) {
+    const s = (await chargerSujets()).find((x) => x.id === id)
+    return wait(s ? versSujetPublic(s) : null)
+  },
+
+  async getMesPassagesSujets() {
+    exigerSession()
+    return wait(passagesSujetsMock)
+  },
+
+  // Demonstration : le calcul de `rendre-sujet`.
+  async rendreSujet(sujetId, mode, exercice, reponses, dureeS) {
+    exigerSession()
+    const complet = (await chargerSujets()).find((x) => x.id === sujetId)
+    if (!complet) throw new RepositoryError('Sujet inconnu', undefined, true)
+    const etapes = etapesDuSujet(versSujetPublic(complet).exercices, mode === 'guide' ? exercice : null)
+    const sources = new Map(complet.exercices.flatMap((ex) => ex.questions.flatMap((q) => q.etapes)).map((e) => [e.key, e]))
+    const corrections: Record<string, Correction> = {}
+    for (const { etape } of etapes) {
+      const source = sources.get(etape.key)
+      if (!source) throw new RepositoryError(`Étape inconnue : ${etape.key}`)
+      corrections[etape.key] = checkAnswer(source as unknown as Exercise, reponses[etape.key] ?? '')
+    }
+    const bilan = bilanSujet(etapes, (k) => corrections[k]?.isCorrect === true)
+    const questions = clesDesQuestions(complet).filter((q) => mode !== 'guide' || q.exercice === exercice)
+    const passage: SujetAttempt = {
+      id: newId(),
+      sujet_id: sujetId,
+      mode,
+      exercice: mode === 'guide' ? exercice : null,
+      points_corriges: bilan.points,
+      total_corriges: bilan.total,
+      points_auto: 0,
+      total_auto: questions.reduce((n, q) => n + q.grille.reduce((m, c) => m + c.points, 0), 0),
+      auto_evaluation: null,
+      auto_le: null,
+      reponses: Object.fromEntries(
+        etapes.map(({ etape }) => [etape.key, { reponse: reponses[etape.key] ?? '', juste: corrections[etape.key].isCorrect }]),
+      ),
+      bilan: bilan.parCompetence,
+      duree_s: Math.max(0, Math.round(dureeS)),
+      created_at: new Date().toISOString(),
+    }
+    passagesSujetsMock = [passage, ...passagesSujetsMock]
+    return wait({ corrections, bilan, questions, passage })
+  },
+
+  async autoEvaluerSujet(passageId, coches) {
+    exigerSession()
+    const p = passagesSujetsMock.find((x) => x.id === passageId)
+    if (!p) throw new RepositoryError('Passage introuvable', undefined, true)
+    if (p.auto_le) throw new RepositoryError('Ton auto-évaluation est déjà enregistrée.', undefined, true)
+    const complet = (await chargerSujets()).find((x) => x.id === p.sujet_id)
+    if (!complet) throw new RepositoryError('Sujet inconnu', undefined, true)
+    const auto = pointsAutoEvalues(clesDesQuestions(complet), coches, p.exercice)
+    const maj: SujetAttempt = {
+      ...p,
+      points_auto: auto.points,
+      total_auto: auto.total,
+      auto_evaluation: auto.retenues,
+      auto_le: new Date().toISOString(),
+    }
+    passagesSujetsMock = passagesSujetsMock.map((x) => (x.id === passageId ? maj : x))
+    return wait(maj)
   },
 
   // Demonstration : le calcul de `rendre-super`.
