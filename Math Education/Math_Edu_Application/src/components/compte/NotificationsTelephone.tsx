@@ -83,13 +83,13 @@ export function NotificationsTelephone({ pourParent, rappelAccepte }: Props) {
 
   return (
     <div className="mt-4 border-t border-divider pt-4">
-      <p className="mb-1 text-[12.5px] font-semibold text-ink-soft">Notifications sur ce téléphone</p>
-      <p className="mb-3 text-[11.5px] leading-relaxed text-ink-subtle">
+      <p className="mb-1 text-[14px] font-semibold text-ink-soft">Notifications sur ce téléphone</p>
+      <p className="mb-3 text-[12px] leading-relaxed text-ink-subtle">
         Une notification tes jours de travail et les jours de contrôle, au plus une par jour, jamais la nuit.
       </p>
 
       {bloque ? (
-        <p className="text-[11.5px] text-ink-faint">
+        <p className="text-[12px] text-ink-faint">
           Ton parent doit d’abord accepter les rappels (ci-dessus) ; tu pourras ensuite les recevoir ici.
         </p>
       ) : (
@@ -106,7 +106,7 @@ export function NotificationsTelephone({ pourParent, rappelAccepte }: Props) {
               />
             </Field>
           )}
-          {activees && <p className="mb-3 text-[12.5px] font-medium text-mastered-700">Activées, à {heure}.</p>}
+          {activees && <p className="mb-3 text-[14px] font-medium text-mastered-700">Activées, à {heure}.</p>}
           <div className="mt-3">
             {activees ? (
               <Button size="sm" variant="secondary" disabled={enCours} onClick={() => void desactiver()}>

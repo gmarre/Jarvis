@@ -34,15 +34,15 @@ function ContenuJour({ s, grand }: { s: SeancePlanning | JourDeSemaine; grand?: 
   const faite = s.type === 'faite' || s.type === 'aujourdhui_faite'
   return (
     <>
-      <span className={cn('font-medium leading-none', grand ? 'text-[12px]' : 'text-[11px]')}>{s.jourCourt}</span>
+      <span className={cn('font-medium leading-none', grand ? 'text-[12px]' : 'text-[12px]')}>{s.jourCourt}</span>
       <span className={cn('font-bold leading-tight', grand ? 'text-[16px]' : 'text-[15px]')}>{s.numero}</span>
       {faite && <IconStreak size={grand ? 15 : 14} className="text-flamme" />}
-      {s.type === 'manquee' && <span className="text-[11px] leading-none">raté</span>}
+      {s.type === 'manquee' && <span className="text-[12px] leading-none">raté</span>}
       {(s.type === 'avenir' || s.type === 'aujourdhui') && s.minutes && (
-        <span className="text-[11px] font-semibold leading-none">{s.minutes} min</span>
+        <span className="text-[12px] font-semibold leading-none">{s.minutes} min</span>
       )}
-      {s.type === 'controle' && <span className="text-[11px] font-semibold leading-none">{grand ? 'Contrôle' : '◎'}</span>}
-      {s.type === 'repos' && <span className="text-[11px] leading-none">repos</span>}
+      {s.type === 'controle' && <span className="text-[12px] font-semibold leading-none">{grand ? 'Contrôle' : '◎'}</span>}
+      {s.type === 'repos' && <span className="text-[12px] leading-none">repos</span>}
     </>
   )
 }
@@ -153,7 +153,7 @@ export function PlanningSemaines({
           </div>
         </div>
       ))}
-      <p className="text-[13px] leading-[18px] text-ink-muted" aria-live="polite">
+      <p className="text-[14px] leading-[18px] text-ink-muted" aria-live="polite">
         {detail}
       </p>
     </section>
@@ -214,7 +214,7 @@ export function BandeauRevision({
       <h2 className={cn('font-display font-semibold text-ink', grand ? 'text-[26px] leading-8' : 'text-[21px] leading-[26px]')}>
         {b.titre}
       </h2>
-      <p className={cn('text-ink-muted', grand ? 'text-[14px] leading-5' : 'text-[13px] leading-[18px]')}>{b.sous}</p>
+      <p className={cn('text-ink-muted', grand ? 'text-[14px] leading-5' : 'text-[14px] leading-[18px]')}>{b.sous}</p>
       {b.etapesTexte && (
         <div className={cn('flex flex-col gap-1.5', grand && 'max-w-[420px]')}>
           <span className="text-[12px] font-medium text-ink-soft">{b.etapesTexte}</span>
@@ -227,7 +227,7 @@ export function BandeauRevision({
           )}
         </div>
       )}
-      {b.note && <p className="rounded-[10px] bg-muted px-2.5 py-1.5 text-[13px] leading-[18px] text-ink">{b.note}</p>}
+      {b.note && <p className="rounded-[10px] bg-muted px-2.5 py-1.5 text-[14px] leading-[18px] text-ink">{b.note}</p>}
       <div className="mt-0.5 flex gap-2">
         <Link
           to="/comprendre"
@@ -253,7 +253,7 @@ export function BandeauRevision({
       {b.ajoutControle && (
         <Link
           to="/parcours?onglet=controle&nouveau=1"
-          className="flex h-11 items-center justify-between border-t border-divider pt-1 text-[13px] font-medium text-accent-700"
+          className="flex h-11 items-center justify-between border-t border-divider pt-1 text-[14px] font-medium text-accent-700"
         >
           Un contrôle bientôt ? Ajoute-le
           <IconChevronRight size={16} />
@@ -354,9 +354,9 @@ export function CheminCompact({ titre, marches }: { titre: string; marches: Marc
               <div className="flex min-w-0 flex-1 flex-col gap-0.5 pb-3.5">
                 <div className="flex flex-wrap items-baseline gap-1.5">
                   <span className="text-[14px] font-semibold text-ink">{m.nom}</span>
-                  <span className={cn('rounded-full px-1.5 text-[11px] font-semibold', s.pastille)}>{s.texte}</span>
+                  <span className={cn('rounded-full px-1.5 text-[12px] font-semibold', s.pastille)}>{s.texte}</span>
                 </div>
-                <span className="text-[13px] leading-[18px] text-ink-muted">{m.pourquoi}</span>
+                <span className="text-[14px] leading-[18px] text-ink-muted">{m.pourquoi}</span>
               </div>
             </li>
           )

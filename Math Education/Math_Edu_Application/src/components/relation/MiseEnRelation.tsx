@@ -32,7 +32,7 @@ export function PastillesDomaines({ ids, forts = [], className }: { ids: string[
         <li
           key={id}
           className={cn(
-            'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-semibold',
+            'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-semibold',
             forts.includes(id) ? 'border-accent-200 bg-accent-50 text-accent-700' : 'border-divider bg-canvas text-ink-muted',
           )}
         >
@@ -74,7 +74,7 @@ export function VisibiliteProfs({ onDemandeEnvoyee }: { onDemandeEnvoyee: () => 
   return (
     <div className="py-1">
       <Toggle label="Visible des professeurs" checked={profile.visible_profs} onChange={(v) => void changer(v)} />
-      <p className="mt-1 text-[11.5px] leading-relaxed text-ink-subtle">
+      <p className="mt-1 text-[12px] leading-relaxed text-ink-subtle">
         Les professeurs vérifiés voient ton prénom, ta classe et tes domaines à travailler, jamais ton nom ni ta
         photo, et peuvent te proposer un suivi que tu restes libre d’accepter.
         {!seul && !profile.visible_profs && ' Avant 15 ans, ton parent donne son accord.'}

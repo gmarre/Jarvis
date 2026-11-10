@@ -89,7 +89,7 @@ export default function TeacherAgendaPage() {
           <div className="flex flex-col gap-6">
             {jours.map(({ jour, slots }) => (
               <section key={jour.toISOString()}>
-                <h2 className="mb-2.5 text-[13px] font-semibold text-ink">
+                <h2 className="mb-2.5 text-[14px] font-semibold text-ink">
                   {formatWeekday(jour.toISOString())} {formatDateShort(jour.toISOString())}
                 </h2>
                 <div className="flex flex-col gap-3">
@@ -167,7 +167,7 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
       {inscrits && inscrits.length > 0 && (
         <ul className="mt-3 flex flex-col gap-1.5">
           {inscrits.map((i) => (
-            <li key={i.eleve_id} className="flex flex-wrap items-center gap-2 text-[12.5px] text-ink-soft">
+            <li key={i.eleve_id} className="flex flex-wrap items-center gap-2 text-[14px] text-ink-soft">
               <span className="font-semibold">{i.prenom || 'Élève'}</span>
               {i.skill_id && <span className="text-ink-faint">· {getSkill(i.skill_id)?.label ?? i.skill_id}</span>}
               {i.partage ? (
@@ -175,7 +175,7 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
                   Voir son graphe
                 </Link>
               ) : (
-                <span className="text-[11.5px] text-ink-faint">progression non partagée</span>
+                <span className="text-[12px] text-ink-faint">progression non partagée</span>
               )}
             </li>
           ))}
@@ -193,7 +193,7 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
             href={lien}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex min-h-[44px] items-center rounded-xl bg-accent px-4 text-[13px] font-semibold text-on-accent hover:bg-accent-600"
+            className="inline-flex min-h-[44px] items-center rounded-xl bg-accent px-4 text-[14px] font-semibold text-on-accent hover:bg-accent-600"
           >
             Ouvrir la visio
           </a>
@@ -208,9 +208,9 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
       {suggestions && (
         <div className="mt-3 rounded-xl border border-divider bg-canvas p-3">
           {suggestions.length === 0 ? (
-            <p className="text-[12.5px] text-ink-subtle">Aucune lacune commune : les élèves sont prêts pour ces compétences.</p>
+            <p className="text-[14px] text-ink-subtle">Aucune lacune commune : les élèves sont prêts pour ces compétences.</p>
           ) : (
-            <ul className="flex flex-col gap-1.5 text-[12.5px] text-ink-soft">
+            <ul className="flex flex-col gap-1.5 text-[14px] text-ink-soft">
               {suggestions.map((s) => (
                 <li key={s.skillId}>
                   <span className="font-semibold">{getSkill(s.skillId)?.label ?? s.skillId}</span>{' '}

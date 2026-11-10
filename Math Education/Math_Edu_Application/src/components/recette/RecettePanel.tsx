@@ -72,7 +72,7 @@ export function RecettePanel({
         <span className="text-[12px] font-semibold uppercase tracking-wide text-ink-subtle">
           Recette
         </span>
-        <span className="font-mono text-[11.5px] text-ink-faint">{itemId}</span>
+        <span className="font-mono text-[12px] text-ink-faint">{itemId}</span>
         {existant ? (
           <Badge tone={existant.verdict === 'accepte' ? 'mastered' : 'wrong'} className="ml-auto">
             {LIBELLES[existant.verdict]}
@@ -101,7 +101,7 @@ export function RecettePanel({
             rows={3}
             onChange={(event) => setCommentaire(event.target.value)}
             placeholder="Ex. : la réponse attendue est fausse, l'énoncé est ambigu, trop difficile pour le CE1…"
-            className="w-full rounded-xl border border-line bg-surface p-3 text-[13px] text-ink focus:border-accent focus:shadow-focus focus:outline-none"
+            className="w-full rounded-xl border border-line bg-surface p-3 text-[14px] text-ink focus:border-accent focus:shadow-focus focus:outline-none"
           />
         </div>
       )}

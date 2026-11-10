@@ -45,7 +45,7 @@ export default function FichePage() {
       <div className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-divider bg-surface px-4 py-3 print:hidden sm:px-6">
         <Link
           to={`/cartes/${carte.id}`}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] px-2 text-[13px] font-semibold text-ink-muted hover:bg-muted"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] px-2 text-[14px] font-semibold text-ink-muted hover:bg-muted"
         >
           <IconArrowLeft size={16} />
           Retour à la carte
@@ -53,7 +53,7 @@ export default function FichePage() {
         <div className="flex-1" />
         {impressionPossible() && <Button onClick={() => void lancer()}>Imprimer ou enregistrer en PDF</Button>}
         {erreur && (
-          <p role="alert" className="w-full text-[12.5px] font-semibold text-wrong-600">
+          <p role="alert" className="w-full text-[14px] font-semibold text-wrong-600">
             {erreur}
           </p>
         )}
@@ -61,9 +61,9 @@ export default function FichePage() {
 
       <article className="fiche mx-auto max-w-[800px] bg-surface px-6 py-8 text-ink sm:my-6 sm:rounded-panel sm:border sm:border-line sm:px-10 print:my-0 print:max-w-none print:border-0 print:p-0">
         <header className="mb-6 border-b-2 border-ink pb-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-accent">Racine · fiche de révision</p>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-accent">Racine · fiche de révision</p>
           <h1 className="mt-1 font-display text-[26px] font-medium leading-tight">{carte.title}</h1>
-          <p className="mt-1 text-[12.5px] text-ink-subtle">
+          <p className="mt-1 text-[14px] text-ink-subtle">
             {carte.school_levels.map((niveau, i) => (
               <span key={niveau}>
                 {i > 0 && ' · '}
@@ -87,10 +87,10 @@ export default function FichePage() {
             </p>
             {avecDefis.map((s) => (
               <div key={s.id} className="mb-5 break-inside-avoid-page">
-                <h3 className="mb-2 text-[13.5px] font-semibold">{s.label}</h3>
-                <table className="w-full border-collapse text-[12.5px] leading-relaxed">
+                <h3 className="mb-2 text-[14px] font-semibold">{s.label}</h3>
+                <table className="w-full border-collapse text-[14px] leading-relaxed">
                   <thead>
-                    <tr className="text-left text-[10.5px] uppercase tracking-[0.06em] text-ink-faint">
+                    <tr className="text-left text-[12px] uppercase tracking-[0.06em] text-ink-faint">
                       <th className="w-1/2 border-b border-line pb-1.5 pr-3 font-semibold">Question</th>
                       <th className="w-1/2 border-b border-line pb-1.5 pl-3 font-semibold">Réponse</th>
                     </tr>
@@ -113,7 +113,7 @@ export default function FichePage() {
           </section>
         )}
 
-        <footer className="mt-8 border-t border-line pt-3 text-[10.5px] text-ink-faint">
+        <footer className="mt-8 border-t border-line pt-3 text-[12px] text-ink-faint">
           Fiche Racine du {DATE.format(new Date())} · {carte.id}
         </footer>
       </article>
@@ -134,7 +134,7 @@ function Plan({ noeuds, profondeur }: { noeuds: IPureNode[]; profondeur: number 
           <span
             className={cn(
               'block',
-              profondeur === 0 ? 'text-[14px] font-semibold' : 'text-[12.5px] leading-relaxed text-ink-soft',
+              profondeur === 0 ? 'text-[14px] font-semibold' : 'text-[14px] leading-relaxed text-ink-soft',
               profondeur > 0 && "before:mr-1.5 before:text-ink-faint before:content-['•']",
             )}
             // Echappe par renderInlineHtml : aucune balise du contenu n'est interpretee.

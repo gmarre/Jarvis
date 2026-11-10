@@ -22,7 +22,7 @@ export function RevueTest({ questions }: { questions: QuestionRevue[] }) {
   return (
     <Card className="mb-7 text-left">
       <CardTitle>Revoir tes réponses</CardTitle>
-      <p className="mb-4 text-[13px] leading-relaxed text-ink-subtle">
+      <p className="mb-4 text-[14px] leading-relaxed text-ink-subtle">
         {justes} réponse{justes > 1 ? 's' : ''} juste{justes > 1 ? 's' : ''} sur {questions.length}.
         Le test ne note rien : chaque erreur a seulement montré par où commencer.
       </p>
@@ -53,7 +53,7 @@ function QuestionDetail({ numero, question }: { numero: number; question: Questi
         >
           {juste ? <IconCheck size={15} /> : <IconClose size={15} />}
         </span>
-        <span className="min-w-0 flex-1 text-[13.5px] font-semibold leading-snug text-ink">
+        <span className="min-w-0 flex-1 text-[14px] font-semibold leading-snug text-ink">
           Question {numero}
           <span className="ml-2 font-medium text-ink-subtle">
             {juste ? 'juste' : reponse === null ? 'passée' : 'à revoir'}
@@ -65,7 +65,7 @@ function QuestionDetail({ numero, question }: { numero: number; question: Questi
         <RichText className="text-[14px] leading-relaxed text-ink">{exercise.statement}</RichText>
         <ExerciseFigure image={exercise.image} className="mt-3" />
 
-        <dl className="mt-3 grid gap-1.5 text-[13px] leading-relaxed">
+        <dl className="mt-3 grid gap-1.5 text-[14px] leading-relaxed">
           <div>
             <dt className="inline font-semibold text-ink-muted">Ta réponse : </dt>
             <dd className="inline text-ink">
@@ -87,22 +87,22 @@ function QuestionDetail({ numero, question }: { numero: number; question: Questi
         </dl>
 
         {correction?.misconception && reponse !== null && !juste && (
-          <RichText className="mt-2 text-[12.5px] leading-relaxed text-progress-900/80">{correction.misconception}</RichText>
+          <RichText className="mt-2 text-[14px] leading-relaxed text-progress-900/80">{correction.misconception}</RichText>
         )}
 
         {correction ? (
           <ol className="mt-3 flex flex-col gap-2">
             {correction.solutionSteps.map((step, i) => (
               <li key={i} className="flex gap-3">
-                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-muted text-[11px] font-semibold text-ink-muted">
+                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-muted text-[12px] font-semibold text-ink-muted">
                   {i + 1}
                 </span>
-                <RichText className="text-[13px] leading-relaxed text-ink-muted">{step}</RichText>
+                <RichText className="text-[14px] leading-relaxed text-ink-muted">{step}</RichText>
               </li>
             ))}
           </ol>
         ) : (
-          <p className="mt-3 text-[12.5px] text-ink-subtle">
+          <p className="mt-3 text-[14px] text-ink-subtle">
             Le corrigé n'a pas pu être chargé. Tu retrouveras cet exercice dans ton parcours.
           </p>
         )}

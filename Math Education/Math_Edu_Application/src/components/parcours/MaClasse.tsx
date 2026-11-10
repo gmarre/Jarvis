@@ -42,7 +42,7 @@ export function MaClasse({ progress, classe, onOuvrirGraphe, className }: MaClas
   if (parDomaine.length === 0) {
     return (
       <Card tone="flat" className={className}>
-        <p className="text-[13px] leading-relaxed text-ink-subtle">
+        <p className="text-[14px] leading-relaxed text-ink-subtle">
           Le contenu de <Level value={classe} /> n'est pas encore écrit. Ton parcours s'appuie sur les classes
           précédentes.
         </p>
@@ -76,7 +76,7 @@ export function MaClasse({ progress, classe, onOuvrirGraphe, className }: MaClas
               <ListeCompetences titre="À travailler" competences={aTravailler} progress={progress} ton="travail" />
             )}
             {anterieures > 0 && (
-              <p className="mt-3 text-[11.5px] leading-relaxed text-ink-faint">
+              <p className="mt-3 text-[12px] leading-relaxed text-ink-faint">
                 Et {anterieures} compétence{anterieures > 1 ? 's' : ''} des classes précédentes à reprendre d'abord.
               </p>
             )}
@@ -109,7 +109,7 @@ function ListeCompetences({
   const visibles = deplie ? competences : competences.slice(0, VISIBLES)
   return (
     <div className="mb-3">
-      <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-ink-faint">{titre}</p>
+      <p className="mb-1.5 text-[12px] font-semibold uppercase tracking-wide text-ink-faint">{titre}</p>
       <ul className="flex flex-col gap-1">
         {visibles.map((s) => {
           const statut = statusOf(progress, s.id)
@@ -124,7 +124,7 @@ function ListeCompetences({
             />
           )
           const texte = (
-            <span className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-soft">
+            <span className="min-w-0 flex-1 text-[14px] leading-snug text-ink-soft">
               {s.label}
               {ton === 'acquise' && estSupposee(progress[s.id]) && (
                 <span className="text-ink-faint"> · supposée au test</span>

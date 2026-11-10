@@ -76,7 +76,7 @@ export default function MesElevesPage() {
             <ul className="flex flex-col gap-3">
               {demandes.map((s) => (
                 <li key={s.suivi_id} className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[13px] text-ink">
+                  <span className="text-[14px] text-ink">
                     <span className="font-semibold">{s.prenom || 'Élève'}</span>
                     {s.niveau_scolaire ? ` · ${classeEnClair(s.niveau_scolaire)}` : ''}
                     <span className="text-ink-faint"> · le {formatDateShort(s.demande_le)}</span>
@@ -106,7 +106,7 @@ export default function MesElevesPage() {
             <ul className="flex flex-col gap-3">
               {propositions.map((s) => (
                 <li key={s.suivi_id} className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[13px] text-ink">
+                  <span className="text-[14px] text-ink">
                     <span className="font-semibold">{s.prenom || 'Élève'}</span>
                     {s.niveau_scolaire ? ` · ${classeEnClair(s.niveau_scolaire)}` : ''}
                     <span className="text-ink-faint"> · le {formatDateShort(s.demande_le)}, en attente de sa réponse</span>
@@ -156,7 +156,7 @@ export default function MesElevesPage() {
                       Son graphe
                     </ButtonLink>
                   ) : (
-                    <span className="self-center text-[11.5px] text-ink-faint">progression non partagée</span>
+                    <span className="self-center text-[12px] text-ink-faint">progression non partagée</span>
                   )}
                   <Button size="sm" variant="ghost" disabled={enCours} onClick={() => void agir(() => repository.terminerSuivi(s.suivi_id))}>
                     Mettre fin au suivi

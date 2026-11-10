@@ -75,27 +75,27 @@ export default function TeacherPublicPage() {
             {prof.experience && (
               <>
                 <p className="mt-4 text-xs font-semibold text-ink-soft">Expérience</p>
-                <p className="mt-1 whitespace-pre-line text-[13px] leading-relaxed text-ink-muted">{prof.experience}</p>
+                <p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed text-ink-muted">{prof.experience}</p>
               </>
             )}
             {prof.methode && (
               <>
                 <p className="mt-4 text-xs font-semibold text-ink-soft">Méthode</p>
-                <p className="mt-1 whitespace-pre-line text-[13px] leading-relaxed text-ink-muted">{prof.methode}</p>
+                <p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed text-ink-muted">{prof.methode}</p>
               </>
             )}
           </Card>
 
           <Card>
             <CardTitle>Être suivi par {prof.prenom}</CardTitle>
-            <p className="text-[12.5px] leading-relaxed text-ink-subtle">
+            <p className="text-[14px] leading-relaxed text-ink-subtle">
               Un suivi ouvre un fil de messages pour tes questions de cours, et des créneaux réservés aux élèves
               suivis. Ton parent voit tous vos échanges.
             </p>
             {suivi === undefined ? null : suivi?.etat === 'demande' && suivi.demande_par === 'prof' ? (
               // Le professeur a propose le premier (0038) : l'eleve repond ici aussi.
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <p className="w-full text-[12.5px] font-semibold text-accent-700">{prof.prenom} te propose un suivi.</p>
+                <p className="w-full text-[14px] font-semibold text-accent-700">{prof.prenom} te propose un suivi.</p>
                 <Button
                   size="sm"
                   onClick={() =>
@@ -112,7 +112,7 @@ export default function TeacherPublicPage() {
                 </ButtonLink>
               </div>
             ) : suivi ? (
-              <p className="mt-3 text-[12.5px] font-semibold text-mastered-700">
+              <p className="mt-3 text-[14px] font-semibold text-mastered-700">
                 {suivi.etat === 'actif' ? 'Ce professeur te suit.' : 'Demande envoyée, en attente de sa réponse.'}
               </p>
             ) : (
@@ -143,13 +143,13 @@ export default function TeacherPublicPage() {
               <ul className="flex flex-col gap-3">
                 {offres.map((o) => (
                   <li key={o.id} className="rounded-xl border border-divider px-3.5 py-3">
-                    <p className="text-[13px] font-semibold text-ink">{o.titre}</p>
-                    <p className="text-[11.5px] text-ink-faint">
+                    <p className="text-[14px] font-semibold text-ink">{o.titre}</p>
+                    <p className="text-[12px] text-ink-faint">
                       {o.niveau} · {dureeLisible(o.duree_min)} · {o.places} élève{o.places > 1 ? 's' : ''} au plus ·{' '}
                       {o.prix_eur} €
                     </p>
-                    {o.description && <p className="mt-1.5 text-[12.5px] text-ink-muted">{o.description}</p>}
-                    <p className="mt-1.5 text-[11.5px] text-ink-subtle">
+                    {o.description && <p className="mt-1.5 text-[14px] text-ink-muted">{o.description}</p>}
+                    <p className="mt-1.5 text-[12px] text-ink-subtle">
                       {o.skill_ids.map((id) => getSkill(id)?.label ?? id).join(' · ')}
                     </p>
                   </li>

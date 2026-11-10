@@ -241,7 +241,7 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
                 {/* Le trait des maquettes C9 : a l'accent sur l'onglet courant. */}
                 <span aria-hidden className={cn('block h-1 w-[22px] rounded', isActive ? 'bg-accent' : 'bg-locked-200')} />
                 <item.icon size={21} strokeWidth={isActive ? 2 : 1.6} />
-                <span className={cn('text-[10.5px] leading-none', isActive ? 'font-bold' : 'font-semibold')}>
+                <span className={cn('text-[12px] leading-none', isActive ? 'font-bold' : 'font-semibold')}>
                   {item.shortLabel}
                 </span>
               </NavLink>
@@ -266,7 +266,7 @@ export function BoutonRetour({ secours, className }: { secours: string; classNam
       type="button"
       onClick={() => (avecHistorique ? navigate(-1) : navigate(secours))}
       className={cn(
-        '-ml-2 mb-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] px-2 text-[13px] font-semibold text-ink-muted hover:bg-muted hover:text-ink',
+        '-ml-2 mb-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] px-2 text-[14px] font-semibold text-ink-muted hover:bg-muted hover:text-ink',
         className,
       )}
     >
@@ -295,7 +295,7 @@ export function PageHeader({
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-ink-subtle">
+          <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-ink-subtle">
             {subtitle}
           </p>
         )}

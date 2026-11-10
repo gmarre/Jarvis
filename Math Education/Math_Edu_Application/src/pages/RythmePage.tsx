@@ -74,11 +74,11 @@ export default function RythmePage() {
                   )}
                 >
                   <span className="text-[24px] font-bold">{n}</span>
-                  <span className="text-[11px] font-medium">{n === 3 ? 'conseillé' : 'fois'}</span>
+                  <span className="text-[12px] font-medium">{n === 3 ? 'conseillé' : 'fois'}</span>
                 </button>
               ))}
             </div>
-            <p className="text-[13px] text-ink-muted">Tu pourras changer dans ton profil.</p>
+            <p className="text-[14px] text-ink-muted">Tu pourras changer dans ton profil.</p>
             <button
               type="button"
               onClick={() => setEtape('jours')}
@@ -114,7 +114,7 @@ export default function RythmePage() {
                 )
               })}
             </div>
-            <span className={cn('text-[13px] font-semibold', juste ? 'text-mastered-700' : 'text-progress-700')}>
+            <span className={cn('text-[14px] font-semibold', juste ? 'text-mastered-700' : 'text-progress-700')}>
               {jours.length} jour{jours.length > 1 ? 's' : ''} choisi{jours.length > 1 ? 's' : ''} sur {nb}
             </span>
             {noms.length > 0 && (

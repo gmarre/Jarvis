@@ -125,7 +125,7 @@ export default function MindmapListPage() {
                 aria-pressed={domaine === null}
                 onClick={() => setDomaine(null)}
                 className={cn(
-                  'min-h-[40px] rounded-full border px-3.5 text-[12.5px] font-semibold transition',
+                  'min-h-[40px] rounded-full border px-3.5 text-[14px] font-semibold transition',
                   domaine === null ? 'border-ink bg-ink text-on-ink' : 'border-line bg-surface text-ink-muted hover:bg-muted',
                 )}
               >
@@ -139,7 +139,7 @@ export default function MindmapListPage() {
                   aria-pressed={domaine === d}
                   onClick={() => setDomaine(domaine === d ? null : d)}
                   className={cn(
-                    'inline-flex min-h-[40px] items-center gap-2 rounded-full border px-3.5 text-[12.5px] font-semibold transition',
+                    'inline-flex min-h-[40px] items-center gap-2 rounded-full border px-3.5 text-[14px] font-semibold transition',
                     domaine === d ? 'border-ink bg-ink text-on-ink' : 'border-line bg-surface text-ink-muted hover:bg-muted',
                   )}
                 >
@@ -153,7 +153,7 @@ export default function MindmapListPage() {
 
         {filtre && filtrees.length === 0 && (
           <Card tone="flat" className="mb-6">
-            <p className="text-[13px] leading-relaxed text-ink-subtle">
+            <p className="text-[14px] leading-relaxed text-ink-subtle">
               Aucune leçon ne correspond. Essaie un autre mot, ou{' '}
               <Link to={`/recherche?q=${encodeURIComponent(texte)}`} className="font-semibold text-accent">
                 cherche dans tout le cours
@@ -241,7 +241,7 @@ function MindmapCard({
       <h3 className="font-display text-[16px] font-medium leading-snug text-ink">
         {mindmap.title}
       </h3>
-      <p className="mt-1 text-[11.5px] text-ink-faint">
+      <p className="mt-1 text-[12px] text-ink-faint">
         {levels.map((level, index) => (
           <span key={level}>
             {index > 0 && ' · '}
@@ -251,7 +251,7 @@ function MindmapCard({
       </p>
 
       <div className="mt-4">
-        <div className="mb-1.5 flex items-baseline justify-between text-[11.5px] text-ink-subtle">
+        <div className="mb-1.5 flex items-baseline justify-between text-[12px] text-ink-subtle">
           <span>Compétences acquises</span>
           <span className="font-semibold text-ink-faint">
             {mastered} / {skills.length}
@@ -265,7 +265,7 @@ function MindmapCard({
       </div>
 
       <div className="mt-4 flex items-center justify-between border-t border-divider pt-3.5">
-        <span className="text-[11.5px] text-ink-faint">
+        <span className="text-[12px] text-ink-faint">
           {due > 0
             ? 'Échéance atteinte'
             : nextReview

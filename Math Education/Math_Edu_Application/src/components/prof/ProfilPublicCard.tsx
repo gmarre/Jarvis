@@ -106,7 +106,7 @@ export function ProfilPublicCard() {
         <div className="flex flex-wrap gap-2">
           <label
             className={cn(
-              'inline-flex min-h-[44px] cursor-pointer items-center rounded-xl border border-line px-4 text-[13px] font-semibold text-ink hover:bg-muted',
+              'inline-flex min-h-[44px] cursor-pointer items-center rounded-xl border border-line px-4 text-[14px] font-semibold text-ink hover:bg-muted',
               photoEnCours && 'pointer-events-none opacity-60',
             )}
           >
@@ -142,7 +142,7 @@ export function ProfilPublicCard() {
         {moi?.photo_attente_url && (
           <div className="flex w-full items-center gap-3 rounded-xl bg-progress-50 p-3">
             <Avatar initials="" photo={moi.photo_attente_url} size="lg" />
-            <p className="text-[12.5px] leading-relaxed text-progress-700">
+            <p className="text-[14px] leading-relaxed text-progress-700">
               Nouvelle photo en attente de validation par l’équipe. D’ici là, les élèves voient{' '}
               {moi.photo_url ? 'l’ancienne' : 'tes initiales'}.
             </p>
@@ -175,7 +175,7 @@ export function ProfilPublicCard() {
             rows={3}
             value={profil.experience}
             onChange={(e) => setProfil((p) => ({ ...p, experience: e.target.value }))}
-            className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[13px] text-ink"
+            className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[14px] text-ink"
           />
         </Field>
         <Field label="Méthode" htmlFor="prof-methode">
@@ -185,7 +185,7 @@ export function ProfilPublicCard() {
             rows={3}
             value={profil.methode}
             onChange={(e) => setProfil((p) => ({ ...p, methode: e.target.value }))}
-            className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[13px] text-ink"
+            className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[14px] text-ink"
           />
         </Field>
         <div>

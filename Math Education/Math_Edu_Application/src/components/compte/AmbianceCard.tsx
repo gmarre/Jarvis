@@ -44,7 +44,7 @@ export function AmbianceCard() {
                     <span className="h-3 w-3 rounded-full bg-flamme" />
                   </span>
                 </span>
-                <span className="mt-1.5 flex items-center gap-1 px-0.5 text-[12.5px] font-semibold text-ink">
+                <span className="mt-1.5 flex items-center gap-1 px-0.5 text-[14px] font-semibold text-ink">
                   {t.nom}
                   {actif && <IconCheck size={14} className="text-accent" />}
                 </span>

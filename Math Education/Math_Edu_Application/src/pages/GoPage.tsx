@@ -60,7 +60,7 @@ export default function GoPage() {
           <ol className="flex flex-col gap-2">
             {seance.etapes.map((e, i) => (
               <li key={e.quoi} className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-[13px] font-bold text-ink-soft">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-[14px] font-bold text-ink-soft">
                   {i + 1}
                 </span>
                 <span className="flex-1 text-[14px] font-medium text-ink">{e.quoi}</span>

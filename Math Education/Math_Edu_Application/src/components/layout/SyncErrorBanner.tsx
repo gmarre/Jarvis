@@ -31,10 +31,10 @@ export function SyncErrorBanner() {
           !
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[13px] font-semibold leading-snug text-wrong-600">
+          <p className="text-[14px] font-semibold leading-snug text-wrong-600">
             {syncError.message}
           </p>
-          <p className="mt-1 text-[11.5px] leading-relaxed text-ink-muted">
+          <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
             {/* Un refus de regle n'est pas une panne : envoyer l'eleve verifier
                 son wifi lui ferait chercher un probleme qui n'existe pas. */}
             {syncError.refus

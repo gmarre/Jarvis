@@ -243,7 +243,7 @@ export function SommaireLecon({
                       onClick={() => aller(ancreIdee(i.id))}
                       aria-current={active === i.id ? 'location' : undefined}
                       className={cn(
-                        'flex min-h-[40px] w-full items-start gap-2.5 rounded-[10px] px-2 py-1.5 text-left text-[13.5px] leading-[19px] text-ink-muted hover:bg-muted',
+                        'flex min-h-[40px] w-full items-start gap-2.5 rounded-[10px] px-2 py-1.5 text-left text-[14px] leading-[19px] text-ink-muted hover:bg-muted',
                         active === i.id && 'bg-accent-50 font-semibold text-accent-700',
                       )}
                     >

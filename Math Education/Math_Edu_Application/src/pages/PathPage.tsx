@@ -117,7 +117,7 @@ export default function PathPage() {
               <h2 className={cn('mb-1 font-display text-[19px] font-medium text-ink', !primaire && 'mt-7')}>
                 Les étapes de ton chemin
               </h2>
-              <p className="mb-4 text-[13px] leading-relaxed text-ink-subtle">
+              <p className="mb-4 text-[14px] leading-relaxed text-ink-subtle">
                 {plan.cheminActif ? (
                   <>Ce qui manque sur « {plan.cheminActif.titre} », dans l'ordre.</>
                 ) : plan.objectif ? (
@@ -157,7 +157,7 @@ export default function PathPage() {
           <MaClasse progress={session.progress} classe={classe} onOuvrirGraphe={ouvrirGraphe} />
         ) : (
           <Card tone="flat">
-            <p className="text-[13px] leading-relaxed text-ink-subtle">
+            <p className="text-[14px] leading-relaxed text-ink-subtle">
               Indique ta classe dans ton profil pour voir où tu en es.
             </p>
           </Card>
@@ -183,7 +183,7 @@ function OngletsParcours({ onglet, onChange }: { onglet: Onglet; onChange: (ongl
           aria-label={libelle}
           onClick={() => onChange(valeur)}
           className={cn(
-            'min-h-[44px] flex-1 whitespace-nowrap rounded-[9px] px-3 text-[13px] font-semibold transition sm:px-4',
+            'min-h-[44px] flex-1 whitespace-nowrap rounded-[9px] px-3 text-[14px] font-semibold transition sm:px-4',
             onglet === valeur ? 'bg-ink text-on-ink' : 'text-ink-muted hover:bg-muted',
           )}
         >
@@ -205,7 +205,7 @@ function DomainSummary() {
       <div className="flex flex-col gap-4">
         {plan.perDomain.map((domain) => (
           <div key={domain.id}>
-            <div className="mb-1.5 flex items-baseline justify-between text-[12.5px] font-medium text-ink-soft">
+            <div className="mb-1.5 flex items-baseline justify-between text-[14px] font-medium text-ink-soft">
               <span>{domain.name}</span>
               <span className="text-ink-faint">
                 {domain.mastered} / {domain.total}
@@ -219,7 +219,7 @@ function DomainSummary() {
           </div>
         ))}
       </div>
-      <p className="mt-5 border-t border-divider pt-4 text-[11.5px] leading-relaxed text-ink-faint">
+      <p className="mt-5 border-t border-divider pt-4 text-[12px] leading-relaxed text-ink-faint">
         Le contenu couvre aujourd'hui {skills.length} compétences, du CP à la 3e.
       </p>
     </Card>
@@ -244,7 +244,7 @@ function MonChemin({
   if (chemins.length === 0) {
     return (
       <Card tone="flat">
-        <p className="text-[13px] leading-relaxed text-ink-subtle">
+        <p className="text-[14px] leading-relaxed text-ink-subtle">
           Tout est acquis jusqu'à ta classe dans le contenu disponible. Bravo !
         </p>
       </Card>
@@ -257,13 +257,13 @@ function MonChemin({
     <section aria-label="Chemins">
       {actif ? (
         <Card tone="accent" className="mb-5">
-          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-accent-700">Mon chemin actif</p>
+          <p className="mb-1.5 text-[12px] font-semibold uppercase tracking-wide text-accent-700">Mon chemin actif</p>
           <p className="font-display text-[19px] font-medium leading-snug text-ink">{actif.titre}</p>
-          <p className="mt-1 text-[12.5px] leading-relaxed text-ink-subtle">{actif.description}</p>
+          <p className="mt-1 text-[14px] leading-relaxed text-ink-subtle">{actif.description}</p>
         </Card>
       ) : (
         <Card tone="flat" className="mb-5">
-          <p className="text-[13px] leading-relaxed text-ink-subtle">
+          <p className="text-[14px] leading-relaxed text-ink-subtle">
             Choisis un chemin ci-dessous. En attendant, ton travail du jour suit l'objectif de ton test de départ.
           </p>
         </Card>
@@ -283,11 +283,11 @@ function MonChemin({
                 >
                   <span className="flex w-full items-start justify-between gap-3">
                     <span className="text-[14px] font-semibold leading-snug text-ink">{chemin.titre}</span>
-                    <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-[11px] font-semibold text-ink-muted">
+                    <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-[12px] font-semibold text-ink-muted">
                       Prendre ce chemin
                     </span>
                   </span>
-                  <span className="text-[12.5px] leading-relaxed text-ink-subtle">{chemin.description}</span>
+                  <span className="text-[14px] leading-relaxed text-ink-subtle">{chemin.description}</span>
                 </button>
               </li>
             ))}
@@ -296,7 +296,7 @@ function MonChemin({
             <button
               type="button"
               onClick={() => setTous(true)}
-              className="mt-2 min-h-[44px] text-[12.5px] font-semibold text-accent hover:text-accent-600"
+              className="mt-2 min-h-[44px] text-[14px] font-semibold text-accent hover:text-accent-600"
             >
               Voir les {autres.length - visibles.length} autres chemins
             </button>

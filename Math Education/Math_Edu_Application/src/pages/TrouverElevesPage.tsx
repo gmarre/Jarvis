@@ -109,7 +109,7 @@ export default function TrouverElevesPage() {
                   </p>
                   {e.domaines.length > 0 ? (
                     <>
-                      <p className="mb-1.5 mt-2.5 text-[11.5px] font-semibold text-ink-subtle">À travailler</p>
+                      <p className="mb-1.5 mt-2.5 text-[12px] font-semibold text-ink-subtle">À travailler</p>
                       <PastillesDomaines ids={e.domaines} />
                     </>
                   ) : (
@@ -129,10 +129,10 @@ export default function TrouverElevesPage() {
 }
 
 function EtatOuAction({ eleve, occupe, onProposer }: { eleve: EleveVisible; occupe: boolean; onProposer: () => void }) {
-  if (eleve.etat_suivi === 'actif') return <p className="text-[12.5px] font-semibold text-mastered-700">Tu le suis déjà</p>
+  if (eleve.etat_suivi === 'actif') return <p className="text-[14px] font-semibold text-mastered-700">Tu le suis déjà</p>
   if (eleve.etat_suivi === 'demande') {
     return eleve.demande_par === 'prof' ? (
-      <p className="text-[12.5px] font-semibold text-ink-muted">Proposition envoyée, en attente de sa réponse</p>
+      <p className="text-[14px] font-semibold text-ink-muted">Proposition envoyée, en attente de sa réponse</p>
     ) : (
       <ButtonLink to="/prof/eleves" size="sm">
         Il te demande un suivi : répondre

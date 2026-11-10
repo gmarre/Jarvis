@@ -83,7 +83,7 @@ export default function AnnuaireProfsPage() {
             </FiltreBouton>
           ))}
           {niveau && (
-            <label className="ml-auto flex min-h-[44px] items-center gap-2 text-[12.5px] font-medium text-ink-muted">
+            <label className="ml-auto flex min-h-[44px] items-center gap-2 text-[14px] font-medium text-ink-muted">
               <input
                 type="checkbox"
                 checked={toutesClasses}
@@ -143,13 +143,13 @@ export default function AnnuaireProfsPage() {
                       </div>
                       <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:flex-col">
                         {suivi?.etat === 'actif' ? (
-                          <p className="text-[12.5px] font-semibold text-mastered-700">Te suit déjà</p>
+                          <p className="text-[14px] font-semibold text-mastered-700">Te suit déjà</p>
                         ) : suivi?.demande_par === 'prof' ? (
                           <ButtonLink to="/mes-profs" size="sm">
                             Répondre à sa proposition
                           </ButtonLink>
                         ) : suivi ? (
-                          <p className="text-[12.5px] font-semibold text-ink-muted">Demande envoyée</p>
+                          <p className="text-[14px] font-semibold text-ink-muted">Demande envoyée</p>
                         ) : (
                           <Button size="sm" disabled={enCours !== null} onClick={() => void demander(teacher.id)}>
                             Demander un suivi
@@ -178,7 +178,7 @@ function FiltreBouton({ actif, onClick, children }: { actif: boolean; onClick: (
       aria-pressed={actif}
       onClick={onClick}
       className={cn(
-        'min-h-[44px] rounded-full border px-3.5 text-[12.5px] font-semibold transition-colors',
+        'min-h-[44px] rounded-full border px-3.5 text-[14px] font-semibold transition-colors',
         actif ? 'border-accent bg-accent text-on-accent' : 'border-line bg-surface text-ink-muted hover:bg-muted',
       )}
     >

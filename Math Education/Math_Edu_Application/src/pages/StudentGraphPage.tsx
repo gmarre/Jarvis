@@ -122,7 +122,7 @@ export default function StudentGraphPage() {
                   <>
                     <p className="text-[14px] font-semibold text-ink">{skill.label}</p>
                     <p className="mt-1 text-[12px] text-ink-faint">{classeEnClair(skill.school_level)}</p>
-                    <div className="mt-3 flex items-center gap-2 text-[12.5px] text-ink-soft">
+                    <div className="mt-3 flex items-center gap-2 text-[14px] text-ink-soft">
                       <NiveauMaitrise niveau={(entree?.niveau ?? 0) as Niveau} />
                       {libelleNiveau((entree?.niveau ?? 0) as Niveau)}
                       {estSupposee(entree) && ' (supposée au test de départ, pas encore vérifiée)'}
@@ -134,7 +134,7 @@ export default function StudentGraphPage() {
                     </p>
                   </>
                 ) : (
-                  <p className="text-[12.5px] text-ink-subtle">Choisis une compétence pour voir son niveau.</p>
+                  <p className="text-[14px] text-ink-subtle">Choisis une compétence pour voir son niveau.</p>
                 )}
               </Card>
             </div>

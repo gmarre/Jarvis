@@ -95,7 +95,7 @@ function TravailDeLaMarche({ m, large }: { m: Marche; large: boolean }) {
   const actions = actionsDe(m)
   return (
     <>
-      <span className={cn('text-ink', large ? 'text-[13px] leading-[18px] text-ink-muted' : 'text-[12.5px] font-medium leading-[17px]')}>
+      <span className={cn('text-ink', large ? 'text-[14px] leading-[18px] text-ink-muted' : 'text-[14px] font-medium leading-[17px]')}>
         {resume
           ? `Ce que tu y feras : ${resume}.`
           : m.travail.ouverte
@@ -123,17 +123,17 @@ function TravailDeLaMarche({ m, large }: { m: Marche; large: boolean }) {
 function AutreDomaine({ m, cible }: { m: Marche; cible: CibleRevision }) {
   if (m.skill.domain === cible.skill.domain) return null
   return (
-    <span className="rounded-full bg-lien-50 px-[7px] py-px text-[11px] font-bold text-lien">en {nomCourtDomaine(m.skill.domain)}</span>
+    <span className="rounded-full bg-lien-50 px-[7px] py-px text-[12px] font-bold text-lien">en {nomCourtDomaine(m.skill.domain)}</span>
   )
 }
 
 function PastilleMarche({ m, cible }: { m: Marche; cible: CibleRevision }) {
   if (m.estCible) {
     return (
-      <span className="rounded-full bg-accent px-[7px] py-px text-[11px] font-bold text-on-accent">{libelleCible(cible)}</span>
+      <span className="rounded-full bg-accent px-[7px] py-px text-[12px] font-bold text-on-accent">{libelleCible(cible)}</span>
     )
   }
-  return <span className={cn('rounded-full px-[7px] py-px text-[11px] font-bold', PASTILLE_MARCHE[m.etat])}>{LIBELLE_MARCHE[m.etat]}</span>
+  return <span className={cn('rounded-full px-[7px] py-px text-[12px] font-bold', PASTILLE_MARCHE[m.etat])}>{LIBELLE_MARCHE[m.etat]}</span>
 }
 
 const ETAT_NOTION: Record<EtatRevision, { texte: string; rond: string }> = {
@@ -249,7 +249,7 @@ export default function ComprendrePage() {
                           <AutreDomaine m={m} cible={cible} />
                           <NiveauMaitrise niveau={(session.progress[m.skill.id]?.niveau ?? 0) as Niveau} />
                         </span>
-                        <span className="text-[12.5px] leading-[17px] text-ink-muted">{m.pourquoi}</span>
+                        <span className="text-[14px] leading-[17px] text-ink-muted">{m.pourquoi}</span>
                       </button>
                       {estOuverte && <TravailDeLaMarche m={m} large={false} />}
                     </div>
@@ -275,7 +275,7 @@ export default function ComprendrePage() {
       <PageBody className="flex flex-col gap-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
-            <Link to="/travail" className="text-[13px] font-semibold text-accent-700 hover:text-accent">
+            <Link to="/travail" className="text-[14px] font-semibold text-accent-700 hover:text-accent">
               Retour à l’accueil
             </Link>
             <h1 className="font-display text-[28px] font-semibold leading-[34px] text-ink">Comprendre ma révision</h1>
@@ -288,7 +288,7 @@ export default function ComprendrePage() {
           <button
             type="button"
             onClick={rejouer}
-            className="min-h-[44px] rounded-full border border-line bg-surface px-4 text-[13px] font-semibold text-ink-soft hover:bg-muted"
+            className="min-h-[44px] rounded-full border border-line bg-surface px-4 text-[14px] font-semibold text-ink-soft hover:bg-muted"
           >
             Rejouer le chemin
           </button>
@@ -324,14 +324,14 @@ export default function ComprendrePage() {
                     m.estCible ? 'border-2 border-accent' : m.etat === 'racine' ? 'border-2 border-racine' : m.etat === 'cours' ? 'border-2 border-progress' : 'border border-line',
                   )}
                 >
-                  <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-ink-muted">{titre}</span>
+                  <span className="text-[12px] font-bold uppercase tracking-[0.04em] text-ink-muted">{titre}</span>
                   <span className="text-[15px] font-semibold leading-5 text-ink">{m.skill.label}</span>
                   <span className="flex flex-wrap gap-1.5">
                     <PastilleMarche m={m} cible={cible} />
                     <AutreDomaine m={m} cible={cible} />
                     <NiveauMaitrise niveau={(session.progress[m.skill.id]?.niveau ?? 0) as Niveau} />
                   </span>
-                  <span className="text-[13px] leading-[18px] text-ink-soft">
+                  <span className="text-[14px] leading-[18px] text-ink-soft">
                     <strong>Pourquoi :</strong> {m.pourquoi}
                   </span>
                   <span className="flex-1" />
@@ -350,10 +350,10 @@ export default function ComprendrePage() {
                 <div key={c.skill.id} className="flex items-center gap-2.5 text-[14px]">
                   <span aria-hidden className={cn('h-3 w-3 shrink-0 rounded-full', ETAT_NOTION[c.etat].rond)} />
                   <span className="flex-1 text-ink">{nomCourt(c.skill.label)}</span>
-                  <span className="text-[13px] text-ink-muted">{ETAT_NOTION[c.etat].texte}</span>
+                  <span className="text-[14px] text-ink-muted">{ETAT_NOTION[c.etat].texte}</span>
                 </div>
               ))}
-              <p className="text-[13px] leading-[18px] text-ink-muted">
+              <p className="text-[14px] leading-[18px] text-ink-muted">
                 {controle.pretes} sur {controle.competences.length} prête{controle.pretes > 1 ? 's' : ''}.
               </p>
             </section>

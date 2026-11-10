@@ -112,7 +112,7 @@ export default function MesProfsPage() {
                         <Link to={`/profs/${s.prof_id}`} className="text-[14px] font-semibold text-accent hover:text-accent-600">
                           {prof?.nom_court ?? 'Professeur'}
                         </Link>
-                        <p className="text-[11.5px] text-ink-faint">
+                        <p className="text-[12px] text-ink-faint">
                           {s.demande_par === 'prof' ? 'Proposé' : 'Demandé'} le {formatDateShort(s.demande_le)}
                         </p>
                       </div>
@@ -122,7 +122,7 @@ export default function MesProfsPage() {
                     </Badge>
                   </div>
                   {s.etat === 'demande' && s.demande_par === 'prof' && (
-                    <p className="mt-3 text-[12.5px] leading-relaxed text-ink-subtle">
+                    <p className="mt-3 text-[14px] leading-relaxed text-ink-subtle">
                       Ce professeur a vu ton prénom, ta classe et tes domaines à travailler. En acceptant, il voit ta
                       progression si tu la partages, et un fil de messages s’ouvre, que ton parent lit aussi.
                     </p>

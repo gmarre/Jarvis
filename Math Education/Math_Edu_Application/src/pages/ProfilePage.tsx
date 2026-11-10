@@ -109,7 +109,7 @@ export default function ProfilePage() {
           {avatar}
           <div className="flex min-w-0 flex-col gap-0.5">
             <h1 className="truncate text-[18px] font-bold text-ink">{prenom}</h1>
-            <span className="text-[13px] text-ink-subtle">
+            <span className="text-[14px] text-ink-subtle">
               <LigneDeLEleve />
             </span>
           </div>
@@ -169,7 +169,7 @@ function Ligne({
   children?: ReactNode
 }) {
   const bouton =
-    'min-h-[44px] shrink-0 rounded-[10px] border border-accent-200 bg-surface px-3 text-[13px] font-semibold text-accent-700 hover:bg-accent-50'
+    'min-h-[44px] shrink-0 rounded-[10px] border border-accent-200 bg-surface px-3 text-[14px] font-semibold text-accent-700 hover:bg-accent-50'
   return (
     <section
       aria-label={titre}
@@ -308,7 +308,7 @@ function MesReglages({ compact = false }: { compact?: boolean }) {
         >
           <div className="flex flex-col gap-2.5">
             <ConsentementNotice afficherConfirme />
-            <p className="text-[12.5px] leading-relaxed text-ink-subtle">
+            <p className="text-[14px] leading-relaxed text-ink-subtle">
               Son adresse : {profile.email_parent ?? 'aucune pour l’instant'}. Elle se change dans « Mon compte ».
             </p>
             <Button variant="secondary" size="sm" className="self-start" onClick={() => setOuvert('compte')}>
@@ -380,7 +380,7 @@ function MesReglages({ compact = false }: { compact?: boolean }) {
         onBasculer={basculer('donnees')}
       >
         <div>
-          <p className="text-[11.5px] leading-relaxed text-ink-subtle">
+          <p className="text-[12px] leading-relaxed text-ink-subtle">
             Données hébergées dans l'Union européenne. Seules les informations nécessaires au suivi pédagogique
             sont conservées.
           </p>
@@ -437,7 +437,7 @@ function Ambiances({ compact }: { compact: boolean }) {
                 )}
               >
                 <span data-theme={t.id} aria-hidden className="h-[22px] w-[22px] rounded-full bg-accent" />
-                <span className="flex items-center gap-0.5 text-[10px] text-ink-soft">
+                <span className="flex items-center gap-0.5 text-[12px] text-ink-soft">
                   {court}
                   {actif && <IconCheck size={10} className="text-accent" />}
                 </span>
@@ -558,7 +558,7 @@ function MonCompte({ onDemandeEnvoyee }: { onDemandeEnvoyee: () => void }) {
   return (
     <Card>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="min-w-0 text-[12.5px] leading-relaxed text-ink-subtle">
+        <p className="min-w-0 text-[14px] leading-relaxed text-ink-subtle">
           {isTeacher ? (
             <>Professeur · inscrit depuis {formatDateLong(profile.cree_le)}</>
           ) : isStudent && profile.niveau_scolaire ? (
@@ -732,9 +732,9 @@ function ReadOnlyField({
 }) {
   return (
     <div>
-      <dt className="mb-1.5 text-[11.5px] font-semibold text-ink-faint">{label}</dt>
+      <dt className="mb-1.5 text-[12px] font-semibold text-ink-faint">{label}</dt>
       <dd
-        className={`min-h-[46px] rounded-xl border border-divider bg-canvas px-3.5 py-3 text-[13.5px] ${
+        className={`min-h-[46px] rounded-xl border border-divider bg-canvas px-3.5 py-3 text-[14px] ${
           muted ? 'text-ink-faint' : 'text-ink'
         }`}
       >
@@ -766,21 +766,21 @@ function SubscriptionCard({
             <span className="font-display text-[30px] leading-none text-ink">
               {formatEuros(abonnement.prix_mensuel)}
             </span>
-            <span className="text-[13px] text-ink-subtle">/ mois</span>
+            <span className="text-[14px] text-ink-subtle">/ mois</span>
           </div>
-          <p className="mb-4 text-[12.5px] leading-relaxed text-ink-subtle">
+          <p className="mb-4 text-[14px] leading-relaxed text-ink-subtle">
             Engagement {abonnement.engagement_mois} mois · renouvelé le{' '}
             {abonnement.jour_renouvellement} de chaque mois. Accès plateforme, hors cours
             particuliers.
           </p>
         </>
       ) : (
-        <p className="mb-4 text-[12.5px] leading-relaxed text-ink-subtle">
+        <p className="mb-4 text-[14px] leading-relaxed text-ink-subtle">
           Aucun abonnement actif. La plateforme est gratuite pendant la phase de test.
         </p>
       )}
 
-      <ul className="mb-5 flex flex-col gap-2.5 text-[12.5px] text-ink-muted">
+      <ul className="mb-5 flex flex-col gap-2.5 text-[14px] text-ink-muted">
         {features.map((feature) => (
           <li key={feature} className="flex items-center gap-2.5">
             <IconCheck size={15} className="shrink-0 text-mastered" />
@@ -884,14 +884,14 @@ function DataRights() {
         )}
       </div>
       {confirming && (
-        <p role="alert" className="mt-2.5 text-[11.5px] leading-relaxed text-wrong-600">
+        <p role="alert" className="mt-2.5 text-[12px] leading-relaxed text-wrong-600">
           Cette action efface définitivement ton compte, ta progression, tes tentatives et tes réservations.
           Elle est irréversible. Pense à exporter tes données avant. Tape SUPPRIMER pour confirmer.
           {isDemo && ' (Mode démonstration : la session locale est effacée.)'}
         </p>
       )}
       {erreur && (
-        <p role="alert" className="mt-2 text-[11.5px] text-wrong-600">
+        <p role="alert" className="mt-2 text-[12px] text-wrong-600">
           {erreur}
         </p>
       )}

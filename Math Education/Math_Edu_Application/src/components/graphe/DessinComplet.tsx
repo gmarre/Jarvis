@@ -99,7 +99,7 @@ export function DessinComplet({
           />
         ) : (
           <Card tone="flat">
-            <p className="text-[13px] leading-relaxed text-ink-subtle">
+            <p className="text-[14px] leading-relaxed text-ink-subtle">
               Choisis une compétence : ce qu’il faut savoir avant, et ce qu’elle ouvre ensuite, s’allument
               sur le dessin.
             </p>

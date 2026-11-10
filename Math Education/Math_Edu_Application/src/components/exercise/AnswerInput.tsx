@@ -262,7 +262,7 @@ function EtapesDansLOrdre({
   return (
     <div className="grid gap-4">
       <div>
-        <p className="mb-2 text-[13px] font-semibold text-ink-muted">Ta démonstration</p>
+        <p className="mb-2 text-[14px] font-semibold text-ink-muted">Ta démonstration</p>
         {placees.length === 0 ? (
           <p className="rounded-[14px] border border-dashed border-line p-4 text-[14px] text-ink-faint">
             Touche les étapes ci-dessous dans l’ordre.
@@ -286,7 +286,7 @@ function EtapesDansLOrdre({
                       disabled && 'cursor-default',
                     )}
                   >
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-[13px] font-bold text-on-accent">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-[14px] font-bold text-on-accent">
                       {i + 1}
                     </span>
                     <RichText as="inline" className="text-[15px] text-ink">
@@ -301,7 +301,7 @@ function EtapesDansLOrdre({
       </div>
       {restantes.length > 0 && (
         <div>
-          <p className="mb-2 text-[13px] font-semibold text-ink-muted">Étapes à placer</p>
+          <p className="mb-2 text-[14px] font-semibold text-ink-muted">Étapes à placer</p>
           <ul aria-label="Étapes à placer" className="grid gap-2">
             {restantes.map((etape) => (
               <li key={etape.key}>

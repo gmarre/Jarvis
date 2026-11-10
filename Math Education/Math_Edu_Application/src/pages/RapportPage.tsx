@@ -37,10 +37,10 @@ export default function RapportPage() {
         <Card>
           <h1 className="mb-3 font-display text-[22px] font-medium leading-tight text-ink">Résumé hebdomadaire</h1>
           {etat.etat === 'erreur' ? (
-            <p className="text-[13.5px] text-ink-subtle">{etat.message}</p>
+            <p className="text-[14px] text-ink-subtle">{etat.message}</p>
           ) : etat.actif ? (
             <>
-              <p className="text-[13.5px] leading-relaxed text-ink-soft">
+              <p className="text-[14px] leading-relaxed text-ink-soft">
                 Vous recevez chaque dimanche un résumé de la semaine de {etat.prenom}.
               </p>
               <Button

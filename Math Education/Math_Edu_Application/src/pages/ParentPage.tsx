@@ -87,17 +87,17 @@ export default function ParentPage() {
 
         <Card>
           <CardTitle>Vos droits</CardTitle>
-          <p className="text-[12.5px] leading-relaxed text-ink-subtle">
+          <p className="text-[14px] leading-relaxed text-ink-subtle">
             En dessous de 15 ans, le compte de votre enfant nécessite votre accord. Vous pouvez exporter ses
             données ou supprimer son compte à tout moment, depuis sa carte ci-dessus, sans avoir à vous justifier.
             Les données sont hébergées dans l'Union européenne et limitées à ce qui sert le suivi pédagogique.
           </p>
           <SectionLabel className="mb-2 mt-5">Nous écrire</SectionLabel>
-          <p className="text-[13px] font-medium text-ink">gauthier.marre40@gmail.com</p>
+          <p className="text-[14px] font-medium text-ink">gauthier.marre40@gmail.com</p>
         </Card>
 
         <Card tone="flat" className="mt-5">
-          <p className="mb-3 text-[12.5px] leading-relaxed text-ink-subtle">Connecté en tant que {profile.email}.</p>
+          <p className="mb-3 text-[14px] leading-relaxed text-ink-subtle">Connecté en tant que {profile.email}.</p>
           <Button variant="secondary" onClick={() => void signOut()}>
             Se déconnecter
           </Button>
@@ -170,7 +170,7 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
         {enfant.niveau_scolaire ? ` · ${classeEnClair(enfant.niveau_scolaire)}` : ''}
       </CardTitle>
 
-      <p className="mb-4 text-[12.5px] text-ink-subtle">
+      <p className="mb-4 text-[14px] text-ink-subtle">
         {semaine === 0
           ? 'Pas encore de séance cette semaine.'
           : `${semaine} jour${semaine > 1 ? 's' : ''} de travail depuis lundi.`}
@@ -220,7 +220,7 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
           <SectionLabel className="mb-2">En cours de travail</SectionLabel>
           <ul className="flex flex-col gap-1.5">
             {enCoursDeTravail.map((p) => (
-              <li key={p.skill_id} className="flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+              <li key={p.skill_id} className="flex flex-wrap items-center justify-between gap-2 text-[14px]">
                 <span className="text-ink-soft">{getSkill(p.skill_id)?.label ?? p.skill_id}</span>
                 <Link to={`/parent/revision/${p.skill_id}`} className="font-semibold text-accent hover:text-accent-600">
                   Exercices et corrigés
@@ -236,7 +236,7 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
           <SectionLabel className="mb-2">Professeurs qui le suivent</SectionLabel>
           <ul className="flex flex-col gap-1.5">
             {suivis.map((s) => (
-              <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+              <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 text-[14px]">
                 <span className="text-ink-soft">
                   {catalog.teachers.find((t) => t.id === s.prof_id)?.nom_court ?? 'Professeur'}
                   {s.etat === 'termine' ? ' (terminé)' : ''}
@@ -288,7 +288,7 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
           </Button>
         ) : (
           <div className="flex w-full flex-col gap-2">
-            <p role="alert" className="text-[11.5px] leading-relaxed text-wrong-600">
+            <p role="alert" className="text-[12px] leading-relaxed text-wrong-600">
               Le compte de {enfant.prenom} et toutes ses données seront effacés définitivement. Tapez SUPPRIMER pour
               confirmer.
             </p>

@@ -27,7 +27,7 @@ export function NiveauEnClair({
         <NiveauMaitrise niveau={n.niveau} />
         <span className="text-[12px] font-semibold text-ink-soft">{court ? n.mot : ligneNiveau(n)}</span>
       </span>
-      {phrase && <span className="text-[13px] leading-[18px] text-ink-muted">{n.phrase}</span>}
+      {phrase && <span className="text-[14px] leading-[18px] text-ink-muted">{n.phrase}</span>}
     </span>
   )
 }

@@ -151,7 +151,7 @@ export default function MindmapPage() {
         )}
 
         <main className={cn('mx-auto flex w-full min-w-0 flex-col gap-3 px-4 pb-10 pt-4', large ? 'max-w-[780px] px-8 pt-8' : 'max-w-[680px]')}>
-          <nav aria-label="Fil d’Ariane" className="flex flex-wrap items-center gap-1 text-[13px] text-ink-subtle">
+          <nav aria-label="Fil d’Ariane" className="flex flex-wrap items-center gap-1 text-[14px] text-ink-subtle">
             <Link to="/cartable" className="hover:text-accent-700">
               Cartable
             </Link>
@@ -169,7 +169,7 @@ export default function MindmapPage() {
           <h1 className={cn('font-display font-semibold text-ink', large ? 'text-[36px] leading-[44px]' : 'text-[27px] leading-[33px]')}>
             {lecon.titre}
           </h1>
-          <div className="flex flex-wrap gap-1.5 text-[13px] font-semibold">
+          <div className="flex flex-wrap gap-1.5 text-[14px] font-semibold">
             {mindmap.school_levels.map((c) => (
               <span key={c} className="rounded-full bg-muted px-2.5 py-0.5 text-ink-soft">
                 <Level value={c} />
@@ -201,8 +201,8 @@ export default function MindmapPage() {
                 {linkedSkills.map((skill) => (
                   <li key={skill.id} className="flex items-center justify-between gap-3 rounded-xl border border-divider px-3 py-2.5">
                     <span className="min-w-0">
-                      <span className="block text-[13px] font-semibold text-ink">{skill.label}</span>
-                      <span className="block text-[11px] text-ink-faint">
+                      <span className="block text-[14px] font-semibold text-ink">{skill.label}</span>
+                      <span className="block text-[12px] text-ink-faint">
                         <Level value={skill.school_level} />
                       </span>
                     </span>
@@ -213,7 +213,7 @@ export default function MindmapPage() {
             </div>
 
             <Card tone="flat" className="p-4">
-              <p className="mb-1 text-[13px] font-semibold text-ink">Revoir la leçon</p>
+              <p className="mb-1 text-[14px] font-semibold text-ink">Revoir la leçon</p>
               <p className="mb-4 text-[12px] leading-relaxed text-ink-subtle">
                 La revoir au bon moment, de plus en plus espacé, c’est ce qui la fait tenir.
               </p>
@@ -257,7 +257,7 @@ export default function MindmapPage() {
             {/* Relecteurs seulement : ne rend rien pour un eleve. */}
             <RecettePanel itemType="mindmap" itemId={mindmap.id} />
             {relecteur && mindmap.review_status !== 'valide' && (
-              <p className="text-[11px] leading-relaxed text-ink-faint">
+              <p className="text-[12px] leading-relaxed text-ink-faint">
                 <Badge tone="neutral" className="mr-1.5 align-middle">
                   {mindmap.review_status}
                 </Badge>

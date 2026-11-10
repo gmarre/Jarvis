@@ -70,18 +70,18 @@ export function QuestionLendemain({ controle, nom }: { controle: ControlePrevu; 
         ))}
       </div>
       {erreur && (
-        <p role="alert" className="text-[13px] font-medium text-wrong">
+        <p role="alert" className="text-[14px] font-medium text-wrong">
           {erreur}
         </p>
       )}
       {choisi && !erreur && !avecNote && (
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[13px] text-ink-muted">{noteGardee ? 'Note gardée. Merci !' : 'Merci. Ton parent et ton prof le verront.'}</span>
+          <span className="text-[14px] text-ink-muted">{noteGardee ? 'Note gardée. Merci !' : 'Merci. Ton parent et ton prof le verront.'}</span>
           {!noteGardee && (
             <button
               type="button"
               onClick={() => setAvecNote(true)}
-              className="h-11 shrink-0 rounded-btn border border-accent-200 bg-surface px-3 text-[13px] font-semibold text-accent-700"
+              className="h-11 shrink-0 rounded-btn border border-accent-200 bg-surface px-3 text-[14px] font-semibold text-accent-700"
             >
               Ajouter ma note
             </button>

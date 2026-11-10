@@ -37,7 +37,7 @@ export function VerdictQuestion({
     <Card className={cn('w-full max-w-[560px] p-7', className)} aria-live="polite">
       <p
         className={cn(
-          'inline-flex rounded-full px-3 py-1 text-[13px] font-bold',
+          'inline-flex rounded-full px-3 py-1 text-[14px] font-bold',
           juste ? 'bg-mastered-50 text-mastered-900' : 'bg-progress-50 text-progress-900',
         )}
       >
@@ -50,8 +50,8 @@ export function VerdictQuestion({
           <RichText as="inline">{attendu}</RichText>
         </p>
       )}
-      {!juste && erreur && <RichText className="mt-2 text-[13px] leading-relaxed text-ink-subtle">{erreur}</RichText>}
-      <p className="mt-4 text-[12.5px] leading-relaxed text-ink-faint">{juste ? 'Bien vu, on continue.' : apresUneErreur}</p>
+      {!juste && erreur && <RichText className="mt-2 text-[14px] leading-relaxed text-ink-subtle">{erreur}</RichText>}
+      <p className="mt-4 text-[14px] leading-relaxed text-ink-faint">{juste ? 'Bien vu, on continue.' : apresUneErreur}</p>
       <Button size="lg" className="mt-6" onClick={onSuivant} autoFocus>
         {dernier ? 'Voir mon résultat' : 'Question suivante'}
       </Button>

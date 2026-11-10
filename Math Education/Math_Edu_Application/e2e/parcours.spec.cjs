@@ -331,8 +331,9 @@ test('eleve : la lecon en cartes, son sommaire et « Je vérifie »', async ({ p
   await expect(page.locator('article[data-idee]')).toHaveCount(13)
   await expect(page.getByText('Erreur à éviter', { exact: true }).first()).toBeVisible()
   await expect(page.getByText('Par exemple').first()).toBeVisible()
-  // Pas de « Voir autrement » : il n'est pas encore ecrit (A8).
-  await expect(page.getByText('Voir autrement')).toHaveCount(0)
+  // « Voir autrement » (A8, pilote Fractions) : bouton sur ordinateur, onglet au telephone.
+  if ((page.viewportSize()?.width ?? 0) >= 1024) await expect(page.getByRole('button', { name: 'Voir autrement' }).first()).toBeVisible()
+  else await expect(page.getByRole('tab', { name: 'Autrement' }).first()).toBeVisible()
   // Le sommaire mene a une idee (feuille du bas au telephone, colonne sur ordinateur).
   const telephone = (page.viewportSize()?.width ?? 0) < 1024
   if (telephone) await page.getByRole('button', { name: 'Sommaire', exact: true }).click()

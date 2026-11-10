@@ -12,7 +12,7 @@ export function BarreSeance({ ici }: { ici: string }) {
   return (
     <div className="sticky bottom-0 z-10 border-t border-line bg-surface px-4 py-3 sm:px-8">
       <div className="mx-auto flex max-w-[720px] items-center gap-3">
-        <span className="min-w-0 flex-1 truncate text-[13px] text-ink-muted">
+        <span className="min-w-0 flex-1 truncate text-[14px] text-ink-muted">
           {suite ? `Ensuite : ${suite.etape.quoi}` : 'C’est la dernière étape de ta séance.'}
         </span>
         <Link

@@ -177,25 +177,25 @@ function VueProf({
         <Card>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <CardTitle className="mb-0">Réponses</CardTitle>
-            <span className="text-[12.5px] text-ink-subtle">
+            <span className="text-[14px] text-ink-subtle">
               {repondu} / {tableau.length} ont répondu · {justes} juste{justes > 1 ? 's' : ''}
             </span>
           </div>
           {tableau.length === 0 ? (
-            <p className="text-[12.5px] text-ink-subtle">Aucun élève inscrit à ce cours.</p>
+            <p className="text-[14px] text-ink-subtle">Aucun élève inscrit à ce cours.</p>
           ) : (
             <ul className="flex flex-col gap-2">
               {tableau.map((l) => (
                 <li key={l.eleve_id} className="flex flex-wrap items-center gap-2 rounded-xl border border-divider px-3 py-2.5">
-                  <span className="min-w-[90px] text-[13px] font-semibold text-ink">{l.prenom}</span>
+                  <span className="min-w-[90px] text-[14px] font-semibold text-ink">{l.prenom}</span>
                   {l.reponse ? (
                     <>
                       {/* Tapee par l'eleve : du texte, jamais rendu en HTML. */}
-                      <span className="flex-1 break-words text-[13px] text-ink-soft">{l.reponse.texte}</span>
+                      <span className="flex-1 break-words text-[14px] text-ink-soft">{l.reponse.texte}</span>
                       <Badge tone={l.reponse.juste ? 'mastered' : 'wrong'}>{l.reponse.juste ? 'Juste' : 'Faux'}</Badge>
                     </>
                   ) : (
-                    <span className="flex-1 text-[12.5px] text-ink-faint">en train de répondre…</span>
+                    <span className="flex-1 text-[14px] text-ink-faint">en train de répondre…</span>
                   )}
                 </li>
               ))}
@@ -216,7 +216,7 @@ function VueProf({
             id="seance-competence"
             value={competence}
             onChange={(e) => setChoix(e.target.value)}
-            className="min-h-[44px] w-full rounded-xl border border-line bg-surface px-3 text-[13px] text-ink"
+            className="min-h-[44px] w-full rounded-xl border border-line bg-surface px-3 text-[14px] text-ink"
           >
             <option value="" disabled>
               Choisis une compétence
@@ -245,7 +245,7 @@ function VueProf({
             {carte && (
               <div className="rounded-xl border border-divider px-3 py-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[13px] text-ink">Carte mentale · {carte.title}</span>
+                  <span className="text-[14px] text-ink">Carte mentale · {carte.title}</span>
                   <span className="flex gap-2">
                     <Button
                       size="sm"
@@ -262,7 +262,7 @@ function VueProf({
                 </div>
                 {apercu === carte.id && (
                   <div className="mt-3">
-                    <p className="mb-2 text-[11.5px] font-semibold text-ink-subtle">
+                    <p className="mb-2 text-[12px] font-semibold text-ink-subtle">
                       Aperçu pour toi seul : les élèves ne la voient pas encore.
                     </p>
                     <MindmapView markdown={carte.markdown} title={carte.title} className="h-[360px]" />
@@ -284,8 +284,8 @@ function VueProf({
             {exercices.map((ex) => (
               <div key={ex.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-divider px-3 py-2.5">
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11.5px] font-semibold text-ink-faint">{NIVEAUX[ex.level]}</p>
-                  <RichText className="line-clamp-2 text-[13px] text-ink">{ex.statement}</RichText>
+                  <p className="text-[12px] font-semibold text-ink-faint">{NIVEAUX[ex.level]}</p>
+                  <RichText className="line-clamp-2 text-[14px] text-ink">{ex.statement}</RichText>
                 </div>
                 <Button size="sm" disabled={envoi} onClick={() => void pousser('exercice', ex.id)}>
                   Envoyer
@@ -293,7 +293,7 @@ function VueProf({
               </div>
             ))}
             {!carte && exercices.length === 0 && (
-              <p className="text-[12.5px] text-ink-subtle">Rien à montrer pour cette compétence.</p>
+              <p className="text-[14px] text-ink-subtle">Rien à montrer pour cette compétence.</p>
             )}
           </div>
         )}
@@ -305,16 +305,16 @@ function VueProf({
 /** Ce que voient les eleves, en apercu chez le professeur. */
 function Affiche({ seance }: { seance: SeanceDirect | null }) {
   if (!seance?.element_type || !seance.element_id) {
-    return <p className="text-[12.5px] text-ink-subtle">Rien pour l’instant. Choisis une carte ou un exercice ci-dessous.</p>
+    return <p className="text-[14px] text-ink-subtle">Rien pour l’instant. Choisis une carte ou un exercice ci-dessous.</p>
   }
   if (seance.element_type === 'carte') {
     // Le professeur voit la carte comme ses eleves : il la commente en direct
     // (Gauthier, 2 novembre 2026 ; avant, seul son titre s'affichait).
     const carte = getMindmap(seance.element_id)
-    if (!carte) return <p className="text-[13px] text-ink">Carte mentale · {seance.element_id}</p>
+    if (!carte) return <p className="text-[14px] text-ink">Carte mentale · {seance.element_id}</p>
     return (
       <div>
-        <p className="mb-2 text-[13px] font-semibold text-ink">Carte mentale · {carte.title}</p>
+        <p className="mb-2 text-[14px] font-semibold text-ink">Carte mentale · {carte.title}</p>
         <MindmapView markdown={carte.markdown} title={carte.title} className="h-[420px]" />
       </div>
     )
@@ -322,8 +322,8 @@ function Affiche({ seance }: { seance: SeanceDirect | null }) {
   const ex = getExercise(seance.element_id)
   return (
     <div>
-      <p className="mb-1 text-[11.5px] font-semibold text-ink-faint">Exercice · {getSkill(ex?.skill_id ?? '')?.label}</p>
-      <RichText className="text-[13.5px] text-ink">{ex?.statement ?? seance.element_id}</RichText>
+      <p className="mb-1 text-[12px] font-semibold text-ink-faint">Exercice · {getSkill(ex?.skill_id ?? '')?.label}</p>
+      <RichText className="text-[14px] text-ink">{ex?.statement ?? seance.element_id}</RichText>
     </div>
   )
 }
@@ -334,7 +334,7 @@ function VueEleve({ slotId, seance, reponses }: { slotId: string; seance: Seance
   if (!seance?.element_type || !seance.element_id) {
     return (
       <Card>
-        <p className="text-[13.5px] leading-relaxed text-ink-subtle">
+        <p className="text-[14px] leading-relaxed text-ink-subtle">
           Ton professeur n’a encore rien montré. Garde cette page ouverte : ce qu’il montre s’affichera ici tout seul.
         </p>
       </Card>
@@ -419,7 +419,7 @@ function ExerciceEnSeance({ slotId, exerciseId, deja }: { slotId: string; exerci
             <ol className="mt-3 flex list-decimal flex-col gap-1.5 pl-5">
               {resultat.solutionSteps.map((etape, i) => (
                 <li key={i}>
-                  <RichText className="text-[13px] leading-relaxed text-ink-muted">{etape}</RichText>
+                  <RichText className="text-[14px] leading-relaxed text-ink-muted">{etape}</RichText>
                 </li>
               ))}
             </ol>

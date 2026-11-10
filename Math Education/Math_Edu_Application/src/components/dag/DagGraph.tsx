@@ -79,7 +79,7 @@ function SkillNode({ data }: NodeProps<SkillNodeData>) {
       <p className="line-clamp-2 text-[12px] font-semibold leading-tight">{skill.label}</p>
       <p
         className={cn(
-          'mt-1 text-[10.5px] leading-none',
+          'mt-1 text-[12px] leading-none',
           isRootGap ? 'text-accent' : isTarget ? 'text-ink-subtle' : CAPTION_STYLES[status],
         )}
       >
@@ -229,7 +229,7 @@ function DagGraphInner({
         {rowLabels.map((row) => (
           <li
             key={row.label}
-            className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-ink-faint"
+            className="text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-faint"
           >
             {row.label}
           </li>

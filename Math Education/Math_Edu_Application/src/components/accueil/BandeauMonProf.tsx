@@ -62,7 +62,7 @@ export function BandeauMonProf() {
     return (
       <section aria-label="Mon prof" className={carte}>
         <h2 className="text-[16px] font-semibold text-ink">Mon prof</h2>
-        <p className="text-[12.5px] text-ink-subtle">Ton suivi n’a pas pu être lu pour l’instant. Il reste dans « Mes professeurs ».</p>
+        <p className="text-[14px] text-ink-subtle">Ton suivi n’a pas pu être lu pour l’instant. Il reste dans « Mes professeurs ».</p>
       </section>
     )
   }
@@ -110,14 +110,14 @@ export function BandeauMonProf() {
         </Link>
       </div>
       {objectif && (
-        <p className="rounded-xl bg-muted px-3 py-2 text-[13px] leading-[18px] text-ink">
+        <p className="rounded-xl bg-muted px-3 py-2 text-[14px] leading-[18px] text-ink">
           <strong>Objectif</strong> jusqu’au {DATE.format(new Date(`${objectif.echeance}T12:00:00`))} : {objectif.texte}
         </p>
       )}
       {dernier && (
         <Link
           to={`/suivi/${actif.id}`}
-          className={cn('flex min-h-[44px] items-center gap-2 border-t border-divider pt-2 text-[13px] text-ink hover:text-accent-700')}
+          className={cn('flex min-h-[44px] items-center gap-2 border-t border-divider pt-2 text-[14px] text-ink hover:text-accent-700')}
         >
           <span className="min-w-0 flex-1">
             <span className="block text-[12px] text-ink-subtle">Dernier message, {JOUR.format(new Date(dernier.cree_le))}</span>

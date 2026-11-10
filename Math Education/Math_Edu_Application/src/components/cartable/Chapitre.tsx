@@ -53,7 +53,7 @@ const TON_GRAND: Record<EtatGrand, string> = {
 
 function Pastille({ className, children }: { className: string; children: string }) {
   return (
-    <span className={cn('inline-flex shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold leading-4', className)}>
+    <span className={cn('inline-flex shrink-0 rounded-full px-2 py-0.5 text-[12px] font-bold leading-4', className)}>
       {children}
     </span>
   )
@@ -231,7 +231,7 @@ function Exercices({ mindmap }: { mindmap: Mindmap }) {
           const contenu = (
             <>
               <span className="flex w-full items-start justify-between gap-2">
-                <span className="text-[13px] font-semibold leading-[18px] text-ink">{n.skill.label}</span>
+                <span className="text-[14px] font-semibold leading-[18px] text-ink">{n.skill.label}</span>
                 {/* Le niveau sur 5 de la notion (P6), en ronds ; le texte accessible le dit en mots. */}
                 <NiveauMaitrise niveau={(session.progress[n.skill.id]?.niveau ?? 0) as Niveau} className="mt-1 shrink-0" />
               </span>
@@ -271,7 +271,7 @@ function TableauDesNotions({ mindmap }: { mindmap: Mindmap }) {
   const colonnes = 'grid grid-cols-[minmax(0,2.4fr)_120px_110px_minmax(0,1.6fr)_96px] items-center gap-2.5'
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[640px] border-collapse text-[13px]">
+      <table className="w-full min-w-[640px] border-collapse text-[14px]">
         <thead>
           <tr className={cn(colonnes, 'border-b border-divider pb-2 text-left text-[12px] font-bold text-ink-subtle')}>
             <th scope="col">Notion</th>
@@ -292,13 +292,13 @@ function TableauDesNotions({ mindmap }: { mindmap: Mindmap }) {
                     <Link to={`/exercice/${n.skill.id}`} className="inline-flex min-h-[44px] flex-col justify-center font-semibold text-ink hover:text-accent">
                       {n.skill.label}
                       {n.manquants.length > 0 && (
-                        <span className="block text-[11.5px] font-normal text-ink-muted">{texteIlFautDabord(n.manquants)}</span>
+                        <span className="block text-[12px] font-normal text-ink-muted">{texteIlFautDabord(n.manquants)}</span>
                       )}
                     </Link>
                   ) : (
                     <span className="font-semibold text-ink">
                       {n.skill.label}
-                      <span className="block text-[11.5px] font-normal text-ink-faint">{texteDesExercices(n)}</span>
+                      <span className="block text-[12px] font-normal text-ink-faint">{texteDesExercices(n)}</span>
                     </span>
                   )}
                 </td>
@@ -345,7 +345,7 @@ function Defis({ mindmap, ordinateur }: { mindmap: Mindmap; ordinateur: boolean 
   const chapitre = etatDesDefis(mindmap.skill_ids, session.defis, maintenant)
 
   if (chapitre.total === 0) {
-    return <p className="rounded-card border border-dashed border-locked-200 bg-surface p-4 text-[13px] text-ink-subtle">Pas encore de cartes défi dans ce chapitre.</p>
+    return <p className="rounded-card border border-dashed border-locked-200 bg-surface p-4 text-[14px] text-ink-subtle">Pas encore de cartes défi dans ce chapitre.</p>
   }
 
   // Le bouton du haut ouvre la notion la plus pressee : des cartes dues, sinon
@@ -370,7 +370,7 @@ function Defis({ mindmap, ordinateur }: { mindmap: Mindmap; ordinateur: boolean 
             Réviser « {cible.skill.label} »
           </ButtonLink>
         ) : (
-          <span className="text-[13px] text-on-hero-soft">Toutes tes cartes tiennent. Tu peux les repasser notion par notion.</span>
+          <span className="text-[14px] text-on-hero-soft">Toutes tes cartes tiennent. Tu peux les repasser notion par notion.</span>
         )}
       </div>
       <ul className={cn('gap-2', ordinateur ? 'grid flex-[2_1_320px] grid-cols-2' : 'flex flex-col')}>
@@ -379,7 +379,7 @@ function Defis({ mindmap, ordinateur }: { mindmap: Mindmap; ordinateur: boolean 
             <Link
               to={lienDesDefis(skill.id, etat)}
               aria-label={`Réviser les cartes défi de « ${skill.label} »`}
-              className="flex min-h-[44px] items-center justify-between gap-2 rounded-card border border-line bg-surface px-3 py-1.5 text-[13px] transition hover:border-accent-200"
+              className="flex min-h-[44px] items-center justify-between gap-2 rounded-card border border-line bg-surface px-3 py-1.5 text-[14px] transition hover:border-accent-200"
             >
               <span className="min-w-0 font-medium text-ink">{skill.label}</span>
               <span className="flex shrink-0 items-center gap-1 text-ink-subtle">
@@ -403,7 +403,7 @@ function Problemes({ mindmap, ordinateur }: { mindmap: Mindmap; ordinateur: bool
   const grands = grandsDuChapitre(mindmap).map((sx) => etatDuGrand(sx, session.superAttempts))
 
   if (grands.length === 0) {
-    return <p className="rounded-card border border-dashed border-locked-200 bg-surface p-4 text-[13px] text-ink-subtle">Pas encore de grand problème dans ce chapitre.</p>
+    return <p className="rounded-card border border-dashed border-locked-200 bg-surface p-4 text-[14px] text-ink-subtle">Pas encore de grand problème dans ce chapitre.</p>
   }
 
   return (

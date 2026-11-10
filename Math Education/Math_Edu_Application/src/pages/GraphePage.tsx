@@ -117,7 +117,7 @@ function ChoixDuDomaine() {
                   <span className="min-w-0 text-[14px] font-semibold text-ink">{d.nom}</span>
                   <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
                     {d.aDebloquer && (
-                      <span className="whitespace-nowrap rounded-full bg-racine-50 px-[7px] py-0.5 text-[11px] font-semibold text-ink ring-1 ring-racine">
+                      <span className="whitespace-nowrap rounded-full bg-racine-50 px-[7px] py-0.5 text-[12px] font-semibold text-ink ring-1 ring-racine">
                         {MOTS.aDebloquer.toLowerCase()}
                       </span>
                     )}
@@ -199,7 +199,7 @@ function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
       type="button"
       onClick={() => setTout((t) => !t)}
       aria-pressed={tout}
-      className="min-h-[44px] shrink-0 rounded-full border border-accent-200 bg-accent-50 px-3 text-[12px] font-semibold text-accent-700 lg:px-3.5 lg:text-[13px]"
+      className="min-h-[44px] shrink-0 rounded-full border border-accent-200 bg-accent-50 px-3 text-[12px] font-semibold text-accent-700 lg:px-3.5 lg:text-[14px]"
     >
       {tout ? `Jusqu’à la ${nomDeClasse(graphe.plafond)}` : `Jusqu’à ma classe${large ? ` (${nomDeClasse(rangClasse)})` : ''}`}
     </button>
@@ -264,7 +264,7 @@ function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
             )}
           </section>
           <nav aria-label="Domaines" className="flex flex-col gap-1.5 rounded-card border border-line bg-surface px-4 py-3.5">
-            <h2 className="mb-1 text-[13px] font-bold text-ink-muted">Domaines jusqu’à la {nomDeClasse(rangClasse)}</h2>
+            <h2 className="mb-1 text-[14px] font-bold text-ink-muted">Domaines jusqu’à la {nomDeClasse(rangClasse)}</h2>
             {liste.map((d) => (
               <Link
                 key={d.id}
@@ -275,7 +275,7 @@ function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
                   d.id === domaineId ? 'border-2 border-accent bg-accent-50' : 'border border-divider bg-surface hover:bg-muted',
                 )}
               >
-                <span className="flex w-full justify-between gap-1.5 text-[13px]">
+                <span className="flex w-full justify-between gap-1.5 text-[14px]">
                   <span className="font-semibold text-ink">{d.nom}</span>
                   <span className="text-ink-muted">
                     {d.acquises}/{d.total}
@@ -292,7 +292,7 @@ function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
             <h1 className="font-display text-[24px] font-semibold text-ink">{domaine.name}</h1>
             <div className="flex flex-wrap items-center gap-2">
               {filtre}
-              <Link to={`/graphe/dessin?depuis=${domaineId}`} className="flex min-h-[44px] items-center px-1 text-[13px] font-semibold text-accent-700 hover:text-accent">
+              <Link to={`/graphe/dessin?depuis=${domaineId}`} className="flex min-h-[44px] items-center px-1 text-[14px] font-semibold text-accent-700 hover:text-accent">
                 Voir le dessin complet
               </Link>
             </div>

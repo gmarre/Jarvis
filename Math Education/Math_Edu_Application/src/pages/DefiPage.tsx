@@ -87,7 +87,7 @@ export default function DefiPage() {
           <h1 className="font-display text-[24px] font-medium leading-snug text-ink sm:text-[28px]">
             {skill.label}
           </h1>
-          <p className="mx-auto mt-3 max-w-[420px] text-[13.5px] leading-relaxed text-ink-subtle">
+          <p className="mx-auto mt-3 max-w-[420px] text-[14px] leading-relaxed text-ink-subtle">
             Tu savais {sues} carte{sues > 1 ? 's' : ''} sur {vues} du premier coup.{' '}
             {sues === vues
               ? 'Elles reviendront de plus en plus espacées.'
@@ -138,7 +138,7 @@ export default function DefiPage() {
             <RichText className="text-[15px] leading-relaxed text-ink">{carte.verso}</RichText>
           </div>
         ) : (
-          <p className="mt-6 text-[13px] leading-relaxed text-ink-subtle">
+          <p className="mt-6 text-[14px] leading-relaxed text-ink-subtle">
             Cherche la réponse dans ta tête, puis retourne la carte.
           </p>
         )}

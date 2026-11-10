@@ -153,7 +153,7 @@ function CreerMotDePasseForm({ onCree }: { onCree: () => void }) {
 
   return (
     <form onSubmit={soumettre} noValidate className="mt-5 flex flex-col gap-3 border-t border-divider pt-4">
-      <p className="text-[12.5px] leading-relaxed text-ink-subtle">
+      <p className="text-[14px] leading-relaxed text-ink-subtle">
         Tu te connectes avec Google. L’application du téléphone ne peut pas utiliser Google : crée un mot de passe
         pour t’y connecter avec ton adresse. Google continue de marcher ici.
       </p>

@@ -193,7 +193,7 @@ export default function TestControlePage() {
               <AnswerInput exercise={exercice} value={answer} onChange={setAnswer} onSubmit={valider} disabled={envoi} />
             </div>
             {erreur && (
-              <p role="alert" className="text-[13px] font-medium text-wrong">
+              <p role="alert" className="text-[14px] font-medium text-wrong">
                 {erreur}
               </p>
             )}
@@ -222,7 +222,7 @@ export default function TestControlePage() {
           <div className="flex flex-col gap-3">
             <h1 className="font-display text-[24px] font-semibold leading-[30px] text-ink">Ton plan pour {jourDuControle(controle.date_controle)}</h1>
             {erreur && (
-              <p role="alert" className="rounded-card bg-wrong-50 p-3 text-[13px] font-medium text-wrong">
+              <p role="alert" className="rounded-card bg-wrong-50 p-3 text-[14px] font-medium text-wrong">
                 {erreur}
               </p>
             )}
@@ -237,7 +237,7 @@ export default function TestControlePage() {
                   />
                   <div className="flex flex-col">
                     <span className="text-[14px] font-semibold text-ink">{titreSansClasse(getMindmap(c.chapitre)?.title ?? c.chapitre)}</span>
-                    <span className="text-[13px] leading-[18px] text-ink-muted">
+                    <span className="text-[14px] leading-[18px] text-ink-muted">
                       {c.etat === 'pret'
                         ? 'Prêt.'
                         : c.etat === 'debloquer'
@@ -259,7 +259,7 @@ export default function TestControlePage() {
             {seances.length > 0 && (
               <div className="flex flex-col gap-1.5">
                 {seances.map((s) => (
-                  <div key={s.cle} className="flex justify-between gap-2 rounded-[10px] border border-line bg-surface px-3 py-2 text-[13px]">
+                  <div key={s.cle} className="flex justify-between gap-2 rounded-[10px] border border-line bg-surface px-3 py-2 text-[14px]">
                     <span className="font-semibold text-ink">{s.detail.split(' : ')[0]}</span>
                     <span className="text-right text-ink-muted">{s.type === 'controle' ? 'Ton contrôle' : s.minutes ? `environ ${s.minutes} min` : 'ta séance'}</span>
                   </div>

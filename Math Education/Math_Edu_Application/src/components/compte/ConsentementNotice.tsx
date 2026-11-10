@@ -89,7 +89,7 @@ export function ConsentementNotice({
   // Accord attendu : une ligne neutre, pas un encadre d'alerte. L'enfant ne
   // peut rien y faire de plus que travailler, et il le peut (audit UX).
   return (
-    <p className={cn('text-[12.5px] leading-relaxed text-ink-subtle', className)}>
+    <p className={cn('text-[14px] leading-relaxed text-ink-subtle', className)}>
       En attente de l'accord de {profile.email_parent}. Tu peux travailler normalement en attendant. {boutonRenvoi}
       {envoi.etat === 'erreur' && <span className="mt-1 block text-progress-700">{envoi.message}</span>}
     </p>

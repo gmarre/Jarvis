@@ -185,7 +185,7 @@ function CarteChapitre({
       <span className="flex w-full items-start justify-between gap-2">
         <span className="text-[14px] font-semibold leading-[19px]">{titre}</span>
         {controle && (
-          <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-on-accent">contrôle</span>
+          <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[12px] font-bold text-on-accent">contrôle</span>
         )}
       </span>
       {avecContenu && <span className="text-[12px] text-ink-subtle">{texteDuContenu(r)}</span>}
@@ -218,7 +218,7 @@ function ListeDesChapitres({ domaine, ouvert, avecContenu }: { domaine: string; 
   return (
     <>
       {deSaClasse.length === 0 && (
-        <p className="text-[13px] text-ink-subtle">Ce domaine commence plus tard que ta classe.</p>
+        <p className="text-[14px] text-ink-subtle">Ce domaine commence plus tard que ta classe.</p>
       )}
       <ul className="flex flex-col gap-2.5">
         {deSaClasse.map((m) => (
@@ -233,7 +233,7 @@ function ListeDesChapitres({ domaine, ouvert, avecContenu }: { domaine: string; 
             type="button"
             aria-expanded={voirPlusTard}
             onClick={() => setVoirPlusTard((v) => !v)}
-            className="min-h-[44px] rounded-card border border-line bg-surface px-3 text-[13px] font-semibold text-accent-700 hover:bg-muted"
+            className="min-h-[44px] rounded-card border border-line bg-surface px-3 text-[14px] font-semibold text-accent-700 hover:bg-muted"
           >
             {voirPlusTard
               ? 'Cacher les classes suivantes'
@@ -306,7 +306,7 @@ function Domaine({ domaine }: { domaine: string }) {
     <>
       <EnTeteRetour vers="/cartable" titre={nomDuDomaine(domaine)} />
       {n > 0 && (
-        <p className="text-[13px] text-ink-subtle">
+        <p className="text-[14px] text-ink-subtle">
           {texteDesChapitres(n)}
           {classe && (
             <>
@@ -397,7 +397,7 @@ function ResultatsDeRecherche({ requete }: { requete: string }) {
   const resultats = useMemo(() => rechercher(requete, index), [requete, index])
 
   if (requete.trim().length < 2) {
-    return <p className="text-[13px] text-ink-subtle">Un chapitre, une notion, une formule : « fractions », « Pythagore », « 3/4 »…</p>
+    return <p className="text-[14px] text-ink-subtle">Un chapitre, une notion, une formule : « fractions », « Pythagore », « 3/4 »…</p>
   }
 
   const maintenant = new Date()
@@ -449,7 +449,7 @@ function ResultatsDeRecherche({ requete }: { requete: string }) {
   const nonVides = groupes.filter(([, items]) => items.length > 0)
 
   if (nonVides.length === 0) {
-    return <p className="text-[13px] text-ink-subtle">Rien trouvé pour « {requete} ». Essaie un seul mot, ou le nom du chapitre.</p>
+    return <p className="text-[14px] text-ink-subtle">Rien trouvé pour « {requete} ». Essaie un seul mot, ou le nom du chapitre.</p>
   }
 
   return (
@@ -578,7 +578,7 @@ function ChapitreOrdinateur({ mindmap }: { mindmap: Mindmap }) {
       <div className="flex flex-wrap items-start justify-between gap-2.5">
         <div className="flex flex-col gap-1">
           <h1 className="font-display text-[24px] font-semibold leading-[30px] text-ink">{titreSansClasse(mindmap.title)}</h1>
-          <span className="text-[13px] text-ink-subtle">{texteDuContenu(r, ['carte défi', 'cartes défi'])}</span>
+          <span className="text-[14px] text-ink-subtle">{texteDuContenu(r, ['carte défi', 'cartes défi'])}</span>
         </div>
         <ButtonLink to={`/cartes/${mindmap.id}/fiche`} variant="secondary" size="sm">
           Fiche à imprimer

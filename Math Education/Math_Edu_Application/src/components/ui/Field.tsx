@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn'
 // anneau indigo au focus. Hauteur confortable, on saisit souvent au pouce.
 
 const CONTROL =
-  'w-full min-h-[48px] rounded-xl border border-line bg-surface px-3.5 text-[13.5px] text-ink placeholder:text-ink-faint transition focus:border-accent focus:shadow-focus focus:outline-none'
+  'w-full min-h-[48px] rounded-xl border border-line bg-surface px-3.5 text-[14px] text-ink placeholder:text-ink-faint transition focus:border-accent focus:shadow-focus focus:outline-none'
 
 interface FieldProps {
   label: string
@@ -24,9 +24,9 @@ export function Field({ label, htmlFor, hint, error, children, className }: Fiel
         {label}
       </label>
       {children}
-      {hint && !error && <p className="text-[11.5px] leading-snug text-ink-faint">{hint}</p>}
+      {hint && !error && <p className="text-[12px] leading-snug text-ink-faint">{hint}</p>}
       {error && (
-        <p role="alert" className="text-[11.5px] font-medium leading-snug text-wrong-600">
+        <p role="alert" className="text-[12px] font-medium leading-snug text-wrong-600">
           {error}
         </p>
       )}
@@ -79,13 +79,13 @@ export function Checkbox({ checked, onChange, children, className }: CheckboxPro
         htmlFor={id}
         aria-hidden
         className={cn(
-          'mt-0.5 grid h-[18px] w-[18px] shrink-0 cursor-pointer place-items-center rounded-[5px] border text-[11px] font-bold leading-none transition peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2',
+          'mt-0.5 grid h-[18px] w-[18px] shrink-0 cursor-pointer place-items-center rounded-[5px] border text-[12px] font-bold leading-none transition peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2',
           checked ? 'border-accent bg-accent text-on-accent' : 'border-locked-200 bg-surface',
         )}
       >
         {checked ? '✓' : ''}
       </label>
-      <label htmlFor={id} className="cursor-pointer text-[11.5px] leading-relaxed text-ink-muted">
+      <label htmlFor={id} className="cursor-pointer text-[12px] leading-relaxed text-ink-muted">
         {children}
       </label>
     </div>
@@ -102,7 +102,7 @@ interface ToggleProps {
 export function Toggle({ checked, onChange, label }: ToggleProps) {
   return (
     <div className="flex items-center justify-between gap-4 py-1">
-      <span className="max-w-[220px] text-[12.5px] font-medium leading-snug text-ink-soft">
+      <span className="max-w-[220px] text-[14px] font-medium leading-snug text-ink-soft">
         {label}
       </span>
       <button
@@ -158,7 +158,7 @@ export function Segmented<T extends string>({
             onClick={() => onChange(option.value)}
             className={cn(
               'flex-1 rounded-xl border text-center font-semibold leading-none transition',
-              size === 'md' ? 'min-h-[48px] px-3 text-[13.5px]' : 'min-h-[40px] px-3 text-xs',
+              size === 'md' ? 'min-h-[48px] px-3 text-[14px]' : 'min-h-[40px] px-3 text-xs',
               selected
                 ? 'border-[1.5px] border-accent bg-accent-50 text-accent-700'
                 : 'border-line bg-surface text-ink-muted hover:bg-muted',

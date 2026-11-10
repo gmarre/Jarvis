@@ -71,7 +71,7 @@ export default function RecettePage() {
           <Synthese titre="Cartes mentales" compte={totalCartes} />
         </div>
 
-        <label className="mb-5 inline-flex cursor-pointer items-center gap-2 text-[13px] text-ink-muted">
+        <label className="mb-5 inline-flex cursor-pointer items-center gap-2 text-[14px] text-ink-muted">
           <input
             type="checkbox"
             checked={masquerJuges}
@@ -103,8 +103,8 @@ export default function RecettePage() {
                   >
                     <span className="w-12 shrink-0 font-mono text-[12px] text-ink-faint">{skill.id}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13px] font-semibold text-ink">{skill.label}</span>
-                      <span className="block text-[11px] text-ink-faint">
+                      <span className="block truncate text-[14px] font-semibold text-ink">{skill.label}</span>
+                      <span className="block text-[12px] text-ink-faint">
                         <Level value={skill.school_level} />
                       </span>
                     </span>
@@ -131,7 +131,7 @@ export default function RecettePage() {
                     className="flex items-center gap-3 px-4 py-3 transition hover:bg-muted"
                   >
                     <span className="w-16 shrink-0 font-mono text-[12px] text-ink-faint">{mindmap.id}</span>
-                    <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink">
+                    <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-ink">
                       {mindmap.title}
                     </span>
                     {verdict ? (
