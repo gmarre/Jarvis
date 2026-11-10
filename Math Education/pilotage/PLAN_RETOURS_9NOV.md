@@ -131,3 +131,5 @@ R1 (maquettes) d'abord, car R2 et R6 en dépendent et Gauthier veut choisir ; en
 **M1, mentorat** (`_travail/M1_mentorat/propositions.md`) : quatre formules (A mentor du trimestre, B entre pairs, C méthode, D objectif brevet ou bac). Reco : **A d'abord** (environ 80 % existe déjà, environ 8 h), gratuit pendant la bêta, onglet visible seulement avec un mentorat en cours. 12 questions dans le rapport, dont le prix (29,99 € par mois, 18 € au mentor) et la vérification des mentors.
 
 **Lycée, L0a** (`_travail/L0a_outillage/rapport.md`) : outillage fait (calcul symbolique, les 14 170 formules compilent sous KaTeX, notations du lycée au validateur). Les probabilités conditionnelles passent en 2nde (programme 2026). Reste de L0a : PDF de terminale, figures du lycée, consignes du rédacteur.
+
+**Tranché le 10 novembre au soir :** tout le reste du §8 suit les recommandations (A7, A10, A12, M1, R5 à 14 px). Le suivi du contenu passe dans `PLAN_CONTENU.md`.
