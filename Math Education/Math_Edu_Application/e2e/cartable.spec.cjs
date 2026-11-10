@@ -115,6 +115,8 @@ test.describe('cartable a 360 x 640', () => {
   test.use({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true })
 
   test('aucun ecran ne deborde', async ({ page }) => {
+    // Sept rechargements complets de l'application : plus long que la minute par defaut.
+    test.setTimeout(150_000)
     await connexionLea(page)
     for (const chemin of [
       '/cartable',
@@ -126,7 +128,8 @@ test.describe('cartable a 360 x 640', () => {
       '/cartable/recherche?q=fraction',
     ]) {
       await page.goto(chemin)
-      await expect(page.getByRole('heading').first()).toBeVisible()
+      // Chaque adresse recharge toute l'application (serveur de developpement) : 15 s au plus.
+      await expect(page.getByRole('heading').first(), chemin).toBeVisible({ timeout: 15_000 })
       const deborde = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
       expect(deborde, `${chemin} deborde de ${deborde} px`).toBeLessThanOrEqual(0)
     }

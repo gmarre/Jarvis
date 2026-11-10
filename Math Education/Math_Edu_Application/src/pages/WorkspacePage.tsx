@@ -12,6 +12,7 @@ import {
   type MarcheCompacte,
 } from '@/components/accueil/Accueil'
 import { BandeauMesCours, BandeauSeance, BandeauSemaine } from '@/components/accueil/BandeauxR6'
+import { BandeauMonProf } from '@/components/accueil/BandeauMonProf'
 import { BandeauDomaines } from '@/components/travail/Bandeaux'
 import { cn } from '@/lib/cn'
 import { MOTS } from '@/lib/mots'
@@ -99,6 +100,7 @@ export default function WorkspacePage() {
             </div>
             <div className="flex min-w-0 flex-col gap-4">
               {mesCours}
+              <BandeauMonProf />
               {domaines}
             </div>
           </div>
@@ -116,6 +118,7 @@ export default function WorkspacePage() {
               {maSeance}
               {!plan.needsPlacement && <CheminDuJour plan={plan} />}
               {mesCours}
+              <BandeauMonProf />
               {domaines}
             </div>
           </div>

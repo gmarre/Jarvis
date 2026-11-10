@@ -472,6 +472,14 @@ test('eleve : annuaire des professeurs, proposition recue puis acceptee', async 
   await expect(page.getByText('Te suit déjà')).toBeVisible()
   await page.getByRole('button', { name: 'Demander un suivi' }).first().click()
   await expect(page.getByText('Demande envoyée')).toBeVisible()
+
+  // Sur ordinateur, l'accueil montre le professeur qui la suit (R6, Mon prof).
+  if ((page.viewportSize()?.width ?? 0) >= 1024) {
+    await page.getByRole('link', { name: 'Accueil', exact: true }).first().click()
+    const monProf = page.getByRole('region', { name: 'Mon prof' })
+    await expect(monProf).toBeVisible()
+    await expect(monProf.getByRole('link', { name: 'Écrire' })).toBeVisible()
+  }
 })
 
 test('professeur : trouver des eleves et proposer un suivi', async ({ page }) => {
