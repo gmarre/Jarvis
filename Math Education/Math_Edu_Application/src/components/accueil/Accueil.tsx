@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { IconCalendar, IconChevronRight, IconStreak } from '@/components/ui/icons'
+import { NiveauEnClair } from '@/components/ui/NiveauEnClair'
 import { cn } from '@/lib/cn'
 import { formatHour } from '@/lib/format'
 import { texteSemainePlanning, type JourDeSemaine, type Planning, type SeancePlanning, type TypeJour } from '@/lib/planning'
 import type { Bandeau, EtatEtape } from '@/lib/revision'
 import { seanceOuverte } from '@/lib/seance'
 import type { useBookings } from '@/state/useBookings'
+import type { SkillProgress } from '@/types/domain'
 
 // Les bandeaux de l'accueil (refonte du 8 novembre 2026, maquettes
 // Main.dc.html et Ordinateur.dc.html, validees par Gauthier) : le planning,
@@ -168,6 +170,7 @@ export function BandeauRevision({
   className,
   grand,
   competence,
+  ligne,
 }: {
   bandeau: Bandeau
   go: string
@@ -175,6 +178,8 @@ export function BandeauRevision({
   grand?: boolean
   /** La competence a debloquer, pour les parcours e2e (data-competence). */
   competence?: string
+  /** Progres de la competence a debloquer : son niveau s'affiche a cote de l'etiquette (P6). */
+  ligne?: SkillProgress
 }) {
   const b = bandeau
   return (
@@ -188,18 +193,21 @@ export function BandeauRevision({
         className,
       )}
     >
-      <div className="flex items-center justify-between gap-2">
-        <span
-          className={cn(
-            'rounded-full px-2.5 py-0.5 text-[12px] font-semibold',
-            b.mode === 'controle'
-              ? 'bg-accent text-on-accent'
-              : b.mode === 'fait'
-                ? 'bg-mastered-50 text-mastered-700'
-                : 'bg-progress-50 text-progress-700',
-          )}
-        >
-          {b.etiquette}
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+        <span className="flex flex-wrap items-center gap-2">
+          <span
+            className={cn(
+              'rounded-full px-2.5 py-0.5 text-[12px] font-semibold',
+              b.mode === 'controle'
+                ? 'bg-accent text-on-accent'
+                : b.mode === 'fait'
+                  ? 'bg-mastered-50 text-mastered-700'
+                  : 'bg-progress-50 text-progress-700',
+            )}
+          >
+            {b.etiquette}
+          </span>
+          {b.mode === 'debloquer' && <NiveauEnClair ligne={ligne} court />}
         </span>
         {b.autre && <span className="text-[12px] font-medium text-ink-muted">{b.autre}</span>}
       </div>

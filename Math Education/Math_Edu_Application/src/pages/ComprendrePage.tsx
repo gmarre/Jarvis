@@ -5,6 +5,7 @@ import { AppShell, PageBody } from '@/components/layout/AppShell'
 import { ButtonLink } from '@/components/ui/Button'
 import { IconChevronLeft } from '@/components/ui/icons'
 import { EmptyState } from '@/components/ui/Misc'
+import { NiveauMaitrise } from '@/components/ui/NiveauMaitrise'
 import { cn } from '@/lib/cn'
 import {
   cibleDeRevision,
@@ -17,6 +18,7 @@ import {
   type Marche,
 } from '@/lib/cheminRevision'
 import { nomCourt, nomCourtDomaine } from '@/lib/grapheDomaine'
+import type { Niveau } from '@/lib/maitrise'
 import { MOTS } from '@/lib/mots'
 import type { EtapeDuJour, EtatRevision } from '@/lib/revisionCiblee'
 import { useEcranLarge } from '@/state/useEcran'
@@ -245,6 +247,7 @@ export default function ComprendrePage() {
                           <span className="text-[14px] font-semibold leading-[18px] text-ink">{m.skill.label}</span>
                           <PastilleMarche m={m} cible={cible} />
                           <AutreDomaine m={m} cible={cible} />
+                          <NiveauMaitrise niveau={(session.progress[m.skill.id]?.niveau ?? 0) as Niveau} />
                         </span>
                         <span className="text-[12.5px] leading-[17px] text-ink-muted">{m.pourquoi}</span>
                       </button>
@@ -326,6 +329,7 @@ export default function ComprendrePage() {
                   <span className="flex flex-wrap gap-1.5">
                     <PastilleMarche m={m} cible={cible} />
                     <AutreDomaine m={m} cible={cible} />
+                    <NiveauMaitrise niveau={(session.progress[m.skill.id]?.niveau ?? 0) as Niveau} />
                   </span>
                   <span className="text-[13px] leading-[18px] text-ink-soft">
                     <strong>Pourquoi :</strong> {m.pourquoi}

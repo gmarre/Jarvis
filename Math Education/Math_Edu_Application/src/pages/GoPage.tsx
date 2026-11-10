@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 
 import { AppShell, PageBody } from '@/components/layout/AppShell'
 import { IconClose } from '@/components/ui/icons'
+import { NiveauEnClair } from '@/components/ui/NiveauEnClair'
 import { getDomain, getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSuperForSkill } from '@/content'
 import { adresseEtapeControle, adresseRappel, REPONSES_D_UN_JEU } from '@/lib/prochainPas'
 import { ecrireSeance, nouvelleSeance, type EtapeSeance } from '@/lib/seanceEnCours'
@@ -133,6 +134,8 @@ export default function GoPage() {
 
         <div className="flex flex-col gap-3">
           <h1 className="font-display text-[24px] font-semibold leading-[29px] text-ink lg:text-[30px] lg:leading-9">{seance.titre}</h1>
+          {/* Ou en est la competence du jour, et ce qui lui reste a faire (P6). */}
+          {!entree.controle && plan.priority && <NiveauEnClair ligne={session.progress[plan.priority.id]} phrase />}
           <div className="flex flex-col gap-1 rounded-[14px] bg-accent-50 px-3.5 py-3">
             <span className="text-[12px] font-bold text-accent-700">Pourquoi ?</span>
             <span className="text-[14px] leading-5 text-ink">{seance.pourquoi}</span>

@@ -26,6 +26,8 @@ import { palierDe } from '@/lib/palier'
 import { MindmapView } from '@/components/mindmap/MindmapView'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { IconChevronRight } from '@/components/ui/icons'
+import { NiveauMaitrise } from '@/components/ui/NiveauMaitrise'
+import type { Niveau } from '@/lib/maitrise'
 import { useAuthenticatedSession } from '@/state/session'
 import type { Mindmap, Skill } from '@/types/content'
 
@@ -221,6 +223,7 @@ function phraseDesNotions(notions: LigneNotion[]): string {
 }
 
 function Exercices({ mindmap }: { mindmap: Mindmap }) {
+  const { session } = useAuthenticatedSession()
   const notions = useNotions(mindmap)
   return (
     <div className="flex flex-col gap-2.5">
@@ -229,7 +232,11 @@ function Exercices({ mindmap }: { mindmap: Mindmap }) {
         {notions.map((n) => {
           const contenu = (
             <>
-              <span className="text-[13px] font-semibold leading-[18px] text-ink">{n.skill.label}</span>
+              <span className="flex w-full items-start justify-between gap-2">
+                <span className="text-[13px] font-semibold leading-[18px] text-ink">{n.skill.label}</span>
+                {/* Le niveau sur 5 de la notion (P6), en ronds ; le texte accessible le dit en mots. */}
+                <NiveauMaitrise niveau={(session.progress[n.skill.id]?.niveau ?? 0) as Niveau} className="mt-1 shrink-0" />
+              </span>
               {n.manquants.length > 0 && (
                 <span className="text-[12px] leading-4 text-ink-muted">{texteIlFautDabord(n.manquants)}</span>
               )}
@@ -316,8 +323,9 @@ function TableauDesNotions({ mindmap }: { mindmap: Mindmap }) {
                     <span className="text-ink-faint">Aucun</span>
                   )}
                 </td>
-                <td>
+                <td className="flex flex-col items-start gap-1">
                   <Pastille className={TON_ETAT[n.etat]}>{LIBELLE_ETAT[n.etat]}</Pastille>
+                  <NiveauMaitrise niveau={(session.progress[n.skill.id]?.niveau ?? 0) as Niveau} />
                 </td>
               </tr>
             )

@@ -4,6 +4,8 @@ import { nomDuDomaine } from '@/lib/cartable'
 import { cn } from '@/lib/cn'
 import { NOM_COURT } from '@/lib/grapheVues'
 import { classeEnClair } from '@/lib/format'
+import { libelleNiveau, type Niveau } from '@/lib/maitrise'
+import { repartitionNiveaux } from '@/lib/niveaux'
 import {
   controlesDuProfil,
   domainesDuProfil,
@@ -129,6 +131,11 @@ export function MesProgres({ ordinateur }: { ordinateur: boolean }) {
       reussite,
       mois: phraseDuMois(maintenant, session.attempts, session.superAttempts, session.progress, session.devoirs ?? [], session.controles ?? []),
       domaines: domainesDuProfil(session.progress, profile.niveau_scolaire),
+      // Les notions deja travaillees seulement : « 250 pas commencées » n'aide pas.
+      niveaux: repartitionNiveaux(
+        session.progress,
+        Object.keys(session.progress).filter((id) => (session.progress[id]?.niveau ?? 0) > 0),
+      ),
       controles: controlesDuProfil(
         session.controles ?? [],
         { progress: session.progress, defis: session.defis, attempts: session.attempts, superAttempts: session.superAttempts },
@@ -210,7 +217,6 @@ export function MesProgres({ ordinateur }: { ordinateur: boolean }) {
   const blocDomaines = (
     <Section
       titre={profile.niveau_scolaire ? `Mes domaines jusqu’à la ${classeEnClair(profile.niveau_scolaire)}` : 'Mes domaines'}
-      className={ordinateur ? 'flex-[1_1_360px] min-w-0' : undefined}
     >
       <div className="flex flex-col gap-[7px]">
         {stats.domaines.map((d) => {
@@ -227,6 +233,36 @@ export function MesProgres({ ordinateur }: { ordinateur: boolean }) {
           )
         })}
       </div>
+    </Section>
+  )
+
+  // « Mes niveaux » (audit R4, P6) : combien de notions a chaque niveau, de
+  // « Premier pas » a « Solide ». Jamais en rouge, l'effort reste en premier.
+  const blocNiveaux = (
+    <Section
+      titre="Mes niveaux"
+      aDroite={<span className="text-[11px] text-ink-subtle lg:text-[12px]">notions travaillées</span>}
+    >
+      {stats.niveaux.total === 0 ? (
+        <p className="text-[12.5px] leading-relaxed text-ink-subtle">Réussis un premier exercice : tes niveaux apparaîtront ici.</p>
+      ) : (
+        <div className="flex flex-col gap-[7px]">
+          {([5, 4, 3, 2, 1] as Niveau[]).map((n) => {
+            const nb = stats.niveaux.parNiveau[n]
+            const aRevoir = n === 3 && stats.niveaux.aRevoir > 0 ? `, dont ${stats.niveaux.aRevoir} à revoir` : ''
+            return (
+              <Barre
+                key={n}
+                nom={`${n}. ${libelleNiveau(n)}`}
+                part={nb / stats.niveaux.total}
+                valeur={String(nb)}
+                aide={`Niveau ${n} sur 5, ${libelleNiveau(n).toLowerCase()} : ${nb} notion${nb > 1 ? 's' : ''}${aRevoir}`}
+                ton={n >= 4 ? 'mastered' : 'accent'}
+              />
+            )
+          })}
+        </div>
+      )}
     </Section>
   )
 
@@ -311,7 +347,10 @@ export function MesProgres({ ordinateur }: { ordinateur: boolean }) {
             {blocMarche}
           </div>
           <div className="flex flex-wrap gap-4">
-            {blocDomaines}
+            <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-4">
+              {blocDomaines}
+              {blocNiveaux}
+            </div>
             <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-4">
               {blocControles}
               {blocMois}
@@ -323,6 +362,7 @@ export function MesProgres({ ordinateur }: { ordinateur: boolean }) {
           {blocSemaines}
           {blocMarche}
           {blocDomaines}
+          {blocNiveaux}
           {blocControles}
           {blocMois}
         </>

@@ -58,6 +58,9 @@ test('eleve : mes progres, chiffres cles et semaines ; mes reglages en lignes', 
 
   await expect(page.getByRole('heading', { name: 'Mes domaines jusqu’à la 4e' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Mes contrôles' })).toBeVisible()
+  // Mes niveaux (P6) : cinq barres, de « Solide » a « Premier pas », dites en mots.
+  await expect(page.getByRole('heading', { name: 'Mes niveaux' })).toBeVisible()
+  await expect(page.getByRole('img', { name: /^Niveau \d sur 5, .+ : \d+ notions?/ })).toHaveCount(5)
   await expect(page.getByRole('heading', { name: /^Mon mois d/ })).toBeVisible()
 
   // Mes reglages : chaque ligne ouvre la carte d'avant.

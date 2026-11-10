@@ -160,7 +160,7 @@ function CarteChapitre({
           <span className="block h-1.5 bg-mastered" style={{ width: `${largeur}%` }} />
         </span>
         <span className="text-[12px] text-ink-soft">
-          {r.acquises} sur {r.notions}
+          {r.acquises} acquise{r.acquises > 1 ? 's' : ''} sur {r.notions}
         </span>
       </span>
     </Link>

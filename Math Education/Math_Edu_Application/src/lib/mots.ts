@@ -11,7 +11,7 @@
 //   « à débloquer », sans la classe de la competence (« de CP » chez une 4e
 //   fait honte, et ne l'aide pas a agir).
 //
-// Marius relit ce fichier : un mot change ici change partout. Le test avec
+// Un mot change ici change partout. Le test avec
 // cinq enfants (AUDIT_UX.md §9, T4) dira quels mots remplacer.
 
 export const MOTS = {

@@ -50,7 +50,7 @@ export default function WorkspacePage() {
   const principal = plan.needsPlacement ? (
     <CarteTestDepart adresse={plan.pas.adresse} libelle={plan.pas.libelle} />
   ) : (
-    bandeau && <BandeauRevision bandeau={bandeau} go={adresseGo(plan)} competence={plan.priority?.id} />
+    bandeau && <BandeauRevision bandeau={bandeau} go={adresseGo(plan)} competence={plan.priority?.id} ligne={plan.priority ? session.progress[plan.priority.id] : undefined} />
   )
 
   return (
@@ -64,7 +64,7 @@ export default function WorkspacePage() {
             <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-4">
               <PlanningSemaines semaines={semaines} planning={planning} aDejaTravaille={aDejaTravaille} />
               {question}
-            {plan.needsPlacement ? principal : bandeauVisible && bandeau && <BandeauRevision bandeau={bandeau} go={adresseGo(plan)} competence={plan.priority?.id} grand />}
+            {plan.needsPlacement ? principal : bandeauVisible && bandeau && <BandeauRevision bandeau={bandeau} go={adresseGo(plan)} competence={plan.priority?.id} ligne={plan.priority ? session.progress[plan.priority.id] : undefined} grand />}
               {cours}
             </div>
             <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-4">

@@ -325,6 +325,10 @@ test('eleve : Go ouvre la seance, son pourquoi et son plan', async ({ page }) =>
   await expect(page).toHaveURL(/\/go$/)
   await expect(page.getByText('Pourquoi ?')).toBeVisible()
   await expect(page.getByRole('heading', { name: /^Aujourd’hui : / })).toBeVisible()
+  // Le niveau de la competence du jour, et ce qui lui reste a faire (P6), hors controle.
+  if (!(await page.getByRole('heading', { name: /ton contrôle de/ }).count())) {
+    await expect(page.getByText(/^Niveau \d sur 5, /)).toBeVisible()
+  }
   // « C'est parti » lance la seance : la premiere etape s'ouvre, puis sa suite propose l'etape d'apres.
   await page.getByRole('button', { name: 'C’est parti' }).click()
   await expect(page).not.toHaveURL(/\/go$/)
