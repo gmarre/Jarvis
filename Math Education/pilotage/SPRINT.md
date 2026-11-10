@@ -45,7 +45,9 @@ Aucun.
 - [x] Réponses de Gauthier aux questions Q1 à Q6 (9 novembre au soir).
 - [x] Session autonome (9 et 10 novembre, `PLAN_RETOURS_9NOV.md` §7 et §8) : verdict au test du contrôle, onglet Calendrier, voie du lycée (0041), ville du professeur et filtres (0042), textes faux de la maîtrise, grand problème suivant, défauts d'écran R5 et palier tablette, maquettes R1, audits R4 et R5, A10 lot 1 fusionné, pilotes A12 et A7, propositions M1, outillage L0a.
 - [x] R1 tranché (leçon recto-verso ; accueil A et trois colonnes) ; R4 tranché (D1 à D5) et codé : règle partagée, `corriger` et `rendre-super`, Go, écran d'exercice, migration 0043 (TEST 292 à 294).
-- [ ] Gauthier : coller 0041, 0042 puis 0043 ; essais n° 41 à 43 ; trancher le reste du §8 du plan.
+- [x] 0041, 0042 et 0043 collées par Gauthier (10 novembre), vérifiées en base ; application réinstallée sur son téléphone.
+- [ ] Gauthier : essais n° 41 à 43 ; trancher le reste du §8 du plan.
+- [ ] P6 (niveau affiché partout), puis R2 (leçon en cartes recto-verso).
 
 ## En attente de clôture
 
