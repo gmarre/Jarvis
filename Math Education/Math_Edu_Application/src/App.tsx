@@ -21,6 +21,8 @@ import WorkspacePage from '@/pages/WorkspacePage'
 // react-flow pour le graphe, markmap pour les cartes mentales. La majorite du
 // trafic sera mobile, le premier chargement doit rester leger.
 const GoPage = lazy(() => import('@/pages/GoPage'))
+const AnnalesPage = lazy(() => import('@/pages/AnnalesPage'))
+const SujetPage = lazy(() => import('@/pages/SujetPage'))
 const RythmePage = lazy(() => import('@/pages/RythmePage'))
 const TestControlePage = lazy(() => import('@/pages/TestControlePage'))
 const PathPage = lazy(() => import('@/pages/PathPage'))
@@ -283,6 +285,23 @@ export default function App() {
           element={
             <RequireAuth roles={ELEVE}>
               <DefiPage />
+            </RequireAuth>
+          }
+        />
+        {/* Annales (A12) : sujets d'examen corriges par le serveur. */}
+        <Route
+          path="/annales"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <AnnalesPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/sujet/:sujetId"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <SujetPage />
             </RequireAuth>
           }
         />

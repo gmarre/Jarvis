@@ -10,12 +10,15 @@ export function FocusFrame({
   onQuit,
   progress,
   counter,
+  libelleQuitter = 'Quitter : tes réponses sont déjà enregistrées',
   children,
 }: {
   title: string
   onQuit: () => void
   progress?: { current: number; total: number }
   counter?: string
+  /** Ce que dit le bouton Quitter ; a changer quand rien n'est encore enregistre. */
+  libelleQuitter?: string
   children: ReactNode
 }) {
   return (
@@ -30,8 +33,8 @@ export function FocusFrame({
         <button
           type="button"
           onClick={onQuit}
-          aria-label="Quitter : tes réponses sont déjà enregistrées"
-          title="Quitter : tes réponses sont déjà enregistrées"
+          aria-label={libelleQuitter}
+          title={libelleQuitter}
           className="ml-auto grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-line text-ink-muted transition hover:bg-muted"
         >
           <IconClose size={17} />

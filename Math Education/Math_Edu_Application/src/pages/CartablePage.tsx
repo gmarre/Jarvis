@@ -1,7 +1,8 @@
-import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 
-import { flashcards, getExercisesForSkill, getMindmap, getSkill, mindmaps, skills, superExercises } from '@/content'
+import { flashcards, getExercisesForSkill, getMindmap, getSkill, levelRank, mindmaps, skills, superExercises } from '@/content'
+import { repository } from '@/data'
 import {
   TITRE_DU_TYPE,
   chapitresDuControle,
@@ -99,6 +100,43 @@ function RaccourciControle({ controle }: { controle: { titre: string; chapitres:
         </Link>
       ))}
     </section>
+  )
+}
+
+/**
+ * Annales du brevet (A12) : un raccourci pour l'eleve de 3e et au-dela, seulement
+ * s'il y a des sujets publies (jamais de lien vers une page vide).
+ */
+function RaccourciAnnales() {
+  const { session } = useAuthenticatedSession()
+  const classe = session.profile.niveau_scolaire
+  const concerne = !!classe && levelRank(classe) >= levelRank('3e')
+  const [nb, setNb] = useState(0)
+  useEffect(() => {
+    if (!concerne) return
+    let annule = false
+    repository
+      .getSujets()
+      .then((s) => !annule && setNb(s.length))
+      .catch(() => undefined)
+    return () => {
+      annule = true
+    }
+  }, [concerne])
+  if (!concerne || nb === 0) return null
+  return (
+    <Link
+      to="/annales"
+      className="flex min-h-[52px] items-center justify-between gap-3 rounded-panel border border-line bg-surface px-3.5 py-3 text-ink transition hover:shadow-card"
+    >
+      <span className="flex flex-col">
+        <span className="text-[15px] font-semibold">Annales du brevet</span>
+        <span className="text-[14px] text-ink-subtle">
+          {nb} sujet{nb > 1 ? 's' : ''} complet{nb > 1 ? 's' : ''}, corrigé{nb > 1 ? 's' : ''} par Racine
+        </span>
+      </span>
+      <IconChevronRight size={16} className="shrink-0 text-ink-subtle" />
+    </Link>
   )
 }
 
@@ -240,6 +278,7 @@ function Accueil() {
         Chercher une leçon, un exercice…
       </Link>
       {controle && <RaccourciControle controle={controle} />}
+      <RaccourciAnnales />
       <h2 className="mt-1 text-[14px] font-bold text-ink-soft">Tous les domaines</h2>
       <ul className="flex flex-col gap-2.5">
         {domaines.map((d) => (
@@ -475,6 +514,7 @@ function CartableOrdinateur({ vue, domaine, mindmap }: { vue: VueCartable; domai
             autoFocus={vue === 'recherche'}
           />
           {controle && <RaccourciControle controle={controle} />}
+          <RaccourciAnnales />
           <ul className="flex flex-col gap-1.5">
             {domaines.map((d) => {
               const actif = vue !== 'recherche' && d.id === choisi
