@@ -87,14 +87,21 @@ describe('applyAttempt', () => {
     expect(second.progress.status).toBe('in_progress')
   })
 
-  it('un controle rate rouvre une competence acquise', () => {
+  it('un controle rate deux fois rouvre une competence acquise (seconde chance, D3)', () => {
     const acquise = applyAttempt(
       { ...base, [skill.id]: applyAttempt(base, skill.id, autre, true).progress },
       skill.id,
       maitrise,
       true,
     ).progress
-    const rate = applyAttempt({ ...base, [skill.id]: acquise }, skill.id, autre, false)
+    const echeance = new Date(new Date(acquise.prochain_controle as string).getTime() + 3600_000)
+    const premiere = applyAttempt({ ...base, [skill.id]: acquise }, skill.id, autre, false, echeance)
+    expect(premiere.controle).toBe('seconde_chance')
+    expect(premiere.progress.niveau).toBe(4)
+    const rate = applyAttempt({ ...base, [skill.id]: premiere.progress }, skill.id, maitrise, false, echeance, undefined, null, {
+      juste: false,
+      created_at: echeance.toISOString(),
+    })
 
     expect(rate.controle).toBe('rate')
     expect(rate.progress.niveau).toBe(3)

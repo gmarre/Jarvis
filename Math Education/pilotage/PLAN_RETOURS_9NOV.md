@@ -107,7 +107,7 @@ R1 (maquettes) d'abord, car R2 et R6 en dépendent et Gauthier veut choisir ; en
 - Ordinateur : reco **trois colonnes** (environ 14 h) ; l'ordinateur 3 coûte 7 h.
 - « Ma semaine » ramène à l'accueil un résumé des statistiques mises dans Profil le 8 novembre : oui ou non ? « Mes cours » remplace-t-il la ligne « Réserver » au téléphone ? Largeur maximale 1440 ou 1680 px ?
 
-**R4, maîtrise** (`_travail/R4_maitrise/rapport.md`, simulation sur 300 élèves par profil) : aujourd'hui, **aucun élève simulé n'atteint le niveau 5**, et les supposées du test ne sont jamais vérifiées.
+**R4 tranché le 10 novembre : oui à D1 à D5, codé (migration 0043).** **R4, maîtrise** (`_travail/R4_maitrise/rapport.md`, simulation sur 300 élèves par profil) : aujourd'hui, **aucun élève simulé n'atteint le niveau 5**, et les supposées du test ne sont jamais vérifiées.
 - D1. Les contrôles avant les cartes défi dans les rappels (revient sur le 2 novembre). Reco : oui.
 - D2. Niveau 5 après trois rappels réussis, le sans-faute devient une étoile (revient sur les 20 et 25 octobre). Reco : oui.
 - D3. Deux chances au contrôle ; une erreur hors rappel avance le rappel au lieu de rouvrir la compétence. Reco : oui (cela règle aussi « Je ne sais pas encore » au test du contrôle).

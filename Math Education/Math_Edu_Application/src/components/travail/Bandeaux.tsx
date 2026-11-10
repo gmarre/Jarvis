@@ -513,7 +513,7 @@ export function SeanceDuJour({ plan, className }: { plan: DailyPlan; className?:
               <Link to={adresseRappel(r)} className={LIGNE}>
                 <Puce faite={false} />
                 <span className="min-w-0 flex-1 truncate">
-                  <span className="font-semibold text-ink">{LIBELLE_RAPPEL[r.kind]}</span>
+                  <span className="font-semibold text-ink">{r.verification ? 'Vérification' : LIBELLE_RAPPEL[r.kind]}</span>
                   <span className="text-ink-subtle"> · {r.skill.label}</span>
                 </span>
               </Link>

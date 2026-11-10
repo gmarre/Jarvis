@@ -65,6 +65,7 @@ const FICHIERS_DE_TEST = [
   ['Exercice a remettre dans l ordre', '27_exercice_ordre.sql'],
   ['Voie et maths du lycee', '28_parcours_lycee.sql'],
   ['Ville du professeur', '29_ville_professeur.sql'],
+  ['Maitrise revue (R4)', '30_maitrise_r4.sql'],
 ]
 
 /**

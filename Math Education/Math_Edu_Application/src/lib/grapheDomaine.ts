@@ -367,10 +367,10 @@ export function ficheDe(skillId: string, progress: ProgressMap, lacunes: Set<str
  * reussite ne suffit pas a dire qu'une competence est acquise.
  */
 export const SENS_DU_NIVEAU: Record<number, string> = {
-  0: 'Pas encore travaillée.',
-  1: 'Un exercice réussi : c’est un début.',
-  2: 'Deux exercices réussis : il reste à la consolider.',
+  0: 'Pas commencée : tu ne l’as pas encore travaillée.',
+  1: 'Premier pas : un exercice réussi. Continue !',
+  2: 'En route : encore un exercice difficile.',
   3: 'Presque : un exercice de maîtrise ou un grand problème à réussir.',
-  4: 'Acquise.',
-  5: 'Complètement acquise : plus de rappel.',
+  4: 'Acquise : elle ouvre la suite. Des rappels espacés vérifient qu’elle tient.',
+  5: 'Solide : acquise pour de bon.',
 }

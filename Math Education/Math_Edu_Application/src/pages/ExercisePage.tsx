@@ -5,7 +5,7 @@ import { getDependents, getExercisesForSkill, getSkill, getSuperForSkill } from 
 import { cn } from '@/lib/cn'
 import { isCleared, type ProgressMap } from '@/lib/dag'
 import { formatDateLong } from '@/lib/format'
-import { controleDu, exerciceDeControle, type Niveau } from '@/lib/maitrise'
+import { controleDu, estSupposeeAVerifier, exerciceDeControle, type Niveau } from '@/lib/maitrise'
 import { etatRedescente, jamaisVusDabord, marcheEnDessous, type EtatRedescente } from '@/lib/redescente'
 import { AnswerInput } from '@/components/exercise/AnswerInput'
 import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
@@ -75,26 +75,36 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
   const { answerExercise, session } = useAuthenticatedSession()
 
   const skill = getSkill(skillId)
-  // Controle d'une competence acquise (niveau 4, echeance passee) : un seul
-  // exercice, fige a l'ouverture de l'ecran. Sinon, toute la banque.
+  // Controle d'une competence acquise (niveau 4, echeance passee) : deux
+  // exercices au plus, le second seulement si le premier est rate (seconde
+  // chance, audit R4, D3). Verification d'une supposee du test (D4) : un seul.
+  // Figes a l'ouverture de l'ecran. Sinon, toute la banque.
+  const [verification] = useState(() => {
+    const entree = session.progress[skillId]
+    return entree !== undefined && estSupposeeAVerifier(entree)
+  })
   const [modeControle] = useState(() => {
     const entree = session.progress[skillId]
-    return entree !== undefined && controleDu(entree, new Date())
+    return entree !== undefined && (controleDu(entree, new Date()) || estSupposeeAVerifier(entree))
   })
   /** Niveau a l'ouverture, pour montrer au bilan ce que la seance a change. */
   const [niveauAvant] = useState<Niveau>(() => (session.progress[skillId]?.niveau ?? 0) as Niveau)
   const exercises = useMemo(() => {
     const tous = getExercisesForSkill(skillId)
     if (!modeControle) return jamaisVusDabord(tous, session.attempts.filter((a) => a.skill_id === skillId))
-    const choisi = exerciceDeControle(
-      tous,
-      session.attempts.filter((a) => a.skill_id === skillId),
+    const siennes = session.attempts.filter((a) => a.skill_id === skillId)
+    const choisi = exerciceDeControle(tous, siennes)
+    if (!choisi) return tous
+    if (verification) return [choisi]
+    const second = exerciceDeControle(
+      tous.filter((e) => e.id !== choisi.id),
+      siennes,
     )
-    return choisi ? [choisi] : tous
+    return second ? [choisi, second] : [choisi]
     // Les tentatives changent a chaque reponse : la liste, elle, reste celle de
     // l'ouverture de l'ecran.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [skillId, modeControle])
+  }, [skillId, modeControle, verification])
 
   const [index, setIndex] = useState(0)
   const [answer, setAnswer] = useState('')
@@ -182,8 +192,11 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
   const next = () => {
     // Une competence qui vient d'etre acquise termine la seance : une erreur
     // juste apres la rouvrirait avant meme son premier controle (J+3). De
-    // meme quand il ne reste que le super exercice : la suite est la-bas.
-    if (index + 1 >= exercises.length || result?.justMastered || versEpreuve) {
+    // meme quand il ne reste que le super exercice : la suite est la-bas. Un
+    // controle s'arrete des qu'il est tranche : le second exercice n'est que
+    // la seconde chance.
+    const controleTranche = result?.controle === 'reussi' || result?.controle === 'rate' || result?.controle === 'verifiee'
+    if (index + 1 >= exercises.length || result?.justMastered || versEpreuve || controleTranche) {
       setPhase('bilan')
       return
     }
@@ -193,6 +206,10 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
     setShowHint(false)
     setPhase('question')
   }
+
+  // Au controle, le second exercice n'existe qu'apres une premiere erreur :
+  // annoncer « 1 / 2 » d'entree laisserait croire qu'il y en a toujours deux.
+  const totalAffiche = modeControle && index === 0 ? 1 : exercises.length
 
   if (phase === 'bilan') {
     return (
@@ -216,8 +233,8 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
     <FocusFrame
       title={skill.label}
       onQuit={() => navigate('/travail', { replace: true })}
-      progress={{ current: index + (phase === 'correction' ? 1 : 0), total: exercises.length }}
-      counter={`Exercice ${index + 1} / ${exercises.length}`}
+      progress={{ current: index + (phase === 'correction' ? 1 : 0), total: totalAffiche }}
+      counter={`Exercice ${index + 1} / ${totalAffiche}`}
     >
       <Card className="animate-fade-in p-6 sm:p-8">
         <div className="mb-5 flex flex-wrap items-center gap-2">
@@ -376,6 +393,21 @@ function CorrectionPanel({
               Exercices réussis. Dernière marche pour acquérir la compétence : son grand problème.
             </p>
           )}
+          {result.controle === 'seconde_chance' && (
+            <p className="mt-1.5 text-[12.5px] font-medium leading-relaxed text-progress-700">
+              Pas tout à fait. Un autre exercice pour vérifier : c’est lui qui compte.
+            </p>
+          )}
+          {result.controle === 'verifiee' && (
+            <p className="mt-1.5 text-[12.5px] font-medium leading-relaxed text-mastered-700">
+              Vérifiée : ton test de départ avait raison. Un rappel dans 14 jours vérifiera qu’elle tient.
+            </p>
+          )}
+          {result.rappelAvance && (
+            <p className="mt-1.5 text-[12.5px] font-medium leading-relaxed text-progress-700">
+              Pas grave : la compétence reste acquise. On la revérifie dès demain.
+            </p>
+          )}
           {result.isCorrect && result.nonComptee && (
             <p className="mt-1.5 text-[12.5px] font-medium leading-relaxed text-progress-700">
               Tu l’avais raté il y a peu. Pour que ça compte pour la compétence, réussis un autre
@@ -456,7 +488,7 @@ function SessionSummary({
   mastered: boolean
   descendTo: string[]
   skillId: string
-  /** Super exercice de la competence : il la fait acquerir, puis compte pour le niveau 5. */
+  /** Super exercice de la competence : il la fait acquerir. */
   superId: string | null
   niveauAvant: Niveau
   niveauApres: Niveau
@@ -475,11 +507,16 @@ function SessionSummary({
   return (
     <FocusFrame title={skillLabel} onQuit={() => navigate('/travail', { replace: true })}>
       <Card className="animate-fade-up p-7 text-center sm:p-9">
-        <Badge tone={mastered || dernier?.controle === 'reussi' ? 'mastered' : 'accent'} className="mb-4">
+        <Badge
+          tone={mastered || dernier?.controle === 'reussi' || dernier?.controle === 'verifiee' ? 'mastered' : 'accent'}
+          className="mb-4"
+        >
           {dernier?.controle === 'reussi'
             ? 'Rappel réussi'
-            : dernier?.controle === 'rate'
-              ? 'À consolider'
+            : dernier?.controle === 'verifiee'
+              ? 'Vérifiée'
+              : dernier?.controle === 'rate'
+              ? 'À revoir'
               : mastered
                 ? 'Compétence acquise'
                 : attendEpreuve
@@ -512,10 +549,16 @@ function SessionSummary({
           {score.total === 1 ? '1 exercice fait.' : `${score.total} exercices faits.`}{' '}
           {dernier?.controle === 'reussi'
             ? dernier.niveau === 5
-              ? 'Complètement acquise : niveau 5 sur 5, plus besoin de rappel.'
+              ? 'Solide : niveau 5 sur 5, plus besoin de rappel.'
               : dernier.prochainControle
                 ? `C'est toujours acquis. Prochain rappel le ${formatDateLong(dernier.prochainControle)}.`
                 : "C'est toujours acquis."
+            : dernier?.controle === 'verifiee'
+              ? dernier.prochainControle
+                ? `Ton test de départ avait raison : elle est acquise. Prochain rappel le ${formatDateLong(dernier.prochainControle)}.`
+                : 'Ton test de départ avait raison : elle est acquise.'
+            : dernier?.rappelAvance
+              ? 'La compétence reste acquise : on la revérifie dès demain.'
             : dernier?.controle === 'rate'
               ? 'Cette compétence a besoin d’être consolidée : elle revient dans ton travail.'
               : mastered

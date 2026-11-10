@@ -5,7 +5,7 @@ import { getDependents, getExercisesForSkill, getFlashcardsForSkill, getMindmap,
 import { cn } from '@/lib/cn'
 import { statusOf, type ProgressMap } from '@/lib/dag'
 import { MOTS } from '@/lib/mots'
-import { attendEpreuve, viseSansFaute } from '@/lib/maitrise'
+import { attendEpreuve, libelleNiveau, type Niveau } from '@/lib/maitrise'
 import { epreuveDe } from '@/lib/super'
 import type { SuperAttempt } from '@/types/domain'
 import { Badge, StatusBadge } from '@/components/ui/Badge'
@@ -47,10 +47,13 @@ export function SkillDetailPanel({
     .slice(0, 2)
     .map((id) => getSkill(id))
     .filter((s): s is Skill => !!s)
-  const superEx = getSuperForSkill(skill.id)[0]
-  const epreuve = epreuveDe(superEx ? [superEx.id] : [], passagesSuper)
+  const supers = getSuperForSkill(skill.id)
+  const superEx = supers[0]
+  const epreuve = epreuveDe(
+    supers.map((sx) => sx.id),
+    passagesSuper,
+  )
   const pourAcquerir = entry ? attendEpreuve(entry, epreuve) : false
-  const pourLe5 = entry ? viseSansFaute(entry, epreuve) : false
 
   const missingPrerequisites = skill.prerequisites.filter(
     (id) => statusOf(progress, id) !== 'mastered',
@@ -84,7 +87,13 @@ export function SkillDetailPanel({
           value={
             <span className="inline-flex items-center gap-2">
               <NiveauMaitrise niveau={entry?.niveau ?? 0} />
-              {entry?.niveau ?? 0} / 5
+              {entry?.niveau ?? 0} / 5, {libelleNiveau((entry?.niveau ?? 0) as Niveau).toLowerCase()}
+              {/* D2 du 10 novembre 2026 : le sans-faute n'ouvre plus le 5, c'est une etoile. */}
+              {epreuve.sansFaute && (
+                <span className="text-[11.5px] font-normal text-ink-faint" title="Grand problème réussi sans faute du premier coup">
+                  ★ sans-faute
+                </span>
+              )}
               {estSupposee(entry) && <span className="text-[11.5px] font-normal text-ink-faint">supposée au test de départ</span>}
             </span>
           }
@@ -152,11 +161,10 @@ export function SkillDetailPanel({
       )}
 
       {/* Epreuve finale (decision de Gauthier du 20 octobre 2026) : au niveau 3,
-          c'est elle qui fait acquerir la competence ; ensuite, reussie sans
-          faute, elle compte pour le niveau 5. */}
-      {superEx && (pourAcquerir || pourLe5) && (
+          c'est elle qui fait acquerir la competence. */}
+      {superEx && pourAcquerir && (
         <ButtonLink to={`/super/${superEx.id}`} fullWidth className="mt-2.5">
-          {pourAcquerir ? `${MOTS.GrandProbleme} : pour acquérir la compétence` : `${MOTS.GrandProbleme} : vise le sans-faute`}
+          {`${MOTS.GrandProbleme} : pour acquérir la compétence`}
         </ButtonLink>
       )}
 

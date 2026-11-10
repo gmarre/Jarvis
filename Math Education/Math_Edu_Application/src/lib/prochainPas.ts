@@ -2,8 +2,9 @@
 // de la journee (audit UX, AUDIT_UX.md §3.3 ; _travail/audit_ux/09_arbitrage.md
 // §3.4). Un seul bouton plein, une seule suite apres chaque exercice.
 //
-// Ordre, conforme aux decisions du 2 novembre 2026 (le controle passe avant
-// tout, les cartes defi en tete des rappels) :
+// Ordre, conforme aux decisions du 2 novembre 2026 (le controle de classe
+// passe avant tout) et du 10 novembre (audit R4, D1 et D4 : dans les rappels,
+// la verification d'une supposee puis les controles, avant les cartes defi) :
 //   1. le test de depart, s'il n'est pas fait ;
 //   2. le travail du controle prevu aujourd'hui ;
 //   3. un devoir du professeur ;
@@ -36,6 +37,8 @@ export interface RappelDuJour {
   kind: 'controle' | 'defi' | 'carte'
   skill: Skill
   mindmap?: Mindmap
+  /** Controle d'une competence seulement supposee au test d'entree (D4). */
+  verification?: boolean
 }
 
 export interface EntreePas {
@@ -44,7 +47,7 @@ export interface EntreePas {
   testEnPause: boolean
   /** Travail du controle de classe prevu aujourd'hui. */
   controle: EtapeDuJour[]
-  /** Rappels dus, dans l'ordre de la file (defis, rappels, lecons). */
+  /** Rappels dus, dans l'ordre de la file (verification, controles, defis, lecons). */
   rappels: RappelDuJour[]
   /** Rappels deja faits aujourd'hui (rappelsFaitsAujourdhui). */
   rappelsFaits: number
@@ -183,6 +186,9 @@ export function jeuFiniAujourdhui(
 ): boolean {
   for (const [skillId, n] of reponsesDuJour(tentatives, maintenant)) {
     if (n < 2) continue
+    // Deux reponses sur une competence acquise : un controle et sa seconde
+    // chance (D3), pas un jeu.
+    if (n === 2 && (progress[skillId]?.niveau ?? 0) >= 4) continue
     if (n >= Math.min(REPONSES_D_UN_JEU, exercicesDe(skillId)) || (progress[skillId]?.niveau ?? 0) >= 3) return true
   }
   return false
@@ -205,7 +211,8 @@ export function rappelsFaitsAujourdhui(
   for (const d of Object.values(defis)) if (duJour(d.updated_at, maintenant)) faits.add(d.skill_id)
   const reponses = reponsesDuJour(tentatives, maintenant)
   for (const [skillId, n] of reponses) {
-    if (n === 1 && (progress[skillId]?.niveau ?? 0) >= 3) faits.add(skillId)
+    // Une reponse, ou deux avec la seconde chance du controle (D3).
+    if (n <= 2 && (progress[skillId]?.niveau ?? 0) >= 3) faits.add(skillId)
   }
   for (const [skillId, p] of Object.entries(progress)) {
     if (p.status === 'mastered' && duJour(p.updated_at, maintenant) && !reponses.has(skillId)) faits.add(skillId)

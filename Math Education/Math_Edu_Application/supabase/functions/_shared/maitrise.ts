@@ -26,6 +26,19 @@
 //   et le sans-faute du niveau 5 ne vaut qu'au tout premier passage (une
 //   copie rendue vide donnait sinon les corriges pour le passage suivant).
 //
+// Audit R4, decisions de Gauthier du 10 novembre 2026 (D2 a D4) :
+// - D2 : le niveau 5, ce sont les controles reussis (trois, deux pour une
+//   competence validee par le test) ; le sans-faute au super exercice n'est
+//   plus une condition, l'ecran en fait une etoile. Avant, un 4 sur 5 au
+//   premier passage fermait le 5 pour toujours ;
+// - D3 : au controle, une premiere erreur laisse une seconde chance, le
+//   second exercice decide ; une erreur hors controle (Cartable, test d'un
+//   controle de classe) ne rouvre plus la competence, elle avance le controle
+//   au lendemain ;
+// - D4 : une competence seulement supposee au test d'entree se verifie par
+//   une reponse : juste, elle prend les controles d'une validee par le test
+//   (J+14, J+45) ; fausse, elle se rouvre (regle du 27 octobre).
+//
 // Ce module est pur : il ne lit ni la date du systeme ni le contenu, tout
 // arrive en parametre, pour que les tests puissent avancer l'horloge.
 
@@ -68,6 +81,17 @@ export interface EtatMaitrise {
   prochain_controle: string | null
   /** Acquise par le test d'entree plutot que par le travail. */
   valide_par_test: boolean
+  /**
+   * Supposee acquise au test d'entree, sans y avoir ete posee (migration
+   * 0033) : niveau 4 sans controle, a verifier par une reponse (D4).
+   */
+  suppose?: boolean
+}
+
+/** Derniere reponse de l'eleve sur la competence, lue avant celle-ci. */
+export interface DerniereReponse {
+  juste: boolean
+  created_at: string
 }
 
 /** Ce que l'eleve a fait du super exercice de la competence. */
@@ -89,6 +113,7 @@ export const ETAT_INITIAL: EtatMaitrise = {
   controles_reussis: 0,
   prochain_controle: null,
   valide_par_test: false,
+  suppose: false,
 }
 
 /** Un exercice de niveau maitrise : son identifiant porte « -M- ». */
@@ -120,9 +145,13 @@ export function attendEpreuve(etat: EtatMaitrise, epreuve: Epreuve): boolean {
   return etat.niveau < 4 && epreuve.existe && !epreuve.reussie && exercicesFaits(etat)
 }
 
-/** Acquise, mais le niveau 5 demande encore le super exercice sans faute. */
-export function viseSansFaute(etat: EtatMaitrise, epreuve: Epreuve): boolean {
-  return etat.niveau === 4 && epreuve.existe && !epreuve.sansFaute
+/**
+ * Supposee au test d'entree et jamais verifiee depuis. Une ligne touchee par
+ * le travail a un controle programme : elle n'est plus supposee, meme si
+ * l'ancien serveur n'avait pas remis la colonne a faux.
+ */
+export function estSupposeeAVerifier(etat: Pick<EtatMaitrise, 'niveau' | 'suppose' | 'prochain_controle'>): boolean {
+  return etat.niveau === 4 && Boolean(etat.suppose) && etat.prochain_controle === null
 }
 
 /** Calendrier des controles applicable a cette competence. */
@@ -138,6 +167,7 @@ export function valideeParLeTest(maintenant: Date): EtatMaitrise {
     controles_reussis: 0,
     prochain_controle: dansJours(CONTROLES_JOURS_TEST[0], maintenant),
     valide_par_test: true,
+    suppose: false,
   }
 }
 
@@ -147,12 +177,21 @@ export function controleDu(etat: EtatMaitrise, maintenant: Date): boolean {
   return new Date(etat.prochain_controle).getTime() <= maintenant.getTime()
 }
 
+/** Ce qu'une reponse a fait du controle d'une competence acquise (voir Evolution). */
+export type IssueControle = 'reussi' | 'rate' | 'seconde_chance' | 'verifiee' | null
+
 export interface Evolution {
   etat: EtatMaitrise
   /** La competence vient d'atteindre le niveau 4 par le travail. */
   vientDEtreAcquise: boolean
-  /** Un controle vient d'avoir lieu (niveau 4 au depart). */
-  controle: 'reussi' | 'rate' | null
+  /**
+   * Un controle vient d'avoir lieu (niveau 4 au depart). `seconde_chance` :
+   * premiere erreur au controle, un second exercice decide (D3). `verifiee` :
+   * une supposee du test vient d'etre confirmee par une reponse juste (D4).
+   */
+  controle: IssueControle
+  /** Erreur hors controle : la competence reste acquise, le controle est avance au lendemain (D3). */
+  rappelAvance: boolean
   /** Les exercices sont faits : le super exercice reste a reussir. */
   attendEpreuve: boolean
   /** Reponse juste qui ne compte pas : l'exercice a ete rate il y a moins de 24 h. */
@@ -168,16 +207,36 @@ function acquise(etat: EtatMaitrise, maintenant: Date): EtatMaitrise {
     prochain_controle: dansJours(CONTROLES_JOURS[0], maintenant),
     // Reacquise par le travail : le calendrier normal reprend.
     valide_par_test: false,
+    suppose: false,
   }
+}
+
+/** Rouverte : au niveau 3, la liste des exercices et les controles repartent de zero. */
+function rouverte(etat: EtatMaitrise): EtatMaitrise {
+  return { ...etat, niveau: 3, exercices_reussis: [], controles_reussis: 0, prochain_controle: null, suppose: false }
+}
+
+/** Le lendemain a 6 h : premiere relecture de la carte, controle avance. */
+function demainMatin(depuis: Date): string {
+  const date = new Date(depuis)
+  date.setDate(date.getDate() + 1)
+  date.setHours(6, 0, 0, 0)
+  return date.toISOString()
 }
 
 /**
  * Fait evoluer le niveau apres une reponse a un exercice de la competence.
  *
- * Au niveau 4, une erreur rouvre toujours la competence, peu importe le
- * moment. Une reponse juste ne compte comme controle reussi qu'a son echeance
- * (sprint C1) : sinon trois reponses justes en trois minutes donnaient le
- * niveau 5, sans rien d'espace.
+ * Au niveau 4 (audit R4, D3 et D4) :
+ * - supposee au test : juste, elle est verifiee et prend les controles d'une
+ *   validee par le test ; fausse, elle se rouvre ;
+ * - controle du : juste, il est reussi ; une premiere erreur laisse une
+ *   seconde chance, la deuxieme rouvre la competence. `derniere` (la reponse
+ *   precedente sur la competence) dit s'il y a deja eu une erreur pendant ce
+ *   controle : fausse, et posterieure a l'echeance ;
+ * - hors controle : une reponse juste ne compte pas (sprint C1 : sinon trois
+ *   reponses en trois minutes donnaient le 5), une erreur avance le controle
+ *   au lendemain sans rouvrir.
  */
 export function apresReponse(
   avant: EtatMaitrise,
@@ -186,36 +245,42 @@ export function apresReponse(
   maintenant: Date,
   epreuve: Epreuve = SANS_EPREUVE,
   compte = true,
+  derniere: DerniereReponse | null = null,
 ): Evolution {
-  const rien = { vientDEtreAcquise: false, controle: null, attendEpreuve: false, nonComptee: false } as const
+  const rien = { vientDEtreAcquise: false, controle: null, attendEpreuve: false, nonComptee: false, rappelAvance: false } as const
   // Niveau 5 : plus de controle, l'etat ne bouge plus.
   if (avant.niveau === 5) return { ...rien, etat: avant }
 
   if (avant.niveau === 4) {
-    if (!juste) {
-      return {
-        etat: {
-          ...avant,
-          niveau: 3,
-          exercices_reussis: [],
-          controles_reussis: 0,
-          prochain_controle: null,
-        },
-        ...rien,
-        controle: 'rate',
-      }
+    if (estSupposeeAVerifier(avant)) {
+      if (!juste) return { ...rien, etat: rouverte(avant), controle: 'rate' }
+      return { ...rien, etat: valideeParLeTest(maintenant), controle: 'verifiee' }
     }
-    if (!controleDu(avant, maintenant)) return { ...rien, etat: avant }
+    if (!controleDu(avant, maintenant)) {
+      if (juste) return { ...rien, etat: avant }
+      // On reverifie le lendemain matin, sans repousser un controle plus proche.
+      const demain = demainMatin(maintenant)
+      const prochain =
+        avant.prochain_controle !== null && new Date(avant.prochain_controle).getTime() < new Date(demain).getTime()
+          ? avant.prochain_controle
+          : demain
+      return { ...rien, etat: { ...avant, prochain_controle: prochain }, rappelAvance: true }
+    }
+    if (!juste) {
+      const dejaRate =
+        derniere !== null &&
+        !derniere.juste &&
+        new Date(derniere.created_at).getTime() >= new Date(avant.prochain_controle as string).getTime()
+      if (dejaRate) return { ...rien, etat: rouverte(avant), controle: 'rate' }
+      return { ...rien, etat: avant, controle: 'seconde_chance' }
+    }
     const jours = calendrier(avant)
     const reussis = avant.controles_reussis + 1
     if (reussis >= jours.length) {
-      // Controles faits : le niveau 5 attend encore le super exercice sans
-      // faute, s'il existe. Plus de controle programme en attendant ; une
-      // erreur sur la competence la rouvre toujours.
-      const niveau = epreuve.existe && !epreuve.sansFaute ? 4 : 5
+      // Controles faits : niveau 5, plus de controle (D2).
       return {
         ...rien,
-        etat: { ...avant, niveau, controles_reussis: reussis, prochain_controle: null },
+        etat: { ...avant, niveau: 5, controles_reussis: reussis, prochain_controle: null },
         controle: 'reussi',
       }
     }
@@ -257,8 +322,9 @@ export function apresReponse(
 /**
  * Fait evoluer le niveau apres un super exercice dont la competence est la
  * porteuse. Reussi, il la fait passer au niveau 4 si les exercices sont
- * faits ; sans faute, il ouvre le niveau 5 si les controles sont faits.
- * Un super exercice rate ne fait rien redescendre : il melange plusieurs
+ * faits. Au niveau 4 et au-dela, il ne change plus le niveau (D2 : le 5 vient
+ * des controles, le sans-faute est une etoile a l'ecran). Un super exercice
+ * rate ne fait rien redescendre : il melange plusieurs
  * competences, son echec ne prouve pas que celle-ci est perdue.
  */
 export function apresEpreuve(
@@ -266,31 +332,17 @@ export function apresEpreuve(
   passage: { reussie: boolean; sansFaute: boolean },
   maintenant: Date,
 ): Evolution {
-  const rien = { vientDEtreAcquise: false, controle: null, attendEpreuve: false, nonComptee: false } as const
-  if (avant.niveau === 5) return { ...rien, etat: avant }
-  if (avant.niveau === 4) {
-    const controlesFaits = avant.controles_reussis >= calendrier(avant).length
-    if (passage.sansFaute && controlesFaits) {
-      return { ...rien, etat: { ...avant, niveau: 5, prochain_controle: null } }
-    }
-    return { ...rien, etat: avant }
-  }
+  const rien = { vientDEtreAcquise: false, controle: null, attendEpreuve: false, nonComptee: false, rappelAvance: false } as const
+  if (avant.niveau >= 4) return { ...rien, etat: avant }
   if (passage.reussie && exercicesFaits(avant)) {
     return { ...rien, etat: acquise(avant, maintenant), vientDEtreAcquise: true }
   }
   return { ...rien, etat: avant, attendEpreuve: !passage.reussie && exercicesFaits(avant) }
 }
 
-/** Libelle court d'un niveau, pour l'ecran. */
+/** Mot court d'un niveau, pour l'ecran (D5, 10 novembre 2026). */
 export function libelleNiveau(niveau: Niveau): string {
-  return [
-    'Pas encore travaillée',
-    'Un exercice réussi',
-    'Deux exercices réussis',
-    'À consolider',
-    'Acquise',
-    'Complètement acquise',
-  ][niveau]
+  return ['Pas commencée', 'Premier pas', 'En route', 'Presque', 'Acquise', 'Solide'][niveau]
 }
 
 /**
@@ -339,6 +391,7 @@ export interface LigneProgres {
   controles_reussis: number
   prochain_controle: string | null
   valide_par_test: boolean
+  suppose?: boolean
 }
 
 export function ligneVide(skillId: string): LigneProgres {
@@ -355,14 +408,6 @@ export function ligneVide(skillId: string): LigneProgres {
   }
 }
 
-/** Premiere relecture espacee de la carte mentale, le lendemain de l'acquisition. */
-function demainMatin(depuis: Date): string {
-  const date = new Date(depuis)
-  date.setDate(date.getDate() + 1)
-  date.setHours(6, 0, 0, 0)
-  return date.toISOString()
-}
-
 function etatDeLigne(l: LigneProgres): EtatMaitrise {
   return {
     niveau: l.niveau,
@@ -370,6 +415,7 @@ function etatDeLigne(l: LigneProgres): EtatMaitrise {
     controles_reussis: l.controles_reussis,
     prochain_controle: l.prochain_controle,
     valide_par_test: l.valide_par_test,
+    suppose: Boolean(l.suppose),
   }
 }
 
@@ -381,7 +427,8 @@ export interface ApresTentative extends Omit<Evolution, 'etat'> {
  * Applique une reponse a la ligne d'une competence. `fenetre` : la taille de
  * la fenetre des dernieres reponses (mastery_threshold.out_of de la
  * competence), qui sert a reperer l'echec repete. `dernierEchec` : le dernier
- * echec de l'eleve sur cet exercice (ISO), ou null.
+ * echec de l'eleve sur cet exercice (ISO), ou null. `derniere` : sa derniere
+ * reponse sur la competence, pour la seconde chance au controle.
  */
 export function apresTentative(
   base: LigneProgres,
@@ -391,9 +438,10 @@ export function apresTentative(
   maintenant: Date,
   epreuve: Epreuve = SANS_EPREUVE,
   dernierEchec: string | null = null,
+  derniere: DerniereReponse | null = null,
 ): ApresTentative {
   const compte = reussiteCompte(dernierEchec, maintenant)
-  const evolution = apresReponse(etatDeLigne(base), exerciseId, juste, maintenant, epreuve, compte)
+  const evolution = apresReponse(etatDeLigne(base), exerciseId, juste, maintenant, epreuve, compte, derniere)
   const recent = [...base.recent, juste].slice(-fenetre)
   const ligne: LigneProgres = {
     ...base,
@@ -412,6 +460,7 @@ export function apresTentative(
     controle: evolution.controle,
     attendEpreuve: evolution.attendEpreuve,
     nonComptee: evolution.nonComptee,
+    rappelAvance: evolution.rappelAvance,
   }
 }
 

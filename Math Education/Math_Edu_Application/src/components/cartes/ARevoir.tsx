@@ -28,7 +28,9 @@ export function ARevoir({ rappels, className }: { rappels: ReviewItem[]; classNa
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[13.5px] font-semibold leading-snug text-ink">{item.skill.label}</span>
                 <span className="block text-[11.5px] leading-relaxed text-ink-faint">
-                  {item.kind === 'controle'
+                  {item.verification
+                    ? 'Vérification : ton test de départ l’a supposée acquise, un exercice pour le confirmer'
+                    : item.kind === 'controle'
                     ? 'Rappel : un exercice pour vérifier que c’est toujours acquis'
                     : item.kind === 'defi'
                       ? `${item.label} : retrouve la réponse de tête`

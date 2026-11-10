@@ -53,6 +53,9 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
   /** Indices deplies, par question : ils restent ouverts quand on revient en arriere. */
   const [indices, setIndices] = useState<Record<string, boolean>>({})
   const debut = useRef(Date.now())
+  // Le sans-faute ne vaut l'etoile qu'au tout premier passage (decision du
+  // 25 octobre : ensuite, les corriges sont connus).
+  const [premierPassage] = useState(() => !session.superAttempts.some((p) => p.super_id === sx.id))
 
   const porteuse = getSkill(sx.skill_id)
   const total = sx.questions.reduce((n, q) => n + q.points, 0)
@@ -146,14 +149,10 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
               vérifiera qu'elle tient.
             </p>
           )}
-          {effet?.niveauApres === 5 && effet.niveauAvant !== 5 && (
+          {/* D2 du 10 novembre 2026 : le sans-faute n'ouvre plus le 5, il vaut une etoile. */}
+          {premierPassage && bilan.reussi && bilan.score === bilan.total && (
             <p className="mx-auto mt-1.5 max-w-[460px] text-[12.5px] font-medium leading-relaxed text-mastered-700">
-              Sans faute, après tous les rappels : complètement acquise.
-            </p>
-          )}
-          {bilan.reussi && bilan.score < bilan.total && effet && effet.niveauApres >= 4 && effet.niveauApres < 5 && (
-            <p className="mx-auto mt-1.5 max-w-[460px] text-[12.5px] leading-relaxed text-ink-subtle">
-              Pour le niveau 5 sur 5, il faudra un jour le réussir sans aucune faute.
+              ★ Sans faute du premier coup : bravo !
             </p>
           )}
           {!bilan.reussi && bilan.aRetravailler.length > 0 && (

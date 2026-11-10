@@ -40,6 +40,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2'
 
 import { apresTentative } from '../_shared/maitrise.ts'
 import {
+  derniereReponseSur,
   dernierEchecSur,
   ecrireLigne,
   estRelecteur,
@@ -266,13 +267,14 @@ Deno.serve(async (requete) => {
 
     const maintenant = new Date()
     // Lu AVANT d'ecrire cette tentative : c'est l'echec precedent qui compte.
-    const [base, fenetre, epreuve, dernierEchec] = await Promise.all([
+    const [base, fenetre, epreuve, dernierEchec, derniere] = await Promise.all([
       lireLigne(admin, userId, skillId),
       fenetreDe(admin, skillId),
       epreuveDeLEleve(admin, userId, skillId),
       dernierEchecSur(admin, userId, id),
+      derniereReponseSur(admin, userId, skillId),
     ])
-    const r = apresTentative(base, fenetre, id, correction.isCorrect, maintenant, epreuve, dernierEchec)
+    const r = apresTentative(base, fenetre, id, correction.isCorrect, maintenant, epreuve, dernierEchec, derniere)
 
     const { data: tentative, error: erreurTentative } = await admin
       .from('exercise_attempts')
@@ -298,6 +300,7 @@ Deno.serve(async (requete) => {
         controle: r.controle,
         attendEpreuve: r.attendEpreuve,
         nonComptee: r.nonComptee,
+        rappelAvance: r.rappelAvance,
       },
       tentative,
     })

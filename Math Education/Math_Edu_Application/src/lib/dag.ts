@@ -17,7 +17,7 @@ import {
   skills,
 } from '@/content'
 import type { SchoolLevel, Skill } from '@/types/content'
-import { apresPassageSuper, apresTentative, SANS_EPREUVE, type Epreuve } from './maitrise'
+import { apresPassageSuper, apresTentative, estSupposeeAVerifier, SANS_EPREUVE, type DerniereReponse, type Epreuve, type IssueControle } from './maitrise'
 import type { SkillProgress, SkillStatus } from '@/types/domain'
 
 /** Etat de progression de l'eleve, indexe par competence. */
@@ -253,12 +253,14 @@ export interface AttemptOutcome {
   progress: SkillProgress
   /** La competence vient d'etre acquise (niveau 4) par cette reponse. */
   justMastered: boolean
-  /** Cette reponse etait un controle d'une competence acquise. */
-  controle: 'reussi' | 'rate' | null
+  /** Cette reponse etait un controle d'une competence acquise (ou la verification d'une supposee). */
+  controle: IssueControle
   /** Exercices faits : le super exercice de la competence reste a reussir. */
   attendEpreuve: boolean
   /** Reponse juste qui ne compte pas : l'exercice a ete rate il y a moins de 24 h. */
   nonComptee: boolean
+  /** Erreur hors controle : la competence reste acquise, controle avance au lendemain. */
+  rappelAvance: boolean
   /**
    * L'eleve echoue de facon repetee : l'application doit lui reproposer les
    * prerequis plutot que s'acharner. C'est la regle 3 du moteur.
@@ -285,11 +287,12 @@ export function applyAttempt(
   now: Date = new Date(),
   epreuve: Epreuve = SANS_EPREUVE,
   dernierEchec: string | null = null,
+  derniere: DerniereReponse | null = null,
 ): AttemptOutcome {
   const skill = requireSkill(skillId)
   const base = { ...emptyProgress(skillId), ...progress[skillId] }
   // Meme calcul que le serveur (supabase/functions/_shared/maitrise.ts).
-  const r = apresTentative(base, skill.mastery_threshold.out_of, exerciseId, isCorrect, now, epreuve, dernierEchec)
+  const r = apresTentative(base, skill.mastery_threshold.out_of, exerciseId, isCorrect, now, epreuve, dernierEchec, derniere)
   const next = r.ligne as SkillProgress
   const descente = descenteVers(progress, skillId, next)
   return {
@@ -298,6 +301,7 @@ export function applyAttempt(
     controle: r.controle,
     attendEpreuve: r.attendEpreuve,
     nonComptee: r.nonComptee,
+    rappelAvance: r.rappelAvance,
     shouldDescend: descente.length > 0,
     descendTo: descente,
   }
@@ -326,8 +330,8 @@ export interface EpreuveOutcome {
 
 /**
  * Applique un passage du super exercice a sa competence porteuse (decision de
- * Gauthier du 20 octobre 2026) : reussi, il la fait acquerir (niveau 4) ;
- * sans faute, il ouvre le niveau 5 une fois les controles faits.
+ * Gauthier du 20 octobre 2026) : reussi, il la fait acquerir (niveau 4).
+ * Le niveau 5 vient des controles seuls (audit R4, D2, 10 novembre 2026).
  */
 export function applySuper(
   progress: ProgressMap,
@@ -370,12 +374,12 @@ export interface DomainProgress {
 }
 
 /**
- * Supposee acquise au test d'entree (migration 0033), et pas encore travaillee
- * depuis : des qu'un exercice de la competence est fait, elle n'est plus
- * « supposee ». Une erreur la rouvre.
+ * Supposee acquise au test d'entree (migration 0033), et pas encore verifiee :
+ * une reponse juste la verifie (controles a J+14, J+45), une erreur la rouvre
+ * (audit R4, D4). Meme regle que le serveur (estSupposeeAVerifier).
  */
 export function estSupposee(ligne: SkillProgress | undefined): boolean {
-  return Boolean(ligne?.suppose) && ligne?.niveau === 4 && (ligne?.recent.length ?? 0) === 0
+  return ligne !== undefined && estSupposeeAVerifier(ligne)
 }
 
 /**

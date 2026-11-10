@@ -11,8 +11,9 @@ import {
   exerciceDeControle,
   ligneVide,
   reussiteCompte,
+  estSupposeeAVerifier,
+  libelleNiveau,
   valideeParLeTest,
-  viseSansFaute,
   type Epreuve,
   type EtatMaitrise,
 } from './maitrise'
@@ -27,6 +28,15 @@ const plus = (jours: number, depuis = T0) => new Date(depuis.getTime() + jours *
 
 function repond(etat: EtatMaitrise, exerciseId: string, juste: boolean, quand = T0) {
   return apresReponse(etat, exerciseId, juste, quand)
+}
+
+/** Controle rate deux fois de suite (D3) : la premiere erreur laisse une seconde chance. */
+function rateDeuxFois(etat: EtatMaitrise, quand: Date, epreuve?: Epreuve) {
+  const premiere = apresReponse(etat, 'EX-B044-E-01', false, quand, epreuve)
+  expect(premiere.controle).toBe('seconde_chance')
+  expect(premiere.etat).toEqual(etat)
+  const derniere = { juste: false, created_at: quand.toISOString() }
+  return apresReponse(premiere.etat, 'EX-B044-M-02', false, plus(0.01, quand), epreuve, true, derniere)
 }
 
 describe('estDeMaitrise', () => {
@@ -94,9 +104,9 @@ describe('scenario d horloge : controles J+3, J+10, J+30 puis 5', () => {
     expect(controleDu(evolution.etat, plus(365, j43))).toBe(false)
   })
 
-  it('un controle rate rouvre la competence (3), un exercice de maitrise la remonte a 4', () => {
+  it('un controle rate deux fois rouvre la competence (3), un exercice de maitrise la remonte a 4', () => {
     const acquise = repond(repond(ETAT_INITIAL, 'EX-B044-E-01', true).etat, 'EX-B044-M-01', true).etat
-    const rate = repond(acquise, 'EX-B044-D-02', false, plus(3))
+    const rate = rateDeuxFois(acquise, plus(3))
     expect(rate.controle).toBe('rate')
     expect(rate.etat.niveau).toBe(3)
     expect(rate.etat.prochain_controle).toBeNull()
@@ -134,8 +144,8 @@ describe('competence validee par le test d entree', () => {
     expect(etat.niveau).toBe(5)
   })
 
-  it('un controle rate rouvre la competence, et le calendrier normal reprend apres', () => {
-    const rate = repond(valideeParLeTest(T0), 'EX-A010-E-01', false, plus(14)).etat
+  it('un controle rate deux fois rouvre la competence, et le calendrier normal reprend apres', () => {
+    const rate = rateDeuxFois(valideeParLeTest(T0), plus(14)).etat
     expect(rate.niveau).toBe(3)
     const remontee = repond(rate, 'EX-A010-M-01', true, plus(15)).etat
     expect(remontee.valide_par_test).toBe(false)
@@ -167,7 +177,7 @@ describe('exerciceDeControle', () => {
 // Decision de Gauthier du 20 octobre 2026 : le super exercice reussi fait
 // passer la competence au niveau 4 ; le niveau 5 demande en plus un super
 // exercice sans faute.
-describe('super exercice : il fait acquerir, le sans-faute ouvre le 5', () => {
+describe('super exercice : il fait acquerir ; le 5 vient des controles (D2)', () => {
   const aFaire: Epreuve = { existe: true, reussie: false, sansFaute: false }
   const reussi: Epreuve = { existe: true, reussie: true, sansFaute: false }
   const parfait: Epreuve = { existe: true, reussie: true, sansFaute: true }
@@ -209,30 +219,30 @@ describe('super exercice : il fait acquerir, le sans-faute ouvre le 5', () => {
     expect(exercicesFaits(reussi).etat.niveau).toBe(4)
   })
 
-  it('controles faits sans le sans-faute : la competence reste a 4', () => {
+  it('controles faits sans le sans-faute : niveau 5 quand meme', () => {
     let etat = exercicesFaits(reussi).etat
     for (const j of [3, 13, 43]) etat = apresReponse(etat, 'EX-C013-E-01', true, plus(j), reussi).etat
-    expect(etat.niveau).toBe(4)
+    expect(etat.niveau).toBe(5)
     expect(etat.prochain_controle).toBeNull()
-    expect(viseSansFaute(etat, reussi)).toBe(true)
-    // Le sans-faute arrive ensuite : niveau 5.
-    expect(apresEpreuve(etat, { reussie: true, sansFaute: true }, plus(50)).etat.niveau).toBe(5)
   })
 
-  it('sans-faute deja fait : les trois controles donnent 5', () => {
+  it('sans-faute deja fait : les trois controles donnent 5, pas un de moins', () => {
     let etat = exercicesFaits(parfait).etat
-    for (const j of [3, 13, 43]) etat = apresReponse(etat, 'EX-C013-E-01', true, plus(j), parfait).etat
+    for (const j of [3, 13]) etat = apresReponse(etat, 'EX-C013-E-01', true, plus(j), parfait).etat
+    expect(etat.niveau).toBe(4)
+    etat = apresReponse(etat, 'EX-C013-E-01', true, plus(43), parfait).etat
     expect(etat.niveau).toBe(5)
   })
 
-  it('un sans-faute avant la fin des controles ne saute pas les controles', () => {
+  it('au niveau 4, un super exercice ne change plus le niveau', () => {
     const etat = exercicesFaits(reussi).etat
-    expect(apresEpreuve(etat, { reussie: true, sansFaute: true }, plus(1)).etat.niveau).toBe(4)
+    expect(apresEpreuve(etat, { reussie: true, sansFaute: true }, plus(1)).etat).toEqual(etat)
+    expect(apresEpreuve(etat, { reussie: false, sansFaute: false }, plus(1)).etat).toEqual(etat)
   })
 
   it('competence rouverte apres un controle rate : super deja reussi, une maitrise suffit', () => {
     const acquis = exercicesFaits(reussi).etat
-    const rouverte = apresReponse(acquis, 'EX-C013-E-02', false, plus(3), reussi).etat
+    const rouverte = rateDeuxFois(acquis, plus(3), reussi).etat
     expect(rouverte.niveau).toBe(3)
     expect(apresReponse(rouverte, 'EX-C013-M-02', true, plus(4), reussi).etat.niveau).toBe(4)
   })
@@ -276,9 +286,95 @@ describe('controles hors echeance (sprint C1)', () => {
     expect(etat.prochain_controle).toBe(acquise.prochain_controle)
   })
 
-  it('une erreur hors echeance rouvre toujours la competence', () => {
-    const r = repond(valideeParLeTest(T0), 'EX-B044-M-01', false, plus(1))
+  it('une erreur hors echeance ne rouvre pas : elle avance le controle au lendemain matin (D3)', () => {
+    const avant = valideeParLeTest(T0)
+    const r = repond(avant, 'EX-B044-M-01', false, plus(1))
+    expect(r.controle).toBeNull()
+    expect(r.rappelAvance).toBe(true)
+    expect(r.etat.niveau).toBe(4)
+    expect(r.etat.controles_reussis).toBe(0)
+    // T0 a 18 h : erreur a J+1 18 h, controle a J+2 6 h.
+    expect(controleDu(r.etat, plus(1.45))).toBe(false)
+    expect(controleDu(r.etat, plus(2))).toBe(true)
+  })
+
+  it('une erreur hors echeance ne repousse jamais un controle plus proche', () => {
+    const acquise = repond(repond(ETAT_INITIAL, 'EX-B044-E-01', true).etat, 'EX-B044-M-01', true).etat
+    // Controle a J+3 ; une erreur 10 minutes avant : le lendemain serait plus tard.
+    const echeance = new Date(acquise.prochain_controle as string)
+    const r = repond(acquise, 'EX-B044-D-01', false, new Date(echeance.getTime() - 600_000))
+    expect(r.etat.prochain_controle).toBe(acquise.prochain_controle)
+  })
+})
+
+describe('seconde chance au controle (D3, 10 novembre 2026)', () => {
+  const acquise = () => repond(repond(ETAT_INITIAL, 'EX-B044-E-01', true).etat, 'EX-B044-M-01', true).etat
+
+  it('une erreur puis une reponse juste : le controle est reussi', () => {
+    const etat = acquise()
+    const premiere = repond(etat, 'EX-B044-E-02', false, plus(3))
+    expect(premiere.controle).toBe('seconde_chance')
+    const derniere = { juste: false, created_at: plus(3).toISOString() }
+    const seconde = apresReponse(premiere.etat, 'EX-B044-M-02', true, plus(3.01), undefined, true, derniere)
+    expect(seconde.controle).toBe('reussi')
+    expect(seconde.etat.controles_reussis).toBe(1)
+  })
+
+  it('une erreur d avant l echeance ne compte pas comme premiere chance', () => {
+    const etat = acquise()
+    // Erreur la veille, hors controle : le controle est avance, puis echoue une fois.
+    const veille = repond(etat, 'EX-B044-D-01', false, plus(1))
+    const derniere = { juste: false, created_at: plus(1).toISOString() }
+    const r = apresReponse(veille.etat, 'EX-B044-E-02', false, plus(2), undefined, true, derniere)
+    expect(r.controle).toBe('seconde_chance')
+    expect(r.etat.niveau).toBe(4)
+  })
+
+  it('la seconde chance attend l eleve s il revient plus tard', () => {
+    const etat = acquise()
+    const premiere = repond(etat, 'EX-B044-E-02', false, plus(3))
+    const derniere = { juste: false, created_at: plus(3).toISOString() }
+    const r = apresReponse(premiere.etat, 'EX-B044-M-02', false, plus(6), undefined, true, derniere)
     expect(r.controle).toBe('rate')
     expect(r.etat.niveau).toBe(3)
+  })
+})
+
+describe('supposee au test d entree : verifiee par une reponse (D4)', () => {
+  const supposee: EtatMaitrise = { ...ETAT_INITIAL, niveau: 4, suppose: true }
+
+  it('se reconnait : niveau 4, supposee, sans controle programme', () => {
+    expect(estSupposeeAVerifier(supposee)).toBe(true)
+    expect(estSupposeeAVerifier({ ...supposee, prochain_controle: plus(3).toISOString() })).toBe(false)
+    expect(estSupposeeAVerifier({ ...supposee, niveau: 3 })).toBe(false)
+  })
+
+  it('juste, a tout moment : verifiee, controles a J+14 puis J+45', () => {
+    const r = repond(supposee, 'EX-A010-E-01', true, plus(2))
+    expect(r.controle).toBe('verifiee')
+    expect(r.etat.suppose).toBe(false)
+    expect(r.etat.valide_par_test).toBe(true)
+    expect(controleDu(r.etat, plus(15))).toBe(false)
+    expect(controleDu(r.etat, plus(16))).toBe(true)
+  })
+
+  it('fausse : rouverte, et plus supposee', () => {
+    const r = repond(supposee, 'EX-A010-E-01', false, plus(2))
+    expect(r.controle).toBe('rate')
+    expect(r.etat.niveau).toBe(3)
+    expect(r.etat.suppose).toBe(false)
+  })
+})
+
+describe('mots des niveaux (D5)', () => {
+  it('Pas commencee, Premier pas, En route, Presque, Acquise, Solide', () => {
+    expect([0, 1, 2, 3, 4, 5].map((n) => libelleNiveau(n as 0 | 1 | 2 | 3 | 4 | 5))).toEqual([
+      'Pas commencée',
+      'Premier pas',
+      'En route',
+      'Presque',
+      'Acquise',
+      'Solide',
+    ])
   })
 })

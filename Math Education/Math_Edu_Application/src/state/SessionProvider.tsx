@@ -243,6 +243,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         prochainControle: r.ligne.prochain_controle,
         attendEpreuve: r.attendEpreuve,
         nonComptee: r.nonComptee,
+        rappelAvance: r.rappelAvance,
         shouldDescend: descendTo.length > 0,
         descendTo,
       }

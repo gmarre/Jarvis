@@ -660,6 +660,8 @@ export const supabaseRepository: DataRepository = {
       attendEpreuve: progression.attendEpreuve,
       // Absent d'un serveur anterieur au sprint C1 : la reussite comptait.
       nonComptee: progression.nonComptee ?? false,
+      // Absent d'un serveur anterieur au 10 novembre 2026 : une erreur rouvrait.
+      rappelAvance: progression.rappelAvance ?? false,
       tentative,
     }
   },

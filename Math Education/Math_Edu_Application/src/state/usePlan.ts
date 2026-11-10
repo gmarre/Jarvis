@@ -21,6 +21,7 @@ import { defiDu, type DefiProgressMap } from '@/lib/defis'
 import { devoirsOuverts } from '@/lib/devoirs'
 import { attendEpreuve, epreuveDe, prochainPassage } from '@/lib/maitrise'
 import { superAProposer } from '@/lib/super'
+import { supposeeAVerifier } from '@/lib/verification'
 import {
   jeuFiniAujourdhui,
   prochainPas,
@@ -50,6 +51,8 @@ export interface ReviewItem {
   overdue: boolean
   /** Nombre de cartes defi a revoir (kind « defi » seulement). */
   cartesDefi?: number
+  /** Controle d'une competence seulement supposee au test d'entree (audit R4, D4). */
+  verification?: boolean
 }
 
 export interface DailyPlan {
@@ -119,7 +122,7 @@ const PAS_VIDE: EntreePas = {
   leconEnAttente: null,
 }
 
-const ORDRE_DES_REVISIONS: Record<ReviewItem['kind'], number> = { defi: 0, controle: 1, carte: 2 }
+const ORDRE_DES_REVISIONS: Record<ReviewItem['kind'], number> = { controle: 0, defi: 1, carte: 2 }
 
 function collectReviews(progress: ProgressMap, defis: DefiProgressMap, now: Date): ReviewItem[] {
   const today = startOfDay(now).getTime()
@@ -179,9 +182,10 @@ function collectReviews(progress: ProgressMap, defis: DefiProgressMap, now: Date
     })
   }
 
-  // Les cartes defi d'abord : on revise par les defis plutot que par le cours
-  // (Gauthier, 2 novembre 2026) ; puis les controles, puis les cartes
-  // mentales. Dans chaque groupe, les retards, puis les moins avancees.
+  // Les controles d'abord (audit R4, D1, Gauthier le 10 novembre 2026 ; revient
+  // sur le 2 novembre) : derriere les cartes defi, ils ne passaient presque
+  // jamais et le niveau 5 n'arrivait pas. Puis les cartes defi, puis les
+  // cartes mentales. Dans chaque groupe, les retards, puis les moins avancees.
   return items.sort((a, b) => {
     if (a.kind !== b.kind) return ORDRE_DES_REVISIONS[a.kind] - ORDRE_DES_REVISIONS[b.kind]
     if (a.overdue !== b.overdue) return a.overdue ? -1 : 1
@@ -278,10 +282,33 @@ export function useDailyPlan(): DailyPlan {
       0,
     )
 
+    // Un prerequis seulement suppose au test, verifie avant la priorite (D4).
+    const aVerifier = priority
+      ? supposeeAVerifier(
+          priority.prerequisites,
+          progress,
+          session.attempts,
+          (id) => getExercisesForSkill(id).length > 0,
+          now,
+        )
+      : null
+    const verification: ReviewItem | null = aVerifier
+      ? {
+          kind: 'controle',
+          skill: requireSkill(aVerifier),
+          mindmap: getMindmap(requireSkill(aVerifier).mindmap_id),
+          progress: progress[aVerifier] as SkillProgress,
+          label: 'Vérification',
+          overdue: false,
+          verification: true,
+        }
+      : null
+    const rappelsDuJour = verification ? [verification, ...reviews] : reviews
+
     // Une carte mentale se relit en 2 minutes environ, un controle se fait en 2
     // a 3 minutes, une carte defi en 20 secondes : de quoi annoncer une duree
     // honnete sans sur-promettre.
-    const reviewSeconds = reviews.reduce(
+    const reviewSeconds = rappelsDuJour.reduce(
       (t, r) => t + (r.kind === 'controle' ? 150 : r.kind === 'defi' ? 20 * (r.cartesDefi ?? 1) : 120),
       0,
     )
@@ -299,7 +326,7 @@ export function useDailyPlan(): DailyPlan {
       testAFaire: false,
       testEnPause: false,
       controle: controle?.aujourdhui ?? [],
-      rappels: reviews,
+      rappels: rappelsDuJour,
       rappelsFaits: rappelsFaitsAujourdhui(session.attempts, session.defis, progress, now),
       priorite: priority,
       devoir: prioriteDevoir !== null && priorityId === prioriteDevoir,
@@ -316,7 +343,7 @@ export function useDailyPlan(): DailyPlan {
       priorityExerciseCount: priorityExercises.length,
       priorityDurationS,
       priorityUnlocks: priorityId ? unlockCount(priorityId) : 0,
-      reviews,
+      reviews: rappelsDuJour,
       objectif: getSkill(objectifId) ?? null,
       path: cheminActif ? cheminActif.etapes : buildPathToTarget(progress, objectifId),
       rootGaps: allRootGaps.map((id) => getSkill(id)).filter((s): s is Skill => Boolean(s)),

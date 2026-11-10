@@ -388,6 +388,8 @@ export const mockRepository: DataRepository = {
     )
     const echecs = session.attempts.filter((a) => a.exercise_id === exercise.id && !a.is_correct)
     const dernierEchec = echecs.reduce<string | null>((d, a) => (d === null || a.created_at > d ? a.created_at : d), null)
+    // Les tentatives sont rangees de la plus recente a la plus ancienne.
+    const precedente = session.attempts.find((a) => a.skill_id === exercise.skill_id)
     const r = applyAttempt(
       session.progress,
       exercise.skill_id,
@@ -396,6 +398,7 @@ export const mockRepository: DataRepository = {
       maintenant,
       epreuve,
       dernierEchec,
+      precedente ? { juste: precedente.is_correct, created_at: precedente.created_at } : null,
     )
     const tentative = {
       id: newId(),
@@ -419,6 +422,7 @@ export const mockRepository: DataRepository = {
       controle: r.controle,
       attendEpreuve: r.attendEpreuve,
       nonComptee: r.nonComptee,
+      rappelAvance: r.rappelAvance,
       tentative,
     }
   },

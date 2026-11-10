@@ -18,6 +18,7 @@ import type { ProgressMap } from '@/lib/dag'
 import type { ParcoursLycee } from '@/lib/parcoursLycee'
 import type { DefiProgressMap } from '@/lib/defis'
 import type { Correction } from '@/lib/exercise'
+import type { IssueControle } from '@/lib/maitrise'
 import type { SuperExercise } from '@/types/content'
 import type {
   AvailabilitySlot,
@@ -144,12 +145,14 @@ export interface ReponseEnregistree {
   ligne: SkillProgress
   /** La competence vient d'etre acquise (niveau 4) par cette reponse. */
   vientDEtreAcquise: boolean
-  /** Cette reponse etait un controle d'une competence acquise. */
-  controle: 'reussi' | 'rate' | null
+  /** Cette reponse etait un controle d'une competence acquise (ou la verification d'une supposee). */
+  controle: IssueControle
   /** Exercices faits : le super exercice de la competence reste a reussir. */
   attendEpreuve: boolean
   /** Juste, mais l'exercice a ete rate il y a moins de 24 h : la reussite ne compte pas encore. */
   nonComptee: boolean
+  /** Erreur hors controle : la competence reste acquise, controle avance au lendemain. */
+  rappelAvance: boolean
   tentative: ExerciseAttempt
 }
 

@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react'
 
 import type { Catalog, ProfileCompletion, Session, SignUpInput } from '@/data'
 import type { Correction } from '@/lib/exercise'
+import type { IssueControle } from '@/lib/maitrise'
 import type { Flashcard, PublicExercise, SuperExercise } from '@/types/content'
 import type {
   CourseOffer,
@@ -24,8 +25,8 @@ export type SessionStatus = 'loading' | 'anonymous' | 'authenticated'
 
 export interface AnswerResult extends Correction {
   justMastered: boolean
-  /** Cette reponse etait un controle d'une competence acquise. */
-  controle: 'reussi' | 'rate' | null
+  /** Cette reponse etait un controle d'une competence acquise (ou la verification d'une supposee). */
+  controle: IssueControle
   /** Niveau de maitrise apres la reponse (0 a 5). */
   niveau: number
   /** Date du prochain controle apres la reponse, null si aucun. */
@@ -34,6 +35,8 @@ export interface AnswerResult extends Correction {
   attendEpreuve: boolean
   /** Juste, mais l'exercice a ete rate il y a moins de 24 h : la reussite ne compte pas encore. */
   nonComptee: boolean
+  /** Erreur hors controle : la competence reste acquise, controle avance au lendemain. */
+  rappelAvance: boolean
   /** L'eleve echoue de facon repetee : on lui reproposera les prerequis. */
   shouldDescend: boolean
   descendTo: string[]

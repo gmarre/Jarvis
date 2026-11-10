@@ -9,7 +9,7 @@
 // Les echeances (controles, relecture) sont posees a 6 h UTC, 8 h a Paris
 // l'hiver : le serveur n'a pas le fuseau de l'eleve.
 
-import { epreuveDe, ligneVide, type Epreuve, type LigneProgres } from './maitrise.ts'
+import { epreuveDe, ligneVide, type DerniereReponse, type Epreuve, type LigneProgres } from './maitrise.ts'
 
 // Le client Supabase n'est pas importe ici, pour ne pas lier ce module a une
 // version : il est type largement, chaque appel verifie son erreur.
@@ -20,7 +20,7 @@ export class ErreurProgression extends Error {}
 
 /** Colonnes de skill_progress lues et ecrites, dans l'ordre de LigneProgres. */
 const COLONNES =
-  'skill_id, status, recent, score, attempts, next_review_at, review_box, updated_at, niveau, exercices_reussis, controles_reussis, prochain_controle, valide_par_test'
+  'skill_id, status, recent, score, attempts, next_review_at, review_box, updated_at, niveau, exercices_reussis, controles_reussis, prochain_controle, valide_par_test, suppose'
 
 /** Le compte est-il un eleve ? Seul un eleve a une progression. */
 export async function estEleve(admin: Client, userId: string): Promise<boolean> {
@@ -118,6 +118,23 @@ export async function dernierEchecSur(admin: Client, userId: string, exerciseId:
   if (erreur) throw new ErreurProgression(`Lecture des tentatives : ${erreur.message}`)
   const dates = [...(exercices.data ?? []), ...(positionnement.data ?? []), ...(seance.data ?? [])].map((d) => (d as { created_at: string }).created_at)
   return dates.length === 0 ? null : dates.reduce((a, b) => (new Date(a) > new Date(b) ? a : b))
+}
+
+/**
+ * Derniere reponse de l'eleve sur la competence, avant celle-ci : elle dit si
+ * le controle en cours a deja ete rate une fois (seconde chance, audit R4, D3).
+ */
+export async function derniereReponseSur(admin: Client, userId: string, skillId: string): Promise<DerniereReponse | null> {
+  const { data, error } = await admin
+    .from('exercise_attempts')
+    .select('is_correct, created_at')
+    .eq('user_id', userId)
+    .eq('skill_id', skillId)
+    .order('created_at', { ascending: false })
+    .limit(1)
+  if (error) throw new ErreurProgression(`Lecture de la derniere reponse : ${error.message}`)
+  const ligne = (data ?? [])[0] as { is_correct: boolean; created_at: string } | undefined
+  return ligne ? { juste: ligne.is_correct, created_at: ligne.created_at } : null
 }
 
 /** Le compte est-il inscrit comme relecteur du contenu (recette de Marius) ? */
