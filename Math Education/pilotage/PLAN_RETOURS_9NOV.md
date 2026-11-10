@@ -16,17 +16,17 @@
 | 6 | Pastille « +1 / +2 » : réussi, non, ou 1 sur 2 | R0 | **Fait** : « 1/2 », vert si tout est acquis, orange clair en partie, bleu sinon (orange vif si à débloquer) ; la fiche dit « 1 sur 2 acquis » |
 | 7 | Les niveaux de maîtrise 1 à 5 ont disparu du graphe | R0 (affichage), R4 (règle) | **Affichage fait** : chiffre dans le point, jauge et phrase dans la fiche ; la règle se revoit en R4 |
 | 8 | Réserver : voir tous les professeurs | R0 | **Fait** : tous par défaut (avant : seulement ceux de ses lacunes) |
-| 9 | Barre qui défile pour choisir ses professeurs ; par ville, compétence, nom, tuteur | R0, R3 | **Fait** : nom, barre de professeurs (tuteurs en tête), « Mes professeurs », domaine. **Reste** : ville (colonne en base), compétence fine |
+| 9 | Barre qui défile pour choisir ses professeurs ; par ville, compétence, nom, tuteur | R0, R3 | **Fait** : nom, barre de professeurs (tuteurs en tête), « Mes professeurs », domaine. Ville **faite** (0042). Compétence fine : impossible tant que les professeurs déclarent des domaines |
 | 10 | Calendrier affiché même sans créneau | R0 | **Fait** |
-| 11 | Accueil web trop vide | R1 (maquettes), R6 | À voir ensemble |
+| 11 | Accueil web trop vide | R1 (maquettes), R6 | **Fait** (10 novembre) : trois colonnes, Ma séance, Mes 7 derniers jours, Mes cours |
 | 12 | Graphe : arriver sur un domaine déjà ouvert | R0 | **Fait** : le domaine de la priorité du jour, sur ordinateur avec sa fiche ouverte |
-| 13 | Leçon illisible sur ordinateur ; plein écran ; plusieurs solutions à maquetter | R1, R2 | À maquetter |
-| 14 | Téléphone : un ou deux bandeaux de plus sur l'accueil | R1, R6 | Propositions en R1 |
-| 15 | Leçon illisible sur téléphone, nouvelle solution à maquetter | R1, R2 | À maquetter |
-| 16 | L'affichage tient-il sur téléphone, tablette, grand écran ? | R5 | Audit à faire |
+| 13 | Leçon illisible sur ordinateur ; plein écran ; plusieurs solutions à maquetter | R1, R2 | **Fait** (10 novembre) : leçon en cartes, sommaire, plein écran de lecture ; « Voir autrement » avec A8 |
+| 14 | Téléphone : un ou deux bandeaux de plus sur l'accueil | R1, R6 | **Fait** : Ma séance et Mes 7 derniers jours |
+| 15 | Leçon illisible sur téléphone, nouvelle solution à maquetter | R1, R2 | **Fait** : même leçon en cartes, sommaire en feuille du bas |
+| 16 | L'affichage tient-il sur téléphone, tablette, grand écran ? | R5 | Audit fait, défauts corrigés, palier tablette ; reste la taille minimale du texte (à trancher) |
 | 17 | « À débloquer » sur deux lignes quand le domaine en fait deux | R0 | **Fait** : c'est le nom qui passe à la ligne |
 | 18 | Pédagogies alternatives dans les leçons, en base | A7, A8 (existants) | À lancer |
-| 19 | Revoir la maîtrise et sa gestion par Go | R4 | À faire |
+| 19 | Revoir la maîtrise et sa gestion par Go | R4 | **Fait** (D1 à D5, P5, P6 : niveau affiché partout) |
 | 20 | Beaucoup plus d'exercices (6 par compétence, c'est peu), de devoirs blancs | A10, A11 | À planifier |
 | 21 | Annales du brevet et du bac | A12 | Question de droits d'abord (Q4) |
 | 22 | Onglet en haut pour réserver un cours | R0 | **Fait** sur ordinateur (« Réserver un cours », nom provisoire), du collège au lycée |

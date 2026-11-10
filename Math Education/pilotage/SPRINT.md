@@ -49,6 +49,7 @@ Aucun.
 - [ ] Gauthier : essais n° 41 à 43 ; trancher le reste du §8 du plan.
 - [x] P6, niveau affiché partout (a458ec6) ; R2, leçon en cartes avec sommaire, « Je vérifie » et carte mentale au bouton (essai n° 44).
 - [x] R6 : accueil A (« Ma séance », « Mes 7 derniers jours ») au téléphone, trois colonnes sur ordinateur avec « Mes cours » (essai n° 45). Reste « Mon prof » (avec R3 ou M1).
+- [x] P5 (niveaux 1 et 2 sur les marches, `corriger` v28) ; compte Google : « Créer un mot de passe » pour l'application du téléphone (essai n° 46).
 
 ## En attente de clôture
 
