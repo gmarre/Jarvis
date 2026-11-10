@@ -199,10 +199,20 @@ try {
     fait = Math.min(i + PARALLELE, cas.length)
     if (fait % 400 < PARALLELE) console.log(`  ${fait} / ${cas.length}`)
   }
-  if (ecarts.length) {
+  // Un exercice absent en ligne (contenu local pas encore publie, lot A10 par
+  // exemple) n'est pas un ecart de correction : il est compte a part.
+  const absents = ecarts.filter((e) => String(e.enLigne).includes('Exercice inconnu'))
+  const vrais = ecarts.filter((e) => !String(e.enLigne).includes('Exercice inconnu'))
+  if (absents.length) {
+    const ids = [...new Set(absents.map((e) => e.id))]
+    console.log(`\n${ids.length} exercice(s) absent(s) en ligne (pas encore publies) : ${ids.join(', ')}`)
+  }
+  if (vrais.length) {
     code = 1
-    console.log(`\n${ecarts.length} ecart(s) :`)
-    for (const e of ecarts.slice(0, 50)) console.log(`  ${e.id}  « ${e.saisie} »  local ${e.local}, en ligne ${e.enLigne}`)
+    console.log(`\n${vrais.length} ecart(s) de correction :`)
+    for (const e of vrais.slice(0, 50)) console.log(`  ${e.id}  « ${e.saisie} »  local ${e.local}, en ligne ${e.enLigne}`)
+  } else if (absents.length) {
+    console.log(`\nIDENTIQUES sur les ${cas.length - absents.length} saisies des exercices publies.`)
   } else {
     console.log(`\nIDENTIQUES : ${cas.length} saisies, meme verdict et meme reponse attendue en ligne et en local.`)
   }
