@@ -29,3 +29,10 @@ export function chrono(secondes: number): string {
   const r = String(s % 60).padStart(2, '0')
   return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`
 }
+
+/** Nom d'une partie d'epreuve (format 2027) : « Automatismes », « Problèmes ». */
+export function libellePartie(key: string): string {
+  if (key === 'automatismes') return 'Automatismes'
+  if (key === 'problemes') return 'Problèmes'
+  return key.charAt(0).toUpperCase() + key.slice(1)
+}

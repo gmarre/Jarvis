@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 
 import { repository, RepositoryError } from '@/data'
 import { getSkill } from '@/content'
-import { chrono, duree, origineDuSujet } from '@/lib/annales'
+import { chrono, duree, libellePartie, origineDuSujet } from '@/lib/annales'
 import { cn } from '@/lib/cn'
 import type { Correction } from '@/lib/exercise'
 import { etapesDansLOrdre } from '@/lib/revue'
@@ -41,7 +41,7 @@ import { IconCheck, IconClose } from '@/components/ui/icons'
 
 type Etat =
   | { phase: 'accueil' }
-  | { phase: 'enonce' }
+  | { phase: 'enonce'; partie: number }
   | { phase: 'saisie'; exercice: string | null }
   | { phase: 'corrige'; rendu: SujetRendu; exercice: string | null }
 
@@ -108,6 +108,8 @@ function Sujet({ sujet }: { sujet: SujetPublic }) {
   const [erreur, setErreur] = useState<string | null>(null)
   const [faits, setFaits] = useState<Set<string>>(new Set())
   const debut = useRef(Date.now())
+  /** Debut de la partie en cours (format 2027 : automatismes, puis problemes). */
+  const debutPartie = useRef(Date.now())
   const [maintenant, setMaintenant] = useState(Date.now())
   const quitter = () => navigate('/annales', { replace: true })
   // Rien n'est enregistre avant la copie rendue : le bouton ne dit pas le contraire.
@@ -121,7 +123,13 @@ function Sujet({ sujet }: { sujet: SujetPublic }) {
     return () => window.clearInterval(t)
   }, [chronometre])
   const ecoule = (maintenant - debut.current) / 1000
-  const reste = sujet.duree_min * 60 - ecoule
+  const parties = sujet.parties ?? []
+  const partieEnCours = etat.phase === 'enonce' && parties.length > 0 ? parties[etat.partie] : null
+  // Avec des parties, chacune a son chronometre (20 min d'automatismes, puis
+  // 1 h 40 de problemes) ; sinon, un seul pour tout le sujet.
+  const reste = partieEnCours
+    ? partieEnCours.duree_min * 60 - (maintenant - debutPartie.current) / 1000
+    : sujet.duree_min * 60 - ecoule
 
   async function rendre(exercice: string | null) {
     setEnvoi(true)
@@ -160,7 +168,15 @@ function Sujet({ sujet }: { sujet: SujetPublic }) {
           <h1 className="mt-2 font-display text-[24px] font-medium leading-snug text-ink sm:text-[28px]">{sujet.titre}</h1>
           <p className="mt-3 flex flex-wrap gap-2">
             <Badge>{duree(sujet.duree_min)}</Badge>
-            <Badge>{sujet.calculatrice ? 'Calculatrice permise' : 'Sans calculatrice'}</Badge>
+            {parties.length > 0 ? (
+              parties.map((p) => (
+                <Badge key={p.key}>
+                  {libellePartie(p.key)} : {duree(p.duree_min)}, {p.calculatrice ? 'avec' : 'sans'} calculatrice
+                </Badge>
+              ))
+            ) : (
+              <Badge>{sujet.calculatrice ? 'Calculatrice permise' : 'Sans calculatrice'}</Badge>
+            )}
             <Badge>
               {sujet.exercices.length} exercices, {sujet.total_points} points
             </Badge>
@@ -177,7 +193,8 @@ function Sujet({ sujet }: { sujet: SujetPublic }) {
               onClick={() => {
                 debut.current = Date.now()
                 setMaintenant(Date.now())
-                setEtat({ phase: 'enonce' })
+                debutPartie.current = Date.now()
+                setEtat({ phase: 'enonce', partie: 0 })
               }}
               className="flex flex-col gap-1.5 rounded-card border border-accent-200 bg-accent-50 p-5 text-left hover:border-accent"
             >
@@ -208,19 +225,48 @@ function Sujet({ sujet }: { sujet: SujetPublic }) {
 
   // --- Epreuve : l'enonce complet ----------------------------------------------
   if (etat.phase === 'enonce') {
+    const exercices = partieEnCours ? sujet.exercices.filter((ex) => ex.partie === partieEnCours.key) : sujet.exercices
+    const derniere = parties.length === 0 || etat.partie === parties.length - 1
     return (
-      <FocusFrame title={sujet.titre} onQuit={quitter} libelleQuitter={libelleQuitter} counter={reste >= 0 ? `Reste ${chrono(reste)}` : `Temps dépassé de ${chrono(-reste)}`}>
+      <FocusFrame
+        title={sujet.titre}
+        onQuit={quitter}
+        libelleQuitter={libelleQuitter}
+        progress={parties.length > 1 ? { current: etat.partie + 1, total: parties.length } : undefined}
+        counter={reste >= 0 ? `Reste ${chrono(reste)}` : `Temps dépassé de ${chrono(-reste)}`}
+      >
         <Notice tone="accent" className="mb-5">
-          Compose sur papier. Quand tu as fini, ou quand le temps est écoulé, saisis tes résultats : Racine te guide
-          question par question.
+          {partieEnCours && (
+            <>
+              <strong>
+                Partie {etat.partie + 1} sur {parties.length} : {libellePartie(partieEnCours.key)}
+              </strong>
+              , {duree(partieEnCours.duree_min)}, {partieEnCours.calculatrice ? 'calculatrice permise' : 'sans calculatrice'}.{' '}
+            </>
+          )}
+          Compose sur papier. Quand tu as fini, ou quand le temps est écoulé, {derniere ? 'saisis tes résultats : Racine te guide question par question.' : 'passe à la partie suivante.'}
         </Notice>
-        {sujet.exercices.map((ex) => (
+        {exercices.map((ex) => (
           <EnonceExercice key={ex.key} ex={ex} />
         ))}
         <div className="mt-6 flex justify-end">
-          <Button size="lg" onClick={() => setEtat({ phase: 'saisie', exercice: null })}>
-            J’ai fini, je saisis mes résultats
-          </Button>
+          {derniere ? (
+            <Button size="lg" onClick={() => setEtat({ phase: 'saisie', exercice: null })}>
+              J’ai fini, je saisis mes résultats
+            </Button>
+          ) : (
+            <Button
+              size="lg"
+              onClick={() => {
+                debutPartie.current = Date.now()
+                setMaintenant(Date.now())
+                setEtat({ phase: 'enonce', partie: etat.partie + 1 })
+                window.scrollTo({ top: 0 })
+              }}
+            >
+              Partie suivante : {libellePartie(parties[etat.partie + 1].key)}
+            </Button>
+          )}
         </div>
       </FocusFrame>
     )
@@ -283,7 +329,7 @@ function Sujet({ sujet }: { sujet: SujetPublic }) {
         )}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           {!guide ? (
-            <Button variant="ghost" size="lg" disabled={envoi} onClick={() => setEtat({ phase: 'enonce' })}>
+            <Button variant="ghost" size="lg" disabled={envoi} onClick={() => setEtat({ phase: 'enonce', partie: Math.max(parties.length - 1, 0) })}>
               Revoir l’énoncé
             </Button>
           ) : (
