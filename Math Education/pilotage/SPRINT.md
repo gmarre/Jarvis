@@ -48,7 +48,7 @@ Aucun.
 - [x] 0041, 0042 et 0043 collées par Gauthier (10 novembre), vérifiées en base ; application réinstallée sur son téléphone.
 - [ ] Gauthier : essais n° 41 à 43 ; trancher le reste du §8 du plan.
 - [x] P6, niveau affiché partout (a458ec6) ; R2, leçon en cartes avec sommaire, « Je vérifie » et carte mentale au bouton (essai n° 44).
-- [ ] R6 : accueil A (« Ma séance », « Ma semaine ») au téléphone, trois colonnes sur ordinateur.
+- [x] R6 : accueil A (« Ma séance », « Mes 7 derniers jours ») au téléphone, trois colonnes sur ordinateur avec « Mes cours » (essai n° 45). Reste « Mon prof » (avec R3 ou M1).
 
 ## En attente de clôture
 

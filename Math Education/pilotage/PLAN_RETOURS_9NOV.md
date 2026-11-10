@@ -96,7 +96,7 @@ R1 (maquettes) d'abord, car R2 et R6 en dépendent et Gauthier veut choisir ; en
 
 **À faire avant tout :** coller les migrations **0041** (voie du lycée) puis **0042** (ville du professeur) dans le SQL Editor. Avant 0041, l'inscription d'un élève de 1re ou de terminale échoue, en le disant.
 
-**R1 tranché le 10 novembre** : les deux recommandations ci-dessous sont validées (`DECISIONS.md`). **R2 codé le 10 novembre** (fiche en cartes ; le verso « Voir autrement » attend A8). **P6 codé** (niveau partout).
+**R1 tranché le 10 novembre** : les deux recommandations ci-dessous sont validées (`DECISIONS.md`). **R2 codé le 10 novembre** (fiche en cartes ; le verso « Voir autrement » attend A8). **P6 codé** (niveau partout). **R6 codé le 10 novembre** (accueil A, trois colonnes ; « Mon prof » reporté).
 
 **R1, leçon** (`Management de Projet/maquettes/R1_lecon/index.html`, rapport `_travail/R1_maquettes/rapport_lecon.md`)
 - Option à retenir. Reco : **option 5, cartes recto-verso**, en deux temps : la fiche en cartes en R2 (M, 10 à 14 h), puis le verso « Voir autrement » après A8. Repli : option 1 (4 à 6 h, lisible sur ordinateur seulement). Le pas à pas (option 3) est trop long pour une leçon de 23 idées : à garder pour l'étape « leçon » de Go.
