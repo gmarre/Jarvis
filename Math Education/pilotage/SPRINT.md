@@ -47,7 +47,8 @@ Aucun.
 - [x] R1 tranché (leçon recto-verso ; accueil A et trois colonnes) ; R4 tranché (D1 à D5) et codé : règle partagée, `corriger` et `rendre-super`, Go, écran d'exercice, migration 0043 (TEST 292 à 294).
 - [x] 0041, 0042 et 0043 collées par Gauthier (10 novembre), vérifiées en base ; application réinstallée sur son téléphone.
 - [ ] Gauthier : essais n° 41 à 43 ; trancher le reste du §8 du plan.
-- [ ] P6 (niveau affiché partout), puis R2 (leçon en cartes recto-verso).
+- [x] P6, niveau affiché partout (a458ec6) ; R2, leçon en cartes avec sommaire, « Je vérifie » et carte mentale au bouton (essai n° 44).
+- [ ] R6 : accueil A (« Ma séance », « Ma semaine ») au téléphone, trois colonnes sur ordinateur.
 
 ## En attente de clôture
 
