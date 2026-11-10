@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { getFlashcardsForSkill, getSkill, getSuperForSkill } from '@/content'
@@ -23,7 +23,8 @@ import {
 } from '@/lib/cartable'
 import { cn } from '@/lib/cn'
 import { palierDe } from '@/lib/palier'
-import { MindmapView } from '@/components/mindmap/MindmapView'
+import { CarteMentaleEnGrand, CartesDeLaLecon } from '@/components/lecon/FicheLecon'
+import { leconEnCartes } from '@/lib/leconEnCartes'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { IconChevronRight } from '@/components/ui/icons'
 import { NiveauMaitrise } from '@/components/ui/NiveauMaitrise'
@@ -137,38 +138,35 @@ export function ContenuDuChapitre({
 // --- Lecon -----------------------------------------------------------------
 
 /**
- * La carte mentale du chapitre, comme sur /cartes/:id. La partie « Voir
- * autrement » des maquettes n'est pas encore ecrite dans le contenu : elle
- * n'est pas affichee (regle : jamais de texte mensonger).
+ * La lecon du chapitre en cartes, comme sur /cartes/:id (R2) ; la carte
+ * mentale reste a un bouton. La partie « Voir autrement » des maquettes n'est
+ * pas encore ecrite dans le contenu : elle n'est pas affichee (regle : jamais
+ * de texte mensonger).
  */
 function Lecon({ mindmap, ordinateur }: { mindmap: Mindmap; ordinateur: boolean }) {
-  const [toutDeplie, setToutDeplie] = useState(false)
+  const [carteMentale, setCarteMentale] = useState(false)
+  const fermer = useCallback(() => setCarteMentale(false), [])
+  const lecon = useMemo(() => leconEnCartes(mindmap.markdown, mindmap.title), [mindmap])
   return (
-    <div className="flex flex-col gap-2.5">
-      <div className="flex flex-wrap justify-end gap-2">
-        <Button variant="secondary" size="sm" onClick={() => setToutDeplie((v) => !v)}>
-          {toutDeplie ? 'Replier' : 'Tout déplier'}
-        </Button>
-        <ButtonLink to={`/cartes/${mindmap.id}`} variant="secondary" size="sm">
-          Ouvrir en grand
-        </ButtonLink>
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-[12px] text-ink-subtle">{lecon.nbIdees} idées</span>
+        <span className="flex flex-wrap gap-2">
+          <Button variant="secondary" size="sm" onClick={() => setCarteMentale(true)}>
+            Voir la carte mentale
+          </Button>
+          <ButtonLink to={`/cartes/${mindmap.id}`} variant="secondary" size="sm">
+            Ouvrir en grand
+          </ButtonLink>
+        </span>
       </div>
-      <div
-        className={cn(
-          'relative overflow-hidden rounded-panel border border-line bg-surface',
-          ordinateur ? 'h-[520px]' : 'h-[400px]',
-        )}
-      >
-        <MindmapView markdown={mindmap.markdown} title={mindmap.title} toutDeplie={toutDeplie} className="h-full w-full p-2" />
-      </div>
-      <p className="text-center text-[11.5px] text-ink-faint">
-        {ordinateur ? 'Clique' : 'Touche'} un rond pour déplier ou replier une branche.
-      </p>
+      <CartesDeLaLecon lecon={lecon} grand={ordinateur} />
       {!ordinateur && (
         <ButtonLink to={`/cartes/${mindmap.id}/fiche`} variant="secondary" fullWidth>
           Fiche à imprimer
         </ButtonLink>
       )}
+      {carteMentale && <CarteMentaleEnGrand markdown={mindmap.markdown} titre={mindmap.title} onFermer={fermer} />}
     </div>
   )
 }

@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest'
+
+import { mindmaps } from '@/content'
+import { cartesAVerifier, couperTitre, leconEnCartes } from './leconEnCartes'
+import type { Flashcard } from '@/types/content'
+
+const MD = `# Additionner des fractions
+
+## Dénominateurs différents (5e)
+### Même dénominateur : on additionne les **numérateurs**
+### Pour changer de dénominateur, on multiplie par le **même** nombre
+#### $\\frac{2}{3} + \\frac{1}{7} = \\frac{17}{21}$
+#### deuxième calcul
+### Contrôle : une somme est plus grande que chacun de ses termes
+### Erreur à éviter : additionner les dénominateurs ; c'est **faux**
+
+## Problèmes
+### Méthode : relire la question
+`
+
+describe('la lecon en cartes (R2)', () => {
+  const l = leconEnCartes(MD)
+
+  it('titre, parties et classe', () => {
+    expect(l.titre).toBe('Additionner des fractions')
+    expect(l.parties.map((p) => [p.titre, p.classe])).toEqual([
+      ['Dénominateurs différents', '5e'],
+      ['Problèmes', null],
+    ])
+    expect(l.nbIdees).toBe(5)
+  })
+
+  it('une idee par ###, ses calculs sous elle', () => {
+    const [a, b, c, d] = l.parties[0].idees
+    expect(a).toMatchObject({ type: 'regle', titre: 'Même dénominateur', texte: 'On additionne les **numérateurs**.' })
+    expect(b.titre).toBeNull()
+    expect(b.calculs).toHaveLength(2)
+    expect(b.calculs[1]).toBe('Deuxième calcul')
+    expect(c).toMatchObject({ type: 'controle', titre: null, texte: 'Une somme est plus grande que chacun de ses termes.' })
+    expect(d).toMatchObject({ type: 'piege', texte: 'Additionner les dénominateurs ; c\'est **faux**.' })
+    expect(l.parties[1].idees[0].type).toBe('methode')
+  })
+
+  it('ne coupe ni dans une formule, ni une phrase longue', () => {
+    expect(couperTitre('$a : b$ vaut c').titre).toBeNull()
+    expect(couperTitre('Une phrase bien trop longue pour servir de titre à une carte : suite').titre).toBeNull()
+    expect(couperTitre('$\\times 10$ : on décale').titre).toBe('$\\times 10$')
+  })
+
+  it('sur les 79 lecons : aucune ligne perdue, aucune idee vide', () => {
+    expect(mindmaps.length).toBeGreaterThanOrEqual(79)
+    for (const m of mindmaps) {
+      const lecon = leconEnCartes(m.markdown, m.title)
+      const lignes = m.markdown.split(/\r?\n/).filter((x) => /^#{2,6}\s/.test(x.trim()))
+      const parties = lignes.filter((x) => /^##\s/.test(x.trim())).length
+      const rendues = lecon.parties.length + lecon.parties.reduce((n, p) => n + p.idees.reduce((k, i) => k + 1 + i.calculs.length, 0), 0)
+      expect(rendues, m.id).toBe(lignes.length - (parties - lecon.parties.length))
+      for (const p of lecon.parties) for (const i of p.idees) expect(i.texte.length, `${m.id} ${i.id}`).toBeGreaterThan(0)
+    }
+  })
+})
+
+describe('je verifie : les cartes defi de la lecon', () => {
+  const carte = (id: string) => ({ id, skill_id: id.slice(0, 4), recto: 'q', verso: 'r', review_status: 'relu_agent' }) as Flashcard
+  it('une par competence, puis les suivantes, trois au plus', () => {
+    expect(cartesAVerifier([[carte('A001a'), carte('A001b')], [carte('A002a')]]).map((c) => c.id)).toEqual(['A001a', 'A002a', 'A001b'])
+    expect(cartesAVerifier([[carte('A001a')], [carte('A002a')], [carte('A003a')], [carte('A004a')]])).toHaveLength(3)
+    expect(cartesAVerifier([[], []])).toEqual([])
+  })
+})

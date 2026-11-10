@@ -56,10 +56,14 @@ test('eleve : le cartable, du domaine au chapitre et ses quatre onglets', async 
   await expect(page.getByText("Inverse d'un nombre").first()).toBeVisible()
   await expect(page.getByRole('img', { name: /sur 6 faits/ }).first()).toBeVisible()
 
-  // Lecon : la carte mentale et la fiche a imprimer ; pas de « Voir autrement », il n'est pas encore ecrit.
+  // Lecon : les cartes de la lecon (R2), la carte mentale au bouton et la fiche a imprimer ;
+  // pas de « Voir autrement », il n'est pas encore ecrit.
   await page.getByRole('tab', { name: 'Leçon' }).click()
   await expect(page).toHaveURL(/onglet=lecon/)
-  await expect(page.getByRole('button', { name: 'Tout déplier' })).toBeVisible()
+  await expect(page.locator('article[data-idee]').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Voir la carte mentale' }).click()
+  await expect(page.getByRole('dialog', { name: 'Carte mentale' })).toBeVisible()
+  await page.getByRole('button', { name: 'Fermer la carte mentale' }).click()
   await expect(page.getByRole('link', { name: 'Fiche à imprimer' })).toBeVisible()
   await expect(page.getByText('Voir autrement')).toHaveCount(0)
 

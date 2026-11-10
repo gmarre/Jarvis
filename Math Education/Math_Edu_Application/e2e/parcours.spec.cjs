@@ -318,6 +318,30 @@ test('eleve : l ambiance dans Profil, gardee sur le compte ; plus de reglage en 
   await expect(page.locator('[data-theme="clair"]').first()).toBeVisible()
 })
 
+test('eleve : la lecon en cartes, son sommaire et « Je vérifie »', async ({ page }) => {
+  await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
+  await expect(page).toHaveURL(/\/travail/)
+  await page.goto('/cartes/MM-C-05')
+  await expect(page.getByRole('heading', { level: 1, name: 'Additionner et soustraire des fractions' })).toBeVisible()
+  // Une carte par idee, avec son type ; les calculs dessous.
+  await expect(page.locator('article[data-idee]')).toHaveCount(13)
+  await expect(page.getByText('Erreur à éviter', { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('Par exemple').first()).toBeVisible()
+  // Pas de « Voir autrement » : il n'est pas encore ecrit (A8).
+  await expect(page.getByText('Voir autrement')).toHaveCount(0)
+  // Le sommaire mene a une idee (feuille du bas au telephone, colonne sur ordinateur).
+  const telephone = (page.viewportSize()?.width ?? 0) < 1024
+  if (telephone) await page.getByRole('button', { name: 'Sommaire', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Sommaire de la leçon' }).getByRole('button', { name: 'Soustraire', exact: true }).click()
+  await expect(page.locator('#idee-p1-i5')).toBeInViewport()
+  // Je verifie : la reponse d'une carte defi au toucher.
+  await page.getByRole('button', { name: 'Voir la réponse' }).first().click()
+  await expect(page.getByText('La réponse').first()).toBeVisible()
+  // La carte mentale reste a un bouton.
+  await page.getByRole('button', { name: 'Voir la carte mentale' }).first().click()
+  await expect(page.getByRole('dialog', { name: 'Carte mentale' })).toBeVisible()
+})
+
 test('eleve : Go ouvre la seance, son pourquoi et son plan', async ({ page }) => {
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)
