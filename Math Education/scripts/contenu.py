@@ -300,6 +300,36 @@ def ecrire_super(sup: dict, racine: Path = CONTENT) -> None:
             d.rmdir()
 
 
+def charger_sujets(racine: Path = CONTENT) -> list[dict]:
+    """Sujets d'examen (A12) : `sujets/<examen>/<id>.json`, un par fichier,
+    figures decrites dans le sujet lui-meme. Vide si le dossier n'existe pas.
+    Chaque sujet recoit `_fichier` (nom sans extension) pour le validateur."""
+    dossier = Path(racine) / "sujets"
+    liste = []
+    for f in sorted(dossier.glob("*/*.json")):
+        s = _lire(f)
+        s["_fichier"] = f.stem
+        liste.append(s)
+    return liste
+
+
+def sujets_avec_figures(sujets: list[dict]) -> list[dict]:
+    """Copie des sujets prets a publier : chaque `images` "figures/<nom>" devient
+    le SVG de la figure du sujet ; les champs de travail (`figures`, `format`,
+    `_fichier`) sont retires."""
+    import figures
+    sortie = []
+    for s in sujets:
+        figs = s.get("figures") or {}
+        propre = {k: v for k, v in s.items() if k not in ("figures", "format", "format_version", "_fichier")}
+        propre["exercices"] = [
+            {**ex, "images": [figures.rendre(figs[r[len("figures/"):]]) for r in ex.get("images") or []]}
+            for ex in s.get("exercices") or []
+        ]
+        sortie.append(propre)
+    return sortie
+
+
 def exporter_app(dag: dict, exercices: dict, cartes: dict, dest: Path = APP_CONTENT,
                  defis: dict | None = None) -> None:
     """Les fichiers assembles que l'application importe en mode demonstration."""
@@ -313,6 +343,9 @@ def exporter_app(dag: dict, exercices: dict, cartes: dict, dest: Path = APP_CONT
     sup = charger_super()
     sup["metadata"]["total_super"] = len(sup["super"])
     _ecrire_json(Path(dest) / "super.json", {**sup, "super": avec_figures(sup["super"])})
+    # Sujets d'examen (A12) en forme complete : la demonstration corrige seule.
+    sujets = sujets_avec_figures(charger_sujets())
+    _ecrire_json(Path(dest) / "sujets.json", {"metadata": {"version": "1", "total_sujets": len(sujets)}, "sujets": sujets})
 
 
 def main() -> int:

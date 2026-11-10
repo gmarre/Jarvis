@@ -102,7 +102,9 @@ def main() -> int:
     # perdue sans erreur, comme `autrement`.
     payload = {"skills": dag["skills"], "exercises": contenu.avec_figures(exos["exercises"]),
                "mindmaps": contenu.cartes_avec_figures(cartes["mindmaps"]), "flashcards": defis["flashcards"],
-               "super": contenu.avec_figures(sup["super"])}
+               "super": contenu.avec_figures(sup["super"]),
+               # Sujets d'examen (A12, migration 0045) : figures dessinees ici.
+               "sujets": contenu.sujets_avec_figures(contenu.charger_sujets())}
     taille = len(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
 
     # 2. Une publication = un commit.
@@ -120,7 +122,7 @@ def main() -> int:
           f"{len(payload['mindmaps'])} cartes "
           f"({sum(len(m.get('autrement') or []) for m in payload['mindmaps'])} explications « Voir autrement »), "
           f"{len(payload['flashcards'])} cartes defi, "
-          f"{len(payload['super'])} super exercices "
+          f"{len(payload['super'])} super exercices, {len(payload['sujets'])} sujets "
           f"({taille / 1024:.0f} ko), commit {commit}")
 
     if not appliquer:
@@ -153,6 +155,15 @@ def main() -> int:
     if payload["super"]:
         tables += ["content_super", "content_super_keys"]
     comptes = {t: compter(url, cle, t) for t in tables}
+    # Sujets (migration 0045) : avant elle, la base ignore la cle « sujets »
+    # et la table n'existe pas ; on le dit sans faire echouer le reste.
+    if payload["sujets"]:
+        try:
+            comptes["content_sujets"] = compter(url, cle, "content_sujets")
+            comptes["content_sujet_keys"] = compter(url, cle, "content_sujet_keys")
+        except urllib.error.HTTPError:
+            print("ATTENTION : migration 0045 pas encore collee, les sujets ne sont pas publies.")
+            payload["sujets"] = []
     print("En base :", comptes)
     attendus = {"content_skills": len(payload["skills"]), "content_exercises": len(payload["exercises"]),
                 "content_exercise_keys": len(payload["exercises"]), "content_mindmaps": len(payload["mindmaps"])}
@@ -160,6 +171,8 @@ def main() -> int:
         attendus["content_flashcards"] = len(payload["flashcards"])
     if payload["super"]:
         attendus["content_super"] = attendus["content_super_keys"] = len(payload["super"])
+    if payload["sujets"]:
+        attendus["content_sujets"] = attendus["content_sujet_keys"] = len(payload["sujets"])
     if comptes != attendus:
         print("ECART entre le contenu et la base :", attendus)
         return 1

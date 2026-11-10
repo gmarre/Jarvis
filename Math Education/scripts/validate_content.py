@@ -1823,6 +1823,7 @@ def main() -> int:
         dag, exercises, mindmaps = contenu.charger(CONTENT_DIR)
         defis = contenu.charger_defis(CONTENT_DIR)
         sup = contenu.charger_super(CONTENT_DIR)
+        sujets = contenu.charger_sujets(CONTENT_DIR)
     except contenu.ContenuInvalide as exc:
         print(f"Contenu illisible : {exc}", file=sys.stderr)
         return 1
@@ -1849,6 +1850,12 @@ def main() -> int:
     err_avant = len(errors)
     check_super(dag, sup)
     print(f"  super exercices ({len(sup['super'])})   {'OK' if len(errors) == err_avant else 'ANOMALIES'}")
+
+    # Sujets d'examen (etape A12).
+    import controle_sujets
+    err_avant = len(errors)
+    controle_sujets.check_sujets(dag, sujets, err, warn)
+    print(f"  sujets d'examen ({len(sujets)})   {'OK' if len(errors) == err_avant else 'ANOMALIES'}")
 
     # « Voir autrement » et etiquette methode (etape A7).
     err_avant = len(errors)

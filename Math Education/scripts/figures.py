@@ -4275,6 +4275,104 @@ def _chemin_vers(noeuds: list, i: int) -> list[int]:
     return chemin
 
 
+def _planisphere(p: dict) -> tuple[str, str]:
+    """Portion de planisphere quadrillee, pour lire une latitude et une
+    longitude (sujets du brevet sur l'ancien programme, A12).
+
+    params :
+      lon_min, lon_max   longitudes des bords, en degres (Ouest negatif, -180 a 180)
+      lat_min, lat_max   latitudes des bords (Sud negatif, -90 a 90)
+      pas_meridiens      ecart des meridiens traces (defaut 20)
+      pas_paralleles     ecart des paralleles traces (defaut 20)
+      equateur           true : l'equateur en trait fort, nomme (s'il est dans le cadre)
+      greenwich          true : le meridien de Greenwich en trait fort, nomme
+      etiquettes_degres  true (defaut) : « 20° N », « 40° O »... sur les bords
+      contours_continents  accepte, non dessine : le quadrillage suffit a la
+                         lecture demandee, et aucun trace de cotes n'est embarque
+      points             [{"nom": "Rio", "lat": -22.9, "lon": -43.2}], dans le cadre
+
+    Refus : bords dans le desordre ou hors des bornes, pas qui ne divise pas
+    l'etendue, plus de 9 meridiens ou paralleles, point hors du cadre.
+    """
+    def lire(champ, mini, maxi):
+        v = p.get(champ)
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not mini <= v <= maxi:
+            raise FigureInvalide(f"{champ} : nombre entre {mini} et {maxi} attendu (recu {v!r})")
+        return float(v)
+
+    lon_min, lon_max = lire("lon_min", -180, 180), lire("lon_max", -180, 180)
+    lat_min, lat_max = lire("lat_min", -90, 90), lire("lat_max", -90, 90)
+    if lon_max <= lon_min or lat_max <= lat_min:
+        raise FigureInvalide("bords : lon_min < lon_max et lat_min < lat_max")
+    pas_m = _entier(p, "pas_meridiens", 5, 90, 20)
+    pas_p = _entier(p, "pas_paralleles", 5, 90, 20)
+    # Calees sur 0 : l'equateur et Greenwich sont toujours des lignes du quadrillage.
+    meridiens = [x for x in range(-180 // pas_m * pas_m, 181, pas_m) if lon_min <= x <= lon_max and -180 <= x]
+    paralleles = [y for y in range(-90 // pas_p * pas_p, 91, pas_p) if lat_min <= y <= lat_max and -90 <= y]
+    if not 2 <= len(meridiens) <= 9 or not 2 <= len(paralleles) <= 9:
+        raise FigureInvalide("quadrillage : de 2 a 9 meridiens et de 2 a 9 paralleles")
+    etiq = p.get("etiquettes_degres", True) is not False
+
+    gauche, haut, largeur = 46.0, 14.0, 294.0
+    hauteur = largeur * (lat_max - lat_min) / (lon_max - lon_min)
+    if hauteur > 320:
+        largeur = largeur * 320 / hauteur
+        hauteur = 320.0
+
+    def X(lon):
+        return gauche + (lon - lon_min) / (lon_max - lon_min) * largeur
+
+    def Y(lat):
+        return haut + (lat_max - lat) / (lat_max - lat_min) * hauteur
+
+    def deg_lon(v):
+        return "0°" if v == 0 else f"{abs(v)}° {'E' if v > 0 else 'O'}"
+
+    def deg_lat(v):
+        return "0°" if v == 0 else f"{abs(v)}° {'N' if v > 0 else 'S'}"
+
+    corps = [f'<rect x="{gauche:.1f}" y="{haut:.1f}" width="{largeur:.1f}" height="{hauteur:.1f}" '
+             f'fill="#eef6fb" stroke="{TRAIT}" stroke-width="1.5"/>']
+    for x in meridiens:
+        fort = x == 0 and p.get("greenwich")
+        corps.append(_ligne(X(x), haut, X(x), haut + hauteur, TRAIT if fort else "#9fb3c8", 2.2 if fort else 1))
+        if etiq:
+            corps.append(_texte(X(x), haut + hauteur + 16, deg_lon(x), 12))
+    for y in paralleles:
+        fort = y == 0 and p.get("equateur")
+        corps.append(_ligne(gauche, Y(y), gauche + largeur, Y(y), TRAIT if fort else "#9fb3c8", 2.2 if fort else 1))
+        if etiq:
+            corps.append(_texte(gauche - 5, Y(y) + 4, deg_lat(y), 12, ancre="end"))
+    if p.get("equateur") and lat_min < 0 < lat_max:
+        corps.append(_texte(gauche + largeur - 4, Y(0) - 5, "Équateur", 12, ancre="end", gras=True))
+    if p.get("greenwich") and lon_min < 0 < lon_max:
+        corps.append(_texte(X(0) + 4, haut + 13, "Greenwich", 12, ancre="start", gras=True))
+
+    points = p.get("points", [])
+    if not isinstance(points, list) or len(points) > 6:
+        raise FigureInvalide("points : liste de 6 points au plus")
+    noms = []
+    for i, pt in enumerate(points):
+        if not isinstance(pt, dict) or not isinstance(pt.get("nom"), str) or not pt["nom"].strip():
+            raise FigureInvalide(f"point {i + 1} : nom attendu")
+        lat, lon = pt.get("lat"), pt.get("lon")
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (lat, lon)):
+            raise FigureInvalide(f"point {pt['nom']} : lat et lon numeriques attendus")
+        if not (lat_min <= lat <= lat_max and lon_min <= lon <= lon_max):
+            raise FigureInvalide(f"point {pt['nom']} : hors du cadre")
+        cx, cy = X(lon), Y(lat)
+        corps.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4.5" fill="{ACCENT}" stroke="#ffffff" stroke-width="1.5"/>')
+        a_droite = cx < gauche + largeur * 0.6
+        corps.append(_texte(cx + (8 if a_droite else -8), cy - 7, pt["nom"], 13,
+                            ancre="start" if a_droite else "end", gras=True))
+        noms.append(pt["nom"])
+
+    titre = "Carte quadrillée par méridiens et parallèles"
+    if noms:
+        titre += ", avec " + ", ".join(noms)
+    return _svg(360, haut + hauteur + 26, corps, titre), titre
+
+
 GENERATEURS = {
     "demi_droite": _demi_droite,
     "droite_graduee": _droite_graduee,
@@ -4294,6 +4392,7 @@ GENERATEURS = {
     "diagramme_circulaire": _diagramme_circulaire,
     "arbre": _arbre,
     "boite_moustaches": _boite_moustaches,
+    "planisphere": _planisphere,
 }
 
 
