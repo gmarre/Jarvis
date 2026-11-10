@@ -422,7 +422,13 @@ def check_angle_mesurable(dag: dict, exercises: dict) -> None:
             sommets = el.get("angle")
             if not sommets or el.get("nom") != "?" or not all(p in points for p in sommets):
                 continue
-            (ax, ay), (bx, by), (cx, cy) = (points[p] for p in sommets)
+            # Coordonnees lues comme figures.py les lit : nombre, ou texte « 5.43 ».
+            try:
+                (ax, ay), (bx, by), (cx, cy) = (
+                    tuple(float(figures._nombre(c, f'point {p}')) for c in points[p]) for p in sommets
+                )
+            except (figures.FigureInvalide, TypeError, ValueError):
+                continue  # une figure illisible est signalee par check_images
             u, v = (ax - bx, ay - by), (cx - bx, cy - by)
             norme = math.hypot(*u) * math.hypot(*v)
             if norme == 0:
