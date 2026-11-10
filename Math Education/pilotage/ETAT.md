@@ -65,8 +65,8 @@ React 18, Vite, TypeScript, Tailwind ; application Android par Capacitor 8 (inst
 
 | Fonction | Version | JWT | Rôle |
 |---|---|---|---|
-| `corriger` | v26 (9 novembre 2026, L0b : type `ordre`, notations du lycée) | oui | correction (modes « exercice », « positionnement » et « seance », ce dernier sans progression ; sans mode : relecteurs du contenu seulement), écrit tentative et progression ; réussite comptée du premier coup ou 24 h après un échec |
-| `rendre-super` | v10 (9 novembre 2026, même correction) | oui | corrige la copie d'un super exercice, écrit `super_attempts` et la progression ; 24 h entre deux passages, sans-faute au tout premier |
+| `corriger` | v27 (10 novembre 2026, maîtrise revue R4 : seconde chance, supposées vérifiées, niveau 5 par les rappels) | oui | correction (modes « exercice », « positionnement » et « seance », ce dernier sans progression ; sans mode : relecteurs du contenu seulement), écrit tentative et progression ; réussite comptée du premier coup ou 24 h après un échec |
+| `rendre-super` | v11 (10 novembre 2026, R4 : le grand problème ne donne plus le niveau 5) | oui | corrige la copie d'un super exercice, écrit `super_attempts` et la progression ; 24 h entre deux passages, sans-faute au tout premier |
 | `accord-parental` | v7 | non | consentement et modifications de profil d'un mineur, dont « visible des professeurs » (4 novembre 2026, contrôle 401 fait) |
 | `rapport-hebdo` | v5 | non | résumé du dimanche au parent (secret du Cron vérifié par la base ; compétences supposées au test non annoncées acquises) |
 | `rappel-revision` | v3 | non | rappels de travail par email (`RESEND_*`, `APP_URL` ; secret du Cron vérifié par la base) |
