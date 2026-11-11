@@ -61,6 +61,69 @@
     "programme_ref": "Cycle 4, 4e : définir les puissances d'exposant positif d'un nombre a."
   },
   {
+    "id": "EX-A031-D-03",
+    "skill_id": "A031",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "L'écriture $9^{4}$ se lit « 9 exposant 4 » ou « 9 puissance 4 ».\n\nCalcule $9^{4}$.",
+    "image": null,
+    "answer": {
+      "value": 6561,
+      "accepted": [
+        "6 561"
+      ]
+    },
+    "solution_steps": [
+      "$9^{4}$ est le produit de 4 facteurs égaux à 9 : $9 \\times 9 \\times 9 \\times 9$.",
+      "On multiplie de proche en proche : $9 \\times 9 = 81$ ; $81 \\times 9 = 729$ ; $729 \\times 9 = 6\\,561$.",
+      "Donc $9^{4} = 6\\,561$.",
+      "Erreur à éviter : répondre 36, en multipliant 9 par l'exposant 4. Or $9 \\times 4 = 9 + 9 + 9 + 9$ est une somme répétée ; l'exposant compte les facteurs d'un produit répété."
+    ],
+    "hint": "Écris les facteurs du produit : combien de fois le nombre 9 apparaît-il ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : définir les puissances d'exposant positif d'un nombre a."
+  },
+  {
+    "id": "EX-A031-D-04",
+    "skill_id": "A031",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Laquelle de ces trois écritures désigne le plus grand nombre ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$1^{12}$",
+        "misconception": "L'élève choisit le plus grand exposant. Or $1^{12}$ est le produit de 12 facteurs égaux à 1 : il vaut 1, le plus petit des trois."
+      },
+      {
+        "key": "b",
+        "text": "$4^{3}$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$12^{1}$",
+        "misconception": "L'élève choisit la plus grande base. Or avec un seul facteur, $12^{1} = 12$, alors que $4^{3} = 64$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On calcule chaque écriture. $1^{12}$ est le produit de 12 facteurs égaux à 1 : il vaut 1.",
+      "$12^{1}$ n'a qu'un facteur : $12^{1} = 12$.",
+      "$4^{3} = 4 \\times 4 \\times 4 = 16 \\times 4 = 64$.",
+      "Le plus grand est $4^{3} = 64$ : la bonne réponse est b.",
+      "Erreur à éviter : multiplier la base par l'exposant. On trouverait $1 \\times 12 = 12$, $4 \\times 3 = 12$ et $12 \\times 1 = 12$, trois fois le même résultat : ce calcul ne compte pas les facteurs, il ne permet pas de comparer."
+    ],
+    "hint": "Calcule chaque écriture en écrivant ses facteurs.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : définir les puissances d'exposant positif d'un nombre a."
+  },
+  {
     "id": "EX-A031-E-01",
     "skill_id": "A031",
     "level": "entrainement",
@@ -125,6 +188,49 @@
     "programme_ref": "Cycle 4, 4e : définir les puissances d'exposant positif d'un nombre a."
   },
   {
+    "id": "EX-A031-E-03",
+    "skill_id": "A031",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un nombre positif, élevé à la puissance 4, donne 2 401.\n\nQuel est ce nombre ?",
+    "image": null,
+    "answer": {
+      "value": 7
+    },
+    "solution_steps": [
+      "On cherche un nombre positif dont la puissance 4, c'est-à-dire le produit de 4 facteurs égaux à ce nombre, vaut 2 401.",
+      "On essaie des entiers : $5^{4} = 625$ ; $6^{4} = 1\\,296$ ; $7^{4} = 7 \\times 7 \\times 7 \\times 7$, soit $49 \\times 49 = 2\\,401$.",
+      "Le nombre cherché est 7. Le mot « positif » compte : $(-7)^{4} = 2\\,401$ aussi, car quatre facteurs négatifs donnent un produit positif.",
+      "Erreur à éviter : répondre 49. On a bien $49 \\times 49 = 2\\,401$, mais ce produit n'a que deux facteurs : c'est le carré de 49, pas une puissance 4. Comme $49 = 7 \\times 7$, on a $2\\,401 = 7 \\times 7 \\times 7 \\times 7$."
+    ],
+    "hint": "Calcule la puissance 4 de quelques entiers, en partant des plus petits.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : définir les puissances d'exposant positif d'un nombre a."
+  },
+  {
+    "id": "EX-A031-E-04",
+    "skill_id": "A031",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : $0{,}9^{5}$ est plus petit que 0,9.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$0{,}9^{5}$ est le produit de 5 facteurs égaux à 0,9.",
+      "$0{,}9 \\times 0{,}9 = 0{,}81$, plus petit que 0,9 : multiplier un nombre positif par 0,9, qui est plus petit que 1, le diminue.",
+      "Chaque facteur 0,9 de plus diminue le résultat : $0{,}9^{2} = 0{,}81$, $0{,}9^{3} = 0{,}729$, et ainsi de suite jusqu'à $0{,}9^{5} = 0{,}590\\,49$.",
+      "$0{,}9^{5}$ est donc plus petit que 0,9 : c'est **vrai**.",
+      "Erreur à éviter : croire qu'une puissance agrandit toujours un nombre. Pour un nombre plus grand que 1, un exposant au moins égal à 2 l'agrandit, comme $2^{5} = 32$ ; mais pour un nombre compris entre 0 et 1, chaque facteur de plus le diminue."
+    ],
+    "hint": "Compare $0{,}9 \\times 0{,}9$ à 0,9.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : définir les puissances d'exposant positif d'un nombre a."
+  },
+  {
     "id": "EX-A031-M-01",
     "skill_id": "A031",
     "level": "maitrise",
@@ -163,6 +269,52 @@
       "Pièges : 1 024 ÷ 2 = 512 ne compte pas les heures ; les 4 chiffres de 1 024 ne donnent pas l'exposant."
     ],
     "hint": "Continue la liste 2, 4, 8, 16… en comptant les heures.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : définir les puissances d'exposant positif d'un nombre a."
+  },
+  {
+    "id": "EX-A031-M-03",
+    "skill_id": "A031",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans un jeu de cartes, la carte « × (−2) » multiplie le score du joueur par −2. Léa a 5 points ; elle joue cette carte 4 fois de suite.\n\nCalcule d'abord par quel nombre son score est multiplié en tout. Quel est le score final de Léa ?",
+    "image": null,
+    "answer": {
+      "value": 80,
+      "accepted": [
+        "80 points"
+      ]
+    },
+    "solution_steps": [
+      "Chaque carte multiplie le score par −2. Avec quatre cartes de suite, le score est multiplié par $(-2) \\times (-2) \\times (-2) \\times (-2) = (-2)^{4}$.",
+      "$(-2) \\times (-2) = 4$ ; $4 \\times (-2) = -8$ ; $(-8) \\times (-2) = 16$. Donc $(-2)^{4} = 16$ : quatre facteurs négatifs donnent un produit positif.",
+      "Score final : $5 \\times 16 = 80$ points.",
+      "Contrôle carte après carte : 5 ; −10 ; 20 ; −40 ; 80.",
+      "Erreur à éviter : répondre −40, en multipliant −2 par 4 au lieu de l'élever à la puissance 4 : $(-2) \\times 4 = -8$, puis $5 \\times (-8) = -40$."
+    ],
+    "hint": "Écris le score de Léa après chaque carte jouée.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : définir les puissances d'exposant positif d'un nombre a."
+  },
+  {
+    "id": "EX-A031-M-04",
+    "skill_id": "A031",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Calcule $5 \\times (-1)^{99} + 3 \\times (-1)^{100}$.",
+    "image": null,
+    "answer": {
+      "value": -2
+    },
+    "solution_steps": [
+      "$(-1)^{99}$ est le produit de 99 facteurs égaux à −1. Groupés deux par deux, ils donnent des produits égaux à 1 ; comme 99 est impair, il reste un facteur −1. Donc $(-1)^{99} = -1$.",
+      "$(-1)^{100}$ : 100 est pair, les 100 facteurs se groupent tous deux par deux. Donc $(-1)^{100} = 1$.",
+      "$5 \\times (-1) + 3 \\times 1 = -5 + 3 = -2$.",
+      "Erreur à éviter : répondre 8, en croyant que toutes les puissances de −1 valent 1 : $5 \\times 1 + 3 \\times 1 = 8$."
+    ],
+    "hint": "Groupe les facteurs −1 deux par deux : en reste-t-il un ?",
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 4e : définir les puissances d'exposant positif d'un nombre a."

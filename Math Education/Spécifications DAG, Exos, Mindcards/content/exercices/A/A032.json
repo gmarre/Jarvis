@@ -58,6 +58,52 @@
     "programme_ref": "Cycle 4, 4e : définir les puissances d'exposant positif d'un nombre a."
   },
   {
+    "id": "EX-A032-D-03",
+    "skill_id": "A032",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le clip de la chorale du collège a été vu $5{,}3 \\times 10^{6}$ fois.\n\nÉcris ce nombre de vues en chiffres.",
+    "image": null,
+    "answer": {
+      "value": 5300000,
+      "accepted": [
+        "5 300 000",
+        "5 300 000 vues"
+      ]
+    },
+    "solution_steps": [
+      "$10^{6} = 1\\,000\\,000$ : un 1 suivi de 6 zéros.",
+      "Multiplier 5,3 par 1 000 000, c'est décaler la virgule de 6 rangs vers la droite, en complétant par des zéros : 53 ; 530 ; 5 300 ; 53 000 ; 530 000 ; 5 300 000.",
+      "Le clip a été vu **5 300 000** fois.",
+      "Erreur à éviter : répondre 53 000 000, en écrivant 6 zéros après 53. Le chiffre 3 occupe déjà un des 6 rangs : après 53, il ne faut que 5 zéros."
+    ],
+    "hint": "Multiplie 5,3 par 10, six fois de suite.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : définir les puissances d'exposant positif d'un nombre a ; multiplier et diviser par 10, 100, 1 000."
+  },
+  {
+    "id": "EX-A032-D-04",
+    "skill_id": "A032",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : $10^{6}$ est le double de $10^{3}$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$10^{3} = 1\\,000$ et $10^{6} = 1\\,000\\,000$.",
+      "Le double de $10^{3}$ est $2 \\times 1\\,000 = 2\\,000$, bien loin de 1 000 000.",
+      "En fait, $10^{6} = 1\\,000 \\times 1\\,000$ : c'est mille fois $10^{3}$, et non le double. C'est **faux**.",
+      "Erreur à éviter : croire qu'un exposant deux fois plus grand donne un nombre deux fois plus grand. L'exposant compte les facteurs 10 : trois facteurs 10 de plus multiplient le nombre par 1 000."
+    ],
+    "hint": "Écris $10^{3}$ et $10^{6}$ en chiffres.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : définir les puissances d'exposant positif d'un nombre a ; multiplier et diviser par 10, 100, 1 000."
+  },
+  {
     "id": "EX-A032-E-01",
     "skill_id": "A032",
     "level": "entrainement",
@@ -103,6 +149,72 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 4e : multiplier et diviser par 10, 100, 1 000 ; savoir compléter 1 200 = 1,2 × …"
+  },
+  {
+    "id": "EX-A032-E-03",
+    "skill_id": "A032",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quel est le plus grand de ces trois nombres ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$3 \\times 10^{8}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$40 \\times 10^{6}$",
+        "misconception": "L'élève compare seulement les nombres placés devant les puissances de 10 : 40 est le plus grand. Mais $40 \\times 10^{6} = 40\\,000\\,000$, quarante millions seulement."
+      },
+      {
+        "key": "c",
+        "text": "$0{,}2 \\times 10^{9}$",
+        "misconception": "L'élève compare seulement les exposants : 9 est le plus grand. Mais $0{,}2 \\times 10^{9} = 200\\,000\\,000$, deux cents millions, moins que trois cents millions."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On écrit chaque nombre en chiffres. $3 \\times 10^{8} = 300\\,000\\,000$ : trois cents millions.",
+      "$40 \\times 10^{6} = 40\\,000\\,000$ : quarante millions.",
+      "$0{,}2 \\times 10^{9}$ : la virgule de 0,2 avance de 9 rangs, ce qui donne $200\\,000\\,000$, deux cents millions.",
+      "Le plus grand est $3 \\times 10^{8}$ : la bonne réponse est a.",
+      "Ni le plus grand nombre placé devant la puissance de 10 (40), ni le plus grand exposant (9) ne suffisent : il faut tenir compte des deux à la fois."
+    ],
+    "hint": "Écris chacun des trois nombres en chiffres.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : définir les puissances d'exposant positif d'un nombre a ; multiplier et diviser par 10, 100, 1 000."
+  },
+  {
+    "id": "EX-A032-E-04",
+    "skill_id": "A032",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un jeu vidéo occupe 3 400 000 ko (kilooctets) sur une console.\n\nCombien de gigaoctets (Go) cela fait-il ?",
+    "image": null,
+    "answer": {
+      "value": 3.4,
+      "unit": "Go",
+      "accepted": [
+        "3,4 Go",
+        "3,4 gigaoctets",
+        "3,40"
+      ]
+    },
+    "solution_steps": [
+      "Kilo veut dire $10^{3}$ et giga $10^{9}$ : 1 ko = 1 000 octets et 1 Go = 1 000 000 000 octets, donc 1 Go = 1 000 000 ko.",
+      "Nombre de gigaoctets : 3 400 000 ÷ 1 000 000 = 3,4. Diviser par 1 000 000, c'est décaler la virgule de 6 rangs vers la gauche.",
+      "Le jeu occupe **3,4 Go**. Contrôle : 3,4 × 1 000 000 = 3 400 000 ko.",
+      "Erreur à éviter : répondre 3 400, en divisant seulement par 1 000 : 3 400 000 ko font 3 400 Mo (mégaoctets), et non 3 400 Go."
+    ],
+    "hint": "Combien de kilooctets y a-t-il dans un gigaoctet ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4 : on introduit en fonction des besoins les préfixes des puissances de dix de nano à giga."
   },
   {
     "id": "EX-A032-M-01",
@@ -165,6 +277,70 @@
     ],
     "hint": "Convertis d'abord en mètres, puis compte de combien de rangs il faut décaler 1,5.",
     "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4 : on introduit en fonction des besoins les préfixes des puissances de dix de nano à giga."
+  },
+  {
+    "id": "EX-A032-M-03",
+    "skill_id": "A032",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Hugo télécharge un film de 1,8 Go (gigaoctets) pour le voyage de classe. Sa connexion reçoit 6 Mo (mégaoctets) par seconde.\n\nCalcule d'abord la taille du film en mégaoctets. Combien de secondes dure le téléchargement ?",
+    "image": null,
+    "answer": {
+      "value": 300,
+      "unit": "s",
+      "accepted": [
+        "300 secondes"
+      ]
+    },
+    "solution_steps": [
+      "Giga vaut $10^{9}$ et méga $10^{6}$ : 1 Go = 1 000 000 000 octets = 1 000 Mo.",
+      "1,8 Go = 1,8 × 1 000 Mo = 1 800 Mo.",
+      "Chaque seconde, 6 Mo arrivent : 1 800 ÷ 6 = 300.",
+      "Le téléchargement dure **300 secondes**, soit 5 minutes.",
+      "Erreur à éviter : répondre 300 000, en comptant 1 000 000 Mo dans 1 Go (c'est le nombre de kilooctets) : 1 800 000 ÷ 6 = 300 000."
+    ],
+    "hint": "Combien de mégaoctets y a-t-il dans un gigaoctet ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4 : on introduit en fonction des besoins les préfixes des puissances de dix de nano à giga."
+  },
+  {
+    "id": "EX-A032-M-04",
+    "skill_id": "A032",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Trois installations produisent de l'électricité : un barrage d'une puissance de 0,6 GW (gigawatt), une centrale solaire de 750 MW (mégawatts) et une usine de 80 000 000 W (watts).\n\nLaquelle a la plus grande puissance ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le barrage",
+        "misconception": "L'élève compare seulement les préfixes : giga est le plus grand. Mais 0,6 GW = 600 MW, moins que 750 MW."
+      },
+      {
+        "key": "b",
+        "text": "La centrale solaire",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "L'usine",
+        "misconception": "L'élève compare les nombres écrits sans regarder les unités : 80 000 000 est le plus grand. Mais 80 000 000 W = 80 MW."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On met les trois puissances dans la même unité, le mégawatt. Méga vaut $10^{6}$, un million ; giga vaut $10^{9}$, un milliard, soit mille millions : 1 GW = 1 000 MW.",
+      "Barrage : 0,6 GW = 0,6 × 1 000 MW = 600 MW.",
+      "Usine : 80 000 000 W = 80 × 1 000 000 W = 80 MW.",
+      "On compare : 80 MW < 600 MW < 750 MW. La centrale solaire est la plus puissante : la bonne réponse est b."
+    ],
+    "hint": "Convertis les trois puissances en mégawatts.",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4 : on introduit en fonction des besoins les préfixes des puissances de dix de nano à giga."
   }

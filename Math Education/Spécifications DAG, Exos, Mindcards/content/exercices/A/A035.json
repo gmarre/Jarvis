@@ -63,6 +63,66 @@
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Racine carrée : « Encadrer la racine carrée d'un entier par deux nombres entiers consécutifs. »"
   },
   {
+    "id": "EX-A035-D-03",
+    "skill_id": "A035",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Lequel de ces deux nombres est le plus grand : 9 ou $\\sqrt{79}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\sqrt{79}$",
+        "misconception": "L'élève compare 79 à 9. Mais il faut comparer $\\sqrt{79}$ à 9, c'est-à-dire 79 à $9^{2} = 81$."
+      },
+      {
+        "key": "b",
+        "text": "9",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Les deux nombres sont égaux.",
+        "misconception": "L'élève voit que 79 est presque égal à $81 = 9^{2}$ et en déduit que $\\sqrt{79} = 9$. Or 79 n'est pas 81 : $\\sqrt{79}$ est un peu plus petit que 9."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$9 = \\sqrt{81}$, car $9^{2} = 81$ et 9 est positif.",
+      "79 est plus petit que 81. Plus un nombre positif est petit, plus sa racine carrée est petite : $\\sqrt{79}$ est plus petit que $\\sqrt{81} = 9$.",
+      "Plus précisément, 64 < 79 < 81, donc $8 < \\sqrt{79} < 9$.",
+      "Le plus grand est 9 : la bonne réponse est b."
+    ],
+    "hint": "Écris 9 comme la racine carrée d'un nombre.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Racine carrée : « Encadrer la racine carrée d'un entier par deux nombres entiers consécutifs. »"
+  },
+  {
+    "id": "EX-A035-D-04",
+    "skill_id": "A035",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : $\\sqrt{43}$ et $\\sqrt{53}$ sont compris entre les deux mêmes entiers consécutifs.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On encadre chaque racine carrée entre deux entiers consécutifs, en situant le nombre entre deux carrés d'entiers qui se suivent.",
+      "$6^{2} = 36$ et $7^{2} = 49$ : 36 < 43 < 49, donc $6 < \\sqrt{43} < 7$.",
+      "$7^{2} = 49$ et $8^{2} = 64$ : 49 < 53 < 64, donc $7 < \\sqrt{53} < 8$.",
+      "$\\sqrt{43}$ est entre 6 et 7, $\\sqrt{53}$ entre 7 et 8 : ce ne sont pas les mêmes entiers. C'est **faux**.",
+      "Erreur à éviter : croire que deux nombres proches ont toujours leurs racines carrées entre les mêmes entiers. Ici, le carré $49 = 7^{2}$ se trouve entre 43 et 53 : il sépare les deux racines carrées, $\\sqrt{43} < 7 < \\sqrt{53}$."
+    ],
+    "hint": "Encadre chaque racine carrée entre deux entiers consécutifs.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Racine carrée : « Encadrer la racine carrée d'un entier par deux nombres entiers consécutifs. »"
+  },
+  {
     "id": "EX-A035-E-01",
     "skill_id": "A035",
     "level": "entrainement",
@@ -100,6 +160,51 @@
     ],
     "hint": "50 est-il plus proche de $7^2$ ou de $8^2$ ?",
     "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Racine carrée : « Encadrer la racine carrée d'un entier par deux nombres entiers consécutifs. »"
+  },
+  {
+    "id": "EX-A035-E-03",
+    "skill_id": "A035",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Lou doit peindre une affiche carrée d'une aire d'au moins 500 cm². Le côté de l'affiche doit mesurer un nombre entier de centimètres.\n\nQuelle est la plus petite longueur de côté possible ?",
+    "image": null,
+    "answer": {
+      "value": 23,
+      "unit": "cm"
+    },
+    "solution_steps": [
+      "Le côté d'un carré d'aire 500 cm² mesure $\\sqrt{500}$ cm : on l'encadre entre deux entiers consécutifs.",
+      "$22^{2} = 484$ et $23^{2} = 529$ : 484 < 500 < 529, donc $22 < \\sqrt{500} < 23$.",
+      "Avec un côté de 22 cm, l'aire n'est que de 484 cm², moins que 500 : c'est trop petit. Avec 23 cm, l'aire est de 529 cm², au moins 500.",
+      "La plus petite longueur possible est **23 cm**.",
+      "Erreur à éviter : répondre 22, l'entier juste en dessous de $\\sqrt{500}$ : une affiche de 22 cm de côté a une aire de 484 cm², trop petite."
+    ],
+    "hint": "Cherche deux carrés d'entiers consécutifs qui encadrent 500.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Racine carrée : « Encadrer la racine carrée d'un entier par deux nombres entiers consécutifs. »"
+  },
+  {
+    "id": "EX-A035-E-04",
+    "skill_id": "A035",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Combien de nombres entiers sont compris entre $\\sqrt{10}$ et $\\sqrt{90}$ ?",
+    "image": null,
+    "answer": {
+      "value": 6
+    },
+    "solution_steps": [
+      "On encadre chaque racine carrée. $3^{2} = 9$ et $4^{2} = 16$ : 9 < 10 < 16, donc $3 < \\sqrt{10} < 4$.",
+      "$9^{2} = 81$ et $10^{2} = 100$ : 81 < 90 < 100, donc $9 < \\sqrt{90} < 10$.",
+      "Les entiers compris entre $\\sqrt{10}$ et $\\sqrt{90}$ sont donc 4, 5, 6, 7, 8 et 9.",
+      "Il y en a **6**.",
+      "Erreur à éviter : répondre 79, le nombre d'entiers compris entre 10 et 90 (de 11 à 89) : on a compté entre les nombres, pas entre leurs racines carrées."
+    ],
+    "hint": "Encadre d'abord $\\sqrt{10}$, puis $\\sqrt{90}$, entre deux entiers consécutifs.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Racine carrée : « Encadrer la racine carrée d'un entier par deux nombres entiers consécutifs. »"
   },
@@ -163,6 +268,57 @@
     ],
     "hint": "Quels sont les carrés de 8 et de 9 ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Racine carrée : « Encadrer la racine carrée d'un entier par deux nombres entiers consécutifs. »"
+  },
+  {
+    "id": "EX-A035-M-03",
+    "skill_id": "A035",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "La chambre carrée de Noé a une aire de 11 m². Il veut y poser le plus grand tapis carré possible. Les tapis sont vendus avec un côté d'un nombre entier de mètres, au prix de 12 € le mètre carré.\n\nCalcule d'abord le côté du plus grand tapis qui tient dans la chambre. Combien coûte ce tapis ?",
+    "image": null,
+    "answer": {
+      "value": 108,
+      "unit": "€",
+      "accepted": [
+        "108 €",
+        "108 euros",
+        "108,00 €",
+        "108,00"
+      ]
+    },
+    "solution_steps": [
+      "Le côté de la chambre mesure $\\sqrt{11}$ m. $3^{2} = 9$ et $4^{2} = 16$ : 9 < 11 < 16, donc $3 < \\sqrt{11} < 4$.",
+      "Un tapis de 4 m de côté serait plus large que la chambre. Le plus grand tapis qui tient a un côté de 3 m.",
+      "Son aire est $3 \\times 3 = 9$ m², et il coûte $9 \\times 12 = 108$ €.",
+      "Le tapis coûte **108 €**.",
+      "Erreur à éviter : répondre 132, en payant les 11 m² de la chambre : $11 \\times 12 = 132$. Le tapis vendu ne mesure que 9 m²."
+    ],
+    "hint": "Entre quels entiers consécutifs se trouve le côté de la chambre ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Racine carrée : « Encadrer la racine carrée d'un entier par deux nombres entiers consécutifs. »"
+  },
+  {
+    "id": "EX-A035-M-04",
+    "skill_id": "A035",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Combien de nombres entiers n ont une racine carrée dont l'entier le plus proche est 10 ?",
+    "image": null,
+    "answer": {
+      "value": 20
+    },
+    "solution_steps": [
+      "$\\sqrt{n}$ a pour entier le plus proche 10 quand elle est plus près de 10 que de 9 et de 11 : elle doit être comprise entre 9,5 et 10,5.",
+      "$9{,}5^{2} = 90{,}25$ et $10{,}5^{2} = 110{,}25$. Donc n doit être compris entre 90,25 et 110,25.",
+      "Les entiers qui conviennent vont de 91 à 110 : il y en a $110 - 91 + 1 = 20$.",
+      "Contrôle aux bornes : 90 est plus petit que 90,25, donc $\\sqrt{90}$ est plus petit que 9,5, plus proche de 9 ; 110 est plus petit que 110,25, donc $\\sqrt{110}$ est plus petit que 10,5, plus proche de 10.",
+      "Erreur à éviter : répondre 21, en comptant tous les entiers de 90 à 110 : $\\sqrt{90}$ est plus proche de 9 que de 10."
+    ],
+    "hint": "Entre quels nombres $\\sqrt{n}$ doit-elle se trouver pour être plus proche de 10 que de 9 et de 11 ?",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Racine carrée : « Encadrer la racine carrée d'un entier par deux nombres entiers consécutifs. »"
   }

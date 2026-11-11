@@ -64,6 +64,53 @@
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Résoudre des problèmes faisant intervenir des puissances. »"
   },
   {
+    "id": "EX-A033-D-03",
+    "skill_id": "A033",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Maël photocopie un logo de 1,5 cm de haut, avec un réglage qui double toutes les longueurs. Elle photocopie ensuite la copie obtenue avec ce réglage, puis la nouvelle copie, et ainsi de suite : 4 photocopies en tout.\n\nQuelle est la hauteur du logo sur la dernière copie ?",
+    "image": null,
+    "answer": {
+      "value": 24,
+      "unit": "cm",
+      "accepted": [
+        "24 cm",
+        "24 centimètres"
+      ]
+    },
+    "solution_steps": [
+      "Chaque photocopie multiplie la hauteur par 2. Après 4 photocopies, la hauteur de départ est multipliée par $2 \\times 2 \\times 2 \\times 2 = 2^{4} = 16$.",
+      "Hauteur sur la dernière copie : $1{,}5 \\times 16 = 24$ cm.",
+      "Contrôle copie après copie : 1,5 cm ; 3 cm ; 6 cm ; 12 cm ; 24 cm.",
+      "Erreur à éviter : répondre 12, en multipliant 2 par le nombre de photocopies : $2 \\times 4 = 8$, puis $1{,}5 \\times 8 = 12$. Chaque photocopie double la hauteur de la copie d'avant : on multiplie par 2 quatre fois, c'est-à-dire par $2^{4}$."
+    ],
+    "hint": "Par combien la hauteur est-elle multipliée après une photocopie ? après deux ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Résoudre des problèmes faisant intervenir des puissances. »"
+  },
+  {
+    "id": "EX-A033-D-04",
+    "skill_id": "A033",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Nina dessine un arbre : au bout du tronc, elle trace 6 branches ; au bout de chaque branche, elle en trace 6 nouvelles, et ainsi de suite, jusqu'à avoir 4 étages de branches.\n\nVrai ou faux : le dernier étage compte $4^{6}$ branches.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Étage 1 : 6 branches. Étage 2 : chacune de ces branches en porte 6, soit $6 \\times 6$ branches.",
+      "Chaque étage multiplie le nombre de branches par 6 : au 4e étage, il y a $6 \\times 6 \\times 6 \\times 6 = 6^{4} = 1\\,296$ branches.",
+      "$4^{6} = 4\\,096$ : ce n'est pas le même nombre. C'est **faux**.",
+      "Erreur à éviter : échanger la base et l'exposant. La base est le nombre de branches tracées à chaque fois (6) ; l'exposant est le nombre d'étages (4)."
+    ],
+    "hint": "Combien de branches au 1er étage ? au 2e étage ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Résoudre des problèmes faisant intervenir des puissances. »"
+  },
+  {
     "id": "EX-A033-E-01",
     "skill_id": "A033",
     "level": "entrainement",
@@ -107,6 +154,51 @@
     ],
     "hint": "Combien de facteurs 10 y a-t-il dans chacune des deux puissances ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Résoudre des problèmes faisant intervenir des puissances. »"
+  },
+  {
+    "id": "EX-A033-E-03",
+    "skill_id": "A033",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une grille de quiz compte 3 questions auxquelles on répond « vrai » ou « faux », puis 2 questions où l'on choisit une réponse parmi 5. On répond à toutes les questions.\n\nDe combien de façons différentes peut-on remplir la grille ?",
+    "image": null,
+    "answer": {
+      "value": 200,
+      "unit": "façons"
+    },
+    "solution_steps": [
+      "Pour les 3 questions vrai ou faux : 2 choix chacune, soit $2 \\times 2 \\times 2 = 2^{3} = 8$ façons d'y répondre.",
+      "Pour les 2 questions à 5 réponses : $5 \\times 5 = 5^{2} = 25$ façons.",
+      "Chacune des 8 façons de répondre au début se combine avec chacune des 25 façons de répondre à la fin : $8 \\times 25 = 200$.",
+      "On peut remplir la grille de **200** façons.",
+      "Erreur à éviter : répondre 33, en additionnant $2^{3} + 5^{2} = 8 + 25$. Les questions se suivent et chaque choix se combine avec tous les autres : on multiplie."
+    ],
+    "hint": "Compte d'abord les façons de répondre aux 3 questions vrai ou faux.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Résoudre des problèmes faisant intervenir des puissances. »"
+  },
+  {
+    "id": "EX-A033-E-04",
+    "skill_id": "A033",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Deux aquariums ont la forme d'un cube. L'arête du grand aquarium est 3 fois plus longue que celle du petit.\n\nVrai ou faux : plein, le grand aquarium contient 27 fois plus d'eau que le petit.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le volume d'un cube est arête × arête × arête : il dépend des trois dimensions.",
+      "Chacune des trois dimensions est 3 fois plus grande : le volume est multiplié par $3 \\times 3 \\times 3 = 3^{3} = 27$.",
+      "Exemple : un petit aquarium de 20 cm d'arête a un volume de $20^{3} = 8\\,000$ cm³ ; le grand, de 60 cm d'arête, a un volume de $60^{3} = 216\\,000$ cm³, et $8\\,000 \\times 27 = 216\\,000$.",
+      "C'est **vrai**.",
+      "Erreur à éviter : répondre 9 fois plus, en multipliant seulement deux dimensions par 3 : $3 \\times 3 = 9$ compare les aires des fonds, pas les volumes."
+    ],
+    "hint": "Par combien chacune des trois dimensions de l'aquarium est-elle multipliée ?",
+    "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Résoudre des problèmes faisant intervenir des puissances. »"
   },
@@ -171,6 +263,62 @@
       "La lumière parcourt environ $9 \\times 10^{12}$ km en une année, soit 9 000 milliards de kilomètres. La bonne réponse est c."
     ],
     "hint": "Regroupe les deux facteurs 3 d'un côté, les deux puissances de 10 de l'autre.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Résoudre des problèmes faisant intervenir des puissances. »"
+  },
+  {
+    "id": "EX-A033-M-03",
+    "skill_id": "A033",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour l'exposition d'arts plastiques, Malo dessine un tapis de Sierpinski. Il part d'un carré de 54 cm de côté, le partage en 9 carrés égaux et retire celui du centre. Il recommence avec chacun des 8 carrés restants, et ainsi de suite : 3 étapes en tout.\n\nCalcule d'abord le côté des plus petits carrés, puis leur nombre. Quelle aire reste-t-il à la fin, en cm² ?",
+    "image": null,
+    "answer": {
+      "value": 2048,
+      "unit": "cm²",
+      "accepted": [
+        "2 048",
+        "2 048 cm²",
+        "2 048 cm2"
+      ]
+    },
+    "solution_steps": [
+      "À chaque étape, le côté des carrés est divisé par 3 : 54 ÷ 3 = 18, puis 18 ÷ 3 = 6, puis 6 ÷ 3 = 2. Les plus petits carrés mesurent 2 cm de côté.",
+      "À chaque étape, chaque carré est remplacé par 8 carrés : après 3 étapes, il y en a $8 \\times 8 \\times 8 = 8^{3} = 512$.",
+      "Chaque petit carré a une aire de $2 \\times 2 = 4$ cm² : l'aire restante est $512 \\times 4 = 2\\,048$ cm².",
+      "Erreur à éviter : répondre 96, en comptant $8 \\times 3 = 24$ petits carrés au lieu de $8^{3}$ : $24 \\times 4 = 96$. Chaque étape multiplie le nombre de carrés par 8."
+    ],
+    "hint": "Combien de carrés reste-t-il après la première étape ? après la deuxième ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Résoudre des problèmes faisant intervenir des puissances. »"
+  },
+  {
+    "id": "EX-A033-M-04",
+    "skill_id": "A033",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un nénuphar double sa surface chaque jour. Le jour 20, il couvre tout l'étang pour la première fois.\n\nQuel jour couvrait-il le quart de l'étang ?",
+    "image": null,
+    "answer": {
+      "value": 18,
+      "accepted": [
+        "jour 18",
+        "le jour 18",
+        "18e jour",
+        "le 18e jour",
+        "au jour 18"
+      ]
+    },
+    "solution_steps": [
+      "Chaque jour, la surface double : en remontant d'un jour, elle est divisée par 2.",
+      "Le jour 20, le nénuphar couvre tout l'étang ; le jour 19, la moitié ; le jour 18, la moitié de la moitié, c'est-à-dire le quart.",
+      "Contrôle : du jour 18 au jour 20, la surface est multipliée par $2 \\times 2 = 2^{2} = 4$, et 4 quarts font l'étang entier.",
+      "Réponse : le **jour 18**.",
+      "Erreur à éviter : répondre 5, en divisant 20 par 4. La surface ne grandit pas de la même quantité chaque jour : elle double."
+    ],
+    "hint": "Que couvrait le nénuphar la veille du jour 20 ?",
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Résoudre des problèmes faisant intervenir des puissances. »"
