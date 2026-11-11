@@ -69,6 +69,78 @@
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
   },
   {
+    "id": "EX-K044-D-03",
+    "skill_id": "K044",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "À la fête du collège, le stand de crêpes a noté le nombre de crêpes vendues à chaque prix :\n\n$\\begin{array}{|c|c|} \\hline \\text{Prix (euros)} & \\text{Crêpes} \\\\ \\hline 2{,}50 & 18 \\\\ \\hline 3 & 12 \\\\ \\hline 3{,}50 & 10 \\\\ \\hline \\end{array}$\n\nQuel est le prix moyen d'une crêpe vendue, en euros ?",
+    "image": null,
+    "answer": {
+      "value": 2.9,
+      "unit": "€",
+      "accepted": [
+        "2,90 €",
+        "2,9 €",
+        "2,90 euros",
+        "2,9 euros",
+        "2 € 90",
+        "2 euros 90"
+      ]
+    },
+    "solution_steps": [
+      "Chaque prix compte autant de fois que de crêpes vendues à ce prix. Recettes : $2{,}50 \\times 18 = 45$ € ; $3 \\times 12 = 36$ € ; $3{,}50 \\times 10 = 35$ €.",
+      "Recette totale : $45 + 36 + 35 = 116$ €. Nombre de crêpes : $18 + 12 + 10 = 40$.",
+      "Prix moyen : $116 \\div 40 = 2{,}9$, soit **2,90 €**.",
+      "Piège : faire la moyenne des trois prix, $(2{,}50 + 3 + 3{,}50) \\div 3 = 3$ €, sans tenir compte du nombre de crêpes vendues à chaque prix."
+    ],
+    "hint": "Calcule d'abord la recette totale et le nombre total de crêpes vendues.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K044-D-04",
+    "skill_id": "K044",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Nombre d'animaux de compagnie des 20 élèves d'une classe :\n\n$\\begin{array}{|c|c|} \\hline \\text{Animaux} & \\text{Élèves} \\\\ \\hline 0 & 9 \\\\ \\hline 1 & 8 \\\\ \\hline 2 & 3 \\\\ \\hline \\end{array}$\n\nQuel calcul donne le nombre moyen d'animaux par élève ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(0 + 1 + 2) \\div 20$",
+        "misconception": "L'élève divise bien par l'effectif total, 20, mais additionne seulement les trois valeurs : il compte un seul élève par nombre d'animaux, au lieu de multiplier chaque valeur par son effectif."
+      },
+      {
+        "key": "b",
+        "text": "$(9 + 8 + 3) \\div 3$",
+        "misconception": "L'élève fait la moyenne des effectifs : il obtient un nombre moyen d'élèves par ligne du tableau, pas un nombre d'animaux."
+      },
+      {
+        "key": "c",
+        "text": "$(0 \\times 9 + 1 \\times 8 + 2 \\times 3) \\div 20$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$(0 \\times 9 + 1 \\times 8 + 2 \\times 3) \\div 3$",
+        "misconception": "L'élève fait bien la somme des produits, 14 animaux, mais divise par le nombre de valeurs différentes, 3, au lieu de l'effectif total, 20 élèves."
+      }
+    ],
+    "solution_steps": [
+      "Chaque nombre d'animaux compte autant de fois que d'élèves : on multiplie chaque valeur par son effectif.",
+      "Nombre total d'animaux : $0 \\times 9 + 1 \\times 8 + 2 \\times 3 = 14$.",
+      "On les répartit entre tous les élèves, l'effectif total 20 : le bon calcul est la proposition c, qui donne $14 \\div 20 = 0{,}7$ animal par élève."
+    ],
+    "hint": "Combien d'animaux y a-t-il en tout dans la classe ? Entre combien d'élèves les partage-t-on ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+  },
+  {
     "id": "EX-K044-E-01",
     "skill_id": "K044",
     "level": "entrainement",
@@ -112,6 +184,51 @@
     ],
     "hint": "Pour combien de notes le contrôle de coefficient 2 compte-t-il ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K044-E-03",
+    "skill_id": "K044",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Au concours de cuisine du collège, chaque plat reçoit trois notes sur 10 : le goût compte avec le coefficient 3, la présentation avec le coefficient 2, l'originalité avec le coefficient 1.\n\nLe plat de Lucas a obtenu 7 pour le goût, 9 pour la présentation et 4,5 pour l'originalité. Quelle est sa note moyenne sur 10 ?",
+    "image": null,
+    "answer": {
+      "value": 7.25,
+      "accepted": [
+        "7,25 sur 10",
+        "7,25/10"
+      ]
+    },
+    "solution_steps": [
+      "Une note de coefficient 3 compte comme trois notes : $7 \\times 3 = 21$ ; $9 \\times 2 = 18$ ; $4{,}5 \\times 1 = 4{,}5$.",
+      "Somme des notes comptées : $21 + 18 + 4{,}5 = 43{,}5$. Somme des coefficients : $3 + 2 + 1 = 6$.",
+      "Note moyenne : $43{,}5 \\div 6 = 7{,}25$, soit **7,25 sur 10**.",
+      "Pièges : sans les coefficients, $(7 + 9 + 4{,}5) \\div 3$ vaut environ 6,8 ; diviser 43,5 par 3 donne 14,5, plus que la note maximale, 10."
+    ],
+    "hint": "Une note de coefficient 3 compte comme trois notes. Par quel nombre divises-tu la somme ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K044-E-04",
+    "skill_id": "K044",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Dans une classe, on a compté les frères et sœurs de chaque élève ; le diagramme donne le résultat.\n\nJade : « Le nombre moyen de frères et sœurs est 2, car $(0 + 1 + 2 + 3 + 4) \\div 5 = 2$. » A-t-elle raison ?",
+    "image": "figures/EX-K044-E-04",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Jade fait la moyenne des valeurs sans tenir compte des effectifs : chaque valeur doit compter autant de fois que son effectif, lu sur le diagramme.",
+      "Effectifs lus : 4 ; 9 ; 6 ; 3 ; 2, soit 24 élèves. Somme des produits : $0 \\times 4 + 1 \\times 9 + 2 \\times 6 + 3 \\times 3 + 4 \\times 2 = 38$.",
+      "Pour une moyenne de 2, il faudrait $2 \\times 24 = 48$ frères et sœurs en tout ; il n'y en a que 38. La moyenne, $38 \\div 24$, est plus petite que 2 : Jade a **tort**."
+    ],
+    "hint": "Chaque valeur compte autant de fois que son effectif : lis la hauteur de chaque bâton.",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
   },
@@ -178,6 +295,74 @@
     ],
     "hint": "Lis d'abord le nombre d'élèves pour chaque note : l'axe vertical va de 2 en 2.",
     "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K044-M-03",
+    "skill_id": "K044",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le diagramme donne le temps d'écran du mercredi des 25 élèves d'une classe, en heures entières. Le bâton des élèves qui ont passé 2 heures n'est pas dessiné : un « ? » est à sa place.\n\nQuel est le temps d'écran moyen d'un élève, en heures ?",
+    "image": "figures/EX-K044-M-03",
+    "answer": {
+      "value": 2.84,
+      "unit": "h",
+      "accepted": [
+        "2,84 h",
+        "2,84 heures"
+      ]
+    },
+    "solution_steps": [
+      "Cherche d'abord l'effectif manquant : $3 + 8 + 5 + 2 = 18$ élèves sont lus sur le diagramme, donc $25 - 18 = 7$ élèves ont passé 2 heures devant un écran.",
+      "Somme des produits valeur × effectif : $1 \\times 3 + 2 \\times 7 + 3 \\times 8 + 4 \\times 5 + 5 \\times 2 = 3 + 14 + 24 + 20 + 10 = 71$ heures.",
+      "Temps moyen : $71 \\div 25 = 2{,}84$, soit **2,84 h**.",
+      "Pièges : oublier les 7 élèves du bâton manquant ($57 \\div 25 = 2{,}28$) ; diviser par le nombre de valeurs, 5, au lieu de l'effectif total, 25."
+    ],
+    "hint": "Combien d'élèves manque-t-il sur le diagramme pour arriver à 25 ?",
+    "estimated_duration_s": 210,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K044-M-04",
+    "skill_id": "K044",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Lou mélange des bonbons à 8 € le kilo avec 1 kg de bonbons à 16 € le kilo. Elle veut que le mélange revienne à 10 € le kilo en moyenne.\n\nQuelle masse de bonbons à 8 € le kilo doit-elle mettre ?",
+    "image": null,
+    "answer": {
+      "value": "a"
+    },
+    "choices": [
+      {
+        "key": "a",
+        "text": "3 kg",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "2 kg",
+        "misconception": "L'élève prend l'écart entre le prix visé et le petit prix, $10 - 8 = 2$. Avec 2 kg : $(8 \\times 2 + 16) \\div 3 = 32 \\div 3$, plus de 10 €."
+      },
+      {
+        "key": "c",
+        "text": "6 kg",
+        "misconception": "L'élève prend l'écart entre le grand prix et le prix visé, $16 - 10 = 6$. Avec 6 kg : $(8 \\times 6 + 16) \\div 7 = 64 \\div 7$, moins de 10 €."
+      },
+      {
+        "key": "d",
+        "text": "8 kg",
+        "misconception": "L'élève prend l'écart entre les deux prix, $16 - 8 = 8$. Avec 8 kg : $(8 \\times 8 + 16) \\div 9 = 80 \\div 9$, moins de 10 €."
+      }
+    ],
+    "solution_steps": [
+      "Le prix moyen d'un kilo du mélange est une moyenne pondérée : chaque prix compte autant de fois que de kilos achetés à ce prix.",
+      "Avec 3 kg à 8 € : $8 \\times 3 + 16 \\times 1 = 40$ € pour $3 + 1 = 4$ kg, soit $40 \\div 4 = 10$ € le kilo. La proposition a convient.",
+      "Pourquoi 3 : chaque kilo à 8 € coûte 2 € de moins que 10 €, le kilo à 16 € coûte 6 € de plus ; il faut 3 kilos à 8 € pour compenser ces 6 €."
+    ],
+    "hint": "Essaie chaque masse proposée : calcule le prix total du mélange, puis divise par sa masse totale.",
+    "estimated_duration_s": 210,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs présentée sous forme de données brutes, d'un tableau ou d'un diagramme en barres. »"
   }

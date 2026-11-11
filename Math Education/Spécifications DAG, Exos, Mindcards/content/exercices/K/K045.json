@@ -71,6 +71,54 @@
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
   },
   {
+    "id": "EX-K045-D-03",
+    "skill_id": "K045",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Hugo a regardé six vidéos, de 7 ; 12 ; 11 ; 6 ; 14 et 75 minutes. La plus longue est un film, une valeur extrême de la série.\n\nSans le film, quelle est la durée moyenne des cinq autres vidéos, en minutes ?",
+    "image": null,
+    "answer": {
+      "value": 10,
+      "unit": "min",
+      "accepted": [
+        "10 min",
+        "10 minutes",
+        "dix minutes"
+      ]
+    },
+    "solution_steps": [
+      "Sans le film, il reste cinq vidéos : $7 + 12 + 11 + 6 + 14 = 50$ minutes.",
+      "On divise par le **nouveau** nombre de vidéos, 5 : $50 \\div 5 = 10$, soit **10 minutes**.",
+      "Avec le film, la moyenne valait $125 \\div 6$, environ 20,8 minutes : la seule valeur extrême la faisait plus que doubler.",
+      "Piège : garder l'ancien nombre de valeurs, $50 \\div 6$, environ 8,3 minutes."
+    ],
+    "hint": "Additionne les cinq durées qui restent. Combien de vidéos reste-t-il ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+  },
+  {
+    "id": "EX-K045-D-04",
+    "skill_id": "K045",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Prix de cinq jeux de société, en euros : 18 ; 25 ; 22 ; 30 ; 27. On ajoute un jeu à 3 € et un jeu de collection à 150 €.\n\nMila : « Avec ces deux jeux, la médiane des prix ne change pas. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Avant : la série rangée est 18 ; 22 ; 25 ; 27 ; 30, de médiane 25 €.",
+      "Après : 3 ; 18 ; 22 ; 25 ; 27 ; 30 ; 150. Il y a 7 prix, la médiane est le 4e : 25 €.",
+      "Mila a **raison** : une valeur s'ajoute avant 25, une autre après, et 25 reste au milieu.",
+      "La moyenne, elle, bouge : elle passe de $122 \\div 5 = 24{,}4$ € à $275 \\div 7$, environ 39 €."
+    ],
+    "hint": "Range les sept prix et cherche celui du milieu.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+  },
+  {
     "id": "EX-K045-E-01",
     "skill_id": "K045",
     "level": "entrainement",
@@ -121,6 +169,74 @@
     ],
     "hint": "Range les sept valeurs saisies : laquelle est au milieu ?",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+  },
+  {
+    "id": "EX-K045-E-03",
+    "skill_id": "K045",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Distances parcourues, en km, par les huit équipes venues à un tournoi de rugby : 12 ; 25 ; 8 ; 30 ; 18 ; 15 ; 22 ; 430.\n\nCombien d'équipes ont parcouru moins que la distance moyenne ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "7 équipes",
+        "sept",
+        "sept équipes"
+      ]
+    },
+    "solution_steps": [
+      "Somme des distances : $12 + 25 + 8 + 30 + 18 + 15 + 22 + 430 = 560$ km.",
+      "Distance moyenne : $560 \\div 8 = 70$ km.",
+      "Seule l'équipe venue de 430 km a parcouru plus de 70 km : **7 équipes** sur 8 ont parcouru moins que la moyenne.",
+      "La valeur extrême, 430 km, tire la moyenne bien au-dessus de presque toutes les distances. La médiane, $(18 + 22) \\div 2 = 20$ km, décrit mieux une équipe ordinaire."
+    ],
+    "hint": "Calcule la distance moyenne, puis compare chaque distance à cette moyenne.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+  },
+  {
+    "id": "EX-K045-E-04",
+    "skill_id": "K045",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Nombre de pommes récoltées sur cinq jeunes pommiers : 10 ; 12 ; 14 ; 16 ; 18. Leur moyenne et leur médiane valent 14. On ajoute un vieux pommier qui a donné 74 pommes.\n\nLa médiane des six récoltes est la moyenne des deux valeurs du milieu. Quelle phrase est juste ?",
+    "image": null,
+    "answer": {
+      "value": "d"
+    },
+    "choices": [
+      {
+        "key": "a",
+        "text": "La moyenne passe à 24 et la médiane reste 14.",
+        "misconception": "L'élève calcule bien la moyenne, mais croit que la médiane ne bouge pas du tout. Avec six valeurs, les deux du milieu sont 14 et 16 : la médiane devient 15."
+      },
+      {
+        "key": "b",
+        "text": "La moyenne passe à 28,8 et la médiane à 15.",
+        "misconception": "L'élève divise la nouvelle somme, 144, par l'ancien nombre de valeurs : $144 \\div 5 = 28{,}8$. Il y a six pommiers en tout."
+      },
+      {
+        "key": "c",
+        "text": "La moyenne passe à 44 et la médiane à 15.",
+        "misconception": "L'élève fait la moyenne de l'ancienne moyenne et de la nouvelle valeur, $(14 + 74) \\div 2 = 44$, comme si le vieux pommier comptait autant que les cinq autres réunis."
+      },
+      {
+        "key": "d",
+        "text": "La moyenne passe à 24 et la médiane à 15.",
+        "misconception": null
+      }
+    ],
+    "solution_steps": [
+      "Nouvelle moyenne : la somme passe à $70 + 74 = 144$, divisée par le nouveau nombre de pommiers, 6 : $144 \\div 6 = 24$.",
+      "Nouvelle médiane : la série rangée 10 ; 12 ; 14 ; 16 ; 18 ; 74 a pour valeurs du milieu 14 et 16, d'où $(14 + 16) \\div 2 = 15$.",
+      "La moyenne gagne 10 pommes, la médiane une seule : c'est la proposition d."
+    ],
+    "hint": "Calcule la nouvelle somme et divise-la par le nouveau nombre de pommiers ; range les six récoltes pour la médiane.",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
   },
@@ -185,6 +301,78 @@
     ],
     "hint": "Quelle est la durée totale des neuf premières sorties ?",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+  },
+  {
+    "id": "EX-K045-M-03",
+    "skill_id": "K045",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour un exposé, Inès relève le prix de cinq trottinettes : 180 ; 220 ; 199 ; 250 ; 211 €. Elle ajoute une trottinette électrique à 1 160 €.\n\nAvec six prix, la médiane est la moyenne des deux prix du milieu. De combien d'euros le prix moyen des six trottinettes dépasse-t-il leur prix médian ?",
+    "image": null,
+    "answer": {
+      "value": 154.5,
+      "unit": "€",
+      "accepted": [
+        "154,50 €",
+        "154,5 €",
+        "154,50 euros",
+        "154,5 euros",
+        "154 € 50",
+        "154 euros 50"
+      ]
+    },
+    "solution_steps": [
+      "Calcule d'abord le prix médian. Série rangée : 180 ; 199 ; 211 ; 220 ; 250 ; 1 160. Les deux prix du milieu sont 211 et 220 : $(211 + 220) \\div 2 = 215{,}5$ €.",
+      "Puis le prix moyen : $180 + 220 + 199 + 250 + 211 = 1\\,060$, et $1\\,060 + 1\\,160 = 2\\,220$ € pour 6 trottinettes ; $2\\,220 \\div 6 = 370$ €.",
+      "Écart : $370 - 215{,}5 = 154{,}5$. Le prix moyen dépasse le prix médian de **154,50 €**.",
+      "La trottinette électrique, valeur extrême, tire la moyenne vers le haut : 370 € est plus cher que cinq trottinettes sur six. La médiane décrit mieux une trottinette ordinaire."
+    ],
+    "hint": "Range les six prix pour la médiane ; pour la moyenne, divise la somme par 6.",
+    "estimated_duration_s": 210,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
+  },
+  {
+    "id": "EX-K045-M-04",
+    "skill_id": "K045",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Chaque série donne les points de cinq joueurs à un jeu.\n\nDans quelle série la moyenne dépasse-t-elle la médiane de plus de 5 ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "choices": [
+      {
+        "key": "a",
+        "text": "2 ; 10 ; 11 ; 12 ; 20",
+        "misconception": "L'élève voit deux valeurs éloignées et croit que la moyenne s'écarte de la médiane. Mais 2 et 20 sont à la même distance de 11 : la moyenne, $55 \\div 5 = 11$, égale la médiane."
+      },
+      {
+        "key": "b",
+        "text": "10 ; 11 ; 12 ; 13 ; 44",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "10 ; 11 ; 12 ; 13 ; 30",
+        "misconception": "La valeur 30 tire bien la moyenne vers le haut, mais pas assez : $76 \\div 5 = 15{,}2$, seulement 3,2 de plus que la médiane, 12."
+      },
+      {
+        "key": "d",
+        "text": "1 ; 11 ; 12 ; 13 ; 14",
+        "misconception": "L'élève repère la valeur extrême 1, mais elle est très petite : elle tire la moyenne vers le bas, $51 \\div 5 = 10{,}2$, sous la médiane, 12."
+      }
+    ],
+    "solution_steps": [
+      "Chaque série est rangée et compte 5 valeurs : la médiane est la 3e. On calcule chaque moyenne.",
+      "a : médiane 11, moyenne $55 \\div 5 = 11$ ; b : médiane 12, moyenne $90 \\div 5 = 18$ ; c : médiane 12, moyenne $76 \\div 5 = 15{,}2$ ; d : médiane 12, moyenne $51 \\div 5 = 10{,}2$.",
+      "Seule la série b a une moyenne qui dépasse la médiane de plus de 5 : $18 - 12 = 6$. La valeur extrême 44 tire la moyenne vers le haut, sans changer la médiane."
+    ],
+    "hint": "Pour chaque série, la médiane est la 3e valeur ; calcule la moyenne et compare.",
+    "estimated_duration_s": 210,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Comprendre l'évolution de la médiane et de la moyenne quand on ajoute une valeur extrême. »"
   }

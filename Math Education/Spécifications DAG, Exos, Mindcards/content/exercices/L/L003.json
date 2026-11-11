@@ -45,6 +45,47 @@
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
   },
   {
+    "id": "EX-L003-D-03",
+    "skill_id": "L003",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On lance un dé équilibré à douze faces, numérotées de 1 à 12. Quelle est la probabilité d'obtenir au moins 2 ?",
+    "image": null,
+    "answer": {
+      "value": "11/12"
+    },
+    "solution_steps": [
+      "Le contraire de « obtenir au moins 2 » est « obtenir 1 » : une seule issue sur 12, plus simple à compter.",
+      "Les 12 faces sont équiprobables : $P(\\text{obtenir } 1) = \\frac{1}{12}$.",
+      "Donc $P(\\text{au moins } 2) = 1 - \\frac{1}{12} = \\frac{12}{12} - \\frac{1}{12} = \\frac{11}{12}$.",
+      "Piège : répondre $\\frac{1}{12}$, la probabilité du contraire, en oubliant de la retirer de 1."
+    ],
+    "hint": "Quel est l'évènement contraire de « obtenir au moins 2 » ? Il est plus simple à compter.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+  },
+  {
+    "id": "EX-L003-D-04",
+    "skill_id": "L003",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Une application de musique choisit au hasard un style parmi trois : rap, pop ou rock. Léna annonce : $P(\\text{rap}) = 0{,}45$ ; $P(\\text{pop}) = 0{,}25$ ; $P(\\text{rock}) = 0{,}35$.\n\nVrai ou faux : ces trois probabilités sont possibles.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Les trois styles sont toutes les issues : la somme de leurs probabilités doit valoir 1.",
+      "Or $0{,}45 + 0{,}25 + 0{,}35 = 1{,}05$, plus que 1.",
+      "C'est **faux** : ces trois probabilités ne peuvent pas être justes ensemble, même si chacune est comprise entre 0 et 1."
+    ],
+    "hint": "Que doit valoir la somme des probabilités de toutes les issues ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+  },
+  {
     "id": "EX-L003-E-01",
     "skill_id": "L003",
     "level": "entrainement",
@@ -110,6 +151,75 @@
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
   },
   {
+    "id": "EX-L003-E-03",
+    "skill_id": "L003",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une pochette surprise contient un jouet rouge, bleu ou vert. La probabilité que le jouet soit rouge est 0,35 ; la probabilité qu'il ne soit pas bleu est 0,8.\n\nQuelle est la probabilité que le jouet soit vert ?",
+    "image": null,
+    "answer": {
+      "value": 0.45,
+      "accepted": [
+        "45 %",
+        "45 pour cent",
+        "9/20",
+        "45/100"
+      ]
+    },
+    "solution_steps": [
+      "« Bleu » et « pas bleu » sont contraires : $P(\\text{bleu}) = 1 - 0{,}8 = 0{,}2$.",
+      "Les trois couleurs sont toutes les issues : la somme de leurs probabilités vaut 1.",
+      "$P(\\text{vert}) = 1 - 0{,}35 - 0{,}2 = 0{,}45$.",
+      "Piège : prendre 0,8 pour la probabilité de bleu ; on trouverait $1 - 0{,}35 - 0{,}8$, un nombre négatif, impossible pour une probabilité."
+    ],
+    "hint": "Commence par la probabilité que le jouet soit bleu.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+  },
+  {
+    "id": "EX-L003-E-04",
+    "skill_id": "L003",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Dans un jeu en ligne, un coffre donne au hasard 0, 1, 2 ou 3 pièces d'or, avec ces probabilités :\n\n$\\begin{array}{|c|c|} \\hline \\text{Pièces d'or} & \\text{Probabilité} \\\\ \\hline 0 & 0{,}12 \\\\ \\hline 1 & 0{,}26 \\\\ \\hline 2 & 0{,}34 \\\\ \\hline 3 & 0{,}28 \\\\ \\hline \\end{array}$\n\nA est l'évènement « obtenir au moins 2 pièces ». Quelle est la probabilité de l'évènement contraire de A ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "choices": [
+      {
+        "key": "a",
+        "text": "0,62",
+        "misconception": "L'élève calcule la probabilité de A, $0{,}34 + 0{,}28$, et oublie de passer à l'évènement contraire."
+      },
+      {
+        "key": "b",
+        "text": "0,38",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "0,72",
+        "misconception": "L'élève prend pour contraire « obtenir au plus 2 pièces », $0{,}12 + 0{,}26 + 0{,}34 = 0{,}72$ ; or 2 pièces réalisent déjà A : le contraire est « au plus 1 pièce »."
+      },
+      {
+        "key": "d",
+        "text": "0,12",
+        "misconception": "L'élève prend pour contraire « obtenir 0 pièce » seulement ; il oublie l'issue 1 pièce, qui ne réalise pas A non plus."
+      }
+    ],
+    "solution_steps": [
+      "A est réalisé par 2 ou 3 pièces : $P(A) = 0{,}34 + 0{,}28 = 0{,}62$.",
+      "Le contraire de A est « obtenir au plus 1 pièce », c'est-à-dire 0 ou 1 pièce.",
+      "$P(\\overline{A}) = 1 - 0{,}62 = 0{,}38$, ce que confirme $0{,}12 + 0{,}26 = 0{,}38$ (proposition b)."
+    ],
+    "hint": "Quelles issues ne réalisent pas « obtenir au moins 2 pièces » ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+  },
+  {
     "id": "EX-L003-M-01",
     "skill_id": "L003",
     "level": "maitrise",
@@ -148,6 +258,54 @@
     ],
     "hint": "Quelle est la probabilité de tirer une bille verte ? Écris-la sous forme de fraction.",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+  },
+  {
+    "id": "EX-L003-M-03",
+    "skill_id": "L003",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour un jeu qu'il invente, Sacha hésite entre deux sacs de pions. Le joueur gagne s'il ne tire pas un pion noir. Le sac A contient 10 pions, dont 3 noirs ; le sac B contient 20 pions, dont 5 noirs.\n\nDe combien la probabilité de gagner avec le meilleur sac dépasse-t-elle celle de gagner avec l'autre sac ?",
+    "image": null,
+    "answer": {
+      "value": 0.05,
+      "accepted": [
+        "1/20",
+        "5 %",
+        "5 pour cent",
+        "5/100"
+      ]
+    },
+    "solution_steps": [
+      "Calcule d'abord la probabilité de gagner avec chaque sac, par l'évènement contraire « tirer un pion noir ».",
+      "Sac A : $P(\\text{noir}) = \\frac{3}{10} = 0{,}3$, donc $P(\\text{gagner}) = 1 - 0{,}3 = 0{,}7$.",
+      "Sac B : $P(\\text{noir}) = \\frac{5}{20} = 0{,}25$, donc $P(\\text{gagner}) = 1 - 0{,}25 = 0{,}75$.",
+      "Le sac B est le meilleur : $0{,}75 - 0{,}7 = 0{,}05$. Piège : comparer les nombres de pions noirs, 3 et 5 ; le sac B a plus de pions noirs, mais une plus petite part."
+    ],
+    "hint": "Calcule la probabilité de gagner avec chaque sac en passant par « tirer un pion noir ».",
+    "estimated_duration_s": 210,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
+  },
+  {
+    "id": "EX-L003-M-04",
+    "skill_id": "L003",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une tombola contient 30 tickets numérotés de 1 à 30. On en tire un au hasard. A : « obtenir un multiple de 4 » ; B : « obtenir un multiple de 6 ».\n\nQuelle est la probabilité de l'évènement contraire de $A \\cup B$ ?",
+    "image": null,
+    "answer": {
+      "value": "20/30"
+    },
+    "solution_steps": [
+      "A = {4 ; 8 ; 12 ; 16 ; 20 ; 24 ; 28} : 7 issues. B = {6 ; 12 ; 18 ; 24 ; 30} : 5 issues.",
+      "12 et 24 réalisent A et B : ils ne comptent qu'une fois dans $A \\cup B$, qui a $7 + 5 - 2 = 10$ issues.",
+      "$P(A \\cup B) = \\frac{10}{30}$, donc la probabilité du contraire vaut $1 - \\frac{10}{30} = \\frac{20}{30}$.",
+      "Piège : compter 12 et 24 deux fois, ce qui donne 12 issues pour $A \\cup B$ et $\\frac{18}{30}$ pour le contraire."
+    ],
+    "hint": "Écris les issues de A et celles de B ; attention à celles qui sont dans les deux.",
+    "estimated_duration_s": 210,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Calculer la probabilité d'un évènement et de l'évènement contraire. »"
   }

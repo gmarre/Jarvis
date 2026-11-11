@@ -67,6 +67,75 @@
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
   },
   {
+    "id": "EX-L039-D-03",
+    "skill_id": "L039",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Jade choisit au hasard un bas (jean, short ou jupe), puis une casquette (bleue, noire, rouge ou verte). L'arbre donne tous les choix possibles.\n\nQuelle est la probabilité qu'elle porte un short avec une casquette qui n'est pas noire ?",
+    "image": "figures/EX-L039-D-03",
+    "answer": {
+      "value": "3/12",
+      "accepted": [
+        "1/4",
+        "0,25",
+        "25 %",
+        "25 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Chaque chemin de l'arbre est une issue : $3 \\times 4 = 12$ issues, équiprobables puisque les choix se font au hasard.",
+      "Les chemins qui conviennent commencent par « Short », puis vont vers « Bleue », « Rouge » ou « Verte » : 3 chemins.",
+      "La probabilité est $\\frac{3}{12}$.",
+      "Piège : compter 1 pour le short et 3 pour les casquettes, soit 4 sur 7 ; une issue est un chemin complet, un bas et une casquette."
+    ],
+    "hint": "Compte les chemins de l'arbre, puis ceux qui commencent par « Short » sans finir par « Noire ».",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+  },
+  {
+    "id": "EX-L039-D-04",
+    "skill_id": "L039",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On lance une pièce équilibrée, puis on fait tourner une roue à sept secteurs égaux numérotés de 1 à 7. On gagne si on obtient pile avec un numéro supérieur à 5, ou face avec un numéro inférieur à 3.\n\nQuelle est la probabilité de gagner ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{2}{14}$",
+        "misconception": "L'élève ne compte qu'une des deux façons de gagner, (P ; 6) et (P ; 7), et oublie les issues avec face."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{4}{9}$",
+        "misconception": "L'élève ajoute les résultats des deux épreuves, $2 + 7 = 9$, au lieu de les multiplier : il y a $2 \\times 7 = 14$ issues."
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{4}{14}$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$\\frac{6}{14}$",
+        "misconception": "L'élève garde aussi le 5 avec pile et le 3 avec face ; or « supérieur à 5 » et « inférieur à 3 » excluent 5 et 3."
+      }
+    ],
+    "solution_steps": [
+      "Il y a $2 \\times 7 = 14$ issues équiprobables, les couples (pièce ; numéro).",
+      "On gagne avec (P ; 6), (P ; 7), (F ; 1) et (F ; 2) : 4 issues.",
+      "La probabilité de gagner est $\\frac{4}{14}$ (proposition c)."
+    ],
+    "hint": "Une issue est un couple (pièce ; numéro). Combien y en a-t-il, et lesquels font gagner ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+  },
+  {
     "id": "EX-L039-E-01",
     "skill_id": "L039",
     "level": "entrainement",
@@ -134,6 +203,52 @@
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
   },
   {
+    "id": "EX-L039-E-03",
+    "skill_id": "L039",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un tiroir contient quatre chaussettes rouges et trois bleues. Sans regarder, Tom en prend une, puis une deuxième, sans remettre la première.\n\nQuelle est la probabilité que les deux chaussettes soient de couleurs différentes ?",
+    "image": null,
+    "answer": {
+      "value": "24/42",
+      "accepted": [
+        "4/7",
+        "12/21"
+      ]
+    },
+    "solution_steps": [
+      "On distingue les 7 chaussettes. Pour la première, 7 possibilités ; pour la deuxième, il en reste 6 : $7 \\times 6 = 42$ issues équiprobables.",
+      "Une rouge puis une bleue : $4 \\times 3 = 12$ issues. Une bleue puis une rouge : $3 \\times 4 = 12$ issues. En tout, 24 issues.",
+      "La probabilité est $\\frac{24}{42}$.",
+      "Pièges : compter seulement « rouge puis bleue » ($\\frac{12}{42}$) ; remettre la première chaussette ($7 \\times 7 = 49$ issues)."
+    ],
+    "hint": "Combien de couples (première ; deuxième) sans remise ? Compte ceux qui commencent par une rouge, puis ceux qui commencent par une bleue.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+  },
+  {
+    "id": "EX-L039-E-04",
+    "skill_id": "L039",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "On tire au hasard un jeton parmi trois jetons numérotés 1, 2, 3, puis on lance un dé équilibré à six faces. On ajoute les deux nombres.\n\nVrai ou faux : obtenir une somme de 4 est plus probable qu'obtenir une somme de 9.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Il y a $3 \\times 6 = 18$ issues équiprobables, les couples (jeton ; dé).",
+      "Somme 4 : (1 ; 3), (2 ; 2), (3 ; 1), 3 issues, probabilité $\\frac{3}{18}$. Somme 9 : (3 ; 6) seulement, probabilité $\\frac{1}{18}$.",
+      "$\\frac{3}{18} > \\frac{1}{18}$ : c'est **vrai**.",
+      "Piège : prendre pour issues les sommes de 2 à 9 ; elles ne sont pas équiprobables, une somme du milieu est obtenue par plus de couples."
+    ],
+    "hint": "Écris les couples (jeton ; dé) qui donnent chaque somme.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+  },
+  {
     "id": "EX-L039-M-01",
     "skill_id": "L039",
     "level": "maitrise",
@@ -175,6 +290,60 @@
     ],
     "hint": "Entoure sur l'arbre les issues avec pile, puis celles avec un 6. Une issue entourée deux fois ne compte qu'une fois.",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+  },
+  {
+    "id": "EX-L039-M-03",
+    "skill_id": "L039",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Lisa et Malo ont chacun cinq cartes numérotées de 1 à 5. Chacun retourne une de ses cartes au hasard. Celui qui a le plus grand nombre gagne la manche ; à égalité, la manche est nulle.\n\nQuelle est la probabilité que Lisa gagne la manche ?",
+    "image": null,
+    "answer": {
+      "value": "10/25",
+      "accepted": [
+        "2/5",
+        "0,4",
+        "40 %",
+        "40 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Calcule d'abord le nombre d'issues : 5 cartes pour Lisa, 5 pour Malo, $5 \\times 5 = 25$ couples (Lisa ; Malo), équiprobables.",
+      "Lisa gagne quand sa carte est plus grande : avec 2, contre 1 (1 couple) ; avec 3, contre 1 ou 2 (2 couples) ; avec 4 (3 couples) ; avec 5 (4 couples).",
+      "En tout, $1 + 2 + 3 + 4 = 10$ couples : la probabilité est $\\frac{10}{25}$.",
+      "Piège : prendre pour issues « Lisa gagne », « Malo gagne », « nulle », et répondre $\\frac{1}{3}$ ; ces trois résultats ne sont pas équiprobables, la manche nulle n'a que 5 couples sur 25."
+    ],
+    "hint": "Pour chaque carte de Lisa, compte les cartes de Malo qui sont plus petites.",
+    "estimated_duration_s": 210,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
+  },
+  {
+    "id": "EX-L039-M-04",
+    "skill_id": "L039",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans un jeu de plateau, on lance un dé équilibré à quatre faces, puis un dé équilibré à six faces. On gagne un bonus si au moins un des deux dés donne 1.\n\nQuelle est la probabilité de gagner un bonus ?",
+    "image": null,
+    "answer": {
+      "value": "9/24",
+      "accepted": [
+        "3/8",
+        "0,375",
+        "37,5 %",
+        "37,5 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Il y a $4 \\times 6 = 24$ issues équiprobables, les couples (dé à quatre faces ; dé à six faces).",
+      "Le contraire de « au moins un 1 » est « aucun 1 » : 3 résultats sans 1 sur le premier dé, 5 sur le second, soit $3 \\times 5 = 15$ issues.",
+      "La probabilité de gagner un bonus est $1 - \\frac{15}{24} = \\frac{9}{24}$.",
+      "Pièges : ajouter les probabilités $\\frac{6}{24}$ et $\\frac{4}{24}$ compte deux fois le couple (1 ; 1) et donne $\\frac{10}{24}$ ; ne compter que (1 ; 1) donne $\\frac{1}{24}$."
+    ],
+    "hint": "« Au moins un 1 » : le contraire est plus simple à compter.",
+    "estimated_duration_s": 210,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Probabilités, Objectifs d'apprentissage : « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). »"
   }

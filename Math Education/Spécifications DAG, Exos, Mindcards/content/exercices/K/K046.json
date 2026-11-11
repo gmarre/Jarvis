@@ -65,6 +65,52 @@
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
   },
   {
+    "id": "EX-K046-D-03",
+    "skill_id": "K046",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Nombre de pompes réussies à cinq séances :\n\nMalik : 32 ; 41 ; 28 ; 45 ; 37\n\nRayan : 44 ; 35 ; 50 ; 39 ; 52\n\nDe combien la médiane de Rayan dépasse-t-elle celle de Malik ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "7 pompes",
+        "sept",
+        "sept pompes"
+      ]
+    },
+    "solution_steps": [
+      "Série de Malik rangée : 28 ; 32 ; 37 ; 41 ; 45. Cinq valeurs : la médiane est la 3e, 37.",
+      "Série de Rayan rangée : 35 ; 39 ; 44 ; 50 ; 52. Médiane : 44.",
+      "Écart : $44 - 37 = 7$. La médiane de Rayan dépasse celle de Malik de **7 pompes** : au moins la moitié de ses séances atteignent 44 pompes.",
+      "Piège : prendre les valeurs du milieu des listes non rangées, 28 et 50, ce qui donne 22."
+    ],
+    "hint": "Range chaque série, puis prends sa valeur du milieu.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
+  },
+  {
+    "id": "EX-K046-D-04",
+    "skill_id": "K046",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Points de Léo et de Noé à cinq parties d'un jeu de lancer d'anneaux :\n\nLéo : 30 ; 62 ; 64 ; 66 ; 68\n\nNoé : 58 ; 59 ; 60 ; 61 ; 92\n\nNoé : « Ma moyenne est plus grande que celle de Léo, donc ma médiane est plus grande que la sienne. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Moyennes : Léo, $290 \\div 5 = 58$ ; Noé, $330 \\div 5 = 66$. La moyenne de Noé est bien la plus grande.",
+      "Médianes, 3e valeur de chaque série rangée : Léo, 64 ; Noé, 60. La médiane de Léo est la plus grande.",
+      "Noé a **tort** : sa moyenne est tirée vers le haut par une seule partie à 92 points, alors que Léo a dépassé 60 points à quatre parties sur cinq. Deux indicateurs ne classent pas toujours deux séries dans le même ordre."
+    ],
+    "hint": "Calcule la médiane de chaque série : ne te contente pas de la moyenne.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
+  },
+  {
     "id": "EX-K046-E-01",
     "skill_id": "K046",
     "level": "entrainement",
@@ -107,6 +153,74 @@
       "Les deux parties de la phrase sont justes : elle est vraie."
     ],
     "hint": "Calcule la moyenne et l'étendue de la 4e B, puis compare-les à celles de la 4e A.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
+  },
+  {
+    "id": "EX-K046-E-03",
+    "skill_id": "K046",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Recettes de la buvette du club de foot aux cinq derniers matchs, en euros : 120 ; 95 ; 140 ; 110, et celle du cinquième match, effacée. On sait que c'est la plus grande des cinq recettes et que leur étendue est 70 €.\n\nQuelle est la recette moyenne de ces cinq matchs, en euros ?",
+    "image": null,
+    "answer": {
+      "value": 126,
+      "unit": "€",
+      "accepted": [
+        "126 €",
+        "126 euros"
+      ]
+    },
+    "solution_steps": [
+      "La recette effacée est la plus grande ; la plus petite est 95 €. L'étendue donne : recette effacée $= 95 + 70 = 165$ €.",
+      "Somme des cinq recettes : $120 + 95 + 140 + 110 + 165 = 630$ €.",
+      "Recette moyenne : $630 \\div 5 = 126$, soit **126 €**.",
+      "Piège : ajouter 70 € à la plus grande recette connue, $140 + 70 = 210$ ; l'étendue se compte depuis la plus petite valeur."
+    ],
+    "hint": "L'étendue relie la plus grande et la plus petite recette : laquelle connais-tu ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
+  },
+  {
+    "id": "EX-K046-E-04",
+    "skill_id": "K046",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Nina vend des bracelets au marché de Noël du collège : 9 ; 15 ; 12 ; 10 les quatre premiers jours.\n\nParmi ces ventes du cinquième jour, laquelle donne une médiane de 12 et une moyenne supérieure à 12 ?",
+    "image": null,
+    "answer": {
+      "value": "a"
+    },
+    "choices": [
+      {
+        "key": "a",
+        "text": "16",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "14",
+        "misconception": "Avec 14, la médiane est bien 12, et la moyenne vaut $60 \\div 5 = 12$ : elle est égale à 12, elle ne lui est pas supérieure."
+      },
+      {
+        "key": "c",
+        "text": "12",
+        "misconception": "L'élève ne vérifie qu'un indicateur : avec 12, la médiane est 12, mais la moyenne vaut $58 \\div 5 = 11{,}6$."
+      },
+      {
+        "key": "d",
+        "text": "11",
+        "misconception": "L'élève choisit une vente proche des précédentes sans ranger la série : 9 ; 10 ; 11 ; 12 ; 15 a pour médiane 11, pas 12."
+      }
+    ],
+    "solution_steps": [
+      "On essaie chaque proposition : la médiane est la 3e des cinq valeurs rangées, la moyenne la somme divisée par 5.",
+      "Avec 16 : série rangée 9 ; 10 ; 12 ; 15 ; 16, médiane 12 ; moyenne $62 \\div 5 = 12{,}4$, supérieure à 12. La proposition a convient.",
+      "Avec 14, la moyenne vaut exactement 12 ; avec 12, elle vaut 11,6 ; avec 11, la médiane devient 11."
+    ],
+    "hint": "Pour chaque vente proposée, range les cinq valeurs, puis calcule la moyenne.",
     "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
@@ -174,6 +288,74 @@
     ],
     "hint": "Calcule d'abord la moyenne de chaque joueur, puis l'étendue de ceux qui restent.",
     "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
+  },
+  {
+    "id": "EX-K046-M-03",
+    "skill_id": "K046",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour le relais du club de natation, l'entraîneur choisit Sam si son temps moyen sur cinq essais au 50 m est inférieur ou égal à celui de Tom. Temps de Tom, en secondes : 41 ; 43 ; 39 ; 44 ; 38. Sam a nagé quatre essais : 40 ; 45 ; 43 ; 41.\n\nQuel est le temps le plus long que Sam peut réaliser à son cinquième essai pour être choisi, en secondes ?",
+    "image": null,
+    "answer": {
+      "value": 36,
+      "unit": "s",
+      "accepted": [
+        "36 s",
+        "36 secondes"
+      ]
+    },
+    "solution_steps": [
+      "Calcule d'abord le temps moyen de Tom : $41 + 43 + 39 + 44 + 38 = 205$ s, et $205 \\div 5 = 41$ s.",
+      "Pour une moyenne d'au plus 41 s sur cinq essais, Sam doit totaliser au plus $41 \\times 5 = 205$ s.",
+      "Ses quatre essais font $40 + 45 + 43 + 41 = 169$ s : le cinquième doit durer au plus $205 - 169 = 36$ s. Vérification : $(169 + 36) \\div 5 = 41$.",
+      "Réponse : **36 s**. Piège : viser 41 s au cinquième essai, la moyenne de Tom ; Sam aurait $(169 + 41) \\div 5 = 42$ s de moyenne, plus que Tom."
+    ],
+    "hint": "Quel total de temps sur cinq essais donne la même moyenne que Tom ?",
+    "estimated_duration_s": 210,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
+  },
+  {
+    "id": "EX-K046-M-04",
+    "skill_id": "K046",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "À un concours de danse, les cinq juges ont donné à une équipe les notes 7 ; 10 ; 12 ; 15 ; 16. Après une réclamation, chaque juge ajoute 2 points à sa note.\n\nQue deviennent la moyenne, la médiane et l'étendue des notes ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "choices": [
+      {
+        "key": "a",
+        "text": "Toutes les trois augmentent de 2.",
+        "misconception": "L'élève ajoute 2 à chaque indicateur. Mais la plus grande et la plus petite note augmentent toutes deux de 2 : leur différence reste $18 - 9 = 9$."
+      },
+      {
+        "key": "b",
+        "text": "La moyenne augmente de 2 ; la médiane et l'étendue ne changent pas.",
+        "misconception": "L'élève croit que seule la moyenne, calculée avec toutes les notes, bouge. Or la note du milieu passe de 12 à 14."
+      },
+      {
+        "key": "c",
+        "text": "La moyenne et la médiane augmentent de 2 ; l'étendue ne change pas.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "La moyenne augmente de 10, la médiane de 2 ; l'étendue ne change pas.",
+        "misconception": "L'élève voit que la somme des notes augmente de $5 \\times 2 = 10$ points et l'ajoute à la moyenne sans la diviser par 5 : la moyenne passe de $60 \\div 5 = 12$ à $70 \\div 5 = 14$."
+      }
+    ],
+    "solution_steps": [
+      "Avant : moyenne $60 \\div 5 = 12$, médiane 12, étendue $16 - 7 = 9$.",
+      "Après : 9 ; 12 ; 14 ; 17 ; 18. Moyenne $70 \\div 5 = 14$, médiane 14, étendue $18 - 9 = 9$.",
+      "La moyenne et la médiane augmentent de 2, l'étendue ne change pas : proposition c. Toutes les notes se décalent de 2, l'écart entre la plus grande et la plus petite reste le même."
+    ],
+    "hint": "Écris les cinq nouvelles notes et calcule les trois indicateurs.",
+    "estimated_duration_s": 210,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Résoudre des problèmes de comparaison de séries statistiques. »"
   }

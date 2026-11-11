@@ -70,6 +70,76 @@
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
   },
   {
+    "id": "EX-K006-D-03",
+    "skill_id": "K006",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Nombre de personnes dans chacune des 11 voitures arrivées au parking du collège :\n\n2 ; 1 ; 4 ; 1 ; 1 ; 5 ; 3 ; 1 ; 2 ; 4 ; 1.\n\nQuel est le nombre médian de personnes par voiture ?",
+    "image": null,
+    "answer": {
+      "value": 2,
+      "accepted": [
+        "2 personnes",
+        "deux",
+        "deux personnes"
+      ]
+    },
+    "solution_steps": [
+      "La médiane se lit sur la série **rangée**, en écrivant chaque valeur autant de fois qu'elle apparaît : 1 ; 1 ; 1 ; 1 ; 1 ; 2 ; 2 ; 3 ; 4 ; 4 ; 5.",
+      "Il y a 11 valeurs, un nombre impair : la médiane est la valeur du milieu, la 6e, qui a 5 valeurs avant elle et 5 après : $(11 + 1) \\div 2 = 6$.",
+      "La 6e valeur de la série rangée est 2 : le nombre médian est **2 personnes** par voiture.",
+      "Interprétation : au moins la moitié des voitures transportent 2 personnes ou moins (7 voitures sur 11), et au moins la moitié en transportent 2 ou plus (6 voitures sur 11).",
+      "Pièges : les nombres différents de la liste sont 1, 2, 3, 4 et 5, et celui du milieu est 3 ; mais chaque voiture compte, même quand sa valeur se répète. La 6e valeur de la liste non rangée, 5, n'est pas non plus la médiane."
+    ],
+    "hint": "Range les 11 nombres en écrivant chaque répétition, puis cherche celui qui en a autant avant lui qu'après lui.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+  },
+  {
+    "id": "EX-K006-D-04",
+    "skill_id": "K006",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "À un quiz, une mauvaise réponse fait perdre des points. Scores des sept équipes :\n\n2 ; −5 ; 0 ; 4 ; −1 ; −3 ; 1.\n\nQuel est le score médian ?",
+    "image": null,
+    "answer": {
+      "value": "a"
+    },
+    "choices": [
+      {
+        "key": "a",
+        "text": "0",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "4",
+        "misconception": "L'élève prend la 4e valeur de la liste telle qu'elle est écrite, sans la ranger."
+      },
+      {
+        "key": "c",
+        "text": "2",
+        "misconception": "L'élève range les scores selon leur distance à zéro, sans tenir compte du signe : 0 ; −1 ; 1 ; 2 ; −3 ; 4 ; −5, puis prend la 4e valeur. Or −5 est plus petit que −3, lui-même plus petit que 0."
+      },
+      {
+        "key": "d",
+        "text": "−1",
+        "misconception": "L'élève range bien la série, mais prend la 3e valeur ($7 \\div 2 = 3{,}5$, ramené à 3) au lieu de la 4e : la valeur du milieu a 3 valeurs avant elle et 3 après."
+      }
+    ],
+    "solution_steps": [
+      "On range les scores dans l'ordre croissant. Un nombre négatif est d'autant plus petit qu'il est loin de zéro : −5 ; −3 ; −1 ; 0 ; 1 ; 2 ; 4.",
+      "Il y a 7 scores, un nombre impair : la médiane est la 4e valeur, qui a 3 valeurs avant elle et 3 après.",
+      "La 4e valeur de la série rangée est 0 : le score médian est **0** (proposition a).",
+      "Interprétation : au moins la moitié des équipes ont un score négatif ou nul, au moins la moitié un score positif ou nul."
+    ],
+    "hint": "Range les scores du plus petit au plus grand : les négatifs d'abord, en commençant par le plus loin de zéro.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+  },
+  {
     "id": "EX-K006-E-01",
     "skill_id": "K006",
     "level": "entrainement",
@@ -115,6 +185,54 @@
     ],
     "hint": "La liste est-elle rangée ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+  },
+  {
+    "id": "EX-K006-E-03",
+    "skill_id": "K006",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Romane note ses minutes de piano. Première semaine, quatre jours : 48 ; 39 ; 45 ; 41. Deuxième semaine, cinq jours : 34 ; 37 ; 46 ; 36 ; 43.\n\nQuelle est la durée médiane de ces neuf séances, en minutes ?",
+    "image": null,
+    "answer": {
+      "value": 41,
+      "unit": "min",
+      "accepted": [
+        "41 min",
+        "41 minutes",
+        "quarante et une minutes"
+      ]
+    },
+    "solution_steps": [
+      "On réunit les neuf durées en une seule série, puis on la range : 34 ; 36 ; 37 ; 39 ; 41 ; 43 ; 45 ; 46 ; 48.",
+      "Il y a 9 valeurs, un nombre impair : la médiane est la 5e, qui a 4 valeurs avant elle et 4 après.",
+      "La 5e valeur est 41 : la durée médiane est **41 minutes**.",
+      "Piège : prendre la médiane de chaque semaine, $(41 + 45) \\div 2 = 43$ et 37, puis faire leur moyenne, 40. Ce n'est pas la médiane des neuf séances : on réunit les valeurs avant de ranger."
+    ],
+    "hint": "Réunis les neuf durées en une seule série, range-la, puis cherche la valeur du milieu.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+  },
+  {
+    "id": "EX-K006-E-04",
+    "skill_id": "K006",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Âges des six animateurs d'un centre de vacances : 19 ; 23 ; 21 ; 19 ; 24 ; 21 ans.\n\nLe nombre d'âges est pair : la médiane est la moyenne des deux âges du milieu de la série rangée. Bastien : « L'âge médian est 21 ans. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On range les six âges : 19 ; 19 ; 21 ; 21 ; 23 ; 24.",
+      "Les deux âges du milieu sont le 3e et le 4e : 21 et 21.",
+      "La médiane est leur moyenne : $(21 + 21) \\div 2 = 21$. Bastien a **raison** : quand les deux valeurs du milieu sont égales, la médiane est cette valeur.",
+      "Piège : sans ranger, les 3e et 4e âges de la liste sont 21 et 19, ce qui donnerait 20 ans."
+    ],
+    "hint": "Range les six âges, puis repère les deux qui sont au milieu.",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
   },
@@ -181,6 +299,58 @@
     ],
     "hint": "Range chaque série avant de chercher sa médiane.",
     "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+  },
+  {
+    "id": "EX-K006-M-03",
+    "skill_id": "K006",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Neuf amis veulent offrir un cadeau commun. Chacun propose la somme qu'il veut donner, en euros :\n\n15 ; 20 ; 12 ; 25 ; 20 ; 30 ; 10 ; 20 ; 18.\n\nIls décident que chacun donnera la somme médiane de ces propositions. Combien d'amis donneront plus que ce qu'ils avaient proposé ?",
+    "image": null,
+    "answer": {
+      "value": 4,
+      "accepted": [
+        "4 amis",
+        "quatre",
+        "quatre amis"
+      ]
+    },
+    "solution_steps": [
+      "Cherche d'abord la somme médiane. On range les 9 propositions : 10 ; 12 ; 15 ; 18 ; 20 ; 20 ; 20 ; 25 ; 30.",
+      "Il y a 9 valeurs, un nombre impair : la médiane est la 5e, 20 €. Chacun donnera donc 20 €.",
+      "Un ami donne plus que sa proposition quand celle-ci est inférieure à 20 € : 10 €, 12 €, 15 € et 18 €. Cela fait **4 amis**.",
+      "Pièges : les trois amis qui proposaient 20 € donnent exactement leur proposition, pas plus ; compter les propositions de 20 € ou moins donnerait 7. Ceux qui proposaient 25 € ou 30 € donneront moins que prévu."
+    ],
+    "hint": "Trouve la somme médiane, puis compte les propositions qui lui sont strictement inférieures.",
+    "estimated_duration_s": 210,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
+  },
+  {
+    "id": "EX-K006-M-04",
+    "skill_id": "K006",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Les 135 élèves de 4e d'un collège ont porté un podomètre pendant une journée. Le nombre médian de pas est 8 400.\n\nAu moins combien d'élèves ont fait 8 400 pas ou plus ?",
+    "image": null,
+    "answer": {
+      "value": 68,
+      "accepted": [
+        "68 élèves",
+        "au moins 68",
+        "au moins 68 élèves"
+      ]
+    },
+    "solution_steps": [
+      "Dans la série rangée des 135 nombres de pas, la médiane est la valeur du milieu, de rang $(135 + 1) \\div 2 = 68$ : 67 valeurs avant elle, 67 après.",
+      "Les valeurs de rang 68 à 135 sont toutes supérieures ou égales à la médiane, 8 400 : il y en a $135 - 67 = 68$.",
+      "Il se peut que les 67 premières valeurs soient toutes plus petites que 8 400 : on ne peut pas en garantir davantage. Au moins **68 élèves** ont fait 8 400 pas ou plus.",
+      "Piège : la moitié de 135 vaut 67,5 ; répondre 67 oublie l'élève du milieu, qui a fait exactement 8 400 pas."
+    ],
+    "hint": "Quel est le rang de la médiane dans la série rangée ? Compte les élèves de ce rang jusqu'au dernier.",
+    "estimated_duration_s": 210,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Déterminer une médiane et l'interpréter dans le cas d'une série de petit effectif présentée sous forme de données brutes. »"
   }

@@ -67,6 +67,53 @@
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
   },
   {
+    "id": "EX-K009-D-03",
+    "skill_id": "K009",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Âges des adhérents d'un club d'échecs :\n\n$\\begin{array}{|c|c|} \\hline \\text{Âge (ans)} & \\text{Effectif} \\\\ \\hline 10 & 4 \\\\ \\hline 11 & 9 \\\\ \\hline 12 & 7 \\\\ \\hline 13 & 3 \\\\ \\hline 16 & 2 \\\\ \\hline \\end{array}$\n\nQuelle est l'étendue des âges, en années ?",
+    "image": null,
+    "answer": {
+      "value": 6,
+      "unit": "ans",
+      "accepted": [
+        "6 ans",
+        "6 années",
+        "six ans"
+      ]
+    },
+    "solution_steps": [
+      "Les valeurs de la série sont les âges, dans la colonne de gauche ; les effectifs disent seulement combien d'adhérents ont chaque âge.",
+      "Le plus grand âge est 16 ans, le plus petit 10 ans.",
+      "L'étendue est leur différence : $16 - 10 = 6$, soit **6 ans**.",
+      "Piège : calculer l'écart entre le plus grand et le plus petit effectif, $9 - 2 = 7$. Ce sont des nombres d'adhérents, pas des âges."
+    ],
+    "hint": "L'étendue se calcule avec les âges, pas avec les effectifs.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
+  },
+  {
+    "id": "EX-K009-D-04",
+    "skill_id": "K009",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Nombre d'élèves absents au collège, du lundi au vendredi : 15 ; 8 ; 22 ; 8 ; 18.\n\nLucas : « L'étendue est 3, car 18 − 15 = 3. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "L'étendue est la différence entre la plus grande et la plus petite valeur de la série, où qu'elles soient dans la liste.",
+      "La plus grande valeur est 22, la plus petite 8 : l'étendue est $22 - 8 = 14$.",
+      "Lucas a **tort** : il a soustrait la première valeur de la liste à la dernière, 18 − 15, ce qui ne dit rien de la dispersion."
+    ],
+    "hint": "Repère d'abord la plus grande et la plus petite valeur de la série.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
+  },
+  {
     "id": "EX-K009-E-01",
     "skill_id": "K009",
     "level": "entrainement",
@@ -111,6 +158,68 @@
     ],
     "hint": "Calcule l'écart entre la meilleure et la moins bonne note de chaque classe.",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
+  },
+  {
+    "id": "EX-K009-E-03",
+    "skill_id": "K009",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le diagramme circulaire répartit les 40 élèves d'un club selon leur nombre d'heures de sport par semaine. Sous chaque durée est écrit le nombre d'élèves.\n\nQuelle est l'étendue du nombre d'heures de sport ?",
+    "image": "figures/EX-K009-E-03",
+    "answer": {
+      "value": "c"
+    },
+    "choices": [
+      {
+        "key": "a",
+        "text": "9 h",
+        "misconception": "L'élève calcule l'écart entre le plus grand et le plus petit effectif, $13 - 4 = 9$ : ce sont des nombres d'élèves, pas des durées."
+      },
+      {
+        "key": "b",
+        "text": "8 h",
+        "misconception": "L'élève donne la plus grande durée, 8 h, sans lui soustraire la plus petite, 1 h."
+      },
+      {
+        "key": "c",
+        "text": "7 h",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "On ne peut pas la calculer sans la durée de chaque élève",
+        "misconception": "L'élève croit qu'il faut la liste des 40 données. Les noms des secteurs donnent déjà toutes les valeurs de la série, de 1 h à 8 h."
+      }
+    ],
+    "solution_steps": [
+      "Les valeurs de la série sont les durées, noms des secteurs : 1 h, 2 h, 3 h, 5 h et 8 h. Les nombres écrits dessous sont des effectifs, des nombres d'élèves.",
+      "La plus grande durée est 8 h, la plus petite 1 h.",
+      "L'étendue vaut $8 - 1 = 7$, soit **7 h** (proposition c), quelle que soit la taille des secteurs."
+    ],
+    "hint": "Quelles sont les valeurs de la série : les durées ou les nombres d'élèves ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
+  },
+  {
+    "id": "EX-K009-E-04",
+    "skill_id": "K009",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Longueurs des poissons pêchés, en cm : Léo, 18 ; 23 ; 27 ; Inès, 30 ; 34 ; 39.\n\nVrai ou faux : les deux séries de longueurs ont la même étendue.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Étendue des poissons de Léo : $27 - 18 = 9$ cm.",
+      "Étendue des poissons d'Inès : $39 - 30 = 9$ cm.",
+      "Les deux étendues valent 9 cm : c'est **vrai**. Les poissons d'Inès sont plus grands, mais leurs longueurs ne sont pas plus dispersées : l'étendue mesure l'écart entre les valeurs, pas leur niveau."
+    ],
+    "hint": "Calcule l'étendue de chaque série séparément.",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
   },
@@ -183,6 +292,63 @@
     ],
     "hint": "Au-dessus de quelles valeurs y a-t-il vraiment un bâton ?",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
+  },
+  {
+    "id": "EX-K009-M-03",
+    "skill_id": "K009",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "En EPS, Maëlle a fait six lancers de vortex, en mètres : 23,5 ; 31 ; 27 ; 19,5 ; 29 ; 25. Le professeur dit qu'un lanceur est régulier quand l'étendue de ses lancers est d'au plus 15 m.\n\nMaëlle fait un septième lancer, plus long que tous les autres. Quelle longueur peut-il mesurer au plus, en mètres, pour qu'elle reste régulière ?",
+    "image": null,
+    "answer": {
+      "value": 34.5,
+      "unit": "m",
+      "accepted": [
+        "34,5 m",
+        "34,50 m",
+        "34,5 mètres"
+      ]
+    },
+    "solution_steps": [
+      "Cherche d'abord la plus petite longueur : 19,5 m. Le septième lancer est plus long que les autres, donc 19,5 m reste la plus petite valeur, et le septième lancer devient la plus grande.",
+      "L'étendue des sept lancers vaut alors : septième lancer − 19,5. Elle doit être d'au plus 15 m.",
+      "Le septième lancer mesure donc au plus $19{,}5 + 15 = 34{,}5$ m. Vérification : $34{,}5 - 19{,}5 = 15$.",
+      "Réponse : **34,5 m**. Piège : ajouter 15 au plus long lancer déjà fait, $31 + 15 = 46$ ; l'étendue serait alors $46 - 19{,}5 = 26{,}5$ m."
+    ],
+    "hint": "Avec le nouveau lancer, quelle sera la plus petite valeur de la série ? Et la plus grande ?",
+    "estimated_duration_s": 210,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
+  },
+  {
+    "id": "EX-K009-M-04",
+    "skill_id": "K009",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au marché, les melons du stand A coûtent de 1,50 € à 3,20 €. Au stand B, le melon le moins cher coûte 2,40 € et l'étendue des prix est 1,30 €.\n\nQuelle est l'étendue des prix de tous les melons des deux stands, en euros ?",
+    "image": null,
+    "answer": {
+      "value": 2.2,
+      "unit": "€",
+      "accepted": [
+        "2,20 €",
+        "2,2 €",
+        "2,20 euros",
+        "2,2 euros",
+        "2 € 20",
+        "2 euros 20"
+      ]
+    },
+    "solution_steps": [
+      "Le melon le plus cher du stand B coûte $2{,}40 + 1{,}30 = 3{,}70$ €.",
+      "Pour tous les melons, le plus cher coûte 3,70 € (stand B) et le moins cher 1,50 € (stand A).",
+      "L'étendue est $3{,}70 - 1{,}50 = 2{,}20$, soit **2,20 €**.",
+      "Piège : additionner les deux étendues, $1{,}70 + 1{,}30 = 3$. L'étendue de la série réunie dépend seulement de ses deux valeurs extrêmes."
+    ],
+    "hint": "Trouve le prix du melon le plus cher du stand B, puis les prix extrêmes de tous les melons.",
+    "estimated_duration_s": 210,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter l'étendue d'une série présentée sous forme de données brutes, d'un tableau, d'un diagramme en barres, d'un diagramme circulaire. »"
   }
