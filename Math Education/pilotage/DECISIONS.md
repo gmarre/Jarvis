@@ -252,4 +252,6 @@
 
 - 11/11/2026 (CP), géométrie de 3e (question du relecteur G1) : les longueurs cherchées restent dessinées à l'échelle, comme dans la banque (option `cherche` non imposée) ; à l'écran du téléphone, mesurer ne donne pas une réponse au dixième. À revoir si Gauthier le souhaite.
 
+- 11/11/2026 (CP), 6e : (1) G027-M-03 garde 360 ÷ 10 (B015, multiplier par 10, n'est pas un ancêtre formel de G027 ; acquis bien avant la 6e), pas de lien ajouté au DAG ; (2) D009 sans tolérance sur les arrondis : l'arrondi est la tâche évaluée, comme dans toute la banque de D008 et D009 (la leçon 12 vaut pour une valeur calculée puis arrondie).
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.

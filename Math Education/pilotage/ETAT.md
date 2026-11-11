@@ -4,7 +4,7 @@
 
 ## 1. Contenu
 
-**331 compétences, 2 302 exercices (A10 : lot pilote de 6e et 3e complète), 79 cartes mentales (51 explications « Voir autrement »), 1 801 cartes défi, 478 super exercices, 14 sujets d'examen (10 au format 2027)**, tous en `relu_agent` (relus par agents), en attente de la recette. **En ligne** : tout (publication du 11 novembre 2026, commit 79a5639 ; `comparer-correction.mjs` sur A et G : 8 184 saisies identiques, sur P et E : 5 430).
+**331 compétences, 2 427 exercices (A10 : 6e et 3e complètes), 79 cartes mentales (51 explications « Voir autrement »), 1 801 cartes défi, 478 super exercices, 14 sujets d'examen (10 au format 2027)**, tous en `relu_agent` (relus par agents), en attente de la recette. **En ligne** : tout (publication du 11 novembre 2026, commit 79a5639 ; `comparer-correction.mjs` le 11 novembre : A et G 8 184 saisies identiques, P et E 5 430, puis après la 6e P et G 8 940, B, C, D, K, L 10 578).
 
 | Domaine | Compétences | Classes couvertes |
 |---|---|---|
