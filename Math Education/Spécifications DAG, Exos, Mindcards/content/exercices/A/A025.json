@@ -59,6 +59,69 @@
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Multiples et diviseurs, Automatismes : « Factoriser un nombre entier positif : 60 = 2² × 3 × 5. »"
   },
   {
+    "id": "EX-A025-D-03",
+    "skill_id": "A025",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Pour décomposer 40 en produit de facteurs premiers, on divise par 2 tant que c'est possible, puis par 5.\n\nDans cette décomposition, quel est l'exposant du facteur 2 ?",
+    "image": null,
+    "answer": {
+      "value": 3
+    },
+    "solution_steps": [
+      "40 ÷ 2 = 20 ; 20 ÷ 2 = 10 ; 10 ÷ 2 = 5. On a pu diviser trois fois par 2.",
+      "5 n'est plus divisible par 2, et 5 est premier : on s'arrête. Donc 40 = 2 × 2 × 2 × 5.",
+      "Le facteur 2 apparaît trois fois : on l'écrit $2^3$, et $40 = 2^3 \\times 5$. L'exposant du facteur 2 est **3**.",
+      "Contrôle : $2^3 = 8$ et $8 \\times 5 = 40$."
+    ],
+    "hint": "Compte combien de fois tu peux diviser 40 par 2.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Multiples et diviseurs, Automatismes : « Factoriser un nombre entier positif : 60 = 2² × 3 × 5. »"
+  },
+  {
+    "id": "EX-A025-D-04",
+    "skill_id": "A025",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Lequel de ces produits est écrit uniquement avec des facteurs premiers ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "2 × 9",
+        "misconception": "L'élève pense que 9, qui est impair, est premier. Mais 9 = 3 × 3 : il a trois diviseurs, 1, 3 et 9."
+      },
+      {
+        "key": "b",
+        "text": "1 × 3 × 13",
+        "misconception": "L'élève écrit le facteur 1 comme s'il était premier. Mais 1 n'a qu'un seul diviseur : il n'est pas premier, et on ne l'écrit pas dans une décomposition."
+      },
+      {
+        "key": "c",
+        "text": "4 × 7",
+        "misconception": "L'élève s'arrête sur un facteur qui n'est pas premier : 4 = 2 × 2 se décompose encore."
+      },
+      {
+        "key": "d",
+        "text": "2 × 5 × 13",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Un produit de facteurs premiers ne contient que des nombres premiers : ni le facteur 1, ni un nombre qui se décompose encore.",
+      "a : 9 = 3 × 3 n'est pas premier. b : 1 n'est pas premier. c : 4 = 2 × 2 n'est pas premier.",
+      "d : 2, 5 et 13 sont premiers (ils font partie des nombres premiers inférieurs à 30). Le produit 2 × 5 × 13 est écrit avec des facteurs premiers : c'est la décomposition de 130."
+    ],
+    "hint": "Regarde chaque facteur : est-il premier ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Multiples et diviseurs, Automatismes : « Factoriser un nombre entier positif : 60 = 2² × 3 × 5. »"
+  },
+  {
     "id": "EX-A025-E-01",
     "skill_id": "A025",
     "level": "entrainement",
@@ -118,6 +181,47 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Multiples et diviseurs, Automatismes : « Factoriser un nombre entier positif : 60 = 2² × 3 × 5. »"
+  },
+  {
+    "id": "EX-A025-E-03",
+    "skill_id": "A025",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "La décomposition d'un nombre entier en produit de facteurs premiers est $2^3 \\times 3 \\times 7$.\n\nQuel est ce nombre ?",
+    "image": null,
+    "answer": {
+      "value": 168
+    },
+    "solution_steps": [
+      "$2^3$ veut dire $2 \\times 2 \\times 2 = 8$ : l'exposant compte les facteurs 2. Ce n'est pas $2 \\times 3 = 6$.",
+      "On multiplie : $8 \\times 3 = 24$, puis $24 \\times 7 = 168$.",
+      "Le nombre est **168**. Contrôle en le décomposant : 168 ÷ 2 = 84 ; 84 ÷ 2 = 42 ; 42 ÷ 2 = 21 ; 21 ÷ 3 = 7, et 7 est premier."
+    ],
+    "hint": "Remplace $2^3$ par sa valeur, puis multiplie les facteurs.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Multiples et diviseurs, Automatismes : « Factoriser un nombre entier positif : 60 = 2² × 3 × 5. »"
+  },
+  {
+    "id": "EX-A025-E-04",
+    "skill_id": "A025",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Pour décomposer 221 en produit de facteurs premiers, Yanis essaie de le diviser par 2, 3, 5, 7 et 11 : aucune de ces divisions ne tombe juste. Il affirme : « 221 est donc un nombre premier. »\n\nVrai ou faux : Yanis a raison.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On divise par les nombres premiers dans l'ordre : 2, 3, 5, 7, 11, puis 13, 17… On ne peut s'arrêter que lorsque le carré du nombre essayé dépasse 221.",
+      "11 × 11 = 121 est plus petit que 221 : après 11, il faut essayer le nombre premier suivant, 13.",
+      "13 × 17 = 221 : la division par 13 tombe juste. Et 13 et 17 sont premiers.",
+      "La décomposition de 221 est 13 × 17 : 221 n'est pas premier, Yanis a **tort**. Pour conclure qu'un nombre est premier, il faut essayer tous les nombres premiers dont le carré ne le dépasse pas : ici 2, 3, 5, 7, 11 et 13, car 17 × 17 = 289 dépasse 221."
+    ],
+    "hint": "Essaie de diviser 221 par le nombre premier qui suit 11.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème A, Nombres et calculs : « Décomposer un nombre entier en produit de facteurs premiers (à la main ou à l'aide d'un logiciel). »"
   },
   {
     "id": "EX-A025-M-01",
@@ -180,5 +284,49 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Multiples et diviseurs, Automatismes : « Factoriser un nombre entier positif : 60 = 2² × 3 × 5. »"
+  },
+  {
+    "id": "EX-A025-M-03",
+    "skill_id": "A025",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour une fresque, Inès achète des lots de 120 pastilles de couleur. Elle veut coller toutes ses pastilles en un grand carré plein : autant de lignes que de pastilles sur chaque ligne.\n\nDécompose d'abord 120 en produit de facteurs premiers. Combien de lots, au minimum, Inès doit-elle acheter ?",
+    "image": null,
+    "answer": {
+      "value": 30,
+      "unit": "lots"
+    },
+    "solution_steps": [
+      "120 ÷ 2 = 60 ; 60 ÷ 2 = 30 ; 30 ÷ 2 = 15 ; 15 ÷ 3 = 5, et 5 est premier. Donc $120 = 2^3 \\times 3 \\times 5$.",
+      "Un carré plein de n lignes de n pastilles contient n × n pastilles. Chaque facteur premier de n se retrouve dans les deux facteurs n : dans la décomposition de n × n, chaque facteur premier apparaît un nombre pair de fois.",
+      "Dans 120, le facteur 2 apparaît trois fois, les facteurs 3 et 5 une seule fois : il manque un facteur 2, un facteur 3 et un facteur 5. Le plus petit nombre de lots est 2 × 3 × 5 = 30.",
+      "Contrôle : 30 lots font 30 × 120 = 3 600 pastilles, et 3 600 = 60 × 60 : un carré de 60 lignes de 60 pastilles.",
+      "Inès doit acheter au minimum **30** lots. Avec moins de lots, l'un des facteurs 2, 3 ou 5 apparaîtrait un nombre impair de fois."
+    ],
+    "hint": "Dans le nombre de pastilles d'un carré plein, chaque facteur premier apparaît un nombre pair de fois. Quels facteurs manque-t-il à 120 ?",
+    "estimated_duration_s": 240,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème A, Nombres et calculs : « Décomposer un nombre entier en produit de facteurs premiers (à la main ou à l'aide d'un logiciel). »"
+  },
+  {
+    "id": "EX-A025-M-04",
+    "skill_id": "A025",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le produit de deux nombres entiers positifs qui se suivent est égal à 506.\n\nDécompose d'abord 506 en produit de facteurs premiers. Quel est le plus petit de ces deux nombres ?",
+    "image": null,
+    "answer": {
+      "value": 22
+    },
+    "solution_steps": [
+      "506 est pair : 506 ÷ 2 = 253. 253 n'est divisible ni par 2, ni par 3 (2 + 5 + 3 = 10), ni par 5, ni par 7 (7 × 36 = 252). Par 11 : 11 × 23 = 253, et 23 est premier.",
+      "Donc 506 = 2 × 11 × 23.",
+      "On regroupe les facteurs en deux nombres qui se suivent : 2 × 11 = 22 et 23. En effet, 22 × 23 = 506. Les autres regroupements, 46 et 11, ou 253 et 2, ne donnent pas deux nombres qui se suivent.",
+      "Le plus petit des deux nombres est **22**."
+    ],
+    "hint": "Après la décomposition, regroupe les facteurs en deux produits dont l'un vaut l'autre plus 1.",
+    "estimated_duration_s": 240,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème A, Nombres et calculs : « Décomposer un nombre entier en produit de facteurs premiers (à la main ou à l'aide d'un logiciel). »"
   }
 ]

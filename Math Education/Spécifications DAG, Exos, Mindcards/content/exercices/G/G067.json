@@ -75,6 +75,76 @@
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Translations et vecteurs, Objectifs d'apprentissage : « Définir et utiliser la somme de deux vecteurs par enchainement de deux translations. »"
   },
   {
+    "id": "EX-G067-D-03",
+    "skill_id": "G067",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sur la figure, on a tracé les vecteurs $\\overrightarrow{RS}$ et $\\overrightarrow{ST}$. Quelle égalité est juste ?",
+    "image": "figures/EX-G067-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\overrightarrow{RS}$ + $\\overrightarrow{ST}$ = $\\overrightarrow{TR}$",
+        "misconception": "La lettre S est bien « barrée », mais les deux lettres restantes sont écrites dans le mauvais ordre : $\\overrightarrow{TR}$ va de T vers R, c'est l'opposé de la somme."
+      },
+      {
+        "key": "b",
+        "text": "Les longueurs vérifient RS + ST = RT.",
+        "misconception": "Confusion entre la somme de deux vecteurs et la somme de deux longueurs : sur la figure, le trajet de R à T en passant par S est plus long que le segment [RT]."
+      },
+      {
+        "key": "c",
+        "text": "$\\overrightarrow{RS}$ + $\\overrightarrow{ST}$ = $\\overrightarrow{RT}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Ajouter $\\overrightarrow{ST}$ à $\\overrightarrow{RS}$, c'est enchaîner deux translations : de R on glisse jusqu'à S, puis de S jusqu'à T.",
+      "Au total, on part de R et on arrive en T : c'est l'égalité **$\\overrightarrow{RS}$ + $\\overrightarrow{ST}$ = $\\overrightarrow{RT}$** (relation de Chasles).",
+      "$\\overrightarrow{TR}$ va de T vers R : c'est l'opposé de $\\overrightarrow{RT}$.",
+      "Les longueurs, elles, ne s'ajoutent pas ainsi : R, S, T ne sont pas alignés, et le segment [RT] est plus court que le trajet de R à T en passant par S."
+    ],
+    "hint": "Enchaîne les deux glissements : d'où part-on, et où arrive-t-on ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Translations et vecteurs, Objectifs d'apprentissage : « Découvrir et utiliser la relation de Chasles. »"
+  },
+  {
+    "id": "EX-G067-D-04",
+    "skill_id": "G067",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Quel vecteur faut-il ajouter au vecteur $\\overrightarrow{EK}$ pour obtenir le vecteur $\\overrightarrow{EP}$ ? Donne son nom : ses deux lettres, l'origine puis l'extrémité.",
+    "image": "figures/EX-G067-D-04",
+    "answer": {
+      "value": "KP",
+      "accepted": [
+        "vecteur KP",
+        "le vecteur KP",
+        "vect KP",
+        "vec KP",
+        "→KP",
+        "KP→",
+        "c'est KP",
+        "c'est le vecteur KP",
+        "EK + KP = EP"
+      ]
+    },
+    "solution_steps": [
+      "On cherche le vecteur qui complète l'égalité $\\overrightarrow{EK}$ + … = $\\overrightarrow{EP}$.",
+      "Relation de Chasles : $\\overrightarrow{EK}$ + $\\overrightarrow{KP}$ = $\\overrightarrow{EP}$. Le second vecteur part de K, là où arrive le premier, et va jusqu'à P, là où arrive la somme.",
+      "Le vecteur cherché est **$\\overrightarrow{KP}$**.",
+      "$\\overrightarrow{PK}$ va de P vers K : avec lui, on reviendrait en arrière au lieu d'aller de K jusqu'à P."
+    ],
+    "hint": "Après le vecteur $\\overrightarrow{EK}$, tu es en K. Où dois-tu aller pour arriver là où arrive $\\overrightarrow{EP}$ ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Translations et vecteurs, Objectifs d'apprentissage : « Découvrir et utiliser la relation de Chasles. »"
+  },
+  {
     "id": "EX-G067-E-01",
     "skill_id": "G067",
     "level": "entrainement",
@@ -151,6 +221,59 @@
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Translations et vecteurs, Objectifs d'apprentissage : « Découvrir et utiliser la relation de Chasles. »"
   },
   {
+    "id": "EX-G067-E-03",
+    "skill_id": "G067",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "O, A et B sont trois points non alignés, et C est le point tel que $\\overrightarrow{OA}$ + $\\overrightarrow{OB}$ = $\\overrightarrow{OC}$.\n\nVrai ou faux : OABC est un parallélogramme, ses sommets étant pris dans cet ordre.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Règle du parallélogramme : la somme de deux vecteurs de même origine O est la diagonale, issue de O, du parallélogramme qu'ils forment.",
+      "Ce parallélogramme a pour côtés [OA] et [OB], et C est son sommet opposé à O. En faisant le tour : O, A, C, B. C'est **OACB** qui est un parallélogramme.",
+      "Vérification : dans OACB, $\\overrightarrow{AC}$ = $\\overrightarrow{OB}$, donc $\\overrightarrow{OA}$ + $\\overrightarrow{OB}$ = $\\overrightarrow{OA}$ + $\\overrightarrow{AC}$ = $\\overrightarrow{OC}$ par la relation de Chasles.",
+      "OABC est croisé : ses côtés [AB] et [CO] sont les diagonales de OACB, qui se coupent. L'affirmation est **fausse**."
+    ],
+    "hint": "Fais un croquis : place O, A, B, puis construis C avec la règle du parallélogramme. Fais le tour de la figure obtenue.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Translations et vecteurs, Objectifs d'apprentissage : « Définir et utiliser la somme de deux vecteurs par enchainement de deux translations. »"
+  },
+  {
+    "id": "EX-G067-E-04",
+    "skill_id": "G067",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "ABCD est un parallélogramme. On a tracé les vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{CB}$. La somme $\\overrightarrow{AB}$ + $\\overrightarrow{CB}$ est égale à un vecteur qui joint deux sommets du parallélogramme. Lequel ? Donne son nom, l'origine puis l'extrémité.",
+    "image": "figures/EX-G067-E-04",
+    "answer": {
+      "value": "DB",
+      "accepted": [
+        "vecteur DB",
+        "le vecteur DB",
+        "vect DB",
+        "vec DB",
+        "→DB",
+        "DB→",
+        "c'est DB",
+        "c'est le vecteur DB",
+        "AB + CB = DB"
+      ]
+    },
+    "solution_steps": [
+      "Les vecteurs ne s'enchaînent pas : $\\overrightarrow{AB}$ arrive en B, et $\\overrightarrow{CB}$ part de C. On remplace l'un d'eux par un vecteur égal.",
+      "ABCD est un parallélogramme : $\\overrightarrow{BC}$ = $\\overrightarrow{AD}$, donc leurs opposés sont égaux : $\\overrightarrow{CB}$ = $\\overrightarrow{DA}$.",
+      "On change l'ordre, puis on applique la relation de Chasles : $\\overrightarrow{AB}$ + $\\overrightarrow{DA}$ = $\\overrightarrow{DA}$ + $\\overrightarrow{AB}$ = $\\overrightarrow{DB}$.",
+      "La somme est **$\\overrightarrow{DB}$**, la diagonale parcourue de D vers B. Écrire $\\overrightarrow{AC}$ en « barrant » la lettre B, c'est appliquer Chasles à des vecteurs qui ne s'enchaînent pas."
+    ],
+    "hint": "Remplace le vecteur $\\overrightarrow{CB}$ par un vecteur égal qui arrive en A.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Translations et vecteurs, Objectifs d'apprentissage : « Découvrir et utiliser la relation de Chasles. »"
+  },
+  {
     "id": "EX-G067-M-01",
     "skill_id": "G067",
     "level": "maitrise",
@@ -212,6 +335,76 @@
     ],
     "hint": "Range les trois vecteurs pour que l'extrémité de chacun soit l'origine du suivant. Où arrive-t-on ?",
     "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Translations et vecteurs, Objectifs d'apprentissage : « Découvrir et utiliser la relation de Chasles. »"
+  },
+  {
+    "id": "EX-G067-M-03",
+    "skill_id": "G067",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Un carrelage est formé de carreaux identiques en forme de parallélogramme, numérotés de 1 à 6 ; le carreau 1 est ABCD. Le carreleur reproduit le dessin du carreau 1 en lui appliquant la translation de vecteur $\\overrightarrow{AB}$, suivie de la translation de vecteur $\\overrightarrow{AD}$. Sur quel carreau arrive le dessin ?",
+    "image": "figures/EX-G067-M-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Sur le carreau 5",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Sur le carreau 2",
+        "misconception": "Le carreau 2 est l'image du carreau 1 par la seule translation de vecteur $\\overrightarrow{AB}$ : la seconde translation est oubliée."
+      },
+      {
+        "key": "c",
+        "text": "Sur le carreau 4",
+        "misconception": "Le carreau 4 est l'image du carreau 1 par la seule translation de vecteur $\\overrightarrow{AD}$ : la première translation est oubliée."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La translation de vecteur $\\overrightarrow{AB}$ fait glisser le dessin d'un carreau le long de (AB) : il arrive sur le carreau 2.",
+      "La translation de vecteur $\\overrightarrow{AD}$ le fait glisser d'un carreau le long de (AD), vers le haut : du carreau 2, il arrive sur le carreau 5.",
+      "Avec les vecteurs : ABCD est un parallélogramme, donc $\\overrightarrow{AD}$ = $\\overrightarrow{BC}$, et $\\overrightarrow{AB}$ + $\\overrightarrow{AD}$ = $\\overrightarrow{AB}$ + $\\overrightarrow{BC}$ = $\\overrightarrow{AC}$. Une seule translation, de vecteur $\\overrightarrow{AC}$, envoie le sommet A en C : le dessin arrive **sur le carreau 5**, dont C est le sommet en bas à gauche.",
+      "Les carreaux 2 et 4 ne tiennent compte que d'une des deux translations."
+    ],
+    "hint": "Fais les deux glissements l'un après l'autre, ou remplace la somme des deux vecteurs par un seul vecteur.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Translations et vecteurs, Objectifs d'apprentissage : « Définir et utiliser la somme de deux vecteurs par enchainement de deux translations. »"
+  },
+  {
+    "id": "EX-G067-M-04",
+    "skill_id": "G067",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Sur la figure, ABCD est un parallélogramme et D est le milieu du segment [AE]. Écris la somme $\\overrightarrow{AD}$ + $\\overrightarrow{BC}$ sous la forme d'un seul vecteur, nommé par deux points de la figure : l'origine puis l'extrémité.",
+    "image": "figures/EX-G067-M-04",
+    "answer": {
+      "value": "AE",
+      "accepted": [
+        "vecteur AE",
+        "le vecteur AE",
+        "vect AE",
+        "vec AE",
+        "→AE",
+        "AE→",
+        "c'est AE",
+        "c'est le vecteur AE",
+        "AD + BC = AE"
+      ]
+    },
+    "solution_steps": [
+      "ABCD est un parallélogramme : $\\overrightarrow{BC}$ = $\\overrightarrow{AD}$ (côtés opposés, même sens).",
+      "D est le milieu de [AE] : A, D, E sont alignés dans cet ordre et AD = DE, donc $\\overrightarrow{AD}$ = $\\overrightarrow{DE}$.",
+      "Ainsi $\\overrightarrow{BC}$ = $\\overrightarrow{DE}$, et $\\overrightarrow{AD}$ + $\\overrightarrow{BC}$ = $\\overrightarrow{AD}$ + $\\overrightarrow{DE}$ = $\\overrightarrow{AE}$ par la relation de Chasles.",
+      "La somme est **$\\overrightarrow{AE}$**. $\\overrightarrow{AC}$ serait la somme $\\overrightarrow{AB}$ + $\\overrightarrow{AD}$, pas celle-ci."
+    ],
+    "hint": "Cherche un vecteur égal à $\\overrightarrow{BC}$ qui part de D.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Translations et vecteurs, Objectifs d'apprentissage : « Découvrir et utiliser la relation de Chasles. »"
   }

@@ -62,6 +62,72 @@
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
   },
   {
+    "id": "EX-G063-D-03",
+    "skill_id": "G063",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le triangle PQR est rectangle en Q. À quoi est égal le quotient $\\dfrac{PQ}{PR}$ ?",
+    "image": "figures/EX-G063-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\cos\\widehat{QPR}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$\\sin\\widehat{QPR}$",
+        "misconception": "L'élève confond côté adjacent et côté opposé : [PQ] touche le sommet P, il est adjacent à $\\widehat{QPR}$, pas opposé."
+      },
+      {
+        "key": "c",
+        "text": "$\\tan\\widehat{QPR}$",
+        "misconception": "La tangente divise le côté opposé par le côté adjacent, sans l'hypoténuse ; ici, l'hypoténuse [PR] est au dénominateur."
+      },
+      {
+        "key": "d",
+        "text": "$\\cos\\widehat{PRQ}$",
+        "misconception": "L'élève garde le mot « adjacent » en changeant d'angle : pour $\\widehat{PRQ}$, [PQ] est le côté opposé, donc $\\dfrac{PQ}{PR}$ est son sinus."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "L'angle droit est en Q : l'hypoténuse est [PR], en face. Le quotient $\\dfrac{PQ}{PR}$ a l'hypoténuse au dénominateur : c'est un cosinus ou un sinus.",
+      "Pour l'angle $\\widehat{QPR}$, de sommet P, le côté [PQ] le forme avec l'hypoténuse : c'est le côté adjacent. Adjacent sur hypoténuse : $\\cos\\widehat{QPR} = \\dfrac{PQ}{PR}$. Bonne réponse : a.",
+      "Pour l'autre angle aigu, $\\widehat{PRQ}$, [PQ] est en face : le même quotient est $\\sin\\widehat{PRQ}$, et non $\\cos\\widehat{PRQ}$."
+    ],
+    "hint": "Le côté [PQ] touche-t-il le sommet P ? Le sommet R ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
+  },
+  {
+    "id": "EX-G063-D-04",
+    "skill_id": "G063",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le triangle DEF est rectangle en F (figure pas en vraie grandeur). Calcule $\\sin\\widehat{EDF}$ et donne le résultat en écriture décimale.",
+    "image": "figures/EX-G063-D-04",
+    "answer": {
+      "value": 0.55,
+      "accepted": [
+        "11/20"
+      ]
+    },
+    "solution_steps": [
+      "L'angle droit est en F : l'hypoténuse est [DE], en face, avec DE = 20 cm.",
+      "Pour l'angle $\\widehat{EDF}$, de sommet D : [EF] ne touche pas D, il est en face. C'est le côté opposé, EF = 11 cm.",
+      "$\\sin\\widehat{EDF} = \\dfrac{\\text{côté opposé}}{\\text{hypoténuse}} = \\dfrac{EF}{DE} = \\dfrac{11}{20}$, soit 11 ÷ 20 = **0,55**.",
+      "Contrôle : un sinus est compris entre 0 et 1. $\\dfrac{20}{11}$, plus grand que 1, serait le quotient renversé."
+    ],
+    "hint": "Le sinus d'un angle aigu, c'est le côté opposé divisé par l'hypoténuse. Quel côté est en face du sommet D ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
+  },
+  {
     "id": "EX-G063-E-01",
     "skill_id": "G063",
     "level": "entrainement",
@@ -122,6 +188,70 @@
     ],
     "hint": "La tangente divise le côté opposé à l'angle par le côté adjacent.",
     "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
+  },
+  {
+    "id": "EX-G063-E-03",
+    "skill_id": "G063",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Le triangle ABC est rectangle en A (figure pas en vraie grandeur). Vrai ou faux : $\\cos\\widehat{ABC} = \\cos\\widehat{ACB}$.",
+    "image": "figures/EX-G063-E-03",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "L'hypoténuse est [BC] = 13 cm, la même pour les deux angles aigus.",
+      "Pour $\\widehat{ABC}$, de sommet B, le côté adjacent est [AB] : $\\cos\\widehat{ABC} = \\dfrac{12}{13}$.",
+      "Pour $\\widehat{ACB}$, de sommet C, le côté adjacent est [AC] : $\\cos\\widehat{ACB} = \\dfrac{5}{13}$.",
+      "$\\dfrac{12}{13}$ et $\\dfrac{5}{13}$ ne sont pas égaux : c'est **faux**. En changeant d'angle, adjacent et opposé s'échangent : $\\cos\\widehat{ABC}$ est égal à $\\sin\\widehat{ACB}$, pas à $\\cos\\widehat{ACB}$."
+    ],
+    "hint": "Calcule les deux cosinus : le côté adjacent est-il le même pour les deux angles ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
+  },
+  {
+    "id": "EX-G063-E-04",
+    "skill_id": "G063",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le triangle EFG est rectangle en E, et H est le point de [FG] tel que (EH) est perpendiculaire à (FG). Quel quotient est égal à $\\cos\\widehat{EFG}$ ?",
+    "image": "figures/EX-G063-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\dfrac{EH}{EF}$",
+        "misconception": "L'élève prend le côté opposé à l'angle en F dans le triangle EFH : $\\dfrac{EH}{EF}$ est le sinus de $\\widehat{EFG}$."
+      },
+      {
+        "key": "b",
+        "text": "$\\dfrac{EF}{FH}$",
+        "misconception": "L'élève garde [EF] comme côté adjacent, comme dans le triangle EFG ; dans EFH, [EF] est l'hypoténuse, et ce quotient est plus grand que 1."
+      },
+      {
+        "key": "c",
+        "text": "$\\dfrac{FH}{EF}$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$\\dfrac{EH}{FH}$",
+        "misconception": "L'élève divise le côté opposé par le côté adjacent : c'est la tangente de $\\widehat{EFG}$."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "L'angle $\\widehat{EFG}$ appartient à deux triangles rectangles : EFG, rectangle en E, et EFH, rectangle en H. On peut calculer son cosinus dans l'un ou dans l'autre.",
+      "Dans le triangle EFH, rectangle en H : l'hypoténuse est [EF], en face de l'angle droit ; le côté adjacent à $\\widehat{EFH}$ est [FH].",
+      "Donc $\\cos\\widehat{EFG} = \\dfrac{FH}{EF}$. Bonne réponse : c. Dans le triangle EFG, on aurait aussi $\\cos\\widehat{EFG} = \\dfrac{EF}{FG}$.",
+      "[EF] change de rôle : c'est un côté adjacent dans EFG, mais l'hypoténuse dans EFH."
+    ],
+    "hint": "Cherche un triangle rectangle qui contient l'angle en F et les côtés [EF] et [FH]. Où est son angle droit ?",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
   },
@@ -190,6 +320,55 @@
     ],
     "hint": "Les angles $\\widehat{VSW}$ et $\\widehat{TSU}$ sont-ils différents ? Calcule le cosinus dans le triangle dont tu connais les longueurs.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
+  },
+  {
+    "id": "EX-G063-M-03",
+    "skill_id": "G063",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Léo tient le fil tendu de son cerf-volant C, la main L à 1 m du sol ; le fil mesure 17 m et le cerf-volant est à 16 m du sol ; H est le point situé à la hauteur de la main, sous le cerf-volant (schéma pas en vraie grandeur). Donne la valeur exacte de $\\tan\\widehat{HLC}$, en écriture décimale.",
+    "image": "figures/EX-G063-M-03",
+    "answer": {
+      "value": 1.875,
+      "accepted": [
+        "15/8"
+      ]
+    },
+    "solution_steps": [
+      "H est à la hauteur de la main, sous le cerf-volant : le triangle LHC est rectangle en H, et l'angle $\\widehat{HLC}$ est celui que fait le fil avec l'horizontale.",
+      "Le côté opposé à $\\widehat{HLC}$ est [HC] : HC = 16 − 1 = 15 m, car la main est déjà à 1 m du sol.",
+      "La tangente demande aussi le côté adjacent [LH]. Théorème de Pythagore dans LHC : LH² = LC² − HC² = 17² − 15² = 289 − 225 = 64, donc LH = 8 m.",
+      "$\\tan\\widehat{HLC} = \\dfrac{HC}{LH} = \\dfrac{15}{8}$ = **1,875**. Une tangente peut dépasser 1 : ici le côté opposé est plus long que le côté adjacent.",
+      "Pièges : oublier la main, c'est prendre HC = 16 m au lieu de 15 m, et fausser les deux côtés de la tangente ; $\\dfrac{15}{17}$ est le sinus, qui utilise le fil, l'hypoténuse."
+    ],
+    "hint": "Quelle est la longueur HC ? Puis il te faut LH : quel théorème la donne ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
+  },
+  {
+    "id": "EX-G063-M-04",
+    "skill_id": "G063",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le triangle ABC est rectangle en A, et $\\cos\\widehat{ABC} = \\dfrac{33}{65}$. Aucune longueur n'est connue. Donne la valeur exacte de $\\sin\\widehat{ABC}$, sous la forme d'une fraction.",
+    "image": "figures/EX-G063-M-04",
+    "answer": {
+      "value": "56/65",
+      "accepted": [
+        "56/65"
+      ]
+    },
+    "solution_steps": [
+      "Le cosinus ne dépend que de l'angle, pas de la taille du triangle : on peut raisonner sur un triangle rectangle en A qui a le même angle en B, avec AB = 33 cm et BC = 65 cm, car $\\cos\\widehat{ABC} = \\dfrac{AB}{BC} = \\dfrac{33}{65}$.",
+      "Théorème de Pythagore : AC² = BC² − AB² = 65² − 33² = 4 225 − 1 089 = 3 136, donc AC = √3 136 = 56 cm.",
+      "$\\sin\\widehat{ABC} = \\dfrac{AC}{BC} = \\dfrac{56}{65}$.",
+      "Dans tout autre triangle rectangle qui a cet angle, les côtés sont proportionnels à 33, 56 et 65 : le sinus vaut toujours $\\dfrac{56}{65}$. Pièges : $1 - \\dfrac{33}{65} = \\dfrac{32}{65}$ n'est pas le sinus ; $\\dfrac{56}{33}$ est la tangente."
+    ],
+    "hint": "Choisis des longueurs AB et BC qui donnent ce cosinus. Il manque alors AC : quel théorème la donne ?",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
   }

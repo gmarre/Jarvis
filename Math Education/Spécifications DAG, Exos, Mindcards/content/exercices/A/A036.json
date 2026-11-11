@@ -58,6 +58,69 @@
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. »"
   },
   {
+    "id": "EX-A036-D-03",
+    "skill_id": "A036",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Ana affirme : « $9^{-3}$ est un nombre positif, plus petit que 1. »\n\nVrai ou faux : Ana a raison.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Un exposant négatif désigne un inverse : $9^{-3} = \\frac{1}{9^3}$.",
+      "$9^3 = 9 \\times 9 \\times 9 = 729$, donc $9^{-3} = \\frac{1}{729}$.",
+      "Une fraction de numérateur 1 et de dénominateur 729 est positive et plus petite que 1 : Ana a **raison**.",
+      "Le signe moins de l'exposant ne rend pas le nombre négatif : $9^{-3}$ n'est pas $-729$."
+    ],
+    "hint": "Écris $9^{-3}$ comme l'inverse d'une puissance de 9.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. »"
+  },
+  {
+    "id": "EX-A036-D-04",
+    "skill_id": "A036",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quel nombre est l'inverse de $13^2$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$-13^2$",
+        "misconception": "L'élève confond l'inverse et l'opposé : $-13^2 = -169$ est l'opposé de $13^2$. L'inverse de 169 est $\\frac{1}{169}$."
+      },
+      {
+        "key": "b",
+        "text": "$2^{-13}$",
+        "misconception": "L'élève échange la base et l'exposant : $2^{-13}$ est l'inverse de $2^{13}$, pas de $13^2$."
+      },
+      {
+        "key": "c",
+        "text": "$13^{-1}$",
+        "misconception": "L'élève pense que l'exposant $-1$ donne l'inverse de n'importe quelle puissance. Mais $13^{-1} = \\frac{1}{13}$ est l'inverse de 13, pas de $13^2 = 169$."
+      },
+      {
+        "key": "d",
+        "text": "$13^{-2}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Par définition, $a^{-n} = \\frac{1}{a^n}$ : $a^{-n}$ est l'inverse de $a^n$.",
+      "Avec $a = 13$ et $n = 2$ : l'inverse de $13^2$ est $13^{-2} = \\frac{1}{13^2} = \\frac{1}{169}$.",
+      "Contrôle : $169 \\times \\frac{1}{169} = 1$ ; le produit d'un nombre et de son inverse vaut 1."
+    ],
+    "hint": "Un exposant négatif désigne un inverse : $a^{-n}$ est l'inverse de $a^n$.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. »"
+  },
+  {
     "id": "EX-A036-E-01",
     "skill_id": "A036",
     "level": "entrainement",
@@ -98,6 +161,65 @@
     ],
     "hint": "Écris $8^2$, puis $8^1$ : par quoi divise-t-on quand l'exposant baisse de 1 ?",
     "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. »"
+  },
+  {
+    "id": "EX-A036-E-03",
+    "skill_id": "A036",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On range $2^{-5}$, $6^{-2}$ et $12^{-1}$ du plus petit au plus grand.\n\nQuel rangement est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$6^{-2} < 2^{-5} < 12^{-1}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$2^{-5} < 6^{-2} < 12^{-1}$",
+        "misconception": "L'élève range d'après l'exposant seul : il croit que l'exposant le plus éloigné de zéro donne le plus petit nombre. Mais $2^{-5} = \\frac{1}{32}$ est plus grand que $6^{-2} = \\frac{1}{36}$."
+      },
+      {
+        "key": "c",
+        "text": "$12^{-1} < 6^{-2} < 2^{-5}$",
+        "misconception": "L'élève range d'après la base seule : il croit que la plus grande base donne le plus petit nombre. Mais $12^{-1} = \\frac{1}{12}$ est le plus grand des trois."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On écrit chaque nombre comme un inverse : $6^{-2} = \\frac{1}{6^2} = \\frac{1}{36}$ ; $2^{-5} = \\frac{1}{2^5} = \\frac{1}{32}$ ; $12^{-1} = \\frac{1}{12}$.",
+      "Ces trois fractions ont le même numérateur, 1. Plus le dénominateur est grand, plus la fraction est petite : l'unité est partagée en plus de parts.",
+      "Les dénominateurs, du plus grand au plus petit, sont 36, 32 et 12 : $\\frac{1}{36} < \\frac{1}{32} < \\frac{1}{12}$, donc $6^{-2} < 2^{-5} < 12^{-1}$."
+    ],
+    "hint": "Écris chaque nombre sous la forme d'une fraction de numérateur 1, puis compare les dénominateurs.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. »"
+  },
+  {
+    "id": "EX-A036-E-04",
+    "skill_id": "A036",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calcule $2^{-1} + 2^0 + 2^1$.\n\nDonne le résultat sous forme décimale.",
+    "image": null,
+    "answer": {
+      "value": 3.5
+    },
+    "solution_steps": [
+      "$2^1 = 2$.",
+      "$2^0 = 1$ : tout nombre non nul à l'exposant zéro vaut 1 (on passe de $2^1$ à $2^0$ en divisant par 2).",
+      "$2^{-1} = \\frac{1}{2} = 0{,}5$ : c'est l'inverse de 2 (on divise une fois de plus par 2).",
+      "$0{,}5 + 1 + 2 = 3{,}5$.",
+      "Erreurs types : croire que $2^0 = 0$ (on trouverait 2,5) ou que $2^{-1} = -2$ (on trouverait 1)."
+    ],
+    "hint": "Calcule chaque puissance séparément : que vaut un nombre à l'exposant zéro ? À l'exposant $-1$ ?",
+    "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. »"
   },
@@ -161,6 +283,56 @@
     ],
     "hint": "Calcule d'abord $(-2)^3$, puis prends son inverse.",
     "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. »"
+  },
+  {
+    "id": "EX-A036-M-03",
+    "skill_id": "A036",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au laboratoire, on dilue une solution sucrée trois fois de suite. À chaque dilution, la masse de sucre contenue dans un litre est multipliée par $5^{-1}$. Après les 3 dilutions, la solution contient 4 g de sucre par litre.\n\nCalcule d'abord $5^{-3}$ sous forme de fraction. Combien de grammes de sucre contenait un litre de la solution de départ ?",
+    "image": null,
+    "answer": {
+      "value": 500,
+      "unit": "g",
+      "accepted": [
+        "500 g par litre",
+        "500 g/L",
+        "500 grammes par litre",
+        "500 g/l"
+      ]
+    },
+    "solution_steps": [
+      "Multiplier trois fois de suite par $5^{-1} = \\frac{1}{5}$, c'est multiplier par $\\frac{1}{5} \\times \\frac{1}{5} \\times \\frac{1}{5} = \\frac{1}{125}$. Et $5^{-3} = \\frac{1}{5^3} = \\frac{1}{125}$, car $5^3 = 125$ : c'est le même nombre.",
+      "La masse de départ, multipliée par $\\frac{1}{125}$, donne 4 g. Multiplier par $\\frac{1}{125}$, c'est diviser par 125 : pour remonter à la solution de départ, on fait l'inverse, on multiplie par 125.",
+      "$4 \\times 125 = 500$ : un litre de la solution de départ contenait **500 g** de sucre.",
+      "Contrôle : 500 ÷ 5 = 100 ; 100 ÷ 5 = 20 ; 20 ÷ 5 = 4.",
+      "Erreur type : multiplier 4 par $5^{-3}$ au lieu de remonter ; on trouverait $\\frac{4}{125}$ g, moins que dans la solution diluée, ce qui est impossible. Autre erreur : croire que $5^{-3} = -125$."
+    ],
+    "hint": "Multiplier par $5^{-1}$, c'est diviser par 5. Pour remonter à la solution de départ, que faut-il faire ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. »"
+  },
+  {
+    "id": "EX-A036-M-04",
+    "skill_id": "A036",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Lina affirme : « Pour tout nombre $a$ non nul, $a^{-1}$ est plus petit que $a$. »\n\nVrai ou faux : Lina a raison.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$a^{-1}$ est l'inverse de $a$ : $a^{-1} = \\frac{1}{a}$.",
+      "Pour $a = 10$ : $10^{-1} = 0{,}1$, plus petit que 10. Pour un nombre plus grand que 1, Lina a raison.",
+      "Mais pour $a = 0{,}5$ : $(0{,}5)^{-1} = \\frac{1}{0{,}5} = 2$, car $0{,}5 \\times 2 = 1$. Et 2 est plus grand que 0,5.",
+      "Un seul contre-exemple suffit : la phrase est **fausse**. (Pour $a = 1$, $1^{-1} = 1$ : les deux nombres sont égaux.)"
+    ],
+    "hint": "Teste la phrase de Lina avec un nombre plus grand que 1, puis avec un nombre compris entre 0 et 1.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. »"
   }

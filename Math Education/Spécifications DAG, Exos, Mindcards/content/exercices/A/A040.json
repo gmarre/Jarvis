@@ -59,6 +59,48 @@
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Racine carrée : « Résoudre des problèmes utilisant la racine carrée. »"
   },
   {
+    "id": "EX-A040-D-03",
+    "skill_id": "A040",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Un carré a une aire de 0,36 m². Sami affirme : « Son côté mesure 0,06 m. »\n\nVrai ou faux : Sami a raison.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le côté d'un carré est le nombre positif dont le carré est l'aire : on contrôle en élevant 0,06 au carré.",
+      "$0{,}06 \\times 0{,}06 = 0{,}003\\,6$ : ce n'est pas 0,36. Sami a **tort**.",
+      "$0{,}6 \\times 0{,}6 = 0{,}36$ : le côté mesure 0,6 m, c'est-à-dire $\\sqrt{0{,}36} = 0{,}6$.",
+      "Erreur type : prendre la racine carrée de 36, puis placer la virgule au hasard. Un dixième fois un dixième donne un centième : 0,6 × 0,6 tombe bien sur les centièmes."
+    ],
+    "hint": "Calcule $0{,}06 \\times 0{,}06$ : retrouves-tu 0,36 ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Racine carrée : « Résoudre des problèmes utilisant la racine carrée. »"
+  },
+  {
+    "id": "EX-A040-D-04",
+    "skill_id": "A040",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un carré a la même aire qu'un rectangle de 18 m sur 8 m.\n\nQuelle est la longueur du côté de ce carré ?",
+    "image": null,
+    "answer": {
+      "value": 12,
+      "unit": "m"
+    },
+    "solution_steps": [
+      "Aire du rectangle : $18 \\times 8 = 144$ m².",
+      "Le carré a une aire de 144 m² : son côté est le nombre positif dont le carré vaut 144, soit $\\sqrt{144} = 12$, car $12^2 = 144$.",
+      "Le côté mesure **12 m**. Erreur type : faire la moyenne de 18 et de 8, ce qui donne 13 m ; un carré de 13 m de côté a une aire de 169 m², pas 144 m²."
+    ],
+    "hint": "Calcule d'abord l'aire du rectangle.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Racine carrée : « Résoudre des problèmes utilisant la racine carrée. »"
+  },
+  {
     "id": "EX-A040-E-01",
     "skill_id": "A040",
     "level": "entrainement",
@@ -100,6 +142,49 @@
     ],
     "hint": "Pour connaître le tour de l'enclos, il faut d'abord la longueur d'un côté.",
     "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Racine carrée : « Résoudre des problèmes utilisant la racine carrée. »"
+  },
+  {
+    "id": "EX-A040-E-03",
+    "skill_id": "A040",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Léa veut découper un seul carré de papier dont l'aire est égale à la somme des aires de deux carrés : l'un a une aire de 36 cm², l'autre une aire de 64 cm².\n\nQuelle est la longueur du côté du carré de Léa ?",
+    "image": null,
+    "answer": {
+      "value": 10,
+      "unit": "cm"
+    },
+    "solution_steps": [
+      "Aire du carré de Léa : 36 + 64 = 100 cm².",
+      "Son côté est $\\sqrt{100} = 10$ cm, car $10^2 = 100$.",
+      "Le piège : additionner les côtés. Les deux carrés ont pour côtés $\\sqrt{36} = 6$ cm et $\\sqrt{64} = 8$ cm, et 6 + 8 = 14 ; mais un carré de 14 cm de côté a une aire de $14 \\times 14$ cm², bien plus que 100 cm².",
+      "La racine carrée d'une somme n'est pas la somme des racines carrées : le côté du carré de Léa mesure **10 cm**."
+    ],
+    "hint": "Calcule d'abord l'aire du carré de Léa.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Racine carrée : « Résoudre des problèmes utilisant la racine carrée. »"
+  },
+  {
+    "id": "EX-A040-E-04",
+    "skill_id": "A040",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Un carré a une aire de 50 m². Lina affirme : « Arrondie au dixième, la longueur de son côté est 7,1 m. »\n\nVrai ou faux : Lina a raison.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le côté est $\\sqrt{50}$ m. Encadrement : $7^2 = 49$ et $8^2 = 64$, donc le côté est entre 7 m et 8 m, tout près de 7 m.",
+      "La calculatrice donne $\\sqrt{50} \\approx 7{,}071$. Pour arrondir au dixième, on regarde le chiffre des centièmes : 7 est au moins égal à 5, donc on augmente de 1 le chiffre des dixièmes. On obtient 7,1.",
+      "Contrôle sans calculatrice : $7{,}05 \\times 7{,}05 = 49{,}702\\,5$, plus petit que 50, et $7{,}15 \\times 7{,}15 = 51{,}122\\,5$, plus grand que 50. Donc $\\sqrt{50}$ est entre 7,05 et 7,15 : son arrondi au dixième est bien 7,1. Lina a **raison**.",
+      "Erreur type : répondre 7,0 parce que $\\sqrt{50}$ est tout près de 7, en coupant après le chiffre des dixièmes sans regarder celui des centièmes ; ce n'est pas un arrondi."
+    ],
+    "hint": "Calcule $\\sqrt{50}$ à la calculatrice, puis arrondis au dixième.",
+    "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Racine carrée : « Résoudre des problèmes utilisant la racine carrée. »"
   },
@@ -171,6 +256,52 @@
     ],
     "hint": "Entre quels carrés parfaits se trouve 90 ? Le côté est donc entre quels entiers ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Racine carrée : « Résoudre des problèmes utilisant la racine carrée. »"
+  },
+  {
+    "id": "EX-A040-M-03",
+    "skill_id": "A040",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le sol d'une salle de bains carrée a une aire de 6,25 m². On veut le couvrir de carreaux carrés de 25 cm de côté, sans découpe.\n\nCalcule d'abord la longueur du côté de la salle, en centimètres, puis le nombre de carreaux sur une rangée. Combien de carreaux faut-il en tout ?",
+    "image": null,
+    "answer": {
+      "value": 100,
+      "unit": "carreaux"
+    },
+    "solution_steps": [
+      "Le côté de la salle est $\\sqrt{6{,}25} = 2{,}5$ m, car $2{,}5 \\times 2{,}5 = 6{,}25$.",
+      "2,5 m = 250 cm.",
+      "Sur une rangée : $25 \\times 10 = 250$, donc 10 carreaux de 25 cm couvrent les 250 cm.",
+      "Le sol est couvert par 10 rangées de 10 carreaux : $10 \\times 10 = 100$ carreaux.",
+      "Il faut **100** carreaux. Erreur type : prendre le quart de l'aire pour le côté, comme si l'on partait d'un périmètre."
+    ],
+    "hint": "Le côté de la salle est la racine carrée de son aire. Convertis-le en centimètres.",
+    "estimated_duration_s": 240,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Racine carrée : « Résoudre des problèmes utilisant la racine carrée. »"
+  },
+  {
+    "id": "EX-A040-M-04",
+    "skill_id": "A040",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une toile de peintre carrée a une aire de 400 cm². On l'entoure d'un cadre de 2 cm de large, tout autour.\n\nCalcule d'abord la longueur du côté de la toile encadrée, puis son aire. Quelle est l'aire du cadre seul, en cm² ?",
+    "image": null,
+    "answer": {
+      "value": 176,
+      "unit": "cm²"
+    },
+    "solution_steps": [
+      "Côté de la toile : $\\sqrt{400} = 20$ cm, car $20^2 = 400$.",
+      "Le cadre ajoute 2 cm à gauche et 2 cm à droite : le côté de la toile encadrée mesure 20 + 2 + 2 = 24 cm.",
+      "Aire de la toile encadrée : $24^2 = 24 \\times 24 = 576$ cm².",
+      "Aire du cadre seul : 576 − 400 = **176 cm²**.",
+      "Erreurs types : ajouter 2 cm une seule fois (côté 22 cm, cadre de 84 cm²), ou compter quatre bandes de 20 cm sur 2 cm en oubliant les coins (160 cm²)."
+    ],
+    "hint": "Trouve le côté de la toile, puis ajoute la largeur du cadre de chaque côté.",
+    "estimated_duration_s": 240,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Racine carrée : « Résoudre des problèmes utilisant la racine carrée. »"
   }

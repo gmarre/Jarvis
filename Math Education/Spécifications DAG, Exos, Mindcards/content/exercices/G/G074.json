@@ -81,6 +81,70 @@
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Automatismes : « Identifier les patrons de pyramides données (par exemple inscrites dans un cube). »"
   },
   {
+    "id": "EX-G074-D-03",
+    "skill_id": "G074",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Dans le cube ABCDEFGH, on a tracé en bleu la pyramide de sommet C et de base FGH. Laquelle de ses quatre faces est un triangle équilatéral ?",
+    "image": "figures/EX-G074-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "La face CFG",
+        "misconception": "[GC] et [GF] sont deux arêtes de la face BCGF : CFG est la moitié d'un carré, rectangle isocèle en G, même si l'angle en G n'est pas dessiné droit."
+      },
+      {
+        "key": "b",
+        "text": "La face CGH",
+        "misconception": "[GC] et [GH] sont deux arêtes de la face DCGH, perpendiculaires en G : CGH est rectangle isocèle, même si l'angle en G n'est pas dessiné droit."
+      },
+      {
+        "key": "c",
+        "text": "La face FGH",
+        "misconception": "C'est la base de la pyramide, mais ses côtés [GF] et [GH] sont deux arêtes de la face EFGH : FGH est la moitié d'un carré, rectangle isocèle en G."
+      },
+      {
+        "key": "d",
+        "text": "La face CFH",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Trois faces de la pyramide contiennent le sommet G du cube : la base FGH, dans la face EFGH du cube, CFG, dans la face BCGF, et CGH, dans la face DCGH. Leurs côtés issus de G sont deux arêtes du cube : ce sont des moitiés de carrés, des triangles rectangles isocèles en G.",
+      "Les côtés de la face CFH sont [CF], [FH] et [HC] : des diagonales des faces BCGF, EFGH et DCGH du cube.",
+      "Les faces du cube sont des carrés identiques, dont les diagonales ont la même longueur : CF = FH = HC. **La face CFH** est un triangle équilatéral. C'est une face latérale : la base, ici, est un triangle rectangle isocèle.",
+      "Sur le dessin, CFH paraît isocèle sans être équilatéral : [CF] et [CH], qui partent en profondeur, sont dessinés plus courts que [FH]. On raisonne sur le cube, pas sur le dessin."
+    ],
+    "hint": "Pour chaque face, cherche si ses côtés sont des arêtes du cube ou des diagonales de ses faces.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Automatismes : « Donner la nature d'une face d'une pyramide représentée en perspective cavalière. »"
+  },
+  {
+    "id": "EX-G074-D-04",
+    "skill_id": "G074",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Dans le cube ABCDEFGH, on a tracé en bleu la pyramide de sommet F et de base DCGH. Sur le dessin, l'arête [FC] paraît bien plus courte que l'arête [FH].\n\nVrai ou faux : dans le cube, FC = FH.",
+    "image": "figures/EX-G074-D-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "[FC] relie deux sommets opposés de la face BCGF du cube : c'est une diagonale de cette face.",
+      "[FH] relie deux sommets opposés de la face EFGH : c'est une diagonale de cette face.",
+      "Les faces du cube sont des carrés identiques, dont les diagonales ont la même longueur : FC = FH. L'affirmation est **vraie**.",
+      "Le dessin trompe : la perspective cavalière raccourcit ce qui part en profondeur. On ne mesure pas le dessin, on raisonne sur le cube."
+    ],
+    "hint": "Dans quelle face du cube se trouve chacune des deux arêtes ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Automatismes : « Donner la nature d'une face d'une pyramide représentée en perspective cavalière. »"
+  },
+  {
     "id": "EX-G074-E-01",
     "skill_id": "G074",
     "level": "entrainement",
@@ -136,6 +200,70 @@
     ],
     "hint": "Dans quelle face du cube se trouve le triangle CDH ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Automatismes : « Donner la nature d'une face d'une pyramide représentée en perspective cavalière. »"
+  },
+  {
+    "id": "EX-G074-E-03",
+    "skill_id": "G074",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Voici un cube PQRSTUVW : PQRS est sa face avant, et T, U, V, W sont derrière P, Q, R, S. On choisit quatre de ses sommets pour former une pyramide. Laquelle de ces pyramides a quatre faces équilatérales ?",
+    "image": "figures/EX-G074-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "La pyramide de sommet R et de base QSV",
+        "misconception": "QSV est bien équilatéral, mais les trois autres faces, RQS, RSV et RQV, ont chacune deux arêtes du cube pour côtés : ce sont des triangles rectangles isocèles."
+      },
+      {
+        "key": "b",
+        "text": "La pyramide de sommet V et de base PQRS",
+        "misconception": "Sa base est un carré, pas un triangle ; et ses arêtes [VR], [VQ], [VS] et [VP] n'ont pas toutes la même longueur."
+      },
+      {
+        "key": "c",
+        "text": "La pyramide de sommet Q et de base STV",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "La pyramide de sommet T et de base QRS",
+        "misconception": "[QR] et [RS] sont des arêtes du cube, et [TR] traverse le cube : les côtés de ses faces ne sont pas tous des diagonales de faces."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Une face est équilatérale si ses trois côtés ont la même longueur. Dans un cube, c'est le cas quand ses trois côtés sont des diagonales de faces.",
+      "Pyramide de sommet Q et de base STV : ses six arêtes sont [QS] (face PQRS), [QT] (face PQUT), [QV] (face QRVU), [ST] (face PSWT), [SV] (face SRVW) et [TV] (face TUVW).",
+      "Ce sont six diagonales de faces, toutes de même longueur : les quatre faces QST, QSV, QTV et STV sont équilatérales. **La pyramide de sommet Q et de base STV** convient.",
+      "Dans chacune des autres, au moins une arête est une arête du cube, plus courte, ou traverse le cube, plus longue."
+    ],
+    "hint": "Pour qu'une face soit équilatérale, de quelle sorte doivent être ses trois côtés ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Automatismes : « Donner la nature d'une face d'une pyramide représentée en perspective cavalière. »"
+  },
+  {
+    "id": "EX-G074-E-04",
+    "skill_id": "G074",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Dans le cube ABCDEFGH, on a tracé en bleu la pyramide de sommet H et de base BCGF.\n\nVrai ou faux : les quatre faces triangulaires de cette pyramide sont des triangles rectangles isocèles.",
+    "image": "figures/EX-G074-E-04",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La face HGC a pour côtés [GH] et [GC], deux arêtes de la face DCGH, et sa diagonale [HC] : c'est une moitié de carré, rectangle isocèle en G. De même pour la face HGF, dans la face EFGH.",
+      "La face HCB a pour côtés [HC], une diagonale de la face DCGH, [CB], une arête, et [HB], qui traverse le cube. L'arête [CB] est perpendiculaire à la face DCGH, donc à la droite (CH) : HCB est rectangle en C. Mais les deux côtés de cet angle droit, une diagonale de face et une arête, n'ont pas la même longueur : HCB n'est pas rectangle isocèle.",
+      "De même, l'arête [FB] est perpendiculaire à la face EFGH : HFB est rectangle en F, et les côtés de cet angle droit, la diagonale [FH] et l'arête [FB], n'ont pas la même longueur.",
+      "L'affirmation est **fausse** : seules deux des quatre faces triangulaires sont rectangles isocèles."
+    ],
+    "hint": "Classe les côtés de chaque face : arête du cube, diagonale d'une face, ou segment qui traverse le cube ?",
+    "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Automatismes : « Donner la nature d'une face d'une pyramide représentée en perspective cavalière. »"
   },
@@ -213,5 +341,77 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Automatismes : « Identifier les patrons de pyramides données (par exemple inscrites dans un cube). »"
+  },
+  {
+    "id": "EX-G074-M-03",
+    "skill_id": "G074",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Noé fabrique en carton la pyramide de sommet C et de base BDG, dont les sommets sont des sommets d'un cube ABCDEFGH de 4,5 cm d'arête ; [CB], [CD] et [CG] sont des arêtes du cube, et une diagonale d'une face du cube mesure environ 6,4 cm. Il découpe le patron dessiné ci-dessous, dont le triangle colorié est la base BDG. Quelle est la longueur totale du contour de ce patron, en cm ?",
+    "image": "figures/EX-G074-M-03",
+    "answer": {
+      "value": 27,
+      "unit": "cm",
+      "accepted": [
+        "27 cm",
+        "27 centimètres",
+        "27,0 cm",
+        "27cm"
+      ]
+    },
+    "solution_steps": [
+      "La base BDG a pour côtés trois diagonales de faces du cube : c'est le triangle équilatéral du milieu.",
+      "Les trois autres faces, CBD, CDG et CBG, ont chacune deux arêtes du cube pour côtés : ce sont des triangles rectangles isocèles, collés au triangle du milieu par leur grand côté, une diagonale.",
+      "Le contour du patron ne passe pas par les côtés du triangle du milieu : ils sont à l'intérieur, ce sont les lignes de pliage. Il est formé des deux petits côtés de chacun des trois triangles rectangles, soit 6 arêtes du cube.",
+      "Longueur du contour : 6 × 4,5 = **27 cm**. La mesure 6,4 cm ne sert pas : les diagonales ne sont pas découpées.",
+      "Erreur à éviter : ajouter les côtés du triangle du milieu, 27 + 3 × 6,4 = 46,2 cm."
+    ],
+    "hint": "Sur le patron, quels côtés sont des arêtes du cube, et lesquels sont des diagonales ? Lesquels sont découpés ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Automatismes : « Identifier les patrons de pyramides données (par exemple inscrites dans un cube). »"
+  },
+  {
+    "id": "EX-G074-M-04",
+    "skill_id": "G074",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Dans le cube ABCDEFGH, on a tracé en bleu la pyramide de sommet B et de base DCFE. Sur le dessin, la base DCFE ressemble à un parallélogramme quelconque. Quelle est sa vraie nature ?",
+    "image": "figures/EX-G074-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Un rectangle qui n'est pas un carré",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Un carré",
+        "misconception": "L'élève croit que tous les côtés de DCFE ont la longueur d'une arête. Mais [CF] et [ED] sont des diagonales de faces, plus longues que les arêtes [DC] et [FE]."
+      },
+      {
+        "key": "c",
+        "text": "Un parallélogramme sans angle droit",
+        "misconception": "L'élève lit les angles sur le dessin. Mais l'arête [DC] est perpendiculaire à la face BCGF, donc à la droite (CF) tracée dans cette face : l'angle en C est droit."
+      },
+      {
+        "key": "d",
+        "text": "Un losange",
+        "misconception": "Un losange a ses quatre côtés de même longueur ; ici les diagonales de faces [CF] et [ED] sont plus longues que les arêtes [DC] et [FE]."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "[DC] et [FE] sont deux arêtes du cube. [CF] et [ED] sont les diagonales des faces BCGF et ADHE : elles ont la même longueur, plus grande que celle d'une arête.",
+      "L'arête [DC] est perpendiculaire à la face BCGF : elle fait un angle droit avec chaque droite de cette face qui passe par C, en particulier avec (CF). L'angle $\\widehat{DCF}$ est droit, même s'il n'est pas dessiné droit.",
+      "De même, [DC] est perpendiculaire à la face ADHE, et [FE] est perpendiculaire aux faces BCGF et ADHE : les angles de DCFE en D, en F et en E sont droits.",
+      "DCFE a quatre angles droits : c'est un rectangle. Ses côtés [CF] et [ED] sont plus longs que [DC] et [FE] : c'est **un rectangle qui n'est pas un carré**."
+    ],
+    "hint": "Quelles sortes de segments sont les côtés de DCFE ? Quel angle l'arête [DC] fait-elle avec la face BCGF ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Automatismes : « Donner la nature d'une face d'une pyramide représentée en perspective cavalière. »"
   }
 ]

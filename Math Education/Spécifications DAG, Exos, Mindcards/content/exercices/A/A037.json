@@ -62,6 +62,48 @@
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. » ; Cycle 4, Nombres et calculs, présentation commune aux trois classes : « On introduit en fonction des besoins les préfixes des puissances de dix de nano à giga. On fait le lien avec les conversions. »"
   },
   {
+    "id": "EX-A037-D-03",
+    "skill_id": "A037",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On écrit $0{,}000\\,000\\,000\\,1$ sous la forme $10^n$.\n\nQue vaut $n$ ?",
+    "image": null,
+    "answer": {
+      "value": -10
+    },
+    "solution_steps": [
+      "Dans l'écriture décimale de $10^{-n}$, il y a des zéros, puis un seul chiffre 1, au n-ième rang après la virgule : dans $10^{-3} = 0{,}001$, le chiffre 1 est au troisième rang.",
+      "Dans $0{,}000\\,000\\,000\\,1$, on compte les rangs après la virgule : neuf zéros, puis le chiffre 1 au dixième rang.",
+      "Donc $0{,}000\\,000\\,000\\,1 = 10^{-10}$ : $n = -10$. C'est un dix-milliardième.",
+      "Erreur type : compter seulement les zéros ; neuf zéros ne donnent pas $10^{-9}$."
+    ],
+    "hint": "Compte le rang du chiffre 1 après la virgule.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. »"
+  },
+  {
+    "id": "EX-A037-D-04",
+    "skill_id": "A037",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Inès affirme : « 0,000 4 est plus grand que $10^{-3}$. »\n\nVrai ou faux : Inès a raison.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$10^{-3}$ s'écrit avec le chiffre 1 au troisième rang après la virgule : $10^{-3} = 0{,}001$, un millième. C'est un nombre positif.",
+      "On compare 0,000 4 et 0,001 rang par rang : les dixièmes et les centièmes valent 0 dans les deux nombres ; au rang des millièmes, 0,001 a le chiffre 1, et 0,000 4 a le chiffre 0.",
+      "Donc 0,000 4 est plus petit que 0,001 : Inès a **tort**. En effet, 0,000 4 = 4 × 0,000 1, quatre dix-millièmes, alors qu'un millième vaut dix dix-millièmes.",
+      "Erreur type : croire que $10^{-3}$ est un nombre négatif, comme $-1\\,000$ ; un exposant négatif donne un petit nombre positif."
+    ],
+    "hint": "Écris $10^{-3}$ en écriture décimale, puis compare les deux nombres rang par rang.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. »"
+  },
+  {
     "id": "EX-A037-E-01",
     "skill_id": "A037",
     "level": "entrainement",
@@ -98,6 +140,55 @@
     ],
     "hint": "À quel rang après la virgule se trouve le chiffre 1 ?",
     "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. »"
+  },
+  {
+    "id": "EX-A037-E-03",
+    "skill_id": "A037",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un grain de pollen mesure environ 0,000 03 m.\n\nQuelle est cette longueur en micromètres (µm) ?",
+    "image": null,
+    "answer": {
+      "value": 30,
+      "unit": "µm",
+      "accepted": [
+        "30 micromètres",
+        "30 micromètre",
+        "30 μm"
+      ]
+    },
+    "solution_steps": [
+      "Micro vaut $10^{-6}$ : 1 µm = 0,000 001 m.",
+      "$0{,}000\\,001 \\times 30 = 0{,}000\\,03$ : multiplier par 30, c'est multiplier par 3, puis par 10 ; le chiffre 3 avance d'un rang vers la gauche.",
+      "Donc 0,000 03 m = 30 × 0,000 001 m = **30 µm**.",
+      "Contrôle : $30 \\times 10^{-6} = 0{,}000\\,03$."
+    ],
+    "hint": "1 µm = 0,000 001 m. Par quel nombre faut-il multiplier 0,000 001 pour obtenir 0,000 03 ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. » ; Cycle 4, Nombres et calculs, présentation commune aux trois classes : « On introduit en fonction des besoins les préfixes des puissances de dix de nano à giga. On fait le lien avec les conversions. »"
+  },
+  {
+    "id": "EX-A037-E-04",
+    "skill_id": "A037",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Diviser par 10 000 revient à multiplier par une puissance de 10 :\n\n$0{,}59 \\div 10\\,000 = 0{,}59 \\times 10^n$.\n\nQue vaut $n$ ?",
+    "image": null,
+    "answer": {
+      "value": -4
+    },
+    "solution_steps": [
+      "$10\\,000 = 10^4$. Diviser par un nombre, c'est multiplier par son inverse.",
+      "L'inverse de $10^4$ est $10^{-4} = 0{,}000\\,1$.",
+      "Donc $0{,}59 \\div 10\\,000 = 0{,}59 \\times 10^{-4}$ : $n = -4$.",
+      "Contrôle : diviser par 10 000 recule la virgule de quatre rangs, $0{,}59 \\div 10\\,000 = 0{,}000\\,059$ ; et $0{,}59 \\times 0{,}000\\,1 = 0{,}000\\,059$.",
+      "Erreur type : $n = 4$ ; multiplier par $10^4$ agrandirait le nombre au lieu de le diviser."
+    ],
+    "hint": "Diviser par $10^4$, c'est multiplier par son inverse. Quel est l'inverse de $10^4$ ?",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. »"
   },
@@ -166,6 +257,73 @@
     ],
     "hint": "Nano signifie $10^{-9}$ : à quel rang après la virgule se trouve le chiffre 1 de $10^{-9}$ ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. » ; Cycle 4, Nombres et calculs, présentation commune aux trois classes : « On introduit en fonction des besoins les préfixes des puissances de dix de nano à giga. On fait le lien avec les conversions. »"
+  },
+  {
+    "id": "EX-A037-M-03",
+    "skill_id": "A037",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans une fibre optique, la lumière parcourt environ 0,2 m en une nanoseconde (1 ns). Un signal lumineux met 8 µs pour traverser un câble de fibre optique.\n\nCalcule d'abord le nombre de nanosecondes contenues dans 8 µs, puis la longueur du câble. Quelle est cette longueur, en mètres ?",
+    "image": null,
+    "answer": {
+      "value": 1600,
+      "unit": "m"
+    },
+    "solution_steps": [
+      "Micro vaut $10^{-6}$ et nano vaut $10^{-9}$ : 1 µs = 0,000 001 s et 1 ns = 0,000 000 001 s.",
+      "$0{,}000\\,000\\,001 \\times 1\\,000 = 0{,}000\\,001$ : une microseconde contient 1 000 nanosecondes.",
+      "8 µs = 8 × 1 000 ns = 8 000 ns.",
+      "En 8 000 ns, la lumière parcourt $8\\,000 \\times 0{,}2 = 1\\,600$ m.",
+      "Le câble mesure **1 600 m**. Erreur type : prendre 1 µs = 100 ns, ce qui donne 160 m."
+    ],
+    "hint": "Combien de nanosecondes y a-t-il dans une microseconde ? Écris les deux durées en secondes pour comparer.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. » ; Cycle 4, Nombres et calculs, présentation commune aux trois classes : « On introduit en fonction des besoins les préfixes des puissances de dix de nano à giga. On fait le lien avec les conversions. »"
+  },
+  {
+    "id": "EX-A037-M-04",
+    "skill_id": "A037",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Quelle égalité est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "3 nm = $3 \\times 10^{-6}$ m",
+        "misconception": "L'élève confond nano et micro : nano vaut $10^{-9}$, donc 3 nm = $3 \\times 10^{-9}$ m."
+      },
+      {
+        "key": "b",
+        "text": "20 µm = 0,02 m",
+        "misconception": "L'élève confond micro et milli : 20 µm = 0,000 02 m ; 0,02 m, ce sont 20 mm."
+      },
+      {
+        "key": "c",
+        "text": "6 mm = $6 \\times 10^{-2}$ m",
+        "misconception": "L'élève prend milli pour un centième : milli vaut $10^{-3}$, donc 6 mm = 0,006 m = $6 \\times 10^{-3}$ m."
+      },
+      {
+        "key": "d",
+        "text": "0,5 ms = $5 \\times 10^{-4}$ s",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On remplace chaque préfixe par sa valeur : milli vaut 0,001 ; micro vaut 0,000 001 ; nano vaut 0,000 000 001.",
+      "a : 3 nm = $3 \\times 10^{-9}$ m. L'exposant $-6$ est celui de micro.",
+      "b : 20 µm = 20 × 0,000 001 m = 0,000 02 m, et non 0,02 m.",
+      "c : 6 mm = 6 × 0,001 m = 0,006 m = $6 \\times 10^{-3}$ m.",
+      "d : 0,5 ms = 0,5 × 0,001 s = 0,000 5 s, et $5 \\times 10^{-4} = 5 \\times 0{,}000\\,1 = 0{,}000\\,5$. L'égalité **d** est juste."
+    ],
+    "hint": "Remplace chaque préfixe par sa valeur : milli = $10^{-3}$, micro = $10^{-6}$, nano = $10^{-9}$.",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Définir les puissances d'exposant négatif d'un nombre. » ; Cycle 4, Nombres et calculs, présentation commune aux trois classes : « On introduit en fonction des besoins les préfixes des puissances de dix de nano à giga. On fait le lien avec les conversions. »"
   }

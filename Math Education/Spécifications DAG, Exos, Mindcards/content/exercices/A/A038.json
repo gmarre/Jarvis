@@ -62,6 +62,48 @@
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Déterminer la notation scientifique d'un nombre. »"
   },
   {
+    "id": "EX-A038-D-03",
+    "skill_id": "A038",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "La notation scientifique de 6 300 s'écrit $a \\times 10^3$, avec $a$ compris entre 1 (inclus) et 10 (exclu).\n\nQue vaut $a$ ?",
+    "image": null,
+    "answer": {
+      "value": 6.3
+    },
+    "solution_steps": [
+      "$10^3 = 1\\,000$ : on cherche le nombre $a$ tel que $a \\times 1\\,000 = 6\\,300$.",
+      "Diviser par 1 000 recule la virgule de trois rangs : $6\\,300 \\div 1\\,000 = 6{,}3$.",
+      "$a = 6{,}3$, qui a bien un seul chiffre non nul avant la virgule : $6\\,300 = 6{,}3 \\times 10^3$.",
+      "Erreur type : $a = 63$ ; mais $63 \\times 10^3 = 63\\,000$, et 63 n'est pas compris entre 1 et 10."
+    ],
+    "hint": "Par quel nombre faut-il multiplier 1 000 pour obtenir 6 300 ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Déterminer la notation scientifique d'un nombre. »"
+  },
+  {
+    "id": "EX-A038-D-04",
+    "skill_id": "A038",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Tom affirme : « $9{,}1 \\times 10^{-2}$ est une notation scientifique. »\n\nVrai ou faux : Tom a raison.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Une notation scientifique s'écrit $a \\times 10^n$, avec $a$ compris entre 1 (inclus) et 10 (exclu), et $n$ entier relatif, positif ou négatif.",
+      "Ici, a = 9,1 : il a un seul chiffre non nul avant la virgule, il est bien compris entre 1 et 10.",
+      "L'exposant $-2$ est un entier relatif : un exposant négatif est permis, il sert à écrire les nombres plus petits que 1.",
+      "Tom a **raison** : $9{,}1 \\times 10^{-2}$ est la notation scientifique de 0,091."
+    ],
+    "hint": "Vérifie les deux conditions : le facteur, puis l'exposant.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Déterminer la notation scientifique d'un nombre. »"
+  },
+  {
     "id": "EX-A038-E-01",
     "skill_id": "A038",
     "level": "entrainement",
@@ -98,6 +140,65 @@
     ],
     "hint": "Le facteur 28 est-il compris entre 1 et 10 ?",
     "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Déterminer la notation scientifique d'un nombre. »"
+  },
+  {
+    "id": "EX-A038-E-03",
+    "skill_id": "A038",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Lequel de ces nombres est le plus grand ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$9{,}8 \\times 10^{-5}$",
+        "misconception": "L'élève compare les facteurs sans regarder la puissance de 10 : 9,8 est le plus grand facteur, mais $9{,}8 \\times 10^{-5} = 0{,}000\\,098$ est plus petit que 0,002 4."
+      },
+      {
+        "key": "b",
+        "text": "$7{,}1 \\times 10^{-6}$",
+        "misconception": "L'élève compare les exposants sans tenir compte du signe moins : 6 est plus grand que 3 et 5. Mais $7{,}1 \\times 10^{-6} = 0{,}000\\,007\\,1$ est le plus petit des trois nombres."
+      },
+      {
+        "key": "c",
+        "text": "$2{,}4 \\times 10^{-3}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Multiplier par $10^{-n}$, c'est reculer la virgule de n rangs. On écrit chaque nombre en écriture décimale.",
+      "$9{,}8 \\times 10^{-5} = 0{,}000\\,098$ ; $7{,}1 \\times 10^{-6} = 0{,}000\\,007\\,1$ ; $2{,}4 \\times 10^{-3} = 0{,}002\\,4$.",
+      "Le premier chiffre non nul de 0,002 4 est au troisième rang après la virgule, celui de 0,000 098 au cinquième, celui de 0,000 007 1 au sixième : le plus grand est $2{,}4 \\times 10^{-3}$.",
+      "En notation scientifique, c'est la puissance de 10 qui décide d'abord ; le facteur ne départage que deux nombres de même puissance de 10."
+    ],
+    "hint": "Écris chaque nombre en écriture décimale, puis compare.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Déterminer la notation scientifique d'un nombre. »"
+  },
+  {
+    "id": "EX-A038-E-04",
+    "skill_id": "A038",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Écris $8{,}06 \\times 10^{-4}$ en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.000806
+    },
+    "solution_steps": [
+      "$10^{-4} = 0{,}000\\,1$ : multiplier par $10^{-4}$, c'est diviser par 10 000.",
+      "La virgule de 8,06 recule de quatre rangs vers la gauche ; on complète par des zéros.",
+      "$8{,}06 \\times 10^{-4} = 0{,}000\\,806$.",
+      "Contrôle : le nombre est plus petit que 1, comme l'annonce l'exposant négatif, et dans $0{,}000\\,806$ le chiffre 8 est au quatrième rang après la virgule."
+    ],
+    "hint": "Multiplier par $10^{-4}$, c'est diviser par 10 000 : de combien de rangs recule la virgule ?",
+    "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Déterminer la notation scientifique d'un nombre. »"
   },
@@ -147,6 +248,49 @@
     ],
     "hint": "Place la virgule juste après le premier chiffre, puis compte de combien de rangs elle s'est déplacée.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Déterminer la notation scientifique d'un nombre. »"
+  },
+  {
+    "id": "EX-A038-M-03",
+    "skill_id": "A038",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un grain de sable a une masse d'environ 0,000 38 g. Malik veut écrire cette masse en kilogrammes, en notation scientifique $a \\times 10^n$ kg.\n\nCalcule d'abord la masse du grain en kilogrammes, en écriture décimale. Que vaut $n$ ?",
+    "image": null,
+    "answer": {
+      "value": -7
+    },
+    "solution_steps": [
+      "1 kg = 1 000 g : pour passer des grammes aux kilogrammes, on divise par 1 000.",
+      "$0{,}000\\,38 \\div 1\\,000 = 0{,}000\\,000\\,38$ : la virgule recule de trois rangs.",
+      "Pour la notation scientifique, on place la virgule après le premier chiffre non nul, ce qui donne 3,8. Le chiffre 3 est au septième rang après la virgule : de 3,8 à 0,000 000 38, la virgule recule de sept rangs, on multiplie par $10^{-7}$.",
+      "La masse est $3{,}8 \\times 10^{-7}$ kg : $n = -7$.",
+      "Erreurs types : $n = -4$ (oublier la conversion en kilogrammes) ou $n = 7$ (exposant compté dans le mauvais sens)."
+    ],
+    "hint": "Convertis d'abord en kilogrammes (1 kg = 1 000 g), puis compte de combien de rangs la virgule doit avancer pour obtenir 3,8.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Déterminer la notation scientifique d'un nombre. »"
+  },
+  {
+    "id": "EX-A038-M-04",
+    "skill_id": "A038",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un nombre est compris entre 0,000 01 (inclus) et 0,000 1 (exclu).\n\nQuel est l'exposant $n$ de sa notation scientifique $a \\times 10^n$ ?",
+    "image": null,
+    "answer": {
+      "value": -5
+    },
+    "solution_steps": [
+      "Un tel nombre s'écrit 0,000 0… : son premier chiffre non nul est au cinquième rang après la virgule (par exemple 0,000 01 ou 0,000 037).",
+      "Pour obtenir un facteur $a$ compris entre 1 et 10, on avance la virgule de cinq rangs, c'est-à-dire on multiplie par 100 000 ; on compense en multipliant par $10^{-5}$.",
+      "Exemple : $0{,}000\\,037 = 3{,}7 \\times 10^{-5}$. Pour tout nombre de cet intervalle, l'exposant est $n = -5$.",
+      "0,000 1 est exclu : $0{,}000\\,1 = 1 \\times 10^{-4}$ a pour exposant $-4$."
+    ],
+    "hint": "Choisis un exemple dans l'intervalle, comme 0,000 05, et écris sa notation scientifique.",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Puissances : « Déterminer la notation scientifique d'un nombre. »"
   }

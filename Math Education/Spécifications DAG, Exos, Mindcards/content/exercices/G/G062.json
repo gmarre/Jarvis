@@ -64,6 +64,70 @@
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre et appliquer le théorème de Thalès, sa réciproque, sa contraposée (configurations des triangles emboités et configuration dite du papillon). »"
   },
   {
+    "id": "EX-G062-D-03",
+    "skill_id": "G062",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Les droites (AE) et (BF) se coupent en O, et (AB) est parallèle à (EF). Quel côté du triangle OEF est homologue du côté [OB] du triangle OAB ?",
+    "image": "figures/EX-G062-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "[OE]",
+        "misconception": "L'élève associe [OB] au côté voisin [OE], qui est sur l'autre droite : c'est l'erreur type du papillon."
+      },
+      {
+        "key": "b",
+        "text": "[EF]",
+        "misconception": "L'élève prend le côté parallèle : [EF] est homologue de [AB], pas de [OB]."
+      },
+      {
+        "key": "c",
+        "text": "[OF]",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "[BF]",
+        "misconception": "L'élève prend le segment entier : [BF] traverse O, il n'est un côté d'aucun des deux triangles."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Les triangles OAB et OEF sont opposés par le sommet O : c'est la configuration du papillon.",
+      "Deux côtés homologues sont sur la même droite, ou parallèles. [OB] est sur la droite (BF) : son homologue est l'autre morceau de cette droite, de l'autre côté de O, [OF].",
+      "De même, [OA] va avec [OE] (droite (AE)), et [AB] avec [EF] (les deux parallèles). Bonne réponse : c."
+    ],
+    "hint": "B est sur la droite (BF). Quel côté du triangle OEF est sur cette même droite ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre et appliquer le théorème de Thalès, sa réciproque, sa contraposée (configurations des triangles emboités et configuration dite du papillon). »"
+  },
+  {
+    "id": "EX-G062-D-04",
+    "skill_id": "G062",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Figure pas en vraie grandeur. Les droites (RT) et (SU) se coupent en O, et (RS) est parallèle à (TU). Calcule OR, en cm.",
+    "image": "figures/EX-G062-D-04",
+    "answer": {
+      "value": 2.4,
+      "unit": "cm"
+    },
+    "solution_steps": [
+      "R, O, T sont alignés, ainsi que S, O, U, et (RS) est parallèle à (TU) : le théorème de Thalès s'applique aux triangles ORS et OTU, opposés par le sommet O.",
+      "Côtés homologues : [OR] et [OT] (même droite), [OS] et [OU], [RS] et [TU] (parallèles). Donc $\\frac{OR}{OT} = \\frac{OS}{OU} = \\frac{RS}{TU}$.",
+      "On connaît les deux côtés parallèles : $\\frac{OR}{6} = \\frac{3}{7{,}5}$. 3 ÷ 7,5 = 0,4, donc OR = 0,4 × 6 = 2,4.",
+      "OR = **2,4 cm**. Contrôle : le triangle ORS est le plus petit, et OR est bien plus court que OT."
+    ],
+    "hint": "Quel quotient connais-tu en entier ? Quel côté du triangle OTU est homologue de [OR] ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre et appliquer le théorème de Thalès, sa réciproque, sa contraposée (configurations des triangles emboités et configuration dite du papillon). »"
+  },
+  {
     "id": "EX-G062-E-01",
     "skill_id": "G062",
     "level": "entrainement",
@@ -103,6 +167,50 @@
     ],
     "hint": "Quel point est sur la même droite que K ? Et lequel est sur la même droite que L ?",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre et appliquer le théorème de Thalès, sa réciproque, sa contraposée (configurations des triangles emboités et configuration dite du papillon). »"
+  },
+  {
+    "id": "EX-G062-E-03",
+    "skill_id": "G062",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Figure pas en vraie grandeur. Les segments [PS] et [QT] se coupent en O, (PQ) est parallèle à (ST), et PS = 8 cm. Vrai ou faux : OT = 9,6 cm.",
+    "image": "figures/EX-G062-E-03",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "P, O, S sont alignés, ainsi que Q, O, T, et (PQ) est parallèle à (ST) : le théorème de Thalès s'applique aux triangles OPQ et OST.",
+      "[PS] traverse O : ce n'est un côté d'aucun des deux triangles. Le côté homologue de [OP] est [OS] = PS − OP = 8 − 3 = 5 cm.",
+      "$\\frac{OS}{OP} = \\frac{OT}{OQ}$ : 5 ÷ 3 = $\\frac{5}{3}$, donc OT = 3,6 × 5 ÷ 3 = 6 cm.",
+      "OT = 6 cm, pas 9,6 cm : c'est **faux**. 9,6 vient de 3,6 × 8 ÷ 3, avec le segment entier [PS] au lieu du côté [OS]."
+    ],
+    "hint": "[PS] est-il un côté du triangle OST ? Calcule d'abord OS.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre et appliquer le théorème de Thalès, sa réciproque, sa contraposée (configurations des triangles emboités et configuration dite du papillon). »"
+  },
+  {
+    "id": "EX-G062-E-04",
+    "skill_id": "G062",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Figure pas en vraie grandeur. Les droites (DM) et (EN) se coupent en O, et (DE) est parallèle à (MN). Calcule MN en cm, arrondie au dixième.",
+    "image": "figures/EX-G062-E-04",
+    "answer": {
+      "value": 9.3,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "solution_steps": [
+      "D, O, M sont alignés, ainsi que E, O, N, et (DE) est parallèle à (MN) : le théorème de Thalès s'applique aux triangles ODE et OMN.",
+      "Côtés homologues : [OD] et [OM], [DE] et [MN]. Donc $\\frac{OM}{OD} = \\frac{MN}{DE}$, soit $\\frac{7}{3} = \\frac{MN}{4}$.",
+      "7 ÷ 3 = 2,333… ne tombe pas juste : on multiplie d'abord, on divise à la fin. MN = 4 × 7 ÷ 3 = 28 ÷ 3 ≈ 9,33.",
+      "MN ≈ **9,3 cm** au dixième. Arrondir 7 ÷ 3 à 2,3 puis multiplier par 4 donnerait 9,2 cm : on arrondit seulement à la fin."
+    ],
+    "hint": "Le quotient 7 ÷ 3 ne tombe pas juste : écris MN comme un produit suivi d'une seule division.",
+    "estimated_duration_s": 100,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre et appliquer le théorème de Thalès, sa réciproque, sa contraposée (configurations des triangles emboités et configuration dite du papillon). »"
   },
@@ -167,6 +275,72 @@
       "Périmètre de OCD : 4 + 5 + 6 = **15 cm**. Bonne réponse : d."
     ],
     "hint": "Combien de fois [OC] est-il plus long que son côté homologue [OA] ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre et appliquer le théorème de Thalès, sa réciproque, sa contraposée (configurations des triangles emboités et configuration dite du papillon). »"
+  },
+  {
+    "id": "EX-G062-M-03",
+    "skill_id": "G062",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une chambre noire est une boîte percée d'un petit trou O. Les rayons venus d'un phare vertical [AB] passent par O et forment son image [CD] sur le fond vertical de la boîte (schéma pas en vraie grandeur). Quelle est la hauteur AB du phare, en m ?",
+    "image": "figures/EX-G062-M-03",
+    "answer": {
+      "value": 17.5,
+      "unit": "m"
+    },
+    "solution_steps": [
+      "Le phare et le fond de la boîte sont verticaux : (AB) est parallèle à (CD). Les rayons (AC) et (BD) se coupent en O : c'est une configuration du papillon.",
+      "Côtés homologues : [OB] et [OD] sont sur le même rayon, [AB] et [CD] sont parallèles. Donc $\\frac{AB}{CD} = \\frac{OB}{OD}$.",
+      "On écrit les deux longueurs d'un même quotient dans la même unité : OB = 50 m = 5 000 cm, donc $\\frac{OB}{OD} = \\frac{5\\,000}{20} = 250$ : le phare est 250 fois plus haut que son image.",
+      "AB = 250 × 7 = 1 750 cm, soit **17,5 m**.",
+      "Piège : diviser 50 par 20 sans convertir donne 2,5, et un phare de 17,5 cm ; 50 m et 20 cm ne sont pas dans la même unité."
+    ],
+    "hint": "Quels sont les deux triangles de sommet O ? Mets les longueurs d'un même quotient dans la même unité.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre et appliquer le théorème de Thalès, sa réciproque, sa contraposée (configurations des triangles emboités et configuration dite du papillon). »"
+  },
+  {
+    "id": "EX-G062-M-04",
+    "skill_id": "G062",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Figure pas en vraie grandeur. Les droites (AC) et (BD) se coupent en O, et (AD) est parallèle à (BC). Combien mesure BD ?",
+    "image": "figures/EX-G062-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "8 cm",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "5 cm",
+        "misconception": "L'élève calcule OB et s'arrête : on demandait BD, qui va de B à D en passant par O."
+      },
+      {
+        "key": "c",
+        "text": "6,2 cm",
+        "misconception": "L'élève associe chaque côté à son voisin sur l'autre droite, [OB] avec [OC] et [OD] avec [OA] : $\\frac{OB}{OC} = \\frac{OA}{OD}$ donne OB = 2,4 × 4 ÷ 3 = 3,2 cm, puis BD = 6,2 cm. Les côtés homologues sont sur la même droite : [OB] va avec [OD]."
+      },
+      {
+        "key": "d",
+        "text": "4,8 cm",
+        "misconception": "L'élève renverse le quotient : OB = 3 × 2,4 ÷ 4 = 1,8 cm, plus court que OD, alors que le triangle OCB est le plus grand ; on trouverait la même valeur en croyant (AB) parallèle à (CD)."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Ici, les côtés parallèles sont [AD] et [BC] : les triangles opposés par le sommet O sont OAD et OCB.",
+      "Côtés homologues : [OA] et [OC] (droite (AC)), [OD] et [OB] (droite (BD)), [AD] et [CB]. Donc $\\frac{OC}{OA} = \\frac{OB}{OD}$.",
+      "OC ÷ OA = 4 ÷ 2,4 = $\\frac{5}{3}$, donc OB = 3 × 5 ÷ 3 = 5 cm.",
+      "B et D sont de part et d'autre de O : BD = OB + OD = 5 + 3 = **8 cm**. Bonne réponse : a."
+    ],
+    "hint": "Quels sont les deux côtés parallèles ? Ils désignent les deux triangles. Puis BD = OB + OD.",
     "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre et appliquer le théorème de Thalès, sa réciproque, sa contraposée (configurations des triangles emboités et configuration dite du papillon). »"

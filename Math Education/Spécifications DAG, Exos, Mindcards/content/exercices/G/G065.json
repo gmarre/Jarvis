@@ -65,6 +65,49 @@
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
   },
   {
+    "id": "EX-G065-D-03",
+    "skill_id": "G065",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Le triangle ABC est rectangle en A (figure pas en vraie grandeur), et $\\cos\\widehat{ABC} = 0{,}4$. Vrai ou faux : l'angle $\\widehat{ABC}$ mesure environ 66°, au degré près. Calculatrice en degrés.",
+    "image": "figures/EX-G065-D-03",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On connaît le cosinus de l'angle, et on cherche l'angle : c'est le chemin inverse, avec la touche Arccos de la calculatrice (souvent « 2nde » ou « shift », puis « cos »).",
+      "Arccos(0,4) ≈ 66,4°, soit environ 66° au degré près : c'est **vrai**.",
+      "Taper cos(0,4) donne environ 0,99997 : c'est le cosinus d'un angle de 0,4°, pas une mesure d'angle. Contrôle : cos 66° ≈ 0,407, proche de 0,4."
+    ],
+    "hint": "Quelle touche de la calculatrice donne un angle quand on connaît son cosinus ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
+  },
+  {
+    "id": "EX-G065-D-04",
+    "skill_id": "G065",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le triangle STU est rectangle en T (figure pas en vraie grandeur). Donne la mesure de l'angle $\\widehat{TSU}$, arrondie au degré. Calculatrice en degrés.",
+    "image": "figures/EX-G065-D-04",
+    "answer": {
+      "value": 71,
+      "tolerance": 0.5,
+      "unit": "°"
+    },
+    "solution_steps": [
+      "Les trois longueurs sont connues : n'importe quelle ligne trigonométrique convient, à condition de bien nommer les côtés. Par rapport à $\\widehat{TSU}$ : ST = 12 cm est adjacent, TU = 35 cm opposé, SU = 37 cm l'hypoténuse.",
+      "Par exemple le cosinus : $\\cos\\widehat{TSU} = \\dfrac{ST}{SU} = \\dfrac{12}{37}$, et Arccos(12 ÷ 37) ≈ 71,08°.",
+      "Le sinus, Arcsin(35 ÷ 37), et la tangente, Arctan(35 ÷ 12), donnent la même mesure. Arrondie au degré : $\\widehat{TSU}$ mesure environ **71°**.",
+      "Piège : Arccos(35 ÷ 37) ≈ 19° prend [TU] pour le côté adjacent ; 19° est la mesure de l'autre angle aigu, $\\widehat{TUS}$ (71 + 19 = 90)."
+    ],
+    "hint": "Choisis deux des trois côtés et nomme leur rôle par rapport au sommet S.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
+  },
+  {
     "id": "EX-G065-E-01",
     "skill_id": "G065",
     "level": "entrainement",
@@ -103,6 +146,71 @@
       "33° vient de Arcsin(6 ÷ 11) : c'est l'erreur qui prend le côté adjacent pour le côté opposé. 33° est la mesure de l'autre angle aigu, $\\widehat{PQN}$ : 57 + 33 = 90."
     ],
     "hint": "Le côté de 6 cm est-il adjacent ou opposé à l'angle en N ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
+  },
+  {
+    "id": "EX-G065-E-03",
+    "skill_id": "G065",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un escalator rectiligne [EH] long de 12 m monte d'une hauteur KH de 540 cm (schéma pas en vraie grandeur). Quel angle $\\widehat{KEH}$ fait-il avec le sol horizontal, arrondi au degré ? Calculatrice en degrés.",
+    "image": "figures/EX-G065-E-03",
+    "answer": {
+      "value": 27,
+      "tolerance": 0.5,
+      "unit": "°"
+    },
+    "solution_steps": [
+      "Le triangle EKH est rectangle en K. Par rapport à l'angle $\\widehat{KEH}$ : la hauteur [KH] est en face, c'est le côté opposé ; l'escalator [EH] est l'hypoténuse. La ligne qui les relie est le sinus.",
+      "Un quotient de longueurs se calcule dans une seule unité : KH = 540 cm = 5,4 m. $\\sin\\widehat{KEH} = \\dfrac{5{,}4}{12} = 0{,}45$.",
+      "Arcsin(0,45) ≈ 26,7°, soit **27°** au degré près.",
+      "Pièges : 540 ÷ 12 = 45, plus grand que 1, ne peut pas être un sinus ; Arctan(5,4 ÷ 12) ≈ 24° prend l'escalator pour la distance au sol."
+    ],
+    "hint": "Les deux longueurs sont-elles dans la même unité ? Quelle ligne relie le côté opposé et l'hypoténuse ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
+  },
+  {
+    "id": "EX-G065-E-04",
+    "skill_id": "G065",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "ABCD est un rectangle (figure pas en vraie grandeur). Quelle est la mesure de l'angle $\\widehat{BAC}$ entre la diagonale [AC] et le côté [AB], arrondie au degré ? Calculatrice en degrés.",
+    "image": "figures/EX-G065-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "60°",
+        "misconception": "L'élève renverse le quotient : Arctan(7 ÷ 4) ≈ 60° est la mesure de l'angle $\\widehat{BCA}$, pour lequel [AB] est le côté opposé."
+      },
+      {
+        "key": "b",
+        "text": "30°",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "35°",
+        "misconception": "L'élève prend [AB] pour l'hypoténuse et calcule Arcsin(4 ÷ 7) ≈ 35° ; l'hypoténuse du triangle ABC est la diagonale [AC]."
+      },
+      {
+        "key": "d",
+        "text": "55°",
+        "misconception": "L'élève prend [AB] pour l'hypoténuse et [BC] pour le côté adjacent : Arccos(4 ÷ 7) ≈ 55°. [AB] est un côté de l'angle droit en B, et [BC] est opposé à l'angle en A."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Un rectangle a quatre angles droits : le triangle ABC est rectangle en B. On y cherche l'angle $\\widehat{BAC}$, de sommet A.",
+      "Par rapport à ce sommet : AB = 7 cm est le côté adjacent, BC = 4 cm le côté opposé. La diagonale [AC] est l'hypoténuse, mais elle n'est pas connue : la ligne qui convient est la tangente.",
+      "$\\tan\\widehat{BAC} = \\dfrac{BC}{AB} = \\dfrac{4}{7}$, et Arctan(4 ÷ 7) ≈ 29,7°, soit **30°**. Bonne réponse : b."
+    ],
+    "hint": "Cherche un triangle rectangle qui contient l'angle en A. Quels côtés de ce triangle connais-tu ?",
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
@@ -150,6 +258,53 @@
     ],
     "hint": "Les deux longueurs connues sont-elles les côtés de l'angle droit ? Quelle ligne les relie ?",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
+  },
+  {
+    "id": "EX-G065-M-03",
+    "skill_id": "G065",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le câble rectiligne d'une tyrolienne part du haut T d'une tour de 18 m et arrive au point P d'une plateforme de 3 m de haut ; au sol, la tour et la plateforme sont à 40 m l'une de l'autre, et K est le point de la tour à la hauteur de P (schéma pas en vraie grandeur). Quel angle $\\widehat{KPT}$ le câble fait-il avec l'horizontale, arrondi au degré ? Calculatrice en degrés.",
+    "image": "figures/EX-G065-M-03",
+    "answer": {
+      "value": 21,
+      "tolerance": 0.5,
+      "unit": "°"
+    },
+    "solution_steps": [
+      "K est sur la tour, à la hauteur de P : le triangle TKP est rectangle en K, avec KP = 40 m, la distance entre la tour et la plateforme.",
+      "La plateforme est à 3 m du sol : TK = 18 − 3 = 15 m.",
+      "Par rapport à l'angle $\\widehat{KPT}$ : TK = 15 m est le côté opposé, KP = 40 m le côté adjacent. Tangente : $\\tan\\widehat{KPT} = \\dfrac{15}{40} = 0{,}375$, et Arctan(0,375) ≈ 20,6°.",
+      "Le câble fait un angle d'environ **21°** avec l'horizontale.",
+      "Pièges : Arctan(18 ÷ 40) ≈ 24° oublie la plateforme ; Arcsin(15 ÷ 40) ≈ 22° prend 40 m pour la longueur du câble."
+    ],
+    "hint": "Quelle est la longueur TK ? Les deux longueurs connues touchent-elles l'angle droit ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
+  },
+  {
+    "id": "EX-G065-M-04",
+    "skill_id": "G065",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le triangle ABC est isocèle en A, avec BC = 8 cm, et le codage indique que H est le milieu de [BC] et que (AH) est perpendiculaire à (BC) (figure pas en vraie grandeur). Donne la mesure de l'angle $\\widehat{BAC}$, arrondie au degré. Calculatrice en degrés.",
+    "image": "figures/EX-G065-M-04",
+    "answer": {
+      "value": 53,
+      "tolerance": 0.5,
+      "unit": "°"
+    },
+    "solution_steps": [
+      "Le triangle ABC n'est pas rectangle. Mais ABH est rectangle en H, avec BH = 8 ÷ 2 = 4 cm (H est le milieu de [BC]) et l'hypoténuse AB = 9 cm.",
+      "Par rapport à l'angle $\\widehat{ABC}$ : BH est le côté adjacent. $\\cos\\widehat{ABC} = \\dfrac{4}{9}$, et Arccos(4 ÷ 9) ≈ 63,61° ; on garde cette valeur.",
+      "Le triangle est isocèle en A : ses angles à la base sont égaux, $\\widehat{ACB} = \\widehat{ABC}$. La somme des angles d'un triangle vaut 180° : $\\widehat{BAC}$ ≈ 180 − 2 × 63,61 = 52,78°.",
+      "Arrondi au degré : $\\widehat{BAC}$ mesure environ **53°**. Arrondir 63,61° à 64° avant de calculer donnerait 180 − 128 = 52° : on n'arrondit qu'à la fin."
+    ],
+    "hint": "Cherche un triangle rectangle sur la figure. Combien mesure BH ? Puis pense à la somme des angles du triangle ABC.",
+    "estimated_duration_s": 180,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Triangles : « Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente. »"
   }

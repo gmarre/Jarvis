@@ -59,6 +59,49 @@
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations, Prolongements possibles : « Notion de nombre premier et développements sur ce thème (existence d'un nombre infini de nombres premiers, crible d'Ératosthène, etc.). »"
   },
   {
+    "id": "EX-A024-D-03",
+    "skill_id": "A024",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le nombre 55 n'est pas premier : il s'écrit comme le produit de deux entiers plus grands que 1.\n\nQuel est le plus grand de ces deux entiers ?",
+    "image": null,
+    "answer": {
+      "value": 11
+    },
+    "solution_steps": [
+      "55 finit par 5 : il est divisible par 5, et 55 ÷ 5 = 11. Donc 55 = 5 × 11.",
+      "C'est pour cela que 55 n'est pas premier : il a au moins quatre diviseurs, 1, 5, 11 et 55, et non exactement deux.",
+      "Il n'y a pas d'autre façon d'écrire 55 comme produit de deux entiers plus grands que 1 : 55 est impair, il n'est ni dans la table de 3 (5 + 5 = 10), ni dans celle de 7 (7 × 7 = 49, 7 × 8 = 56), et 8 × 8 = 64 dépasse 55.",
+      "Le plus grand des deux entiers est **11**."
+    ],
+    "hint": "55 finit par 5 : par quel nombre peux-tu le diviser ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème A, Nombres et calculs : « Définition d'un nombre premier ; liste des nombres premiers inférieurs ou égaux à 30. »"
+  },
+  {
+    "id": "EX-A024-D-04",
+    "skill_id": "A024",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Sami cherche un diviseur de 89 autre que 1 et 89. Il essaie 2, 3 et 5 : aucun de ces nombres ne divise 89.\n\nVrai ou faux : 89 est un nombre premier.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Un nombre premier a exactement deux diviseurs : 1 et lui-même.",
+      "Si 89 s'écrivait a × b, avec a et b plus grands que 1, le plus petit des deux facteurs serait au plus 9, car 10 × 10 = 100 dépasse déjà 89.",
+      "Ce plus petit facteur serait donc 2, 3, 4, 5, 6, 7, 8 ou 9. Sami a écarté 2, 3 et 5 ; 4, 6 et 8 ne divisent pas 89 non plus, puisque 89 n'est pas pair, ni 9, puisque 3 ne divise pas 89. Il reste un essai à faire : 7.",
+      "89 = 7 × 12 + 5 : la division de 89 par 7 ne tombe pas juste.",
+      "89 n'a que deux diviseurs, 1 et 89 : il est **premier**. La phrase est vraie. Sans l'essai par 7, on ne pouvait pas conclure : 49 n'est divisible ni par 2, ni par 3, ni par 5, et pourtant 49 = 7 × 7."
+    ],
+    "hint": "Sami n'a pas fini : quel nombre premier lui reste-t-il à essayer ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème A, Nombres et calculs : « Déterminer les nombres premiers inférieurs ou égaux à 100. »"
+  },
+  {
     "id": "EX-A024-E-01",
     "skill_id": "A024",
     "level": "entrainement",
@@ -111,6 +154,72 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Multiples et diviseurs, Automatismes : « Appliquer les critères de divisibilité par 2, 3, 5, 9. »"
+  },
+  {
+    "id": "EX-A024-E-03",
+    "skill_id": "A024",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quelle liste ne contient que des nombres premiers ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "1 ; 13 ; 43",
+        "misconception": "L'élève compte 1 parmi les nombres premiers. Mais 1 n'a qu'un seul diviseur, lui-même : il n'est pas premier, même si 13 et 43 le sont."
+      },
+      {
+        "key": "b",
+        "text": "11 ; 41 ; 81",
+        "misconception": "L'élève pense que les nombres qui finissent par 1, comme 11 et 41, sont tous premiers. Mais 8 + 1 = 9 est dans la table de 3 : 81 = 3 × 27 n'est pas premier."
+      },
+      {
+        "key": "c",
+        "text": "2 ; 19 ; 59",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "5 ; 31 ; 65",
+        "misconception": "L'élève pense qu'un nombre qui finit par 5 peut être premier, comme 5 lui-même. Mais 65 est divisible par 5 (65 = 5 × 13) : il n'est pas premier."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Dans chaque liste, on cherche un nombre qui a un diviseur autre que 1 et lui-même.",
+      "Liste a : 1 n'a qu'un seul diviseur, lui-même ; il n'est pas premier.",
+      "Liste b : 8 + 1 = 9 est dans la table de 3, donc 81 est divisible par 3 (81 = 3 × 27).",
+      "Liste d : 65 finit par 5, donc 65 = 5 × 13.",
+      "Liste c : 2 est premier, c'est le seul nombre premier pair. 19 n'est divisible ni par 2, ni par 3. 59 est impair, 5 + 9 = 14 n'est pas dans la table de 3, il ne finit ni par 0 ni par 5, et 7 × 8 = 56, 7 × 9 = 63 sautent 59 ; comme 8 × 8 = 64 dépasse 59, 59 est premier.",
+      "Seule la liste **c** ne contient que des nombres premiers."
+    ],
+    "hint": "Dans chaque liste, cherche un nombre qui a un diviseur autre que 1 et lui-même : pense aux critères par 3 et par 5.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, Nombres et calculs, Multiples et diviseurs, Automatismes : « Appliquer les critères de divisibilité par 2, 3, 5, 9. »"
+  },
+  {
+    "id": "EX-A024-E-04",
+    "skill_id": "A024",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Tom affirme : « Quand un nombre est premier, le nombre entier qui vient juste après lui n'est jamais premier. »\n\nVrai ou faux : Tom a raison.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Pour montrer qu'une phrase qui dit « jamais » est fausse, un seul contre-exemple suffit.",
+      "2 est premier, et le nombre qui vient juste après, 3, est premier lui aussi. Tom a donc **tort** : la phrase est fausse.",
+      "Tom a presque raison : un nombre premier autre que 2 est impair (sinon il serait divisible par 2), donc le nombre qui le suit est pair et plus grand que 2, divisible par 2 : il n'est pas premier. Par exemple, 7 est premier et 8 = 2 × 4 ne l'est pas.",
+      "Les seuls nombres premiers qui se suivent sont 2 et 3, parce que 2 est le seul nombre premier pair."
+    ],
+    "hint": "Teste la phrase de Tom sur les plus petits nombres premiers.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème A, Nombres et calculs : « Définition d'un nombre premier ; liste des nombres premiers inférieurs ou égaux à 30. »"
   },
   {
     "id": "EX-A024-M-01",
@@ -172,5 +281,53 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations, Prolongements possibles : « Notion de nombre premier et développements sur ce thème (existence d'un nombre infini de nombres premiers, crible d'Ératosthène, etc.). »"
+  },
+  {
+    "id": "EX-A024-M-03",
+    "skill_id": "A024",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour la tombola du collège, les billets sont numérotés de 1 à 50. Un billet gagne un lot quand son numéro est un nombre premier.\n\nCompte d'abord les billets gagnants numérotés de 1 à 30, puis ceux numérotés de 31 à 50. Combien de billets gagnent un lot ?",
+    "image": null,
+    "answer": {
+      "value": 15,
+      "unit": "billets",
+      "accepted": [
+        "15 billets gagnants",
+        "15 lots"
+      ]
+    },
+    "solution_steps": [
+      "Un billet gagne quand son numéro a exactement deux diviseurs. Le billet 1 ne gagne pas : 1 n'a qu'un seul diviseur.",
+      "De 1 à 30, les nombres premiers sont à connaître : 2 ; 3 ; 5 ; 7 ; 11 ; 13 ; 17 ; 19 ; 23 ; 29. Cela fait 10 billets.",
+      "De 31 à 50, on écarte les nombres pairs et ceux qui finissent par 5. Il reste 31, 33, 37, 39, 41, 43, 47 et 49. Critère par 3 : 33 et 39 sont divisibles par 3. Table de 7 : 49 = 7 × 7.",
+      "Les autres, 31, 37, 41, 43 et 47, ne sont divisibles ni par 2, ni par 3, ni par 5, ni par 7 ; comme 8 × 8 = 64 dépasse 50, il est inutile d'essayer d'autres diviseurs : ils sont premiers. Cela fait 5 billets.",
+      "En tout, 10 + 5 = **15** billets gagnent un lot. Le piège : compter le billet 1, ce qui donnerait 16."
+    ],
+    "hint": "Récite les nombres premiers jusqu'à 30, puis teste les nombres de 31 à 50 avec 2, 3, 5 et 7.",
+    "estimated_duration_s": 240,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème A, Nombres et calculs : « Déterminer les nombres premiers inférieurs ou égaux à 100. »"
+  },
+  {
+    "id": "EX-A024-M-04",
+    "skill_id": "A024",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "La somme de deux nombres premiers est égale à 99.\n\nQuel est le plus grand de ces deux nombres ?",
+    "image": null,
+    "answer": {
+      "value": 97
+    },
+    "solution_steps": [
+      "Tous les nombres premiers sont impairs, sauf 2. Or la somme de deux nombres impairs est paire : elle ne peut pas valoir 99, qui est impair.",
+      "L'un des deux nombres est donc pair : c'est 2, le seul nombre premier pair. L'autre vaut 99 − 2 = 97.",
+      "On vérifie que 97 est premier : il est impair, 9 + 7 = 16 n'est pas dans la table de 3, il ne finit ni par 0 ni par 5, et 7 × 13 = 91, 7 × 14 = 98 sautent 97. Comme 10 × 10 = 100 dépasse 97, un diviseur plus petit serait entre 2 et 9 ; 4, 6, 8 et 9 sont des multiples de 2 ou de 3 : il suffisait d'essayer 2, 3, 5 et 7.",
+      "Les deux nombres sont 2 et 97 : le plus grand est **97**."
+    ],
+    "hint": "Un nombre premier est-il pair ou impair ? Que vaut la somme de deux nombres impairs ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème A, Nombres et calculs : « Déterminer les nombres premiers inférieurs ou égaux à 100. »"
   }
 ]
