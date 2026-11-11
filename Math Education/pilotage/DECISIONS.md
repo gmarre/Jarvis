@@ -250,4 +250,6 @@
 
 - 11/11/2026 (Gauthier), annales (décision 13 du plan) : la lettre au ministère est **réputée acceptée** ; on reprend des annales du DNB et on les transforme en nouveaux examens blancs au format 2027. (CP) texte pris sur une source officielle seulement, jamais l'APMEP ni un corrigé d'enseignant ; contenus de tiers redessinés ; corrigés écrits par nous ; source et code du sujet cités dans `source`. Les 8 sujets 2027 qui manquent (cible 10) sont tirés de Métropole 2019, 2021 à 2026 et d'Amérique du Nord 2025. La lettre n'est plus bloquante.
 
+- 11/11/2026 (CP), géométrie de 3e (question du relecteur G1) : les longueurs cherchées restent dessinées à l'échelle, comme dans la banque (option `cherche` non imposée) ; à l'écran du téléphone, mesurer ne donne pas une réponse au dixième. À revoir si Gauthier le souhaite.
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.

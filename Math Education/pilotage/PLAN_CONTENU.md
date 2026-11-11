@@ -35,7 +35,7 @@
 
 | Classe | Compétences | À écrire | Avancement |
 |---|---|---|---|
-| 3e | 43 | 258 | 150 en ligne, 108 en rédaction |
+| 3e | 43 | 258 | **258 en ligne (11/11)** |
 | 6e | 28 | 125 (42 déjà faits) | 42 |
 | 4e | 54 | 324 | 0 |
 | 5e | 75 | 450 | 0 |
@@ -43,7 +43,7 @@
 
 - [x] Lot pilote (6e, proportionnalité, 42 exercices) mis en ligne (10/11 ; correction en ligne identique au code sur tout le domaine E)
 - [x] Consigne du rédacteur complétée avec les leçons du lot pilote (`_travail/A10_3e/consigne_redacteur.md`)
-- [ ] 3e, lots par domaine (rédaction, relecture, contre-relecture, fusion, mise en ligne)
+- [x] 3e, lots par domaine (rédaction, relecture, contre-relecture, fusion, mise en ligne) : 11/11, lots A, G1, G2 en ligne (bloquants avant relecture 7,1 %, 2,8 %, 10 % ; leçons 14 à 20 ajoutées à la consigne)
   - [x] Lot F, algèbre (7 compétences, 42 exercices) : relu (2,4 % d'erreurs avant relecture), en ligne le 10/11
   - [x] Lot J, fonctions (9 compétences, 54 exercices) : relu (0 %), en ligne le 10/11
   - [x] Lot mixte (B023, C008, E013, K008, K013, K047, L008, L024, P038 ; 54 exercices) : relu (3,7 %), en ligne le 10/11
@@ -92,6 +92,7 @@ En parallèle, à son rythme : le lycée (`PLAN_LYCEE.md`), puis l'épreuve anti
 
 ## Journal
 
+- 11/11/2026 : 0044 et 0045 collées ; « Voir autrement » (51 explications) et 6 sujets en ligne ; 3e complète, 2 302 exercices en ligne (A et G comparés en ligne : 8 184 saisies identiques) ; annales réputées autorisées, 8 examens blancs 2027 tirés d'annales en rédaction.
 - 10/11/2026 : plan validé. Application installée sur le téléphone.
 - 10/11/2026 (soir) : lots F, J et mixte de 3e en ligne (2 194 exercices) ; pilote « Voir autrement » et 4 sujets type brevet fusionnés, en attente de 0044 et 0045 ; code des annales fait ; lots A, G1, G2 en rédaction.
 - 10/11/2026 : lot pilote A10 en ligne (2 044 exercices publiés). Trois lots de 3e en rédaction. Migration 0044 et verso « Voir autrement » codés. Lettre au ministère prête. Brevets 2027 et 2028 : ancien programme.

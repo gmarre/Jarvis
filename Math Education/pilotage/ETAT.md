@@ -4,7 +4,7 @@
 
 ## 1. Contenu
 
-**331 compétences, 2 044 exercices (dont 42 du lot pilote A10, 10 novembre 2026, pas encore publiés), 79 cartes mentales, 1 801 cartes défi, 478 super exercices**, tous en `relu_agent` (relus par agents), en attente de la recette de Marius. **En ligne** : tout (publication du 25 octobre 2026, commit 7bda84f ; `comparer-correction.mjs` sur A, C, G : 9 710 saisies identiques).
+**331 compétences, 2 302 exercices (A10 : lot pilote de 6e et 3e complète), 79 cartes mentales (51 explications « Voir autrement »), 1 801 cartes défi, 478 super exercices, 6 sujets d'examen**, tous en `relu_agent` (relus par agents), en attente de la recette. **En ligne** : tout (publication du 11 novembre 2026, commit 79a5639 ; `comparer-correction.mjs` sur A et G : 8 184 saisies identiques, sur P et E : 5 430).
 
 | Domaine | Compétences | Classes couvertes |
 |---|---|---|
