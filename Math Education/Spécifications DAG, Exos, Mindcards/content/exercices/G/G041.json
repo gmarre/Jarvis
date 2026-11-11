@@ -60,6 +60,72 @@
     "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
   },
   {
+    "id": "EX-G041-D-03",
+    "skill_id": "G041",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Pour savoir si le triangle ABC est rectangle, on compare le carré d'un de ses côtés à la somme des carrés des deux autres côtés. Ses côtés mesurent AB = 6 cm, BC = 6,1 cm et AC = 1,1 cm. Quelle est la somme des carrés à calculer, en cm² ?",
+    "image": null,
+    "answer": {
+      "value": 37.21,
+      "unit": "cm²",
+      "accepted": [
+        "37,21 cm²",
+        "37,21 cm2",
+        "37,21 centimètres carrés",
+        "AB² + AC² = 37,21"
+      ]
+    },
+    "solution_steps": [
+      "Si le triangle est rectangle, l'angle droit est en face du plus grand côté, qui est son hypoténuse : on compare le carré du plus grand côté à la somme des carrés des deux autres.",
+      "Le plus grand côté est [BC], de 6,1 cm, car 6,1 > 6 > 1,1. Les deux autres côtés sont [AB] et [AC].",
+      "AB² + AC² = 6² + 1,1² = 36 + 1,21 = 37,21.",
+      "La somme à calculer vaut **37,21 cm²**. Ici, BC² = 6,1² = 37,21 aussi : d'après la réciproque du théorème de Pythagore, le triangle ABC est rectangle en A. Erreur à éviter : prendre les deux premiers côtés écrits, AB² + BC² = 36 + 37,21 = 73,21 ; [BC], le plus grand côté, ne se met pas dans la somme."
+    ],
+    "hint": "Si le triangle était rectangle, quel côté serait son hypoténuse ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
+  },
+  {
+    "id": "EX-G041-D-04",
+    "skill_id": "G041",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sacha veut prouver que le triangle LMN est rectangle en L. Il écrit :\n\n**Données.** LM = 2,4 cm, LN = 4,5 cm et MN = 5,1 cm ; MN² = 26,01 et LM² + LN² = 5,76 + 20,25 = 26,01.\n**Propriété.** …\n**Conclusion.** Le triangle LMN est rectangle en L.\n\nQuelle propriété complète sa preuve ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Si un triangle est rectangle, alors le carré de son hypoténuse est égal à la somme des carrés des deux autres côtés.",
+        "misconception": "C'est le théorème de Pythagore : il suppose le triangle rectangle, c'est-à-dire ce que Sacha veut prouver."
+      },
+      {
+        "key": "b",
+        "text": "Si, dans un triangle, le carré du plus grand côté est égal à la somme des carrés des deux autres côtés, alors ce triangle est rectangle.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Si, dans un triangle, le carré du plus grand côté n'est pas égal à la somme des carrés des deux autres côtés, alors ce triangle n'est pas rectangle.",
+        "misconception": "C'est la contraposée du théorème de Pythagore : elle part de deux nombres différents et conclut qu'un triangle n'est pas rectangle."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Sacha connaît les trois longueurs, et il a calculé séparément MN² et LM² + LN² : les deux nombres sont égaux.",
+      "Il veut en déduire que le triangle est rectangle : il lui faut une propriété dont la conclusion est « le triangle est rectangle ».",
+      "C'est la réciproque du théorème de Pythagore : si, dans un triangle, le carré du plus grand côté est égal à la somme des carrés des deux autres côtés, alors ce triangle est rectangle. L'angle droit est en face de [MN], en L.",
+      "Bonne réponse : b. Le théorème de Pythagore part d'un triangle déjà rectangle ; la contraposée sert à prouver qu'un triangle n'est pas rectangle."
+    ],
+    "hint": "Que veut prouver Sacha ? Quelle propriété a cette phrase pour conclusion ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Mener un travail de logique sur la réciproque et la contraposée. »"
+  },
+  {
     "id": "EX-G041-E-01",
     "skill_id": "G041",
     "level": "entrainement",
@@ -120,6 +186,48 @@
     ],
     "hint": "Calcule les deux nombres à comparer. Quel théorème conclut quand ils sont différents ?",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
+  },
+  {
+    "id": "EX-G041-E-03",
+    "skill_id": "G041",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Le triangle PQR a pour côtés PQ = 2,8 cm, QR = 10 cm et PR = 9,6 cm. Vrai ou faux : le triangle PQR est rectangle en Q.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le plus grand côté est [QR], de 10 cm : QR² = 100.",
+      "La somme des carrés des deux autres côtés : PQ² + PR² = 2,8² + 9,6² = 7,84 + 92,16 = 100.",
+      "QR² = PQ² + PR² : d'après la réciproque du théorème de Pythagore, le triangle PQR est rectangle, et l'angle droit est au sommet opposé au plus grand côté [QR], c'est-à-dire en P.",
+      "PQR est rectangle, mais en P, pas en Q : l'affirmation est **fausse**. Q est une extrémité de l'hypoténuse, pas le sommet qui lui est opposé."
+    ],
+    "hint": "Le triangle est-il rectangle ? Si oui, quel sommet est en face du plus grand côté ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
+  },
+  {
+    "id": "EX-G041-E-04",
+    "skill_id": "G041",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Un triangle a des côtés de 0,9 m, 120 cm et 1,5 m. Tom compare 120² = 14 400 à 0,9² + 1,5² = 3,06, et il conclut : « Ce triangle n'est pas rectangle. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Les trois longueurs ne sont pas écrites dans la même unité : on les convertit toutes en centimètres. 0,9 m = 90 cm et 1,5 m = 150 cm ; les côtés mesurent 90 cm, 120 cm et 150 cm.",
+      "Le plus grand côté mesure 150 cm, et non 120 cm : 150² = 22 500.",
+      "La somme des carrés des deux autres côtés : 90² + 120² = 8 100 + 14 400 = 22 500. Les deux nombres sont égaux : d'après la réciproque du théorème de Pythagore, le triangle est rectangle.",
+      "Tom a **tort** : il a comparé des nombres écrits dans des unités différentes, et il n'a pas pris le plus grand côté. On convertit toujours avant de comparer."
+    ],
+    "hint": "Les trois longueurs sont-elles écrites dans la même unité ?",
+    "estimated_duration_s": 100,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
   },
@@ -186,5 +294,76 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
+  },
+  {
+    "id": "EX-G041-M-03",
+    "skill_id": "G041",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Jade a trois baguettes de bois de 45 cm, 60 cm et 80 cm. Elle veut les assembler en un triangle rectangle, en raccourcissant seulement la baguette de 80 cm, qui doit rester la plus longue. De combien de centimètres doit-elle la raccourcir ?",
+    "image": null,
+    "answer": {
+      "value": 5,
+      "unit": "cm",
+      "accepted": [
+        "5 cm",
+        "5 centimètres",
+        "cinq",
+        "cinq centimètres"
+      ]
+    },
+    "solution_steps": [
+      "Avec les baguettes telles quelles : 80² = 6 400 et 45² + 60² = 2 025 + 3 600 = 5 625. Les deux nombres sont différents : d'après la contraposée du théorème de Pythagore, ce triangle ne serait pas rectangle.",
+      "La baguette de 80 cm reste la plus longue : si le triangle est rectangle, elle est son hypoténuse, et son carré doit être égal à la somme des carrés des deux autres, 45² + 60² = 5 625.",
+      "Le nombre positif dont le carré vaut 5 625 est 75, car 75 × 75 = 5 625. Avec une baguette de 75 cm, 75² = 45² + 60² : d'après la réciproque du théorème de Pythagore, le triangle est bien rectangle. Il faut couper 80 − 75 = 5.",
+      "Jade doit la raccourcir de **5 cm**. Erreur à éviter : répondre 75 cm ; c'est la longueur à garder, pas ce qu'il faut couper."
+    ],
+    "hint": "Si le triangle est rectangle, quelle baguette est l'hypoténuse ? Que doit valoir son carré ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
+  },
+  {
+    "id": "EX-G041-M-04",
+    "skill_id": "G041",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Hugo trace un triangle ABC rectangle en A, avec AB = 5 cm et AC = 7 cm. Il mesure BC et trouve 8,6 cm. Il calcule 8,6² = 73,96 et 5² + 7² = 74, puis il conclut : « D'après la contraposée du théorème de Pythagore, mon triangle n'est pas rectangle. » Quelle phrase est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Hugo a raison : 73,96 et 74 sont différents.",
+        "misconception": "L'élève applique la contraposée à une longueur mesurée, donc arrondie : l'égalité de Pythagore se vérifie avec les longueurs exactes."
+      },
+      {
+        "key": "b",
+        "text": "Hugo a tort : 73,96 et 74 sont presque égaux, cela suffit pour conclure que le triangle est rectangle.",
+        "misconception": "L'élève croit que deux nombres proches suffisent : la réciproque demande une égalité exacte. Le triangle est bien rectangle, mais pas pour cette raison."
+      },
+      {
+        "key": "c",
+        "text": "Hugo a tort : la mesure 8,6 n'est qu'une valeur arrondie de la longueur exacte, √74, et son triangle est bien rectangle.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Hugo a tort : il fallait utiliser la réciproque du théorème de Pythagore, et non sa contraposée.",
+        "misconception": "L'élève change de théorème sans voir le vrai problème : avec 8,6 cm, les deux nombres restent différents, et la réciproque ne s'applique pas non plus."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le triangle est tracé rectangle en A : d'après le théorème de Pythagore, BC² = AB² + AC² = 5² + 7² = 25 + 49 = 74, donc BC = √74 cm.",
+      "Hugo a mesuré BC sur son dessin : 8,6 cm n'est qu'une valeur arrondie de √74, et 8,6² = 73,96 n'est pas 74.",
+      "La réciproque et la contraposée se vérifient avec les longueurs exactes : une longueur mesurée, donc arrondie, ne permet pas de conclure. Ici, le triangle est rectangle, puisqu'il a été tracé ainsi.",
+      "Bonne réponse : c."
+    ],
+    "hint": "Le nombre 8,6 est-il la longueur exacte de BC ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Mener un travail de logique sur la réciproque et la contraposée. »"
   }
 ]

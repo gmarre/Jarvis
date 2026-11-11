@@ -1,0 +1,111 @@
+{
+  "type": "geometrie",
+  "params": {
+    "colonnes": 12,
+    "lignes": 9,
+    "points": {
+      "A": [
+        6,
+        1
+      ],
+      "B": [
+        "1.5",
+        "8.6"
+      ],
+      "C": [
+        "10.8",
+        "8.2"
+      ],
+      "I": [
+        "3.75",
+        "4.8"
+      ],
+      "J": [
+        "8.4",
+        "4.6"
+      ],
+      "K": [
+        "6.15",
+        "8.4"
+      ]
+    },
+    "etiquettes": {
+      "A": "haut",
+      "B": "bas_gauche",
+      "C": "bas_droite",
+      "I": "gauche",
+      "J": "droite",
+      "K": "bas"
+    },
+    "elements": [
+      {
+        "polygone": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "segment": [
+          "I",
+          "J"
+        ],
+        "couleur": "accent"
+      },
+      {
+        "segment": [
+          "J",
+          "K"
+        ],
+        "couleur": "accent"
+      },
+      {
+        "segment": [
+          "K",
+          "I"
+        ],
+        "couleur": "accent"
+      },
+      {
+        "codage": [
+          [
+            "A",
+            "I"
+          ],
+          [
+            "I",
+            "B"
+          ]
+        ],
+        "marque": 1
+      },
+      {
+        "codage": [
+          [
+            "A",
+            "J"
+          ],
+          [
+            "J",
+            "C"
+          ]
+        ],
+        "marque": 2
+      },
+      {
+        "codage": [
+          [
+            "B",
+            "K"
+          ],
+          [
+            "K",
+            "C"
+          ]
+        ],
+        "marque": 3
+      }
+    ]
+  },
+  "alt": "Triangle ABC avec trois points codés I, J, K sur ses côtés et les segments qui les joignent"
+}

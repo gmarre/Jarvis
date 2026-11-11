@@ -1,0 +1,86 @@
+{
+  "type": "geometrie",
+  "params": {
+    "colonnes": 12,
+    "lignes": 9,
+    "points": {
+      "A": [
+        4,
+        1
+      ],
+      "B": [
+        1,
+        8
+      ],
+      "C": [
+        11,
+        8
+      ],
+      "I": [
+        "2.5",
+        "4.5"
+      ],
+      "J": [
+        "7.5",
+        "4.5"
+      ]
+    },
+    "etiquettes": {
+      "A": "haut",
+      "B": "bas_gauche",
+      "C": "bas_droite",
+      "I": "gauche",
+      "J": "droite"
+    },
+    "elements": [
+      {
+        "polygone": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "segment": [
+          "I",
+          "J"
+        ],
+        "couleur": "accent"
+      },
+      {
+        "codage": [
+          [
+            "A",
+            "I"
+          ],
+          [
+            "I",
+            "B"
+          ]
+        ],
+        "marque": 1
+      },
+      {
+        "parallele": [
+          [
+            "I",
+            "J"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "marque": 1
+      },
+      {
+        "longueur": [
+          "B",
+          "C"
+        ],
+        "texte": "7,8 cm"
+      }
+    ]
+  },
+  "alt": "Triangle ABC avec un point codé I sur [AB], un point J sur [AC] et le segment [IJ]"
+}

@@ -66,6 +66,70 @@
     "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
   },
   {
+    "id": "EX-G040-D-03",
+    "skill_id": "G040",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le triangle PQR est codé sur la figure. Quel calcul donne PQ² ?",
+    "image": "figures/EX-G040-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "PR² + QR²",
+        "misconception": "L'élève additionne les carrés comme pour calculer l'hypoténuse, alors que [PQ] touche l'angle droit : c'est un côté de l'angle droit."
+      },
+      {
+        "key": "b",
+        "text": "QR² − PR²",
+        "misconception": "L'élève soustrait dans le mauvais ordre : [PR] est l'hypoténuse, le plus long côté, donc QR² est plus petit que PR²."
+      },
+      {
+        "key": "c",
+        "text": "PR² − QR²",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "PR − QR",
+        "misconception": "L'élève soustrait les longueurs sans les élever au carré : le théorème de Pythagore porte sur les carrés."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le codage place l'angle droit en Q : le triangle PQR est rectangle en Q. Son hypoténuse est le côté opposé à Q, c'est-à-dire [PR].",
+      "Théorème de Pythagore : PR² = PQ² + QR².",
+      "[PQ] est un côté de l'angle droit. PQ² est ce qu'il faut ajouter à QR² pour obtenir PR² : PQ² = PR² − QR².",
+      "Bonne réponse : c. Pour un côté de l'angle droit, on soustrait au carré de l'hypoténuse, qui est le plus grand."
+    ],
+    "hint": "Repère d'abord l'hypoténuse, puis écris l'égalité de Pythagore dans ce triangle.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
+  },
+  {
+    "id": "EX-G040-D-04",
+    "skill_id": "G040",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Le triangle DEF est rectangle en E, avec DE = 3,5 cm et EF = 1,2 cm. Nina affirme : « DF mesure 3,7 cm. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le triangle DEF est rectangle en E : son hypoténuse est [DF], le côté opposé à E.",
+      "Théorème de Pythagore : DF² = DE² + EF² = 3,5² + 1,2² = 12,25 + 1,44 = 13,69.",
+      "Or 3,7² = 3,7 × 3,7 = 13,69. DF est le nombre positif dont le carré vaut 13,69 : DF = 3,7 cm.",
+      "Nina a **raison**. Additionner les longueurs sans les élever au carré donnerait 3,5 + 1,2 = 4,7 cm : c'est l'erreur à éviter."
+    ],
+    "hint": "Calcule DF² avec le théorème de Pythagore, puis compare avec le carré de 3,7.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
+  },
+  {
     "id": "EX-G040-E-01",
     "skill_id": "G040",
     "level": "entrainement",
@@ -112,6 +176,77 @@
     ],
     "hint": "Calcule HP², puis cherche le nombre positif dont le carré vaut ce résultat.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
+  },
+  {
+    "id": "EX-G040-E-03",
+    "skill_id": "G040",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Sur la figure (pas en vraie grandeur), entre quels entiers consécutifs se trouve la longueur GK, en cm ?",
+    "image": "figures/EX-G040-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Entre 5 et 6",
+        "misconception": "L'élève soustrait les carrés, 6² − 3² = 36 − 9 = 27, et 5 < √27 < 6. Mais [GK] est l'hypoténuse : on additionne les carrés."
+      },
+      {
+        "key": "b",
+        "text": "Entre 6 et 7",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Entre 22 et 23",
+        "misconception": "L'élève prend la moitié de 45 au lieu de sa racine carrée : 2 × 22 = 44 et 2 × 23 = 46, donc la moitié de 45 est entre 22 et 23."
+      },
+      {
+        "key": "d",
+        "text": "Entre 45 et 46",
+        "misconception": "L'élève s'arrête à GK² = 45 : il encadre le carré de la longueur, pas la longueur elle-même."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Le codage place l'angle droit en H : le triangle GHK est rectangle en H, et son hypoténuse est [GK].",
+      "Théorème de Pythagore : GK² = GH² + HK² = 3² + 6² = 9 + 36 = 45.",
+      "45 n'est pas un carré parfait : 6² = 36 et 7² = 49, et 36 < 45 < 49, donc 6 < √45 < 7.",
+      "GK = √45 cm, qui est entre 6 cm et 7 cm. Bonne réponse : b."
+    ],
+    "hint": "Calcule d'abord GK², puis cherche les deux carrés parfaits qui l'encadrent.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
+  },
+  {
+    "id": "EX-G040-E-04",
+    "skill_id": "G040",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Sur la figure (pas en vraie grandeur), AH = 4,2 cm et AB = 5,8 cm. D'après les codages, combien mesure BC, en cm ?",
+    "image": "figures/EX-G040-E-04",
+    "answer": {
+      "value": 8,
+      "unit": "cm",
+      "accepted": [
+        "8 cm",
+        "8 centimètres",
+        "BC = 8 cm",
+        "huit"
+      ]
+    },
+    "solution_steps": [
+      "Le codage montre un angle droit en H : le triangle ABH est rectangle en H, et son hypoténuse est [AB].",
+      "On cherche BH, un côté de l'angle droit : BH² = AB² − AH² = 5,8² − 4,2² = 33,64 − 17,64 = 16, donc BH = √16 = 4, car 4 × 4 = 16.",
+      "Le codage dit aussi que H est le milieu de [BC] : BC = 2 × BH = 2 × 4 = 8.",
+      "BC = **8 cm**. Erreur à éviter : répondre 4 cm, c'est-à-dire BH ; [BH] n'est que la moitié de [BC]."
+    ],
+    "hint": "Quel triangle rectangle contient deux des longueurs données ? Que dit le codage sur le point H ?",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
   },
@@ -177,6 +312,61 @@
     ],
     "hint": "Calcule d'abord la longueur du côté commun aux deux triangles.",
     "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
+  },
+  {
+    "id": "EX-G040-M-03",
+    "skill_id": "G040",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pendant une course d'orientation, Inès part du point D. Elle court 160 m plein nord jusqu'à la balise B, puis 120 m plein est jusqu'à l'arrivée A ; ces deux directions sont perpendiculaires. Combien de mètres aurait-elle économisés en courant tout droit de D à A ?",
+    "image": "figures/EX-G040-M-03",
+    "answer": {
+      "value": 80,
+      "unit": "m",
+      "accepted": [
+        "80 m",
+        "80 mètres",
+        "80 metres"
+      ]
+    },
+    "solution_steps": [
+      "Le trajet d'Inès et la ligne droite de D à A forment le triangle DBA, rectangle en B : la ligne droite [DA] est son hypoténuse.",
+      "Théorème de Pythagore : DA² = DB² + BA² = 160² + 120² = 25 600 + 14 400 = 40 000, donc DA = √40 000 = 200, car 200 × 200 = 40 000.",
+      "Son trajet mesure 160 + 120 = 280 m, et la ligne droite 200 m : 280 − 200 = 80.",
+      "Elle aurait économisé **80 m**. Erreur à éviter : répondre 200 m ; c'est la longueur de la ligne droite, pas la différence entre les deux trajets."
+    ],
+    "hint": "Quel triangle rectangle le trajet d'Inès forme-t-il avec la ligne droite de D à A ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
+  },
+  {
+    "id": "EX-G040-M-04",
+    "skill_id": "G040",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Les diagonales d'un carré mesurent 10 cm. Quelle est la longueur de son côté ? Donne la valeur arrondie au dixième de centimètre.",
+    "image": null,
+    "answer": {
+      "value": 7.1,
+      "tolerance": 0.05,
+      "unit": "cm",
+      "accepted": [
+        "7,1 cm",
+        "7,1 centimètres",
+        "environ 7,1 cm"
+      ]
+    },
+    "solution_steps": [
+      "Une diagonale partage le carré en deux triangles rectangles isocèles : leurs côtés de l'angle droit sont deux côtés du carré, de même longueur, et leur hypoténuse est la diagonale, de 10 cm.",
+      "Théorème de Pythagore : le carré du côté, ajouté à lui-même, donne le carré de la diagonale, 10² = 100. Le carré du côté est donc la moitié de 100, soit 50.",
+      "Le côté mesure √50 cm. Contrôle : 7² = 49 et 8² = 64, et 49 < 50 < 64, donc √50 est entre 7 et 8. À la calculatrice, √50 ≈ 7,07.",
+      "Arrondi au dixième, le côté mesure environ **7,1 cm**. Erreur à éviter : répondre 5 cm, la moitié de la diagonale ; un carré de 5 cm de côté a des diagonales dont le carré vaut 5² + 5² = 50, pas 100."
+    ],
+    "hint": "Une diagonale coupe le carré en deux triangles rectangles : quels sont leurs côtés ?",
+    "estimated_duration_s": 180,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. »"
   }

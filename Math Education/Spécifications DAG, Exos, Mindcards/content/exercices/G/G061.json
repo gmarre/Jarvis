@@ -42,6 +42,65 @@
     "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Déterminer le centre du cercle circonscrit d'un triangle rectangle. »"
   },
   {
+    "id": "EX-G061-D-03",
+    "skill_id": "G061",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "[AB] est un diamètre d'un cercle de centre O. Le point C est sur le cercle, le point D est à l'intérieur du cercle et le point E est à l'extérieur ; aucun des trois n'est sur la droite (AB). Lequel de ces angles est forcément droit ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "L'angle $\\widehat{ADB}$",
+        "misconception": "D est à l'intérieur du cercle : le triangle ADB n'est pas inscrit dans le cercle, et son angle en D n'est pas droit."
+      },
+      {
+        "key": "b",
+        "text": "L'angle $\\widehat{ACB}$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "L'angle $\\widehat{AEB}$",
+        "misconception": "E est à l'extérieur du cercle : le triangle AEB n'est pas inscrit dans le cercle, et son angle en E n'est pas droit."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Propriété : si un triangle a ses trois sommets sur un cercle et qu'un de ses côtés est un diamètre de ce cercle, alors il est rectangle, et l'angle droit est au sommet opposé à ce diamètre.",
+      "Le triangle ACB a ses trois sommets sur le cercle, et son côté [AB] est un diamètre : il est rectangle en C. L'angle $\\widehat{ACB}$ est droit.",
+      "D et E ne sont pas sur le cercle : la propriété ne s'applique pas aux triangles ADB et AEB, et rien ne rend leurs angles en D et en E droits.",
+      "Bonne réponse : b, **l'angle $\\widehat{ACB}$**."
+    ],
+    "hint": "Quel triangle a ses trois sommets sur le cercle, avec un diamètre pour côté ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Caractériser un triangle rectangle à l'aide de son cercle circonscrit, par son inscription dans un demi-cercle dont le diamètre est un côté du triangle. »"
+  },
+  {
+    "id": "EX-G061-D-04",
+    "skill_id": "G061",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Les points A, B et C sont sur un cercle de rayon 2,5 cm, et AB = 4,8 cm. Vrai ou faux : le triangle ABC est rectangle en C.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le cercle passe par les trois sommets A, B et C : c'est le cercle circonscrit au triangle ABC. Son diamètre mesure 2 × 2,5 = 5 cm.",
+      "Si ABC était rectangle en C, son hypoténuse serait [AB], et le centre de son cercle circonscrit serait le milieu de [AB] : [AB] serait un diamètre de ce cercle, et AB mesurerait 5 cm.",
+      "Or AB = 4,8 cm, et non 5 cm : le triangle ABC n'est pas rectangle en C (contraposée de la propriété du cercle circonscrit à un triangle rectangle).",
+      "L'affirmation est **fausse**. Pour que l'angle en C soit droit, il faudrait que [AB] soit un diamètre du cercle."
+    ],
+    "hint": "Si le triangle était rectangle en C, quel côté serait un diamètre de ce cercle ? Combien mesurerait-il ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Déterminer le centre du cercle circonscrit d'un triangle rectangle. »"
+  },
+  {
     "id": "EX-G061-E-01",
     "skill_id": "G061",
     "level": "entrainement",
@@ -107,6 +166,70 @@
     "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Caractériser un triangle rectangle à l'aide de son cercle circonscrit, par son inscription dans un demi-cercle dont le diamètre est un côté du triangle. »"
   },
   {
+    "id": "EX-G061-E-03",
+    "skill_id": "G061",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Sur la figure (pas en vraie grandeur), le triangle ABC est rectangle en A, M est le milieu de [BC], AB = 4,4 cm et BC = 7,4 cm. Quel est le périmètre du triangle ABM, en cm ?",
+    "image": "figures/EX-G061-E-03",
+    "answer": {
+      "value": 11.8,
+      "unit": "cm",
+      "accepted": [
+        "11,8 cm",
+        "11,8 centimètres"
+      ]
+    },
+    "solution_steps": [
+      "ABC est rectangle en A : le centre de son cercle circonscrit est M, le milieu de l'hypoténuse [BC]. [MA], [MB] et [MC] sont des rayons de ce cercle.",
+      "Donc MB = MA = BC ÷ 2 = 7,4 ÷ 2 = 3,7 cm.",
+      "Périmètre du triangle ABM : AB + BM + MA = 4,4 + 3,7 + 3,7 = 11,8.",
+      "Le périmètre de ABM est **11,8 cm**. Erreur à éviter : prendre AM égal à la moitié de AB, et trouver 4,4 + 3,7 + 2,2 = 10,3 cm ; [AM] est un rayon du cercle circonscrit, la moitié de l'hypoténuse."
+    ],
+    "hint": "Le point M est le centre de quel cercle ? Que peux-tu en déduire pour MA ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Déterminer le centre du cercle circonscrit d'un triangle rectangle. »"
+  },
+  {
+    "id": "EX-G061-E-04",
+    "skill_id": "G061",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Dans le triangle RST, M est le milieu du côté [ST]. On sait que ST = 5,8 cm et RM = 2,9 cm. Quelle phrase est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le triangle RST est rectangle en S.",
+        "misconception": "L'élève place l'angle droit à une extrémité du côté [ST]. Or [ST] est un diamètre du cercle de centre M qui passe par R : l'angle droit est au sommet opposé à ce diamètre, en R."
+      },
+      {
+        "key": "b",
+        "text": "On ne peut pas savoir si le triangle RST est rectangle sans mesurer un de ses angles.",
+        "misconception": "Les longueurs suffisent : MR = MS = MT = 2,9 cm, donc R est sur le cercle de diamètre [ST], et la propriété du triangle inscrit dans un demi-cercle s'applique."
+      },
+      {
+        "key": "c",
+        "text": "Le triangle RST est rectangle en R.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "M est le milieu de [ST] : MS = MT = 5,8 ÷ 2 = 2,9 cm. Et RM = 2,9 cm : les trois points R, S et T sont à 2,9 cm de M.",
+      "R, S et T sont donc sur le cercle de centre M et de rayon 2,9 cm. Comme M est le milieu de [ST], le côté [ST] est un diamètre de ce cercle.",
+      "Le triangle RST est inscrit dans ce cercle, et son côté [ST] est un diamètre : il est rectangle, et l'angle droit est au sommet opposé à ce diamètre, R.",
+      "Bonne réponse : c, **rectangle en R**. La médiane [RM] mesure la moitié du côté [ST] : c'est ce qui place R sur le cercle de diamètre [ST]."
+    ],
+    "hint": "Compare MR à MS et à MT : quel cercle passe par R, S et T ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Construire des rectangles sans équerre. »"
+  },
+  {
     "id": "EX-G061-M-01",
     "skill_id": "G061",
     "level": "maitrise",
@@ -168,6 +291,75 @@
     ],
     "hint": "Que représente [BC] pour le cercle ? Qu'en déduis-tu pour l'angle en A ?",
     "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Caractériser un triangle rectangle à l'aide de son cercle circonscrit, par son inscription dans un demi-cercle dont le diamètre est un côté du triangle. »"
+  },
+  {
+    "id": "EX-G061-M-03",
+    "skill_id": "G061",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour fabriquer une toupie, Léna veut trouver le centre d'un disque en carton. Elle pose un coin d'une feuille rectangulaire sur le bord du disque : les deux bords de la feuille coupent le bord du disque en deux autres points, A et B. Elle mesure AB = 9 cm. Quel est le rayon du disque, en cm ?",
+    "image": null,
+    "answer": {
+      "value": 4.5,
+      "unit": "cm",
+      "accepted": [
+        "4,5 cm",
+        "4,5 centimètres"
+      ]
+    },
+    "solution_steps": [
+      "Appelons C le coin de la feuille. Un coin de feuille rectangulaire est un angle droit : le triangle ACB est rectangle en C.",
+      "A, B et C sont sur le bord du disque : ce cercle est le cercle circonscrit au triangle ACB. Son centre est le milieu de l'hypoténuse [AB], et [AB] est un diamètre.",
+      "Le rayon est la moitié de AB : 9 ÷ 2 = 4,5.",
+      "Le rayon du disque est **4,5 cm**, et son centre est le milieu de [AB]. Erreur à éviter : répondre 9 cm ; c'est le diamètre."
+    ],
+    "hint": "Quel triangle rectangle la feuille forme-t-elle avec les points A et B ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Déterminer le centre du cercle circonscrit d'un triangle rectangle. »"
+  },
+  {
+    "id": "EX-G061-M-04",
+    "skill_id": "G061",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Les points E et F sont fixés. On veut placer un point P tel que le triangle EPF soit rectangle en P. Où se trouvent tous les points P possibles ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Sur la médiatrice de [EF], sauf au milieu de [EF]",
+        "misconception": "Un point P de la médiatrice donne PE = PF : le triangle EPF est isocèle en P, pas forcément rectangle. Seuls deux points de la médiatrice conviennent, et des points qui ne sont pas sur la médiatrice conviennent aussi."
+      },
+      {
+        "key": "b",
+        "text": "Sur le cercle de centre E qui passe par F",
+        "misconception": "Un point P de ce cercle donne EP = EF : le triangle EPF est isocèle en E, pas rectangle en P."
+      },
+      {
+        "key": "c",
+        "text": "Au milieu du segment [EF]",
+        "misconception": "Le milieu de [EF] est sur le segment : E, P et F seraient alignés, et il n'y aurait pas de triangle."
+      },
+      {
+        "key": "d",
+        "text": "Sur le cercle de diamètre [EF], sauf en E et en F",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Si EPF est rectangle en P, son hypoténuse est [EF] : le centre de son cercle circonscrit est le milieu de [EF], et [EF] est un diamètre de ce cercle. P est donc sur le cercle de diamètre [EF].",
+      "Réciproquement, si P est sur le cercle de diamètre [EF], différent de E et de F, le triangle EPF est inscrit dans un demi-cercle de diamètre [EF] : il est rectangle en P.",
+      "Les points P possibles sont tous les points du cercle de diamètre [EF], sauf E et F, avec lesquels il n'y a pas de triangle. Bonne réponse : d.",
+      "Sur la médiatrice de [EF], seuls les deux points où elle coupe ce cercle conviennent."
+    ],
+    "hint": "Si EPF est rectangle en P, quel côté est un diamètre de son cercle circonscrit ?",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Caractériser un triangle rectangle à l'aide de son cercle circonscrit, par son inscription dans un demi-cercle dont le diamètre est un côté du triangle. »"
   }
