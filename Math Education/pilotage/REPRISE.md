@@ -12,8 +12,8 @@
 
 ## 2. En cours (agents lancés le 11 novembre)
 
-- **A12, 8 examens blancs 2027 tirés d'annales** : consigne `_travail/A12_annales/annales_2027/consigne_redacteur.md` ; rédacteur 1 (`redacteur_1/`, TB-DNB-2027-03 à 06, Métropole 2019, 2021, 2022, 2023), rédacteur 2 (`redacteur_2/`, 07 à 10, Métropole 2024, 2025, 2026, Amérique du Nord 2025). Ensuite : un relecteur par rédacteur (sur le modèle de `format_2027/relu/relecture.md`), fusion dans `content/sujets/dnb/`, `controle_sujets.py`, publication, essai n° 48 élargi.
-- **A10, reste de la 6e** : consigne `_travail/A10_6e/consigne_6e.md` ; lots P (P021 à P027, 42), G (G025 à G030, 36), M (B040, C032, D006, D009, D025, K042, L006, L037 ; 47). Ensuite : un relecteur par lot (`consigne_relecteur.md` avec la différence de la consigne 6e), fusion, statut, export, tests (`npx vitest run --maxWorkers=1 --minWorkers=1` : `npm test` manque de mémoire avec plusieurs processus), commit, publication, comparaison en ligne, 10 exercices par lot dans l'essai n° 49.
+- **A12 fait** : 8 examens blancs 2027 tirés d'annales, relus (`_travail/A12_annales/annales_2027/relu_1/`, `relu_2/`), en ligne (commit `f262c80`, 14 sujets en base).
+- **A10, reste de la 6e** : consigne `_travail/A10_6e/consigne_6e.md` ; lots P (P021 à P027, 42) et M (B040, C032, D006, D009, D025, K042, L006, L037 ; 47) rédigés, en relecture ; G (G025 à G030, 36) en rédaction. Ensuite : un relecteur par lot (`consigne_relecteur.md` avec la différence de la consigne 6e), fusion, statut, export, tests (`npx vitest run --maxWorkers=1 --minWorkers=1` : `npm test` manque de mémoire avec plusieurs processus), commit, publication, comparaison en ligne, 10 exercices par lot dans l'essai n° 49.
 
 Si un agent a été coupé : regarder ce qu'il a laissé dans son dossier, puis relancer en lui disant de reprendre.
 

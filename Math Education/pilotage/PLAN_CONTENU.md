@@ -66,7 +66,7 @@
 
 - [x] Lettre au ministère prête (`_travail/A12_annales/lettre_ministere.md`) ; réputée acceptée le 11/11 (plus bloquante)
 - [x] Notions qui sortent du programme : vérifiées (décision 17 ci-dessus)
-- [ ] Format « sujet » au format 2027 (automatismes puis problèmes)
+- [x] Format « sujet » au format 2027 (automatismes puis problèmes)
 - [x] Code des annales (avancé de la phase 2) : migration 0045, fonction `rendre-sujet`, chaîne du contenu, figure planisphère, écrans /annales et /sujet (épreuve chronométrée, mode guidé, corrigé, auto-évaluation, bilan), raccourci du Cartable dès la 3e
 - [x] 4 sujets « type brevet » d'après 2018, relus (3,3 % de questions bloquantes avant relecture), dans le contenu
 - [x] Annales visibles en ligne (11/11 : 0045 collée, 6 sujets publiés ; essai n° 48)
@@ -76,7 +76,8 @@
 - [ ] A10 : reste de la 6e, puis 4e, puis 5e
 - [x] A12, code : fait en phase 1 (voir plus haut)
 - [ ] A12 : domaine « pensée informatique » (Scratch)
-- [ ] A12 : 10 sujets « type brevet » au format 2027 (2 faits ; 11/11 : 8 en rédaction, tirés d'annales 2019 à 2026, `_travail/A12_annales/annales_2027/`), en variantes par exercice
+- [x] A12 : 10 sujets « type brevet » au format 2027 (11/11 : 8 tirés d'annales 2019 à 2026, relus, 1,6 % et 0 % de questions bloquantes avant relecture, en ligne)
+- [ ] A12 : variantes par exercice
 - [ ] Taille du texte à 14 px au moins
 
 ## Phase 3 : puis
@@ -92,7 +93,7 @@ En parallèle, à son rythme : le lycée (`PLAN_LYCEE.md`), puis l'épreuve anti
 
 ## Journal
 
-- 11/11/2026 : 0044 et 0045 collées ; « Voir autrement » (51 explications) et 6 sujets en ligne ; 3e complète, 2 302 exercices en ligne (A et G comparés en ligne : 8 184 saisies identiques) ; annales réputées autorisées, 8 examens blancs 2027 tirés d'annales en rédaction.
+- 11/11/2026 : 0044 et 0045 collées ; « Voir autrement » (51 explications) et 6 sujets en ligne ; 3e complète, 2 302 exercices en ligne (A et G comparés en ligne : 8 184 saisies identiques) ; annales réputées autorisées, 8 examens blancs 2027 tirés d'annales relus et en ligne (14 sujets) ; reste de la 6e en relecture.
 - 10/11/2026 : plan validé. Application installée sur le téléphone.
 - 10/11/2026 (soir) : lots F, J et mixte de 3e en ligne (2 194 exercices) ; pilote « Voir autrement » et 4 sujets type brevet fusionnés, en attente de 0044 et 0045 ; code des annales fait ; lots A, G1, G2 en rédaction.
 - 10/11/2026 : lot pilote A10 en ligne (2 044 exercices publiés). Trois lots de 3e en rédaction. Migration 0044 et verso « Voir autrement » codés. Lettre au ministère prête. Brevets 2027 et 2028 : ancien programme.
