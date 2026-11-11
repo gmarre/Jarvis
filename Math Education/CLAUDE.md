@@ -19,7 +19,7 @@ Application web d'apprentissage adaptatif des mathématiques, CP à Terminale à
 
 ## 2. État en bref (9 novembre 2026, détail dans `pilotage/ETAT.md`)
 
-- **Contenu :** 331 compétences, 2 427 exercices (6e et 3e complètes), 79 cartes mentales, 1 801 cartes défi, 478 super exercices, 14 sujets d'examen, tous `relu_agent`, recette à venir. Tout est publié et vérifié en base (11 novembre 2026).
+- **Contenu :** 331 compétences, 2 751 exercices (6e, 4e et 3e complètes), 79 cartes mentales, 1 801 cartes défi, 478 super exercices, 14 sujets d'examen, tous `relu_agent`, recette à venir. Tout est publié et vérifié en base (11 novembre 2026).
 - **Application :** React, Supabase, application Android par Capacitor (installée par câble) ; **rien n'est déployé ni sur les stores.** Progression écrite côté serveur (`corriger` v29, `rendre-super` v12, `rendre-sujet` v2, 10 novembre 2026 ; `accord-parental` v7).
 - **Cron** posé (rappels, rapport du dimanche, comptes refusés), secret géré par la base. Dernière migration appliquée : 0045 (11 novembre 2026). Bloc C : C1 à C9 et C12 clos ; C10 et C11 codés, en essai. **Refonte de l'accueil (`pilotage/PLAN_ACCUEIL.md`) codée, C13 à C20 clos le 9 novembre 2026** ; reste le test avec cinq enfants. **Lycée : `PLAN_LYCEE.md` validé, sprint L0b (application) en cours.**
 
