@@ -57,6 +57,48 @@
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs, Automatismes : « Multiplication comme addition itérée : 3 + 3 + 3 + 3 = 4 × 3. »"
   },
   {
+    "id": "EX-B049-D-03",
+    "skill_id": "B049",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : $(-7) \\times 3 = 7 \\times (-3)$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "À gauche, $(-7) \\times 3 = (-7) + (-7) + (-7) = -21$ : un seul facteur négatif, le produit est négatif.",
+      "À droite, $7 \\times (-3)$ additionne 7 termes égaux à $-3$ : $7 \\times (-3) = -21$. Un seul facteur négatif, le produit est négatif.",
+      "Les deux produits valent $-21$ : l'égalité est **vraie**. Le signe moins peut être porté par l'un ou l'autre facteur, le produit est le même.",
+      "Erreur à éviter : croire que l'un des deux produits vaut 21 ; avec un seul facteur négatif, le produit est toujours négatif."
+    ],
+    "hint": "Calcule chaque membre. Quel est le signe de chaque produit ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs, Automatismes : « Multiplication comme addition itérée : 3 + 3 + 3 + 3 = 4 × 3. »"
+  },
+  {
+    "id": "EX-B049-D-04",
+    "skill_id": "B049",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Observe cette suite de produits :\n\n$2 \\times (-9) = -18$ ; $1 \\times (-9) = -9$ ; $0 \\times (-9) = 0$.\n\nLe premier facteur diminue de 1 d'un produit au suivant. En prolongeant la régularité, que vaut $(-3) \\times (-9)$ ?",
+    "image": null,
+    "answer": {
+      "value": 27
+    },
+    "solution_steps": [
+      "D'un produit au suivant, le premier facteur diminue de 1 et le résultat augmente de 9 : $-18$, puis $-9$, puis 0.",
+      "En continuant : $(-1) \\times (-9) = 9$ ; $(-2) \\times (-9) = 18$ ; $(-3) \\times (-9) = 27$.",
+      "Donc $(-3) \\times (-9) = 27$ : deux facteurs négatifs donnent un produit **positif**, et sa distance à zéro est $3 \\times 9 = 27$.",
+      "Erreur à éviter : garder le signe moins et répondre $-27$ ; la régularité montre que les produits deviennent positifs après 0."
+    ],
+    "hint": "De combien le résultat augmente-t-il d'un produit au suivant ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Multiplier deux nombres relatifs : d'abord dans le cas où un seul des facteurs est négatif, puis, grâce à la distributivité, dans le cas où les deux facteurs sont négatifs. »"
+  },
+  {
     "id": "EX-B049-E-01",
     "skill_id": "B049",
     "level": "entrainement",
@@ -95,6 +137,71 @@
     ],
     "hint": "Les deux facteurs ont-ils le même signe ?",
     "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Multiplier deux nombres relatifs : d'abord dans le cas où un seul des facteurs est négatif, puis, grâce à la distributivité, dans le cas où les deux facteurs sont négatifs. »"
+  },
+  {
+    "id": "EX-B049-E-03",
+    "skill_id": "B049",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Lequel de ces produits a la plus grande valeur ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(-1{,}2) \\times (-2{,}5)$"
+      },
+      {
+        "key": "b",
+        "text": "$4 \\times (-0{,}9)$",
+        "misconception": "L'élève compare les distances à zéro : $4 \\times 0{,}9 = 3{,}6$ est la plus grande. Mais un seul facteur est négatif : le produit vaut $-3{,}6$, il est négatif."
+      },
+      {
+        "key": "c",
+        "text": "$0{,}5 \\times 1{,}6$",
+        "misconception": "L'élève croit que deux facteurs négatifs donnent un produit négatif : pour lui, seul ce produit de deux positifs, 0,8, peut être le plus grand. Or $(-1{,}2) \\times (-2{,}5) = 3$ est positif, et plus grand."
+      },
+      {
+        "key": "d",
+        "text": "$(-0{,}3) \\times (-9)$",
+        "misconception": "L'élève oublie la virgule et trouve $3 \\times 9 = 27$. Or $0{,}3 \\times 9 = 2{,}7$ : ce produit vaut 2,7, moins que 3."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Signes : a, deux facteurs négatifs, produit positif ; b, un seul facteur négatif, produit négatif ; c, deux facteurs positifs, produit positif ; d, deux facteurs négatifs, produit positif.",
+      "Valeurs : a, $1{,}2 \\times 2{,}5 = 3$ ; b, $-3{,}6$ ; c, $0{,}5 \\times 1{,}6 = 0{,}8$ ; d, $0{,}3 \\times 9 = 2{,}7$.",
+      "Le plus grand est 3 : la bonne réponse est a. Le produit b a la plus grande distance à zéro, mais il est négatif, donc plus petit que tous les autres."
+    ],
+    "hint": "Cherche d'abord le signe de chaque produit, puis compare les produits positifs.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Multiplier deux nombres relatifs : d'abord dans le cas où un seul des facteurs est négatif, puis, grâce à la distributivité, dans le cas où les deux facteurs sont négatifs. »"
+  },
+  {
+    "id": "EX-B049-E-04",
+    "skill_id": "B049",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Multiplie $-2{,}8$ par l'opposé de 1,5. Quel résultat obtiens-tu ?",
+    "image": null,
+    "answer": {
+      "value": 4.2,
+      "accepted": [
+        "4,20"
+      ]
+    },
+    "solution_steps": [
+      "L'opposé de 1,5 est $-1{,}5$. Le calcul est $(-2{,}8) \\times (-1{,}5)$.",
+      "Distance à zéro : $2{,}8 \\times 1{,}5 = 4{,}2$ (car $28 \\times 15 = 420$, et il y a deux chiffres après la virgule dans les facteurs).",
+      "Signe : deux facteurs négatifs, le produit est positif. $(-2{,}8) \\times (-1{,}5) = 4{,}2$.",
+      "Erreur à éviter : répondre $-4{,}2$ en pensant que « deux négatifs donnent un négatif » ; c'est la règle de la somme, pas celle du produit."
+    ],
+    "hint": "Écris d'abord l'opposé de 1,5, puis cherche le signe du produit.",
+    "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Multiplier deux nombres relatifs : d'abord dans le cas où un seul des facteurs est négatif, puis, grâce à la distributivité, dans le cas où les deux facteurs sont négatifs. »"
   },
@@ -160,6 +267,78 @@
       "C'est pour cela que le produit de deux nombres négatifs est positif. La bonne réponse est c."
     ],
     "hint": "Que vaut $4 + (-4)$ ? Et un nombre multiplié par 0 ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Multiplier deux nombres relatifs : d'abord dans le cas où un seul des facteurs est négatif, puis, grâce à la distributivité, dans le cas où les deux facteurs sont négatifs. »"
+  },
+  {
+    "id": "EX-B049-M-03",
+    "skill_id": "B049",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Depuis ce matin, la température baisse régulièrement : sa variation est de $-1{,}5$ °C par heure. À midi, le thermomètre du collège indique $-2$ °C. On compte le temps à partir de midi : 9 h, trois heures plus tôt, correspond à $-3$ h. Calcule d'abord la variation de température entre midi et 9 h, en multipliant ce nombre d'heures par la variation par heure, puis ajoute-la à la température de midi. Quelle température faisait-il à 9 h ?",
+    "image": null,
+    "answer": {
+      "value": 2.5,
+      "unit": "°C",
+      "accepted": [
+        "2,5 °C",
+        "2,5°C",
+        "+2,5",
+        "+2,5 °C",
+        "2,5 degrés",
+        "2,50",
+        "2,50 °C"
+      ]
+    },
+    "solution_steps": [
+      "Variation entre midi et 9 h : $(-3) \\times (-1{,}5)$. Deux facteurs négatifs : le produit est positif. $3 \\times 1{,}5 = 4{,}5$, donc $(-3) \\times (-1{,}5) = 4{,}5$.",
+      "Température à 9 h : $-2 + 4{,}5 = 2{,}5$. Il faisait **2,5 °C** à 9 h.",
+      "Contrôle : de 9 h à midi, la température varie de $3 \\times (-1{,}5) = -4{,}5$ °C, et $2{,}5 + (-4{,}5) = -2$ : on retrouve la température de midi. Plus tôt dans la matinée, il faisait plus chaud, ce qui est logique puisque la température baisse.",
+      "Erreur à éviter : appliquer au produit la règle de la somme, « deux négatifs donnent un négatif », trouver $-4{,}5$, puis $-2 + (-4{,}5) = -6{,}5$ °C ; il ferait alors plus froid avant midi, alors que la température baisse depuis le matin."
+    ],
+    "hint": "Si la température baisse quand le temps avance, que fait-elle quand on remonte le temps ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Multiplier deux nombres relatifs : d'abord dans le cas où un seul des facteurs est négatif, puis, grâce à la distributivité, dans le cas où les deux facteurs sont négatifs. »"
+  },
+  {
+    "id": "EX-B049-M-04",
+    "skill_id": "B049",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "On sait que $2{,}4 \\times 3{,}5 = 8{,}4$. Sans poser de multiplication, que vaut $(-2{,}4) \\times (-35)$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$-84$",
+        "misconception": "L'élève voit bien que 35 est 10 fois plus grand que 3,5, mais applique la règle de la somme : pour lui, deux nombres négatifs donnent un résultat négatif. Or deux facteurs de même signe donnent un produit positif."
+      },
+      {
+        "key": "b",
+        "text": "$8{,}4$",
+        "misconception": "L'élève trouve le bon signe, mais ne voit pas que 35 est 10 fois plus grand que 3,5 : le produit est 10 fois plus grand que 8,4."
+      },
+      {
+        "key": "c",
+        "text": "$-8{,}4$",
+        "misconception": "L'élève recopie le produit donné en ajoutant un signe moins : il oublie que 35 = 3,5 × 10, et il se trompe de signe."
+      },
+      {
+        "key": "d",
+        "text": "$84$"
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Signe : $-2{,}4$ et $-35$ sont tous les deux négatifs, le produit est positif.",
+      "Distance à zéro : $2{,}4 \\times 35$. Or $35 = 3{,}5 \\times 10$, donc $2{,}4 \\times 35 = 2{,}4 \\times 3{,}5 \\times 10 = 8{,}4 \\times 10 = 84$.",
+      "Donc $(-2{,}4) \\times (-35) = 84$. La bonne réponse est d."
+    ],
+    "hint": "Compare 35 et 3,5. Puis cherche le signe du produit.",
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Multiplier deux nombres relatifs : d'abord dans le cas où un seul des facteurs est négatif, puis, grâce à la distributivité, dans le cas où les deux facteurs sont négatifs. »"

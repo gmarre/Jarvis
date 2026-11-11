@@ -58,6 +58,69 @@
     "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
   },
   {
+    "id": "EX-B022-D-03",
+    "skill_id": "B022",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : $11^{4} \\times 11 = 11^{5}$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$11^{4}$ est un produit de 4 facteurs égaux à 11. Le 11 écrit seul est un facteur de plus : il s'écrit $11^{1}$.",
+      "En tout, il y a 4 + 1 = 5 facteurs égaux à 11 : $11^{4} \\times 11 = 11^{5}$.",
+      "L'égalité est **vraie**.",
+      "Erreur à éviter : croire que le 11 seul ne compte pas, ou multiplier les exposants (4 × 1 = 4) ; dans les deux cas, on trouve $11^{4}$, avec un facteur 11 de moins."
+    ],
+    "hint": "Combien de facteurs 11 y a-t-il en tout ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
+  },
+  {
+    "id": "EX-B022-D-04",
+    "skill_id": "B022",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quel produit est égal à $3^{8}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$3^{4} \\times 3^{2}$",
+        "misconception": "L'élève découpe 8 en 4 × 2 et croit qu'il faut multiplier les exposants. Or $3^{4} \\times 3^{2}$ compte 4 + 2 = 6 facteurs 3 : c'est $3^{6}$."
+      },
+      {
+        "key": "b",
+        "text": "$3^{4} + 3^{4}$",
+        "misconception": "L'élève découpe bien 8 en 4 + 4, mais additionne les puissances au lieu de les multiplier. Or $3^{4} + 3^{4} = 81 + 81 = 162$, alors que $3^{8} = 6\\,561$."
+      },
+      {
+        "key": "c",
+        "text": "$3^{8} \\times 3$",
+        "misconception": "L'élève croit qu'un 3 écrit seul ne compte pas. Or c'est un facteur 3 de plus : $3^{8} \\times 3 = 3^{9}$."
+      },
+      {
+        "key": "d",
+        "text": "$3^{5} \\times 3^{3}$"
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Un produit de puissances de 3 met bout à bout des facteurs 3 : on ajoute les exposants.",
+      "a : 4 + 2 = 6 facteurs, c'est $3^{6}$. c : 8 + 1 = 9 facteurs, c'est $3^{9}$. d : 5 + 3 = 8 facteurs, c'est $3^{8}$.",
+      "b n'est pas un produit mais une somme : $3^{4} + 3^{4} = 81 + 81 = 162$, loin de $3^{8} = 6\\,561$.",
+      "La bonne réponse est d."
+    ],
+    "hint": "Pour chaque proposition, compte les facteurs 3.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
+  },
+  {
     "id": "EX-B022-E-01",
     "skill_id": "B022",
     "level": "entrainement",
@@ -100,6 +163,73 @@
     "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
   },
   {
+    "id": "EX-B022-E-03",
+    "skill_id": "B022",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Écris d'abord $0{,}1^{2} \\times 0{,}1^{4}$ comme une seule puissance de 0,1. Quelle est l'écriture décimale de ce produit ?",
+    "image": null,
+    "answer": {
+      "value": 1e-06,
+      "accepted": [
+        "0,000 001",
+        "0,000001"
+      ]
+    },
+    "solution_steps": [
+      "$0{,}1^{2} \\times 0{,}1^{4}$ compte 2 + 4 = 6 facteurs égaux à 0,1 : c'est $0{,}1^{6}$.",
+      "Multiplier par 0,1, c'est diviser par 10 : chaque facteur 0,1 fait reculer le chiffre 1 d'un rang vers la droite.",
+      "$0{,}1^{6} = 0{,}000\\,001$ : six chiffres après la virgule, le dernier est 1.",
+      "Erreur à éviter : multiplier les exposants, 2 × 4 = 8, et écrire 0,000 000 01, qui est $0{,}1^{8}$ : deux rangs de trop."
+    ],
+    "hint": "Combien de facteurs 0,1 y a-t-il en tout ? Que fait chaque multiplication par 0,1 ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
+  },
+  {
+    "id": "EX-B022-E-04",
+    "skill_id": "B022",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Une seule de ces expressions peut s'écrire comme une puissance de 6. Laquelle ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$6^{2} + 6^{3}$",
+        "misconception": "L'élève ajoute les exposants alors que les puissances sont additionnées : $6^{2} + 6^{3} = 36 + 216 = 252$, qui n'est pas $6^{5} = 7\\,776$. La règle ne vaut que pour un produit."
+      },
+      {
+        "key": "b",
+        "text": "$6^{2} \\times 6^{3}$"
+      },
+      {
+        "key": "c",
+        "text": "$2^{6} \\times 6^{2}$",
+        "misconception": "L'élève voit les chiffres 2 et 6 dans les deux puissances et croit pouvoir les regrouper. Or les nombres répétés sont différents : $2^{6} \\times 6^{2} = 64 \\times 36 = 2\\,304$, qui n'est pas une puissance de 6."
+      },
+      {
+        "key": "d",
+        "text": "$3^{6} \\times 3^{6}$",
+        "misconception": "L'élève additionne les nombres répétés, 3 + 3 = 6. Or le nombre répété reste 3 : $3^{6} \\times 3^{6} = 3^{12}$, un nombre impair, qui n'est pas une puissance de 6."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On n'ajoute les exposants que dans un **produit** de puissances d'un **même** nombre.",
+      "b : $6^{2} \\times 6^{3}$ est un produit de 2 + 3 = 5 facteurs 6 : c'est $6^{5} = 7\\,776$.",
+      "a s'écrit avec les mêmes puissances que b, mais c'est une somme : $6^{2} + 6^{3} = 36 + 216 = 252$. c mélange les nombres 2 et 6 : $2^{6} \\times 6^{2} = 64 \\times 36 = 2\\,304$. d compte douze facteurs 3 : c'est $3^{12}$.",
+      "Ni 252, ni 2 304, ni $3^{12}$ ne sont des puissances de 6 ($6^{3} = 216$, $6^{4} = 1\\,296$, $6^{5} = 7\\,776$, et $3^{12}$ est impair). La bonne réponse est b."
+    ],
+    "hint": "Pour chaque expression, regarde l'opération et le nombre répété.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
+  },
+  {
     "id": "EX-B022-M-01",
     "skill_id": "B022",
     "level": "maitrise",
@@ -138,6 +268,55 @@
     ],
     "hint": "Combien de facteurs 6 y a-t-il déjà, sans compter 6ⁿ ?",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
+  },
+  {
+    "id": "EX-B022-M-03",
+    "skill_id": "B022",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une culture compte $2^{7}$ bactéries à 8 h. Leur nombre double toutes les 20 minutes. Calcule d'abord le nombre de doublements entre 8 h et 10 h, puis écris le nombre de bactéries à 10 h comme une puissance de 2. Combien y a-t-il de bactéries à 10 h ?",
+    "image": null,
+    "answer": {
+      "value": 8192,
+      "accepted": [
+        "8 192",
+        "8192 bactéries",
+        "8 192 bactéries",
+        "2^13"
+      ]
+    },
+    "solution_steps": [
+      "Une heure compte 3 périodes de 20 minutes (3 × 20 = 60 min). De 8 h à 10 h, il y en a 2 × 3 = 6 : il y a 6 doublements.",
+      "Doubler, c'est multiplier par 2. Six doublements multiplient le nombre de bactéries par $2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 = 2^{6}$.",
+      "À 10 h : $2^{7} \\times 2^{6} = 2^{13}$, car il y a 7 + 6 = 13 facteurs 2.",
+      "$2^{10} = 1\\,024$ et $2^{13} = 2^{10} \\times 2^{3} = 1\\,024 \\times 8 = 8\\,192$. Il y a **8 192 bactéries** à 10 h.",
+      "Erreur à éviter : compter un doublement par heure, soit $2^{7} \\times 2^{2} = 2^{9} = 512$ ; ou multiplier les exposants, 7 × 6 = 42."
+    ],
+    "hint": "Combien de périodes de 20 minutes y a-t-il en 2 heures ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
+  },
+  {
+    "id": "EX-B022-M-04",
+    "skill_id": "B022",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le produit $4^{3} \\times 2^{10}$ s'écrit $2^{n}$. Que vaut n ?",
+    "image": null,
+    "answer": {
+      "value": 16
+    },
+    "solution_steps": [
+      "4 = 2 × 2 = $2^{2}$. Donc $4^{3} = 4 \\times 4 \\times 4 = 2^{2} \\times 2^{2} \\times 2^{2}$.",
+      "$2^{2} \\times 2^{2} \\times 2^{2}$ compte 2 + 2 + 2 = 6 facteurs 2 : $4^{3} = 2^{6}$.",
+      "Puis $2^{6} \\times 2^{10} = 2^{16}$, car 6 + 10 = 16 facteurs 2. Donc n = 16.",
+      "Erreur à éviter : ajouter les exposants sans changer la base, 3 + 10 = 13 ; or $4^{3}$ compte trois facteurs 4, c'est-à-dire six facteurs 2."
+    ],
+    "hint": "Écris d'abord 4 comme une puissance de 2.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
   }

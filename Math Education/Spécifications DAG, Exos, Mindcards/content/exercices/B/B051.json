@@ -58,6 +58,48 @@
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Utiliser le vocabulaire (somme, quotient, etc.) à partir d'un enchainement d'opérations dans un programme de calcul et inversement. »"
   },
   {
+    "id": "EX-B051-D-03",
+    "skill_id": "B051",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Calcule $-10 - 14 \\div (-2)$.",
+    "image": null,
+    "answer": {
+      "value": -3
+    },
+    "solution_steps": [
+      "La division est prioritaire : $14 \\div (-2) = -7$ (signes contraires, quotient négatif).",
+      "Il reste $-10 - (-7)$. Soustraire un nombre, c'est ajouter son opposé : $-10 - (-7) = -10 + 7$.",
+      "$-10 + 7 = -3$ : signes contraires, on soustrait les distances à zéro, 10 − 7 = 3, et on garde le signe de $-10$.",
+      "Erreur à éviter : calculer de gauche à droite, $(-10 - 14) \\div (-2) = (-24) \\div (-2) = 12$ ; la division passe avant la soustraction."
+    ],
+    "hint": "Quelle opération est prioritaire ? Que devient ensuite la soustraction d'un nombre négatif ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Savoir calculer un enchainement d'opérations avec des nombres relatifs. »"
+  },
+  {
+    "id": "EX-B051-D-04",
+    "skill_id": "B051",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : $(-2) - 3 \\times 4 = -20$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La multiplication est prioritaire : $3 \\times 4 = 12$.",
+      "Il reste $(-2) - 12 = -2 + (-12) = -14$.",
+      "Le résultat est $-14$, pas $-20$ : l'affirmation est **fausse**.",
+      "Le nombre $-20$ vient d'un calcul de gauche à droite : $(-2) - 3 = -5$, puis $(-5) \\times 4 = -20$. Sans parenthèses, la multiplication passe avant la soustraction."
+    ],
+    "hint": "Quelle opération faut-il effectuer en premier ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Savoir calculer un enchainement d'opérations avec des nombres relatifs. »"
+  },
+  {
     "id": "EX-B051-E-01",
     "skill_id": "B051",
     "level": "entrainement",
@@ -94,6 +136,69 @@
     ],
     "hint": "Compte les facteurs négatifs.",
     "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Savoir calculer un enchainement d'opérations avec des nombres relatifs. »"
+  },
+  {
+    "id": "EX-B051-E-03",
+    "skill_id": "B051",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Laquelle de ces expressions vaut $-6$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(-4 + 10) \\div (-5)$",
+        "misconception": "L'élève ne tient pas compte des parenthèses et divise d'abord 10 par $-5$, ce qui donne $-4 + (-2) = -6$. Or les parenthèses passent avant : $6 \\div (-5) = -1{,}2$."
+      },
+      {
+        "key": "b",
+        "text": "$-4 + 10 \\div (-5)$"
+      },
+      {
+        "key": "c",
+        "text": "$-4 - 10 \\div (-5)$",
+        "misconception": "L'élève trouve bien $10 \\div (-5) = -2$, mais écrit $-4 - (-2) = -6$. Or soustraire $-2$, c'est ajouter 2 : $-4 + 2 = -2$."
+      },
+      {
+        "key": "d",
+        "text": "$4 + 10 \\div (-5)$",
+        "misconception": "L'élève trouve $10 \\div (-5) = -2$, puis ajoute les distances à zéro en gardant le signe moins : $4 + (-2) = -6$. Or 4 et $-2$ sont de signes contraires : $4 + (-2) = 2$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "a : parenthèses d'abord, $-4 + 10 = 6$, puis $6 \\div (-5) = -1{,}2$.",
+      "b : la division est prioritaire, $10 \\div (-5) = -2$, puis $-4 + (-2) = -6$.",
+      "c : $-4 - (-2) = -4 + 2 = -2$. d : $4 + (-2) = 2$.",
+      "Seule l'expression b vaut $-6$. La bonne réponse est b."
+    ],
+    "hint": "Pour chaque expression, repère ce qui est prioritaire, puis calcule pas à pas.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Savoir calculer un enchainement d'opérations avec des nombres relatifs. »"
+  },
+  {
+    "id": "EX-B051-E-04",
+    "skill_id": "B051",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calcule $(-21 + 5) \\div (-6 + 2)$.",
+    "image": null,
+    "answer": {
+      "value": 4
+    },
+    "solution_steps": [
+      "Parenthèses d'abord : $-21 + 5 = -16$ et $-6 + 2 = -4$.",
+      "Puis le quotient : $(-16) \\div (-4) = 4$, positif car les deux nombres sont négatifs.",
+      "Le résultat est 4. Vérification : $(-4) \\times 4 = -16$.",
+      "Erreur à éviter : trouver $-4$ en appliquant au quotient la règle de la somme (« deux négatifs donnent un négatif ») ; deux nombres de même signe ont un quotient positif."
+    ],
+    "hint": "Calcule le contenu de chaque parenthèse, puis le quotient.",
+    "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Savoir calculer un enchainement d'opérations avec des nombres relatifs. »"
   },
@@ -151,6 +256,55 @@
     ],
     "hint": "Quelle opération effectue-t-on en dernier ?",
     "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Utiliser le vocabulaire (somme, quotient, etc.) à partir d'un enchainement d'opérations dans un programme de calcul et inversement. »"
+  },
+  {
+    "id": "EX-B051-M-03",
+    "skill_id": "B051",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans l'immeuble de Yanis, les niveaux sont repérés par des nombres relatifs : 0 est le rez-de-chaussée, et les parkings sont aux niveaux négatifs. Yanis prend l'ascenseur au niveau $-1$. L'ascenseur monte de 8 niveaux, puis fait 3 descentes de 3 niveaux chacune. Écris d'abord le trajet en une seule expression, puis calcule-la. À quel niveau Yanis arrive-t-il ?",
+    "image": null,
+    "answer": {
+      "value": -2,
+      "accepted": [
+        "niveau -2",
+        "au niveau -2",
+        "le niveau -2"
+      ]
+    },
+    "solution_steps": [
+      "Chaque descente fait varier le niveau de $-3$ ; trois descentes : $3 \\times (-3)$.",
+      "Expression du trajet : $-1 + 8 + 3 \\times (-3)$.",
+      "La multiplication est prioritaire : $3 \\times (-3) = -9$. Puis de gauche à droite : $-1 + 8 = 7$, et $7 + (-9) = -2$.",
+      "Yanis arrive au niveau **$-2$**, au deuxième sous-sol.",
+      "Erreur à éviter : calculer de gauche à droite, $(-1 + 8 + 3) \\times (-3) = -30$ ; la multiplication ne porte que sur le 3 qui la précède."
+    ],
+    "hint": "Une descente de 3 niveaux fait varier le niveau de −3.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Savoir calculer un enchainement d'opérations avec des nombres relatifs. »"
+  },
+  {
+    "id": "EX-B051-M-04",
+    "skill_id": "B051",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Calcule le quotient de la différence de $-8$ et 12 par le produit de $-1$ et 4.",
+    "image": null,
+    "answer": {
+      "value": 5
+    },
+    "solution_steps": [
+      "La différence de $-8$ et 12 est $-8 - 12$ ; le produit de $-1$ et 4 est $(-1) \\times 4$.",
+      "Le quotient de la première par le second s'écrit $(-8 - 12) \\div ((-1) \\times 4)$ : les parenthèses disent que la différence et le produit se calculent d'abord.",
+      "$-8 - 12 = -8 + (-12) = -20$ et $(-1) \\times 4 = -4$.",
+      "$(-20) \\div (-4) = 5$, positif car les deux nombres sont négatifs. Le résultat est 5.",
+      "Erreur à éviter : écrire $-8 - 12 \\div (-1) \\times 4$ sans parenthèses ; on calcule alors $12 \\div (-1) = -12$, puis $(-12) \\times 4 = -48$, et $-8 - (-48) = 40$ : ce n'est plus un quotient, mais une différence."
+    ],
+    "hint": "Écris d'abord l'expression : la différence et le produit se calculent avant le quotient, il faut des parenthèses.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Utiliser le vocabulaire (somme, quotient, etc.) à partir d'un enchainement d'opérations dans un programme de calcul et inversement. »"
   }

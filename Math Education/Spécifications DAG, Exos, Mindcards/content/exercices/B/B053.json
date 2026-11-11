@@ -68,6 +68,48 @@
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
   },
   {
+    "id": "EX-B053-D-03",
+    "skill_id": "B053",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : $22^{3} = 2^{3} \\times 11^{3}$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "22 = 2 × 11. Donc $22^{3} = 22 \\times 22 \\times 22 = (2 \\times 11) \\times (2 \\times 11) \\times (2 \\times 11)$.",
+      "On range les facteurs : $(2 \\times 2 \\times 2) \\times (11 \\times 11 \\times 11) = 2^{3} \\times 11^{3}$.",
+      "L'égalité est **vraie** : la règle se lit dans les deux sens, $2^{3} \\times 11^{3} = (2 \\times 11)^{3} = 22^{3}$.",
+      "Contrôle : $2^{3} \\times 11^{3} = 8 \\times 1\\,331 = 10\\,648$, et $22^{3} = 484 \\times 22 = 10\\,648$."
+    ],
+    "hint": "Écris 22 comme un produit de deux nombres, puis écris $22^{3}$ sous forme développée.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
+  },
+  {
+    "id": "EX-B053-D-04",
+    "skill_id": "B053",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Quel nombre positif faut-il écrire dans la case pour obtenir l'égalité $8^{5} \\times \\square^{5} = 72^{5}$ ?",
+    "image": null,
+    "answer": {
+      "value": 9
+    },
+    "solution_steps": [
+      "$8^{5} \\times \\square^{5}$ compte cinq facteurs 8 et cinq fois le nombre de la case. On les regroupe en cinq paires « 8 × le nombre de la case », qui donnent une puissance d'exposant 5.",
+      "Pour obtenir $72^{5}$, chaque paire doit valoir 72 : on cherche le nombre qui, multiplié par 8, donne 72.",
+      "Or $8 \\times 9 = 72$ : le nombre de la case est 9. Vérification : $8^{5} \\times 9^{5} = (8 \\times 9)^{5} = 72^{5}$.",
+      "Erreur à éviter : soustraire, 72 − 8 = 64 ; les paires se forment par multiplication, pas par addition."
+    ],
+    "hint": "Avec des exposants égaux, on regroupe les facteurs par paires : que doit valoir chaque paire ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
+  },
+  {
     "id": "EX-B053-E-01",
     "skill_id": "B053",
     "level": "entrainement",
@@ -110,6 +152,73 @@
     ],
     "hint": "Écris les six facteurs, puis regroupe-les par paires : combien de facteurs 14 obtiens-tu ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
+  },
+  {
+    "id": "EX-B053-E-03",
+    "skill_id": "B053",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quelle est la valeur de $(-5)^{3} \\times 6^{3}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$-27\\,000$"
+      },
+      {
+        "key": "b",
+        "text": "$27\\,000$",
+        "misconception": "L'élève regroupe bien les paires, $(-5) \\times 6 = -30$, mais croit qu'une puissance de $-30$ est toujours positive. Or $(-30)^{3}$ compte trois facteurs négatifs : le produit est négatif."
+      },
+      {
+        "key": "c",
+        "text": "$729\\,000\\,000$",
+        "misconception": "L'élève ajoute les exposants (3 + 3 = 6) et calcule $(-30)^{6}$. Or les six facteurs ne forment que trois paires : l'exposant reste 3."
+      },
+      {
+        "key": "d",
+        "text": "$1$",
+        "misconception": "L'élève additionne les nombres au lieu de les multiplier : $-5 + 6 = 1$, et $1^{3} = 1$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Les deux puissances ont le même exposant 3 : on regroupe les facteurs par paires, $(-5)^{3} \\times 6^{3} = ((-5) \\times 6)^{3}$.",
+      "$(-5) \\times 6 = -30$ : signes contraires, produit négatif. Il reste $(-30)^{3} = (-30) \\times (-30) \\times (-30)$.",
+      "$(-30) \\times (-30) = 900$, puis $900 \\times (-30) = -27\\,000$. La bonne réponse est a.",
+      "Contrôle : $(-5)^{3} = -125$ et $6^{3} = 216$ ; $(-125) \\times 216 = -27\\,000$."
+    ],
+    "hint": "Regroupe chaque facteur −5 avec un facteur 6. Combien de facteurs négatifs reste-t-il ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
+  },
+  {
+    "id": "EX-B053-E-04",
+    "skill_id": "B053",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Les trois puissances du produit $2^{4} \\times 3^{4} \\times 5^{4}$ ont le même exposant. Regroupe-les d'abord en une seule puissance. Sans calculatrice, quelle est la valeur de ce produit ?",
+    "image": null,
+    "answer": {
+      "value": 810000,
+      "accepted": [
+        "810 000"
+      ]
+    },
+    "solution_steps": [
+      "Chaque puissance compte quatre facteurs. On forme quatre groupes « un 2, un 3 et un 5 » : $2^{4} \\times 3^{4} \\times 5^{4} = (2 \\times 3 \\times 5)^{4}$.",
+      "$2 \\times 3 \\times 5 = 30$, donc le produit vaut $30^{4}$.",
+      "$30^{2} = 900$, et $30^{4} = 30^{2} \\times 30^{2} = 900 \\times 900 = 810\\,000$.",
+      "Contrôle : $2^{4} = 16$, $3^{4} = 81$, $5^{4} = 625$ ; $16 \\times 625 = 10\\,000$ et $10\\,000 \\times 81 = 810\\,000$.",
+      "Erreur à éviter : ajouter les exposants et écrire $30^{12}$ ; l'exposant reste 4."
+    ],
+    "hint": "Les trois puissances ont le même exposant : regroupe un 2, un 3 et un 5 à chaque fois.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
   },
@@ -173,6 +282,56 @@
       "Contrôle : $2^{5} \\times 3^{4} = 32 \\times 81 = 2\\,592$ et $2 \\times 6^{4} = 2 \\times 1\\,296 = 2\\,592$. La bonne réponse est b."
     ],
     "hint": "Combien de paires « un 2 et un 3 » peux-tu former ? Que reste-t-il ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
+  },
+  {
+    "id": "EX-B053-M-03",
+    "skill_id": "B053",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Sur la chaîne vidéo du club sciences, le nombre de vidéos est multiplié par 4 chaque année, et le nombre de vues de chaque vidéo est multiplié par 5 chaque année. Le nombre total de vues est le nombre de vidéos multiplié par le nombre de vues d'une vidéo. Écris d'abord, sous forme de puissances, par quoi chacun de ces deux nombres est multiplié en 3 ans, puis regroupe. Par combien le nombre total de vues est-il multiplié en 3 ans ?",
+    "image": null,
+    "answer": {
+      "value": 8000,
+      "accepted": [
+        "8 000",
+        "par 8 000",
+        "par 8000",
+        "8 000 fois",
+        "8000 fois"
+      ]
+    },
+    "solution_steps": [
+      "En 3 ans, le nombre de vidéos est multiplié par $4 \\times 4 \\times 4 = 4^{3}$, et le nombre de vues de chaque vidéo par $5 \\times 5 \\times 5 = 5^{3}$.",
+      "Le nombre total de vues est donc multiplié par $4^{3} \\times 5^{3}$.",
+      "Même exposant : on regroupe par paires, $4^{3} \\times 5^{3} = (4 \\times 5)^{3} = 20^{3}$.",
+      "$20^{3} = 20 \\times 20 \\times 20 = 8\\,000$. Le nombre total de vues est multiplié par **8 000**.",
+      "Erreur à éviter : ajouter 4 et 5, puis calculer $9^{3} = 729$ ; les deux nombres se multiplient, ils ne s'ajoutent pas."
+    ],
+    "hint": "En 3 ans, le nombre de vidéos est multiplié par 4, puis par 4, puis par 4.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
+  },
+  {
+    "id": "EX-B053-M-04",
+    "skill_id": "B053",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Trouve le nombre entier n tel que $2^{n} \\times 5^{n} = 10\\,000\\,000$.",
+    "image": null,
+    "answer": {
+      "value": 7
+    },
+    "solution_steps": [
+      "$2^{n}$ et $5^{n}$ ont le même exposant n : on regroupe les facteurs par paires, $2^{n} \\times 5^{n} = (2 \\times 5)^{n} = 10^{n}$.",
+      "$10\\,000\\,000$ s'écrit avec un 1 suivi de 7 zéros : c'est $10^{7}$.",
+      "Donc $10^{n} = 10^{7}$, et n = 7. Vérification : $2^{7} \\times 5^{7} = 128 \\times 78\\,125 = 10\\,000\\,000$.",
+      "Erreur à éviter : ajouter les exposants, croire que $2^{n} \\times 5^{n} = 10^{n + n}$, et chercher n = 3,5, qui n'est pas entier."
+    ],
+    "hint": "Regroupe chaque 2 avec un 5 : quelle puissance obtiens-tu ?",
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"

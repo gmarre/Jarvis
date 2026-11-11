@@ -58,6 +58,51 @@
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs, Automatismes : « Compléter des multiplications à trou : 5 × ... = 3 ; faire le lien entre multiplication et division. »"
   },
   {
+    "id": "EX-B050-D-03",
+    "skill_id": "B050",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : $(-24) \\div 4$ et $(-24) \\div (-4)$ ont la même valeur.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$(-24) \\div 4 = -6$, car $4 \\times (-6) = -24$ : signes contraires, quotient négatif.",
+      "$(-24) \\div (-4) = 6$, car $(-4) \\times 6 = -24$ : même signe, quotient positif.",
+      "Les deux quotients ont la même distance à zéro, 6, mais des signes contraires : $-6$ et 6 sont opposés. L'affirmation est **fausse**.",
+      "Erreur à éviter : ne diviser que les distances à zéro (24 ÷ 4 = 6) sans s'occuper des signes, et conclure que les deux quotients sont égaux."
+    ],
+    "hint": "Pour chaque quotient, cherche le nombre qui, multiplié par le diviseur, donne −24.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
+  },
+  {
+    "id": "EX-B050-D-04",
+    "skill_id": "B050",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Quelle est la moitié de $-7{,}4$ ?",
+    "image": null,
+    "answer": {
+      "value": -3.7,
+      "accepted": [
+        "-3,70"
+      ]
+    },
+    "solution_steps": [
+      "La moitié de $-7{,}4$ est le quotient $(-7{,}4) \\div 2$.",
+      "Distance à zéro : $7{,}4 \\div 2 = 3{,}7$. Signe : $-7{,}4$ est négatif et 2 est positif, le quotient est négatif.",
+      "La moitié de $-7{,}4$ est $-3{,}7$. Vérification : $(-3{,}7) + (-3{,}7) = -7{,}4$.",
+      "Erreur à éviter : répondre 3,7 en oubliant le signe ; la moitié d'un nombre négatif est négative."
+    ],
+    "hint": "Prendre la moitié d'un nombre, c'est le diviser par 2.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
+  },
+  {
     "id": "EX-B050-E-01",
     "skill_id": "B050",
     "level": "entrainement",
@@ -94,6 +139,72 @@
     ],
     "hint": "Quel nombre faut-il multiplier par $-7$ pour obtenir $-56$ ?",
     "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
+  },
+  {
+    "id": "EX-B050-E-03",
+    "skill_id": "B050",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On divise un nombre négatif par un autre nombre, différent de zéro. Le quotient est négatif. Que peut-on dire de cet autre nombre ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il est négatif.",
+        "misconception": "L'élève applique la règle de la somme : « négatif avec négatif donne négatif ». Or le quotient de deux nombres négatifs est positif."
+      },
+      {
+        "key": "b",
+        "text": "Il peut être positif ou négatif, selon les nombres.",
+        "misconception": "L'élève croit que le signe du quotient dépend des distances à zéro. Or il ne dépend que des signes : même signe, quotient positif ; signes contraires, quotient négatif."
+      },
+      {
+        "key": "c",
+        "text": "On ne peut rien dire : on ne divise pas par un nombre négatif.",
+        "misconception": "L'élève croit qu'on ne peut pas diviser par un nombre négatif. Or seule la division par zéro est impossible : $(-6) \\div (-2) = 3$."
+      },
+      {
+        "key": "d",
+        "text": "Il est positif."
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le quotient de deux nombres suit la même règle des signes que le produit : même signe, quotient positif ; signes contraires, quotient négatif.",
+      "Ici, le nombre divisé est négatif et le quotient est négatif : les deux nombres sont de signes contraires.",
+      "L'autre nombre est donc **positif**. Exemple : $(-6) \\div 2 = -3$, alors que $(-6) \\div (-2) = 3$. La bonne réponse est d."
+    ],
+    "hint": "Rappelle-toi la règle des signes du produit : la division suit la même règle.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
+  },
+  {
+    "id": "EX-B050-E-04",
+    "skill_id": "B050",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calcule $(-6{,}3) \\div 7 \\div (-3)$.",
+    "image": null,
+    "answer": {
+      "value": 0.3,
+      "accepted": [
+        "0,30"
+      ]
+    },
+    "solution_steps": [
+      "Les deux divisions ont la même priorité : on calcule de gauche à droite.",
+      "$(-6{,}3) \\div 7 = -0{,}9$ : signes contraires, quotient négatif, et $6{,}3 \\div 7 = 0{,}9$.",
+      "$(-0{,}9) \\div (-3) = 0{,}3$ : même signe, quotient positif, et $0{,}9 \\div 3 = 0{,}3$.",
+      "Le résultat est 0,3. Vérification : $(-3) \\times 0{,}3 = -0{,}9$, puis $7 \\times (-0{,}9) = -6{,}3$.",
+      "Erreur à éviter : répondre $-0{,}3$ en gardant le signe moins de la première division ; le second quotient, de deux nombres négatifs, est positif."
+    ],
+    "hint": "Les divisions se font de gauche à droite. Cherche le signe à chaque étape.",
+    "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
   },
@@ -152,6 +263,79 @@
     ],
     "hint": "Pour chaque calcul, cherche le facteur manquant de la multiplication à trou.",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
+  },
+  {
+    "id": "EX-B050-M-03",
+    "skill_id": "B050",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le compte de l'atelier cuisine du collège affiche 15,30 €. L'atelier achète pour 44,70 € d'ingrédients : le solde du compte devient négatif. Les 6 élèves de l'atelier se partagent ce solde à parts égales, et le trésorier note la part de chacun par un nombre relatif. Calcule d'abord le nouveau solde, puis la part de chaque élève. Quelle est la part de chaque élève, en euros ?",
+    "image": null,
+    "answer": {
+      "value": -4.9,
+      "unit": "€",
+      "accepted": [
+        "-4,90",
+        "-4,90 €",
+        "-4,9 €",
+        "-4,90 euros",
+        "-4,9 euros",
+        "-4 € 90"
+      ]
+    },
+    "solution_steps": [
+      "Nouveau solde : $15{,}30 + (-44{,}70)$. Les deux nombres sont de signes contraires : on soustrait les distances à zéro, $44{,}70 - 15{,}30 = 29{,}40$, et on garde le signe du nombre le plus loin de zéro. Le solde est de $-29{,}40$ €.",
+      "Part de chaque élève : $(-29{,}40) \\div 6$. Distance à zéro : $29{,}4 \\div 6 = 4{,}9$. Signes contraires : le quotient est négatif.",
+      "Chaque part vaut **$-4{,}90$ €** : chaque élève doit 4,90 € au compte de l'atelier.",
+      "Vérification : $6 \\times (-4{,}90) = -29{,}40$.",
+      "Erreur à éviter : partager seulement le prix des ingrédients, $(-44{,}70) \\div 6 = -7{,}45$, en oubliant les 15,30 € qui étaient sur le compte."
+    ],
+    "hint": "Le solde est d'abord positif, puis on lui ajoute un nombre négatif. Partage ensuite ce solde en 6.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
+  },
+  {
+    "id": "EX-B050-M-04",
+    "skill_id": "B050",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Lequel de ces quotients n'est pas égal à $-3{,}5$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(-14) \\div (-4)$"
+      },
+      {
+        "key": "b",
+        "text": "$14 \\div (-4)$",
+        "misconception": "L'élève croit que le quotient d'un nombre positif par un nombre négatif est positif. Or les deux nombres sont de signes contraires : $14 \\div (-4) = -3{,}5$."
+      },
+      {
+        "key": "c",
+        "text": "$(-24{,}5) \\div 7$",
+        "misconception": "L'élève oublie la virgule et trouve $245 \\div 7 = 35$. Or $7 \\times 3{,}5 = 24{,}5$, donc $(-24{,}5) \\div 7 = -3{,}5$."
+      },
+      {
+        "key": "d",
+        "text": "$(-7) \\div 2$",
+        "misconception": "L'élève croit qu'on ne peut pas diviser 7 par 2 sans reste. Or le quotient décimal existe : $7 \\div 2 = 3{,}5$, donc $(-7) \\div 2 = -3{,}5$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "b : signes contraires, quotient négatif, et $14 \\div 4 = 3{,}5$ : $14 \\div (-4) = -3{,}5$.",
+      "c : signes contraires, et $24{,}5 \\div 7 = 3{,}5$ : $-3{,}5$. d : signes contraires, et $7 \\div 2 = 3{,}5$ : $-3{,}5$.",
+      "a : $-14$ et $-4$ sont de même signe, le quotient est positif : $(-14) \\div (-4) = 3{,}5$, l'opposé de $-3{,}5$.",
+      "Le quotient qui n'est pas égal à $-3{,}5$ est a."
+    ],
+    "hint": "Pour chaque quotient, cherche d'abord le signe, puis la distance à zéro.",
+    "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
   }
