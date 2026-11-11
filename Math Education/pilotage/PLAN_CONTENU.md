@@ -56,7 +56,7 @@
 ### A7, A8, pédagogies (« Voir autrement »)
 
 - [x] Schémas, validateur, publication, fusion (`merge_autrement.py`)
-- [ ] Migration 0044 écrite et testée (`supabase/migrations/0044_voir_autrement.sql`) : **à coller par Gauthier**
+- [x] Migration 0044 écrite, testée, collée par Gauthier (11/11)
 - [x] Figure en barres (méthode de Singapour)
 - [x] Verso « Voir autrement » dans les cartes de la leçon (10/11 : deux colonnes sur ordinateur, « La règle » et « Autrement » au téléphone, « Cherche d'abord » en tête de partie ; visible dès que le contenu existe)
 - [x] Pilote Fractions écrit, relu (5,8 % d'explications bloquantes avant relecture, toutes corrigées), fusionné : 51 explications sur les 6 cartes du domaine C, 47 exercices et 35 cartes défi étiquetés
@@ -83,7 +83,7 @@
 
 ## Phase 3 : puis
 
-- [ ] A8 : « Voir autrement » sur les 79 leçons
+- [ ] A8 : « Voir autrement » sur les 79 leçons (6 faites, domaine C ; 11/11 : lot 2, domaines E et F, 13 cartes, en rédaction dans `_travail/A8_pedagogies/lot2_EF/`)
 - [ ] A11 : un devoir blanc par chapitre (barème, corrigé)
 - [ ] A12 : banque d'exercices tirés des annales 2018 à 2026
 - [ ] Go : « Cherche d'abord » avant la leçon, séances mélangées
