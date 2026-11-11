@@ -95,8 +95,8 @@ describe('domaines et chapitres', () => {
   it('resume le contenu d un chapitre et les notions acquises', () => {
     const progress: ProgressMap = { C034: { ...emptyProgress('C034'), status: 'mastered', niveau: 4 } }
     const r = resumeDuChapitre(RATIONNELS, progress)
-    expect(r).toMatchObject({ notions: 7, acquises: 1, exercices: 42, defis: 40, grands: 7 })
-    expect(texteDuContenu(r)).toBe('7 notions · 42 exercices · 40 défis · 7 grands problèmes')
+    expect(r).toMatchObject({ notions: 7, acquises: 1, exercices: 84, defis: 40, grands: 7 })
+    expect(texteDuContenu(r)).toBe('7 notions · 84 exercices · 40 défis · 7 grands problèmes')
     expect(texteDuContenu(r, ['carte défi', 'cartes défi'])).toContain('40 cartes défi')
     // Une partie vide n'est pas ecrite.
     expect(texteDuContenu({ notions: 1, acquises: 0, exercices: 0, defis: 0, grands: 0 })).toBe('1 notion')

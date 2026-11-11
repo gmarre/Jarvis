@@ -62,6 +62,54 @@
     "programme_ref": "Cycle 4, 4e : simplifier une fraction."
   },
   {
+    "id": "EX-C007-D-03",
+    "skill_id": "C007",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "12 est pair et 21 est impair. Tom affirme qu'on peut quand même simplifier la fraction $\\frac{12}{21}$.\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Pour simplifier, il suffit de trouver un nombre autre que 1 qui divise **à la fois** le numérateur et le dénominateur. Ce nombre n'est pas forcément 2.",
+      "12 et 21 sont tous les deux dans la table de 3 : $12 = 4 \\times 3$ et $21 = 7 \\times 3$.",
+      "On divise le numérateur et le dénominateur par 3 : $\\frac{12}{21} = \\frac{4}{7}$. Tom a **raison**.",
+      "La parité dit seulement qu'on ne peut pas simplifier par 2, car 21 n'est pas divisible par 2. Elle ne dit rien des autres diviseurs."
+    ],
+    "hint": "Ne regarde pas seulement la table de 2 : cherche une autre table qui contient 12 et 21.",
+    "estimated_duration_s": 60,
+    "programme_ref": "Cycle 4, 4e : simplifier une fraction.",
+    "review_status": "relu_agent"
+  },
+  {
+    "id": "EX-C007-D-04",
+    "skill_id": "C007",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Un jeu de 52 cartes contient 12 figures : les valets, les dames et les rois.\n\nQuelle fraction des cartes du jeu sont des figures ? Écris-la simplifiée au maximum, sous la forme numérateur/dénominateur.",
+    "image": null,
+    "answer": {
+      "value": "3/13",
+      "accepted": [
+        "3 / 13",
+        "trois treiziemes",
+        "3 treiziemes",
+        "trois treizieme"
+      ]
+    },
+    "solution_steps": [
+      "Il y a 12 figures sur 52 cartes : la fraction des cartes qui sont des figures est $\\frac{12}{52}$.",
+      "12 et 52 sont tous les deux dans la table de 4 : $12 = 4 \\times 3$ et $52 = 4 \\times 13$.",
+      "On divise le numérateur et le dénominateur par 4 : $\\frac{12}{52} = \\frac{3}{13}$. On peut aussi diviser deux fois par 2 : $\\frac{12}{52} = \\frac{6}{26} = \\frac{3}{13}$.",
+      "3 et 13 n'ont plus de diviseur commun autre que 1 : la simplification est terminée. Les figures sont les $\\frac{3}{13}$ des cartes du jeu."
+    ],
+    "hint": "Écris d'abord la fraction des cartes qui sont des figures, puis cherche une table qui contient ses deux nombres.",
+    "estimated_duration_s": 75,
+    "programme_ref": "Cycle 4, 4e : simplifier une fraction.",
+    "review_status": "relu_agent"
+  },
+  {
     "id": "EX-C007-E-01",
     "skill_id": "C007",
     "level": "entrainement",
@@ -110,6 +158,68 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 4e : simplifier une fraction."
+  },
+  {
+    "id": "EX-C007-E-03",
+    "skill_id": "C007",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Une seule de ces fractions peut se simplifier. Laquelle ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{25}{36}$",
+        "misconception": "L'élève voit que 36 est dans beaucoup de tables (2, 3, 4, 6, 9) et croit qu'on peut simplifier. Mais 25 n'est que dans la table de 5, et 36 n'est pas divisible par 5 : aucun diviseur commun autre que 1."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{39}{57}$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{16}{27}$",
+        "misconception": "L'élève voit que 16 et 27 sont chacun dans une table (celle de 4, celle de 9) et croit que cela suffit. Il faut un même nombre qui divise les deux : les diviseurs de 27 (3, 9, 27) ne divisent pas 16."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Pour simplifier, il faut un nombre autre que 1 qui divise **à la fois** le numérateur et le dénominateur.",
+      "$\\frac{39}{57}$ : $3 + 9 = 12$ et $5 + 7 = 12$ sont des multiples de 3, donc 39 et 57 sont divisibles par 3. $39 = 3 \\times 13$ et $57 = 3 \\times 19$, donc $\\frac{39}{57} = \\frac{13}{19}$.",
+      "$\\frac{25}{36}$ : les diviseurs de 25 autres que 1 sont 5 et 25, et 36 n'est pas divisible par 5. On ne peut pas simplifier.",
+      "$\\frac{16}{27}$ : les diviseurs de 27 autres que 1 sont 3, 9 et 27, et aucun ne divise 16. On ne peut pas simplifier.",
+      "La bonne réponse est b."
+    ],
+    "hint": "Pour chaque fraction, cherche un même nombre qui divise le haut et le bas ; pense aux critères de divisibilité.",
+    "estimated_duration_s": 90,
+    "programme_ref": "Cycle 4, 4e : simplifier une fraction.",
+    "review_status": "relu_agent"
+  },
+  {
+    "id": "EX-C007-E-04",
+    "skill_id": "C007",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Lou a simplifié une fraction en divisant son numérateur et son dénominateur par 6. Elle a obtenu $\\frac{7}{11}$.\n\nQuel était le dénominateur de la fraction de départ ?",
+    "image": null,
+    "answer": {
+      "value": 66,
+      "accepted": []
+    },
+    "solution_steps": [
+      "Simplifier par 6, c'est diviser le numérateur et le dénominateur par 6. Pour retrouver la fraction de départ, on fait l'opération contraire : on multiplie les deux par 6.",
+      "Numérateur de départ : $7 \\times 6 = 42$. Dénominateur de départ : $11 \\times 6 = 66$.",
+      "La fraction de départ était $\\frac{42}{66}$ : son dénominateur est **66**.",
+      "Vérification : 42 et 66 sont dans la table de 6, et $42 \\div 6 = 7$, $66 \\div 6 = 11$.",
+      "Erreur à éviter : répondre 11, le dénominateur après la simplification, ou $11 + 6 = 17$ : simplifier, c'est diviser, pas soustraire."
+    ],
+    "hint": "Quelle opération défait une division par 6 ?",
+    "estimated_duration_s": 90,
+    "programme_ref": "Cycle 4, 4e : simplifier une fraction.",
+    "review_status": "relu_agent"
   },
   {
     "id": "EX-C007-M-01",
@@ -194,5 +304,54 @@
     "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 4e : simplifier une fraction."
+  },
+  {
+    "id": "EX-C007-M-03",
+    "skill_id": "C007",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "La playlist de Maé compte 96 chansons : 33 sont en français, 23 en espagnol, et les autres en anglais.\n\nCalcule d'abord le nombre de chansons en anglais. Quelle fraction des chansons de la playlist est en anglais ? Écris-la simplifiée au maximum, sous la forme numérateur/dénominateur.",
+    "image": null,
+    "answer": {
+      "value": "5/12",
+      "accepted": [
+        "5 / 12",
+        "cinq douziemes",
+        "5 douziemes",
+        "cinq douzieme"
+      ]
+    },
+    "solution_steps": [
+      "Chansons en français ou en espagnol : $33 + 23 = 56$. Chansons en anglais : $96 - 56 = 40$.",
+      "La fraction des chansons en anglais est $\\frac{40}{96}$.",
+      "40 et 96 sont dans la table de 8 : $40 = 8 \\times 5$ et $96 = 8 \\times 12$. Donc $\\frac{40}{96} = \\frac{5}{12}$.",
+      "5 et 12 n'ont plus de diviseur commun autre que 1. Les chansons en anglais sont les $\\frac{5}{12}$ de la playlist.",
+      "On peut aussi simplifier en plusieurs fois, par 2 trois fois de suite : $\\frac{40}{96} = \\frac{20}{48} = \\frac{10}{24} = \\frac{5}{12}$."
+    ],
+    "hint": "Combien de chansons ne sont ni en français ni en espagnol ?",
+    "estimated_duration_s": 150,
+    "programme_ref": "Cycle 4, 4e : simplifier une fraction.",
+    "review_status": "relu_agent"
+  },
+  {
+    "id": "EX-C007-M-04",
+    "skill_id": "C007",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Lina affirme : « Si le numérateur et le dénominateur d'une fraction ont chacun un chiffre 0, on peut barrer ces deux 0 sans changer la valeur de la fraction. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Barrer le 0 à la fin d'un nombre, c'est le diviser par 10. Quand le numérateur et le dénominateur **se terminent** tous les deux par 0, barrer les deux 0, c'est les diviser tous les deux par 10 : $\\frac{120}{180} = \\frac{12}{18}$, la valeur ne change pas.",
+      "Mais un 0 placé ailleurs ne correspond à aucune division. Avec $\\frac{108}{180}$, barrer les deux 0 donne $\\frac{18}{18}$, qui vaut 1.",
+      "Or $\\frac{108}{180}$ ne vaut pas 1, puisque 108 et 180 sont différents. En divisant par 4, puis par 9 : $\\frac{108}{180} = \\frac{27}{45} = \\frac{3}{5}$.",
+      "Un seul exemple qui ne marche pas suffit à montrer qu'une règle est fausse : l'affirmation de Lina est **fausse**."
+    ],
+    "hint": "Essaie avec une fraction dont le 0 n'est pas à la même place en haut et en bas.",
+    "estimated_duration_s": 120,
+    "programme_ref": "Cycle 4, 4e : simplifier une fraction.",
+    "review_status": "relu_agent"
   }
 ]

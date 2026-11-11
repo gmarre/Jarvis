@@ -92,6 +92,51 @@
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Nombres rationnels : « Calculer la valeur d'expressions comportant plusieurs opérations avec des fractions. »"
   },
   {
+    "id": "EX-C036-D-03",
+    "skill_id": "C036",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Calcule $\\frac{9}{5} \\div \\frac{3}{10} \\times \\frac{4}{3}$.",
+    "image": null,
+    "answer": {
+      "value": 8,
+      "accepted": [
+        "8/1"
+      ]
+    },
+    "solution_steps": [
+      "Il n'y a qu'une division et une multiplication : elles ont la même priorité, on calcule **de gauche à droite**.",
+      "D'abord la division : $\\frac{9}{5} \\div \\frac{3}{10} = \\frac{9}{5} \\times \\frac{10}{3} = \\frac{90}{15} = 6$.",
+      "Puis la multiplication : $6 \\times \\frac{4}{3} = \\frac{24}{3} = 8$. Le résultat est **8**.",
+      "Erreur à éviter : commencer par la multiplication. On calculerait $\\frac{3}{10} \\times \\frac{4}{3} = \\frac{12}{30} = \\frac{2}{5}$, puis $\\frac{9}{5} \\div \\frac{2}{5} = \\frac{9}{5} \\times \\frac{5}{2} = \\frac{9}{2}$ : un autre nombre."
+    ],
+    "hint": "La multiplication et la division ont la même priorité : dans quel ordre les fait-on ?",
+    "estimated_duration_s": 75,
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Nombres rationnels : « Calculer la valeur d'expressions comportant plusieurs opérations avec des fractions. »",
+    "review_status": "relu_agent"
+  },
+  {
+    "id": "EX-C036-D-04",
+    "skill_id": "C036",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : $\\frac{13}{14} - \\frac{3}{7} \\div 3 = \\frac{11}{14}$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La division passe avant la soustraction : on calcule d'abord $\\frac{3}{7} \\div 3$.",
+      "Diviser par 3, c'est multiplier par $\\frac{1}{3}$ : $\\frac{3}{7} \\times \\frac{1}{3} = \\frac{3}{21} = \\frac{1}{7}$, soit $\\frac{2}{14}$.",
+      "Puis la soustraction, au dénominateur 14 : $\\frac{13}{14} - \\frac{2}{14} = \\frac{11}{14}$. L'égalité est **vraie**.",
+      "Erreur à éviter : calculer de gauche à droite, $\\frac{13}{14} - \\frac{6}{14} = \\frac{7}{14}$, puis $\\frac{7}{14} \\div 3 = \\frac{7}{42} = \\frac{1}{6}$ : on trouverait un autre nombre."
+    ],
+    "hint": "Quelle opération passe en premier : la soustraction ou la division ?",
+    "estimated_duration_s": 60,
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Nombres rationnels : « Calculer la valeur d'expressions comportant plusieurs opérations avec des fractions. »",
+    "review_status": "relu_agent"
+  },
+  {
     "id": "EX-C036-E-01",
     "skill_id": "C036",
     "level": "entrainement",
@@ -147,6 +192,69 @@
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Nombres rationnels : « Calculer la valeur d'expressions comportant plusieurs opérations avec des fractions. »"
   },
   {
+    "id": "EX-C036-E-03",
+    "skill_id": "C036",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Voici un programme de calcul : choisir un nombre, le multiplier par $\\frac{2}{3}$, soustraire 1 au résultat, puis diviser par $-\\frac{1}{4}$.\n\nQuel nombre obtient-on en choisissant $-\\frac{3}{4}$ au départ ?",
+    "image": null,
+    "answer": {
+      "value": 6,
+      "accepted": [
+        "+6",
+        "6/1"
+      ]
+    },
+    "solution_steps": [
+      "On multiplie par $\\frac{2}{3}$ : $\\left(-\\frac{3}{4}\\right) \\times \\frac{2}{3} = -\\frac{6}{12} = -\\frac{1}{2}$.",
+      "On soustrait 1 : $-\\frac{1}{2} - 1 = -\\frac{1}{2} - \\frac{2}{2} = -\\frac{3}{2}$.",
+      "On divise par $-\\frac{1}{4}$, c'est-à-dire qu'on multiplie par son inverse, $-4$ : $\\left(-\\frac{3}{2}\\right) \\times (-4) = \\frac{12}{2} = 6$. Deux nombres négatifs : le résultat est positif.",
+      "On obtient **6**. En une seule ligne, le calcul s'écrit $\\left(\\left(-\\frac{3}{4}\\right) \\times \\frac{2}{3} - 1\\right) \\div \\left(-\\frac{1}{4}\\right)$ : les parenthèses gardent l'ordre du programme.",
+      "Erreur à éviter : écrire $\\left(-\\frac{3}{4}\\right) \\times \\frac{2}{3} - 1 \\div \\left(-\\frac{1}{4}\\right)$ sans les grandes parenthèses. La division passerait avant la soustraction : $-\\frac{1}{2} - (-4) = -\\frac{1}{2} + 4 = \\frac{7}{2}$."
+    ],
+    "hint": "Fais les étapes du programme dans l'ordre, une par une, en gardant les signes.",
+    "estimated_duration_s": 120,
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Nombres rationnels : « Calculer la valeur d'expressions comportant plusieurs opérations avec des fractions. »",
+    "review_status": "relu_agent"
+  },
+  {
+    "id": "EX-C036-E-04",
+    "skill_id": "C036",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On veut que le calcul $\\frac{1}{2} + \\frac{1}{4} \\times \\frac{2}{3}$ soit égal à $\\frac{1}{2}$, en ajoutant des parenthèses si besoin.\n\nQuelle écriture convient ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{1}{2} + \\left(\\frac{1}{4} \\times \\frac{2}{3}\\right)$",
+        "misconception": "Ces parenthèses entourent la multiplication, qui se calcule déjà en premier : elles ne changent rien. Le calcul vaut $\\frac{1}{2} + \\frac{1}{6} = \\frac{2}{3}$."
+      },
+      {
+        "key": "b",
+        "text": "$\\left(\\frac{1}{2} + \\frac{1}{4}\\right) \\times \\frac{2}{3}$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Aucune parenthèse : le calcul vaut déjà $\\frac{1}{2}$",
+        "misconception": "L'élève calcule de gauche à droite, $\\frac{3}{4} \\times \\frac{2}{3} = \\frac{1}{2}$, sans respecter la priorité de la multiplication. Sans parenthèses, le calcul vaut $\\frac{2}{3}$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Sans parenthèses, la multiplication passe d'abord : $\\frac{1}{4} \\times \\frac{2}{3} = \\frac{2}{12} = \\frac{1}{6}$, puis $\\frac{1}{2} + \\frac{1}{6} = \\frac{3}{6} + \\frac{1}{6} = \\frac{4}{6} = \\frac{2}{3}$. Ce n'est pas $\\frac{1}{2}$.",
+      "Avec les parenthèses de b, l'addition passe d'abord : $\\frac{1}{2} + \\frac{1}{4} = \\frac{3}{4}$, puis $\\frac{3}{4} \\times \\frac{2}{3} = \\frac{6}{12} = \\frac{1}{2}$. La bonne réponse est b.",
+      "Les parenthèses de a entourent la multiplication, qui est déjà prioritaire : elles ne changent pas le résultat, $\\frac{2}{3}$."
+    ],
+    "hint": "Calcule le résultat sans parenthèses, puis avec chaque écriture proposée.",
+    "estimated_duration_s": 120,
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Nombres rationnels : « Calculer la valeur d'expressions comportant plusieurs opérations avec des fractions. »",
+    "review_status": "relu_agent"
+  },
+  {
     "id": "EX-C036-M-01",
     "skill_id": "C036",
     "level": "maitrise",
@@ -191,5 +299,78 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Nombres rationnels : « Calculer la valeur d'expressions comportant plusieurs opérations avec des fractions. »"
+  },
+  {
+    "id": "EX-C036-M-03",
+    "skill_id": "C036",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Pour le goûter, Emma a une bouteille qui contient $\\frac{3}{4}$ L de jus. Elle en boit $\\frac{1}{3}$ L, puis elle partage le reste en parts égales dans 5 gobelets.\n\nQuelle quantité de jus, en litres, chaque gobelet contient-il ? Écris ta réponse sous la forme numérateur/dénominateur.",
+    "image": null,
+    "answer": {
+      "value": "1/12",
+      "accepted": [
+        "1 / 12",
+        "2/24",
+        "3/36",
+        "4/48",
+        "5/60",
+        "un douzieme",
+        "1 douzieme",
+        "1/12 L",
+        "1/12 litre",
+        "5/60 L",
+        "un douzieme de litre"
+      ]
+    },
+    "solution_steps": [
+      "Le calcul s'écrit $\\left(\\frac{3}{4} - \\frac{1}{3}\\right) \\div 5$ : les parenthèses, car on partage le **reste**.",
+      "Le reste : $\\frac{3}{4} - \\frac{1}{3} = \\frac{9}{12} - \\frac{4}{12} = \\frac{5}{12}$ L.",
+      "Partager en 5, c'est diviser par 5, donc multiplier par $\\frac{1}{5}$ : $\\frac{5}{12} \\times \\frac{1}{5} = \\frac{5}{60} = \\frac{1}{12}$ L.",
+      "Chaque gobelet contient $\\frac{1}{12}$ L de jus. Contrôle : $5 \\times \\frac{1}{12} + \\frac{1}{3} = \\frac{5}{12} + \\frac{4}{12} = \\frac{9}{12} = \\frac{3}{4}$ L.",
+      "Erreur à éviter : écrire $\\frac{3}{4} - \\frac{1}{3} \\div 5$ sans parenthèses. On ne diviserait que ce qu'Emma a bu, et l'on trouverait $\\frac{3}{4} - \\frac{1}{15} = \\frac{45}{60} - \\frac{4}{60} = \\frac{41}{60}$."
+    ],
+    "hint": "Quelle quantité de jus reste-t-il après qu'Emma a bu ?",
+    "estimated_duration_s": 150,
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Nombres rationnels : « Calculer la valeur d'expressions comportant plusieurs opérations avec des fractions. »",
+    "review_status": "relu_agent"
+  },
+  {
+    "id": "EX-C036-M-04",
+    "skill_id": "C036",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Calcule le produit de $\\frac{4}{9}$ par la somme de $\\frac{1}{2}$ et de $\\frac{1}{4}$.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{17}{36}$",
+        "misconception": "L'élève oublie les parenthèses : $\\frac{4}{9} \\times \\frac{1}{2} + \\frac{1}{4} = \\frac{2}{9} + \\frac{1}{4} = \\frac{17}{36}$. Il multiplie seulement $\\frac{1}{2}$, pas la somme."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{4}{27}$",
+        "misconception": "L'élève additionne les numérateurs et les dénominateurs : $\\frac{1 + 1}{2 + 4} = \\frac{2}{6} = \\frac{1}{3}$, puis $\\frac{4}{9} \\times \\frac{1}{3} = \\frac{4}{27}$. Pour additionner, il faut un dénominateur commun."
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{1}{3}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "« Le produit de $\\frac{4}{9}$ par la somme… » : la somme se calcule d'abord, on l'écrit entre parenthèses : $\\frac{4}{9} \\times \\left(\\frac{1}{2} + \\frac{1}{4}\\right)$.",
+      "La somme, au dénominateur commun 4 : $\\frac{2}{4} + \\frac{1}{4} = \\frac{3}{4}$.",
+      "Le produit : $\\frac{4}{9} \\times \\frac{3}{4} = \\frac{12}{36} = \\frac{1}{3}$. La bonne réponse est c.",
+      "Sans les parenthèses, $\\frac{4}{9} \\times \\frac{1}{2} + \\frac{1}{4} = \\frac{2}{9} + \\frac{1}{4} = \\frac{8}{36} + \\frac{9}{36} = \\frac{17}{36}$ : c'est un autre calcul, la somme d'un produit et d'une fraction."
+    ],
+    "hint": "Écris le calcul avec des parenthèses avant de calculer.",
+    "estimated_duration_s": 120,
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Nombres rationnels : « Calculer la valeur d'expressions comportant plusieurs opérations avec des fractions. »",
+    "review_status": "relu_agent"
   }
 ]
