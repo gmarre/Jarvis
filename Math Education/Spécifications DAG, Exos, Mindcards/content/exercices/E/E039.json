@@ -67,6 +67,70 @@
     "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
   },
   {
+    "id": "EX-E039-D-03",
+    "skill_id": "E039",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Lou affirme : « 40 % de 55 et 55 % de 40, c'est le même nombre. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "40 % de 55 : $55 \\times 0{,}4 = 22$. Avec les repères : 10 % de 55, c'est 5,5, et 40 %, c'est $4 \\times 5{,}5 = 22$.",
+      "55 % de 40 : $40 \\times 0{,}55 = 22$. Avec les repères : 10 % de 40, c'est 4 ; 50 %, c'est $5 \\times 4$ ; 5 %, c'est la moitié de 4, soit 2 ; en tout, $5 \\times 4 + 2 = 22$.",
+      "Les deux calculs donnent 22 : Lou a **raison**.",
+      "Ce n'est pas un hasard : 40 % de 55, c'est $55 \\times 40 \\div 100$, et 55 % de 40, c'est $40 \\times 55 \\div 100$ ; dans les deux cas, on multiplie 40 par 55, puis on divise par 100."
+    ],
+    "hint": "Calcule chacun des deux nombres, par exemple en passant par 10 %.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
+  },
+  {
+    "id": "EX-E039-D-04",
+    "skill_id": "E039",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Cette semaine, le CDI a prêté 26 romans, 21 bandes dessinées et 23 documentaires. Quel pourcentage des prêts de la semaine sont des bandes dessinées ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "30 %",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "21 %",
+        "misconception": "L'élève prend le nombre de bandes dessinées pour un pourcentage : 21 % voudrait dire 21 prêts sur 100, or il n'y a que 70 prêts."
+      },
+      {
+        "key": "c",
+        "text": "environ 333 %",
+        "misconception": "L'élève divise le total par la part ($70 \\div 21$, environ 3,33) au lieu de diviser la part par le total."
+      },
+      {
+        "key": "d",
+        "text": "environ 43 %",
+        "misconception": "L'élève compare les bandes dessinées aux autres prêts seulement ($21 \\div 49 = \\frac{3}{7}$, environ 0,43) au lieu de les comparer à tous les prêts."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On connaît la part (21 bandes dessinées) ; le total est à calculer : 26 + 21 + 23 = 70 prêts.",
+      "On divise la part par le total : $\\frac{21}{70} = \\frac{3}{10}$ (on divise par 7), et $\\frac{3}{10} = 0{,}3$.",
+      "$0{,}3 = \\frac{30}{100}$ : les bandes dessinées font **30 %** des prêts. Bonne réponse : a.",
+      "Contrôle : 10 % de 70, c'est 7, et 30 %, c'est $3 \\times 7 = 21$."
+    ],
+    "hint": "Combien de livres le CDI a-t-il prêtés en tout ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
+  },
+  {
     "id": "EX-E039-E-01",
     "skill_id": "E039",
     "level": "entrainement",
@@ -108,6 +172,52 @@
     ],
     "hint": "Quelle taille joue le rôle des 100 % ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
+  },
+  {
+    "id": "EX-E039-E-03",
+    "skill_id": "E039",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un paquet de céréales de 750 g contient 0,12 kg de sucre. Quel pourcentage de la masse du paquet le sucre représente-t-il ?",
+    "image": null,
+    "answer": {
+      "value": 16,
+      "unit": "%",
+      "accepted": [
+        "16 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Pour diviser la part par le total, les deux masses doivent être dans la même unité : 0,12 kg = 120 g.",
+      "La part de sucre est $\\frac{120}{750}$. On simplifie : $\\frac{120}{750} = \\frac{12}{75} = \\frac{4}{25} = \\frac{16}{100}$.",
+      "$\\frac{16}{100}$ : le sucre représente **16 %** de la masse du paquet.",
+      "Contrôle : 16 % de 750 g, c'est $750 \\times 0{,}16 = 120$ g. Erreur à éviter : diviser 0,12 par 750 sans convertir ; on trouve 0,00016, soit 0,016 %, beaucoup trop peu pour 120 g de sucre dans 750 g."
+    ],
+    "hint": "Les deux masses sont-elles dans la même unité ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
+  },
+  {
+    "id": "EX-E039-E-04",
+    "skill_id": "E039",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Au collège des Tilleuls, 40 % des 350 élèves viennent en bus. Au collège du Port, 30 % des 480 élèves viennent en bus.\n\nSacha affirme : « Plus d'élèves viennent en bus aux Tilleuls, puisque 40 % est plus grand que 30 %. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Aux Tilleuls : 40 % de 350, c'est $350 \\times 0{,}4 = 140$ élèves.",
+      "Au Port : 30 % de 480, c'est $480 \\times 0{,}3 = 144$ élèves.",
+      "144 est plus grand que 140 : plus d'élèves viennent en bus au Port. Sacha a **tort**.",
+      "Un pourcentage plus grand ne donne pas forcément plus d'élèves : les deux pourcentages ne portent pas sur le même total (350 élèves et 480 élèves)."
+    ],
+    "hint": "Calcule le nombre d'élèves qui viennent en bus dans chaque collège.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
   },
@@ -175,6 +285,74 @@
       "Contrôle : 10 % de 150, c'est 15 ; 20 %, c'est 30 ; donc 120 % de 150 font $150 + 30 = 180$. Enlever 20 % de 180 donne 144, pas 150 : les 20 % ne se calculent pas sur le même nombre."
     ],
     "hint": "Quel nombre vaut 100 % : 180, ou le nombre cherché ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
+  },
+  {
+    "id": "EX-E039-M-03",
+    "skill_id": "E039",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le collège de Malo compte 600 élèves ; 30 % d'entre eux sont inscrits à l'association sportive, et 40 % des inscrits y font du handball. Calcule d'abord le nombre d'élèves qui font du handball. Quel pourcentage des élèves du collège font du handball à l'association sportive ?",
+    "image": null,
+    "answer": {
+      "value": 12,
+      "unit": "%",
+      "accepted": [
+        "12 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Inscrits à l'association sportive : 30 % de 600, c'est $600 \\times 0{,}3 = 180$ élèves.",
+      "Handball : 40 % des inscrits, c'est 40 % de 180, soit $180 \\times 0{,}4 = 72$ élèves.",
+      "Pourcentage des élèves du collège : $72 \\div 600 = 0{,}12 = \\frac{12}{100}$, soit **12 %**.",
+      "Erreur à éviter : répondre 40 % ; ce pourcentage est calculé sur les 180 inscrits, pas sur les 600 élèves du collège. Additionner 30 % et 40 % (70 %) n'a pas de sens non plus."
+    ],
+    "hint": "Sur quel total chaque pourcentage est-il calculé ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
+  },
+  {
+    "id": "EX-E039-M-04",
+    "skill_id": "E039",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Le club d'échecs du collège compte 20 membres, dont 25 % de filles. Ensuite, 5 filles s'inscrivent au club. Quel est le pourcentage de filles dans le club, après ces inscriptions ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "30 %",
+        "misconception": "L'élève ajoute 5 % pour 5 filles : 5 filles ne feraient 5 % que d'un club de 100 membres."
+      },
+      {
+        "key": "b",
+        "text": "50 %",
+        "misconception": "L'élève compte bien 10 filles, mais les rapporte aux 20 membres de départ ; le club compte 25 membres après les inscriptions."
+      },
+      {
+        "key": "c",
+        "text": "20 %",
+        "misconception": "L'élève rapporte les 5 filles du départ aux 25 membres, en oubliant les filles qui viennent de s'inscrire."
+      },
+      {
+        "key": "d",
+        "text": "40 %",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Au départ, 25 % de 20 membres, c'est le quart de 20 : 5 filles.",
+      "Après les inscriptions : 5 + 5 = 10 filles, et 20 + 5 = 25 membres. Le total a changé.",
+      "$\\frac{10}{25} = \\frac{40}{100}$ (on multiplie par 4) : il y a **40 %** de filles. Bonne réponse : d.",
+      "On n'ajoute pas des filles à un pourcentage : on revient aux nombres de filles et de membres, puis on divise la part par le nouveau total."
+    ],
+    "hint": "Combien y a-t-il de filles et de membres après les inscriptions ?",
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"

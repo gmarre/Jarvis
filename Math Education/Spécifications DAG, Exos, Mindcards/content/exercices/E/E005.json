@@ -65,6 +65,70 @@
     "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
   },
   {
+    "id": "EX-E005-D-03",
+    "skill_id": "E005",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Au rayon vrac, le prix du riz est proportionnel à sa masse : 3 kg coûtent 5,70 €. Pour trouver le prix x de 8 kg, Ana écrit l'égalité $\\frac{x}{8} = \\frac{5{,}70}{3}$ et trouve 15,20 €. A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "L'égalité d'Ana compare le prix à la masse des deux côtés, dans le même ordre : le prix de 8 kg sur 8, et le prix de 3 kg sur 3. Elle est bien écrite.",
+      "Elle donne $3x = 5{,}70 \\times 8 = 45{,}6$, donc $x = 45{,}6 \\div 3 = 15{,}2$.",
+      "Par le passage par l'unité : 1 kg coûte $5{,}70 \\div 3 = 1{,}90$ €, et $1{,}90 \\times 8 = 15{,}20$ €. Les deux méthodes donnent 15,20 € : Ana a **raison**.",
+      "Contrôle : 8 kg, c'est un peu moins que 3 fois 3 kg ; 15,20 € est un peu moins que $3 \\times 5{,}70 = 17{,}10$ €."
+    ],
+    "hint": "Vérifie d'abord que l'égalité range les grandeurs dans le même ordre des deux côtés, puis refais le calcul.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
+  },
+  {
+    "id": "EX-E005-D-04",
+    "skill_id": "E005",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Ce tableau est un tableau de proportionnalité.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Masse (kg)} & 0{,}4 & 1{,}4 \\\\ \\hline \\text{Prix (euros)} & 3 & \\ldots \\\\ \\hline \\end{array}$$\n\nQuel nombre manque ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "10,5",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "4",
+        "misconception": "L'élève ajoute au prix ce qu'il a ajouté à la masse (1 de plus) : ce modèle additif n'est pas de la proportionnalité."
+      },
+      {
+        "key": "c",
+        "text": "4,2",
+        "misconception": "L'élève multiplie 1,4 par 3 sans diviser par 0,4 : il prend 3 € pour le prix d'un kilogramme, alors que c'est le prix de 0,4 kg."
+      },
+      {
+        "key": "d",
+        "text": "environ 0,19",
+        "misconception": "L'élève apparie mal les grandeurs : il calcule $1{,}4 \\times 0{,}4 \\div 3$, une masse multipliée par une masse et divisée par un prix."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Égalité des rapports prix sur masse, dans le même ordre : $\\frac{x}{1{,}4} = \\frac{3}{0{,}4}$.",
+      "$\\frac{3}{0{,}4} = \\frac{30}{4} = 7{,}5$ : un kilogramme coûte 7,50 €. Donc $x = 1{,}4 \\times 7{,}5 = 10{,}5$.",
+      "Autre chemin : 1,4 kg, c'est 0,4 kg + 0,4 kg + 0,4 kg + 0,2 kg ; le prix vaut $3 + 3 + 3 + 1{,}5 = 10{,}5$.",
+      "Le nombre manquant est 10,5. Bonne réponse : a."
+    ],
+    "hint": "Combien coûte un kilogramme ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
+  },
+  {
     "id": "EX-E005-E-01",
     "skill_id": "E005",
     "level": "entrainement",
@@ -104,6 +168,66 @@
       "Il faut **4,8 L** de peinture. Contrôle : $22{,}5 \\div 3 = 7{,}5$ m² par litre, et $4{,}8 \\times 7{,}5 = 36$."
     ],
     "hint": "L'inconnue est la quantité de peinture. Écris l'égalité des rapports peinture sur aire.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
+  },
+  {
+    "id": "EX-E005-E-03",
+    "skill_id": "E005",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une imprimante 3D utilise 75 g de fil pour fabriquer 9 figurines identiques. Combien de grammes de fil faut-il pour 24 de ces figurines ?",
+    "image": null,
+    "answer": {
+      "value": 200,
+      "unit": "g"
+    },
+    "solution_steps": [
+      "La masse de fil est proportionnelle au nombre de figurines. Le passage par l'unité ne tombe pas juste : $75 \\div 9$ donne 8,333… g, un nombre qui ne s'arrête pas.",
+      "Égalité des rapports fil sur figurines : $\\frac{x}{24} = \\frac{75}{9}$, donc $9x = 75 \\times 24 = 1\\,800$, et $x = 1\\,800 \\div 9 = 200$.",
+      "Autre chemin, par 3 figurines : 9 figurines, c'est 3 fois 3 figurines, donc 3 figurines demandent $75 \\div 3 = 25$ g ; 24 figurines, c'est 8 fois 3 figurines : $8 \\times 25 = 200$ g.",
+      "Il faut **200 g** de fil. Erreur à éviter : répondre 90 g en ajoutant 15 aux deux grandeurs (9 + 15 = 24 figurines, 75 + 15 = 90 g) ; ce modèle additif n'est pas de la proportionnalité."
+    ],
+    "hint": "Cherche un nombre de figurines qui va dans 9 comme dans 24.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
+  },
+  {
+    "id": "EX-E005-E-04",
+    "skill_id": "E005",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Une recette de gâteau pour 4 personnes demande 120 g de sucre et 300 g de farine. Lina respecte les proportions de la recette et utilise 450 g de farine. Quelle masse de sucre doit-elle mettre ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "270 g",
+        "misconception": "L'élève ajoute au sucre les 150 g de farine en plus (120 + 150) : ce modèle additif ne respecte pas les proportions."
+      },
+      {
+        "key": "b",
+        "text": "1 125 g",
+        "misconception": "L'élève apparie mal les grandeurs : il calcule $450 \\times 300 \\div 120$, comme si le sucre était à la farine ce que la farine est au sucre."
+      },
+      {
+        "key": "c",
+        "text": "180 g",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "La masse de sucre est proportionnelle à la masse de farine. Le nombre de personnes ne sert pas ici.",
+      "Égalité des rapports sucre sur farine : $\\frac{x}{450} = \\frac{120}{300}$. Or $\\frac{120}{300} = \\frac{2}{5} = 0{,}4$.",
+      "Donc $x = 450 \\times 0{,}4 = 180$. Il faut **180 g** de sucre. Bonne réponse : c.",
+      "Autre chemin : 450 g, c'est 1,5 fois 300 g ; $1{,}5 \\times 120 = 180$. La recette est faite pour 6 personnes."
+    ],
+    "hint": "Le sucre est proportionnel à quelle grandeur ? Écris l'égalité des rapports avec ces deux grandeurs.",
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
@@ -151,5 +275,56 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-E005-M-03",
+    "skill_id": "E005",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Inès achète des croquettes en vrac pour son chat ; dans chaque magasin, le prix est proportionnel à la masse. À l'animalerie, 2,4 kg coûtent 10,80 € ; à la jardinerie, 1,5 kg coûtent 7,05 €. Elle veut 6 kg de croquettes. Calcule d'abord le prix de 6 kg dans chaque magasin. Combien d'euros économise-t-elle en choisissant le magasin le moins cher ?",
+    "image": null,
+    "answer": {
+      "value": 1.2,
+      "unit": "€",
+      "accepted": [
+        "1,20 euro"
+      ]
+    },
+    "solution_steps": [
+      "Animalerie : $10{,}80 \\div 2{,}4 = 108 \\div 24 = 4{,}5$ ; 1 kg coûte 4,50 €, donc 6 kg coûtent $6 \\times 4{,}5 = 27$ €.",
+      "Jardinerie : $7{,}05 \\div 1{,}5 = 70{,}5 \\div 15 = 4{,}7$ ; 1 kg coûte 4,70 €, donc 6 kg coûtent $6 \\times 4{,}7 = 28{,}2$ €.",
+      "L'animalerie est la moins chère : elle économise $28{,}20 - 27 = 1{,}20$ €. Réponse : **1,20 €**.",
+      "Erreur à éviter : comparer les prix affichés (7,05 € contre 10,80 €) ; ils ne portent pas sur la même masse. On compare les prix d'une même masse, ici 6 kg."
+    ],
+    "hint": "Pour comparer, ramène les deux prix à la même masse.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
+  },
+  {
+    "id": "EX-E005-M-04",
+    "skill_id": "E005",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une recette de mousse au chocolat demande 200 g de chocolat pour 6 personnes. Noé a une tablette de 350 g et garde les proportions de la recette. Pour combien de personnes, au plus, peut-il préparer la mousse ?",
+    "image": null,
+    "answer": {
+      "value": 10,
+      "unit": null,
+      "accepted": [
+        "10 personnes",
+        "dix"
+      ]
+    },
+    "solution_steps": [
+      "Le nombre de personnes est proportionnel à la masse de chocolat : $\\frac{x}{350} = \\frac{6}{200}$, donc $200x = 6 \\times 350 = 2\\,100$.",
+      "$x = 2\\,100 \\div 200 = 21 \\div 2 = 10{,}5$. La tablette suffirait pour 10,5 personnes.",
+      "On ne prépare pas la mousse pour une moitié de personne. Pour 10 personnes, il faut $10 \\times 200 \\div 6$, environ 333 g de chocolat : il les a. Pour 11 personnes, il faudrait $11 \\times 200 \\div 6$, environ 367 g : plus que 350 g. Au plus **10 personnes**.",
+      "Erreur à éviter : arrondir 10,5 à 11 ; il manquerait du chocolat."
+    ],
+    "hint": "Écris l'égalité des rapports entre le nombre de personnes et la masse de chocolat. Que veut dire le résultat, pour des personnes ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
   }
 ]

@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 2475,
+    "total_exercises": 2559,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -10471,6 +10471,69 @@
       "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
     },
     {
+      "id": "EX-B022-D-03",
+      "skill_id": "B022",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : $11^{4} \\times 11 = 11^{5}$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "$11^{4}$ est un produit de 4 facteurs égaux à 11. Le 11 écrit seul est un facteur de plus : il s'écrit $11^{1}$.",
+        "En tout, il y a 4 + 1 = 5 facteurs égaux à 11 : $11^{4} \\times 11 = 11^{5}$.",
+        "L'égalité est **vraie**.",
+        "Erreur à éviter : croire que le 11 seul ne compte pas, ou multiplier les exposants (4 × 1 = 4) ; dans les deux cas, on trouve $11^{4}$, avec un facteur 11 de moins."
+      ],
+      "hint": "Combien de facteurs 11 y a-t-il en tout ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
+    },
+    {
+      "id": "EX-B022-D-04",
+      "skill_id": "B022",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Quel produit est égal à $3^{8}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$3^{4} \\times 3^{2}$",
+          "misconception": "L'élève découpe 8 en 4 × 2 et croit qu'il faut multiplier les exposants. Or $3^{4} \\times 3^{2}$ compte 4 + 2 = 6 facteurs 3 : c'est $3^{6}$."
+        },
+        {
+          "key": "b",
+          "text": "$3^{4} + 3^{4}$",
+          "misconception": "L'élève découpe bien 8 en 4 + 4, mais additionne les puissances au lieu de les multiplier. Or $3^{4} + 3^{4} = 81 + 81 = 162$, alors que $3^{8} = 6\\,561$."
+        },
+        {
+          "key": "c",
+          "text": "$3^{8} \\times 3$",
+          "misconception": "L'élève croit qu'un 3 écrit seul ne compte pas. Or c'est un facteur 3 de plus : $3^{8} \\times 3 = 3^{9}$."
+        },
+        {
+          "key": "d",
+          "text": "$3^{5} \\times 3^{3}$"
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Un produit de puissances de 3 met bout à bout des facteurs 3 : on ajoute les exposants.",
+        "a : 4 + 2 = 6 facteurs, c'est $3^{6}$. c : 8 + 1 = 9 facteurs, c'est $3^{9}$. d : 5 + 3 = 8 facteurs, c'est $3^{8}$.",
+        "b n'est pas un produit mais une somme : $3^{4} + 3^{4} = 81 + 81 = 162$, loin de $3^{8} = 6\\,561$.",
+        "La bonne réponse est d."
+      ],
+      "hint": "Pour chaque proposition, compte les facteurs 3.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
+    },
+    {
       "id": "EX-B022-E-01",
       "skill_id": "B022",
       "level": "entrainement",
@@ -10513,6 +10576,73 @@
       "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
     },
     {
+      "id": "EX-B022-E-03",
+      "skill_id": "B022",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Écris d'abord $0{,}1^{2} \\times 0{,}1^{4}$ comme une seule puissance de 0,1. Quelle est l'écriture décimale de ce produit ?",
+      "image": null,
+      "answer": {
+        "value": 1e-06,
+        "accepted": [
+          "0,000 001",
+          "0,000001"
+        ]
+      },
+      "solution_steps": [
+        "$0{,}1^{2} \\times 0{,}1^{4}$ compte 2 + 4 = 6 facteurs égaux à 0,1 : c'est $0{,}1^{6}$.",
+        "Multiplier par 0,1, c'est diviser par 10 : chaque facteur 0,1 fait reculer le chiffre 1 d'un rang vers la droite.",
+        "$0{,}1^{6} = 0{,}000\\,001$ : six chiffres après la virgule, le dernier est 1.",
+        "Erreur à éviter : multiplier les exposants, 2 × 4 = 8, et écrire 0,000 000 01, qui est $0{,}1^{8}$ : deux rangs de trop."
+      ],
+      "hint": "Combien de facteurs 0,1 y a-t-il en tout ? Que fait chaque multiplication par 0,1 ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
+    },
+    {
+      "id": "EX-B022-E-04",
+      "skill_id": "B022",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Une seule de ces expressions peut s'écrire comme une puissance de 6. Laquelle ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$6^{2} + 6^{3}$",
+          "misconception": "L'élève ajoute les exposants alors que les puissances sont additionnées : $6^{2} + 6^{3} = 36 + 216 = 252$, qui n'est pas $6^{5} = 7\\,776$. La règle ne vaut que pour un produit."
+        },
+        {
+          "key": "b",
+          "text": "$6^{2} \\times 6^{3}$"
+        },
+        {
+          "key": "c",
+          "text": "$2^{6} \\times 6^{2}$",
+          "misconception": "L'élève voit les chiffres 2 et 6 dans les deux puissances et croit pouvoir les regrouper. Or les nombres répétés sont différents : $2^{6} \\times 6^{2} = 64 \\times 36 = 2\\,304$, qui n'est pas une puissance de 6."
+        },
+        {
+          "key": "d",
+          "text": "$3^{6} \\times 3^{6}$",
+          "misconception": "L'élève additionne les nombres répétés, 3 + 3 = 6. Or le nombre répété reste 3 : $3^{6} \\times 3^{6} = 3^{12}$, un nombre impair, qui n'est pas une puissance de 6."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On n'ajoute les exposants que dans un **produit** de puissances d'un **même** nombre.",
+        "b : $6^{2} \\times 6^{3}$ est un produit de 2 + 3 = 5 facteurs 6 : c'est $6^{5} = 7\\,776$.",
+        "a s'écrit avec les mêmes puissances que b, mais c'est une somme : $6^{2} + 6^{3} = 36 + 216 = 252$. c mélange les nombres 2 et 6 : $2^{6} \\times 6^{2} = 64 \\times 36 = 2\\,304$. d compte douze facteurs 3 : c'est $3^{12}$.",
+        "Ni 252, ni 2 304, ni $3^{12}$ ne sont des puissances de 6 ($6^{3} = 216$, $6^{4} = 1\\,296$, $6^{5} = 7\\,776$, et $3^{12}$ est impair). La bonne réponse est b."
+      ],
+      "hint": "Pour chaque expression, regarde l'opération et le nombre répété.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
+    },
+    {
       "id": "EX-B022-M-01",
       "skill_id": "B022",
       "level": "maitrise",
@@ -10551,6 +10681,55 @@
       ],
       "hint": "Combien de facteurs 6 y a-t-il déjà, sans compter 6ⁿ ?",
       "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
+    },
+    {
+      "id": "EX-B022-M-03",
+      "skill_id": "B022",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une culture compte $2^{7}$ bactéries à 8 h. Leur nombre double toutes les 20 minutes. Calcule d'abord le nombre de doublements entre 8 h et 10 h, puis écris le nombre de bactéries à 10 h comme une puissance de 2. Combien y a-t-il de bactéries à 10 h ?",
+      "image": null,
+      "answer": {
+        "value": 8192,
+        "accepted": [
+          "8 192",
+          "8192 bactéries",
+          "8 192 bactéries",
+          "2^13"
+        ]
+      },
+      "solution_steps": [
+        "Une heure compte 3 périodes de 20 minutes (3 × 20 = 60 min). De 8 h à 10 h, il y en a 2 × 3 = 6 : il y a 6 doublements.",
+        "Doubler, c'est multiplier par 2. Six doublements multiplient le nombre de bactéries par $2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 = 2^{6}$.",
+        "À 10 h : $2^{7} \\times 2^{6} = 2^{13}$, car il y a 7 + 6 = 13 facteurs 2.",
+        "$2^{10} = 1\\,024$ et $2^{13} = 2^{10} \\times 2^{3} = 1\\,024 \\times 8 = 8\\,192$. Il y a **8 192 bactéries** à 10 h.",
+        "Erreur à éviter : compter un doublement par heure, soit $2^{7} \\times 2^{2} = 2^{9} = 512$ ; ou multiplier les exposants, 7 × 6 = 42."
+      ],
+      "hint": "Combien de périodes de 20 minutes y a-t-il en 2 heures ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
+    },
+    {
+      "id": "EX-B022-M-04",
+      "skill_id": "B022",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Le produit $4^{3} \\times 2^{10}$ s'écrit $2^{n}$. Que vaut n ?",
+      "image": null,
+      "answer": {
+        "value": 16
+      },
+      "solution_steps": [
+        "4 = 2 × 2 = $2^{2}$. Donc $4^{3} = 4 \\times 4 \\times 4 = 2^{2} \\times 2^{2} \\times 2^{2}$.",
+        "$2^{2} \\times 2^{2} \\times 2^{2}$ compte 2 + 2 + 2 = 6 facteurs 2 : $4^{3} = 2^{6}$.",
+        "Puis $2^{6} \\times 2^{10} = 2^{16}$, car 6 + 10 = 16 facteurs 2. Donc n = 16.",
+        "Erreur à éviter : ajouter les exposants sans changer la base, 3 + 10 = 13 ; or $4^{3}$ compte trois facteurs 4, c'est-à-dire six facteurs 2."
+      ],
+      "hint": "Écris d'abord 4 comme une puissance de 2.",
+      "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, 4e : multiplier des puissances d'exposant entier naturel d'un même nombre entre elles."
     },
@@ -13254,6 +13433,48 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs, Automatismes : « Multiplication comme addition itérée : 3 + 3 + 3 + 3 = 4 × 3. »"
     },
     {
+      "id": "EX-B049-D-03",
+      "skill_id": "B049",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : $(-7) \\times 3 = 7 \\times (-3)$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "À gauche, $(-7) \\times 3 = (-7) + (-7) + (-7) = -21$ : un seul facteur négatif, le produit est négatif.",
+        "À droite, $7 \\times (-3)$ additionne 7 termes égaux à $-3$ : $7 \\times (-3) = -21$. Un seul facteur négatif, le produit est négatif.",
+        "Les deux produits valent $-21$ : l'égalité est **vraie**. Le signe moins peut être porté par l'un ou l'autre facteur, le produit est le même.",
+        "Erreur à éviter : croire que l'un des deux produits vaut 21 ; avec un seul facteur négatif, le produit est toujours négatif."
+      ],
+      "hint": "Calcule chaque membre. Quel est le signe de chaque produit ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs, Automatismes : « Multiplication comme addition itérée : 3 + 3 + 3 + 3 = 4 × 3. »"
+    },
+    {
+      "id": "EX-B049-D-04",
+      "skill_id": "B049",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Observe cette suite de produits :\n\n$2 \\times (-9) = -18$ ; $1 \\times (-9) = -9$ ; $0 \\times (-9) = 0$.\n\nLe premier facteur diminue de 1 d'un produit au suivant. En prolongeant la régularité, que vaut $(-3) \\times (-9)$ ?",
+      "image": null,
+      "answer": {
+        "value": 27
+      },
+      "solution_steps": [
+        "D'un produit au suivant, le premier facteur diminue de 1 et le résultat augmente de 9 : $-18$, puis $-9$, puis 0.",
+        "En continuant : $(-1) \\times (-9) = 9$ ; $(-2) \\times (-9) = 18$ ; $(-3) \\times (-9) = 27$.",
+        "Donc $(-3) \\times (-9) = 27$ : deux facteurs négatifs donnent un produit **positif**, et sa distance à zéro est $3 \\times 9 = 27$.",
+        "Erreur à éviter : garder le signe moins et répondre $-27$ ; la régularité montre que les produits deviennent positifs après 0."
+      ],
+      "hint": "De combien le résultat augmente-t-il d'un produit au suivant ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Multiplier deux nombres relatifs : d'abord dans le cas où un seul des facteurs est négatif, puis, grâce à la distributivité, dans le cas où les deux facteurs sont négatifs. »"
+    },
+    {
       "id": "EX-B049-E-01",
       "skill_id": "B049",
       "level": "entrainement",
@@ -13292,6 +13513,71 @@
       ],
       "hint": "Les deux facteurs ont-ils le même signe ?",
       "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Multiplier deux nombres relatifs : d'abord dans le cas où un seul des facteurs est négatif, puis, grâce à la distributivité, dans le cas où les deux facteurs sont négatifs. »"
+    },
+    {
+      "id": "EX-B049-E-03",
+      "skill_id": "B049",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Lequel de ces produits a la plus grande valeur ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$(-1{,}2) \\times (-2{,}5)$"
+        },
+        {
+          "key": "b",
+          "text": "$4 \\times (-0{,}9)$",
+          "misconception": "L'élève compare les distances à zéro : $4 \\times 0{,}9 = 3{,}6$ est la plus grande. Mais un seul facteur est négatif : le produit vaut $-3{,}6$, il est négatif."
+        },
+        {
+          "key": "c",
+          "text": "$0{,}5 \\times 1{,}6$",
+          "misconception": "L'élève croit que deux facteurs négatifs donnent un produit négatif : pour lui, seul ce produit de deux positifs, 0,8, peut être le plus grand. Or $(-1{,}2) \\times (-2{,}5) = 3$ est positif, et plus grand."
+        },
+        {
+          "key": "d",
+          "text": "$(-0{,}3) \\times (-9)$",
+          "misconception": "L'élève oublie la virgule et trouve $3 \\times 9 = 27$. Or $0{,}3 \\times 9 = 2{,}7$ : ce produit vaut 2,7, moins que 3."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Signes : a, deux facteurs négatifs, produit positif ; b, un seul facteur négatif, produit négatif ; c, deux facteurs positifs, produit positif ; d, deux facteurs négatifs, produit positif.",
+        "Valeurs : a, $1{,}2 \\times 2{,}5 = 3$ ; b, $-3{,}6$ ; c, $0{,}5 \\times 1{,}6 = 0{,}8$ ; d, $0{,}3 \\times 9 = 2{,}7$.",
+        "Le plus grand est 3 : la bonne réponse est a. Le produit b a la plus grande distance à zéro, mais il est négatif, donc plus petit que tous les autres."
+      ],
+      "hint": "Cherche d'abord le signe de chaque produit, puis compare les produits positifs.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Multiplier deux nombres relatifs : d'abord dans le cas où un seul des facteurs est négatif, puis, grâce à la distributivité, dans le cas où les deux facteurs sont négatifs. »"
+    },
+    {
+      "id": "EX-B049-E-04",
+      "skill_id": "B049",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Multiplie $-2{,}8$ par l'opposé de 1,5. Quel résultat obtiens-tu ?",
+      "image": null,
+      "answer": {
+        "value": 4.2,
+        "accepted": [
+          "4,20"
+        ]
+      },
+      "solution_steps": [
+        "L'opposé de 1,5 est $-1{,}5$. Le calcul est $(-2{,}8) \\times (-1{,}5)$.",
+        "Distance à zéro : $2{,}8 \\times 1{,}5 = 4{,}2$ (car $28 \\times 15 = 420$, et il y a deux chiffres après la virgule dans les facteurs).",
+        "Signe : deux facteurs négatifs, le produit est positif. $(-2{,}8) \\times (-1{,}5) = 4{,}2$.",
+        "Erreur à éviter : répondre $-4{,}2$ en pensant que « deux négatifs donnent un négatif » ; c'est la règle de la somme, pas celle du produit."
+      ],
+      "hint": "Écris d'abord l'opposé de 1,5, puis cherche le signe du produit.",
+      "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Multiplier deux nombres relatifs : d'abord dans le cas où un seul des facteurs est négatif, puis, grâce à la distributivité, dans le cas où les deux facteurs sont négatifs. »"
     },
@@ -13362,6 +13648,78 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Multiplier deux nombres relatifs : d'abord dans le cas où un seul des facteurs est négatif, puis, grâce à la distributivité, dans le cas où les deux facteurs sont négatifs. »"
     },
     {
+      "id": "EX-B049-M-03",
+      "skill_id": "B049",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Depuis ce matin, la température baisse régulièrement : sa variation est de $-1{,}5$ °C par heure. À midi, le thermomètre du collège indique $-2$ °C. On compte le temps à partir de midi : 9 h, trois heures plus tôt, correspond à $-3$ h. Calcule d'abord la variation de température entre midi et 9 h, en multipliant ce nombre d'heures par la variation par heure, puis ajoute-la à la température de midi. Quelle température faisait-il à 9 h ?",
+      "image": null,
+      "answer": {
+        "value": 2.5,
+        "unit": "°C",
+        "accepted": [
+          "2,5 °C",
+          "2,5°C",
+          "+2,5",
+          "+2,5 °C",
+          "2,5 degrés",
+          "2,50",
+          "2,50 °C"
+        ]
+      },
+      "solution_steps": [
+        "Variation entre midi et 9 h : $(-3) \\times (-1{,}5)$. Deux facteurs négatifs : le produit est positif. $3 \\times 1{,}5 = 4{,}5$, donc $(-3) \\times (-1{,}5) = 4{,}5$.",
+        "Température à 9 h : $-2 + 4{,}5 = 2{,}5$. Il faisait **2,5 °C** à 9 h.",
+        "Contrôle : de 9 h à midi, la température varie de $3 \\times (-1{,}5) = -4{,}5$ °C, et $2{,}5 + (-4{,}5) = -2$ : on retrouve la température de midi. Plus tôt dans la matinée, il faisait plus chaud, ce qui est logique puisque la température baisse.",
+        "Erreur à éviter : appliquer au produit la règle de la somme, « deux négatifs donnent un négatif », trouver $-4{,}5$, puis $-2 + (-4{,}5) = -6{,}5$ °C ; il ferait alors plus froid avant midi, alors que la température baisse depuis le matin."
+      ],
+      "hint": "Si la température baisse quand le temps avance, que fait-elle quand on remonte le temps ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Multiplier deux nombres relatifs : d'abord dans le cas où un seul des facteurs est négatif, puis, grâce à la distributivité, dans le cas où les deux facteurs sont négatifs. »"
+    },
+    {
+      "id": "EX-B049-M-04",
+      "skill_id": "B049",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "On sait que $2{,}4 \\times 3{,}5 = 8{,}4$. Sans poser de multiplication, que vaut $(-2{,}4) \\times (-35)$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$-84$",
+          "misconception": "L'élève voit bien que 35 est 10 fois plus grand que 3,5, mais applique la règle de la somme : pour lui, deux nombres négatifs donnent un résultat négatif. Or deux facteurs de même signe donnent un produit positif."
+        },
+        {
+          "key": "b",
+          "text": "$8{,}4$",
+          "misconception": "L'élève trouve le bon signe, mais ne voit pas que 35 est 10 fois plus grand que 3,5 : le produit est 10 fois plus grand que 8,4."
+        },
+        {
+          "key": "c",
+          "text": "$-8{,}4$",
+          "misconception": "L'élève recopie le produit donné en ajoutant un signe moins : il oublie que 35 = 3,5 × 10, et il se trompe de signe."
+        },
+        {
+          "key": "d",
+          "text": "$84$"
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Signe : $-2{,}4$ et $-35$ sont tous les deux négatifs, le produit est positif.",
+        "Distance à zéro : $2{,}4 \\times 35$. Or $35 = 3{,}5 \\times 10$, donc $2{,}4 \\times 35 = 2{,}4 \\times 3{,}5 \\times 10 = 8{,}4 \\times 10 = 84$.",
+        "Donc $(-2{,}4) \\times (-35) = 84$. La bonne réponse est d."
+      ],
+      "hint": "Compare 35 et 3,5. Puis cherche le signe du produit.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Multiplier deux nombres relatifs : d'abord dans le cas où un seul des facteurs est négatif, puis, grâce à la distributivité, dans le cas où les deux facteurs sont négatifs. »"
+    },
+    {
       "id": "EX-B050-D-01",
       "skill_id": "B050",
       "level": "decouverte",
@@ -13420,6 +13778,51 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs, Automatismes : « Compléter des multiplications à trou : 5 × ... = 3 ; faire le lien entre multiplication et division. »"
     },
     {
+      "id": "EX-B050-D-03",
+      "skill_id": "B050",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : $(-24) \\div 4$ et $(-24) \\div (-4)$ ont la même valeur.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "$(-24) \\div 4 = -6$, car $4 \\times (-6) = -24$ : signes contraires, quotient négatif.",
+        "$(-24) \\div (-4) = 6$, car $(-4) \\times 6 = -24$ : même signe, quotient positif.",
+        "Les deux quotients ont la même distance à zéro, 6, mais des signes contraires : $-6$ et 6 sont opposés. L'affirmation est **fausse**.",
+        "Erreur à éviter : ne diviser que les distances à zéro (24 ÷ 4 = 6) sans s'occuper des signes, et conclure que les deux quotients sont égaux."
+      ],
+      "hint": "Pour chaque quotient, cherche le nombre qui, multiplié par le diviseur, donne −24.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
+    },
+    {
+      "id": "EX-B050-D-04",
+      "skill_id": "B050",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Quelle est la moitié de $-7{,}4$ ?",
+      "image": null,
+      "answer": {
+        "value": -3.7,
+        "accepted": [
+          "-3,70"
+        ]
+      },
+      "solution_steps": [
+        "La moitié de $-7{,}4$ est le quotient $(-7{,}4) \\div 2$.",
+        "Distance à zéro : $7{,}4 \\div 2 = 3{,}7$. Signe : $-7{,}4$ est négatif et 2 est positif, le quotient est négatif.",
+        "La moitié de $-7{,}4$ est $-3{,}7$. Vérification : $(-3{,}7) + (-3{,}7) = -7{,}4$.",
+        "Erreur à éviter : répondre 3,7 en oubliant le signe ; la moitié d'un nombre négatif est négative."
+      ],
+      "hint": "Prendre la moitié d'un nombre, c'est le diviser par 2.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
+    },
+    {
       "id": "EX-B050-E-01",
       "skill_id": "B050",
       "level": "entrainement",
@@ -13456,6 +13859,72 @@
       ],
       "hint": "Quel nombre faut-il multiplier par $-7$ pour obtenir $-56$ ?",
       "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
+    },
+    {
+      "id": "EX-B050-E-03",
+      "skill_id": "B050",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "On divise un nombre négatif par un autre nombre, différent de zéro. Le quotient est négatif. Que peut-on dire de cet autre nombre ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il est négatif.",
+          "misconception": "L'élève applique la règle de la somme : « négatif avec négatif donne négatif ». Or le quotient de deux nombres négatifs est positif."
+        },
+        {
+          "key": "b",
+          "text": "Il peut être positif ou négatif, selon les nombres.",
+          "misconception": "L'élève croit que le signe du quotient dépend des distances à zéro. Or il ne dépend que des signes : même signe, quotient positif ; signes contraires, quotient négatif."
+        },
+        {
+          "key": "c",
+          "text": "On ne peut rien dire : on ne divise pas par un nombre négatif.",
+          "misconception": "L'élève croit qu'on ne peut pas diviser par un nombre négatif. Or seule la division par zéro est impossible : $(-6) \\div (-2) = 3$."
+        },
+        {
+          "key": "d",
+          "text": "Il est positif."
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Le quotient de deux nombres suit la même règle des signes que le produit : même signe, quotient positif ; signes contraires, quotient négatif.",
+        "Ici, le nombre divisé est négatif et le quotient est négatif : les deux nombres sont de signes contraires.",
+        "L'autre nombre est donc **positif**. Exemple : $(-6) \\div 2 = -3$, alors que $(-6) \\div (-2) = 3$. La bonne réponse est d."
+      ],
+      "hint": "Rappelle-toi la règle des signes du produit : la division suit la même règle.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
+    },
+    {
+      "id": "EX-B050-E-04",
+      "skill_id": "B050",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Calcule $(-6{,}3) \\div 7 \\div (-3)$.",
+      "image": null,
+      "answer": {
+        "value": 0.3,
+        "accepted": [
+          "0,30"
+        ]
+      },
+      "solution_steps": [
+        "Les deux divisions ont la même priorité : on calcule de gauche à droite.",
+        "$(-6{,}3) \\div 7 = -0{,}9$ : signes contraires, quotient négatif, et $6{,}3 \\div 7 = 0{,}9$.",
+        "$(-0{,}9) \\div (-3) = 0{,}3$ : même signe, quotient positif, et $0{,}9 \\div 3 = 0{,}3$.",
+        "Le résultat est 0,3. Vérification : $(-3) \\times 0{,}3 = -0{,}9$, puis $7 \\times (-0{,}9) = -6{,}3$.",
+        "Erreur à éviter : répondre $-0{,}3$ en gardant le signe moins de la première division ; le second quotient, de deux nombres négatifs, est positif."
+      ],
+      "hint": "Les divisions se font de gauche à droite. Cherche le signe à chaque étape.",
+      "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
     },
@@ -13518,6 +13987,79 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
     },
     {
+      "id": "EX-B050-M-03",
+      "skill_id": "B050",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Le compte de l'atelier cuisine du collège affiche 15,30 €. L'atelier achète pour 44,70 € d'ingrédients : le solde du compte devient négatif. Les 6 élèves de l'atelier se partagent ce solde à parts égales, et le trésorier note la part de chacun par un nombre relatif. Calcule d'abord le nouveau solde, puis la part de chaque élève. Quelle est la part de chaque élève, en euros ?",
+      "image": null,
+      "answer": {
+        "value": -4.9,
+        "unit": "€",
+        "accepted": [
+          "-4,90",
+          "-4,90 €",
+          "-4,9 €",
+          "-4,90 euros",
+          "-4,9 euros",
+          "-4 € 90"
+        ]
+      },
+      "solution_steps": [
+        "Nouveau solde : $15{,}30 + (-44{,}70)$. Les deux nombres sont de signes contraires : on soustrait les distances à zéro, $44{,}70 - 15{,}30 = 29{,}40$, et on garde le signe du nombre le plus loin de zéro. Le solde est de $-29{,}40$ €.",
+        "Part de chaque élève : $(-29{,}40) \\div 6$. Distance à zéro : $29{,}4 \\div 6 = 4{,}9$. Signes contraires : le quotient est négatif.",
+        "Chaque part vaut **$-4{,}90$ €** : chaque élève doit 4,90 € au compte de l'atelier.",
+        "Vérification : $6 \\times (-4{,}90) = -29{,}40$.",
+        "Erreur à éviter : partager seulement le prix des ingrédients, $(-44{,}70) \\div 6 = -7{,}45$, en oubliant les 15,30 € qui étaient sur le compte."
+      ],
+      "hint": "Le solde est d'abord positif, puis on lui ajoute un nombre négatif. Partage ensuite ce solde en 6.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
+    },
+    {
+      "id": "EX-B050-M-04",
+      "skill_id": "B050",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Lequel de ces quotients n'est pas égal à $-3{,}5$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$(-14) \\div (-4)$"
+        },
+        {
+          "key": "b",
+          "text": "$14 \\div (-4)$",
+          "misconception": "L'élève croit que le quotient d'un nombre positif par un nombre négatif est positif. Or les deux nombres sont de signes contraires : $14 \\div (-4) = -3{,}5$."
+        },
+        {
+          "key": "c",
+          "text": "$(-24{,}5) \\div 7$",
+          "misconception": "L'élève oublie la virgule et trouve $245 \\div 7 = 35$. Or $7 \\times 3{,}5 = 24{,}5$, donc $(-24{,}5) \\div 7 = -3{,}5$."
+        },
+        {
+          "key": "d",
+          "text": "$(-7) \\div 2$",
+          "misconception": "L'élève croit qu'on ne peut pas diviser 7 par 2 sans reste. Or le quotient décimal existe : $7 \\div 2 = 3{,}5$, donc $(-7) \\div 2 = -3{,}5$."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "b : signes contraires, quotient négatif, et $14 \\div 4 = 3{,}5$ : $14 \\div (-4) = -3{,}5$.",
+        "c : signes contraires, et $24{,}5 \\div 7 = 3{,}5$ : $-3{,}5$. d : signes contraires, et $7 \\div 2 = 3{,}5$ : $-3{,}5$.",
+        "a : $-14$ et $-4$ sont de même signe, le quotient est positif : $(-14) \\div (-4) = 3{,}5$, l'opposé de $-3{,}5$.",
+        "Le quotient qui n'est pas égal à $-3{,}5$ est a."
+      ],
+      "hint": "Pour chaque quotient, cherche d'abord le signe, puis la distance à zéro.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Diviser deux nombres relatifs. »"
+    },
+    {
       "id": "EX-B051-D-01",
       "skill_id": "B051",
       "level": "decouverte",
@@ -13576,6 +14118,48 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Utiliser le vocabulaire (somme, quotient, etc.) à partir d'un enchainement d'opérations dans un programme de calcul et inversement. »"
     },
     {
+      "id": "EX-B051-D-03",
+      "skill_id": "B051",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Calcule $-10 - 14 \\div (-2)$.",
+      "image": null,
+      "answer": {
+        "value": -3
+      },
+      "solution_steps": [
+        "La division est prioritaire : $14 \\div (-2) = -7$ (signes contraires, quotient négatif).",
+        "Il reste $-10 - (-7)$. Soustraire un nombre, c'est ajouter son opposé : $-10 - (-7) = -10 + 7$.",
+        "$-10 + 7 = -3$ : signes contraires, on soustrait les distances à zéro, 10 − 7 = 3, et on garde le signe de $-10$.",
+        "Erreur à éviter : calculer de gauche à droite, $(-10 - 14) \\div (-2) = (-24) \\div (-2) = 12$ ; la division passe avant la soustraction."
+      ],
+      "hint": "Quelle opération est prioritaire ? Que devient ensuite la soustraction d'un nombre négatif ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Savoir calculer un enchainement d'opérations avec des nombres relatifs. »"
+    },
+    {
+      "id": "EX-B051-D-04",
+      "skill_id": "B051",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : $(-2) - 3 \\times 4 = -20$.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "La multiplication est prioritaire : $3 \\times 4 = 12$.",
+        "Il reste $(-2) - 12 = -2 + (-12) = -14$.",
+        "Le résultat est $-14$, pas $-20$ : l'affirmation est **fausse**.",
+        "Le nombre $-20$ vient d'un calcul de gauche à droite : $(-2) - 3 = -5$, puis $(-5) \\times 4 = -20$. Sans parenthèses, la multiplication passe avant la soustraction."
+      ],
+      "hint": "Quelle opération faut-il effectuer en premier ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Savoir calculer un enchainement d'opérations avec des nombres relatifs. »"
+    },
+    {
       "id": "EX-B051-E-01",
       "skill_id": "B051",
       "level": "entrainement",
@@ -13612,6 +14196,69 @@
       ],
       "hint": "Compte les facteurs négatifs.",
       "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Savoir calculer un enchainement d'opérations avec des nombres relatifs. »"
+    },
+    {
+      "id": "EX-B051-E-03",
+      "skill_id": "B051",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Laquelle de ces expressions vaut $-6$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$(-4 + 10) \\div (-5)$",
+          "misconception": "L'élève ne tient pas compte des parenthèses et divise d'abord 10 par $-5$, ce qui donne $-4 + (-2) = -6$. Or les parenthèses passent avant : $6 \\div (-5) = -1{,}2$."
+        },
+        {
+          "key": "b",
+          "text": "$-4 + 10 \\div (-5)$"
+        },
+        {
+          "key": "c",
+          "text": "$-4 - 10 \\div (-5)$",
+          "misconception": "L'élève trouve bien $10 \\div (-5) = -2$, mais écrit $-4 - (-2) = -6$. Or soustraire $-2$, c'est ajouter 2 : $-4 + 2 = -2$."
+        },
+        {
+          "key": "d",
+          "text": "$4 + 10 \\div (-5)$",
+          "misconception": "L'élève trouve $10 \\div (-5) = -2$, puis ajoute les distances à zéro en gardant le signe moins : $4 + (-2) = -6$. Or 4 et $-2$ sont de signes contraires : $4 + (-2) = 2$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "a : parenthèses d'abord, $-4 + 10 = 6$, puis $6 \\div (-5) = -1{,}2$.",
+        "b : la division est prioritaire, $10 \\div (-5) = -2$, puis $-4 + (-2) = -6$.",
+        "c : $-4 - (-2) = -4 + 2 = -2$. d : $4 + (-2) = 2$.",
+        "Seule l'expression b vaut $-6$. La bonne réponse est b."
+      ],
+      "hint": "Pour chaque expression, repère ce qui est prioritaire, puis calcule pas à pas.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Savoir calculer un enchainement d'opérations avec des nombres relatifs. »"
+    },
+    {
+      "id": "EX-B051-E-04",
+      "skill_id": "B051",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Calcule $(-21 + 5) \\div (-6 + 2)$.",
+      "image": null,
+      "answer": {
+        "value": 4
+      },
+      "solution_steps": [
+        "Parenthèses d'abord : $-21 + 5 = -16$ et $-6 + 2 = -4$.",
+        "Puis le quotient : $(-16) \\div (-4) = 4$, positif car les deux nombres sont négatifs.",
+        "Le résultat est 4. Vérification : $(-4) \\times 4 = -16$.",
+        "Erreur à éviter : trouver $-4$ en appliquant au quotient la règle de la somme (« deux négatifs donnent un négatif ») ; deux nombres de même signe ont un quotient positif."
+      ],
+      "hint": "Calcule le contenu de chaque parenthèse, puis le quotient.",
+      "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Savoir calculer un enchainement d'opérations avec des nombres relatifs. »"
     },
@@ -13669,6 +14316,55 @@
       ],
       "hint": "Quelle opération effectue-t-on en dernier ?",
       "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Utiliser le vocabulaire (somme, quotient, etc.) à partir d'un enchainement d'opérations dans un programme de calcul et inversement. »"
+    },
+    {
+      "id": "EX-B051-M-03",
+      "skill_id": "B051",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Dans l'immeuble de Yanis, les niveaux sont repérés par des nombres relatifs : 0 est le rez-de-chaussée, et les parkings sont aux niveaux négatifs. Yanis prend l'ascenseur au niveau $-1$. L'ascenseur monte de 8 niveaux, puis fait 3 descentes de 3 niveaux chacune. Écris d'abord le trajet en une seule expression, puis calcule-la. À quel niveau Yanis arrive-t-il ?",
+      "image": null,
+      "answer": {
+        "value": -2,
+        "accepted": [
+          "niveau -2",
+          "au niveau -2",
+          "le niveau -2"
+        ]
+      },
+      "solution_steps": [
+        "Chaque descente fait varier le niveau de $-3$ ; trois descentes : $3 \\times (-3)$.",
+        "Expression du trajet : $-1 + 8 + 3 \\times (-3)$.",
+        "La multiplication est prioritaire : $3 \\times (-3) = -9$. Puis de gauche à droite : $-1 + 8 = 7$, et $7 + (-9) = -2$.",
+        "Yanis arrive au niveau **$-2$**, au deuxième sous-sol.",
+        "Erreur à éviter : calculer de gauche à droite, $(-1 + 8 + 3) \\times (-3) = -30$ ; la multiplication ne porte que sur le 3 qui la précède."
+      ],
+      "hint": "Une descente de 3 niveaux fait varier le niveau de −3.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Savoir calculer un enchainement d'opérations avec des nombres relatifs. »"
+    },
+    {
+      "id": "EX-B051-M-04",
+      "skill_id": "B051",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Calcule le quotient de la différence de $-8$ et 12 par le produit de $-1$ et 4.",
+      "image": null,
+      "answer": {
+        "value": 5
+      },
+      "solution_steps": [
+        "La différence de $-8$ et 12 est $-8 - 12$ ; le produit de $-1$ et 4 est $(-1) \\times 4$.",
+        "Le quotient de la première par le second s'écrit $(-8 - 12) \\div ((-1) \\times 4)$ : les parenthèses disent que la différence et le produit se calculent d'abord.",
+        "$-8 - 12 = -8 + (-12) = -20$ et $(-1) \\times 4 = -4$.",
+        "$(-20) \\div (-4) = 5$, positif car les deux nombres sont négatifs. Le résultat est 5.",
+        "Erreur à éviter : écrire $-8 - 12 \\div (-1) \\times 4$ sans parenthèses ; on calcule alors $12 \\div (-1) = -12$, puis $(-12) \\times 4 = -48$, et $-8 - (-48) = 40$ : ce n'est plus un quotient, mais une différence."
+      ],
+      "hint": "Écris d'abord l'expression : la différence et le produit se calculent avant le quotient, il faut des parenthèses.",
+      "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs : « Utiliser le vocabulaire (somme, quotient, etc.) à partir d'un enchainement d'opérations dans un programme de calcul et inversement. »"
     },
@@ -13909,6 +14605,48 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
     },
     {
+      "id": "EX-B053-D-03",
+      "skill_id": "B053",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : $22^{3} = 2^{3} \\times 11^{3}$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "22 = 2 × 11. Donc $22^{3} = 22 \\times 22 \\times 22 = (2 \\times 11) \\times (2 \\times 11) \\times (2 \\times 11)$.",
+        "On range les facteurs : $(2 \\times 2 \\times 2) \\times (11 \\times 11 \\times 11) = 2^{3} \\times 11^{3}$.",
+        "L'égalité est **vraie** : la règle se lit dans les deux sens, $2^{3} \\times 11^{3} = (2 \\times 11)^{3} = 22^{3}$.",
+        "Contrôle : $2^{3} \\times 11^{3} = 8 \\times 1\\,331 = 10\\,648$, et $22^{3} = 484 \\times 22 = 10\\,648$."
+      ],
+      "hint": "Écris 22 comme un produit de deux nombres, puis écris $22^{3}$ sous forme développée.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
+    },
+    {
+      "id": "EX-B053-D-04",
+      "skill_id": "B053",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Quel nombre positif faut-il écrire dans la case pour obtenir l'égalité $8^{5} \\times \\square^{5} = 72^{5}$ ?",
+      "image": null,
+      "answer": {
+        "value": 9
+      },
+      "solution_steps": [
+        "$8^{5} \\times \\square^{5}$ compte cinq facteurs 8 et cinq fois le nombre de la case. On les regroupe en cinq paires « 8 × le nombre de la case », qui donnent une puissance d'exposant 5.",
+        "Pour obtenir $72^{5}$, chaque paire doit valoir 72 : on cherche le nombre qui, multiplié par 8, donne 72.",
+        "Or $8 \\times 9 = 72$ : le nombre de la case est 9. Vérification : $8^{5} \\times 9^{5} = (8 \\times 9)^{5} = 72^{5}$.",
+        "Erreur à éviter : soustraire, 72 − 8 = 64 ; les paires se forment par multiplication, pas par addition."
+      ],
+      "hint": "Avec des exposants égaux, on regroupe les facteurs par paires : que doit valoir chaque paire ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
+    },
+    {
       "id": "EX-B053-E-01",
       "skill_id": "B053",
       "level": "entrainement",
@@ -13951,6 +14689,73 @@
       ],
       "hint": "Écris les six facteurs, puis regroupe-les par paires : combien de facteurs 14 obtiens-tu ?",
       "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
+    },
+    {
+      "id": "EX-B053-E-03",
+      "skill_id": "B053",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Quelle est la valeur de $(-5)^{3} \\times 6^{3}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$-27\\,000$"
+        },
+        {
+          "key": "b",
+          "text": "$27\\,000$",
+          "misconception": "L'élève regroupe bien les paires, $(-5) \\times 6 = -30$, mais croit qu'une puissance de $-30$ est toujours positive. Or $(-30)^{3}$ compte trois facteurs négatifs : le produit est négatif."
+        },
+        {
+          "key": "c",
+          "text": "$729\\,000\\,000$",
+          "misconception": "L'élève ajoute les exposants (3 + 3 = 6) et calcule $(-30)^{6}$. Or les six facteurs ne forment que trois paires : l'exposant reste 3."
+        },
+        {
+          "key": "d",
+          "text": "$1$",
+          "misconception": "L'élève additionne les nombres au lieu de les multiplier : $-5 + 6 = 1$, et $1^{3} = 1$."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Les deux puissances ont le même exposant 3 : on regroupe les facteurs par paires, $(-5)^{3} \\times 6^{3} = ((-5) \\times 6)^{3}$.",
+        "$(-5) \\times 6 = -30$ : signes contraires, produit négatif. Il reste $(-30)^{3} = (-30) \\times (-30) \\times (-30)$.",
+        "$(-30) \\times (-30) = 900$, puis $900 \\times (-30) = -27\\,000$. La bonne réponse est a.",
+        "Contrôle : $(-5)^{3} = -125$ et $6^{3} = 216$ ; $(-125) \\times 216 = -27\\,000$."
+      ],
+      "hint": "Regroupe chaque facteur −5 avec un facteur 6. Combien de facteurs négatifs reste-t-il ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
+    },
+    {
+      "id": "EX-B053-E-04",
+      "skill_id": "B053",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Les trois puissances du produit $2^{4} \\times 3^{4} \\times 5^{4}$ ont le même exposant. Regroupe-les d'abord en une seule puissance. Sans calculatrice, quelle est la valeur de ce produit ?",
+      "image": null,
+      "answer": {
+        "value": 810000,
+        "accepted": [
+          "810 000"
+        ]
+      },
+      "solution_steps": [
+        "Chaque puissance compte quatre facteurs. On forme quatre groupes « un 2, un 3 et un 5 » : $2^{4} \\times 3^{4} \\times 5^{4} = (2 \\times 3 \\times 5)^{4}$.",
+        "$2 \\times 3 \\times 5 = 30$, donc le produit vaut $30^{4}$.",
+        "$30^{2} = 900$, et $30^{4} = 30^{2} \\times 30^{2} = 900 \\times 900 = 810\\,000$.",
+        "Contrôle : $2^{4} = 16$, $3^{4} = 81$, $5^{4} = 625$ ; $16 \\times 625 = 10\\,000$ et $10\\,000 \\times 81 = 810\\,000$.",
+        "Erreur à éviter : ajouter les exposants et écrire $30^{12}$ ; l'exposant reste 4."
+      ],
+      "hint": "Les trois puissances ont le même exposant : regroupe un 2, un 3 et un 5 à chaque fois.",
+      "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
     },
@@ -14014,6 +14819,56 @@
         "Contrôle : $2^{5} \\times 3^{4} = 32 \\times 81 = 2\\,592$ et $2 \\times 6^{4} = 2 \\times 1\\,296 = 2\\,592$. La bonne réponse est b."
       ],
       "hint": "Combien de paires « un 2 et un 3 » peux-tu former ? Que reste-t-il ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
+    },
+    {
+      "id": "EX-B053-M-03",
+      "skill_id": "B053",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Sur la chaîne vidéo du club sciences, le nombre de vidéos est multiplié par 4 chaque année, et le nombre de vues de chaque vidéo est multiplié par 5 chaque année. Le nombre total de vues est le nombre de vidéos multiplié par le nombre de vues d'une vidéo. Écris d'abord, sous forme de puissances, par quoi chacun de ces deux nombres est multiplié en 3 ans, puis regroupe. Par combien le nombre total de vues est-il multiplié en 3 ans ?",
+      "image": null,
+      "answer": {
+        "value": 8000,
+        "accepted": [
+          "8 000",
+          "par 8 000",
+          "par 8000",
+          "8 000 fois",
+          "8000 fois"
+        ]
+      },
+      "solution_steps": [
+        "En 3 ans, le nombre de vidéos est multiplié par $4 \\times 4 \\times 4 = 4^{3}$, et le nombre de vues de chaque vidéo par $5 \\times 5 \\times 5 = 5^{3}$.",
+        "Le nombre total de vues est donc multiplié par $4^{3} \\times 5^{3}$.",
+        "Même exposant : on regroupe par paires, $4^{3} \\times 5^{3} = (4 \\times 5)^{3} = 20^{3}$.",
+        "$20^{3} = 20 \\times 20 \\times 20 = 8\\,000$. Le nombre total de vues est multiplié par **8 000**.",
+        "Erreur à éviter : ajouter 4 et 5, puis calculer $9^{3} = 729$ ; les deux nombres se multiplient, ils ne s'ajoutent pas."
+      ],
+      "hint": "En 3 ans, le nombre de vidéos est multiplié par 4, puis par 4, puis par 4.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
+    },
+    {
+      "id": "EX-B053-M-04",
+      "skill_id": "B053",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Trouve le nombre entier n tel que $2^{n} \\times 5^{n} = 10\\,000\\,000$.",
+      "image": null,
+      "answer": {
+        "value": 7
+      },
+      "solution_steps": [
+        "$2^{n}$ et $5^{n}$ ont le même exposant n : on regroupe les facteurs par paires, $2^{n} \\times 5^{n} = (2 \\times 5)^{n} = 10^{n}$.",
+        "$10\\,000\\,000$ s'écrit avec un 1 suivi de 7 zéros : c'est $10^{7}$.",
+        "Donc $10^{n} = 10^{7}$, et n = 7. Vérification : $2^{7} \\times 5^{7} = 128 \\times 78\\,125 = 10\\,000\\,000$.",
+        "Erreur à éviter : ajouter les exposants, croire que $2^{n} \\times 5^{n} = 10^{n + n}$, et chercher n = 3,5, qui n'est pas entier."
+      ],
+      "hint": "Regroupe chaque 2 avec un 5 : quelle puissance obtiens-tu ?",
       "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Puissances : « Multiplier des puissances d'un même exposant entier naturel de deux nombres entre elles. »"
@@ -24360,6 +25215,54 @@
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Comparer deux nombres ou deux grandeurs à l'aide de leur rapport ou ratio. »"
     },
     {
+      "id": "EX-E001-D-03",
+      "skill_id": "E001",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Dans la collection de cartes de Malo, le ratio cartes rares : cartes communes est 5 : 8. Donne, en écriture décimale, le rapport du nombre de cartes communes au nombre de cartes rares.",
+      "image": null,
+      "answer": {
+        "value": 1.6,
+        "unit": null,
+        "accepted": [
+          "1,6 fois",
+          "1.6 fois",
+          "8/5"
+        ]
+      },
+      "solution_steps": [
+        "Le ratio 5 : 8 se lit « 5 pour 8 » : pour 5 cartes rares, Malo a 8 cartes communes.",
+        "Le rapport du nombre de cartes communes au nombre de cartes rares se calcule dans l'ordre des mots : les communes divisées par les rares, soit $\\frac{8}{5}$.",
+        "$8 \\div 5 = 1{,}6$. Le rapport vaut **1,6** : le nombre de cartes communes vaut 1,6 fois le nombre de cartes rares.",
+        "Contrôle : $5 \\times 1{,}6 = 8$. Erreur à éviter : répondre 0,625 ; c'est $5 \\div 8$, le rapport des cartes rares aux cartes communes, dans l'ordre inverse."
+      ],
+      "hint": "L'ordre des mots donne l'ordre de la division : quel nombre divise-t-on, et par lequel ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Comparer deux nombres ou deux grandeurs à l'aide de leur rapport ou ratio. »"
+    },
+    {
+      "id": "EX-E001-D-04",
+      "skill_id": "E001",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Léo prépare un mélange de graines pour les oiseaux : 6 tasses de tournesol pour 14 tasses de millet. Nina mélange 9 tasses de tournesol pour 21 tasses de millet.\n\nNina affirme : « Nos deux mélanges ont le même ratio tournesol : millet. » A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Le ratio de Léo est 6 : 14. On le simplifie comme la fraction $\\frac{6}{14}$, en divisant les deux nombres par 2 : c'est 3 : 7.",
+        "Le ratio de Nina est 9 : 21. On divise les deux nombres par 3, comme $\\frac{9}{21} = \\frac{3}{7}$ : c'est 3 : 7.",
+        "Les deux ratios simplifiés sont égaux : 3 tasses de tournesol pour 7 tasses de millet dans les deux mélanges. Nina a **raison**.",
+        "Les écarts, eux, diffèrent : 14 − 6 = 8 tasses chez Léo, 21 − 9 = 12 tasses chez Nina. On ne compare pas les écarts, on compare les quotients."
+      ],
+      "hint": "Simplifie chacun des deux ratios, comme une fraction.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Comparer deux nombres ou deux grandeurs à l'aide de leur rapport ou ratio. »"
+    },
+    {
       "id": "EX-E001-E-01",
       "skill_id": "E001",
       "level": "entrainement",
@@ -24399,6 +25302,71 @@
         "Les filles représentent **35 %** des membres. Contrôle : les garçons font $\\frac{13}{20} = \\frac{65}{100}$, soit 65 %, et 35 + 65 = 100."
       ],
       "hint": "Sur combien de membres compte-t-on 7 filles ? Écris la part des filles sous forme de fraction, puis en pourcentage.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Comparer deux nombres ou deux grandeurs à l'aide de leur rapport ou ratio. »"
+    },
+    {
+      "id": "EX-E001-E-03",
+      "skill_id": "E001",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le rapport de la longueur à la largeur d'un tapis de yoga vaut $\\frac{11}{4}$. Sa largeur mesure 60 cm. Quelle est sa longueur, en cm ?",
+      "image": null,
+      "answer": {
+        "value": 165,
+        "unit": "cm"
+      },
+      "solution_steps": [
+        "Dire que le rapport de la longueur à la largeur vaut $\\frac{11}{4}$, c'est dire que la longueur vaut les $\\frac{11}{4}$ de la largeur : 11 quarts de 60 cm.",
+        "Un quart de 60 cm : $60 \\div 4 = 15$ cm. Onze quarts : $11 \\times 15 = 165$ cm.",
+        "Le tapis mesure **165 cm** de long. Contrôle : $\\frac{165}{60}$ se simplifie par 15 en $\\frac{11}{4}$.",
+        "Erreur à éviter : répondre 660 cm ($60 \\times 11$) ; on oublie que $\\frac{11}{4}$, ce sont 11 quarts de la largeur, et non 11 fois la largeur."
+      ],
+      "hint": "Le rapport de la longueur à la largeur dit combien de fois la largeur est contenue dans la longueur. Que vaut un quart de la largeur ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Comparer deux nombres ou deux grandeurs à l'aide de leur rapport ou ratio. »"
+    },
+    {
+      "id": "EX-E001-E-04",
+      "skill_id": "E001",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Pour arroser ses tomates, Mila dilue 0,6 L d'engrais liquide dans 1,5 L d'eau. Quel est le ratio engrais : eau, écrit avec les plus petits nombres entiers possibles ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "6 : 15",
+          "misconception": "L'élève multiplie bien les deux volumes par 10 pour obtenir des entiers, mais s'arrête là : 6 et 15 se divisent encore tous les deux par 3."
+        },
+        {
+          "key": "b",
+          "text": "5 : 2",
+          "misconception": "L'élève inverse l'ordre : 5 : 2 est le ratio eau : engrais, alors que l'ordre des mots donne l'engrais d'abord."
+        },
+        {
+          "key": "c",
+          "text": "2 : 5",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "2 : 7",
+          "misconception": "L'élève compare l'engrais à tout le mélange (0,6 L sur 2,1 L, soit 6 : 21, puis 2 : 7) au lieu de le comparer à l'eau seule."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Le ratio engrais : eau compare l'engrais à l'eau, dans cet ordre : 0,6 : 1,5.",
+        "Pour avoir des nombres entiers, on multiplie les deux nombres par 10 : 6 : 15. Le ratio ne change pas, comme une fraction dont on multiplie le numérateur et le dénominateur par le même nombre.",
+        "6 et 15 sont tous les deux dans la table de 3 : en divisant par 3, on obtient 2 : 5. 2 et 5 n'ont plus de diviseur commun autre que 1. Bonne réponse : c.",
+        "Contrôle : 2 parts d'engrais pour 5 parts d'eau, une part valant 0,3 L : $2 \\times 0{,}3 = 0{,}6$ et $5 \\times 0{,}3 = 1{,}5$."
+      ],
+      "hint": "Commence par écrire les deux volumes avec des nombres entiers, puis simplifie.",
       "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Comparer deux nombres ou deux grandeurs à l'aide de leur rapport ou ratio. »"
@@ -24480,6 +25448,53 @@
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Comparer deux nombres ou deux grandeurs à l'aide de leur rapport ou ratio. »"
     },
     {
+      "id": "EX-E001-M-03",
+      "skill_id": "E001",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour la fête de la classe, Lina verse deux sachets de bonbons dans un saladier. Le sachet rouge contient 40 bonbons, dans le ratio fraise : citron 3 : 5 ; le sachet jaune contient 60 bonbons, dans le ratio fraise : citron 1 : 3. Calcule d'abord le nombre de bonbons à la fraise de chaque sachet. Quel pourcentage des bonbons du saladier sont à la fraise ?",
+      "image": null,
+      "answer": {
+        "value": 30,
+        "unit": "%",
+        "accepted": [
+          "30 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "Sachet rouge : dans le ratio 3 : 5, la fraise fait 3 parts sur 3 + 5 = 8, soit $\\frac{3}{8}$ des bonbons. $40 \\div 8 = 5$, puis $3 \\times 5 = 15$ bonbons à la fraise.",
+        "Sachet jaune : dans le ratio 1 : 3, la fraise fait 1 part sur 1 + 3 = 4, soit $\\frac{1}{4}$ des bonbons : $60 \\div 4 = 15$ bonbons à la fraise.",
+        "Dans le saladier : 15 + 15 = 30 bonbons à la fraise sur 40 + 60 = 100 bonbons, soit $\\frac{30}{100}$ des bonbons : **30 %**.",
+        "Erreur à éviter : répondre 31,25 %, la moyenne des deux parts (37,5 % et 25 %) ; les deux sachets n'ont pas le même nombre de bonbons, il faut revenir aux nombres de bonbons."
+      ],
+      "hint": "Dans le ratio 3 : 5, combien de parts compte le sachet en tout ? Quelle fraction des bonbons est à la fraise ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Comparer deux nombres ou deux grandeurs à l'aide de leur rapport ou ratio. »"
+    },
+    {
+      "id": "EX-E001-M-04",
+      "skill_id": "E001",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour faire des bulles géantes, Malo a mélangé 1,2 L de savon liquide et 6 L d'eau. Il lit qu'il faut le ratio savon : eau 1 : 4. Il ajoute du savon, sans ajouter d'eau. Combien de litres de savon doit-il ajouter ?",
+      "image": null,
+      "answer": {
+        "value": 0.3,
+        "unit": "L"
+      },
+      "solution_steps": [
+        "Son mélange est dans le ratio 1,2 : 6, c'est-à-dire 12 : 60, soit 1 : 5 en divisant par 12 : il manque du savon pour atteindre 1 : 4.",
+        "L'eau ne change pas : 6 L. Dans le ratio 1 : 4, il faut 1 volume de savon pour 4 volumes d'eau, donc $6 \\div 4 = 1{,}5$ L de savon en tout.",
+        "Il en a déjà 1,2 L : il doit en ajouter $1{,}5 - 1{,}2 = 0{,}3$ L. Réponse : **0,3 L**.",
+        "Contrôle : 1,5 : 6, c'est 15 : 60, soit 1 : 4. Erreur à éviter : répondre 1,5 L ; c'est la quantité totale de savon, pas celle qu'il faut ajouter."
+      ],
+      "hint": "Quelle quantité ne change pas ? Avec le ratio 1 : 4, combien de savon faut-il en tout ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Comparer deux nombres ou deux grandeurs à l'aide de leur rapport ou ratio. »"
+    },
+    {
       "id": "EX-E002-D-01",
       "skill_id": "E002",
       "level": "decouverte",
@@ -24518,6 +25533,70 @@
       ],
       "hint": "Par quel nombre multiplie-t-on 8 pour obtenir 56 ?",
       "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Exprimer la proportionnalité entre deux suites de nombres par des égalités de rapports ou sous forme de ratio. »"
+    },
+    {
+      "id": "EX-E002-D-03",
+      "skill_id": "E002",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Trois nombres sont dans le ratio 2 : 3 : 5 quand on obtient le même quotient en divisant le premier par 2, le deuxième par 3 et le troisième par 5.\n\nAffirmation : les nombres 42, 63 et 105 sont dans le ratio 2 : 3 : 5.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On calcule les trois quotients, dans l'ordre : $42 \\div 2 = 21$ ; $63 \\div 3 = 21$ ; $105 \\div 5 = 21$.",
+        "Les trois quotients sont égaux : $\\frac{42}{2} = \\frac{63}{3} = \\frac{105}{5} = 21$. Les nombres 42, 63 et 105 sont dans le ratio 2 : 3 : 5 : l'affirmation est **vraie**.",
+        "Autrement dit : $42 = 2 \\times 21$, $63 = 3 \\times 21$ et $105 = 5 \\times 21$ ; chaque nombre vaut 21 fois le nombre correspondant du ratio.",
+        "Erreur à éviter : regarder les écarts (63 − 42 = 21, puis 105 − 63 = 42) et conclure que les nombres ne sont pas dans le ratio ; ce sont les quotients qu'on compare."
+      ],
+      "hint": "Divise chaque nombre par le nombre du ratio qui lui correspond.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Exprimer la proportionnalité entre deux suites de nombres par des égalités de rapports ou sous forme de ratio. »"
+    },
+    {
+      "id": "EX-E002-D-04",
+      "skill_id": "E002",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Laquelle de ces égalités de rapports est juste ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{36}{66} = \\frac{42}{77}$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{36}{66} = \\frac{40}{70}$",
+          "misconception": "L'élève ajoute le même nombre (4) au numérateur et au dénominateur : le rapport change, $\\frac{40}{70}$ n'est pas égal à $\\frac{36}{66}$."
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{36}{66} = \\frac{77}{42}$",
+          "misconception": "L'élève retrouve les nombres 42 et 77 mais écrit le second rapport à l'envers : $\\frac{77}{42}$ est plus grand que 1, alors que $\\frac{36}{66}$ est plus petit que 1."
+        },
+        {
+          "key": "d",
+          "text": "$\\frac{36}{66} = \\frac{6}{22}$",
+          "misconception": "L'élève divise le numérateur et le dénominateur par des nombres différents (36 ÷ 6 et 66 ÷ 3) : pour garder le rapport, on les divise par le même nombre."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Deux rapports sont égaux quand on passe de l'un à l'autre en multipliant, ou en divisant, le numérateur et le dénominateur par le même nombre. On simplifie chacun des deux.",
+        "$\\frac{36}{66} = \\frac{6}{11}$ (on divise par 6) et $\\frac{42}{77} = \\frac{6}{11}$ (on divise par 7) : l'égalité a est juste.",
+        "b : ajouter 4 en haut et en bas change le rapport. c : $\\frac{77}{42}$ est plus grand que 1, alors que $\\frac{36}{66}$ est plus petit que 1. d : $\\frac{6}{22} = \\frac{3}{11}$, la moitié de $\\frac{6}{11}$.",
+        "Bonne réponse : a."
+      ],
+      "hint": "Simplifie chaque fraction au maximum, puis compare.",
+      "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Exprimer la proportionnalité entre deux suites de nombres par des égalités de rapports ou sous forme de ratio. »"
     },
@@ -24587,6 +25666,50 @@
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Exprimer la proportionnalité entre deux suites de nombres par des égalités de rapports ou sous forme de ratio. »"
     },
     {
+      "id": "EX-E002-E-03",
+      "skill_id": "E002",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "On veut écrire le rapport $\\frac{10}{4}$ avec le dénominateur 18. Quel nombre faut-il écrire à la place des pointillés pour que l'égalité $\\frac{10}{4} = \\frac{\\ldots}{18}$ soit juste ?",
+      "image": null,
+      "answer": {
+        "value": 45,
+        "unit": null
+      },
+      "solution_steps": [
+        "On ne passe pas de 4 à 18 en multipliant par un nombre entier : 18 n'est pas dans la table de 4. On simplifie d'abord : $\\frac{10}{4} = \\frac{5}{2}$ (on divise par 2).",
+        "De 2 à 18, on multiplie par 9. On multiplie le numérateur par le même nombre : $5 \\times 9 = 45$.",
+        "$\\frac{10}{4} = \\frac{5}{2} = \\frac{45}{18}$ : le nombre manquant est **45**.",
+        "Contrôle : $\\frac{45}{18}$ se simplifie par 9 en $\\frac{5}{2}$, et $\\frac{10}{4} = 2{,}5$ avec $18 \\times 2{,}5 = 45$. Erreur à éviter : répondre 24 en ajoutant 14 en haut et en bas (4 + 14 = 18, 10 + 14 = 24) ; $\\frac{24}{18}$ n'est pas égal à $\\frac{10}{4}$."
+      ],
+      "hint": "18 n'est pas un multiple de 4 : commence par simplifier $\\frac{10}{4}$.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Exprimer la proportionnalité entre deux suites de nombres par des égalités de rapports ou sous forme de ratio. »"
+    },
+    {
+      "id": "EX-E002-E-04",
+      "skill_id": "E002",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Les suites 7,5 ; 12 ; 18 et 4,5 ; 7,2 ; … sont dans le ratio 5 : 3 (première suite : seconde suite). Quel est le troisième nombre de la seconde suite ?",
+      "image": null,
+      "answer": {
+        "value": 10.8,
+        "unit": null
+      },
+      "solution_steps": [
+        "Le ratio 5 : 3 signifie que chaque rapport « nombre de la première suite sur nombre de la seconde » vaut $\\frac{5}{3}$ : la seconde suite s'obtient en prenant les $\\frac{3}{5}$ de la première.",
+        "Contrôle sur les deux premières colonnes : $7{,}5 \\div 5 = 1{,}5$ et $1{,}5 \\times 3 = 4{,}5$ ; $12 \\div 5 = 2{,}4$ et $2{,}4 \\times 3 = 7{,}2$.",
+        "Troisième colonne : $18 \\div 5 = 3{,}6$, puis $3{,}6 \\times 3 = 10{,}8$. Le nombre manquant est **10,8**.",
+        "Erreur à éviter : prendre les $\\frac{5}{3}$ de 18, c'est-à-dire $18 \\div 3 = 6$ puis $6 \\times 5 = 30$ ; on trouve un nombre plus grand que 18, alors que chaque nombre de la seconde suite est plus petit que celui de la première."
+      ],
+      "hint": "Dans quel ordre le ratio compare-t-il les deux suites ? Les nombres de la seconde suite sont-ils plus grands ou plus petits ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Exprimer la proportionnalité entre deux suites de nombres par des égalités de rapports ou sous forme de ratio. »"
+    },
+    {
       "id": "EX-E002-M-01",
       "skill_id": "E002",
       "level": "maitrise",
@@ -24650,6 +25773,71 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Exprimer la proportionnalité entre deux suites de nombres par des égalités de rapports ou sous forme de ratio. »",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-E002-M-03",
+      "skill_id": "E002",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "À 10 h, dans la cour du collège, Lina mesure des ombres : la longueur d'une ombre est proportionnelle à la hauteur de l'objet. Les longueurs sont en mètres.\n\n$$\\begin{array}{|l|c|c|c|} \\hline & \\text{Poteau} & \\text{Plot} & \\text{Arbre} \\\\ \\hline \\text{Hauteur} & 1{,}2 & 0{,}6 & \\ldots \\\\ \\hline \\text{Ombre} & 1{,}8 & 0{,}9 & 9{,}6 \\\\ \\hline \\end{array}$$\n\nCalcule d'abord le ratio hauteur : ombre, simplifié. Quelle est la hauteur de l'arbre, en mètres ?",
+      "image": null,
+      "answer": {
+        "value": 6.4,
+        "unit": "m"
+      },
+      "solution_steps": [
+        "Poteau : le ratio hauteur : ombre est 1,2 : 1,8, soit 12 : 18 en multipliant par 10, puis 2 : 3 en divisant par 6.",
+        "Plot : 0,6 : 0,9, soit 6 : 9, puis 2 : 3 en divisant par 3. Les deux colonnes donnent le même ratio : la hauteur et l'ombre sont dans le ratio 2 : 3.",
+        "Pour l'arbre, la hauteur vaut donc les $\\frac{2}{3}$ de l'ombre : $9{,}6 \\div 3 = 3{,}2$, puis $3{,}2 \\times 2 = 6{,}4$. L'arbre mesure **6,4 m**.",
+        "Contrôle : $\\frac{6{,}4}{9{,}6} = \\frac{64}{96} = \\frac{2}{3}$. Erreur à éviter : répondre 14,4 m en prenant les $\\frac{3}{2}$ de l'ombre ($9{,}6 \\div 2 = 4{,}8$, puis $4{,}8 \\times 3 = 14{,}4$) ; l'arbre serait plus haut que son ombre, alors que dans le tableau chaque hauteur est plus petite que son ombre."
+      ],
+      "hint": "Écris le ratio hauteur : ombre du poteau avec des nombres entiers, puis simplifie-le.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Exprimer la proportionnalité entre deux suites de nombres par des égalités de rapports ou sous forme de ratio. »"
+    },
+    {
+      "id": "EX-E002-M-04",
+      "skill_id": "E002",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Dans une volière, le ratio perruches : canaris est 3 : 4, et le ratio canaris : pinsons est 2 : 5. Dans quel ratio sont les perruches, les canaris et les pinsons ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "3 : 4 : 5",
+          "misconception": "L'élève met les deux ratios bout à bout sans rendre égal le nombre de parts des canaris : 4 dans le premier ratio, 2 dans le second."
+        },
+        {
+          "key": "b",
+          "text": "3 : 6 : 5",
+          "misconception": "L'élève additionne les deux nombres de parts des canaris (4 + 2 = 6) au lieu de les rendre égaux."
+        },
+        {
+          "key": "c",
+          "text": "3 : 2 : 5",
+          "misconception": "L'élève garde les perruches du premier ratio, puis les canaris et les pinsons du second, sans voir que les canaris valent 4 parts dans le premier ratio et 2 dans le second."
+        },
+        {
+          "key": "d",
+          "text": "3 : 4 : 10",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Les canaris apparaissent dans les deux ratios, avec 4 parts dans le premier et 2 parts dans le second. Pour enchaîner les deux ratios, il faut le même nombre de parts pour les canaris.",
+        "On multiplie les deux nombres du second ratio par 2 : 2 : 5 devient 4 : 10. Le ratio ne change pas, comme $\\frac{2}{5} = \\frac{4}{10}$.",
+        "Perruches : canaris : pinsons, c'est donc 3 : 4 : 10. Contrôle : perruches sur canaris $\\frac{3}{4}$ ; canaris sur pinsons $\\frac{4}{10} = \\frac{2}{5}$. Bonne réponse : d.",
+        "Dans a, $\\frac{4}{5}$ n'est pas égal à $\\frac{2}{5}$ ; dans b, $\\frac{3}{6}$ n'est pas égal à $\\frac{3}{4}$ ; dans c, $\\frac{3}{2}$ n'est pas égal à $\\frac{3}{4}$."
+      ],
+      "hint": "Les canaris sont dans les deux ratios : rends égal leur nombre de parts avant d'assembler.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Exprimer la proportionnalité entre deux suites de nombres par des égalités de rapports ou sous forme de ratio. »"
     },
     {
       "id": "EX-E003-D-01",
@@ -25081,6 +26269,70 @@
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
     },
     {
+      "id": "EX-E005-D-03",
+      "skill_id": "E005",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Au rayon vrac, le prix du riz est proportionnel à sa masse : 3 kg coûtent 5,70 €. Pour trouver le prix x de 8 kg, Ana écrit l'égalité $\\frac{x}{8} = \\frac{5{,}70}{3}$ et trouve 15,20 €. A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "L'égalité d'Ana compare le prix à la masse des deux côtés, dans le même ordre : le prix de 8 kg sur 8, et le prix de 3 kg sur 3. Elle est bien écrite.",
+        "Elle donne $3x = 5{,}70 \\times 8 = 45{,}6$, donc $x = 45{,}6 \\div 3 = 15{,}2$.",
+        "Par le passage par l'unité : 1 kg coûte $5{,}70 \\div 3 = 1{,}90$ €, et $1{,}90 \\times 8 = 15{,}20$ €. Les deux méthodes donnent 15,20 € : Ana a **raison**.",
+        "Contrôle : 8 kg, c'est un peu moins que 3 fois 3 kg ; 15,20 € est un peu moins que $3 \\times 5{,}70 = 17{,}10$ €."
+      ],
+      "hint": "Vérifie d'abord que l'égalité range les grandeurs dans le même ordre des deux côtés, puis refais le calcul.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
+    },
+    {
+      "id": "EX-E005-D-04",
+      "skill_id": "E005",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Ce tableau est un tableau de proportionnalité.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Masse (kg)} & 0{,}4 & 1{,}4 \\\\ \\hline \\text{Prix (euros)} & 3 & \\ldots \\\\ \\hline \\end{array}$$\n\nQuel nombre manque ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "10,5",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "4",
+          "misconception": "L'élève ajoute au prix ce qu'il a ajouté à la masse (1 de plus) : ce modèle additif n'est pas de la proportionnalité."
+        },
+        {
+          "key": "c",
+          "text": "4,2",
+          "misconception": "L'élève multiplie 1,4 par 3 sans diviser par 0,4 : il prend 3 € pour le prix d'un kilogramme, alors que c'est le prix de 0,4 kg."
+        },
+        {
+          "key": "d",
+          "text": "environ 0,19",
+          "misconception": "L'élève apparie mal les grandeurs : il calcule $1{,}4 \\times 0{,}4 \\div 3$, une masse multipliée par une masse et divisée par un prix."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Égalité des rapports prix sur masse, dans le même ordre : $\\frac{x}{1{,}4} = \\frac{3}{0{,}4}$.",
+        "$\\frac{3}{0{,}4} = \\frac{30}{4} = 7{,}5$ : un kilogramme coûte 7,50 €. Donc $x = 1{,}4 \\times 7{,}5 = 10{,}5$.",
+        "Autre chemin : 1,4 kg, c'est 0,4 kg + 0,4 kg + 0,4 kg + 0,2 kg ; le prix vaut $3 + 3 + 3 + 1{,}5 = 10{,}5$.",
+        "Le nombre manquant est 10,5. Bonne réponse : a."
+      ],
+      "hint": "Combien coûte un kilogramme ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
+    },
+    {
       "id": "EX-E005-E-01",
       "skill_id": "E005",
       "level": "entrainement",
@@ -25120,6 +26372,66 @@
         "Il faut **4,8 L** de peinture. Contrôle : $22{,}5 \\div 3 = 7{,}5$ m² par litre, et $4{,}8 \\times 7{,}5 = 36$."
       ],
       "hint": "L'inconnue est la quantité de peinture. Écris l'égalité des rapports peinture sur aire.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
+    },
+    {
+      "id": "EX-E005-E-03",
+      "skill_id": "E005",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une imprimante 3D utilise 75 g de fil pour fabriquer 9 figurines identiques. Combien de grammes de fil faut-il pour 24 de ces figurines ?",
+      "image": null,
+      "answer": {
+        "value": 200,
+        "unit": "g"
+      },
+      "solution_steps": [
+        "La masse de fil est proportionnelle au nombre de figurines. Le passage par l'unité ne tombe pas juste : $75 \\div 9$ donne 8,333… g, un nombre qui ne s'arrête pas.",
+        "Égalité des rapports fil sur figurines : $\\frac{x}{24} = \\frac{75}{9}$, donc $9x = 75 \\times 24 = 1\\,800$, et $x = 1\\,800 \\div 9 = 200$.",
+        "Autre chemin, par 3 figurines : 9 figurines, c'est 3 fois 3 figurines, donc 3 figurines demandent $75 \\div 3 = 25$ g ; 24 figurines, c'est 8 fois 3 figurines : $8 \\times 25 = 200$ g.",
+        "Il faut **200 g** de fil. Erreur à éviter : répondre 90 g en ajoutant 15 aux deux grandeurs (9 + 15 = 24 figurines, 75 + 15 = 90 g) ; ce modèle additif n'est pas de la proportionnalité."
+      ],
+      "hint": "Cherche un nombre de figurines qui va dans 9 comme dans 24.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
+    },
+    {
+      "id": "EX-E005-E-04",
+      "skill_id": "E005",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Une recette de gâteau pour 4 personnes demande 120 g de sucre et 300 g de farine. Lina respecte les proportions de la recette et utilise 450 g de farine. Quelle masse de sucre doit-elle mettre ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "270 g",
+          "misconception": "L'élève ajoute au sucre les 150 g de farine en plus (120 + 150) : ce modèle additif ne respecte pas les proportions."
+        },
+        {
+          "key": "b",
+          "text": "1 125 g",
+          "misconception": "L'élève apparie mal les grandeurs : il calcule $450 \\times 300 \\div 120$, comme si le sucre était à la farine ce que la farine est au sucre."
+        },
+        {
+          "key": "c",
+          "text": "180 g",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "La masse de sucre est proportionnelle à la masse de farine. Le nombre de personnes ne sert pas ici.",
+        "Égalité des rapports sucre sur farine : $\\frac{x}{450} = \\frac{120}{300}$. Or $\\frac{120}{300} = \\frac{2}{5} = 0{,}4$.",
+        "Donc $x = 450 \\times 0{,}4 = 180$. Il faut **180 g** de sucre. Bonne réponse : c.",
+        "Autre chemin : 450 g, c'est 1,5 fois 300 g ; $1{,}5 \\times 120 = 180$. La recette est faite pour 6 personnes."
+      ],
+      "hint": "Le sucre est proportionnel à quelle grandeur ? Écris l'égalité des rapports avec ces deux grandeurs.",
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
@@ -25167,6 +26479,57 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-E005-M-03",
+      "skill_id": "E005",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Inès achète des croquettes en vrac pour son chat ; dans chaque magasin, le prix est proportionnel à la masse. À l'animalerie, 2,4 kg coûtent 10,80 € ; à la jardinerie, 1,5 kg coûtent 7,05 €. Elle veut 6 kg de croquettes. Calcule d'abord le prix de 6 kg dans chaque magasin. Combien d'euros économise-t-elle en choisissant le magasin le moins cher ?",
+      "image": null,
+      "answer": {
+        "value": 1.2,
+        "unit": "€",
+        "accepted": [
+          "1,20 euro"
+        ]
+      },
+      "solution_steps": [
+        "Animalerie : $10{,}80 \\div 2{,}4 = 108 \\div 24 = 4{,}5$ ; 1 kg coûte 4,50 €, donc 6 kg coûtent $6 \\times 4{,}5 = 27$ €.",
+        "Jardinerie : $7{,}05 \\div 1{,}5 = 70{,}5 \\div 15 = 4{,}7$ ; 1 kg coûte 4,70 €, donc 6 kg coûtent $6 \\times 4{,}7 = 28{,}2$ €.",
+        "L'animalerie est la moins chère : elle économise $28{,}20 - 27 = 1{,}20$ €. Réponse : **1,20 €**.",
+        "Erreur à éviter : comparer les prix affichés (7,05 € contre 10,80 €) ; ils ne portent pas sur la même masse. On compare les prix d'une même masse, ici 6 kg."
+      ],
+      "hint": "Pour comparer, ramène les deux prix à la même masse.",
+      "estimated_duration_s": 180,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
+    },
+    {
+      "id": "EX-E005-M-04",
+      "skill_id": "E005",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une recette de mousse au chocolat demande 200 g de chocolat pour 6 personnes. Noé a une tablette de 350 g et garde les proportions de la recette. Pour combien de personnes, au plus, peut-il préparer la mousse ?",
+      "image": null,
+      "answer": {
+        "value": 10,
+        "unit": null,
+        "accepted": [
+          "10 personnes",
+          "dix"
+        ]
+      },
+      "solution_steps": [
+        "Le nombre de personnes est proportionnel à la masse de chocolat : $\\frac{x}{350} = \\frac{6}{200}$, donc $200x = 6 \\times 350 = 2\\,100$.",
+        "$x = 2\\,100 \\div 200 = 21 \\div 2 = 10{,}5$. La tablette suffirait pour 10,5 personnes.",
+        "On ne prépare pas la mousse pour une moitié de personne. Pour 10 personnes, il faut $10 \\times 200 \\div 6$, environ 333 g de chocolat : il les a. Pour 11 personnes, il faudrait $11 \\times 200 \\div 6$, environ 367 g : plus que 350 g. Au plus **10 personnes**.",
+        "Erreur à éviter : arrondir 10,5 à 11 ; il manquerait du chocolat."
+      ],
+      "hint": "Écris l'égalité des rapports entre le nombre de personnes et la masse de chocolat. Que veut dire le résultat, pour des personnes ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Déterminer une quatrième proportionnelle. »"
     },
     {
       "id": "EX-E006-D-01",
@@ -26459,6 +27822,71 @@
       "methode": "probleme_ouvert"
     },
     {
+      "id": "EX-E016-D-03",
+      "skill_id": "E016",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le prix d'un casque audio de 75 € est multiplié par 1,12. De combien d'euros augmente-t-il ?",
+      "image": null,
+      "answer": {
+        "value": 9,
+        "unit": "€"
+      },
+      "solution_steps": [
+        "Multiplier par 1,12, c'est multiplier par $1 + 0{,}12$ : on garde tout le prix et on lui ajoute 0,12 fois le prix, c'est-à-dire $\\frac{12}{100}$ du prix, soit 12 %.",
+        "12 % de 75 € : $75 \\times 0{,}12 = 9$. Le prix augmente de **9 €**.",
+        "Contrôle : nouveau prix $75 \\times 1{,}12 = 84$ €, et $84 - 75 = 9$ €.",
+        "Erreur à éviter : répondre 84 € ; c'est le nouveau prix, pas l'augmentation."
+      ],
+      "hint": "Écris 1,12 sous la forme 1 + … : que représente la partie qui s'ajoute au 1 ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Définir le coefficient multiplicateur. »"
+    },
+    {
+      "id": "EX-E016-D-04",
+      "skill_id": "E016",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Lequel de ces changements fait passer un prix de 60 € à 69 € ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Multiplier le prix par 1,15",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Augmenter le prix de 9 %",
+          "misconception": "L'élève prend l'augmentation de 9 € pour un pourcentage : 9 % de 60 € ne font que 5,40 €, le prix passerait à 65,40 €."
+        },
+        {
+          "key": "c",
+          "text": "Multiplier le prix par 0,15",
+          "misconception": "L'élève multiplie par la hausse seule : $60 \\times 0{,}15 = 9$ donne l'augmentation, pas le nouveau prix."
+        },
+        {
+          "key": "d",
+          "text": "Augmenter le prix de 115 %",
+          "misconception": "L'élève lit le coefficient 1,15 comme un pourcentage : une hausse de 115 % multiplierait le prix par 2,15, soit 129 €."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On applique chaque changement à 60 €. a : $60 \\times 1{,}15 = 69$ €. C'est le bon changement.",
+        "$1{,}15 = 1 + 0{,}15$ : c'est le coefficient multiplicateur d'une hausse de 15 %. En euros : $60 \\times 0{,}15 = 9$ €, et $60 + 9 = 69$ €.",
+        "b : 9 % de 60 €, c'est $60 \\times 0{,}09 = 5{,}40$ €, on arrive à 65,40 €. c : $60 \\times 0{,}15 = 9$ €, ce n'est que la hausse. d : une hausse de 115 % donne $60 \\times 2{,}15 = 129$ €.",
+        "Bonne réponse : a."
+      ],
+      "hint": "Applique chaque changement à 60 € et regarde lequel donne 69 €.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Définir le coefficient multiplicateur. »"
+    },
+    {
       "id": "EX-E016-E-01",
       "skill_id": "E016",
       "level": "entrainement",
@@ -26500,6 +27928,53 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Définir le coefficient multiplicateur. »",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-E016-E-03",
+      "skill_id": "E016",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "En un an, le nombre d'abonnés à la chaîne vidéo du club de sciences a augmenté de 175 %. Il y avait 480 abonnés au début de l'année. Combien y en a-t-il à la fin de l'année ?",
+      "image": null,
+      "answer": {
+        "value": 1320,
+        "unit": null,
+        "accepted": [
+          "1320 abonnés",
+          "1 320 abonnés"
+        ]
+      },
+      "solution_steps": [
+        "Augmenter de 175 %, c'est garder 100 % du nombre de départ et lui ajouter 175 % : on obtient 275 % du nombre de départ.",
+        "Le coefficient multiplicateur est $1 + 1{,}75 = 2{,}75$ : il est plus grand que 2, le nombre d'abonnés a plus que doublé.",
+        "$480 \\times 2{,}75 = 1\\,320$. Il y a **1 320 abonnés** à la fin de l'année.",
+        "Contrôle : la hausse vaut $480 \\times 1{,}75 = 840$ abonnés, et $480 + 840 = 1\\,320$. Erreur à éviter : répondre 840 en multipliant par 1,75 ; c'est la hausse seule, pas le nouveau nombre."
+      ],
+      "hint": "Quel pourcentage du nombre de départ obtient-on, en tout, à la fin de l'année ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Rendre compte d'une augmentation ou une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur »"
+    },
+    {
+      "id": "EX-E016-E-04",
+      "skill_id": "E016",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Un sac de sport coûte 170 €. Le magasin propose, au choix, une baisse de 12 % ou une remise de 18 €.\n\nNoa affirme : « Avec la baisse de 12 %, je paie moins cher qu'avec la remise de 18 €. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Une baisse de 12 % se traduit par le coefficient $1 - 0{,}12 = 0{,}88$ : le prix devient $170 \\times 0{,}88 = 149{,}6$, soit 149,60 €.",
+        "Avec la remise de 18 €, le prix devient 170 − 18 = 152 €.",
+        "149,60 € est moins que 152 € : Noa a **raison**. La baisse de 12 % fait économiser $170 \\times 0{,}12 = 20{,}4$, soit 20,40 €, plus que 18 €.",
+        "Le résultat dépend du prix de départ : pour un sac à 120 €, la baisse de 12 % ne ferait économiser que 14,40 €, moins que la remise de 18 €."
+      ],
+      "hint": "Calcule le prix payé dans chacun des deux cas.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Rendre compte d'une augmentation ou une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur »"
     },
     {
       "id": "EX-E016-M-01",
@@ -26560,6 +28035,74 @@
       "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Rendre compte d'une augmentation ou une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur »"
+    },
+    {
+      "id": "EX-E016-M-03",
+      "skill_id": "E016",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Le prix du ticket de cantine du collège a augmenté de 4 % : il coûte désormais 3,64 €. Lina déjeune 5 fois par semaine à la cantine. Calcule d'abord le prix du ticket avant la hausse. De combien d'euros sa dépense par semaine a-t-elle augmenté ?",
+      "image": null,
+      "answer": {
+        "value": 0.7,
+        "unit": "€",
+        "accepted": [
+          "0,70 euro"
+        ]
+      },
+      "solution_steps": [
+        "Une hausse de 4 % se traduit par le coefficient $1 + 0{,}04 = 1{,}04$ : le prix avant la hausse, multiplié par 1,04, donne 3,64 €.",
+        "On retrouve le prix avant la hausse en divisant : $3{,}64 \\div 1{,}04 = 364 \\div 104 = 3{,}5$. Le ticket coûtait 3,50 €. Contrôle : $3{,}5 \\times 1{,}04 = 3{,}64$.",
+        "Chaque ticket coûte $3{,}64 - 3{,}50 = 0{,}14$ € de plus. Pour 5 tickets : $5 \\times 0{,}14 = 0{,}70$. Sa dépense augmente de **0,70 €** par semaine.",
+        "Erreur à éviter : prendre 4 % de 3,64 € pour la hausse d'un ticket ; on trouverait $3{,}64 \\times 0{,}04 = 0{,}1456$ €, soit environ 0,73 € par semaine. Les 4 % sont calculés sur l'ancien prix, 3,50 €."
+      ],
+      "hint": "Par quel nombre a-t-on multiplié l'ancien prix pour obtenir 3,64 € ?",
+      "estimated_duration_s": 180,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Rendre compte d'une augmentation ou une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur »"
+    },
+    {
+      "id": "EX-E016-M-04",
+      "skill_id": "E016",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "En un an, le nombre de visiteurs d'un musée a diminué d'un huitième. Par quel nombre le nombre de visiteurs a-t-il été multiplié ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "0,125",
+          "misconception": "L'élève multiplie par la baisse seule : $\\frac{1}{8} = 0{,}125$ est la part perdue, pas la part qui reste."
+        },
+        {
+          "key": "b",
+          "text": "1,125",
+          "misconception": "L'élève écrit le coefficient d'une hausse d'un huitième : il ajoute 0,125 à 1 au lieu de le retrancher."
+        },
+        {
+          "key": "c",
+          "text": "0,92",
+          "misconception": "L'élève lit « un huitième » comme 8 % et retranche 0,08 de 1."
+        },
+        {
+          "key": "d",
+          "text": "0,875",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Diminuer d'un huitième, c'est enlever $\\frac{1}{8}$ du nombre de départ. En écriture décimale, $\\frac{1}{8} = 1 \\div 8 = 0{,}125$ : c'est une baisse de 12,5 %.",
+        "Il reste $1 - 0{,}125 = 0{,}875$ du nombre de départ : le coefficient multiplicateur est 0,875, plus petit que 1 puisque le nombre baisse.",
+        "Contrôle avec 400 visiteurs : un huitième, c'est 50 visiteurs, il en reste 350, et $400 \\times 0{,}875 = 350$. Bonne réponse : d.",
+        "Un huitième n'est pas 8 % : 8 % de 400, c'est 32 visiteurs, pas 50."
+      ],
+      "hint": "Écris un huitième en écriture décimale, puis cherche ce qui reste du nombre de départ.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Définir le coefficient multiplicateur. »"
     },
     {
       "id": "EX-E023-D-01",
@@ -29818,6 +31361,70 @@
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
     },
     {
+      "id": "EX-E039-D-03",
+      "skill_id": "E039",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Lou affirme : « 40 % de 55 et 55 % de 40, c'est le même nombre. » A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "40 % de 55 : $55 \\times 0{,}4 = 22$. Avec les repères : 10 % de 55, c'est 5,5, et 40 %, c'est $4 \\times 5{,}5 = 22$.",
+        "55 % de 40 : $40 \\times 0{,}55 = 22$. Avec les repères : 10 % de 40, c'est 4 ; 50 %, c'est $5 \\times 4$ ; 5 %, c'est la moitié de 4, soit 2 ; en tout, $5 \\times 4 + 2 = 22$.",
+        "Les deux calculs donnent 22 : Lou a **raison**.",
+        "Ce n'est pas un hasard : 40 % de 55, c'est $55 \\times 40 \\div 100$, et 55 % de 40, c'est $40 \\times 55 \\div 100$ ; dans les deux cas, on multiplie 40 par 55, puis on divise par 100."
+      ],
+      "hint": "Calcule chacun des deux nombres, par exemple en passant par 10 %.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
+    },
+    {
+      "id": "EX-E039-D-04",
+      "skill_id": "E039",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Cette semaine, le CDI a prêté 26 romans, 21 bandes dessinées et 23 documentaires. Quel pourcentage des prêts de la semaine sont des bandes dessinées ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "30 %",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "21 %",
+          "misconception": "L'élève prend le nombre de bandes dessinées pour un pourcentage : 21 % voudrait dire 21 prêts sur 100, or il n'y a que 70 prêts."
+        },
+        {
+          "key": "c",
+          "text": "environ 333 %",
+          "misconception": "L'élève divise le total par la part ($70 \\div 21$, environ 3,33) au lieu de diviser la part par le total."
+        },
+        {
+          "key": "d",
+          "text": "environ 43 %",
+          "misconception": "L'élève compare les bandes dessinées aux autres prêts seulement ($21 \\div 49 = \\frac{3}{7}$, environ 0,43) au lieu de les comparer à tous les prêts."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On connaît la part (21 bandes dessinées) ; le total est à calculer : 26 + 21 + 23 = 70 prêts.",
+        "On divise la part par le total : $\\frac{21}{70} = \\frac{3}{10}$ (on divise par 7), et $\\frac{3}{10} = 0{,}3$.",
+        "$0{,}3 = \\frac{30}{100}$ : les bandes dessinées font **30 %** des prêts. Bonne réponse : a.",
+        "Contrôle : 10 % de 70, c'est 7, et 30 %, c'est $3 \\times 7 = 21$."
+      ],
+      "hint": "Combien de livres le CDI a-t-il prêtés en tout ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
+    },
+    {
       "id": "EX-E039-E-01",
       "skill_id": "E039",
       "level": "entrainement",
@@ -29859,6 +31466,52 @@
       ],
       "hint": "Quelle taille joue le rôle des 100 % ?",
       "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
+    },
+    {
+      "id": "EX-E039-E-03",
+      "skill_id": "E039",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Un paquet de céréales de 750 g contient 0,12 kg de sucre. Quel pourcentage de la masse du paquet le sucre représente-t-il ?",
+      "image": null,
+      "answer": {
+        "value": 16,
+        "unit": "%",
+        "accepted": [
+          "16 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "Pour diviser la part par le total, les deux masses doivent être dans la même unité : 0,12 kg = 120 g.",
+        "La part de sucre est $\\frac{120}{750}$. On simplifie : $\\frac{120}{750} = \\frac{12}{75} = \\frac{4}{25} = \\frac{16}{100}$.",
+        "$\\frac{16}{100}$ : le sucre représente **16 %** de la masse du paquet.",
+        "Contrôle : 16 % de 750 g, c'est $750 \\times 0{,}16 = 120$ g. Erreur à éviter : diviser 0,12 par 750 sans convertir ; on trouve 0,00016, soit 0,016 %, beaucoup trop peu pour 120 g de sucre dans 750 g."
+      ],
+      "hint": "Les deux masses sont-elles dans la même unité ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
+    },
+    {
+      "id": "EX-E039-E-04",
+      "skill_id": "E039",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Au collège des Tilleuls, 40 % des 350 élèves viennent en bus. Au collège du Port, 30 % des 480 élèves viennent en bus.\n\nSacha affirme : « Plus d'élèves viennent en bus aux Tilleuls, puisque 40 % est plus grand que 30 %. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Aux Tilleuls : 40 % de 350, c'est $350 \\times 0{,}4 = 140$ élèves.",
+        "Au Port : 30 % de 480, c'est $480 \\times 0{,}3 = 144$ élèves.",
+        "144 est plus grand que 140 : plus d'élèves viennent en bus au Port. Sacha a **tort**.",
+        "Un pourcentage plus grand ne donne pas forcément plus d'élèves : les deux pourcentages ne portent pas sur le même total (350 élèves et 480 élèves)."
+      ],
+      "hint": "Calcule le nombre d'élèves qui viennent en bus dans chaque collège.",
+      "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
     },
@@ -29931,6 +31584,74 @@
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
     },
     {
+      "id": "EX-E039-M-03",
+      "skill_id": "E039",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Le collège de Malo compte 600 élèves ; 30 % d'entre eux sont inscrits à l'association sportive, et 40 % des inscrits y font du handball. Calcule d'abord le nombre d'élèves qui font du handball. Quel pourcentage des élèves du collège font du handball à l'association sportive ?",
+      "image": null,
+      "answer": {
+        "value": 12,
+        "unit": "%",
+        "accepted": [
+          "12 pour cent"
+        ]
+      },
+      "solution_steps": [
+        "Inscrits à l'association sportive : 30 % de 600, c'est $600 \\times 0{,}3 = 180$ élèves.",
+        "Handball : 40 % des inscrits, c'est 40 % de 180, soit $180 \\times 0{,}4 = 72$ élèves.",
+        "Pourcentage des élèves du collège : $72 \\div 600 = 0{,}12 = \\frac{12}{100}$, soit **12 %**.",
+        "Erreur à éviter : répondre 40 % ; ce pourcentage est calculé sur les 180 inscrits, pas sur les 600 élèves du collège. Additionner 30 % et 40 % (70 %) n'a pas de sens non plus."
+      ],
+      "hint": "Sur quel total chaque pourcentage est-il calculé ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
+    },
+    {
+      "id": "EX-E039-M-04",
+      "skill_id": "E039",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Le club d'échecs du collège compte 20 membres, dont 25 % de filles. Ensuite, 5 filles s'inscrivent au club. Quel est le pourcentage de filles dans le club, après ces inscriptions ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "30 %",
+          "misconception": "L'élève ajoute 5 % pour 5 filles : 5 filles ne feraient 5 % que d'un club de 100 membres."
+        },
+        {
+          "key": "b",
+          "text": "50 %",
+          "misconception": "L'élève compte bien 10 filles, mais les rapporte aux 20 membres de départ ; le club compte 25 membres après les inscriptions."
+        },
+        {
+          "key": "c",
+          "text": "20 %",
+          "misconception": "L'élève rapporte les 5 filles du départ aux 25 membres, en oubliant les filles qui viennent de s'inscrire."
+        },
+        {
+          "key": "d",
+          "text": "40 %",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Au départ, 25 % de 20 membres, c'est le quart de 20 : 5 filles.",
+        "Après les inscriptions : 5 + 5 = 10 filles, et 20 + 5 = 25 membres. Le total a changé.",
+        "$\\frac{10}{25} = \\frac{40}{100}$ (on multiplie par 4) : il y a **40 %** de filles. Bonne réponse : d.",
+        "On n'ajoute pas des filles à un pourcentage : on revient aux nombres de filles et de membres, puis on divise la part par le nouveau total."
+      ],
+      "hint": "Combien y a-t-il de filles et de membres après les inscriptions ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Calculer avec des pourcentages. »"
+    },
+    {
       "id": "EX-E040-D-01",
       "skill_id": "E040",
       "level": "decouverte",
@@ -29997,6 +31718,70 @@
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Résoudre des problèmes de partage proportionnel. »"
     },
     {
+      "id": "EX-E040-D-03",
+      "skill_id": "E040",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Pour partager 143 € entre Zoé et Hugo dans le ratio Zoé : Hugo 4 : 9, quel calcul donne la part de Hugo ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$143 \\div 9$",
+          "misconception": "L'élève divise la somme par le nombre de parts de Hugo seulement : on divise par le nombre total de parts, 4 + 9 = 13, avant de donner à Hugo ses 9 parts."
+        },
+        {
+          "key": "b",
+          "text": "$143 \\div 13 \\times 9$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$143 \\div 2$",
+          "misconception": "L'élève partage à parts égales entre les deux personnes, sans tenir compte du ratio."
+        },
+        {
+          "key": "d",
+          "text": "$143 \\div 13 \\times 4$",
+          "misconception": "L'élève compte bien les 13 parts, mais donne à Hugo les 4 parts de Zoé : le premier nombre du ratio va à la première personne nommée, Zoé."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Le ratio Zoé : Hugo 4 : 9 partage la somme en 4 + 9 = 13 parts égales : 4 parts pour Zoé, la première nommée, et 9 parts pour Hugo.",
+        "Une part vaut $143 \\div 13$ ; Hugo reçoit 9 parts : $143 \\div 13 \\times 9$. Bonne réponse : b.",
+        "Calcul : $143 \\div 13 = 11$ € la part, et $11 \\times 9 = 99$ € pour Hugo. Zoé reçoit $11 \\times 4 = 44$ €, et 44 + 99 = 143 : la somme des parts redonne le tout.",
+        "a divise par un seul nombre du ratio ; c partage à parts égales ; d donne à Hugo la part de Zoé ($143 \\div 13 \\times 4 = 44$ €)."
+      ],
+      "hint": "En combien de parts égales partage-t-on les 143 € ? Combien de ces parts reviennent à Hugo ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Résoudre des problèmes de partage proportionnel. »"
+    },
+    {
+      "id": "EX-E040-D-04",
+      "skill_id": "E040",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "On partage 120 € entre deux personnes dans le ratio 2 : 3.\n\nLou affirme : « La première personne reçoit les deux tiers de la somme, soit 80 €. » A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Le ratio 2 : 3 signifie : 2 parts pour la première personne, 3 parts pour la seconde, soit 2 + 3 = 5 parts égales.",
+        "Une part vaut $120 \\div 5 = 24$ € : la première personne reçoit $2 \\times 24 = 48$ €, c'est-à-dire les $\\frac{2}{5}$ de la somme, et non les $\\frac{2}{3}$.",
+        "Lou a **tort**. Contrôle : la seconde reçoit $3 \\times 24 = 72$ €, et 48 + 72 = 120.",
+        "Avec 80 € pour la première, il resterait 40 € pour la seconde : le ratio serait 80 : 40, soit 2 : 1, et non 2 : 3."
+      ],
+      "hint": "En combien de parts égales la somme est-elle partagée ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Résoudre des problèmes de partage proportionnel. »"
+    },
+    {
       "id": "EX-E040-E-01",
       "skill_id": "E040",
       "level": "entrainement",
@@ -30041,6 +31826,50 @@
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Résoudre des problèmes de partage proportionnel. »"
     },
     {
+      "id": "EX-E040-E-03",
+      "skill_id": "E040",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Nora et Yanis ont vendu des bracelets sur le marché et ont gagné 182 €. Ils remboursent d'abord les 21 € du matériel, puis partagent le reste dans le ratio Nora : Yanis 3 : 4. Combien reçoit Yanis, en euros ?",
+      "image": null,
+      "answer": {
+        "value": 92,
+        "unit": "€"
+      },
+      "solution_steps": [
+        "On enlève d'abord le matériel : 182 − 21 = 161 € à partager.",
+        "Ratio 3 : 4 : 3 + 4 = 7 parts égales ; une part vaut $161 \\div 7 = 23$ €.",
+        "Yanis a 4 parts : $4 \\times 23 = 92$. Yanis reçoit **92 €**.",
+        "Contrôle : Nora reçoit $3 \\times 23 = 69$ €, et 69 + 92 = 161. Erreur à éviter : répondre 104 € en partageant les 182 € avant d'enlever le matériel ($182 \\div 7 = 26$, puis $4 \\times 26 = 104$)."
+      ],
+      "hint": "Quelle somme reste-t-il à partager une fois le matériel remboursé ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Résoudre des problèmes de partage proportionnel. »"
+    },
+    {
+      "id": "EX-E040-E-04",
+      "skill_id": "E040",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Lou, Max et Tim se partagent 270 €. Max reçoit le triple de la part de Lou, et Tim le double de la part de Max. Combien reçoit Tim, en euros ?",
+      "image": null,
+      "answer": {
+        "value": 162,
+        "unit": "€"
+      },
+      "solution_steps": [
+        "Prenons la part de Lou comme une part. Max reçoit le triple : 3 parts. Tim reçoit le double de Max : $2 \\times 3 = 6$ parts. Le partage se fait donc dans le ratio Lou : Max : Tim 1 : 3 : 6.",
+        "En tout, 1 + 3 + 6 = 10 parts égales : une part vaut $270 \\div 10 = 27$ €.",
+        "Tim a 6 parts : $6 \\times 27 = 162$. Tim reçoit **162 €**.",
+        "Contrôle : Lou reçoit 27 €, Max $3 \\times 27 = 81$ €, et 27 + 81 + 162 = 270 ; 81 est bien le triple de 27, et 162 le double de 81. Erreur à éviter : répondre 90 € ; on le trouve en partageant à parts égales ($270 \\div 3 = 90$), ou en donnant à Tim le double de la part de Lou au lieu de celle de Max (ratio 1 : 3 : 2, 6 parts de $270 \\div 6 = 45$ €, et $2 \\times 45 = 90$)."
+      ],
+      "hint": "Prends la part de Lou comme unité : combien de parts reçoit Max ? Et Tim ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Résoudre des problèmes de partage proportionnel. »"
+    },
+    {
       "id": "EX-E040-M-01",
       "skill_id": "E040",
       "level": "maitrise",
@@ -30080,6 +31909,49 @@
       ],
       "hint": "Combien de parts Alice a-t-elle de plus que Bruno ? Que valent ces parts ?",
       "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Résoudre des problèmes de partage proportionnel. »"
+    },
+    {
+      "id": "EX-E040-M-03",
+      "skill_id": "E040",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour financer le voyage de 4e, Lina, Noé et Sami ont lavé des voitures : Lina pendant 1 h, Noé pendant 4 h et Sami pendant 7 h. Ils ont gagné 216 € et les partagent proportionnellement à leur temps de travail. Calcule d'abord la part de Sami. Combien d'euros de plus reçoit-il qu'avec un partage à parts égales ?",
+      "image": null,
+      "answer": {
+        "value": 54,
+        "unit": "€"
+      },
+      "solution_steps": [
+        "Partage dans le ratio 1 : 4 : 7, soit 1 + 4 + 7 = 12 parts égales. Une part vaut $216 \\div 12 = 18$ €.",
+        "Sami a 7 parts : $7 \\times 18 = 126$ €.",
+        "À parts égales, chacun recevrait $216 \\div 3 = 72$ €. Sami reçoit 126 − 72 = 54 € de plus. Réponse : **54 €**.",
+        "Contrôle : Lina reçoit 18 €, Noé $4 \\times 18 = 72$ €, et 18 + 72 + 126 = 216. Erreur à éviter : répondre 126 € ; c'est la part de Sami, pas l'écart avec le partage à parts égales."
+      ],
+      "hint": "Combien d'heures de lavage en tout ? Que rapporte une heure ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Résoudre des problèmes de partage proportionnel. »"
+    },
+    {
+      "id": "EX-E040-M-04",
+      "skill_id": "E040",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Ana veut partager 100 bonbons entre ses trois cousins dans le ratio 3 : 4 : 5, sans couper de bonbon.\n\nElle affirme : « C'est possible. » A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Le ratio 3 : 4 : 5 demande 3 + 4 + 5 = 12 parts égales : une part vaudrait $\\frac{100}{12}$ bonbons. Or $12 \\times 8 = 96$ et $12 \\times 9 = 108$ : 100 n'est pas dans la table de 12.",
+        "Le deuxième cousin recevrait 4 parts sur 12, soit $\\frac{4}{12} = \\frac{1}{3}$ des bonbons : le tiers de 100, qui n'est pas un nombre entier. Il faudrait couper des bonbons : Ana a **tort**.",
+        "Attention : le premier cousin recevrait $\\frac{3}{12} = \\frac{1}{4}$ des bonbons, soit 25 bonbons, un nombre entier. Vérifier une seule part ne suffit pas.",
+        "Pour partager sans couper dans ce ratio, le nombre de bonbons doit être un multiple de 12, par exemple 96 ou 108."
+      ],
+      "hint": "En combien de parts égales faut-il partager les bonbons ? Que vaut une part ?",
+      "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Résoudre des problèmes de partage proportionnel. »"
     },
@@ -71642,6 +73514,56 @@
       "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre le volume de la pyramide et du cône de révolution. »"
     },
     {
+      "id": "EX-P035-D-03",
+      "skill_id": "P035",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Lina affirme : « Le volume de cette pyramide à base carrée est 147 cm³. » A-t-elle raison ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 230\" width=\"270\" height=\"230\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Pyramide SABCD à base carrée, avec des longueurs écrites</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"135.0,129.8 52.0,204.0 174.6,204.0\" fill=\"#f1f5f9\" stroke=\"none\"/><polygon points=\"135.0,129.8 174.6,204.0 218.0,160.6\" fill=\"#f1f5f9\" stroke=\"none\"/><polygon points=\"135.0,129.8 95.4,160.6 52.0,204.0\" fill=\"#f1f5f9\" stroke=\"none\"/><line x1=\"218.0\" y1=\"160.6\" x2=\"95.4\" y2=\"160.6\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"52.0\" y1=\"204.0\" x2=\"174.6\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"174.6\" y1=\"204.0\" x2=\"218.0\" y2=\"160.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"95.4\" y1=\"160.6\" x2=\"52.0\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"135.0\" y1=\"129.8\" x2=\"52.0\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"174.6\" y1=\"204.0\" x2=\"135.0\" y2=\"129.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"218.0\" y1=\"160.6\" x2=\"135.0\" y2=\"129.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"95.4\" y1=\"160.6\" x2=\"135.0\" y2=\"129.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"135.0\" y1=\"129.8\" x2=\"135.0\" y2=\"182.3\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><circle cx=\"135.0\" cy=\"182.3\" r=\"2.5\" fill=\"#2563eb\"/><path d=\"M144.0,182.3 L144.0,173.3 L135.0,173.3\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"40.9\" y=\"213.1\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><text x=\"179.2\" y=\"219.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><text x=\"229.7\" y=\"162.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">C</text><text x=\"87.4\" y=\"156.1\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">D</text><text x=\"133.2\" y=\"122.4\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">S</text><text x=\"126.5\" y=\"195.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">H</text><text stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" x=\"113.3\" y=\"221.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">7 cm</text><text stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" x=\"128.0\" y=\"175.8\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\">3 cm</text><text stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" x=\"184.0\" y=\"130.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">≈ 5,8 cm</text></svg>",
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Volume d'une pyramide = aire de la base × hauteur ÷ 3.",
+        "La base est un carré de 7 cm de côté : son aire est 7 × 7 = 49 cm². La hauteur est [SH], perpendiculaire à la base : 3 cm. L'arête [SC], d'environ 5,8 cm, n'est pas la hauteur.",
+        "Volume = 49 × 3 ÷ 3 = 49 cm³.",
+        "Lina a **tort**. Ses 147 cm³ viennent de 49 × 3 = 147, sans la division par 3 : c'est le volume du pavé droit de même base et de même hauteur, trois fois trop."
+      ],
+      "hint": "Écris la formule du volume d'une pyramide, puis repère la hauteur sur la figure.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre le volume de la pyramide et du cône de révolution. »"
+    },
+    {
+      "id": "EX-P035-D-04",
+      "skill_id": "P035",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le cylindre 1 et le cône de révolution 2 ont la même base et la même hauteur. Le volume du cylindre est 84 cm³. Quel est le volume du cône, en cm³ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 172 116\" width=\"172\" height=\"116\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Un cylindre et un cône de révolution de même base et de même hauteur</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><path d=\"M20.0,73.3 A23.0,8.7 0 0 0 66.0,73.3\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.8\"/><path d=\"M20.0,73.3 A23.0,8.7 0 0 1 66.0,73.3\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"20.0\" y1=\"73.3\" x2=\"20.0\" y2=\"42.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"66.0\" y1=\"73.3\" x2=\"66.0\" y2=\"42.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><ellipse cx=\"43.0\" cy=\"42.6\" rx=\"23.0\" ry=\"8.7\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.8\"/><line x1=\"43.0\" y1=\"73.3\" x2=\"43.0\" y2=\"42.6\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"5 3\"/><text x=\"43.0\" y=\"108.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><path d=\"M106.0,73.3 A23.0,8.7 0 0 0 152.0,73.3\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.8\"/><path d=\"M106.0,73.3 A23.0,8.7 0 0 1 152.0,73.3\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"106.0\" y1=\"73.3\" x2=\"129.0\" y2=\"42.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"152.0\" y1=\"73.3\" x2=\"129.0\" y2=\"42.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"129.0\" y1=\"73.3\" x2=\"129.0\" y2=\"42.6\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><path d=\"M138.0,73.3 L138.0,64.3 L129.0,64.3\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"129.0\" y=\"108.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text></svg>",
+      "answer": {
+        "value": 28,
+        "unit": "cm³",
+        "accepted": [
+          "28 cm³",
+          "28 cm3",
+          "28 centimètres cubes",
+          "V = 28 cm³",
+          "V = 28"
+        ]
+      },
+      "solution_steps": [
+        "Volume du cylindre = aire de la base × hauteur = 84 cm³.",
+        "Volume du cône = aire de la base × hauteur ÷ 3 : c'est le même produit, divisé par 3.",
+        "Volume du cône = 84 ÷ 3 = 28 cm³. Le cône a le tiers du volume du cylindre de même base et de même hauteur.",
+        "Erreur à éviter : multiplier par 3 et trouver 252 cm³ ; le cône tient dans le cylindre, son volume est plus petit."
+      ],
+      "hint": "Compare les deux formules : aire de la base × hauteur, et aire de la base × hauteur ÷ 3.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre le volume de la pyramide et du cône de révolution. »"
+    },
+    {
       "id": "EX-P035-E-01",
       "skill_id": "P035",
       "level": "entrainement",
@@ -71690,6 +73612,58 @@
       ],
       "hint": "La division par 3 tombe-t-elle juste ? Sinon, comment écrire le quotient exact ?",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre le volume de la pyramide et du cône de révolution. »"
+    },
+    {
+      "id": "EX-P035-E-03",
+      "skill_id": "P035",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "La hauteur [SH] de cette pyramide à base rectangulaire mesure 40 mm. Vrai ou faux : son volume est 80 cm³.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 230\" width=\"270\" height=\"230\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Pyramide SABCD à base rectangulaire, avec des longueurs écrites</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"135.0,145.1 52.0,204.0 196.7,204.0\" fill=\"#ffffff\" stroke=\"none\"/><polygon points=\"135.0,145.1 196.7,204.0 218.0,182.7\" fill=\"#f1f5f9\" stroke=\"none\"/><polygon points=\"135.0,145.1 73.3,182.7 52.0,204.0\" fill=\"#f1f5f9\" stroke=\"none\"/><line x1=\"218.0\" y1=\"182.7\" x2=\"73.3\" y2=\"182.7\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"52.0\" y1=\"204.0\" x2=\"196.7\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"196.7\" y1=\"204.0\" x2=\"218.0\" y2=\"182.7\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"73.3\" y1=\"182.7\" x2=\"52.0\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"135.0\" y1=\"145.1\" x2=\"52.0\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"196.7\" y1=\"204.0\" x2=\"135.0\" y2=\"145.1\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"218.0\" y1=\"182.7\" x2=\"135.0\" y2=\"145.1\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"73.3\" y1=\"182.7\" x2=\"135.0\" y2=\"145.1\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"135.0\" y1=\"145.1\" x2=\"135.0\" y2=\"193.3\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><circle cx=\"135.0\" cy=\"193.3\" r=\"2.5\" fill=\"#2563eb\"/><path d=\"M144.0,193.3 L144.0,184.3 L135.0,184.3\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"40.9\" y=\"213.1\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><text x=\"201.3\" y=\"219.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><text x=\"229.8\" y=\"185.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">C</text><text x=\"70.1\" y=\"175.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">D</text><text x=\"134.3\" y=\"137.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">S</text><text x=\"123.0\" y=\"197.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">H</text><text stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" x=\"124.3\" y=\"221.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">12 cm</text><text stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" x=\"212.3\" y=\"203.3\" font-size=\"13\" text-anchor=\"start\" fill=\"#334155\">5 cm</text><text stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" x=\"128.0\" y=\"174.2\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\">h</text><text stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" x=\"185.4\" y=\"149.2\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">≈ 7,6 cm</text></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Les longueurs de la base sont en cm, la hauteur en mm : on convertit d'abord, 40 mm = 4 cm.",
+        "Aire de la base, un rectangle de 12 cm sur 5 cm : 12 × 5 = 60 cm².",
+        "Volume = 60 × 4 ÷ 3 = 240 ÷ 3 = 80 cm³. L'arête [SC], d'environ 7,6 cm, ne sert pas.",
+        "L'affirmation est **vraie**. Erreur à éviter : garder 40 pour la hauteur, ce qui donne 60 × 40 ÷ 3 = 800, dix fois trop."
+      ],
+      "hint": "Les longueurs sont-elles toutes dans la même unité ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre le volume de la pyramide et du cône de révolution. »"
+    },
+    {
+      "id": "EX-P035-E-04",
+      "skill_id": "P035",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Ce cornet de glace a la forme d'un cône de révolution (la figure le montre pointe en haut). Rempli à ras bord, combien de millilitres contient-il ? Arrondis à l'unité.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 230\" width=\"270\" height=\"230\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Cornet en forme de cône de révolution, avec des longueurs écrites</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><path d=\"M79.2,182.8 A55.8,21.2 0 0 0 190.8,182.8\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.8\"/><path d=\"M79.2,182.8 A55.8,21.2 0 0 1 190.8,182.8\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"79.2\" y1=\"182.8\" x2=\"135.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"190.8\" y1=\"182.8\" x2=\"135.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"135.0\" y1=\"182.8\" x2=\"135.0\" y2=\"34.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><path d=\"M144.0,182.8 L144.0,173.8 L135.0,173.8\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><circle cx=\"135.0\" cy=\"182.8\" r=\"2.5\" fill=\"#334155\"/><line x1=\"135.0\" y1=\"182.8\" x2=\"190.8\" y2=\"182.8\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"135.0\" y=\"25.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">S</text><text x=\"124.6\" y=\"195.1\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">O</text><rect x=\"146.5\" y=\"176.9\" width=\"32.8\" height=\"14\" fill=\"#ffffff\" rx=\"2\"/><text x=\"162.9\" y=\"187.3\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">3 cm</text><rect x=\"118.6\" y=\"102.5\" width=\"32.8\" height=\"14\" fill=\"#ffffff\" rx=\"2\"/><text x=\"135.0\" y=\"112.9\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">8 cm</text><text stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" x=\"169.5\" y=\"110.9\" font-size=\"13\" text-anchor=\"start\" fill=\"#334155\">≈ 8,5 cm</text></svg>",
+      "answer": {
+        "value": 75,
+        "unit": "mL",
+        "tolerance": 0.5,
+        "accepted": [
+          "75 mL",
+          "75 ml",
+          "75 millilitres",
+          "environ 75 mL",
+          "≈ 75 mL"
+        ]
+      },
+      "solution_steps": [
+        "La base est un disque de rayon 3 cm : son aire est $\\pi \\times 3^{2} = 9\\pi$, en cm².",
+        "La hauteur est le segment en pointillés, 8 cm ; le segment d'environ 8,5 cm, en biais, est une génératrice : il ne sert pas.",
+        "Volume = $9\\pi \\times 8 \\div 3 = 72\\pi \\div 3 = 24\\pi$, en cm³.",
+        "$24\\pi \\approx 75{,}4$ ; avec 3,14 : $24 \\times 3{,}14 = 75{,}36$. Comme 1 cm³ = 1 mL, le cornet contient environ **75 mL**.",
+        "Erreur à éviter : oublier de diviser par 3, ce qui donne $72\\pi$, environ 226 mL : le contenu d'un cylindre de même base et de même hauteur."
+      ],
+      "hint": "Calcule d'abord le volume en cm³. Combien de millilitres y a-t-il dans 1 cm³ ?",
+      "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre le volume de la pyramide et du cône de révolution. »"
     },
@@ -71752,6 +73726,77 @@
       ],
       "hint": "Quelle longueur est la hauteur : 6 m ou 6,5 m ?",
       "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre le volume de la pyramide et du cône de révolution. »"
+    },
+    {
+      "id": "EX-P035-M-03",
+      "skill_id": "P035",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Au jardin du collège, un tas de terre a la forme d'un cône de révolution. Les élèves le déplacent avec une brouette qui contient 100 L. Calcule d'abord le volume du tas en m³, arrondi au centième, puis convertis-le en litres. Combien de voyages de brouette faut-il au minimum pour déplacer tout le tas ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 230\" width=\"270\" height=\"230\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Tas de terre en forme de cône de révolution, avec des longueurs écrites</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><path d=\"M52.0,172.5 A83.0,31.5 0 0 0 218.0,172.5\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.8\"/><path d=\"M52.0,172.5 A83.0,31.5 0 0 1 218.0,172.5\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"52.0\" y1=\"172.5\" x2=\"135.0\" y2=\"136.9\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"218.0\" y1=\"172.5\" x2=\"135.0\" y2=\"136.9\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"135.0\" y1=\"172.5\" x2=\"135.0\" y2=\"136.9\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><path d=\"M144.0,172.5 L144.0,163.5 L135.0,163.5\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><circle cx=\"135.0\" cy=\"172.5\" r=\"2.5\" fill=\"#334155\"/><line x1=\"135.0\" y1=\"172.5\" x2=\"218.0\" y2=\"172.5\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"135.0\" y=\"128.4\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">S</text><text x=\"124.6\" y=\"184.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">O</text><text stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" x=\"176.5\" y=\"189.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">1,4 m</text><rect x=\"115.0\" y=\"148.8\" width=\"40.0\" height=\"14\" fill=\"#ffffff\" rx=\"2\"/><text x=\"135.0\" y=\"159.2\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0,6 m</text></svg>",
+      "answer": {
+        "value": 13,
+        "accepted": [
+          "13 voyages",
+          "treize",
+          "treize voyages",
+          "13 voyages de brouette",
+          "il faut 13 voyages"
+        ]
+      },
+      "solution_steps": [
+        "La base est un disque de rayon 1,4 m : son aire est $\\pi \\times 1{,}4^{2} = \\pi \\times 1{,}96$, en m².",
+        "Volume = $\\pi \\times 1{,}96 \\times 0{,}6 \\div 3 = \\pi \\times 1{,}176 \\div 3 = 0{,}392\\pi$, en m³, soit 1,23 m³ arrondi au centième.",
+        "1 m³ = 1 000 L : le tas contient environ 1 230 L.",
+        "12 voyages ne déplacent que 1 200 L : il reste environ 30 L, qui demandent un 13e voyage. Il faut **13 voyages** au minimum.",
+        "Erreur à éviter : arrondir 12,3 voyages à 12, ou oublier la division par 3, ce qui donne environ 3 695 L, soit 37 voyages. Arrondir le volume au dixième, 1,2 m³, ferait croire que 12 voyages suffisent."
+      ],
+      "hint": "Combien de litres y a-t-il dans 1 m³ ? Que faire du reste après les voyages pleins ?",
+      "estimated_duration_s": 180,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre le volume de la pyramide et du cône de révolution. »"
+    },
+    {
+      "id": "EX-P035-M-04",
+      "skill_id": "P035",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "La pyramide 1 a pour base un carré de 4 cm de côté. Le cône de révolution 2 a pour base un disque de 2 cm de rayon. Ils ont la même hauteur. Lequel a le plus grand volume ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 172 116\" width=\"172\" height=\"116\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Une pyramide à base carrée et un cône de révolution de même hauteur</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"43.0,33.5 20.0,82.0 54.0,82.0\" fill=\"#ffffff\" stroke=\"none\"/><polygon points=\"43.0,33.5 54.0,82.0 66.0,70.0\" fill=\"#e2e8f0\" stroke=\"none\"/><line x1=\"66.0\" y1=\"70.0\" x2=\"32.0\" y2=\"70.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"32.0\" y1=\"70.0\" x2=\"20.0\" y2=\"82.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"32.0\" y1=\"70.0\" x2=\"43.0\" y2=\"33.5\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"20.0\" y1=\"82.0\" x2=\"54.0\" y2=\"82.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"54.0\" y1=\"82.0\" x2=\"66.0\" y2=\"70.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"43.0\" y1=\"33.5\" x2=\"20.0\" y2=\"82.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"54.0\" y1=\"82.0\" x2=\"43.0\" y2=\"33.5\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"66.0\" y1=\"70.0\" x2=\"43.0\" y2=\"33.5\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"43.0\" y1=\"33.5\" x2=\"43.0\" y2=\"76.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><circle cx=\"43.0\" cy=\"76.0\" r=\"2.5\" fill=\"#2563eb\"/><path d=\"M52.0,76.0 L52.0,67.0 L43.0,67.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"43.0\" y=\"108.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><path d=\"M106.0,73.3 A23.0,8.7 0 0 0 152.0,73.3\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.8\"/><path d=\"M106.0,73.3 A23.0,8.7 0 0 1 152.0,73.3\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"106.0\" y1=\"73.3\" x2=\"129.0\" y2=\"15.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"152.0\" y1=\"73.3\" x2=\"129.0\" y2=\"15.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"129.0\" y1=\"73.3\" x2=\"129.0\" y2=\"15.8\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><path d=\"M138.0,73.3 L138.0,64.3 L129.0,64.3\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"129.0\" y=\"108.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le cône",
+          "misconception": "L'élève calcule l'aire du disque avec le diamètre au lieu du rayon, $\\pi \\times 4^{2}$, environ 50,3 cm² : il trouve le disque plus grand que le carré. Or le rayon est 2 cm, et l'aire du disque est environ 12,6 cm²."
+        },
+        {
+          "key": "b",
+          "text": "Ils ont le même volume.",
+          "misconception": "L'élève pense que le disque, de 4 cm de diamètre, a la même aire que le carré de 4 cm de côté. Or le disque tient dans le carré : son aire, environ 12,6 cm², est plus petite que 16 cm²."
+        },
+        {
+          "key": "c",
+          "text": "On ne peut pas savoir sans connaître la hauteur.",
+          "misconception": "L'élève croit qu'il faut calculer les deux volumes. Or ils s'écrivent aire de la base × hauteur ÷ 3, avec la même hauteur : il suffit de comparer les aires des bases."
+        },
+        {
+          "key": "d",
+          "text": "La pyramide"
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Pour la pyramide comme pour le cône, volume = aire de la base × hauteur ÷ 3. La hauteur est la même : le plus grand volume est celui qui a la plus grande base.",
+        "Aire du carré : 4 × 4 = 16 cm². Aire du disque : $\\pi \\times 2^{2} = 4\\pi$, environ 12,6 cm².",
+        "16 cm² est plus que 12,6 cm² : la base de la pyramide est la plus grande, donc son volume aussi. La bonne réponse est d.",
+        "On peut le voir sans calcul : le disque de 2 cm de rayon tient à l'intérieur du carré de 4 cm de côté."
+      ],
+      "hint": "Les deux volumes se calculent par la même formule, avec la même hauteur. Que reste-t-il à comparer ?",
+      "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Connaitre le volume de la pyramide et du cône de révolution. »"
     },
@@ -71819,6 +73864,55 @@
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
     },
     {
+      "id": "EX-P036-D-03",
+      "skill_id": "P036",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "La glace a une masse volumique de 0,92 g/cm³. Un bloc de glace a une masse de 460 g. Quel est son volume, en cm³ ?",
+      "image": null,
+      "answer": {
+        "value": 500,
+        "unit": "cm³",
+        "accepted": [
+          "500 cm³",
+          "500 cm3",
+          "500 centimètres cubes",
+          "V = 500 cm³"
+        ]
+      },
+      "solution_steps": [
+        "La masse volumique dit que 1 cm³ de glace a une masse de 0,92 g.",
+        "Le volume est le nombre de cm³ qu'il faut pour faire 460 g : volume = masse ÷ masse volumique.",
+        "$460 \\div 0{,}92 = 46\\,000 \\div 92 = 500$. Le bloc a un volume de **500 cm³**.",
+        "Contrôle : $500 \\times 0{,}92 = 460$ g. Erreur à éviter : multiplier, $460 \\times 0{,}92 = 423{,}2$ ; ce produit n'est pas un volume."
+      ],
+      "hint": "0,92 g/cm³ : chaque cm³ de glace pèse 0,92 g. Combien de cm³ faut-il pour 460 g ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
+    },
+    {
+      "id": "EX-P036-D-04",
+      "skill_id": "P036",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Sur l'ordinateur du CDI, un fichier de 48 Mo (mégaoctets) se télécharge en 6 s. Sur une tablette, un fichier de 56 Mo se télécharge en 7 s. Vrai ou faux : les deux appareils téléchargent avec le même débit.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Débit = quantité de données ÷ durée.",
+        "Ordinateur : $48 \\div 6 = 8$ Mo/s. Tablette : $56 \\div 7 = 8$ Mo/s.",
+        "Les deux débits valent 8 Mo/s : l'affirmation est **vraie**.",
+        "Erreur à éviter : croire que la tablette a le plus grand débit parce qu'elle télécharge plus de mégaoctets ; elle met plus de temps pour les télécharger."
+      ],
+      "hint": "Calcule le débit de chaque appareil, en mégaoctets par seconde (Mo/s).",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
+    },
+    {
       "id": "EX-P036-E-01",
       "skill_id": "P036",
       "level": "entrainement",
@@ -71877,6 +73971,75 @@
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
     },
     {
+      "id": "EX-P036-E-03",
+      "skill_id": "P036",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Au marché, un apiculteur vend le même miel en quatre pots. Quel pot donne le miel le moins cher au kilogramme ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le pot de 200 g à 2,48 €",
+          "misconception": "L'élève choisit le prix le plus bas sans tenir compte de la masse. Or ce pot revient à $2{,}48 \\div 0{,}2 = 12{,}40$ € le kilogramme."
+        },
+        {
+          "key": "b",
+          "text": "Le pot de 600 g à 7,56 €",
+          "misconception": "L'élève divise dans le mauvais sens, la masse par le prix : il obtient des grammes par euro, et prend le plus petit quotient. Or c'est le prix d'un kilogramme qu'il faut comparer : ici 12,60 €/kg."
+        },
+        {
+          "key": "c",
+          "text": "Le pot de 1 kg à 12,50 €",
+          "misconception": "L'élève pense que le plus gros pot est toujours le moins cher au kilogramme. Ici, 12,50 €/kg, c'est plus que 12,20 €/kg."
+        },
+        {
+          "key": "d",
+          "text": "Le pot de 750 g à 9,15 €"
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Prix au kilogramme = prix ÷ masse en kg.",
+        "a : $2{,}48 \\div 0{,}2 = 12{,}40$ €/kg. b : $7{,}56 \\div 0{,}6 = 12{,}60$ €/kg. c : 12,50 €/kg.",
+        "d : $9{,}15 \\div 0{,}75 = 12{,}20$ €/kg (ou : le tiers du pot, 250 g, coûte $9{,}15 \\div 3 = 3{,}05$ €, et 1 kg, soit 4 fois 250 g, coûte $3{,}05 \\times 4 = 12{,}20$ €).",
+        "Le moins cher au kilogramme est le pot de 750 g. La bonne réponse est d."
+      ],
+      "hint": "Calcule, pour chaque pot, le prix d'un kilogramme de miel.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
+    },
+    {
+      "id": "EX-P036-E-04",
+      "skill_id": "P036",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une commune compte 6 460 habitants. Sa densité de population est de 85 habitants par km². Quelle est son aire, en km² ?",
+      "image": null,
+      "answer": {
+        "value": 76,
+        "unit": "km²",
+        "accepted": [
+          "76 km²",
+          "76 km2",
+          "76 kilomètres carrés"
+        ]
+      },
+      "solution_steps": [
+        "La densité dit qu'il y a en moyenne 85 habitants sur chaque km².",
+        "Aire = nombre d'habitants ÷ densité : $6\\,460 \\div 85 = 76$.",
+        "La commune a une aire de **76 km²**. Contrôle : $85 \\times 76 = 6\\,460$.",
+        "Erreur à éviter : multiplier, $6\\,460 \\times 85 = 549\\,100$, qui n'est pas une aire."
+      ],
+      "hint": "85 habitants par km² : combien de km² faut-il pour 6 460 habitants ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
+    },
+    {
       "id": "EX-P036-M-01",
       "skill_id": "P036",
       "level": "maitrise",
@@ -71916,6 +74079,75 @@
       ],
       "hint": "Calcule d'abord le débit de chaque robinet, en L/min.",
       "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
+    },
+    {
+      "id": "EX-P036-M-03",
+      "skill_id": "P036",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Mia veut connaître la masse volumique du métal de sa bague. Sur la balance, la bague pèse 15,75 g. Mia verse de l'eau dans une éprouvette graduée : le niveau est à 24,6 mL. Elle plonge la bague, qui est entièrement sous l'eau : le niveau monte à 26,1 mL. Calcule d'abord le volume de la bague en cm³, puis sa masse volumique. Quelle est la masse volumique du métal de la bague, en g/cm³ ?",
+      "image": null,
+      "answer": {
+        "value": 10.5,
+        "unit": "g/cm³",
+        "accepted": [
+          "10,5 g/cm³",
+          "10,5 g/cm3",
+          "10,50 g/cm³",
+          "10,5 grammes par centimètre cube"
+        ]
+      },
+      "solution_steps": [
+        "La bague fait monter l'eau de $26{,}1 - 24{,}6 = 1{,}5$ mL : son volume est 1,5 mL, soit 1,5 cm³ (1 mL = 1 cm³).",
+        "Masse volumique = masse ÷ volume : $15{,}75 \\div 1{,}5 = 157{,}5 \\div 15 = 10{,}5$.",
+        "Le métal de la bague a une masse volumique de **10,5 g/cm³** : chaque cm³ de ce métal pèse 10,5 g.",
+        "Erreur à éviter : diviser la masse par 26,1, le niveau final, au lieu du volume de la bague seule ; on trouverait environ 0,6 g/cm³, en comptant l'eau de l'éprouvette comme si c'était du métal."
+      ],
+      "hint": "Le volume de la bague est le volume d'eau dont elle fait monter le niveau. Combien de cm³ y a-t-il dans 1 mL ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
+    },
+    {
+      "id": "EX-P036-M-04",
+      "skill_id": "P036",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Un cycliste parcourt 34 km en 85 min. Chloé calcule $34 \\div 85 = 0{,}4$. Sam calcule $85 \\div 34 = 2{,}5$. Quelle phrase est juste ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Les deux quotients ont un sens : 0,4 km par minute pour Chloé, 2,5 minutes par kilomètre pour Sam."
+        },
+        {
+          "key": "b",
+          "text": "Seul le calcul de Chloé a un sens : une grandeur quotient se calcule toujours en divisant la distance par la durée.",
+          "misconception": "L'élève croit qu'un seul sens de division est permis. Or $85 \\div 34$ donne une autre grandeur quotient : la durée pour parcourir 1 km, 2,5 min/km."
+        },
+        {
+          "key": "c",
+          "text": "Les deux trouvent la même vitesse, écrite de deux façons : 0,4 km/min et 2,5 km/min.",
+          "misconception": "L'élève écrit une unité qui ne correspond pas au calcul : Sam divise des minutes par des kilomètres, son résultat est en minutes par kilomètre. Et 0,4 km/min et 2,5 km/min ne sont pas la même vitesse."
+        },
+        {
+          "key": "d",
+          "text": "Seul le calcul de Sam a un sens : on divise toujours le plus grand nombre par le plus petit.",
+          "misconception": "L'élève choisit le sens de la division d'après la taille des nombres. Or c'est l'unité voulue qui fixe le sens : des km divisés par des min donnent des km/min."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Chloé divise une distance en km par une durée en min : $34 \\div 85 = 0{,}4$ km/min. Le cycliste parcourt 0,4 km chaque minute : c'est sa vitesse moyenne.",
+        "Sam divise une durée en min par une distance en km : $85 \\div 34 = 2{,}5$ min/km. Le cycliste met en moyenne 2,5 minutes pour chaque kilomètre.",
+        "Les deux quotients sont justes et ont un sens, avec des unités différentes. Contrôle : 0,4 km par minute, c'est bien 1 km en 2,5 minutes, car $0{,}4 \\times 2{,}5 = 1$. La bonne réponse est a."
+      ],
+      "hint": "Pour chaque calcul, demande-toi ce qu'on divise par quoi, et quelle unité cela donne.",
+      "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
     },
@@ -71984,6 +74216,56 @@
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
     },
     {
+      "id": "EX-P037-D-03",
+      "skill_id": "P037",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le béton a une masse volumique de 2,4 g/cm³. Quelle est cette masse volumique, en kg/m³ ?",
+      "image": null,
+      "answer": {
+        "value": 2400,
+        "unit": "kg/m³",
+        "accepted": [
+          "2 400",
+          "2 400 kg/m³",
+          "2400 kg/m3",
+          "2 400 kg/m3",
+          "2 400 kilogrammes par mètre cube"
+        ]
+      },
+      "solution_steps": [
+        "2,4 g/cm³ : 1 cm³ de béton a une masse de 2,4 g.",
+        "1 m³ = 1 000 000 cm³ (un cube de 100 cm d'arête : $100 \\times 100 \\times 100$). Un mètre cube de béton a donc une masse de $2{,}4 \\times 1\\,000\\,000 = 2\\,400\\,000$ g.",
+        "2 400 000 g = 2 400 kg, car 1 kg = 1 000 g. La masse volumique du béton est **2 400 kg/m³**.",
+        "Erreur à éviter : ne convertir que les grammes en kilogrammes, et écrire 0,0024 kg/m³ ; il faut convertir séparément la masse et le volume."
+      ],
+      "hint": "Combien de cm³ y a-t-il dans 1 m³ ? Quelle est la masse de ce volume de béton ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
+    },
+    {
+      "id": "EX-P037-D-04",
+      "skill_id": "P037",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Léo sait que 1 m/s = 3,6 km/h. Il en déduit : « 1 km/h = 3,6 m/s. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "1 km/h, c'est 1 km = 1 000 m parcourus en 1 h = 3 600 s.",
+        "En une seconde : $1\\,000 \\div 3\\,600 \\approx 0{,}28$ m. Donc 1 km/h, c'est environ 0,28 m/s, bien moins que 3,6 m/s.",
+        "Léo a **tort**. Comme 1 m/s = 3,6 km/h, une vitesse s'écrit avec un nombre plus petit en m/s qu'en km/h : de km/h en m/s, on divise par 3,6.",
+        "Vérification : 3,6 m/s, c'est $3{,}6 \\times 3{,}6 = 12{,}96$ km/h, et non 1 km/h."
+      ],
+      "hint": "1 km/h, c'est combien de mètres en combien de secondes ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
+    },
+    {
       "id": "EX-P037-E-01",
       "skill_id": "P037",
       "level": "entrainement",
@@ -72048,6 +74330,74 @@
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
     },
     {
+      "id": "EX-P037-E-03",
+      "skill_id": "P037",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Une tortue avance de 4,5 m par minute. Quelle est sa vitesse, en km/h ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "270 km/h",
+          "misconception": "L'élève passe bien des minutes aux heures, $4{,}5 \\times 60 = 270$, mais oublie de convertir les mètres en kilomètres : c'est 270 m par heure."
+        },
+        {
+          "key": "b",
+          "text": "0,27 km/h"
+        },
+        {
+          "key": "c",
+          "text": "0,075 km/h",
+          "misconception": "L'élève divise par 60 au lieu de multiplier, $4{,}5 \\div 60 = 0{,}075$, et ne convertit pas les mètres en kilomètres. Or en une heure, la tortue avance 60 fois plus qu'en une minute."
+        },
+        {
+          "key": "d",
+          "text": "16,2 km/h",
+          "misconception": "L'élève multiplie par 3,6, comme pour passer des m/s aux km/h : $4{,}5 \\times 3{,}6 = 16{,}2$. Mais la vitesse est en mètres par minute, pas en mètres par seconde."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "En 1 h = 60 min, la tortue avance $4{,}5 \\times 60 = 270$ m.",
+        "270 m = 0,27 km, car 1 km = 1 000 m.",
+        "Sa vitesse est 0,27 km/h. La bonne réponse est b."
+      ],
+      "hint": "Combien de mètres la tortue parcourt-elle en une heure ? Convertis-les ensuite en kilomètres.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
+    },
+    {
+      "id": "EX-P037-E-04",
+      "skill_id": "P037",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Sur le canal, une péniche parcourt 9,6 km en 1 h 12 min. Quelle est sa vitesse moyenne, en km/h ?",
+      "image": null,
+      "answer": {
+        "value": 8,
+        "unit": "km/h",
+        "accepted": [
+          "8 km/h",
+          "8 kilomètres par heure",
+          "8,0 km/h"
+        ]
+      },
+      "solution_steps": [
+        "Une heure compte 60 minutes : 12 min, c'est $12 \\div 60 = 0{,}2$ h. Donc 1 h 12 min = 1,2 h.",
+        "Vitesse moyenne = distance ÷ durée : $9{,}6 \\div 1{,}2 = 96 \\div 12 = 8$.",
+        "La vitesse moyenne de la péniche est **8 km/h**. Contrôle : en 1,2 h, à 8 km/h, elle parcourt $8 \\times 1{,}2 = 9{,}6$ km.",
+        "Erreur à éviter : écrire 1 h 12 min = 1,12 h ; on trouverait $9{,}6 \\div 1{,}12$, environ 8,6 km/h, faux, car 12 min ne font pas 0,12 h."
+      ],
+      "hint": "Écris d'abord la durée en heures, sous la forme d'un nombre décimal : quelle fraction d'heure font 12 minutes ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
+    },
+    {
       "id": "EX-P037-M-01",
       "skill_id": "P037",
       "level": "maitrise",
@@ -72086,6 +74436,75 @@
         "Le trajet dure **45 min**. Lire 0,75 h comme 75 min est l'erreur à éviter."
       ],
       "hint": "Quelle distance le bus parcourt-il en une minute ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
+    },
+    {
+      "id": "EX-P037-M-03",
+      "skill_id": "P037",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "À l'aéroport, Tom marche sur un tapis roulant de 60 m de long. Le tapis avance à 3,24 km/h, et Tom marche dessus à 1,5 m/s, dans le même sens. Sa vitesse par rapport au sol est alors la somme des deux vitesses. Calcule d'abord la vitesse du tapis en m/s, puis la vitesse de Tom par rapport au sol. Combien de secondes Tom met-il pour parcourir le tapis ?",
+      "image": null,
+      "answer": {
+        "value": 25,
+        "unit": "s",
+        "accepted": [
+          "25 s",
+          "25 secondes",
+          "25 sec"
+        ]
+      },
+      "solution_steps": [
+        "Vitesse du tapis : 3,24 km/h, c'est 3 240 m en 3 600 s, soit $3\\,240 \\div 3\\,600 = 0{,}9$ m/s.",
+        "Vitesse de Tom par rapport au sol : $1{,}5 + 0{,}9 = 2{,}4$ m/s.",
+        "Durée = distance ÷ vitesse : $60 \\div 2{,}4 = 600 \\div 24 = 25$. Tom met **25 s** pour parcourir le tapis.",
+        "Erreur à éviter : ajouter 3,24 et 1,5 sans convertir, puis calculer $60 \\div 4{,}74$, environ 12,7 s ; on n'ajoute que des vitesses écrites dans la même unité."
+      ],
+      "hint": "Écris les deux vitesses dans la même unité avant de les ajouter.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"
+    },
+    {
+      "id": "EX-P037-M-04",
+      "skill_id": "P037",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Un lièvre court à 60 km/h, un lévrier à 17 m/s et un cheval de course à 1,1 km/min. Quel classement, du plus lent au plus rapide, est juste ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "cheval, lévrier, lièvre",
+          "misconception": "L'élève compare les nombres sans regarder les unités : 1,1 < 17 < 60. Or ces vitesses ne sont pas écrites dans la même unité."
+        },
+        {
+          "key": "b",
+          "text": "lévrier, lièvre, cheval",
+          "misconception": "L'élève divise 17 par 3,6 au lieu de multiplier et trouve environ 4,7 km/h pour le lévrier. Or de m/s en km/h, le nombre devient plus grand : 17 m/s = 61,2 km/h."
+        },
+        {
+          "key": "c",
+          "text": "cheval, lièvre, lévrier",
+          "misconception": "L'élève multiplie 1,1 par 3,6, comme pour des m/s, et trouve 3,96 km/h pour le cheval. Or le cheval parcourt 1,1 km chaque minute, donc $1{,}1 \\times 60 = 66$ km en une heure."
+        },
+        {
+          "key": "d",
+          "text": "lièvre, lévrier, cheval"
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Lièvre : 60 km/h.",
+        "Lévrier : 17 m/s, c'est $17 \\times 3\\,600 = 61\\,200$ m en une heure, soit 61,2 km/h (ou $17 \\times 3{,}6 = 61{,}2$).",
+        "Cheval : 1,1 km en une minute, donc $1{,}1 \\times 60 = 66$ km en une heure : 66 km/h.",
+        "60 < 61,2 < 66 : du plus lent au plus rapide, lièvre, lévrier, cheval. La bonne réponse est d."
+      ],
+      "hint": "Écris les trois vitesses en km/h avant de les comparer.",
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Utiliser des grandeurs quotients, avec ou sans unités. »"

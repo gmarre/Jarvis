@@ -70,6 +70,71 @@
     "methode": "probleme_ouvert"
   },
   {
+    "id": "EX-E016-D-03",
+    "skill_id": "E016",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le prix d'un casque audio de 75 € est multiplié par 1,12. De combien d'euros augmente-t-il ?",
+    "image": null,
+    "answer": {
+      "value": 9,
+      "unit": "€"
+    },
+    "solution_steps": [
+      "Multiplier par 1,12, c'est multiplier par $1 + 0{,}12$ : on garde tout le prix et on lui ajoute 0,12 fois le prix, c'est-à-dire $\\frac{12}{100}$ du prix, soit 12 %.",
+      "12 % de 75 € : $75 \\times 0{,}12 = 9$. Le prix augmente de **9 €**.",
+      "Contrôle : nouveau prix $75 \\times 1{,}12 = 84$ €, et $84 - 75 = 9$ €.",
+      "Erreur à éviter : répondre 84 € ; c'est le nouveau prix, pas l'augmentation."
+    ],
+    "hint": "Écris 1,12 sous la forme 1 + … : que représente la partie qui s'ajoute au 1 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Définir le coefficient multiplicateur. »"
+  },
+  {
+    "id": "EX-E016-D-04",
+    "skill_id": "E016",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Lequel de ces changements fait passer un prix de 60 € à 69 € ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Multiplier le prix par 1,15",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Augmenter le prix de 9 %",
+        "misconception": "L'élève prend l'augmentation de 9 € pour un pourcentage : 9 % de 60 € ne font que 5,40 €, le prix passerait à 65,40 €."
+      },
+      {
+        "key": "c",
+        "text": "Multiplier le prix par 0,15",
+        "misconception": "L'élève multiplie par la hausse seule : $60 \\times 0{,}15 = 9$ donne l'augmentation, pas le nouveau prix."
+      },
+      {
+        "key": "d",
+        "text": "Augmenter le prix de 115 %",
+        "misconception": "L'élève lit le coefficient 1,15 comme un pourcentage : une hausse de 115 % multiplierait le prix par 2,15, soit 129 €."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On applique chaque changement à 60 €. a : $60 \\times 1{,}15 = 69$ €. C'est le bon changement.",
+      "$1{,}15 = 1 + 0{,}15$ : c'est le coefficient multiplicateur d'une hausse de 15 %. En euros : $60 \\times 0{,}15 = 9$ €, et $60 + 9 = 69$ €.",
+      "b : 9 % de 60 €, c'est $60 \\times 0{,}09 = 5{,}40$ €, on arrive à 65,40 €. c : $60 \\times 0{,}15 = 9$ €, ce n'est que la hausse. d : une hausse de 115 % donne $60 \\times 2{,}15 = 129$ €.",
+      "Bonne réponse : a."
+    ],
+    "hint": "Applique chaque changement à 60 € et regarde lequel donne 69 €.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Définir le coefficient multiplicateur. »"
+  },
+  {
     "id": "EX-E016-E-01",
     "skill_id": "E016",
     "level": "entrainement",
@@ -111,6 +176,53 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Définir le coefficient multiplicateur. »",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-E016-E-03",
+    "skill_id": "E016",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "En un an, le nombre d'abonnés à la chaîne vidéo du club de sciences a augmenté de 175 %. Il y avait 480 abonnés au début de l'année. Combien y en a-t-il à la fin de l'année ?",
+    "image": null,
+    "answer": {
+      "value": 1320,
+      "unit": null,
+      "accepted": [
+        "1320 abonnés",
+        "1 320 abonnés"
+      ]
+    },
+    "solution_steps": [
+      "Augmenter de 175 %, c'est garder 100 % du nombre de départ et lui ajouter 175 % : on obtient 275 % du nombre de départ.",
+      "Le coefficient multiplicateur est $1 + 1{,}75 = 2{,}75$ : il est plus grand que 2, le nombre d'abonnés a plus que doublé.",
+      "$480 \\times 2{,}75 = 1\\,320$. Il y a **1 320 abonnés** à la fin de l'année.",
+      "Contrôle : la hausse vaut $480 \\times 1{,}75 = 840$ abonnés, et $480 + 840 = 1\\,320$. Erreur à éviter : répondre 840 en multipliant par 1,75 ; c'est la hausse seule, pas le nouveau nombre."
+    ],
+    "hint": "Quel pourcentage du nombre de départ obtient-on, en tout, à la fin de l'année ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Rendre compte d'une augmentation ou une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur »"
+  },
+  {
+    "id": "EX-E016-E-04",
+    "skill_id": "E016",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Un sac de sport coûte 170 €. Le magasin propose, au choix, une baisse de 12 % ou une remise de 18 €.\n\nNoa affirme : « Avec la baisse de 12 %, je paie moins cher qu'avec la remise de 18 €. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Une baisse de 12 % se traduit par le coefficient $1 - 0{,}12 = 0{,}88$ : le prix devient $170 \\times 0{,}88 = 149{,}6$, soit 149,60 €.",
+      "Avec la remise de 18 €, le prix devient 170 − 18 = 152 €.",
+      "149,60 € est moins que 152 € : Noa a **raison**. La baisse de 12 % fait économiser $170 \\times 0{,}12 = 20{,}4$, soit 20,40 €, plus que 18 €.",
+      "Le résultat dépend du prix de départ : pour un sac à 120 €, la baisse de 12 % ne ferait économiser que 14,40 €, moins que la remise de 18 €."
+    ],
+    "hint": "Calcule le prix payé dans chacun des deux cas.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Rendre compte d'une augmentation ou une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur »"
   },
   {
     "id": "EX-E016-M-01",
@@ -171,5 +283,73 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Rendre compte d'une augmentation ou une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur »"
+  },
+  {
+    "id": "EX-E016-M-03",
+    "skill_id": "E016",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le prix du ticket de cantine du collège a augmenté de 4 % : il coûte désormais 3,64 €. Lina déjeune 5 fois par semaine à la cantine. Calcule d'abord le prix du ticket avant la hausse. De combien d'euros sa dépense par semaine a-t-elle augmenté ?",
+    "image": null,
+    "answer": {
+      "value": 0.7,
+      "unit": "€",
+      "accepted": [
+        "0,70 euro"
+      ]
+    },
+    "solution_steps": [
+      "Une hausse de 4 % se traduit par le coefficient $1 + 0{,}04 = 1{,}04$ : le prix avant la hausse, multiplié par 1,04, donne 3,64 €.",
+      "On retrouve le prix avant la hausse en divisant : $3{,}64 \\div 1{,}04 = 364 \\div 104 = 3{,}5$. Le ticket coûtait 3,50 €. Contrôle : $3{,}5 \\times 1{,}04 = 3{,}64$.",
+      "Chaque ticket coûte $3{,}64 - 3{,}50 = 0{,}14$ € de plus. Pour 5 tickets : $5 \\times 0{,}14 = 0{,}70$. Sa dépense augmente de **0,70 €** par semaine.",
+      "Erreur à éviter : prendre 4 % de 3,64 € pour la hausse d'un ticket ; on trouverait $3{,}64 \\times 0{,}04 = 0{,}1456$ €, soit environ 0,73 € par semaine. Les 4 % sont calculés sur l'ancien prix, 3,50 €."
+    ],
+    "hint": "Par quel nombre a-t-on multiplié l'ancien prix pour obtenir 3,64 € ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Rendre compte d'une augmentation ou une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur »"
+  },
+  {
+    "id": "EX-E016-M-04",
+    "skill_id": "E016",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "En un an, le nombre de visiteurs d'un musée a diminué d'un huitième. Par quel nombre le nombre de visiteurs a-t-il été multiplié ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "0,125",
+        "misconception": "L'élève multiplie par la baisse seule : $\\frac{1}{8} = 0{,}125$ est la part perdue, pas la part qui reste."
+      },
+      {
+        "key": "b",
+        "text": "1,125",
+        "misconception": "L'élève écrit le coefficient d'une hausse d'un huitième : il ajoute 0,125 à 1 au lieu de le retrancher."
+      },
+      {
+        "key": "c",
+        "text": "0,92",
+        "misconception": "L'élève lit « un huitième » comme 8 % et retranche 0,08 de 1."
+      },
+      {
+        "key": "d",
+        "text": "0,875",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Diminuer d'un huitième, c'est enlever $\\frac{1}{8}$ du nombre de départ. En écriture décimale, $\\frac{1}{8} = 1 \\div 8 = 0{,}125$ : c'est une baisse de 12,5 %.",
+      "Il reste $1 - 0{,}125 = 0{,}875$ du nombre de départ : le coefficient multiplicateur est 0,875, plus petit que 1 puisque le nombre baisse.",
+      "Contrôle avec 400 visiteurs : un huitième, c'est 50 visiteurs, il en reste 350, et $400 \\times 0{,}875 = 350$. Bonne réponse : d.",
+      "Un huitième n'est pas 8 % : 8 % de 400, c'est 32 visiteurs, pas 50."
+    ],
+    "hint": "Écris un huitième en écriture décimale, puis cherche ce qui reste du nombre de départ.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Proportionnalité, Objectifs d'apprentissage : « Définir le coefficient multiplicateur. »"
   }
 ]
