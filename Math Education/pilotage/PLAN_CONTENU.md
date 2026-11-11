@@ -38,7 +38,7 @@
 | 3e | 43 | 258 | **258 en ligne (11/11)** |
 | 6e | 28 | 125 (42 déjà faits) | **167 en ligne (11/11), 6e complète** |
 | 4e | 54 | 324 | **324 en ligne (11/11), 4e complète** |
-| 5e | 75 | 450 | 0 |
+| 5e | 75 | 450 | 10 lots en rédaction (11/11) |
 | Primaire (CP à CM2) | 131 | 771 | après le collège |
 
 - [x] Lot pilote (6e, proportionnalité, 42 exercices) mis en ligne (10/11 ; correction en ligne identique au code sur tout le domaine E)
