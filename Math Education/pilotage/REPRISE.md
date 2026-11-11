@@ -16,7 +16,7 @@
 
 ## 2. En cours
 
-- **A8, lot 2 « Voir autrement », domaines E et F** (13 cartes, choix du CP : ce qui pèse le plus au brevet) : consigne `_travail/A8_pedagogies/lot2_EF/consigne_lot2.md` ; trois rédacteurs (E, F, étiquettes « méthode » des exercices et défis E et F). Ensuite : un relecteur (modèle `relecture_A8.md`, copies `_relu`), `merge_autrement.py --apply`, statut, export, tests, commit, publication, essai n° 47 élargi, APK.
+- **A8, lot 2 « Voir autrement », domaines E et F** (13 cartes, choix du CP : ce qui pèse le plus au brevet) : consigne `_travail/A8_pedagogies/lot2_EF/consigne_lot2.md` ; rédigés (56 explications E, 65 F, étiquettes de 72 exercices et 66 défis) ; deux relecteurs en cours (`*_relu.json`, `relecture_E_M.md`, `relecture_F.md`). Ensuite (modèle `relecture_A8.md`, copies `_relu`), `merge_autrement.py --apply`, statut, export, tests, commit, publication, essai n° 47 élargi, APK.
 
 ## 3. À faire par Claude ensuite
 
@@ -24,7 +24,7 @@
 2. **Suite du plan** (`PLAN_CONTENU.md`) : A10 **4e** (54 compétences, 324 exercices, en lots de 6 à 8 compétences par domaine, même circuit : rédacteur, relecteur, fusion, publication, comparaison en ligne, tirage n° 49), puis 5e (450) ; A12 : domaine « pensée informatique » (Scratch), variantes par exercice, banque d'exercices tirés des annales ; A8 : « Voir autrement » sur les 73 autres leçons ; A11 : un devoir blanc par chapitre (débloqué : la 6e est finie).
 3. Tests : `npx vitest run --maxWorkers=1 --minWorkers=1` (`npm test` manque de mémoire avec plusieurs processus). `comparer-correction.mjs` : `--max 12000` et deux appels si plusieurs gros domaines (plus de 10 minutes sinon).
 
-Petites dettes : `verif_exemples_C.py` ne connaît pas `modele_barres` ; `recette.py` ne vise pas une explication par son identifiant ; `check_lot.py` vérifie la figure de la banque quand une figure du lot porte le même nom ; « 1 sur 1 » de MM-C-01-A02 et la charte §4 (exemple MM-C-02-A06) à mettre à jour ; `figures.py` pourrait refuser une face de solide aplatie (leçon 14) ; le contrôle KaTeX ne voit pas une tabulation née d'un `\t` mal échappé (`validate_content.py` le voit pour la banque, pas `verif_katex.mjs`).
+Petites dettes : `verif_exemples_C.py` ne connaît pas `modele_barres` ; `recette.py` ne vise pas une explication par son identifiant ; `check_lot.py` vérifie la figure de la banque quand une figure du lot porte le même nom ; « 1 sur 1 » de MM-C-01-A02 et la charte §4 (exemple MM-C-02-A06) à mettre à jour ; `figures.py` pourrait refuser une face de solide aplatie (leçon 14) ; `modele_barres` ne sait pas mettre bout à bout des morceaux inégaux (x + 14 = 39), ce qui ouvrirait 4 à 6 explications `barres` de plus en E et F ; le validateur ne contrôle pas les mots réservés à une compétence dans les explications « Voir autrement », ni les données décimales reprises ; le contrôle KaTeX ne voit pas une tabulation née d'un `\t` mal échappé (`validate_content.py` le voit pour la banque, pas `verif_katex.mjs`).
 
 ## 4. À faire par Gauthier
 
