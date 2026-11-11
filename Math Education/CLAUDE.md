@@ -20,8 +20,8 @@ Application web d'apprentissage adaptatif des mathématiques, CP à Terminale à
 ## 2. État en bref (9 novembre 2026, détail dans `pilotage/ETAT.md`)
 
 - **Contenu :** 331 compétences, 2 044 exercices, 79 cartes mentales, 1 801 cartes défi, 478 super exercices, tous `relu_agent`, recette à venir. Bloc A clos : tout est publié et vérifié en base (25 octobre 2026), sauf les 42 exercices du lot pilote A10 (10 novembre 2026, à publier).
-- **Application :** React, Supabase, application Android par Capacitor (installée par câble) ; **rien n'est déployé ni sur les stores.** Progression écrite côté serveur (`corriger` v28, `rendre-super` v11, 10 novembre 2026 ; `accord-parental` v7).
-- **Cron** posé (rappels, rapport du dimanche, comptes refusés), secret géré par la base. Dernière migration appliquée : 0043 (10 novembre 2026). Bloc C : C1 à C9 et C12 clos ; C10 et C11 codés, en essai. **Refonte de l'accueil (`pilotage/PLAN_ACCUEIL.md`) codée, C13 à C20 clos le 9 novembre 2026** ; reste le test avec cinq enfants. **Lycée : `PLAN_LYCEE.md` validé, sprint L0b (application) en cours.**
+- **Application :** React, Supabase, application Android par Capacitor (installée par câble) ; **rien n'est déployé ni sur les stores.** Progression écrite côté serveur (`corriger` v29, `rendre-super` v12, `rendre-sujet` v2, 10 novembre 2026 ; `accord-parental` v7).
+- **Cron** posé (rappels, rapport du dimanche, comptes refusés), secret géré par la base. Dernière migration appliquée : 0045 (11 novembre 2026). Bloc C : C1 à C9 et C12 clos ; C10 et C11 codés, en essai. **Refonte de l'accueil (`pilotage/PLAN_ACCUEIL.md`) codée, C13 à C20 clos le 9 novembre 2026** ; reste le test avec cinq enfants. **Lycée : `PLAN_LYCEE.md` validé, sprint L0b (application) en cours.**
 
 ## 3. Règles de travail (à respecter sans qu'on les redise)
 

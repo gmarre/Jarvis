@@ -18,7 +18,7 @@
 | 10 | « Cherche d'abord » dans Go | Servi avant la leçon, après le pilote |
 | 11 | Séances mélangées dans Go | Oui, plus tard |
 | 12 | Étiquette du pilote | Les exercices existants ; les nouveaux viennent d'A10 |
-| 13 | Sujets officiels | Sujets « type » d'abord ; lettre au ministère préparée, envoyée par Gauthier |
+| 13 | Sujets officiels | Sujets « type » d'abord. **11/11 : lettre réputée acceptée, les annales sont reprises et transformées en examens blancs 2027** |
 | 14 | Format | Format 2027 ; annales 2018 à 2026 = banque d'exercices |
 | 15 | Niveaux | Un sujet ne change pas les niveaux, il donne un bilan par compétence |
 | 16 | Scratch | Un petit domaine « pensée informatique » |
@@ -60,23 +60,23 @@
 - [x] Figure en barres (méthode de Singapour)
 - [x] Verso « Voir autrement » dans les cartes de la leçon (10/11 : deux colonnes sur ordinateur, « La règle » et « Autrement » au téléphone, « Cherche d'abord » en tête de partie ; visible dès que le contenu existe)
 - [x] Pilote Fractions écrit, relu (5,8 % d'explications bloquantes avant relecture, toutes corrigées), fusionné : 51 explications sur les 6 cartes du domaine C, 47 exercices et 35 cartes défi étiquetés
-- [ ] Pilote visible en ligne : **après le collage de 0044**, Claude republie (essai n° 47)
+- [x] Pilote visible en ligne (11/11 : 0044 collée, publié ; essai n° 47)
 
 ### A12, annales
 
-- [x] Lettre au ministère prête (`_travail/A12_annales/lettre_ministere.md`) : **à envoyer par Gauthier**
+- [x] Lettre au ministère prête (`_travail/A12_annales/lettre_ministere.md`) ; réputée acceptée le 11/11 (plus bloquante)
 - [x] Notions qui sortent du programme : vérifiées (décision 17 ci-dessus)
 - [ ] Format « sujet » au format 2027 (automatismes puis problèmes)
 - [x] Code des annales (avancé de la phase 2) : migration 0045, fonction `rendre-sujet`, chaîne du contenu, figure planisphère, écrans /annales et /sujet (épreuve chronométrée, mode guidé, corrigé, auto-évaluation, bilan), raccourci du Cartable dès la 3e
 - [x] 4 sujets « type brevet » d'après 2018, relus (3,3 % de questions bloquantes avant relecture), dans le contenu
-- [ ] Annales visibles en ligne : **après le collage de 0045**, Claude republie (essai n° 48)
+- [x] Annales visibles en ligne (11/11 : 0045 collée, 6 sujets publiés ; essai n° 48)
 
 ## Phase 2 : ensuite
 
 - [ ] A10 : reste de la 6e, puis 4e, puis 5e
 - [x] A12, code : fait en phase 1 (voir plus haut)
 - [ ] A12 : domaine « pensée informatique » (Scratch)
-- [ ] A12 : 10 sujets « type brevet » au format 2027, en variantes par exercice
+- [ ] A12 : 10 sujets « type brevet » au format 2027 (2 faits ; 11/11 : 8 en rédaction, tirés d'annales 2019 à 2026, `_travail/A12_annales/annales_2027/`), en variantes par exercice
 - [ ] Taille du texte à 14 px au moins
 
 ## Phase 3 : puis
