@@ -64,6 +64,48 @@
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Donner la valeur d'expressions numériques simples. »"
   },
   {
+    "id": "EX-F063-D-03",
+    "skill_id": "F063",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Pour $x = -13$, que vaut l'expression $15 - x$ ?",
+    "image": null,
+    "answer": {
+      "value": 28
+    },
+    "solution_steps": [
+      "On remplace $x$ par $(-13)$, entre parenthèses : $15 - x = 15 - (-13)$.",
+      "Soustraire $-13$, c'est ajouter son opposé 13 : $15 - (-13) = 15 + 13 = 28$.",
+      "Pour $x = -13$, l'expression $15 - x$ vaut 28.",
+      "Erreur à éviter : répondre 2, en oubliant les parenthèses : $15 - 13 = 2$ est la valeur de $15 - x$ pour $x = 13$, pas pour $x = -13$."
+    ],
+    "hint": "Remplace $x$ par $(-13)$, avec les parenthèses. Que veut dire soustraire un nombre négatif ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Donner la valeur d'expressions numériques simples. »"
+  },
+  {
+    "id": "EX-F063-D-04",
+    "skill_id": "F063",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Léo calcule $x^{2} + 4x$ pour $x = -3$ et trouve 21. A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On remplace $x$ par $(-3)$ : $(-3)^{2} + 4 \\times (-3)$.",
+      "$(-3)^{2} = (-3) \\times (-3) = 9$ et $4 \\times (-3) = -12$.",
+      "$9 + (-12) = -3$. Pour $x = -3$, l'expression vaut −3, et non 21 : Léo a tort, c'est faux.",
+      "Erreur à éviter : répondre 21. C'est ce qu'on trouve en oubliant le signe du produit : $9 + 4 \\times 3 = 9 + 12 = 21$, comme si $x$ valait 3."
+    ],
+    "hint": "Écris $(-3)^{2}$ avec les parenthèses, puis calcule le produit $4 \\times (-3)$.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Donner la valeur d'expressions numériques simples. »"
+  },
+  {
     "id": "EX-F063-E-01",
     "skill_id": "F063",
     "level": "entrainement",
@@ -102,6 +144,69 @@
     ],
     "hint": "Calcule le membre de gauche, puis celui de droite, et compare.",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Tester si un nombre vérifie une égalité. »"
+  },
+  {
+    "id": "EX-F063-E-03",
+    "skill_id": "F063",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calcule $ab - 3b$ pour $a = -5$ et $b = -3$.",
+    "image": null,
+    "answer": {
+      "value": 24
+    },
+    "solution_steps": [
+      "$ab$ veut dire $a \\times b$. On remplace chaque lettre, entre parenthèses : $(-5) \\times (-3) - 3 \\times (-3)$.",
+      "Les produits d'abord : $(-5) \\times (-3) = 15$ (deux facteurs négatifs) et $3 \\times (-3) = -9$.",
+      "Puis la soustraction : $15 - (-9) = 15 + 9 = 24$.",
+      "Erreur à éviter : répondre 6, en calculant $15 - 9$. On retranche $3b$, qui vaut $-9$ : retrancher $-9$ revient à ajouter 9."
+    ],
+    "hint": "Remplace chaque lettre par son nombre, entre parenthèses ; $ab$ veut dire $a \\times b$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Donner la valeur d'expressions numériques simples. »"
+  },
+  {
+    "id": "EX-F063-E-04",
+    "skill_id": "F063",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Laquelle de ces égalités est vraie quand on remplace $x$ par $-4$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$2x - 1 = 7$",
+        "misconception": "L'élève oublie le signe de $-4$ : $2 \\times 4 - 1 = 7$. Or $2 \\times (-4) - 1 = -9$, et non 7."
+      },
+      {
+        "key": "b",
+        "text": "$3x + 2 = x - 6$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$x^{2} = -16$",
+        "misconception": "L'élève calcule $-4^{2}$ sans parenthèses, comme $-(4 \\times 4) = -16$. Or $(-4)^{2} = (-4) \\times (-4) = 16$."
+      },
+      {
+        "key": "d",
+        "text": "$5 - x = 1$",
+        "misconception": "L'élève remplace $x$ par 4 au lieu de $(-4)$ : $5 - 4 = 1$. Or $5 - (-4) = 5 + 4 = 9$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "a : $2 \\times (-4) - 1 = -9$, différent de 7. c : $(-4)^{2} = 16$, différent de $-16$. d : $5 - (-4) = 9$, différent de 1.",
+      "b : à gauche, $3 \\times (-4) + 2 = -12 + 2 = -10$ ; à droite, $-4 - 6 = -10$. Les deux membres sont égaux.",
+      "Seule l'égalité b est vérifiée par $-4$ : proposition b."
+    ],
+    "hint": "Pour chaque égalité, calcule séparément les deux membres avec $x = -4$.",
+    "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Tester si un nombre vérifie une égalité. »"
   },
@@ -168,5 +273,50 @@
     "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Donner la valeur d'expressions numériques simples. »"
+  },
+  {
+    "id": "EX-F063-M-03",
+    "skill_id": "F063",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans un jeu, Mila tire trois cartes qui portent des nombres relatifs : $-3$, $5$ et $-4$. On note $x$ la somme de ses cartes, et son score se calcule par $x^{2} - 4x$.\n\nCalcule d'abord $x$, puis son score. Quel score Mila obtient-elle ?",
+    "image": null,
+    "answer": {
+      "value": 12,
+      "accepted": [
+        "12 points"
+      ]
+    },
+    "solution_steps": [
+      "Somme des cartes : $-3 + 5 + (-4) = 2 + (-4) = -2$. Donc $x = -2$.",
+      "Score : $(-2)^{2} - 4 \\times (-2) = 4 - (-8) = 4 + 8 = 12$.",
+      "Mila obtient un score de 12.",
+      "Erreur à éviter : répondre −4. C'est ce qu'on trouve en calculant $4 - 8$ : on retranche $4 \\times (-2)$, qui vaut $-8$, et retrancher $-8$ revient à ajouter 8."
+    ],
+    "hint": "Additionne les trois nombres avec leurs signes, puis remplace $x$ par ce résultat, entre parenthèses.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Donner la valeur d'expressions numériques simples. »"
+  },
+  {
+    "id": "EX-F063-M-04",
+    "skill_id": "F063",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Inès affirme : « Les nombres $-1$ et $3$ vérifient tous les deux l'égalité $x^{2} - 2x = 3$. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Pour $x = -1$ : $(-1)^{2} - 2 \\times (-1) = 1 + 2 = 3$. L'égalité est vérifiée.",
+      "Pour $x = 3$ : $3^{2} - 2 \\times 3 = 9 - 6 = 3$. L'égalité est vérifiée.",
+      "Les deux nombres conviennent : Inès a raison, c'est vrai. Une équation peut avoir plusieurs solutions.",
+      "Erreur à éviter : écrire $-1^{2} = -1$ pour $x = -1$. On trouverait $-1 + 2 = 1$, et l'on rejetterait $-1$ à tort."
+    ],
+    "hint": "Teste chaque nombre séparément : calcule le membre de gauche et compare-le à 3.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Tester si un nombre vérifie une égalité. »"
   }
 ]

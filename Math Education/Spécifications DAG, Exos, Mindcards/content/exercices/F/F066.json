@@ -65,6 +65,70 @@
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
   },
   {
+    "id": "EX-F066-D-03",
+    "skill_id": "F066",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Dans le gymnase, si l'on place 4 élèves par banc, 3 élèves restent debout ; si l'on en place 5 par banc, il reste 6 places libres. On note $x$ le nombre de bancs. Quelle équation traduit le problème ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$4x + 3 = 5x - 6$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$4x - 3 = 5x + 6$",
+        "misconception": "L'élève inverse le sens des deux phrases. Or les 3 élèves debout s'ajoutent aux $4x$ élèves assis, et les 6 places libres manquent pour remplir les $5x$ places."
+      },
+      {
+        "key": "c",
+        "text": "$4x + 3 = 5x + 6$",
+        "misconception": "L'élève ajoute les 6 places libres au lieu de les retrancher : avec 6 places vides, il y a 6 élèves de moins que les $5x$ places."
+      },
+      {
+        "key": "d",
+        "text": "$4(x + 3) = 5(x - 6)$",
+        "misconception": "L'élève ajoute des parenthèses : il multiplie les 3 élèves debout par 4, alors qu'ils ne comptent qu'une fois."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Avec 4 élèves par banc : $4x$ élèves sont assis et 3 restent debout, soit $4x + 3$ élèves.",
+      "Avec 5 élèves par banc, il y aurait $5x$ places, dont 6 restent libres : il y a $5x - 6$ élèves.",
+      "C'est le même groupe d'élèves : $4x + 3 = 5x - 6$, proposition a.",
+      "Résolution : on retranche $4x$, $3 = x - 6$, donc $x = 9$ bancs, et $4 \\times 9 + 3 = 39$ élèves ; contrôle : $5 \\times 9 - 6 = 39$."
+    ],
+    "hint": "Compte les élèves de deux façons : avec 4 par banc, puis avec 5 par banc.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+  },
+  {
+    "id": "EX-F066-D-04",
+    "skill_id": "F066",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Pour visiter un musée, 24 élèves et 3 accompagnateurs paient 159 € en tout. Un billet adulte coûte 8 € de plus qu'un billet élève. On note $x$ le prix d'un billet élève, en euros. Lucas écrit l'équation $24x + 3x + 8 = 159$. Traduit-elle le problème ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Un billet adulte coûte $x + 8$ euros. Les 3 billets adultes coûtent $3(x + 8)$ euros : les 8 € s'ajoutent à chacun des trois billets.",
+      "L'équation juste est $24x + 3(x + 8) = 159$. Lucas a écrit $3x + 8$, qui ne compte les 8 € qu'une seule fois : c'est faux.",
+      "Résolution : $24x + 3x + 24 = 159$, $27x = 135$, $x = 5$. Un billet élève coûte 5 € et un billet adulte 13 €.",
+      "Vérification : $24 \\times 5 + 3 \\times 13 = 120 + 39 = 159$."
+    ],
+    "hint": "Écris le prix d'un billet adulte, puis le prix des 3 billets adultes.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+  },
+  {
     "id": "EX-F066-E-01",
     "skill_id": "F066",
     "level": "entrainement",
@@ -111,6 +175,75 @@
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
   },
   {
+    "id": "EX-F066-E-03",
+    "skill_id": "F066",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Noé, Sami et Tim se partagent 120 €. Sami reçoit 20 € de plus que Noé, et Tim reçoit le double de ce que reçoit Noé. Combien Sami reçoit-il ?",
+    "image": null,
+    "answer": {
+      "value": 45,
+      "unit": "€",
+      "accepted": [
+        "45 euros"
+      ]
+    },
+    "solution_steps": [
+      "On note $x$ la part de Noé, en euros. Sami reçoit $x + 20$ et Tim reçoit $2x$.",
+      "Les trois parts font 120 € : $x + (x + 20) + 2x = 120$, soit $4x + 20 = 120$.",
+      "On retranche 20 : $4x = 100$ ; on divise par 4 : $x = 25$.",
+      "Attention : 25 € est la part de Noé. La question porte sur Sami : $25 + 20 = 45$ €.",
+      "Vérification : $25 + 45 + 50 = 120$. Sami reçoit 45 €."
+    ],
+    "hint": "Choisis comme inconnue la part de Noé : les deux autres parts s'écrivent à partir d'elle.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+  },
+  {
+    "id": "EX-F066-E-04",
+    "skill_id": "F066",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Malo a des pièces de 1 € et de 2 €. Il a 3 pièces de 2 € de plus que de pièces de 1 €, et 30 € en tout. Combien de pièces a-t-il en tout ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$8$",
+        "misconception": "L'élève répond par la valeur de l'inconnue : 8 est le nombre de pièces de 1 €, pas le nombre total de pièces."
+      },
+      {
+        "key": "b",
+        "text": "$19$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$11$",
+        "misconception": "L'élève donne seulement le nombre de pièces de 2 € : il oublie d'y ajouter les 8 pièces de 1 €."
+      },
+      {
+        "key": "d",
+        "text": "$30$",
+        "misconception": "L'élève confond le nombre de pièces et la somme d'argent : 30 € est la valeur de toutes les pièces."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On note $x$ le nombre de pièces de 1 €. Il a $x + 3$ pièces de 2 €, qui valent $2(x + 3)$ euros.",
+      "Somme : $x + 2(x + 3) = 30$, soit $3x + 6 = 30$, donc $3x = 24$ et $x = 8$.",
+      "Malo a 8 pièces de 1 € et $8 + 3 = 11$ pièces de 2 € : $8 + 11 = 19$ pièces en tout.",
+      "Vérification : $8 \\times 1 + 11 \\times 2 = 8 + 22 = 30$ €. Réponse b."
+    ],
+    "hint": "Note $x$ le nombre de pièces de 1 €. Combien valent alors les pièces de 2 € ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+  },
+  {
     "id": "EX-F066-M-01",
     "skill_id": "F066",
     "level": "maitrise",
@@ -152,6 +285,54 @@
     ],
     "hint": "Écris le périmètre de chaque figure en fonction de $x$.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+  },
+  {
+    "id": "EX-F066-M-03",
+    "skill_id": "F066",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Sur le parking du collège, il y a des voitures (4 roues) et des motos (2 roues) : 30 véhicules et 96 roues en tout.\n\nChoisis d'abord une inconnue et écris une équation, puis résous-la. Combien y a-t-il de motos sur le parking ?",
+    "image": null,
+    "answer": {
+      "value": 12,
+      "accepted": [
+        "12 motos",
+        "x = 12"
+      ]
+    },
+    "solution_steps": [
+      "On note $x$ le nombre de motos. Il y a alors $30 - x$ voitures.",
+      "Roues : $2x + 4(30 - x) = 96$. On développe : $2x + 120 - 4x = 96$, soit $-2x + 120 = 96$.",
+      "On retranche 120 : $-2x = -24$ ; on divise par $-2$ : $x = 12$.",
+      "Vérification : 12 motos et 18 voitures font 30 véhicules, et $12 \\times 2 + 18 \\times 4 = 24 + 72 = 96$ roues. Il y a 12 motos.",
+      "Erreur à éviter : répondre 18, le nombre de voitures. C'est la valeur de $x$ si l'on a choisi les voitures comme inconnue : $4x + 2(30 - x) = 96$ donne $x = 18$ ; on relit la question avant de répondre."
+    ],
+    "hint": "Si $x$ est le nombre de motos, combien y a-t-il de voitures ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+  },
+  {
+    "id": "EX-F066-M-04",
+    "skill_id": "F066",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Léa a trois fois plus de billes que Tom. Si elle donne 10 billes à Tom, ils en auront autant l'un que l'autre. Sami affirme : « Au départ, Léa a 30 billes. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On note $x$ le nombre de billes de Tom ; Léa en a $3x$.",
+      "Après le don, Léa a $3x - 10$ billes et Tom $x + 10$. Même nombre : $3x - 10 = x + 10$.",
+      "On retranche $x$ : $2x - 10 = 10$ ; on ajoute 10 : $2x = 20$ ; donc $x = 10$. Tom a 10 billes et Léa $3 \\times 10 = 30$.",
+      "Vérification : après le don, Léa a $30 - 10 = 20$ billes et Tom $10 + 10 = 20$. Sami a raison : c'est vrai.",
+      "Erreur à éviter : répondre « faux, c'est 10 » : 10 est la valeur de $x$, le nombre de billes de Tom, pas celui de Léa."
+    ],
+    "hint": "Note $x$ le nombre de billes de Tom. Combien chacun en a-t-il après le don ?",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
   }

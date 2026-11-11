@@ -64,6 +64,48 @@
     "methode": "exemple_resolu"
   },
   {
+    "id": "EX-F006-D-03",
+    "skill_id": "F006",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Dans un produit, on peut changer l'ordre des facteurs. Vrai ou faux : le produit $x \\times 4 \\times x$ s'écrit $4x^{2}$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On range les facteurs : $x \\times 4 \\times x = 4 \\times x \\times x$.",
+      "$x \\times x$ s'écrit $x^{2}$, et le signe × se sous-entend entre un nombre et une lettre : $4 \\times x^{2} = 4x^{2}$.",
+      "C'est vrai : $x \\times 4 \\times x = 4x^{2}$. Contrôle avec $x = 3$ : $3 \\times 4 \\times 3 = 36$ et $4 \\times 3^{2} = 4 \\times 9 = 36$.",
+      "Attention : $4x^{2}$ n'est pas $4x$, car le produit contient deux facteurs $x$."
+    ],
+    "hint": "Regroupe le nombre d'un côté, les lettres de l'autre.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »"
+  },
+  {
+    "id": "EX-F006-D-04",
+    "skill_id": "F006",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Lou veut calculer $2x^{2}$ pour $x = 3$. Elle rétablit d'abord les signes × : $2x^{2} = 2 \\times x \\times x$. Quelle valeur obtient-elle ?",
+    "image": null,
+    "answer": {
+      "value": 18
+    },
+    "solution_steps": [
+      "$2x^{2}$ signifie $2 \\times x^{2}$, soit $2 \\times x \\times x$ : seul $x$ est élevé au carré.",
+      "Avec $x = 3$ : $2 \\times 3 \\times 3 = 2 \\times 9 = 18$.",
+      "Erreur à éviter : répondre 36. C'est ce qu'on obtient en calculant d'abord $2 \\times 3 = 6$, puis $6^{2} = 36$ : on a alors calculé $2x \\times 2x$, qui est un autre produit.",
+      "Pour $x = 3$, $2x^{2}$ vaut 18."
+    ],
+    "hint": "Dans $2x^{2}$, seul $x$ est au carré : le 2 multiplie ce carré.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »"
+  },
+  {
     "id": "EX-F006-E-01",
     "skill_id": "F006",
     "level": "entrainement",
@@ -106,6 +148,71 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-F006-E-03",
+    "skill_id": "F006",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "L'expression $2x \\times 5x + 3x - 4x^{2}$ mêle un produit et des termes à regrouper. Quelle est sa forme réduite ?",
+    "image": null,
+    "answer": {
+      "value": "6x² + 3x",
+      "forme": "reduite"
+    },
+    "solution_steps": [
+      "Le produit d'abord : $2x \\times 5x = 2 \\times 5 \\times x \\times x = 10x^{2}$.",
+      "L'expression devient $10x^{2} + 3x - 4x^{2}$.",
+      "On regroupe les termes en $x^{2}$ : $10x^{2} - 4x^{2} = 6x^{2}$. Le terme $3x$ reste à part : un terme en $x$ et un terme en $x^{2}$ ne se regroupent pas.",
+      "Résultat : $6x^{2} + 3x$. Contrôle avec $x = 1$ : $2 \\times 5 + 3 - 4 = 9$ et $6 + 3 = 9$.",
+      "Erreur à éviter : répondre $9x^{2}$, en regroupant $6x^{2}$ et $3x$ en un seul terme. Pour $x = 2$, $6x^{2} + 3x$ vaut 30, alors que $9x^{2}$ vaut 36."
+    ],
+    "hint": "Calcule d'abord le produit, puis regroupe les termes de même nature.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »"
+  },
+  {
+    "id": "EX-F006-E-04",
+    "skill_id": "F006",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quelle est la forme réduite de $(-5x) \\times 2x - x^{2}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$-9x^{2}$",
+        "misconception": "L'élève trouve bien $-10x^{2}$, puis ajoute $x^{2}$ au lieu de le retrancher : $-10x^{2} + x^{2} = -9x^{2}$. Or $-10x^{2} - 1x^{2} = -11x^{2}$."
+      },
+      {
+        "key": "b",
+        "text": "$9x^{2}$",
+        "misconception": "L'élève se trompe de signe dans le produit : il écrit $(-5x) \\times 2x = 10x^{2}$, puis $10x^{2} - x^{2} = 9x^{2}$. Or un seul facteur est négatif : le produit vaut $-10x^{2}$."
+      },
+      {
+        "key": "c",
+        "text": "$-10x - x^{2}$",
+        "misconception": "L'élève ne multiplie pas les lettres entre elles : il écrit $(-5x) \\times 2x = -10x$. Or $x \\times x = x^{2}$, donc le produit vaut $-10x^{2}$."
+      },
+      {
+        "key": "d",
+        "text": "$-11x^{2}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le produit : $(-5x) \\times 2x = (-5) \\times 2 \\times x \\times x = -10x^{2}$. Un seul facteur est négatif : le produit est négatif.",
+      "L'expression devient $-10x^{2} - x^{2}$, deux termes en $x^{2}$. Comme $x^{2} = 1x^{2}$ : $-10x^{2} - 1x^{2} = -11x^{2}$.",
+      "La forme réduite est $-11x^{2}$ : c'est la proposition d. Contrôle avec $x = 1$ : $(-5) \\times 2 - 1 = -11$."
+    ],
+    "hint": "Calcule d'abord le produit avec la règle des signes, puis regroupe les termes en $x^{2}$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »"
   },
   {
     "id": "EX-F006-M-01",
@@ -168,6 +275,72 @@
     ],
     "hint": "Cherche d'abord le nombre, avec son signe, puis compte les lettres x.",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »"
+  },
+  {
+    "id": "EX-F006-M-03",
+    "skill_id": "F006",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "La salle de spectacle du collège a un parterre de $5x$ rangées de $4x$ fauteuils, et un balcon de $2x$ rangées de $3x$ fauteuils.\n\nÉcris d'abord le nombre de fauteuils du parterre, puis celui du balcon, en fonction de $x$. Combien la salle compte-t-elle de fauteuils en tout ? Réponds par une expression réduite.",
+    "image": null,
+    "answer": {
+      "value": "26x²",
+      "forme": "reduite"
+    },
+    "solution_steps": [
+      "Parterre : $5x$ rangées de $4x$ fauteuils, soit $5x \\times 4x = 5 \\times 4 \\times x \\times x = 20x^{2}$ fauteuils.",
+      "Balcon : $2x \\times 3x = 2 \\times 3 \\times x \\times x = 6x^{2}$ fauteuils.",
+      "En tout : $20x^{2} + 6x^{2} = 26x^{2}$ fauteuils, deux termes en $x^{2}$ qui se regroupent.",
+      "Contrôle avec $x = 2$ : le parterre a 10 rangées de 8 fauteuils (80), le balcon 4 rangées de 6 fauteuils (24), soit 104 fauteuils, et $26 \\times 2^{2} = 104$.",
+      "Erreur à éviter : répondre $14x^{2}$, en additionnant les nombres au lieu de les multiplier : $(5 + 4) + (2 + 3) = 14$. Dans un produit comme $5x \\times 4x$, les nombres se multiplient."
+    ],
+    "hint": "Le nombre de fauteuils d'un bloc, c'est le nombre de rangées × le nombre de fauteuils par rangée.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »"
+  },
+  {
+    "id": "EX-F006-M-04",
+    "skill_id": "F006",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Trois de ces expressions sont égales à $12x^{2}$ pour tout nombre $x$. Laquelle ne l'est pas ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(-6x) \\times 2x$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$(-3x) \\times (-4x)$",
+        "misconception": "L'élève croit qu'un produit de deux facteurs négatifs est négatif. Or $(-3) \\times (-4) = 12$ : $(-3x) \\times (-4x) = 12x^{2}$."
+      },
+      {
+        "key": "c",
+        "text": "$8x^{2} + 4x^{2}$",
+        "misconception": "L'élève croit qu'une somme de deux termes en $x^{2}$ ne se réduit pas en un seul terme. Or $8x^{2} + 4x^{2} = 12x^{2}$, comme 8 objets plus 4 objets."
+      },
+      {
+        "key": "d",
+        "text": "$2x \\times 6x$",
+        "misconception": "L'élève oublie que $x$ apparaît deux fois : il lit $2x \\times 6x = 12x$. Or $x \\times x = x^{2}$, donc $2x \\times 6x = 12x^{2}$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On réduit chaque expression.",
+      "b : $(-3) \\times (-4) = 12$, deux facteurs négatifs, et $x \\times x = x^{2}$, donc $12x^{2}$. c : $8x^{2} + 4x^{2} = 12x^{2}$. d : $2 \\times 6 = 12$, donc $2x \\times 6x = 12x^{2}$.",
+      "a : $(-6) \\times 2 = -12$, un seul facteur négatif, donc $(-6x) \\times 2x = -12x^{2}$. Ce n'est pas $12x^{2}$ : pour $x = 1$, a vaut $-12$ et non 12.",
+      "La proposition a est la seule qui diffère."
+    ],
+    "hint": "Réduis chaque expression : les nombres avec leur signe, puis les lettres.",
+    "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »"
   }

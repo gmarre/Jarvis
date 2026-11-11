@@ -63,6 +63,51 @@
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
   },
   {
+    "id": "EX-F025-D-03",
+    "skill_id": "F025",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Les coefficients de $x$ sont décimaux dans $1{,}5x + 4 = 0{,}5x + 9$. Quelle est la solution de cette équation ?",
+    "image": null,
+    "answer": {
+      "value": 5,
+      "accepted": [
+        "x = 5"
+      ]
+    },
+    "solution_steps": [
+      "On regroupe les termes en $x$ : on retranche $0{,}5x$ aux deux membres. $1{,}5x - 0{,}5x = 1x = x$, donc $x + 4 = 9$.",
+      "On retranche 4 aux deux membres : $x = 5$.",
+      "Vérification : $1{,}5 \\times 5 + 4 = 7{,}5 + 4 = 11{,}5$ et $0{,}5 \\times 5 + 9 = 2{,}5 + 9 = 11{,}5$. La solution est 5.",
+      "Erreur à éviter : répondre 2,5, en faisant passer $0{,}5x$ à gauche sans changer son signe : $1{,}5x + 0{,}5x + 4 = 9$, soit $2x + 4 = 9$, puis $2x = 5$ et $x = 2{,}5$. On retranche $0{,}5x$ aux deux membres."
+    ],
+    "hint": "Retranche $0{,}5x$ aux deux membres : combien reste-t-il de $x$ à gauche ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+  },
+  {
+    "id": "EX-F025-D-04",
+    "skill_id": "F025",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Pour résoudre $9x - 23 = 17 - x$, Hugo ajoute $x$ aux deux membres. Il obtient $10x - 23 = 17$. Son étape est-elle juste ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le terme en $x$ du membre de droite est $-x$. Pour le faire disparaître, on ajoute $x$ aux deux membres : c'est ce que fait Hugo.",
+      "À gauche : $9x - 23 + x = 10x - 23$. À droite : $17 - x + x = 17$. On obtient bien $10x - 23 = 17$ : l'étape est juste, c'est vrai.",
+      "Suite : on ajoute 23 aux deux membres, $10x = 40$, puis on divise par 10, $x = 4$. Vérification : $9 \\times 4 - 23 = 13$ et $17 - 4 = 13$.",
+      "Erreur à éviter : retrancher $x$ aux deux membres. On obtiendrait $8x - 23 = 17 - 2x$ : le terme en $x$ resterait à droite."
+    ],
+    "hint": "Que devient $-x + x$ ? Calcule chaque membre après l'ajout de $x$.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+  },
+  {
     "id": "EX-F025-E-01",
     "skill_id": "F025",
     "level": "entrainement",
@@ -102,6 +147,76 @@
       "Vérification : $4 \\times (-\\frac{7}{3}) + 9 = -\\frac{28}{3} + \\frac{27}{3} = -\\frac{1}{3}$ et $-\\frac{7}{3} + 2 = -\\frac{7}{3} + \\frac{6}{3} = -\\frac{1}{3}$. La solution est $-\\frac{7}{3}$."
     ],
     "hint": "Combien reste-t-il de $x$ à gauche quand on retire $x$ aux deux membres ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+  },
+  {
+    "id": "EX-F025-E-03",
+    "skill_id": "F025",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quelle est la solution de l'équation $2(x + 3) = 3(x - 1)$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$4$",
+        "misconception": "L'élève ne multiplie que $x$ dans chaque parenthèse : $2x + 3 = 3x - 1$, d'où $x = 4$. Or $2(x + 3) = 2x + 6$ et $3(x - 1) = 3x - 3$."
+      },
+      {
+        "key": "b",
+        "text": "$-9$",
+        "misconception": "L'élève regroupe à gauche, arrive à $-x = -9$ et garde le signe moins : il écrit $x = -9$. Or si l'opposé de $x$ vaut $-9$, alors $x = 9$."
+      },
+      {
+        "key": "c",
+        "text": "$9$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$7$",
+        "misconception": "L'élève développe bien $2(x + 3) = 2x + 6$, mais écrit $3(x - 1) = 3x - 1$ : $2x + 6 = 3x - 1$ donne $x = 7$. Or le 3 multiplie aussi le 1."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On développe : $2(x + 3) = 2x + 6$ et $3(x - 1) = 3x - 3$. L'équation devient $2x + 6 = 3x - 3$.",
+      "On retranche $2x$ aux deux membres : $6 = x - 3$. On ajoute 3 : $9 = x$.",
+      "Vérification : $2 \\times (9 + 3) = 24$ et $3 \\times (9 - 1) = 24$. La solution est 9 : proposition c."
+    ],
+    "hint": "Développe les deux membres, puis regroupe les termes en $x$ du côté où leur coefficient reste positif.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+  },
+  {
+    "id": "EX-F025-E-04",
+    "skill_id": "F025",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Développe le membre de gauche de $4(x - 1) = 6x + 5$, puis résous cette équation. Sa solution est un nombre décimal : lequel ?",
+    "image": null,
+    "answer": {
+      "value": -4.5,
+      "accepted": [
+        "−9/2",
+        "-9/2",
+        "x = −4,5",
+        "x = -4,5"
+      ]
+    },
+    "solution_steps": [
+      "On développe : $4(x - 1) = 4x - 4$. L'équation devient $4x - 4 = 6x + 5$.",
+      "On retranche $6x$ aux deux membres : $-2x - 4 = 5$. On ajoute 4 : $-2x = 9$.",
+      "On divise par $-2$ : $x = 9 \\div (-2) = -4{,}5$.",
+      "Vérification : $4 \\times (-4{,}5 - 1) = 4 \\times (-5{,}5) = -22$ et $6 \\times (-4{,}5) + 5 = -27 + 5 = -22$. La solution est −4,5.",
+      "Erreur à éviter : répondre −3. C'est ce qu'on obtient en ne multipliant pas le 1 par 4 : $4x - 1 = 6x + 5$ donne $-2x = 6$, puis $x = -3$."
+    ],
+    "hint": "Développe d'abord le membre de gauche, puis regroupe les termes en $x$.",
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
@@ -149,5 +264,82 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-F025-M-03",
+    "skill_id": "F025",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "À la boulangerie, Inès achète 5 croissants et une baguette à 1,20 €. Hugo achète 3 croissants du même prix et une brioche à 3,80 €. Ils paient exactement la même somme.\n\nÉcris d'abord une équation dont l'inconnue $x$ est le prix d'un croissant, en euros, puis résous-la. Quel est le prix d'un croissant ?",
+    "image": null,
+    "answer": {
+      "value": 1.3,
+      "unit": "€",
+      "accepted": [
+        "1,30 €",
+        "1,30 euro",
+        "1,30 euros",
+        "1,3 euro",
+        "1,3 euros",
+        "1 € 30",
+        "1€30",
+        "x = 1,3",
+        "x = 1,30"
+      ]
+    },
+    "solution_steps": [
+      "Inès paie $5x + 1{,}2$ euros ; Hugo paie $3x + 3{,}8$ euros. Même somme : $5x + 1{,}2 = 3x + 3{,}8$.",
+      "On retranche $3x$ aux deux membres : $2x + 1{,}2 = 3{,}8$. On retranche 1,2 : $2x = 2{,}6$.",
+      "On divise par 2 : $x = 1{,}3$. Un croissant coûte 1,30 €.",
+      "Vérification : Inès paie $5 \\times 1{,}30 + 1{,}20 = 6{,}50 + 1{,}20 = 7{,}70$ € et Hugo $3 \\times 1{,}30 + 3{,}80 = 3{,}90 + 3{,}80 = 7{,}70$ €.",
+      "Erreur à éviter : répondre 2,5. C'est ce qu'on obtient en ajoutant 1,2 au lieu de le retrancher : $2x = 3{,}8 + 1{,}2 = 5$, puis $x = 2{,}5$."
+    ],
+    "hint": "Écris la somme payée par chacun en fonction de $x$ : elles sont égales.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+  },
+  {
+    "id": "EX-F025-M-04",
+    "skill_id": "F025",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Zoé résout l'équation $7 - 2x = 3x + 22$.\n\nligne 1 : $7 = 5x + 22$\n\nligne 2 : $5x = 29$\n\nligne 3 : $x = 5{,}8$\n\nOù se trouve sa première erreur ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "À la ligne 1",
+        "misconception": "L'élève croit qu'on n'a pas le droit d'ajouter $2x$ aux deux membres. Or $-2x + 2x = 0$ et $3x + 2x = 5x$ : la ligne 1 est juste."
+      },
+      {
+        "key": "b",
+        "text": "À la ligne 2",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "À la ligne 3",
+        "misconception": "L'élève ne contrôle que la dernière division : $29 \\div 5 = 5{,}8$ est juste. L'erreur est avant : la ligne 2 aurait dû donner $5x = -15$."
+      },
+      {
+        "key": "d",
+        "text": "Il n'y a pas d'erreur",
+        "misconception": "L'élève ne vérifie pas la solution. Avec $x = 5{,}8$ : $7 - 2 \\times 5{,}8 = -4{,}6$ et $3 \\times 5{,}8 + 22 = 39{,}4$ : les deux membres diffèrent."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Ligne 1 : on ajoute $2x$ aux deux membres. À gauche, $7 - 2x + 2x = 7$ ; à droite, $3x + 22 + 2x = 5x + 22$. Juste.",
+      "Ligne 2 : pour isoler $5x$, il faut retrancher 22 aux deux membres : $7 - 22 = 5x$, soit $5x = -15$. Zoé a ajouté 22 à 7 ($7 + 22 = 29$) : c'est sa première erreur.",
+      "Suite juste : $x = -15 \\div 5 = -3$. Vérification : $7 - 2 \\times (-3) = 13$ et $3 \\times (-3) + 22 = 13$.",
+      "La première erreur est à la ligne 2 : proposition b."
+    ],
+    "hint": "Contrôle chaque ligne : quelle opération a été faite sur les deux membres ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
   }
 ]

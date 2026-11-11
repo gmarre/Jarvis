@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 2427,
+    "total_exercises": 2475,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -30512,6 +30512,48 @@
       "methode": "exemple_resolu"
     },
     {
+      "id": "EX-F006-D-03",
+      "skill_id": "F006",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Dans un produit, on peut changer l'ordre des facteurs. Vrai ou faux : le produit $x \\times 4 \\times x$ s'écrit $4x^{2}$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On range les facteurs : $x \\times 4 \\times x = 4 \\times x \\times x$.",
+        "$x \\times x$ s'écrit $x^{2}$, et le signe × se sous-entend entre un nombre et une lettre : $4 \\times x^{2} = 4x^{2}$.",
+        "C'est vrai : $x \\times 4 \\times x = 4x^{2}$. Contrôle avec $x = 3$ : $3 \\times 4 \\times 3 = 36$ et $4 \\times 3^{2} = 4 \\times 9 = 36$.",
+        "Attention : $4x^{2}$ n'est pas $4x$, car le produit contient deux facteurs $x$."
+      ],
+      "hint": "Regroupe le nombre d'un côté, les lettres de l'autre.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »"
+    },
+    {
+      "id": "EX-F006-D-04",
+      "skill_id": "F006",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Lou veut calculer $2x^{2}$ pour $x = 3$. Elle rétablit d'abord les signes × : $2x^{2} = 2 \\times x \\times x$. Quelle valeur obtient-elle ?",
+      "image": null,
+      "answer": {
+        "value": 18
+      },
+      "solution_steps": [
+        "$2x^{2}$ signifie $2 \\times x^{2}$, soit $2 \\times x \\times x$ : seul $x$ est élevé au carré.",
+        "Avec $x = 3$ : $2 \\times 3 \\times 3 = 2 \\times 9 = 18$.",
+        "Erreur à éviter : répondre 36. C'est ce qu'on obtient en calculant d'abord $2 \\times 3 = 6$, puis $6^{2} = 36$ : on a alors calculé $2x \\times 2x$, qui est un autre produit.",
+        "Pour $x = 3$, $2x^{2}$ vaut 18."
+      ],
+      "hint": "Dans $2x^{2}$, seul $x$ est au carré : le 2 multiplie ce carré.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »"
+    },
+    {
       "id": "EX-F006-E-01",
       "skill_id": "F006",
       "level": "entrainement",
@@ -30554,6 +30596,71 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-F006-E-03",
+      "skill_id": "F006",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "L'expression $2x \\times 5x + 3x - 4x^{2}$ mêle un produit et des termes à regrouper. Quelle est sa forme réduite ?",
+      "image": null,
+      "answer": {
+        "value": "6x² + 3x",
+        "forme": "reduite"
+      },
+      "solution_steps": [
+        "Le produit d'abord : $2x \\times 5x = 2 \\times 5 \\times x \\times x = 10x^{2}$.",
+        "L'expression devient $10x^{2} + 3x - 4x^{2}$.",
+        "On regroupe les termes en $x^{2}$ : $10x^{2} - 4x^{2} = 6x^{2}$. Le terme $3x$ reste à part : un terme en $x$ et un terme en $x^{2}$ ne se regroupent pas.",
+        "Résultat : $6x^{2} + 3x$. Contrôle avec $x = 1$ : $2 \\times 5 + 3 - 4 = 9$ et $6 + 3 = 9$.",
+        "Erreur à éviter : répondre $9x^{2}$, en regroupant $6x^{2}$ et $3x$ en un seul terme. Pour $x = 2$, $6x^{2} + 3x$ vaut 30, alors que $9x^{2}$ vaut 36."
+      ],
+      "hint": "Calcule d'abord le produit, puis regroupe les termes de même nature.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »"
+    },
+    {
+      "id": "EX-F006-E-04",
+      "skill_id": "F006",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Quelle est la forme réduite de $(-5x) \\times 2x - x^{2}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$-9x^{2}$",
+          "misconception": "L'élève trouve bien $-10x^{2}$, puis ajoute $x^{2}$ au lieu de le retrancher : $-10x^{2} + x^{2} = -9x^{2}$. Or $-10x^{2} - 1x^{2} = -11x^{2}$."
+        },
+        {
+          "key": "b",
+          "text": "$9x^{2}$",
+          "misconception": "L'élève se trompe de signe dans le produit : il écrit $(-5x) \\times 2x = 10x^{2}$, puis $10x^{2} - x^{2} = 9x^{2}$. Or un seul facteur est négatif : le produit vaut $-10x^{2}$."
+        },
+        {
+          "key": "c",
+          "text": "$-10x - x^{2}$",
+          "misconception": "L'élève ne multiplie pas les lettres entre elles : il écrit $(-5x) \\times 2x = -10x$. Or $x \\times x = x^{2}$, donc le produit vaut $-10x^{2}$."
+        },
+        {
+          "key": "d",
+          "text": "$-11x^{2}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Le produit : $(-5x) \\times 2x = (-5) \\times 2 \\times x \\times x = -10x^{2}$. Un seul facteur est négatif : le produit est négatif.",
+        "L'expression devient $-10x^{2} - x^{2}$, deux termes en $x^{2}$. Comme $x^{2} = 1x^{2}$ : $-10x^{2} - 1x^{2} = -11x^{2}$.",
+        "La forme réduite est $-11x^{2}$ : c'est la proposition d. Contrôle avec $x = 1$ : $(-5) \\times 2 - 1 = -11$."
+      ],
+      "hint": "Calcule d'abord le produit avec la règle des signes, puis regroupe les termes en $x^{2}$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »"
     },
     {
       "id": "EX-F006-M-01",
@@ -30616,6 +30723,72 @@
       ],
       "hint": "Cherche d'abord le nombre, avec son signe, puis compte les lettres x.",
       "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »"
+    },
+    {
+      "id": "EX-F006-M-03",
+      "skill_id": "F006",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "La salle de spectacle du collège a un parterre de $5x$ rangées de $4x$ fauteuils, et un balcon de $2x$ rangées de $3x$ fauteuils.\n\nÉcris d'abord le nombre de fauteuils du parterre, puis celui du balcon, en fonction de $x$. Combien la salle compte-t-elle de fauteuils en tout ? Réponds par une expression réduite.",
+      "image": null,
+      "answer": {
+        "value": "26x²",
+        "forme": "reduite"
+      },
+      "solution_steps": [
+        "Parterre : $5x$ rangées de $4x$ fauteuils, soit $5x \\times 4x = 5 \\times 4 \\times x \\times x = 20x^{2}$ fauteuils.",
+        "Balcon : $2x \\times 3x = 2 \\times 3 \\times x \\times x = 6x^{2}$ fauteuils.",
+        "En tout : $20x^{2} + 6x^{2} = 26x^{2}$ fauteuils, deux termes en $x^{2}$ qui se regroupent.",
+        "Contrôle avec $x = 2$ : le parterre a 10 rangées de 8 fauteuils (80), le balcon 4 rangées de 6 fauteuils (24), soit 104 fauteuils, et $26 \\times 2^{2} = 104$.",
+        "Erreur à éviter : répondre $14x^{2}$, en additionnant les nombres au lieu de les multiplier : $(5 + 4) + (2 + 3) = 14$. Dans un produit comme $5x \\times 4x$, les nombres se multiplient."
+      ],
+      "hint": "Le nombre de fauteuils d'un bloc, c'est le nombre de rangées × le nombre de fauteuils par rangée.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »"
+    },
+    {
+      "id": "EX-F006-M-04",
+      "skill_id": "F006",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Trois de ces expressions sont égales à $12x^{2}$ pour tout nombre $x$. Laquelle ne l'est pas ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$(-6x) \\times 2x$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$(-3x) \\times (-4x)$",
+          "misconception": "L'élève croit qu'un produit de deux facteurs négatifs est négatif. Or $(-3) \\times (-4) = 12$ : $(-3x) \\times (-4x) = 12x^{2}$."
+        },
+        {
+          "key": "c",
+          "text": "$8x^{2} + 4x^{2}$",
+          "misconception": "L'élève croit qu'une somme de deux termes en $x^{2}$ ne se réduit pas en un seul terme. Or $8x^{2} + 4x^{2} = 12x^{2}$, comme 8 objets plus 4 objets."
+        },
+        {
+          "key": "d",
+          "text": "$2x \\times 6x$",
+          "misconception": "L'élève oublie que $x$ apparaît deux fois : il lit $2x \\times 6x = 12x$. Or $x \\times x = x^{2}$, donc $2x \\times 6x = 12x^{2}$."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On réduit chaque expression.",
+        "b : $(-3) \\times (-4) = 12$, deux facteurs négatifs, et $x \\times x = x^{2}$, donc $12x^{2}$. c : $8x^{2} + 4x^{2} = 12x^{2}$. d : $2 \\times 6 = 12$, donc $2x \\times 6x = 12x^{2}$.",
+        "a : $(-6) \\times 2 = -12$, un seul facteur négatif, donc $(-6x) \\times 2x = -12x^{2}$. Ce n'est pas $12x^{2}$ : pour $x = 1$, a vaut $-12$ et non 12.",
+        "La proposition a est la seule qui diffère."
+      ],
+      "hint": "Réduis chaque expression : les nombres avec leur signe, puis les lettres.",
+      "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Connaitre et utiliser : 1 × 𝑥 = 𝑥 ; 𝑥 + 𝑥 = 2𝑥 ; 𝑥 × 𝑥 = 𝑥² ; 3𝑥 + 2𝑥 = 5𝑥 ; 3𝑥 × 2𝑥 = 6𝑥². »"
     },
@@ -31377,6 +31550,68 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Connaitre et utiliser la distributivité simple pour développer et factoriser une expression algébrique. »"
     },
     {
+      "id": "EX-F014-D-03",
+      "skill_id": "F014",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : $x(x - 7) = x^{2} - 7$.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "$x(x - 7) = x \\times x - x \\times 7$ : le facteur $x$ multiplie les deux termes de la parenthèse.",
+        "$x \\times x = x^{2}$ et $x \\times 7 = 7x$. Donc $x(x - 7) = x^{2} - 7x$.",
+        "L'égalité proposée oublie de multiplier 7 par $x$ : c'est faux. Contre-exemple avec $x = 2$ : $2 \\times (2 - 7) = 2 \\times (-5) = -10$, alors que $2^{2} - 7 = -3$."
+      ],
+      "hint": "Le facteur $x$ multiplie chacun des deux termes de la parenthèse.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Connaitre et utiliser la distributivité simple pour développer et factoriser une expression algébrique. »"
+    },
+    {
+      "id": "EX-F014-D-04",
+      "skill_id": "F014",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Quelle est la forme développée de $x(2x + 5)$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$2x^{2} + 5$",
+          "misconception": "L'élève ne multiplie que le premier terme par $x$ : il oublie que $x$ multiplie aussi le 5."
+        },
+        {
+          "key": "b",
+          "text": "$2x^{2} + 5x^{2}$",
+          "misconception": "L'élève écrit $x \\times 5 = 5x^{2}$. Or ce produit ne contient qu'un seul facteur $x$ : $x \\times 5 = 5x$."
+        },
+        {
+          "key": "c",
+          "text": "$2x + 5x$",
+          "misconception": "L'élève écrit $x \\times 2x = 2x$, en oubliant que $x$ apparaît deux fois. Or $x \\times 2x = 2x^{2}$."
+        },
+        {
+          "key": "d",
+          "text": "$2x^{2} + 5x$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "$x(2x + 5) = x \\times 2x + x \\times 5$ : le facteur $x$ multiplie les deux termes.",
+        "$x \\times 2x = 2 \\times x \\times x = 2x^{2}$ et $x \\times 5 = 5x$.",
+        "Donc $x(2x + 5) = 2x^{2} + 5x$ : c'est la proposition d. Contrôle avec $x = 1$ : $1 \\times 7 = 7$ et $2 + 5 = 7$."
+      ],
+      "hint": "Calcule $x \\times 2x$, puis $x \\times 5$.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Connaitre et utiliser la distributivité simple pour développer et factoriser une expression algébrique. »"
+    },
+    {
       "id": "EX-F014-E-01",
       "skill_id": "F014",
       "level": "entrainement",
@@ -31441,6 +31676,72 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Connaitre et utiliser la distributivité simple pour développer et factoriser une expression algébrique. »"
     },
     {
+      "id": "EX-F014-E-03",
+      "skill_id": "F014",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "L'expression $3x(x - 2) - (x^{2} - 5x)$ contient un produit et une parenthèse précédée du signe −. Quelle est sa forme développée et réduite ?",
+      "image": null,
+      "answer": {
+        "value": "2x² − x",
+        "forme": "reduite"
+      },
+      "solution_steps": [
+        "$3x(x - 2) = 3x \\times x - 3x \\times 2 = 3x^{2} - 6x$.",
+        "$-(x^{2} - 5x) = -1 \\times (x^{2} - 5x) = -x^{2} + 5x$ : les deux signes changent.",
+        "On remplace : $3x^{2} - 6x - x^{2} + 5x$. On regroupe : $3x^{2} - x^{2} = 2x^{2}$ et $-6x + 5x = -x$.",
+        "Résultat : $2x^{2} - x$. Contrôle avec $x = 1$ : $3 \\times (-1) - (1 - 5) = -3 + 4 = 1$ et $2 - 1 = 1$.",
+        "Erreur à éviter : répondre $2x^{2} - 11x$. C'est ce qu'on obtient en ne changeant que le premier signe : $-(x^{2} - 5x)$ écrit $-x^{2} - 5x$, puis $-6x - 5x = -11x$."
+      ],
+      "hint": "Développe chaque partie. Un signe − devant une parenthèse change le signe de chacun de ses termes.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Connaitre et utiliser la distributivité simple pour développer et factoriser une expression algébrique. »"
+    },
+    {
+      "id": "EX-F014-E-04",
+      "skill_id": "F014",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Une seule de ces égalités est fausse. Laquelle ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$-2(x - 3) = -2x + 6$",
+          "misconception": "L'élève croit que $(-2) \\times (-3)$ vaut $-6$. Or le produit de deux nombres négatifs est positif : il vaut 6, et l'égalité est juste."
+        },
+        {
+          "key": "b",
+          "text": "$-(x + 4) = -x - 4$",
+          "misconception": "L'élève croit que le signe − devant la parenthèse ne change que le premier terme, et attend $-x + 4$. Or $-(x + 4) = -1 \\times x + (-1) \\times 4 = -x - 4$ : l'égalité est juste."
+        },
+        {
+          "key": "c",
+          "text": "$-4(2x - 1) = -8x - 1$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$x(x + 1) = x^{2} + x$",
+          "misconception": "L'élève croit que $x \\times x$ vaut $2x$. Or $x \\times x = x^{2}$ et $x \\times 1 = x$ : l'égalité est juste."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "a : $(-2) \\times x = -2x$ et $(-2) \\times (-3) = 6$, donc $-2x + 6$ : juste.",
+        "b : $-(x + 4) = -1 \\times (x + 4) = -x - 4$ : juste.",
+        "d : $x \\times x = x^{2}$ et $x \\times 1 = x$, donc $x^{2} + x$ : juste.",
+        "c : $-4(2x - 1) = (-4) \\times 2x + (-4) \\times (-1) = -8x + 4$. L'égalité écrit $-8x - 1$ : le facteur $-4$ n'a été distribué qu'au premier terme. C'est la fausse : proposition c."
+      ],
+      "hint": "Développe chaque membre de gauche, terme par terme, avec la règle des signes.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Connaitre et utiliser la distributivité simple pour développer et factoriser une expression algébrique. »"
+    },
+    {
       "id": "EX-F014-M-01",
       "skill_id": "F014",
       "level": "maitrise",
@@ -31479,6 +31780,50 @@
       ],
       "hint": "Quel nombre, multiplié par −6, donne −18 ?",
       "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Connaitre et utiliser la distributivité simple pour développer et factoriser une expression algébrique. »"
+    },
+    {
+      "id": "EX-F014-M-03",
+      "skill_id": "F014",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Le championnat de handball des collèges réunit $x$ équipes. Chaque équipe reçoit une fois chacune des autres équipes sur son terrain.\n\nÉcris d'abord le nombre de matchs qu'une équipe joue sur son terrain. Combien le championnat compte-t-il de matchs en tout ? Réponds par une expression développée et réduite.",
+      "image": null,
+      "answer": {
+        "value": "x² − x",
+        "forme": "developpee"
+      },
+      "solution_steps": [
+        "Une équipe ne joue pas contre elle-même : elle a $x - 1$ adversaires, et elle reçoit chacun une fois. Elle joue donc $x - 1$ matchs sur son terrain.",
+        "Chaque match se joue sur le terrain d'une seule équipe : on compte les matchs à domicile des $x$ équipes, soit $x(x - 1)$ matchs en tout.",
+        "On développe : $x(x - 1) = x \\times x - x \\times 1 = x^{2} - x$.",
+        "Le championnat compte $x^{2} - x$ matchs. Contrôle avec $x = 4$ : chaque équipe reçoit les 3 autres, soit $4 \\times 3 = 12$ matchs, et $4^{2} - 4 = 16 - 4 = 12$.",
+        "Erreur à éviter : répondre $x^{2}$, en donnant $x$ adversaires à chaque équipe : $x \\times x = x^{2}$. Une équipe ne se reçoit pas elle-même. Autre erreur : $x^{2} - 1$, en ne multipliant que le premier terme de la parenthèse par $x$."
+      ],
+      "hint": "Combien d'adversaires une équipe reçoit-elle ? Chaque match se joue sur le terrain d'une seule équipe.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Connaitre et utiliser la distributivité simple pour développer et factoriser une expression algébrique. »"
+    },
+    {
+      "id": "EX-F014-M-04",
+      "skill_id": "F014",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Sami affirme : « Pour tout nombre $x$, $4(x - 2) - 2(2x - 4) = 0$. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "$4(x - 2) = 4x - 8$.",
+        "Le facteur à distribuer est $-2$ : $-2(2x - 4) = (-2) \\times 2x + (-2) \\times (-4) = -4x + 8$.",
+        "On additionne : $4x - 8 - 4x + 8 = 0$, quel que soit $x$. Sami a raison : c'est vrai.",
+        "Erreur à éviter : trouver $-16$, en écrivant $-2(2x - 4) = -4x - 8$ (le signe du second produit oublié) : on aurait $4x - 8 - 4x - 8 = -16$. Un essai avec $x = 5$ donne bien 0 : $4 \\times 3 - 2 \\times 6 = 12 - 12 = 0$."
+      ],
+      "hint": "Développe les deux produits, en gardant le signe − devant le 2.",
+      "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Connaitre et utiliser la distributivité simple pour développer et factoriser une expression algébrique. »"
     },
@@ -32497,6 +32842,72 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Résoudre une équation du premier degré du type a𝑥 + b = c. »"
     },
     {
+      "id": "EX-F024-D-03",
+      "skill_id": "F024",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Pour résoudre $7x - 6 = 50$, on fait disparaître « − 6 » en ajoutant 6 aux deux membres. On obtient $7x = \\ldots$ Quel nombre complète l'égalité ?",
+      "image": null,
+      "answer": {
+        "value": 56,
+        "accepted": [
+          "7x = 56"
+        ]
+      },
+      "solution_steps": [
+        "Ajouter 6 fait disparaître « − 6 », et on l'ajoute aux deux membres pour garder l'égalité : $7x - 6 + 6 = 50 + 6$, soit $7x = 56$. Le nombre cherché est 56.",
+        "Suite de la résolution : on divise les deux membres par 7, $x = 56 \\div 7 = 8$.",
+        "Vérification : $7 \\times 8 - 6 = 56 - 6 = 50$.",
+        "Erreur à éviter : répondre 44, en retranchant 6 au lieu de l'ajouter : $50 - 6 = 44$. Or $7x - 6 - 6 = 7x - 12$ : le « − 6 » ne disparaît pas."
+      ],
+      "hint": "Ce qu'on ajoute au membre de gauche, on l'ajoute au membre de droite.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Résoudre une équation du premier degré du type a𝑥 + b = c. »"
+    },
+    {
+      "id": "EX-F024-D-04",
+      "skill_id": "F024",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Quelle est la solution de l'équation $0{,}5x + 3 = 8$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$2{,}5$",
+          "misconception": "L'élève retranche bien 3 ($0{,}5x = 5$), puis divise 5 par 2 au lieu de le diviser par 0,5. Or $0{,}5 \\times 2{,}5 = 1{,}25$, et non 5."
+        },
+        {
+          "key": "b",
+          "text": "$10$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$5$",
+          "misconception": "L'élève s'arrête à $0{,}5x = 5$ et oublie le coefficient 0,5 : il lit $0{,}5x = 5$ comme $x = 5$."
+        },
+        {
+          "key": "d",
+          "text": "$22$",
+          "misconception": "L'élève ajoute 3 au lieu de le retrancher : $0{,}5x = 11$, puis $x = 11 \\div 0{,}5 = 22$. Or pour faire disparaître « + 3 », on retranche 3."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On retranche 3 aux deux membres : $0{,}5x = 8 - 3 = 5$.",
+        "$0{,}5x$, c'est la moitié de $x$. On divise les deux membres par 0,5, ce qui revient à multiplier par 2 : $x = 5 \\div 0{,}5 = 10$.",
+        "Vérification : $0{,}5 \\times 10 + 3 = 5 + 3 = 8$. La solution est 10 : proposition b."
+      ],
+      "hint": "Isole d'abord $0{,}5x$, puis demande-toi : la moitié de quel nombre donne ce résultat ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Résoudre une équation du premier degré du type a𝑥 + b = c. »"
+    },
+    {
       "id": "EX-F024-E-01",
       "skill_id": "F024",
       "level": "entrainement",
@@ -32536,6 +32947,52 @@
       ],
       "hint": "Le quotient de deux entiers peut s'écrire comme une fraction.",
       "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Résoudre une équation du premier degré du type a𝑥 + b = c. »"
+    },
+    {
+      "id": "EX-F024-E-03",
+      "skill_id": "F024",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Dans l'équation $\\frac{x}{4} + 3 = 1$, le nombre $x$ est divisé par 4. Quelle est la solution de cette équation ?",
+      "image": null,
+      "answer": {
+        "value": -8,
+        "accepted": [
+          "x = −8",
+          "x = -8"
+        ]
+      },
+      "solution_steps": [
+        "On retranche 3 aux deux membres : $\\frac{x}{4} = 1 - 3 = -2$.",
+        "$\\frac{x}{4}$, c'est $x$ divisé par 4. Pour défaire une division par 4, on multiplie les deux membres par 4 : $x = -2 \\times 4 = -8$.",
+        "Vérification : $\\frac{-8}{4} + 3 = -2 + 3 = 1$. La solution est −8.",
+        "Erreur à éviter : répondre −0,5, en divisant $-2$ par 4 au lieu de le multiplier : $\\frac{-0{,}5}{4} + 3 = -0{,}125 + 3$, qui ne vaut pas 1."
+      ],
+      "hint": "Isole d'abord $\\frac{x}{4}$. Quelle opération défait une division par 4 ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Résoudre une équation du premier degré du type a𝑥 + b = c. »"
+    },
+    {
+      "id": "EX-F024-E-04",
+      "skill_id": "F024",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Lucas résout $2x + 9 = 3$. Il écrit $2x = 12$, puis $x = 6$. A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Vérification de Lucas : $2 \\times 6 + 9 = 21$, et non 3. Sa solution est fausse.",
+        "Son erreur : il a ajouté 9 au lieu de le retrancher ($3 + 9 = 12$). Pour faire disparaître « + 9 », on retranche 9 aux deux membres : $2x = 3 - 9 = -6$.",
+        "On divise par 2 : $x = -6 \\div 2 = -3$. Vérification : $2 \\times (-3) + 9 = -6 + 9 = 3$.",
+        "La solution est −3 : Lucas a tort, c'est faux."
+      ],
+      "hint": "Quelle opération fait disparaître « + 9 » ? Vérifie la valeur de Lucas dans l'équation.",
+      "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Résoudre une équation du premier degré du type a𝑥 + b = c. »"
     },
@@ -32580,6 +33037,59 @@
       ],
       "hint": "Commence par isoler $-6x$, puis divise par $-6$ en gardant le signe.",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Résoudre une équation du premier degré du type a𝑥 + b = c. »"
+    },
+    {
+      "id": "EX-F024-M-03",
+      "skill_id": "F024",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Lou lit un roman de 250 pages. Elle en a déjà lu 46 et, à partir de demain, elle lit 12 pages chaque jour.\n\nÉcris d'abord une équation dont l'inconnue $x$ est le nombre de jours de lecture qui restent, puis résous-la. Au bout de combien de jours Lou aura-t-elle fini son roman ?",
+      "image": null,
+      "answer": {
+        "value": 17,
+        "accepted": [
+          "17 jours",
+          "17 j",
+          "x = 17"
+        ]
+      },
+      "solution_steps": [
+        "Après $x$ jours, Lou a lu $46 + 12x$ pages. Elle a fini quand ce nombre vaut 250 : $12x + 46 = 250$.",
+        "On retranche 46 aux deux membres : $12x = 204$.",
+        "On divise par 12 : $x = 204 \\div 12 = 17$.",
+        "Vérification : $46 + 12 \\times 17 = 46 + 204 = 250$. Lou aura fini au bout de 17 jours.",
+        "Erreur à éviter : oublier les 46 pages déjà lues et écrire $12x = 250$. Cette équation n'a pas de solution entière : $12 \\times 20 = 240$ et $12 \\times 21 = 252$."
+      ],
+      "hint": "Après $x$ jours, combien de pages Lou a-t-elle lues en tout ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Résoudre une équation du premier degré du type a𝑥 + b = c. »"
+    },
+    {
+      "id": "EX-F024-M-04",
+      "skill_id": "F024",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour quelle valeur du nombre $a$ l'équation $ax - 7 = 13$ a-t-elle pour solution $-2$ ?",
+      "image": null,
+      "answer": {
+        "value": -10,
+        "accepted": [
+          "a = −10",
+          "a = -10"
+        ]
+      },
+      "solution_steps": [
+        "Dire que $-2$ est solution, c'est dire que l'égalité est vraie pour $x = -2$ : $a \\times (-2) - 7 = 13$, soit $-2a - 7 = 13$.",
+        "C'est une équation d'inconnue $a$. On ajoute 7 aux deux membres : $-2a = 20$.",
+        "On divise par $-2$ : $a = 20 \\div (-2) = -10$.",
+        "Vérification : l'équation devient $-10x - 7 = 13$, et pour $x = -2$ : $-10 \\times (-2) - 7 = 20 - 7 = 13$.",
+        "Erreur à éviter : répondre 10, en oubliant le signe de $-2$. Avec $a = 10$ : $10 \\times (-2) - 7 = -27$, et non 13."
+      ],
+      "hint": "Si $-2$ est solution, l'égalité est vraie quand on remplace $x$ par $-2$. Quelle équation obtiens-tu pour $a$ ?",
+      "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Résoudre une équation du premier degré du type a𝑥 + b = c. »"
     },
@@ -32647,6 +33157,51 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
     },
     {
+      "id": "EX-F025-D-03",
+      "skill_id": "F025",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Les coefficients de $x$ sont décimaux dans $1{,}5x + 4 = 0{,}5x + 9$. Quelle est la solution de cette équation ?",
+      "image": null,
+      "answer": {
+        "value": 5,
+        "accepted": [
+          "x = 5"
+        ]
+      },
+      "solution_steps": [
+        "On regroupe les termes en $x$ : on retranche $0{,}5x$ aux deux membres. $1{,}5x - 0{,}5x = 1x = x$, donc $x + 4 = 9$.",
+        "On retranche 4 aux deux membres : $x = 5$.",
+        "Vérification : $1{,}5 \\times 5 + 4 = 7{,}5 + 4 = 11{,}5$ et $0{,}5 \\times 5 + 9 = 2{,}5 + 9 = 11{,}5$. La solution est 5.",
+        "Erreur à éviter : répondre 2,5, en faisant passer $0{,}5x$ à gauche sans changer son signe : $1{,}5x + 0{,}5x + 4 = 9$, soit $2x + 4 = 9$, puis $2x = 5$ et $x = 2{,}5$. On retranche $0{,}5x$ aux deux membres."
+      ],
+      "hint": "Retranche $0{,}5x$ aux deux membres : combien reste-t-il de $x$ à gauche ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+    },
+    {
+      "id": "EX-F025-D-04",
+      "skill_id": "F025",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Pour résoudre $9x - 23 = 17 - x$, Hugo ajoute $x$ aux deux membres. Il obtient $10x - 23 = 17$. Son étape est-elle juste ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Le terme en $x$ du membre de droite est $-x$. Pour le faire disparaître, on ajoute $x$ aux deux membres : c'est ce que fait Hugo.",
+        "À gauche : $9x - 23 + x = 10x - 23$. À droite : $17 - x + x = 17$. On obtient bien $10x - 23 = 17$ : l'étape est juste, c'est vrai.",
+        "Suite : on ajoute 23 aux deux membres, $10x = 40$, puis on divise par 10, $x = 4$. Vérification : $9 \\times 4 - 23 = 13$ et $17 - 4 = 13$.",
+        "Erreur à éviter : retrancher $x$ aux deux membres. On obtiendrait $8x - 23 = 17 - 2x$ : le terme en $x$ resterait à droite."
+      ],
+      "hint": "Que devient $-x + x$ ? Calcule chaque membre après l'ajout de $x$.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+    },
+    {
       "id": "EX-F025-E-01",
       "skill_id": "F025",
       "level": "entrainement",
@@ -32686,6 +33241,76 @@
         "Vérification : $4 \\times (-\\frac{7}{3}) + 9 = -\\frac{28}{3} + \\frac{27}{3} = -\\frac{1}{3}$ et $-\\frac{7}{3} + 2 = -\\frac{7}{3} + \\frac{6}{3} = -\\frac{1}{3}$. La solution est $-\\frac{7}{3}$."
       ],
       "hint": "Combien reste-t-il de $x$ à gauche quand on retire $x$ aux deux membres ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+    },
+    {
+      "id": "EX-F025-E-03",
+      "skill_id": "F025",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Quelle est la solution de l'équation $2(x + 3) = 3(x - 1)$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$4$",
+          "misconception": "L'élève ne multiplie que $x$ dans chaque parenthèse : $2x + 3 = 3x - 1$, d'où $x = 4$. Or $2(x + 3) = 2x + 6$ et $3(x - 1) = 3x - 3$."
+        },
+        {
+          "key": "b",
+          "text": "$-9$",
+          "misconception": "L'élève regroupe à gauche, arrive à $-x = -9$ et garde le signe moins : il écrit $x = -9$. Or si l'opposé de $x$ vaut $-9$, alors $x = 9$."
+        },
+        {
+          "key": "c",
+          "text": "$9$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$7$",
+          "misconception": "L'élève développe bien $2(x + 3) = 2x + 6$, mais écrit $3(x - 1) = 3x - 1$ : $2x + 6 = 3x - 1$ donne $x = 7$. Or le 3 multiplie aussi le 1."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "On développe : $2(x + 3) = 2x + 6$ et $3(x - 1) = 3x - 3$. L'équation devient $2x + 6 = 3x - 3$.",
+        "On retranche $2x$ aux deux membres : $6 = x - 3$. On ajoute 3 : $9 = x$.",
+        "Vérification : $2 \\times (9 + 3) = 24$ et $3 \\times (9 - 1) = 24$. La solution est 9 : proposition c."
+      ],
+      "hint": "Développe les deux membres, puis regroupe les termes en $x$ du côté où leur coefficient reste positif.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+    },
+    {
+      "id": "EX-F025-E-04",
+      "skill_id": "F025",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Développe le membre de gauche de $4(x - 1) = 6x + 5$, puis résous cette équation. Sa solution est un nombre décimal : lequel ?",
+      "image": null,
+      "answer": {
+        "value": -4.5,
+        "accepted": [
+          "−9/2",
+          "-9/2",
+          "x = −4,5",
+          "x = -4,5"
+        ]
+      },
+      "solution_steps": [
+        "On développe : $4(x - 1) = 4x - 4$. L'équation devient $4x - 4 = 6x + 5$.",
+        "On retranche $6x$ aux deux membres : $-2x - 4 = 5$. On ajoute 4 : $-2x = 9$.",
+        "On divise par $-2$ : $x = 9 \\div (-2) = -4{,}5$.",
+        "Vérification : $4 \\times (-4{,}5 - 1) = 4 \\times (-5{,}5) = -22$ et $6 \\times (-4{,}5) + 5 = -27 + 5 = -22$. La solution est −4,5.",
+        "Erreur à éviter : répondre −3. C'est ce qu'on obtient en ne multipliant pas le 1 par 4 : $4x - 1 = 6x + 5$ donne $-2x = 6$, puis $x = -3$."
+      ],
+      "hint": "Développe d'abord le membre de gauche, puis regroupe les termes en $x$.",
       "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
@@ -32733,6 +33358,83 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-F025-M-03",
+      "skill_id": "F025",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "À la boulangerie, Inès achète 5 croissants et une baguette à 1,20 €. Hugo achète 3 croissants du même prix et une brioche à 3,80 €. Ils paient exactement la même somme.\n\nÉcris d'abord une équation dont l'inconnue $x$ est le prix d'un croissant, en euros, puis résous-la. Quel est le prix d'un croissant ?",
+      "image": null,
+      "answer": {
+        "value": 1.3,
+        "unit": "€",
+        "accepted": [
+          "1,30 €",
+          "1,30 euro",
+          "1,30 euros",
+          "1,3 euro",
+          "1,3 euros",
+          "1 € 30",
+          "1€30",
+          "x = 1,3",
+          "x = 1,30"
+        ]
+      },
+      "solution_steps": [
+        "Inès paie $5x + 1{,}2$ euros ; Hugo paie $3x + 3{,}8$ euros. Même somme : $5x + 1{,}2 = 3x + 3{,}8$.",
+        "On retranche $3x$ aux deux membres : $2x + 1{,}2 = 3{,}8$. On retranche 1,2 : $2x = 2{,}6$.",
+        "On divise par 2 : $x = 1{,}3$. Un croissant coûte 1,30 €.",
+        "Vérification : Inès paie $5 \\times 1{,}30 + 1{,}20 = 6{,}50 + 1{,}20 = 7{,}70$ € et Hugo $3 \\times 1{,}30 + 3{,}80 = 3{,}90 + 3{,}80 = 7{,}70$ €.",
+        "Erreur à éviter : répondre 2,5. C'est ce qu'on obtient en ajoutant 1,2 au lieu de le retrancher : $2x = 3{,}8 + 1{,}2 = 5$, puis $x = 2{,}5$."
+      ],
+      "hint": "Écris la somme payée par chacun en fonction de $x$ : elles sont égales.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+    },
+    {
+      "id": "EX-F025-M-04",
+      "skill_id": "F025",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Zoé résout l'équation $7 - 2x = 3x + 22$.\n\nligne 1 : $7 = 5x + 22$\n\nligne 2 : $5x = 29$\n\nligne 3 : $x = 5{,}8$\n\nOù se trouve sa première erreur ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "À la ligne 1",
+          "misconception": "L'élève croit qu'on n'a pas le droit d'ajouter $2x$ aux deux membres. Or $-2x + 2x = 0$ et $3x + 2x = 5x$ : la ligne 1 est juste."
+        },
+        {
+          "key": "b",
+          "text": "À la ligne 2",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "À la ligne 3",
+          "misconception": "L'élève ne contrôle que la dernière division : $29 \\div 5 = 5{,}8$ est juste. L'erreur est avant : la ligne 2 aurait dû donner $5x = -15$."
+        },
+        {
+          "key": "d",
+          "text": "Il n'y a pas d'erreur",
+          "misconception": "L'élève ne vérifie pas la solution. Avec $x = 5{,}8$ : $7 - 2 \\times 5{,}8 = -4{,}6$ et $3 \\times 5{,}8 + 22 = 39{,}4$ : les deux membres diffèrent."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Ligne 1 : on ajoute $2x$ aux deux membres. À gauche, $7 - 2x + 2x = 7$ ; à droite, $3x + 22 + 2x = 5x + 22$. Juste.",
+        "Ligne 2 : pour isoler $5x$, il faut retrancher 22 aux deux membres : $7 - 22 = 5x$, soit $5x = -15$. Zoé a ajouté 22 à 7 ($7 + 22 = 29$) : c'est sa première erreur.",
+        "Suite juste : $x = -15 \\div 5 = -3$. Vérification : $7 - 2 \\times (-3) = 13$ et $3 \\times (-3) + 22 = 13$.",
+        "La première erreur est à la ligne 2 : proposition b."
+      ],
+      "hint": "Contrôle chaque ligne : quelle opération a été faite sur les deux membres ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
     },
     {
       "id": "EX-F027-D-01",
@@ -33878,6 +34580,48 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Donner la valeur d'expressions numériques simples. »"
     },
     {
+      "id": "EX-F063-D-03",
+      "skill_id": "F063",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Pour $x = -13$, que vaut l'expression $15 - x$ ?",
+      "image": null,
+      "answer": {
+        "value": 28
+      },
+      "solution_steps": [
+        "On remplace $x$ par $(-13)$, entre parenthèses : $15 - x = 15 - (-13)$.",
+        "Soustraire $-13$, c'est ajouter son opposé 13 : $15 - (-13) = 15 + 13 = 28$.",
+        "Pour $x = -13$, l'expression $15 - x$ vaut 28.",
+        "Erreur à éviter : répondre 2, en oubliant les parenthèses : $15 - 13 = 2$ est la valeur de $15 - x$ pour $x = 13$, pas pour $x = -13$."
+      ],
+      "hint": "Remplace $x$ par $(-13)$, avec les parenthèses. Que veut dire soustraire un nombre négatif ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Donner la valeur d'expressions numériques simples. »"
+    },
+    {
+      "id": "EX-F063-D-04",
+      "skill_id": "F063",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Léo calcule $x^{2} + 4x$ pour $x = -3$ et trouve 21. A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "On remplace $x$ par $(-3)$ : $(-3)^{2} + 4 \\times (-3)$.",
+        "$(-3)^{2} = (-3) \\times (-3) = 9$ et $4 \\times (-3) = -12$.",
+        "$9 + (-12) = -3$. Pour $x = -3$, l'expression vaut −3, et non 21 : Léo a tort, c'est faux.",
+        "Erreur à éviter : répondre 21. C'est ce qu'on trouve en oubliant le signe du produit : $9 + 4 \\times 3 = 9 + 12 = 21$, comme si $x$ valait 3."
+      ],
+      "hint": "Écris $(-3)^{2}$ avec les parenthèses, puis calcule le produit $4 \\times (-3)$.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Donner la valeur d'expressions numériques simples. »"
+    },
+    {
       "id": "EX-F063-E-01",
       "skill_id": "F063",
       "level": "entrainement",
@@ -33916,6 +34660,69 @@
       ],
       "hint": "Calcule le membre de gauche, puis celui de droite, et compare.",
       "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Tester si un nombre vérifie une égalité. »"
+    },
+    {
+      "id": "EX-F063-E-03",
+      "skill_id": "F063",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Calcule $ab - 3b$ pour $a = -5$ et $b = -3$.",
+      "image": null,
+      "answer": {
+        "value": 24
+      },
+      "solution_steps": [
+        "$ab$ veut dire $a \\times b$. On remplace chaque lettre, entre parenthèses : $(-5) \\times (-3) - 3 \\times (-3)$.",
+        "Les produits d'abord : $(-5) \\times (-3) = 15$ (deux facteurs négatifs) et $3 \\times (-3) = -9$.",
+        "Puis la soustraction : $15 - (-9) = 15 + 9 = 24$.",
+        "Erreur à éviter : répondre 6, en calculant $15 - 9$. On retranche $3b$, qui vaut $-9$ : retrancher $-9$ revient à ajouter 9."
+      ],
+      "hint": "Remplace chaque lettre par son nombre, entre parenthèses ; $ab$ veut dire $a \\times b$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Donner la valeur d'expressions numériques simples. »"
+    },
+    {
+      "id": "EX-F063-E-04",
+      "skill_id": "F063",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Laquelle de ces égalités est vraie quand on remplace $x$ par $-4$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$2x - 1 = 7$",
+          "misconception": "L'élève oublie le signe de $-4$ : $2 \\times 4 - 1 = 7$. Or $2 \\times (-4) - 1 = -9$, et non 7."
+        },
+        {
+          "key": "b",
+          "text": "$3x + 2 = x - 6$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$x^{2} = -16$",
+          "misconception": "L'élève calcule $-4^{2}$ sans parenthèses, comme $-(4 \\times 4) = -16$. Or $(-4)^{2} = (-4) \\times (-4) = 16$."
+        },
+        {
+          "key": "d",
+          "text": "$5 - x = 1$",
+          "misconception": "L'élève remplace $x$ par 4 au lieu de $(-4)$ : $5 - 4 = 1$. Or $5 - (-4) = 5 + 4 = 9$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "a : $2 \\times (-4) - 1 = -9$, différent de 7. c : $(-4)^{2} = 16$, différent de $-16$. d : $5 - (-4) = 9$, différent de 1.",
+        "b : à gauche, $3 \\times (-4) + 2 = -12 + 2 = -10$ ; à droite, $-4 - 6 = -10$. Les deux membres sont égaux.",
+        "Seule l'égalité b est vérifiée par $-4$ : proposition b."
+      ],
+      "hint": "Pour chaque égalité, calcule séparément les deux membres avec $x = -4$.",
+      "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Tester si un nombre vérifie une égalité. »"
     },
@@ -33984,6 +34791,51 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Donner la valeur d'expressions numériques simples. »"
     },
     {
+      "id": "EX-F063-M-03",
+      "skill_id": "F063",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Dans un jeu, Mila tire trois cartes qui portent des nombres relatifs : $-3$, $5$ et $-4$. On note $x$ la somme de ses cartes, et son score se calcule par $x^{2} - 4x$.\n\nCalcule d'abord $x$, puis son score. Quel score Mila obtient-elle ?",
+      "image": null,
+      "answer": {
+        "value": 12,
+        "accepted": [
+          "12 points"
+        ]
+      },
+      "solution_steps": [
+        "Somme des cartes : $-3 + 5 + (-4) = 2 + (-4) = -2$. Donc $x = -2$.",
+        "Score : $(-2)^{2} - 4 \\times (-2) = 4 - (-8) = 4 + 8 = 12$.",
+        "Mila obtient un score de 12.",
+        "Erreur à éviter : répondre −4. C'est ce qu'on trouve en calculant $4 - 8$ : on retranche $4 \\times (-2)$, qui vaut $-8$, et retrancher $-8$ revient à ajouter 8."
+      ],
+      "hint": "Additionne les trois nombres avec leurs signes, puis remplace $x$ par ce résultat, entre parenthèses.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Donner la valeur d'expressions numériques simples. »"
+    },
+    {
+      "id": "EX-F063-M-04",
+      "skill_id": "F063",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Inès affirme : « Les nombres $-1$ et $3$ vérifient tous les deux l'égalité $x^{2} - 2x = 3$. » A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Pour $x = -1$ : $(-1)^{2} - 2 \\times (-1) = 1 + 2 = 3$. L'égalité est vérifiée.",
+        "Pour $x = 3$ : $3^{2} - 2 \\times 3 = 9 - 6 = 3$. L'égalité est vérifiée.",
+        "Les deux nombres conviennent : Inès a raison, c'est vrai. Une équation peut avoir plusieurs solutions.",
+        "Erreur à éviter : écrire $-1^{2} = -1$ pour $x = -1$. On trouverait $-1 + 2 = 1$, et l'on rejetterait $-1$ à tort."
+      ],
+      "hint": "Teste chaque nombre séparément : calcule le membre de gauche et compare-le à 3.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Automatismes : « Tester si un nombre vérifie une égalité. »"
+    },
+    {
       "id": "EX-F064-D-01",
       "skill_id": "F064",
       "level": "decouverte",
@@ -34042,6 +34894,69 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs, Objectifs d'apprentissage : « Utiliser le vocabulaire (somme, quotient, etc.) à partir d'un enchainement d'opérations dans un programme de calcul et inversement. »"
     },
     {
+      "id": "EX-F064-D-03",
+      "skill_id": "F064",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Quel programme de calcul donne $3(x - 4)$ quand on choisit le nombre $x$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Multiplier par 3, puis soustraire 4",
+          "misconception": "L'élève lit l'écriture de gauche à droite. Or ce programme donne $3x - 4$ : seul le nombre choisi est multiplié par 3."
+        },
+        {
+          "key": "b",
+          "text": "Soustraire 3, puis multiplier le résultat par 4",
+          "misconception": "L'élève échange les rôles des deux nombres : ce programme donne $4(x - 3)$."
+        },
+        {
+          "key": "c",
+          "text": "Soustraire 4, puis multiplier le résultat par 3",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Multiplier par 4, puis soustraire 3",
+          "misconception": "L'élève échange les deux nombres et l'ordre des étapes : ce programme donne $4x - 3$."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Dans $3(x - 4)$, on calcule d'abord la parenthèse : on soustrait 4 au nombre choisi.",
+        "Puis on multiplie tout ce résultat par 3. Le programme est : soustraire 4, puis multiplier le résultat par 3 (proposition c).",
+        "L'expression est un produit : sa dernière opération est la multiplication par 3. Contrôle avec 10 : $10 - 4 = 6$, $6 \\times 3 = 18$, et $3 \\times (10 - 4) = 18$."
+      ],
+      "hint": "Dans $3(x - 4)$, quelle opération est faite en premier : celle de la parenthèse, ou la multiplication ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Opérations sur les nombres relatifs, Objectifs d'apprentissage : « Utiliser le vocabulaire (somme, quotient, etc.) à partir d'un enchainement d'opérations dans un programme de calcul et inversement. »"
+    },
+    {
+      "id": "EX-F064-D-04",
+      "skill_id": "F064",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Avec le programme « choisir un nombre ; l'élever au carré ; ajouter 7 », Malo choisit $-4$. Quel nombre obtient-il ?",
+      "image": null,
+      "answer": {
+        "value": 23
+      },
+      "solution_steps": [
+        "Élever $-4$ au carré : $(-4)^{2} = (-4) \\times (-4) = 16$, positif car les deux facteurs sont négatifs.",
+        "Ajouter 7 : $16 + 7 = 23$.",
+        "Malo obtient 23.",
+        "Erreur à éviter : répondre −9. C'est ce qu'on trouve en écrivant $-4^{2} = -16$, puis $-16 + 7 = -9$ : sans parenthèses, seul 4 est élevé au carré."
+      ],
+      "hint": "Élever au carré, c'est multiplier le nombre par lui-même : attention au signe.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Savoir appliquer un programme de calcul à deux (plusieurs) étapes à un nombre simple puis à une variable. »"
+    },
+    {
       "id": "EX-F064-E-01",
       "skill_id": "F064",
       "level": "entrainement",
@@ -34082,6 +34997,70 @@
       ],
       "hint": "Écris d'abord l'expression avec des parenthèses, puis développe-la.",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Savoir appliquer un programme de calcul à deux (plusieurs) étapes à un nombre simple puis à une variable. »"
+    },
+    {
+      "id": "EX-F064-E-03",
+      "skill_id": "F064",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Programme A : choisir un nombre ; lui ajouter 5 ; multiplier le résultat par $-2$.\n\nProgramme B : choisir un nombre ; le multiplier par $-2$ ; ajouter 5.\n\nVrai ou faux : ces deux programmes donnent toujours le même résultat.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Programme A : $x + 5$, puis tout ce résultat est multiplié par $-2$ : $-2(x + 5) = -2x - 10$.",
+        "Programme B : $x \\times (-2) = -2x$, puis $-2x + 5$.",
+        "$-2x - 10$ et $-2x + 5$ diffèrent de 15 quel que soit $x$ : les deux programmes ne donnent jamais le même résultat. C'est faux.",
+        "Contrôle avec 0 : A donne $(0 + 5) \\times (-2) = -10$, B donne $0 \\times (-2) + 5 = 5$."
+      ],
+      "hint": "Écris le résultat de chaque programme pour un nombre $x$, avec des parenthèses quand une étape porte sur tout le résultat.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Savoir appliquer un programme de calcul à deux (plusieurs) étapes à un nombre simple puis à une variable. »"
+    },
+    {
+      "id": "EX-F064-E-04",
+      "skill_id": "F064",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Programme de calcul : choisir un nombre ; une étape effacée ; multiplier le résultat par $-3$. En choisissant $x$, Nina obtient l'expression $-3x + 12$. Quelle était l'étape effacée ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Ajouter 4",
+          "misconception": "L'élève voit le 12 positif et pense qu'on a ajouté. Or $-3(x + 4) = -3x - 12$ : le produit de 4 par $-3$ est négatif."
+        },
+        {
+          "key": "b",
+          "text": "Ajouter 12",
+          "misconception": "L'élève recopie le 12 de l'expression sans tenir compte de la multiplication par $-3$ qui suit : $-3(x + 12) = -3x - 36$."
+        },
+        {
+          "key": "c",
+          "text": "Soustraire 12",
+          "misconception": "L'élève trouve le bon signe, mais oublie que le 12 vient d'une multiplication par $-3$ : $-3(x - 12) = -3x + 36$."
+        },
+        {
+          "key": "d",
+          "text": "Soustraire 4",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Après l'étape effacée, on a $x$ plus ou moins un nombre ; la dernière étape multiplie tout ce résultat par $-3$.",
+        "On met $-3$ en facteur dans $-3x + 12$ : $-3x + 12 = (-3) \\times x + (-3) \\times (-4) = -3(x - 4)$.",
+        "L'étape effacée est donc « soustraire 4 » : proposition d.",
+        "Contrôle avec 10 : $10 - 4 = 6$, $6 \\times (-3) = -18$, et $-3 \\times 10 + 12 = -18$."
+      ],
+      "hint": "Mets $-3$ en facteur dans $-3x + 12$ : quel nombre reste à côté de $x$ dans la parenthèse ?",
+      "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Savoir appliquer un programme de calcul à deux (plusieurs) étapes à un nombre simple puis à une variable. »"
     },
@@ -34146,6 +35125,51 @@
         "Le résultat vaut 12 quel que soit le nombre choisi : l'expression en $x$ le prouve pour tous les nombres, là où des essais ne montrent que quelques cas."
       ],
       "hint": "Écris l'expression avec des parenthèses, développe, puis réduis.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Savoir appliquer un programme de calcul à deux (plusieurs) étapes à un nombre simple puis à une variable. »"
+    },
+    {
+      "id": "EX-F064-M-03",
+      "skill_id": "F064",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Sofia tape un nombre sur sa calculatrice, puis enchaîne trois opérations : multiplier par 4 ; soustraire 6 ; diviser le résultat par $-2$. L'écran affiche 15, mais Sofia a oublié le nombre tapé au départ.\n\nRemonte d'abord le programme, étape par étape. Quel nombre Sofia avait-elle tapé ?",
+      "image": null,
+      "answer": {
+        "value": -6
+      },
+      "solution_steps": [
+        "On remonte depuis 15, de la dernière étape à la première, avec les opérations inverses.",
+        "« Diviser par $-2$ » se défait en multipliant par $-2$ : $15 \\times (-2) = -30$.",
+        "« Soustraire 6 » se défait en ajoutant 6 : $-30 + 6 = -24$.",
+        "« Multiplier par 4 » se défait en divisant par 4 : $-24 \\div 4 = -6$.",
+        "Contrôle : $(-6) \\times 4 = -24$, $-24 - 6 = -30$, $-30 \\div (-2) = 15$. Sofia avait tapé −6.",
+        "Erreur à éviter : répondre 9. C'est ce qu'on obtient en oubliant le signe de $-2$ : $15 \\times 2 = 30$, $30 + 6 = 36$, $36 \\div 4 = 9$. Le contrôle le montre : $9 \\times 4 - 6 = 30$ et $30 \\div (-2) = -15$, et non 15."
+      ],
+      "hint": "Pars de 15 et défais les étapes de la dernière à la première, avec l'opération inverse de chacune.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Savoir retrouver le nombre de départ après avoir remonté un programme de calcul simple. »"
+    },
+    {
+      "id": "EX-F064-M-04",
+      "skill_id": "F064",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Programme de calcul : choisir un nombre ; lui ajouter 3 ; multiplier le résultat par le nombre choisi ; soustraire le carré du nombre choisi.\n\nHugo affirme : « Ce programme donne toujours le triple du nombre choisi. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Avec la lettre $x$ : ajouter 3 donne $x + 3$ ; multiplier le résultat par le nombre choisi donne $(x + 3) \\times x = x(x + 3)$.",
+        "Soustraire le carré du nombre choisi : $x(x + 3) - x^{2}$.",
+        "On développe : $x(x + 3) = x^{2} + 3x$, donc $x^{2} + 3x - x^{2} = 3x$. Le résultat est le triple du nombre choisi, pour tout nombre : Hugo a raison, c'est vrai.",
+        "Un essai avec 5 donne $5 + 3 = 8$, $8 \\times 5 = 40$, $40 - 25 = 15 = 3 \\times 5$ ; mais seul le calcul avec la lettre prouve que c'est toujours le cas.",
+        "Erreur à éviter : écrire $x + 3 \\times x - x^{2} = 4x - x^{2}$ ; sans parenthèses, seul le 3 serait multiplié par $x$."
+      ],
+      "hint": "Écris le résultat avec la lettre $x$ : $x + 3$ est multiplié tout entier par $x$.",
       "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Savoir appliquer un programme de calcul à deux (plusieurs) étapes à un nombre simple puis à une variable. »"
@@ -34216,6 +35240,70 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Utiliser le calcul algébrique pour produire des démonstrations. »"
     },
     {
+      "id": "EX-F065-D-03",
+      "skill_id": "F065",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "On aligne des carrés faits d'allumettes : deux carrés voisins partagent une allumette. Avec 1 carré, il faut 4 allumettes. Tom affirme : « Pour $n$ carrés, il faut $4n$ allumettes. »\n\nTeste sa formule avec $n = 2$. Est-elle juste ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Pour $n = 1$ : un carré, 4 allumettes, et $4 \\times 1 = 4$. Ce test réussit, mais un test réussi ne prouve pas qu'une formule est juste.",
+        "Pour $n = 2$ : le deuxième carré utilise un côté du premier, il n'ajoute que 3 allumettes, soit $4 + 3 = 7$ allumettes. La formule de Tom donne $4 \\times 2 = 8$.",
+        "Un seul test raté suffit à rejeter une formule : celle de Tom est fausse. C'est faux.",
+        "Chaque nouveau carré ajoute 3 allumettes : la formule juste est $3n + 1$. Contrôle : $3 \\times 2 + 1 = 7$."
+      ],
+      "hint": "Compte les allumettes pour 2 carrés côte à côte, puis compare au nombre donné par la formule.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Produire des formules et tester leur vraisemblance : aires de formes géométriques simples, nombres pairs/impairs, etc. »"
+    },
+    {
+      "id": "EX-F065-D-04",
+      "skill_id": "F065",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "$n$ est un entier. On a calculé : $(n + 3) + (3n + 7) = 4n + 10$. Quelle conclusion est démontrée ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "La somme est paire pour tout entier $n$.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "La somme est un multiple de 4 pour tout entier $n$.",
+          "misconception": "L'élève voit $4n$ et oublie le 10 : $4n + 10$ n'est pas toujours un multiple de 4, par exemple 10 pour $n = 0$."
+        },
+        {
+          "key": "c",
+          "text": "La somme est un multiple de 10 pour tout entier $n$.",
+          "misconception": "L'élève voit le 10 et oublie $4n$ : pour $n = 1$, la somme vaut 14, qui n'est pas un multiple de 10."
+        },
+        {
+          "key": "d",
+          "text": "On ne peut rien conclure sans essayer plusieurs valeurs de $n$.",
+          "misconception": "L'élève croit qu'il faut des essais pour conclure. Or le calcul avec la lettre traite tous les entiers à la fois, et des essais ne démontrent rien."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On factorise par 2 : $4n + 10 = 2 \\times 2n + 2 \\times 5 = 2(2n + 5)$.",
+        "$2n + 5$ est un entier quand $n$ est un entier : la somme s'écrit 2 × (un entier), elle est paire pour tout $n$.",
+        "Les autres conclusions sont fausses : pour $n = 0$, la somme vaut 10, qui n'est pas un multiple de 4 ; pour $n = 1$, elle vaut 14, qui n'est pas un multiple de 10.",
+        "La conclusion démontrée est la a."
+      ],
+      "hint": "Cherche un facteur commun aux deux termes : peux-tu mettre 2 en facteur dans $4n + 10$ ? Et 4 ? Et 10 ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Utiliser le calcul algébrique pour produire des démonstrations. »"
+    },
+    {
       "id": "EX-F065-E-01",
       "skill_id": "F065",
       "level": "entrainement",
@@ -34261,6 +35349,52 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Utiliser le calcul algébrique pour produire des démonstrations. »",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-F065-E-03",
+      "skill_id": "F065",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Une croix est formée de 5 carrés identiques de côté $x$ cm : un carré au centre, et un carré collé contre chacun de ses quatre côtés. Écris le périmètre de la croix, en cm, en fonction de $x$, sous forme réduite.",
+      "image": null,
+      "answer": {
+        "value": "12x",
+        "unit": "cm",
+        "forme": "reduite"
+      },
+      "solution_steps": [
+        "Le carré du centre n'a aucun côté sur le bord : ses quatre côtés sont collés aux autres carrés.",
+        "Chaque carré du bord a 3 côtés sur le tour de la croix, le quatrième étant collé au carré du centre : $4 \\times 3 = 12$ côtés.",
+        "Le périmètre vaut $12 \\times x = 12x$ cm.",
+        "Test de vraisemblance avec $x = 1$ : sur un quadrillage de 1 cm, on dessine la croix et l'on compte 12 segments de 1 cm sur son tour, soit 12 cm, et $12 \\times 1 = 12$.",
+        "Erreur à éviter : répondre $20x$, en additionnant les périmètres des 5 carrés, $5 \\times 4x$ : les côtés collés ne sont pas sur le tour."
+      ],
+      "hint": "Fais le tour de la croix : combien de côtés de carré parcours-tu ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Produire des formules et tester leur vraisemblance : aires de formes géométriques simples, nombres pairs/impairs, etc. »"
+    },
+    {
+      "id": "EX-F065-E-04",
+      "skill_id": "F065",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "On choisit un entier $n$, on le multiplie par 4, on ajoute 6, puis on divise le résultat par 2. Complète : $(4n + 6) \\div 2 = 2n + \\ldots$, ce qui montre que le résultat est toujours impair.",
+      "image": null,
+      "answer": {
+        "value": 3
+      },
+      "solution_steps": [
+        "On factorise par 2 : $4n + 6 = 2 \\times 2n + 2 \\times 3 = 2(2n + 3)$.",
+        "Diviser $2(2n + 3)$ par 2 donne $2n + 3$ : le nombre manquant est 3.",
+        "$2n + 3 = 2n + 2 + 1 = 2(n + 1) + 1$ : c'est un nombre pair plus 1, donc un impair, pour tout entier $n$.",
+        "Contrôle avec $n = 5$ : $5 \\times 4 = 20$, $20 + 6 = 26$, $26 \\div 2 = 13$, et $2 \\times 5 + 3 = 13$.",
+        "Erreur à éviter : répondre 6, en ne divisant que $4n$ par 2 : on écrirait $2n + 6$, alors que chaque terme doit être divisé par 2."
+      ],
+      "hint": "Écris d'abord $4n + 6$ sous la forme $2 \\times (\\ldots)$.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Utiliser le calcul algébrique pour produire des démonstrations. »"
     },
     {
       "id": "EX-F065-M-01",
@@ -34350,6 +35484,51 @@
       "methode": "autocontrole"
     },
     {
+      "id": "EX-F065-M-03",
+      "skill_id": "F065",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Dans la cour du collège, une pelouse rectangulaire mesure 10 m de long et $x$ m de large ($x$ est plus grand que 1). Deux allées de 1 m de large la traversent : l'une sur toute sa longueur, l'autre sur toute sa largeur, et elles se croisent.\n\nCalcule d'abord l'aire de chaque allée, puis écris l'aire totale recouverte par les allées, en m², en fonction de $x$, sous forme réduite.",
+      "image": null,
+      "answer": {
+        "value": "x + 9",
+        "unit": "m²",
+        "forme": "reduite"
+      },
+      "solution_steps": [
+        "L'allée qui suit la longueur mesure 10 m sur 1 m : 10 m². L'allée qui suit la largeur mesure $x$ m sur 1 m : $x$ m².",
+        "Les deux allées se croisent sur un carré de 1 m de côté, soit 1 m², compté dans chacune des deux aires.",
+        "Aire recouverte : $10 + x - 1 = x + 9$ m².",
+        "Test de vraisemblance avec $x = 4$ : sur un quadrillage de 10 carreaux sur 4, les allées couvrent une rangée de 10 carreaux et une colonne de 4 carreaux, qui ont 1 carreau en commun : $10 + 3 = 13$ carreaux, et $4 + 9 = 13$.",
+        "Erreur à éviter : répondre $x + 10$, en additionnant les deux aires sans retirer le carré du croisement, compté deux fois."
+      ],
+      "hint": "Dessine la pelouse et les deux allées : quelle partie appartient aux deux allées à la fois ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Produire des formules et tester leur vraisemblance : aires de formes géométriques simples, nombres pairs/impairs, etc. »"
+    },
+    {
+      "id": "EX-F065-M-04",
+      "skill_id": "F065",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Nina affirme : « La somme de trois nombres impairs est toujours impaire. » Pour trancher, on écrit les trois impairs $2n + 1$, $2p + 1$ et $2q + 1$, où $n$, $p$ et $q$ sont des entiers. Nina a-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On prend trois lettres différentes, car les trois impairs sont quelconques. Somme : $(2n + 1) + (2p + 1) + (2q + 1) = 2n + 2p + 2q + 3$.",
+        "On écrit $3 = 2 + 1$ : $2n + 2p + 2q + 2 + 1 = 2(n + p + q + 1) + 1$.",
+        "$n + p + q + 1$ est un entier : la somme est un nombre pair plus 1, donc un impair. Nina a raison : c'est vrai.",
+        "Erreur à éviter : conclure que la somme est paire parce que « impair + impair = pair » ; on y ajoute un troisième impair, et pair + impair donne un impair : $1 + 3 + 5 = 9$."
+      ],
+      "hint": "Additionne les trois expressions, puis regarde si le résultat s'écrit 2 × (un entier) ou 2 × (un entier) + 1.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Utiliser le calcul algébrique pour produire des démonstrations. »"
+    },
+    {
       "id": "EX-F066-D-01",
       "skill_id": "F066",
       "level": "decouverte",
@@ -34415,6 +35594,70 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
     },
     {
+      "id": "EX-F066-D-03",
+      "skill_id": "F066",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Dans le gymnase, si l'on place 4 élèves par banc, 3 élèves restent debout ; si l'on en place 5 par banc, il reste 6 places libres. On note $x$ le nombre de bancs. Quelle équation traduit le problème ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$4x + 3 = 5x - 6$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$4x - 3 = 5x + 6$",
+          "misconception": "L'élève inverse le sens des deux phrases. Or les 3 élèves debout s'ajoutent aux $4x$ élèves assis, et les 6 places libres manquent pour remplir les $5x$ places."
+        },
+        {
+          "key": "c",
+          "text": "$4x + 3 = 5x + 6$",
+          "misconception": "L'élève ajoute les 6 places libres au lieu de les retrancher : avec 6 places vides, il y a 6 élèves de moins que les $5x$ places."
+        },
+        {
+          "key": "d",
+          "text": "$4(x + 3) = 5(x - 6)$",
+          "misconception": "L'élève ajoute des parenthèses : il multiplie les 3 élèves debout par 4, alors qu'ils ne comptent qu'une fois."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Avec 4 élèves par banc : $4x$ élèves sont assis et 3 restent debout, soit $4x + 3$ élèves.",
+        "Avec 5 élèves par banc, il y aurait $5x$ places, dont 6 restent libres : il y a $5x - 6$ élèves.",
+        "C'est le même groupe d'élèves : $4x + 3 = 5x - 6$, proposition a.",
+        "Résolution : on retranche $4x$, $3 = x - 6$, donc $x = 9$ bancs, et $4 \\times 9 + 3 = 39$ élèves ; contrôle : $5 \\times 9 - 6 = 39$."
+      ],
+      "hint": "Compte les élèves de deux façons : avec 4 par banc, puis avec 5 par banc.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+    },
+    {
+      "id": "EX-F066-D-04",
+      "skill_id": "F066",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Pour visiter un musée, 24 élèves et 3 accompagnateurs paient 159 € en tout. Un billet adulte coûte 8 € de plus qu'un billet élève. On note $x$ le prix d'un billet élève, en euros. Lucas écrit l'équation $24x + 3x + 8 = 159$. Traduit-elle le problème ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Un billet adulte coûte $x + 8$ euros. Les 3 billets adultes coûtent $3(x + 8)$ euros : les 8 € s'ajoutent à chacun des trois billets.",
+        "L'équation juste est $24x + 3(x + 8) = 159$. Lucas a écrit $3x + 8$, qui ne compte les 8 € qu'une seule fois : c'est faux.",
+        "Résolution : $24x + 3x + 24 = 159$, $27x = 135$, $x = 5$. Un billet élève coûte 5 € et un billet adulte 13 €.",
+        "Vérification : $24 \\times 5 + 3 \\times 13 = 120 + 39 = 159$."
+      ],
+      "hint": "Écris le prix d'un billet adulte, puis le prix des 3 billets adultes.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+    },
+    {
       "id": "EX-F066-E-01",
       "skill_id": "F066",
       "level": "entrainement",
@@ -34461,6 +35704,75 @@
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
     },
     {
+      "id": "EX-F066-E-03",
+      "skill_id": "F066",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Noé, Sami et Tim se partagent 120 €. Sami reçoit 20 € de plus que Noé, et Tim reçoit le double de ce que reçoit Noé. Combien Sami reçoit-il ?",
+      "image": null,
+      "answer": {
+        "value": 45,
+        "unit": "€",
+        "accepted": [
+          "45 euros"
+        ]
+      },
+      "solution_steps": [
+        "On note $x$ la part de Noé, en euros. Sami reçoit $x + 20$ et Tim reçoit $2x$.",
+        "Les trois parts font 120 € : $x + (x + 20) + 2x = 120$, soit $4x + 20 = 120$.",
+        "On retranche 20 : $4x = 100$ ; on divise par 4 : $x = 25$.",
+        "Attention : 25 € est la part de Noé. La question porte sur Sami : $25 + 20 = 45$ €.",
+        "Vérification : $25 + 45 + 50 = 120$. Sami reçoit 45 €."
+      ],
+      "hint": "Choisis comme inconnue la part de Noé : les deux autres parts s'écrivent à partir d'elle.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+    },
+    {
+      "id": "EX-F066-E-04",
+      "skill_id": "F066",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Malo a des pièces de 1 € et de 2 €. Il a 3 pièces de 2 € de plus que de pièces de 1 €, et 30 € en tout. Combien de pièces a-t-il en tout ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$8$",
+          "misconception": "L'élève répond par la valeur de l'inconnue : 8 est le nombre de pièces de 1 €, pas le nombre total de pièces."
+        },
+        {
+          "key": "b",
+          "text": "$19$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$11$",
+          "misconception": "L'élève donne seulement le nombre de pièces de 2 € : il oublie d'y ajouter les 8 pièces de 1 €."
+        },
+        {
+          "key": "d",
+          "text": "$30$",
+          "misconception": "L'élève confond le nombre de pièces et la somme d'argent : 30 € est la valeur de toutes les pièces."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On note $x$ le nombre de pièces de 1 €. Il a $x + 3$ pièces de 2 €, qui valent $2(x + 3)$ euros.",
+        "Somme : $x + 2(x + 3) = 30$, soit $3x + 6 = 30$, donc $3x = 24$ et $x = 8$.",
+        "Malo a 8 pièces de 1 € et $8 + 3 = 11$ pièces de 2 € : $8 + 11 = 19$ pièces en tout.",
+        "Vérification : $8 \\times 1 + 11 \\times 2 = 8 + 22 = 30$ €. Réponse b."
+      ],
+      "hint": "Note $x$ le nombre de pièces de 1 €. Combien valent alors les pièces de 2 € ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+    },
+    {
       "id": "EX-F066-M-01",
       "skill_id": "F066",
       "level": "maitrise",
@@ -34502,6 +35814,54 @@
       ],
       "hint": "Écris le périmètre de chaque figure en fonction de $x$.",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+    },
+    {
+      "id": "EX-F066-M-03",
+      "skill_id": "F066",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Sur le parking du collège, il y a des voitures (4 roues) et des motos (2 roues) : 30 véhicules et 96 roues en tout.\n\nChoisis d'abord une inconnue et écris une équation, puis résous-la. Combien y a-t-il de motos sur le parking ?",
+      "image": null,
+      "answer": {
+        "value": 12,
+        "accepted": [
+          "12 motos",
+          "x = 12"
+        ]
+      },
+      "solution_steps": [
+        "On note $x$ le nombre de motos. Il y a alors $30 - x$ voitures.",
+        "Roues : $2x + 4(30 - x) = 96$. On développe : $2x + 120 - 4x = 96$, soit $-2x + 120 = 96$.",
+        "On retranche 120 : $-2x = -24$ ; on divise par $-2$ : $x = 12$.",
+        "Vérification : 12 motos et 18 voitures font 30 véhicules, et $12 \\times 2 + 18 \\times 4 = 24 + 72 = 96$ roues. Il y a 12 motos.",
+        "Erreur à éviter : répondre 18, le nombre de voitures. C'est la valeur de $x$ si l'on a choisi les voitures comme inconnue : $4x + 2(30 - x) = 96$ donne $x = 18$ ; on relit la question avant de répondre."
+      ],
+      "hint": "Si $x$ est le nombre de motos, combien y a-t-il de voitures ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
+    },
+    {
+      "id": "EX-F066-M-04",
+      "skill_id": "F066",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Léa a trois fois plus de billes que Tom. Si elle donne 10 billes à Tom, ils en auront autant l'un que l'autre. Sami affirme : « Au départ, Léa a 30 billes. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On note $x$ le nombre de billes de Tom ; Léa en a $3x$.",
+        "Après le don, Léa a $3x - 10$ billes et Tom $x + 10$. Même nombre : $3x - 10 = x + 10$.",
+        "On retranche $x$ : $2x - 10 = 10$ ; on ajoute 10 : $2x = 20$ ; donc $x = 10$. Tom a 10 billes et Léa $3 \\times 10 = 30$.",
+        "Vérification : après le don, Léa a $30 - 10 = 20$ billes et Tom $10 + 10 = 20$. Sami a raison : c'est vrai.",
+        "Erreur à éviter : répondre « faux, c'est 10 » : 10 est la valeur de $x$, le nombre de billes de Tom, pas celui de Léa."
+      ],
+      "hint": "Note $x$ le nombre de billes de Tom. Combien chacun en a-t-il après le don ?",
+      "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. »"
     },

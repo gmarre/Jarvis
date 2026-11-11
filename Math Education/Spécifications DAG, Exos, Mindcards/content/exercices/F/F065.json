@@ -65,6 +65,70 @@
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Utiliser le calcul algébrique pour produire des démonstrations. »"
   },
   {
+    "id": "EX-F065-D-03",
+    "skill_id": "F065",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "On aligne des carrés faits d'allumettes : deux carrés voisins partagent une allumette. Avec 1 carré, il faut 4 allumettes. Tom affirme : « Pour $n$ carrés, il faut $4n$ allumettes. »\n\nTeste sa formule avec $n = 2$. Est-elle juste ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Pour $n = 1$ : un carré, 4 allumettes, et $4 \\times 1 = 4$. Ce test réussit, mais un test réussi ne prouve pas qu'une formule est juste.",
+      "Pour $n = 2$ : le deuxième carré utilise un côté du premier, il n'ajoute que 3 allumettes, soit $4 + 3 = 7$ allumettes. La formule de Tom donne $4 \\times 2 = 8$.",
+      "Un seul test raté suffit à rejeter une formule : celle de Tom est fausse. C'est faux.",
+      "Chaque nouveau carré ajoute 3 allumettes : la formule juste est $3n + 1$. Contrôle : $3 \\times 2 + 1 = 7$."
+    ],
+    "hint": "Compte les allumettes pour 2 carrés côte à côte, puis compare au nombre donné par la formule.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Produire des formules et tester leur vraisemblance : aires de formes géométriques simples, nombres pairs/impairs, etc. »"
+  },
+  {
+    "id": "EX-F065-D-04",
+    "skill_id": "F065",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "$n$ est un entier. On a calculé : $(n + 3) + (3n + 7) = 4n + 10$. Quelle conclusion est démontrée ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "La somme est paire pour tout entier $n$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "La somme est un multiple de 4 pour tout entier $n$.",
+        "misconception": "L'élève voit $4n$ et oublie le 10 : $4n + 10$ n'est pas toujours un multiple de 4, par exemple 10 pour $n = 0$."
+      },
+      {
+        "key": "c",
+        "text": "La somme est un multiple de 10 pour tout entier $n$.",
+        "misconception": "L'élève voit le 10 et oublie $4n$ : pour $n = 1$, la somme vaut 14, qui n'est pas un multiple de 10."
+      },
+      {
+        "key": "d",
+        "text": "On ne peut rien conclure sans essayer plusieurs valeurs de $n$.",
+        "misconception": "L'élève croit qu'il faut des essais pour conclure. Or le calcul avec la lettre traite tous les entiers à la fois, et des essais ne démontrent rien."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On factorise par 2 : $4n + 10 = 2 \\times 2n + 2 \\times 5 = 2(2n + 5)$.",
+      "$2n + 5$ est un entier quand $n$ est un entier : la somme s'écrit 2 × (un entier), elle est paire pour tout $n$.",
+      "Les autres conclusions sont fausses : pour $n = 0$, la somme vaut 10, qui n'est pas un multiple de 4 ; pour $n = 1$, elle vaut 14, qui n'est pas un multiple de 10.",
+      "La conclusion démontrée est la a."
+    ],
+    "hint": "Cherche un facteur commun aux deux termes : peux-tu mettre 2 en facteur dans $4n + 10$ ? Et 4 ? Et 10 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Utiliser le calcul algébrique pour produire des démonstrations. »"
+  },
+  {
     "id": "EX-F065-E-01",
     "skill_id": "F065",
     "level": "entrainement",
@@ -110,6 +174,52 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Utiliser le calcul algébrique pour produire des démonstrations. »",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-F065-E-03",
+    "skill_id": "F065",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Une croix est formée de 5 carrés identiques de côté $x$ cm : un carré au centre, et un carré collé contre chacun de ses quatre côtés. Écris le périmètre de la croix, en cm, en fonction de $x$, sous forme réduite.",
+    "image": null,
+    "answer": {
+      "value": "12x",
+      "unit": "cm",
+      "forme": "reduite"
+    },
+    "solution_steps": [
+      "Le carré du centre n'a aucun côté sur le bord : ses quatre côtés sont collés aux autres carrés.",
+      "Chaque carré du bord a 3 côtés sur le tour de la croix, le quatrième étant collé au carré du centre : $4 \\times 3 = 12$ côtés.",
+      "Le périmètre vaut $12 \\times x = 12x$ cm.",
+      "Test de vraisemblance avec $x = 1$ : sur un quadrillage de 1 cm, on dessine la croix et l'on compte 12 segments de 1 cm sur son tour, soit 12 cm, et $12 \\times 1 = 12$.",
+      "Erreur à éviter : répondre $20x$, en additionnant les périmètres des 5 carrés, $5 \\times 4x$ : les côtés collés ne sont pas sur le tour."
+    ],
+    "hint": "Fais le tour de la croix : combien de côtés de carré parcours-tu ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Produire des formules et tester leur vraisemblance : aires de formes géométriques simples, nombres pairs/impairs, etc. »"
+  },
+  {
+    "id": "EX-F065-E-04",
+    "skill_id": "F065",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "On choisit un entier $n$, on le multiplie par 4, on ajoute 6, puis on divise le résultat par 2. Complète : $(4n + 6) \\div 2 = 2n + \\ldots$, ce qui montre que le résultat est toujours impair.",
+    "image": null,
+    "answer": {
+      "value": 3
+    },
+    "solution_steps": [
+      "On factorise par 2 : $4n + 6 = 2 \\times 2n + 2 \\times 3 = 2(2n + 3)$.",
+      "Diviser $2(2n + 3)$ par 2 donne $2n + 3$ : le nombre manquant est 3.",
+      "$2n + 3 = 2n + 2 + 1 = 2(n + 1) + 1$ : c'est un nombre pair plus 1, donc un impair, pour tout entier $n$.",
+      "Contrôle avec $n = 5$ : $5 \\times 4 = 20$, $20 + 6 = 26$, $26 \\div 2 = 13$, et $2 \\times 5 + 3 = 13$.",
+      "Erreur à éviter : répondre 6, en ne divisant que $4n$ par 2 : on écrirait $2n + 6$, alors que chaque terme doit être divisé par 2."
+    ],
+    "hint": "Écris d'abord $4n + 6$ sous la forme $2 \\times (\\ldots)$.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Utiliser le calcul algébrique pour produire des démonstrations. »"
   },
   {
     "id": "EX-F065-M-01",
@@ -197,5 +307,50 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Produire des formules et tester leur vraisemblance : aires de formes géométriques simples, nombres pairs/impairs, etc. »",
     "methode": "autocontrole"
+  },
+  {
+    "id": "EX-F065-M-03",
+    "skill_id": "F065",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Dans la cour du collège, une pelouse rectangulaire mesure 10 m de long et $x$ m de large ($x$ est plus grand que 1). Deux allées de 1 m de large la traversent : l'une sur toute sa longueur, l'autre sur toute sa largeur, et elles se croisent.\n\nCalcule d'abord l'aire de chaque allée, puis écris l'aire totale recouverte par les allées, en m², en fonction de $x$, sous forme réduite.",
+    "image": null,
+    "answer": {
+      "value": "x + 9",
+      "unit": "m²",
+      "forme": "reduite"
+    },
+    "solution_steps": [
+      "L'allée qui suit la longueur mesure 10 m sur 1 m : 10 m². L'allée qui suit la largeur mesure $x$ m sur 1 m : $x$ m².",
+      "Les deux allées se croisent sur un carré de 1 m de côté, soit 1 m², compté dans chacune des deux aires.",
+      "Aire recouverte : $10 + x - 1 = x + 9$ m².",
+      "Test de vraisemblance avec $x = 4$ : sur un quadrillage de 10 carreaux sur 4, les allées couvrent une rangée de 10 carreaux et une colonne de 4 carreaux, qui ont 1 carreau en commun : $10 + 3 = 13$ carreaux, et $4 + 9 = 13$.",
+      "Erreur à éviter : répondre $x + 10$, en additionnant les deux aires sans retirer le carré du croisement, compté deux fois."
+    ],
+    "hint": "Dessine la pelouse et les deux allées : quelle partie appartient aux deux allées à la fois ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Produire des formules et tester leur vraisemblance : aires de formes géométriques simples, nombres pairs/impairs, etc. »"
+  },
+  {
+    "id": "EX-F065-M-04",
+    "skill_id": "F065",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Nina affirme : « La somme de trois nombres impairs est toujours impaire. » Pour trancher, on écrit les trois impairs $2n + 1$, $2p + 1$ et $2q + 1$, où $n$, $p$ et $q$ sont des entiers. Nina a-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On prend trois lettres différentes, car les trois impairs sont quelconques. Somme : $(2n + 1) + (2p + 1) + (2q + 1) = 2n + 2p + 2q + 3$.",
+      "On écrit $3 = 2 + 1$ : $2n + 2p + 2q + 2 + 1 = 2(n + p + q + 1) + 1$.",
+      "$n + p + q + 1$ est un entier : la somme est un nombre pair plus 1, donc un impair. Nina a raison : c'est vrai.",
+      "Erreur à éviter : conclure que la somme est paire parce que « impair + impair = pair » ; on y ajoute un troisième impair, et pair + impair donne un impair : $1 + 3 + 5 = 9$."
+    ],
+    "hint": "Additionne les trois expressions, puis regarde si le résultat s'écrit 2 × (un entier) ou 2 × (un entier) + 1.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, Nombres et calculs, Calcul littéral et algébrique, Objectifs d'apprentissage : « Utiliser le calcul algébrique pour produire des démonstrations. »"
   }
 ]
