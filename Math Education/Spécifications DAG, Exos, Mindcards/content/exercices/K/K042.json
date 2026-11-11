@@ -67,6 +67,76 @@
     "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
   },
   {
+    "id": "EX-K042-D-03",
+    "skill_id": "K042",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Au club lecture, on reçoit un badge quand on a lu au moins 4 livres en octobre.\n\n$$\\begin{array}{|l|c|}\\hline \\text{Élève} & \\text{Livres lus} \\\\ \\hline \\text{Ana} & 2 \\\\ \\text{Bilal} & 4 \\\\ \\text{Chloé} & 6 \\\\ \\text{Dylan} & 1 \\\\ \\text{Emma} & 4 \\\\ \\hline\\end{array}$$\n\nCombien d'élèves reçoivent un badge ?",
+    "image": null,
+    "answer": {
+      "value": 3,
+      "unit": "élèves",
+      "accepted": [
+        "3 élèves",
+        "trois",
+        "trois élèves"
+      ]
+    },
+    "solution_steps": [
+      "On compare chaque nombre de livres à 4. « Au moins 4 » veut dire 4 ou plus : la valeur limite 4 est gardée.",
+      "Chloé (6 livres) a lu plus de 4 livres. Bilal et Emma ont lu exactement 4 livres : ils ont lu au moins 4 livres, ils sont gardés.",
+      "Ana (2 livres) et Dylan (1 livre) en ont lu moins de 4 : ils sont écartés.",
+      "**3 élèves** reçoivent un badge : Bilal, Chloé et Emma. Répondre 1, c'est écarter à tort ceux qui ont lu exactement 4 livres."
+    ],
+    "hint": "« Au moins 4 » : un élève qui a lu exactement 4 livres est-il gardé ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+  },
+  {
+    "id": "EX-K042-D-04",
+    "skill_id": "K042",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Au club de natation, le groupe des Dauphins accueille les enfants qui ont au moins 8 ans et moins de 10 ans.\n\n$$\\begin{array}{|l|c|}\\hline \\text{Enfant} & \\text{Âge (ans)} \\\\ \\hline \\text{Lina} & 7 \\\\ \\text{Tom} & 8 \\\\ \\text{Sacha} & 10 \\\\ \\text{Inès} & 9 \\\\ \\text{Rayan} & 11 \\\\ \\hline\\end{array}$$\n\nQuels enfants vont chez les Dauphins ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Tom, Sacha et Inès",
+        "misconception": "L'élève garde Sacha, qui a exactement 10 ans : « moins de 10 ans » écarte la valeur limite."
+      },
+      {
+        "key": "b",
+        "text": "Inès seulement",
+        "misconception": "L'élève écarte Tom, qui a exactement 8 ans : « au moins 8 ans » garde la valeur limite."
+      },
+      {
+        "key": "c",
+        "text": "Lina, Tom et Inès",
+        "misconception": "L'élève n'applique qu'une des deux conditions, « moins de 10 ans », et garde Lina, qui n'a pas 8 ans."
+      },
+      {
+        "key": "d",
+        "text": "Tom et Inès",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Un enfant va chez les Dauphins s'il vérifie les deux conditions : avoir au moins 8 ans, et avoir moins de 10 ans.",
+      "Au moins 8 ans : Lina (7 ans) est écartée ; Tom (8 ans) est gardé, car « au moins 8 » garde la valeur limite.",
+      "Moins de 10 ans : Sacha (10 ans) et Rayan (11 ans) sont écartés ; 10 ans, ce n'est pas moins de 10 ans.",
+      "Il reste Tom et Inès : c'est la proposition d."
+    ],
+    "hint": "Vérifie les deux conditions pour chaque enfant. Attention aux âges égaux aux limites.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+  },
+  {
     "id": "EX-K042-E-01",
     "skill_id": "K042",
     "level": "entrainement",
@@ -117,6 +187,63 @@
     ],
     "hint": "Vérifie les deux critères pour chaque nageur. « Moins de 40 s » exclut 40 s.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+  },
+  {
+    "id": "EX-K042-E-03",
+    "skill_id": "K042",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Après le cross, une médaille est donnée à chaque élève qui a couru en moins de 12 min, ou qui est venu à au moins 3 séances d'entraînement.\n\n$$\\begin{array}{|l|c|c|}\\hline \\text{Élève} & \\text{Temps} & \\text{Séances} \\\\ \\text{} & \\text{(min)} & \\text{} \\\\ \\hline \\text{Jules} & 11{,}5 & 1 \\\\ \\text{Nora} & 12 & 3 \\\\ \\text{Paul} & 13{,}2 & 2 \\\\ \\text{Sofia} & 12{,}4 & 6 \\\\ \\text{Malo} & 10{,}8 & 5 \\\\ \\text{Lucie} & 12 & 2 \\\\ \\hline\\end{array}$$\n\nCombien d'élèves reçoivent une médaille ?",
+    "image": null,
+    "answer": {
+      "value": 4,
+      "unit": "élèves",
+      "accepted": [
+        "4 élèves",
+        "quatre",
+        "quatre élèves"
+      ]
+    },
+    "solution_steps": [
+      "Le critère dit « ou » : un élève reçoit une médaille s'il vérifie au moins une des deux conditions. Il n'est pas obligé de vérifier les deux.",
+      "Moins de 12 min : Jules (11,5 min) et Malo (10,8 min). Nora et Lucie ont couru en 12 min exactement, ce n'est pas moins de 12 min.",
+      "Au moins 3 séances : Nora (3), Sofia (6) et Malo (5). Malo vérifie les deux conditions, on ne le compte qu'une fois.",
+      "Jules, Nora, Sofia et Malo : **4 élèves** reçoivent une médaille. Paul et Lucie ne vérifient aucune des deux conditions. Avec « et » au lieu de « ou », seul Malo serait gardé."
+    ],
+    "hint": "Avec « ou », une seule des deux conditions suffit. Compte chaque élève une seule fois.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+  },
+  {
+    "id": "EX-K042-E-04",
+    "skill_id": "K042",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Hugo cherche un club de football dont l'inscription coûte au plus 120 € et qui est à moins de 5 km de chez lui.\n\n$$\\begin{array}{|l|c|c|}\\hline \\text{Club} & \\text{Prix} & \\text{Distance} \\\\ \\text{} & \\text{(euros)} & \\text{(km)} \\\\ \\hline \\text{Aigles} & 115 & 4{,}2 \\\\ \\text{Racing} & 79 & 6{,}1 \\\\ \\text{Union} & 120 & 3{,}5 \\\\ \\text{Olympique} & 135 & 2{,}8 \\\\ \\text{Stade} & 84{,}50 & 5 \\\\ \\text{Avenir} & 89{,}50 & 4{,}9 \\\\ \\hline\\end{array}$$\n\nParmi les clubs qui conviennent, combien d'euros séparent l'inscription la plus chère de la moins chère ?",
+    "image": null,
+    "answer": {
+      "value": 30.5,
+      "unit": "€",
+      "accepted": [
+        "30,50 €",
+        "30,5 €",
+        "30,50 euros",
+        "30,5 euros",
+        "30 € 50",
+        "30 euros 50"
+      ]
+    },
+    "solution_steps": [
+      "Au plus 120 € : Olympique (135 €) est écarté. Union coûte exactement 120 € : « au plus 120 € » garde la valeur limite.",
+      "Moins de 5 km : Racing (6,1 km) est écarté, et Stade aussi, car 5 km n'est pas moins de 5 km.",
+      "Il reste Aigles (115 €), Union (120 €) et Avenir (89,50 €). La plus chère est 120 €, la moins chère 89,50 €.",
+      "$120 - 89{,}50 = 30{,}50$ : **30,50 €** séparent les deux inscriptions. Garder Stade donnerait 35,50 € ; écarter Union donnerait 25,50 €."
+    ],
+    "hint": "Filtre d'abord avec les deux conditions, puis cherche l'inscription la plus chère et la moins chère parmi celles qui restent.",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
   },
@@ -180,6 +307,59 @@
     ],
     "hint": "Élimine d'abord tous les jeux qui ratent un des critères, puis compare les notes de ceux qui restent.",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+  },
+  {
+    "id": "EX-K042-M-03",
+    "skill_id": "K042",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Lina part 7 jours en vacances. Elle lit 30 pages par jour et veut avoir fini son livre à la fin du séjour. Elle veut un livre qui coûte moins de 10 €, et le plus épais possible.\n\n$$\\begin{array}{|l|c|c|}\\hline \\text{Livre} & \\text{Pages} & \\text{Prix} \\\\ \\text{} & \\text{} & \\text{(euros)} \\\\ \\hline \\text{Le Phare} & 224 & 8{,}90 \\\\ \\text{Nuit d'étoiles} & 198 & 7{,}50 \\\\ \\text{Le Secret} & 210 & 9{,}20 \\\\ \\text{Mistral} & 185 & 6{,}80 \\\\ \\text{L'Île rouge} & 206 & 10{,}40 \\\\ \\hline\\end{array}$$\n\nQuel livre choisit-elle ? Écris son titre.",
+    "image": null,
+    "answer": {
+      "value": "Le Secret",
+      "accepted": [
+        "Secret",
+        "le livre Le Secret",
+        "c'est Le Secret",
+        "Le secret"
+      ]
+    },
+    "solution_steps": [
+      "Calcule d'abord le nombre de pages qu'elle peut lire : 30 pages par jour pendant 7 jours, $30 \\times 7 = 210$ pages. Son livre doit avoir au plus 210 pages.",
+      "Au plus 210 pages : Le Phare (224 pages) est écarté. Le Secret a exactement 210 pages : Lina le finira le dernier jour, il est gardé.",
+      "Moins de 10 € : L'Île rouge (10,40 €) est écarté.",
+      "Il reste Nuit d'étoiles (198 pages), Le Secret (210 pages) et Mistral (185 pages). Le plus épais est **Le Secret**. Écarter les 210 pages tout juste ferait choisir Nuit d'étoiles."
+    ],
+    "hint": "Combien de pages Lina lira-t-elle en 7 jours ? Filtre ensuite, puis choisis.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
+  },
+  {
+    "id": "EX-K042-M-04",
+    "skill_id": "K042",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Hugo veut un casque audio qui coûte moins de 40 € et pèse moins de 400 g. Parmi les casques qui conviennent, il prend le moins cher ; deux casques n'ont jamais le même prix. Le prix du casque Delta est effacé : c'est un nombre entier d'euros. Hugo a choisi Delta.\n\n$$\\begin{array}{|l|c|c|}\\hline \\text{Casque} & \\text{Prix} & \\text{Masse} \\\\ \\text{} & \\text{(euros)} & \\text{(g)} \\\\ \\hline \\text{Alpha} & 27 & 450 \\\\ \\text{Bêta} & 36 & 380 \\\\ \\text{Gamma} & 31 & 410 \\\\ \\text{Delta} & ? & 360 \\\\ \\text{Oméga} & 44 & 300 \\\\ \\hline\\end{array}$$\n\nQuel est le prix le plus élevé possible du casque Delta ?",
+    "image": null,
+    "answer": {
+      "value": 35,
+      "unit": "€",
+      "accepted": [
+        "35 €",
+        "35 euros"
+      ]
+    },
+    "solution_steps": [
+      "On filtre les casques connus. Alpha (450 g) et Gamma (410 g) pèsent trop : ils sont écartés, même s'ils sont moins chers. Oméga (44 €) coûte trop cher.",
+      "Parmi les casques connus, seul Bêta (36 €, 380 g) convient. Delta pèse 360 g, il convient s'il coûte moins de 40 €.",
+      "Hugo a choisi Delta : Delta est donc moins cher que Bêta, qui coûte 36 €. Son prix est un nombre entier d'euros plus petit que 36 : au plus 35 €.",
+      "Le prix le plus élevé possible est **35 €**. Comparer Delta à Alpha ou à Gamma serait une erreur : ces casques sont trop lourds, Hugo ne les a pas gardés."
+    ],
+    "hint": "Quels casques Hugo garde-t-il, en dehors de Delta ? Delta doit être moins cher qu'eux.",
+    "estimated_duration_s": 180,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, classe de 6e, Organisation et gestion de données : « Faire un choix en filtrant les données d'un tableau selon un critère »"
   }

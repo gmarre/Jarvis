@@ -65,6 +65,51 @@
     "programme_ref": "Cycle 3, 6e, Médiatrice d'un segment : « Comprendre et utiliser la propriété caractéristique de la médiatrice d'un segment »"
   },
   {
+    "id": "EX-G029-D-03",
+    "skill_id": "G029",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Sur le quadrillage, la médiatrice du segment [AB] n'est pas tracée.\n\nCombien des points P, Q, R, S et T sont sur cette médiatrice ?",
+    "image": "figures/EX-G029-D-03",
+    "answer": {
+      "value": 3,
+      "accepted": [
+        "3 points"
+      ]
+    },
+    "solution_steps": [
+      "La médiatrice de [AB] est la droite perpendiculaire à [AB] qui passe par son milieu.",
+      "[AB] mesure 8 carreaux : son milieu est à 4 carreaux de A. [AB] est horizontal, sa médiatrice est donc la ligne verticale du quadrillage qui passe par ce milieu.",
+      "P, T et R sont sur cette ligne verticale. Q est un carreau à gauche, et S est sur le segment [AB], mais pas en son milieu.",
+      "Il y a **3 points** sur la médiatrice : P, R et T."
+    ],
+    "hint": "Repère le milieu de [AB] en comptant les carreaux, puis imagine la perpendiculaire.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Médiatrice d'un segment : « Connaître la définition de la médiatrice d'un segment »"
+  },
+  {
+    "id": "EX-G029-D-04",
+    "skill_id": "G029",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "La droite (d) est la médiatrice du segment [AB], et le point M est sur (d).\n\nVrai ou faux : le cercle de centre M qui passe par A passe par le point B.",
+    "image": "figures/EX-G029-D-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le cercle de centre M qui passe par A est formé de tous les points qui sont à la même distance de M que A : son rayon est MA.",
+      "M est sur la médiatrice de [AB] : il est à égale distance de A et de B. Donc MB = MA.",
+      "B est à la distance MA de M : il est sur ce cercle. L'affirmation est **vraie**.",
+      "Le point M peut être n'importe où sur (d) : le cercle de centre M qui passe par A passe toujours par B."
+    ],
+    "hint": "Que sais-tu des distances MA et MB ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Médiatrice d'un segment : « Comprendre et utiliser la propriété caractéristique de la médiatrice d'un segment »"
+  },
+  {
     "id": "EX-G029-E-01",
     "skill_id": "G029",
     "level": "entrainement",
@@ -114,6 +159,60 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e, Médiatrice d'un segment : « Résoudre des problèmes en s'appuyant sur la propriété caractéristique de la médiatrice »"
+  },
+  {
+    "id": "EX-G029-E-03",
+    "skill_id": "G029",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Les droites en pointillés sont les médiatrices des côtés [EF] et [FG] du triangle EFG ; elles se coupent en K, et KE = 3,2 cm.\n\nQuel est le diamètre du cercle qui passe par E, F et G, en centimètres ?",
+    "image": "figures/EX-G029-E-03",
+    "answer": {
+      "value": 6.4,
+      "unit": "cm",
+      "accepted": [
+        "6,4 cm",
+        "6,4 centimètres",
+        "6,4 centimètre"
+      ]
+    },
+    "solution_steps": [
+      "K est sur la médiatrice de [EF] : KE = KF. K est sur la médiatrice de [FG] : KF = KG.",
+      "Donc KE = KF = KG = 3,2 cm : le cercle de centre K et de rayon 3,2 cm passe par les trois sommets. C'est le cercle circonscrit au triangle EFG.",
+      "Son diamètre mesure deux fois le rayon : 2 × 3,2 = 6,4. Le diamètre est **6,4 cm**.",
+      "Répondre 3,2 cm, c'est donner le rayon et non le diamètre."
+    ],
+    "hint": "Que sais-tu des distances KE, KF et KG ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Triangles : « Connaître et construire le cercle circonscrit à un triangle »"
+  },
+  {
+    "id": "EX-G029-E-04",
+    "skill_id": "G029",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le point M est sur la médiatrice (d) du segment [AB], et AB = 4,4 cm. Le périmètre du triangle MAB est 14 cm.\n\nCombien de centimètres mesure le segment [MA] ?",
+    "image": "figures/EX-G029-E-04",
+    "answer": {
+      "value": 4.8,
+      "unit": "cm",
+      "accepted": [
+        "4,8 cm",
+        "4,8 centimètres",
+        "4,8 centimètre"
+      ]
+    },
+    "solution_steps": [
+      "M est sur la médiatrice de [AB] : MA = MB. Les côtés [MA] et [MB] ont la même longueur.",
+      "Le périmètre est MA + MB + AB = 14, et AB = 4,4 cm : MA + MB = 14 − 4,4 = 9,6 cm.",
+      "MA et MB sont égaux : MA = 9,6 ÷ 2 = 4,8. Le segment [MA] mesure **4,8 cm**.",
+      "Vérification : 4,8 + 4,8 + 4,4 = 14. Répondre 9,6 cm, c'est oublier de partager entre [MA] et [MB]."
+    ],
+    "hint": "Que sais-tu de MA et de MB ? Que reste-t-il du périmètre sans AB ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Médiatrice d'un segment : « Comprendre et utiliser la propriété caractéristique de la médiatrice d'un segment »"
   },
   {
     "id": "EX-G029-M-01",
@@ -175,5 +274,75 @@
     "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e, Médiatrice d'un segment : « Connaître la définition de la médiatrice d'un segment »"
+  },
+  {
+    "id": "EX-G029-M-03",
+    "skill_id": "G029",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le cerf-volant de Noé a la forme du quadrilatère ABCD. La baguette [AC] est sur la médiatrice de la baguette [BD]. Noé veut coller un ruban sur tout le tour du cerf-volant.\n\nQuelle longueur de ruban lui faut-il, en centimètres ?",
+    "image": "figures/EX-G029-M-03",
+    "answer": {
+      "value": 174,
+      "unit": "cm",
+      "accepted": [
+        "174 cm",
+        "174 centimètres",
+        "174 centimètre"
+      ]
+    },
+    "solution_steps": [
+      "Les points A et C sont sur la médiatrice de [BD] : chacun est à égale distance de B et de D.",
+      "Pour A : AD = AB = 32 cm. Pour C : CB = CD = 55 cm.",
+      "Le tour du cerf-volant : AB + BC + CD + DA = 32 + 55 + 55 + 32 = 174. Il faut **174 cm** de ruban.",
+      "Répondre 87 cm, c'est n'additionner que les deux côtés écrits sur la figure."
+    ],
+    "hint": "A et C sont sur la médiatrice de [BD] : que peux-tu dire de AD, puis de CB ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Médiatrice d'un segment : « Comprendre et utiliser la propriété caractéristique de la médiatrice d'un segment »"
+  },
+  {
+    "id": "EX-G029-M-04",
+    "skill_id": "G029",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Pour tracer la médiatrice du segment [EF], Lina pique son compas en E, puis en F, sans changer l'écartement : ses deux arcs se coupent en P. Elle recommence avec un écartement plus grand : ses deux arcs se coupent en Q. Elle trace la droite (PQ).\n\nLa droite (PQ) est-elle la médiatrice de [EF] ?",
+    "image": "figures/EX-G029-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Non, car il fallait garder le même écartement pour les quatre arcs",
+        "misconception": "L'élève croit que tous les arcs doivent avoir le même rayon. Il suffit que les deux arcs qui se coupent en un point aient le même écartement : ce point est alors à égale distance de E et de F."
+      },
+      {
+        "key": "b",
+        "text": "Oui, car P et Q sont chacun à égale distance de E et de F",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Non, car P et Q ne sont pas à la même distance de E",
+        "misconception": "L'élève compare PE et QE. Mais un point de la médiatrice doit être à égale distance de E et de F, pas à la même distance de E qu'un autre point."
+      },
+      {
+        "key": "d",
+        "text": "Oui, car P et Q sont à la même distance de E",
+        "misconception": "La justification est fausse : PE et QE ne sont pas égaux, les écartements sont différents. Ce qui fait de (PQ) la médiatrice, c'est PE = PF et QE = QF."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "P est sur deux arcs de même écartement, l'un centré en E, l'autre en F : PE = PF. P est à égale distance de E et de F, il est sur la médiatrice de [EF].",
+      "De même, QE = QF : Q est sur la médiatrice de [EF]. Peu importe que l'écartement ait changé : il est le même pour les deux arcs qui se coupent en Q.",
+      "Une droite est fixée par deux de ses points : la médiatrice passe par P et par Q, c'est la droite (PQ). La réponse est **oui**.",
+      "PE et QE ne sont pas égaux, et c'est normal : chaque point doit seulement être à la même distance de E et de F."
+    ],
+    "hint": "Que peux-tu dire des distances PE et PF ? Et de QE et QF ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Médiatrice d'un segment : « Comprendre et utiliser la propriété caractéristique de la médiatrice d'un segment »"
   }
 ]

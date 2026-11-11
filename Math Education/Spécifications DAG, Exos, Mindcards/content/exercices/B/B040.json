@@ -58,6 +58,75 @@
     "programme_ref": "Cycle 3, 6e : effectuer la division euclidienne d'un nombre entier par un nombre entier inférieur à 100."
   },
   {
+    "id": "EX-B040-D-03",
+    "skill_id": "B040",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Au centre de loisirs, l'animatrice partage équitablement 803 autocollants entre 34 enfants : chacun en reçoit le même nombre, le plus grand possible.\n\nCombien d'autocollants chaque enfant reçoit-il ?",
+    "image": null,
+    "answer": {
+      "value": 23,
+      "unit": "autocollants",
+      "accepted": [
+        "23 autocollants"
+      ]
+    },
+    "solution_steps": [
+      "Partager 803 autocollants en 34 parts égales, c'est poser la division euclidienne de 803 par 34.",
+      "8 centaines ne suffisent pas pour 34 parts : on commence par les 80 dizaines. 34 est proche de 30, et 30 va 2 fois dans 80 : $34 \\times 2 = 68$, et $34 \\times 3 = 102$ dépasse 80. On écrit 2 au rang des dizaines ; il reste $80 - 68 = 12$ dizaines.",
+      "On abaisse le 3 : 12 dizaines et 3 unités font 123. $34 \\times 3 = 102$ et $34 \\times 4 = 136$ dépasse 123. On écrit 3 au rang des unités ; il reste $123 - 102 = 21$.",
+      "Le quotient est 23 et le reste 21, plus petit que 34. Vérification : $34 \\times 23 + 21 = 782 + 21 = 803$.",
+      "Chaque enfant reçoit **23** autocollants ; les 21 qui restent ne suffisent pas pour en donner un de plus à chacun des 34 enfants."
+    ],
+    "hint": "Combien de dizaines y a-t-il dans 803 ? Combien de fois 34 y tient-il ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : résoudre des problèmes mettant en jeu des divisions euclidiennes."
+  },
+  {
+    "id": "EX-B040-D-04",
+    "skill_id": "B040",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quelle égalité est celle de la division euclidienne de 586 par 27 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$586 = 27 \\times 20 + 46$",
+        "misconception": "L'élève s'arrête à un quotient trop petit, 20. L'égalité est juste, mais le reste 46 est plus grand que le diviseur 27 : on peut faire un groupe de 27 de plus."
+      },
+      {
+        "key": "b",
+        "text": "$586 = 27 \\times 22 + 8$",
+        "misconception": "L'élève prend un quotient trop grand, 22, et écrit l'écart entre 594 et 586 comme reste. Or $27 \\times 22 = 594$ dépasse déjà 586 : l'égalité est fausse, $594 + 8 = 602$."
+      },
+      {
+        "key": "c",
+        "text": "$586 = 21 \\times 19 + 27$",
+        "misconception": "L'élève échange le diviseur et le reste. L'égalité est fausse : $21 \\times 19 + 27 = 399 + 27 = 426$."
+      },
+      {
+        "key": "d",
+        "text": "$586 = 27 \\times 21 + 19$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Dans la division euclidienne de 586 par 27, on écrit $586 = 27 \\times q + r$, avec un reste $r$ plus petit que 27. Il faut vérifier les deux conditions : l'égalité est juste, et le reste est plus petit que le diviseur.",
+      "On cherche le quotient : $27 \\times 20 = 540$, $27 \\times 21 = 567$ et $27 \\times 22 = 594$ dépasse 586. Le quotient est 21, et le reste est $586 - 567 = 19$.",
+      "$586 = 27 \\times 21 + 19$ : l'égalité est juste, et 19 est plus petit que 27. C'est la proposition d.",
+      "La proposition a est une égalité juste, mais son reste 46 dépasse 27 : on peut encore faire un groupe de 27. Les propositions b et c sont fausses : $27 \\times 22 + 8 = 602$ et $21 \\times 19 + 27 = 426$."
+    ],
+    "hint": "Pour chaque proposition, vérifie que l'égalité est juste, puis que le reste est plus petit que 27.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : effectuer la division euclidienne d'un nombre entier par un nombre entier inférieur à 100."
+  },
+  {
     "id": "EX-B040-E-01",
     "skill_id": "B040",
     "level": "entrainement",
@@ -94,6 +163,48 @@
       "Le reste 1 est plus petit que le diviseur 37 : c'est bien la division euclidienne. Inès a **raison**."
     ],
     "hint": "Vérifie deux choses : que diviseur × quotient + reste redonne 1 000, et que le reste est plus petit que le diviseur.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : effectuer la division euclidienne d'un nombre entier par un nombre entier inférieur à 100."
+  },
+  {
+    "id": "EX-B040-E-03",
+    "skill_id": "B040",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Léo a écrit : $712 = 29 \\times 22 + 74$. Son égalité est juste, mais ce n'est pas la division euclidienne de 712 par 29.\n\nQuel est le quotient de la division euclidienne de 712 par 29 ?",
+    "image": null,
+    "answer": {
+      "value": 24
+    },
+    "solution_steps": [
+      "L'égalité de Léo est juste : $29 \\times 22 = 638$ et $638 + 74 = 712$. Mais son reste, 74, est plus grand que le diviseur 29 : la division n'est pas terminée.",
+      "Dans 74, on peut faire des groupes de 29 : $29 \\times 2 = 58$ et $29 \\times 3 = 87$ dépasse 74. On fait 2 groupes de plus, et il reste $74 - 58 = 16$.",
+      "Le quotient est donc $22 + 2 = 24$, et le reste 16, plus petit que 29. Vérification : $29 \\times 24 + 16 = 696 + 16 = 712$.",
+      "Le quotient de la division euclidienne de 712 par 29 est **24**. Répondre 22, c'est garder le quotient de Léo avec un reste trop grand."
+    ],
+    "hint": "Le reste 74 est plus grand que 29 : combien de groupes de 29 peut-on y faire ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : effectuer la division euclidienne d'un nombre entier par un nombre entier inférieur à 100."
+  },
+  {
+    "id": "EX-B040-E-04",
+    "skill_id": "B040",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Hugo affirme : « Le quotient de la division euclidienne de 501 par 24 est plus grand de 1 que celui de la division euclidienne de 500 par 24. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Division de 500 par 24 : $24 \\times 20 = 480$ et $24 \\times 21 = 504$ dépasse 500. Donc $500 = 24 \\times 20 + 20$ : quotient 20, reste 20.",
+      "Division de 501 par 24 : $24 \\times 21 = 504$ dépasse toujours 501. Donc $501 = 24 \\times 20 + 21$ : quotient 20, reste 21.",
+      "En ajoutant 1 au dividende, c'est le reste qui augmente de 1, pas le quotient : les deux quotients valent 20. Hugo a **tort**.",
+      "Le quotient n'augmente que quand le reste atteindrait le diviseur : pour 504, on obtient $504 = 24 \\times 21 + 0$."
+    ],
+    "hint": "Pose les deux divisions et compare les quotients, puis les restes.",
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e : effectuer la division euclidienne d'un nombre entier par un nombre entier inférieur à 100."
@@ -163,5 +274,53 @@
     "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e : résoudre des problèmes mettant en jeu des divisions euclidiennes."
+  },
+  {
+    "id": "EX-B040-M-03",
+    "skill_id": "B040",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Noé range ses 563 cartes à collectionner dans un classeur. Chaque page contient 18 cartes, et il remplit les pages l'une après l'autre. Son classeur a déjà 25 pages.\n\nCombien de pages doit-il acheter, au minimum, pour ranger toutes ses cartes ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "unit": "pages",
+      "accepted": [
+        "7 pages",
+        "sept",
+        "sept pages"
+      ]
+    },
+    "solution_steps": [
+      "Calcule d'abord le nombre de pages nécessaires : on fait des groupes de 18 cartes avec 563 cartes, c'est la division euclidienne de 563 par 18.",
+      "On commence par les 56 dizaines : $18 \\times 3 = 54$, il reste 2 dizaines. On abaisse le 3 : 23, et $18 \\times 1 = 18$, il reste 5. Donc $563 = 18 \\times 31 + 5$.",
+      "31 pages sont pleines, et les 5 cartes qui restent ont besoin d'une page de plus : il faut $31 + 1 = 32$ pages.",
+      "Le classeur en a déjà 25 : Noé doit acheter $32 - 25 = 7$ pages. Réponse : **7** pages. Répondre 6, c'est oublier la page des 5 dernières cartes."
+    ],
+    "hint": "Combien de pages faut-il en tout pour les 563 cartes, sans oublier les cartes du reste ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : résoudre des problèmes mettant en jeu des divisions euclidiennes."
+  },
+  {
+    "id": "EX-B040-M-04",
+    "skill_id": "B040",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans une division euclidienne par 35, le quotient est 18.\n\nQuel est le plus grand dividende possible ?",
+    "image": null,
+    "answer": {
+      "value": 664
+    },
+    "solution_steps": [
+      "La division s'écrit : dividende = $35 \\times 18$ + reste, avec un reste plus petit que 35.",
+      "$35 \\times 18 = 35 \\times 10 + 35 \\times 8 = 350 + 280 = 630$.",
+      "Le reste peut valoir 0, 1, 2, …, jusqu'à 34, mais pas 35 : avec 35 de reste, on ferait un groupe de plus et le quotient deviendrait 19. Le plus grand reste possible est 34.",
+      "Le plus grand dividende est $630 + 34 = 664$. Vérification : $664 = 35 \\times 18 + 34$ et $34 < 35$ ; avec 665, on aurait $665 = 35 \\times 19$."
+    ],
+    "hint": "Quel est le plus grand reste possible dans une division par 35 ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : effectuer la division euclidienne d'un nombre entier par un nombre entier inférieur à 100."
   }
 ]

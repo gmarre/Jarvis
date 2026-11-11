@@ -64,6 +64,70 @@
     "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"
   },
   {
+    "id": "EX-L006-D-03",
+    "skill_id": "L006",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On écrit chaque lettre du mot CAROTTE sur un jeton, un jeton par lettre. On met les jetons dans un sac et on en tire un au hasard.\n\nQuelle est la probabilité de tirer un jeton qui porte la lettre T ?",
+    "image": null,
+    "answer": {
+      "value": "2/7"
+    },
+    "solution_steps": [
+      "Le mot CAROTTE a 7 lettres : C, A, R, O, T, T, E. Il y a 7 jetons, et chacun a la même chance d'être tiré.",
+      "2 jetons portent la lettre T : on a 2 chances sur 7 de tirer un T.",
+      "La probabilité est $\\dfrac{2}{7}$ : le nombre de jetons T divisé par le nombre total de jetons.",
+      "Attention : il y a 6 lettres différentes, mais 7 jetons. Compter les lettres différentes donnerait $\\dfrac{2}{6}$, ce qui est faux."
+    ],
+    "hint": "Combien de jetons y a-t-il en tout ? Combien portent un T ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"
+  },
+  {
+    "id": "EX-L006-D-04",
+    "skill_id": "L006",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Lequel de ces nombres ne peut pas être une probabilité ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "0",
+        "misconception": "L'élève pense qu'une probabilité ne peut pas valoir 0. Or 0 est la probabilité d'un évènement impossible, comme tirer une boule rouge dans un sac de boules bleues."
+      },
+      {
+        "key": "b",
+        "text": "$\\dfrac{4}{3}$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "0,95",
+        "misconception": "L'élève pense qu'une probabilité doit être une fraction. Elle peut aussi s'écrire en nombre décimal : 0,95 est entre 0 et 1."
+      },
+      {
+        "key": "d",
+        "text": "$\\dfrac{5}{5}$",
+        "misconception": "L'élève pense que rien n'est jamais certain, ou qu'une fraction dont le numérateur égale le dénominateur ne peut pas être une probabilité. Or $\\dfrac{5}{5} = 1$ : c'est la probabilité d'un évènement certain, comme tirer une boule rouge dans un sac qui ne contient que 5 boules rouges."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Une probabilité est toujours un nombre compris entre 0 et 1.",
+      "0 est la probabilité d'un évènement impossible, et $\\dfrac{5}{5} = 1$ celle d'un évènement certain : ce sont des probabilités. 0,95 est entre 0 et 1 : c'est une probabilité, celle d'un évènement très probable.",
+      "$\\dfrac{4}{3}$ a un numérateur plus grand que son dénominateur : il est plus grand que 1. Il ne peut pas être une probabilité. C'est la proposition b.",
+      "Une probabilité plus grande que 1 voudrait dire qu'il y a plus d'issues favorables que d'issues en tout."
+    ],
+    "hint": "Entre quels nombres une probabilité est-elle toujours comprise ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Savoir que la probabilité d'un évènement est un nombre compris entre 0 et 1 »"
+  },
+  {
     "id": "EX-L006-E-01",
     "skill_id": "L006",
     "level": "entrainement",
@@ -107,6 +171,73 @@
     "estimated_duration_s": 45,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Savoir que la probabilité d'un évènement est un nombre compris entre 0 et 1 »"
+  },
+  {
+    "id": "EX-L006-E-03",
+    "skill_id": "L006",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Pour choisir la sortie du mercredi, les 20 enfants d'un centre de loisirs écrivent chacun leur sortie préférée sur un papier, qu'ils plient de la même façon : 6 papiers portent « piscine », 3 portent « cinéma » et les autres portent « zoo ». On mélange les papiers et on en tire un au hasard.\n\nQuelle est la probabilité de tirer un papier qui porte « zoo » ? Donne-la en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.55,
+      "accepted": [
+        "0,55"
+      ]
+    },
+    "solution_steps": [
+      "On cherche d'abord le nombre de papiers qui portent « zoo » : $20 - 6 - 3 = 11$.",
+      "Les 20 papiers, pliés de la même façon, ont la même chance d'être tirés, et 11 portent « zoo » : la probabilité est $\\dfrac{11}{20}$.",
+      "Pour l'écrire en écriture décimale, on cherche une fraction égale de dénominateur 100 : $20 \\times 5 = 100$, donc $\\dfrac{11}{20} = \\dfrac{55}{100} = 0{,}55$.",
+      "La probabilité est **0,55**. Piège : $\\dfrac{11}{9}$ compare les papiers « zoo » aux autres papiers, et dépasse 1."
+    ],
+    "hint": "Combien de papiers portent « zoo » ? Puis écris la probabilité sous forme de fraction.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"
+  },
+  {
+    "id": "EX-L006-E-04",
+    "skill_id": "L006",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On lance un dé équilibré à six faces, numérotées de 1 à 6.\n\nQuel évènement a pour probabilité $\\dfrac{1}{2}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Obtenir un nombre pair",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Obtenir 1 ou 2",
+        "misconception": "L'élève pense que deux issues donnent une chance sur deux. Mais le dé a 6 faces : 2 faces sur 6, c'est $\\dfrac{2}{6}$."
+      },
+      {
+        "key": "c",
+        "text": "Obtenir un nombre plus grand que 4",
+        "misconception": "L'élève compte 4 parmi les nombres plus grands que 4 : il trouve 3 faces. Seuls 5 et 6 sont plus grands que 4, soit $\\dfrac{2}{6}$."
+      },
+      {
+        "key": "d",
+        "text": "Obtenir un multiple de 3",
+        "misconception": "L'élève compte 3, 6 et 9 comme multiples de 3. Mais 9 n'est pas sur le dé : seules 2 faces conviennent, $\\dfrac{2}{6}$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Les 6 faces ont la même chance de sortir : la probabilité d'un évènement est le nombre de faces qui le réalisent divisé par 6. Une probabilité de $\\dfrac{1}{2}$ demande 3 faces sur 6.",
+      "Nombre pair : 2, 4 et 6, soit 3 faces. La probabilité est $\\dfrac{3}{6}$, et $\\dfrac{1}{2} = \\dfrac{3}{6}$ : c'est la proposition a.",
+      "1 ou 2 : 2 faces, $\\dfrac{2}{6}$. Plus grand que 4 : 5 et 6, soit 2 faces, $\\dfrac{2}{6}$. Multiple de 3 : 3 et 6, soit 2 faces, $\\dfrac{2}{6}$.",
+      "Seul « obtenir un nombre pair » a pour probabilité $\\dfrac{1}{2}$."
+    ],
+    "hint": "Pour chaque évènement, compte les faces qui le réalisent.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"
   },
   {
     "id": "EX-L006-M-01",
@@ -173,6 +304,52 @@
       "Autre façon : $\\dfrac{3}{4} = \\dfrac{6}{8}$, et 6 chances sur 8 valent mieux que 5 chances sur 8."
     ],
     "hint": "Calcule la probabilité de tirer une rouge dans chaque sac, puis compare les deux nombres.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"
+  },
+  {
+    "id": "EX-L006-M-03",
+    "skill_id": "L006",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Lina a un sac de billes : 5 billes jaunes, et 3 fois plus de billes vertes que de billes jaunes. Elle tire une bille au hasard.\n\nQuelle est la probabilité de tirer une bille verte ? Donne-la en pourcentage.",
+    "image": null,
+    "answer": {
+      "value": 75,
+      "unit": "%",
+      "accepted": [
+        "75 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Calcule d'abord le nombre de billes vertes : 3 fois plus que de jaunes, $3 \\times 5 = 15$ billes vertes. Le sac contient $5 + 15 = 20$ billes.",
+      "Les 20 billes ont la même chance d'être tirées, et 15 sont vertes : la probabilité est $\\dfrac{15}{20}$.",
+      "En pourcentage : $20 \\times 5 = 100$, donc $\\dfrac{15}{20} = \\dfrac{75}{100}$, soit 75 %.",
+      "La probabilité de tirer une bille verte est **75 %**. Piège : $\\dfrac{15}{5}$ compare les vertes aux jaunes, et vaut 3, plus que 1."
+    ],
+    "hint": "Combien de billes vertes y a-t-il ? Et combien de billes en tout ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"
+  },
+  {
+    "id": "EX-L006-M-04",
+    "skill_id": "L006",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Un sac contient 2 boules rouges et 6 boules bleues. On tire une boule au hasard.\n\nSami affirme : « Si j'ajoute dans le sac une boule rouge et une boule bleue, la probabilité de tirer une boule rouge ne change pas. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Avant l'ajout : 2 boules rouges sur 8 boules. La probabilité est $\\dfrac{2}{8}$, soit $2 \\div 8 = 0{,}25$.",
+      "Après l'ajout : 3 boules rouges sur 10 boules. La probabilité est $\\dfrac{3}{10} = 0{,}3$.",
+      "0,25 et 0,3 sont différents : la probabilité a changé, elle a augmenté. Sami a **tort**.",
+      "Ajouter autant de boules de chaque couleur ne garde la probabilité que s'il y avait autant de rouges que de bleues au départ."
+    ],
+    "hint": "Calcule la probabilité de tirer une rouge avant l'ajout, puis après, et compare.",
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Calculer des probabilités dans des situations simples d'équiprobabilité »"

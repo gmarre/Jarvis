@@ -55,6 +55,70 @@
     "programme_ref": "Cycle 3, 6e, Cercles et disques : « Connaître les définitions d'un cercle, d'un disque, d'un rayon, d'un diamètre, d'une corde »"
   },
   {
+    "id": "EX-G028-D-03",
+    "skill_id": "G028",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le point M est le milieu du segment [AB].\n\nCombien de centimètres mesure le segment [AB] ?",
+    "image": "figures/EX-G028-D-03",
+    "answer": {
+      "value": 7.4,
+      "unit": "cm",
+      "accepted": [
+        "7,4 cm",
+        "7,4 centimètres",
+        "7,4 centimètre"
+      ]
+    },
+    "solution_steps": [
+      "M est le milieu de [AB] : il est sur le segment, à égale distance de A et de B. Donc MB = AM = 3,7 cm.",
+      "Le segment [AB] est fait de [AM] et de [MB] : AB = 3,7 + 3,7 = 7,4.",
+      "Le segment [AB] mesure **7,4 cm**, le double de AM : 2 × 3,7 = 7,4.",
+      "Répondre 1,85 cm, c'est prendre la moitié de AM au lieu de la doubler : AM est déjà la moitié de AB."
+    ],
+    "hint": "Que disent les codages sur [AM] et [MB] ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Distances : « Connaître et utiliser la définition du milieu d'un segment »"
+  },
+  {
+    "id": "EX-G028-D-04",
+    "skill_id": "G028",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quelle est la distance entre les points A et B ?",
+    "image": "figures/EX-G028-D-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "6,2 cm",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "7,5 cm",
+        "misconception": "L'élève suit le chemin qui passe par C : 3,4 + 4,1 = 7,5. Mais la distance entre A et B est la longueur du segment [AB], en ligne droite."
+      },
+      {
+        "key": "c",
+        "text": "13,7 cm",
+        "misconception": "L'élève additionne toutes les longueurs de la figure. La distance entre A et B ne concerne que le segment [AB]."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La distance entre deux points A et B est la longueur du segment [AB], qui les relie en ligne droite. On la note AB.",
+      "Sur la figure, le segment [AB] mesure 6,2 cm : la distance entre A et B est **6,2 cm**.",
+      "Le chemin qui passe par C mesure 3,4 + 4,1 = 7,5 cm : il est plus long, car il fait un détour. La ligne droite est le plus court chemin."
+    ],
+    "hint": "Quel segment relie A et B directement ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Distances : « Connaître et utiliser la définition de la distance entre deux points »"
+  },
+  {
     "id": "EX-G028-E-01",
     "skill_id": "G028",
     "level": "entrainement",
@@ -111,6 +175,52 @@
       "Il existe beaucoup de points à égale distance de A et de B ; un seul d'entre eux est sur le segment [AB], c'est le milieu."
     ],
     "hint": "Le milieu d'un segment doit-il être sur ce segment ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Distances : « Connaître et utiliser la définition du milieu d'un segment »"
+  },
+  {
+    "id": "EX-G028-E-03",
+    "skill_id": "G028",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le segment [AB] est posé sur une règle graduée en centimètres : A est en face de la graduation 2,4 et B en face de la graduation 7,8.\n\nEn face de quelle graduation se trouve le milieu du segment [AB] ?",
+    "image": "figures/EX-G028-E-03",
+    "answer": {
+      "value": 5.1,
+      "accepted": [
+        "5,1 cm",
+        "5,1 centimètres"
+      ]
+    },
+    "solution_steps": [
+      "D'abord la longueur du segment : AB = 7,8 − 2,4 = 5,4 cm.",
+      "Le milieu est à égale distance de A et de B, donc à la moitié de AB depuis A : 5,4 ÷ 2 = 2,7 cm.",
+      "Depuis la graduation 2,4, on avance de 2,7 : 2,4 + 2,7 = 5,1. Le milieu est en face de la graduation **5,1**.",
+      "Vérification : de 5,1 à 7,8, il y a aussi 2,7. Répondre 2,7, c'est donner la distance AM, pas la graduation du milieu."
+    ],
+    "hint": "Calcule d'abord la longueur AB. De combien faut-il avancer depuis A ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Distances : « Connaître et utiliser la définition du milieu d'un segment »"
+  },
+  {
+    "id": "EX-G028-E-04",
+    "skill_id": "G028",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Les points A, M et B sont alignés, et AB = 9,2 cm.\n\nVrai ou faux : M est le milieu du segment [AB].",
+    "image": "figures/EX-G028-E-04",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le milieu de [AB] est le point du segment à égale distance de A et de B. M est bien sur le segment [AB] : il reste à comparer MA et MB.",
+      "MA = 4,8 cm. MB est le reste de AB : 9,2 − 4,8 = 4,4 cm.",
+      "4,8 et 4,4 ne sont pas égaux : M n'est pas le milieu de [AB]. L'affirmation est **fausse**.",
+      "Le milieu serait à 9,2 ÷ 2 = 4,6 cm de A et de B. Être sur le segment ne suffit pas."
+    ],
+    "hint": "Combien mesure MB ? Compare-le à MA.",
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e, Distances : « Connaître et utiliser la définition du milieu d'un segment »"
@@ -177,6 +287,60 @@
       "Lou a **raison**."
     ],
     "hint": "Quelle est la plus longue corde que l'on puisse tracer dans un cercle ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Cercles et disques : « Connaître les définitions d'un cercle, d'un disque, d'un rayon, d'un diamètre, d'une corde »"
+  },
+  {
+    "id": "EX-G028-M-03",
+    "skill_id": "G028",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour le cross du collège, le parcours est une ligne droite qui va du départ D à l'arrivée A ; il mesure 2,4 km. Le stand d'eau E est au milieu du parcours [DA], et le photographe P est au milieu du segment [EA].\n\nÀ quelle distance du départ se trouve le photographe, en kilomètres ?",
+    "image": "figures/EX-G028-M-03",
+    "answer": {
+      "value": 1.8,
+      "unit": "km",
+      "accepted": [
+        "1,8 km",
+        "1,8 kilomètre",
+        "1,8 kilomètres"
+      ]
+    },
+    "solution_steps": [
+      "E est le milieu de [DA] : DE = EA = 2,4 ÷ 2 = 1,2 km.",
+      "P est le milieu de [EA] : EP = PA = 1,2 ÷ 2 = 0,6 km.",
+      "Du départ au photographe, on passe par le stand d'eau : DP = DE + EP = 1,2 + 0,6 = 1,8. Le photographe est à **1,8 km** du départ.",
+      "Vérification : PA = 0,6 km, et 1,8 + 0,6 = 2,4. Répondre 0,6 km, c'est donner la distance du stand au photographe."
+    ],
+    "hint": "Où est le stand d'eau ? Calcule d'abord DE, puis EP.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Distances : « Connaître et utiliser la définition du milieu d'un segment »"
+  },
+  {
+    "id": "EX-G028-M-04",
+    "skill_id": "G028",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le cercle a pour centre O, le segment [AB] est un diamètre, et M est le milieu du segment [OB].\n\nCombien de centimètres mesure le segment [AM] ?",
+    "image": "figures/EX-G028-M-04",
+    "answer": {
+      "value": 3.9,
+      "unit": "cm",
+      "accepted": [
+        "3,9 cm",
+        "3,9 centimètres",
+        "3,9 centimètre"
+      ]
+    },
+    "solution_steps": [
+      "[OA] et [OB] sont deux rayons du cercle : OB = OA = 2,6 cm.",
+      "M est le milieu de [OB] : OM = 2,6 ÷ 2 = 1,3 cm.",
+      "A, O, M sont sur le diamètre, dans cet ordre : AM = AO + OM = 2,6 + 1,3 = 3,9. Le segment [AM] mesure **3,9 cm**.",
+      "Erreurs à éviter : 1,3 cm, c'est seulement OM ; 5,2 cm, c'est tout le diamètre [AB]."
+    ],
+    "hint": "Combien mesure OB ? Où est M sur ce rayon ?",
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e, Cercles et disques : « Connaître les définitions d'un cercle, d'un disque, d'un rayon, d'un diamètre, d'une corde »"

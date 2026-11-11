@@ -64,6 +64,57 @@
     "programme_ref": "Cycle 3, 6e : l'élève connaît les unités de mesure de durées jour, heure, minute et seconde et les relations qui les lient ; convertir des durées."
   },
   {
+    "id": "EX-P027-D-03",
+    "skill_id": "P027",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un jour dure 24 heures.\n\nCombien de minutes dure un jour ?",
+    "image": null,
+    "answer": {
+      "value": 1440,
+      "unit": "min",
+      "accepted": [
+        "1 440 min",
+        "1440 min",
+        "1 440",
+        "1 440 minutes",
+        "1440 minutes",
+        "1440min"
+      ]
+    },
+    "solution_steps": [
+      "Un jour dure 24 h, et chaque heure dure 60 minutes.",
+      "Pour 24 heures, il faut 24 fois 60 minutes : $24 \\times 60 = 1\\,440$. On peut calculer $24 \\times 6 = 144$, puis multiplier par 10.",
+      "Un jour dure **1 440 min**.",
+      "Erreur à éviter : calculer $24 \\times 100 = 2\\,400$, comme si une heure durait 100 minutes. Une heure dure 60 minutes, pas 100."
+    ],
+    "hint": "Combien de minutes dure une heure ? Et combien d'heures dure un jour ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : l'élève connaît les unités de mesure de durées jour, heure, minute et seconde et les relations qui les lient ; convertir des durées."
+  },
+  {
+    "id": "EX-P027-D-04",
+    "skill_id": "P027",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Nora affirme : « 7,5 min, c'est 450 secondes. »\n\nNora a-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "1 min = 60 s. 7,5 min, c'est 7 min plus 0,5 min. 7 min durent $7 \\times 60 = 420$ s.",
+      "0,5 min est une demi-minute : la moitié de 60 s, soit 30 s.",
+      "7,5 min = 420 s + 30 s = 450 s. Nora a **raison**.",
+      "Erreur à éviter : lire 7,5 min comme 7 min 5 s ou 7 min 50 s. Le chiffre après la virgule compte des dixièmes de minute, et une minute contient 60 secondes."
+    ],
+    "hint": "Que vaut une demi-minute, en secondes ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : l'élève connaît les unités de mesure de durées jour, heure, minute et seconde et les relations qui les lient ; convertir des durées."
+  },
+  {
     "id": "EX-P027-E-01",
     "skill_id": "P027",
     "level": "entrainement",
@@ -115,6 +166,72 @@
     ],
     "hint": "Quelle fraction de l'heure représentent 15 minutes ?",
     "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : concernant les durées, les élèves résolvent des problèmes mobilisant des conversions entre le système décimal et le système sexagésimal ; convertir des durées."
+  },
+  {
+    "id": "EX-P027-E-03",
+    "skill_id": "P027",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Trois films durent 1 h 20 min ; 1,25 h et 78 min.\n\nLequel dure le plus longtemps ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le film de 1 h 20 min",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Le film de 1,25 h",
+        "misconception": "L'élève lit 1,25 h comme 1 h 25 min. Or 0,25 h est un quart d'heure, 15 minutes : 1,25 h = 1 h 15 min, le plus court des trois."
+      },
+      {
+        "key": "c",
+        "text": "Le film de 78 min",
+        "misconception": "L'élève choisit le plus grand nombre écrit, sans convertir. Or 78 min = 1 h 18 min, un peu moins que 1 h 20 min."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On écrit les trois durées en minutes. 1 h 20 min = 60 min + 20 min = 80 min.",
+      "1,25 h = 1 h + 0,25 h. 0,25 = $\\frac{25}{100} = \\frac{1}{4}$ : 0,25 h est un quart d'heure, 15 min. Donc 1,25 h = 60 min + 15 min = 75 min.",
+      "75 min < 78 min < 80 min : le film le plus long est celui de **1 h 20 min**, réponse a."
+    ],
+    "hint": "Écris les trois durées dans la même unité.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : concernant les durées, les élèves résolvent des problèmes mobilisant des conversions entre le système décimal et le système sexagésimal ; convertir des durées."
+  },
+  {
+    "id": "EX-P027-E-04",
+    "skill_id": "P027",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le car de la sortie scolaire part à 7 h 50 et arrive à 9 h 44.\n\nCombien d'heures dure le trajet ? Réponds avec un nombre décimal.",
+    "image": null,
+    "answer": {
+      "value": 1.9,
+      "unit": "h",
+      "accepted": [
+        "1,9 h",
+        "1,9 heure",
+        "1,9 heures",
+        "1,90",
+        "1,90 h"
+      ]
+    },
+    "solution_steps": [
+      "On calcule la durée en passant par l'heure ronde : de 7 h 50 à 8 h, il y a 10 min ; de 8 h à 9 h 44, il y a 1 h 44 min. En tout : 1 h 54 min.",
+      "Un dixième d'heure dure 6 minutes. Dans 54 minutes, il y a $54 \\div 6 = 9$ dixièmes d'heure : 54 min = 0,9 h.",
+      "Donc 1 h 54 min = 1 h + 0,9 h : le trajet dure **1,9 h**.",
+      "Erreur à éviter : écrire 1,54 h en recopiant les minutes après la virgule. Dans l'écriture décimale, le chiffre après la virgule compte des dixièmes d'heure, pas des minutes."
+    ],
+    "hint": "Calcule d'abord la durée en heures et minutes, puis compte les dixièmes d'heure.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e : concernant les durées, les élèves résolvent des problèmes mobilisant des conversions entre le système décimal et le système sexagésimal ; convertir des durées."
   },
@@ -177,5 +294,76 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e : résoudre des problèmes impliquant des horaires et des durées ; convertir des durées."
+  },
+  {
+    "id": "EX-P027-M-03",
+    "skill_id": "P027",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Quatre fois par semaine, Malo va au conservatoire en bus. Chaque fois, l'aller et le retour durent en tout 0,6 h.\n\nCalcule d'abord cette durée en minutes. Combien de temps Malo passe-t-il dans le bus en une semaine ? Réponds en heures et minutes.",
+    "image": null,
+    "answer": {
+      "value": "2 h 24 min",
+      "accepted": [
+        "2 h 24",
+        "2h24",
+        "2 h 24 minutes",
+        "2 heures 24 minutes",
+        "2 heures et 24 minutes",
+        "2 h et 24 min"
+      ]
+    },
+    "solution_steps": [
+      "0,6 h, ce sont 6 dixièmes d'heure. Un dixième d'heure dure 6 min, donc 0,6 h = $6 \\times 6 = 36$ min.",
+      "En une semaine, 4 allers-retours : $4 \\times 36 = 144$ min.",
+      "144 min = 60 min + 60 min + 24 min = **2 h 24 min**.",
+      "Piège : écrire 1 h 44 min, comme si une heure contenait 100 minutes. Une heure contient 60 minutes : dans 144 min, il y a 2 h et il reste 24 min."
+    ],
+    "hint": "Combien de minutes dure un aller-retour ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : résoudre des problèmes impliquant des horaires et des durées ; convertir des durées."
+  },
+  {
+    "id": "EX-P027-M-04",
+    "skill_id": "P027",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Pour penser à boire, Lou règle sa montre : elle sonne à 9 h, puis de nouveau toutes les 0,75 h.\n\nÀ quelle heure la montre sonne-t-elle pour la quatrième fois ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "12 h",
+        "misconception": "L'élève ajoute 4 intervalles de 45 minutes à 9 h. Or la première sonnerie est celle de 9 h : la quatrième vient 3 intervalles plus tard."
+      },
+      {
+        "key": "b",
+        "text": "11 h 25",
+        "misconception": "L'élève calcule $3 \\times 0{,}75 = 2{,}25$, puis lit 2,25 h comme 2 h 25 min. Or 0,25 h est un quart d'heure : 2,25 h = 2 h 15 min."
+      },
+      {
+        "key": "c",
+        "text": "12 h 45",
+        "misconception": "L'élève lit 0,75 h comme 75 minutes : $3 \\times 75 = 225$ min, soit 3 h 45 min. Or 0,75 h, ce sont trois quarts d'heure, 45 minutes."
+      },
+      {
+        "key": "d",
+        "text": "11 h 15",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "0,75 h = $\\frac{75}{100}$ h = $\\frac{3}{4}$ h : trois quarts d'heure, soit $3 \\times 15 = 45$ min.",
+      "La montre sonne à 9 h (1re fois), à 9 h 45 (2e fois), à 10 h 30 (3e fois) et à 11 h 15 (4e fois).",
+      "Contrôle : entre la 1re et la 4e sonnerie, il y a 3 intervalles, $3 \\times 45 = 135$ min, soit 2 h 15 min ; 9 h + 2 h 15 min = 11 h 15. Réponse d."
+    ],
+    "hint": "Écris d'abord 0,75 h en minutes, puis note les sonneries une par une.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : effectuer des calculs sur des horaires et des durées ; convertir des durées."
   }
 ]

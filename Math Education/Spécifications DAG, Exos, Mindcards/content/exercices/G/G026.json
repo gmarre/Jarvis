@@ -66,6 +66,72 @@
     "programme_ref": "Cycle 3, 6e, Espace et géométrie, Angles : « Connaître et utiliser les angles ainsi que le lexique et les notations qui s'y rapportent : angle droit, angle plat, angle plein, angle nul, angle aigu, angle obtus, angles opposés par le sommet, angles adjacents, angles supplémentaires »"
   },
   {
+    "id": "EX-G026-D-03",
+    "skill_id": "G026",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quel angle est adjacent à l'angle $\\widehat{AOB}$ ?",
+    "image": "figures/EX-G026-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\widehat{COD}$",
+        "misconception": "L'élève choisit un angle voisin sur la figure. Mais $\\widehat{COD}$ n'a aucun côté commun avec $\\widehat{AOB}$ : des angles adjacents ont un côté commun."
+      },
+      {
+        "key": "b",
+        "text": "$\\widehat{AOC}$",
+        "misconception": "L'élève voit le sommet commun et le côté commun [OA). Mais $\\widehat{AOC}$ contient $\\widehat{AOB}$ : ils ne sont pas de part et d'autre de [OA)."
+      },
+      {
+        "key": "c",
+        "text": "$\\widehat{BOC}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Deux angles adjacents ont le même sommet, un côté commun, et ils sont placés de part et d'autre de ce côté commun.",
+      "$\\widehat{BOC}$ a le sommet O et le côté [OB) en commun avec $\\widehat{AOB}$ ; [OA) est d'un côté de [OB), [OC) de l'autre. Ils sont **adjacents**.",
+      "$\\widehat{AOC}$ a bien le côté [OA) en commun avec $\\widehat{AOB}$, mais il le contient : les deux angles sont du même côté de [OA). Ils ne sont pas adjacents.",
+      "$\\widehat{COD}$ n'a aucun côté commun avec $\\widehat{AOB}$ : ils ne sont pas adjacents. La bonne réponse est $\\widehat{BOC}$."
+    ],
+    "hint": "Cherche un angle qui a un côté en commun avec l'angle AOB, sans le recouvrir.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Espace et géométrie, Angles : « Connaître et utiliser les angles ainsi que le lexique et les notations qui s'y rapportent : angle droit, angle plat, angle plein, angle nul, angle aigu, angle obtus, angles opposés par le sommet, angles adjacents, angles supplémentaires »"
+  },
+  {
+    "id": "EX-G026-D-04",
+    "skill_id": "G026",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Les trois angles de la figure font tout le tour du point O.\n\nCombien mesure l'angle $\\widehat{COA}$, en degrés ?",
+    "image": "figures/EX-G026-D-04",
+    "answer": {
+      "value": 115,
+      "unit": "°",
+      "accepted": [
+        "115°",
+        "115 °",
+        "115 degrés",
+        "115 degré"
+      ]
+    },
+    "solution_steps": [
+      "Les trois angles font un tour complet autour de O : ensemble, ils forment un **angle plein**, qui mesure 360°.",
+      "Les deux angles connus : 131 + 114 = 245.",
+      "Il reste 360 − 245 = 115 : l'angle $\\widehat{COA}$ mesure **115°**.",
+      "Vérification : 131 + 114 + 115 = 360. Partir de 180 ne marche pas : 180° est un angle plat, un demi-tour, et 131 + 114 dépasse déjà 180."
+    ],
+    "hint": "Combien de degrés fait un tour complet ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Espace et géométrie, Angles : « Connaître et utiliser les angles ainsi que le lexique et les notations qui s'y rapportent : angle droit, angle plat, angle plein, angle nul, angle aigu, angle obtus, angles opposés par le sommet, angles adjacents, angles supplémentaires »"
+  },
+  {
     "id": "EX-G026-E-01",
     "skill_id": "G026",
     "level": "entrainement",
@@ -111,6 +177,70 @@
     ],
     "hint": "Que doivent vérifier deux angles pour être supplémentaires ? Faut-il qu'ils se touchent ?",
     "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Espace et géométrie, Angles : « Connaître et utiliser les angles ainsi que le lexique et les notations qui s'y rapportent : angle droit, angle plat, angle plein, angle nul, angle aigu, angle obtus, angles opposés par le sommet, angles adjacents, angles supplémentaires »"
+  },
+  {
+    "id": "EX-G026-E-03",
+    "skill_id": "G026",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "L'angle $\\widehat{AOB}$ mesure 126°.\n\nVrai ou faux : la demi-droite [OC) est la bissectrice de l'angle $\\widehat{AOB}$.",
+    "image": "figures/EX-G026-E-03",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La bissectrice d'un angle le partage en deux angles adjacents **de même mesure**. Il faut comparer $\\widehat{AOC}$ et $\\widehat{COB}$.",
+      "$\\widehat{AOC}$ mesure 59°. $\\widehat{COB}$ est le reste de $\\widehat{AOB}$ : 126 − 59 = 67, il mesure 67°.",
+      "59° et 67° ne sont pas égaux : [OC) partage l'angle en deux angles différents. L'affirmation est **fausse**.",
+      "Autre façon de voir : la bissectrice ferait deux angles de 126 ÷ 2 = 63°, et 59 n'est pas 63. À l'œil, [OC) semble presque au milieu : seul le calcul tranche."
+    ],
+    "hint": "Combien mesure l'angle COB ? Compare-le à l'angle AOC.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Espace et géométrie, Bissectrice d'un angle saillant : « Utiliser la définition de la bissectrice d'un angle pour effectuer des constructions et résoudre des problèmes »"
+  },
+  {
+    "id": "EX-G026-E-04",
+    "skill_id": "G026",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Les droites (AD), (BE) et (CF) se coupent en O.\n\nQuel angle est opposé par le sommet à l'angle $\\widehat{AOB}$ ?",
+    "image": "figures/EX-G026-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\widehat{BOC}$",
+        "misconception": "L'élève prend un angle qui touche $\\widehat{AOB}$. Mais ils ont le côté [OB) en commun : ils sont adjacents, pas opposés par le sommet."
+      },
+      {
+        "key": "b",
+        "text": "$\\widehat{DOF}$",
+        "misconception": "L'élève ne vérifie qu'un côté : [OD) prolonge bien [OA), mais [OF) prolonge [OC), pas [OB)."
+      },
+      {
+        "key": "c",
+        "text": "$\\widehat{COE}$",
+        "misconception": "L'élève ne vérifie qu'un côté : [OE) prolonge bien [OB), mais [OC) ne prolonge pas [OA)."
+      },
+      {
+        "key": "d",
+        "text": "$\\widehat{DOE}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Deux angles opposés par le sommet ont le même sommet, et les côtés de l'un prolongent ceux de l'autre.",
+      "Les côtés de l'angle $\\widehat{AOB}$ sont [OA) et [OB). Sur la droite (AD), [OD) prolonge [OA) ; sur la droite (BE), [OE) prolonge [OB).",
+      "L'angle opposé par le sommet à $\\widehat{AOB}$ a pour côtés [OD) et [OE) : c'est $\\widehat{DOE}$.",
+      "$\\widehat{DOF}$ et $\\widehat{COE}$ n'ont qu'un côté qui prolonge un côté de $\\widehat{AOB}$ ; $\\widehat{BOC}$ a un côté commun avec lui, il lui est adjacent."
+    ],
+    "hint": "Quelle demi-droite prolonge [OA) ? Et laquelle prolonge [OB) ?",
+    "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e, Espace et géométrie, Angles : « Connaître et utiliser les angles ainsi que le lexique et les notations qui s'y rapportent : angle droit, angle plat, angle plein, angle nul, angle aigu, angle obtus, angles opposés par le sommet, angles adjacents, angles supplémentaires »"
   },
@@ -170,5 +300,61 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e, Espace et géométrie, Bissectrice d'un angle saillant : « Utiliser la définition de la bissectrice d'un angle pour effectuer des constructions et résoudre des problèmes »"
+  },
+  {
+    "id": "EX-G026-M-03",
+    "skill_id": "G026",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Lucas coupe une pizza ronde en deux coups de couteau bien droits, qui passent tous les deux par le centre O. Il obtient quatre parts. Il mange la part comprise entre [OA] et [OB], puis la part qui est juste en face, de l'autre côté du centre.\n\nCombien mesurent en tout les angles des deux parts qu'il a mangées, en degrés ?",
+    "image": "figures/EX-G026-M-03",
+    "answer": {
+      "value": 124,
+      "unit": "°",
+      "accepted": [
+        "124°",
+        "124 °",
+        "124 degrés",
+        "124 degré"
+      ]
+    },
+    "solution_steps": [
+      "Chaque coup de couteau est une droite qui passe par O : les droites (AC) et (BD) se coupent en O.",
+      "La part d'en face est la part $\\widehat{COD}$ : [OC) prolonge [OA) et [OD) prolonge [OB). Les angles $\\widehat{AOB}$ et $\\widehat{COD}$ sont **opposés par le sommet** : ils ont la même mesure, 62°.",
+      "Les angles des deux parts mangées font en tout 62 + 62 = 124 : **124°**.",
+      "Erreur à éviter : 180°, ce serait la part choisie et une part voisine, qui forment ensemble un angle plat le long d'une coupe."
+    ],
+    "hint": "La part d'en face : quel angle forme-t-elle, et comment s'appellent ces deux angles ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Espace et géométrie, Angles : « Connaître et utiliser les angles ainsi que le lexique et les notations qui s'y rapportent : angle droit, angle plat, angle plein, angle nul, angle aigu, angle obtus, angles opposés par le sommet, angles adjacents, angles supplémentaires »"
+  },
+  {
+    "id": "EX-G026-M-04",
+    "skill_id": "G026",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Les points A, O et B sont alignés. L'angle $\\widehat{AOC}$ mesure 76° de plus que l'angle $\\widehat{COB}$.\n\nCombien mesure l'angle $\\widehat{AOC}$, en degrés ?",
+    "image": "figures/EX-G026-M-04",
+    "answer": {
+      "value": 128,
+      "unit": "°",
+      "accepted": [
+        "128°",
+        "128 °",
+        "128 degrés",
+        "128 degré"
+      ]
+    },
+    "solution_steps": [
+      "A, O et B sont alignés : $\\widehat{AOB}$ est un angle plat de 180°. $\\widehat{AOC}$ et $\\widehat{COB}$ sont adjacents et supplémentaires : ensemble, ils font 180°.",
+      "Si on retire les 76° de plus, il reste deux angles égaux à $\\widehat{COB}$ : 180 − 76 = 104, et 104 ÷ 2 = 52. $\\widehat{COB}$ mesure 52°.",
+      "$\\widehat{AOC}$ mesure 76° de plus : 52 + 76 = 128. Il mesure **128°**.",
+      "Vérification : 128 + 52 = 180, et 128 − 52 = 76. Erreur à éviter : 180 − 76 = 104, qui oublie de partager le reste en deux."
+    ],
+    "hint": "Que font ensemble les deux angles ? Enlève d'abord les 76° de plus.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, Espace et géométrie, Angles : « Connaître et utiliser les angles ainsi que le lexique et les notations qui s'y rapportent : angle droit, angle plat, angle plein, angle nul, angle aigu, angle obtus, angles opposés par le sommet, angles adjacents, angles supplémentaires »"
   }
 ]

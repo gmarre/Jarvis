@@ -44,6 +44,50 @@
     "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
   },
   {
+    "id": "EX-L037-D-03",
+    "skill_id": "L037",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Nora lance une punaise 50 fois. Elle tombe 19 fois la pointe en l'air.\n\nQuelle est la fréquence de « pointe en l'air » ? Donne-la en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.38,
+      "accepted": [
+        "0,38"
+      ]
+    },
+    "solution_steps": [
+      "La fréquence de « pointe en l'air » est le nombre de fois où la punaise est tombée ainsi, divisé par le nombre total de lancers.",
+      "19 fois sur 50 lancers : la fréquence est $\\dfrac{19}{50}$.",
+      "$50 \\times 2 = 100$, donc $\\dfrac{19}{50} = \\dfrac{38}{100} = 0{,}38$.",
+      "La fréquence est **0,38**. Pour une punaise, on ne peut pas calculer de probabilité en comptant des issues équiprobables : la fréquence observée sert d'estimation."
+    ],
+    "hint": "Combien de lancers en tout ? Cherche une fraction égale de dénominateur 100.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « L'approche fréquentiste des probabilités est également introduite. »"
+  },
+  {
+    "id": "EX-L037-D-04",
+    "skill_id": "L037",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Tom et Léa lancent chacun une pièce.\n\n$$\\begin{array}{|l|c|c|}\\hline \\text{} & \\text{Lancers} & \\text{Piles} \\\\ \\hline \\text{Tom} & 20 & 12 \\\\ \\text{Léa} & 25 & 15 \\\\ \\hline\\end{array}$$\n\nInès affirme : « Tom et Léa ont obtenu la même fréquence de pile. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Fréquence de pile de Tom : 12 piles sur 20 lancers, $\\dfrac{12}{20} = \\dfrac{60}{100} = 0{,}6$, en multipliant le numérateur et le dénominateur par 5.",
+      "Fréquence de pile de Léa : 15 piles sur 25 lancers, $\\dfrac{15}{25} = \\dfrac{60}{100} = 0{,}6$, en multipliant par 4.",
+      "Les deux fréquences valent 0,6 : Inès a **raison**, même si Léa a obtenu plus de piles. On compare des parts du nombre total de lancers, pas des nombres de piles."
+    ],
+    "hint": "Calcule les deux fréquences, puis compare-les.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « L'approche fréquentiste des probabilités est également introduite. »"
+  },
+  {
     "id": "EX-L037-E-01",
     "skill_id": "L037",
     "level": "entrainement",
@@ -109,6 +153,72 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+  },
+  {
+    "id": "EX-L037-E-03",
+    "skill_id": "L037",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Sami lance un dé 25 fois et note ses résultats.\n\n$$\\begin{array}{|l|c|c|c|c|c|c|}\\hline \\text{Face} & 1 & 2 & 3 & 4 & 5 & 6 \\\\ \\hline \\text{Sorties} & 4 & 5 & 3 & 2 & 6 & 5 \\\\ \\hline\\end{array}$$\n\nQuelle est la fréquence de l'évènement « obtenir un nombre pair » ? Donne-la en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.48,
+      "accepted": [
+        "0,48"
+      ]
+    },
+    "solution_steps": [
+      "L'évènement « obtenir un nombre pair » est réalisé par les faces 2, 4 et 6.",
+      "Il est sorti $5 + 2 + 5 = 12$ fois. On vérifie le total des lancers : $4 + 5 + 3 + 2 + 6 + 5 = 25$.",
+      "La fréquence est $\\dfrac{12}{25} = \\dfrac{48}{100} = 0{,}48$, en multipliant le numérateur et le dénominateur par 4.",
+      "La fréquence est **0,48**, proche de la probabilité $\\dfrac{3}{6} = 0{,}5$ d'obtenir un nombre pair avec un dé équilibré."
+    ],
+    "hint": "Quelles faces donnent un nombre pair ? Combien de fois sont-elles sorties en tout ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+  },
+  {
+    "id": "EX-L037-E-04",
+    "skill_id": "L037",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Hugo lance une pièce plusieurs fois ; elle tombe toujours sur pile ou sur face. La fréquence de pile est 0,41.\n\nQuelle est la fréquence de face ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "0,41",
+        "misconception": "L'élève pense que pile et face ont toujours la même fréquence. C'est vrai à peu près pour une pièce équilibrée, mais les fréquences observées varient : ici, pile n'est pas sorti dans la moitié des lancers."
+      },
+      {
+        "key": "b",
+        "text": "On ne peut pas la trouver sans le nombre de lancers.",
+        "misconception": "L'élève pense qu'il faut connaître le nombre de lancers. Mais les lancers sans pile sont des faces : les deux fréquences font 1 en tout, quel que soit ce nombre."
+      },
+      {
+        "key": "c",
+        "text": "0,59",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "0,5",
+        "misconception": "L'élève donne la probabilité de face pour une pièce équilibrée, et non la fréquence observée. Une fréquence se calcule avec les résultats des lancers."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Chaque lancer donne pile ou face. Sur 100 lancers, par exemple, 41 auraient donné pile et les autres face : $100 - 41 = 59$.",
+      "La fréquence de face est donc $\\dfrac{59}{100} = 0{,}59$, quel que soit le nombre de lancers : les deux fréquences font 1 en tout.",
+      "$1 - 0{,}41 = 0{,}59$ : c'est la proposition c."
+    ],
+    "hint": "Les lancers qui n'ont pas donné pile ont donné face. Quelle part des lancers cela représente-t-il ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « L'approche fréquentiste des probabilités est également introduite. »"
   },
   {
     "id": "EX-L037-M-01",
@@ -177,5 +287,57 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée »"
+  },
+  {
+    "id": "EX-L037-M-03",
+    "skill_id": "L037",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour un exposé, Mila lance un dé 50 fois. Elle a noté ses résultats, mais une case est effacée.\n\n$$\\begin{array}{|l|c|c|c|c|c|c|}\\hline \\text{Face} & 1 & 2 & 3 & 4 & 5 & 6 \\\\ \\hline \\text{Sorties} & 9 & 8 & ? & 10 & 9 & 8 \\\\ \\hline\\end{array}$$\n\nQuelle est la fréquence de sortie du 3 ? Donne-la en pourcentage.",
+    "image": null,
+    "answer": {
+      "value": 12,
+      "unit": "%",
+      "accepted": [
+        "12 pour cent"
+      ]
+    },
+    "solution_steps": [
+      "Calcule d'abord le nombre de sorties du 3. Les autres faces sont sorties $9 + 8 + 10 + 9 + 8 = 44$ fois.",
+      "Mila a lancé le dé 50 fois : le 3 est sorti $50 - 44 = 6$ fois.",
+      "La fréquence de sortie du 3 est $\\dfrac{6}{50}$. $50 \\times 2 = 100$, donc $\\dfrac{6}{50} = \\dfrac{12}{100}$, soit 12 %.",
+      "La fréquence est **12 %**. La probabilité d'obtenir 3 avec un dé équilibré est $\\dfrac{1}{6}$, environ 17 % : la fréquence en est assez proche, sans lui être égale."
+    ],
+    "hint": "Combien de fois le 3 est-il sorti, sachant que le dé a été lancé 50 fois ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « L'approche fréquentiste des probabilités est également introduite. »"
+  },
+  {
+    "id": "EX-L037-M-04",
+    "skill_id": "L037",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Nora a lancé une pièce 100 fois et a obtenu 58 fois pile. Elle continue à lancer la pièce, et on suppose qu'elle n'obtient ensuite que des faces.\n\nCombien de lancers de plus lui faut-il pour que la fréquence de pile soit exactement 0,5 ?",
+    "image": null,
+    "answer": {
+      "value": 16,
+      "unit": "lancers",
+      "accepted": [
+        "16 lancers",
+        "16 lancers de plus",
+        "seize"
+      ]
+    },
+    "solution_steps": [
+      "Les lancers de plus ne donnent que des faces : le nombre de piles reste 58.",
+      "La fréquence de pile vaut 0,5 quand les piles font la moitié de tous les lancers : il faut $58 + 58 = 116$ lancers en tout.",
+      "Nora en a déjà fait 100 : il lui faut $116 - 100 = 16$ lancers de plus.",
+      "Vérification : $\\dfrac{58}{116} = 0{,}5$, car $116 \\div 2 = 58$. Réponse : **16** lancers. Répondre 8, c'est croire qu'il suffit de retirer les 8 piles « en trop » par rapport à 50."
+    ],
+    "hint": "Si la fréquence de pile vaut 0,5, quelle part de tous les lancers les 58 piles représentent-elles ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les probabilités : « L'approche fréquentiste des probabilités est également introduite. »"
   }
 ]

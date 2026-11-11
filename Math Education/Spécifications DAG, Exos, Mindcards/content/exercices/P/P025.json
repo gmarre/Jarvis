@@ -64,6 +64,54 @@
     "programme_ref": "Cycle 3, classe de 6e, Les aires : « L'élève mémorise que 1 cm² est égal à un centième de 1 dm² »"
   },
   {
+    "id": "EX-P025-D-03",
+    "skill_id": "P025",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Une nappe a une aire de 2,08 m². On veut écrire cette aire avec deux unités : 2 m² et … dm².\n\nQuel nombre faut-il écrire à la place des points ?",
+    "image": null,
+    "answer": {
+      "value": 8,
+      "unit": "dm²",
+      "accepted": [
+        "8 dm²",
+        "8 dm2",
+        "8dm²",
+        "8 décimètres carrés"
+      ]
+    },
+    "solution_steps": [
+      "1 m² = 100 dm² : un dm² est un centième de m². Dans 2,08 m², les deux chiffres après la virgule comptent des centièmes de m², donc des dm².",
+      "2,08 m², c'est 2 m² et 8 centièmes de m², c'est-à-dire 2 m² et 8 dm². Le 0 dit qu'il n'y a aucune dizaine de dm².",
+      "Contrôle : $2{,}08 \\times 100 = 208$, donc 2,08 m² = 208 dm² = 200 dm² + 8 dm², et 200 dm² font 2 m².",
+      "Il faut écrire **8**. Erreur à éviter : répondre 80, comme si l'on avait 2,80 m². 80 dm², c'est 0,80 m² ; ici, les deux chiffres après la virgule, 0 et 8, forment 08, soit 8 dm²."
+    ],
+    "hint": "Combien de dm² dans 1 m² ? Combien de chiffres après la virgule comptent des dm² ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les aires : « Effectuer des conversions d'aire »"
+  },
+  {
+    "id": "EX-P025-D-04",
+    "skill_id": "P025",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Lou affirme : « Une aire de 38 cm² est plus petite qu'une aire de 0,4 dm². »\n\nLou a-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Pour comparer, on écrit les deux aires dans la même unité. 1 dm² = 100 cm², donc $0{,}4 \\times 100 = 40$ : 0,4 dm² = 40 cm².",
+      "38 cm² est plus petit que 40 cm².",
+      "Lou a **raison**. Le nombre 0,4 est plus petit que 38, mais le dm² est 100 fois plus grand que le cm² : on convertit avant de comparer."
+    ],
+    "hint": "Écris les deux aires dans la même unité.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les aires : « Effectuer des conversions d'aire »"
+  },
+  {
     "id": "EX-P025-E-01",
     "skill_id": "P025",
     "level": "entrainement",
@@ -107,6 +155,76 @@
     ],
     "hint": "Combien de dm² faut-il pour faire 1 m² ?",
     "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les aires : « Effectuer des conversions d'aire »"
+  },
+  {
+    "id": "EX-P025-E-03",
+    "skill_id": "P025",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Un carreau de faïence a une aire de 0,05 m².\n\nQuelle égalité est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "0,05 m² = 50 dm²",
+        "misconception": "L'élève multiplie par 1 000, comme pour passer des kilomètres aux mètres. Entre m² et dm², le rapport est 100."
+      },
+      {
+        "key": "b",
+        "text": "0,05 m² = 50 cm²",
+        "misconception": "L'élève croit que 1 m² = 1 000 cm². Or 1 m² = 100 dm² et 1 dm² = 100 cm², donc 1 m² = 10 000 cm² et 0,05 m² = 500 cm²."
+      },
+      {
+        "key": "c",
+        "text": "0,05 m² = 0,5 dm²",
+        "misconception": "L'élève utilise le rapport 10 des longueurs (1 m = 10 dm) au lieu du rapport 100 des aires."
+      },
+      {
+        "key": "d",
+        "text": "0,05 m² = 5 dm²",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "1 m² = 100 dm² : pour passer des m² aux dm², on multiplie par 100. $0{,}05 \\times 100 = 5$, donc 0,05 m² = 5 dm².",
+      "Contrôle en cm² : 1 dm² = 100 cm², donc 5 dm² = 500 cm². L'égalité b, avec 50 cm², est fausse.",
+      "La seule égalité juste est **0,05 m² = 5 dm²**, réponse d. 5 dm², c'est 500 cm², par exemple un carreau de 20 cm sur 25 cm : c'est vraisemblable."
+    ],
+    "hint": "Combien de dm² y a-t-il dans 1 m² ? Et combien de cm² dans 1 dm² ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les aires : « Effectuer des conversions d'aire »"
+  },
+  {
+    "id": "EX-P025-E-04",
+    "skill_id": "P025",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un set de table rectangulaire mesure 40 cm de long et 35 cm de large.\n\nQuelle est son aire, en dm² ?",
+    "image": null,
+    "answer": {
+      "value": 14,
+      "unit": "dm²",
+      "accepted": [
+        "14 dm²",
+        "14 dm2",
+        "14dm²",
+        "14 décimètres carrés"
+      ]
+    },
+    "solution_steps": [
+      "On calcule d'abord l'aire dans l'unité des longueurs : le rectangle se recouvre de 35 rangées de 40 carrés de 1 cm de côté. $40 \\times 35 = 1\\,400$, soit 1 400 cm².",
+      "1 dm² = 100 cm² : pour passer des cm² aux dm², on divise par 100. $1\\,400 \\div 100 = 14$.",
+      "Le set de table a une aire de **14 dm²**.",
+      "Erreur à éviter : diviser par 10, le rapport des longueurs. On trouverait 140 dm², plus d'un mètre carré, alors que le set tient sur une table."
+    ],
+    "hint": "Calcule l'aire en cm², puis convertis.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, classe de 6e, Les aires : « Effectuer des conversions d'aire »"
   },
@@ -171,6 +289,72 @@
     ],
     "hint": "Écris d'abord l'aire du mur en dm².",
     "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les aires : « Effectuer des conversions d'aire »"
+  },
+  {
+    "id": "EX-P025-M-03",
+    "skill_id": "P025",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Sacha prépare une affiche de 0,5 m² pour son exposé. Il y colle 4 photos de 175 cm² chacune et un titre de 3 dm².\n\nCalcule d'abord l'aire des 4 photos, en dm². Quelle aire de l'affiche reste libre, en dm² ?",
+    "image": null,
+    "answer": {
+      "value": 40,
+      "unit": "dm²",
+      "accepted": [
+        "40 dm²",
+        "40 dm2",
+        "40dm²",
+        "40 décimètres carrés"
+      ]
+    },
+    "solution_steps": [
+      "Les 4 photos : $4 \\times 175 = 700$, soit 700 cm². 1 dm² = 100 cm², donc $700 \\div 100 = 7$ : les photos couvrent 7 dm².",
+      "Photos et titre : 7 dm² + 3 dm² = 10 dm².",
+      "L'affiche : 1 m² = 100 dm², donc $0{,}5 \\times 100 = 50$ : 0,5 m² = 50 dm².",
+      "Aire libre : 50 dm² − 10 dm² = 40 dm². Il reste **40 dm²**.",
+      "Piège : calculer avec 700, 3 et 0,5 sans convertir. Ces trois nombres sont dans trois unités différentes."
+    ],
+    "hint": "Écris toutes les aires en dm² avant de calculer.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les aires : « Effectuer des conversions d'aire »"
+  },
+  {
+    "id": "EX-P025-M-04",
+    "skill_id": "P025",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Trois panneaux de liège ont pour aires 0,3 m² ; 2 900 cm² et 31 dm².\n\nQuel rangement va du plus petit au plus grand ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "0,3 m² < 31 dm² < 2 900 cm²",
+        "misconception": "L'élève range les nombres écrits, 0,3 < 31 < 2 900, sans tenir compte des unités. Le rapport 10 des longueurs mène au même rangement faux : 0,3 m² deviendrait 3 dm², et 2 900 cm² deviendrait 290 dm²."
+      },
+      {
+        "key": "b",
+        "text": "2 900 cm² < 0,3 m² < 31 dm²",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "2 900 cm² < 31 dm² < 0,3 m²",
+        "misconception": "L'élève pense que l'aire écrite dans la plus grande unité est forcément la plus grande. Or 0,3 m² = 30 dm², moins que 31 dm²."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On écrit les trois aires en dm². 1 m² = 100 dm², donc 0,3 m² = 30 dm², car $0{,}3 \\times 100 = 30$.",
+      "1 dm² = 100 cm², donc 2 900 cm² = 29 dm², car $2\\,900 \\div 100 = 29$.",
+      "29 dm² < 30 dm² < 31 dm² : le bon rangement est 2 900 cm² < 0,3 m² < 31 dm², réponse b."
+    ],
+    "hint": "Écris les trois aires dans la même unité avant de comparer.",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, classe de 6e, Les aires : « Effectuer des conversions d'aire »"
   }

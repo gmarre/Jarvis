@@ -64,6 +64,56 @@
     "programme_ref": "Cycle 3, classe de 6e, Les aires : « Connaître la formule de l'aire d'un carré ou d'un rectangle »"
   },
   {
+    "id": "EX-P024-D-03",
+    "skill_id": "P024",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Mia affirme : « Un carré de 6 cm de côté et un rectangle de 18 cm sur 2 cm ont la même aire. »\n\nMia a-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le carré : $A = c \\times c = 6 \\times 6 = 36$, soit 36 cm².",
+      "Le rectangle : $A = L \\times l = 18 \\times 2 = 36$, soit 36 cm².",
+      "Les deux aires valent 36 cm² : Mia a **raison**.",
+      "Leurs périmètres, eux, sont différents : 6 + 6 + 6 + 6 = 24 cm pour le carré, 18 + 2 + 18 + 2 = 40 cm pour le rectangle. Même aire ne veut pas dire même périmètre."
+    ],
+    "hint": "Calcule l'aire de chaque figure avec sa formule.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les aires : « Connaître la formule de l'aire d'un carré ou d'un rectangle »"
+  },
+  {
+    "id": "EX-P024-D-04",
+    "skill_id": "P024",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un tapis de bain rectangulaire mesure 70 cm de long. Sa largeur est la moitié de sa longueur.\n\nCalcule d'abord sa largeur. Quelle est l'aire du tapis, en cm² ?",
+    "image": null,
+    "answer": {
+      "value": 2450,
+      "unit": "cm²",
+      "accepted": [
+        "2 450 cm²",
+        "2450 cm²",
+        "2 450 cm2",
+        "2450 cm2",
+        "2 450"
+      ]
+    },
+    "solution_steps": [
+      "La largeur est la moitié de la longueur : $70 \\div 2 = 35$, soit 35 cm.",
+      "$A = L \\times l = 70 \\times 35 = 2\\,450$. On peut calculer $7 \\times 35 = 245$, puis multiplier par 10.",
+      "L'aire du tapis est **2 450 cm²** : des longueurs en centimètres donnent une aire en centimètres carrés.",
+      "Erreur à éviter : calculer $70 \\times 70$, comme si le tapis était carré. Il faut d'abord trouver la largeur."
+    ],
+    "hint": "Commence par la largeur : que veut dire « la moitié de la longueur » ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les aires : « Calculer l'aire d'un carré ou d'un rectangle »"
+  },
+  {
     "id": "EX-P024-E-01",
     "skill_id": "P024",
     "level": "entrainement",
@@ -110,6 +160,77 @@
     ],
     "hint": "Quelle formule donne l'aire d'un rectangle ? Inès l'a-t-elle utilisée ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les aires : « Calculer l'aire d'un carré ou d'un rectangle »"
+  },
+  {
+    "id": "EX-P024-E-03",
+    "skill_id": "P024",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le sol d'un garage rectangulaire a une aire de 42 m². Le garage mesure 7 m de long.\n\nQuelle est sa largeur ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "35 m",
+        "misconception": "L'élève soustrait la longueur à l'aire, 42 − 7 = 35, comme si l'aire était une somme de longueurs."
+      },
+      {
+        "key": "b",
+        "text": "6 m",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "14 m",
+        "misconception": "L'élève traite 42 comme un périmètre : il prend la moitié, 21, puis retire la longueur, 21 − 7 = 14. C'est la méthode du demi-périmètre, pas celle de l'aire."
+      },
+      {
+        "key": "d",
+        "text": "294 m",
+        "misconception": "L'élève multiplie l'aire par la longueur, $42 \\times 7 = 294$, au lieu de chercher le nombre qui, multiplié par 7, donne 42."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Pour un rectangle, $A = L \\times l$ : 7 multiplié par la largeur doit donner 42.",
+      "Dans la table de 7 : $7 \\times 6 = 42$. On l'obtient par la division $42 \\div 7 = 6$. La largeur est **6 m**, réponse b.",
+      "Vérification avec la formule : un rectangle de 7 m sur 6 m a une aire de 42 m². 14 m serait la largeur si 42 m était le tour du garage : l'aire n'est pas le périmètre."
+    ],
+    "hint": "Quel nombre, multiplié par 7, donne 42 ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les aires : « Connaître la formule de l'aire d'un carré ou d'un rectangle »"
+  },
+  {
+    "id": "EX-P024-E-04",
+    "skill_id": "P024",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une étagère rectangulaire mesure 2 m de long et 40 cm de large.\n\nQuelle est l'aire du dessus de l'étagère, en cm² ?",
+    "image": null,
+    "answer": {
+      "value": 8000,
+      "unit": "cm²",
+      "accepted": [
+        "8 000 cm²",
+        "8000 cm²",
+        "8 000 cm2",
+        "8000 cm2",
+        "8 000"
+      ]
+    },
+    "solution_steps": [
+      "Les deux longueurs ne sont pas dans la même unité : avant d'utiliser la formule, on convertit. 1 m = 100 cm, donc 2 m = 200 cm.",
+      "$A = L \\times l = 200 \\times 40 = 8\\,000$.",
+      "L'aire du dessus de l'étagère est **8 000 cm²**.",
+      "Sans conversion, on écrirait $2 \\times 40 = 80$ : ce calcul mélange des mètres et des centimètres. 80 cm² serait l'aire d'une bande de 2 cm sur 40 cm."
+    ],
+    "hint": "La longueur et la largeur sont-elles dans la même unité ?",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, classe de 6e, Les aires : « Calculer l'aire d'un carré ou d'un rectangle »"
   },
@@ -176,5 +297,56 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, classe de 6e, Les aires : « Calculer l'aire d'un carré ou d'un rectangle »"
+  },
+  {
+    "id": "EX-P024-M-03",
+    "skill_id": "P024",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Nina et son frère comparent leurs chambres. Celle de Nina est un rectangle de 4,5 m sur 3 m. Celle de son frère est un rectangle de 4 m sur 3,5 m.\n\nCalcule d'abord l'aire de chaque chambre. De combien de m² la chambre du frère de Nina est-elle plus grande ?",
+    "image": null,
+    "answer": {
+      "value": 0.5,
+      "unit": "m²",
+      "accepted": [
+        "0,5 m²",
+        "0,5 m2",
+        "0,50",
+        "0,50 m²",
+        "0,5 mètre carré",
+        "0,5m²"
+      ]
+    },
+    "solution_steps": [
+      "Chambre de Nina : $A = L \\times l = 4{,}5 \\times 3 = 13{,}5$, soit 13,5 m². On calcule $45 \\times 3 = 135$, puis on place la virgule.",
+      "Chambre de son frère : $A = L \\times l = 4 \\times 3{,}5 = 14$, soit 14 m².",
+      "Écart : $14 - 13{,}5 = 0{,}5$ ; on pose $14{,}0 - 13{,}5$ en alignant les virgules. La chambre du frère est plus grande de **0,5 m²**.",
+      "Piège : comparer les tours. $4{,}5 + 3 + 4{,}5 + 3 = 15$ et $4 + 3{,}5 + 4 + 3{,}5 = 15$ : les deux chambres ont le même périmètre, 15 m, et pourtant pas la même aire. Pour comparer la place au sol, on compare les aires."
+    ],
+    "hint": "Pour comparer la place au sol de deux chambres, faut-il leurs aires ou leurs périmètres ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les aires : « Calculer l'aire d'un carré ou d'un rectangle »"
+  },
+  {
+    "id": "EX-P024-M-04",
+    "skill_id": "P024",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Rayan affirme : « Si on double la longueur et la largeur d'un rectangle, son aire double. »\n\nRayan a-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On essaie avec un rectangle de 3 cm sur 2 cm : $A = 3 \\times 2 = 6$, soit 6 cm².",
+      "On double les deux dimensions : 6 cm sur 4 cm. $A = 6 \\times 4 = 24$, soit 24 cm². Le double de 6 cm² serait 12 cm².",
+      "Pourquoi : le grand rectangle se découpe en 4 rectangles de 3 cm sur 2 cm, 2 rangées de 2. Son aire est 4 fois plus grande.",
+      "Rayan a **tort** : quand on double la longueur et la largeur, l'aire est multipliée par 4."
+    ],
+    "hint": "Dessine un petit rectangle, puis le rectangle aux dimensions doublées, et compare leurs aires.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Les aires : « Connaître la formule de l'aire d'un carré ou d'un rectangle »"
   }
 ]

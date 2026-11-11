@@ -70,6 +70,56 @@
     "programme_ref": "Cycle 3, 6e, les longueurs : « Inversement, l'élève sait convertir dans une unité donnée une longueur exprimée en mètre. »"
   },
   {
+    "id": "EX-P021-D-03",
+    "skill_id": "P021",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Hecto- veut dire cent : 1 hm = 100 m.\n\nCombien de centimètres y a-t-il dans 1 hm ?",
+    "image": null,
+    "answer": {
+      "value": 10000,
+      "unit": "cm",
+      "accepted": [
+        "10 000 cm",
+        "10000 cm",
+        "10 000",
+        "10 000 centimètres",
+        "10000cm"
+      ]
+    },
+    "solution_steps": [
+      "1 hm = 100 m : un hectomètre, ce sont 100 mètres.",
+      "Centi- veut dire un centième : 1 cm est un centième de mètre, il faut 100 cm pour faire 1 m.",
+      "Pour 100 m, il faut 100 fois 100 cm : $100 \\times 100 = 10\\,000$.",
+      "Il y a **10 000 cm** dans 1 hm. Erreur à éviter : répondre 200 cm en ajoutant 100 et 100, ou 1 000 cm en ajoutant un seul zéro. Chaque mètre compte 100 cm, et il y a 100 mètres."
+    ],
+    "hint": "Combien de mètres dans 1 hm ? Et combien de centimètres dans chacun de ces mètres ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, les longueurs : « L'élève connaît les significations des préfixes allant du kilo- au milli-, ainsi que les relations entre le mètre, ses multiples et ses sous-multiples, et fait le lien avec les unités de numération du système décimal. »"
+  },
+  {
+    "id": "EX-P021-D-04",
+    "skill_id": "P021",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Une ficelle mesure 0,8 m. Paul dit : « Elle mesure 8 dm, car déci- veut dire un dixième. »\n\nPaul a-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Déci- veut dire un dixième : 1 dm est un dixième de mètre, il faut 10 dm pour faire 1 m.",
+      "0,8 m, ce sont 8 dixièmes de mètre, donc 8 décimètres. Par le calcul : on passe à une unité 10 fois plus petite, le nombre devient 10 fois plus grand, $0{,}8 \\times 10 = 8$.",
+      "Contrôle : 1 dm = 10 cm, donc 8 dm = 80 cm, un peu moins d'un mètre, comme 0,8 m.",
+      "Paul a **raison** : 0,8 m = 8 dm."
+    ],
+    "hint": "Combien de décimètres faut-il pour faire 1 m ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, les longueurs : « L'élève connaît les significations des préfixes allant du kilo- au milli-, ainsi que les relations entre le mètre, ses multiples et ses sous-multiples, et fait le lien avec les unités de numération du système décimal. »"
+  },
+  {
     "id": "EX-P021-E-01",
     "skill_id": "P021",
     "level": "entrainement",
@@ -114,6 +164,77 @@
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e, les longueurs : « Inversement, l'élève sait convertir dans une unité donnée une longueur exprimée en mètre. »"
+  },
+  {
+    "id": "EX-P021-E-03",
+    "skill_id": "P021",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Un clou mesure 0,035 m.\n\nQuelle longueur est égale à celle du clou ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "35 mm",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "3,5 mm",
+        "misconception": "L'élève multiplie par 100, comme si 1 m valait 100 mm. Or 1 m = 1 000 mm. Un clou de 3,5 mm serait plus petit qu'un grain de riz."
+      },
+      {
+        "key": "c",
+        "text": "35 cm",
+        "misconception": "L'élève multiplie par 1 000, comme pour les millimètres, mais écrit des centimètres. Or 1 m = 100 cm : 35 cm, ce sont 0,35 m, dix fois trop."
+      },
+      {
+        "key": "d",
+        "text": "3,5 dm",
+        "misconception": "L'élève multiplie par 100, comme pour les centimètres, mais écrit des décimètres. Or 1 m = 10 dm : 3,5 dm, ce sont 0,35 m, dix fois trop."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Dans 0,035 m, le chiffre 0 des dixièmes compte des dixièmes de mètre (des décimètres), le chiffre 3 des centièmes de mètre (des centimètres) et le chiffre 5 des millièmes de mètre (des millimètres).",
+      "Milli- veut dire un millième : 1 m = 1 000 mm, donc $0{,}035 \\times 1\\,000 = 35$ : 0,035 m = 35 mm. La proposition a est juste.",
+      "On contrôle les autres : 0,035 m = 3,5 cm, car $0{,}035 \\times 100 = 3{,}5$, et non 35 cm ; 0,035 m = 0,35 dm, car $0{,}035 \\times 10 = 0{,}35$, et non 3,5 dm ; 3,5 mm est dix fois trop petit.",
+      "Le clou mesure **35 mm**, soit 3,5 cm : c'est vraisemblable. Réponse a."
+    ],
+    "hint": "Écris 0,035 m dans chaque unité proposée, puis compare.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, les longueurs : « Inversement, l'élève sait convertir dans une unité donnée une longueur exprimée en mètre. »"
+  },
+  {
+    "id": "EX-P021-E-04",
+    "skill_id": "P021",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le parcours d'une course à pied mesure 3 km et 28 m.\n\nÉcris cette longueur en kilomètres, avec un nombre décimal.",
+    "image": null,
+    "answer": {
+      "value": 3.028,
+      "unit": "km",
+      "accepted": [
+        "3,028 km",
+        "3,028",
+        "3,028km",
+        "3,028 kilomètres"
+      ]
+    },
+    "solution_steps": [
+      "On écrit d'abord tout en mètres, où le nombre est entier : 1 km = 1 000 m, donc 3 km = 3 000 m, et 3 km et 28 m font 3 028 m.",
+      "On passe aux kilomètres, unité 1 000 fois plus grande : $3\\,028 \\div 1\\,000 = 3{,}028$.",
+      "Vérification par les rangs : 1 m est un millième de kilomètre. 28 m, ce sont 28 millièmes de kilomètre : 0 dixième, 2 centièmes et 8 millièmes. Le 0 des dixièmes est indispensable.",
+      "Le parcours mesure **3,028 km**. Erreur à éviter : écrire 3,28 km. 3,28 km, ce sont 3 280 m, et non 3 028 m."
+    ],
+    "hint": "Écris d'abord la longueur en mètres.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, les longueurs : « L'élève sait convertir en mètre une longueur donnée dans une autre unité, multiple ou sous-multiple du mètre. »"
   },
   {
     "id": "EX-P021-M-01",
@@ -187,5 +308,76 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e, les longueurs : « L'élève sait convertir en mètre une longueur donnée dans une autre unité, multiple ou sous-multiple du mètre. »"
+  },
+  {
+    "id": "EX-P021-M-03",
+    "skill_id": "P021",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Hugo habite à 650 m du collège. Chaque jour de classe, il fait à pied l'aller et le retour. Il va au collège 4 jours par semaine.\n\nCalcule d'abord la distance qu'il parcourt en un jour. Quelle distance parcourt-il à pied en une semaine, en kilomètres ?",
+    "image": null,
+    "answer": {
+      "value": 5.2,
+      "unit": "km",
+      "accepted": [
+        "5,2 km",
+        "5,20",
+        "5,20 km",
+        "5,2 kilomètres",
+        "5,2km"
+      ]
+    },
+    "solution_steps": [
+      "En un jour, Hugo fait un aller et un retour, deux trajets de 650 m : $2 \\times 650 = 1\\,300$, soit 1 300 m.",
+      "En 4 jours : $4 \\times 1\\,300 = 5\\,200$, soit 5 200 m. On reste en mètres pendant les calculs : les nombres sont entiers.",
+      "On convertit à la fin : 1 km = 1 000 m, unité 1 000 fois plus grande, donc $5\\,200 \\div 1\\,000 = 5{,}2$.",
+      "Hugo parcourt **5,2 km** à pied par semaine. Pièges : oublier le retour (on trouverait 2,6 km), ou diviser par 100 au lieu de 1 000 (on trouverait 52 km, plus que la distance d'un marathon)."
+    ],
+    "hint": "Combien de trajets de 650 m fait-il en un jour ? Calcule en mètres, puis convertis à la fin.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, les longueurs : « Résoudre des problèmes impliquant des longueurs »"
+  },
+  {
+    "id": "EX-P021-M-04",
+    "skill_id": "P021",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "On veut que cette égalité soit juste :\n\n$$3{,}8\\text{ km} = 380\\text{ ?}$$\n\nQuelle unité faut-il écrire à la place du point d'interrogation ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "m",
+        "misconception": "L'élève multiplie par 100 comme si 1 km valait 100 m. Or 380 m ne font que 0,38 km, dix fois moins que 3,8 km."
+      },
+      {
+        "key": "b",
+        "text": "hm",
+        "misconception": "L'élève voit qu'on a multiplié par 100 et choisit hecto-, qui veut dire cent. Mais 1 km = 10 hm : 3,8 km = 38 hm, et 380 hm font 38 km."
+      },
+      {
+        "key": "c",
+        "text": "dm",
+        "misconception": "L'élève confond déci- (un dixième) et déca- (dix). 1 dm est un dixième de mètre : 380 dm ne font que 38 m."
+      },
+      {
+        "key": "d",
+        "text": "dam",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On écrit d'abord 3,8 km en mètres : 1 km = 1 000 m, donc $3{,}8 \\times 1\\,000 = 3\\,800$. 3,8 km = 3 800 m.",
+      "380, c'est 3 800 divisé par 10 : il faut une unité 10 fois plus grande que le mètre, pour qu'il en faille 10 fois moins. Déca- veut dire dix : 1 dam = 10 m, et $3\\,800 \\div 10 = 380$.",
+      "Contrôle : 1 km = 100 dam, et $3{,}8 \\times 100 = 380$. L'égalité juste est 3,8 km = 380 dam : réponse d."
+    ],
+    "hint": "Écris d'abord 3,8 km en mètres, puis compare ce nombre à 380.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e, les longueurs : « L'élève connaît les significations des préfixes allant du kilo- au milli-, ainsi que les relations entre le mètre, ses multiples et ses sous-multiples, et fait le lien avec les unités de numération du système décimal. »"
   }
 ]

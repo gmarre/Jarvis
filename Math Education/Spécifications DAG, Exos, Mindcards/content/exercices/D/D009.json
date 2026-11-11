@@ -63,6 +63,68 @@
     "programme_ref": "Cycle 3, 6e : donner la valeur arrondie à l'unité, au dixième ou au centième, d'un nombre décimal."
   },
   {
+    "id": "EX-D009-D-03",
+    "skill_id": "D009",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Arrondis 7,125 au centième.",
+    "image": null,
+    "answer": {
+      "value": 7.13,
+      "accepted": [
+        "7,13"
+      ]
+    },
+    "solution_steps": [
+      "Au centième, on encadre 7,125 entre deux nombres à deux chiffres après la virgule qui se suivent : $7{,}12 < 7{,}125 < 7{,}13$.",
+      "Le milieu entre 7,12 et 7,13 est 7,125 : le nombre est pile au milieu.",
+      "On regarde le chiffre juste après celui des centièmes, le chiffre des millièmes : 5. Avec 5, 6, 7, 8 ou 9, on prend la valeur du dessus ; pile au milieu, on prend donc le dessus, c'est la convention.",
+      "Arrondi au centième : **7,13**. Répondre 7,12, c'est couper le nombre au lieu de l'arrondir."
+    ],
+    "hint": "Quel est le chiffre des millièmes ? Que dit la règle quand c'est un 5 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : donner la valeur arrondie à l'unité, au dixième ou au centième, d'un nombre décimal."
+  },
+  {
+    "id": "EX-D009-D-04",
+    "skill_id": "D009",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Pour arrondir 8,627 au centième, on l'encadre d'abord entre deux nombres.\n\nEntre lesquels ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "8,62 et 8,63",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "8,6 et 8,7",
+        "misconception": "L'élève encadre au dixième au lieu du centième : cet encadrement sert à arrondir au dixième."
+      },
+      {
+        "key": "c",
+        "text": "8 et 9",
+        "misconception": "L'élève encadre entre deux entiers : cet encadrement sert à arrondir à l'unité."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Au centième, on encadre le nombre entre deux nombres à **deux** chiffres après la virgule qui se suivent.",
+      "8,627 a 6 dixièmes et 2 centièmes : il est entre 8,62 et 8,63. $8{,}62 < 8{,}627 < 8{,}63$. C'est la proposition a.",
+      "On regarde ensuite le chiffre des millièmes, 7 : 8,627 est après le milieu 8,625, son arrondi au centième est 8,63.",
+      "8,6 et 8,7 servent à arrondir au dixième, 8 et 9 à arrondir à l'unité."
+    ],
+    "hint": "Arrondir au centième : combien de chiffres après la virgule ont les deux nombres de l'encadrement ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : donner la valeur arrondie à l'unité, au dixième ou au centième, d'un nombre décimal."
+  },
+  {
     "id": "EX-D009-E-01",
     "skill_id": "D009",
     "level": "entrainement",
@@ -101,6 +163,69 @@
     ],
     "hint": "Quel est le chiffre des dixièmes de 15,083 ? Et celui qui le suit ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : donner la valeur arrondie à l'unité, au dixième ou au centième, d'un nombre décimal."
+  },
+  {
+    "id": "EX-D009-E-03",
+    "skill_id": "D009",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un nombre a 4 unités, 0 dixième, 9 centièmes et 6 millièmes, et aucun autre chiffre après la virgule.\n\nQuel est son arrondi au centième ?",
+    "image": null,
+    "answer": {
+      "value": 4.1,
+      "accepted": [
+        "4,10",
+        "4,1"
+      ]
+    },
+    "solution_steps": [
+      "On écrit d'abord le nombre : 4 unités, 0 dixième, 9 centièmes, 6 millièmes, c'est 4,096.",
+      "On l'encadre au centième. Le nombre à deux chiffres après la virgule qui suit 4,09 est 4,10 : 9 centièmes et 1 centième font 10 centièmes, soit 1 dixième. Donc $4{,}09 < 4{,}096 < 4{,}10$.",
+      "Le chiffre des millièmes est 6, de 5 à 9 : on prend la valeur du dessus, 4,10.",
+      "L'arrondi au centième est **4,10**, qui s'écrit aussi 4,1. Piège : après 4,09 ne vient pas « 4,010 », qui est d'ailleurs plus petit que 4,096."
+    ],
+    "hint": "Écris d'abord le nombre avec sa virgule. Quel nombre à deux chiffres après la virgule vient juste après 4,09 ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : donner la valeur arrondie à l'unité, au dixième ou au centième, d'un nombre décimal."
+  },
+  {
+    "id": "EX-D009-E-04",
+    "skill_id": "D009",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Un seul de ces nombres n'a pas le même arrondi au dixième que les deux autres.\n\nLequel ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "4,83",
+        "misconception": "L'élève coupe les nombres après le chiffre des dixièmes, ou prend la valeur du dessous quand le nombre est pile au milieu : il trouve 4,8 pour 4,83, et 4,7 pour les deux autres. Couper n'est pas arrondir, et pile au milieu on prend le dessus : 4,75 s'arrondit à 4,8."
+      },
+      {
+        "key": "b",
+        "text": "4,75",
+        "misconception": "L'élève met 4,75 à part parce qu'il est pile au milieu entre 4,7 et 4,8, comme si un tel nombre ne s'arrondissait pas comme les autres. Pile au milieu, on prend le dessus : 4,75 s'arrondit à 4,8, comme 4,83."
+      },
+      {
+        "key": "c",
+        "text": "4,74",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On arrondit chaque nombre au dixième, en regardant le chiffre des centièmes.",
+      "4,83 : $4{,}8 < 4{,}83 < 4{,}9$, 3 centièmes, on prend le dessous : 4,8. 4,75 : $4{,}7 < 4{,}75 < 4{,}8$, 5 centièmes, pile au milieu, on prend le dessus : 4,8.",
+      "4,74 : $4{,}7 < 4{,}74 < 4{,}8$, 4 centièmes, on prend le dessous : 4,7.",
+      "4,83 et 4,75 ont pour arrondi 4,8 ; seul 4,74 a pour arrondi 4,7. La bonne réponse est c."
+    ],
+    "hint": "Arrondis les trois nombres au dixième un par un, puis compare.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e : donner la valeur arrondie à l'unité, au dixième ou au centième, d'un nombre décimal."
   },
@@ -166,6 +291,55 @@
     ],
     "hint": "Teste chaque proposition : encadre-la au dixième et regarde le chiffre des centièmes.",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : donner la valeur arrondie à l'unité, au dixième ou au centième, d'un nombre décimal."
+  },
+  {
+    "id": "EX-D009-M-03",
+    "skill_id": "D009",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au concours d'avions en papier du club de sciences, l'avion de Mila fait trois vols : 3,148 m, puis 3,184 m, puis 3,09 m. Le jury note seulement son plus long vol, arrondi au centième de mètre.\n\nQuelle longueur le jury note-t-il ?",
+    "image": null,
+    "answer": {
+      "value": 3.18,
+      "unit": "m",
+      "accepted": [
+        "3,18 m"
+      ]
+    },
+    "solution_steps": [
+      "Cherche d'abord le plus long vol. Les trois longueurs ont 3 unités ; on compare les dixièmes : 1 dixième pour 3,148 et 3,184, 0 dixième pour 3,09, qui est le plus court.",
+      "Entre 3,148 et 3,184, on compare les centièmes : 4 contre 8. Le plus long vol est 3,184 m, le deuxième.",
+      "On arrondit 3,184 au centième : $3{,}18 < 3{,}184 < 3{,}19$, et le chiffre des millièmes est 4, de 0 à 4 : on prend la valeur du dessous.",
+      "Le jury note **3,18 m**. Arrondir le premier vol donnerait 3,15 m : ce n'est pas le plus long."
+    ],
+    "hint": "Quel est le plus long des trois vols ? Arrondis ensuite cette longueur.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, 6e : donner la valeur arrondie à l'unité, au dixième ou au centième, d'un nombre décimal."
+  },
+  {
+    "id": "EX-D009-M-04",
+    "skill_id": "D009",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Quel est le plus grand nombre à trois chiffres après la virgule dont l'arrondi au centième est 2,40 ?",
+    "image": null,
+    "answer": {
+      "value": 2.404,
+      "accepted": [
+        "2,404"
+      ]
+    },
+    "solution_steps": [
+      "Un nombre a pour arrondi au centième 2,40 s'il est plus proche de 2,40 que de 2,39 et de 2,41, ou pile au milieu entre 2,39 et 2,40.",
+      "Au-dessus de 2,40, le milieu entre 2,40 et 2,41 est 2,405 : il s'arrondit à la valeur du dessus, 2,41. Il ne convient pas.",
+      "Les nombres à trois chiffres après la virgule entre 2,400 et 2,405 sont 2,401 ; 2,402 ; 2,403 ; 2,404 : leur chiffre des millièmes va de 1 à 4, ils s'arrondissent à 2,40.",
+      "Le plus grand est **2,404**."
+    ],
+    "hint": "Quel nombre est pile au milieu entre 2,40 et 2,41 ? De quel côté s'arrondit-il ?",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, 6e : donner la valeur arrondie à l'unité, au dixième ou au centième, d'un nombre décimal."
   }
