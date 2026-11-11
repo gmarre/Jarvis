@@ -37,7 +37,7 @@
 |---|---|---|---|
 | 3e | 43 | 258 | **258 en ligne (11/11)** |
 | 6e | 28 | 125 (42 déjà faits) | **167 en ligne (11/11), 6e complète** |
-| 4e | 54 | 324 | 0 |
+| 4e | 54 | 324 | 7 lots en rédaction (11/11) |
 | 5e | 75 | 450 | 0 |
 | Primaire (CP à CM2) | 131 | 771 | après le collège |
 
