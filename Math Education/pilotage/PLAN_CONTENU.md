@@ -83,7 +83,7 @@
 
 ## Phase 3 : puis
 
-- [ ] A8 : « Voir autrement » sur les 79 leçons (6 faites, domaine C ; 11/11 : lot 2, domaines E et F, 13 cartes, en rédaction dans `_travail/A8_pedagogies/lot2_EF/`)
+- [ ] A8 : « Voir autrement » sur les 79 leçons (19 faites, 172 explications en ligne : C ; 11/11 lot 2, E et F, 121 explications, 1,8 % et 1,5 % de bloquantes avant relecture, étiquette méthode sur 80 exercices et 65 défis ; reste 60 leçons : A, B, D, G, J, K, L, P)
 - [ ] A11 : un devoir blanc par chapitre (barème, corrigé)
 - [ ] A12 : banque d'exercices tirés des annales 2018 à 2026
 - [ ] Go : « Cherche d'abord » avant la leçon, séances mélangées
@@ -94,7 +94,7 @@ En parallèle, à son rythme : le lycée (`PLAN_LYCEE.md`), puis l'épreuve anti
 
 ## Journal
 
-- 11/11/2026 : 0044 et 0045 collées ; « Voir autrement » (51 explications) et 6 sujets en ligne ; 3e complète, 2 302 exercices en ligne (A et G comparés en ligne : 8 184 saisies identiques) ; annales réputées autorisées, 8 examens blancs 2027 tirés d'annales relus et en ligne (14 sujets) ; 6e complète en ligne (2 427 exercices).
+- 11/11/2026 : 0044 et 0045 collées ; « Voir autrement » (51 explications) et 6 sujets en ligne ; 3e complète, 2 302 exercices en ligne (A et G comparés en ligne : 8 184 saisies identiques) ; annales réputées autorisées, 8 examens blancs 2027 tirés d'annales relus et en ligne (14 sujets) ; 6e complète en ligne (2 427 exercices) ; « Voir autrement » en E et F (172 explications en ligne sur 19 leçons).
 - 10/11/2026 : plan validé. Application installée sur le téléphone.
 - 10/11/2026 (soir) : lots F, J et mixte de 3e en ligne (2 194 exercices) ; pilote « Voir autrement » et 4 sujets type brevet fusionnés, en attente de 0044 et 0045 ; code des annales fait ; lots A, G1, G2 en rédaction.
 - 10/11/2026 : lot pilote A10 en ligne (2 044 exercices publiés). Trois lots de 3e en rédaction. Migration 0044 et verso « Voir autrement » codés. Lettre au ministère prête. Brevets 2027 et 2028 : ancien programme.
