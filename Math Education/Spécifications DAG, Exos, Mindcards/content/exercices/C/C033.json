@@ -62,6 +62,75 @@
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Nombres rationnels : « Résoudre des problèmes avec des additions et soustractions de fractions. »"
   },
   {
+    "id": "EX-C033-D-03",
+    "skill_id": "C033",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Dans la playlist de Nina, chaque chanson a un seul style : $\\frac{4}{15}$ des chansons sont du rap et $\\frac{1}{2}$ de la pop.\n\nQuelle fraction des chansons est du rap ou de la pop ? Écris-la sous la forme numérateur/dénominateur.",
+    "image": null,
+    "answer": {
+      "value": "23/30",
+      "accepted": [
+        "23 / 30",
+        "46/60",
+        "69/90",
+        "vingt-trois trentièmes"
+      ]
+    },
+    "solution_steps": [
+      "Le rap et la pop sont deux parts de la même playlist, sans chanson commune : on les additionne, $\\frac{4}{15} + \\frac{1}{2}$.",
+      "Un multiple commun à 15 et à 2 est 30 : $\\frac{4}{15} = \\frac{8}{30}$ et $\\frac{1}{2} = \\frac{15}{30}$.",
+      "$\\frac{8}{30} + \\frac{15}{30} = \\frac{23}{30}$ des chansons sont du rap ou de la pop.",
+      "Les autres styles forment le reste : $\\frac{30}{30} - \\frac{23}{30} = \\frac{7}{30}$ de la playlist."
+    ],
+    "hint": "Écris les deux parts en trentièmes.",
+    "estimated_duration_s": 75,
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Nombres rationnels : « Résoudre des problèmes avec des additions et soustractions de fractions. »",
+    "review_status": "relu_agent"
+  },
+  {
+    "id": "EX-C033-D-04",
+    "skill_id": "C033",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sur un mur de la classe, les affiches occupent $\\frac{4}{7}$ de la surface et le tableau $\\frac{1}{4}$.\n\nDe quelle fraction du mur la part des affiches dépasse-t-elle celle du tableau ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{9}{28}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{23}{28}$",
+        "misconception": "L'élève additionne les deux parts au lieu de les soustraire : $\\frac{16}{28} + \\frac{7}{28} = \\frac{23}{28}$. C'est la part du mur couverte par les affiches et le tableau ensemble."
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{3}{28}$",
+        "misconception": "L'élève prend bien le dénominateur commun 28, mais soustrait les numérateurs de départ sans les multiplier : $4 - 1 = 3$."
+      },
+      {
+        "key": "d",
+        "text": "$\\frac{5}{28}$",
+        "misconception": "L'élève calcule la part du mur qui reste libre : $1 - \\frac{23}{28} = \\frac{5}{28}$. La question ne demande pas ce qui reste, mais de combien la part des affiches dépasse celle du tableau."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "« Dépasser de » : on calcule la différence des deux parts, $\\frac{4}{7} - \\frac{1}{4}$.",
+      "Un multiple commun à 7 et à 4 est 28 : $\\frac{4}{7} = \\frac{16}{28}$ et $\\frac{1}{4} = \\frac{7}{28}$.",
+      "$\\frac{16}{28} - \\frac{7}{28} = \\frac{9}{28}$ : les affiches occupent $\\frac{9}{28}$ du mur de plus que le tableau (proposition a)."
+    ],
+    "hint": "Écris les deux parts avec un même dénominateur.",
+    "estimated_duration_s": 75,
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Nombres rationnels : « Résoudre des problèmes avec des additions et soustractions de fractions. »",
+    "review_status": "relu_agent"
+  },
+  {
     "id": "EX-C033-E-01",
     "skill_id": "C033",
     "level": "entrainement",
@@ -105,6 +174,54 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Nombres rationnels : « Résoudre des problèmes avec des additions et soustractions de fractions. »"
+  },
+  {
+    "id": "EX-C033-E-03",
+    "skill_id": "C033",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Clara assemble un puzzle. Samedi, elle place $\\frac{3}{7}$ des pièces, dimanche $\\frac{1}{3}$ des pièces et lundi $\\frac{1}{6}$ des pièces.\n\nVrai ou faux : lundi soir, toutes les pièces du puzzle sont placées.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Les trois parts sont des fractions du même puzzle : on les additionne, $\\frac{3}{7} + \\frac{1}{3} + \\frac{1}{6}$.",
+      "Un multiple commun à 7, 3 et 6 est 42 : $\\frac{3}{7} = \\frac{18}{42}$, $\\frac{1}{3} = \\frac{14}{42}$ et $\\frac{1}{6} = \\frac{7}{42}$.",
+      "$\\frac{18}{42} + \\frac{14}{42} + \\frac{7}{42} = \\frac{39}{42}$. Le puzzle entier vaut $\\frac{42}{42}$ : il reste $\\frac{3}{42}$ des pièces à placer.",
+      "L'affirmation est **fausse** : le puzzle n'est pas terminé, même s'il en manque peu."
+    ],
+    "hint": "Le puzzle entier vaut 1. Calcule la part des pièces placées en trois jours.",
+    "estimated_duration_s": 100,
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Nombres rationnels : « Résoudre des problèmes avec des additions et soustractions de fractions. »",
+    "review_status": "relu_agent"
+  },
+  {
+    "id": "EX-C033-E-04",
+    "skill_id": "C033",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Dans une classe, $\\frac{5}{8}$ des élèves sont des filles. Les garçons qui portent des lunettes représentent $\\frac{1}{6}$ de la classe.\n\nQuelle fraction de la classe représentent les garçons sans lunettes ? Écris-la sous la forme numérateur/dénominateur.",
+    "image": null,
+    "answer": {
+      "value": "5/24",
+      "accepted": [
+        "5 / 24",
+        "10/48",
+        "15/72",
+        "cinq vingt-quatrièmes"
+      ]
+    },
+    "solution_steps": [
+      "La classe entière vaut 1. Les garçons sont les élèves qui ne sont pas des filles : $1 - \\frac{5}{8} = \\frac{8}{8} - \\frac{5}{8} = \\frac{3}{8}$ de la classe.",
+      "Parmi eux, ceux qui portent des lunettes représentent $\\frac{1}{6}$ de la classe. Les garçons sans lunettes représentent donc $\\frac{3}{8} - \\frac{1}{6}$ de la classe.",
+      "Un multiple commun à 8 et à 6 est 24 : $\\frac{3}{8} = \\frac{9}{24}$ et $\\frac{1}{6} = \\frac{4}{24}$, donc $\\frac{9}{24} - \\frac{4}{24} = \\frac{5}{24}$ de la classe.",
+      "Erreur à éviter : calculer $\\frac{5}{8} - \\frac{1}{6} = \\frac{15}{24} - \\frac{4}{24} = \\frac{11}{24}$, c'est-à-dire retirer les garçons à lunettes des filles."
+    ],
+    "hint": "Calcule d'abord la part des garçons dans la classe.",
+    "estimated_duration_s": 120,
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Nombres rationnels : « Résoudre des problèmes avec des additions et soustractions de fractions. »",
+    "review_status": "relu_agent"
   },
   {
     "id": "EX-C033-M-01",
@@ -176,5 +293,75 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Nombres rationnels : « Résoudre des problèmes avec des additions et soustractions de fractions. »"
+  },
+  {
+    "id": "EX-C033-M-03",
+    "skill_id": "C033",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Le matin, la batterie de la tablette d'Ethan est chargée aux $\\frac{9}{10}$. Dans la journée, il utilise l'équivalent de $\\frac{5}{6}$ d'une charge complète, puis il recharge la tablette de $\\frac{1}{2}$ charge complète avant de se coucher.\n\nCalcule d'abord ce qu'il reste avant la recharge. À quelle fraction d'une charge complète la batterie est-elle chargée au coucher ? Écris ta réponse sous la forme numérateur/dénominateur.",
+    "image": null,
+    "answer": {
+      "value": "17/30",
+      "accepted": [
+        "17 / 30",
+        "34/60",
+        "51/90",
+        "dix-sept trentièmes"
+      ]
+    },
+    "solution_steps": [
+      "Toutes les fractions sont des parts d'une même charge complète, qui vaut 1.",
+      "Avant la recharge : $\\frac{9}{10} - \\frac{5}{6}$. Un multiple commun à 10 et à 6 est 30 : $\\frac{9}{10} = \\frac{27}{30}$ et $\\frac{5}{6} = \\frac{25}{30}$, il reste $\\frac{2}{30}$ d'une charge.",
+      "Après la recharge : $\\frac{2}{30} + \\frac{1}{2}$, et $\\frac{1}{2} = \\frac{15}{30}$, donc $\\frac{2}{30} + \\frac{15}{30} = \\frac{17}{30}$.",
+      "Au coucher, la batterie est chargée aux $\\frac{17}{30}$. Erreur à éviter : retirer la recharge au lieu de l'ajouter ; c'est impossible ici, car il ne reste que $\\frac{2}{30}$ d'une charge, moins que $\\frac{15}{30}$."
+    ],
+    "hint": "Une charge complète vaut 1 : écris les parts avec un même dénominateur.",
+    "estimated_duration_s": 180,
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Nombres rationnels : « Résoudre des problèmes avec des additions et soustractions de fractions. »",
+    "review_status": "relu_agent"
+  },
+  {
+    "id": "EX-C033-M-04",
+    "skill_id": "C033",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Dans l'album de vignettes de Maël, chaque vignette a un seul thème : $\\frac{3}{10}$ des vignettes montrent des joueurs, $\\frac{1}{3}$ des stades, et toutes les autres des maillots.\n\nQuel thème a le plus de vignettes dans l'album ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "les joueurs",
+        "misconception": "L'élève compare les numérateurs, 3 contre 1, et oublie la part des maillots. En trentièmes, $\\frac{3}{10} = \\frac{9}{30}$ est même plus petit que $\\frac{1}{3} = \\frac{10}{30}$."
+      },
+      {
+        "key": "b",
+        "text": "les maillots",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "les stades",
+        "misconception": "L'élève compare bien les deux parts de l'énoncé, $\\frac{1}{3} = \\frac{10}{30}$ et $\\frac{3}{10} = \\frac{9}{30}$, mais oublie de calculer la part des maillots."
+      },
+      {
+        "key": "d",
+        "text": "On ne peut pas savoir : la part des maillots n'est pas donnée",
+        "misconception": "L'élève oublie que l'album entier vaut 1 : la part des maillots se calcule, c'est ce qui reste."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "L'album entier vaut 1. Joueurs et stades ensemble : $\\frac{3}{10} + \\frac{1}{3} = \\frac{9}{30} + \\frac{10}{30} = \\frac{19}{30}$ des vignettes.",
+      "Les maillots sont le reste : $\\frac{30}{30} - \\frac{19}{30} = \\frac{11}{30}$ des vignettes.",
+      "En trentièmes, les parts sont 9 (joueurs), 10 (stades) et 11 (maillots) : ce sont **les maillots** qui ont le plus de vignettes (proposition b).",
+      "Contrôle : $\\frac{9}{30} + \\frac{10}{30} + \\frac{11}{30} = \\frac{30}{30}$, l'album entier."
+    ],
+    "hint": "L'album entier vaut 1 : écris les trois parts avec un même dénominateur.",
+    "estimated_duration_s": 150,
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Nombres rationnels : « Résoudre des problèmes avec des additions et soustractions de fractions. »",
+    "review_status": "relu_agent"
   }
 ]
