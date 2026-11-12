@@ -63,6 +63,59 @@
     "programme_ref": "Cycle 4, 5e : découvrir la notion de puissance d'un nombre et sa notation dans le cas du carré et du cube."
   },
   {
+    "id": "EX-A029-D-03",
+    "skill_id": "A029",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Nina affirme : « 5² est plus grand que 3³, car 5 est plus grand que 3. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "5² est le carré de 5 : 5² = 5 × 5 = 25.",
+      "3³ est le cube de 3 : 3³ = 3 × 3 × 3 = 9 × 3 = 27.",
+      "27 est plus grand que 25 : c'est 3³ le plus grand. Nina a **tort**.",
+      "Piège : ne regarder que les nombres 5 et 3 et oublier les exposants. L'exposant compte les facteurs : 3³ en a trois, 5² n'en a que deux. En multipliant par l'exposant (5 × 2 = 10 et 3 × 3 = 9), on donnerait à tort raison à Nina."
+    ],
+    "hint": "Calcule les deux nombres avant de les comparer.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : découvrir la notion de puissance d'un nombre et sa notation dans le cas du carré et du cube."
+  },
+  {
+    "id": "EX-A029-D-04",
+    "skill_id": "A029",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un dé en bois a la forme d'un cube de 14 mm d'arête.\n\nQuel est son volume, en mm³ ?",
+    "image": null,
+    "answer": {
+      "value": 2744,
+      "unit": "mm³",
+      "accepted": [
+        "2 744",
+        "2744 mm³",
+        "2 744 mm³",
+        "2744 mm3",
+        "2 744 mm3",
+        "2744 mm^3",
+        "2 744 millimètres cubes",
+        "2744 millimètres cubes"
+      ]
+    },
+    "solution_steps": [
+      "Le volume d'un cube est le cube de son arête : 14³ = 14 × 14 × 14, en mm³.",
+      "14 × 14 = 196, puis 196 × 14 = 196 × 10 + 196 × 4 = 1 960 + 784 = 2 744.",
+      "Le volume du dé est 2 744 mm³.",
+      "Erreur à éviter : répondre 42, en multipliant l'arête par l'exposant 3 ; ou répondre 196, qui est 14², l'aire d'une face en mm², pas le volume."
+    ],
+    "hint": "Combien de facteurs égaux à 14 faut-il multiplier pour obtenir le volume ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : découvrir la notion de puissance d'un nombre et sa notation dans le cas du carré et du cube."
+  },
+  {
     "id": "EX-A029-E-01",
     "skill_id": "A029",
     "level": "entrainement",
@@ -128,6 +181,74 @@
     "programme_ref": "Cycle 4, 5e : découvrir la notion de puissance d'un nombre et sa notation dans le cas du carré et du cube."
   },
   {
+    "id": "EX-A029-E-03",
+    "skill_id": "A029",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Un carré de 1 m de côté a une aire de 1 m².\n\nCombien de cm² cette aire représente-t-elle ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "10 000 cm²",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "100 cm²",
+        "misconception": "L'élève convertit le côté (1 m = 100 cm) mais oublie de prendre le carré : un carré de 100 cm de côté a une aire de 100 × 100 cm²."
+      },
+      {
+        "key": "c",
+        "text": "200 cm²",
+        "misconception": "L'élève multiplie 100 par l'exposant 2, au lieu de multiplier 100 par lui-même."
+      },
+      {
+        "key": "d",
+        "text": "1 000 cm²",
+        "misconception": "L'élève reprend « mille » des unités de volume (1 dm³ = 1 000 cm³) : pour une aire, on multiplie 100 par 100."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "1 m = 100 cm : ce carré a 100 cm de côté.",
+      "Son aire est le carré de son côté : 100² = 100 × 100 = 10 000 cm².",
+      "Donc 1 m² = 10 000 cm². La bonne réponse est a.",
+      "Piège : le carré de 100 n'est pas son double. 100² = 10 000, alors que 100 × 2 = 200."
+    ],
+    "hint": "Écris le côté du carré en centimètres, puis calcule son aire.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e, Puissances, automatismes : connaitre les unités d'aires et de volume."
+  },
+  {
+    "id": "EX-A029-E-04",
+    "skill_id": "A029",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le carré d'un nombre entier positif est 361.\n\nQuel est le cube de ce nombre entier ?",
+    "image": null,
+    "answer": {
+      "value": 6859,
+      "accepted": [
+        "6 859"
+      ]
+    },
+    "solution_steps": [
+      "On cherche d'abord l'entier dont le carré est 361. 20 × 20 = 400, trop grand ; 19 × 19 = 361. L'entier est 19.",
+      "Son cube est 19³ = 19 × 19 × 19 = 361 × 19.",
+      "361 × 19 = 361 × 10 + 361 × 9 = 3 610 + 3 249 = 6 859.",
+      "Le cube de ce nombre est **6 859**.",
+      "Erreur à éviter : répondre 1 083, en prenant le triple de 361 : le cube de 19 n'est pas 3 fois son carré, mais 19 fois son carré."
+    ],
+    "hint": "Retrouve d'abord l'entier : quel nombre, multiplié par lui-même, donne 361 ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : découvrir la notion de puissance d'un nombre et sa notation dans le cas du carré et du cube."
+  },
+  {
     "id": "EX-A029-M-01",
     "skill_id": "A029",
     "level": "maitrise",
@@ -168,5 +289,52 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 5e : savoir écrire un nombre sous la forme d'une puissance 2 ou 3."
+  },
+  {
+    "id": "EX-A029-M-03",
+    "skill_id": "A029",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "En SVT, l'aquarium de la classe a la forme d'un cube de 40 cm d'arête, mesurée à l'intérieur. Pour le remplir, Noah utilise un seau qui contient 4 000 cm³ d'eau.\n\nCalcule d'abord le volume de l'aquarium, en cm³. Combien de seaux pleins faut-il pour le remplir entièrement ?",
+    "image": null,
+    "answer": {
+      "value": 16,
+      "accepted": [
+        "16 seaux",
+        "seize",
+        "seize seaux"
+      ]
+    },
+    "solution_steps": [
+      "Le volume d'un cube est le cube de son arête : 40³ = 40 × 40 × 40.",
+      "40 × 40 = 1 600, puis 1 600 × 40 = 64 000. L'aquarium contient 64 000 cm³.",
+      "Combien de fois 4 000 dans 64 000 ? 64 milliers, c'est 16 fois 4 milliers, car 16 × 4 = 64 : 16 × 4 000 = 64 000. Il faut **16** seaux.",
+      "Piège : prendre 40 × 3 = 120 pour le cube de 40, ou s'arrêter à 40 × 40 = 1 600, qui est l'aire d'une face en cm², pas le volume."
+    ],
+    "hint": "Le volume d'un cube se calcule avec trois facteurs égaux à l'arête.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : découvrir la notion de puissance d'un nombre et sa notation dans le cas du carré et du cube."
+  },
+  {
+    "id": "EX-A029-M-04",
+    "skill_id": "A029",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Malo affirme : « Quand on double l'arête d'un cube, on double son volume. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Prenons un cube de 3 cm d'arête : son volume est 3³ = 3 × 3 × 3 = 27 cm³.",
+      "En doublant l'arête, on obtient 6 cm : le volume devient 6³ = 6 × 6 × 6 = 216 cm³.",
+      "216 = 8 × 27 : le volume est multiplié par 8, pas par 2. Malo a **tort**.",
+      "C'est le cas pour tout cube : chacun des trois facteurs égaux à l'arête est doublé, donc le volume est multiplié par 2 × 2 × 2 = 2³ = 8."
+    ],
+    "hint": "Essaie avec un cube dont tu choisis l'arête, puis avec un cube d'arête double.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : découvrir la notion de puissance d'un nombre et sa notation dans le cas du carré et du cube."
   }
 ]

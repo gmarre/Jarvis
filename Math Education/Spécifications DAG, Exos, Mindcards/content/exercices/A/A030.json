@@ -61,6 +61,72 @@
     "programme_ref": "Cycle 4, 5e : connaitre les carrés des entiers de 0 à 12."
   },
   {
+    "id": "EX-A030-D-03",
+    "skill_id": "A030",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Sans poser de calcul, de combien le carré de 9 dépasse-t-il le carré de 8 ?",
+    "image": null,
+    "answer": {
+      "value": 17,
+      "accepted": [
+        "dix-sept"
+      ]
+    },
+    "solution_steps": [
+      "On connaît par cœur : 9² = 81 et 8² = 64.",
+      "81 − 64 = 17 : le carré de 9 dépasse le carré de 8 de **17**.",
+      "Les deux nombres ne diffèrent que de 1, mais leurs carrés diffèrent de 17.",
+      "Erreur à éviter : répondre 2, en confondant carré et double : 9 × 2 − 8 × 2 = 18 − 16 = 2."
+    ],
+    "hint": "Écris d'abord les deux carrés, puis calcule la différence.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : connaitre les carrés des entiers de 0 à 12."
+  },
+  {
+    "id": "EX-A030-D-04",
+    "skill_id": "A030",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Parmi les entiers de 0 à 12, lesquels sont égaux à leur carré ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "1 seulement",
+        "misconception": "L'élève oublie 0 : 0² = 0 × 0 = 0."
+      },
+      {
+        "key": "b",
+        "text": "0 seulement",
+        "misconception": "L'élève oublie 1 : 1² = 1 × 1 = 1. Il croit que prendre le carré change toujours un nombre non nul."
+      },
+      {
+        "key": "c",
+        "text": "0 et 1",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Aucun",
+        "misconception": "L'élève croit qu'un carré est toujours plus grand que le nombre de départ ; c'est faux pour 0 et 1."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "0² = 0 × 0 = 0 et 1² = 1 × 1 = 1 : ces deux entiers sont égaux à leur carré.",
+      "À partir de 2, le carré est plus grand que l'entier : 2² = 4, 3² = 9, et ainsi de suite jusqu'à 12² = 144.",
+      "La bonne réponse est c."
+    ],
+    "hint": "Compare chaque entier de 0 à 12 à son carré.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : connaitre les carrés des entiers de 0 à 12."
+  },
+  {
     "id": "EX-A030-E-01",
     "skill_id": "A030",
     "level": "entrainement",
@@ -125,6 +191,50 @@
     "programme_ref": "Cycle 4, 5e : connaitre les carrés des entiers de 0 à 12."
   },
   {
+    "id": "EX-A030-E-03",
+    "skill_id": "A030",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Dans la liste des carrés des entiers de 0 à 12, deux carrés qui se suivent ont un écart de 19.\n\nQuel est le plus grand de ces deux carrés ?",
+    "image": null,
+    "answer": {
+      "value": 100,
+      "accepted": [
+        "cent"
+      ]
+    },
+    "solution_steps": [
+      "Liste des carrés : 0 ; 1 ; 4 ; 9 ; 16 ; 25 ; 36 ; 49 ; 64 ; 81 ; 100 ; 121 ; 144.",
+      "Écarts entre deux carrés qui se suivent : 1 ; 3 ; 5 ; 7 ; 9 ; 11 ; 13 ; 15 ; 17 ; 19 ; 21 ; 23.",
+      "L'écart 19 est celui de 81 à 100 : 100 − 81 = 19. Le plus grand des deux carrés est **100**.",
+      "Erreur à éviter : répondre 10, l'entier dont 100 est le carré, alors que la question demande le carré."
+    ],
+    "hint": "Écris la liste des carrés de 0 à 12 et calcule l'écart entre deux voisins.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : connaitre les carrés des entiers de 0 à 12."
+  },
+  {
+    "id": "EX-A030-E-04",
+    "skill_id": "A030",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Rayan affirme : « Parmi les entiers de 0 à 12, si le carré d'un entier se termine par 9, alors cet entier se termine par 3. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Carrés des entiers de 0 à 12 qui se terminent par 9 : 3² = 9 et 7² = 49. Les autres se terminent par 0, 1, 4, 5 ou 6.",
+      "49 se termine par 9, mais 7 ne se termine pas par 3 : c'est un contre-exemple.",
+      "Rayan a **tort** : un seul contre-exemple suffit."
+    ],
+    "hint": "Teste l'affirmation sur chacun des carrés de la liste, pas seulement sur le premier qui vient.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : connaitre les carrés des entiers de 0 à 12."
+  },
+  {
     "id": "EX-A030-M-01",
     "skill_id": "A030",
     "level": "maitrise",
@@ -163,6 +273,71 @@
     ],
     "hint": "Écris les carrés de 0 à 12 et regarde leur dernier chiffre.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : connaitre les carrés des entiers de 0 à 12."
+  },
+  {
+    "id": "EX-A030-M-03",
+    "skill_id": "A030",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au gymnase, le tapis de judo est un carré dont l'aire est 81 m². Avant la compétition, Lucas doit coller une bande adhésive tout autour du tapis.\n\nCherche d'abord la longueur d'un côté du tapis. Quelle longueur de bande lui faut-il, en mètres ?",
+    "image": null,
+    "answer": {
+      "value": 36,
+      "unit": "m",
+      "accepted": [
+        "36 m",
+        "36 mètres",
+        "36m"
+      ]
+    },
+    "solution_steps": [
+      "L'aire d'un carré est le carré de son côté. On cherche l'entier dont le carré est 81 : c'est 9, car 9² = 81. Le côté du tapis mesure 9 m.",
+      "Le tour du tapis est son périmètre : 4 côtés de 9 m, soit 4 × 9 = 36 m.",
+      "Il faut **36 m** de bande.",
+      "Erreur à éviter : répondre 324, en multipliant l'aire 81 par 4 comme si c'était la longueur d'un côté."
+    ],
+    "hint": "Quel entier, multiplié par lui-même, donne 81 ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : connaitre les carrés des entiers de 0 à 12."
+  },
+  {
+    "id": "EX-A030-M-04",
+    "skill_id": "A030",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Sans poser de multiplication, quel produit est le plus grand ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "6 × 6",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "5 × 7",
+        "misconception": "L'élève regarde le plus grand facteur, 7, et croit que le produit est le plus grand. Or 5 × 7 = 35, un de moins que 6² = 36."
+      },
+      {
+        "key": "c",
+        "text": "Ils sont égaux",
+        "misconception": "L'élève remarque que 6 + 6 = 5 + 7 et croit que les produits sont égaux, comme les sommes. Or 36 et 35 diffèrent de 1."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "6 × 6 = 6² = 36 : c'est un carré à connaître par cœur.",
+      "5 × 7 = 35 : c'est un résultat de la table de 5.",
+      "36 est plus grand que 35 : 6 × 6 est le plus grand, de 1. La bonne réponse est a.",
+      "Remarque : 6 + 6 = 5 + 7 = 12, mais des sommes égales ne donnent pas forcément des produits égaux."
+    ],
+    "hint": "Calcule chaque produit de tête : l'un est dans la liste des carrés, l'autre dans une table de multiplication.",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 5e : connaitre les carrés des entiers de 0 à 12."
   }
