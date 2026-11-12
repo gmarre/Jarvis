@@ -171,9 +171,11 @@ def main() -> int:
         return r.returncode
     dans_erreurs = False
     for ligne in sortie:
-        if re.match(r"^\d+ erreur", ligne):
+        # Le validateur ecrit « 3 ERREUR(S) : » : sans re.I, la liste des erreurs
+        # etait masquee et seul « Validation ECHOUEE » restait (lot 3 d'A8).
+        if re.match(r"^\d+ erreur", ligne, re.I):
             dans_erreurs = True
-        elif re.match(r"^\d+ avertissement", ligne):
+        elif re.match(r"^\d+ avertissement", ligne, re.I):
             dans_erreurs = False
         if dans_erreurs or (motif and motif.search(ligne)) or "Validation" in ligne:
             print(ligne)
