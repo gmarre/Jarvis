@@ -67,6 +67,76 @@
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Connaitre les propriétés des médiatrices et du cercle circonscrit dans le cas de triangles particuliers. »"
   },
   {
+    "id": "EX-G054-D-03",
+    "skill_id": "G054",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le triangle MNP est isocèle en M, et [MH] est sa hauteur issue de M. NH = 5,3 cm.\n\nCombien mesure la base [NP] ?",
+    "image": "figures/EX-G054-D-03",
+    "answer": {
+      "value": 10.6,
+      "unit": "cm",
+      "accepted": [
+        "10,6 cm",
+        "10,6 centimètres",
+        "NP = 10,6 cm",
+        "NP = 10,6"
+      ]
+    },
+    "solution_steps": [
+      "Le triangle est isocèle en M : M est son sommet principal, et [NP] sa base.",
+      "Dans un triangle isocèle, la hauteur issue du sommet principal est aussi la médiane issue de ce sommet : H est le milieu de la base [NP].",
+      "Donc HP = NH = 5,3 cm, et NP = 5,3 + 5,3 = 10,6. La base mesure **10,6 cm**.",
+      "Erreur à éviter : répondre 5,3 cm, en prenant NH pour la base entière."
+    ],
+    "hint": "Que devient la hauteur issue du sommet principal d'un triangle isocèle ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Utiliser ces propriétés dans le cas de triangles particuliers. »"
+  },
+  {
+    "id": "EX-G054-D-04",
+    "skill_id": "G054",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le triangle PQR est isocèle en P, avec PQ = PR = 4,5 cm et QR = 5,2 cm. On a tracé sa hauteur [PH] issue de P et sa hauteur [QK] issue de Q.\n\nSur quelle droite se trouve le centre du cercle circonscrit au triangle PQR ?",
+    "image": "figures/EX-G054-D-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Sur la droite (QK)",
+        "misconception": "(QK) est la hauteur issue de Q, qui n'est pas le sommet principal : ce n'est pas une médiatrice du triangle, puisque QP et QR ne sont pas égales."
+      },
+      {
+        "key": "b",
+        "text": "Sur la droite (PH)",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Sur la droite (PQ)",
+        "misconception": "(PQ) est un côté, pas une médiatrice. Le centre est sur la médiatrice de [PQ], qui ne coupe (PQ) qu'en son milieu, et ce milieu n'est pas sur (PH), la médiatrice de [QR]."
+      },
+      {
+        "key": "d",
+        "text": "Sur la droite qui passe par Q et par le milieu de [PR]",
+        "misconception": "C'est la médiane issue de Q. Issue d'un sommet qui n'est pas le sommet principal, elle n'a aucune raison de passer par le centre du cercle."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Le centre du cercle circonscrit est le point de concours des médiatrices des côtés : il est en particulier sur la médiatrice de la base [QR].",
+      "PQR est isocèle en P : la médiatrice de [QR] passe par P, et elle porte la hauteur issue de P. C'est la droite (PH).",
+      "Le centre est donc **sur la droite (PH)**, réponse **b**. Les droites issues de Q ne sont pas des médiatrices ici : il faudrait QP = QR, or 4,5 cm et 5,2 cm diffèrent."
+    ],
+    "hint": "Sur quelles droites se trouve toujours le centre du cercle circonscrit à un triangle ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Connaitre les propriétés des médiatrices et du cercle circonscrit dans le cas de triangles particuliers. »"
+  },
+  {
     "id": "EX-G054-E-01",
     "skill_id": "G054",
     "level": "entrainement",
@@ -110,6 +180,61 @@
       "Jade a **tort** : elle applique la propriété à partir d'un autre sommet que le sommet principal. La hauteur issue de K, elle, couperait [LM] en son milieu."
     ],
     "hint": "Quel est le sommet principal de ce triangle isocèle ? La hauteur [LJ] part-elle de ce sommet ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Utiliser ces propriétés dans le cas de triangles particuliers. »"
+  },
+  {
+    "id": "EX-G054-E-03",
+    "skill_id": "G054",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le triangle GHJ est isocèle en G, et I est le milieu de [HJ]. L'angle $\\widehat{HGJ}$ mesure 62°.\n\nCombien mesure l'angle $\\widehat{HGI}$, en degrés ?",
+    "image": "figures/EX-G054-E-03",
+    "answer": {
+      "value": 31,
+      "unit": "°",
+      "accepted": [
+        "31°",
+        "31 °",
+        "31 degrés"
+      ]
+    },
+    "solution_steps": [
+      "[GI] joint le sommet principal G au milieu de la base [HJ] : c'est la médiane issue de G.",
+      "Dans un triangle isocèle, la médiane issue du sommet principal est aussi la bissectrice de l'angle au sommet : elle le partage en deux angles de même mesure.",
+      "$\\widehat{HGI} = 62 \\div 2 = 31$. L'angle mesure **31°**.",
+      "Erreur à éviter : répondre 62°, l'angle entier, ou 124°, son double."
+    ],
+    "hint": "Dans un triangle isocèle, que fait la médiane issue du sommet principal de l'angle au sommet ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Utiliser ces propriétés dans le cas de triangles particuliers. »"
+  },
+  {
+    "id": "EX-G054-E-04",
+    "skill_id": "G054",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le triangle DEF est équilatéral. La bissectrice de l'angle $\\widehat{DEF}$ coupe [DF] en I, et DI = 3,9 cm.\n\nCombien mesure le côté [EF] ?",
+    "image": "figures/EX-G054-E-04",
+    "answer": {
+      "value": 7.8,
+      "unit": "cm",
+      "accepted": [
+        "7,8 cm",
+        "7,8 centimètres",
+        "EF = 7,8 cm",
+        "EF = 7,8"
+      ]
+    },
+    "solution_steps": [
+      "Dans un triangle équilatéral, chacun des trois sommets joue le rôle de sommet principal : la bissectrice issue de E est aussi la médiane issue de E.",
+      "Donc I est le milieu de [DF] : DF = DI + IF = 3,9 + 3,9 = 7,8 cm.",
+      "Les trois côtés d'un triangle équilatéral ont la même longueur : EF = DF = **7,8 cm**.",
+      "Erreur à éviter : répondre 3,9 cm, en prenant DI pour un côté du triangle."
+    ],
+    "hint": "Dans un triangle équilatéral, la bissectrice issue de E est-elle une médiane ?",
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Utiliser ces propriétés dans le cas de triangles particuliers. »"
@@ -186,5 +311,75 @@
     "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Utiliser ces propriétés dans le cas de triangles particuliers. »"
+  },
+  {
+    "id": "EX-G054-M-03",
+    "skill_id": "G054",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour une plante grimpante de son balcon, Noa fabrique un tuteur en forme de Y. Ses deux bras [AB] et [AC] ont la même longueur et font entre eux un angle $\\widehat{BAC}$ de 64°. Un fil relie leurs bouts B et C, et I est le milieu de ce fil. Le pied [AD] du tuteur prolonge le segment [IA] au-delà de A.\n\nCombien mesure l'angle $\\widehat{BAD}$, entre le bras [AB] et le pied, en degrés ?",
+    "image": "figures/EX-G054-M-03",
+    "answer": {
+      "value": 148,
+      "unit": "°",
+      "accepted": [
+        "148°",
+        "148 °",
+        "148 degrés"
+      ]
+    },
+    "solution_steps": [
+      "AB = AC : le triangle ABC est isocèle en A, son sommet principal. [AI] joint A au milieu de la base [BC] : c'est la médiane issue de A.",
+      "Dans un triangle isocèle, la médiane issue du sommet principal est aussi la bissectrice de l'angle au sommet : $\\widehat{BAI} = 64 \\div 2 = 32$, soit 32°.",
+      "I, A et D sont alignés, A entre I et D : les angles $\\widehat{BAI}$ et $\\widehat{BAD}$ sont adjacents et supplémentaires. $\\widehat{BAD} = 180 - 32 = 148$. L'angle mesure **148°**.",
+      "Erreur à éviter : répondre 32°, l'angle entre le bras et [AI], du côté du fil ; ou 116°, en retirant de 180° l'angle entier de 64° sans le partager ($180 - 64 = 116$)."
+    ],
+    "hint": "Que fait [AI] de l'angle $\\widehat{BAC}$ ? Que forment ensuite les angles $\\widehat{BAI}$ et $\\widehat{BAD}$ ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Utiliser ces propriétés dans le cas de triangles particuliers. »"
+  },
+  {
+    "id": "EX-G054-M-04",
+    "skill_id": "G054",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Les triangles LMN et KMN sont isocèles, l'un en L, l'autre en K, et ils ont la même base [MN]. Les points K et L sont de part et d'autre de la droite (MN).\n\nQue peut-on affirmer de la droite (KL) ?",
+    "image": "figures/EX-G054-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle passe par le milieu de [MN], mais elle n'est pas forcément perpendiculaire à (MN).",
+        "misconception": "(KL) passe par deux points de la médiatrice de [MN] : c'est cette médiatrice, perpendiculaire à (MN)."
+      },
+      {
+        "key": "b",
+        "text": "Elle est perpendiculaire à (MN), mais elle ne passe pas forcément par le milieu de [MN].",
+        "misconception": "(KL) est la médiatrice de [MN] : elle passe par son milieu."
+      },
+      {
+        "key": "c",
+        "text": "On ne peut rien affirmer sans mesurer des angles.",
+        "misconception": "Les données suffisent : L et K sont chacun à égale distance de M et de N."
+      },
+      {
+        "key": "d",
+        "text": "Elle est la médiatrice de [MN].",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "LMN est isocèle en L : LM = LN, donc L est à égale distance de M et de N. L est sur la médiatrice de [MN].",
+      "KMN est isocèle en K : KM = KN, donc K est sur la médiatrice de [MN].",
+      "La droite (KL) passe par deux points distincts de la médiatrice de [MN] : c'est cette médiatrice. Elle passe par le milieu de [MN] et elle est perpendiculaire à (MN). Réponse **d**.",
+      "Dans LMN, elle porte la hauteur, la médiane et la bissectrice issues de L ; dans KMN, celles issues de K."
+    ],
+    "hint": "Où se trouvent les points qui sont à égale distance de M et de N ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Connaitre les propriétés des médiatrices et du cercle circonscrit dans le cas de triangles particuliers. »"
   }
 ]

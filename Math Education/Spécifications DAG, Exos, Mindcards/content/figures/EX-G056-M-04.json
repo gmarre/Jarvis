@@ -1,0 +1,92 @@
+{
+  "type": "geometrie",
+  "params": {
+    "colonnes": 12,
+    "lignes": 9,
+    "points": {
+      "E": [
+        1,
+        5
+      ],
+      "F": [
+        6,
+        2
+      ],
+      "G": [
+        11,
+        5
+      ],
+      "H": [
+        6,
+        8
+      ],
+      "O": [
+        6,
+        5
+      ]
+    },
+    "etiquettes": {
+      "E": "gauche",
+      "F": "haut",
+      "G": "droite",
+      "H": "bas",
+      "O": "haut_droite"
+    },
+    "elements": [
+      {
+        "polygone": [
+          "E",
+          "F",
+          "G",
+          "H"
+        ]
+      },
+      {
+        "segment": [
+          "E",
+          "G"
+        ]
+      },
+      {
+        "segment": [
+          "F",
+          "H"
+        ]
+      },
+      {
+        "codage": [
+          [
+            "E",
+            "O"
+          ],
+          [
+            "O",
+            "G"
+          ]
+        ],
+        "marque": 1
+      },
+      {
+        "codage": [
+          [
+            "F",
+            "O"
+          ],
+          [
+            "O",
+            "H"
+          ]
+        ],
+        "marque": 2
+      },
+      {
+        "angle_droit": [
+          "G",
+          "O",
+          "H"
+        ]
+      }
+    ]
+  },
+  "alt": "Quadrilatère EFGH et ses diagonales, qui se coupent en O, avec un codage"
+}

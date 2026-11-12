@@ -1,0 +1,87 @@
+{
+  "type": "geometrie",
+  "params": {
+    "colonnes": 10,
+    "lignes": 10,
+    "points": {
+      "P": [
+        5,
+        1
+      ],
+      "Q": [
+        9,
+        5
+      ],
+      "R": [
+        5,
+        9
+      ],
+      "S": [
+        1,
+        5
+      ],
+      "O": [
+        5,
+        5
+      ]
+    },
+    "etiquettes": {
+      "P": "haut",
+      "Q": "droite",
+      "R": "bas",
+      "S": "gauche",
+      "O": "haut_gauche"
+    },
+    "elements": [
+      {
+        "polygone": [
+          "P",
+          "Q",
+          "R",
+          "S"
+        ]
+      },
+      {
+        "segment": [
+          "P",
+          "R"
+        ]
+      },
+      {
+        "segment": [
+          "Q",
+          "S"
+        ]
+      },
+      {
+        "codage": [
+          [
+            "O",
+            "P"
+          ],
+          [
+            "O",
+            "Q"
+          ],
+          [
+            "O",
+            "R"
+          ],
+          [
+            "O",
+            "S"
+          ]
+        ],
+        "marque": 1
+      },
+      {
+        "angle_droit": [
+          "Q",
+          "O",
+          "R"
+        ]
+      }
+    ]
+  },
+  "alt": "Quadrilatère PQRS et ses diagonales, qui se coupent en O, avec un codage"
+}

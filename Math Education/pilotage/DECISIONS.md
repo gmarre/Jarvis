@@ -254,4 +254,8 @@
 
 - 11/11/2026 (CP), 6e : (1) G027-M-03 garde 360 ÷ 10 (B015, multiplier par 10, n'est pas un ancêtre formel de G027 ; acquis bien avant la 6e), pas de lien ajouté au DAG ; (2) D009 sans tolérance sur les arrondis : l'arrondi est la tâche évaluée, comme dans toute la banque de D008 et D009 (la leçon 12 vaut pour une valeur calculée puis arrondie).
 
+- 12/11/2026 (CP), angles cherchés (question du relecteur G2 de 5e) : la règle de l'étape 8, contrôlée par `check_lot.py` (« angles non mesurables »), l'emporte dès la 5e. Un angle qu'on calcule est dessiné à au moins 5° de sa valeur, avec le même type (aigu, obtus) et le même ordre parmi les angles de la figure. « À sa vraie mesure » (`.claude/rules/contenu.md`) vaut quand la tâche est de mesurer au rapporteur (6e).
+
+- 12/11/2026 (CP), A10 5e : les lots A1 (5,6 %) et B (9,3 %) dépassent le seuil de 5 % de bloquants avant relecture. Leurs copies relues sont fusionnées, comme pour les lots A et G2 de 3e, et leurs leçons sont ajoutées à `_travail/A10_5e/consigne_5e.md` (43 à 52) pour les lots suivants. La leçon 48 (un « Calcule d'abord » qui efface la compétence) est appliquée après coup aux autres lots de 5e par un relecteur dédié.
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.

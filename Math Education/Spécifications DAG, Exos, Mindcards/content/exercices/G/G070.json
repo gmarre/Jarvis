@@ -64,6 +64,60 @@
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Automatismes : « Reconnaitre des vues (de dessus, dessous…) d'empilements de cubes. »"
   },
   {
+    "id": "EX-G070-D-03",
+    "skill_id": "G070",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On regarde cet empilement de cubes d'au-dessus, dans le sens de la flèche. Aucun cube ne flotte.\n\nCombien de carrés compte sa vue de dessus ?",
+    "image": "figures/EX-G070-D-03",
+    "answer": {
+      "value": 8,
+      "unit": null,
+      "accepted": [
+        "8 carrés",
+        "huit",
+        "huit carrés"
+      ]
+    },
+    "solution_steps": [
+      "De dessus, on voit le haut de chaque colonne : un carré par colonne, quelle que soit sa hauteur.",
+      "Rangée de derrière : 4 colonnes. Rangée de devant : 4 colonnes.",
+      "4 + 4 = 8 : la vue de dessus compte **8 carrés**.",
+      "Erreur à éviter : compter les cubes, 14, car de dessus on ne voit pas les cubes empilés sous le haut d'une colonne."
+    ],
+    "hint": "De dessus, que voit-on d'une colonne de 3 cubes ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Automatismes : « Reconnaitre des vues (de dessus, dessous…) d'empilements de cubes. »"
+  },
+  {
+    "id": "EX-G070-D-04",
+    "skill_id": "G070",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Voici la vue de dessus d'un empilement de cubes. Dans chaque case, on a écrit le nombre de cubes empilés. Les cubes posés sur la table forment le 1er étage.\n\nCombien de cubes sont au 2e étage ?",
+    "image": "figures/EX-G070-D-04",
+    "answer": {
+      "value": 5,
+      "unit": null,
+      "accepted": [
+        "5 cubes",
+        "cinq",
+        "cinq cubes"
+      ]
+    },
+    "solution_steps": [
+      "Chaque case est le haut d'une colonne. Une colonne a un cube au 2e étage si elle compte au moins 2 cubes, puisque chaque cube est posé sur celui du dessous.",
+      "Cases où l'on a écrit 2 ou plus : 3 ; 2 ; 2 ; 4 ; 3. Cela fait 5 cases.",
+      "Chacune de ces colonnes a exactement un cube au 2e étage : il y en a **5**.",
+      "Erreur à éviter : ne compter que les cases où l'on a écrit 2 (il y en a 2), ou compter tous les cubes de l'empilement."
+    ],
+    "hint": "Quelles colonnes atteignent le 2e étage ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Automatismes : « Dénombrer des cubes dans des empilements. »"
+  },
+  {
     "id": "EX-G070-E-01",
     "skill_id": "G070",
     "level": "entrainement",
@@ -133,6 +187,70 @@
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Automatismes : « Dénombrer des cubes dans des empilements. »"
   },
   {
+    "id": "EX-G070-E-03",
+    "skill_id": "G070",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "La vue de face d'un empilement de cubes a trois colonnes de 2, 3 et 1 carrés, de gauche à droite. Voici trois vues de dessus, avec le nombre de cubes de chaque colonne.\n\nLaquelle peut être la vue de dessus de cet empilement ?",
+    "image": "figures/EX-G070-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "La vue A",
+        "misconception": "Dans chaque file, A donne 2, 3 et 1 quand on additionne les deux piles. Mais de face, on ne voit que la plus haute : A donne une vue de face de 1, 2 et 1 carrés."
+      },
+      {
+        "key": "b",
+        "text": "La vue B",
+        "misconception": "La file de droite de B a une pile de 2 cubes : de face, elle montrerait 2 carrés, pas 1."
+      },
+      {
+        "key": "c",
+        "text": "La vue C",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "De face, chaque file, de l'avant vers l'arrière, se voit comme une seule colonne de carrés, aussi haute que sa pile la plus haute : on ne voit pas la pile la plus basse, cachée.",
+      "Vue A : files 1 et 1, 2 et 1, puis 1 : de face, 1, 2 et 1 carrés. Vue B : files 2 et 1, 3 et 1, 2 et 1 : de face, 2, 3 et 2 carrés.",
+      "Vue C : files 1 et 2, 3 et 1, 1 et 1 : de face, 2, 3 et 1 carrés. C'est la vue de dessus cherchée, réponse **c**."
+    ],
+    "hint": "Pour chaque vue de dessus, quelle est la pile la plus haute de chaque file ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Automatismes : « Reconnaitre des vues (de dessus, dessous…) d'empilements de cubes. »"
+  },
+  {
+    "id": "EX-G070-E-04",
+    "skill_id": "G070",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Lou fait le tour de cet empilement de cubes et s'arrête à droite, du côté de la flèche. Aucun cube ne flotte.\n\nCombien de carrés dessine-t-elle pour la vue qu'elle a de là ?",
+    "image": "figures/EX-G070-E-04",
+    "answer": {
+      "value": 6,
+      "unit": null,
+      "accepted": [
+        "6 carrés",
+        "six",
+        "six carrés"
+      ]
+    },
+    "solution_steps": [
+      "Depuis la droite, chaque rangée, de l'avant vers l'arrière, se voit comme une seule colonne de carrés, aussi haute que sa pile la plus haute : les autres piles de la rangée sont cachées derrière elle.",
+      "Rangée de derrière : piles de 3, 2 et 3 cubes, on voit 3 carrés. Rangée du milieu : 2, 1 et 2, on voit 2 carrés. Rangée de devant : 1, 1 et 1, on voit 1 carré.",
+      "3 + 2 + 1 = 6 : la vue de droite compte **6 carrés**.",
+      "Erreur à éviter : compter la vue de face (3 + 2 + 3 = 8 carrés), ou tous les cubes (16)."
+    ],
+    "hint": "Depuis la droite, quelles piles se cachent l'une derrière l'autre ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Automatismes : « Reconnaitre des vues (de dessus, dessous…) d'empilements de cubes. »"
+  },
+  {
     "id": "EX-G070-M-01",
     "skill_id": "G070",
     "level": "maitrise",
@@ -196,6 +314,62 @@
     ],
     "hint": "Pour chaque file vue de face, combien de colonnes la vue de dessus y montre-t-elle ?",
     "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Automatismes : « Dénombrer des cubes dans des empilements. »"
+  },
+  {
+    "id": "EX-G070-M-03",
+    "skill_id": "G070",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Mathéo construit en cubes de bois un escalier pour ses figurines, comme sur la figure : 4 marches de 1, 2, 3 et 4 cubes de haut, et 3 rangées identiques de l'avant vers l'arrière. Aucun cube ne flotte.\n\nCombien de cubes a-t-il utilisés ?",
+    "image": "figures/EX-G070-M-03",
+    "answer": {
+      "value": 30,
+      "unit": null,
+      "accepted": [
+        "30 cubes",
+        "trente",
+        "trente cubes"
+      ]
+    },
+    "solution_steps": [
+      "Chaque rangée a les mêmes colonnes, de 1, 2, 3 et 4 cubes : une rangée compte 1 + 2 + 3 + 4 = 10 cubes.",
+      "L'escalier a 3 rangées identiques : 3 × 10 = 30.",
+      "Mathéo a utilisé **30 cubes**.",
+      "Erreur à éviter : ne compter qu'une rangée (10 cubes), ou seulement les cubes visibles sur le dessin."
+    ],
+    "hint": "Combien de cubes compte une rangée, de l'avant vers l'arrière ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Automatismes : « Dénombrer des cubes dans des empilements. »"
+  },
+  {
+    "id": "EX-G070-M-04",
+    "skill_id": "G070",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Voici la vue de dessus (devant en bas) et la vue de face d'un empilement de cubes. Aucun cube ne flotte.\n\nCombien de cubes compte-t-il, au moins ?",
+    "image": "figures/EX-G070-M-04",
+    "answer": {
+      "value": 13,
+      "unit": null,
+      "accepted": [
+        "13 cubes",
+        "treize",
+        "treize cubes",
+        "au moins 13",
+        "au moins 13 cubes"
+      ]
+    },
+    "solution_steps": [
+      "La vue de dessus dit où sont les colonnes ; la vue de face donne, pour chaque file, la hauteur de sa colonne la plus haute : 3, 2 et 4, de gauche à droite.",
+      "File de gauche : 3 colonnes ; l'une au moins a 3 cubes, les deux autres au moins 1 : au moins 3 + 1 + 1 = 5. File du milieu : 3 colonnes, au moins 2 + 1 + 1 = 4. File de droite : 1 colonne, de 4 cubes.",
+      "5 + 4 + 4 = 13 : l'empilement compte **au moins 13 cubes**.",
+      "Erreur à éviter : répondre 9, le nombre de carrés de la vue de face, ou 19, le plus grand nombre de cubes possible."
+    ],
+    "hint": "Dans chaque file, combien de colonnes ? Laquelle doit être aussi haute que la vue de face ?",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Automatismes : « Dénombrer des cubes dans des empilements. »"
   }

@@ -67,6 +67,54 @@
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Définir et tracer les médianes dans un triangle. »"
   },
   {
+    "id": "EX-G053-D-03",
+    "skill_id": "G053",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On a tracé la médiane [FM] du triangle DEF, issue du sommet F. Le segment [DM] mesure 4,3 cm.\n\nQuelle est la longueur du côté [DE] ?",
+    "image": "figures/EX-G053-D-03",
+    "answer": {
+      "value": 8.6,
+      "unit": "cm",
+      "accepted": [
+        "8,6 cm",
+        "8,6 centimètres",
+        "DE = 8,6 cm",
+        "DE = 8,6"
+      ]
+    },
+    "solution_steps": [
+      "La médiane issue de F joint F au milieu du côté opposé, [DE] : M est le milieu de [DE].",
+      "Donc ME = DM = 4,3 cm, et DE = DM + ME = 4,3 + 4,3 = 8,6.",
+      "Le côté [DE] mesure **8,6 cm**.",
+      "Erreur à éviter : répondre 4,3 cm, c'est prendre DM pour le côté entier ; répondre 2,15 cm, c'est partager DM en deux par réflexe."
+    ],
+    "hint": "Où arrive la médiane issue de F sur le côté [DE] ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Définir et tracer les médianes dans un triangle. »"
+  },
+  {
+    "id": "EX-G053-D-04",
+    "skill_id": "G053",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Pour tracer la hauteur issue de C du triangle ABC, Hugo pose son équerre comme sur la figure : un bord sur (AB), le coin au milieu I de [AB]. Il va tracer un trait le long de l'autre bord.\n\nVrai ou faux : ce trait sera la hauteur issue de C.",
+    "image": "figures/EX-G053-D-04",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La hauteur issue de C passe par C et elle est perpendiculaire à (AB) : il faut les deux.",
+      "Le trait de Hugo est bien perpendiculaire à (AB), mais il part du milieu I de [AB] : sur la figure, l'autre bord de l'équerre ne passe pas par C.",
+      "Ce trait serait la médiatrice de [AB], pas la hauteur issue de C : c'est **faux**. Pour la hauteur, il faut faire glisser l'équerre le long de (AB) jusqu'à ce que son autre bord passe par C."
+    ],
+    "hint": "Par quel point la hauteur issue de C doit-elle passer ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Définir et tracer les hauteurs dans un triangle. »"
+  },
+  {
     "id": "EX-G053-E-01",
     "skill_id": "G053",
     "level": "entrainement",
@@ -127,6 +175,77 @@
     ],
     "hint": "Où se trouve le milieu de [YZ] ? Compare les longueurs YH et HZ.",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Définir et tracer les médianes dans un triangle. »"
+  },
+  {
+    "id": "EX-G053-E-03",
+    "skill_id": "G053",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Dans le triangle PQR, trois segments sont tracés, chacun issu d'un sommet. Lis le codage et les longueurs écrites.\n\nQuels segments sont des médianes du triangle PQR ?",
+    "image": "figures/EX-G053-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "[PI] seulement",
+        "misconception": "[QJ] arrive en J, avec PJ = JR = 3,8 cm : J est le milieu de [PR], et [QJ] est une médiane elle aussi."
+      },
+      {
+        "key": "b",
+        "text": "[PI] et [QJ]",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "[PI], [QJ] et [RK]",
+        "misconception": "PK = 4,1 cm et KQ = 4,4 cm ne sont pas égales : K n'est pas le milieu de [PQ]. Sur le dessin, K a l'air d'être au milieu, mais seules les données comptent."
+      },
+      {
+        "key": "d",
+        "text": "[QJ] et [RK]",
+        "misconception": "Le codage dit QI = IR : [PI] est une médiane. Et K n'est pas le milieu de [PQ], puisque 4,1 cm et 4,4 cm diffèrent."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Une médiane joint un sommet au milieu du côté opposé. Pour chaque segment, on regarde si son extrémité est le milieu du côté.",
+      "[PI] : le codage dit QI = IR, donc I est le milieu de [QR]. C'est une médiane.",
+      "[QJ] : PJ = 3,8 cm et JR = 3,8 cm, donc J est le milieu de [PR]. C'est une médiane.",
+      "[RK] : PK = 4,1 cm et KQ = 4,4 cm ne sont pas égales, K n'est pas le milieu de [PQ]. Ce n'est pas une médiane. Réponse **b**."
+    ],
+    "hint": "Pour chaque segment, son extrémité est-elle le milieu du côté opposé ? Lis le codage et compare les longueurs.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Définir et tracer les médianes dans un triangle. »"
+  },
+  {
+    "id": "EX-G053-E-04",
+    "skill_id": "G053",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Dans le triangle ABC, [AM] est la médiane issue de A. Dans le triangle ABM, [AN] est la médiane issue de A. Le côté [BC] mesure 12,4 cm.\n\nCombien mesure le segment [NC] ?",
+    "image": "figures/EX-G053-E-04",
+    "answer": {
+      "value": 9.3,
+      "unit": "cm",
+      "accepted": [
+        "9,3 cm",
+        "9,3 centimètres",
+        "NC = 9,3 cm",
+        "NC = 9,3"
+      ]
+    },
+    "solution_steps": [
+      "[AM] est la médiane issue de A du triangle ABC : M est le milieu de [BC], donc BM = MC = 12,4 ÷ 2 = 6,2 cm.",
+      "[AN] est la médiane issue de A du triangle ABM : elle arrive au milieu du côté opposé à A, [BM]. Donc N est le milieu de [BM], et NM = 6,2 ÷ 2 = 3,1 cm.",
+      "Sur le côté [BC], on rencontre B, N, M puis C : NC = NM + MC = 3,1 + 6,2 = 9,3. Le segment [NC] mesure **9,3 cm**.",
+      "Erreur à éviter : répondre 3,1 cm, c'est donner NM ; répondre 6,2 cm, c'est oublier le morceau [NM]."
+    ],
+    "hint": "Où arrive chaque médiane ? Place d'abord M sur [BC], puis N sur [BM].",
+    "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Définir et tracer les médianes dans un triangle. »"
   },
@@ -198,6 +317,74 @@
       "Elle n'a aucune raison de passer par le milieu de [PQ] : c'est la médiane issue de R qui le fait. Et la médiatrice de [PQ] ne passe par R que si le triangle est isocèle en R."
     ],
     "hint": "Que sais-tu des trois hauteurs d'un triangle ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Savoir que les hauteurs d'un triangle sont concourantes. »"
+  },
+  {
+    "id": "EX-G053-M-03",
+    "skill_id": "G053",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au centre de vacances, le chalet C et les deux postes de secours P et Q, au bord de la plage droite (PQ), forment le triangle CPQ. Les deux postes sont à 760 m l'un de l'autre. Eliott part du chalet et suit la médiane issue de C, longue de 545 m, jusqu'à la plage ; puis il longe la plage jusqu'au poste Q.\n\nQuelle distance parcourt-il en tout ?",
+    "image": "figures/EX-G053-M-03",
+    "answer": {
+      "value": 925,
+      "unit": "m",
+      "accepted": [
+        "925 m",
+        "925 mètres"
+      ]
+    },
+    "solution_steps": [
+      "La médiane issue de C arrive au milieu M du côté opposé, [PQ] : Eliott touche la plage en M.",
+      "M est le milieu de [PQ] : MQ = 760 ÷ 2 = 380 m.",
+      "Il parcourt CM + MQ = 545 + 380 = 925. Eliott marche **925 m**.",
+      "Erreur à éviter : 545 + 760 = 1 305 m, c'est longer toute la plage, comme s'il arrivait au poste P."
+    ],
+    "hint": "Où la médiane issue de C touche-t-elle la plage ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Définir et tracer les médianes dans un triangle. »"
+  },
+  {
+    "id": "EX-G053-M-04",
+    "skill_id": "G053",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Le triangle RST est rectangle en R, et [RH] est sa hauteur issue de R.\n\nEn quel point se coupent les trois hauteurs du triangle RST ?",
+    "image": "figures/EX-G053-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Au point R",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Au point H",
+        "misconception": "H est le pied de la hauteur issue de R ; la hauteur issue de S, la droite (SR), ne passe pas par H."
+      },
+      {
+        "key": "c",
+        "text": "Au milieu de [ST]",
+        "misconception": "Le milieu de [ST] est l'extrémité de la médiane issue de R ; la hauteur issue de S, (SR), ne passe pas par ce point."
+      },
+      {
+        "key": "d",
+        "text": "En un point intérieur au triangle, qui n'est sur aucun côté",
+        "misconception": "Les hauteurs ne se coupent pas toujours à l'intérieur : ici, deux d'entre elles sont des côtés du triangle, et elles se coupent en R."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La hauteur issue de S passe par S et elle est perpendiculaire à (RT). Or (SR) est perpendiculaire à (RT), puisque l'angle en R est droit : la hauteur issue de S est la droite (SR).",
+      "De même, la hauteur issue de T est la droite (TR), perpendiculaire à (RS).",
+      "Ces deux hauteurs se coupent en R. Les trois hauteurs d'un triangle sont concourantes : la troisième, (RH), passe par R. Elles se coupent **en R**, réponse **a**."
+    ],
+    "hint": "Quelle est la hauteur issue de S ? Pense à l'angle droit en R.",
     "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Savoir que les hauteurs d'un triangle sont concourantes. »"
