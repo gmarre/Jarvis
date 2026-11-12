@@ -46,6 +46,76 @@
     "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
   },
   {
+    "id": "EX-K004-D-03",
+    "skill_id": "K004",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Les élèves d'une classe ont dit combien de fois ils sont allés au cinéma ce mois-ci :\n\n$$\\begin{array}{|c|c|} \\hline \\text{Séances} & \\text{Effectif} \\\\ \\hline 0 & 5 \\\\ \\hline 1 & 11 \\\\ \\hline 2 & 3 \\\\ \\hline 3 & 1 \\\\ \\hline \\end{array}$$\n\nQuelle est la fréquence de la valeur 1, en pourcentage ?",
+    "image": null,
+    "answer": {
+      "value": 55,
+      "unit": "%",
+      "accepted": [
+        "55 %",
+        "55 pour cent",
+        "55%"
+      ]
+    },
+    "solution_steps": [
+      "Calcul de l'effectif total : $5 + 11 + 3 + 1 = 20$ élèves.",
+      "La fréquence de la valeur 1 est son effectif divisé par l'effectif total : $11 \\div 20 = 0{,}55$.",
+      "En pourcentage : $0{,}55 \\times 100 = 55$. La fréquence de la valeur 1 est **55 %**.",
+      "Erreurs à éviter : diviser par le nombre de valeurs (4) au lieu de l'effectif total ; ou répondre 11, l'effectif."
+    ],
+    "hint": "Calcule d'abord l'effectif total.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+  },
+  {
+    "id": "EX-K004-D-04",
+    "skill_id": "K004",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "17 élèves ont répondu à la question « As-tu un animal ? » :\n\noui ; non ; oui ; oui ; non ; oui ; non ; non ; oui ; oui ; non ; oui ; oui ; non ; oui ; non ; oui.\n\nQuelle est la fréquence de la réponse « non » ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{7}{10}$",
+        "misconception": "L'élève divise par l'effectif des « oui » au lieu de l'effectif total."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{17}{7}$",
+        "misconception": "L'élève divise l'effectif total par l'effectif : ce quotient dépasse 1, ce qui est impossible pour une fréquence."
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{7}{17}$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$\\frac{7}{100}$",
+        "misconception": "L'élève écrit l'effectif sur 100, comme un pourcentage, sans le rapporter aux 17 réponses."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On compte les « non » : il y en a 7. Les « oui » sont 10, et $7 + 10 = 17$.",
+      "La fréquence d'une réponse est son effectif divisé par l'effectif total : $\\frac{7}{17}$.",
+      "La bonne réponse est c. Cette fraction n'a pas à être simplifiée.",
+      "On divise par l'effectif total, 17, et non par le nombre de « oui »."
+    ],
+    "hint": "Compte les « non », puis divise par le nombre total de réponses.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+  },
+  {
     "id": "EX-K004-E-01",
     "skill_id": "K004",
     "level": "entrainement",
@@ -115,6 +185,55 @@
     "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
   },
   {
+    "id": "EX-K004-E-03",
+    "skill_id": "K004",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Ce tableau d'effectifs donne le nombre de jeux de société que possèdent les 50 adhérents d'un club.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Jeux} & \\text{Effectif} \\\\ \\hline 0 & 10 \\\\ \\hline 1 & 16 \\\\ \\hline 2 & 13 \\\\ \\hline 3 & 8 \\\\ \\hline 4 & 3 \\\\ \\hline \\end{array}$$\n\nQuelle est la fréquence des adhérents qui possèdent au moins 2 jeux ? Donne-la en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.48,
+      "accepted": [
+        "24/50",
+        "12/25",
+        "48 %",
+        "48 pour cent",
+        "0,48"
+      ]
+    },
+    "solution_steps": [
+      "« Au moins 2 jeux », c'est 2, 3 ou 4 jeux : on additionne les effectifs de ces trois valeurs, $13 + 8 + 3 = 24$ adhérents.",
+      "Contrôle de l'effectif total : $10 + 16 + 13 + 8 + 3 = 50$.",
+      "Fréquence : $24 \\div 50 = 0{,}48$. La fréquence est **0,48**, soit 48 %.",
+      "Erreurs à éviter : ne prendre que la valeur 2 ($13 \\div 50 = 0{,}26$) ; ou calculer la fréquence de ceux qui en ont moins de 2 ($26 \\div 50 = 0{,}52$)."
+    ],
+    "hint": "« Au moins 2 », c'est 2, 3 ou 4.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+  },
+  {
+    "id": "EX-K004-E-04",
+    "skill_id": "K004",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Une chorale compte 15 élèves. La fréquence des garçons dans la chorale est 0,4.\n\nLou affirme : « Il y a 6 garçons dans la chorale. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Si la chorale compte 6 garçons, leur fréquence est leur effectif divisé par l'effectif total : $6 \\div 15$.",
+      "$6 \\div 15 = 0{,}4$ : c'est bien la fréquence annoncée.",
+      "Lou a **raison** : 6 garçons sur 15 élèves.",
+      "Erreur à éviter : croire qu'une fréquence de 0,4 veut dire 4 garçons ; 4 garçons sur 15 donneraient environ 0,27."
+    ],
+    "hint": "Calcule la fréquence de 6 garçons sur 15 élèves.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+  },
+  {
     "id": "EX-K004-M-01",
     "skill_id": "K004",
     "level": "maitrise",
@@ -158,6 +277,77 @@
     ],
     "hint": "Toutes les fréquences ensemble font 100 %. Écris d'abord les trois fréquences connues en pourcentage.",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+  },
+  {
+    "id": "EX-K004-M-03",
+    "skill_id": "K004",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le club d'échecs de Nina, 12 ans, compte 21 membres, dont 3 filles. À la rentrée, 4 nouvelles filles s'inscrivent, et personne ne quitte le club.\n\nQuelle est la fréquence des filles dans le club à la rentrée ? Donne-la en écriture décimale.",
+    "image": null,
+    "answer": {
+      "value": 0.28,
+      "accepted": [
+        "7/25",
+        "28/100",
+        "28 %",
+        "28 pour cent",
+        "0,28"
+      ]
+    },
+    "solution_steps": [
+      "Calcule d'abord le nouvel effectif total : $21 + 4 = 25$ membres.",
+      "Nombre de filles à la rentrée : $3 + 4 = 7$.",
+      "Fréquence des filles : $7 \\div 25 = 0{,}28$. La fréquence est **0,28**, soit 28 %.",
+      "Erreurs à éviter : garder l'ancien effectif total, $7 \\div 21$, environ 0,33 ; ou ne compter que les nouvelles filles, $4 \\div 25 = 0{,}16$."
+    ],
+    "hint": "Combien de membres compte le club à la rentrée ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+  },
+  {
+    "id": "EX-K004-M-04",
+    "skill_id": "K004",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Parmi les inscrits d'une course, la fréquence des coureurs venus d'un autre pays est 0,12.\n\nCombien d'inscrits la course peut-elle compter ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "24 inscrits",
+        "misconception": "L'élève croit que l'effectif total doit être un multiple de 12, à cause du 12 de 0,12 ; mais $2 \\div 24$ vaut environ 0,08 et $3 \\div 24 = 0{,}125$ : aucun nombre entier de coureurs ne donne 0,12."
+      },
+      {
+        "key": "b",
+        "text": "36 inscrits",
+        "misconception": "L'élève choisit un multiple de 12, comme pour a ; mais $4 \\div 36$ vaut environ 0,11 et $5 \\div 36$ environ 0,14 : aucun nombre entier de coureurs ne donne 0,12."
+      },
+      {
+        "key": "c",
+        "text": "45 inscrits",
+        "misconception": "L'élève s'arrête à une fréquence proche : $5 \\div 45$ vaut environ 0,11 et $6 \\div 45$ environ 0,13 ; aucun nombre entier de coureurs ne donne exactement 0,12."
+      },
+      {
+        "key": "d",
+        "text": "75 inscrits",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "La fréquence des coureurs venus d'un autre pays est leur nombre divisé par le nombre d'inscrits. Ce nombre de coureurs est un nombre entier : pour chaque proposition, on cherche un nombre entier de coureurs qui donne exactement 0,12.",
+      "Pour 75 inscrits : $9 \\div 75 = 0{,}12$. Avec 9 coureurs venus d'un autre pays, la fréquence vaut bien 0,12 : la course peut compter **75 inscrits**, proposition d.",
+      "Pour 24 inscrits : $2 \\div 24$ vaut environ 0,08 et $3 \\div 24 = 0{,}125$ ; 0,12 tombe entre les deux, aucun nombre entier de coureurs ne convient. De même pour 36 inscrits (4 et 5 coureurs donnent environ 0,11 et 0,14) et pour 45 inscrits (5 et 6 coureurs donnent environ 0,11 et 0,13).",
+      "Un effectif est toujours un nombre entier : une fréquence n'est possible qu'avec certains effectifs totaux."
+    ],
+    "hint": "Pour chaque proposition, cherche un nombre entier de coureurs dont la fréquence vaut exactement 0,12.",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
   }

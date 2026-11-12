@@ -65,6 +65,71 @@
     "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Lire et interpréter un tableau de valeurs. »"
   },
   {
+    "id": "EX-J036-D-03",
+    "skill_id": "J036",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le tableau donne la longueur de l'ombre d'un poteau à midi en fonction du mois, au premier jour de chaque mois indiqué.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Mois} & \\text{Ombre (m)} \\\\ \\hline \\text{février} & 6 \\\\ \\hline \\text{avril} & 2{,}7 \\\\ \\hline \\text{juin} & 1{,}3 \\\\ \\hline \\text{août} & 1{,}6 \\\\ \\hline \\text{octobre} & 3{,}5 \\\\ \\hline \\end{array}$$\n\nQuelle phrase décrit comment la longueur de l'ombre varie de février à octobre ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle augmente de février à octobre.",
+        "misconception": "L'élève lit la colonne des mois, qui se suivent de février à octobre, au lieu de la colonne des longueurs de l'ombre."
+      },
+      {
+        "key": "b",
+        "text": "Elle augmente, puis elle diminue.",
+        "misconception": "L'élève voit que la valeur remarquable est au milieu du tableau, mais il ne regarde pas qu'elle est la plus petite : 1,3 m est la longueur la plus courte, pas la plus longue."
+      },
+      {
+        "key": "c",
+        "text": "Elle diminue de février à octobre.",
+        "misconception": "L'élève ne lit que les trois premières lignes (6 ; 2,7 ; 1,3) et prolonge la baisse, sans voir que l'ombre s'allonge après juin."
+      },
+      {
+        "key": "d",
+        "text": "Elle diminue, puis elle augmente.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On lit la colonne des longueurs, de haut en bas, en comparant chaque longueur à la suivante.",
+      "De février à juin : 6 m, puis 2,7 m, puis 1,3 m. Chaque longueur est plus petite que la précédente : l'ombre raccourcit.",
+      "De juin à octobre : 1,3 m, puis 1,6 m, puis 3,5 m. L'ombre s'allonge.",
+      "La longueur de l'ombre **diminue, puis elle augmente** : c'est la phrase d. Elle est la plus courte en juin (1,3 m).",
+      "Attention : les mois se suivent dans le temps, mais c'est la colonne des longueurs qu'il faut lire."
+    ],
+    "hint": "Compare chaque longueur de l'ombre à celle de la ligne suivante.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Lire et interpréter un tableau de valeurs. »"
+  },
+  {
+    "id": "EX-J036-D-04",
+    "skill_id": "J036",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Le tableau donne le nombre de pots de confiture remplis par une machine en fonction de la durée de fonctionnement.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Durée (min)} & \\text{Pots} \\\\ \\hline 2 & 34 \\\\ \\hline 3 & 51 \\\\ \\hline 5 & 85 \\\\ \\hline 8 & 136 \\\\ \\hline \\end{array}$$\n\nNoé affirme : « Le nombre de pots est proportionnel à la durée. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le nombre de pots est proportionnel à la durée si le nombre de pots remplis en une minute est le même pour toutes les lignes.",
+      "En une minute : $34 \\div 2 = 17$ ; $51 \\div 3 = 17$ ; $85 \\div 5 = 17$ ; $136 \\div 8 = 17$.",
+      "Pour chaque ligne, la machine remplit 17 pots par minute : le nombre de pots est bien proportionnel à la durée. Noé a **raison**.",
+      "Il fallait contrôler toutes les lignes : une seule ligne qui ne donne pas 17 aurait suffi pour dire non."
+    ],
+    "hint": "Calcule, pour chaque ligne, le nombre de pots remplis en une minute.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Proportionnalité : « Reconnaitre une situation de proportionnalité à partir d’un tableau ou d’un graphique. »"
+  },
+  {
     "id": "EX-J036-E-01",
     "skill_id": "J036",
     "level": "entrainement",
@@ -111,6 +176,54 @@
     "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Proportionnalité : « Reconnaitre une situation de proportionnalité à partir d’un tableau ou d’un graphique. »"
+  },
+  {
+    "id": "EX-J036-E-03",
+    "skill_id": "J036",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le tableau donne la masse d'une citrouille en fonction du nombre de semaines écoulées depuis la première mesure.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Semaine} & \\text{Masse (kg)} \\\\ \\hline 1 & 3 \\\\ \\hline 2 & 5 \\\\ \\hline 3 & 9 \\\\ \\hline 4 & 12 \\\\ \\hline 5 & 19 \\\\ \\hline 6 & 23 \\\\ \\hline \\end{array}$$\n\nD'une semaine à la suivante, quelle est la plus forte augmentation de la masse ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "unit": "kg",
+      "accepted": [
+        "7 kg",
+        "7 kilos",
+        "7 kilogrammes"
+      ]
+    },
+    "solution_steps": [
+      "On calcule l'augmentation de la masse entre deux semaines qui se suivent, en lisant la colonne des masses.",
+      "Semaine 1 à 2 : $5 - 3 = 2$ kg ; semaine 2 à 3 : $9 - 5 = 4$ kg ; semaine 3 à 4 : $12 - 9 = 3$ kg ; semaine 4 à 5 : $19 - 12 = 7$ kg ; semaine 5 à 6 : $23 - 19 = 4$ kg.",
+      "La plus forte augmentation est **7 kg**, entre la semaine 4 et la semaine 5.",
+      "Erreurs à éviter : répondre 23 kg, la plus grande masse ; 20 kg, l'augmentation sur toute la période ($23 - 3$) ; ou 5, un numéro de semaine."
+    ],
+    "hint": "Calcule de combien la masse augmente d'une ligne à la suivante.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Lire et interpréter un tableau de valeurs. »"
+  },
+  {
+    "id": "EX-J036-E-04",
+    "skill_id": "J036",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Le tableau donne l'écart entre le niveau d'un lac et son niveau habituel, en centimètres, en fonction du mois. Un nombre négatif veut dire que le lac est plus bas que d'habitude.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Mois} & \\text{Écart (cm)} \\\\ \\hline \\text{mai} & 4 \\\\ \\hline \\text{juin} & −3 \\\\ \\hline \\text{juillet} & −14{,}5 \\\\ \\hline \\text{août} & −12 \\\\ \\hline \\text{sept.} & −6 \\\\ \\hline \\end{array}$$\n\nLou affirme : « Le lac était plus bas en août qu'en juillet. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On lit l'écart de chaque mois : juillet −14,5 cm, août −12 cm.",
+      "Entre deux nombres négatifs, le plus petit est le plus éloigné de zéro : −14,5 est à 14,5 de zéro, −12 à 12 de zéro. Donc $-14{,}5 < -12$.",
+      "Le niveau du lac était plus bas en juillet qu'en août : de juillet à août, il est remonté de 2,5 cm.",
+      "Lou a **tort** : elle a cru que −12 était plus petit que −14,5, en comparant 12 et 14,5 sans tenir compte du signe moins."
+    ],
+    "hint": "Entre deux nombres négatifs, lequel est le plus petit ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Lire et interpréter un tableau de valeurs. »"
   },
   {
     "id": "EX-J036-M-01",
@@ -176,5 +289,76 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Proportionnalité : « Reconnaitre une situation de proportionnalité à partir d’un tableau ou d’un graphique. »"
+  },
+  {
+    "id": "EX-J036-M-03",
+    "skill_id": "J036",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Nina achète les croquettes de son chat avec son argent de poche. Le tableau donne le prix d'un sac en fonction de sa masse.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Masse (kg)} & \\text{Prix (euros)} \\\\ \\hline 1 & 6 \\\\ \\hline 2 & 11 \\\\ \\hline 5 & 24 \\\\ \\hline 10 & 44 \\\\ \\hline \\end{array}$$\n\nIl lui faut 10 kg de croquettes. Combien paie-t-elle de moins en achetant un sac de 10 kg plutôt que deux sacs de 5 kg ?",
+    "image": null,
+    "answer": {
+      "value": 4,
+      "unit": "€",
+      "accepted": [
+        "4 €",
+        "4 euros",
+        "4,00 €",
+        "4€"
+      ]
+    },
+    "solution_steps": [
+      "Calcule d'abord le prix de deux sacs de 5 kg : le tableau donne 24 € pour un sac de 5 kg, donc $2 \\times 24 = 48$ €.",
+      "On lit ensuite le prix d'un sac de 10 kg : 44 €.",
+      "En prenant le grand sac, Nina paie $48 - 44 = 4$ € de moins : **4 €**.",
+      "Le prix n'est pas proportionnel à la masse : 10 kg ne coûtent pas le double de 5 kg. Erreur à éviter : répondre $44 - 24 = 20$ €, en comparant le sac de 10 kg avec un seul sac de 5 kg."
+    ],
+    "hint": "Combien coûtent deux sacs de 5 kg ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Lire et interpréter un tableau de valeurs. »"
+  },
+  {
+    "id": "EX-J036-M-04",
+    "skill_id": "J036",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Le tableau donne la durée d'un trajet en train en fonction de sa longueur, sur une même ligne. Plus le trajet est long, plus il dure longtemps.\n\n$$\\begin{array}{|c|c|} \\hline \\text{Longueur (km)} & \\text{Durée (min)} \\\\ \\hline 100 & 45 \\\\ \\hline 150 & 60 \\\\ \\hline 200 & 80 \\\\ \\hline 250 & 95 \\\\ \\hline \\end{array}$$\n\nUn trajet sur cette ligne a duré 70 min. Que peut-on dire de sa longueur ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle est comprise entre 150 km et 200 km.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Elle vaut exactement 175 km.",
+        "misconception": "L'élève prend le milieu de 150 et 200 parce que 70 est au milieu de 60 et 80 ; le tableau ne dit rien de ce qui se passe entre deux lignes, rien ne permet de dire « exactement »."
+      },
+      {
+        "key": "c",
+        "text": "Elle est comprise entre 60 et 80.",
+        "misconception": "L'élève répond par des durées : il lit la colonne des durées au lieu de celle des longueurs."
+      },
+      {
+        "key": "d",
+        "text": "On ne peut rien en dire, car 70 min n'est pas dans le tableau.",
+        "misconception": "L'élève croit qu'on ne peut rien lire hors des lignes du tableau ; mais la durée augmente avec la longueur, ce qui place ce trajet entre deux lignes."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Ici, on connaît la durée et on cherche la longueur : on part de la colonne des durées.",
+      "70 min n'est pas dans le tableau : elle est comprise entre 60 min (trajet de 150 km) et 80 min (trajet de 200 km).",
+      "Plus le trajet est long, plus il dure longtemps : un trajet de 70 min est plus long qu'un trajet de 60 min et plus court qu'un trajet de 80 min. Sa longueur est **comprise entre 150 km et 200 km** : c'est la proposition a.",
+      "On ne peut pas dire « exactement 175 km » : le tableau ne dit pas comment la durée varie entre deux lignes. La durée n'est pas proportionnelle à la longueur (100 km en 45 min, mais 200 km en 80 min, et non en 90 min)."
+    ],
+    "hint": "Entre quelles durées du tableau se trouve 70 min ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Lire et interpréter un tableau de valeurs. »"
   }
 ]

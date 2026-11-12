@@ -64,6 +64,74 @@
     "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Produire un tableau de valeurs. »"
   },
   {
+    "id": "EX-J037-D-03",
+    "skill_id": "J037",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Pour le repas de la classe, on place $n$ tables carrées bout à bout, en une seule rangée. Le nombre $N$ de chaises qu'on peut mettre autour est donné par la formule $N = 2 \\times (n + 1)$.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Tables n} & 3 & 5 & 11 \\\\ \\hline \\text{Chaises N} & 8 & ? & 24 \\\\ \\hline \\end{array}$$\n\nQuel nombre faut-il écrire pour 5 tables ?",
+    "image": null,
+    "answer": {
+      "value": 12,
+      "accepted": [
+        "12 chaises",
+        "douze"
+      ]
+    },
+    "solution_steps": [
+      "On remplace $n$ par 5 dans la formule : $N = 2 \\times (5 + 1)$.",
+      "On calcule d'abord ce qui est entre parenthèses : $5 + 1 = 6$, puis $2 \\times 6 = 12$.",
+      "Pour 5 tables, on peut mettre **12 chaises**.",
+      "Erreur à éviter : oublier les parenthèses et calculer $2 \\times 5 + 1 = 11$. Contrôle sur une case connue : pour 3 tables, $2 \\times (3 + 1) = 8$, comme dans le tableau."
+    ],
+    "hint": "Commence par le calcul entre parenthèses.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Traduire la relation de dépendance entre deux grandeurs par un tableau de valeurs à partir d’une formule. »"
+  },
+  {
+    "id": "EX-J037-D-04",
+    "skill_id": "J037",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Des amis louent un gîte pour un week-end, 540 € en tout, et partagent le prix également. Chacun paie $p = 540 \\div n$ euros, où $n$ est le nombre d'amis.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Amis n} & 4 & 6 & 8 \\\\ \\hline \\text{Prix p (euros)} & ? & ? & ? \\\\ \\hline \\end{array}$$\n\nQuelles valeurs faut-il écrire dans la ligne du prix ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "135 ; 90 ; 67,5",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "536 ; 534 ; 532",
+        "misconception": "L'élève soustrait le nombre d'amis de 540 au lieu de diviser 540 par ce nombre."
+      },
+      {
+        "key": "c",
+        "text": "135 ; 90 ; 45",
+        "misconception": "L'élève calcule les deux premières cases, voit que le prix baisse de 45 € quand on ajoute 2 amis, et continue la baisse sans calculer ; avec la formule, $540 \\div 8 = 67{,}5$."
+      },
+      {
+        "key": "d",
+        "text": "2 160 ; 3 240 ; 4 320",
+        "misconception": "L'élève multiplie 540 par le nombre d'amis au lieu de le diviser : $540 \\times 4 = 2\\,160$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On remplace $n$ par chaque nombre d'amis du tableau, et on divise 540 par ce nombre.",
+      "Pour $n = 4$ : $540 \\div 4 = 135$. Pour $n = 6$ : $540 \\div 6 = 90$. Pour $n = 8$ : $540 \\div 8 = 67{,}5$.",
+      "La ligne du prix est **135 ; 90 ; 67,5** : c'est la proposition a.",
+      "Le prix par personne ne baisse pas toujours de la même quantité : de 4 à 6 amis, il baisse de 45 € ; de 6 à 8 amis, de 22,50 € seulement. Il faut calculer chaque case avec la formule."
+    ],
+    "hint": "Remplace $n$ par 4, puis par 6, puis par 8.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Produire un tableau de valeurs. »"
+  },
+  {
     "id": "EX-J037-E-01",
     "skill_id": "J037",
     "level": "entrainement",
@@ -103,6 +171,53 @@
     ],
     "hint": "Que signifie le petit 2 de $c^2$ ?",
     "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Traduire la relation de dépendance entre deux grandeurs par un tableau de valeurs à partir d’une formule. »"
+  },
+  {
+    "id": "EX-J037-E-03",
+    "skill_id": "J037",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "On lance une balle vers le haut. Sa hauteur $h$, en mètres, au bout de $t$ secondes, est donnée par la formule $h = 20 \\times t - 5 \\times t \\times t$.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Temps t (s)} & 1 & 1{,}5 & 2 \\\\ \\hline \\text{Hauteur h (m)} & 15 & ? & 20 \\\\ \\hline \\end{array}$$\n\nQuelle hauteur faut-il écrire pour $t = 1{,}5$ ?",
+    "image": null,
+    "answer": {
+      "value": 18.75,
+      "unit": "m",
+      "accepted": [
+        "18,75 m",
+        "18,75 mètres"
+      ]
+    },
+    "solution_steps": [
+      "On remplace $t$ par 1,5 : $h = 20 \\times 1{,}5 - 5 \\times 1{,}5 \\times 1{,}5$.",
+      "Les multiplications passent avant la soustraction : $20 \\times 1{,}5 = 30$ et $5 \\times 1{,}5 \\times 1{,}5 = 5 \\times 2{,}25 = 11{,}25$.",
+      "Puis $30 - 11{,}25 = 18{,}75$. Au bout de 1,5 s, la balle est à **18,75 m** de hauteur.",
+      "Erreurs à éviter : soustraire d'abord, $(20 - 5) \\times 1{,}5 \\times 1{,}5 = 33{,}75$ ; prendre le milieu de 15 et 20, soit 17,5 : la hauteur ne varie pas régulièrement d'une colonne à l'autre, il faut calculer avec la formule."
+    ],
+    "hint": "Calcule les deux produits avant de soustraire.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Traduire la relation de dépendance entre deux grandeurs par un tableau de valeurs à partir d’une formule. »"
+  },
+  {
+    "id": "EX-J037-E-04",
+    "skill_id": "J037",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Le prix $P$, en euros, d'une commande de $n$ cartes de vœux imprimées est donné par la formule $P = 1{,}5 \\times n + 4$.\n\n$$\\begin{array}{|l|c|c|c|} \\hline \\text{Cartes n} & 2 & 5 & 8 \\\\ \\hline \\text{Prix P (euros)} & ? & ? & ? \\\\ \\hline \\end{array}$$\n\nTom affirme : « Avec cette formule, d'une colonne à la suivante, le prix augmente de 4,50 €. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On calcule chaque case avec la formule, la multiplication avant l'addition.",
+      "Pour $n = 2$ : $1{,}5 \\times 2 + 4 = 3 + 4 = 7$. Pour $n = 5$ : $1{,}5 \\times 5 + 4 = 7{,}5 + 4 = 11{,}5$. Pour $n = 8$ : $1{,}5 \\times 8 + 4 = 12 + 4 = 16$.",
+      "D'une colonne à la suivante : $11{,}5 - 7 = 4{,}5$ et $16 - 11{,}5 = 4{,}5$. Le prix augmente bien de 4,50 € : Tom a **raison**.",
+      "Explication : d'une colonne à la suivante, on commande 3 cartes de plus, et chaque carte ajoute 1,50 € : $3 \\times 1{,}5 = 4{,}5$. Les 4 € ne s'ajoutent qu'une fois."
+    ],
+    "hint": "Calcule d'abord les trois prix du tableau.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Traduire la relation de dépendance entre deux grandeurs par un tableau de valeurs à partir d’une formule. »"
   },
@@ -172,6 +287,75 @@
     ],
     "hint": "Calcule $T$ pour $n = 20$ avec la formule, sans partir de 410 g.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Traduire la relation de dépendance entre deux grandeurs par un tableau de valeurs à partir d’une formule. »"
+  },
+  {
+    "id": "EX-J037-M-03",
+    "skill_id": "J037",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Emma range des gobelets emboîtés sous une étagère qui laisse 30 cm de hauteur libre. Une pile de $n$ gobelets a pour hauteur $h = 0{,}8 \\times n + 9$, en centimètres.\n\nCombien de gobelets, au plus, peut-elle empiler sous l'étagère ?",
+    "image": null,
+    "answer": {
+      "value": 26,
+      "accepted": [
+        "26 gobelets",
+        "vingt-six"
+      ]
+    },
+    "solution_steps": [
+      "Calcule d'abord la hauteur d'une pile de 25 gobelets : $0{,}8 \\times 25 + 9 = 20 + 9 = 29$ cm. C'est moins de 30 cm : 25 gobelets passent.",
+      "On essaie 26 gobelets : $0{,}8 \\times 26 + 9 = 20{,}8 + 9 = 29{,}8$ cm, encore moins de 30 cm.",
+      "On essaie 27 gobelets : $0{,}8 \\times 27 + 9 = 21{,}6 + 9 = 30{,}6$ cm, plus de 30 cm : la pile ne passe plus.",
+      "Emma peut empiler **26 gobelets** au plus.",
+      "Erreur à éviter : oublier les 9 cm de la formule et chercher seulement $0{,}8 \\times n$ jusqu'à 30 cm, ce qui donnerait 37 gobelets ($0{,}8 \\times 37 = 29{,}6$)."
+    ],
+    "hint": "Calcule la hauteur pour 25 gobelets, puis essaie les nombres suivants.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Traduire la relation de dépendance entre deux grandeurs par un tableau de valeurs à partir d’une formule. »"
+  },
+  {
+    "id": "EX-J037-M-04",
+    "skill_id": "J037",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Un jardinier sème du gazon sur des parcelles carrées. L'aire $A$, en m², d'une parcelle de côté $c$ mètres est donnée par la formule $A = c \\times c$.\n\nOn passe d'une parcelle de côté 3,5 m à une parcelle de côté 7 m. Quelle phrase est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "L'aire double, comme le côté.",
+        "misconception": "L'élève croit l'aire proportionnelle au côté : avec la formule, 3,5 m de côté donnent 12,25 m² et 7 m de côté donnent 49 m², pas 24,5 m²."
+      },
+      {
+        "key": "b",
+        "text": "L'aire est multipliée par 4.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "L'aire augmente de 3,5 m², comme le côté.",
+        "misconception": "L'élève croit que l'aire augmente de la même quantité que le côté ; il ne calcule pas les deux aires avec la formule."
+      },
+      {
+        "key": "d",
+        "text": "L'aire passe de 7 m² à 14 m².",
+        "misconception": "L'élève confond $c \\times c$ et $2 \\times c$ : $2 \\times 3{,}5 = 7$ et $2 \\times 7 = 14$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On calcule l'aire des deux parcelles avec la formule.",
+      "Pour $c = 3{,}5$ : $A = 3{,}5 \\times 3{,}5 = 12{,}25$ m². Pour $c = 7$ : $A = 7 \\times 7 = 49$ m².",
+      "$12{,}25 \\times 4 = 49$ : quand le côté double, l'aire est **multipliée par 4**. C'est la phrase b.",
+      "L'aire n'est pas proportionnelle au côté : $12{,}25 \\times 2 = 24{,}5$, et non 49. La phrase d confond $c \\times c$ et $2 \\times c$."
+    ],
+    "hint": "Calcule l'aire pour $c = 3{,}5$, puis pour $c = 7$.",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions : « Traduire la relation de dépendance entre deux grandeurs par un tableau de valeurs à partir d’une formule. »"
   }

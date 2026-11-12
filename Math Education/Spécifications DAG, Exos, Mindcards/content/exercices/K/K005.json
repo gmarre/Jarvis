@@ -47,6 +47,53 @@
     "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
   },
   {
+    "id": "EX-K005-D-03",
+    "skill_id": "K005",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Longueurs des quatre sauts de Yanis au saut en longueur, en mètres : 3,2 ; 2,8 ; 3,5 ; 3,1.\n\nQuelle est la longueur moyenne de ses sauts ?",
+    "image": null,
+    "answer": {
+      "value": 3.15,
+      "unit": "m",
+      "accepted": [
+        "3,15 m",
+        "3,15 mètres"
+      ]
+    },
+    "solution_steps": [
+      "Somme des longueurs : $3{,}2 + 2{,}8 + 3{,}5 + 3{,}1 = 12{,}6$ m.",
+      "Il y a 4 sauts : $12{,}6 \\div 4 = 3{,}15$.",
+      "La longueur moyenne est **3,15 m**.",
+      "Contrôle : 3,15 m est entre le saut le plus court (2,8 m) et le plus long (3,5 m), et ce n'est aucun des quatre sauts."
+    ],
+    "hint": "Additionne les quatre longueurs, puis divise par le nombre de sauts.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+  },
+  {
+    "id": "EX-K005-D-04",
+    "skill_id": "K005",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Lucas a compté les oiseaux venus à la mangeoire pendant 5 matins : 6 ; 2 ; 5 ; 1 ; 3.\n\nLucas affirme : « En moyenne, 3,4 oiseaux sont venus par matin. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Somme des valeurs : $6 + 2 + 5 + 1 + 3 = 17$ oiseaux.",
+      "Il y a 5 matins : $17 \\div 5 = 3{,}4$.",
+      "La moyenne est bien 3,4 oiseaux par matin : Lucas a **raison**.",
+      "Une moyenne d'oiseaux peut ne pas être un nombre entier : c'est le nombre qu'on aurait chaque matin si les 17 oiseaux se répartissaient également entre les 5 matins."
+    ],
+    "hint": "Additionne les cinq nombres, puis divise par le nombre de matins.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+  },
+  {
     "id": "EX-K005-E-01",
     "skill_id": "K005",
     "level": "entrainement",
@@ -92,6 +139,76 @@
     ],
     "hint": "Un match sans but est une valeur de la série : il compte dans le nombre de matchs.",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+  },
+  {
+    "id": "EX-K005-E-03",
+    "skill_id": "K005",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Laquelle de ces séries a pour moyenne 8 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "4 ; 8 ; 15",
+        "misconception": "L'élève prend la valeur écrite au milieu de la série pour la moyenne ; la moyenne vaut $27 \\div 3 = 9$."
+      },
+      {
+        "key": "b",
+        "text": "7 ; 9 ; 0 ; 8",
+        "misconception": "L'élève oublie la valeur 0 en comptant les valeurs : $24 \\div 3 = 8$, alors qu'il y a 4 valeurs et que la moyenne vaut 6."
+      },
+      {
+        "key": "c",
+        "text": "2 ; 14 ; 9",
+        "misconception": "L'élève prend le milieu entre la plus petite et la plus grande valeur, $(2 + 14) \\div 2 = 8$ ; la moyenne vaut $25 \\div 3$, environ 8,3."
+      },
+      {
+        "key": "d",
+        "text": "6 ; 9 ; 7 ; 10",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On calcule la moyenne de chaque série : la somme des valeurs divisée par le nombre de valeurs.",
+      "a : $4 + 8 + 15 = 27$ et $27 \\div 3 = 9$. b : $7 + 9 + 0 + 8 = 24$ et $24 \\div 4 = 6$. c : $2 + 14 + 9 = 25$ et $25 \\div 3$ vaut environ 8,3.",
+      "d : $6 + 9 + 7 + 10 = 32$ et $32 \\div 4 = 8$. La série d a pour moyenne **8**.",
+      "Pièges : dans la série a, 8 est la valeur du milieu, pas la moyenne ; dans la b, le 0 compte dans le nombre de valeurs ; dans la c, 8 est le milieu entre 2 et 14, pas la moyenne."
+    ],
+    "hint": "Calcule la moyenne de chaque série.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+  },
+  {
+    "id": "EX-K005-E-04",
+    "skill_id": "K005",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Temps passé à faire ses devoirs chaque soir, en minutes.\n\nHugo, 5 soirs : 23 ; 31 ; 19 ; 26 ; 26.\n\nLina, 4 soirs : 33 ; 25 ; 29 ; 25.\n\nEn moyenne, combien de minutes de plus par soir Lina passe-t-elle à ses devoirs ?",
+    "image": null,
+    "answer": {
+      "value": 3,
+      "unit": "min",
+      "accepted": [
+        "3 min",
+        "3 minutes",
+        "trois minutes"
+      ]
+    },
+    "solution_steps": [
+      "Moyenne de Hugo : $23 + 31 + 19 + 26 + 26 = 125$ et $125 \\div 5 = 25$ min par soir.",
+      "Moyenne de Lina : $33 + 25 + 29 + 25 = 112$ et $112 \\div 4 = 28$ min par soir.",
+      "Lina passe en moyenne $28 - 25 = 3$ minutes de plus par soir : **3 min**.",
+      "Erreur à éviter : comparer les totaux (125 min et 112 min) ; Hugo a travaillé plus de soirs, les totaux ne se comparent pas. La moyenne permet de comparer des séries de tailles différentes."
+    ],
+    "hint": "Calcule la moyenne de chacun, en divisant par son nombre de soirs.",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
   },
@@ -161,6 +278,75 @@
     ],
     "hint": "Calcule la moyenne actuelle. Puis essaie une proposition : refais le calcul avec cinq jours.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+  },
+  {
+    "id": "EX-K005-M-03",
+    "skill_id": "K005",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Emma, 12 ans, économise pour un casque de vélo à 54 €. Les quatre premières semaines, elle a mis de côté 8 €, 9 €, 4 € et 3 €.\n\nSi elle continue à mettre de côté chaque semaine autant qu'en moyenne, combien de semaines de plus lui faut-il pour pouvoir payer le casque ?",
+    "image": null,
+    "answer": {
+      "value": 5,
+      "accepted": [
+        "5 semaines",
+        "cinq",
+        "cinq semaines"
+      ]
+    },
+    "solution_steps": [
+      "Calcule d'abord ce qu'Emma a déjà économisé : $8 + 9 + 4 + 3 = 24$ €.",
+      "Moyenne par semaine : $24 \\div 4 = 6$ € par semaine.",
+      "Il lui manque $54 - 24 = 30$ €. À 6 € par semaine, il lui faut $30 \\div 6 = 5$ semaines de plus : **5 semaines**.",
+      "Erreurs à éviter : diviser tout le prix par la moyenne, $54 \\div 6 = 9$ semaines, en oubliant les 24 € déjà économisés ; ou utiliser la meilleure semaine (9 €) au lieu de la moyenne."
+    ],
+    "hint": "Combien a-t-elle mis de côté en moyenne chaque semaine ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
+  },
+  {
+    "id": "EX-K005-M-04",
+    "skill_id": "K005",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Pour une collecte, les 4 élèves du groupe Bleu ont apporté en moyenne 35 bouchons chacun ; les 6 élèves du groupe Vert, en moyenne 25 bouchons chacun.\n\nQuel groupe a apporté le plus de bouchons en tout ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le groupe Bleu, car sa moyenne est plus grande.",
+        "misconception": "L'élève compare les moyennes au lieu des totaux : le groupe Bleu a moins d'élèves, son total est plus petit."
+      },
+      {
+        "key": "b",
+        "text": "Le groupe Vert : 150 bouchons contre 140.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Le groupe Vert : 150 bouchons contre 35.",
+        "misconception": "L'élève compare le total du groupe Vert à la moyenne du groupe Bleu, sans la multiplier par ses 4 élèves."
+      },
+      {
+        "key": "d",
+        "text": "On ne peut pas savoir sans le nombre de bouchons de chaque élève.",
+        "misconception": "L'élève croit qu'il faut toutes les valeurs ; or la somme se retrouve en multipliant la moyenne par le nombre de valeurs."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "La somme des valeurs vaut la moyenne multipliée par le nombre de valeurs.",
+      "Groupe Bleu : $4 \\times 35 = 140$ bouchons. Groupe Vert : $6 \\times 25 = 150$ bouchons.",
+      "Le groupe Vert a apporté le plus de bouchons : 150 contre 140. Bonne réponse : **b**.",
+      "Le groupe Bleu a la plus grande moyenne, mais il compte moins d'élèves : une moyenne plus grande ne veut pas dire un total plus grand."
+    ],
+    "hint": "Retrouve le nombre de bouchons de chaque groupe à partir de sa moyenne.",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer et interpréter la moyenne simple d'une série de données. »"
   }

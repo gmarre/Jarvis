@@ -68,6 +68,74 @@
     "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Recueillir et organiser des données. »"
   },
   {
+    "id": "EX-K003-D-03",
+    "skill_id": "K003",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Ce tableau d'effectifs donne les réponses des élèves d'une classe à la question « Combien de casquettes as-tu ? ».\n\n$$\\begin{array}{|c|c|} \\hline \\text{Casquettes} & \\text{Effectif} \\\\ \\hline 0 & 5 \\\\ \\hline 1 & 9 \\\\ \\hline 2 & 7 \\\\ \\hline 3 & 4 \\\\ \\hline 4 & 3 \\\\ \\hline \\end{array}$$\n\nCombien d'élèves ont répondu à la question ?",
+    "image": null,
+    "answer": {
+      "value": 28,
+      "accepted": [
+        "28 élèves",
+        "vingt-huit"
+      ]
+    },
+    "solution_steps": [
+      "Chaque élève a donné une réponse : le nombre d'élèves qui ont répondu est l'effectif total, la somme de tous les effectifs.",
+      "On additionne la colonne des effectifs : $5 + 9 + 7 + 4 + 3 = 28$.",
+      "**28** élèves ont répondu.",
+      "Erreur à éviter : additionner les valeurs, $0 + 1 + 2 + 3 + 4 = 10$ ; ce sont des nombres de casquettes, pas des nombres d'élèves."
+    ],
+    "hint": "Quelle colonne donne des nombres d'élèves ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Recueillir et organiser des données. »"
+  },
+  {
+    "id": "EX-K003-D-04",
+    "skill_id": "K003",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Voici le nombre de tours de piste courus par 14 élèves :\n\n3 ; 5 ; 4 ; 3 ; 6 ; 4 ; 4 ; 5 ; 3 ; 4 ; 6 ; 5 ; 4 ; 3.\n\nQuel tableau d'effectifs correspond à cette série ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "3 tours : 4 élèves ; 4 tours : 4 élèves ; 5 tours : 3 élèves ; 6 tours : 2 élèves",
+        "misconception": "L'élève oublie une donnée : il ne compte que quatre fois la valeur 4 ; l'effectif total, 13, ne redonne pas les 14 élèves."
+      },
+      {
+        "key": "b",
+        "text": "3 tours : 4 élèves ; 4 tours : 5 élèves ; 5 tours : 4 élèves ; 6 tours : 2 élèves",
+        "misconception": "L'élève compte une donnée deux fois : l'effectif total, 15, dépasse le nombre d'élèves."
+      },
+      {
+        "key": "c",
+        "text": "3 tours : 4 élèves ; 4 tours : 5 élèves ; 5 tours : 3 élèves ; 6 tours : 2 élèves",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "4 tours : 3 élèves ; 5 tours : 4 élèves ; 3 tours : 5 élèves ; 2 tours : 6 élèves",
+        "misconception": "L'élève échange les valeurs et les effectifs : il écrit le nombre d'élèves à la place du nombre de tours."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On compte chaque valeur en barrant les données au fur et à mesure : la valeur 3 apparaît 4 fois, la valeur 4 apparaît 5 fois, la valeur 5 apparaît 3 fois, la valeur 6 apparaît 2 fois.",
+      "Contrôle : $4 + 5 + 3 + 2 = 14$, autant que de données.",
+      "Le bon tableau est le **c**.",
+      "Le tableau a a un effectif total de 13 (une donnée oubliée) ; le b, de 15 (une donnée comptée deux fois) ; le d échange les valeurs et les effectifs."
+    ],
+    "hint": "Barre chaque donnée quand tu la comptes, puis vérifie que l'effectif total vaut 14.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Recueillir et organiser des données. »"
+  },
+  {
     "id": "EX-K003-E-01",
     "skill_id": "K003",
     "level": "entrainement",
@@ -109,6 +177,53 @@
       "Léa a **tort**. Réflexe à garder : la somme des effectifs doit toujours redonner le nombre de données."
     ],
     "hint": "Additionne les effectifs de Léa et compare au nombre de voitures.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Recueillir et organiser des données. »"
+  },
+  {
+    "id": "EX-K003-E-03",
+    "skill_id": "K003",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Deux groupes de 9 élèves ont dit combien de sports ils pratiquent.\n\nGroupe de Lou : 2 ; 0 ; 1 ; 2 ; 3 ; 1 ; 2 ; 0 ; 2.\n\nGroupe de Max : 1 ; 2 ; 2 ; 0 ; 3 ; 2 ; 0 ; 1 ; 2.\n\nLou affirme : « Nos deux groupes ont le même tableau d'effectifs. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On fait le tableau d'effectifs de chaque groupe, en comptant chaque valeur.",
+      "Groupe de Lou : la valeur 0 a pour effectif 2, la valeur 1 a pour effectif 2, la valeur 2 a pour effectif 4, la valeur 3 a pour effectif 1.",
+      "Groupe de Max : 0 a pour effectif 2, 1 a pour effectif 2, 2 a pour effectif 4, 3 a pour effectif 1. Les deux tableaux sont les mêmes : Lou a **raison**.",
+      "Les données ne sont pas dans le même ordre, mais un tableau d'effectifs ne garde pas l'ordre : il dit seulement combien de fois chaque valeur apparaît. Contrôle : $2 + 2 + 4 + 1 = 9$ dans chaque groupe."
+    ],
+    "hint": "Compte l'effectif de chaque valeur dans les deux groupes.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Recueillir et organiser des données. »"
+  },
+  {
+    "id": "EX-K003-E-04",
+    "skill_id": "K003",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Les 24 élèves d'une classe ont choisi le pays qu'ils aimeraient visiter : E (Espagne), I (Italie), G (Grèce) ou P (Portugal).\n\n$$\\begin{array}{|c|c|c|c|c|c|} \\hline \\text{E} & \\text{I} & \\text{G} & \\text{E} & \\text{P} & \\text{E} \\\\ \\hline \\text{I} & \\text{E} & \\text{G} & \\text{I} & \\text{E} & \\text{P} \\\\ \\hline \\text{G} & \\text{E} & \\text{I} & \\text{P} & \\text{E} & \\text{G} \\\\ \\hline \\text{E} & \\text{I} & \\text{E} & \\text{G} & \\text{I} & \\text{P} \\\\ \\hline \\end{array}$$\n\nCombien d'élèves de plus ont choisi l'Espagne plutôt que l'Italie ?",
+    "image": null,
+    "answer": {
+      "value": 3,
+      "accepted": [
+        "3 élèves",
+        "trois",
+        "trois élèves"
+      ]
+    },
+    "solution_steps": [
+      "On compte l'effectif de chaque pays en barrant les lettres : E apparaît 9 fois, I apparaît 6 fois, G apparaît 5 fois, P apparaît 4 fois.",
+      "Contrôle : $9 + 6 + 5 + 4 = 24$, autant que d'élèves.",
+      "L'Espagne a $9 - 6 = 3$ élèves de plus que l'Italie : **3** élèves.",
+      "Erreur à éviter : répondre 9, l'effectif de l'Espagne, au lieu de la différence des deux effectifs."
+    ],
+    "hint": "Compte les E, puis les I, et vérifie avec l'effectif total.",
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Recueillir et organiser des données. »"
@@ -178,6 +293,74 @@
     ],
     "hint": "« Au moins 7 », c'est 7, 8 ou 9. Additionne les effectifs de ces lignes.",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+  },
+  {
+    "id": "EX-K003-M-03",
+    "skill_id": "K003",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Léo, 12 ans, délégué de 5e, réunit les réponses de deux classes à la question « Combien de jours par semaine manges-tu à la cantine ? ».\n\nClasse A :\n\n$$\\begin{array}{|c|c|} \\hline \\text{Jours} & \\text{Effectif} \\\\ \\hline 0 & 2 \\\\ \\hline 1 & 3 \\\\ \\hline 2 & 4 \\\\ \\hline 3 & 5 \\\\ \\hline 4 & 8 \\\\ \\hline \\end{array}$$\n\nClasse B :\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline 4 & 2 & 4 & 0 & 3 \\\\ \\hline 4 & 4 & 1 & 4 & 2 \\\\ \\hline 3 & 4 & 0 & 4 & 4 \\\\ \\hline 2 & 4 & 3 & 1 & 4 \\\\ \\hline 1 & 0 & 2 & 3 & 4 \\\\ \\hline \\end{array}$$\n\nDans le tableau d'effectifs des deux classes réunies, quel est l'effectif de la valeur 4 ?",
+    "image": null,
+    "answer": {
+      "value": 19,
+      "accepted": [
+        "19 élèves",
+        "dix-neuf"
+      ]
+    },
+    "solution_steps": [
+      "Cherche d'abord l'effectif de la valeur 4 dans la classe B, en barrant les 4 du relevé : 2 dans la première ligne, 3 dans la deuxième, 3 dans la troisième, 2 dans la quatrième, 1 dans la cinquième, soit $2 + 3 + 3 + 2 + 1 = 11$.",
+      "Dans la classe A, le tableau donne directement l'effectif de la valeur 4 : 8.",
+      "Pour les deux classes réunies, on additionne les effectifs de la même valeur : $8 + 11 = 19$. L'effectif de la valeur 4 est **19**.",
+      "Contrôle des totaux : la classe A compte $2 + 3 + 4 + 5 + 8 = 22$ élèves, la classe B 25 élèves, soit 47 réponses en tout. Erreur à éviter : additionner les valeurs au lieu de compter les données."
+    ],
+    "hint": "Compte d'abord les 4 dans le relevé de la classe B.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
+  },
+  {
+    "id": "EX-K003-M-04",
+    "skill_id": "K003",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Lors d'une sortie au potager, 22 élèves ont chacun récolté 0, 1, 2, 3 ou 4 courgettes. On range leurs réponses dans un tableau d'effectifs.\n\nQuelle phrase est forcément vraie ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Au moins une valeur a un effectif de 5 ou plus.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Chaque valeur a un effectif de 4 ou plus.",
+        "misconception": "L'élève imagine les élèves répartis également entre les valeurs ; rien ne l'impose : une valeur peut n'avoir aucun élève."
+      },
+      {
+        "key": "c",
+        "text": "La valeur 4 a le plus grand effectif.",
+        "misconception": "L'élève confond la plus grande valeur et le plus grand effectif : la valeur 4 peut être rare."
+      },
+      {
+        "key": "d",
+        "text": "La somme des valeurs vaut 22.",
+        "misconception": "L'élève confond la somme des effectifs, qui vaut 22, et la somme des valeurs, qui compte les courgettes."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Il y a 5 valeurs possibles : 0, 1, 2, 3 et 4. L'effectif total est 22.",
+      "Si chaque valeur avait un effectif de 4 au plus, l'effectif total serait au plus $5 \\times 4 = 20$, moins que 22. C'est impossible : au moins une valeur a un effectif de 5 ou plus.",
+      "La phrase **a** est donc forcément vraie.",
+      "Les autres peuvent être fausses : une valeur peut avoir l'effectif 0 (aucun élève sans courgette, par exemple) ; la valeur 4 n'a pas forcément le plus grand effectif ; et 22 est la somme des effectifs, pas celle des valeurs."
+    ],
+    "hint": "Que vaudrait l'effectif total si chaque valeur avait un effectif de 4 au plus ?",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Organisation et gestion de données et probabilités, Statistiques, Objectifs d'apprentissage : « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). »"
   }
