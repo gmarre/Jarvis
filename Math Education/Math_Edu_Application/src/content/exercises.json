@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 2751,
+    "total_exercises": 2799,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -34230,6 +34230,68 @@
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Puissances : « Calculer la valeur d'une expression littérale contenant une puissance simple. »"
     },
     {
+      "id": "EX-F002-D-03",
+      "skill_id": "F002",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Pour $x = 7$, Sacha calcule $9 + 2x$ et trouve 77.\n\nA-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "$2x$ veut dire $2 \\times x$. Pour x = 7, on calcule $9 + 2 \\times 7$.",
+        "La multiplication passe avant l'addition, même quand elle est écrite en second : $2 \\times 7 = 14$, puis $9 + 14 = 23$.",
+        "Sacha a calculé de gauche à droite : $9 + 2 = 11$, puis $11 \\times 7 = 77$. Il n'a pas respecté les priorités : il a tort."
+      ],
+      "hint": "Quelle opération fait-on en premier : l'addition ou la multiplication ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Calculer la valeur d'une expression littérale par substitution. »"
+    },
+    {
+      "id": "EX-F002-D-04",
+      "skill_id": "F002",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "On veut calculer $7(x + 5)$ pour $x = 4$. Quel calcul faut-il écrire ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$7 \\times 4 + 5$",
+          "misconception": "L'élève remplace x mais oublie la parenthèse : le 7 ne multiplie alors que 4. Dans $7(x + 5)$, le 7 multiplie toute la somme $x + 5$."
+        },
+        {
+          "key": "b",
+          "text": "$7 \\times (4 + 5)$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$74 + 5$",
+          "misconception": "L'élève colle le 7 et le 4 comme deux chiffres : il oublie le signe × sous-entendu devant la parenthèse, et la parenthèse elle-même."
+        },
+        {
+          "key": "d",
+          "text": "$(7 + 4) \\times 5$",
+          "misconception": "L'élève déplace la parenthèse : il ajoute 7 et 4 au lieu d'ajouter 4 et 5. La parenthèse de $7(x + 5)$ entoure $x + 5$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "$7(x + 5)$ veut dire $7 \\times (x + 5)$ : le signe × est sous-entendu devant la parenthèse.",
+        "On remplace x par 4 sans toucher à la parenthèse : $7 \\times (4 + 5)$.",
+        "Ce calcul vaut $7 \\times 9 = 63$. Le calcul $7 \\times 4 + 5$ donne 33 : il ne multiplie pas le 5. La bonne réponse est b."
+      ],
+      "hint": "Que veut dire le 7 écrit juste devant la parenthèse ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Calculer la valeur d'une expression littérale par substitution. »"
+    },
+    {
       "id": "EX-F002-E-01",
       "skill_id": "F002",
       "level": "entrainement",
@@ -34269,6 +34331,48 @@
       "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Calculer la valeur d'une expression littérale par substitution. »"
+    },
+    {
+      "id": "EX-F002-E-03",
+      "skill_id": "F002",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Calcule la valeur de $4 + 0{,}5x^{2}$ pour $x = 6$.",
+      "image": null,
+      "answer": {
+        "value": 22
+      },
+      "solution_steps": [
+        "On remplace x par 6 en rétablissant le signe × : $4 + 0{,}5 \\times 6^{2}$.",
+        "Le carré d'abord : $6^{2} = 36$. Le carré ne porte que sur x, pas sur $0{,}5x$.",
+        "Puis le produit : $0{,}5 \\times 36 = 18$ (multiplier par 0,5, c'est prendre la moitié). Enfin la somme : $4 + 18 = 22$.",
+        "Erreur à éviter : répondre 13, en élevant au carré tout le produit : $(0{,}5 \\times 6)^{2} = 3^{2} = 9$, puis $4 + 9 = 13$."
+      ],
+      "hint": "Dans quel ordre fait-on le carré, le produit et la somme ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Puissances : « Calculer la valeur d'une expression littérale contenant une puissance simple. »"
+    },
+    {
+      "id": "EX-F002-E-04",
+      "skill_id": "F002",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Calcule la valeur de $2a + b^{2}$ pour $a = 5$ et $b = 4$.",
+      "image": null,
+      "answer": {
+        "value": 26
+      },
+      "solution_steps": [
+        "On remplace a par 5 et b par 4 : $2 \\times 5 + 4^{2}$.",
+        "Le carré et le produit passent avant la somme : $2 \\times 5 = 10$ et $4^{2} = 16$.",
+        "Donc $2a + b^{2} = 10 + 16 = 26$.",
+        "Erreur à éviter : répondre 18, en lisant $b^{2}$ comme $2 \\times b$ : $10 + 8 = 18$. Le carré de 4 est $4 \\times 4$, pas $4 + 4$."
+      ],
+      "hint": "Remplace chaque lettre par son nombre, et rétablis le signe × entre 2 et $a$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Puissances : « Calculer la valeur d'une expression littérale contenant une puissance simple. »"
     },
     {
       "id": "EX-F002-M-01",
@@ -34336,6 +34440,54 @@
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Puissances : « Calculer la valeur d'une expression littérale contenant une puissance simple. »"
     },
     {
+      "id": "EX-F002-M-03",
+      "skill_id": "F002",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour la fête du collège, Inès empile des gobelets en carton identiques, emboîtés les uns dans les autres. Une pile de $n$ gobelets mesure $0{,}7n + 9$ centimètres de haut. Inès a 3 paquets de 12 gobelets et les empile tous en une seule pile.\n\nCalcule d'abord le nombre de gobelets de la pile. Quelle est la hauteur de la pile, en centimètres ?",
+      "image": null,
+      "answer": {
+        "value": 34.2,
+        "unit": "cm",
+        "accepted": [
+          "34,2 cm",
+          "34,2 centimètres",
+          "34,20 cm"
+        ]
+      },
+      "solution_steps": [
+        "La pile contient tous les gobelets : $3 \\times 12 = 36$ gobelets. On remplace donc n par 36.",
+        "On rétablit le signe × : $0{,}7 \\times 36 + 9$. Le produit d'abord : $0{,}7 \\times 36 = 25{,}2$ (7 × 36 = 252, et un chiffre après la virgule).",
+        "Puis la somme : $25{,}2 + 9 = 34{,}2$. La pile mesure 34,2 cm.",
+        "Erreur à éviter : faire trois piles de 12 gobelets et additionner leurs hauteurs, $3 \\times (0{,}7 \\times 12 + 9) = 3 \\times 17{,}4 = 52{,}2$ : le 9 serait compté trois fois, alors qu'il n'y a qu'une pile."
+      ],
+      "hint": "Combien de gobelets y a-t-il dans la pile ? Remplace $n$ par ce nombre.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Calculer la valeur d'une expression littérale par substitution. »"
+    },
+    {
+      "id": "EX-F002-M-04",
+      "skill_id": "F002",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Pour $x = 2{,}5$, Yanis calcule la valeur de $6x^{2} - 2x$. Il écrit : $6 \\times 2{,}5^{2} - 2 \\times 2{,}5 = 6 \\times 6{,}25 - 5 = 37{,}5 - 5 = 32{,}5$.\n\nSon calcul est-il juste ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Le remplacement est juste : $6x^{2}$ devient $6 \\times 2{,}5^{2}$ (le carré ne porte que sur x), et $2x$ devient $2 \\times 2{,}5$.",
+        "Le carré d'abord : $2{,}5^{2} = 2{,}5 \\times 2{,}5 = 6{,}25$. Puis les produits : $6 \\times 6{,}25 = 37{,}5$ et $2 \\times 2{,}5 = 5$.",
+        "Enfin la différence : $37{,}5 - 5 = 32{,}5$. Chaque étape est juste : le calcul de Yanis est juste.",
+        "Erreurs à éviter : calculer $2{,}5^{2}$ comme $2 \\times 2{,}5 = 5$, ce qui donnerait $30 - 5 = 25$ ; ou élever au carré tout le produit, $(6 \\times 2{,}5)^{2} = 225$."
+      ],
+      "hint": "Contrôle chaque étape de Yanis, l'une après l'autre : le remplacement, le carré, les produits, la différence.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Puissances : « Calculer la valeur d'une expression littérale contenant une puissance simple. »"
+    },
+    {
       "id": "EX-F003-D-01",
       "skill_id": "F003",
       "level": "decouverte",
@@ -34397,6 +34549,73 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-F003-D-03",
+      "skill_id": "F003",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "On note $n$ un nombre entier.\n\nÉcris, avec la lettre $n$, le double du prédécesseur de $n$.",
+      "image": null,
+      "answer": {
+        "value": "2(n − 1)",
+        "forme": "expression",
+        "variables": [
+          "n"
+        ]
+      },
+      "solution_steps": [
+        "Le prédécesseur de n est le nombre entier qui vient juste avant lui : $n - 1$.",
+        "Son double est $2 \\times (n - 1)$, qu'on écrit $2(n - 1)$ : les parenthèses disent qu'on double toute la différence.",
+        "Contrôle avec n = 8 : le prédécesseur est 7, son double est 14, et $2 \\times (8 - 1) = 2 \\times 7 = 14$.",
+        "Erreur à éviter : $2n - 1$, sans parenthèses, est le prédécesseur du double de n (15 pour n = 8)."
+      ],
+      "hint": "Écris d'abord le prédécesseur de $n$, puis prends son double.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »"
+    },
+    {
+      "id": "EX-F003-D-04",
+      "skill_id": "F003",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "On note $n$ un nombre entier. Que désigne l'expression $n^{2} + 1$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le carré du successeur de $n$",
+          "misconception": "L'élève fait porter le carré sur toute la somme : le carré du successeur s'écrit $(n + 1)^{2}$, avec des parenthèses."
+        },
+        {
+          "key": "b",
+          "text": "Le successeur du double de $n$",
+          "misconception": "L'élève confond le carré et le double : $n^{2} = n \\times n$, alors que le double s'écrit $2n$. Cette phrase s'écrit $2n + 1$."
+        },
+        {
+          "key": "c",
+          "text": "Le successeur du carré de $n$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Le double du successeur de $n$",
+          "misconception": "L'élève confond le carré et le double, et fait porter l'opération sur toute la somme : cette phrase s'écrit $2(n + 1)$."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Dans $n^{2} + 1$, on calcule d'abord $n^{2} = n \\times n$, le carré de n, puis on ajoute 1.",
+        "Ajouter 1 à un nombre entier donne son successeur : $n^{2} + 1$ est le successeur du carré de n.",
+        "Contrôle avec n = 4 : $4^{2} + 1 = 17$ ; le carré du successeur vaudrait $5^{2} = 25$, et le double du successeur $2 \\times 5 = 10$. La bonne réponse est c."
+      ],
+      "hint": "Dans $n^{2} + 1$, quelle opération fait-on en premier, et que fait-on ensuite ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »"
     },
     {
       "id": "EX-F003-E-01",
@@ -34468,6 +34687,74 @@
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »"
     },
     {
+      "id": "EX-F003-E-03",
+      "skill_id": "F003",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Une boîte a la forme d'un cube dont les arêtes mesurent $a$ cm. On la remplit de petits cubes de 1 cm de côté.\n\nÉcris le volume de la boîte, en cm³, avec la lettre $a$.",
+      "image": null,
+      "answer": {
+        "value": "a³",
+        "forme": "expression",
+        "variables": [
+          "a"
+        ],
+        "unit": "cm³"
+      },
+      "solution_steps": [
+        "Sur le fond de la boîte, on range $a$ rangées de $a$ petits cubes : $a \\times a$ petits cubes.",
+        "Il y a $a$ couches comme celle-là : en tout, $a \\times a \\times a$ petits cubes de 1 cm³.",
+        "$a \\times a \\times a$ s'écrit $a^{3}$ (« a au cube ») : le volume est $a^{3}$ cm³.",
+        "Contrôle avec a = 3 : 3 couches de 9 petits cubes, soit 27, et $3^{3} = 27$. Erreur à éviter : $3a$, le triple de a, qui donnerait 9 pour a = 3."
+      ],
+      "hint": "Combien de petits cubes tiennent sur le fond de la boîte ? Combien de couches de petits cubes y a-t-il ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »"
+    },
+    {
+      "id": "EX-F003-E-04",
+      "skill_id": "F003",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Maëlle a 20 euros. Elle achète $n$ stylos à 1,50 euro chacun.\n\nQuelle expression donne la somme, en euros, qui lui reste ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$20 - 1{,}5n$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$1{,}5n - 20$",
+          "misconception": "L'élève inverse l'ordre de la soustraction : on part des 20 euros de Maëlle et on retire le prix des stylos, pas l'inverse."
+        },
+        {
+          "key": "c",
+          "text": "$18{,}5n$",
+          "misconception": "L'élève calcule d'abord $20 - 1{,}5 = 18{,}5$, puis multiplie par n : il retire le prix d'un seul stylo, puis multiplie ce qui reste."
+        },
+        {
+          "key": "d",
+          "text": "$20n - 1{,}5$",
+          "misconception": "L'élève multiplie la mauvaise quantité : c'est le prix d'un stylo, 1,50 euro, qui est pris n fois, pas les 20 euros."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Un stylo coûte 1,50 euro : n stylos coûtent $1{,}5 \\times n$ euros, qu'on écrit $1{,}5n$.",
+        "Maëlle avait 20 euros ; on retire ce prix : il lui reste $20 - 1{,}5n$ euros.",
+        "Contrôle avec 4 stylos : $20 - 1{,}5 \\times 4 = 20 - 6 = 14$ euros ; l'expression $18{,}5n$ donnerait $18{,}5 \\times 4 = 74$ euros, plus que ce que Maëlle avait. La bonne réponse est a."
+      ],
+      "hint": "Combien lui resterait-il pour 4 stylos ? Fais le même calcul avec $n$.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »"
+    },
+    {
       "id": "EX-F003-M-01",
       "skill_id": "F003",
       "level": "maitrise",
@@ -34534,6 +34821,52 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »",
       "methode": "mots"
+    },
+    {
+      "id": "EX-F003-M-03",
+      "skill_id": "F003",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Noé a $n$ ans. Sa sœur Lila a 3 ans de plus que lui. Leur père a le triple de l'âge de Lila.\n\nÉcris d'abord l'âge de Lila avec la lettre $n$. Quelle expression donne l'âge du père ?",
+      "image": null,
+      "answer": {
+        "value": "3(n + 3)",
+        "forme": "expression",
+        "variables": [
+          "n"
+        ]
+      },
+      "solution_steps": [
+        "Lila a 3 ans de plus que Noé : son âge est $n + 3$.",
+        "Le père a le triple de l'âge de Lila : $3 \\times (n + 3)$, qu'on écrit $3(n + 3)$. Les parenthèses disent qu'on triple tout l'âge de Lila.",
+        "Contrôle avec n = 11 : Lila a 14 ans et le père $3 \\times 14 = 42$ ans ; $3 \\times (11 + 3) = 42$. Toute écriture égale est juste, par exemple $(n + 3) \\times 3$.",
+        "Erreur à éviter : $3n + 3$, sans parenthèses, triple l'âge de Noé puis ajoute 3 : 36 ans pour n = 11, ce n'est pas le triple de l'âge de Lila."
+      ],
+      "hint": "Le père a le triple de l'âge de Lila : quel nombre faut-il multiplier par 3 ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »"
+    },
+    {
+      "id": "EX-F003-M-04",
+      "skill_id": "F003",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Ilyes construit un motif avec des jetons. À l'étape 1, le motif compte 5 jetons ; à chaque nouvelle étape, il ajoute 3 jetons.\n\nIlyes affirme : « À l'étape $n$, le motif compte $3n + 2$ jetons. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Étape 1 : 5 jetons ; étape 2 : $5 + 3 = 8$ ; étape 3 : $8 + 3 = 11$.",
+        "On peut voir les 5 jetons de l'étape 1 comme 2 jetons de départ et un groupe de 3. À chaque étape, on ajoute un groupe de 3 : à l'étape n, il y a n groupes de 3 jetons, plus les 2 jetons de départ.",
+        "Cela fait $3 \\times n + 2$ jetons, c'est-à-dire $3n + 2$. Contrôle : pour n = 3, $3 \\times 3 + 2 = 11$, comme le comptage.",
+        "Ilyes a raison. Erreur à éviter : écrire $5n + 3$ en recopiant les nombres de l'énoncé ; pour n = 1, cela donne 8 jetons au lieu de 5."
+      ],
+      "hint": "Compte les jetons des étapes 1, 2 et 3. Combien de jetons ajoute-t-on à chaque étape ? Regarde si $3n + 2$ suit la même règle.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »"
     },
     {
       "id": "EX-F006-D-01",
@@ -34947,6 +35280,49 @@
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
     },
     {
+      "id": "EX-F010-D-03",
+      "skill_id": "F010",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "Dans un jeu, chaque carte rouge vaut $x$ points. Lina commence avec 3 points de bonus, puis elle gagne 9 cartes rouges, puis elle en rend 8. Son score s'écrit $3 + 9x - 8x$.\n\nÉcris ce score sous forme réduite.",
+      "image": null,
+      "answer": {
+        "value": "x + 3",
+        "forme": "reduite"
+      },
+      "solution_steps": [
+        "On regroupe les termes en x : $9x - 8x = 1x$, qu'on écrit $x$ (il reste une carte rouge à Lina).",
+        "Le nombre 3 n'est pas un terme en x : il reste à part.",
+        "Score réduit : $x + 3$, ou $3 + x$. Contrôle avec x = 10 : $3 + 90 - 80 = 13$ et $10 + 3 = 13$.",
+        "Erreur à éviter : répondre $4x$, en calculant $3 + 9 - 8 = 4$ comme si les 3 points de bonus étaient des cartes."
+      ],
+      "hint": "Combien de cartes rouges reste-t-il à Lina ? Les 3 points de bonus se regroupent-ils avec les cartes ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
+    },
+    {
+      "id": "EX-F010-D-04",
+      "skill_id": "F010",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Complète l'égalité pour qu'elle soit juste pour tout nombre $x$ : $3x + 8 + \\ldots x = 10x + 8$. Quel nombre manque ?",
+      "image": null,
+      "answer": {
+        "value": 7
+      },
+      "solution_steps": [
+        "Dans chaque membre, le nombre 8 est le même : il reste à regrouper les termes en x.",
+        "On cherche le nombre qui, ajouté à 3, donne 10 : $10 - 3 = 7$. Donc $3x + 7x = 10x$.",
+        "L'égalité complète est $3x + 8 + 7x = 10x + 8$. Le nombre manquant est 7.",
+        "Erreur à éviter : répondre 10, en recopiant le nombre du membre de droite ; $3x + 8 + 10x$ se réduit en $13x + 8$."
+      ],
+      "hint": "Combien de $x$ faut-il ajouter à $3x$ pour obtenir $10x$ ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
+    },
+    {
       "id": "EX-F010-E-01",
       "skill_id": "F010",
       "level": "entrainement",
@@ -34986,6 +35362,70 @@
       ],
       "hint": "Regroupe $7x$ et $-9x$ : combien vaut $7 - 9$ ?",
       "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
+    },
+    {
+      "id": "EX-F010-E-03",
+      "skill_id": "F010",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Une seule de ces expressions n'est pas égale à $4x + 5$ une fois réduite. Laquelle ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$2x + 1 + 2x + 4$",
+          "misconception": "L'élève regroupe $2x$ et le nombre 1 en $3x$ : il ajoute un terme en x et un nombre, et croit trouver $5x + 4$. Or $2x + 2x = 4x$ et $1 + 4 = 5$."
+        },
+        {
+          "key": "b",
+          "text": "$7x + 5 - 3x$",
+          "misconception": "L'élève perd le signe − placé devant $3x$ et calcule $7x + 3x = 10x$. Or on retire $3x$ : $7x - 3x = 4x$."
+        },
+        {
+          "key": "c",
+          "text": "$5x + 5 - x$",
+          "misconception": "L'élève lit le $x$ seul comme le nombre 1 et trouve $5x + 4$. Or $x$ seul, c'est $1x$ : $5x - x = 4x$."
+        },
+        {
+          "key": "d",
+          "text": "$6x + 5 - 2x + 5$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "On réduit chaque expression en regroupant les termes en x, puis les nombres.",
+        "a : $2x + 2x = 4x$ et $1 + 4 = 5$, donc $4x + 5$. b : $7x - 3x = 4x$, donc $4x + 5$.",
+        "c : $5x - x = 4x$, donc $4x + 5$. d : $6x - 2x = 4x$, mais $5 + 5 = 10$, donc $4x + 10$.",
+        "Seule d n'est pas égale à $4x + 5$. Contrôle avec x = 1 : d vaut $6 + 5 - 2 + 5 = 14$, et $4x + 5$ vaut 9. La bonne réponse est d."
+      ],
+      "hint": "Réduis chacune des quatre expressions, en gardant le signe placé devant chaque terme.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
+    },
+    {
+      "id": "EX-F010-E-04",
+      "skill_id": "F010",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Affirmation : l'expression $6x + 5 - 6x + 2$ se réduit en 7, un nombre sans $x$.\n\nVrai ou faux ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Termes en x : $6x - 6x$. On ajoute 6 fois x, puis on les retire tous : il n'en reste aucun.",
+        "Nombres : $5 + 2 = 7$.",
+        "Donc l'expression vaut 7 pour tout nombre x : l'affirmation est vraie. Contrôle avec x = 10 : $60 + 5 - 60 + 2 = 7$.",
+        "Une forme réduite peut ne contenir aucun terme en x : $0x + 7$ s'écrit simplement 7."
+      ],
+      "hint": "Regroupe les termes en $x$ : combien en reste-t-il ?",
+      "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
     },
@@ -35055,6 +35495,50 @@
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
     },
     {
+      "id": "EX-F010-M-03",
+      "skill_id": "F010",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Inès s'entraîne sur la piste du stade. Un tour de piste mesure $x$ mètres. Lundi, elle fait 400 m d'échauffement, puis 3 tours de piste. Mercredi, elle court 4 tours, mais s'arrête 150 m avant la fin du dernier tour.\n\nÉcris d'abord la distance courue chaque jour. Quelle distance a-t-elle courue en tout ? Réponds par une expression réduite, en mètres.",
+      "image": null,
+      "answer": {
+        "value": "7x + 250",
+        "forme": "reduite",
+        "unit": "m"
+      },
+      "solution_steps": [
+        "Lundi : $400 + 3x$ mètres. Mercredi : 4 tours moins 150 m, soit $4x - 150$ mètres.",
+        "En tout : $400 + 3x + 4x - 150$.",
+        "Termes en x : $3x + 4x = 7x$. Nombres : $400 - 150 = 250$. Distance totale : $7x + 250$ mètres.",
+        "Contrôle avec un tour de 400 m : lundi 1 600 m, mercredi 1 450 m, soit 3 050 m ; et $7 \\times 400 + 250 = 3\\,050$. Erreur à éviter : $7x + 550$, en ajoutant les 150 m au lieu de les retirer."
+      ],
+      "hint": "Mercredi, elle court 4 tours moins 150 m. Additionne les deux jours, puis regroupe.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
+    },
+    {
+      "id": "EX-F010-M-04",
+      "skill_id": "F010",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Léo réduit l'expression $2{,}5x + 6 - 3x$ et obtient $0{,}5x + 6$.\n\nA-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Chaque terme garde le signe placé devant lui : $+2{,}5x$, $+6$, $-3x$.",
+        "Termes en x : $2{,}5x - 3x$. On calcule $2{,}5 - 3 = -0{,}5$ : on retire plus de x qu'il n'y en avait. Donc $2{,}5x - 3x = -0{,}5x$.",
+        "Forme réduite : $-0{,}5x + 6$. Léo a calculé $3 - 2{,}5 = 0{,}5$ et a perdu le signe : il a tort.",
+        "Contrôle avec x = 2 : $2{,}5 \\times 2 + 6 - 3 \\times 2 = 5 + 6 - 6 = 5$ ; la forme $-0{,}5x + 6$, c'est-à-dire $6 - 0{,}5x$, vaut $6 - 1 = 5$, alors que $0{,}5 \\times 2 + 6 = 7$."
+      ],
+      "hint": "Recopie chaque terme avec le signe placé devant lui, puis regroupe les termes en $x$.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
+    },
+    {
       "id": "EX-F012-D-01",
       "skill_id": "F012",
       "level": "decouverte",
@@ -35116,6 +35600,48 @@
       "methode": "concret"
     },
     {
+      "id": "EX-F012-D-03",
+      "skill_id": "F012",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "Développe l'expression $3(x - 6)$.",
+      "image": null,
+      "answer": {
+        "value": "3x − 18",
+        "forme": "developpee"
+      },
+      "solution_steps": [
+        "$3(x - 6) = 3 \\times x - 3 \\times 6$ : le 3 multiplie x, puis il multiplie 6.",
+        "$3 \\times x = 3x$ et $3 \\times 6 = 18$. Donc $3(x - 6) = 3x - 18$.",
+        "Contrôle avec x = 10 : $3 \\times (10 - 6) = 12$ et $30 - 18 = 12$.",
+        "Erreur à éviter : $3x - 6$, en ne multipliant que le premier terme."
+      ],
+      "hint": "Le 3 multiplie chacun des deux termes de la parenthèse.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Exploiter les relations k(a + b) = ka + kb ou k(a – b) = ka – kb pour factoriser, ou développer une expression littérale. »"
+    },
+    {
+      "id": "EX-F012-D-04",
+      "skill_id": "F012",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Mila factorise $6x + 18$ et écrit $6(x + 3)$. Pour contrôler, elle développe son résultat.\n\nSa factorisation est-elle juste ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "$6x = 6 \\times x$ et $18 = 6 \\times 3$ : 6 est un facteur commun aux deux termes.",
+        "Donc $6x + 18 = 6 \\times x + 6 \\times 3 = 6(x + 3)$.",
+        "Contrôle en développant : $6(x + 3) = 6x + 18$, on retrouve l'expression de départ. La factorisation de Mila est juste."
+      ],
+      "hint": "Développe $6(x + 3)$ : retrouves-tu l'expression de départ ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Exploiter les relations k(a + b) = ka + kb ou k(a – b) = ka – kb pour factoriser, ou développer une expression littérale. »"
+    },
+    {
       "id": "EX-F012-E-01",
       "skill_id": "F012",
       "level": "entrainement",
@@ -35155,6 +35681,48 @@
       ],
       "hint": "Le 4 multiplie chacun des termes de la parenthèse ; ensuite seulement, regroupe les termes en $x$.",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Exploiter les relations k(a + b) = ka + kb ou k(a – b) = ka – kb pour factoriser, ou développer une expression littérale. »"
+    },
+    {
+      "id": "EX-F012-E-03",
+      "skill_id": "F012",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Écris sans parenthèses, calculs faits : $4(2{,}5x - 1{,}5)$.",
+      "image": null,
+      "answer": {
+        "value": "10x − 6",
+        "forme": "developpee"
+      },
+      "solution_steps": [
+        "Le 4 multiplie chacun des deux termes : $4(2{,}5x - 1{,}5) = 4 \\times 2{,}5x - 4 \\times 1{,}5$.",
+        "$4 \\times 2{,}5 = 10$, donc $4 \\times 2{,}5x = 10x$ ; et $4 \\times 1{,}5 = 6$.",
+        "Résultat : $10x - 6$. Contrôle avec x = 2 : $4 \\times (5 - 1{,}5) = 4 \\times 3{,}5 = 14$ et $20 - 6 = 14$.",
+        "Erreur à éviter : $10x - 1{,}5$, en ne multipliant que le premier terme."
+      ],
+      "hint": "Le 4 multiplie chacun des deux termes de la parenthèse, même quand ils sont décimaux.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Exploiter les relations k(a + b) = ka + kb ou k(a – b) = ka – kb pour factoriser, ou développer une expression littérale. »"
+    },
+    {
+      "id": "EX-F012-E-04",
+      "skill_id": "F012",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Pour savoir si $8x - 12 = 4(2x - 3)$, Tom développe $4(2x - 3)$ et trouve $8x - 3$. Il en conclut que l'égalité est fausse.\n\nTom a-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "On développe : $4(2x - 3) = 4 \\times 2x - 4 \\times 3 = 8x - 12$.",
+        "On retrouve $8x - 12$ : l'égalité est juste, $4(2x - 3)$ est bien une factorisation de $8x - 12$.",
+        "Tom n'a multiplié que le premier terme par 4 : il a écrit $8x - 3$ au lieu de $8x - 12$. Son contrôle est faux, et sa conclusion est fausse : Tom a tort."
+      ],
+      "hint": "Refais toi-même le développement de $4(2x - 3)$, terme par terme.",
+      "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Exploiter les relations k(a + b) = ka + kb ou k(a – b) = ka – kb pour factoriser, ou développer une expression littérale. »"
     },
@@ -35219,6 +35787,71 @@
       ],
       "hint": "Écris 9 comme un produit dont un des facteurs est 9.",
       "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Exploiter les relations k(a + b) = ka + kb ou k(a – b) = ka – kb pour factoriser, ou développer une expression littérale. »"
+    },
+    {
+      "id": "EX-F012-M-03",
+      "skill_id": "F012",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Lou colle ses photos de vacances dans un album de 6 pages. Chaque page a $x$ emplacements, mais Lou laisse 2 emplacements vides sur chaque page pour écrire des souvenirs. Elle colle 5 autres photos sur la couverture.\n\nÉcris d'abord le nombre de photos collées sur une page. Combien de photos Lou a-t-elle collées en tout ? Réponds par une expression développée et réduite.",
+      "image": null,
+      "answer": {
+        "value": "6x − 7",
+        "forme": "developpee"
+      },
+      "solution_steps": [
+        "Sur une page, Lou colle $x - 2$ photos. Sur les 6 pages : $6(x - 2)$ photos.",
+        "On ajoute les 5 photos de la couverture : $6(x - 2) + 5$.",
+        "On développe : $6(x - 2) = 6x - 12$, puis on réduit : $-12 + 5 = -7$. En tout : $6x - 7$ photos.",
+        "Contrôle avec 10 emplacements par page : 8 photos par page, $6 \\times 8 + 5 = 53$, et $6 \\times 10 - 7 = 53$. Erreur à éviter : $6x + 3$, en ne multipliant que le premier terme : $6x - 2 + 5$."
+      ],
+      "hint": "Combien de photos sur une page ? Multiplie par le nombre de pages, puis ajoute la couverture.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Exploiter les relations k(a + b) = ka + kb ou k(a – b) = ka – kb pour factoriser, ou développer une expression littérale. »"
+    },
+    {
+      "id": "EX-F012-M-04",
+      "skill_id": "F012",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Une seule de ces écritures n'est pas égale à $18x + 12$. Laquelle ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$2(9x + 6)$",
+          "misconception": "L'élève croit qu'une expression n'a qu'une seule factorisation, avec le plus grand facteur. Or $2(9x + 6) = 18x + 12$ : en développant, on retrouve l'expression."
+        },
+        {
+          "key": "b",
+          "text": "$3(6x + 4)$",
+          "misconception": "L'élève ne voit pas 3 comme facteur commun. Or $3 \\times 6x = 18x$ et $3 \\times 4 = 12$ : l'écriture est égale."
+        },
+        {
+          "key": "c",
+          "text": "$6(3x + 2)$",
+          "misconception": "L'élève ne multiplie que le premier terme en développant et trouve $18x + 2$ : il croit l'écriture fausse. Or $6 \\times 2 = 12$."
+        },
+        {
+          "key": "d",
+          "text": "$6(3x + 12)$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "On développe chaque écriture : $2(9x + 6) = 18x + 12$ ; $3(6x + 4) = 18x + 12$ ; $6(3x + 2) = 18x + 12$.",
+        "$6(3x + 12) = 18x + 72$ : elle n'est pas égale à $18x + 12$. On a recopié 12 dans la parenthèse au lieu de le diviser par 6.",
+        "Une expression peut avoir plusieurs factorisations justes : 2, 3 et 6 sont des facteurs communs à $18x$ et 12. La bonne réponse est d.",
+        "Piège : en ne multipliant que le premier terme, on trouverait $18x + 12$ pour d, et les trois autres écritures sembleraient fausses."
+      ],
+      "hint": "Développe chaque écriture et compare avec $18x + 12$.",
+      "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Exploiter les relations k(a + b) = ka + kb ou k(a – b) = ka – kb pour factoriser, ou développer une expression littérale. »"
     },
@@ -36610,6 +37243,70 @@
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Tester si une égalité entre expressions algébriques comportant une variable est vraie ou fausse. »"
     },
     {
+      "id": "EX-F022-D-03",
+      "skill_id": "F022",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Pour quelle valeur de $x$ l'égalité $3x + 10 = 5x + 4$ est-elle vraie ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$x = 2$",
+          "misconception": "L'élève soustrait les nombres placés devant x, 5 − 3 = 2, sans calculer les membres. Pour x = 2 : $3 \\times 2 + 10 = 16$ et $5 \\times 2 + 4 = 14$."
+        },
+        {
+          "key": "b",
+          "text": "$x = 3$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$x = 6$",
+          "misconception": "L'élève soustrait les nombres seuls, 10 − 4 = 6, sans calculer les membres. Pour x = 6 : $3 \\times 6 + 10 = 28$ et $5 \\times 6 + 4 = 34$."
+        },
+        {
+          "key": "d",
+          "text": "$x = 10$",
+          "misconception": "L'élève prend le plus grand nombre de l'égalité. Pour x = 10 : $3 \\times 10 + 10 = 40$ et $5 \\times 10 + 4 = 54$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On teste chaque valeur en calculant les deux membres séparément.",
+        "Pour x = 3 : $3 \\times 3 + 10 = 19$ et $5 \\times 3 + 4 = 19$ : les deux membres sont égaux.",
+        "Pour x = 2, 6 et 10, les membres valent 16 et 14, 28 et 34, 40 et 54 : ils sont différents.",
+        "L'égalité est vraie pour x = 3. La bonne réponse est b."
+      ],
+      "hint": "Remplace $x$ par chaque valeur proposée et calcule les deux membres séparément.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Tester si une égalité entre expressions algébriques comportant une variable est vraie ou fausse. »"
+    },
+    {
+      "id": "EX-F022-D-04",
+      "skill_id": "F022",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Lina remplace $x$ par 5 dans l'égalité $3(x - 1) = 2x + 2$. Elle trouve 14 à gauche et 12 à droite, et conclut que l'égalité est fausse pour $x = 5$.\n\nA-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Membre de gauche : $3(x - 1)$ veut dire $3 \\times (x - 1)$. Pour x = 5 : $3 \\times (5 - 1) = 3 \\times 4 = 12$, et non 14.",
+        "Membre de droite : $2 \\times 5 + 2 = 10 + 2 = 12$.",
+        "Les deux membres valent 12 : l'égalité est vraie pour x = 5. Lina a tort.",
+        "Lina a oublié la parenthèse : elle a calculé $3 \\times 5 - 1 = 14$ au lieu de $3 \\times (5 - 1)$."
+      ],
+      "hint": "Calcule toi-même chaque membre pour $x = 5$, en respectant les priorités.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Tester si une égalité entre expressions algébriques comportant une variable est vraie ou fausse. »"
+    },
+    {
       "id": "EX-F022-E-01",
       "skill_id": "F022",
       "level": "entrainement",
@@ -36668,6 +37365,68 @@
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Tester si une égalité entre expressions algébriques comportant une variable est vraie ou fausse. »"
     },
     {
+      "id": "EX-F022-E-03",
+      "skill_id": "F022",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Laquelle de ces égalités est vraie pour $x = 4$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$x^{2} + 3 = 3x - 1$",
+          "misconception": "L'élève lit $x^{2}$ comme $2 \\times x$ : il trouve $8 + 3 = 11$ à gauche, comme à droite. Or $4^{2} = 16$ : le membre de gauche vaut 19."
+        },
+        {
+          "key": "b",
+          "text": "$2(x + 3) = 3x - 1$",
+          "misconception": "L'élève oublie la parenthèse : $2 \\times 4 + 3 = 11$, comme à droite. Or $2 \\times (4 + 3) = 14$."
+        },
+        {
+          "key": "c",
+          "text": "$3x + 5 = 39$",
+          "misconception": "L'élève colle les chiffres : il lit $3x$ comme 34 et trouve $34 + 5 = 39$. Or $3x = 3 \\times 4 = 12$ : le membre de gauche vaut 17."
+        },
+        {
+          "key": "d",
+          "text": "$5x - 4 = 2x + 8$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "a : $4^{2} + 3 = 19$ et $3 \\times 4 - 1 = 11$ : fausse.",
+        "b : $2 \\times (4 + 3) = 14$ et $3 \\times 4 - 1 = 11$ : fausse. c : $3 \\times 4 + 5 = 17$, et non 39 : fausse.",
+        "d : $5 \\times 4 - 4 = 16$ et $2 \\times 4 + 8 = 16$ : vraie. La bonne réponse est d."
+      ],
+      "hint": "Calcule les deux membres de chaque égalité pour $x = 4$, en rétablissant les signes ×.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Tester si une égalité entre expressions algébriques comportant une variable est vraie ou fausse. »"
+    },
+    {
+      "id": "EX-F022-E-04",
+      "skill_id": "F022",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Nina teste l'égalité $2x + 6 = 4x + 2$ pour $x = 2$ : les deux membres valent 10. Elle en déduit que l'égalité est vraie pour $x = 3$.\n\nA-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Pour x = 2, le calcul de Nina est juste : $2 \\times 2 + 6 = 10$ et $4 \\times 2 + 2 = 10$.",
+        "Pour x = 3 : $2 \\times 3 + 6 = 12$ et $4 \\times 3 + 2 = 14$. Les deux membres sont différents.",
+        "L'égalité est fausse pour x = 3 : Nina a tort. Une égalité peut être vraie pour une valeur et fausse pour une autre ; chaque valeur se teste."
+      ],
+      "hint": "L'essai de Nina porte sur $x = 2$. Calcule toi-même les deux membres pour $x = 3$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Tester si une égalité entre expressions algébriques comportant une variable est vraie ou fausse. »"
+    },
+    {
       "id": "EX-F022-M-01",
       "skill_id": "F022",
       "level": "maitrise",
@@ -36710,6 +37469,53 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Utiliser un contre-exemple pour démontrer qu'une assertion est fausse. »",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-F022-M-03",
+      "skill_id": "F022",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour la fête de la science, Hugo construit des escaliers en cubes. Un escalier de 1 marche demande 1 cube, un escalier de 2 marches en demande 3 (1 + 2), un escalier de 3 marches en demande 6 (1 + 2 + 3), et ainsi de suite. Hugo a remarqué que la formule $2n - 1$ donne le bon nombre de cubes pour 1 et pour 2 marches, et il l'utilise pour tous les escaliers.\n\nCalcule d'abord le vrai nombre de cubes d'un escalier de 6 marches, puis la valeur de $2n - 1$ pour $n = 6$. Combien de cubes manque-t-il à la formule de Hugo ?",
+      "image": null,
+      "answer": {
+        "value": 10,
+        "accepted": [
+          "10 cubes",
+          "dix",
+          "dix cubes"
+        ]
+      },
+      "solution_steps": [
+        "Vrai nombre de cubes pour 6 marches : $1 + 2 + 3 + 4 + 5 + 6 = 21$.",
+        "Formule de Hugo pour n = 6 : $2 \\times 6 - 1 = 11$.",
+        "Il manque $21 - 11 = 10$ cubes à la formule : n = 6 est un contre-exemple, la formule n'est pas juste pour tous les escaliers.",
+        "Les deux essais de Hugo étaient justes (1 et 3 cubes), mais deux essais réussis ne prouvent rien pour les autres valeurs. Dès 3 marches, $2 \\times 3 - 1 = 5$, et non 6."
+      ],
+      "hint": "Pour 6 marches, additionne les cubes marche par marche.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Utiliser un contre-exemple pour démontrer qu'une assertion est fausse. »"
+    },
+    {
+      "id": "EX-F022-M-04",
+      "skill_id": "F022",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Affirmation : « Pour tout nombre $x$, $3x + 1$ est plus grand que $2x + 3$. » Max propose $x = 1{,}7$ comme contre-exemple.\n\nVrai ou faux : $x = 1{,}7$ est un contre-exemple de cette affirmation.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Pour x = 1,7 : $3 \\times 1{,}7 + 1 = 5{,}1 + 1 = 6{,}1$ et $2 \\times 1{,}7 + 3 = 3{,}4 + 3 = 6{,}4$.",
+        "6,1 n'est pas plus grand que 6,4 : pour x = 1,7, l'affirmation est en défaut. x = 1,7 est bien un contre-exemple : réponse vrai.",
+        "L'affirmation parle de tous les nombres, les décimaux compris : un contre-exemple décimal suffit à montrer qu'elle est fausse.",
+        "Erreur à éviter : n'essayer que de grandes valeurs. Pour x = 5, $3 \\times 5 + 1 = 16$ est plus grand que $2 \\times 5 + 3 = 13$ : x = 5 vérifie l'affirmation, ce n'est pas un contre-exemple."
+      ],
+      "hint": "Calcule les deux expressions pour $x = 1{,}7$ : l'affirmation est-elle en défaut pour cette valeur ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Utiliser un contre-exemple pour démontrer qu'une assertion est fausse. »"
     },
     {
       "id": "EX-F023-D-01",
@@ -36778,6 +37584,52 @@
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Modéliser des problèmes relevant des opérations à trous par des équations du type a𝑥 = c ou 𝑥 + b = c . »"
     },
     {
+      "id": "EX-F023-D-03",
+      "skill_id": "F023",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Au club de théâtre du collège, il y a 31 élèves : 11 sont en 5e, et les $x$ autres sont en 6e.\n\nVrai ou faux : l'équation $x + 11 = 31$ traduit cette situation.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Les élèves de 6e et les élèves de 5e forment tout le club : $x$ élèves de 6e plus 11 élèves de 5e, cela fait $x + 11$ élèves.",
+        "Le club compte 31 élèves : $x + 11 = 31$. L'équation traduit bien la situation : réponse vrai.",
+        "On la résout ensuite par l'opération inverse de « ajouter 11 » : $x = 31 - 11 = 20$. Vérification : $20 + 11 = 31$.",
+        "Erreur à éviter : répondre faux en croyant qu'il faut une soustraction parce qu'on cherche les élèves de 6e. La soustraction $31 - 11$ sert à résoudre l'équation ; l'équation, elle, dit que les deux groupes ensemble font 31."
+      ],
+      "hint": "Écris toi-même, avec $x$, une égalité qui dit combien d'élèves compte le club, puis compare-la à l'équation proposée.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Modéliser des problèmes relevant des opérations à trous par des équations du type a𝑥 = c ou 𝑥 + b = c . »"
+    },
+    {
+      "id": "EX-F023-D-04",
+      "skill_id": "F023",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Résous l'équation $x + 3{,}7 = 12$.",
+      "image": null,
+      "answer": {
+        "value": 8.3,
+        "accepted": [
+          "x = 8,3",
+          "8,30"
+        ]
+      },
+      "solution_steps": [
+        "Pour retrouver x, on fait l'opération inverse de « ajouter 3,7 » : on soustrait 3,7.",
+        "$x = 12 - 3{,}7 = 8{,}3$.",
+        "Vérification : $8{,}3 + 3{,}7 = 12$.",
+        "Erreur à éviter : répondre 15,7, en ajoutant 3,7 au lieu de le retirer."
+      ],
+      "hint": "Quelle opération défait « ajouter 3,7 » ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Résoudre des équations du type a𝑥 = c ou 𝑥 + b = c par des méthodes arithmétiques s'appuyant sur les opérations inverses. »"
+    },
+    {
       "id": "EX-F023-E-01",
       "skill_id": "F023",
       "level": "entrainement",
@@ -36822,6 +37674,70 @@
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Résoudre des équations du type a𝑥 = c ou 𝑥 + b = c par des méthodes arithmétiques s'appuyant sur les opérations inverses. »"
     },
     {
+      "id": "EX-F023-E-03",
+      "skill_id": "F023",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Laquelle de ces équations a pour solution 2,4 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$12x = 5$",
+          "misconception": "L'élève divise dans le mauvais sens : $12 \\div 5 = 2{,}4$. Or la solution de $12x = 5$ est $5 \\div 12$, un nombre plus petit que 1."
+        },
+        {
+          "key": "b",
+          "text": "$x + 1 = 1{,}4$",
+          "misconception": "L'élève refait l'opération de l'équation au lieu de l'opération inverse : $1{,}4 + 1 = 2{,}4$. Or $x = 1{,}4 - 1 = 0{,}4$."
+        },
+        {
+          "key": "c",
+          "text": "$5x = 12$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$2x = 1{,}2$",
+          "misconception": "L'élève multiplie au lieu de diviser : $2 \\times 1{,}2 = 2{,}4$. Or $x = 1{,}2 \\div 2 = 0{,}6$."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "On vérifie chaque équation en remplaçant x par 2,4.",
+        "c : $5 \\times 2{,}4 = 12$ : l'égalité est vraie, 2,4 est la solution de $5x = 12$ (en effet $12 \\div 5 = 2{,}4$).",
+        "a : $12 \\times 2{,}4 = 28{,}8$, et non 5. b : $2{,}4 + 1 = 3{,}4$, et non 1,4. d : $2 \\times 2{,}4 = 4{,}8$, et non 1,2.",
+        "La bonne réponse est c."
+      ],
+      "hint": "Remplace $x$ par 2,4 dans chaque équation et regarde si l'égalité est vraie.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Résoudre des équations du type a𝑥 = c ou 𝑥 + b = c par des méthodes arithmétiques s'appuyant sur les opérations inverses. »"
+    },
+    {
+      "id": "EX-F023-E-04",
+      "skill_id": "F023",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Pour résoudre l'équation $0{,}5x = 7$, Nils divise 7 par 0,5 et annonce $x = 3{,}5$.\n\nA-t-il trouvé la solution ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Vérification : $0{,}5 \\times 3{,}5 = 1{,}75$, et non 7. La réponse de Nils est fausse.",
+        "Diviser par 0,5, ce n'est pas prendre la moitié : c'est chercher combien de fois 0,5 est contenu dans 7. Dans 1, il y a 2 fois 0,5 ; dans 7, il y en a $7 \\times 2 = 14$.",
+        "Donc $x = 7 \\div 0{,}5 = 14$. Vérification : $0{,}5 \\times 14 = 7$.",
+        "Nils a calculé $7 \\times 0{,}5 = 3{,}5$, la moitié de 7, au lieu de $7 \\div 0{,}5$ : il n'a pas trouvé la solution."
+      ],
+      "hint": "Vérifie la réponse de Nils en remplaçant $x$ par 3,5.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Résoudre des équations du type a𝑥 = c ou 𝑥 + b = c par des méthodes arithmétiques s'appuyant sur les opérations inverses. »"
+    },
+    {
       "id": "EX-F023-M-01",
       "skill_id": "F023",
       "level": "maitrise",
@@ -36862,6 +37778,61 @@
       ],
       "hint": "On partage 3 pizzas en 7 : quel nombre divise-t-on par quel autre ?",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Résoudre des équations du type a𝑥 = c ou 𝑥 + b = c par des méthodes arithmétiques s'appuyant sur les opérations inverses. »"
+    },
+    {
+      "id": "EX-F023-M-03",
+      "skill_id": "F023",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour l'anniversaire de leur mère, quatre frères et sœurs achètent un bouquet à 23,60 euros et une carte à 2,80 euros. Ils partagent la dépense en quatre parts égales. On note $x$ la part de chacun, en euros.\n\nÉcris d'abord l'équation qui traduit le partage. Quelle est la part de chacun, en euros ?",
+      "image": null,
+      "answer": {
+        "value": 6.6,
+        "unit": "€",
+        "accepted": [
+          "6,60",
+          "6,60 €",
+          "6,6 euros",
+          "6,60 euros",
+          "x = 6,6",
+          "x = 6,60"
+        ]
+      },
+      "solution_steps": [
+        "Dépense totale : $23{,}60 + 2{,}80 = 26{,}40$ euros.",
+        "Quatre parts égales de x euros font la dépense : $4x = 26{,}4$.",
+        "On défait « multiplier par 4 » en divisant par 4 : $x = 26{,}4 \\div 4 = 6{,}6$. Chacun paie 6,60 euros.",
+        "Vérification : $4 \\times 6{,}6 = 26{,}4$. Erreur à éviter : ne partager que le bouquet, $23{,}6 \\div 4 = 5{,}9$ euros, en oubliant la carte."
+      ],
+      "hint": "Calcule d'abord la dépense totale. Quatre parts de $x$ euros font cette dépense.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Modéliser des problèmes relevant des opérations à trous par des équations du type a𝑥 = c ou 𝑥 + b = c . »"
+    },
+    {
+      "id": "EX-F023-M-04",
+      "skill_id": "F023",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Le nombre 0,8 est la solution de l'équation $ax = 6$, où $a$ est un nombre inconnu. Quel est le nombre $a$ ?",
+      "image": null,
+      "answer": {
+        "value": 7.5,
+        "accepted": [
+          "a = 7,5",
+          "7,50"
+        ]
+      },
+      "solution_steps": [
+        "Si 0,8 est la solution, alors l'égalité est vraie pour x = 0,8 : $a \\times 0{,}8 = 6$.",
+        "C'est une équation d'inconnue a : on défait « multiplier par 0,8 » en divisant par 0,8, $a = 6 \\div 0{,}8$.",
+        "Pour diviser par 0,8, on multiplie les deux nombres par 10 : $6 \\div 0{,}8 = 60 \\div 8 = 7{,}5$.",
+        "Vérification : $7{,}5 \\times 0{,}8 = 6$. Erreur à éviter : répondre 4,8, en multipliant 6 par 0,8."
+      ],
+      "hint": "Remplace $x$ par 0,8 : tu obtiens une équation dont l'inconnue est $a$.",
+      "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Résoudre des équations du type a𝑥 = c ou 𝑥 + b = c par des méthodes arithmétiques s'appuyant sur les opérations inverses. »"
     },
@@ -38302,6 +39273,63 @@
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Déterminer si une expression littérale est une somme ou un produit. »"
     },
     {
+      "id": "EX-F061-D-03",
+      "skill_id": "F061",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "On note $x$ un nombre. Quelle est la nature de l'expression « le triple de la somme de $x$ et de 4 » ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Un produit",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Une somme",
+          "misconception": "L'élève se fie au mot « somme » qu'il lit dans la phrase. Mais on calcule d'abord la somme de x et de 4, puis on la triple : la dernière opération est une multiplication."
+        },
+        {
+          "key": "c",
+          "text": "Une différence",
+          "misconception": "L'élève confond les mots : une différence a pour dernière opération une soustraction, et cette phrase n'en contient aucune."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "La phrase s'écrit $3(x + 4)$ : on calcule d'abord la somme $x + 4$, puis on la multiplie par 3.",
+        "La dernière opération est une multiplication : l'expression est un produit, de facteurs 3 et $x + 4$.",
+        "Le mot « somme » désigne un des facteurs, pas l'expression entière. La bonne réponse est a."
+      ],
+      "hint": "Écris l'expression, puis cherche l'opération qu'on fait en dernier.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Déterminer si une expression littérale est une somme ou un produit. »"
+    },
+    {
+      "id": "EX-F061-D-04",
+      "skill_id": "F061",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Kylian affirme : « L'expression $x \\times x + 6$ est un produit, car on commence par une multiplication. »\n\nA-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Dans $x \\times x + 6$, on calcule d'abord $x \\times x$ (la multiplication est prioritaire), puis on ajoute 6.",
+        "La nature d'une expression est donnée par la dernière opération, pas par la première : ici, c'est une addition.",
+        "$x \\times x + 6$, qui s'écrit $x^{2} + 6$, est une somme de deux termes, $x^{2}$ et 6. Kylian a tort."
+      ],
+      "hint": "Quelle opération fait-on en dernier dans $x \\times x + 6$ ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Déterminer si une expression littérale est une somme ou un produit. »"
+    },
+    {
       "id": "EX-F061-E-01",
       "skill_id": "F061",
       "level": "entrainement",
@@ -38343,6 +39371,52 @@
         "Erreur à éviter : compter 4 termes en découpant la parenthèse."
       ],
       "hint": "Ne compte pas les signes + qui sont à l'intérieur d'une parenthèse.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Nommer un calcul, distinguer sommes et produits, termes et facteurs. »"
+    },
+    {
+      "id": "EX-F061-E-03",
+      "skill_id": "F061",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Combien de facteurs compte le produit $3 \\times x \\times (x + 6) \\times (x + 9)$ ?",
+      "image": null,
+      "answer": {
+        "value": 4,
+        "accepted": [
+          "quatre",
+          "4 facteurs",
+          "quatre facteurs"
+        ]
+      },
+      "solution_steps": [
+        "Les facteurs sont les nombres ou les expressions que l'on multiplie, séparés par les signes ×.",
+        "Ici : 3, x, $x + 6$ et $x + 9$, soit 4 facteurs.",
+        "Le signe + à l'intérieur de $x + 6$ ne sépare pas deux facteurs : la somme $x + 6$, entre parenthèses, est un seul facteur. De même pour $x + 9$.",
+        "Erreur à éviter : compter 6, en découpant les parenthèses en x, 6, x et 9."
+      ],
+      "hint": "Les facteurs sont séparés par les signes × ; une parenthèse compte pour un seul facteur.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Nommer un calcul, distinguer sommes et produits, termes et facteurs. »"
+    },
+    {
+      "id": "EX-F061-E-04",
+      "skill_id": "F061",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Affirmation : $(x + 5)(x + 7)$ est un produit de deux facteurs, et chacun de ces deux facteurs est une somme.\n\nVrai ou faux ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Le signe × est sous-entendu entre les deux parenthèses : $(x + 5)(x + 7) = (x + 5) \\times (x + 7)$.",
+        "On calcule d'abord chaque parenthèse, puis on multiplie : la dernière opération est une multiplication. C'est un produit de deux facteurs, $x + 5$ et $x + 7$.",
+        "Chaque facteur, $x + 5$ ou $x + 7$, a pour dernière opération une addition : c'est une somme. L'affirmation est vraie."
+      ],
+      "hint": "Rétablis le signe × sous-entendu, puis cherche la dernière opération.",
       "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Nommer un calcul, distinguer sommes et produits, termes et facteurs. »"
@@ -38433,6 +39507,78 @@
       "methode": "variation"
     },
     {
+      "id": "EX-F061-M-03",
+      "skill_id": "F061",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Au cinéma du quartier, un film dure $x$ minutes. Chaque séance commence par 12 minutes de publicités, puis le film. Le film passe 3 fois dans la journée, et l'équipe garde 25 minutes, le soir, pour le ménage de la salle.\n\nÉcris d'abord, en une seule expression, la durée totale des trois séances et du ménage, en minutes. Quelle est la nature de cette expression ?",
+      "image": null,
+      "answer": {
+        "value": "une somme",
+        "accepted": [
+          "somme",
+          "c'est une somme",
+          "une somme de deux termes",
+          "somme de deux termes",
+          "c'est une somme de deux termes",
+          "une somme de trois termes",
+          "somme de trois termes"
+        ]
+      },
+      "solution_steps": [
+        "Une séance dure $x + 12$ minutes : les publicités, puis le film. Les 3 séances durent $3(x + 12)$ minutes.",
+        "On ajoute les 25 minutes de ménage : la durée totale s'écrit $3(x + 12) + 25$.",
+        "Pour la calculer, on fait la parenthèse, puis la multiplication par 3, et l'on ajoute 25 en dernier : la dernière opération est une addition. L'expression est une somme de deux termes, $3(x + 12)$ et 25.",
+        "On peut écrire la durée autrement, $3x + 36 + 25$ ou $3x + 61$ : ce sont des sommes, elles aussi. Erreur à éviter : répondre « un produit » parce qu'on voit le produit $3(x + 12)$ ; il n'est qu'un des termes."
+      ],
+      "hint": "Écris la durée totale avec $x$, puis cherche l'opération qu'on fait en dernier pour la calculer.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Déterminer si une expression littérale est une somme ou un produit. »"
+    },
+    {
+      "id": "EX-F061-M-04",
+      "skill_id": "F061",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Quelle expression est une somme de trois termes : $2x$, $x^{2}$ et 7 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$2x(x^{2} + 7)$",
+          "misconception": "L'élève voit les trois morceaux écrits, mais la dernière opération est une multiplication : c'est un produit de deux facteurs, $2x$ et $x^{2} + 7$."
+        },
+        {
+          "key": "b",
+          "text": "$2x \\times x^{2} + 7$",
+          "misconception": "L'élève voit 2x, x² et 7. Mais $2x$ et $x^{2}$ sont multipliés avant l'addition : c'est une somme de deux termes seulement, $2x \\times x^{2}$ et 7."
+        },
+        {
+          "key": "c",
+          "text": "$x^{2} + 7 + 2x$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$x^{2} + 2 + 7x$",
+          "misconception": "L'élève compte bien trois termes, mais ne regarde pas lesquels : ici, les termes sont $x^{2}$, 2 et $7x$, et non $2x$, $x^{2}$ et 7."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Une somme de trois termes s'écrit avec deux additions faites en dernier, hors des parenthèses.",
+        "$x^{2} + 7 + 2x$ : on calcule $x^{2}$ et $2x$, puis on additionne les trois. Ses termes sont $x^{2}$, 7 et $2x$ : l'ordre des termes ne change pas la somme.",
+        "a finit par une multiplication : c'est un produit. b est une somme de deux termes seulement, $2x \\times x^{2}$ et 7. d est bien une somme de trois termes, mais ses termes sont $x^{2}$, 2 et $7x$. La bonne réponse est c."
+      ],
+      "hint": "Pour chaque expression, cherche la dernière opération, puis ce qu'elle sépare.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Nommer un calcul, distinguer sommes et produits, termes et facteurs. »"
+    },
+    {
       "id": "EX-F062-D-01",
       "skill_id": "F062",
       "level": "decouverte",
@@ -38470,6 +39616,47 @@
         "Un nombre pair plus 1 est impair : la somme de deux entiers consécutifs est impaire, pour tout entier $n$."
       ],
       "hint": "Regroupe les deux termes en $n$, puis regarde ce qui reste.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »"
+    },
+    {
+      "id": "EX-F062-D-03",
+      "skill_id": "F062",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "On note $n$ un nombre entier. Pour démontrer que $2n + 10$ est toujours un nombre pair, on écrit : $2n + 10 = 2(n + \\ldots)$. Quel nombre manque ?",
+      "image": null,
+      "answer": {
+        "value": 5
+      },
+      "solution_steps": [
+        "$2n = 2 \\times n$ et $10 = 2 \\times 5$ : 2 est un facteur commun.",
+        "Donc $2n + 10 = 2 \\times n + 2 \\times 5 = 2(n + 5)$. Le nombre manquant est 5.",
+        "$n + 5$ est un entier : $2n + 10$ est le double d'un entier, donc un nombre pair, quel que soit n.",
+        "Erreur à éviter : répondre 10, en recopiant 10 dans la parenthèse : $2(n + 10) = 2n + 20$."
+      ],
+      "hint": "Écris 10 comme un produit dont un facteur est 2.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »"
+    },
+    {
+      "id": "EX-F062-D-04",
+      "skill_id": "F062",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Lou affirme : « Pour tout entier $n$, la somme de $n$ et de $9n$ est un multiple de 10. »\n\nA-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "La somme s'écrit $n + 9n$. Un $n$ seul compte pour $1n$ : $n + 9n = 1n + 9n = 10n$.",
+        "$10n = 10 \\times n$ : c'est 10 fois un entier, donc un multiple de 10, pour tout entier n.",
+        "Lou a raison. Ce calcul avec la lettre le démontre pour tous les entiers ; un essai comme $3 + 27 = 30$ ne le montrerait que pour 3."
+      ],
+      "hint": "Écris la somme avec la lettre $n$, puis réduis-la.",
       "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »"
@@ -38540,6 +39727,91 @@
       "methode": "exemple_resolu"
     },
     {
+      "id": "EX-F062-E-03",
+      "skill_id": "F062",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Un nombre de deux chiffres a $a$ dizaines et $b$ unités ($a$ et $b$ sont des chiffres de 1 à 9) : il s'écrit $10a + b$. Quand on échange ses deux chiffres, on obtient $10b + a$. On a calculé leur somme : $10a + b + 10b + a = 11a + 11b = 11(a + b)$. Quelle conclusion est juste ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Cette somme est toujours un multiple de 10.",
+          "misconception": "L'élève voit $10a$ et $10b$ et oublie les unités : $11(a + b)$ n'est pas toujours un multiple de 10 ($12 + 21 = 33$)."
+        },
+        {
+          "key": "b",
+          "text": "Cette somme est toujours un nombre pair.",
+          "misconception": "L'élève croit que deux nombres aux chiffres échangés ont une somme paire. Or $11(a + b)$ est impair quand $a + b$ est impair : $12 + 21 = 33$."
+        },
+        {
+          "key": "c",
+          "text": "Cette somme est toujours un multiple de 11.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Cette somme est toujours un multiple de 9.",
+          "misconception": "L'élève confond avec un autre calcul sur les chiffres échangés. Ici, la somme est 11 fois un entier, et $12 + 21 = 33$ n'est pas un multiple de 9."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "$11(a + b)$ est 11 fois l'entier $a + b$ : la somme est un multiple de 11, pour tous les chiffres a et b. Exemple : $47 + 74 = 121 = 11 \\times 11$.",
+        "Les autres conclusions ont un contre-exemple : $12 + 21 = 33$, qui n'est ni pair, ni un multiple de 10, ni un multiple de 9.",
+        "La bonne réponse est c."
+      ],
+      "hint": "Teste chaque conclusion sur un exemple, puis demande-toi laquelle le calcul démontre pour tous les nombres.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »"
+    },
+    {
+      "id": "EX-F062-E-04",
+      "skill_id": "F062",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Ryan démontre que, pour tout entier $n$, $8n + 20$ est un multiple de 4. Il a écrit les quatre lignes de sa démonstration, mais dans le désordre :\n\n(1) Donc $8n + 20$ est 4 fois un entier : c'est un multiple de 4.\n\n(2) On factorise : $8n + 20 = 4 \\times 2n + 4 \\times 5 = 4(2n + 5)$.\n\n(3) On note $n$ un entier quelconque.\n\n(4) Le nombre entre parenthèses, $2n + 5$, est un entier, car $n$ en est un.\n\nDans quel ordre faut-il lire ces lignes ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "(2), (4), (1), (3)",
+          "misconception": "L'élève commence par le calcul et ne présente la lettre qu'à la fin. Or on dit d'abord ce que désigne $n$, avant de calculer avec $n$."
+        },
+        {
+          "key": "b",
+          "text": "(3), (2), (4), (1)",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "(3), (1), (2), (4)",
+          "misconception": "L'élève écrit la conclusion juste après avoir choisi la lettre : il affirme ce qu'il veut démontrer avant de l'avoir montré. Une ligne qui commence par « Donc » vient après ses raisons."
+        },
+        {
+          "key": "d",
+          "text": "(2), (3), (4), (1)",
+          "misconception": "L'élève place bien la conclusion à la fin, mais il calcule avant de présenter la lettre : la ligne (2) emploie $n$ avant que la ligne (3) dise ce que désigne $n$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On commence par dire ce que désigne la lettre : ligne (3), « On note $n$ un entier quelconque ».",
+        "On transforme l'expression : ligne (2). La factorisation est juste, car $4 \\times 2n = 8n$ et $4 \\times 5 = 20$.",
+        "On justifie que le facteur $2n + 5$ est un entier : ligne (4). Elle parle du nombre entre parenthèses, elle vient donc après la ligne (2).",
+        "On conclut : ligne (1), qui commence par « Donc » et s'appuie sur les lignes (2) et (4). L'ordre est (3), (2), (4), (1) : la bonne réponse est b."
+      ],
+      "hint": "Pour chaque ligne, demande-toi de quoi elle a besoin : une ligne ne peut s'appuyer que sur ce qui est écrit avant elle.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »"
+    },
+    {
       "id": "EX-F062-M-01",
       "skill_id": "F062",
       "level": "maitrise",
@@ -38602,6 +39874,73 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-F062-M-03",
+      "skill_id": "F062",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Pour un jeu, trois amis mettent leurs cartes en commun. Léo a $n$ cartes, Mia a 5 cartes de plus que le double de Léo, et Sam a 7 cartes. Ils veulent faire trois tas égaux avec toutes les cartes.\n\nÉcris d'abord le nombre total de cartes sous forme réduite, puis factorise-le. Combien de cartes chaque tas contient-il ? Réponds par une expression en fonction de $n$.",
+      "image": null,
+      "answer": {
+        "value": "n + 4",
+        "forme": "expression",
+        "variables": [
+          "n"
+        ]
+      },
+      "solution_steps": [
+        "Mia a 5 cartes de plus que le double de Léo : $2n + 5$ cartes.",
+        "En tout : $n + (2n + 5) + 7 = 3n + 12$ cartes (on regroupe $n + 2n = 3n$ et $5 + 7 = 12$).",
+        "On factorise : $3n + 12 = 3 \\times n + 3 \\times 4 = 3(n + 4)$. Le total est 3 fois l'entier $n + 4$ : on peut toujours faire trois tas égaux, de $n + 4$ cartes chacun.",
+        "Contrôle avec n = 10 : $10 + 25 + 7 = 42$ cartes, soit 3 tas de 14, et $10 + 4 = 14$. Erreur à éviter : répondre $3n + 12$, le nombre total de cartes, et non celui d'un tas."
+      ],
+      "hint": "Écris le nombre de cartes de Mia avec $n$. Additionne les trois nombres de cartes, puis cherche un facteur commun.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »"
+    },
+    {
+      "id": "EX-F062-M-04",
+      "skill_id": "F062",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "On veut démontrer que la somme de deux nombres pairs quelconques est toujours paire. Quelle écriture convient ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$2n + 2p = 2(n + p)$, où $n$ et $p$ sont des entiers",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$2n + 2n = 2 \\times 2n$, où $n$ est un entier",
+          "misconception": "L'élève désigne les deux nombres pairs par la même lettre : il ne traite que le cas où ils sont égaux, comme 6 + 6, et pas 6 + 10."
+        },
+        {
+          "key": "c",
+          "text": "$2n + 2p = 4(n + p)$, où $n$ et $p$ sont des entiers",
+          "misconception": "L'élève ajoute les deux facteurs 2. Or $4(n + p) = 4n + 4p$, et non $2n + 2p$ : l'égalité est fausse."
+        },
+        {
+          "key": "d",
+          "text": "$2n + (2n + 2) = 2(2n + 1)$, où $n$ est un entier",
+          "misconception": "L'élève ne traite que deux nombres pairs qui se suivent, comme 6 et 8 : sa démonstration ne vaut pas pour 6 et 12."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Deux nombres pairs quelconques s'écrivent $2n$ et $2p$, avec deux lettres : ils peuvent être différents et ne pas se suivre.",
+        "Leur somme : $2n + 2p = 2(n + p)$, le double de l'entier $n + p$ : elle est paire.",
+        "b ne traite que deux nombres égaux, d que deux nombres pairs qui se suivent, et l'égalité de c est fausse. La bonne réponse est a."
+      ],
+      "hint": "Les deux nombres pairs peuvent être n'importe lesquels : l'écriture couvre-t-elle tous les cas ? Chaque égalité est-elle juste ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »"
     },
     {
       "id": "EX-F063-D-01",

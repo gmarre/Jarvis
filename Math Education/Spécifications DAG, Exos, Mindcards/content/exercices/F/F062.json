@@ -42,6 +42,47 @@
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »"
   },
   {
+    "id": "EX-F062-D-03",
+    "skill_id": "F062",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On note $n$ un nombre entier. Pour démontrer que $2n + 10$ est toujours un nombre pair, on écrit : $2n + 10 = 2(n + \\ldots)$. Quel nombre manque ?",
+    "image": null,
+    "answer": {
+      "value": 5
+    },
+    "solution_steps": [
+      "$2n = 2 \\times n$ et $10 = 2 \\times 5$ : 2 est un facteur commun.",
+      "Donc $2n + 10 = 2 \\times n + 2 \\times 5 = 2(n + 5)$. Le nombre manquant est 5.",
+      "$n + 5$ est un entier : $2n + 10$ est le double d'un entier, donc un nombre pair, quel que soit n.",
+      "Erreur à éviter : répondre 10, en recopiant 10 dans la parenthèse : $2(n + 10) = 2n + 20$."
+    ],
+    "hint": "Écris 10 comme un produit dont un facteur est 2.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »"
+  },
+  {
+    "id": "EX-F062-D-04",
+    "skill_id": "F062",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Lou affirme : « Pour tout entier $n$, la somme de $n$ et de $9n$ est un multiple de 10. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La somme s'écrit $n + 9n$. Un $n$ seul compte pour $1n$ : $n + 9n = 1n + 9n = 10n$.",
+      "$10n = 10 \\times n$ : c'est 10 fois un entier, donc un multiple de 10, pour tout entier n.",
+      "Lou a raison. Ce calcul avec la lettre le démontre pour tous les entiers ; un essai comme $3 + 27 = 30$ ne le montrerait que pour 3."
+    ],
+    "hint": "Écris la somme avec la lettre $n$, puis réduis-la.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »"
+  },
+  {
     "id": "EX-F062-E-01",
     "skill_id": "F062",
     "level": "entrainement",
@@ -107,6 +148,91 @@
     "methode": "exemple_resolu"
   },
   {
+    "id": "EX-F062-E-03",
+    "skill_id": "F062",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Un nombre de deux chiffres a $a$ dizaines et $b$ unités ($a$ et $b$ sont des chiffres de 1 à 9) : il s'écrit $10a + b$. Quand on échange ses deux chiffres, on obtient $10b + a$. On a calculé leur somme : $10a + b + 10b + a = 11a + 11b = 11(a + b)$. Quelle conclusion est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Cette somme est toujours un multiple de 10.",
+        "misconception": "L'élève voit $10a$ et $10b$ et oublie les unités : $11(a + b)$ n'est pas toujours un multiple de 10 ($12 + 21 = 33$)."
+      },
+      {
+        "key": "b",
+        "text": "Cette somme est toujours un nombre pair.",
+        "misconception": "L'élève croit que deux nombres aux chiffres échangés ont une somme paire. Or $11(a + b)$ est impair quand $a + b$ est impair : $12 + 21 = 33$."
+      },
+      {
+        "key": "c",
+        "text": "Cette somme est toujours un multiple de 11.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Cette somme est toujours un multiple de 9.",
+        "misconception": "L'élève confond avec un autre calcul sur les chiffres échangés. Ici, la somme est 11 fois un entier, et $12 + 21 = 33$ n'est pas un multiple de 9."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "$11(a + b)$ est 11 fois l'entier $a + b$ : la somme est un multiple de 11, pour tous les chiffres a et b. Exemple : $47 + 74 = 121 = 11 \\times 11$.",
+      "Les autres conclusions ont un contre-exemple : $12 + 21 = 33$, qui n'est ni pair, ni un multiple de 10, ni un multiple de 9.",
+      "La bonne réponse est c."
+    ],
+    "hint": "Teste chaque conclusion sur un exemple, puis demande-toi laquelle le calcul démontre pour tous les nombres.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »"
+  },
+  {
+    "id": "EX-F062-E-04",
+    "skill_id": "F062",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Ryan démontre que, pour tout entier $n$, $8n + 20$ est un multiple de 4. Il a écrit les quatre lignes de sa démonstration, mais dans le désordre :\n\n(1) Donc $8n + 20$ est 4 fois un entier : c'est un multiple de 4.\n\n(2) On factorise : $8n + 20 = 4 \\times 2n + 4 \\times 5 = 4(2n + 5)$.\n\n(3) On note $n$ un entier quelconque.\n\n(4) Le nombre entre parenthèses, $2n + 5$, est un entier, car $n$ en est un.\n\nDans quel ordre faut-il lire ces lignes ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "(2), (4), (1), (3)",
+        "misconception": "L'élève commence par le calcul et ne présente la lettre qu'à la fin. Or on dit d'abord ce que désigne $n$, avant de calculer avec $n$."
+      },
+      {
+        "key": "b",
+        "text": "(3), (2), (4), (1)",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "(3), (1), (2), (4)",
+        "misconception": "L'élève écrit la conclusion juste après avoir choisi la lettre : il affirme ce qu'il veut démontrer avant de l'avoir montré. Une ligne qui commence par « Donc » vient après ses raisons."
+      },
+      {
+        "key": "d",
+        "text": "(2), (3), (4), (1)",
+        "misconception": "L'élève place bien la conclusion à la fin, mais il calcule avant de présenter la lettre : la ligne (2) emploie $n$ avant que la ligne (3) dise ce que désigne $n$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On commence par dire ce que désigne la lettre : ligne (3), « On note $n$ un entier quelconque ».",
+      "On transforme l'expression : ligne (2). La factorisation est juste, car $4 \\times 2n = 8n$ et $4 \\times 5 = 20$.",
+      "On justifie que le facteur $2n + 5$ est un entier : ligne (4). Elle parle du nombre entre parenthèses, elle vient donc après la ligne (2).",
+      "On conclut : ligne (1), qui commence par « Donc » et s'appuie sur les lignes (2) et (4). L'ordre est (3), (2), (4), (1) : la bonne réponse est b."
+    ],
+    "hint": "Pour chaque ligne, demande-toi de quoi elle a besoin : une ligne ne peut s'appuyer que sur ce qui est écrit avant elle.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »"
+  },
+  {
     "id": "EX-F062-M-01",
     "skill_id": "F062",
     "level": "maitrise",
@@ -169,5 +295,72 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-F062-M-03",
+    "skill_id": "F062",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Pour un jeu, trois amis mettent leurs cartes en commun. Léo a $n$ cartes, Mia a 5 cartes de plus que le double de Léo, et Sam a 7 cartes. Ils veulent faire trois tas égaux avec toutes les cartes.\n\nÉcris d'abord le nombre total de cartes sous forme réduite, puis factorise-le. Combien de cartes chaque tas contient-il ? Réponds par une expression en fonction de $n$.",
+    "image": null,
+    "answer": {
+      "value": "n + 4",
+      "forme": "expression",
+      "variables": [
+        "n"
+      ]
+    },
+    "solution_steps": [
+      "Mia a 5 cartes de plus que le double de Léo : $2n + 5$ cartes.",
+      "En tout : $n + (2n + 5) + 7 = 3n + 12$ cartes (on regroupe $n + 2n = 3n$ et $5 + 7 = 12$).",
+      "On factorise : $3n + 12 = 3 \\times n + 3 \\times 4 = 3(n + 4)$. Le total est 3 fois l'entier $n + 4$ : on peut toujours faire trois tas égaux, de $n + 4$ cartes chacun.",
+      "Contrôle avec n = 10 : $10 + 25 + 7 = 42$ cartes, soit 3 tas de 14, et $10 + 4 = 14$. Erreur à éviter : répondre $3n + 12$, le nombre total de cartes, et non celui d'un tas."
+    ],
+    "hint": "Écris le nombre de cartes de Mia avec $n$. Additionne les trois nombres de cartes, puis cherche un facteur commun.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »"
+  },
+  {
+    "id": "EX-F062-M-04",
+    "skill_id": "F062",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "On veut démontrer que la somme de deux nombres pairs quelconques est toujours paire. Quelle écriture convient ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$2n + 2p = 2(n + p)$, où $n$ et $p$ sont des entiers",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$2n + 2n = 2 \\times 2n$, où $n$ est un entier",
+        "misconception": "L'élève désigne les deux nombres pairs par la même lettre : il ne traite que le cas où ils sont égaux, comme 6 + 6, et pas 6 + 10."
+      },
+      {
+        "key": "c",
+        "text": "$2n + 2p = 4(n + p)$, où $n$ et $p$ sont des entiers",
+        "misconception": "L'élève ajoute les deux facteurs 2. Or $4(n + p) = 4n + 4p$, et non $2n + 2p$ : l'égalité est fausse."
+      },
+      {
+        "key": "d",
+        "text": "$2n + (2n + 2) = 2(2n + 1)$, où $n$ est un entier",
+        "misconception": "L'élève ne traite que deux nombres pairs qui se suivent, comme 6 et 8 : sa démonstration ne vaut pas pour 6 et 12."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Deux nombres pairs quelconques s'écrivent $2n$ et $2p$, avec deux lettres : ils peuvent être différents et ne pas se suivre.",
+      "Leur somme : $2n + 2p = 2(n + p)$, le double de l'entier $n + p$ : elle est paire.",
+      "b ne traite que deux nombres égaux, d que deux nombres pairs qui se suivent, et l'égalité de c est fausse. La bonne réponse est a."
+    ],
+    "hint": "Les deux nombres pairs peuvent être n'importe lesquels : l'écriture couvre-t-elle tous les cas ? Chaque égalité est-elle juste ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Démontrer une propriété générale par le calcul littéral. »"
   }
 ]

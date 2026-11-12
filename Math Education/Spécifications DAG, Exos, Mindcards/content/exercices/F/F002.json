@@ -58,6 +58,68 @@
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Puissances : « Calculer la valeur d'une expression littérale contenant une puissance simple. »"
   },
   {
+    "id": "EX-F002-D-03",
+    "skill_id": "F002",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Pour $x = 7$, Sacha calcule $9 + 2x$ et trouve 77.\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$2x$ veut dire $2 \\times x$. Pour x = 7, on calcule $9 + 2 \\times 7$.",
+      "La multiplication passe avant l'addition, même quand elle est écrite en second : $2 \\times 7 = 14$, puis $9 + 14 = 23$.",
+      "Sacha a calculé de gauche à droite : $9 + 2 = 11$, puis $11 \\times 7 = 77$. Il n'a pas respecté les priorités : il a tort."
+    ],
+    "hint": "Quelle opération fait-on en premier : l'addition ou la multiplication ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Calculer la valeur d'une expression littérale par substitution. »"
+  },
+  {
+    "id": "EX-F002-D-04",
+    "skill_id": "F002",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On veut calculer $7(x + 5)$ pour $x = 4$. Quel calcul faut-il écrire ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$7 \\times 4 + 5$",
+        "misconception": "L'élève remplace x mais oublie la parenthèse : le 7 ne multiplie alors que 4. Dans $7(x + 5)$, le 7 multiplie toute la somme $x + 5$."
+      },
+      {
+        "key": "b",
+        "text": "$7 \\times (4 + 5)$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$74 + 5$",
+        "misconception": "L'élève colle le 7 et le 4 comme deux chiffres : il oublie le signe × sous-entendu devant la parenthèse, et la parenthèse elle-même."
+      },
+      {
+        "key": "d",
+        "text": "$(7 + 4) \\times 5$",
+        "misconception": "L'élève déplace la parenthèse : il ajoute 7 et 4 au lieu d'ajouter 4 et 5. La parenthèse de $7(x + 5)$ entoure $x + 5$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$7(x + 5)$ veut dire $7 \\times (x + 5)$ : le signe × est sous-entendu devant la parenthèse.",
+      "On remplace x par 4 sans toucher à la parenthèse : $7 \\times (4 + 5)$.",
+      "Ce calcul vaut $7 \\times 9 = 63$. Le calcul $7 \\times 4 + 5$ donne 33 : il ne multiplie pas le 5. La bonne réponse est b."
+    ],
+    "hint": "Que veut dire le 7 écrit juste devant la parenthèse ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Calculer la valeur d'une expression littérale par substitution. »"
+  },
+  {
     "id": "EX-F002-E-01",
     "skill_id": "F002",
     "level": "entrainement",
@@ -97,6 +159,48 @@
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Calculer la valeur d'une expression littérale par substitution. »"
+  },
+  {
+    "id": "EX-F002-E-03",
+    "skill_id": "F002",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calcule la valeur de $4 + 0{,}5x^{2}$ pour $x = 6$.",
+    "image": null,
+    "answer": {
+      "value": 22
+    },
+    "solution_steps": [
+      "On remplace x par 6 en rétablissant le signe × : $4 + 0{,}5 \\times 6^{2}$.",
+      "Le carré d'abord : $6^{2} = 36$. Le carré ne porte que sur x, pas sur $0{,}5x$.",
+      "Puis le produit : $0{,}5 \\times 36 = 18$ (multiplier par 0,5, c'est prendre la moitié). Enfin la somme : $4 + 18 = 22$.",
+      "Erreur à éviter : répondre 13, en élevant au carré tout le produit : $(0{,}5 \\times 6)^{2} = 3^{2} = 9$, puis $4 + 9 = 13$."
+    ],
+    "hint": "Dans quel ordre fait-on le carré, le produit et la somme ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Puissances : « Calculer la valeur d'une expression littérale contenant une puissance simple. »"
+  },
+  {
+    "id": "EX-F002-E-04",
+    "skill_id": "F002",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calcule la valeur de $2a + b^{2}$ pour $a = 5$ et $b = 4$.",
+    "image": null,
+    "answer": {
+      "value": 26
+    },
+    "solution_steps": [
+      "On remplace a par 5 et b par 4 : $2 \\times 5 + 4^{2}$.",
+      "Le carré et le produit passent avant la somme : $2 \\times 5 = 10$ et $4^{2} = 16$.",
+      "Donc $2a + b^{2} = 10 + 16 = 26$.",
+      "Erreur à éviter : répondre 18, en lisant $b^{2}$ comme $2 \\times b$ : $10 + 8 = 18$. Le carré de 4 est $4 \\times 4$, pas $4 + 4$."
+    ],
+    "hint": "Remplace chaque lettre par son nombre, et rétablis le signe × entre 2 et $a$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Puissances : « Calculer la valeur d'une expression littérale contenant une puissance simple. »"
   },
   {
     "id": "EX-F002-M-01",
@@ -159,6 +263,54 @@
       "La plus grande valeur est 49, celle de $(x + 3)^{2}$. Les valeurs sont proches : seul un calcul exact permet de trancher."
     ],
     "hint": "Calcule les quatre valeurs une par une.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Puissances : « Calculer la valeur d'une expression littérale contenant une puissance simple. »"
+  },
+  {
+    "id": "EX-F002-M-03",
+    "skill_id": "F002",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour la fête du collège, Inès empile des gobelets en carton identiques, emboîtés les uns dans les autres. Une pile de $n$ gobelets mesure $0{,}7n + 9$ centimètres de haut. Inès a 3 paquets de 12 gobelets et les empile tous en une seule pile.\n\nCalcule d'abord le nombre de gobelets de la pile. Quelle est la hauteur de la pile, en centimètres ?",
+    "image": null,
+    "answer": {
+      "value": 34.2,
+      "unit": "cm",
+      "accepted": [
+        "34,2 cm",
+        "34,2 centimètres",
+        "34,20 cm"
+      ]
+    },
+    "solution_steps": [
+      "La pile contient tous les gobelets : $3 \\times 12 = 36$ gobelets. On remplace donc n par 36.",
+      "On rétablit le signe × : $0{,}7 \\times 36 + 9$. Le produit d'abord : $0{,}7 \\times 36 = 25{,}2$ (7 × 36 = 252, et un chiffre après la virgule).",
+      "Puis la somme : $25{,}2 + 9 = 34{,}2$. La pile mesure 34,2 cm.",
+      "Erreur à éviter : faire trois piles de 12 gobelets et additionner leurs hauteurs, $3 \\times (0{,}7 \\times 12 + 9) = 3 \\times 17{,}4 = 52{,}2$ : le 9 serait compté trois fois, alors qu'il n'y a qu'une pile."
+    ],
+    "hint": "Combien de gobelets y a-t-il dans la pile ? Remplace $n$ par ce nombre.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Calculer la valeur d'une expression littérale par substitution. »"
+  },
+  {
+    "id": "EX-F002-M-04",
+    "skill_id": "F002",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Pour $x = 2{,}5$, Yanis calcule la valeur de $6x^{2} - 2x$. Il écrit : $6 \\times 2{,}5^{2} - 2 \\times 2{,}5 = 6 \\times 6{,}25 - 5 = 37{,}5 - 5 = 32{,}5$.\n\nSon calcul est-il juste ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le remplacement est juste : $6x^{2}$ devient $6 \\times 2{,}5^{2}$ (le carré ne porte que sur x), et $2x$ devient $2 \\times 2{,}5$.",
+      "Le carré d'abord : $2{,}5^{2} = 2{,}5 \\times 2{,}5 = 6{,}25$. Puis les produits : $6 \\times 6{,}25 = 37{,}5$ et $2 \\times 2{,}5 = 5$.",
+      "Enfin la différence : $37{,}5 - 5 = 32{,}5$. Chaque étape est juste : le calcul de Yanis est juste.",
+      "Erreurs à éviter : calculer $2{,}5^{2}$ comme $2 \\times 2{,}5 = 5$, ce qui donnerait $30 - 5 = 25$ ; ou élever au carré tout le produit, $(6 \\times 2{,}5)^{2} = 225$."
+    ],
+    "hint": "Contrôle chaque étape de Yanis, l'une après l'autre : le remplacement, le carré, les produits, la différence.",
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Puissances : « Calculer la valeur d'une expression littérale contenant une puissance simple. »"

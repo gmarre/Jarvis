@@ -80,6 +80,63 @@
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Déterminer si une expression littérale est une somme ou un produit. »"
   },
   {
+    "id": "EX-F061-D-03",
+    "skill_id": "F061",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On note $x$ un nombre. Quelle est la nature de l'expression « le triple de la somme de $x$ et de 4 » ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Un produit",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Une somme",
+        "misconception": "L'élève se fie au mot « somme » qu'il lit dans la phrase. Mais on calcule d'abord la somme de x et de 4, puis on la triple : la dernière opération est une multiplication."
+      },
+      {
+        "key": "c",
+        "text": "Une différence",
+        "misconception": "L'élève confond les mots : une différence a pour dernière opération une soustraction, et cette phrase n'en contient aucune."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La phrase s'écrit $3(x + 4)$ : on calcule d'abord la somme $x + 4$, puis on la multiplie par 3.",
+      "La dernière opération est une multiplication : l'expression est un produit, de facteurs 3 et $x + 4$.",
+      "Le mot « somme » désigne un des facteurs, pas l'expression entière. La bonne réponse est a."
+    ],
+    "hint": "Écris l'expression, puis cherche l'opération qu'on fait en dernier.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Déterminer si une expression littérale est une somme ou un produit. »"
+  },
+  {
+    "id": "EX-F061-D-04",
+    "skill_id": "F061",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Kylian affirme : « L'expression $x \\times x + 6$ est un produit, car on commence par une multiplication. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Dans $x \\times x + 6$, on calcule d'abord $x \\times x$ (la multiplication est prioritaire), puis on ajoute 6.",
+      "La nature d'une expression est donnée par la dernière opération, pas par la première : ici, c'est une addition.",
+      "$x \\times x + 6$, qui s'écrit $x^{2} + 6$, est une somme de deux termes, $x^{2}$ et 6. Kylian a tort."
+    ],
+    "hint": "Quelle opération fait-on en dernier dans $x \\times x + 6$ ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Déterminer si une expression littérale est une somme ou un produit. »"
+  },
+  {
     "id": "EX-F061-E-01",
     "skill_id": "F061",
     "level": "entrainement",
@@ -121,6 +178,52 @@
       "Erreur à éviter : compter 4 termes en découpant la parenthèse."
     ],
     "hint": "Ne compte pas les signes + qui sont à l'intérieur d'une parenthèse.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Nommer un calcul, distinguer sommes et produits, termes et facteurs. »"
+  },
+  {
+    "id": "EX-F061-E-03",
+    "skill_id": "F061",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Combien de facteurs compte le produit $3 \\times x \\times (x + 6) \\times (x + 9)$ ?",
+    "image": null,
+    "answer": {
+      "value": 4,
+      "accepted": [
+        "quatre",
+        "4 facteurs",
+        "quatre facteurs"
+      ]
+    },
+    "solution_steps": [
+      "Les facteurs sont les nombres ou les expressions que l'on multiplie, séparés par les signes ×.",
+      "Ici : 3, x, $x + 6$ et $x + 9$, soit 4 facteurs.",
+      "Le signe + à l'intérieur de $x + 6$ ne sépare pas deux facteurs : la somme $x + 6$, entre parenthèses, est un seul facteur. De même pour $x + 9$.",
+      "Erreur à éviter : compter 6, en découpant les parenthèses en x, 6, x et 9."
+    ],
+    "hint": "Les facteurs sont séparés par les signes × ; une parenthèse compte pour un seul facteur.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Nommer un calcul, distinguer sommes et produits, termes et facteurs. »"
+  },
+  {
+    "id": "EX-F061-E-04",
+    "skill_id": "F061",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Affirmation : $(x + 5)(x + 7)$ est un produit de deux facteurs, et chacun de ces deux facteurs est une somme.\n\nVrai ou faux ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le signe × est sous-entendu entre les deux parenthèses : $(x + 5)(x + 7) = (x + 5) \\times (x + 7)$.",
+      "On calcule d'abord chaque parenthèse, puis on multiplie : la dernière opération est une multiplication. C'est un produit de deux facteurs, $x + 5$ et $x + 7$.",
+      "Chaque facteur, $x + 5$ ou $x + 7$, a pour dernière opération une addition : c'est une somme. L'affirmation est vraie."
+    ],
+    "hint": "Rétablis le signe × sous-entendu, puis cherche la dernière opération.",
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Nommer un calcul, distinguer sommes et produits, termes et facteurs. »"
@@ -209,5 +312,77 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Déterminer si une expression littérale est une somme ou un produit. »",
     "methode": "variation"
+  },
+  {
+    "id": "EX-F061-M-03",
+    "skill_id": "F061",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Au cinéma du quartier, un film dure $x$ minutes. Chaque séance commence par 12 minutes de publicités, puis le film. Le film passe 3 fois dans la journée, et l'équipe garde 25 minutes, le soir, pour le ménage de la salle.\n\nÉcris d'abord, en une seule expression, la durée totale des trois séances et du ménage, en minutes. Quelle est la nature de cette expression ?",
+    "image": null,
+    "answer": {
+      "value": "une somme",
+      "accepted": [
+        "somme",
+        "c'est une somme",
+        "une somme de deux termes",
+        "somme de deux termes",
+        "c'est une somme de deux termes",
+        "une somme de trois termes",
+        "somme de trois termes"
+      ]
+    },
+    "solution_steps": [
+      "Une séance dure $x + 12$ minutes : les publicités, puis le film. Les 3 séances durent $3(x + 12)$ minutes.",
+      "On ajoute les 25 minutes de ménage : la durée totale s'écrit $3(x + 12) + 25$.",
+      "Pour la calculer, on fait la parenthèse, puis la multiplication par 3, et l'on ajoute 25 en dernier : la dernière opération est une addition. L'expression est une somme de deux termes, $3(x + 12)$ et 25.",
+      "On peut écrire la durée autrement, $3x + 36 + 25$ ou $3x + 61$ : ce sont des sommes, elles aussi. Erreur à éviter : répondre « un produit » parce qu'on voit le produit $3(x + 12)$ ; il n'est qu'un des termes."
+    ],
+    "hint": "Écris la durée totale avec $x$, puis cherche l'opération qu'on fait en dernier pour la calculer.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Déterminer si une expression littérale est une somme ou un produit. »"
+  },
+  {
+    "id": "EX-F061-M-04",
+    "skill_id": "F061",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Quelle expression est une somme de trois termes : $2x$, $x^{2}$ et 7 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$2x(x^{2} + 7)$",
+        "misconception": "L'élève voit les trois morceaux écrits, mais la dernière opération est une multiplication : c'est un produit de deux facteurs, $2x$ et $x^{2} + 7$."
+      },
+      {
+        "key": "b",
+        "text": "$2x \\times x^{2} + 7$",
+        "misconception": "L'élève voit 2x, x² et 7. Mais $2x$ et $x^{2}$ sont multipliés avant l'addition : c'est une somme de deux termes seulement, $2x \\times x^{2}$ et 7."
+      },
+      {
+        "key": "c",
+        "text": "$x^{2} + 7 + 2x$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$x^{2} + 2 + 7x$",
+        "misconception": "L'élève compte bien trois termes, mais ne regarde pas lesquels : ici, les termes sont $x^{2}$, 2 et $7x$, et non $2x$, $x^{2}$ et 7."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Une somme de trois termes s'écrit avec deux additions faites en dernier, hors des parenthèses.",
+      "$x^{2} + 7 + 2x$ : on calcule $x^{2}$ et $2x$, puis on additionne les trois. Ses termes sont $x^{2}$, 7 et $2x$ : l'ordre des termes ne change pas la somme.",
+      "a finit par une multiplication : c'est un produit. b est une somme de deux termes seulement, $2x \\times x^{2}$ et 7. d est bien une somme de trois termes, mais ses termes sont $x^{2}$, 2 et $7x$. La bonne réponse est c."
+    ],
+    "hint": "Pour chaque expression, cherche la dernière opération, puis ce qu'elle sépare.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Nommer un calcul, distinguer sommes et produits, termes et facteurs. »"
   }
 ]

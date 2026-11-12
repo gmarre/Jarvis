@@ -66,6 +66,49 @@
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
   },
   {
+    "id": "EX-F010-D-03",
+    "skill_id": "F010",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Dans un jeu, chaque carte rouge vaut $x$ points. Lina commence avec 3 points de bonus, puis elle gagne 9 cartes rouges, puis elle en rend 8. Son score s'écrit $3 + 9x - 8x$.\n\nÉcris ce score sous forme réduite.",
+    "image": null,
+    "answer": {
+      "value": "x + 3",
+      "forme": "reduite"
+    },
+    "solution_steps": [
+      "On regroupe les termes en x : $9x - 8x = 1x$, qu'on écrit $x$ (il reste une carte rouge à Lina).",
+      "Le nombre 3 n'est pas un terme en x : il reste à part.",
+      "Score réduit : $x + 3$, ou $3 + x$. Contrôle avec x = 10 : $3 + 90 - 80 = 13$ et $10 + 3 = 13$.",
+      "Erreur à éviter : répondre $4x$, en calculant $3 + 9 - 8 = 4$ comme si les 3 points de bonus étaient des cartes."
+    ],
+    "hint": "Combien de cartes rouges reste-t-il à Lina ? Les 3 points de bonus se regroupent-ils avec les cartes ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
+  },
+  {
+    "id": "EX-F010-D-04",
+    "skill_id": "F010",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Complète l'égalité pour qu'elle soit juste pour tout nombre $x$ : $3x + 8 + \\ldots x = 10x + 8$. Quel nombre manque ?",
+    "image": null,
+    "answer": {
+      "value": 7
+    },
+    "solution_steps": [
+      "Dans chaque membre, le nombre 8 est le même : il reste à regrouper les termes en x.",
+      "On cherche le nombre qui, ajouté à 3, donne 10 : $10 - 3 = 7$. Donc $3x + 7x = 10x$.",
+      "L'égalité complète est $3x + 8 + 7x = 10x + 8$. Le nombre manquant est 7.",
+      "Erreur à éviter : répondre 10, en recopiant le nombre du membre de droite ; $3x + 8 + 10x$ se réduit en $13x + 8$."
+    ],
+    "hint": "Combien de $x$ faut-il ajouter à $3x$ pour obtenir $10x$ ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
+  },
+  {
     "id": "EX-F010-E-01",
     "skill_id": "F010",
     "level": "entrainement",
@@ -105,6 +148,70 @@
     ],
     "hint": "Regroupe $7x$ et $-9x$ : combien vaut $7 - 9$ ?",
     "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
+  },
+  {
+    "id": "EX-F010-E-03",
+    "skill_id": "F010",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Une seule de ces expressions n'est pas égale à $4x + 5$ une fois réduite. Laquelle ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$2x + 1 + 2x + 4$",
+        "misconception": "L'élève regroupe $2x$ et le nombre 1 en $3x$ : il ajoute un terme en x et un nombre, et croit trouver $5x + 4$. Or $2x + 2x = 4x$ et $1 + 4 = 5$."
+      },
+      {
+        "key": "b",
+        "text": "$7x + 5 - 3x$",
+        "misconception": "L'élève perd le signe − placé devant $3x$ et calcule $7x + 3x = 10x$. Or on retire $3x$ : $7x - 3x = 4x$."
+      },
+      {
+        "key": "c",
+        "text": "$5x + 5 - x$",
+        "misconception": "L'élève lit le $x$ seul comme le nombre 1 et trouve $5x + 4$. Or $x$ seul, c'est $1x$ : $5x - x = 4x$."
+      },
+      {
+        "key": "d",
+        "text": "$6x + 5 - 2x + 5$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On réduit chaque expression en regroupant les termes en x, puis les nombres.",
+      "a : $2x + 2x = 4x$ et $1 + 4 = 5$, donc $4x + 5$. b : $7x - 3x = 4x$, donc $4x + 5$.",
+      "c : $5x - x = 4x$, donc $4x + 5$. d : $6x - 2x = 4x$, mais $5 + 5 = 10$, donc $4x + 10$.",
+      "Seule d n'est pas égale à $4x + 5$. Contrôle avec x = 1 : d vaut $6 + 5 - 2 + 5 = 14$, et $4x + 5$ vaut 9. La bonne réponse est d."
+    ],
+    "hint": "Réduis chacune des quatre expressions, en gardant le signe placé devant chaque terme.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
+  },
+  {
+    "id": "EX-F010-E-04",
+    "skill_id": "F010",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Affirmation : l'expression $6x + 5 - 6x + 2$ se réduit en 7, un nombre sans $x$.\n\nVrai ou faux ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Termes en x : $6x - 6x$. On ajoute 6 fois x, puis on les retire tous : il n'en reste aucun.",
+      "Nombres : $5 + 2 = 7$.",
+      "Donc l'expression vaut 7 pour tout nombre x : l'affirmation est vraie. Contrôle avec x = 10 : $60 + 5 - 60 + 2 = 7$.",
+      "Une forme réduite peut ne contenir aucun terme en x : $0x + 7$ s'écrit simplement 7."
+    ],
+    "hint": "Regroupe les termes en $x$ : combien en reste-t-il ?",
+    "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
   },
@@ -169,6 +276,50 @@
       "Périmètre : $7x + 7$ (en cm)."
     ],
     "hint": "Additionne les trois côtés, puis regroupe les termes en $x$ et les nombres.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
+  },
+  {
+    "id": "EX-F010-M-03",
+    "skill_id": "F010",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Inès s'entraîne sur la piste du stade. Un tour de piste mesure $x$ mètres. Lundi, elle fait 400 m d'échauffement, puis 3 tours de piste. Mercredi, elle court 4 tours, mais s'arrête 150 m avant la fin du dernier tour.\n\nÉcris d'abord la distance courue chaque jour. Quelle distance a-t-elle courue en tout ? Réponds par une expression réduite, en mètres.",
+    "image": null,
+    "answer": {
+      "value": "7x + 250",
+      "forme": "reduite",
+      "unit": "m"
+    },
+    "solution_steps": [
+      "Lundi : $400 + 3x$ mètres. Mercredi : 4 tours moins 150 m, soit $4x - 150$ mètres.",
+      "En tout : $400 + 3x + 4x - 150$.",
+      "Termes en x : $3x + 4x = 7x$. Nombres : $400 - 150 = 250$. Distance totale : $7x + 250$ mètres.",
+      "Contrôle avec un tour de 400 m : lundi 1 600 m, mercredi 1 450 m, soit 3 050 m ; et $7 \\times 400 + 250 = 3\\,050$. Erreur à éviter : $7x + 550$, en ajoutant les 150 m au lieu de les retirer."
+    ],
+    "hint": "Mercredi, elle court 4 tours moins 150 m. Additionne les deux jours, puis regroupe.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"
+  },
+  {
+    "id": "EX-F010-M-04",
+    "skill_id": "F010",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Léo réduit l'expression $2{,}5x + 6 - 3x$ et obtient $0{,}5x + 6$.\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Chaque terme garde le signe placé devant lui : $+2{,}5x$, $+6$, $-3x$.",
+      "Termes en x : $2{,}5x - 3x$. On calcule $2{,}5 - 3 = -0{,}5$ : on retire plus de x qu'il n'y en avait. Donc $2{,}5x - 3x = -0{,}5x$.",
+      "Forme réduite : $-0{,}5x + 6$. Léo a calculé $3 - 2{,}5 = 0{,}5$ et a perdu le signe : il a tort.",
+      "Contrôle avec x = 2 : $2{,}5 \\times 2 + 6 - 3 \\times 2 = 5 + 6 - 6 = 5$ ; la forme $-0{,}5x + 6$, c'est-à-dire $6 - 0{,}5x$, vaut $6 - 1 = 5$, alors que $0{,}5 \\times 2 + 6 = 7$."
+    ],
+    "hint": "Recopie chaque terme avec le signe placé devant lui, puis regroupe les termes en $x$.",
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. »"

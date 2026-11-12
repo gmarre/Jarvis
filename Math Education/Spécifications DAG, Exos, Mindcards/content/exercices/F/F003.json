@@ -63,6 +63,73 @@
     "methode": "exemple_resolu"
   },
   {
+    "id": "EX-F003-D-03",
+    "skill_id": "F003",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "On note $n$ un nombre entier.\n\nÉcris, avec la lettre $n$, le double du prédécesseur de $n$.",
+    "image": null,
+    "answer": {
+      "value": "2(n − 1)",
+      "forme": "expression",
+      "variables": [
+        "n"
+      ]
+    },
+    "solution_steps": [
+      "Le prédécesseur de n est le nombre entier qui vient juste avant lui : $n - 1$.",
+      "Son double est $2 \\times (n - 1)$, qu'on écrit $2(n - 1)$ : les parenthèses disent qu'on double toute la différence.",
+      "Contrôle avec n = 8 : le prédécesseur est 7, son double est 14, et $2 \\times (8 - 1) = 2 \\times 7 = 14$.",
+      "Erreur à éviter : $2n - 1$, sans parenthèses, est le prédécesseur du double de n (15 pour n = 8)."
+    ],
+    "hint": "Écris d'abord le prédécesseur de $n$, puis prends son double.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »"
+  },
+  {
+    "id": "EX-F003-D-04",
+    "skill_id": "F003",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On note $n$ un nombre entier. Que désigne l'expression $n^{2} + 1$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le carré du successeur de $n$",
+        "misconception": "L'élève fait porter le carré sur toute la somme : le carré du successeur s'écrit $(n + 1)^{2}$, avec des parenthèses."
+      },
+      {
+        "key": "b",
+        "text": "Le successeur du double de $n$",
+        "misconception": "L'élève confond le carré et le double : $n^{2} = n \\times n$, alors que le double s'écrit $2n$. Cette phrase s'écrit $2n + 1$."
+      },
+      {
+        "key": "c",
+        "text": "Le successeur du carré de $n$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Le double du successeur de $n$",
+        "misconception": "L'élève confond le carré et le double, et fait porter l'opération sur toute la somme : cette phrase s'écrit $2(n + 1)$."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Dans $n^{2} + 1$, on calcule d'abord $n^{2} = n \\times n$, le carré de n, puis on ajoute 1.",
+      "Ajouter 1 à un nombre entier donne son successeur : $n^{2} + 1$ est le successeur du carré de n.",
+      "Contrôle avec n = 4 : $4^{2} + 1 = 17$ ; le carré du successeur vaudrait $5^{2} = 25$, et le double du successeur $2 \\times 5 = 10$. La bonne réponse est c."
+    ],
+    "hint": "Dans $n^{2} + 1$, quelle opération fait-on en premier, et que fait-on ensuite ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »"
+  },
+  {
     "id": "EX-F003-E-01",
     "skill_id": "F003",
     "level": "entrainement",
@@ -127,6 +194,74 @@
       "Erreur à éviter : $4x + 2$ inverse les rôles, comme si un kilomètre coûtait 4 €."
     ],
     "hint": "Combien coûte une course de 3 kilomètres ? Fais le même calcul avec $x$.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »"
+  },
+  {
+    "id": "EX-F003-E-03",
+    "skill_id": "F003",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Une boîte a la forme d'un cube dont les arêtes mesurent $a$ cm. On la remplit de petits cubes de 1 cm de côté.\n\nÉcris le volume de la boîte, en cm³, avec la lettre $a$.",
+    "image": null,
+    "answer": {
+      "value": "a³",
+      "forme": "expression",
+      "variables": [
+        "a"
+      ],
+      "unit": "cm³"
+    },
+    "solution_steps": [
+      "Sur le fond de la boîte, on range $a$ rangées de $a$ petits cubes : $a \\times a$ petits cubes.",
+      "Il y a $a$ couches comme celle-là : en tout, $a \\times a \\times a$ petits cubes de 1 cm³.",
+      "$a \\times a \\times a$ s'écrit $a^{3}$ (« a au cube ») : le volume est $a^{3}$ cm³.",
+      "Contrôle avec a = 3 : 3 couches de 9 petits cubes, soit 27, et $3^{3} = 27$. Erreur à éviter : $3a$, le triple de a, qui donnerait 9 pour a = 3."
+    ],
+    "hint": "Combien de petits cubes tiennent sur le fond de la boîte ? Combien de couches de petits cubes y a-t-il ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »"
+  },
+  {
+    "id": "EX-F003-E-04",
+    "skill_id": "F003",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Maëlle a 20 euros. Elle achète $n$ stylos à 1,50 euro chacun.\n\nQuelle expression donne la somme, en euros, qui lui reste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$20 - 1{,}5n$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$1{,}5n - 20$",
+        "misconception": "L'élève inverse l'ordre de la soustraction : on part des 20 euros de Maëlle et on retire le prix des stylos, pas l'inverse."
+      },
+      {
+        "key": "c",
+        "text": "$18{,}5n$",
+        "misconception": "L'élève calcule d'abord $20 - 1{,}5 = 18{,}5$, puis multiplie par n : il retire le prix d'un seul stylo, puis multiplie ce qui reste."
+      },
+      {
+        "key": "d",
+        "text": "$20n - 1{,}5$",
+        "misconception": "L'élève multiplie la mauvaise quantité : c'est le prix d'un stylo, 1,50 euro, qui est pris n fois, pas les 20 euros."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Un stylo coûte 1,50 euro : n stylos coûtent $1{,}5 \\times n$ euros, qu'on écrit $1{,}5n$.",
+      "Maëlle avait 20 euros ; on retire ce prix : il lui reste $20 - 1{,}5n$ euros.",
+      "Contrôle avec 4 stylos : $20 - 1{,}5 \\times 4 = 20 - 6 = 14$ euros ; l'expression $18{,}5n$ donnerait $18{,}5 \\times 4 = 74$ euros, plus que ce que Maëlle avait. La bonne réponse est a."
+    ],
+    "hint": "Combien lui resterait-il pour 4 stylos ? Fais le même calcul avec $n$.",
     "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »"
@@ -198,5 +333,51 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »",
     "methode": "mots"
+  },
+  {
+    "id": "EX-F003-M-03",
+    "skill_id": "F003",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Noé a $n$ ans. Sa sœur Lila a 3 ans de plus que lui. Leur père a le triple de l'âge de Lila.\n\nÉcris d'abord l'âge de Lila avec la lettre $n$. Quelle expression donne l'âge du père ?",
+    "image": null,
+    "answer": {
+      "value": "3(n + 3)",
+      "forme": "expression",
+      "variables": [
+        "n"
+      ]
+    },
+    "solution_steps": [
+      "Lila a 3 ans de plus que Noé : son âge est $n + 3$.",
+      "Le père a le triple de l'âge de Lila : $3 \\times (n + 3)$, qu'on écrit $3(n + 3)$. Les parenthèses disent qu'on triple tout l'âge de Lila.",
+      "Contrôle avec n = 11 : Lila a 14 ans et le père $3 \\times 14 = 42$ ans ; $3 \\times (11 + 3) = 42$. Toute écriture égale est juste, par exemple $(n + 3) \\times 3$.",
+      "Erreur à éviter : $3n + 3$, sans parenthèses, triple l'âge de Noé puis ajoute 3 : 36 ans pour n = 11, ce n'est pas le triple de l'âge de Lila."
+    ],
+    "hint": "Le père a le triple de l'âge de Lila : quel nombre faut-il multiplier par 3 ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »"
+  },
+  {
+    "id": "EX-F003-M-04",
+    "skill_id": "F003",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Ilyes construit un motif avec des jetons. À l'étape 1, le motif compte 5 jetons ; à chaque nouvelle étape, il ajoute 3 jetons.\n\nIlyes affirme : « À l'étape $n$, le motif compte $3n + 2$ jetons. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Étape 1 : 5 jetons ; étape 2 : $5 + 3 = 8$ ; étape 3 : $8 + 3 = 11$.",
+      "On peut voir les 5 jetons de l'étape 1 comme 2 jetons de départ et un groupe de 3. À chaque étape, on ajoute un groupe de 3 : à l'étape n, il y a n groupes de 3 jetons, plus les 2 jetons de départ.",
+      "Cela fait $3 \\times n + 2$ jetons, c'est-à-dire $3n + 2$. Contrôle : pour n = 3, $3 \\times 3 + 2 = 11$, comme le comptage.",
+      "Ilyes a raison. Erreur à éviter : écrire $5n + 3$ en recopiant les nombres de l'énoncé ; pour n = 1, cela donne 8 jetons au lieu de 5."
+    ],
+    "hint": "Compte les jetons des étapes 1, 2 et 3. Combien de jetons ajoute-t-on à chaque étape ? Regarde si $3n + 2$ suit la même règle.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). »"
   }
 ]
