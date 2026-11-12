@@ -38,7 +38,7 @@
 | 3e | 43 | 258 | **258 en ligne (11/11)** |
 | 6e | 28 | 125 (42 déjà faits) | **167 en ligne (11/11), 6e complète** |
 | 4e | 54 | 324 | **324 en ligne (11/11), 4e complète** |
-| 5e | 75 | 450 | 10 lots en rédaction (11/11) |
+| 5e | 75 | 450 | **450 en ligne (12/11), 5e complète** |
 | Primaire (CP à CM2) | 131 | 771 | après le collège |
 
 - [x] Lot pilote (6e, proportionnalité, 42 exercices) mis en ligne (10/11 ; correction en ligne identique au code sur tout le domaine E)
@@ -75,7 +75,7 @@
 
 - [x] A10 : reste de la 6e (11/11 : lots P, G, mixte ; 2,4 %, 0 %, 0 % de bloquants avant relecture ; en ligne)
 - [x] A10 : 4e (11/11 : 7 lots C, F, G, AJ, BP, E, KL ; 4,2 %, 4,2 %, 4,2 %, 2,4 %, 2,1 %, 0 %, 0 % de bloquants avant relecture ; en ligne, 28 136 saisies identiques en ligne)
-- [ ] A10 : 5e
+- [x] A10 : 5e (12/11 : 10 lots A1, A2, B, CL, E, F, G1, G2, JK, P ; bloquants avant relecture 5,6 %, 0 %, 9,3 %, 0 %, 2,4 %, 4,2 %, 4,2 %, 4,2 %, 1,7 %, 4,8 % ; A1 et B au-dessus du seuil, leçons 43 à 52 ajoutées à la consigne ; 11 petits problèmes repris après coup (leçon 48) ; en ligne, 32 980 saisies identiques)
 - [x] A12, code : fait en phase 1 (voir plus haut)
 - [ ] A12 : domaine « pensée informatique » (Scratch)
 - [x] A12 : 10 sujets « type brevet » au format 2027 (11/11 : 8 tirés d'annales 2019 à 2026, relus, 1,6 % et 0 % de questions bloquantes avant relecture, en ligne)
@@ -96,6 +96,7 @@ En parallèle, à son rythme : le lycée (`PLAN_LYCEE.md`), puis l'épreuve anti
 ## Journal
 
 - 11/11/2026 : 0044 et 0045 collées ; « Voir autrement » (51 explications) et 6 sujets en ligne ; 3e complète, 2 302 exercices en ligne (A et G comparés en ligne : 8 184 saisies identiques) ; annales réputées autorisées, 8 examens blancs 2027 tirés d'annales relus et en ligne (14 sujets) ; 6e complète en ligne (2 427 exercices) ; « Voir autrement » en E et F (172 explications en ligne sur 19 leçons) ; application installée sur le téléphone ; 4e complète en ligne (2 751 exercices).
+- 12/11/2026 : 5e complète en ligne, collège entier à 12 exercices par compétence (3 201 exercices).
 - 10/11/2026 : plan validé. Application installée sur le téléphone.
 - 10/11/2026 (soir) : lots F, J et mixte de 3e en ligne (2 194 exercices) ; pilote « Voir autrement » et 4 sujets type brevet fusionnés, en attente de 0044 et 0045 ; code des annales fait ; lots A, G1, G2 en rédaction.
 - 10/11/2026 : lot pilote A10 en ligne (2 044 exercices publiés). Trois lots de 3e en rédaction. Migration 0044 et verso « Voir autrement » codés. Lettre au ministère prête. Brevets 2027 et 2028 : ancien programme.
