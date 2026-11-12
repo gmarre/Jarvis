@@ -3093,7 +3093,7 @@
       "skill_id": "A016",
       "level": "maitrise",
       "type": "numerique",
-      "statement": "Pour une sortie, les 312 élèves de 5e et de 4e partent en car. Ils remplissent complètement 19 cars identiques, et les 8 élèves qui restent montent dans un minibus.\n\nCalcule d'abord le nombre d'élèves qui sont dans les cars. Combien de places compte chaque car ?",
+      "statement": "Pour une sortie, les 312 élèves de 5e et de 4e partent en car. Ils remplissent complètement 19 cars identiques, et les 8 élèves qui restent montent dans un minibus.\n\nPose d'abord la division euclidienne de 312 par 19, puis regarde ce que représentent son quotient et son reste. Combien de places compte chaque car ?",
       "image": null,
       "answer": {
         "value": 16,
@@ -3103,13 +3103,13 @@
         ]
       },
       "solution_steps": [
-        "Élèves dans les cars : 312 − 8 = 304.",
-        "Les 19 cars identiques sont pleins : 304 est un multiple de 19, et le nombre de places d'un car est le quotient de 304 par 19.",
-        "On pose la division : 304 = 19 × 16 + 0. Chaque car compte **16 places**.",
-        "On le retrouve dans la division euclidienne de 312 par 16 : 312 = 16 × 19 + 8, avec un reste 8 plus petit que 16.",
-        "Erreur à éviter : répondre 39, en divisant 312 par 8. Les 8 élèves du minibus ne sont pas un nombre de cars : 312 = 8 × 39 ne répond pas à la question."
+        "Les 19 cars ont le même nombre de places et sont tous pleins, et il reste 8 élèves : 312 = 19 × (nombre de places) + 8.",
+        "On pose la division euclidienne de 312 par 19 : 312 = 19 × 16 + 8, avec un reste 8 plus petit que 19.",
+        "C'est la même égalité : le quotient 16 est le nombre de places d'un car, et le reste 8 est le nombre d'élèves du minibus. Chaque car compte **16 places**.",
+        "Vérification : 19 × 16 = 304 élèves dans les cars, et 304 + 8 = 312. Les cars sont pleins : 304 est un multiple de 19, le reste de sa division par 19 est nul.",
+        "Erreur à éviter : répondre 19, en échangeant le quotient et le diviseur. Dans 312 = 19 × 16 + 8, le diviseur 19 est le nombre de cars, donné par l'énoncé ; le quotient 16 est ce que reçoit chaque car."
       ],
-      "hint": "Combien d'élèves sont assis dans les 19 cars ? Ces cars sont tous pleins.",
+      "hint": "Les 312 élèves se répartissent dans les 19 cars, et il en reste 8 : quel nombre de la division joue le rôle du nombre de places ?",
       "estimated_duration_s": 150,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations, Automatismes : « Déterminer le quotient et le reste dans une division euclidienne, par exemple, savoir que 17 = 3 × 5 + 2. »"
@@ -4113,21 +4113,21 @@
       "skill_id": "A019",
       "level": "maitrise",
       "type": "numerique",
-      "statement": "Pendant la visite d'une ancienne mine avec sa famille, Maëlys photographie ce panneau : une droite graduée verticale où l'entrée de la mine est à l'altitude 0 m. Seul 0 est écrit. Le guide explique que la galerie A est à l'altitude −60 m.\n\nCalcule d'abord ce que vaut un intervalle. Quelle est l'altitude de la galerie B, en mètres ?",
+      "statement": "Pendant la visite d'une ancienne mine avec sa famille, Maëlys photographie ce panneau : une droite graduée verticale où l'entrée de la mine est à l'altitude 0 m. Seul 0 est écrit. Le guide explique que la galerie A est à l'altitude −30 m.\n\nCalcule d'abord ce que vaut un intervalle. Quelle est l'altitude de la galerie B, en mètres ?",
       "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 400\" width=\"220\" height=\"400\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Droite graduée verticale des altitudes de la mine, avec les points A et B</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"92\" y1=\"372\" x2=\"92\" y2=\"358\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><line x1=\"92.0\" y1=\"358.0\" x2=\"92.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M92.0,22.0 l-5,10 h10 z\" fill=\"#334155\"/><text x=\"92.0\" y=\"16.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#94a3b8\">m</text><line x1=\"83.0\" y1=\"356.0\" x2=\"101.0\" y2=\"356.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"83.0\" y1=\"330.8\" x2=\"101.0\" y2=\"330.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"83.0\" y1=\"305.7\" x2=\"101.0\" y2=\"305.7\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"83.0\" y1=\"280.5\" x2=\"101.0\" y2=\"280.5\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"83.0\" y1=\"255.3\" x2=\"101.0\" y2=\"255.3\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"83.0\" y1=\"230.2\" x2=\"101.0\" y2=\"230.2\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"83.0\" y1=\"205.0\" x2=\"101.0\" y2=\"205.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"83.0\" y1=\"179.8\" x2=\"101.0\" y2=\"179.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"83.0\" y1=\"154.7\" x2=\"101.0\" y2=\"154.7\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"83.0\" y1=\"129.5\" x2=\"101.0\" y2=\"129.5\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"104.3\" x2=\"104.0\" y2=\"104.3\" stroke=\"#334155\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"83.0\" y1=\"79.2\" x2=\"101.0\" y2=\"79.2\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"83.0\" y1=\"54.0\" x2=\"101.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"74.0\" y=\"108.8\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">0</text><circle cx=\"92.0\" cy=\"179.8\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"108.0\" y=\"184.8\" font-size=\"15\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">A</text><circle cx=\"92.0\" cy=\"330.8\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"108.0\" y=\"335.8\" font-size=\"15\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">B</text></svg>",
       "answer": {
-        "value": -180,
+        "value": -90,
         "unit": "m",
         "accepted": [
-          "−180 m",
-          "-180 mètres"
+          "−90 m",
+          "-90 mètres"
         ]
       },
       "solution_steps": [
-        "Le point A est 3 intervalles sous le 0, et son altitude est −60 m : 3 intervalles représentent 60 m, donc un intervalle vaut 60 ÷ 3 = 20 m.",
-        "Le point B est 9 intervalles sous le 0 : 9 × 20 = 180. B est 180 m sous l'entrée.",
-        "B est sous le 0 : son altitude est négative. La galerie B est à **−180 m**.",
-        "Erreur à éviter : répondre −9, en prenant un intervalle pour 1 m. Le guide donne l'altitude de A : 3 intervalles valent 60 m."
+        "Le point A est 3 intervalles sous le 0, et son altitude est −30 m : 3 intervalles représentent 30 m, donc un intervalle vaut 30 ÷ 3 = 10 m.",
+        "Le point B est 9 intervalles sous le 0 : 9 × 10 = 90. B est 90 m sous l'entrée.",
+        "B est sous le 0 : son altitude est négative. La galerie B est à **−90 m**.",
+        "Erreur à éviter : répondre −60, en comptant les 6 intervalles qui séparent A de B au lieu des 9 qui séparent 0 de B. L'altitude se lit à partir de l'entrée de la mine, à l'altitude 0 m."
       ],
       "hint": "Combien d'intervalles séparent 0 du point A ? Qu'en déduis-tu pour un intervalle ?",
       "estimated_duration_s": 150,
@@ -4795,23 +4795,21 @@
       "skill_id": "A021",
       "level": "maitrise",
       "type": "numerique",
-      "statement": "Dans la cour du collège, une droite graduée de 1 en 1, de −10 à 10, est peinte au sol. Au jeu du « miroir », Inès part de la case 3 et avance de 5 cases vers la droite. Elle saute ensuite sur la case dont le nombre est l'opposé du nombre de sa case.\n\nCalcule d'abord le nombre de la case où elle arrive en avançant. Sur quelle case finit-elle ?",
+      "statement": "Dans la cour du collège, une droite graduée de 1 en 1, de −10 à 10, est peinte au sol. Au jeu du « miroir », Inès part de la case 0, recule de 4 cases vers la gauche, puis encore de 3 cases. Elle saute ensuite sur la case dont le nombre est l'opposé du nombre de sa case.\n\nCherche d'abord le nombre de la case où elle arrive en reculant. Sur quelle case finit-elle ?",
       "image": null,
       "answer": {
-        "value": -8,
+        "value": 7,
         "accepted": [
-          "−8",
-          "-8",
-          "case −8",
-          "case -8",
-          "la case −8"
+          "case 7",
+          "la case 7",
+          "+7"
         ]
       },
       "solution_steps": [
-        "Inès part de la case 3 et avance de 5 cases vers la droite : elle arrive sur la case 3 + 5 = 8.",
-        "L'opposé de 8 a la même distance à zéro, 8, et le signe contraire : c'est −8. La case −8 est 8 cases à gauche de 0, symétrique de la case 8 par rapport à 0.",
-        "Inès finit sur la case **−8**.",
-        "Erreur à éviter : répondre −3, en prenant l'opposé de la case de départ et en oubliant le déplacement de 5 cases."
+        "Inès part de 0 et recule de 4 cases, puis de 3 cases : elle est 4 + 3 = 7 cases à gauche de 0. À gauche de 0, les nombres sont négatifs : elle arrive sur la case −7.",
+        "L'opposé de −7 a la même distance à zéro, 7, et le signe contraire : c'est 7. La case 7 est 7 cases à droite de 0, symétrique de la case −7 par rapport à 0.",
+        "Inès finit sur la case **7**.",
+        "Erreur à éviter : répondre −7, en gardant le signe moins comme si l'opposé d'un nombre était toujours négatif. L'opposé d'un nombre négatif est positif."
       ],
       "hint": "Fais les étapes dans l'ordre : d'abord le déplacement, ensuite le saut.",
       "estimated_duration_s": 120,
@@ -5116,24 +5114,24 @@
       "skill_id": "A022",
       "level": "maitrise",
       "type": "numerique",
-      "statement": "Au centre commercial, Léo et sa mère garent la voiture au niveau −2 du parking. Ils prennent l'ascenseur jusqu'au cinéma, au niveau 7. Après le film, ils redescendent au niveau −3, où se trouve le garage à vélos.\n\nCalcule d'abord le nombre d'étages parcourus à la montée. Combien d'étages l'ascenseur a-t-il parcourus en tout ?",
+      "statement": "Au centre commercial, Léo et sa mère entrent au rez-de-chaussée, le niveau 0. Ils prennent l'ascenseur jusqu'au cinéma, au niveau 7. Après le film, ils redescendent au rez-de-chaussée pour acheter des glaces, puis reprennent l'ascenseur jusqu'au niveau −3, où se trouve le garage à vélos.\n\nCalcule d'abord le nombre d'étages parcourus du rez-de-chaussée au garage à vélos. Combien d'étages l'ascenseur a-t-il parcourus en tout ?",
       "image": null,
       "answer": {
-        "value": 19,
+        "value": 17,
         "accepted": [
-          "19 étages",
-          "dix-neuf",
-          "dix-neuf étages"
+          "17 étages",
+          "dix-sept",
+          "dix-sept étages"
         ]
       },
       "solution_steps": [
-        "Le niveau 0 est le rez-de-chaussée. Pour aller d'un niveau négatif à un niveau positif, on passe par 0 : on ajoute les distances à zéro des deux niveaux.",
-        "Montée de −2 à 7 : 2 étages jusqu'au niveau 0 (la distance à zéro de −2), puis 7 étages : 2 + 7 = 9 étages.",
-        "Descente de 7 à −3 : 7 étages jusqu'au niveau 0, puis 3 étages (la distance à zéro de −3) : 7 + 3 = 10 étages.",
-        "En tout : 9 + 10 = **19** étages.",
-        "Erreur à éviter : répondre 9, en calculant 7 − 2 = 5 et 7 − 3 = 4 comme si les niveaux −2 et −3 étaient au-dessus du rez-de-chaussée."
+        "Le niveau 0 est le rez-de-chaussée. Chaque trajet part du niveau 0 ou y revient : le nombre d'étages parcourus est la distance à zéro du niveau atteint.",
+        "Montée au cinéma, de 0 à 7 : 7 étages, la distance à zéro de 7. Retour au rez-de-chaussée : encore 7 étages.",
+        "Descente au garage, de 0 à −3 : 3 étages, la distance à zéro de −3. Un nombre d'étages parcourus n'a pas de signe.",
+        "En tout : 7 + 7 + 3 = **17** étages.",
+        "Erreur à éviter : répondre 11, en comptant −3 étages pour la descente : 7 + 7 − 3 = 11. Le niveau −3 est 3 étages sous le rez-de-chaussée ; la distance à zéro de −3 est 3."
       ],
-      "hint": "Passe par le rez-de-chaussée, le niveau 0 : combien d'étages de chaque côté ?",
+      "hint": "Chaque trajet part du rez-de-chaussée ou y revient : combien d'étages séparent le niveau 0 du niveau atteint ?",
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Nombres relatifs : « Définir l'opposé et la valeur absolue d'un nombre. »"
@@ -7416,7 +7414,7 @@
         "L'aire d'un carré est le carré de son côté. On cherche l'entier dont le carré est 81 : c'est 9, car 9² = 81. Le côté du tapis mesure 9 m.",
         "Le tour du tapis est son périmètre : 4 côtés de 9 m, soit 4 × 9 = 36 m.",
         "Il faut **36 m** de bande.",
-        "Erreur à éviter : répondre 324, en multipliant l'aire 81 par 4 comme si c'était la longueur d'un côté."
+        "Erreur à éviter : répondre 162, en prenant pour côté la moitié de 81, 40,5 m, comme si le carré d'un nombre était son double. Le côté est l'entier qui, multiplié par lui-même, donne 81 : 9 × 9 = 81."
       ],
       "hint": "Quel entier, multiplié par lui-même, donne 81 ?",
       "estimated_duration_s": 120,
@@ -22182,7 +22180,7 @@
         "Le parcours entier vaut 1, soit $\\frac{7}{7}$. Rayan en a déjà couru $\\frac{7}{7} - \\frac{3}{7} = \\frac{4}{7}$.",
         "On compare $\\frac{5}{9}$ (Elio) et $\\frac{4}{7}$ (Rayan). Le plus petit multiple commun de 9 et de 7 est 63 : $\\frac{5}{9} = \\frac{5 \\times 7}{9 \\times 7} = \\frac{35}{63}$ et $\\frac{4}{7} = \\frac{4 \\times 9}{7 \\times 9} = \\frac{36}{63}$.",
         "$36 > 35$ : Rayan a couru un peu plus qu'Elio. C'est **Rayan** qui est en tête.",
-        "Piège : comparer $\\frac{5}{9}$ à $\\frac{3}{7}$ mettrait Elio en tête, mais $\\frac{3}{7}$ est ce qu'il reste à Rayan, pas ce qu'il a couru. Autre méthode : il reste $\\frac{4}{9} = \\frac{28}{63}$ à Elio et $\\frac{3}{7} = \\frac{27}{63}$ à Rayan ; il reste moins à Rayan, il est devant."
+        "Piège : comparer les numérateurs, 5 contre 4, et croire Elio en tête. Les dénominateurs sont différents : un septième est plus grand qu'un neuvième, et il faut écrire les deux fractions en soixante-troisièmes pour les comparer. Autre méthode : il reste $\\frac{4}{9} = \\frac{28}{63}$ à Elio et $\\frac{3}{7} = \\frac{27}{63}$ à Rayan ; il reste moins à Rayan, il est devant."
       ],
       "hint": "Ce qu'il reste à courir et ce qui est déjà couru forment le parcours entier.",
       "estimated_duration_s": 180,
@@ -25935,7 +25933,7 @@
         "Toutes les fractions sont des parts d'une même charge complète, qui vaut 1.",
         "Avant la recharge : $\\frac{9}{10} - \\frac{5}{6}$. Un multiple commun à 10 et à 6 est 30 : $\\frac{9}{10} = \\frac{27}{30}$ et $\\frac{5}{6} = \\frac{25}{30}$, il reste $\\frac{2}{30}$ d'une charge.",
         "Après la recharge : $\\frac{2}{30} + \\frac{1}{2}$, et $\\frac{1}{2} = \\frac{15}{30}$, donc $\\frac{2}{30} + \\frac{15}{30} = \\frac{17}{30}$.",
-        "Au coucher, la batterie est chargée aux $\\frac{17}{30}$. Erreur à éviter : retirer la recharge au lieu de l'ajouter ; c'est impossible ici, car il ne reste que $\\frac{2}{30}$ d'une charge, moins que $\\frac{15}{30}$."
+        "Au coucher, la batterie est chargée aux $\\frac{17}{30}$. Erreur à éviter : répondre $\\frac{2}{30}$, ce qui reste avant la recharge ; la demi-charge du soir s'ajoute à ce reste."
       ],
       "hint": "Une charge complète vaut 1 : écris les parts avec un même dénominateur.",
       "estimated_duration_s": 180,
@@ -37911,7 +37909,7 @@
         "Boulangerie du centre : $3{,}2 \\div 4 = 0{,}8$, $4{,}8 \\div 6 = 0{,}8$ et $8 \\div 10 = 0{,}8$. Les trois quotients sont égaux : le prix est proportionnel au nombre de croissants, de coefficient 0,8.",
         "Boulangerie de la gare : $4 \\div 4 = 1$, $4{,}8 \\div 6 = 0{,}8$ et $7 \\div 10 = 0{,}7$. Les quotients diffèrent : le prix n'y est pas proportionnel (le croissant revient moins cher par 10).",
         "Dans la boulangerie du centre, un croissant coûte 0,80 €, et 30 croissants coûtent $30 \\times 0{,}8 = 24$ €, soit **24 €**. Contrôle par la linéarité : 30 croissants, c'est 3 fois 10 croissants, et $3 \\times 8 = 24$.",
-        "Erreur à éviter : choisir la boulangerie de la gare parce qu'une de ses colonnes est celle du centre (4,80 € pour 6). Une seule colonne au quotient différent suffit pour refuser la proportionnalité."
+        "Erreur à éviter : répondre 21 €, en choisissant la boulangerie de la gare parce qu'une de ses colonnes est celle du centre (4,80 € pour 6), puis en calculant par linéarité à partir de sa colonne de 10 croissants : $3 \\times 7 = 21$. Une seule colonne au quotient différent suffit pour refuser la proportionnalité."
       ],
       "hint": "Dans chaque boulangerie, divise chaque prix par le nombre de croissants.",
       "estimated_duration_s": 170,
@@ -38950,7 +38948,7 @@
         "Parcours des étangs : $12{,}5 \\times 16\\,000 = 200\\,000$, donc 200 000 cm, soit 2 000 m (on divise par 100).",
         "Parcours de la forêt : $9{,}5 \\times 24\\,000 = 228\\,000$, donc 228 000 cm, soit 2 280 m.",
         "Le parcours de la forêt est le plus long, alors qu'il paraît plus court sur sa carte : il dépasse l'autre de $2\\,280 - 2\\,000 = 280$ m, soit **280 m**.",
-        "Erreur à éviter : comparer les longueurs sur les cartes, 12,5 cm contre 9,5 cm. Les deux cartes n'ont pas la même échelle : 1 cm y représente 160 m sur l'une, 240 m sur l'autre."
+        "Erreur à éviter : répondre 28 000, l'écart $228\\,000 - 200\\,000$ sans conversion. Ces produits sont des centimètres : 28 000 cm font 280 m. Ne pas comparer non plus les longueurs sur les cartes : 1 cm y représente 160 m sur l'une, 240 m sur l'autre."
       ],
       "hint": "Pour chaque parcours, multiplie la longueur sur la carte par le dénominateur de l'échelle : le résultat est en centimètres.",
       "estimated_duration_s": 170,
@@ -39949,7 +39947,7 @@
         "La pile contient tous les gobelets : $3 \\times 12 = 36$ gobelets. On remplace donc n par 36.",
         "On rétablit le signe × : $0{,}7 \\times 36 + 9$. Le produit d'abord : $0{,}7 \\times 36 = 25{,}2$ (7 × 36 = 252, et un chiffre après la virgule).",
         "Puis la somme : $25{,}2 + 9 = 34{,}2$. La pile mesure 34,2 cm.",
-        "Erreur à éviter : faire trois piles de 12 gobelets et additionner leurs hauteurs, $3 \\times (0{,}7 \\times 12 + 9) = 3 \\times 17{,}4 = 52{,}2$ : le 9 serait compté trois fois, alors qu'il n'y a qu'une pile."
+        "Erreur à éviter : faire l'addition avant la multiplication, comme s'il était écrit $0{,}7 \\times (36 + 9)$ : $0{,}7 \\times 45 = 31{,}5$ cm. Dans $0{,}7n + 9$, le produit $0{,}7n$ se calcule en premier."
       ],
       "hint": "Combien de gobelets y a-t-il dans la pile ? Remplace $n$ par ce nombre.",
       "estimated_duration_s": 120,
@@ -92559,7 +92557,7 @@
         "Rouleau plein : rayon 11 ÷ 2 = 5,5 cm ; volume π × 5,5² × 10 = π × 30,25 × 10 = 302,5π cm³.",
         "Trou : rayon 5 ÷ 2 = 2,5 cm ; volume π × 2,5² × 10 = π × 6,25 × 10 = 62,5π cm³.",
         "Papier : 302,5π − 62,5π = 240π cm³. Avec la touche π : 753,98… ; avec 3,14 : 3,14 × 240 = 753,6. Arrondi à l'unité : **754 cm³** dans les deux cas.",
-        "Erreur à éviter : soustraire les diamètres avant de calculer (11 − 5 = 6 cm, rayon 3 cm, π × 3² × 10 ≈ 283 cm³) ; on doit soustraire les volumes."
+        "Erreur à éviter : prendre les diamètres pour des rayons, π × 11² × 10 − π × 5² × 10 = 1 210π − 250π = 960π, soit plus de 3 000 cm³ : quatre fois trop."
       ],
       "hint": "Le volume du papier, c'est le volume du rouleau plein moins celui du trou.",
       "estimated_duration_s": 180,

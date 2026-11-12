@@ -271,24 +271,24 @@
     "skill_id": "A022",
     "level": "maitrise",
     "type": "numerique",
-    "statement": "Au centre commercial, Léo et sa mère garent la voiture au niveau −2 du parking. Ils prennent l'ascenseur jusqu'au cinéma, au niveau 7. Après le film, ils redescendent au niveau −3, où se trouve le garage à vélos.\n\nCalcule d'abord le nombre d'étages parcourus à la montée. Combien d'étages l'ascenseur a-t-il parcourus en tout ?",
+    "statement": "Au centre commercial, Léo et sa mère entrent au rez-de-chaussée, le niveau 0. Ils prennent l'ascenseur jusqu'au cinéma, au niveau 7. Après le film, ils redescendent au rez-de-chaussée pour acheter des glaces, puis reprennent l'ascenseur jusqu'au niveau −3, où se trouve le garage à vélos.\n\nCalcule d'abord le nombre d'étages parcourus du rez-de-chaussée au garage à vélos. Combien d'étages l'ascenseur a-t-il parcourus en tout ?",
     "image": null,
     "answer": {
-      "value": 19,
+      "value": 17,
       "accepted": [
-        "19 étages",
-        "dix-neuf",
-        "dix-neuf étages"
+        "17 étages",
+        "dix-sept",
+        "dix-sept étages"
       ]
     },
     "solution_steps": [
-      "Le niveau 0 est le rez-de-chaussée. Pour aller d'un niveau négatif à un niveau positif, on passe par 0 : on ajoute les distances à zéro des deux niveaux.",
-      "Montée de −2 à 7 : 2 étages jusqu'au niveau 0 (la distance à zéro de −2), puis 7 étages : 2 + 7 = 9 étages.",
-      "Descente de 7 à −3 : 7 étages jusqu'au niveau 0, puis 3 étages (la distance à zéro de −3) : 7 + 3 = 10 étages.",
-      "En tout : 9 + 10 = **19** étages.",
-      "Erreur à éviter : répondre 9, en calculant 7 − 2 = 5 et 7 − 3 = 4 comme si les niveaux −2 et −3 étaient au-dessus du rez-de-chaussée."
+      "Le niveau 0 est le rez-de-chaussée. Chaque trajet part du niveau 0 ou y revient : le nombre d'étages parcourus est la distance à zéro du niveau atteint.",
+      "Montée au cinéma, de 0 à 7 : 7 étages, la distance à zéro de 7. Retour au rez-de-chaussée : encore 7 étages.",
+      "Descente au garage, de 0 à −3 : 3 étages, la distance à zéro de −3. Un nombre d'étages parcourus n'a pas de signe.",
+      "En tout : 7 + 7 + 3 = **17** étages.",
+      "Erreur à éviter : répondre 11, en comptant −3 étages pour la descente : 7 + 7 − 3 = 11. Le niveau −3 est 3 étages sous le rez-de-chaussée ; la distance à zéro de −3 est 3."
     ],
-    "hint": "Passe par le rez-de-chaussée, le niveau 0 : combien d'étages de chaque côté ?",
+    "hint": "Chaque trajet part du rez-de-chaussée ou y revient : combien d'étages séparent le niveau 0 du niveau atteint ?",
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres relatifs : « Définir l'opposé et la valeur absolue d'un nombre. »"

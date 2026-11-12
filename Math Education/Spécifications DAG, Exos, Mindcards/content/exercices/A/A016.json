@@ -288,7 +288,7 @@
     "skill_id": "A016",
     "level": "maitrise",
     "type": "numerique",
-    "statement": "Pour une sortie, les 312 élèves de 5e et de 4e partent en car. Ils remplissent complètement 19 cars identiques, et les 8 élèves qui restent montent dans un minibus.\n\nCalcule d'abord le nombre d'élèves qui sont dans les cars. Combien de places compte chaque car ?",
+    "statement": "Pour une sortie, les 312 élèves de 5e et de 4e partent en car. Ils remplissent complètement 19 cars identiques, et les 8 élèves qui restent montent dans un minibus.\n\nPose d'abord la division euclidienne de 312 par 19, puis regarde ce que représentent son quotient et son reste. Combien de places compte chaque car ?",
     "image": null,
     "answer": {
       "value": 16,
@@ -298,13 +298,13 @@
       ]
     },
     "solution_steps": [
-      "Élèves dans les cars : 312 − 8 = 304.",
-      "Les 19 cars identiques sont pleins : 304 est un multiple de 19, et le nombre de places d'un car est le quotient de 304 par 19.",
-      "On pose la division : 304 = 19 × 16 + 0. Chaque car compte **16 places**.",
-      "On le retrouve dans la division euclidienne de 312 par 16 : 312 = 16 × 19 + 8, avec un reste 8 plus petit que 16.",
-      "Erreur à éviter : répondre 39, en divisant 312 par 8. Les 8 élèves du minibus ne sont pas un nombre de cars : 312 = 8 × 39 ne répond pas à la question."
+      "Les 19 cars ont le même nombre de places et sont tous pleins, et il reste 8 élèves : 312 = 19 × (nombre de places) + 8.",
+      "On pose la division euclidienne de 312 par 19 : 312 = 19 × 16 + 8, avec un reste 8 plus petit que 19.",
+      "C'est la même égalité : le quotient 16 est le nombre de places d'un car, et le reste 8 est le nombre d'élèves du minibus. Chaque car compte **16 places**.",
+      "Vérification : 19 × 16 = 304 élèves dans les cars, et 304 + 8 = 312. Les cars sont pleins : 304 est un multiple de 19, le reste de sa division par 19 est nul.",
+      "Erreur à éviter : répondre 19, en échangeant le quotient et le diviseur. Dans 312 = 19 × 16 + 8, le diviseur 19 est le nombre de cars, donné par l'énoncé ; le quotient 16 est ce que reçoit chaque car."
     ],
-    "hint": "Combien d'élèves sont assis dans les 19 cars ? Ces cars sont tous pleins.",
+    "hint": "Les 312 élèves se répartissent dans les 19 cars, et il en reste 8 : quel nombre de la division joue le rôle du nombre de places ?",
     "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations, Automatismes : « Déterminer le quotient et le reste dans une division euclidienne, par exemple, savoir que 17 = 3 × 5 + 2. »"
