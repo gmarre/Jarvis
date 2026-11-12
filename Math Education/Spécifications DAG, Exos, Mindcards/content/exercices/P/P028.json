@@ -70,6 +70,55 @@
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Calculer l'aire d'un triangle. »"
   },
   {
+    "id": "EX-P028-D-03",
+    "skill_id": "P028",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Un triangle a une base de 9 cm, et la hauteur relative à cette base mesure 8 cm. Un rectangle mesure 9 cm sur 4 cm. Noé affirme : « Le triangle et le rectangle ont la même aire. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Aire du triangle = base × hauteur ÷ 2 = 9 × 8 ÷ 2 = 72 ÷ 2 = 36 cm².",
+      "Aire du rectangle = longueur × largeur = 9 × 4 = 36 cm².",
+      "Les deux aires valent 36 cm² : Noé a **raison**.",
+      "On pouvait le prévoir : le triangle est la moitié du rectangle de 9 cm sur 8 cm, et le rectangle de 9 cm sur 4 cm est la moitié de ce même grand rectangle, coupé à mi-hauteur.",
+      "Erreur à éviter : oublier le ÷ 2 pour le triangle ; on trouverait 72 cm², le double de l'aire du rectangle."
+    ],
+    "hint": "Calcule l'aire de chaque figure.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Calculer l'aire d'un triangle. »"
+  },
+  {
+    "id": "EX-P028-D-04",
+    "skill_id": "P028",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "ABCD est un rectangle, et M est un point du côté [DC]. Quelle est l'aire du triangle ABM, en cm² ?",
+    "image": "figures/EX-P028-D-04",
+    "answer": {
+      "value": 38.5,
+      "unit": "cm²",
+      "accepted": [
+        "38,5 cm²",
+        "38,5 cm2",
+        "38,5 centimètres carrés"
+      ]
+    },
+    "solution_steps": [
+      "On prend [AB] comme base du triangle ABM : AB = 11 cm.",
+      "La hauteur relative à [AB] part de M et est perpendiculaire à (AB). Les droites (DC) et (AB) sont parallèles : cette hauteur a la longueur de la largeur du rectangle, AD = 7 cm.",
+      "Aire = 11 × 7 ÷ 2 = 77 ÷ 2 = 38,5. L'aire du triangle ABM est **38,5 cm²**.",
+      "Erreur à éviter : prendre DM = 4 cm comme hauteur (11 × 4 ÷ 2 = 22 cm²) ; [DM] n'est pas perpendiculaire à (AB). Et 77 cm², c'est l'aire du rectangle entier, pas celle du triangle."
+    ],
+    "hint": "La hauteur issue de M n'est pas tracée : quelle longueur du rectangle a-t-elle ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Calculer l'aire d'un triangle. »"
+  },
+  {
     "id": "EX-P028-E-01",
     "skill_id": "P028",
     "level": "entrainement",
@@ -114,6 +163,75 @@
     ],
     "hint": "Compare les bases, puis les hauteurs relatives à [EF] des deux triangles.",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Calculer l'aire d'un triangle. »"
+  },
+  {
+    "id": "EX-P028-E-03",
+    "skill_id": "P028",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Sur la figure, le segment [BK] est perpendiculaire à la droite (AC) et mesure 8 cm. Calcule l'aire du triangle ABC, en cm².",
+    "image": "figures/EX-P028-E-03",
+    "answer": {
+      "value": 36,
+      "unit": "cm²",
+      "accepted": [
+        "36 cm²",
+        "36 cm2",
+        "36 centimètres carrés"
+      ]
+    },
+    "solution_steps": [
+      "La hauteur [BK] est perpendiculaire à la droite (AC) : la base qui lui correspond est le côté [AC], qui mesure 9 cm.",
+      "Aire = AC × BK ÷ 2 = 9 × 8 ÷ 2 = 72 ÷ 2 = 36. L'aire du triangle est **36 cm²**.",
+      "Le côté [AB], 10 cm, est dessiné en bas, mais [BK] ne lui est pas perpendiculaire : 10 × 8 ÷ 2 = 40 cm² est faux. La base associée à une hauteur n'est pas forcément le côté dessiné à l'horizontale."
+    ],
+    "hint": "À quel côté la hauteur [BK] est-elle perpendiculaire ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Calculer l'aire d'un triangle. »"
+  },
+  {
+    "id": "EX-P028-E-04",
+    "skill_id": "P028",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Dans le triangle ABC, la hauteur [AH] issue de A mesure 6 cm, et son pied H partage le côté [BC] en deux morceaux. Quelle est l'aire du triangle ?",
+    "image": "figures/EX-P028-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "16,5 cm²",
+        "misconception": "L'élève ne prend que le morceau [HC] comme base : 5,5 × 6 ÷ 2 = 16,5. La base est le côté [BC] entier."
+      },
+      {
+        "key": "b",
+        "text": "25,5 cm²",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "51 cm²",
+        "misconception": "L'élève oublie de diviser par 2 : 8,5 × 6 = 51 est l'aire du rectangle de même base et de même hauteur."
+      },
+      {
+        "key": "d",
+        "text": "9 cm²",
+        "misconception": "L'élève ne prend que le morceau [BH] comme base : 3 × 6 ÷ 2 = 9. C'est l'aire du seul triangle ABH."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "La hauteur [AH] est perpendiculaire à (BC), et son pied H est sur le côté [BC] : la base est le côté [BC] tout entier.",
+      "BC = BH + HC = 3 + 5,5 = 8,5 cm.",
+      "Aire = 8,5 × 6 ÷ 2 = 51 ÷ 2 = 25,5. L'aire du triangle est **25,5 cm²**.",
+      "Vérification : la hauteur partage le triangle en deux triangles rectangles, ABH et AHC, d'aires 3 × 6 ÷ 2 = 9 cm² et 5,5 × 6 ÷ 2 = 16,5 cm², et 9 + 16,5 = 25,5."
+    ],
+    "hint": "Quelle est la longueur du côté [BC] tout entier ?",
+    "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Calculer l'aire d'un triangle. »"
   },
@@ -173,5 +291,53 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Démontrer qu'une médiane partage un triangle en deux triangles d'aires égales. »"
+  },
+  {
+    "id": "EX-P028-M-03",
+    "skill_id": "P028",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour la fête du club de voile, Malo et Zoé fabriquent chacun une maquette de voilier, dont la voile est un triangle. La voile de Malo a une base de 22 cm, et la hauteur relative à cette base mesure 39 cm. La voile de Zoé a une base de 30 cm et une hauteur relative de 27 cm. Calcule d'abord l'aire de chaque voile. Quelle est la différence entre les aires des deux voiles, en cm² ?",
+    "image": null,
+    "answer": {
+      "value": 24,
+      "unit": "cm²",
+      "accepted": [
+        "24 cm²",
+        "24 cm2",
+        "24 centimètres carrés"
+      ]
+    },
+    "solution_steps": [
+      "Voile de Malo : 22 × 39 ÷ 2 = 858 ÷ 2 = 429 cm².",
+      "Voile de Zoé : 30 × 27 ÷ 2 = 810 ÷ 2 = 405 cm².",
+      "Différence : 429 − 405 = 24. Les deux aires diffèrent de **24 cm²** : la voile de Malo est la plus grande, alors que sa base est la plus courte.",
+      "Erreur à éviter : oublier de diviser par 2 ; on trouverait 858 − 810 = 48 cm², le double de la différence."
+    ],
+    "hint": "Pour chaque voile : base × hauteur ÷ 2.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Calculer l'aire d'un triangle. »"
+  },
+  {
+    "id": "EX-P028-M-04",
+    "skill_id": "P028",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Lou affirme : « Deux triangles qui ont la même aire ont forcément la même base. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Un seul exemple contraire suffit à montrer que la phrase est fausse.",
+      "Un triangle de base 6 cm et de hauteur relative 4 cm a pour aire 6 × 4 ÷ 2 = 12 cm².",
+      "Un triangle de base 8 cm et de hauteur relative 3 cm a pour aire 8 × 3 ÷ 2 = 12 cm².",
+      "Même aire, mais des bases différentes (6 cm et 8 cm) : Lou a **tort**. L'aire dépend du produit base × hauteur : une base plus longue peut être compensée par une hauteur plus courte."
+    ],
+    "hint": "Essaie plusieurs triangles : calcule leurs aires et compare leurs bases.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles : « Calculer l'aire d'un triangle. »"
   }
 ]

@@ -71,6 +71,55 @@
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
   },
   {
+    "id": "EX-P033-D-03",
+    "skill_id": "P033",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "L'aire exacte d'un disque est 30π cm². Quelle est cette aire arrondie au dixième de cm² ? Tu peux utiliser la touche π de la calculatrice ou 3,14.",
+    "image": null,
+    "answer": {
+      "value": 94.2,
+      "unit": "cm²",
+      "tolerance": 0.05,
+      "accepted": [
+        "94,2 cm²",
+        "94,2 cm2",
+        "94,2 centimètres carrés"
+      ]
+    },
+    "solution_steps": [
+      "30π signifie 30 × π.",
+      "Avec la touche π : 30 × π = 94,247… ; avec 3,14 : 30 × 3,14 = 94,2.",
+      "Arrondi au dixième : **94,2 cm²** dans les deux cas.",
+      "Erreur à éviter : ajouter π au lieu de multiplier, 30 + 3,14 = 33,14 ; dans 30π, le nombre 30 multiplie π."
+    ],
+    "hint": "30π, c'est 30 multiplié par π.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
+  },
+  {
+    "id": "EX-P033-D-04",
+    "skill_id": "P033",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Max affirme : « L'aire d'un disque de rayon 2,5 cm est (π × 2,5)² cm². » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Aire d'un disque : π × r², c'est-à-dire π × r × r : seul le rayon est au carré.",
+      "Ici : π × 2,5² = π × 6,25 = 6,25π cm², environ 19,6 cm².",
+      "(π × 2,5)² = π × 2,5 × π × 2,5 : π y est multiplié deux fois. Cela fait environ 61,7, un peu plus de trois fois l'aire (exactement π fois l'aire).",
+      "Max a **tort**."
+    ],
+    "hint": "Dans π × r², quel nombre est au carré ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
+  },
+  {
     "id": "EX-P033-E-01",
     "skill_id": "P033",
     "level": "entrainement",
@@ -119,6 +168,52 @@
     ],
     "hint": "Le diamètre n'est pas le rayon.",
     "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
+  },
+  {
+    "id": "EX-P033-E-03",
+    "skill_id": "P033",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "La figure est un quart de disque de rayon 8 cm. Donne son aire exacte en cm², écrite avec le symbole π (au clavier, tu peux taper pi).",
+    "image": "figures/EX-P033-E-03",
+    "answer": {
+      "value": "16π",
+      "unit": "cm²",
+      "forme": "expression",
+      "variables": []
+    },
+    "solution_steps": [
+      "Le disque entier de rayon 8 cm a pour aire π × 8² = π × 64 = 64π cm².",
+      "Le quart de disque en est le quart : 64π ÷ 4 = 16π.",
+      "L'aire exacte du quart de disque est **16π cm²**.",
+      "Erreur à éviter : diviser le rayon par 4 avant de l'élever au carré (π × 2² = 4π), ou oublier de prendre le quart (64π)."
+    ],
+    "hint": "Calcule l'aire du disque entier, puis prends-en le quart.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
+  },
+  {
+    "id": "EX-P033-E-04",
+    "skill_id": "P033",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Un disque a un rayon de 12 cm, et un carré a un côté de 21 cm. Jade affirme : « Le disque a une aire plus grande que le carré. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Aire du disque : π × 12² = π × 144 = 144π cm² ; avec la touche π, environ 452,4 cm² ; avec 3,14, 3,14 × 144 = 452,16 cm².",
+      "Aire du carré : 21 × 21 = 441 cm².",
+      "452,4 > 441, et 452,16 > 441 : Jade a **raison**.",
+      "Comparer seulement le diamètre, 24 cm, au côté, 21 cm, ne permet pas de conclure : un disque de 22 cm de diamètre a une aire d'environ 380 cm², plus petite que celle de ce carré.",
+      "Erreur à éviter : calculer 2 × π × 12 ≈ 75,4 ; c'est le périmètre du disque, une longueur."
+    ],
+    "hint": "Calcule les deux aires.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
   },
@@ -190,6 +285,76 @@
       "Le rayon est multiplié par 3, et le carré du rayon par 3 × 3 = 9. Le périmètre, lui, n'est multiplié que par 3."
     ],
     "hint": "Calcule l'aire exacte de chaque disque, en gardant π.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
+  },
+  {
+    "id": "EX-P033-M-03",
+    "skill_id": "P033",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour la soirée de son club de théâtre, Sacha peut commander, pour le même prix, une grande pizza de 40 cm de diamètre ou deux pizzas moyennes de 30 cm de diamètre. Calcule d'abord l'aire de la grande pizza, puis l'aire totale des deux pizzas moyennes. Quelle est la différence entre ces deux aires, en cm², arrondie à l'unité ? Tu peux utiliser la touche π de la calculatrice ou 3,14.",
+    "image": null,
+    "answer": {
+      "value": 157,
+      "unit": "cm²",
+      "tolerance": 0.5,
+      "accepted": [
+        "157 cm²",
+        "157 cm2",
+        "157 centimètres carrés"
+      ]
+    },
+    "solution_steps": [
+      "Grande pizza : rayon 40 ÷ 2 = 20 cm ; aire π × 20² = π × 400 = 400π cm². Avec la touche π : environ 1 256,6 cm² ; avec 3,14 : 3,14 × 400 = 1 256 cm².",
+      "Une pizza moyenne : rayon 30 ÷ 2 = 15 cm ; aire π × 15² = π × 225 = 225π cm². Les deux : 2 × 225π = 450π cm². Avec la touche π : environ 1 413,7 cm² ; avec 3,14 : 3,14 × 450 = 1 413 cm².",
+      "Différence : 1 413,7 − 1 256,6 = 157,1 avec la touche π ; 1 413 − 1 256 = 157 avec 3,14. Arrondie à l'unité, la différence est de **157 cm²** dans les deux cas : les deux pizzas moyennes donnent un peu plus à manger.",
+      "Erreur à éviter : oublier de doubler l'aire d'une pizza moyenne ; on trouverait 400π − 225π = 175π, environ 550 cm², et l'on croirait que la grande pizza donne plus à manger."
+    ],
+    "hint": "Pour chaque pizza, commence par son rayon.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
+  },
+  {
+    "id": "EX-P033-M-04",
+    "skill_id": "P033",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Un disque a un périmètre de 28π cm. Quelle est son aire exacte ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "784π cm²",
+        "misconception": "L'élève prend 28 cm pour le rayon : π × 28² = 784π. Or 28 cm est le diamètre, le rayon est 14 cm."
+      },
+      {
+        "key": "b",
+        "text": "14π cm²",
+        "misconception": "L'élève trouve bien le rayon, 14 cm, mais oublie le carré : π × 14 = 14π."
+      },
+      {
+        "key": "c",
+        "text": "196π cm²",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "392π cm²",
+        "misconception": "L'élève garde le 2 de la formule du périmètre : 2 × π × 14² = 392π."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le périmètre d'un disque est π × diamètre. 28π, c'est π × 28 : le diamètre mesure 28 cm, et le rayon 28 ÷ 2 = 14 cm.",
+      "Aire : π × 14² = π × 196 = 196π.",
+      "L'aire exacte est **196π cm²**."
+    ],
+    "hint": "Retrouve d'abord le rayon à partir du périmètre.",
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace : « Calculer l'aire du disque, le volume du cylindre de révolution. »"

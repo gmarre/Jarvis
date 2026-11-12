@@ -70,6 +70,54 @@
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Parallélogrammes : « Savoir calculer l'aire d'un parallélogramme et de figures complexes. »"
   },
   {
+    "id": "EX-P029-D-03",
+    "skill_id": "P029",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le parallélogramme ABCD est dessiné sur un quadrillage dont chaque carreau mesure 1 cm de côté. Quelle est son aire, en cm² ?",
+    "image": "figures/EX-P029-D-03",
+    "answer": {
+      "value": 45,
+      "unit": "cm²",
+      "accepted": [
+        "45 cm²",
+        "45 cm2",
+        "45 centimètres carrés"
+      ]
+    },
+    "solution_steps": [
+      "Le côté [AB] suit une ligne du quadrillage : il mesure 9 carreaux, soit 9 cm. On le prend comme base.",
+      "La hauteur relative à [AB] est l'écart entre les droites (AB) et (DC), mesuré perpendiculairement : elles sont sur deux lignes du quadrillage séparées de 5 carreaux, soit 5 cm.",
+      "Aire = base × hauteur = 9 × 5 = 45. L'aire du parallélogramme est **45 cm²**.",
+      "Les côtés [AD] et [BC] sont obliques : ils ne suivent pas le quadrillage et ne sont pas des hauteurs. Et pas de division par 2 : 22,5 cm² serait l'aire du triangle ABD, la moitié du parallélogramme."
+    ],
+    "hint": "Compte les carreaux de la base [AB], puis l'écart entre (AB) et (DC).",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Parallélogrammes : « Savoir calculer l'aire d'un parallélogramme et de figures complexes. »"
+  },
+  {
+    "id": "EX-P029-D-04",
+    "skill_id": "P029",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "ABCD est un parallélogramme, et [DK] est la hauteur relative au côté [AB] : elle mesure 2,5 cm, et son pied K est sur le prolongement de [AB]. Tom affirme : « L'aire du parallélogramme est 5 × 2,5 = 12,5 cm². » A-t-il raison ?",
+    "image": "figures/EX-P029-D-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Aire d'un parallélogramme = base × hauteur, la hauteur étant perpendiculaire à la droite qui porte la base.",
+      "La base [AB] mesure 5 cm. Le segment [DK] est perpendiculaire à la droite (AB) et mesure 2,5 cm : c'est bien la hauteur relative à [AB], même si son pied K est en dehors du côté [AB].",
+      "Aire = 5 × 2,5 = 12,5 cm² : Tom a **raison**.",
+      "Erreur à éviter : prendre le côté oblique [AD], 6,5 cm, pour la hauteur (5 × 6,5 = 32,5 cm²), ou croire qu'une hauteur doit tomber sur le côté lui-même."
+    ],
+    "hint": "Quelle longueur est perpendiculaire à la droite (AB) ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Parallélogrammes : « Savoir calculer l'aire d'un parallélogramme et de figures complexes. »"
+  },
+  {
     "id": "EX-P029-E-01",
     "skill_id": "P029",
     "level": "entrainement",
@@ -115,6 +163,77 @@
     ],
     "hint": "Le côté [ST] est-il perpendiculaire à la base [RS] ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Parallélogrammes : « Savoir calculer l'aire d'un parallélogramme et de figures complexes. »"
+  },
+  {
+    "id": "EX-P029-E-03",
+    "skill_id": "P029",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le logo du club de natation est une croix formée de deux bandes rectangulaires de 8 cm sur 3 cm, qui se croisent à angle droit en leur milieu. Quelle est l'aire du logo, en cm² ?",
+    "image": "figures/EX-P029-E-03",
+    "answer": {
+      "value": 39,
+      "unit": "cm²",
+      "accepted": [
+        "39 cm²",
+        "39 cm2",
+        "39 centimètres carrés"
+      ]
+    },
+    "solution_steps": [
+      "Chaque bande a une aire de 8 × 3 = 24 cm².",
+      "Au centre, les deux bandes se recouvrent : la partie commune est un carré de 3 cm de côté, d'aire 3 × 3 = 9 cm².",
+      "En ajoutant les deux bandes, 24 + 24 = 48 cm², ce carré est compté deux fois : on le retire une fois. 48 − 9 = 39.",
+      "L'aire du logo est **39 cm²**. Autre découpage : la bande horizontale (24 cm²) et deux morceaux de 2,5 cm sur 3 cm de la bande verticale (2 × 7,5 = 15 cm²), et 24 + 15 = 39.",
+      "Erreur à éviter : répondre 48 cm², en comptant deux fois la partie commune."
+    ],
+    "hint": "Quelle partie est recouverte par les deux bandes à la fois ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Parallélogrammes : « Savoir calculer l'aire d'un parallélogramme et de figures complexes. »"
+  },
+  {
+    "id": "EX-P029-E-04",
+    "skill_id": "P029",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Ce cerf-volant ABCD est formé de deux triangles, ABD et CBD. Ses diagonales [AC] et [BD] sont perpendiculaires et se coupent en I. On donne BD = 40 cm, AI = 15 cm et IC = 60 cm. Quelle est l'aire du cerf-volant ?",
+    "image": "figures/EX-P029-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "3 000 cm²",
+        "misconception": "L'élève multiplie les deux diagonales, 40 × 75 = 3 000, sans diviser par 2 : c'est l'aire du rectangle qui entoure le cerf-volant."
+      },
+      {
+        "key": "b",
+        "text": "1 500 cm²",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "1 200 cm²",
+        "misconception": "L'élève ne compte que le grand triangle CBD : 40 × 60 ÷ 2 = 1 200."
+      },
+      {
+        "key": "d",
+        "text": "600 cm²",
+        "misconception": "L'élève croit que les deux triangles sont identiques et double l'aire du petit : 40 × 15 ÷ 2 = 300, puis 300 × 2 = 600."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Les deux triangles ont la même base [BD], 40 cm. Comme [AC] est perpendiculaire à [BD], [AI] est la hauteur de ABD et [IC] celle de CBD.",
+      "Triangle ABD : 40 × 15 ÷ 2 = 600 ÷ 2 = 300 cm².",
+      "Triangle CBD : 40 × 60 ÷ 2 = 2 400 ÷ 2 = 1 200 cm².",
+      "Aire du cerf-volant : 300 + 1 200 = 1 500. L'aire est **1 500 cm²**."
+    ],
+    "hint": "Calcule l'aire de chacun des deux triangles, de base [BD].",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Parallélogrammes : « Savoir calculer l'aire d'un parallélogramme et de figures complexes. »"
   },
@@ -188,6 +307,63 @@
     ],
     "hint": "Découpe la figure en un rectangle et un triangle par une perpendiculaire au grand côté.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Parallélogrammes : « Savoir calculer l'aire d'un parallélogramme et de figures complexes. »"
+  },
+  {
+    "id": "EX-P029-M-03",
+    "skill_id": "P029",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour le spectacle de fin d'année, Nina découpe dans du carton la lettre N de son prénom. La lettre est formée de deux bandes rectangulaires de 9 cm sur 2 cm, écartées de 5 cm, et d'une bande oblique entre elles : un parallélogramme dont deux côtés de 3 cm sont collés le long des bandes rectangulaires. Calcule d'abord l'aire de la bande oblique. Quelle est l'aire de la lettre N, en cm² ?",
+    "image": "figures/EX-P029-M-03",
+    "answer": {
+      "value": 51,
+      "unit": "cm²",
+      "accepted": [
+        "51 cm²",
+        "51 cm2",
+        "51 centimètres carrés"
+      ]
+    },
+    "solution_steps": [
+      "La bande oblique est un parallélogramme. On prend pour base l'un de ses côtés de 3 cm, collé le long d'une bande rectangulaire.",
+      "La hauteur relative à cette base est l'écart entre les deux bandes rectangulaires, perpendiculaire à ces côtés : 5 cm. Aire de la bande oblique : 3 × 5 = 15 cm².",
+      "Chaque bande rectangulaire : 9 × 2 = 18 cm² ; les deux : 18 + 18 = 36 cm².",
+      "Aire de la lettre : 36 + 15 = 51. La lettre N mesure **51 cm²**.",
+      "Erreur à éviter : prendre la longueur d'un bord oblique de la bande pour une hauteur ; ce bord n'est pas perpendiculaire aux côtés de 3 cm."
+    ],
+    "hint": "La hauteur de la bande oblique est-elle un de ses bords ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Parallélogrammes : « Savoir calculer l'aire d'un parallélogramme et de figures complexes. »"
+  },
+  {
+    "id": "EX-P029-M-04",
+    "skill_id": "P029",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "La figure est formée du parallélogramme ABCD et du triangle DCE, posé sur le côté [DC]. Le côté [AB] mesure 8 cm, et la hauteur du parallélogramme relative à [AB] mesure 5,5 cm. La figure entière a une aire de 70 cm². Combien mesure la hauteur du triangle DCE relative à [DC], en cm ? La figure n'est pas en vraie grandeur.",
+    "image": "figures/EX-P029-M-04",
+    "answer": {
+      "value": 6.5,
+      "unit": "cm",
+      "accepted": [
+        "6,5 cm",
+        "6,5 centimètres",
+        "h = 6,5 cm",
+        "h = 6,5"
+      ]
+    },
+    "solution_steps": [
+      "Aire du parallélogramme : base × hauteur = 8 × 5,5 = 44 cm².",
+      "Aire du triangle DCE : 70 − 44 = 26 cm².",
+      "Dans un parallélogramme, les côtés opposés ont la même longueur : DC = AB = 8 cm. L'aire du triangle s'écrit 8 × h ÷ 2 = 26 : avant la division par 2, le produit valait 26 × 2 = 52, donc 8 × h = 52.",
+      "h = 52 ÷ 8 = 6,5. La hauteur du triangle mesure **6,5 cm**. Vérification : 8 × 6,5 ÷ 2 = 26 et 44 + 26 = 70.",
+      "Erreur à éviter : oublier que l'aire du triangle est une moitié, et trouver 26 ÷ 8 = 3,25 cm."
+    ],
+    "hint": "Calcule l'aire du parallélogramme, puis celle qui reste pour le triangle.",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Parallélogrammes : « Savoir calculer l'aire d'un parallélogramme et de figures complexes. »"
   }

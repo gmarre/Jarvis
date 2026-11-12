@@ -73,6 +73,50 @@
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
   },
   {
+    "id": "EX-P034-D-03",
+    "skill_id": "P034",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "La base d'un cylindre est un disque d'aire 15π cm², et sa hauteur mesure 8 cm. Donne son volume exact en cm³, écrit avec le symbole π (au clavier, tu peux taper pi).",
+    "image": null,
+    "answer": {
+      "value": "120π",
+      "unit": "cm³",
+      "forme": "expression",
+      "variables": []
+    },
+    "solution_steps": [
+      "Volume d'un cylindre = aire de la base × hauteur, comme pour un prisme droit.",
+      "Volume = 15π × 8 = 120π. Le volume exact est **120π cm³**.",
+      "Erreur à éviter : élever 15 au carré comme si c'était un rayon (π × 15² × 8 = 1 800π) ; 15π est déjà l'aire de la base."
+    ],
+    "hint": "Comment calcule-t-on le volume d'un prisme droit ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
+  },
+  {
+    "id": "EX-P034-D-04",
+    "skill_id": "P034",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Les cylindres 1 et 2 ont le même rayon, 5 cm. Le cylindre 1 a une hauteur de 4 cm, le cylindre 2 une hauteur de 8 cm. Léo affirme : « Le volume du cylindre 2 est le double de celui du cylindre 1. » A-t-il raison ?",
+    "image": "figures/EX-P034-D-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Cylindre 1 : π × 5² × 4 = π × 25 × 4 = 100π cm³.",
+      "Cylindre 2 : π × 5² × 8 = π × 25 × 8 = 200π cm³.",
+      "200π = 2 × 100π : Léo a **raison**. Avec le même rayon, la base est la même ; une hauteur deux fois plus grande donne un volume deux fois plus grand.",
+      "À ne pas confondre : si c'était le rayon qui doublait, à hauteur égale, le volume serait multiplié par 2 × 2 = 4."
+    ],
+    "hint": "Calcule les deux volumes exacts, en gardant π.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
+  },
+  {
     "id": "EX-P034-E-01",
     "skill_id": "P034",
     "level": "entrainement",
@@ -120,6 +164,69 @@
       "Le volume du pot est d'environ **58,9 cm³**. Avec le diamètre, π × 5² × 3 donnerait environ 235,6 cm³."
     ],
     "hint": "La longueur écrite en haut est-elle le rayon ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
+  },
+  {
+    "id": "EX-P034-E-03",
+    "skill_id": "P034",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Une boîte cylindrique a un rayon de 2 cm et un volume exact de 68π cm³. Maé affirme : « Sa hauteur mesure 34 cm. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Aire de la base : π × 2² = π × 4 = 4π cm².",
+      "Avec une hauteur de 34 cm, le volume serait 4π × 34 = 136π cm³ : le double de 68π.",
+      "La hauteur est 17 cm, car 4π × 17 = 68π. Maé a **tort**.",
+      "Erreur à éviter : diviser 68 par le rayon, 2, comme le fait Maé ; il faut diviser par l'aire de la base, 4π, où le rayon est au carré."
+    ],
+    "hint": "Calcule d'abord l'aire de la base.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
+  },
+  {
+    "id": "EX-P034-E-04",
+    "skill_id": "P034",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Un pilier en béton a la forme d'un cylindre de 20 cm de rayon et de 3 m de hauteur. Quel est son volume, en m³ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "environ 3 770 m³",
+        "misconception": "L'élève calcule sans convertir : π × 20² × 3 = 1 200π ≈ 3 770. Il mélange des cm et des m : ce nombre n'est pas un volume en m³."
+      },
+      {
+        "key": "b",
+        "text": "environ 0,38 m³",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "environ 1,88 m³",
+        "misconception": "L'élève oublie le carré du rayon : π × 0,2 × 3 = 0,6π ≈ 1,88."
+      },
+      {
+        "key": "d",
+        "text": "environ 37,7 m³",
+        "misconception": "L'élève convertit 20 cm en 2 m, en divisant par 10 : π × 2² × 3 = 12π ≈ 37,7. Or 20 cm = 0,2 m."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On met les longueurs dans la même unité, le mètre : 20 cm = 0,2 m.",
+      "Aire de la base : π × 0,2² = π × 0,04 = 0,04π m².",
+      "Volume : 0,04π × 3 = 0,12π m³. Avec la touche π : 0,376… ; avec 3,14 : 0,3768. Le volume est d'environ **0,38 m³**."
+    ],
+    "hint": "Exprime d'abord le rayon en mètres.",
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
@@ -193,6 +300,76 @@
       "La phrase d conclut aussi « le pavé », mais avec un faux volume pour le cylindre (471 cm³, l'aire de sa face latérale) : seule la phrase a est entièrement juste."
     ],
     "hint": "Calcule les deux volumes ; pour le cylindre, cherche d'abord le rayon.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
+  },
+  {
+    "id": "EX-P034-M-03",
+    "skill_id": "P034",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Hugo veut connaître le volume de papier d'un rouleau de papier toilette neuf : c'est un cylindre de 11 cm de diamètre et de 10 cm de hauteur, traversé au centre par un trou cylindrique de 5 cm de diamètre (on néglige l'épaisseur du carton). Calcule d'abord le volume du rouleau comme s'il était plein. Quel est le volume du papier, en cm³, arrondi à l'unité ? Tu peux utiliser la touche π de la calculatrice ou 3,14.",
+    "image": null,
+    "answer": {
+      "value": 754,
+      "unit": "cm³",
+      "tolerance": 0.5,
+      "accepted": [
+        "754 cm³",
+        "754 cm3",
+        "754 centimètres cubes"
+      ]
+    },
+    "solution_steps": [
+      "Rouleau plein : rayon 11 ÷ 2 = 5,5 cm ; volume π × 5,5² × 10 = π × 30,25 × 10 = 302,5π cm³.",
+      "Trou : rayon 5 ÷ 2 = 2,5 cm ; volume π × 2,5² × 10 = π × 6,25 × 10 = 62,5π cm³.",
+      "Papier : 302,5π − 62,5π = 240π cm³. Avec la touche π : 753,98… ; avec 3,14 : 3,14 × 240 = 753,6. Arrondi à l'unité : **754 cm³** dans les deux cas.",
+      "Erreur à éviter : soustraire les diamètres avant de calculer (11 − 5 = 6 cm, rayon 3 cm, π × 3² × 10 ≈ 283 cm³) ; on doit soustraire les volumes."
+    ],
+    "hint": "Le volume du papier, c'est le volume du rouleau plein moins celui du trou.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
+  },
+  {
+    "id": "EX-P034-M-04",
+    "skill_id": "P034",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Au jardin du collège, une serre tunnel a la forme d'un demi-cylindre couché sur le sol : le demi-disque de chaque bout a un rayon de 3 m, et la serre mesure 10 m de long. Quel est le volume d'air sous la serre, arrondi au m³ ? Tu peux utiliser la touche π de la calculatrice ou 3,14.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "environ 283 m³",
+        "misconception": "L'élève calcule le volume du cylindre entier, π × 3² × 10 = 90π ≈ 283, sans prendre la moitié."
+      },
+      {
+        "key": "b",
+        "text": "environ 565 m³",
+        "misconception": "L'élève prend la largeur de la serre au sol, 6 m, pour le rayon : π × 6² × 10 ÷ 2 = 180π ≈ 565."
+      },
+      {
+        "key": "c",
+        "text": "environ 47 m³",
+        "misconception": "L'élève oublie le carré du rayon : π × 3 × 10 ÷ 2 = 15π ≈ 47."
+      },
+      {
+        "key": "d",
+        "text": "environ 141 m³",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le cylindre entier aurait pour rayon 3 m et pour hauteur, la longueur de la serre, 10 m : π × 3² × 10 = π × 9 × 10 = 90π m³.",
+      "La serre en est la moitié : 90π ÷ 2 = 45π m³.",
+      "Avec la touche π : 141,37… ; avec 3,14 : 3,14 × 45 = 141,3. Arrondi au m³ : environ **141 m³**."
+    ],
+    "hint": "Calcule le volume du cylindre entier, puis prends-en la moitié.",
     "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Calculer l'aire du disque, le volume du cylindre de révolution. »"
