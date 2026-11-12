@@ -62,6 +62,53 @@
     "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
   },
   {
+    "id": "EX-E007-D-03",
+    "skill_id": "E007",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Inès fait du roller à vitesse constante. Elle met une demi-heure pour parcourir 7 km.\n\nÀ quelle vitesse roule-t-elle, en km/h ?",
+    "image": null,
+    "answer": {
+      "value": 14,
+      "accepted": [
+        "14 km/h",
+        "14 kilomètres par heure"
+      ],
+      "unit": "km/h"
+    },
+    "solution_steps": [
+      "La vitesse moyenne en km/h est la distance parcourue en **une heure**. Inès ne roule qu'une demi-heure : il faut trouver ce qu'elle parcourrait en une heure entière.",
+      "Une heure, c'est deux demi-heures. À vitesse constante, en 2 fois plus de temps, elle parcourt 2 fois plus de distance : $2 \\times 7 = 14$ km.",
+      "Sa vitesse moyenne est **14 km/h**. Contrôle : en une demi-heure, à 14 km/h, on parcourt la moitié de 14 km, soit $14 \\div 2 = 7$ km.",
+      "Erreur à éviter : répondre 7 km/h. 7 km, c'est la distance parcourue en une demi-heure, pas en une heure."
+    ],
+    "hint": "La vitesse en km/h est la distance parcourue en une heure. Combien de demi-heures y a-t-il dans une heure ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
+  },
+  {
+    "id": "EX-E007-D-04",
+    "skill_id": "E007",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Une voiture fait 190 km en 2 h. Un camion fait 255 km en 3 h. Tous deux roulent à vitesse constante.\n\nAffirmation : le camion roule plus vite que la voiture, puisqu'il a parcouru plus de kilomètres.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Deux vitesses se comparent sur une même durée : la distance parcourue en une heure.",
+      "Voiture : 190 km en 2 h, donc en 1 h deux fois moins, $190 \\div 2 = 95$. Elle roule à 95 km/h.",
+      "Camion : 255 km en 3 h, donc en 1 h trois fois moins, $255 \\div 3 = 85$. Il roule à 85 km/h.",
+      "85 km/h, c'est moins que 95 km/h : la voiture roule plus vite. Le camion a parcouru plus de kilomètres parce qu'il a roulé plus longtemps. L'affirmation est **fausse**."
+    ],
+    "hint": "Pour comparer deux vitesses, compare les distances parcourues en une heure.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
+  },
+  {
     "id": "EX-E007-E-01",
     "skill_id": "E007",
     "level": "entrainement",
@@ -104,6 +151,69 @@
     ],
     "hint": "En 1 h, le bateau parcourt-il plus ou moins de 36 km ?",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
+  },
+  {
+    "id": "EX-E007-E-03",
+    "skill_id": "E007",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Un train régional part à 9 h 10 et arrive à 10 h 40. Il roule à la vitesse constante de 84 km/h.\n\nQuelle distance parcourt-il entre ces deux horaires ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "109,2 km",
+        "misconception": "L'élève lit 1 h 30 min comme 1,3 h et calcule $84 \\times 1{,}3 = 109{,}2$. Or 30 min, c'est une demi-heure : 1 h 30 min = 1,5 h."
+      },
+      {
+        "key": "b",
+        "text": "114 km",
+        "misconception": "L'élève ajoute 30 km pour les 30 minutes, $84 + 30 = 114$, comme si chaque minute faisait parcourir un kilomètre."
+      },
+      {
+        "key": "c",
+        "text": "7 560 km",
+        "misconception": "L'élève compte la durée en minutes, 90 min, et calcule $84 \\times 90 = 7\\,560$. Une vitesse en km/h se multiplie par une durée en heures : 90 min, c'est 1,5 h."
+      },
+      {
+        "key": "d",
+        "text": "126 km",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Durée du trajet : de 9 h 10 à 10 h 10, il y a 1 h ; de 10 h 10 à 10 h 40, 30 min. Le train roule 1 h 30 min, soit 1,5 h, et non 1,3 h : 30 min, c'est la moitié d'une heure.",
+      "En 1 h, le train parcourt 84 km. En une demi-heure, il en parcourt la moitié : $84 \\div 2 = 42$ km.",
+      "En 1 h 30 min : $84 + 42 = 126$ km. Avec le coefficient : $1{,}5 \\times 84 = 126$. Le train parcourt **126 km** : la bonne réponse est d."
+    ],
+    "hint": "Calcule d'abord la durée du trajet, puis la distance parcourue en une demi-heure.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
+  },
+  {
+    "id": "EX-E007-E-04",
+    "skill_id": "E007",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Un scooter fait l'aller entre deux villages, distants de 33 km, en 1 h. Au retour, par la même route, il met 1 h 30 min.\n\nAffirmation : sur l'ensemble de l'aller-retour, sa vitesse moyenne est de 26,4 km/h.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La vitesse moyenne sur l'aller-retour est la vitesse constante qui ferait parcourir la même distance dans le même temps : on cherche la distance totale et la durée totale.",
+      "Distance totale : $33 + 33 = 66$ km. Durée totale : 1 h et 1 h 30 min, soit 2 h 30 min, c'est-à-dire 2,5 h ou 5 demi-heures.",
+      "En moyenne, il parcourt en une demi-heure $66 \\div 5 = 13{,}2$ km, et en une heure, deux demi-heures, $2 \\times 13{,}2 = 26{,}4$ km. Contrôle : $2{,}5 \\times 26{,}4 = 66$.",
+      "Sa vitesse moyenne sur l'aller-retour est 26,4 km/h : l'affirmation est **vraie**. Erreur à éviter : faire la moyenne des deux vitesses. Au retour, il parcourt 33 km en 3 demi-heures, soit 11 km par demi-heure et 22 km/h ; la moitié de $33 + 22 = 55$ donne 27,5 km/h. Or il roule plus longtemps au retour, à la vitesse la plus faible : la moyenne penche de ce côté."
+    ],
+    "hint": "Calcule la distance totale et la durée totale de l'aller-retour.",
+    "estimated_duration_s": 110,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
   },
@@ -170,6 +280,69 @@
     ],
     "hint": "Calcule la distance totale et la durée totale.",
     "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
+  },
+  {
+    "id": "EX-E007-M-03",
+    "skill_id": "E007",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Samedi, Nathan part de chez lui à vélo à 14 h 05 pour retrouver ses amis au skatepark de la ville voisine, à 15 km. Il roule à la vitesse moyenne de 10 km/h. Le rendez-vous est à 16 h 10.\n\nCalcule d'abord la durée du trajet, puis l'heure d'arrivée de Nathan. Combien de minutes d'avance aura-t-il au rendez-vous ?",
+    "image": null,
+    "answer": {
+      "value": 35,
+      "accepted": [
+        "35 min",
+        "35 minutes"
+      ],
+      "unit": "min"
+    },
+    "solution_steps": [
+      "Durée du trajet : en 1 h, Nathan parcourt 10 km. Il reste $15 - 10 = 5$ km, la moitié de 10 km : il les parcourt en une demi-heure. Le trajet dure 1 h 30 min, soit 1,5 h (contrôle : $1{,}5 \\times 10 = 15$).",
+      "Heure d'arrivée : 14 h 05 plus 1 h, c'est 15 h 05 ; plus 30 min, c'est 15 h 35.",
+      "Avance : de 15 h 35 à 16 h 10, il y a 25 min jusqu'à 16 h, puis 10 min, soit 35 min. Nathan aura **35 minutes** d'avance.",
+      "Erreur à éviter : lire 1,5 h comme 1 h 50 min. Nathan arriverait alors à 15 h 55 et n'aurait que 15 min d'avance."
+    ],
+    "hint": "En 1 h, Nathan parcourt 10 km. Combien de kilomètres lui reste-t-il ensuite à parcourir ?",
+    "estimated_duration_s": 170,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
+  },
+  {
+    "id": "EX-E007-M-04",
+    "skill_id": "E007",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Un car relie deux villes en 2 h, à la vitesse constante de 78 km/h. Un second car relie ces deux villes à la vitesse constante de 52 km/h.\n\nCombien de temps dure le trajet du second car ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "1 h 20 min",
+        "misconception": "L'élève croit la durée proportionnelle à la vitesse. La vitesse du second car vaut les $\\frac{2}{3}$ de celle du premier ($78 = 3 \\times 26$ et $52 = 2 \\times 26$) : il prend les $\\frac{2}{3}$ de la durée, $2 \\times \\frac{2}{3} = \\frac{4}{3}$ h, soit 1 h 20 min. Or un car plus lent met plus de temps, pas moins."
+      },
+      {
+        "key": "b",
+        "text": "2 h 26 min",
+        "misconception": "L'élève ajoute à la durée l'écart des vitesses, $78 - 52 = 26$, compté en minutes. Une vitesse et une durée ne s'additionnent pas."
+      },
+      {
+        "key": "c",
+        "text": "3 h",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Distance entre les deux villes : à 78 km/h pendant 2 h, le premier car parcourt $2 \\times 78 = 156$ km.",
+      "Le second car parcourt 52 km en une heure : en 2 h, $2 \\times 52 = 104$ km ; en 3 h, $3 \\times 52 = 156$ km. Il lui faut donc **3 h**.",
+      "La durée n'est pas proportionnelle à la vitesse : quand la vitesse baisse, la durée augmente. Ici, 78 km/h, c'est 1,5 fois 52 km/h ($1{,}5 \\times 52 = 78$), et la durée du second car est 1,5 fois celle du premier : $1{,}5 \\times 2 = 3$. La bonne réponse est c."
+    ],
+    "hint": "Calcule d'abord la distance entre les deux villes.",
+    "estimated_duration_s": 170,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
   }

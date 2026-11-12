@@ -62,6 +62,74 @@
     "methode": "variation"
   },
   {
+    "id": "EX-E037-D-03",
+    "skill_id": "E037",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un aquarium peut contenir 120 L. Lisa le remplit à 90 %. 90 %, c'est l'aquarium entier moins 10 %.\n\nQuel volume d'eau Lisa verse-t-elle, en litres ?",
+    "image": null,
+    "answer": {
+      "value": 108,
+      "accepted": [
+        "108 L",
+        "108 litres"
+      ],
+      "unit": "L"
+    },
+    "solution_steps": [
+      "10 % de l'aquarium, c'est le dixième de 120 L : $120 \\div 10 = 12$ L.",
+      "90 %, c'est l'aquarium entier (100 %) moins 10 % : $120 - 12 = 108$ L.",
+      "Lisa verse **108 L** d'eau. Contrôle : 90 %, c'est aussi 9 fois 10 %, et $9 \\times 12 = 108$.",
+      "Erreur à éviter : répondre 12 L, le volume qui reste vide, au lieu du volume versé."
+    ],
+    "hint": "Combien de litres font 10 % de l'aquarium ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : prendre 1 %, 10 % ou 50 % d'un nombre, en lien avec la proportionnalité."
+  },
+  {
+    "id": "EX-E037-D-04",
+    "skill_id": "E037",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Pendant ses vacances, une famille a parcouru 2 450 km en voiture, dont 70 % sur autoroute.\n\nQuel calcul donne la distance parcourue sur autoroute, en km ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$2\\,450 \\div 10 \\times 7$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$2\\,450 \\div 70$",
+        "misconception": "L'élève divise par le pourcentage. On obtiendrait 35 km, un tout petit résultat, alors que 70 %, c'est plus de la moitié de 2 450 km."
+      },
+      {
+        "key": "c",
+        "text": "$2\\,450 \\div 100 \\times 7$",
+        "misconception": "L'élève prend 1 % de 2 450 (on divise par 100), puis le multiplie par 7 : il obtient 7 %, et non 70 %."
+      },
+      {
+        "key": "d",
+        "text": "$2\\,450 \\div 10 + 60$",
+        "misconception": "L'élève calcule 10 %, puis ajoute 60 pour arriver à 70, comme si les 60 % manquants valaient 60 km. Il faut compter 7 fois 10 %."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "10 % de 2 450, c'est le dixième : $2\\,450 \\div 10 = 245$.",
+      "70 %, c'est 7 fois 10 % : $245 \\times 7 = 1\\,715$. Le calcul « $2\\,450 \\div 10 \\times 7$ » donne 70 % de 2 450 : la famille a parcouru 1 715 km sur autoroute.",
+      "Contrôle : 70 %, c'est un peu plus que la moitié (50 %, soit 1 225 km) : 1 715 km convient. La bonne réponse est a."
+    ],
+    "hint": "Combien de fois 10 % y a-t-il dans 70 % ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : prendre 1 %, 10 % ou 50 % d'un nombre, en lien avec la proportionnalité."
+  },
+  {
     "id": "EX-E037-E-01",
     "skill_id": "E037",
     "level": "entrainement",
@@ -110,6 +178,53 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 5e : prendre 1 %, 10 % ou 50 % d'un nombre, en lien avec la proportionnalité.",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-E037-E-03",
+    "skill_id": "E037",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une tablette coûte 650 €. Pendant les soldes, son prix baisse de 12 %.\n\nEn utilisant 10 % et 1 %, calcule le montant de la baisse. De combien d'euros le prix baisse-t-il ?",
+    "image": null,
+    "answer": {
+      "value": 78,
+      "accepted": [
+        "78 €",
+        "78 euros"
+      ],
+      "unit": "€"
+    },
+    "solution_steps": [
+      "On décompose : $12\\,\\% = 10\\,\\% + 1\\,\\% + 1\\,\\%$.",
+      "10 % de 650 €, c'est le dixième : $650 \\div 10 = 65$ €. 1 % de 650 €, c'est le centième : $650 \\div 100 = 6{,}5$ €, donc 2 % font $2 \\times 6{,}5 = 13$ €.",
+      "Baisse : $65 + 13 = 78$ €. Le prix baisse de **78 €**, et la tablette coûte alors $650 - 78 = 572$ €.",
+      "Contrôle : 12 %, c'est un peu plus que 10 % ; 78 € est un peu plus que 65 €. Erreur à éviter : répondre 77 € en ajoutant 12 € à 65 €, au lieu de 2 % de 650 €."
+    ],
+    "hint": "Écris 12 % avec 10 % et des 1 %.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : prendre 1 %, 10 % ou 50 % d'un nombre, en lien avec la proportionnalité."
+  },
+  {
+    "id": "EX-E037-E-04",
+    "skill_id": "E037",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Hugo pense que prendre 5 % d'un nombre, c'est diviser ce nombre par 5.\n\nAffirmation : Hugo a raison.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Diviser par 5, c'est prendre le cinquième, c'est-à-dire 20 %, et non 5 %. Essayons avec 260 : $260 \\div 5 = 52$, et 52, ce sont 20 % de 260.",
+      "10 % de 260, c'est le dixième : $260 \\div 10 = 26$. 5 %, c'est la moitié de 10 % : $26 \\div 2 = 13$.",
+      "5 % de 260 valent 13, et non 52. Pour n'importe quel nombre non nul, 5 % de ce nombre, c'est 4 fois moins que son cinquième : l'affirmation est **fausse**.",
+      "Contrôle : 5 %, c'est une petite part, 5 pour 100 ; 52 représente déjà un cinquième de 260, beaucoup trop."
+    ],
+    "hint": "Essaie la méthode de Hugo sur un nombre, puis calcule 5 % de ce nombre avec 10 %.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : prendre 1 %, 10 % ou 50 % d'un nombre, en lien avec la proportionnalité."
   },
   {
     "id": "EX-E037-M-01",
@@ -171,6 +286,74 @@
     ],
     "hint": "Écris 45 % avec des 10 % et la moitié de 10 %.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : prendre 1 %, 10 % ou 50 % d'un nombre, en lien avec la proportionnalité."
+  },
+  {
+    "id": "EX-E037-M-03",
+    "skill_id": "E037",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Ilan a 160 € dans sa tirelire. Il dépense 30 % de cette somme pour un jeu vidéo, puis 5 % de cette somme pour une bande dessinée.\n\nCalcule d'abord 10 % de 160 €, puis le montant de chaque dépense. Combien d'euros lui reste-t-il ?",
+    "image": null,
+    "answer": {
+      "value": 104,
+      "accepted": [
+        "104 €",
+        "104 euros"
+      ],
+      "unit": "€"
+    },
+    "solution_steps": [
+      "10 % de 160 €, c'est le dixième : $160 \\div 10 = 16$ €.",
+      "Jeu vidéo : 30 %, c'est 3 fois 10 %, $3 \\times 16 = 48$ €. Bande dessinée : 5 %, c'est la moitié de 10 %, $16 \\div 2 = 8$ €.",
+      "Il dépense $48 + 8 = 56$ €, et il lui reste $160 - 56 = 104$ €, soit **104 €**.",
+      "Contrôle : il dépense 35 % en tout, il lui reste 65 % ; 50 % font 80 €, 10 % font 16 € et 5 % font 8 €, et $80 + 16 + 8 = 104$. Erreur à éviter : répondre 56 €, la somme dépensée, au lieu de ce qui reste."
+    ],
+    "hint": "30 %, c'est combien de fois 10 % ? Et 5 % ?",
+    "estimated_duration_s": 170,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : prendre 1 %, 10 % ou 50 % d'un nombre, en lien avec la proportionnalité."
+  },
+  {
+    "id": "EX-E037-M-04",
+    "skill_id": "E037",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Dans un magasin, 35 % du prix d'un casque audio valent 14 €.\n\nQuel est le prix du casque ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "49 €",
+        "misconception": "L'élève ajoute 35 à 14 : $14 + 35 = 49$. Un pourcentage n'est pas un nombre d'euros à ajouter."
+      },
+      {
+        "key": "b",
+        "text": "42 €",
+        "misconception": "L'élève prend 35 % pour un tiers et multiplie 14 € par 3. Or un tiers, c'est environ 33,3 %, et non 35 % : le prix entier vaut moins que $3 \\times 14 = 42$ €."
+      },
+      {
+        "key": "c",
+        "text": "4,90 €",
+        "misconception": "L'élève calcule 35 % de 14 € (10 % font 1,40 €, 30 % font 4,20 € et 5 % font 0,70 €, soit 4,90 €) : il prend 14 € pour le prix entier, alors que c'est déjà une partie du prix."
+      },
+      {
+        "key": "d",
+        "text": "40 €",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On raisonne à l'envers, par linéarité. 35 %, c'est 7 fois 5 % : 5 % du prix valent $14 \\div 7 = 2$ €.",
+      "100 %, c'est 20 fois 5 % : le prix entier vaut $20 \\times 2 = 40$ €.",
+      "Contrôle : 10 % de 40 € font 4 €, donc 30 % font 12 € et 5 % font 2 € ; $12 + 2 = 14$ €. Le casque coûte **40 €** : la bonne réponse est d."
+    ],
+    "hint": "35 %, c'est combien de fois 5 % ?",
+    "estimated_duration_s": 170,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 5e : prendre 1 %, 10 % ou 50 % d'un nombre, en lien avec la proportionnalité."
   }

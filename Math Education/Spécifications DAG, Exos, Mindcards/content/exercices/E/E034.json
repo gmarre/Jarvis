@@ -47,6 +47,69 @@
     "methode": "exemple_resolu"
   },
   {
+    "id": "EX-E034-D-03",
+    "skill_id": "E034",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Pour un mortier, un maçon mélange 12 kg de ciment pour 40 kg de sable. La masse de ciment est proportionnelle à la masse de sable.\n\nAffirmation : pour passer de la masse de sable (en kg) à la masse de ciment (en kg), on multiplie par 0,3.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le coefficient qui passe du sable au ciment est le nombre par lequel on multiplie 40 pour obtenir 12 : c'est le quotient $\\frac{12}{40}$, ciment sur sable.",
+      "$12 = 3 \\times 4$ et $40 = 10 \\times 4$, donc $\\frac{12}{40} = \\frac{3}{10} = 0{,}3$.",
+      "Vérification : $40 \\times 0{,}3 = 12$. L'affirmation est **vraie** : chaque kilogramme de sable demande 0,3 kg de ciment.",
+      "Erreur à éviter : diviser le sable par le ciment. $\\frac{40}{12} = \\frac{10}{3}$ est le coefficient de l'autre sens, qui passe du ciment au sable."
+    ],
+    "hint": "Multiplie 40 par le nombre proposé et compare le résultat à la masse de ciment.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
+  },
+  {
+    "id": "EX-E034-D-04",
+    "skill_id": "E034",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Une voiture consomme 6 L d'essence pour 100 km. Le volume d'essence est proportionnel à la distance parcourue : le coefficient qui permet de passer de la distance (en km) au volume (en L) est 0,06.\n\nQue signifie ce nombre 0,06 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "La voiture consomme 0,06 L d'essence pour tout le trajet.",
+        "misconception": "L'élève oublie que le coefficient est une quantité **pour une unité** : 0,06 L, c'est pour 1 km, et l'essence de tout le trajet dépend de sa longueur."
+      },
+      {
+        "key": "b",
+        "text": "La voiture parcourt 0,06 km avec 1 L d'essence.",
+        "misconception": "L'élève lit le coefficient dans le mauvais sens. 0,06 multiplie une distance pour donner un volume : c'est un volume pour 1 km. Avec 1 L, la voiture parcourt bien plus que 0,06 km."
+      },
+      {
+        "key": "c",
+        "text": "La voiture consomme 6 L d'essence pour chaque kilomètre parcouru.",
+        "misconception": "L'élève confond le coefficient avec la consommation pour 100 km. 6 L, c'est pour 100 km ; pour 1 km, c'est 100 fois moins."
+      },
+      {
+        "key": "d",
+        "text": "La voiture consomme 0,06 L d'essence pour chaque kilomètre parcouru.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le coefficient est le nombre par lequel on multiplie la distance (en km) pour obtenir le volume d'essence (en L) : volume = distance × 0,06.",
+      "Pour 1 km : $1 \\times 0{,}06 = 0{,}06$. Le coefficient est donc le volume consommé pour **un** kilomètre : 0,06 L.",
+      "On le retrouve à partir des données : 6 L pour 100 km, c'est 100 fois moins pour 1 km, $6 \\div 100 = 0{,}06$. Contrôle : $100 \\times 0{,}06 = 6$. La bonne réponse est d."
+    ],
+    "hint": "Le coefficient multiplie une distance en km pour donner un volume en L. Que donne-t-il pour 1 km ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
+  },
+  {
     "id": "EX-E034-E-01",
     "skill_id": "E034",
     "level": "entrainement",
@@ -111,6 +174,59 @@
     "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
   },
   {
+    "id": "EX-E034-E-03",
+    "skill_id": "E034",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "À l'animalerie, Noa achète 2,5 kg de croquettes pour 11 €. Le prix est proportionnel à la masse.\n\nQuel est le coefficient qui permet de passer de la masse (en kg) au prix (en €) ?",
+    "image": null,
+    "answer": {
+      "value": 4.4,
+      "accepted": [
+        "4,40"
+      ],
+      "unit": null
+    },
+    "solution_steps": [
+      "Le coefficient est le nombre par lequel on multiplie la masse (en kg) pour obtenir le prix (en €) : c'est le prix d'un kilogramme.",
+      "2,5 kg n'est pas un nombre entier de kilogrammes. On double les deux grandeurs : 5 kg coûtent $2 \\times 11 = 22$ €.",
+      "Pour 1 kg, 5 fois moins : $22 \\div 5 = 4{,}4$. Le coefficient est **4,4** : un kilogramme de croquettes coûte 4,40 €.",
+      "Vérification : $2{,}5 \\times 4{,}4 = 11$. Contrôle de taille : 2,5 kg coûtent 11 €, donc 1 kg coûte moins de la moitié de 11 €, et 4,4 est bien plus petit que 5,5."
+    ],
+    "hint": "Combien coûteraient 5 kg de croquettes ?",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
+  },
+  {
+    "id": "EX-E034-E-04",
+    "skill_id": "E034",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Dans un magasin, le prix (en €) des amandes s'obtient en multipliant leur masse (en kg) par 6,4.\n\nCombien coûtent 750 g d'amandes ?",
+    "image": null,
+    "answer": {
+      "value": 4.8,
+      "accepted": [
+        "4,80",
+        "4,80 €",
+        "4,8 €",
+        "4,80 euros"
+      ],
+      "unit": "€"
+    },
+    "solution_steps": [
+      "Le coefficient 6,4 passe d'une masse **en kg** à un prix en €. On écrit donc d'abord la masse en kilogrammes : 750 g = 0,75 kg, car 1 kg = 1 000 g.",
+      "Prix : $0{,}75 \\times 6{,}4 = 4{,}8$. On pose $75 \\times 64 = 4\\,800$, puis on place la virgule : deux chiffres après la virgule dans 0,75, un dans 6,4, donc trois dans le produit : 4,800, soit 4,8.",
+      "750 g d'amandes coûtent **4,80 €**. Contrôle : 750 g, c'est les trois quarts d'un kilogramme ; le quart de 6,40 €, c'est $6{,}4 \\div 4 = 1{,}6$, et les trois quarts, $3 \\times 1{,}6 = 4{,}8$.",
+      "Erreur à éviter : répondre 4 800 en calculant $750 \\times 6{,}4 = 4\\,800$ sans convertir les grammes en kilogrammes."
+    ],
+    "hint": "Le coefficient s'applique à une masse en kilogrammes.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
+  },
+  {
     "id": "EX-E034-M-01",
     "skill_id": "E034",
     "level": "maitrise",
@@ -171,6 +287,76 @@
     ],
     "hint": "10 ÷ 3 ne tombe pas juste. Comment écrire ce coefficient exactement, sans l'arrondir ?",
     "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
+  },
+  {
+    "id": "EX-E034-M-03",
+    "skill_id": "E034",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour la journée sportive du collège, la classe de 5e de Jade commande des gourdes. Le prix est proportionnel au nombre de gourdes : 6 gourdes coûtent 9,30 €. La classe compte 27 élèves, et 3 accompagnateurs veulent chacun la leur.\n\nCalcule d'abord le prix d'une gourde, puis le nombre de gourdes à commander. Combien coûte la commande ?",
+    "image": null,
+    "answer": {
+      "value": 46.5,
+      "accepted": [
+        "46,50",
+        "46,50 €",
+        "46,5 €",
+        "46,50 euros"
+      ],
+      "unit": "€"
+    },
+    "solution_steps": [
+      "Coefficient : le prix d'une gourde, $9{,}30 \\div 6 = 1{,}55$. Une gourde coûte 1,55 € : prix (en €) = nombre de gourdes × 1,55.",
+      "Nombre de gourdes : $27 + 3 = 30$.",
+      "Prix de la commande : $30 \\times 1{,}55 = 46{,}5$. On calcule $3 \\times 1{,}55 = 4{,}65$, puis on multiplie par 10. La commande coûte **46,50 €**.",
+      "Contrôle par la linéarité : 30 gourdes, c'est 5 fois 6 gourdes, et $5 \\times 9{,}30 = 46{,}50$. Erreur à éviter : répondre 41,85 € en oubliant les 3 accompagnateurs ($27 \\times 1{,}55 = 41{,}85$)."
+    ],
+    "hint": "Le prix d'une gourde est le coefficient qui fait passer du nombre de gourdes au prix.",
+    "estimated_duration_s": 170,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
+  },
+  {
+    "id": "EX-E034-M-04",
+    "skill_id": "E034",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Au stand de la kermesse, une bouteille de 1 L de jus remplit 4 gobelets, et chaque gobelet est vendu 0,45 €. Le nombre de gobelets est proportionnel au volume de jus, et la recette au nombre de gobelets.\n\nPar quel nombre faut-il multiplier un volume de jus vendu (en L) pour obtenir la recette (en €) ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "4,45",
+        "misconception": "L'élève additionne les deux coefficients, $4 + 0{,}45 = 4{,}45$. Or on multiplie par 4 pour passer des litres aux gobelets, puis par 0,45 pour passer aux euros : les deux coefficients se multiplient."
+      },
+      {
+        "key": "b",
+        "text": "1,8",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "0,45",
+        "misconception": "L'élève garde le prix d'un gobelet, comme si un litre ne remplissait qu'un seul gobelet. Un litre en remplit 4."
+      },
+      {
+        "key": "d",
+        "text": "4",
+        "misconception": "L'élève garde le nombre de gobelets remplis par un litre et oublie de passer des gobelets aux euros."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On cherche le coefficient qui passe du volume (en L) à la recette (en €) : c'est ce que rapporte **1 L** de jus.",
+      "1 L remplit 4 gobelets, et chaque gobelet rapporte 0,45 € : 1 L rapporte $4 \\times 0{,}45 = 1{,}8$ €.",
+      "On enchaîne deux coefficients : × 4 pour passer des litres aux gobelets, puis × 0,45 pour passer des gobelets aux euros, soit × 1,8 en une fois. Contrôle avec 5 L : 20 gobelets, $20 \\times 0{,}45 = 9$ € ; et $5 \\times 1{,}8 = 9$. La bonne réponse est b."
+    ],
+    "hint": "Combien rapporte la vente de 1 L de jus ?",
+    "estimated_duration_s": 170,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e : « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). »"
   }

@@ -57,6 +57,54 @@
     "programme_ref": "Cycle 4, classe de 5e : « Identifier des situations de proportionnalité dans des contextes concrets (prix, recettes, distances, échelles). »"
   },
   {
+    "id": "EX-E035-D-03",
+    "skill_id": "E035",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Un fleuriste note le prix de bouquets de tulipes.\n\nNombre de tulipes : 2 ; 3 ; 5.\nPrix (€) : 3,40 ; 5,10 ; 8,60.\n\nLa dernière colonne réunit les deux premières : 5 tulipes, ce sont 2 tulipes et 3 tulipes.\n\nAffirmation : ce tableau est un tableau de proportionnalité.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Dans un tableau de proportionnalité, on peut additionner deux colonnes : 5 tulipes devraient coûter le prix de 2 tulipes plus celui de 3 tulipes, $3{,}40 + 5{,}10 = 8{,}50$ €.",
+      "Le tableau indique 8,60 €, et non 8,50 € : la troisième colonne ne convient pas.",
+      "Les quotients le confirment : $3{,}4 \\div 2 = 1{,}7$ et $5{,}1 \\div 3 = 1{,}7$, mais $5 \\times 1{,}7 = 8{,}5$, et non 8,6.",
+      "Une seule colonne qui ne convient pas suffit : ce n'est pas un tableau de proportionnalité. L'affirmation est **fausse**."
+    ],
+    "hint": "Si le prix était proportionnel au nombre de tulipes, combien coûteraient 2 tulipes et 3 tulipes réunies ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Reconnaitre une situation de proportionnalité à partir d'un tableau ou d'un graphique. »"
+  },
+  {
+    "id": "EX-E035-D-04",
+    "skill_id": "E035",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Au parc aquatique, Hugo relève le prix d'entrée selon le nombre de personnes.\n\nNombre de personnes : 3 ; 4 ; 6 ; 7 ; 10.\nPrix (€) : 18,60 ; 24,80 ; 36 ; 43,40 ; 60.\n\nCalcule le quotient prix ÷ nombre de personnes de chaque colonne. Combien de colonnes ont un quotient différent de celui de la première colonne ?",
+    "image": null,
+    "answer": {
+      "value": 2,
+      "accepted": [
+        "2 colonnes",
+        "deux",
+        "deux colonnes"
+      ],
+      "unit": null
+    },
+    "solution_steps": [
+      "Première colonne : $18{,}6 \\div 3 = 6{,}2$. Si le tableau était de proportionnalité, chaque prix vaudrait 6,2 fois le nombre de personnes.",
+      "$24{,}8 \\div 4 = 6{,}2$ et $43{,}4 \\div 7 = 6{,}2$ : ces deux colonnes conviennent.",
+      "$36 \\div 6 = 6$ et $60 \\div 10 = 6$ : ces deux colonnes ont un autre quotient. À 6,2 € par personne, il faudrait $6 \\times 6{,}2 = 37{,}2$ € et $10 \\times 6{,}2 = 62$ €. Le parc fait un tarif réduit pour 6 et pour 10 personnes.",
+      "**2** colonnes ont un quotient différent : ce n'est pas un tableau de proportionnalité. Erreur à éviter : s'arrêter après la deuxième colonne, qui convient, et conclure trop vite."
+    ],
+    "hint": "Commence par le prix pour une personne dans la première colonne, puis vérifie toutes les autres.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Reconnaitre une situation de proportionnalité à partir d'un tableau ou d'un graphique. »"
+  },
+  {
     "id": "EX-E035-E-01",
     "skill_id": "E035",
     "level": "entrainement",
@@ -120,6 +168,70 @@
     "programme_ref": "Cycle 4, classe de 5e : « Reconnaitre une situation de proportionnalité à partir d'un tableau ou d'un graphique. »"
   },
   {
+    "id": "EX-E035-E-03",
+    "skill_id": "E035",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Une boutique vend du thé en vrac et affiche ces prix.\n\nMasse : 250 g ; 500 g ; 2 kg.\nPrix (€) : 3 ; 6 ; 24.\n\nLe prix est-il proportionnel à la masse de thé ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Non, car le prix pour une unité de masse n'est pas le même dans la première et la dernière colonne.",
+        "misconception": "L'élève calcule les quotients sans écrire les masses dans la même unité : 3 € pour 250 g et 24 € pour 2 kg ne se comparent pas, l'une est en grammes, l'autre en kilogrammes. On ne compare les colonnes qu'avec une seule unité."
+      },
+      {
+        "key": "b",
+        "text": "Oui, car en écrivant toutes les masses en g, chaque prix vaut 12 fois la masse.",
+        "misconception": "L'élève trouve 12 € pour 1 kg avec la dernière colonne, puis applique ce coefficient aux masses en grammes. Or $250 \\times 12 = 3\\,000$, et non 3 : un gramme coûte 1 000 fois moins qu'un kilogramme."
+      },
+      {
+        "key": "c",
+        "text": "Non, car entre les deux dernières colonnes, la masse augmente bien plus que le prix.",
+        "misconception": "L'élève compare des écarts, comme dans un modèle additif : 1 500 g de plus contre 18 € de plus. La proportionnalité se vérifie en multipliant : 2 kg, c'est 4 fois 500 g, et 24 €, c'est 4 fois 6 €."
+      },
+      {
+        "key": "d",
+        "text": "Oui, car en écrivant toutes les masses en kg, chaque prix vaut 12 fois la masse.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Les masses ne sont pas toutes dans la même unité : 250 g et 500 g, puis 2 kg. On les écrit en kilogrammes : 250 g = 0,25 kg et 500 g = 0,5 kg.",
+      "Dernière colonne : $24 \\div 2 = 12$, un kilogramme de thé coûte 12 €. On vérifie les autres colonnes en multipliant par 12 : $0{,}25 \\times 12 = 3$ et $0{,}5 \\times 12 = 6$.",
+      "Chaque prix vaut 12 fois la masse **en kilogrammes** (en grammes, ce serait $250 \\times 12 = 3\\,000$, et non 3) : c'est un tableau de proportionnalité. La bonne réponse est d.",
+      "Autre regard : 500 g, c'est le double de 250 g, et 6 € le double de 3 € ; 2 kg = 2 000 g, c'est 4 fois 500 g, et 24 €, c'est 4 fois 6 €."
+    ],
+    "hint": "Avant de comparer les colonnes, écris toutes les masses dans la même unité.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Identifier des situations de proportionnalité dans des contextes concrets (prix, recettes, distances, échelles). »"
+  },
+  {
+    "id": "EX-E035-E-04",
+    "skill_id": "E035",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Dans un aéroport, Mia se tient immobile sur un tapis roulant. Elle note la distance parcourue depuis le début du tapis selon la durée.\n\nDurée (s) : 0 ; 4 ; 9.\nDistance (m) : 0 ; 3 ; 6,75.\n\nAffirmation : ce tableau est un tableau de proportionnalité.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Un tableau est un tableau de proportionnalité quand on obtient chaque nombre de la seconde ligne en multipliant celui de la première ligne par un même nombre.",
+      "Colonnes de 4 s et de 9 s : $3 \\div 4 = 0{,}75$ et $6{,}75 \\div 9 = 0{,}75$. Les deux quotients sont égaux : le coefficient est 0,75 (le tapis fait avancer Mia de 0,75 m par seconde).",
+      "Colonne de 0 s : on ne peut pas diviser par 0, donc on ne calcule pas de quotient. On vérifie avec le coefficient, en multipliant : $0 \\times 0{,}75 = 0$. Au départ, Mia n'a parcouru aucune distance : cette colonne convient.",
+      "Toutes les colonnes conviennent : c'est un tableau de proportionnalité. L'affirmation est **vraie**. Erreur à éviter : refuser le tableau parce que le quotient de la première colonne ne se calcule pas ; une colonne se vérifie en multipliant par le coefficient."
+    ],
+    "hint": "Cherche le coefficient avec les colonnes de 4 s et de 9 s, puis vérifie chaque colonne en multipliant.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Reconnaitre une situation de proportionnalité à partir d'un tableau ou d'un graphique. »"
+  },
+  {
     "id": "EX-E035-M-01",
     "skill_id": "E035",
     "level": "maitrise",
@@ -177,5 +289,53 @@
     "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e : « Identifier des situations de proportionnalité dans des contextes concrets (prix, recettes, distances, échelles). »"
+  },
+  {
+    "id": "EX-E035-M-03",
+    "skill_id": "E035",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour le petit déjeuner de la classe, Inès compare les prix des croissants dans deux boulangeries.\n\nNombre de croissants : 4 ; 6 ; 10.\nBoulangerie du centre, prix (€) : 3,20 ; 4,80 ; 8.\nBoulangerie de la gare, prix (€) : 4 ; 4,80 ; 7.\n\nCalcule d'abord le prix d'un croissant dans chaque colonne, puis repère la boulangerie dont le prix est proportionnel au nombre de croissants. Dans cette boulangerie, combien coûtent 30 croissants ?",
+    "image": null,
+    "answer": {
+      "value": 24,
+      "accepted": [
+        "24 €",
+        "24 euros",
+        "24,00"
+      ],
+      "unit": "€"
+    },
+    "solution_steps": [
+      "Boulangerie du centre : $3{,}2 \\div 4 = 0{,}8$, $4{,}8 \\div 6 = 0{,}8$ et $8 \\div 10 = 0{,}8$. Les trois quotients sont égaux : le prix est proportionnel au nombre de croissants, de coefficient 0,8.",
+      "Boulangerie de la gare : $4 \\div 4 = 1$, $4{,}8 \\div 6 = 0{,}8$ et $7 \\div 10 = 0{,}7$. Les quotients diffèrent : le prix n'y est pas proportionnel (le croissant revient moins cher par 10).",
+      "Dans la boulangerie du centre, un croissant coûte 0,80 €, et 30 croissants coûtent $30 \\times 0{,}8 = 24$ €, soit **24 €**. Contrôle par la linéarité : 30 croissants, c'est 3 fois 10 croissants, et $3 \\times 8 = 24$.",
+      "Erreur à éviter : choisir la boulangerie de la gare parce qu'une de ses colonnes est celle du centre (4,80 € pour 6). Une seule colonne au quotient différent suffit pour refuser la proportionnalité."
+    ],
+    "hint": "Dans chaque boulangerie, divise chaque prix par le nombre de croissants.",
+    "estimated_duration_s": 170,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Identifier des situations de proportionnalité dans des contextes concrets (prix, recettes, distances, échelles). »"
+  },
+  {
+    "id": "EX-E035-M-04",
+    "skill_id": "E035",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Une mercerie affiche le prix au mètre d'un tissu selon la longueur achetée.\n\nLongueur achetée (m) : 1 ; 2 ; 3.\nPrix au mètre (€) : 2,20 ; 2,20 ; 2,20.\n\nAffirmation : ce tableau est un tableau de proportionnalité, car le prix au mètre est le même dans toutes les colonnes.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Un tableau est de proportionnalité quand on obtient la seconde ligne en multipliant la première par un même nombre. Quotients : $2{,}2 \\div 1 = 2{,}2$, $2{,}2 \\div 2 = 1{,}1$, et $2{,}2 \\div 3$ ne vaut ni 2,2 ni 1,1.",
+      "Les quotients diffèrent : la seconde ligne n'est pas proportionnelle à la première. Quand la longueur double, le prix au mètre ne double pas, il reste le même.",
+      "Ce qui est proportionnel à la longueur, c'est le **prix payé** : 2,20 € ; 4,40 € ; 6,60 €. Le prix au mètre, 2,2, en est le coefficient.",
+      "L'affirmation est **fausse** : que le prix au mètre soit le même dans toutes les colonnes ne prouve rien. Il faut un même quotient dans toutes les colonnes, et ici les quotients diffèrent."
+    ],
+    "hint": "Pour chaque colonne, calcule le quotient de la seconde ligne par la première.",
+    "estimated_duration_s": 170,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e : « Reconnaitre une situation de proportionnalité à partir d'un tableau ou d'un graphique. »"
   }
 ]
