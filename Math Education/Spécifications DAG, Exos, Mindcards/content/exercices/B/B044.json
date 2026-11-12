@@ -68,6 +68,75 @@
     "programme_ref": "Cycle 4, 5e : additionner deux nombres décimaux relatifs."
   },
   {
+    "id": "EX-B044-D-03",
+    "skill_id": "B044",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Nina est au 4e étage d'un immeuble : l'étage +4. Elle prend l'ascenseur et descend de 6 étages pour aller au parking, sous le rez-de-chaussée (l'étage 0).\n\nElle calcule (+4) + (−6). À quel étage arrive-t-elle ?",
+    "image": null,
+    "answer": {
+      "value": -2,
+      "accepted": [
+        "étage −2",
+        "l'étage −2",
+        "étage -2",
+        "l'étage -2"
+      ]
+    },
+    "solution_steps": [
+      "Monter, c'est ajouter un nombre positif ; descendre de 6 étages, c'est ajouter (−6).",
+      "(+4) et (−6) sont de signes contraires : on soustrait la plus petite distance à zéro de la plus grande, 6 − 4 = 2, et on garde le signe de −6, le plus éloigné de zéro.",
+      "(+4) + (−6) = −2 : Nina arrive à l'étage **−2**, le deuxième niveau sous le rez-de-chaussée. Contrôle : 4 étages pour descendre jusqu'à 0, puis 2 de plus.",
+      "Erreur à éviter : ajouter les distances à zéro, 4 + 6 = 10, et répondre −10 ou 10."
+    ],
+    "hint": "Combien d'étages faut-il descendre pour arriver au rez-de-chaussée ? Combien en reste-t-il ensuite ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : additionner deux nombres décimaux relatifs."
+  },
+  {
+    "id": "EX-B044-D-04",
+    "skill_id": "B044",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Laquelle de ces situations se traduit par l'addition (−5) + (+3) ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Léo doit 5 € à sa sœur, puis il lui emprunte 3 € de plus.",
+        "misconception": "L'élève voit « doit 5 € », donc −5, mais emprunter fait grandir la dette : on ajoute (−3), et (−5) + (−3) = −8."
+      },
+      {
+        "key": "b",
+        "text": "Léo a 5 € en poche, puis il dépense 3 €.",
+        "misconception": "L'élève ne regarde que les nombres 5 et 3. Ici, Léo possède 5 € : on part de (+5) et on ajoute (−3), ce qui donne (+5) + (−3) = 2."
+      },
+      {
+        "key": "c",
+        "text": "Léo a 5 € en poche, puis sa sœur lui donne 3 €.",
+        "misconception": "L'élève ne regarde que les nombres 5 et 3, sans le sens des situations : ici, on part de (+5) et on ajoute (+3), ce qui donne 8."
+      },
+      {
+        "key": "d",
+        "text": "Léo doit 5 € à sa sœur, puis il lui rend 3 €."
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Une dette de 5 € se note −5 ; une somme qu'on possède se note avec un nombre positif.",
+      "d : Léo doit 5 €, c'est −5. Rendre 3 € fait baisser sa dette : on ajoute (+3). (−5) + (+3) = −2 : il ne doit plus que 2 €.",
+      "a : emprunter 3 € de plus fait grandir la dette, c'est (−5) + (−3) = −8. b : (+5) + (−3) = 2. c : (+5) + (+3) = 8.",
+      "La bonne réponse est d."
+    ],
+    "hint": "Dans chaque situation, Léo a-t-il de l'argent ou une dette au départ ? Ce qui se passe ensuite le rapproche-t-il de zéro ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : additionner deux nombres décimaux relatifs."
+  },
+  {
     "id": "EX-B044-E-01",
     "skill_id": "B044",
     "level": "entrainement",
@@ -114,6 +183,56 @@
     ],
     "hint": "Les deux nombres ont-ils le même signe ? Quelle règle s'applique alors aux distances à zéro ?",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : additionner deux nombres décimaux relatifs."
+  },
+  {
+    "id": "EX-B044-E-03",
+    "skill_id": "B044",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Au club de natation, on compare le temps de chaque 25 m au temps visé pour ce 25 m : +0,8 s veut dire 0,8 s de retard, et −1,35 s veut dire 1,35 s d'avance. Sur le premier 25 m, Zoé est à +0,8 s ; sur le second 25 m, pris seul, elle est à −1,35 s.\n\nQuel est son écart au temps visé sur les 50 m, en secondes, avec son signe ?",
+    "image": null,
+    "answer": {
+      "value": -0.55,
+      "unit": "s",
+      "accepted": [
+        "−0,55 s",
+        "-0,55 s",
+        "−0,55 seconde",
+        "-0,55 secondes"
+      ]
+    },
+    "solution_steps": [
+      "On ajoute les deux écarts : (+0,8) + (−1,35).",
+      "Les signes sont contraires : on soustrait la plus petite distance à zéro de la plus grande. En alignant les virgules : 1,35 − 0,80 = 0,55.",
+      "On garde le signe de −1,35, le plus éloigné de zéro : (+0,8) + (−1,35) = −0,55.",
+      "Zoé est à **−0,55 s** : sur les 50 m, elle a 0,55 s d'avance. L'avance du second 25 m efface le retard du premier, et il en reste.",
+      "Erreur à éviter : ajouter les distances à zéro, 0,8 + 1,35 = 2,15, alors que les signes sont contraires."
+    ],
+    "hint": "Le retard du premier 25 m est-il plus grand ou plus petit que l'avance du second ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : additionner deux nombres décimaux relatifs."
+  },
+  {
+    "id": "EX-B044-E-04",
+    "skill_id": "B044",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Kenza affirme : « La somme (−4,9) + (+1,95) est plus proche de zéro que le nombre −3. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On calcule la somme. Les signes sont contraires : on soustrait les distances à zéro, en alignant les virgules : 4,90 − 1,95 = 2,95.",
+      "On garde le signe de −4,9, le plus éloigné de zéro : (−4,9) + (+1,95) = −2,95.",
+      "La distance à zéro de −2,95 est 2,95, celle de −3 est 3. Comme 2,95 < 3, la somme est plus proche de zéro que −3 : Kenza a raison, c'est **vrai**.",
+      "Erreur à éviter : ajouter les distances à zéro, 4,9 + 1,95 = 6,85, et croire la somme plus loin de zéro que −3."
+    ],
+    "hint": "Calcule la somme, puis compare sa distance à zéro avec celle de −3.",
+    "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 5e : additionner deux nombres décimaux relatifs."
   },
@@ -175,6 +294,69 @@
     ],
     "hint": "Le dépôt suffit-il à effacer toute la dette ?",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : additionner deux nombres décimaux relatifs."
+  },
+  {
+    "id": "EX-B044-M-03",
+    "skill_id": "B044",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au foot, la différence de buts d'une équipe se calcule en comptant +1 pour chaque but marqué et −1 pour chaque but encaissé. Avant le dernier match, l'équipe de Hugo a une différence de buts de −4. Au dernier match, elle marque 3 buts et en encaisse 5.\n\nCalcule d'abord la différence de buts de ce match, avec son signe. Quelle est la différence de buts de l'équipe après ce match ?",
+    "image": null,
+    "answer": {
+      "value": -6
+    },
+    "solution_steps": [
+      "Pour ce match : 3 buts marqués comptent (+3), 5 buts encaissés comptent (−5). Signes contraires : 5 − 3 = 2, avec le signe de −5. Le match compte (+3) + (−5) = −2.",
+      "On ajoute ce résultat à la différence d'avant le match : (−4) + (−2). Même signe : on ajoute les distances à zéro, 4 + 2 = 6, et on garde le signe −.",
+      "Après ce match, la différence de buts est de **−6** : l'équipe a encaissé 6 buts de plus qu'elle n'en a marqué.",
+      "Erreur à éviter : donner au match le signe du premier nombre et le compter +2 au lieu de −2, puis trouver (−4) + (+2) = −2."
+    ],
+    "hint": "Ce match a-t-il fait monter ou baisser la différence de buts ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : additionner deux nombres décimaux relatifs."
+  },
+  {
+    "id": "EX-B044-M-04",
+    "skill_id": "B044",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Mila additionne deux nombres relatifs et trouve −3,5.\n\nQuel couple de nombres a-t-elle pu additionner ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "−2 et +5,5",
+        "misconception": "L'élève garde le signe du premier nombre : il trouve −3,5. Or +5,5 est plus éloigné de zéro que −2 : la somme vaut 3,5."
+      },
+      {
+        "key": "b",
+        "text": "+4,25 et −7,75"
+      },
+      {
+        "key": "c",
+        "text": "−9 et −5,5",
+        "misconception": "L'élève soustrait les distances à zéro alors que les signes sont les mêmes : 9 − 5,5 = 3,5, avec le signe −. Or deux négatifs s'ajoutent : la somme vaut −14,5."
+      },
+      {
+        "key": "d",
+        "text": "+1,45 et −2,05",
+        "misconception": "L'élève ajoute les distances à zéro alors que les signes sont contraires : 1,45 + 2,05 = 3,5, avec le signe de −2,05. Or on soustrait : la somme vaut −0,6."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On calcule la somme de chaque couple.",
+      "a : signes contraires, 5,5 − 2 = 3,5, avec le signe de +5,5 : la somme vaut 3,5. c : même signe, 9 + 5,5 = 14,5, avec le signe − : la somme vaut −14,5.",
+      "d : signes contraires, 2,05 − 1,45 = 0,6, avec le signe de −2,05 : la somme vaut −0,6.",
+      "b : signes contraires, 7,75 − 4,25 = 3,5, avec le signe de −7,75, le plus éloigné de zéro : (+4,25) + (−7,75) = −3,5. La bonne réponse est b."
+    ],
+    "hint": "Calcule la somme de chaque couple.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 5e : additionner deux nombres décimaux relatifs."
   }

@@ -59,6 +59,69 @@
     "programme_ref": "Cycle 4, 5e : simplifier l'écriture de sommes comportant des parenthèses."
   },
   {
+    "id": "EX-B046-D-03",
+    "skill_id": "B046",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Laquelle de ces écritures n'est pas égale à −4 + 11 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "(−4) − (+11)"
+      },
+      {
+        "key": "b",
+        "text": "(−4) − (−11)",
+        "misconception": "L'élève croit que « − (−11) » donne −11. Or soustraire (−11), c'est ajouter 11 : (−4) − (−11) = −4 + 11, cette écriture est égale."
+      },
+      {
+        "key": "c",
+        "text": "11 − 4",
+        "misconception": "L'élève croit que changer l'ordre des termes change la somme. Or 11 − 4 a les mêmes termes, +11 et −4, chacun avec son signe : cette écriture est égale."
+      },
+      {
+        "key": "d",
+        "text": "(+11) + (−4)",
+        "misconception": "L'élève croit qu'une écriture avec parenthèses qui commence par +11 est une autre somme. Or ses termes sont +11 et −4 : elle est égale à −4 + 11."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Dans −4 + 11, chaque signe est celui du terme qui le suit : les termes sont −4 et +11. La somme vaut 7.",
+      "b : (−4) − (−11) = (−4) + (+11) = 7. c : 11 − 4 a les termes +11 et −4, les mêmes : elle vaut 7. d : (+11) + (−4) = 7.",
+      "a : (−4) − (+11) = (−4) + (−11) = −15 : soustraire (+11), c'est ajouter −11, pas +11.",
+      "La seule écriture qui n'est pas égale à −4 + 11 est la a."
+    ],
+    "hint": "Calcule chaque écriture.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : simplifier l'écriture de sommes comportant des parenthèses."
+  },
+  {
+    "id": "EX-B046-D-04",
+    "skill_id": "B046",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Pour calculer −7 + 3,5 − 4, Lucas échange les places de 3,5 et de 4. Il écrit −7 + 4 − 3,5.\n\nVrai ou faux : les deux écritures ont la même valeur.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Dans une écriture simplifiée, chaque signe est celui du terme qui le suit : les termes de −7 + 3,5 − 4 sont −7, +3,5 et −4.",
+      "Lucas a déplacé les nombres 3,5 et 4 sans leurs signes : les termes de −7 + 4 − 3,5 sont −7, +4 et −3,5. Ce ne sont pas les mêmes termes.",
+      "De gauche à droite : −7 + 3,5 = −3,5, puis −3,5 − 4 = −7,5. Et −7 + 4 = −3, puis −3 − 3,5 = −6,5. Les deux écritures n'ont pas la même valeur : c'est **faux**.",
+      "Pour changer l'ordre, chaque terme part avec son signe : −7 − 4 + 3,5, qui vaut bien −7,5."
+    ],
+    "hint": "Écris les termes de chaque écriture, chacun avec son signe.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : simplifier l'écriture de sommes comportant des parenthèses."
+  },
+  {
     "id": "EX-B046-E-01",
     "skill_id": "B046",
     "level": "entrainement",
@@ -116,6 +179,53 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 5e : simplifier l'écriture de sommes comportant des parenthèses."
+  },
+  {
+    "id": "EX-B046-E-03",
+    "skill_id": "B046",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "On écrit la somme (−3) − (−6) + (+0,5) − (+11) + (+4) sous forme simplifiée.\n\nCombien de termes négatifs contient-elle ?",
+    "image": null,
+    "answer": {
+      "value": 2,
+      "accepted": [
+        "2 termes",
+        "deux",
+        "deux termes"
+      ]
+    },
+    "solution_steps": [
+      "On traite chaque terme. (−3) en tête reste −3. − (−6) devient + 6. + (+0,5) devient + 0,5. − (+11) devient − 11. + (+4) devient + 4.",
+      "Écriture simplifiée : −3 + 6 + 0,5 − 11 + 4.",
+      "Les termes négatifs sont −3 et −11 : il y en a **2**.",
+      "Erreur à éviter : compter −6 parmi les négatifs. Soustraire (−6), c'est ajouter 6 : ce terme est positif."
+    ],
+    "hint": "Que devient « − (−6) » dans l'écriture simplifiée ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : simplifier l'écriture de sommes comportant des parenthèses."
+  },
+  {
+    "id": "EX-B046-E-04",
+    "skill_id": "B046",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Au tableau, Thomas a écrit 6 − −3,25 + 4. Cette écriture est incorrecte : deux signes se suivent.\n\nOn place les parenthèses indispensables, puis on calcule. Quel résultat obtient-on ?",
+    "image": null,
+    "answer": {
+      "value": 13.25
+    },
+    "solution_steps": [
+      "Le signe − collé au 3,25 est celui du nombre : on l'écrit entre parenthèses, 6 − (−3,25) + 4.",
+      "Soustraire (−3,25), c'est ajouter 3,25. Écriture simplifiée : 6 + 3,25 + 4.",
+      "De gauche à droite : 6 + 3,25 = 9,25, puis 9,25 + 4 = 13,25. On obtient **13,25**.",
+      "Erreur à éviter : lire 6 − 3,25 + 4 et trouver 6,75, comme si un seul des deux signes comptait."
+    ],
+    "hint": "Lequel des deux signes est celui du nombre 3,25 ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : connaitre et justifier les situations dans lesquelles des parenthèses sont indispensables au sens des écritures."
   },
   {
     "id": "EX-B046-M-01",
@@ -178,6 +288,61 @@
     ],
     "hint": "Regarde les signes placés juste devant le 4 : combien y en a-t-il ?",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : connaitre et justifier les situations dans lesquelles des parenthèses sont indispensables au sens des écritures."
+  },
+  {
+    "id": "EX-B046-M-03",
+    "skill_id": "B046",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "À la course d'orientation du collège, chaque balise trouvée ajoute au score le nombre relatif écrit dessus. Chaque minute de retard fait perdre 0,5 point. Nour trouve la balise +9,5, puis la balise −10, et rentre avec une minute de retard.\n\nÉcris d'abord le calcul de son score sous forme simplifiée. Quel est son score final ?",
+    "image": null,
+    "answer": {
+      "value": -1,
+      "unit": "points",
+      "accepted": [
+        "−1 point",
+        "-1 point",
+        "−1 points",
+        "-1 points"
+      ]
+    },
+    "solution_steps": [
+      "Avec des parenthèses, le score s'écrit (+9,5) + (−10) − (+0,5) : les balises s'ajoutent, le retard se soustrait.",
+      "Forme simplifiée : 9,5 − 10 − 0,5. Le − devant 0,5 vient de « − (+0,5) », qui revient à ajouter −0,5.",
+      "De gauche à droite : 9,5 − 10 = −0,5, puis −0,5 − 0,5 = −1. Le score final de Nour est de **−1 point**.",
+      "Erreur à éviter : écrire « − (+0,5) » sous la forme + 0,5, ce qui donne 9,5 − 10 + 0,5 = 0."
+    ],
+    "hint": "Le retard se soustrait du score : que devient « − (+0,5) » ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : simplifier l'écriture de sommes comportant des parenthèses."
+  },
+  {
+    "id": "EX-B046-M-04",
+    "skill_id": "B046",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Voici cinq écritures :\n\n12 − −5 ; −12 + (−5) ; (+12) − (−5) ; −12 + −5 ; 12 + 5\n\nCombien d'entre elles sont correctes ?",
+    "image": null,
+    "answer": {
+      "value": 3,
+      "accepted": [
+        "3 écritures",
+        "trois",
+        "trois écritures"
+      ]
+    },
+    "solution_steps": [
+      "Une écriture est incorrecte quand deux signes se suivent sans parenthèses : on ne sait plus lequel est l'opération et lequel est le signe du nombre.",
+      "12 − −5 : deux signes se suivent, incorrecte. −12 + −5 : de même, incorrecte.",
+      "−12 + (−5) : le signe du nombre est entre parenthèses, correcte. (+12) − (−5) : correcte. 12 + 5 : correcte.",
+      "Il y a **3** écritures correctes.",
+      "Erreur à éviter : compter −12 + (−5) comme incorrecte à cause de ses deux signes −. Ils ne se suivent pas : la parenthèse les sépare."
+    ],
+    "hint": "Dans chaque écriture, repère les endroits où deux signes se suivent.",
+    "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 5e : connaitre et justifier les situations dans lesquelles des parenthèses sont indispensables au sens des écritures."
   }

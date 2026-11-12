@@ -65,6 +65,64 @@
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Traduire un problème, une succession donnée d'opérations, un programme de calcul, en une seule expression, en faisant appel ou non à des parenthèses. »"
   },
   {
+    "id": "EX-B054-D-03",
+    "skill_id": "B054",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quel programme de calcul est traduit par l'expression (6 + 7) × 3 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Choisir 6 ; ajouter 7 ; multiplier le résultat par 3."
+      },
+      {
+        "key": "b",
+        "text": "Choisir 7 ; le multiplier par 3 ; ajouter 6 au résultat.",
+        "misconception": "L'élève lit l'expression sans ses parenthèses, comme 6 + 7 × 3 : ce programme donne 27, et non 39."
+      },
+      {
+        "key": "c",
+        "text": "Choisir 6 ; le multiplier par 3 ; ajouter 7 au résultat.",
+        "misconception": "L'élève multiplie seulement le premier nombre de la parenthèse par 3 : ce programme donne 25, et non 39."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Dans (6 + 7) × 3, la parenthèse se calcule d'abord : on ajoute 6 et 7. Puis on multiplie ce résultat par 3.",
+      "Le programme a fait exactement cela : 6 + 7 = 13, puis 13 × 3 = 39.",
+      "b donne 7 × 3 = 21, puis 21 + 6 = 27 : c'est 6 + 7 × 3, sans parenthèses. c donne 6 × 3 = 18, puis 18 + 7 = 25 : c'est 6 × 3 + 7.",
+      "La bonne réponse est a."
+    ],
+    "hint": "Quel calcul la parenthèse fait-elle faire en premier ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Traduire un problème, une succession donnée d'opérations, un programme de calcul, en une seule expression, en faisant appel ou non à des parenthèses. »"
+  },
+  {
+    "id": "EX-B054-D-04",
+    "skill_id": "B054",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Dans la salle d'étude, il y a 7 rangées. Chaque rangée compte 6 chaises bleues et 2 chaises rouges.\n\nVrai ou faux : le nombre de chaises de la salle se calcule par 7 × (6 + 2).",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Une rangée compte 6 + 2 chaises. Il y a 7 rangées : on multiplie ce nombre par 7.",
+      "La somme doit être calculée avant la multiplication : elle se met entre parenthèses, 7 × (6 + 2) = 7 × 8 = 56 chaises.",
+      "C'est **vrai**.",
+      "Erreur à éviter : écrire 7 × 6 + 2 = 44 ; ce calcul ne compte que 2 chaises rouges pour toute la salle."
+    ],
+    "hint": "Combien de chaises compte une rangée ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Traduire un problème, une succession donnée d'opérations, un programme de calcul, en une seule expression, en faisant appel ou non à des parenthèses. »"
+  },
+  {
     "id": "EX-B054-E-01",
     "skill_id": "B054",
     "level": "entrainement",
@@ -104,6 +162,76 @@
     ],
     "hint": "Calcule le programme, puis l'expression de Noa en respectant les priorités.",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Traduire un problème, une succession donnée d'opérations, un programme de calcul, en une seule expression, en faisant appel ou non à des parenthèses. »"
+  },
+  {
+    "id": "EX-B054-E-03",
+    "skill_id": "B054",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quelle expression traduit « le quotient de la somme de 28 et 20 par la différence de 11 et 3 » ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "28 + 20 ÷ 11 − 3",
+        "misconception": "L'élève écrit les nombres dans l'ordre de la phrase, sans parenthèses : la division ne porte plus que sur 20 et 11."
+      },
+      {
+        "key": "b",
+        "text": "(28 + 20) ÷ 11 − 3",
+        "misconception": "L'élève protège la somme mais pas la différence : on divise par 11 seulement, puis on retire 3."
+      },
+      {
+        "key": "c",
+        "text": "(28 + 20) ÷ (11 − 3)"
+      },
+      {
+        "key": "d",
+        "text": "(11 − 3) ÷ (28 + 20)",
+        "misconception": "L'élève inverse le quotient : il divise la différence par la somme, au lieu de diviser la somme par la différence."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le quotient d'un nombre par un autre est le résultat de la division du premier par le second. Ici, on divise la somme 28 + 20 par la différence 11 − 3.",
+      "Chacune doit être calculée avant la division : on les met entre parenthèses, (28 + 20) ÷ (11 − 3).",
+      "Calcul : 48 ÷ 8 = 6. La bonne réponse est c."
+    ],
+    "hint": "Quel nombre est divisé, et par quel nombre ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Traduire un problème, une succession donnée d'opérations, un programme de calcul, en une seule expression, en faisant appel ou non à des parenthèses. »"
+  },
+  {
+    "id": "EX-B054-E-04",
+    "skill_id": "B054",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Yanis met 9 minutes à pied, puis 21 minutes en bus, pour aller au collège. Il fait l'aller et le retour 4 jours par semaine.\n\nÉcris en une seule expression la durée de ses trajets en une semaine, en minutes, sans effectuer le calcul.",
+    "image": null,
+    "answer": {
+      "value": "(9 + 21) × 2 × 4",
+      "accepted": [
+        "(9 + 21) × 8",
+        "9 × 2 × 4 + 21 × 2 × 4",
+        "(9 × 2 + 21 × 2) × 4",
+        "(9 + 21 + 9 + 21) × 4"
+      ],
+      "forme": "meme_calcul",
+      "variables": []
+    },
+    "solution_steps": [
+      "Un aller dure 9 + 21 minutes. Un aller et un retour durent 2 fois plus : (9 + 21) × 2.",
+      "Il fait ce trajet 4 jours : (9 + 21) × 2 × 4. La parenthèse est indispensable : la somme se calcule avant les multiplications.",
+      "Calcul : 30 × 2 = 60, puis 60 × 4 = 240 minutes.",
+      "Erreur à éviter : écrire 9 + 21 × 2 × 4, qui ne multiplie que le trajet en bus."
+    ],
+    "hint": "Combien de minutes dure un aller ?",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Traduire un problème, une succession donnée d'opérations, un programme de calcul, en une seule expression, en faisant appel ou non à des parenthèses. »"
   },
@@ -173,6 +301,55 @@
       "Contrôle : 3 × 7 = 21 €, c'est bien la dépense totale."
     ],
     "hint": "Qu'est-ce qui est partagé en trois : la pizza seule, ou toute la dépense ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Traduire un problème, une succession donnée d'opérations, un programme de calcul, en une seule expression, en faisant appel ou non à des parenthèses. »"
+  },
+  {
+    "id": "EX-B054-M-03",
+    "skill_id": "B054",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Inès économise pour un casque à 67 €. Elle a déjà 12,50 € et met de côté 8,50 € chaque semaine pendant 5 semaines.\n\nÉcris d'abord en une seule expression le calcul de ce qui lui manquera au bout des 5 semaines. Combien lui manquera-t-il alors pour acheter le casque ?",
+    "image": null,
+    "answer": {
+      "value": 12,
+      "unit": "€",
+      "accepted": [
+        "12 €",
+        "12 euros",
+        "12,00 €",
+        "12,00"
+      ]
+    },
+    "solution_steps": [
+      "Ce qui lui manquera, c'est le prix du casque moins tout ce qu'elle aura : 12,50 € plus 5 fois 8,50 €. Tout ce qu'elle aura se retire de 67 : on le met entre parenthèses, 67 − (12,50 + 5 × 8,50).",
+      "Dans la parenthèse, le produit d'abord : 5 × 8,50 = 42,50, puis 12,50 + 42,50 = 55.",
+      "Enfin 67 − 55 = 12. Il lui manquera **12 €**.",
+      "Erreur à éviter : écrire 67 − 12,50 + 5 × 8,50, sans parenthèses. Ce calcul ajoute les économies des semaines au lieu de les retirer : il vaut 54,50 + 42,50 = 97."
+    ],
+    "hint": "Que faut-il retirer de 67 : seulement les 12,50 €, ou tout ce qu'elle aura mis de côté ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Traduire un problème, une succession donnée d'opérations, un programme de calcul, en une seule expression, en faisant appel ou non à des parenthèses. »"
+  },
+  {
+    "id": "EX-B054-M-04",
+    "skill_id": "B054",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Léa a 35 €. Elle achète 3 magazines à 4,50 € chacun, puis sa grand-mère lui donne 10 €. Pour calculer ce qu'elle a ensuite, Léa écrit 35 − (3 × 4,50 + 10).\n\nVrai ou faux : son expression est juste.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Les magazines coûtent 3 × 4,50 = 13,50 € : on les retire de 35. Les 10 € reçus s'ajoutent : 35 − 3 × 4,50 + 10.",
+      "Cette expression vaut 35 − 13,50 + 10 = 21,50 + 10 = 31,50 €.",
+      "L'expression de Léa met les 10 € dans la parenthèse retirée de 35 : elle vaut 35 − 23,50 = 11,50 €, comme si les 10 € étaient une dépense.",
+      "L'expression de Léa est fausse : c'est **faux**."
+    ],
+    "hint": "Les 10 € de sa grand-mère s'ajoutent-ils ou se retirent-ils ?",
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Nombres et calculs, Opérations : « Traduire un problème, une succession donnée d'opérations, un programme de calcul, en une seule expression, en faisant appel ou non à des parenthèses. »"

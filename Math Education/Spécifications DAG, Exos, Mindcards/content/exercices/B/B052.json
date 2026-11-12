@@ -58,6 +58,48 @@
     "programme_ref": "Cycle 4, 5e : calculer la valeur numérique d'expressions contenant des puissances simples, additions, soustractions et produits."
   },
   {
+    "id": "EX-B052-D-03",
+    "skill_id": "B052",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Jade calcule 2³ + 4 × 6 et trouve 32.\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La puissance d'abord : 2³ = 2 × 2 × 2 = 8.",
+      "Le produit ensuite : 4 × 6 = 24. La somme enfin : 8 + 24 = 32.",
+      "Jade a raison, c'est **vrai**.",
+      "Erreurs à éviter : lire 2³ comme 2 × 3 = 6, ce qui donne 6 + 24 = 30 ; ou calculer de gauche à droite, (8 + 4) × 6 = 72."
+    ],
+    "hint": "Dans quel ordre fais-tu la puissance, le produit et la somme ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : calculer la valeur numérique d'expressions contenant des puissances simples, additions, soustractions et produits."
+  },
+  {
+    "id": "EX-B052-D-04",
+    "skill_id": "B052",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Quelle est la valeur de (9 + 4³) × 2 ?",
+    "image": null,
+    "answer": {
+      "value": 146
+    },
+    "solution_steps": [
+      "La parenthèse d'abord. À l'intérieur, la puissance passe avant l'addition : 4³ = 4 × 4 × 4 = 64, puis 9 + 64 = 73.",
+      "Le produit ensuite : 73 × 2 = 146.",
+      "Erreur à éviter : élever toute la parenthèse au cube, comme si l'on avait écrit (9 + 4)³ × 2 ; l'exposant ne porte que sur le 4. On trouverait 13³ × 2 = 2 197 × 2 = 4 394.",
+      "Autre erreur : lire 4³ comme 4 × 3 = 12, ce qui donne (9 + 12) × 2 = 42."
+    ],
+    "hint": "Dans la parenthèse, quel calcul fais-tu en premier ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : calculer la valeur numérique d'expressions contenant des puissances simples, additions, soustractions et produits."
+  },
+  {
     "id": "EX-B052-E-01",
     "skill_id": "B052",
     "level": "entrainement",
@@ -95,6 +137,68 @@
       "Piège : le carré d'une somme n'est pas la somme des carrés. (3 + 4)² veut dire (3 + 4) × (3 + 4)."
     ],
     "hint": "Calcule chaque membre séparément.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : calculer la valeur numérique d'expressions contenant des puissances simples, additions, soustractions et produits."
+  },
+  {
+    "id": "EX-B052-E-03",
+    "skill_id": "B052",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "De combien la valeur de (4 × 3)² dépasse-t-elle celle de 4 × 3² ?",
+    "image": null,
+    "answer": {
+      "value": 108
+    },
+    "solution_steps": [
+      "(4 × 3)² : la parenthèse d'abord, 4 × 3 = 12, puis 12² = 12 × 12 = 144.",
+      "4 × 3² : l'exposant ne porte que sur 3, 3² = 9, puis 4 × 9 = 36.",
+      "L'écart est 144 − 36 = 108 : (4 × 3)² dépasse 4 × 3² de **108**.",
+      "Erreur à éviter : croire que les deux écritures sont égales, et répondre 0. Le carré ne porte sur le produit que s'il y a des parenthèses."
+    ],
+    "hint": "Calcule chaque expression ; sur quoi porte le carré dans chacune ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : calculer la valeur numérique d'expressions contenant des puissances simples, additions, soustractions et produits."
+  },
+  {
+    "id": "EX-B052-E-04",
+    "skill_id": "B052",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Dans quel ordre effectue-t-on les calculs de 4 + (5 − 3)² × 2 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "4 + 5, puis − 3, puis le carré, puis × 2",
+        "misconception": "L'élève calcule de gauche à droite sans tenir compte des parenthèses : il trouverait (4 + 5 − 3)² × 2 = 72."
+      },
+      {
+        "key": "b",
+        "text": "5 − 3, puis × 2, puis le carré, puis + 4",
+        "misconception": "L'élève fait le produit avant la puissance : il trouverait (2 × 2)² + 4 = 20. Or le carré ne porte que sur la parenthèse."
+      },
+      {
+        "key": "c",
+        "text": "5 − 3, puis le carré, puis + 4, puis × 2",
+        "misconception": "L'élève fait la somme avant le produit : il trouverait (4 + 4) × 2 = 16."
+      },
+      {
+        "key": "d",
+        "text": "5 − 3, puis le carré, puis × 2, puis + 4"
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "D'abord la parenthèse : 5 − 3 = 2. Puis la puissance : 2² = 4.",
+      "Puis le produit : 4 × 2 = 8. Enfin la somme : 4 + 8 = 12.",
+      "L'ordre est : 5 − 3, puis le carré, puis × 2, puis + 4. La bonne réponse est d."
+    ],
+    "hint": "Sur quoi porte le carré ? Que faut-il donc calculer avant lui ?",
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 5e : calculer la valeur numérique d'expressions contenant des puissances simples, additions, soustractions et produits."
@@ -164,6 +268,55 @@
     ],
     "hint": "Combien de cubes dans une couche ? Combien de couches dans la boîte pleine ?",
     "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : calculer la valeur numérique d'expressions contenant des puissances simples, additions, soustractions et produits."
+  },
+  {
+    "id": "EX-B052-M-03",
+    "skill_id": "B052",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le club sciences du collège a un aquarium en forme de cube de 20 cm d'arête. Il achète un second aquarium en forme de cube, dont l'arête mesure 2 × 20 cm.\n\nCalcule d'abord le volume du second aquarium, en cm³. Combien de cm³ d'eau faut-il de plus pour remplir le second que pour remplir le premier ?",
+    "image": null,
+    "answer": {
+      "value": 56000,
+      "unit": "cm³",
+      "accepted": [
+        "56 000 cm³",
+        "56000 cm3",
+        "56 000 cm3",
+        "56 000 centimètres cubes"
+      ]
+    },
+    "solution_steps": [
+      "Le premier aquarium a pour volume 20³ = 20 × 20 × 20 = 8 000 cm³.",
+      "L'arête du second mesure 2 × 20 = 40 cm. Son volume est (2 × 20)³ = 40³ = 40 × 40 × 40 = 64 000 cm³ : le cube porte sur toute l'arête, donc sur le produit entre parenthèses.",
+      "Il faut de plus 64 000 − 8 000 = **56 000 cm³** d'eau.",
+      "Erreur à éviter : croire que le volume double, et calculer 2 × 20³ = 2 × 8 000 = 16 000 cm³ pour le second aquarium. On trouverait 16 000 − 8 000 = 8 000 cm³ de plus. Or (2 × 20)³ = 64 000, et non 16 000."
+    ],
+    "hint": "Le cube porte-t-il sur 20 seulement, ou sur toute l'arête du second aquarium ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, 5e : calculer la valeur numérique d'expressions contenant des puissances simples, additions, soustractions et produits."
+  },
+  {
+    "id": "EX-B052-M-04",
+    "skill_id": "B052",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Quel nombre entier positif faut-il écrire dans la case pour que □² + 3 × 4 = 61 ?",
+    "image": null,
+    "answer": {
+      "value": 7
+    },
+    "solution_steps": [
+      "Le produit 3 × 4 = 12 est ajouté au carré du nombre cherché : □² + 12 = 61.",
+      "Le carré du nombre cherché vaut donc 61 − 12 = 49.",
+      "49 = 7 × 7 = 7² : le nombre cherché est **7**. Vérification : 7² + 3 × 4 = 49 + 12 = 61.",
+      "Erreur à éviter : lire □² comme □ × 2 et chercher un nombre qui, multiplié par 2, donne 49."
+    ],
+    "hint": "Que vaut 3 × 4 ? Que doit alors valoir le carré du nombre ?",
+    "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 5e : calculer la valeur numérique d'expressions contenant des puissances simples, additions, soustractions et produits."
   }
