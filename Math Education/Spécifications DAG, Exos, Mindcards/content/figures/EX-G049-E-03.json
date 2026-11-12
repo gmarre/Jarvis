@@ -1,0 +1,95 @@
+{
+  "type": "geometrie",
+  "params": {
+    "colonnes": 12,
+    "lignes": 9,
+    "fond": "blanc",
+    "points": {
+      "A": [
+        1,
+        8
+      ],
+      "B": [
+        6.5,
+        8
+      ],
+      "C": [
+        11,
+        2
+      ],
+      "D": [
+        5.5,
+        2
+      ],
+      "O": [
+        6,
+        5
+      ],
+      "M": [
+        3.1,
+        8
+      ]
+    },
+    "etiquettes": {
+      "A": "bas",
+      "B": "bas",
+      "C": "haut",
+      "D": "haut",
+      "O": "haut_gauche",
+      "M": "bas",
+      "M'": "haut"
+    },
+    "elements": [
+      {
+        "polygone": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "segment": [
+          "A",
+          "C"
+        ],
+        "style": "pointille"
+      },
+      {
+        "segment": [
+          "B",
+          "D"
+        ],
+        "style": "pointille"
+      },
+      {
+        "image": [
+          "M"
+        ],
+        "par": {
+          "demi_tour": "O"
+        },
+        "noms": [
+          "M'"
+        ]
+      },
+      {
+        "segment": [
+          "M",
+          "M'"
+        ],
+        "couleur": "accent"
+      },
+      {
+        "longueur": [
+          "D",
+          "M'"
+        ],
+        "texte": "?",
+        "cherche": "3.8"
+      }
+    ],
+    "legende": "Figure pas en vraie grandeur"
+  },
+  "alt": "Parallélogramme ABCD de centre O, point M sur [AB] et son symétrique M' sur [CD]"
+}

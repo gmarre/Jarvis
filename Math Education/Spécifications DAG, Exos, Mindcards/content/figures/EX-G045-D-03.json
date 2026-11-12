@@ -1,0 +1,82 @@
+{
+  "type": "geometrie",
+  "params": {
+    "colonnes": 12,
+    "lignes": 10,
+    "fond": "blanc",
+    "points": {
+      "K": [
+        1,
+        2
+      ],
+      "L": [
+        4,
+        4.5
+      ],
+      "M": [
+        1,
+        6
+      ],
+      "O": [
+        6,
+        5
+      ]
+    },
+    "etiquettes": {
+      "K": "haut",
+      "L": "haut",
+      "M": "bas",
+      "O": "bas",
+      "K'": "bas",
+      "L'": "bas",
+      "M'": "haut"
+    },
+    "elements": [
+      {
+        "polygone": [
+          "K",
+          "L",
+          "M"
+        ]
+      },
+      {
+        "image": [
+          "K",
+          "L",
+          "M"
+        ],
+        "par": {
+          "demi_tour": "O"
+        },
+        "noms": [
+          "K'",
+          "L'",
+          "M'"
+        ],
+        "polygone": true,
+        "couleur": "accent"
+      },
+      {
+        "angle": [
+          "K",
+          "L",
+          "M"
+        ],
+        "nom": "49°",
+        "rayon_arc": 20
+      },
+      {
+        "angle": [
+          "K'",
+          "L'",
+          "M'"
+        ],
+        "nom": "?",
+        "rayon_arc": 20,
+        "cherche": 49
+      }
+    ],
+    "legende": "Figure pas en vraie grandeur"
+  },
+  "alt": "Triangle KLM, point O et triangle K'L'M', un angle marqué dans chacun"
+}

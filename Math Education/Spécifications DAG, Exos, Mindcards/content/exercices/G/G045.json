@@ -51,6 +51,80 @@
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Connaitre les propriétés du demi-tour. »"
   },
   {
+    "id": "EX-G045-D-03",
+    "skill_id": "G045",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le triangle K'L'M' est l'image du triangle KLM par le demi-tour de centre O. Combien mesure l'angle $\\widehat{K'L'M'}$, en degrés ?",
+    "image": "figures/EX-G045-D-03",
+    "answer": {
+      "value": 49,
+      "unit": "°",
+      "accepted": [
+        "49°",
+        "49 °",
+        "49 degrés",
+        "49 degré",
+        "49 degres",
+        "K'L'M' = 49°",
+        "K'L'M' = 49"
+      ]
+    },
+    "solution_steps": [
+      "L'angle $\\widehat{K'L'M'}$ est l'image de l'angle $\\widehat{KLM}$ par le demi-tour de centre O.",
+      "Un demi-tour conserve les angles : l'image d'un angle a la même mesure que lui.",
+      "L'angle $\\widehat{K'L'M'}$ mesure donc **49°**, sans mesurer sur la figure.",
+      "Erreur à éviter : croire que la figure ayant tourné d'un angle plat, l'angle devient $180 - 49 = 131$. Il ne change pas."
+    ],
+    "hint": "Que conserve un demi-tour ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Connaitre les propriétés du demi-tour. »"
+  },
+  {
+    "id": "EX-G045-D-04",
+    "skill_id": "G045",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "EFGH est un rectangle. Lequel de ces points est le centre de symétrie du rectangle ?",
+    "image": "figures/EX-G045-D-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le point K",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Le point L",
+        "misconception": "L est le milieu du côté [EH] : le demi-tour de centre L échange E et H, mais envoie F et G hors du rectangle."
+      },
+      {
+        "key": "c",
+        "text": "Le point M",
+        "misconception": "M est sur l'axe de symétrie horizontal du rectangle : l'élève confond axe de symétrie et centre de symétrie ; le demi-tour de centre M n'envoie pas E sur un sommet."
+      },
+      {
+        "key": "d",
+        "text": "Le point N",
+        "misconception": "N est le milieu du côté [EF] : l'élève pense qu'un milieu suffit, mais le demi-tour de centre N envoie H et G hors du rectangle."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Le centre de symétrie d'un rectangle est le point autour duquel le demi-tour ramène le rectangle sur lui-même : chaque sommet doit avoir pour image le sommet opposé.",
+      "Le symétrique de E doit être G : le centre est le milieu de la diagonale [EG]. De même, il est le milieu de [FH].",
+      "Ce point est l'intersection des deux diagonales, au milieu du rectangle : c'est **le point K**.",
+      "L et N sont des milieux de côtés, M est sur un axe de symétrie mais pas au milieu : le demi-tour de centre L, M ou N envoie au moins un sommet hors du rectangle (F pour L, E pour M, G pour N)."
+    ],
+    "hint": "Quel point doit être le milieu de [EG] et de [FH] ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Connaitre les propriétés du demi-tour. »"
+  },
+  {
     "id": "EX-G045-E-01",
     "skill_id": "G045",
     "level": "entrainement",
@@ -115,6 +189,58 @@
     ],
     "hint": "Imagine chaque figure après un demi-tour : laquelle ne retombe pas sur elle-même ?",
     "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Connaitre les propriétés du demi-tour. »"
+  },
+  {
+    "id": "EX-G045-E-03",
+    "skill_id": "G045",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le segment [A'B'] est l'image du segment [AB] par le demi-tour de centre O. M est le milieu de [AB], et AM = 2,45 cm. Combien mesure le segment [A'B'], en cm ?",
+    "image": "figures/EX-G045-E-03",
+    "answer": {
+      "value": 4.9,
+      "unit": "cm",
+      "accepted": [
+        "4,9 cm",
+        "4,9cm",
+        "4.9 cm",
+        "4,9 centimètres",
+        "4,9",
+        "A'B' = 4,9 cm",
+        "A'B' = 4,9",
+        "4,90"
+      ]
+    },
+    "solution_steps": [
+      "M est le milieu de [AB] : AB = 2 × AM = $2 \\times 2{,}45 = 4{,}9$, soit 4,9 cm.",
+      "Un demi-tour conserve les longueurs : A'B' = AB.",
+      "Le segment [A'B'] mesure **4,9 cm**.",
+      "Erreur à éviter : répondre 2,45 cm, c'est la longueur de la moitié du segment."
+    ],
+    "hint": "Calcule d'abord la longueur AB, puis pense à ce que le demi-tour fait aux longueurs.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Connaitre les propriétés du demi-tour. »"
+  },
+  {
+    "id": "EX-G045-E-04",
+    "skill_id": "G045",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Les points E, F et G sont alignés dans cet ordre, avec EF = 2,4 cm et FG = 3,1 cm. Le demi-tour de centre O les transforme en E', F' et G'. Vrai ou faux : E'G' = 5,5 cm.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "F est entre E et G sur une même droite : EG = EF + FG = $2{,}4 + 3{,}1 = 5{,}5$, soit 5,5 cm.",
+      "Un demi-tour conserve l'alignement et les longueurs : E', F' et G' sont alignés, F' entre E' et G', et E'G' = EG.",
+      "Donc E'G' = 5,5 cm : c'est **vrai**."
+    ],
+    "hint": "Calcule d'abord EG. Que devient une longueur par un demi-tour ?",
+    "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Connaitre les propriétés du demi-tour. »"
   },
@@ -187,6 +313,79 @@
     ],
     "hint": "Revois les propriétés du demi-tour : longueurs, angles, alignement, direction des droites.",
     "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Connaitre les propriétés du demi-tour. »"
+  },
+  {
+    "id": "EX-G045-M-03",
+    "skill_id": "G045",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Sur la vitre de sa chambre, Léo colle une gommette ronde de rayon 1,2 cm et de centre P. Il dessine l'image de cette gommette par le demi-tour de centre O, avec OP = 4,5 cm, et y colle une seconde gommette qui la recouvre exactement. Le long de la droite (PP'), quelle longueur de vitre reste visible entre les deux gommettes, en cm ?",
+    "image": "figures/EX-G045-M-03",
+    "answer": {
+      "value": 6.6,
+      "unit": "cm",
+      "accepted": [
+        "6,6 cm",
+        "6,6cm",
+        "6.6 cm",
+        "6,6 centimètres",
+        "6,6",
+        "6,60"
+      ]
+    },
+    "solution_steps": [
+      "P' est le symétrique de P par rapport à O : O est le milieu de [PP'], donc PP' = $2 \\times 4{,}5 = 9$, soit 9 cm.",
+      "L'image d'un cercle par un demi-tour est un cercle de même rayon : la seconde gommette a un rayon de 1,2 cm, comme la première.",
+      "Entre les deux centres, chaque gommette recouvre un rayon : la vitre visible mesure $9 - 1{,}2 - 1{,}2 = 6{,}6$, soit **6,6 cm**.",
+      "Erreur à éviter : oublier la seconde gommette, ou croire que son rayon change, et trouver $9 - 1{,}2 = 7{,}8$."
+    ],
+    "hint": "Calcule d'abord la distance entre les deux centres, puis le rayon de la seconde gommette.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Connaitre les propriétés du demi-tour. »"
+  },
+  {
+    "id": "EX-G045-M-04",
+    "skill_id": "G045",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "La figure est formée de deux cercles de centres P et Q, qui ont tous les deux un rayon de 2,3 cm. Lequel de ces points est un centre de symétrie de toute la figure ?",
+    "image": "figures/EX-G045-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le point P",
+        "misconception": "Le demi-tour de centre P ramène le premier cercle sur lui-même, mais il envoie le second cercle loin de la figure."
+      },
+      {
+        "key": "b",
+        "text": "Le point S",
+        "misconception": "S est sur l'axe de symétrie qui sépare les deux cercles : l'élève confond axe et centre ; le demi-tour de centre S envoie les cercles au-dessus de la figure."
+      },
+      {
+        "key": "c",
+        "text": "Le point R",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Le point Q",
+        "misconception": "Comme pour P : le demi-tour de centre Q ne ramène que le cercle de centre Q sur lui-même."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Pour que la figure soit ramenée sur elle-même par un demi-tour, il faut que l'image de chaque cercle soit l'un des deux cercles.",
+      "L'image d'un cercle par un demi-tour est un cercle de même rayon, dont le centre est l'image du centre : il faut un centre de demi-tour qui échange P et Q.",
+      "Ce centre est le milieu du segment [PQ] : le codage montre que c'est R. Les deux cercles ayant le même rayon, le cercle de centre P a pour image le cercle de centre Q, et inversement.",
+      "La figure a pour centre de symétrie **le point R**."
+    ],
+    "hint": "Quel demi-tour envoie le cercle de centre P sur l'autre cercle ? Que devient le centre d'un cercle ?",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Connaitre les propriétés du demi-tour. »"
   }

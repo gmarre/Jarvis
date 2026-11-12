@@ -72,6 +72,68 @@
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre la somme des angles d'un triangle et savoir la démontrer. »"
   },
   {
+    "id": "EX-G051-D-03",
+    "skill_id": "G051",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "La droite (d) passe par K et elle est parallèle à (LM). Pour prouver que la somme des angles du triangle vaut 180°, on cherche un angle de sommet K qui a la même mesure que $\\widehat{KML}$. Lequel ?",
+    "image": "figures/EX-G051-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\widehat{QKM}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$\\widehat{PKL}$",
+        "misconception": "$\\widehat{PKL}$ est alterne-interne avec $\\widehat{KLM}$, pour la sécante (KL) : il a la même mesure que l'angle en L, pas que l'angle en M."
+      },
+      {
+        "key": "c",
+        "text": "$\\widehat{LKM}$",
+        "misconception": "$\\widehat{LKM}$ est l'angle du triangle en K : il n'a aucune raison d'avoir la même mesure que l'angle en M."
+      },
+      {
+        "key": "d",
+        "text": "$\\widehat{PKM}$",
+        "misconception": "$\\widehat{PKM}$ forme un angle plat avec $\\widehat{QKM}$ : il est supplémentaire de l'angle en M."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Les droites (d) et (LM) sont parallèles, coupées par la sécante (KM).",
+      "$\\widehat{KML}$ a son sommet M sur (LM), et s'ouvre vers L. L'angle de sommet K, entre les deux parallèles, de l'autre côté de (KM), est $\\widehat{QKM}$ : ils sont alternes-internes.",
+      "Avec des parallèles, deux angles alternes-internes ont la même mesure : c'est **$\\widehat{QKM}$**."
+    ],
+    "hint": "Quelle sécante passe par K et par M ? Cherche l'angle alterne-interne de $\\widehat{KML}$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre la somme des angles d'un triangle et savoir la démontrer. »"
+  },
+  {
+    "id": "EX-G051-D-04",
+    "skill_id": "G051",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Le triangle EFG est codé sur la figure. Vrai ou faux : $\\widehat{FEG} + \\widehat{EFG} = 120°$.",
+    "image": "figures/EX-G051-D-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le codage indique trois côtés de même longueur : le triangle EFG est équilatéral.",
+      "Ses trois angles ont la même mesure, et leur somme vaut 180° : chacun mesure $180 \\div 3 = 60$, soit 60°.",
+      "$60 + 60 = 120$ : la somme des deux angles vaut 120°, c'est **vrai**."
+    ],
+    "hint": "Que dit le codage sur la nature du triangle ? Combien mesure chacun de ses angles ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles, Automatismes : « Reconnaitre un triangle isocèle, équilatéral ou rectangle à partir d'un schéma codé. »"
+  },
+  {
     "id": "EX-G051-E-01",
     "skill_id": "G051",
     "level": "entrainement",
@@ -145,6 +207,79 @@
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre la somme des angles d'un triangle et savoir la démontrer. »"
   },
   {
+    "id": "EX-G051-E-03",
+    "skill_id": "G051",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le triangle ABC est rectangle en A, et D est le point de [BC] tel que BD = BA. L'angle $\\widehat{ABC}$ mesure 52°. Combien mesure l'angle $\\widehat{DAC}$, en degrés ?",
+    "image": "figures/EX-G051-E-03",
+    "answer": {
+      "value": 26,
+      "unit": "°",
+      "accepted": [
+        "26°",
+        "26 °",
+        "26 degrés",
+        "26 degré",
+        "26 degres",
+        "DAC = 26°",
+        "DAC = 26"
+      ]
+    },
+    "solution_steps": [
+      "BD = BA : le triangle ABD est isocèle en B, d'angle principal $\\widehat{ABD}$ = 52°.",
+      "Ses deux angles à la base sont égaux : $\\widehat{BAD}$ mesure $(180 - 52) \\div 2 = 64$, soit 64°.",
+      "L'angle $\\widehat{BAC}$ est droit : $\\widehat{DAC}$ mesure $90 - 64 = 26$, soit **26°**.",
+      "Erreur à éviter : répondre 64°, la mesure de $\\widehat{BAD}$ ; ou partager 180° en deux sans retirer l'angle principal : on trouverait $\\widehat{BAD}$ = 90°, et un angle $\\widehat{DAC}$ nul, impossible."
+    ],
+    "hint": "Regarde d'abord le triangle ABD : que dit le codage ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre la somme des angles d'un triangle et savoir la démontrer. »"
+  },
+  {
+    "id": "EX-G051-E-04",
+    "skill_id": "G051",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Dans un triangle rectangle, les deux angles aigus mesurent 90° à eux deux. Quelle phrase le justifie ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Les deux angles aigus sont égaux, et 45 + 45 = 90.",
+        "misconception": "C'est vrai seulement pour un triangle rectangle isocèle ; les angles aigus d'un triangle rectangle peuvent mesurer 30° et 60°."
+      },
+      {
+        "key": "b",
+        "text": "La somme des trois angles vaut 180°, et l'angle droit en prend 90°.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "La somme des deux angles aigus vaut 90°, car ils forment ensemble l'angle droit.",
+        "misconception": "Les deux angles aigus sont aux deux autres sommets du triangle : ils n'ont pas le même sommet, ils ne forment pas ensemble l'angle droit."
+      },
+      {
+        "key": "d",
+        "text": "Au rapporteur, on trouve 90° pour leur somme dans plusieurs triangles.",
+        "misconception": "Des mesures sur quelques dessins ne valent que pour eux, et elles sont imprécises : elles ne prouvent rien pour tous les triangles rectangles."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Dans tout triangle, la somme des trois angles vaut 180°.",
+      "Dans un triangle rectangle, l'un des trois angles est droit et mesure 90° : les deux autres font $180 - 90 = 90$ à eux deux.",
+      "La phrase qui le justifie est donc **« La somme des trois angles vaut 180°, et l'angle droit en prend 90° »** : elle vaut pour tous les triangles rectangles. Les deux angles aigus ne sont pas forcément égaux, ils n'ont pas le même sommet, et des mesures ne prouvent rien."
+    ],
+    "hint": "Une justification doit valoir pour tous les triangles rectangles, sans mesurer : laquelle s'appuie sur une propriété de tous les triangles ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles, Automatismes : « Reconnaitre un triangle isocèle, équilatéral ou rectangle à partir d'un schéma codé. »"
+  },
+  {
     "id": "EX-G051-M-01",
     "skill_id": "G051",
     "level": "maitrise",
@@ -192,6 +327,81 @@
     ],
     "hint": "Calcule la somme des deux angles à la base, puis compare-la à 180°.",
     "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre la somme des angles d'un triangle et savoir la démontrer. »"
+  },
+  {
+    "id": "EX-G051-M-03",
+    "skill_id": "G051",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour la fête du collège, Eva découpe un fanion en forme de triangle isocèle ABC, avec AB = AC et un angle principal $\\widehat{BAC}$ de 36°. Elle place sur le côté [AC] le point D tel que BD = BC, puis coupe le fanion le long de [BD]. Combien mesure l'angle $\\widehat{ADB}$ du morceau ABD, en degrés ?",
+    "image": null,
+    "answer": {
+      "value": 108,
+      "unit": "°",
+      "accepted": [
+        "108°",
+        "108 °",
+        "108 degrés",
+        "108 degré",
+        "108 degres",
+        "ADB = 108°",
+        "ADB = 108",
+        "cent huit degrés"
+      ]
+    },
+    "solution_steps": [
+      "ABC est isocèle en A : ses angles à la base mesurent chacun $(180 - 36) \\div 2 = 72$, donc $\\widehat{ACB}$ mesure 72°.",
+      "BD = BC : le triangle BCD est isocèle en B. Ses angles à la base, en C et en D, sont égaux : $\\widehat{BDC}$ mesure donc 72°.",
+      "D est sur [AC] : les angles $\\widehat{ADB}$ et $\\widehat{BDC}$ forment un angle plat. $\\widehat{ADB}$ mesure $180 - 72 = 108$, soit **108°**.",
+      "Erreur à éviter : répondre 72°, la mesure de l'angle voisin $\\widehat{BDC}$ ; ou croire que les angles égaux du triangle BCD sont en B et en C : on trouverait $\\widehat{BDC}$ = $180 - 72 - 72 = 36$°, puis $\\widehat{ADB}$ = 144°."
+    ],
+    "hint": "Commence par les angles à la base du fanion, puis regarde le triangle BCD : quels côtés sont égaux ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre la somme des angles d'un triangle et savoir la démontrer. »"
+  },
+  {
+    "id": "EX-G051-M-04",
+    "skill_id": "G051",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Un triangle isocèle a un angle de 48°. Que peuvent mesurer ses deux autres angles ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "66° et 66° seulement",
+        "misconception": "L'élève suppose que l'angle donné est l'angle principal ; il peut aussi être un angle à la base."
+      },
+      {
+        "key": "b",
+        "text": "48° et 84° seulement",
+        "misconception": "L'élève suppose que l'angle donné est un angle à la base ; il peut aussi être l'angle principal."
+      },
+      {
+        "key": "c",
+        "text": "66° et 66°, ou bien 48° et 84°",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "66° et 66°, ou bien 48° et 48°",
+        "misconception": "Trois angles de 48° feraient $3 \\times 48 = 144$, et non 180° : si 48° est un angle à la base, l'angle principal mesure 84°."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On ne sait pas si l'angle de 48° est l'angle principal ou un angle à la base : il faut essayer les deux cas.",
+      "Si c'est l'angle principal : chaque angle à la base mesure $(180 - 48) \\div 2 = 66$, soit 66°.",
+      "Si c'est un angle à la base : l'autre angle à la base mesure 48° lui aussi, et l'angle principal $180 - 2 \\times 48 = 84$, soit 84°.",
+      "Les deux autres angles mesurent **66° et 66°, ou bien 48° et 84°**."
+    ],
+    "hint": "L'angle de 48° peut être à deux places différentes dans un triangle isocèle.",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Triangles, Objectifs d'apprentissage : « Connaitre la somme des angles d'un triangle et savoir la démontrer. »"
   }

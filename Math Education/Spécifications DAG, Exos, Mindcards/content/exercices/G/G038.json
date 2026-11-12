@@ -71,6 +71,65 @@
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Définir le demi-tour, ou symétrie centrale. »"
   },
   {
+    "id": "EX-G038-D-03",
+    "skill_id": "G038",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sur le quadrillage, quel segment est le symétrique du segment [EF] par rapport au point O ?",
+    "image": "figures/EX-G038-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le segment [GH]",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Le segment [KL]",
+        "misconception": "[KL] est le reflet de [EF] dans un miroir posé le long de la droite verticale qui passe par O : c'est une symétrie axiale. Le demi-tour échange aussi le haut et le bas."
+      },
+      {
+        "key": "c",
+        "text": "Le segment [MN]",
+        "misconception": "[MN] est le reflet de [EF] par rapport à la droite horizontale qui passe par O : seul le haut et le bas sont échangés, pas la gauche et la droite."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Le symétrique d'un segment par rapport à O est le segment qui joint les symétriques de ses deux extrémités.",
+      "De E à O : 5 carreaux vers la droite et 4 carreaux vers le bas. On refait ce trajet à partir de O : on arrive en G.",
+      "De F à O : 2 carreaux vers la droite et 3 carreaux vers le bas. On refait ce trajet à partir de O : on arrive en H.",
+      "Le symétrique de [EF] est donc **le segment [GH]**. Les segments [KL] et [MN] sont des images « en miroir » par rapport à une droite qui passe par O."
+    ],
+    "hint": "Cherche le symétrique de E, puis celui de F, en comptant les carreaux jusqu'à O.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Définir le demi-tour, ou symétrie centrale. »"
+  },
+  {
+    "id": "EX-G038-D-04",
+    "skill_id": "G038",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Le point A' est le symétrique du point A par rapport au point O. Vrai ou faux : A est le symétrique de A' par rapport au point O.",
+    "image": "figures/EX-G038-D-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "A' est le symétrique de A par rapport à O : O est le milieu du segment [AA']. A, O et A' sont alignés, O est entre A et A', et OA' = OA.",
+      "Le segment [A'A] est le même segment que [AA'] : O est aussi le milieu du segment qui joint A' à A.",
+      "Le point dont O est le milieu du segment qui le joint à A' est donc A : A est le symétrique de A' par rapport à O. C'est **vrai**.",
+      "Le demi-tour de centre O échange A et A' : chacun des deux points est l'image de l'autre."
+    ],
+    "hint": "Écris ce que veut dire « A' est le symétrique de A par rapport à O », puis relis-le en partant de A'.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Définir le demi-tour, ou symétrie centrale. »"
+  },
+  {
     "id": "EX-G038-E-01",
     "skill_id": "G038",
     "level": "entrainement",
@@ -135,6 +194,59 @@
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Définir le demi-tour, ou symétrie centrale. »"
   },
   {
+    "id": "EX-G038-E-03",
+    "skill_id": "G038",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "A' est le symétrique de A par rapport au point O, et le point B est sur le segment [OA']. Combien mesure le segment [BA'], en cm ?",
+    "image": "figures/EX-G038-E-03",
+    "answer": {
+      "value": 0.9,
+      "unit": "cm",
+      "accepted": [
+        "0,9 cm",
+        "0,9cm",
+        "0.9 cm",
+        "0,9 centimètres",
+        "0,9",
+        "BA' = 0,9 cm",
+        "BA' = 0,9",
+        "0,90"
+      ]
+    },
+    "solution_steps": [
+      "O est le milieu du segment [AA'] : OA' = OA = 2,8 cm.",
+      "B est sur le segment [OA'], à 1,9 cm de O : BA' = OA' − OB.",
+      "$2{,}8 - 1{,}9 = 0{,}9$ : le segment [BA'] mesure **0,9 cm**.",
+      "Erreur à éviter : ajouter les deux longueurs ($2{,}8 + 1{,}9 = 4{,}7$), c'est la longueur AB, pas BA'."
+    ],
+    "hint": "Commence par la longueur OA' : que représente O pour le segment [AA'] ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Définir le demi-tour, ou symétrie centrale. »"
+  },
+  {
+    "id": "EX-G038-E-04",
+    "skill_id": "G038",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Sur la figure, OA = OB = 3,6 cm, et l'angle $\\widehat{AOB}$ mesure 171°. Vrai ou faux : B est le symétrique de A par rapport au point O.",
+    "image": "figures/EX-G038-E-04",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Pour que B soit le symétrique de A par rapport à O, il faut que O soit le milieu du segment [AB] : OA = OB, **et** A, O, B alignés, O entre les deux.",
+      "OA = OB = 3,6 cm : la première condition est remplie.",
+      "Si A, O et B étaient alignés avec O entre A et B, l'angle $\\widehat{AOB}$ serait un angle plat, de 180°. Il mesure 171° : les trois points ne sont pas alignés.",
+      "C'est **faux**. Sur le dessin, l'écart de 9° se voit à peine : ce sont les mesures données qui tranchent, pas l'œil."
+    ],
+    "hint": "Si B était le symétrique de A, combien mesurerait l'angle $\\widehat{AOB}$ ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Définir le demi-tour, ou symétrie centrale. »"
+  },
+  {
     "id": "EX-G038-M-01",
     "skill_id": "G038",
     "level": "maitrise",
@@ -192,6 +304,79 @@
     ],
     "hint": "Fais un schéma à main levée : place A, O et A', puis B. De quel segment A' est-il le milieu ?",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Définir le demi-tour, ou symétrie centrale. »"
+  },
+  {
+    "id": "EX-G038-M-03",
+    "skill_id": "G038",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Dans le jeu de société inventé par Malo, un pion qui saute par-dessus un autre pion arrive sur son symétrique par rapport à ce pion. Le pion P saute d'abord par-dessus le pion O. Puis, de la case où il est arrivé, il saute par-dessus le pion Q. Sur quelle case, R, S, T ou U, le pion P termine-t-il ?",
+    "image": "figures/EX-G038-M-03",
+    "answer": {
+      "value": "S",
+      "accepted": [
+        "la case S",
+        "case S",
+        "sur la case S",
+        "c'est S",
+        "c'est la case S",
+        "en S",
+        "le point S",
+        "point S"
+      ]
+    },
+    "solution_steps": [
+      "Premier saut : de P à O, on avance de 2 carreaux vers la droite et de 2 carreaux vers le haut. On refait ce trajet à partir de O : le pion arrive en R.",
+      "Second saut, à partir de R : de R à Q, on avance de 1 carreau vers la droite et de 1 carreau vers le bas. On refait ce trajet à partir de Q : le pion arrive en S.",
+      "Le pion termine sur **la case S**.",
+      "R est la case d'arrivée après un seul saut ; T serait le symétrique de P par rapport à Q (le second saut fait depuis P, et non depuis R) ; U est le reflet de R dans un miroir vertical passant par Q."
+    ],
+    "hint": "Fais un saut à la fois : le second saut part de la case où le premier s'est arrêté.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Définir le demi-tour, ou symétrie centrale. »"
+  },
+  {
+    "id": "EX-G038-M-04",
+    "skill_id": "G038",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Un demi-tour, dont le centre n'est pas marqué, transforme le point A en A'. Quel point est l'image de B par ce même demi-tour ?",
+    "image": "figures/EX-G038-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le point S",
+        "misconception": "S est le reflet de B par rapport à la droite verticale qui passe par le centre : la gauche et la droite sont échangées, mais pas le haut et le bas."
+      },
+      {
+        "key": "b",
+        "text": "Le point T",
+        "misconception": "T est le reflet de B par rapport à la droite horizontale qui passe par le centre : seuls le haut et le bas sont échangés."
+      },
+      {
+        "key": "c",
+        "text": "Le point U",
+        "misconception": "U s'obtient en faisant faire à B le trajet de A jusqu'au centre (3 à droite, 2 en bas) : ce trajet n'est pas celui de B, qui doit aller jusqu'au centre puis refaire le même chemin."
+      },
+      {
+        "key": "d",
+        "text": "Le point R",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le centre du demi-tour est le milieu du segment [AA'] : de A à A', il y a 6 carreaux vers la droite et 4 vers le bas ; la moitié du trajet, 3 carreaux vers la droite et 2 vers le bas, mène au centre.",
+      "De B au centre : 2 carreaux vers la droite et 2 carreaux vers le haut.",
+      "On refait ce trajet à partir du centre : 2 carreaux vers la droite et 2 vers le haut. On arrive sur **le point R**."
+    ],
+    "hint": "Trouve d'abord le centre du demi-tour : quel point est au milieu du trajet de A à A' ?",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, classe de 5e, Espace et géométrie, Transformations, Objectifs d'apprentissage : « Définir le demi-tour, ou symétrie centrale. »"
   }
