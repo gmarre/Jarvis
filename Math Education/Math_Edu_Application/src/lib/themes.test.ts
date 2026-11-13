@@ -96,9 +96,9 @@ describe('styles/themes.css', () => {
     it(`${id} : chaque domaine, lycee compris, a sa couleur, visible sur le fond (3 au moins pour le lycee)`, () => {
       const p = palettes[id]
       for (const d of LETTRES_DOMAINES) expect(p[`domaine-${d}`], `domaine-${d}`).toBeDefined()
-      // Seules les cinq couleurs du lycee (L0b) sont tenues a 3 : celles du
+      // Seules les couleurs du lycee (L0b) et de Q (A12) sont tenues a 3 : celles du
       // college, choisies avant, descendent a 2,2 en Vif et colore sur blanc.
-      for (const d of ['H', 'I', 'M', 'N', 'O']) {
+      for (const d of ['H', 'I', 'M', 'N', 'O', 'Q']) {
         expect(contraste(p[`domaine-${d}`], p.surface), `domaine-${d}`).toBeGreaterThanOrEqual(3)
       }
     })
@@ -129,8 +129,8 @@ describe('themeDe', () => {
 })
 
 describe('lib/domaines.ts', () => {
-  it('range les seize domaines dans les deux ordres, sans doublon', () => {
-    expect(new Set(ORDRE_LISTE).size).toBe(16)
+  it('range les dix-sept domaines dans les deux ordres, sans doublon', () => {
+    expect(new Set(ORDRE_LISTE).size).toBe(17)
     expect([...ORDRE_DISQUE].sort()).toEqual([...ORDRE_LISTE].sort())
   })
 })

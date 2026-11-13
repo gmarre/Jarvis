@@ -33,19 +33,19 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^SX-[A-P][0-9]{3}-[0-9]{2}$",
+          "pattern": "^SX-[A-Q][0-9]{3}-[0-9]{2}$",
           "description": "SX - competence porteuse - numero. Ex. SX-C012-01."
         },
         "skill_id": {
           "type": "string",
-          "pattern": "^[A-P][0-9]{3}$",
+          "pattern": "^[A-Q][0-9]{3}$",
           "description": "Competence porteuse : celle dont le super exercice est l'epreuve finale."
         },
         "skill_ids": {
           "type": "array",
           "minItems": 2,
           "uniqueItems": true,
-          "items": { "type": "string", "pattern": "^[A-P][0-9]{3}$" },
+          "items": { "type": "string", "pattern": "^[A-Q][0-9]{3}$" },
           "description": "Toutes les competences mobilisees, porteuse comprise, toutes dans sa chaine de prerequis ou elle-meme."
         },
         "school_level": { "type": "string" },
@@ -83,7 +83,7 @@
         "key": { "type": "string", "pattern": "^q[1-6]$" },
         "skill_id": {
           "type": "string",
-          "pattern": "^[A-P][0-9]{3}$",
+          "pattern": "^[A-Q][0-9]{3}$",
           "description": "Competence que cette question evalue (une de skill_ids)."
         },
         "statement": { "type": "string", "minLength": 1, "maxLength": 400 },

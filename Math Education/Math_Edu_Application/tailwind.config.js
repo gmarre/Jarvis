@@ -106,7 +106,7 @@ export default {
 
         // Graphe v2 (sprint C7) : une couleur par domaine, l'orange des
         // racines, la terre et le ciel de l'arbre.
-        domaine: Object.fromEntries(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'J', 'K', 'L', 'P'].map((d) => [d, v(`domaine-${d}`)])),
+        domaine: Object.fromEntries(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'J', 'K', 'L', 'P', 'Q'].map((d) => [d, v(`domaine-${d}`)])),
         racine: {
           50: v('racine-50'),
           DEFAULT: v('racine'),

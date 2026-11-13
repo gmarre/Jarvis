@@ -30,7 +30,7 @@ const CORS = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
 
-const ID_SUPER = /^SX-[A-P][0-9]{3}-[0-9]{2}$/
+const ID_SUPER = /^SX-[A-Q][0-9]{3}-[0-9]{2}$/
 /** Aucune reponse legitime n'approche cette longueur. */
 const LONGUEUR_MAX = 200
 

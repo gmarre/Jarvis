@@ -124,7 +124,7 @@ test('eleve : mon graphe, trois dessins et une competence touchee', async ({ pag
   await noeud.dispatchEvent('pointerup', { pointerId: 1, clientX: 0, clientY: 0 })
   const libelle = await noeud.locator('title').textContent()
   await expect(page.getByRole('complementary').getByRole('heading', { name: libelle })).toBeVisible()
-  expect(touche).toMatch(/^[A-P][0-9]{3}$/)
+  expect(touche).toMatch(/^[A-Q][0-9]{3}$/)
 })
 
 test('eleve : recherche, filtres des cartes et fiche a imprimer', async ({ page }) => {

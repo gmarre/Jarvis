@@ -65,9 +65,9 @@ const CORS = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
 
-const ID_EXERCICE = /^EX-[A-P][0-9]{3}-[DEM]-[0-9]{2}$/
+const ID_EXERCICE = /^EX-[A-Q][0-9]{3}-[DEM]-[0-9]{2}$/
 /** Question d'un super exercice (migration 0016) : « SX-C012-01#q2 ». */
-const ID_QUESTION_SUPER = /^(SX-[A-P][0-9]{3}-[0-9]{2})#(q[1-6])$/
+const ID_QUESTION_SUPER = /^(SX-[A-Q][0-9]{3}-[0-9]{2})#(q[1-6])$/
 /** Aucune reponse legitime n'approche cette longueur. */
 const LONGUEUR_MAX = 200
 
