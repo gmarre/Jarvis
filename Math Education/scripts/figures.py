@@ -4941,7 +4941,10 @@ def _scratch_alt(scripts: list, titres: list, numeros: bool) -> str:
         if len(scripts) > 1 or titre:
             lignes.append(f"{titre or f'Script {i + 1}'} :")
         pile(s, 1 if (len(scripts) > 1 or titre) else 0)
-    return "\n".join(lignes)
+    # Un nombre negatif s'ecrit avec le signe moins (lu « moins 2 »), pas avec le
+    # trait d'union que Scratch affiche (lu « tiret 2 ») ; une soustraction
+    # « a - 2 » garde son espace et n'est pas touchee (relecteur du lot C de Q).
+    return re.sub(r"(?<![\w)])-(?=\d)", "−", "\n".join(lignes))
 
 
 def _scratch(p: dict) -> tuple[str, str]:

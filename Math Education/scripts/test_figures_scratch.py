@@ -168,6 +168,13 @@ class TexteAlternatif(unittest.TestCase):
         self.assertEqual(len(re.findall(r"<title>", svg)), 1)
         self.assertIn("<title>Programme du lutin : la variable n vaut 3 a la fin. Chemin C:\\x</title>", svg)
         self.assertNotIn("quand le drapeau vert est cliqué", svg.split("</title>")[0])
+    def test_nombre_negatif_lu_moins(self):
+        svg = figures.rendre({"type": "scratch", "params": {"scripts": [{"blocs": [
+            {"cat": "variables", "texte": "mettre [x v] à (-2)"},
+            {"cat": "variables", "texte": "mettre [y v] à ((x) - (3))"}]}]}})
+        titre = svg.split("</title>")[0]
+        self.assertIn("−2", titre)
+        self.assertNotIn("-2", titre)
 
 if __name__ == "__main__":
     unittest.main()
