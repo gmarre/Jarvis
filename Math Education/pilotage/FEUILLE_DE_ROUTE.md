@@ -10,7 +10,7 @@ Chaque étape suit le circuit du skill `etape-contenu`. Le DAG v1 (`skills_dag.j
 
 Bloc A clos le 25 octobre 2026 (CP à 3e). Reprises éventuelles après la recette de Marius (`RECETTE.md`), par le même circuit.
 
-**Arbitrages à reconduire à chaque étape :** algorithmique et programmation (Scratch) hors évaluation, sauf un nœud de lecture si le programme l'impose ; seuil de maîtrise `{3, 4}` ; 6 exercices par compétence.
+**Arbitrages à reconduire à chaque étape :** algorithmique et programmation (Scratch) : domaine Q, petit (11 compétences), en lecture et complétion seulement, sans écriture libre de programme (13/11/2026) ; seuil de maîtrise `{3, 4}` ; 6 exercices par compétence, 12 au collège depuis A10.
 
 ---
 
