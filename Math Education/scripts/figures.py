@@ -5097,7 +5097,12 @@ def rendre(spec: dict) -> str:
     svg, alt_auto = GENERATEURS[t](params)
     alt = spec.get("alt")
     if alt:
-        svg = re.sub(r"<title>.*?</title>", f"<title>{_echapper(str(alt))}</title>", svg, count=1)
+        # re.S : le titre automatique d'un programme `scratch` tient sur plusieurs
+        # lignes, et sans lui le texte alternatif pose a la main n'etait jamais
+        # applique (constate au lot C du domaine Q). La fonction de remplacement
+        # evite qu'un antislash du texte soit lu comme une reference de groupe.
+        titre = f"<title>{_echapper(str(alt))}</title>"
+        svg = re.sub(r"<title>.*?</title>", lambda _m: titre, svg, count=1, flags=re.S)
     return svg
 
 

@@ -157,5 +157,17 @@ class TexteAlternatif(unittest.TestCase):
         self.assertIn("<title>Programme Scratch.\nquand le drapeau vert est cliqué.", svg)
 
 
+
+class TexteAlternatif(unittest.TestCase):
+    def test_alt_pose_a_la_main_remplace_le_titre_sur_plusieurs_lignes(self):
+        # Le titre automatique d'un programme tient sur plusieurs lignes.
+        spec = {"type": "scratch", "alt": "Programme du lutin : la variable n vaut 3 a la fin. Chemin C:\\x",
+                "params": {"scripts": [{"blocs": [{"cat": "evenement", "texte": "quand [drapeau] est cliqué"},
+                                                   {"cat": "variables", "texte": "mettre [n v] à (3)"}]}]}}
+        svg = figures.rendre(spec)
+        self.assertEqual(len(re.findall(r"<title>", svg)), 1)
+        self.assertIn("<title>Programme du lutin : la variable n vaut 3 a la fin. Chemin C:\\x</title>", svg)
+        self.assertNotIn("quand le drapeau vert est cliqué", svg.split("</title>")[0])
+
 if __name__ == "__main__":
     unittest.main()
