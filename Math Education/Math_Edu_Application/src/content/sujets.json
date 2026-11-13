@@ -1,9 +1,1097 @@
 {
   "metadata": {
     "version": "1",
-    "total_sujets": 14
+    "total_sujets": 16
   },
   "sujets": [
+    {
+      "id": "DB-3E-EJ-01",
+      "examen": "devoir",
+      "serie": "EJ",
+      "nature": "type",
+      "review_status": "relu_agent",
+      "school_level": "3e",
+      "titre": "Devoir blanc de 3e : proportionnalité et fonctions",
+      "duree_min": 55,
+      "calculatrice": true,
+      "parties": null,
+      "total_points": 20,
+      "consignes": "Devoir surveillé d'une heure en classe, calculatrice autorisée. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+      "source": {
+        "reference": null,
+        "auteur": "Racine",
+        "statut_droits": "original",
+        "reprise": "inspiree",
+        "modifications": [
+          "Devoir original écrit par Racine"
+        ],
+        "url_publique": null
+      },
+      "inspire_de": null,
+      "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Troisième : « Traduire une augmentation ou une diminution en pourcentages. » ; « Relier la représentation graphique d'une situation de proportionnalité avec le théorème de Thalès. » ; « Définir et connaitre le vocabulaire : image, antécédents. » ; « Résoudre graphiquement des équations et des inéquations linéaires. » ; « Déterminer graphiquement les coefficients d'une fonction affine. » ; « Représenter la fonction carré. »",
+      "notions_hors_dag": [],
+      "exercices": [
+        {
+          "key": "ex1",
+          "titre": "Exercice 1 : formule et tableau de valeurs",
+          "points": 4,
+          "images": [],
+          "contexte": "On considère la fonction $f$ définie par $f(x) = x^2 - 4x + 1$. Voici un tableau de valeurs de $f$ :\n\n$\\begin{array}{|c|c|c|c|c|c|}\\hline x & -1 & 0 & 1 & 2 & 3 \\\\ \\hline f(x) & 6 & 1 & -2 & -3 & -2 \\\\ \\hline\\end{array}$",
+          "questions": [
+            {
+              "key": "1",
+              "enonce": "D'après le tableau, quels sont les antécédents de −2 par $f$ ?",
+              "points": 2,
+              "skill_ids": [
+                "J001"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e1q1",
+                  "skill_id": "J001",
+                  "statement": "Antécédents de −2 par f lus dans le tableau, séparés par un point-virgule.",
+                  "type": "texte",
+                  "answer": {
+                    "value": "1 ; 3",
+                    "forme": "solutions"
+                  },
+                  "points": 2,
+                  "solution_steps": [
+                    "Un antécédent de −2 est un nombre x dont l'image f(x) vaut −2 : on cherche −2 dans la ligne des f(x).",
+                    "−2 apparaît deux fois, sous x = 1 et sous x = 3 : f(1) = −2 et f(3) = −2.",
+                    "Les antécédents de −2 lus dans le tableau sont 1 et 3."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "On cherche −2 dans la ligne des images : f(1) = −2 et f(3) = −2.",
+                "Les antécédents de −2 par f, lus dans le tableau, sont 1 et 3."
+              ]
+            },
+            {
+              "key": "2",
+              "enonce": "Calculer $f(-4)$, puis $f(0{,}5)$.",
+              "points": 2,
+              "skill_ids": [
+                "J002"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e1q2a",
+                  "skill_id": "J002",
+                  "statement": "Valeur de f(−4).",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 33
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "f(−4) = (−4)² − 4 × (−4) + 1.",
+                    "(−4)² = 16 (et non −16) et −4 × (−4) = 16, donc f(−4) = 16 + 16 + 1 = 33."
+                  ]
+                },
+                {
+                  "key": "e1q2b",
+                  "skill_id": "J002",
+                  "statement": "Valeur de f(0,5).",
+                  "type": "numerique",
+                  "answer": {
+                    "value": -0.75
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "f(0,5) = 0,5² − 4 × 0,5 + 1.",
+                    "0,5² = 0,25 et 4 × 0,5 = 2, donc f(0,5) = 0,25 − 2 + 1 = −0,75."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "f(−4) = (−4)² − 4 × (−4) + 1 = 16 + 16 + 1 = 33.",
+                "f(0,5) = 0,5² − 4 × 0,5 + 1 = 0,25 − 2 + 1 = −0,75."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ex2",
+          "titre": "Exercice 2 : taxi ou VTC ?",
+          "points": 6,
+          "images": [
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 218 368\" width=\"218\" height=\"368\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Graphique : deux droites, le prix en euros selon la distance en km ; (d₁) pour le taxi, (d₂) pour le VTC</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"52.8\" y1=\"334.0\" x2=\"52.8\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"71.5\" y1=\"334.0\" x2=\"71.5\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"90.2\" y1=\"334.0\" x2=\"90.2\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"109.0\" y1=\"334.0\" x2=\"109.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"127.8\" y1=\"334.0\" x2=\"127.8\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.5\" y1=\"334.0\" x2=\"146.5\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"165.2\" y1=\"334.0\" x2=\"165.2\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"184.0\" y1=\"334.0\" x2=\"184.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"184.0\" y2=\"334.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"315.2\" x2=\"184.0\" y2=\"315.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"296.5\" x2=\"184.0\" y2=\"296.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"277.8\" x2=\"184.0\" y2=\"277.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"259.0\" x2=\"184.0\" y2=\"259.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"240.2\" x2=\"184.0\" y2=\"240.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"221.5\" x2=\"184.0\" y2=\"221.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"202.8\" x2=\"184.0\" y2=\"202.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"184.0\" x2=\"184.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"165.2\" x2=\"184.0\" y2=\"165.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"146.5\" x2=\"184.0\" y2=\"146.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"127.8\" x2=\"184.0\" y2=\"127.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"109.0\" x2=\"184.0\" y2=\"109.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"90.2\" x2=\"184.0\" y2=\"90.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"71.5\" x2=\"184.0\" y2=\"71.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"52.8\" x2=\"184.0\" y2=\"52.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"184.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.6\" y1=\"334.0\" x2=\"193.4\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M199.4,334.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"343.4\" x2=\"34.0\" y2=\"24.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,18.6 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"330.0\" x2=\"34.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"52.8\" y1=\"330.0\" x2=\"52.8\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"52.8\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"71.5\" y1=\"330.0\" x2=\"71.5\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"71.5\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"90.2\" y1=\"330.0\" x2=\"90.2\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"90.2\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"109.0\" y1=\"330.0\" x2=\"109.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"109.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"127.8\" y1=\"330.0\" x2=\"127.8\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"127.8\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"146.5\" y1=\"330.0\" x2=\"146.5\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"146.5\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"165.2\" y1=\"330.0\" x2=\"165.2\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"165.2\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">7</text><line x1=\"184.0\" y1=\"330.0\" x2=\"184.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"184.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">8</text><line x1=\"30.0\" y1=\"334.0\" x2=\"38.0\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"315.2\" x2=\"38.0\" y2=\"315.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"319.2\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"30.0\" y1=\"296.5\" x2=\"38.0\" y2=\"296.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"300.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"30.0\" y1=\"277.8\" x2=\"38.0\" y2=\"277.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"281.8\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"30.0\" y1=\"259.0\" x2=\"38.0\" y2=\"259.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"263.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"30.0\" y1=\"240.2\" x2=\"38.0\" y2=\"240.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"244.2\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"30.0\" y1=\"221.5\" x2=\"38.0\" y2=\"221.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"225.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"30.0\" y1=\"202.8\" x2=\"38.0\" y2=\"202.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"206.8\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"30.0\" y1=\"184.0\" x2=\"38.0\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"188.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"30.0\" y1=\"165.2\" x2=\"38.0\" y2=\"165.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"169.2\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">9</text><line x1=\"30.0\" y1=\"146.5\" x2=\"38.0\" y2=\"146.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"150.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"30.0\" y1=\"127.8\" x2=\"38.0\" y2=\"127.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"131.8\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">11</text><line x1=\"30.0\" y1=\"109.0\" x2=\"38.0\" y2=\"109.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"113.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">12</text><line x1=\"30.0\" y1=\"90.2\" x2=\"38.0\" y2=\"90.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"94.2\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">13</text><line x1=\"30.0\" y1=\"71.5\" x2=\"38.0\" y2=\"71.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"75.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">14</text><line x1=\"30.0\" y1=\"52.8\" x2=\"38.0\" y2=\"52.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"56.8\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">15</text><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">16</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"199.4\" y=\"365.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">Distance (km)</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"22.6\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">Prix (€)</text><path d=\"M34.0,277.8 L184.0,67.8\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"183.4\" y=\"97.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">d₁</text><path d=\"M34.0,334.0 L184.0,34.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"141.5\" y=\"92.7\" font-size=\"14\" text-anchor=\"middle\" fill=\"#c2410c\" font-weight=\"600\">d₂</text><text x=\"28.0\" y=\"328.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>"
+          ],
+          "contexte": "Pour une course en ville, Inès compare deux tarifs.\n\n- **Taxi** : le prix payé, en euros, pour une course de $x$ km est donné par une fonction affine $f$, représentée par la droite $(d_1)$ sur le graphique ci-dessous.\n- **VTC** : 2 € par kilomètre parcouru, sans autres frais ; on note $g(x)$ le prix payé pour une course de $x$ km, représenté par la droite $(d_2)$.\n\nLes deux tarifs s'appliquent aussi aux courses de plus de 8 km.",
+          "questions": [
+            {
+              "key": "1",
+              "enonce": "Lire graphiquement l'ordonnée à l'origine et le coefficient directeur de la droite $(d_1)$.",
+              "points": 2,
+              "skill_ids": [
+                "J043"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e2q1a",
+                  "skill_id": "J043",
+                  "statement": "Ordonnée à l'origine de la droite (d₁).",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 3
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "L'ordonnée à l'origine se lit là où la droite coupe l'axe des ordonnées, pour x = 0.",
+                    "La droite (d₁) passe par le point (0 ; 3) : son ordonnée à l'origine est 3 (le taxi coûte 3 € avant le premier kilomètre)."
+                  ]
+                },
+                {
+                  "key": "e2q1b",
+                  "skill_id": "J043",
+                  "statement": "Coefficient directeur de la droite (d₁).",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 1.4
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "La droite (d₁) passe par les points (0 ; 3) et (5 ; 10), deux nœuds du quadrillage.",
+                    "Quand x augmente de 5, l'ordonnée augmente de 10 − 3 = 7 : le coefficient directeur est 7 ÷ 5 = 1,4."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "(d₁) coupe l'axe des ordonnées au point (0 ; 3) : l'ordonnée à l'origine est 3.",
+                "(d₁) passe par (0 ; 3) et (5 ; 10) : le coefficient directeur est (10 − 3) ÷ (5 − 0) = 7 ÷ 5 = 1,4."
+              ]
+            },
+            {
+              "key": "2",
+              "enonce": "En déduire l'expression de $f(x)$.",
+              "points": 1,
+              "skill_ids": [
+                "J005"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e2q2",
+                  "skill_id": "J005",
+                  "statement": "Expression de f(x).",
+                  "type": "texte",
+                  "answer": {
+                    "value": "1,4x+3",
+                    "forme": "expression",
+                    "accepted": [
+                      "f(x) = 1,4x + 3"
+                    ]
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Une fonction affine s'écrit f(x) = ax + b, où a est le coefficient directeur et b l'ordonnée à l'origine de sa droite.",
+                    "Ici a = 1,4 et b = 3 : f(x) = 1,4x + 3."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "f(x) = ax + b avec a = 1,4 et b = 3 : f(x) = 1,4x + 3."
+              ]
+            },
+            {
+              "key": "3",
+              "enonce": "**Pour quelles distances le taxi est-il moins cher que le VTC ? Justifier par une lecture graphique.**",
+              "points": 3,
+              "skill_ids": [
+                "J044"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e2q3a",
+                  "skill_id": "J044",
+                  "statement": "Abscisse du point d'intersection des droites (d₁) et (d₂).",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 5,
+                    "unit": "km"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Les droites (d₁) et (d₂) se coupent au point de coordonnées (5 ; 10) : son abscisse est 5.",
+                    "Vérification : f(5) = 1,4 × 5 + 3 = 10 et g(5) = 2 × 5 = 10."
+                  ]
+                },
+                {
+                  "key": "e2q3b",
+                  "skill_id": "J044",
+                  "statement": "Distances x, en km, pour lesquelles le taxi est moins cher : écrire une inégalité.",
+                  "type": "texte",
+                  "answer": {
+                    "value": "x>5",
+                    "forme": "inegalite"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Le taxi est moins cher quand la droite (d₁) est au-dessous de la droite (d₂).",
+                    "C'est le cas à droite du point d'intersection, pour x > 5 (pour x = 5, les deux prix sont égaux)."
+                  ]
+                }
+              ],
+              "grille": [
+                {
+                  "critere": "Rédaction : je dis que le taxi est moins cher quand (d₁) est au-dessous de (d₂), je lis l'abscisse du point d'intersection et je conclus par une phrase",
+                  "points": 1
+                }
+              ],
+              "corrige": [
+                "Le taxi est moins cher quand la droite (d₁) est au-dessous de la droite (d₂).",
+                "Les droites se coupent au point (5 ; 10) ; (d₁) est au-dessous de (d₂) à droite de ce point.",
+                "Le taxi est moins cher pour une course de plus de 5 km : x > 5.",
+                "Vérification par le calcul : 1,4x + 3 < 2x donne 3 < 0,6x, soit x > 5."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ex3",
+          "titre": "Exercice 3 : la fonction carré",
+          "points": 4,
+          "images": [
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 218 368\" width=\"218\" height=\"368\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>La courbe 𝒞 de la fonction carré, pour x de −2 à 2, quadrillée tous les 0,5 en abscisse et tous les 0,25 en ordonnée</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"52.8\" y1=\"334.0\" x2=\"52.8\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"71.5\" y1=\"334.0\" x2=\"71.5\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"90.2\" y1=\"334.0\" x2=\"90.2\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"109.0\" y1=\"334.0\" x2=\"109.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"127.8\" y1=\"334.0\" x2=\"127.8\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.5\" y1=\"334.0\" x2=\"146.5\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"165.2\" y1=\"334.0\" x2=\"165.2\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"184.0\" y1=\"334.0\" x2=\"184.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"184.0\" y2=\"334.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"315.2\" x2=\"184.0\" y2=\"315.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"296.5\" x2=\"184.0\" y2=\"296.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"277.8\" x2=\"184.0\" y2=\"277.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"259.0\" x2=\"184.0\" y2=\"259.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"240.2\" x2=\"184.0\" y2=\"240.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"221.5\" x2=\"184.0\" y2=\"221.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"202.8\" x2=\"184.0\" y2=\"202.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"184.0\" x2=\"184.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"165.2\" x2=\"184.0\" y2=\"165.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"146.5\" x2=\"184.0\" y2=\"146.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"127.8\" x2=\"184.0\" y2=\"127.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"109.0\" x2=\"184.0\" y2=\"109.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"90.2\" x2=\"184.0\" y2=\"90.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"71.5\" x2=\"184.0\" y2=\"71.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"52.8\" x2=\"184.0\" y2=\"52.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"184.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.6\" y1=\"334.0\" x2=\"193.4\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M199.4,334.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"109.0\" y1=\"343.4\" x2=\"109.0\" y2=\"24.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M109.0,18.6 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"330.0\" x2=\"34.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"34.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">−2</text><line x1=\"52.8\" y1=\"330.0\" x2=\"52.8\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"71.5\" y1=\"330.0\" x2=\"71.5\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"71.5\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"90.2\" y1=\"330.0\" x2=\"90.2\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"109.0\" y1=\"330.0\" x2=\"109.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"127.8\" y1=\"330.0\" x2=\"127.8\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"146.5\" y1=\"330.0\" x2=\"146.5\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"146.5\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"165.2\" y1=\"330.0\" x2=\"165.2\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"184.0\" y1=\"330.0\" x2=\"184.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"184.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"105.0\" y1=\"334.0\" x2=\"113.0\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"315.2\" x2=\"113.0\" y2=\"315.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"296.5\" x2=\"113.0\" y2=\"296.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"102.0\" y=\"300.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">0,5</text><line x1=\"105.0\" y1=\"277.8\" x2=\"113.0\" y2=\"277.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"259.0\" x2=\"113.0\" y2=\"259.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"102.0\" y=\"263.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"105.0\" y1=\"240.2\" x2=\"113.0\" y2=\"240.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"221.5\" x2=\"113.0\" y2=\"221.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"102.0\" y=\"225.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">1,5</text><line x1=\"105.0\" y1=\"202.8\" x2=\"113.0\" y2=\"202.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"184.0\" x2=\"113.0\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"102.0\" y=\"188.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"105.0\" y1=\"165.2\" x2=\"113.0\" y2=\"165.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"146.5\" x2=\"113.0\" y2=\"146.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"102.0\" y=\"150.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">2,5</text><line x1=\"105.0\" y1=\"127.8\" x2=\"113.0\" y2=\"127.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"109.0\" x2=\"113.0\" y2=\"109.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"102.0\" y=\"113.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"105.0\" y1=\"90.2\" x2=\"113.0\" y2=\"90.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"71.5\" x2=\"113.0\" y2=\"71.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"102.0\" y=\"75.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">3,5</text><line x1=\"105.0\" y1=\"52.8\" x2=\"113.0\" y2=\"52.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"34.0\" x2=\"113.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"102.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">4</text><path d=\"M34.0,34.0 L34.6,39.0 L35.3,43.9 L35.9,48.8 L36.5,53.7 L37.1,58.5 L37.8,63.2 L38.4,68.0 L39.0,72.7 L39.6,77.3 L40.2,81.9 L40.9,86.5 L41.5,91.0 L42.1,95.5 L42.8,99.9 L43.4,104.3 L44.0,108.7 L44.6,113.0 L45.2,117.3 L45.9,121.5 L46.5,125.7 L47.1,129.8 L47.8,133.9 L48.4,138.0 L49.0,142.0 L49.6,146.0 L50.2,149.9 L50.9,153.8 L51.5,157.7 L52.1,161.5 L52.8,165.2 L53.4,169.0 L54.0,172.7 L54.6,176.3 L55.2,179.9 L55.9,183.5 L56.5,187.0 L57.1,190.5 L57.8,193.9 L58.4,197.3 L59.0,200.7 L59.6,204.0 L60.2,207.2 L60.9,210.5 L61.5,213.7 L62.1,216.8 L62.8,219.9 L63.4,223.0 L64.0,226.0 L64.6,229.0 L65.2,231.9 L65.9,234.8 L66.5,237.7 L67.1,240.5 L67.8,243.2 L68.4,246.0 L69.0,248.7 L69.6,251.3 L70.2,253.9 L70.9,256.5 L71.5,259.0 L72.1,261.5 L72.8,263.9 L73.4,266.3 L74.0,268.7 L74.6,271.0 L75.2,273.2 L75.9,275.5 L76.5,277.7 L77.1,279.8 L77.8,281.9 L78.4,284.0 L79.0,286.0 L79.6,288.0 L80.2,289.9 L80.9,291.8 L81.5,293.7 L82.1,295.5 L82.8,297.2 L83.4,299.0 L84.0,300.7 L84.6,302.3 L85.2,303.9 L85.9,305.5 L86.5,307.0 L87.1,308.5 L87.8,309.9 L88.4,311.3 L89.0,312.7 L89.6,314.0 L90.2,315.2 L90.9,316.5 L91.5,317.7 L92.1,318.8 L92.8,319.9 L93.4,321.0 L94.0,322.0 L94.6,323.0 L95.2,323.9 L95.9,324.8 L96.5,325.7 L97.1,326.5 L97.8,327.2 L98.4,328.0 L99.0,328.7 L99.6,329.3 L100.2,329.9 L100.9,330.5 L101.5,331.0 L102.1,331.5 L102.8,331.9 L103.4,332.3 L104.0,332.7 L104.6,333.0 L105.2,333.2 L105.9,333.5 L106.5,333.7 L107.1,333.8 L107.8,333.9 L108.4,334.0 L109.0,334.0 L109.6,334.0 L110.2,333.9 L110.9,333.8 L111.5,333.7 L112.1,333.5 L112.8,333.2 L113.4,333.0 L114.0,332.7 L114.6,332.3 L115.2,331.9 L115.9,331.5 L116.5,331.0 L117.1,330.5 L117.8,329.9 L118.4,329.3 L119.0,328.7 L119.6,328.0 L120.2,327.2 L120.9,326.5 L121.5,325.7 L122.1,324.8 L122.8,323.9 L123.4,323.0 L124.0,322.0 L124.6,321.0 L125.2,319.9 L125.9,318.8 L126.5,317.7 L127.1,316.5 L127.8,315.2 L128.4,314.0 L129.0,312.7 L129.6,311.3 L130.2,309.9 L130.9,308.5 L131.5,307.0 L132.1,305.5 L132.8,303.9 L133.4,302.3 L134.0,300.7 L134.6,299.0 L135.2,297.2 L135.9,295.5 L136.5,293.7 L137.1,291.8 L137.8,289.9 L138.4,288.0 L139.0,286.0 L139.6,284.0 L140.2,281.9 L140.9,279.8 L141.5,277.7 L142.1,275.5 L142.8,273.2 L143.4,271.0 L144.0,268.7 L144.6,266.3 L145.2,263.9 L145.9,261.5 L146.5,259.0 L147.1,256.5 L147.8,253.9 L148.4,251.3 L149.0,248.7 L149.6,246.0 L150.2,243.2 L150.9,240.5 L151.5,237.7 L152.1,234.8 L152.8,231.9 L153.4,229.0 L154.0,226.0 L154.6,223.0 L155.2,219.9 L155.9,216.8 L156.5,213.7 L157.1,210.5 L157.8,207.3 L158.4,204.0 L159.0,200.7 L159.6,197.3 L160.2,193.9 L160.9,190.5 L161.5,187.0 L162.1,183.5 L162.8,179.9 L163.4,176.3 L164.0,172.7 L164.6,169.0 L165.2,165.2 L165.9,161.5 L166.5,157.7 L167.1,153.8 L167.8,149.9 L168.4,146.0 L169.0,142.0 L169.6,138.0 L170.2,133.9 L170.9,129.8 L171.5,125.7 L172.1,121.5 L172.8,117.2 L173.4,113.0 L174.0,108.7 L174.6,104.3 L175.2,99.9 L175.9,95.5 L176.5,91.0 L177.1,86.5 L177.8,81.9 L178.4,77.3 L179.0,72.7 L179.6,68.0 L180.2,63.2 L180.9,58.5 L181.5,53.7 L182.1,48.8 L182.8,43.9 L183.4,39.0 L184.0,34.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"161.9\" y=\"99.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">𝒞</text><text x=\"115.0\" y=\"349.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">O</text></svg>"
+          ],
+          "contexte": "On considère la fonction carré $h : x \\mapsto x^2$. Sa représentation graphique, la courbe 𝒞, est tracée ci-dessous pour $x$ compris entre −2 et 2.",
+          "questions": [
+            {
+              "key": "1",
+              "enonce": "Calculer $h(-2{,}3)$.",
+              "points": 1,
+              "skill_ids": [
+                "J008"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e3q1",
+                  "skill_id": "J008",
+                  "statement": "Valeur de h(−2,3).",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 5.29
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "h(−2,3) = (−2,3)² = (−2,3) × (−2,3).",
+                    "Le produit de deux nombres négatifs est positif : h(−2,3) = 5,29."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "h(−2,3) = (−2,3) × (−2,3) = 5,29."
+              ]
+            },
+            {
+              "key": "2",
+              "enonce": "Lire graphiquement les antécédents de 2,25 par $h$.",
+              "points": 2,
+              "skill_ids": [
+                "J004"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e3q2",
+                  "skill_id": "J004",
+                  "statement": "Antécédents de 2,25 par h, séparés par un point-virgule.",
+                  "type": "texte",
+                  "answer": {
+                    "value": "-1,5 ; 1,5",
+                    "forme": "solutions"
+                  },
+                  "points": 2,
+                  "solution_steps": [
+                    "On part de 2,25 sur l'axe des ordonnées et on cherche tous les points de la courbe 𝒞 à cette hauteur.",
+                    "Il y en a deux, d'abscisses −1,5 et 1,5 : les antécédents de 2,25 sont −1,5 et 1,5.",
+                    "Vérification : 1,5² = 1,5 × 1,5 = 2,25 et (−1,5)² = 2,25."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "La courbe 𝒞 passe deux fois à la hauteur 2,25, aux abscisses −1,5 et 1,5.",
+                "Les antécédents de 2,25 par h sont −1,5 et 1,5 (1,5 × 1,5 = 2,25)."
+              ]
+            },
+            {
+              "key": "3",
+              "enonce": "Combien d'antécédents le nombre −1 a-t-il par $h$ ?",
+              "points": 1,
+              "skill_ids": [
+                "J008"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e3q3",
+                  "skill_id": "J008",
+                  "statement": "Nombre d'antécédents de −1 par h.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 0,
+                    "accepted": [
+                      "aucun",
+                      "aucun antécédent",
+                      "0 antécédent"
+                    ]
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Un carré n'est jamais négatif : pour tout nombre x, h(x) = x² ⩾ 0.",
+                    "Aucun nombre n'a pour carré −1 : −1 n'a aucun antécédent. La courbe 𝒞 ne passe jamais sous l'axe des abscisses."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "Le carré d'un nombre est toujours positif ou nul : −1 n'a aucun antécédent par h."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ex4",
+          "titre": "Exercice 4 : les lentilles en vrac",
+          "points": 6,
+          "images": [],
+          "contexte": "Dans une épicerie, les lentilles sont vendues en vrac. Zoé a gardé deux tickets de caisse : 3 kg de lentilles pour 5,55 € et 7 kg de lentilles pour 12,95 €.\n\nDans un repère d'origine O, on place les points M(3 ; 5,55) et N(7 ; 12,95) : l'abscisse est la masse en kg, l'ordonnée le prix en euros.",
+          "questions": [
+            {
+              "key": "1",
+              "enonce": "**Les points O, M et N sont-ils alignés ? Justifier.**",
+              "points": 2,
+              "skill_ids": [
+                "J045"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e4q1",
+                  "skill_id": "J045",
+                  "statement": "Quel argument permet de répondre ?",
+                  "type": "qcm",
+                  "choices": [
+                    {
+                      "key": "a",
+                      "text": "Les écarts 12,95 − 5,55 et 7 − 3 ne sont pas égaux, donc O, M et N ne sont pas alignés",
+                      "misconception": "La proportionnalité se teste par les quotients prix ÷ masse, pas par des différences : des écarts différents ne disent rien de l'alignement avec O."
+                    },
+                    {
+                      "key": "b",
+                      "text": "Les points M et N sont sur une même droite, donc le prix est proportionnel à la masse",
+                      "misconception": "Deux points sont toujours sur une même droite : c'est l'alignement avec l'origine O qu'il faut prouver, on ne peut pas le supposer."
+                    },
+                    {
+                      "key": "c",
+                      "text": "Les quotients prix ÷ masse sont égaux pour les deux tickets : le prix est proportionnel à la masse, donc O, M et N sont alignés",
+                      "misconception": null
+                    }
+                  ],
+                  "answer": {
+                    "value": "c"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "5,55 ÷ 3 = 1,85 et 12,95 ÷ 7 = 1,85 : les ordonnées s'obtiennent en multipliant les abscisses par 1,85.",
+                    "Une situation de proportionnalité est représentée par des points alignés avec l'origine : O, M et N sont alignés."
+                  ]
+                }
+              ],
+              "grille": [
+                {
+                  "critere": "Rédaction : je calcule les deux quotients prix ÷ masse (5,55 ÷ 3 et 12,95 ÷ 7), je constate qu'ils sont égaux, puis je conclus : le prix est proportionnel à la masse, donc O, M et N sont alignés",
+                  "points": 1
+                }
+              ],
+              "corrige": [
+                "5,55 ÷ 3 = 1,85 et 12,95 ÷ 7 = 1,85 : le prix est proportionnel à la masse.",
+                "Les points qui représentent une situation de proportionnalité sont alignés avec l'origine : O, M et N sont alignés."
+              ]
+            },
+            {
+              "key": "2",
+              "enonce": "On note $p$ la fonction qui, à la masse $x$ de lentilles (en kg), associe le prix payé (en €). Exprimer $p(x)$ en fonction de $x$.",
+              "points": 1,
+              "skill_ids": [
+                "J006"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e4q2",
+                  "skill_id": "J006",
+                  "statement": "Expression de p(x).",
+                  "type": "texte",
+                  "answer": {
+                    "value": "1,85x",
+                    "forme": "expression",
+                    "accepted": [
+                      "p(x) = 1,85x"
+                    ]
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Le prix est proportionnel à la masse : les lentilles coûtent 5,55 ÷ 3 = 1,85 € le kilogramme.",
+                    "p est la fonction linéaire de coefficient 1,85 : p(x) = 1,85x."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "Les lentilles coûtent 5,55 ÷ 3 = 1,85 € le kilogramme : p(x) = 1,85x."
+              ]
+            },
+            {
+              "key": "3",
+              "enonce": "**Un sac de 4 kg des mêmes lentilles est vendu en promotion à 6,29 €. De quel pourcentage son prix a-t-il baissé par rapport au prix en vrac ? Expliquer la démarche.**",
+              "points": 3,
+              "skill_ids": [
+                "J006",
+                "E013"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e4q3a",
+                  "skill_id": "J006",
+                  "statement": "Prix de 4 kg de lentilles en vrac, en euros.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 7.4,
+                    "unit": "€"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "En vrac, 4 kg de lentilles coûtent p(4) = 1,85 × 4 = 7,40 €."
+                  ]
+                },
+                {
+                  "key": "e4q3b",
+                  "skill_id": "E013",
+                  "statement": "Pourcentage de la baisse.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 15,
+                    "unit": "%",
+                    "accepted": [
+                      "15 pour cent"
+                    ]
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "6,29 ÷ 7,40 = 0,85 : le prix est multiplié par 0,85, soit 1 − 0,15.",
+                    "Le prix a baissé de 15 %. Autre calcul : la baisse vaut 7,40 − 6,29 = 1,11 €, et 1,11 ÷ 7,40 = 0,15, soit 15 % du prix en vrac."
+                  ]
+                }
+              ],
+              "grille": [
+                {
+                  "critere": "Rédaction : je calcule le prix de 4 kg en vrac, je compare les deux prix par une division (en divisant par le prix en vrac, le prix de départ) et je conclus par une phrase",
+                  "points": 1
+                }
+              ],
+              "corrige": [
+                "En vrac, 4 kg coûtent p(4) = 1,85 × 4 = 7,40 €.",
+                "6,29 ÷ 7,40 = 0,85 = 1 − 0,15 : le prix a été multiplié par 0,85.",
+                "Le prix a baissé de 15 % (la baisse, 1,11 €, est 15 % de 7,40 €)."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DB-5E-G-01",
+      "examen": "devoir",
+      "serie": "G",
+      "nature": "type",
+      "review_status": "relu_agent",
+      "school_level": "5e",
+      "titre": "Devoir blanc de 5e : géométrie",
+      "duree_min": 50,
+      "calculatrice": true,
+      "parties": null,
+      "total_points": 20,
+      "consignes": "Devoir surveillé d'une heure en classe, calculatrice autorisée. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+      "source": {
+        "reference": null,
+        "auteur": "Racine",
+        "statut_droits": "original",
+        "reprise": "inspiree",
+        "modifications": [
+          "Devoir original écrit par Racine"
+        ],
+        "url_publique": null
+      },
+      "inspire_de": null,
+      "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Cinquième, espace et géométrie : « Connaitre les propriétés du demi-tour. » ; « Caractériser le parallélisme par les angles : angles alternes internes, angles correspondants. » ; « Connaitre la somme des angles d'un triangle et savoir la démontrer. » ; « Définir le parallélogramme. » ; « Reconnaitre un parallélogramme à l'aide de sa définition ou d'une propriété caractéristique grâce aux codages. »",
+      "notions_hors_dag": [],
+      "exercices": [
+        {
+          "key": "ex1",
+          "titre": "Exercice 1 : le demi-tour",
+          "points": 4,
+          "images": [
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 314\" width=\"344\" height=\"314\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Le triangle ABC, le point O et le triangle A'B'C', image de ABC par le demi-tour de centre O ; le segment [CC'] en pointillés</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"68.0\" y1=\"42.0\" x2=\"29.0\" y2=\"107.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"29.0\" y1=\"107.0\" x2=\"120.0\" y2=\"107.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"107.0\" x2=\"68.0\" y2=\"42.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"276.0\" y1=\"250.0\" x2=\"315.0\" y2=\"185.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"315.0\" y1=\"185.0\" x2=\"224.0\" y2=\"185.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"185.0\" x2=\"276.0\" y2=\"250.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"107.0\" x2=\"224.0\" y2=\"185.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><path d=\"M286.3,232.9 A20.0,20.0 0 0 0 263.5,234.4\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"273.7\" y=\"221.1\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">?</text><line x1=\"64.0\" y1=\"38.0\" x2=\"72.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"46.0\" x2=\"72.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"68.0\" y=\"33.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><line x1=\"25.0\" y1=\"103.0\" x2=\"33.0\" y2=\"111.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"25.0\" y1=\"111.0\" x2=\"33.0\" y2=\"103.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"15.0\" y=\"112.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"116.0\" y1=\"103.0\" x2=\"124.0\" y2=\"111.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"116.0\" y1=\"111.0\" x2=\"124.0\" y2=\"103.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"129.8\" y=\"102.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">C</text><line x1=\"168.0\" y1=\"142.0\" x2=\"176.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"150.0\" x2=\"176.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"172.0\" y=\"137.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"272.0\" y1=\"246.0\" x2=\"280.0\" y2=\"254.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"272.0\" y1=\"254.0\" x2=\"280.0\" y2=\"246.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"276.0\" y=\"269.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A'</text><line x1=\"311.0\" y1=\"181.0\" x2=\"319.0\" y2=\"189.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"311.0\" y1=\"189.0\" x2=\"319.0\" y2=\"181.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"329.0\" y=\"190.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B'</text><line x1=\"220.0\" y1=\"181.0\" x2=\"228.0\" y2=\"189.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"220.0\" y1=\"189.0\" x2=\"228.0\" y2=\"181.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"224.0\" y=\"204.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">C'</text><text x=\"172.0\" y=\"304.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Figure pas en vraie grandeur</text></svg>"
+          ],
+          "contexte": "Sur la figure ci-dessous, le triangle A'B'C' est l'image du triangle ABC par le demi-tour de centre O (la symétrie centrale de centre O). La figure n'est pas en vraie grandeur.\n\nOn sait que AB = 4,2 cm, BC = 6,2 cm, OC = 3,6 cm, $\\widehat{ABC}$ = 64° et $\\widehat{ACB}$ = 41°.",
+          "questions": [
+            {
+              "key": "1",
+              "enonce": "Calculer la longueur CC'.",
+              "points": 1,
+              "skill_ids": [
+                "G038"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e1q1",
+                  "skill_id": "G038",
+                  "statement": "Longueur CC', en cm.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 7.2,
+                    "unit": "cm"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Le demi-tour de centre O transforme C en C' : O est le milieu du segment [CC'].",
+                    "CC' = 2 × OC = 2 × 3,6 = 7,2 cm."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "O est le milieu de [CC'], donc CC' = 2 × OC = 2 × 3,6 = 7,2 cm."
+              ]
+            },
+            {
+              "key": "2",
+              "enonce": "Calculer la somme A'B' + B'C'.",
+              "points": 1,
+              "skill_ids": [
+                "G045"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e1q2",
+                  "skill_id": "G045",
+                  "statement": "Valeur de A'B' + B'C', en cm.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 10.4,
+                    "unit": "cm"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Le demi-tour conserve les longueurs : A'B' = AB = 4,2 cm et B'C' = BC = 6,2 cm.",
+                    "A'B' + B'C' = 4,2 + 6,2 = 10,4 cm."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "Le demi-tour conserve les longueurs : A'B' = AB = 4,2 cm et B'C' = BC = 6,2 cm.",
+                "A'B' + B'C' = 4,2 + 6,2 = 10,4 cm."
+              ]
+            },
+            {
+              "key": "3",
+              "enonce": "Calculer la mesure de l'angle $\\widehat{B'A'C'}$.",
+              "points": 2,
+              "skill_ids": [
+                "G051",
+                "G045"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e1q3a",
+                  "skill_id": "G051",
+                  "statement": "Mesure de l'angle BAC, en degrés.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 75,
+                    "unit": "°"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "La somme des mesures des angles du triangle ABC vaut 180°.",
+                    "BAC = 180° − (64° + 41°) = 180° − 105° = 75°."
+                  ]
+                },
+                {
+                  "key": "e1q3b",
+                  "skill_id": "G045",
+                  "statement": "Mesure de l'angle B'A'C', en degrés.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 75,
+                    "unit": "°"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Le demi-tour conserve les mesures des angles : l'angle B'A'C' est l'image de l'angle BAC.",
+                    "B'A'C' = BAC = 75°."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "Dans le triangle ABC : BAC = 180° − (64° + 41°) = 75°.",
+                "Le demi-tour conserve les angles : B'A'C' = BAC = 75°."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ex2",
+          "titre": "Exercice 2 : le portail",
+          "points": 5,
+          "images": [
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 314\" width=\"344\" height=\"314\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Les droites (d), (d') et (d'') coupées par la sécante (s) en A, B et C ; angles numérotés de 1 à 5</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"4.0\" y1=\"120.0\" x2=\"340.0\" y2=\"120.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"324.0\" y=\"137.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">(d)</text><line x1=\"4.0\" y1=\"211.0\" x2=\"340.0\" y2=\"211.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"324.0\" y=\"228.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">(d')</text><line x1=\"4.0\" y1=\"41.4\" x2=\"340.0\" y2=\"59.1\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"323.4\" y=\"75.2\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">(d'')</text><line x1=\"30.0\" y1=\"288.0\" x2=\"314.0\" y2=\"4.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"311.2\" y=\"28.8\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">(s)</text><path d=\"M218.0,120.0 A20.0,20.0 0 0 1 183.9,134.1\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"211.0\" y=\"156.4\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">1</text><path d=\"M87.0,211.0 A20.0,20.0 0 0 1 121.1,196.9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"94.0\" y=\"184.6\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">2</text><path d=\"M127.0,211.0 A20.0,20.0 0 0 1 92.9,225.1\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"120.0\" y=\"247.4\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">3</text><path d=\"M133.0,211.0 A26.0,26.0 0 0 0 125.4,192.6\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"144.0\" y=\"200.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">4</text><path d=\"M283.0,56.1 A20.0,20.0 0 0 1 248.9,69.1\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"275.2\" y=\"91.7\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">5</text><line x1=\"194.0\" y1=\"116.0\" x2=\"202.0\" y2=\"124.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"194.0\" y1=\"124.0\" x2=\"202.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"188.2\" y=\"115.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><line x1=\"103.0\" y1=\"207.0\" x2=\"111.0\" y2=\"215.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"103.0\" y1=\"215.0\" x2=\"111.0\" y2=\"207.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"116.8\" y=\"225.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"259.0\" y1=\"51.0\" x2=\"267.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"259.0\" y1=\"59.0\" x2=\"267.0\" y2=\"51.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"253.2\" y=\"50.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">C</text><text x=\"172.0\" y=\"304.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Figure pas en vraie grandeur</text></svg>"
+          ],
+          "contexte": "Un portail de jardin a deux barres horizontales, portées par les droites (d) et (d'), et une barre en diagonale, portée par la droite (s). Les droites (d) et (d') sont parallèles ; la droite (s) coupe (d) en A et (d') en B. Un apprenti a ajouté une troisième barre, portée par la droite (d''), qui coupe (s) en C.\n\nSur la figure, les angles sont numérotés de 1 à 5 ; elle n'est pas en vraie grandeur. L'angle 1 mesure 113° et l'angle 5 mesure 112°.",
+          "questions": [
+            {
+              "key": "1",
+              "enonce": "Parmi les angles 2, 3 et 4, lequel est alterne-interne avec l'angle 1 ?",
+              "points": 1,
+              "skill_ids": [
+                "G046"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e2q1",
+                  "skill_id": "G046",
+                  "statement": "Angle alterne-interne avec l'angle 1.",
+                  "type": "qcm",
+                  "choices": [
+                    {
+                      "key": "a",
+                      "text": "L'angle 3",
+                      "misconception": "L'angle 3 est du même côté de (s) que l'angle 1 et à la même place par rapport à sa droite (sous la droite, à droite de (s)) : il est correspondant à l'angle 1, pas alterne-interne."
+                    },
+                    {
+                      "key": "b",
+                      "text": "L'angle 4",
+                      "misconception": "L'angle 4 est bien entre les deux droites, mais du même côté de (s) que l'angle 1 : deux angles alternes-internes sont de part et d'autre de la sécante."
+                    },
+                    {
+                      "key": "c",
+                      "text": "L'angle 2",
+                      "misconception": null
+                    }
+                  ],
+                  "answer": {
+                    "value": "c"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Deux angles alternes-internes sont entre les deux droites (d) et (d'), de part et d'autre de la sécante (s).",
+                    "L'angle 1 est entre (d) et (d'), à droite de (s) ; l'angle 2 est entre (d) et (d'), à gauche de (s) : ce sont eux."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "L'angle 2 : il est, comme l'angle 1, entre les droites (d) et (d'), mais de l'autre côté de la sécante (s)."
+              ]
+            },
+            {
+              "key": "2",
+              "enonce": "Calculer les mesures des angles 2 et 4.",
+              "points": 2,
+              "skill_ids": [
+                "G047"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e2q2a",
+                  "skill_id": "G047",
+                  "statement": "Mesure de l'angle 2, en degrés.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 113,
+                    "unit": "°"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Les droites (d) et (d') sont parallèles et les angles 1 et 2 sont alternes-internes.",
+                    "Si deux droites parallèles sont coupées par une sécante, deux angles alternes-internes ont la même mesure : l'angle 2 mesure 113°."
+                  ]
+                },
+                {
+                  "key": "e2q2b",
+                  "skill_id": "G047",
+                  "statement": "Mesure de l'angle 4, en degrés.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 67,
+                    "unit": "°"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Les angles 2 et 4 sont adjacents et forment ensemble un angle plat (180°) : ils sont supplémentaires.",
+                    "Angle 4 = 180° − 113° = 67°."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "(d) et (d') sont parallèles et les angles 1 et 2 sont alternes-internes : l'angle 2 mesure 113°.",
+                "Les angles 2 et 4 forment un angle plat : l'angle 4 mesure 180° − 113° = 67°."
+              ]
+            },
+            {
+              "key": "3",
+              "enonce": "**Les droites (d) et (d'') sont-elles parallèles ? Justifier.**",
+              "points": 2,
+              "skill_ids": [
+                "G048"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e2q3",
+                  "skill_id": "G048",
+                  "statement": "Quel raisonnement permet de répondre ?",
+                  "type": "qcm",
+                  "choices": [
+                    {
+                      "key": "a",
+                      "text": "Les angles 1 et 5 mesurent presque la même chose : les droites (d) et (d'') sont parallèles",
+                      "misconception": "Des droites coupées par une sécante ne sont parallèles que si les angles correspondants ont exactement la même mesure : 113° et 112° sont proches, mais différents."
+                    },
+                    {
+                      "key": "b",
+                      "text": "Les angles 1 et 5 sont correspondants et n'ont pas la même mesure : les droites (d) et (d'') ne sont pas parallèles",
+                      "misconception": null
+                    },
+                    {
+                      "key": "c",
+                      "text": "Sur la figure, la droite (d'') penche : les droites (d) et (d'') ne sont pas parallèles",
+                      "misconception": "La conclusion est juste, mais pas la raison : la figure n'est pas en vraie grandeur, on conclut d'après les mesures des angles, jamais d'après le dessin."
+                    }
+                  ],
+                  "answer": {
+                    "value": "b"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Les angles 1 et 5 sont correspondants : chacun est sous sa droite ((d) pour l'angle 1, (d'') pour l'angle 5) et du même côté de la sécante (s).",
+                    "Ils mesurent 113° et 112° : leurs mesures sont différentes.",
+                    "Si deux droites coupées par une sécante forment des angles correspondants de mesures différentes, alors elles ne sont pas parallèles : (d) et (d'') ne sont pas parallèles. On ne conclut jamais d'après la figure, qui n'est pas en vraie grandeur."
+                  ]
+                }
+              ],
+              "grille": [
+                {
+                  "critere": "Rédaction : je nomme les angles 1 et 5, correspondants, je compare leurs mesures (113° et 112°) et je conclus par une phrase : (d) et (d'') ne sont pas parallèles",
+                  "points": 1
+                }
+              ],
+              "corrige": [
+                "Les angles 1 et 5 sont correspondants (sécante (s), droites (d) et (d'')).",
+                "Or ils mesurent 113° et 112° : ils ne sont pas égaux.",
+                "Donc les droites (d) et (d'') ne sont pas parallèles."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ex3",
+          "titre": "Exercice 3 : le parallélogramme",
+          "points": 5,
+          "images": [
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 292 236\" width=\"292\" height=\"236\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Le quadrilatère EFGH, ses diagonales [EG] et [FH] qui se coupent en K, codées coupées en leur milieu ; les angles EFG et FGH marqués chacun d'un arc</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"55.0,172.0 120.0,42.0 224.0,42.0 159.0,172.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"55.0\" y1=\"172.0\" x2=\"224.0\" y2=\"42.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"42.0\" x2=\"159.0\" y2=\"172.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"95.2\" y1=\"133.5\" x2=\"99.3\" y2=\"145.5\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"179.7\" y1=\"68.5\" x2=\"183.8\" y2=\"80.5\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"135.4\" y1=\"72.3\" x2=\"122.7\" y2=\"71.9\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"136.8\" y1=\"77.1\" x2=\"124.1\" y2=\"76.7\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"154.9\" y1=\"137.3\" x2=\"142.2\" y2=\"136.9\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"156.3\" y1=\"142.1\" x2=\"143.6\" y2=\"141.7\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><path d=\"M111.1,59.9 A20.0,20.0 0 0 0 140.0,42.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M204.0,42.0 A20.0,20.0 0 0 0 215.1,59.9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"51.0\" y1=\"168.0\" x2=\"59.0\" y2=\"176.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"51.0\" y1=\"176.0\" x2=\"59.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"45.2\" y=\"186.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><line x1=\"116.0\" y1=\"38.0\" x2=\"124.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"116.0\" y1=\"46.0\" x2=\"124.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"110.2\" y=\"37.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">F</text><line x1=\"220.0\" y1=\"38.0\" x2=\"228.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"220.0\" y1=\"46.0\" x2=\"228.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"233.8\" y=\"37.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">G</text><line x1=\"155.0\" y1=\"168.0\" x2=\"163.0\" y2=\"176.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"155.0\" y1=\"176.0\" x2=\"163.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"168.8\" y=\"186.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">H</text><line x1=\"135.5\" y1=\"103.0\" x2=\"143.5\" y2=\"111.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"135.5\" y1=\"111.0\" x2=\"143.5\" y2=\"103.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"153.5\" y=\"112.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">K</text><text x=\"146.0\" y=\"226.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Figure pas en vraie grandeur</text></svg>"
+          ],
+          "contexte": "EFGH est un quadrilatère dont les diagonales [EG] et [FH] se coupent en K. Comme le montre le codage de la figure, K est le milieu de [EG] et le milieu de [FH]. La figure n'est pas en vraie grandeur.\n\nOn sait aussi que EF = 4,6 cm, FG = 3,2 cm et $\\widehat{EFG}$ = 103°.",
+          "questions": [
+            {
+              "key": "1",
+              "enonce": "**Démontrer que EFGH est un parallélogramme.**",
+              "points": 2,
+              "skill_ids": [
+                "G055"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e3q1",
+                  "skill_id": "G055",
+                  "statement": "Quelle propriété permet de conclure ?",
+                  "type": "qcm",
+                  "choices": [
+                    {
+                      "key": "a",
+                      "text": "Si les diagonales d'un quadrilatère se coupent en leur milieu, alors c'est un parallélogramme",
+                      "misconception": null
+                    },
+                    {
+                      "key": "b",
+                      "text": "Si les côtés opposés d'un quadrilatère sont parallèles, alors c'est un parallélogramme",
+                      "misconception": "La propriété est juste, mais l'énoncé ne dit pas que les côtés opposés sont parallèles : c'est ce qu'on obtiendra, pas une donnée."
+                    },
+                    {
+                      "key": "c",
+                      "text": "Si les diagonales d'un quadrilatère ont la même longueur, alors c'est un parallélogramme",
+                      "misconception": "On ne sait pas que EG = FH, et la propriété est fausse : un trapèze isocèle a des diagonales de même longueur sans être un parallélogramme."
+                    }
+                  ],
+                  "answer": {
+                    "value": "a"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Donnée : K est le milieu de [EG] et de [FH] ; les diagonales de EFGH se coupent en leur milieu.",
+                    "Propriété : si les diagonales d'un quadrilatère se coupent en leur milieu, alors c'est un parallélogramme.",
+                    "Conclusion : EFGH est un parallélogramme."
+                  ]
+                }
+              ],
+              "grille": [
+                {
+                  "critere": "Rédaction : j'écris la donnée (K milieu de [EG] et de [FH]), la propriété en entier, puis la conclusion « EFGH est un parallélogramme »",
+                  "points": 1
+                }
+              ],
+              "corrige": [
+                "On sait que les diagonales [EG] et [FH] du quadrilatère EFGH se coupent en K, leur milieu commun.",
+                "Or, si les diagonales d'un quadrilatère se coupent en leur milieu, alors ce quadrilatère est un parallélogramme.",
+                "Donc EFGH est un parallélogramme."
+              ]
+            },
+            {
+              "key": "2",
+              "enonce": "Calculer le périmètre de EFGH, puis la mesure de l'angle $\\widehat{FGH}$.",
+              "points": 2,
+              "skill_ids": [
+                "G049"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e3q2a",
+                  "skill_id": "G049",
+                  "statement": "Périmètre de EFGH, en cm.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 15.6,
+                    "unit": "cm"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Dans un parallélogramme, les côtés opposés ont la même longueur : GH = EF = 4,6 cm et HE = FG = 3,2 cm.",
+                    "Périmètre = 4,6 + 3,2 + 4,6 + 3,2 = 15,6 cm."
+                  ]
+                },
+                {
+                  "key": "e3q2b",
+                  "skill_id": "G049",
+                  "statement": "Mesure de l'angle FGH, en degrés.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 77,
+                    "unit": "°"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Dans un parallélogramme, deux angles consécutifs sont supplémentaires : leur somme vaut 180°.",
+                    "Les angles EFG et FGH sont consécutifs : FGH = 180° − 103° = 77°."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "Les côtés opposés d'un parallélogramme ont la même longueur : périmètre = 2 × (4,6 + 3,2) = 15,6 cm.",
+                "Deux angles consécutifs d'un parallélogramme sont supplémentaires : FGH = 180° − 103° = 77°."
+              ]
+            },
+            {
+              "key": "3",
+              "enonce": "Kevin affirme : « EFGH est un rectangle. » A-t-il raison ?",
+              "points": 1,
+              "skill_ids": [
+                "G056"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e3q3",
+                  "skill_id": "G056",
+                  "statement": "Kevin a-t-il raison ? Choisir la réponse et sa raison.",
+                  "type": "qcm",
+                  "choices": [
+                    {
+                      "key": "a",
+                      "text": "Oui : EFGH est un parallélogramme, donc ses côtés opposés ont la même longueur",
+                      "misconception": "Tous les parallélogrammes ont leurs côtés opposés de même longueur : cela ne suffit pas, un rectangle est un parallélogramme qui a en plus un angle droit."
+                    },
+                    {
+                      "key": "b",
+                      "text": "Non : ses diagonales ne sont pas perpendiculaires",
+                      "misconception": "Ce sont les diagonales d'un losange qui sont perpendiculaires. Les diagonales d'un rectangle ne le sont pas en général : ce critère ne dit rien d'un rectangle."
+                    },
+                    {
+                      "key": "c",
+                      "text": "Non : l'angle EFG mesure 103°, ce n'est pas un angle droit",
+                      "misconception": null
+                    }
+                  ],
+                  "answer": {
+                    "value": "c"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Un rectangle est un parallélogramme qui a un angle droit ; ses quatre angles sont alors droits.",
+                    "L'angle EFG du parallélogramme EFGH mesure 103° : il n'est pas droit, donc EFGH n'est pas un rectangle.",
+                    "Kevin a tort. (Ses côtés opposés ont bien la même longueur, mais c'est vrai de tout parallélogramme.)"
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "Un rectangle est un parallélogramme qui a un angle droit ; or les angles de EFGH mesurent 103° et 77°.",
+                "Kevin a tort : EFGH n'est pas un rectangle."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ex4",
+          "titre": "Exercice 4 : la charpente",
+          "points": 6,
+          "images": [
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 184\" width=\"344\" height=\"184\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>La charpente : le triangle ABC isocèle en A, la hauteur [AH], la poutre [MN] parallèle à [BC] </title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"172.0\" y1=\"42.0\" x2=\"42.0\" y2=\"133.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"172.0\" y1=\"42.0\" x2=\"302.0\" y2=\"133.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"42.0\" y1=\"133.0\" x2=\"302.0\" y2=\"133.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"172.0\" y1=\"42.0\" x2=\"172.0\" y2=\"133.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"78.4\" x2=\"224.0\" y2=\"78.4\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"108.8\" y1=\"93.6\" x2=\"105.2\" y2=\"81.4\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"242.1\" y1=\"83.7\" x2=\"231.9\" y2=\"91.3\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><path d=\"M172.0,122.0 L183.0,122.0 L183.0,133.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M169.0,83.4 L175.0,78.4 L169.0,73.4\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M169.0,138.0 L175.0,133.0 L169.0,128.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M155.6,53.5 A20.0,20.0 0 0 0 188.4,53.5\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M103.6,89.9 A20.0,20.0 0 0 0 140.0,78.4\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"130.2\" y=\"115.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">?</text><line x1=\"168.0\" y1=\"38.0\" x2=\"176.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"46.0\" x2=\"176.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"172.0\" y=\"33.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><line x1=\"38.0\" y1=\"129.0\" x2=\"46.0\" y2=\"137.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"38.0\" y1=\"137.0\" x2=\"46.0\" y2=\"129.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"32.2\" y=\"147.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"298.0\" y1=\"129.0\" x2=\"306.0\" y2=\"137.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"298.0\" y1=\"137.0\" x2=\"306.0\" y2=\"129.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"311.8\" y=\"147.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">C</text><line x1=\"168.0\" y1=\"129.0\" x2=\"176.0\" y2=\"137.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"137.0\" x2=\"176.0\" y2=\"129.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"172.0\" y=\"152.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">H</text><line x1=\"116.0\" y1=\"74.4\" x2=\"124.0\" y2=\"82.4\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"116.0\" y1=\"82.4\" x2=\"124.0\" y2=\"74.4\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"110.2\" y=\"73.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">M</text><line x1=\"220.0\" y1=\"74.4\" x2=\"228.0\" y2=\"82.4\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"220.0\" y1=\"82.4\" x2=\"228.0\" y2=\"74.4\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"233.8\" y=\"73.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">N</text><text x=\"172.0\" y=\"174.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Figure pas en vraie grandeur</text></svg>"
+          ],
+          "contexte": "La figure schématise la charpente d'un hangar ; elle n'est pas en vraie grandeur.\n\n- Le triangle ABC est isocèle en A, $\\widehat{BAC}$ = 124° et BC = 8,2 m.\n- Le poteau [AH] est la hauteur issue de A du triangle ABC.\n- Le point M est sur [AB], le point N est sur [AC], et la poutre [MN] est parallèle à [BC] : les droites (MN) et (BC) sont parallèles.",
+          "questions": [
+            {
+              "key": "1",
+              "enonce": "Calculer la longueur BH.",
+              "points": 1,
+              "skill_ids": [
+                "G054"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e4q1",
+                  "skill_id": "G054",
+                  "statement": "Longueur BH, en m.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 4.1,
+                    "unit": "m"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Dans un triangle isocèle en A, la hauteur issue de A est aussi la médiane issue de A : H est le milieu de [BC].",
+                    "BH = 8,2 ÷ 2 = 4,1 m."
+                  ]
+                }
+              ],
+              "grille": [],
+              "corrige": [
+                "ABC est isocèle en A : la hauteur [AH] est aussi la médiane issue de A, donc H est le milieu de [BC].",
+                "BH = 8,2 ÷ 2 = 4,1 m."
+              ]
+            },
+            {
+              "key": "2",
+              "enonce": "**Calculer la mesure de l'angle $\\widehat{BMN}$, entre les poutres [MB] et [MN]. Justifier chaque étape.**",
+              "points": 5,
+              "skill_ids": [
+                "G051",
+                "G047"
+              ],
+              "hors_dag": null,
+              "etapes": [
+                {
+                  "key": "e4q2a",
+                  "skill_id": "G051",
+                  "statement": "Mesure de l'angle ABC, en degrés.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 28,
+                    "unit": "°"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Le triangle ABC est isocèle en A : ses angles à la base, ABC et ACB, ont la même mesure.",
+                    "La somme des angles du triangle vaut 180° : ABC = (180° − 124°) ÷ 2 = 56° ÷ 2 = 28°."
+                  ]
+                },
+                {
+                  "key": "e4q2b",
+                  "skill_id": "G047",
+                  "statement": "Mesure de l'angle AMN, en degrés.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 28,
+                    "unit": "°"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Les droites (MN) et (BC) sont parallèles, coupées par la sécante (AB).",
+                    "Les angles AMN et ABC sont correspondants : ils ont la même mesure, AMN = 28°."
+                  ]
+                },
+                {
+                  "key": "e4q2c",
+                  "skill_id": "G047",
+                  "statement": "Mesure de l'angle BMN, en degrés.",
+                  "type": "numerique",
+                  "answer": {
+                    "value": 152,
+                    "unit": "°"
+                  },
+                  "points": 1,
+                  "solution_steps": [
+                    "Les points A, M et B sont alignés : les angles AMN et BMN sont adjacents et forment un angle plat.",
+                    "BMN = 180° − 28° = 152°."
+                  ]
+                }
+              ],
+              "grille": [
+                {
+                  "critere": "J'utilise les angles à la base égaux du triangle isocèle et la somme des angles d'un triangle pour obtenir l'angle ABC",
+                  "points": 1
+                },
+                {
+                  "critere": "Rédaction : je cite le parallélisme de (MN) et (BC) et les angles correspondants, puis l'angle plat AMB, et je conclus par une phrase",
+                  "points": 1
+                }
+              ],
+              "corrige": [
+                "ABC est isocèle en A : ABC = ACB, et la somme des angles vaut 180°, donc ABC = (180° − 124°) ÷ 2 = 28°.",
+                "(MN) et (BC) sont parallèles, coupées par la sécante (AB) : les angles correspondants AMN et ABC sont égaux, AMN = 28°.",
+                "A, M et B sont alignés : BMN = 180° − AMN = 180° − 28° = 152°."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "TB-DNB-2018-MET-06-1",
       "examen": "dnb",

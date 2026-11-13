@@ -1,0 +1,567 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-3E-EJ-01",
+ "examen": "devoir",
+ "serie": "EJ",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "3e",
+ "titre": "Devoir blanc de 3e : proportionnalité et fonctions",
+ "duree_min": 55,
+ "calculatrice": true,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, calculatrice autorisée. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Troisième : « Traduire une augmentation ou une diminution en pourcentages. » ; « Relier la représentation graphique d'une situation de proportionnalité avec le théorème de Thalès. » ; « Définir et connaitre le vocabulaire : image, antécédents. » ; « Résoudre graphiquement des équations et des inéquations linéaires. » ; « Déterminer graphiquement les coefficients d'une fonction affine. » ; « Représenter la fonction carré. »",
+ "notions_hors_dag": [],
+ "figures": {
+  "DB-3E-EJ-01-ex2": {
+   "type": "repere",
+   "params": {
+    "xmin": 0,
+    "xmax": 8,
+    "ymin": 0,
+    "ymax": 16,
+    "pas_x": 1,
+    "pas_y": 1,
+    "nom_x": "Distance (km)",
+    "nom_y": "Prix (€)",
+    "courbes": [
+     {
+      "sorte": "affine",
+      "a": "1.4",
+      "b": 3,
+      "nom": "d₁",
+      "position_nom": 0.92,
+      "cote_nom": "dessous"
+     },
+     {
+      "sorte": "affine",
+      "a": 2,
+      "b": 0,
+      "nom": "d₂",
+      "position_nom": 0.8
+     }
+    ]
+   },
+   "alt": "Graphique : deux droites, le prix en euros selon la distance en km ; (d₁) pour le taxi, (d₂) pour le VTC"
+  },
+  "DB-3E-EJ-01-ex3": {
+   "type": "repere",
+   "params": {
+    "xmin": -4,
+    "xmax": 4,
+    "ymin": 0,
+    "ymax": 16,
+    "pas_x": "0.5",
+    "pas_y": "0.25",
+    "etiquettes": "une_sur_deux",
+    "courbes": [
+     {
+      "sorte": "carre",
+      "a": 1,
+      "b": 0,
+      "nom": "𝒞",
+      "position_nom": 0.9
+     }
+    ]
+   },
+   "alt": "La courbe 𝒞 de la fonction carré, pour x de −2 à 2, quadrillée tous les 0,5 en abscisse et tous les 0,25 en ordonnée"
+  }
+ },
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : formule et tableau de valeurs",
+   "points": 4,
+   "images": [],
+   "contexte": "On considère la fonction $f$ définie par $f(x) = x^2 - 4x + 1$. Voici un tableau de valeurs de $f$ :\n\n$\\begin{array}{|c|c|c|c|c|c|}\\hline x & -1 & 0 & 1 & 2 & 3 \\\\ \\hline f(x) & 6 & 1 & -2 & -3 & -2 \\\\ \\hline\\end{array}$",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "D'après le tableau, quels sont les antécédents de −2 par $f$ ?",
+     "points": 2,
+     "skill_ids": [
+      "J001"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1",
+       "skill_id": "J001",
+       "statement": "Antécédents de −2 par f lus dans le tableau, séparés par un point-virgule.",
+       "type": "texte",
+       "answer": {
+        "value": "1 ; 3",
+        "forme": "solutions"
+       },
+       "points": 2,
+       "solution_steps": [
+        "Un antécédent de −2 est un nombre x dont l'image f(x) vaut −2 : on cherche −2 dans la ligne des f(x).",
+        "−2 apparaît deux fois, sous x = 1 et sous x = 3 : f(1) = −2 et f(3) = −2.",
+        "Les antécédents de −2 lus dans le tableau sont 1 et 3."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "On cherche −2 dans la ligne des images : f(1) = −2 et f(3) = −2.",
+      "Les antécédents de −2 par f, lus dans le tableau, sont 1 et 3."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Calculer $f(-4)$, puis $f(0{,}5)$.",
+     "points": 2,
+     "skill_ids": [
+      "J002"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2a",
+       "skill_id": "J002",
+       "statement": "Valeur de f(−4).",
+       "type": "numerique",
+       "answer": {
+        "value": 33
+       },
+       "points": 1,
+       "solution_steps": [
+        "f(−4) = (−4)² − 4 × (−4) + 1.",
+        "(−4)² = 16 (et non −16) et −4 × (−4) = 16, donc f(−4) = 16 + 16 + 1 = 33."
+       ]
+      },
+      {
+       "key": "e1q2b",
+       "skill_id": "J002",
+       "statement": "Valeur de f(0,5).",
+       "type": "numerique",
+       "answer": {
+        "value": -0.75
+       },
+       "points": 1,
+       "solution_steps": [
+        "f(0,5) = 0,5² − 4 × 0,5 + 1.",
+        "0,5² = 0,25 et 4 × 0,5 = 2, donc f(0,5) = 0,25 − 2 + 1 = −0,75."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "f(−4) = (−4)² − 4 × (−4) + 1 = 16 + 16 + 1 = 33.",
+      "f(0,5) = 0,5² − 4 × 0,5 + 1 = 0,25 − 2 + 1 = −0,75."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : taxi ou VTC ?",
+   "points": 6,
+   "images": [
+    "figures/DB-3E-EJ-01-ex2"
+   ],
+   "contexte": "Pour une course en ville, Inès compare deux tarifs.\n\n- **Taxi** : le prix payé, en euros, pour une course de $x$ km est donné par une fonction affine $f$, représentée par la droite $(d_1)$ sur le graphique ci-dessous.\n- **VTC** : 2 € par kilomètre parcouru, sans autres frais ; on note $g(x)$ le prix payé pour une course de $x$ km, représenté par la droite $(d_2)$.\n\nLes deux tarifs s'appliquent aussi aux courses de plus de 8 km.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Lire graphiquement l'ordonnée à l'origine et le coefficient directeur de la droite $(d_1)$.",
+     "points": 2,
+     "skill_ids": [
+      "J043"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1a",
+       "skill_id": "J043",
+       "statement": "Ordonnée à l'origine de la droite (d₁).",
+       "type": "numerique",
+       "answer": {
+        "value": 3
+       },
+       "points": 1,
+       "solution_steps": [
+        "L'ordonnée à l'origine se lit là où la droite coupe l'axe des ordonnées, pour x = 0.",
+        "La droite (d₁) passe par le point (0 ; 3) : son ordonnée à l'origine est 3 (le taxi coûte 3 € avant le premier kilomètre)."
+       ]
+      },
+      {
+       "key": "e2q1b",
+       "skill_id": "J043",
+       "statement": "Coefficient directeur de la droite (d₁).",
+       "type": "numerique",
+       "answer": {
+        "value": 1.4
+       },
+       "points": 1,
+       "solution_steps": [
+        "La droite (d₁) passe par les points (0 ; 3) et (5 ; 10), deux nœuds du quadrillage.",
+        "Quand x augmente de 5, l'ordonnée augmente de 10 − 3 = 7 : le coefficient directeur est 7 ÷ 5 = 1,4."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "(d₁) coupe l'axe des ordonnées au point (0 ; 3) : l'ordonnée à l'origine est 3.",
+      "(d₁) passe par (0 ; 3) et (5 ; 10) : le coefficient directeur est (10 − 3) ÷ (5 − 0) = 7 ÷ 5 = 1,4."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "En déduire l'expression de $f(x)$.",
+     "points": 1,
+     "skill_ids": [
+      "J005"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2",
+       "skill_id": "J005",
+       "statement": "Expression de f(x).",
+       "type": "texte",
+       "answer": {
+        "value": "1,4x+3",
+        "forme": "expression",
+        "accepted": [
+         "f(x) = 1,4x + 3"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Une fonction affine s'écrit f(x) = ax + b, où a est le coefficient directeur et b l'ordonnée à l'origine de sa droite.",
+        "Ici a = 1,4 et b = 3 : f(x) = 1,4x + 3."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "f(x) = ax + b avec a = 1,4 et b = 3 : f(x) = 1,4x + 3."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Pour quelles distances le taxi est-il moins cher que le VTC ? Justifier par une lecture graphique.**",
+     "points": 3,
+     "skill_ids": [
+      "J044"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3a",
+       "skill_id": "J044",
+       "statement": "Abscisse du point d'intersection des droites (d₁) et (d₂).",
+       "type": "numerique",
+       "answer": {
+        "value": 5,
+        "unit": "km"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Les droites (d₁) et (d₂) se coupent au point de coordonnées (5 ; 10) : son abscisse est 5.",
+        "Vérification : f(5) = 1,4 × 5 + 3 = 10 et g(5) = 2 × 5 = 10."
+       ]
+      },
+      {
+       "key": "e2q3b",
+       "skill_id": "J044",
+       "statement": "Distances x, en km, pour lesquelles le taxi est moins cher : écrire une inégalité.",
+       "type": "texte",
+       "answer": {
+        "value": "x>5",
+        "forme": "inegalite"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le taxi est moins cher quand la droite (d₁) est au-dessous de la droite (d₂).",
+        "C'est le cas à droite du point d'intersection, pour x > 5 (pour x = 5, les deux prix sont égaux)."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je dis que le taxi est moins cher quand (d₁) est au-dessous de (d₂), je lis l'abscisse du point d'intersection et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Le taxi est moins cher quand la droite (d₁) est au-dessous de la droite (d₂).",
+      "Les droites se coupent au point (5 ; 10) ; (d₁) est au-dessous de (d₂) à droite de ce point.",
+      "Le taxi est moins cher pour une course de plus de 5 km : x > 5.",
+      "Vérification par le calcul : 1,4x + 3 < 2x donne 3 < 0,6x, soit x > 5."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : la fonction carré",
+   "points": 4,
+   "images": [
+    "figures/DB-3E-EJ-01-ex3"
+   ],
+   "contexte": "On considère la fonction carré $h : x \\mapsto x^2$. Sa représentation graphique, la courbe 𝒞, est tracée ci-dessous pour $x$ compris entre −2 et 2.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Calculer $h(-2{,}3)$.",
+     "points": 1,
+     "skill_ids": [
+      "J008"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1",
+       "skill_id": "J008",
+       "statement": "Valeur de h(−2,3).",
+       "type": "numerique",
+       "answer": {
+        "value": 5.29
+       },
+       "points": 1,
+       "solution_steps": [
+        "h(−2,3) = (−2,3)² = (−2,3) × (−2,3).",
+        "Le produit de deux nombres négatifs est positif : h(−2,3) = 5,29."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "h(−2,3) = (−2,3) × (−2,3) = 5,29."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Lire graphiquement les antécédents de 2,25 par $h$.",
+     "points": 2,
+     "skill_ids": [
+      "J004"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "J004",
+       "statement": "Antécédents de 2,25 par h, séparés par un point-virgule.",
+       "type": "texte",
+       "answer": {
+        "value": "-1,5 ; 1,5",
+        "forme": "solutions"
+       },
+       "points": 2,
+       "solution_steps": [
+        "On part de 2,25 sur l'axe des ordonnées et on cherche tous les points de la courbe 𝒞 à cette hauteur.",
+        "Il y en a deux, d'abscisses −1,5 et 1,5 : les antécédents de 2,25 sont −1,5 et 1,5.",
+        "Vérification : 1,5² = 1,5 × 1,5 = 2,25 et (−1,5)² = 2,25."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "La courbe 𝒞 passe deux fois à la hauteur 2,25, aux abscisses −1,5 et 1,5.",
+      "Les antécédents de 2,25 par h sont −1,5 et 1,5 (1,5 × 1,5 = 2,25)."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Combien d'antécédents le nombre −1 a-t-il par $h$ ?",
+     "points": 1,
+     "skill_ids": [
+      "J008"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3",
+       "skill_id": "J008",
+       "statement": "Nombre d'antécédents de −1 par h.",
+       "type": "numerique",
+       "answer": {
+        "value": 0,
+        "accepted": [
+         "aucun",
+         "aucun antécédent",
+         "0 antécédent"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Un carré n'est jamais négatif : pour tout nombre x, h(x) = x² ⩾ 0.",
+        "Aucun nombre n'a pour carré −1 : −1 n'a aucun antécédent. La courbe 𝒞 ne passe jamais sous l'axe des abscisses."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Le carré d'un nombre est toujours positif ou nul : −1 n'a aucun antécédent par h."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : les lentilles en vrac",
+   "points": 6,
+   "images": [],
+   "contexte": "Dans une épicerie, les lentilles sont vendues en vrac. Zoé a gardé deux tickets de caisse : 3 kg de lentilles pour 5,55 € et 7 kg de lentilles pour 12,95 €.\n\nDans un repère d'origine O, on place les points M(3 ; 5,55) et N(7 ; 12,95) : l'abscisse est la masse en kg, l'ordonnée le prix en euros.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "**Les points O, M et N sont-ils alignés ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "J045"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1",
+       "skill_id": "J045",
+       "statement": "Quel argument permet de répondre ?",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Les écarts 12,95 − 5,55 et 7 − 3 ne sont pas égaux, donc O, M et N ne sont pas alignés",
+         "misconception": "La proportionnalité se teste par les quotients prix ÷ masse, pas par des différences : des écarts différents ne disent rien de l'alignement avec O."
+        },
+        {
+         "key": "b",
+         "text": "Les points M et N sont sur une même droite, donc le prix est proportionnel à la masse",
+         "misconception": "Deux points sont toujours sur une même droite : c'est l'alignement avec l'origine O qu'il faut prouver, on ne peut pas le supposer."
+        },
+        {
+         "key": "c",
+         "text": "Les quotients prix ÷ masse sont égaux pour les deux tickets : le prix est proportionnel à la masse, donc O, M et N sont alignés",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "5,55 ÷ 3 = 1,85 et 12,95 ÷ 7 = 1,85 : les ordonnées s'obtiennent en multipliant les abscisses par 1,85.",
+        "Une situation de proportionnalité est représentée par des points alignés avec l'origine : O, M et N sont alignés."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je calcule les deux quotients prix ÷ masse (5,55 ÷ 3 et 12,95 ÷ 7), je constate qu'ils sont égaux, puis je conclus : le prix est proportionnel à la masse, donc O, M et N sont alignés",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "5,55 ÷ 3 = 1,85 et 12,95 ÷ 7 = 1,85 : le prix est proportionnel à la masse.",
+      "Les points qui représentent une situation de proportionnalité sont alignés avec l'origine : O, M et N sont alignés."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "On note $p$ la fonction qui, à la masse $x$ de lentilles (en kg), associe le prix payé (en €). Exprimer $p(x)$ en fonction de $x$.",
+     "points": 1,
+     "skill_ids": [
+      "J006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2",
+       "skill_id": "J006",
+       "statement": "Expression de p(x).",
+       "type": "texte",
+       "answer": {
+        "value": "1,85x",
+        "forme": "expression",
+        "accepted": [
+         "p(x) = 1,85x"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le prix est proportionnel à la masse : les lentilles coûtent 5,55 ÷ 3 = 1,85 € le kilogramme.",
+        "p est la fonction linéaire de coefficient 1,85 : p(x) = 1,85x."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Les lentilles coûtent 5,55 ÷ 3 = 1,85 € le kilogramme : p(x) = 1,85x."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Un sac de 4 kg des mêmes lentilles est vendu en promotion à 6,29 €. De quel pourcentage son prix a-t-il baissé par rapport au prix en vrac ? Expliquer la démarche.**",
+     "points": 3,
+     "skill_ids": [
+      "J006",
+      "E013"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3a",
+       "skill_id": "J006",
+       "statement": "Prix de 4 kg de lentilles en vrac, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 7.4,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "En vrac, 4 kg de lentilles coûtent p(4) = 1,85 × 4 = 7,40 €."
+       ]
+      },
+      {
+       "key": "e4q3b",
+       "skill_id": "E013",
+       "statement": "Pourcentage de la baisse.",
+       "type": "numerique",
+       "answer": {
+        "value": 15,
+        "unit": "%",
+        "accepted": [
+         "15 pour cent"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "6,29 ÷ 7,40 = 0,85 : le prix est multiplié par 0,85, soit 1 − 0,15.",
+        "Le prix a baissé de 15 %. Autre calcul : la baisse vaut 7,40 − 6,29 = 1,11 €, et 1,11 ÷ 7,40 = 0,15, soit 15 % du prix en vrac."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je calcule le prix de 4 kg en vrac, je compare les deux prix par une division (en divisant par le prix en vrac, le prix de départ) et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "En vrac, 4 kg coûtent p(4) = 1,85 × 4 = 7,40 €.",
+      "6,29 ÷ 7,40 = 0,85 = 1 − 0,15 : le prix a été multiplié par 0,85.",
+      "Le prix a baissé de 15 % (la baisse, 1,11 €, est 15 % de 7,40 €)."
+     ]
+    }
+   ]
+  }
+ ]
+}
