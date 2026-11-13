@@ -610,7 +610,10 @@ describe('test d entree par domaine', () => {
   })
 })
 
-describe('sujets assembles (D5)', () => {
+// Ces tests assemblent et corrigent des sujets entiers (7 exercices, une
+// cinquantaine d'etapes) : 5 s ne suffisaient pas sur une machine chargee, et le
+// test coupe laissait un passage qui faisait echouer le suivant.
+describe('sujets assembles (D5)', { timeout: 30_000 }, () => {
   const BASE = 'TB-DNB-2018-MET-06-1'
   const V3 = 'TB-DNB-2018-MET-06-3'
   const COMPOSITION = { ex1: BASE, ex2: BASE, ex3: BASE, ex4: BASE, ex5: V3, ex6: V3, ex7: BASE }
