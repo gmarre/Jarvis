@@ -1,0 +1,363 @@
+[
+  {
+    "id": "EX-Q006-D-01",
+    "skill_id": "Q006",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Ce script trace un octogone régulier. À la fin, de combien de degrés le lutin a-t-il tourné en tout ?",
+    "image": "figures/EX-Q006-D-01",
+    "answer": {
+      "value": 360,
+      "unit": "degrés",
+      "accepted": [
+        "360 degrés",
+        "360°",
+        "trois cent soixante",
+        "trois cent soixante degrés"
+      ]
+    },
+    "solution_steps": [
+      "La boucle s'exécute 8 fois : le lutin tourne 8 fois de 45 degrés.",
+      "En tout : 8 × 45 = **360 degrés**, un tour complet.",
+      "C'est le cas de tout polygone tracé ainsi : le lutin revient à son point de départ en regardant dans sa direction de départ.",
+      "Erreur à éviter : répondre 45, l'angle d'un seul virage."
+    ],
+    "hint": "Combien de fois le bloc « tourner » est-il exécuté ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Effectuer une boucle inconditionnelle simple permettant de répéter une séquence linéaire d'instructions un nombre précis de fois. »"
+  },
+  {
+    "id": "EX-Q006-D-02",
+    "skill_id": "Q006",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : ce script trace un carré.",
+    "image": "figures/EX-Q006-D-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le lutin trace bien 4 côtés de 60 pas, mais il tourne de 80 degrés à chaque fois.",
+      "En 4 virages, il tourne de 4 × 80 = 320 degrés : moins d'un tour complet, il ne revient pas à son point de départ.",
+      "Pour un carré, il faudrait tourner de 360 ÷ 4 = 90 degrés. L'affirmation est **fausse**.",
+      "Erreur à éviter : croire que 4 répétitions suffisent pour un carré. Le nombre de répétitions donne le nombre de côtés tracés ; l'angle décide de la forme."
+    ],
+    "hint": "De combien de degrés le lutin tourne-t-il en tout ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Effectuer une boucle inconditionnelle simple permettant de répéter une séquence linéaire d'instructions un nombre précis de fois. »"
+  },
+  {
+    "id": "EX-Q006-D-03",
+    "skill_id": "Q006",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le lutin doit tracer un ennéagone régulier, un polygone à 9 côtés égaux et 9 angles égaux. Quel nombre faut-il écrire dans la case vide ?",
+    "image": "figures/EX-Q006-D-03",
+    "answer": {
+      "value": 40,
+      "unit": "degrés",
+      "accepted": [
+        "40 degrés",
+        "40°",
+        "quarante",
+        "quarante degrés"
+      ]
+    },
+    "solution_steps": [
+      "Pour se refermer, le lutin doit faire un tour complet, 360 degrés, en 9 virages égaux.",
+      "Chaque virage vaut 360 ÷ 9 = **40 degrés**.",
+      "Erreur à éviter : écrire 140, l'angle entre deux côtés de l'ennéagone. Le lutin tournerait de 9 × 140 = 1 260 degrés, trois tours et demi, et ne reviendrait pas à son point de départ."
+    ],
+    "hint": "En tout, de combien de degrés le lutin doit-il tourner ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Analyser un programme simple donné et modifier ses paramètres. »"
+  },
+  {
+    "id": "EX-Q006-D-04",
+    "skill_id": "Q006",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le lutin regarde vers la droite (« s'orienter à 90 »), stylo en position d'écriture. Il exécute : répéter 3 fois : avancer de 60 pas ; tourner à gauche de 120 degrés. Quel dessin obtient-il ? Le petit rond marque le départ.",
+    "image": "figures/EX-Q006-D-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le dessin 1",
+        "misconception": "Dans le dessin 1, le triangle est sous le premier côté : le lutin aurait tourné à droite."
+      },
+      {
+        "key": "b",
+        "text": "Le dessin 2",
+        "misconception": "Dans le dessin 2, le premier côté monte : le lutin serait parti vers le haut, alors que 90 le tourne vers la droite."
+      },
+      {
+        "key": "c",
+        "text": "Le dessin 3",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le lutin part vers la droite et trace un côté de 60 pas.",
+      "Il tourne à gauche de 120 degrés : il repart vers le haut et vers la gauche. Le triangle se construit au-dessus du premier côté.",
+      "Trois virages de 120 degrés font 360 degrés : il revient à son départ. C'est le **dessin 3** (c), un triangle équilatéral au-dessus du premier côté."
+    ],
+    "hint": "Trace le premier côté, puis demande-toi de quel côté le lutin tourne.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Effectuer une boucle inconditionnelle simple permettant de répéter une séquence linéaire d'instructions un nombre précis de fois. »"
+  },
+  {
+    "id": "EX-Q006-E-01",
+    "skill_id": "Q006",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Ce script trace un décagone régulier, un polygone à 10 côtés. Quelle est la mesure, en degrés, de l'angle formé par deux côtés qui se suivent ?",
+    "image": "figures/EX-Q006-E-01",
+    "answer": {
+      "value": 144,
+      "unit": "degrés",
+      "accepted": [
+        "144 degrés",
+        "144°",
+        "cent quarante-quatre",
+        "cent quarante-quatre degrés"
+      ]
+    },
+    "solution_steps": [
+      "À chaque sommet, le lutin tourne de 36 degrés : il s'écarte de 36 degrés de la direction du côté qu'il vient de tracer.",
+      "L'angle entre les deux côtés et l'angle dont il tourne forment ensemble un angle plat, 180 degrés : ils sont supplémentaires.",
+      "L'angle cherché mesure 180 − 36 = **144 degrés**.",
+      "Erreur à éviter : répondre 36. C'est l'angle dont tourne le lutin, pas l'angle de la figure."
+    ],
+    "hint": "Si le lutin ne tournait pas, il continuerait tout droit : quel angle ferait-il alors avec le côté qu'il vient de tracer ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Analyser un programme simple donné et modifier ses paramètres. »"
+  },
+  {
+    "id": "EX-Q006-E-02",
+    "skill_id": "Q006",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "↻ tourne à droite (sens des aiguilles d'une montre), ↺ à gauche. Dans Scratch, la direction 0 est vers le haut, 90 vers la droite et 180 vers le bas. Quelle est la direction du lutin à la fin du script ?",
+    "image": "figures/EX-Q006-E-02",
+    "answer": {
+      "value": 135,
+      "unit": "degrés",
+      "accepted": [
+        "135 degrés",
+        "135°",
+        "cent trente-cinq"
+      ]
+    },
+    "solution_steps": [
+      "Le lutin part vers le haut, direction 0.",
+      "Il tourne 3 fois de 45 degrés vers la droite : 3 × 45 = 135 degrés en tout.",
+      "Sa direction est 0 + 135 = **135** : il regarde en bas à droite, entre la droite (90) et le bas (180).",
+      "Erreur à éviter : tourner vers la gauche. Le lutin regarderait en bas à gauche, direction −135 dans Scratch."
+    ],
+    "hint": "Additionne les angles dont le lutin tourne vers la droite.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Effectuer une boucle inconditionnelle simple permettant de répéter une séquence linéaire d'instructions un nombre précis de fois. »"
+  },
+  {
+    "id": "EX-Q006-E-03",
+    "skill_id": "Q006",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Stylo baissé, le lutin part vers la droite. Il répète 6 fois : avancer de 40 pas ; tourner à droite de 36 degrés. Lequel des trois dessins trace-t-il ? Chaque petit rond marque un départ.",
+    "image": "figures/EX-Q006-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le dessin 1",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Le dessin 2",
+        "misconception": "Le dessin 2 est un hexagone régulier : il faudrait tourner de 60 degrés. Avec 36 degrés, 6 virages ne font que 216 degrés, et le dessin ne se ferme pas."
+      },
+      {
+        "key": "c",
+        "text": "Le dessin 3",
+        "misconception": "Le dessin 3 est le décagone complet : il faudrait 10 répétitions. Avec 6, le lutin ne trace que 6 côtés."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Le lutin trace un côté, puis tourne de 36 degrés à droite, et cela 6 fois : il trace 6 côtés.",
+      "En tout, il tourne de 6 × 36 = 216 degrés, moins d'un tour : il ne revient pas à son point de départ, le dessin reste ouvert.",
+      "Ses côtés sont ceux d'un décagone régulier (360 ÷ 36 = 10), mais il n'en trace que 6 : c'est le **dessin 1** (a)."
+    ],
+    "hint": "Compte les côtés tracés, puis demande-toi si le lutin a fait un tour complet.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Effectuer une boucle inconditionnelle simple permettant de répéter une séquence linéaire d'instructions un nombre précis de fois. »"
+  },
+  {
+    "id": "EX-Q006-E-04",
+    "skill_id": "Q006",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Paul pense que ce script trace un hexagone. Vrai ou faux : il trace deux fois de suite le même triangle équilatéral.",
+    "image": "figures/EX-Q006-E-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Trois virages de 120 degrés font 3 × 120 = 360 degrés : au bout de 3 tours de boucle, le lutin a tracé un triangle équilatéral et il est revenu à son point de départ, dans sa direction de départ.",
+      "Les 3 tours suivants refont exactement le même triangle, par-dessus le premier.",
+      "Le dessin n'a que 3 côtés différents. L'affirmation est **vraie**.",
+      "Erreur à éviter : croire, comme Paul, que 6 répétitions tracent un hexagone. Pour un hexagone régulier, il faudrait tourner de 360 ÷ 6 = 60 degrés : c'est l'angle qui décide de la forme."
+    ],
+    "hint": "Déroule la boucle : où est le lutin après 3 tours, et dans quelle direction regarde-t-il ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Effectuer une boucle inconditionnelle simple permettant de répéter une séquence linéaire d'instructions un nombre précis de fois. »"
+  },
+  {
+    "id": "EX-Q006-M-01",
+    "skill_id": "Q006",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le lutin dessine le contour d'un panneau STOP, un octogone régulier (8 côtés). Il trace un premier côté avant la boucle. Quel nombre faut-il écrire dans « répéter » pour qu'il trace les 8 côtés, chacun une seule fois ?",
+    "image": "figures/EX-Q006-M-01",
+    "answer": {
+      "value": 7,
+      "unit": "fois",
+      "accepted": [
+        "7 fois",
+        "sept",
+        "sept fois"
+      ]
+    },
+    "solution_steps": [
+      "Le panneau a 8 côtés. Le premier est tracé avant la boucle, par le premier bloc « avancer ».",
+      "Chaque tour de boucle trace un côté de plus : il en reste 8 − 1 = 7 à tracer.",
+      "Il faut écrire **7**. En tout, le lutin trace 8 côtés et tourne 7 fois de 45 degrés : le contour du panneau est fermé.",
+      "Erreur à éviter : écrire 8, le nombre de côtés. Le lutin repasserait sur le premier côté et s'arrêterait à l'autre bout de ce côté."
+    ],
+    "hint": "Compte les côtés déjà tracés avant la boucle.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Analyser un programme simple donné et modifier ses paramètres. »"
+  },
+  {
+    "id": "EX-Q006-M-02",
+    "skill_id": "Q006",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Léa veut dessiner un panneau « cédez le passage », un triangle équilatéral, dont les angles mesurent 60 degrés. Elle écrit ce script. Que trace son lutin ?",
+    "image": "figures/EX-Q006-M-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Un triangle équilatéral",
+        "misconception": "Le lutin ne tourne pas de l'angle de la figure. Après un virage de 60 degrés, deux côtés qui se suivent font un angle de 180 − 60 = 120 degrés : ce n'est pas un triangle équilatéral."
+      },
+      {
+        "key": "b",
+        "text": "Trois côtés d'un hexagone régulier, sans se fermer",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Un hexagone régulier complet",
+        "misconception": "60 degrés est bien le virage de l'hexagone régulier, mais la boucle ne tourne que 3 fois : le lutin ne trace que 3 côtés."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Le lutin tourne 3 fois de 60 degrés : 3 × 60 = 180 degrés, un demi-tour seulement. Il ne revient pas à son point de départ.",
+      "Tourner de 60 degrés à chaque sommet, c'est le virage de l'hexagone régulier, car 360 ÷ 60 = 6.",
+      "Avec 3 répétitions, il trace **trois côtés d'un hexagone régulier**, sans se fermer (b). Pour le triangle, il fallait tourner de 360 ÷ 3 = 120 degrés."
+    ],
+    "hint": "Trace les deux premiers côtés : quel angle forment-ils ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Analyser un programme simple donné et modifier ses paramètres. »"
+  },
+  {
+    "id": "EX-Q006-M-03",
+    "skill_id": "Q006",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Lina voulait un dodécagone régulier, à 12 côtés, mais son lutin dessine une étoile. Quelle modification lui donne le dodécagone ?",
+    "image": "figures/EX-Q006-M-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Ligne 3 : répéter 6 fois",
+        "misconception": "Le nombre de répétitions n'est pas en cause : avec 6 virages de 150 degrés, le lutin trace la moitié de l'étoile et ne revient pas à son départ."
+      },
+      {
+        "key": "b",
+        "text": "Ligne 5 : tourner ↻ de 60 degrés",
+        "misconception": "Avec 12 virages de 60 degrés, le lutin trace un hexagone régulier, deux fois de suite."
+      },
+      {
+        "key": "c",
+        "text": "Ligne 4 : avancer de 30 pas",
+        "misconception": "La longueur ne change pas la forme : le lutin trace la même étoile, en plus petit."
+      },
+      {
+        "key": "d",
+        "text": "Ligne 5 : tourner ↻ de 30 degrés",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "150 degrés est l'angle entre deux côtés du dodécagone régulier, pas l'angle dont le lutin doit tourner. En 12 virages de 150 degrés, il tourne de 1 800 degrés, 5 tours : il trace une étoile.",
+      "Pour un polygone régulier, le lutin fait un seul tour en 12 virages égaux : 360 ÷ 12 = 30 degrés.",
+      "On le retrouve avec l'angle supplémentaire : 180 − 150 = 30. La correction est **d**."
+    ],
+    "hint": "Pour chaque proposition, cherche de combien le lutin tourne en tout et combien de côtés différents il trace.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Analyser un programme simple donné et modifier ses paramètres. »"
+  },
+  {
+    "id": "EX-Q006-M-04",
+    "skill_id": "Q006",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour dessiner l'arche d'un pont, le lutin trace 10 côtés égaux, la moitié d'un polygone régulier. Il part vers le haut, l'arche se construit à sa droite, et il doit finir tourné vers le bas. Quel nombre faut-il écrire dans la case vide ?",
+    "image": "figures/EX-Q006-M-04",
+    "answer": {
+      "value": 18,
+      "unit": "degrés",
+      "accepted": [
+        "18 degrés",
+        "18 degrés",
+        "18°",
+        "dix-huit",
+        "dix-huit degrés"
+      ]
+    },
+    "solution_steps": [
+      "Le lutin part vers le haut et finit tourné vers le bas : en tout, il fait un demi-tour, 180 degrés.",
+      "Ce demi-tour se fait en 10 virages égaux : chaque virage vaut 180 ÷ 10 = **18 degrés**.",
+      "L'arche est bien la moitié d'un polygone régulier : 360 ÷ 18 = 20 côtés, dont le lutin en trace 10.",
+      "Erreur à éviter : écrire 36, comme pour un polygone fermé à 10 côtés (360 ÷ 10). Le lutin tournerait de 360 degrés en tout : il tracerait un décagone complet et finirait tourné vers le haut."
+    ],
+    "hint": "Vers où le lutin regarde-t-il au départ, puis à la fin ? De combien a-t-il tourné en tout ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Analyser un programme simple donné et modifier ses paramètres. »"
+  }
+]

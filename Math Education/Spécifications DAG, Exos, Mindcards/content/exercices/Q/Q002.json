@@ -1,0 +1,403 @@
+[
+  {
+    "id": "EX-Q002-D-01",
+    "skill_id": "Q002",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Quand on clique sur le drapeau vert, le lutin exécute ce script de haut en bas. « s'orienter à 90 » le tourne vers la droite. À combien de pas de son point de départ se trouve-t-il à la fin ?",
+    "image": "figures/EX-Q002-D-01",
+    "answer": {
+      "value": 30,
+      "unit": "pas",
+      "accepted": [
+        "30 pas",
+        "trente",
+        "trente pas"
+      ]
+    },
+    "solution_steps": [
+      "Le lutin regarde vers la droite et avance de 80 pas : il est à 80 pas à droite de son départ.",
+      "« tourner ↻ de 180 degrés » fait faire au lutin un demi-tour sur place (↻ tourne à droite) : il regarde vers la gauche, et il ne se déplace pas pendant ce bloc.",
+      "Il avance de 50 pas vers la gauche : il revient vers son départ. 80 − 50 = 30 : il est à **30 pas** de son point de départ.",
+      "Erreur à éviter : ajouter les deux trajets (80 + 50 = 130). Après le demi-tour, le lutin revient en arrière."
+    ],
+    "hint": "Après un demi-tour, dans quel sens le lutin avance-t-il ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Produire et exécuter une séquence d'instructions »"
+  },
+  {
+    "id": "EX-Q002-D-02",
+    "skill_id": "Q002",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Le lutin exécute ce script. Vrai ou faux : à la fin, il a tracé deux traits.",
+    "image": "figures/EX-Q002-D-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le stylo est en position d'écriture : en avançant de 50 pas, le lutin trace un trait.",
+      "« Relever le stylo » lève le stylo : le lutin tourne et avance de 30 pas sans rien tracer.",
+      "Le lutin n'a tracé qu'un seul trait, de 50 pas. L'affirmation est **fausse**.",
+      "Erreur à éviter : croire que le lutin trace chaque fois qu'il avance. Il ne trace que si le stylo est en position d'écriture."
+    ],
+    "hint": "Regarde où est le stylo à chaque bloc « avancer ».",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Identifier une instruction ou une séquence d'instructions »"
+  },
+  {
+    "id": "EX-Q002-D-03",
+    "skill_id": "Q002",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "« s'orienter à 0 » tourne le lutin vers le haut ; ↻ le fait tourner à droite (sens des aiguilles d'une montre), ↺ à gauche. Vers où regarde le lutin à la fin de ce script ?",
+    "image": "figures/EX-Q002-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Vers le haut",
+        "misconception": "Le dernier virage à gauche ne ramène pas le lutin à sa direction de départ : un quart de tour à gauche n'annule qu'un seul des deux quarts de tour à droite."
+      },
+      {
+        "key": "b",
+        "text": "Vers le bas",
+        "misconception": "C'est la direction après les deux virages à droite : le dernier bloc, qui tourne à gauche, est oublié."
+      },
+      {
+        "key": "c",
+        "text": "Vers la droite",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Vers la gauche",
+        "misconception": "Le dernier virage est fait à droite, comme les deux premiers. Mais le dernier bloc est ↺ : il tourne à gauche."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le lutin regarde vers le haut. Le premier bloc ↻ le fait tourner à droite d'un quart de tour : il regarde vers la droite.",
+      "« Avancer » le déplace sans le faire tourner. Le deuxième bloc ↻ le tourne de nouveau à droite : il regarde vers le bas.",
+      "Le dernier bloc, ↺, le fait tourner à gauche : du bas, un quart de tour à gauche le fait regarder vers la droite de l'écran. Réponse **c**."
+    ],
+    "hint": "Suis seulement les blocs « s'orienter » et « tourner », un par un.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Produire et exécuter une séquence d'instructions »"
+  },
+  {
+    "id": "EX-Q002-D-04",
+    "skill_id": "Q002",
+    "level": "decouverte",
+    "type": "ordre",
+    "statement": "Le lutin doit tracer cette lettre L, un carreau valant 10 pas. « s'orienter à 180 » le tourne vers le bas. Remets les blocs du script dans l'ordre.",
+    "image": "figures/EX-Q002-D-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "avancer de 30 pas"
+      },
+      {
+        "key": "b",
+        "text": "s'orienter à 180"
+      },
+      {
+        "key": "c",
+        "text": "tourner ↺ de 90 degrés (à gauche)"
+      },
+      {
+        "key": "d",
+        "text": "avancer de 50 pas"
+      },
+      {
+        "key": "e",
+        "text": "stylo en position d'écriture"
+      }
+    ],
+    "answer": {
+      "value": "b,e,d,c,a",
+      "accepted": [
+        "e,b,d,c,a"
+      ]
+    },
+    "solution_steps": [
+      "Le lutin doit d'abord regarder vers le bas : « s'orienter à 180 ». Pour tracer, le stylo doit être en position d'écriture avant le premier « avancer ».",
+      "Il descend de 5 carreaux, soit 5 × 10 = 50 pas : « avancer de 50 pas ».",
+      "Le trait part ensuite vers la droite de l'écran. Le lutin regarde vers le bas : la droite de l'écran est sa gauche. « tourner ↺ de 90 degrés » (à gauche), puis « avancer de 30 pas ».",
+      "Un ordre juste : b, e, d, c, a. Poser le stylo avant de s'orienter convient de même : e, b, d, c, a."
+    ],
+    "hint": "Compte les carreaux de chaque trait : un carreau vaut 10 pas.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Programmer la construction d'un chemin simple »"
+  },
+  {
+    "id": "EX-Q002-E-01",
+    "skill_id": "Q002",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le lutin exécute ce script (↻ tourne à droite, ↺ à gauche). À combien de pas à droite de son point de départ se trouve-t-il à la fin ?",
+    "image": "figures/EX-Q002-E-01",
+    "answer": {
+      "value": 60,
+      "unit": "pas",
+      "accepted": [
+        "60 pas",
+        "soixante",
+        "soixante pas"
+      ]
+    },
+    "solution_steps": [
+      "Le lutin regarde vers la droite. Il avance de 20 pas, tourne à gauche (il regarde vers le haut) et monte de 30 pas.",
+      "Il tourne à droite (vers la droite), avance de 20 pas, tourne à droite (vers le bas) et redescend de 30 pas : il revient à la hauteur de son départ.",
+      "Il tourne à gauche (vers la droite) et avance de 20 pas. Vers la droite, il a fait 20 + 20 + 20 = **60 pas**.",
+      "Erreur à éviter : ajouter tous les « avancer » (120 pas). La montée et la descente ne l'éloignent pas vers la droite."
+    ],
+    "hint": "Sépare les trajets vers la droite et les trajets vers le haut ou le bas.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Produire et exécuter une séquence d'instructions »"
+  },
+  {
+    "id": "EX-Q002-E-02",
+    "skill_id": "Q002",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le lutin a tracé ce chemin, stylo en position d'écriture, un carreau valant 10 pas. Quel script a-t-il exécuté ? Les nombres sont des pas et des degrés.",
+    "image": "figures/EX-Q002-E-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Avancer de 30 ; tourner à gauche de 90 ; avancer de 20 ; tourner à droite de 90 ; avancer de 20",
+        "misconception": "Après le premier trait, le chemin descend : le lutin regarde vers la droite et doit tourner à sa droite. Ce script le fait monter."
+      },
+      {
+        "key": "b",
+        "text": "Avancer de 3 ; tourner à droite de 90 ; avancer de 2 ; tourner à gauche de 90 ; avancer de 2",
+        "misconception": "Ce script compte les carreaux au lieu des pas : il trace un chemin de même forme, mais dix fois plus petit, car un carreau vaut 10 pas."
+      },
+      {
+        "key": "c",
+        "text": "Avancer de 30 ; tourner à droite de 90 ; avancer de 20 ; tourner à droite de 90 ; avancer de 20",
+        "misconception": "Au deuxième virage, le chemin part vers la droite de l'écran, mais le lutin regarde vers le bas : la droite de l'écran est sa gauche. Ce script le fait repartir vers la gauche."
+      },
+      {
+        "key": "d",
+        "text": "Avancer de 30 ; tourner à droite de 90 ; avancer de 20 ; tourner à gauche de 90 ; avancer de 20",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le premier trait va vers la droite sur 3 carreaux : 3 × 10 = 30 pas, « avancer de 30 ».",
+      "Le chemin descend de 2 carreaux. Le lutin regarde vers la droite : le bas est sa droite. « Tourner à droite de 90 », puis « avancer de 20 ».",
+      "Le chemin repart vers la droite de l'écran. Le lutin regarde vers le bas : la droite de l'écran est sa gauche. « Tourner à gauche de 90 », puis « avancer de 20 ». C'est le script **d**."
+    ],
+    "hint": "À chaque virage, mets-toi à la place du lutin : de quel côté tourne-t-il ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Programmer la construction d'un chemin simple »"
+  },
+  {
+    "id": "EX-Q002-E-03",
+    "skill_id": "Q002",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Le lutin est sur la case du triangle. Il exécute « s'orienter à 180 ; avancer de 30 pas ; tourner à droite de 90 degrés ; avancer de 40 pas ; tourner à droite de 180 degrés ; avancer de 10 pas ». « s'orienter à 180 » le tourne vers le bas. Sur quelle case arrive-t-il ?",
+    "image": "figures/EX-Q002-E-03",
+    "answer": {
+      "value": "G",
+      "accepted": [
+        "la lettre G",
+        "lettre G",
+        "la case G",
+        "case G",
+        "sur la lettre G",
+        "sur la case G",
+        "sur G",
+        "le G",
+        "sur le G"
+      ]
+    },
+    "solution_steps": [
+      "Le lutin regarde vers le bas et descend de 30 pas, soit 3 carreaux.",
+      "Il tourne à droite de 90 degrés : quand il regarde vers le bas, sa droite est la gauche de l'écran. Il avance de 4 carreaux vers la gauche.",
+      "Il tourne à droite de 180 degrés : c'est un demi-tour, il regarde vers la droite de l'écran. Il avance d'un carreau et arrive sur la case **G**.",
+      "Erreur à éviter : tourner selon l'écran. Le lutin partirait vers la droite de l'écran et finirait sur la case E."
+    ],
+    "hint": "Un demi-tour, c'est deux quarts de tour : le lutin repart dans l'autre sens.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Produire et exécuter une séquence d'instructions »"
+  },
+  {
+    "id": "EX-Q002-E-04",
+    "skill_id": "Q002",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "↻ tourne à droite, ↺ à gauche. Quel nombre faut-il écrire dans la case vide de la ligne 12 pour que le lutin revienne exactement à son point de départ ?",
+    "image": "figures/EX-Q002-E-04",
+    "answer": {
+      "value": 40,
+      "unit": "pas",
+      "accepted": [
+        "40 pas",
+        "quarante",
+        "quarante pas"
+      ]
+    },
+    "solution_steps": [
+      "Suis le lutin : il va de 60 pas vers la droite, monte de 20 pas, va de 20 pas vers la gauche, puis monte de 30 pas.",
+      "Il tourne à gauche, avance de la longueur cherchée vers la gauche, tourne à gauche et descend de 50 pas : il revient à la hauteur de son départ, car 20 + 30 = 50.",
+      "Vers la gauche, il doit refaire les 60 pas faits vers la droite. Il en a déjà fait 20 à la ligne 8 : il manque 60 − 20 = **40 pas**.",
+      "Erreur à éviter : recopier 60, la longueur du premier trait. Le lutin a déjà fait une partie du retour."
+    ],
+    "hint": "Compare ce que le lutin fait vers la droite et ce qu'il fait vers la gauche.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Produire et exécuter une séquence d'instructions »"
+  },
+  {
+    "id": "EX-Q002-M-01",
+    "skill_id": "Q002",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Ce script devait tracer un carré de 50 pas de côté, mais le dessin ne se ferme pas (↻ tourne à droite, ↺ à gauche). Quel changement corrige le script ?",
+    "image": "figures/EX-Q002-M-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Ligne 9 : tourner ↺ de 90 degrés (à gauche)",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Ligne 7 : tourner ↻ de 90 degrés (à droite)",
+        "misconception": "La ligne 7 est juste. Avec ce changement, le lutin repart vers la droite après le deuxième côté, et le dessin ne se ferme toujours pas."
+      },
+      {
+        "key": "c",
+        "text": "Ligne 10 : avancer de 100 pas",
+        "misconception": "Le dernier côté n'est pas trop court : il part dans le mauvais sens. Le lutin monte au lieu de descendre, quelle que soit la longueur."
+      },
+      {
+        "key": "d",
+        "text": "Ligne 2 : s'orienter à 0",
+        "misconception": "Changer la direction de départ fait tourner tout le dessin sans le fermer : le virage de la ligne 9 reste du mauvais côté."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Suis le lutin : il va vers la droite, tourne à gauche et monte, tourne à gauche et va vers la gauche. Trois côtés du carré sont tracés.",
+      "Ligne 9, le bloc ↻ le fait tourner à droite : quand il regarde vers la gauche, sa droite est le haut. Il monte au lieu de redescendre vers son départ.",
+      "Pour fermer le carré, il doit tourner du même côté qu'aux lignes 5 et 7 : « tourner ↺ de 90 degrés » à la ligne 9. Réponse **a**."
+    ],
+    "hint": "Suis le lutin ligne par ligne et cherche le premier bloc après lequel il s'éloigne du carré.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Programmer la construction d'un chemin simple »"
+  },
+  {
+    "id": "EX-Q002-M-02",
+    "skill_id": "Q002",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "Le lutin regarde vers le bas, comme la pointe du triangle, et un carreau vaut 10 pas. Range les blocs dans l'ordre pour qu'il trace ce chemin.",
+    "image": "figures/EX-Q002-M-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "tourner ↺ de 90 degrés (à gauche)"
+      },
+      {
+        "key": "b",
+        "text": "avancer de 20 pas"
+      },
+      {
+        "key": "c",
+        "text": "avancer de 30 pas"
+      },
+      {
+        "key": "d",
+        "text": "tourner ↻ de 90 degrés (à droite)"
+      },
+      {
+        "key": "e",
+        "text": "avancer de 10 pas"
+      },
+      {
+        "key": "f",
+        "text": "stylo en position d'écriture"
+      }
+    ],
+    "answer": {
+      "value": "f,c,d,b,a,e"
+    },
+    "solution_steps": [
+      "Pour tracer, le stylo doit être en position d'écriture avant le premier « avancer » : f d'abord.",
+      "Le lutin regarde vers le bas et descend de 3 carreaux : « avancer de 30 pas ».",
+      "Le chemin part vers la gauche de l'écran. Le lutin regarde vers le bas : la gauche de l'écran est sa droite. « tourner ↻ de 90 degrés » (à droite), puis « avancer de 20 pas ».",
+      "Le chemin redescend : le lutin regarde vers la gauche de l'écran, et le bas est sa gauche. « tourner ↺ de 90 degrés » (à gauche), puis « avancer de 10 pas ». L'ordre est f, c, d, b, a, e."
+    ],
+    "hint": "À chaque coin, mets-toi à la place du lutin, qui regarde vers le bas au départ.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Programmer la construction d'un chemin simple »"
+  },
+  {
+    "id": "EX-Q002-M-03",
+    "skill_id": "Q002",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Nora programme le lutin pour dessiner un drapeau : le mât, puis le tissu. « s'orienter à 0 » le tourne vers le haut et ↻ le fait tourner à droite. Après ce script, le lutin tourne à gauche de 90 degrés, puis avance jusqu'à son point de départ. De combien de pas avance-t-il ?",
+    "image": "figures/EX-Q002-M-03",
+    "answer": {
+      "value": 50,
+      "unit": "pas",
+      "accepted": [
+        "50 pas",
+        "cinquante",
+        "cinquante pas"
+      ]
+    },
+    "solution_steps": [
+      "Le lutin monte de 70 pas (le mât), tourne à droite et avance de 30 pas vers la droite.",
+      "Il tourne à droite (vers le bas) et descend de 20 pas : il est à 70 − 20 = 50 pas au-dessus de son départ.",
+      "Il tourne à droite (vers la gauche) et avance de 30 pas : il revient sur le mât, 50 pas au-dessus du départ.",
+      "En tournant à gauche, il regarde vers le bas : il doit avancer de **50 pas** pour retrouver son point de départ.",
+      "Erreur à éviter : répondre 70, la hauteur du mât. Le lutin est déjà redescendu de 20 pas en traçant le tissu."
+    ],
+    "hint": "Note la hauteur du lutin au-dessus de son départ après chaque bloc « avancer ».",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Produire et exécuter une séquence d'instructions »"
+  },
+  {
+    "id": "EX-Q002-M-04",
+    "skill_id": "Q002",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "↻ tourne à droite, ↺ à gauche. Vrai ou faux : si l'on remplace le bloc « tourner ↻ de 180 degrés » par deux blocs « tourner ↺ de 90 degrés » (à gauche), le lutin trace le même dessin.",
+    "image": "figures/EX-Q002-M-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Avec le script : le lutin va de 60 pas vers la droite, fait demi-tour, revient de 20 pas, tourne à droite (il regarde vers le haut) et monte de 30 pas.",
+      "Avec les deux blocs : depuis la droite, un quart de tour à gauche le fait regarder vers le haut, un autre vers la gauche. C'est un demi-tour.",
+      "Un demi-tour se fait d'un côté ou de l'autre : dans les deux cas, le lutin regarde vers la gauche, et la suite du script ne change pas. L'affirmation est **vraie**."
+    ],
+    "hint": "Vers où regarde le lutin après les deux blocs ? Et après le bloc de 180 degrés ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Produire et exécuter une séquence d'instructions »"
+  }
+]

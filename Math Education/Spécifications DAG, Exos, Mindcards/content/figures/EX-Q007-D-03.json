@@ -1,0 +1,37 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "capteurs",
+      "texte": "demander [Altitude ?] et attendre"
+     },
+     {
+      "cat": "controle",
+      "texte": "si <(réponse) < (-2)> alors",
+      "corps": [
+       {
+        "cat": "apparence",
+        "texte": "dire [Lampe allumée]"
+       }
+      ],
+      "sinon": [
+       {
+        "cat": "apparence",
+        "texte": "dire [Lampe éteinte]"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "numeros": true
+ },
+ "alt": "Programme Scratch.\nligne 1 : quand le drapeau vert est cliqué.\nligne 2 : demander Altitude ? et attendre.\nligne 3 : si réponse < −2 alors :\n  ligne 4 : dire Lampe allumée.\nsinon :\n  ligne 5 : dire Lampe éteinte.\nfin du si."
+}

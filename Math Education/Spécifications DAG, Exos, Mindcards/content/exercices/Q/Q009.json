@@ -1,0 +1,342 @@
+[
+  {
+    "id": "EX-Q009-D-01",
+    "skill_id": "Q009",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "« répéter jusqu'à ce que » teste sa condition avant chaque tour, et s'arrête dès qu'elle est vraie. Quel nombre le lutin dit-il à la fin de ce script ?",
+    "image": "figures/EX-Q009-D-01",
+    "answer": {
+      "value": 24,
+      "accepted": [
+        "vingt-quatre"
+      ]
+    },
+    "solution_steps": [
+      "Avant le premier tour, total vaut 0 : la condition « 0 > 20 » est fausse, la boucle tourne.",
+      "Après les trois premiers tours, total vaut 6, puis 12, puis 18. La condition reste fausse, car 18 n'est pas plus grand que 20.",
+      "Au 4e tour, total passe à 24. La condition « 24 > 20 » est vraie : la boucle s'arrête et le lutin dit **24**.",
+      "Erreur à éviter : s'arrêter à 18, le dernier nombre plus petit que 20. Le test a lieu avant chaque tour : avec 18, il est faux, et le lutin fait encore un tour."
+    ],
+    "hint": "Écris la valeur de total avant chaque test de la condition.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Utiliser une boucle conditionnelle. »"
+  },
+  {
+    "id": "EX-Q009-D-02",
+    "skill_id": "Q009",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : si l'on répond 15 à la question de ce script, le lutin dit « Dans la zone ».",
+    "image": "figures/EX-Q009-D-02",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Une condition avec « ou » est vraie dès qu'une des deux comparaisons est vraie. Elle n'est fausse que si les deux sont fausses.",
+      "Pour 15 : « 15 < 5 » est faux. « 15 > 15 » est faux aussi, car 15 n'est pas plus grand que lui-même.",
+      "Les deux comparaisons sont fausses, donc la condition est fausse : le lutin exécute la partie « sinon » et dit « Dans la zone ». L'affirmation est **vraie**.",
+      "Erreur à éviter : lire « 15 > 15 » comme vrai. Il faut un nombre plus grand que 15, comme 16, pour que le lutin dise « Hors zone »."
+    ],
+    "hint": "Teste séparément les deux comparaisons pour 15, puis regarde ce que fait « ou ».",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Utiliser des conditions composées. »"
+  },
+  {
+    "id": "EX-Q009-D-03",
+    "skill_id": "Q009",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "La boucle de ce script s'arrête quand sa condition devient vraie. Pour quelles valeurs de x la condition « non (x < 50) » est-elle vraie ?",
+    "image": "figures/EX-Q009-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Quand x est plus petit que 50",
+        "misconception": "C'est le contraire : « non » rend la condition fausse quand « x < 50 » est vraie. Pour x plus petit que 50, la boucle continue."
+      },
+      {
+        "key": "b",
+        "text": "Quand x est plus grand que 50 ou égal à 50",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Quand x est plus grand que 50, mais pas égal à 50",
+        "misconception": "Le cas x = 50 est oublié : « 50 < 50 » est faux, donc « non (50 < 50) » est vrai. La boucle s'arrête dès que x vaut 50."
+      },
+      {
+        "key": "d",
+        "text": "Quand x est plus petit que 50 ou égal à 50",
+        "misconception": "« non » ne change pas seulement le cas d'égalité, il donne le contraire. Pour x = 20, « 20 < 50 » est vrai, donc « non (20 < 50) » est faux."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "« non » donne le contraire : la condition est vraie quand « x < 50 » est fausse.",
+      "« x < 50 » est fausse quand x n'est pas plus petit que 50, c'est-à-dire quand x est plus grand que 50 ou égal à 50.",
+      "Dans ce script, x vaut 10, 20, 30, 40, puis 50 : la boucle s'arrête dès que x vaut 50, après que le lutin a dit 50. Réponse **b**."
+    ],
+    "hint": "Cherche d'abord pour quelles valeurs la comparaison « x < 50 » est fausse.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Utiliser des conditions composées. »"
+  },
+  {
+    "id": "EX-Q009-D-04",
+    "skill_id": "Q009",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le lutin boit dans sa gourde : la variable eau donne ce qui reste. Combien de fois dit-il « Glou » ?",
+    "image": "figures/EX-Q009-D-04",
+    "answer": {
+      "value": 8,
+      "unit": "fois",
+      "accepted": [
+        "8 fois",
+        "huit",
+        "huit fois"
+      ]
+    },
+    "solution_steps": [
+      "Avant chaque tour, le lutin teste « eau < 15 ». Au départ, 50 n'est pas plus petit que 15 : il boit.",
+      "Après chaque tour, eau vaut 45, 40, 35, 30, 25, 20, puis 15. Pour 15, « 15 < 15 » est faux : il boit encore une fois, et eau passe à 10.",
+      "« 10 < 15 » est vrai : la boucle s'arrête. Elle a fait 8 tours, le lutin a dit « Glou » **8** fois.",
+      "Erreur à éviter : s'arrêter quand eau vaut 15, comme si « 15 < 15 » était vrai. On trouverait 7 au lieu de 8."
+    ],
+    "hint": "Fais un tableau : la valeur de eau avant chaque tour, et la condition vraie ou fausse.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Utiliser une boucle conditionnelle. »"
+  },
+  {
+    "id": "EX-Q009-E-01",
+    "skill_id": "Q009",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Un de ces trois scripts ne s'arrête jamais. Lequel ?",
+    "image": "figures/EX-Q009-E-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le script 1",
+        "misconception": "n vaut 1, 8, 15, 22, 29, puis 36 : comme 36 > 30, la boucle s'arrête après 5 tours."
+      },
+      {
+        "key": "b",
+        "text": "Le script 3",
+        "misconception": "n vaut 30, 26, 22, …, 2, puis −2 : comme −2 < 0, la boucle s'arrête après 8 tours."
+      },
+      {
+        "key": "c",
+        "text": "Le script 2",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Aucun : les trois finissent par s'arrêter",
+        "misconception": "Dans le script 2, n vaut 25, 21, …, 5, 1, puis −3 : il ne vaut jamais 0, car 25 n'est pas un multiple de 4."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Script 1 : n vaut 1, 8, 15, 22, 29, puis 36. Comme 36 > 30, la boucle s'arrête.",
+      "Script 3 : n descend de 4 en 4 depuis 30 : 26, 22, …, 2, puis −2. Comme −2 < 0, la boucle s'arrête.",
+      "Script 2 : n vaut 25, 21, 17, 13, 9, 5, 1, puis −3. Il passe par-dessus 0 et continue de descendre : « n = 0 » n'est jamais vrai. Le script 2 ne s'arrête jamais : réponse **c**."
+    ],
+    "hint": "Pour chaque script, écris les premières valeurs de n et demande-toi si la condition peut devenir vraie.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Utiliser une boucle conditionnelle. »"
+  },
+  {
+    "id": "EX-Q009-E-02",
+    "skill_id": "Q009",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "« longueur de » compte les lettres d'un mot, et « regrouper » colle deux mots l'un après l'autre. Que dit le lutin à la fin de ce script ?",
+    "image": "figures/EX-Q009-E-02",
+    "answer": {
+      "value": "blablabla",
+      "accepted": [
+        "bla bla bla",
+        "blablabla !"
+      ]
+    },
+    "solution_steps": [
+      "Au départ, mot vaut « bla » : il a 3 lettres, la condition « 3 > 7 » est fausse.",
+      "Le premier tour colle « bla » à la fin de mot : il devient « blabla », qui a 6 lettres. Comme 6 n'est pas plus grand que 7, la boucle continue.",
+      "Au 2e tour, mot devient « blablabla » (9 lettres). « 9 > 7 » est vrai : la boucle s'arrête, et le lutin dit **blablabla**.",
+      "Erreur à éviter : s'arrêter à « blabla » parce qu'un tour de plus dépasse 7 lettres. Le test a lieu avant chaque tour : avec 6 lettres, il est faux."
+    ],
+    "hint": "Note le mot et son nombre de lettres avant chaque test de la condition.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Utiliser une boucle conditionnelle. »"
+  },
+  {
+    "id": "EX-Q009-E-03",
+    "skill_id": "Q009",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : la boucle de ce script s'arrête dès que x dépasse 9.",
+    "image": "figures/EX-Q009-E-03",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La boucle s'arrête quand fin vaut 1, donc juste après le tour où la condition du « si » est vraie. Avec « et », il faut x > 9 et y > 9.",
+      "Après le 3e tour, x vaut 12, mais y vaut 9 : « 9 > 9 » est faux, donc la condition est fausse et la boucle continue.",
+      "Après le 4e tour, x vaut 16 et y vaut 12 : les deux comparaisons sont vraies, fin passe à 1 et la boucle s'arrête. Elle s'arrête au 4e tour, pas au 3e : l'affirmation est **fausse**.",
+      "Erreur à éviter : lire « et » comme « ou ». Avec « ou », la boucle s'arrêterait bien après le 3e tour, avec x = 12."
+    ],
+    "hint": "Note x et y après chaque tour, et teste les deux comparaisons du « si ».",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Utiliser des conditions composées. »"
+  },
+  {
+    "id": "EX-Q009-E-04",
+    "skill_id": "Q009",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Quel nombre faut-il écrire dans la case vide de la ligne 3 pour que le dernier nombre dit par le lutin soit 13 ?",
+    "image": "figures/EX-Q009-E-04",
+    "answer": {
+      "value": 16,
+      "accepted": [
+        "seize"
+      ]
+    },
+    "solution_steps": [
+      "Dans la boucle, le lutin dit n, puis lui ajoute 3 : il dit 1, 4, 7, 10, 13…",
+      "Juste après avoir dit 13, n vaut 16. La boucle doit s'arrêter à ce moment-là : la condition doit être « n = 16 ».",
+      "Avec 16, le test qui suit 13 est vrai : la boucle s'arrête, et 13 est le dernier nombre dit. Il faut écrire **16**.",
+      "Erreur à éviter : écrire 13. Avant le tour où il dirait 13, n vaut déjà 13 : la boucle s'arrête, et le dernier nombre dit est 10."
+    ],
+    "hint": "Cherche la valeur de n juste après que le lutin a dit 13.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Utiliser une boucle conditionnelle. »"
+  },
+  {
+    "id": "EX-Q009-M-01",
+    "skill_id": "Q009",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Tirelire : Lucas a 11 € et en ajoute 7 chaque semaine. Le script doit s'arrêter dès que la tirelire contient 60 € ou plus. Quelle condition faut-il mettre dans « répéter jusqu'à ce que » ?",
+    "image": "figures/EX-Q009-M-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "tirelire > 60 ou tirelire = 60",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "tirelire > 60",
+        "misconception": "Quand la tirelire contient 60 €, « 60 > 60 » est faux : le script attend une semaine de trop et s'arrête à 67 €."
+      },
+      {
+        "key": "c",
+        "text": "tirelire < 60",
+        "misconception": "C'est la condition pour continuer, comme dans un « tant que ». Au départ, « 11 < 60 » est vrai : la boucle s'arrête avant la première semaine."
+      },
+      {
+        "key": "d",
+        "text": "tirelire > 60 et tirelire = 60",
+        "misconception": "Un nombre ne peut pas être à la fois plus grand que 60 et égal à 60 : la condition n'est jamais vraie, la boucle ne s'arrête pas."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La boucle s'arrête quand sa condition devient vraie : on y écrit la condition d'arrêt, « 60 € ou plus ».",
+      "« 60 ou plus » veut dire « plus grand que 60, ou égal à 60 » : il faut ces deux comparaisons, reliées par « ou ».",
+      "Pour Lucas, la tirelire vaut 11, 18, 25, …, 53, puis 60 : avec a, la boucle s'arrête après la 7e semaine, à 60 €. Réponse **a**."
+    ],
+    "hint": "Pour chaque condition, demande-toi ce qui se passe quand la tirelire contient exactement 60 €.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Utiliser des conditions composées. »"
+  },
+  {
+    "id": "EX-Q009-M-02",
+    "skill_id": "Q009",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Combien de nombres le lutin dit-il en tout ? Trouve-le sans dérouler la boucle tour par tour.",
+    "image": "figures/EX-Q009-M-02",
+    "answer": {
+      "value": 54,
+      "accepted": [
+        "54 nombres",
+        "cinquante-quatre"
+      ]
+    },
+    "solution_steps": [
+      "À chaque tour, n augmente de 9 et le lutin dit un nombre : il dit autant de nombres que la boucle fait de tours.",
+      "Après k tours, n vaut 20 + 9 × k. La boucle s'arrête après le premier tour qui fait dépasser 500 à n, c'est-à-dire quand 9 × k dépasse 480.",
+      "480 ÷ 9 ≈ 53,3. Après 53 tours, n vaut 20 + 477 = 497, qui ne dépasse pas 500 ; après 54 tours, n vaut 506. Le lutin dit **54** nombres.",
+      "Erreur à éviter : arrondir 480 ÷ 9 à 53. Après 53 tours, n vaut 497 : la condition est encore fausse, la boucle fait un tour de plus."
+    ],
+    "hint": "Écris la valeur de n après k tours, puis cherche le plus petit nombre de tours qui fait dépasser 500.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Utiliser une boucle conditionnelle. »"
+  },
+  {
+    "id": "EX-Q009-M-03",
+    "skill_id": "Q009",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Jeu de course : la variable lapin donne la position du lapin, et tortue celle de la tortue, qui part avec 60 pas d'avance. Quel nombre le lutin dit-il à la fin ?",
+    "image": "figures/EX-Q009-M-03",
+    "answer": {
+      "value": 78,
+      "accepted": [
+        "78 pas",
+        "soixante-dix-huit"
+      ]
+    },
+    "solution_steps": [
+      "À chaque tour, le lapin rattrape 9 − 2 = 7 pas sur la tortue. Il doit rattraper les 60 pas d'avance, puis passer devant.",
+      "Après 8 tours, il a rattrapé 56 pas : lapin vaut 72 et tortue 76, le lapin est encore derrière. Après 9 tours, il a rattrapé 63 pas : lapin vaut 81 et tortue 78.",
+      "« 81 > 78 » est vrai : la boucle s'arrête après le 9e tour, et le lutin dit la position de la tortue, 60 + 9 × 2 = **78**.",
+      "Erreur à éviter : lire « répéter jusqu'à ce que » comme « tant que ». Comme « 0 > 60 » est faux au départ, la boucle ne ferait aucun tour, et le lutin dirait 60."
+    ],
+    "hint": "De combien de pas le lapin se rapproche-t-il de la tortue à chaque tour ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Utiliser une boucle conditionnelle. »"
+  },
+  {
+    "id": "EX-Q009-M-04",
+    "skill_id": "Q009",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Cadenas : le joueur doit trouver le code 37 en 3 essais au plus. Il tape 11, puis 22, puis 33. Vrai ou faux : juste après ce 3e essai, le lutin dit « Trop tard ! ».",
+    "image": "figures/EX-Q009-M-04",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La boucle « répéter jusqu'à ce que » ne s'arrête que quand « réponse = 37 » est vraie : sa condition ne regarde pas le nombre d'essais.",
+      "Après le 3e essai, réponse vaut 33 et essais vaut 3. « 33 = 37 » est faux : la boucle fait un 4e tour et redemande le code.",
+      "Le lutin n'arrive pas au bloc « si » : il ne dit pas « Trop tard ! », il attend un 4e essai. L'affirmation est **fausse**.",
+      "Pour limiter le jeu à 3 essais, il faudrait arrêter la boucle aussi quand essais vaut 3, avec la condition composée « réponse = 37 ou essais = 3 ».",
+      "Erreur à éviter : croire que la boucle s'arrête au bout de 3 essais parce que le bloc « si » teste « essais < 4 ». Seule la condition de « répéter jusqu'à ce que » arrête la boucle ; le « si » n'est lu qu'après."
+    ],
+    "hint": "Suis le script essai par essai : après chaque réponse, quel bloc le lutin exécute-t-il ensuite ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Utiliser des conditions composées. »"
+  }
+]

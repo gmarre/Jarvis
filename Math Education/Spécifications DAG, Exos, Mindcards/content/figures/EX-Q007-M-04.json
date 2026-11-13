@@ -1,0 +1,47 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "capteurs",
+      "texte": "demander [Ton âge ?] et attendre"
+     },
+     {
+      "cat": "controle",
+      "texte": "si <(réponse) < (5)> alors",
+      "corps": [
+       {
+        "cat": "apparence",
+        "texte": "dire [Gratuit]"
+       }
+      ],
+      "sinon": [
+       {
+        "cat": "controle",
+        "texte": "si <(réponse) > (15)> alors",
+        "corps": [
+         {
+          "cat": "apparence",
+          "texte": "dire [9 euros]"
+         }
+        ],
+        "sinon": [
+         {
+          "cat": "apparence",
+          "texte": "dire [6 euros]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [x v] à (0)"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [y v] à (0)"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [fin v] à (0)"
+     },
+     {
+      "cat": "controle",
+      "texte": "répéter jusqu'à ce que <(fin) = (1)>",
+      "corps": [
+       {
+        "cat": "variables",
+        "texte": "ajouter (4) à [x v]"
+       },
+       {
+        "cat": "variables",
+        "texte": "ajouter (3) à [y v]"
+       },
+       {
+        "cat": "controle",
+        "texte": "si <<(x) > (9)> et <(y) > (9)>> alors",
+        "corps": [
+         {
+          "cat": "variables",
+          "texte": "mettre [fin v] à (1)"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "cat": "apparence",
+      "texte": "dire (x)"
+     }
+    ]
+   }
+  ]
+ }
+}

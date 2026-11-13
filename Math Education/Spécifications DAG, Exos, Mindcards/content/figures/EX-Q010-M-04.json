@@ -1,0 +1,56 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "mes_blocs",
+      "texte": "définir rectangle (longueur) (largeur)"
+     },
+     {
+      "cat": "controle",
+      "texte": "répéter (2) fois",
+      "corps": [
+       {
+        "cat": "mouvement",
+        "texte": "avancer de (longueur) pas"
+       },
+       {
+        "cat": "mouvement",
+        "texte": "tourner ↻ de (90) degrés"
+       },
+       {
+        "cat": "mouvement",
+        "texte": "avancer de (longueur) pas"
+       },
+       {
+        "cat": "mouvement",
+        "texte": "tourner ↻ de (90) degrés"
+       }
+      ]
+     }
+    ],
+    "titre": "Bloc rectangle"
+   },
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "stylo",
+      "texte": "stylo en position d'écriture"
+     },
+     {
+      "cat": "mes_blocs",
+      "texte": "rectangle (50) (30)"
+     }
+    ],
+    "titre": "Programme principal"
+   }
+  ],
+  "numeros": true
+ }
+}

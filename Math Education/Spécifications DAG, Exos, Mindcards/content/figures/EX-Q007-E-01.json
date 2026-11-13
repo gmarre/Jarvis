@@ -1,0 +1,36 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "capteurs",
+      "texte": "demander [Combien de points ?] et attendre"
+     },
+     {
+      "cat": "controle",
+      "texte": "si <> alors",
+      "corps": [
+       {
+        "cat": "apparence",
+        "texte": "dire [Bravo !]"
+       }
+      ],
+      "sinon": [
+       {
+        "cat": "apparence",
+        "texte": "dire [Pas assez]"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "numeros": true
+ }
+}

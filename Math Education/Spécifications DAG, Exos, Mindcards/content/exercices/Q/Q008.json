@@ -1,0 +1,368 @@
+[
+  {
+    "id": "EX-Q008-D-01",
+    "skill_id": "Q008",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le lutin compte les pièces d'un jeu. Quel nombre dit-il à la fin ?",
+    "image": "figures/EX-Q008-D-01",
+    "answer": {
+      "value": 13,
+      "accepted": [
+        "13 pièces",
+        "treize"
+      ]
+    },
+    "solution_steps": [
+      "Ligne 2 : la variable pièces prend la valeur 12.",
+      "Ligne 3 : « ajouter 5 à pièces » augmente sa valeur de 5. pièces vaut 12 + 5 = 17.",
+      "Ligne 4 : pièces prend la valeur de (pièces − 4), calculée avec sa valeur actuelle : 17 − 4 = 13. Le lutin dit **13**.",
+      "Erreur à éviter : lire « ajouter 5 à pièces » comme « mettre pièces à 5 ». On trouverait 5 − 4 = 1."
+    ],
+    "hint": "Écris la valeur de pièces après chaque bloc.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Manipuler une variable. »"
+  },
+  {
+    "id": "EX-Q008-D-02",
+    "skill_id": "Q008",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Dans un jeu, la variable vies compte les vies du personnage. Vrai ou faux : à la fin, le lutin dit 15.",
+    "image": "figures/EX-Q008-D-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Ligne 2 : vies prend la valeur 6. Ligne 3 : « ajouter 2 à vies » l'augmente de 2, vies vaut 8.",
+      "Ligne 4 : « mettre vies à 7 » remplace la valeur de vies par 7. L'ancienne valeur, 8, est effacée.",
+      "Le lutin dit 7, pas 15. L'affirmation est **fausse**.",
+      "Erreur à éviter : croire que « mettre vies à 7 » ajoute 7 à la valeur de vies. On trouverait 6 + 2 + 7 = 15."
+    ],
+    "hint": "Après « mettre … à », que reste-t-il de l'ancienne valeur de la variable ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Manipuler une variable. »"
+  },
+  {
+    "id": "EX-Q008-D-03",
+    "skill_id": "Q008",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quel bloc faut-il ajouter dans la boucle, sous son dernier bloc, pour que la variable tours compte les tours de boucle ?",
+    "image": "figures/EX-Q008-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "mettre tours à 1",
+        "misconception": "tours prendrait la valeur 1 à chaque tour : il vaudrait encore 1 à la fin, au lieu de 12."
+      },
+      {
+        "key": "b",
+        "text": "ajouter tours à tours",
+        "misconception": "tours vaut 0 au départ, et 0 + 0 = 0 : il resterait à 0."
+      },
+      {
+        "key": "c",
+        "text": "ajouter 1 à tours",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "ajouter 20 à tours",
+        "misconception": "tours augmenterait de 20 à chaque tour : il compterait les pas parcourus (240), pas les tours. C'est un total, pas un compteur."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Un compteur part de 0 et augmente de 1 à chaque tour de boucle.",
+      "« ajouter 1 à tours », placé dans la boucle, fait passer tours à 1 au premier tour, à 2 au deuxième, et ainsi de suite.",
+      "Après les 12 tours, tours vaut 12 : il a compté les tours. Réponse **c**."
+    ],
+    "hint": "Suis la valeur de tours pendant les deux premiers tours, pour chaque bloc proposé.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Manipuler une variable. »"
+  },
+  {
+    "id": "EX-Q008-D-04",
+    "skill_id": "Q008",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le lutin a dit 15. Quel nombre était écrit dans la case vide de la ligne 2 ?",
+    "image": "figures/EX-Q008-D-04",
+    "answer": {
+      "value": 120,
+      "accepted": [
+        "cent vingt",
+        "cent-vingt"
+      ]
+    },
+    "solution_steps": [
+      "Chaque tour de boucle divise taille par 2. Après 3 tours, taille vaut 15.",
+      "On remonte les tours : avant le 3e tour, taille valait 15 × 2 = 30 ; avant le 2e, 30 × 2 = 60 ; avant le 1er, 60 × 2 = 120.",
+      "Il fallait écrire **120**. Vérification : 120 ÷ 2 = 60, 60 ÷ 2 = 30, 30 ÷ 2 = 15.",
+      "Erreur à éviter : croire que trois divisions par 2 font une division par 6. On écrirait 15 × 6 = 90, et le lutin dirait 11,25."
+    ],
+    "hint": "Remonte le script à l'envers : que valait taille avant le dernier tour ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Manipuler une variable. »"
+  },
+  {
+    "id": "EX-Q008-E-01",
+    "skill_id": "Q008",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Remplis un tableau de suivi des variables somme et k, tour après tour. Quel nombre dit le lutin à la fin ?",
+    "image": "figures/EX-Q008-E-01",
+    "answer": {
+      "value": 25,
+      "accepted": [
+        "vingt-cinq",
+        "vingt cinq"
+      ]
+    },
+    "solution_steps": [
+      "Au départ, somme vaut 0 et k vaut 1.",
+      "Tour 1 : somme = 0 + 1 = 1, k = 3. Tour 2 : somme = 1 + 3 = 4, k = 5. Tour 3 : somme = 4 + 5 = 9, k = 7.",
+      "Tour 4 : somme = 9 + 7 = 16, k = 9. Tour 5 : somme = 16 + 9 = 25, k = 11. Le lutin dit **25**.",
+      "Erreur à éviter : augmenter k avant de l'ajouter à somme. On ajouterait 3, 5, 7, 9 et 11, et on trouverait 35."
+    ],
+    "hint": "Dans chaque tour, fais les deux blocs dans l'ordre : d'abord somme, puis k.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Manipuler une variable. »"
+  },
+  {
+    "id": "EX-Q008-E-02",
+    "skill_id": "Q008",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le lutin trace une spirale. Quelle est la longueur, en pas, du dernier trait qu'il trace ?",
+    "image": "figures/EX-Q008-E-02",
+    "answer": {
+      "value": 50,
+      "unit": "pas",
+      "accepted": [
+        "50 pas",
+        "cinquante",
+        "cinquante pas"
+      ]
+    },
+    "solution_steps": [
+      "Au premier tour, côté vaut 10 : le lutin trace un trait de 10 pas, tourne, puis côté passe à 20.",
+      "Les traits mesurent donc 10, 20, 30, 40 puis 50 pas : le 5e et dernier tour trace un trait de **50 pas**.",
+      "Après ce dernier trait, côté passe encore à 60, mais le lutin ne trace plus rien : la boucle est finie.",
+      "Erreur à éviter : donner la valeur de côté à la fin, 60. Le dernier « ajouter » a lieu après le dernier trait."
+    ],
+    "hint": "Note la valeur de côté au moment où le lutin avance, à chaque tour.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Manipuler une variable. »"
+  },
+  {
+    "id": "EX-Q008-E-03",
+    "skill_id": "Q008",
+    "level": "entrainement",
+    "type": "ordre",
+    "statement": "Le lutin doit demander le prix d'une place de cinéma, puis dire le prix de 3 places avec 2 euros de frais de réservation pour toute la commande. Remets les blocs du script dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "ajouter 2 à prix"
+      },
+      {
+        "key": "b",
+        "text": "dire prix"
+      },
+      {
+        "key": "c",
+        "text": "mettre prix à (prix × 3)"
+      },
+      {
+        "key": "d",
+        "text": "demander « Prix d'une place ? » et attendre"
+      },
+      {
+        "key": "e",
+        "text": "mettre prix à réponse"
+      }
+    ],
+    "answer": {
+      "value": "d,e,c,a,b"
+    },
+    "solution_steps": [
+      "Le lutin doit d'abord demander le prix (d), puis le ranger dans la variable prix (e).",
+      "Pour 3 places, on multiplie le prix par 3 (c), puis on ajoute les 2 euros de frais (a). Enfin, le lutin dit le résultat (b).",
+      "L'ordre est d, e, c, a, b. Pour une place à 7 euros, le lutin dit 7 × 3 + 2 = 23.",
+      "Erreur à éviter : ajouter 2 avant de multiplier par 3. Pour une place à 7 euros, le lutin dirait (7 + 2) × 3 = 27 : il compterait 6 euros de frais."
+    ],
+    "hint": "Prends une place à 7 euros et suis la valeur de prix bloc après bloc.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Modifier un programme donné pour changer son comportement. »"
+  },
+  {
+    "id": "EX-Q008-E-04",
+    "skill_id": "Q008",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : à la fin, m vaut 11 et n vaut 6.",
+    "image": "figures/EX-Q008-E-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Après les lignes 2 et 3 : m = 6 et n = 11. Ligne 4 : t prend la valeur de m, 6.",
+      "Ligne 5 : m prend la valeur de n, 11. La variable t garde 6 : elle ne suit pas m.",
+      "Ligne 6 : n prend la valeur de t, 6. À la fin, m = 11 et n = 6 : les deux valeurs ont été échangées. L'affirmation est **vraie**.",
+      "Erreur à éviter : croire que t change en même temps que m. On croirait que n reçoit 11 à la ligne 6."
+    ],
+    "hint": "Écris les valeurs de m, n et t après chaque ligne.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Manipuler une variable. »"
+  },
+  {
+    "id": "EX-Q008-M-01",
+    "skill_id": "Q008",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Suis les trois variables a, b et c tour après tour. Après la boucle, quelle valeur de b le lutin annonce-t-il ?",
+    "image": "figures/EX-Q008-M-01",
+    "answer": {
+      "value": 21,
+      "accepted": [
+        "vingt et un",
+        "vingt-et-un"
+      ]
+    },
+    "solution_steps": [
+      "Au départ, a = 2 et b = 3. Tour 1 : c = 2 + 3 = 5, puis a = 3, puis b = 5.",
+      "Tour 2 : c = 3 + 5 = 8, a = 5, b = 8. Tour 3 : c = 5 + 8 = 13, a = 8, b = 13.",
+      "Tour 4 : c = 8 + 13 = 21, a = 13, b = 21. Le lutin dit **21**.",
+      "Erreur à éviter : compter un tour de moins. Après 3 tours, b vaut 13."
+    ],
+    "hint": "Fais un tableau à trois colonnes, a, b et c, et remplis une ligne par bloc.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Manipuler une variable. »"
+  },
+  {
+    "id": "EX-Q008-M-02",
+    "skill_id": "Q008",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Ce script doit dire la somme des trois nombres qu'on lui donne. On donne 12, puis 15, puis 9 : il dit 9. Quel changement d'une seule ligne le corrige ?",
+    "image": "figures/EX-Q008-M-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Ligne 2 : mettre total à réponse",
+        "misconception": "La ligne 5 efface encore total à chaque tour : le lutin dit toujours 9, le dernier nombre."
+      },
+      {
+        "key": "b",
+        "text": "Ligne 5 : ajouter réponse à total",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Ligne 6 : dire (total × 3)",
+        "misconception": "Le lutin dirait 9 × 3 = 27 : tripler le dernier nombre ne donne la somme que si les trois nombres sont égaux."
+      },
+      {
+        "key": "d",
+        "text": "Ligne 3 : répéter 1 fois",
+        "misconception": "Le lutin ne demanderait qu'un nombre et dirait 12 : il n'additionne rien."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Ligne 5, « mettre total à réponse » remplace la valeur de total à chaque tour : 12, puis 15, puis 9. Le lutin dit le dernier nombre.",
+      "Pour additionner, il faut augmenter total de la réponse à chaque tour : « ajouter réponse à total ».",
+      "Avec ce changement : 0 + 12 = 12, 12 + 15 = 27, 27 + 9 = 36. Le lutin dit 36, la somme. Réponse **b**."
+    ],
+    "hint": "Suis la valeur de total après chaque tour, avec 12, 15 et 9.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Modifier un programme donné pour changer son comportement. »"
+  },
+  {
+    "id": "EX-Q008-M-03",
+    "skill_id": "Q008",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Location de vélos : le lutin calcule le prix d'un vélo, en euros. Inès loue un vélo pour 5 heures et son frère un autre vélo pour 3 heures. Combien paient-ils en tout ?",
+    "image": "figures/EX-Q008-M-03",
+    "answer": {
+      "value": 44,
+      "unit": "euros",
+      "accepted": [
+        "44 euros",
+        "44 €",
+        "quarante-quatre",
+        "quarante-quatre euros"
+      ]
+    },
+    "solution_steps": [
+      "Pour Inès, on répond 5 : prix part de 6 et augmente 5 fois de 4. Le lutin dit 6 + 5 × 4 = 26.",
+      "Pour son frère, on répond 3 : le lutin dit 6 + 3 × 4 = 18.",
+      "En tout : 26 + 18 = **44 euros**.",
+      "Erreur à éviter : lancer le script une seule fois, pour 8 heures. On trouverait 6 + 8 × 4 = 38 : les 6 euros de départ ne seraient comptés que pour un vélo."
+    ],
+    "hint": "Que dit le lutin pour le vélo d'Inès ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Modifier un programme donné pour changer son comportement. »"
+  },
+  {
+    "id": "EX-Q008-M-04",
+    "skill_id": "Q008",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Quelles valeurs prend la variable n à la fin de chaque tour de boucle ?",
+    "image": "figures/EX-Q008-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "4 ; 8 ; 16 ; 32",
+        "misconception": "Ce sont les valeurs sans le bloc « ajouter 1 à n », qui est pourtant dans la boucle."
+      },
+      {
+        "key": "b",
+        "text": "6 ; 14 ; 30 ; 62",
+        "misconception": "C'est l'ordre inverse : ajouter 1, puis multiplier par 2. Le script multiplie d'abord."
+      },
+      {
+        "key": "c",
+        "text": "5 ; 5 ; 5 ; 5",
+        "misconception": "n ne repart pas de 2 à chaque tour : il garde la valeur du tour précédent."
+      },
+      {
+        "key": "d",
+        "text": "5 ; 11 ; 23 ; 47",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Tour 1 : n = 2 × 2 = 4, puis 4 + 1 = 5.",
+      "Tour 2 : n = 5 × 2 = 10, puis 11. Tour 3 : 11 × 2 = 22, puis 23. Tour 4 : 23 × 2 = 46, puis 47.",
+      "Les valeurs à la fin de chaque tour sont 5 ; 11 ; 23 ; 47. Réponse **d**."
+    ],
+    "hint": "Fais le tour 1 bloc par bloc, puis repars de la valeur obtenue.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Manipuler une variable. »"
+  }
+]

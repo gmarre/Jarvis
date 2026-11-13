@@ -1,0 +1,343 @@
+[
+  {
+    "id": "EX-Q007-D-01",
+    "skill_id": "Q007",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Au jeu de basket, le lutin demande combien de paniers tu as marqués. Tu réponds 15. Vrai ou faux : le lutin dit « Médaille ! ».",
+    "image": "figures/EX-Q007-D-01",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le lutin range 15 dans « réponse », puis il teste la condition de la ligne 3 : 15 > 15.",
+      "15 n'est pas plus grand que 15 : il lui est égal. La condition est fausse, le lutin exécute la partie « sinon ».",
+      "Il dit « Continue ! ». L'affirmation est **fausse**.",
+      "Erreur à éviter : croire que 15 > 15 est vrai. Il faudrait 16 paniers ou plus pour que le lutin dise « Médaille ! »."
+    ],
+    "hint": "Remplace réponse par 15 dans la condition : est-elle vraie ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Représenter des conditions simples. »"
+  },
+  {
+    "id": "EX-Q007-D-02",
+    "skill_id": "Q007",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Avec la réponse 9, le lutin doit dire 63. Complète la ligne 5 : quel nombre manque dans sa case blanche ?",
+    "image": "figures/EX-Q007-D-02",
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "sept"
+      ]
+    },
+    "solution_steps": [
+      "On répond 9. La condition de la ligne 3 est 9 < 6 : elle est fausse.",
+      "Le lutin saute la ligne 4 et exécute la partie « sinon », la ligne 5 : il dit 9 × (le nombre de la case).",
+      "9 × 7 = 63 : il faut écrire **7**.",
+      "Erreur à éviter : lire 9 < 6 comme vrai. Le lutin passerait par la ligne 4 et dirait 9 + 8 = 17, quel que soit le nombre de la case."
+    ],
+    "hint": "Commence par chercher la ligne que le lutin exécute quand on répond 9.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Écrire des instructions conditionnelles. »"
+  },
+  {
+    "id": "EX-Q007-D-03",
+    "skill_id": "Q007",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Dans un jeu, le lutin demande l'altitude du plongeur, en mètres. Elle est négative sous la surface de l'eau. Vrai ou faux : dès que l'altitude est négative, le lutin dit « Lampe allumée ».",
+    "image": "figures/EX-Q007-D-03",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Essaie une altitude négative proche de 0, par exemple −1. La condition de la ligne 3 devient −1 < −2.",
+      "Sur une droite graduée, −1 est à droite de −2 : −1 est plus grand que −2. La condition est fausse, le lutin exécute la partie « sinon » et dit « Lampe éteinte ».",
+      "Le lutin ne dit « Lampe allumée » que pour une altitude plus petite que −2, comme −3 ou −10. L'affirmation est **fausse**.",
+      "Erreur à éviter : conclure après un seul essai avec une altitude très basse. Pour −10, la condition −10 < −2 est vraie et le lutin dit « Lampe allumée », mais pour −1 il dit « Lampe éteinte »."
+    ],
+    "hint": "Essaie plusieurs altitudes négatives, pas une seule.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Représenter des conditions simples. »"
+  },
+  {
+    "id": "EX-Q007-D-04",
+    "skill_id": "Q007",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Le lutin joue à « Devine mon nombre ». On répond 3. Vrai ou faux : le lutin ne dit rien.",
+    "image": "figures/EX-Q007-D-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On répond 3. La condition de la ligne 3 est 3 = 7 : elle est fausse.",
+      "Quand la condition est fausse, le lutin saute les blocs placés dans le « si ». Ce « si » n'a pas de partie « sinon » : il n'y a rien d'autre à exécuter.",
+      "Le lutin ne dit rien. L'affirmation est **vraie**.",
+      "Erreur à éviter : exécuter le bloc « dire » même quand la condition est fausse. Le lutin ne dit « Trouvé ! » que si l'on répond 7."
+    ],
+    "hint": "Remplace réponse par 3 dans la condition, puis regarde ce qui reste à exécuter.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Écrire des instructions conditionnelles. »"
+  },
+  {
+    "id": "EX-Q007-E-01",
+    "skill_id": "Q007",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le lutin doit dire « Bravo ! » quand on a marqué 20 points ou plus, et « Pas assez » sinon. Les points sont des nombres entiers. Quelle condition faut-il mettre dans la case de la ligne 3 ?",
+    "image": "figures/EX-Q007-E-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "réponse > 20",
+        "misconception": "Avec 20 points, 20 > 20 est faux : le lutin dirait « Pas assez » alors que 20 points suffisent."
+      },
+      {
+        "key": "b",
+        "text": "réponse < 19",
+        "misconception": "C'est à l'envers : avec 25 points, 25 < 19 est faux et le lutin dirait « Pas assez »."
+      },
+      {
+        "key": "c",
+        "text": "réponse > 19",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "réponse = 20",
+        "misconception": "Seuls 20 points donneraient « Bravo ! » : avec 21 points ou plus, le lutin dirait « Pas assez »."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "« 20 ou plus » contient 20 lui-même. Or 20 > 20 est faux : la condition « réponse > 20 » oublie le cas de 20.",
+      "Les points sont entiers : être plus grand que 19, c'est valoir 20, 21, 22… Donc « réponse > 19 » est vraie exactement pour 20 points ou plus.",
+      "Vérification : 19 donne « Pas assez », 20 et 35 donnent « Bravo ! ». Réponse **c**."
+    ],
+    "hint": "Teste chaque condition avec 20 points, puis avec 19 points.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Écrire des instructions conditionnelles. »"
+  },
+  {
+    "id": "EX-Q007-E-02",
+    "skill_id": "Q007",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le lutin avance toujours tout droit. On répond 16. À combien de pas de son point de départ s'arrête-t-il ?",
+    "image": "figures/EX-Q007-E-02",
+    "answer": {
+      "value": 95,
+      "unit": "pas",
+      "accepted": [
+        "95 pas",
+        "quatre-vingt-quinze"
+      ]
+    },
+    "solution_steps": [
+      "Le lutin avance d'abord de 20 pas, quelle que soit la réponse.",
+      "Premier « si » : 16 > 6 est vrai, il avance de 45 pas. Le « si » suivant est un autre bloc : il est testé lui aussi.",
+      "Deuxième « si » : 16 > 12 est vrai, il avance de 30 pas. En tout : 20 + 45 + 30 = **95 pas**.",
+      "Erreur à éviter : s'arrêter au premier « si » vrai, comme dans un « si … sinon ». On trouverait 20 + 45 = 65 pas."
+    ],
+    "hint": "Teste chaque « si » l'un après l'autre : chacun a sa propre condition.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Représenter des conditions simples. »"
+  },
+  {
+    "id": "EX-Q007-E-03",
+    "skill_id": "Q007",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le lutin d'un radar doit dire « Ralentis ! » quand la vitesse dépasse 50 km/h, et « Merci » sinon. Les vitesses sont des nombres entiers. Ce script se trompe : quel changement d'une seule ligne le corrige ?",
+    "image": "figures/EX-Q007-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Ligne 3 : si réponse > 51 alors",
+        "misconception": "À 51 km/h, la vitesse dépasse 50, mais 51 > 51 est faux : le lutin dirait « Merci »."
+      },
+      {
+        "key": "b",
+        "text": "Ligne 3 : si réponse = 50 alors",
+        "misconception": "Seule la vitesse de 50 km/h ferait dire « Ralentis ! », alors qu'elle ne dépasse pas 50. À 70 km/h, le lutin dirait « Merci »."
+      },
+      {
+        "key": "c",
+        "text": "Ligne 4 : dire « Merci »",
+        "misconception": "Les deux parties diraient « Merci » : le lutin ne dirait jamais « Ralentis ! »."
+      },
+      {
+        "key": "d",
+        "text": "Ligne 3 : si réponse > 50 alors",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Teste le script avec 70 km/h : 70 < 50 est faux, le lutin dit « Merci ». Il devrait dire « Ralentis ! » : la condition est à l'envers.",
+      "« Dépasser 50 » veut dire être plus grand que 50 : la condition doit être « réponse > 50 ».",
+      "Vérification : 70 donne « Ralentis ! », 50 et 30 donnent « Merci ». Réponse **d**."
+    ],
+    "hint": "Essaie le script avec une vitesse de 70 km/h, puis de 30 km/h.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Écrire des instructions conditionnelles. »"
+  },
+  {
+    "id": "EX-Q007-E-04",
+    "skill_id": "Q007",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le lutin dit le même nombre quand on répond 3 et quand on répond 16. Quel nombre manque dans la case blanche de la ligne 4 ?",
+    "image": "figures/EX-Q007-E-04",
+    "answer": {
+      "value": 9,
+      "accepted": [
+        "neuf"
+      ]
+    },
+    "solution_steps": [
+      "On répond 3 : la condition 3 > 8 est fausse. Le lutin exécute la partie « sinon », la ligne 5, et dit 3 + 4 = 7.",
+      "On répond 16 : la condition 16 > 8 est vraie. Le lutin exécute la ligne 4 et dit 16 − (le nombre de la case). Il doit dire 7, lui aussi.",
+      "16 − 9 = 7 : il faut écrire **9**. Vérification : avec 9, le lutin dit 7 pour 3 et 7 pour 16.",
+      "Erreur à éviter : croire que le lutin dit 3 quand on répond 3, sans passer par la ligne 5. On écrirait 13 ; or avec 13, le lutin dit 7 pour 3 et 16 − 13 = 3 pour 16."
+    ],
+    "hint": "Cherche d'abord ce que dit le lutin quand on répond 3.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Écrire des instructions conditionnelles. »"
+  },
+  {
+    "id": "EX-Q007-M-01",
+    "skill_id": "Q007",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Sami a répondu un nombre, et le lutin a dit 16. Quel nombre Sami a-t-il répondu ?",
+    "image": "figures/EX-Q007-M-01",
+    "answer": {
+      "value": 8,
+      "accepted": [
+        "huit"
+      ]
+    },
+    "solution_steps": [
+      "Si le lutin était passé par « alors », Sami aurait répondu un nombre qui, plus 6, donne 16 : c'est 10. Mais 10 > 12 est faux : avec 10, le lutin ne passe pas par « alors ». Impossible.",
+      "Le lutin est donc passé par « sinon » : il a dit le double de la réponse. Le nombre dont le double vaut 16 est 8.",
+      "Vérification : 8 > 12 est faux, le lutin exécute « sinon » et dit 8 × 2 = 16. Sami a répondu **8**.",
+      "Erreur à éviter : répondre 10 sans vérifier la condition. Avec 10, le lutin passe par « sinon » et dit 20."
+    ],
+    "hint": "Essaie les deux parties du « si », puis vérifie la condition avec le nombre trouvé.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Écrire des instructions conditionnelles. »"
+  },
+  {
+    "id": "EX-Q007-M-02",
+    "skill_id": "Q007",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Aux fléchettes, les points sont des nombres entiers. Quel script fait toujours dire au lutin la même chose que celui-ci, quel que soit le nombre entier répondu ?",
+    "image": "figures/EX-Q007-M-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "si réponse < 12 alors dire « Perdu » sinon dire « Gagné »",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "si réponse < 11 alors dire « Perdu » sinon dire « Gagné »",
+        "misconception": "Pour 11 points, le script donné dit « Perdu » (11 > 11 est faux) et celui-ci « Gagné » (11 < 11 est faux). Le contraire de « plus grand que 11 » est « plus petit que 11 ou égal à 11 »."
+      },
+      {
+        "key": "c",
+        "text": "si réponse < 11 alors dire « Gagné » sinon dire « Perdu »",
+        "misconception": "Pour 20 points, celui-ci dit « Perdu », car 20 < 11 est faux. Changer le signe sans échanger les mots inverse presque tous les cas."
+      },
+      {
+        "key": "d",
+        "text": "si réponse > 12 alors dire « Gagné » sinon dire « Perdu »",
+        "misconception": "Pour 12 points, le script donné dit « Gagné » et celui-ci « Perdu », car 12 > 12 est faux."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Le script donné dit « Gagné » pour 12 points ou plus, et « Perdu » pour 11 points ou moins.",
+      "Avec « réponse < 12 », la condition est vraie pour 11 points ou moins : le lutin doit alors dire « Perdu », et « Gagné » sinon. C'est le script a.",
+      "Vérification aux frontières : 11 donne « Perdu » et 12 donne « Gagné » dans les deux scripts. Réponse **a**."
+    ],
+    "hint": "Compare les scripts pour 11 points, puis pour 12 points.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Représenter des conditions simples. »"
+  },
+  {
+    "id": "EX-Q007-M-03",
+    "skill_id": "Q007",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Sur un site de vente, le lutin dit ce qu'on paie, en euros : la livraison coûte 5 euros, sauf à partir de 40 euros d'articles. Lina a choisi des articles pour 38 euros. Elle hésite à ajouter un cahier à 3 euros. Calcule ce qu'elle paie sans le cahier, puis avec. Quelle est la différence entre les deux prix, en euros ?",
+    "image": "figures/EX-Q007-M-03",
+    "answer": {
+      "value": 2,
+      "unit": "euros",
+      "accepted": [
+        "2 euros",
+        "2 €",
+        "deux",
+        "deux euros"
+      ]
+    },
+    "solution_steps": [
+      "Sans le cahier : 38 < 40 est vrai, le lutin dit 38 + 5 = 43.",
+      "Avec le cahier : les articles coûtent 38 + 3 = 41 euros. 41 < 40 est faux, le lutin dit 41 : la livraison est offerte.",
+      "Différence : 43 − 41 = **2 euros**. Avec le cahier en plus, Lina paie moins cher.",
+      "Erreur à éviter : garder la livraison dans les deux cas. On trouverait 46 − 43 = 3 euros, le prix du cahier."
+    ],
+    "hint": "Fais tourner le script deux fois : avec 38, puis avec 38 + 3.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Écrire des instructions conditionnelles. »"
+  },
+  {
+    "id": "EX-Q007-M-04",
+    "skill_id": "Q007",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le lutin donne le prix d'entrée d'un zoo selon l'âge. Pour combien d'âges entiers, de 0 à 20 ans, dit-il « 6 euros » ?",
+    "image": "figures/EX-Q007-M-04",
+    "answer": {
+      "value": 11,
+      "accepted": [
+        "11 âges",
+        "onze",
+        "11 ages"
+      ]
+    },
+    "solution_steps": [
+      "Le lutin dit « 6 euros » quand les deux conditions sont fausses : réponse < 5 est faux, puis réponse > 15 est faux.",
+      "réponse < 5 est faux à partir de 5 ans (5 < 5 est faux). réponse > 15 est faux jusqu'à 15 ans (15 > 15 est faux).",
+      "Les âges qui conviennent vont de 5 à 15 ans : 5, 6, 7, …, 15. Il y en a 15 − 5 + 1 = **11**.",
+      "Erreur à éviter : croire que 5 < 5 et 15 > 15 sont vrais. On oublierait 5 et 15 ans, et on trouverait 9."
+    ],
+    "hint": "Teste les âges 4, 5, 15 et 16.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Représenter des conditions simples. »"
+  }
+]

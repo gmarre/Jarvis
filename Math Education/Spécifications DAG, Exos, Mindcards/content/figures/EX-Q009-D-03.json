@@ -1,0 +1,33 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [x v] à (0)"
+     },
+     {
+      "cat": "controle",
+      "texte": "répéter jusqu'à ce que <non <(x) < (50)>>",
+      "corps": [
+       {
+        "cat": "variables",
+        "texte": "ajouter (10) à [x v]"
+       },
+       {
+        "cat": "apparence",
+        "texte": "dire (x) pendant (1) secondes"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

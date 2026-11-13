@@ -1,0 +1,36 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "capteurs",
+      "texte": "demander [Un nombre ?] et attendre"
+     },
+     {
+      "cat": "controle",
+      "texte": "si <(réponse) < (6)> alors",
+      "corps": [
+       {
+        "cat": "apparence",
+        "texte": "dire ((réponse) + (8))"
+       }
+      ],
+      "sinon": [
+       {
+        "cat": "apparence",
+        "texte": "dire ((réponse) * ())"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "numeros": true
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "capteurs",
+      "texte": "demander [Combien de paniers ?] et attendre"
+     },
+     {
+      "cat": "controle",
+      "texte": "si <(réponse) > (15)> alors",
+      "corps": [
+       {
+        "cat": "apparence",
+        "texte": "dire [Médaille !]"
+       }
+      ],
+      "sinon": [
+       {
+        "cat": "apparence",
+        "texte": "dire [Continue !]"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "numeros": true
+ }
+}

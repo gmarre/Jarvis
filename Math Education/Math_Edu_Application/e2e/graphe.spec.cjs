@@ -28,9 +28,9 @@ test('graphe : les domaines, un graphe plein ecran, un point touche', async ({ p
   // La liste des domaines vit sous ?liste=1 : « Graphe » ouvre un domaine d'office.
   await page.goto('/graphe?liste=1')
   await expect(page.getByRole('heading', { name: 'Mon graphe' })).toBeVisible({ timeout: 20_000 })
-  // Les onze domaines, avec leur barre « acquises jusqu'à ma classe ».
+  // Les douze domaines (Q « Programmation » depuis A12), avec leur barre « acquises jusqu'à ma classe ».
   const domaines = page.locator('a[href^="/graphe/"]')
-  await expect(domaines).toHaveCount(11)
+  await expect(domaines).toHaveCount(12)
   await expect(domaines.first()).toContainText(/\d+ sur \d+/)
   await capture(page, testInfo, '1-domaines')
 

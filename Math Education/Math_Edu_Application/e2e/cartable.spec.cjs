@@ -37,8 +37,8 @@ test('eleve : le cartable, du domaine au chapitre et ses quatre onglets', async 
   await expect(page.getByRole('link', { name: /^Fractions/ })).toBeVisible({ timeout: 30_000 })
   if (!ordinateur) await expect(page.getByRole('heading', { name: 'Mon cartable' })).toBeVisible()
 
-  // Les onze domaines, avec leur nombre de chapitres jusqu'a la 4e.
-  for (const nom of ['Numération', 'Calcul', 'Fractions', 'Espace et géométrie', 'Probabilités']) {
+  // Les douze domaines, avec leur nombre de chapitres jusqu'a la 4e.
+  for (const nom of ['Numération', 'Calcul', 'Fractions', 'Espace et géométrie', 'Probabilités', 'Programmation']) {
     await expect(page.getByRole('link', { name: new RegExp(`^${nom}`) })).toBeVisible()
   }
   await page.getByRole('link', { name: /^Fractions/ }).click()

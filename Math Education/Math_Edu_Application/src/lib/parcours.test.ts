@@ -108,9 +108,11 @@ describe('parcours complet, de l inscription au premier exercice', () => {
 
   it('reste dans un budget de questions acceptable', () => {
     // Deux questions au plus par domaine (decision de Gauthier du 26 octobre
-    // 2026) : 11 domaines, donc 22 questions au plus.
+    // 2026) : le budget suit le nombre de domaines publies (12 depuis le
+    // domaine Q « Programmation », A12), soit 24 questions au plus.
+    const budget = 2 * new Set(skills.map((s) => s.domain)).size
     for (const { level, strategy } of CAS) {
-      expect(journey(level, strategy).questionsPosees).toBeLessThanOrEqual(22)
+      expect(journey(level, strategy).questionsPosees).toBeLessThanOrEqual(budget)
     }
   })
 })

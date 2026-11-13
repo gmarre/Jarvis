@@ -1,0 +1,69 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "mes_blocs",
+      "texte": "définir rangée (fleurs)"
+     },
+     {
+      "cat": "controle",
+      "texte": "répéter (fleurs) fois",
+      "corps": [
+       {
+        "cat": "stylo",
+        "texte": "estampiller"
+       },
+       {
+        "cat": "mouvement",
+        "texte": "ajouter (30) à x"
+       }
+      ]
+     }
+    ],
+    "titre": "Bloc rangée"
+   },
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [nombre v] à ()"
+     },
+     {
+      "cat": "mouvement",
+      "texte": "aller à x: (-180) y: (100)"
+     },
+     {
+      "cat": "controle",
+      "texte": "répéter (4) fois",
+      "corps": [
+       {
+        "cat": "mes_blocs",
+        "texte": "rangée (nombre)"
+       },
+       {
+        "cat": "mouvement",
+        "texte": "mettre x à (-180)"
+       },
+       {
+        "cat": "mouvement",
+        "texte": "ajouter (-40) à y"
+       },
+       {
+        "cat": "variables",
+        "texte": "ajouter (2) à [nombre v]"
+       }
+      ]
+     }
+    ],
+    "titre": "Programme principal"
+   }
+  ]
+ }
+}

@@ -1,0 +1,355 @@
+[
+  {
+    "id": "EX-Q010-D-01",
+    "skill_id": "Q010",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Ces trois scripts appartiennent au même lutin. On clique sur le drapeau vert, sans toucher au clavier. Quels scripts s'exécutent ?",
+    "image": "figures/EX-Q010-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le script 1 seulement",
+        "misconception": "Le script 1 envoie le message « départ » : le script 3, qui attend ce message, se lance aussi."
+      },
+      {
+        "key": "b",
+        "text": "Les scripts 1 et 3",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Les trois scripts",
+        "misconception": "Le script 2 attend qu'on presse la touche espace : le drapeau ne le lance pas."
+      },
+      {
+        "key": "d",
+        "text": "Les scripts 1 et 2",
+        "misconception": "Le script 2 ne démarre qu'avec la touche espace ; le script 3, lancé par le message « départ », est oublié."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Chaque script commence par un chapeau qui dit quel événement le lance.",
+      "Le drapeau lance le script 1. Après « Bonjour ! », il envoie le message « départ », qui lance le script 3 : le lutin avance de 50 pas.",
+      "Le script 2 ne se lance que si l'on presse la touche espace. Les scripts 1 et 3 s'exécutent : réponse **b**."
+    ],
+    "hint": "Regarde le premier bloc de chaque script : quel événement le déclenche ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Connaissances : « Déclenchement d'une action par un événement. »"
+  },
+  {
+    "id": "EX-Q010-D-02",
+    "skill_id": "Q010",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le bloc « gagner » est défini une fois, puis appelé trois fois. Quel nombre le lutin dit-il ?",
+    "image": "figures/EX-Q010-D-02",
+    "answer": {
+      "value": 19,
+      "accepted": [
+        "19 points",
+        "dix-neuf"
+      ]
+    },
+    "solution_steps": [
+      "À chaque appel, le paramètre points prend la valeur écrite dans l'appel.",
+      "gagner (5) ajoute 5 à score, gagner (9) ajoute 9, puis gagner (5) ajoute 5.",
+      "score vaut 0 + 5 + 9 + 5 = **19**.",
+      "Erreur à éviter : garder la valeur du premier appel pour les suivants. On ajouterait 5 trois fois, et le lutin dirait 15."
+    ],
+    "hint": "Remplace points par la valeur de chaque appel, l'un après l'autre.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Structurer des programmes. »"
+  },
+  {
+    "id": "EX-Q010-D-03",
+    "skill_id": "Q010",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : quand on clique sur le drapeau vert, le lutin dit « Bonus ! ».",
+    "image": "figures/EX-Q010-D-03",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Un bloc défini ne fait rien tant qu'un script ne l'appelle pas. Ici, le programme principal n'utilise jamais le bloc « bonus ».",
+      "Le programme principal met score à 5, lui ajoute 3, puis dit score : le lutin dit seulement 8.",
+      "Il ne dit jamais « Bonus ! » : l'affirmation est **fausse**.",
+      "Erreur à éviter : croire que la définition s'exécute d'elle-même quand on clique sur le drapeau. Elle ne sert que quand un bloc « bonus » est appelé."
+    ],
+    "hint": "Quand on clique sur le drapeau vert, quels blocs le lutin exécute-t-il, un par un ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Structurer des programmes. »"
+  },
+  {
+    "id": "EX-Q010-D-04",
+    "skill_id": "Q010",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "On clique sur le drapeau vert, puis on presse deux fois la flèche droite et une fois la flèche haut. Quelles sont les coordonnées du lutin à la fin ? Écris-les sous la forme (abscisse ; ordonnée).",
+    "image": "figures/EX-Q010-D-04",
+    "answer": {
+      "value": "(50 ; 15)",
+      "forme": "coordonnees"
+    },
+    "solution_steps": [
+      "Le drapeau place le lutin en (0 ; 0).",
+      "Chaque appui sur la flèche droite lance le script 2 : x augmente de 25. Après deux appuis, x vaut 50.",
+      "L'appui sur la flèche haut lance le script 3 : y augmente de 15. Le lutin est en **(50 ; 15)**.",
+      "Erreur à éviter : échanger les deux nombres. L'abscisse s'écrit en premier : (15 ; 50) est un autre point."
+    ],
+    "hint": "Note x et y après chaque événement.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Connaissances : « Déclenchement d'une action par un événement. »"
+  },
+  {
+    "id": "EX-Q010-E-01",
+    "skill_id": "Q010",
+    "level": "entrainement",
+    "type": "ordre",
+    "statement": "Le chat et la balle sont deux lutins. On clique sur le drapeau vert. Remets les actions dans l'ordre où elles ont lieu.",
+    "image": "figures/EX-Q010-E-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le chat dit « Bravo ! »."
+      },
+      {
+        "key": "b",
+        "text": "La balle avance de 100 pas."
+      },
+      {
+        "key": "c",
+        "text": "Le chat dit « Prêts ? »."
+      },
+      {
+        "key": "d",
+        "text": "La balle dit « J'arrive ! »."
+      }
+    ],
+    "answer": {
+      "value": "c,b,d,a"
+    },
+    "solution_steps": [
+      "Le drapeau ne lance que le script du chat : il dit d'abord « Prêts ? » pendant 2 secondes.",
+      "Il envoie ensuite le message « partez » et attend : le script de la balle se lance, elle avance de 100 pas, puis dit « J'arrive ! ».",
+      "Le chat attend la fin du script de la balle avant de dire « Bravo ! ». Ordre : **c, b, d, a**.",
+      "Erreur à éviter : oublier « et attendre ». Avec « envoyer à tous » seul, le chat dirait « Bravo ! » sans attendre que la balle ait fini."
+    ],
+    "hint": "Que fait le chat pendant que la balle exécute son script ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Connaissances : « Déclenchement d'une action par un événement. »"
+  },
+  {
+    "id": "EX-Q010-E-02",
+    "skill_id": "Q010",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le bloc « déplacer » a deux paramètres, dx et dy. Quel nombre le lutin dit-il à la fin ?",
+    "image": "figures/EX-Q010-E-02",
+    "answer": {
+      "value": 35,
+      "accepted": [
+        "trente-cinq"
+      ]
+    },
+    "solution_steps": [
+      "Dans un appel, le premier nombre va dans dx, le second dans dy.",
+      "Le lutin part de y = −20. déplacer (30) (15) ajoute 15 à y : −20 + 15 = −5.",
+      "déplacer (−50) (40) ajoute 40 à y : −5 + 40 = 35. Le lutin dit son ordonnée : **35**.",
+      "Erreur à éviter : échanger les deux paramètres. En ajoutant 30, puis −50, à y, on trouverait −40."
+    ],
+    "hint": "Écris ce que valent dx et dy dans chaque appel.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Structurer des programmes. »"
+  },
+  {
+    "id": "EX-Q010-E-03",
+    "skill_id": "Q010",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Lina veut tracer un hexagone régulier de périmètre 150 pas. Quel appel doit-elle écrire dans le programme principal ?",
+    "image": "figures/EX-Q010-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "polygone (6) (150)",
+        "misconception": "150 pas est le périmètre, pas la longueur d'un côté : cet appel trace un hexagone six fois trop grand, de périmètre 900 pas."
+      },
+      {
+        "key": "b",
+        "text": "polygone (25) (6)",
+        "misconception": "Les deux valeurs sont échangées : le lutin trace un polygone de 25 côtés de 6 pas. Son périmètre fait bien 150 pas, mais ce n'est pas un hexagone."
+      },
+      {
+        "key": "c",
+        "text": "polygone (6) (60)",
+        "misconception": "60 est l'angle dont tourne le lutin, que le bloc calcule déjà : cet appel trace des côtés de 60 pas, de périmètre 360 pas."
+      },
+      {
+        "key": "d",
+        "text": "polygone (6) (25)",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Dans un appel, le premier nombre va dans nombre (le nombre de côtés), le second dans longueur (la longueur d'un côté).",
+      "Un hexagone régulier a 6 côtés égaux : chaque côté mesure 150 ÷ 6 = 25 pas.",
+      "Le bloc calcule lui-même l'angle, 360 ÷ 6 = 60 degrés. Il faut écrire polygone (6) (25) : réponse **d**."
+    ],
+    "hint": "Repère ce que représente chaque paramètre dans la définition.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Structurer des programmes. »"
+  },
+  {
+    "id": "EX-Q010-E-04",
+    "skill_id": "Q010",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Trois lutins partagent la variable points. On clique sur le drapeau vert. Vrai ou faux : le chat dit 8.",
+    "image": "figures/EX-Q010-E-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "« envoyer à tous » lance tous les scripts qui attendent ce message, chez tous les lutins : le ballon et le gardien réagissent à chaque « but ».",
+      "Un message « but » ajoute donc 3 + 1 = 4 à points.",
+      "Le message est envoyé deux fois : points vaut 2 × 4 = 8. Le chat dit 8 : l'affirmation est **vraie**.",
+      "Erreur à éviter : croire qu'un message ne lance qu'un seul script. Avec le ballon seul, on trouverait 6."
+    ],
+    "hint": "Pour chaque message envoyé, suis ce qui arrive à la variable points.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Connaissances : « Déclenchement d'une action par un événement. »"
+  },
+  {
+    "id": "EX-Q010-M-01",
+    "skill_id": "Q010",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Feu d'artifice : on clique sur le drapeau vert. Combien de secondes après le clic le lanceur dit-il « Bravo ! » ? Seuls les blocs « attendre » prennent du temps.",
+    "image": "figures/EX-Q010-M-01",
+    "answer": {
+      "value": 4.5,
+      "unit": "s",
+      "accepted": [
+        "4,5 secondes",
+        "4,5 s",
+        "4 secondes et demie"
+      ]
+    },
+    "solution_steps": [
+      "Le lanceur attend 2 secondes, puis envoie « feu » et attend que le script de la fusée soit fini.",
+      "La fusée répète 5 fois une attente de 0,5 seconde : son script dure 5 × 0,5 = 2,5 secondes.",
+      "Le lanceur dit « Bravo ! » 2 + 2,5 = **4,5** secondes après le clic.",
+      "Erreur à éviter : oublier « et attendre ». Le lanceur n'attendrait pas la fusée et dirait « Bravo ! » au bout de 2 secondes."
+    ],
+    "hint": "Pendant combien de temps le lanceur attend-il la fusée ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Connaissances : « Déclenchement d'une action par un événement. »"
+  },
+  {
+    "id": "EX-Q010-M-02",
+    "skill_id": "Q010",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le lutin doit dire 58. Quelle valeur faut-il donner au paramètre n dans le second appel du bloc « compter » ?",
+    "image": "figures/EX-Q010-M-02",
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "sept"
+      ]
+    },
+    "solution_steps": [
+      "Dans « compter (n) », la boucle tourne n fois et ajoute n à chaque tour : un appel ajoute n × n à total.",
+      "compter (3) ajoute 3 × 3 = 9. Pour arriver à 58, le second appel doit ajouter 58 − 9 = 49.",
+      "Il faut n × n = 49, donc n = 7 : il faut écrire **7**. Vérification : 9 + 7 × 7 = 58.",
+      "Erreur à éviter : écrire 49. Le bloc ajouterait 49 à chaque tour, pendant 49 tours."
+    ],
+    "hint": "Calcule d'abord ce qu'ajoute l'appel compter (3), sans oublier que n sert deux fois.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Structurer des programmes. »"
+  },
+  {
+    "id": "EX-Q010-M-03",
+    "skill_id": "Q010",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Jardin : chaque « estampiller » laisse une fleur sur la scène. Quel nombre faut-il écrire dans la case vide pour que le lutin dessine 24 fleurs en tout ?",
+    "image": "figures/EX-Q010-M-03",
+    "answer": {
+      "value": 3,
+      "accepted": [
+        "trois"
+      ]
+    },
+    "solution_steps": [
+      "Le programme principal appelle 4 fois le bloc « rangée ». Chaque appel dessine autant de fleurs que la valeur de nombre à ce moment-là.",
+      "nombre augmente de 2 après chaque rangée : la 2e rangée a 2 fleurs de plus que la 1re, la 3e en a 4 de plus et la 4e en a 6 de plus. Ces fleurs en plus font 2 + 4 + 6 = 12.",
+      "Il reste 24 − 12 = 12 fleurs, à raison d'autant par rangée que dans la 1re : 12 ÷ 4 = 3. Il faut écrire **3**. Vérification : 3 + 5 + 7 + 9 = 24.",
+      "Erreur à éviter : partager 24 fleurs en 4 rangées de 6. nombre augmente de 2 après chaque rangée : avec 6, on obtiendrait 6 + 8 + 10 + 12 = 36 fleurs."
+    ],
+    "hint": "Essaie un nombre dans la case, compte les fleurs des 4 rangées, puis ajuste.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Structurer des programmes. »"
+  },
+  {
+    "id": "EX-Q010-M-04",
+    "skill_id": "Q010",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Avec l'appel de la ligne 9, le bloc « rectangle » devrait faire tracer un rectangle de 50 pas sur 30 pas. Or le lutin trace un carré. Que faut-il changer ?",
+    "image": "figures/EX-Q010-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Ligne 9 : rectangle (30) (50)",
+        "misconception": "Échanger les valeurs de l'appel ne suffit pas : le bloc n'utilise jamais largeur, et le lutin trace un carré de 30 pas de côté."
+      },
+      {
+        "key": "b",
+        "text": "Ligne 2 : répéter (4) fois",
+        "misconception": "Le lutin ferait deux fois le tour du même carré de 50 pas de côté."
+      },
+      {
+        "key": "c",
+        "text": "Ligne 5 : avancer de (largeur) pas",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Ligne 1 : définir rectangle (largeur) (longueur)",
+        "misconception": "Échanger les noms des paramètres fait recevoir 30 à longueur : le lutin trace un carré de 30 pas de côté."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Dans le bloc, les deux « avancer » utilisent longueur : avec rectangle (50) (30), le lutin avance toujours de 50 pas et trace un carré de 50 pas de côté.",
+      "Le paramètre largeur, qui reçoit 30, n'est jamais utilisé. Le deuxième côté de chaque tour doit avoir la longueur largeur.",
+      "Il faut écrire « avancer de (largeur) pas » à la ligne 5 : réponse **c**."
+    ],
+    "hint": "Déroule l'appel rectangle (50) (30) : note la longueur de chaque côté que trace le lutin.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Structurer des programmes. »"
+  }
+]

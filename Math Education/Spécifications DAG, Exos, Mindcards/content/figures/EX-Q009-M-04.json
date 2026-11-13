@@ -1,0 +1,49 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [essais v] à (0)"
+     },
+     {
+      "cat": "controle",
+      "texte": "répéter jusqu'à ce que <(réponse) = (37)>",
+      "corps": [
+       {
+        "cat": "capteurs",
+        "texte": "demander [Code ?] et attendre"
+       },
+       {
+        "cat": "variables",
+        "texte": "ajouter (1) à [essais v]"
+       }
+      ]
+     },
+     {
+      "cat": "controle",
+      "texte": "si <<(réponse) = (37)> et <(essais) < (4)>> alors",
+      "corps": [
+       {
+        "cat": "apparence",
+        "texte": "dire [Ouvert !]"
+       }
+      ],
+      "sinon": [
+       {
+        "cat": "apparence",
+        "texte": "dire [Trop tard !]"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

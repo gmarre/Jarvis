@@ -1,0 +1,37 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "capteurs",
+      "texte": "demander [Un nombre ?] et attendre"
+     },
+     {
+      "cat": "controle",
+      "texte": "si <(réponse) > (8)> alors",
+      "corps": [
+       {
+        "cat": "apparence",
+        "texte": "dire ((réponse) - ())"
+       }
+      ],
+      "sinon": [
+       {
+        "cat": "apparence",
+        "texte": "dire ((réponse) + (4))"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "numeros": true
+ },
+ "alt": "Programme Scratch.\nligne 1 : quand le drapeau vert est cliqué.\nligne 2 : demander Un nombre ? et attendre.\nligne 3 : si réponse > 8 alors :\n  ligne 4 : dire réponse − …\nsinon :\n  ligne 5 : dire réponse + 4.\nfin du si."
+}

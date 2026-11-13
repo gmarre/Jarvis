@@ -1,0 +1,404 @@
+[
+  {
+    "id": "EX-Q001-D-01",
+    "skill_id": "Q001",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Code du robot : « avance de 4 cases, tourne à droite, avance de 5 cases, tourne à gauche, avance de 2 cases ». Sur quelle case arrive-t-il ?",
+    "image": "figures/EX-Q001-D-01",
+    "answer": {
+      "value": "C",
+      "accepted": [
+        "la lettre C",
+        "lettre C",
+        "la case C",
+        "case C",
+        "sur la lettre C",
+        "sur la case C",
+        "sur C",
+        "le C",
+        "sur le C"
+      ]
+    },
+    "solution_steps": [
+      "Le robot regarde vers la gauche de la page. Il avance de 4 cases vers la gauche.",
+      "Il tourne à droite : quand il regarde vers la gauche, sa droite est le haut de la page. Il monte de 5 cases.",
+      "Il tourne à gauche : il regarde de nouveau vers la gauche de la page et avance de 2 cases. Il arrive sur la case **C**.",
+      "Erreur à éviter : tourner selon la page. « Tourne à droite » ne veut pas dire « va vers la droite de la page » : avec cette erreur, on arrive sur la case A."
+    ],
+    "hint": "Mets-toi à la place du robot : sa droite n'est pas forcément la droite de la page.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, Cours moyen première année, Espace et géométrie, Le repérage dans l'espace, Objectifs d'apprentissage : « Comprendre, utiliser et produire une suite d'instructions qui décrivent un déplacement en utilisant un vocabulaire spatial précis »"
+  },
+  {
+    "id": "EX-Q001-D-02",
+    "skill_id": "Q001",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Le robot tourne à droite, sans avancer. Vrai ou faux : il regarde alors vers la droite de la page.",
+    "image": "figures/EX-Q001-D-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le robot regarde vers le bas de la page, comme la pointe du triangle. Il te fait face : sa droite est du côté de ta gauche.",
+      "Tourner à droite, c'est faire un quart de tour sur place dans le sens des aiguilles d'une montre : le robot passe du bas à la gauche de la page.",
+      "Après ce virage, il regarde vers la gauche de la page. L'affirmation est **fausse**.",
+      "Erreur à éviter : tourner selon la page. La droite du robot dépend de la direction où il regarde."
+    ],
+    "hint": "Fais un quart de tour dans le sens des aiguilles d'une montre à partir de la pointe du triangle.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, Cours moyen première année, Espace et géométrie, Le repérage dans l'espace, Objectifs d'apprentissage : « Comprendre, utiliser et produire une suite d'instructions qui décrivent un déplacement en utilisant un vocabulaire spatial précis »"
+  },
+  {
+    "id": "EX-Q001-D-03",
+    "skill_id": "Q001",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le robot livre un colis devant la piscine (case E). Quel code doit-il suivre ?",
+    "image": "figures/EX-Q001-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Avance de 2 cases, tourne à droite, avance de 4 cases, tourne à droite, avance de 3 cases.",
+        "misconception": "Ce code tourne selon la page au deuxième virage : pour aller vers la droite de la page, il écrit « tourne à droite ». Mais le robot regarde vers le bas, et sa droite est la gauche de la page : il part vers la gauche."
+      },
+      {
+        "key": "b",
+        "text": "Avance de 3 cases, tourne à droite, avance de 5 cases, tourne à gauche, avance de 4 cases.",
+        "misconception": "Ce code compte la case de départ dans chaque trajet : le robot fait une case de trop à chaque fois et finit une case sous E et deux cases trop à droite."
+      },
+      {
+        "key": "c",
+        "text": "Avance de 2 cases, tourne à droite, avance de 4 cases, tourne à gauche, avance de 3 cases.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le robot regarde vers la droite. Il avance d'abord de 2 cases : « avance de 2 cases ».",
+      "Il doit ensuite descendre. Quand il regarde vers la droite, le bas est sa droite : « tourne à droite », puis « avance de 4 cases ».",
+      "Il regarde vers le bas et doit aller vers la droite de la page. Il te fait face : la droite de la page est sa gauche. « Tourne à gauche », puis « avance de 3 cases ». C'est le code **c**.",
+      "Erreur à éviter : tourner selon la page. Au deuxième virage, « tourne à droite » enverrait le robot vers la gauche de la page."
+    ],
+    "hint": "Suis chaque code avec ton doigt, en tournant comme le robot.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, Cours moyen première année, Initiation à la pensée informatique : « Au CM1, l'élève continue d'utiliser et de produire des codages de déplacements en élargissant les environnements dans lesquels ces déplacements ont lieu (quartier, ville, etc.). »"
+  },
+  {
+    "id": "EX-Q001-D-04",
+    "skill_id": "Q001",
+    "level": "decouverte",
+    "type": "ordre",
+    "statement": "Le robot a suivi le chemin tracé, jusqu'à la flèche. Remets les instructions de son code dans l'ordre.",
+    "image": "figures/EX-Q001-D-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Avance de 3 cases"
+      },
+      {
+        "key": "b",
+        "text": "Tourne à gauche"
+      },
+      {
+        "key": "c",
+        "text": "Avance de 4 cases"
+      },
+      {
+        "key": "d",
+        "text": "Tourne à droite"
+      },
+      {
+        "key": "e",
+        "text": "Avance de 2 cases"
+      }
+    ],
+    "answer": {
+      "value": "c,d,e,b,a"
+    },
+    "solution_steps": [
+      "Le robot regarde vers le haut. Le chemin monte d'abord de 4 cases : « avance de 4 cases ».",
+      "Le chemin part ensuite vers la droite : le robot regarde vers le haut, sa droite est la droite de la page. « Tourne à droite », puis « avance de 2 cases ».",
+      "Le chemin remonte : le robot regarde vers la droite de la page, le haut est sa gauche. « Tourne à gauche », puis « avance de 3 cases ».",
+      "L'ordre est : avance de 4 cases, tourne à droite, avance de 2 cases, tourne à gauche, avance de 3 cases (c, d, e, b, a)."
+    ],
+    "hint": "Pars du triangle et suis le chemin : à chaque coin, demande-toi de quel côté le robot tourne.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, Cours moyen première année, Espace et géométrie, Le repérage dans l'espace, Objectifs d'apprentissage : « Comprendre, utiliser et produire une suite d'instructions qui décrivent un déplacement en utilisant un vocabulaire spatial précis »"
+  },
+  {
+    "id": "EX-Q001-E-01",
+    "skill_id": "Q001",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : avec le code « avance de 3 cases, tourne à droite, avance de 4 cases, tourne à gauche, avance de 2 cases, recule d'une case », le robot arrive sur M.",
+    "image": "figures/EX-Q001-E-01",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le robot regarde vers la gauche. Il avance de 3 cases vers la gauche.",
+      "Il tourne à droite : quand il regarde vers la gauche, sa droite est le haut de la page. Il monte de 4 cases.",
+      "Il tourne à gauche : il regarde vers la gauche de la page et avance de 2 cases. Puis il recule d'une case : il revient d'une case vers la droite, sans se retourner.",
+      "Il s'arrête sur la case M, devant la mairie : l'affirmation est **vraie**.",
+      "Erreur à éviter : tourner selon la page. En lisant « tourne à droite » comme « va vers la droite de la page », on ramène le robot sur sa case de départ."
+    ],
+    "hint": "Suis le code instruction par instruction avec ton doigt, sans oublier la dernière.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, Cours moyen première année, Initiation à la pensée informatique : « Au CM1, l'élève continue d'utiliser et de produire des codages de déplacements en élargissant les environnements dans lesquels ces déplacements ont lieu (quartier, ville, etc.). »"
+  },
+  {
+    "id": "EX-Q001-E-02",
+    "skill_id": "Q001",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le robot doit aller sur T sans passer sur une case coloriée (un mur). Quel code convient ?",
+    "image": "figures/EX-Q001-E-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Avance de 4 cases, tourne à droite, avance de 5 cases.",
+        "misconception": "Ce code mène bien sur la case T, mais le robot traverse le mur : il faut vérifier tout le chemin, pas seulement l'arrivée."
+      },
+      {
+        "key": "b",
+        "text": "Avance de 2 cases, tourne à droite, avance de 3 cases, tourne à gauche, avance de 2 cases, tourne à droite, avance de 2 cases.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Avance de 2 cases, tourne à droite, avance de 3 cases, tourne à droite, avance de 2 cases, tourne à gauche, avance de 2 cases.",
+        "misconception": "Au deuxième virage, le robot regarde vers la droite de la page : pour monter, il doit tourner à sa gauche. Ce code le fait tourner à droite, il descend et arrive 4 cases sous la case T."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Le robot regarde vers le haut. S'il monte tout droit, il entre dans le mur : il doit le contourner par le dessous puis par la droite.",
+      "Avec le code b, il monte de 2 cases, tourne à droite (il regarde vers la droite de la page) et avance de 3 cases, juste sous le mur.",
+      "Il tourne à gauche, monte de 2 cases le long du mur, tourne à droite et avance de 2 cases jusqu'à T.",
+      "Le code a arrive sur T en traversant le mur ; le code c fait descendre le robot au deuxième virage. Seul le code **b** convient."
+    ],
+    "hint": "Pour chaque code, regarde la case d'arrivée et toutes les cases par lesquelles passe le robot.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, Cours moyen première année, Initiation à la pensée informatique : « Au CM1, l'élève continue d'utiliser et de produire des codages de déplacements en élargissant les environnements dans lesquels ces déplacements ont lieu (quartier, ville, etc.). »"
+  },
+  {
+    "id": "EX-Q001-E-03",
+    "skill_id": "Q001",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Ce code devait mener le robot sur F : « avance de 3 cases, tourne à droite, avance de 4 cases, tourne à gauche, avance de 2 cases, tourne à gauche, avance de 2 cases ». Quel changement le corrige ?",
+    "image": "figures/EX-Q001-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Remplacer la troisième instruction par « avance de 6 cases »",
+        "misconception": "Le robot arrive bien au-dessus de F après la troisième instruction, mais la quatrième le fait ensuite monter : il finit 4 cases trop haut et 2 cases trop à gauche."
+      },
+      {
+        "key": "b",
+        "text": "Remplacer la sixième instruction par « tourne à droite »",
+        "misconception": "La sixième instruction n'est pas la fautive : le robot est déjà parti vers le haut à la quatrième. Il arrive au-dessus de F, 4 cases trop haut."
+      },
+      {
+        "key": "c",
+        "text": "Remplacer la cinquième instruction par « recule de 2 cases »",
+        "misconception": "En reculant, le robot descend bien de 2 cases, mais il regarde toujours vers le haut : l'instruction suivante le tourne vers la gauche de la page, et il arrive 4 cases à gauche de F."
+      },
+      {
+        "key": "d",
+        "text": "Remplacer la quatrième instruction par « tourne à droite »",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Suis le code : le robot monte de 3 cases, tourne à droite et avance de 4 cases vers la droite de la page. Il est alors 2 cases au-dessus de F et 2 cases à sa gauche.",
+      "F est plus bas. À la quatrième instruction, le robot regarde vers la droite de la page, et le bas est sa droite : « tourne à gauche » le fait monter. C'est l'instruction fausse.",
+      "Avec « tourne à droite » à sa place, il descend de 2 cases, tourne à gauche (il regarde vers la droite de la page) et avance de 2 cases : il arrive sur F. C'est le changement **d**.",
+      "Erreur à éviter : corriger une instruction juste. Changer la sixième instruction laisse le robot 4 cases trop haut."
+    ],
+    "hint": "Après chaque virage, regarde vers où part le robot : va-t-il encore vers F ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, Cours moyen première année, Initiation à la pensée informatique : « Au CM1, l'élève continue d'utiliser et de produire des codages de déplacements en élargissant les environnements dans lesquels ces déplacements ont lieu (quartier, ville, etc.). »"
+  },
+  {
+    "id": "EX-Q001-E-04",
+    "skill_id": "Q001",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Quel nombre manque pour que le robot arrive sur R : « avance de 3 cases, tourne à droite, avance de … cases, tourne à gauche, avance de 2 cases » ?",
+    "image": "figures/EX-Q001-E-04",
+    "answer": {
+      "value": 5,
+      "unit": "cases",
+      "accepted": [
+        "5 cases",
+        "5 case",
+        "cinq",
+        "cinq cases"
+      ]
+    },
+    "solution_steps": [
+      "Le robot regarde vers le bas et descend de 3 cases. Il tourne à droite : quand il regarde vers le bas, sa droite est la gauche de la page.",
+      "À la fin, il tourne à gauche (il regarde de nouveau vers le bas) et descend de 2 cases jusqu'à R : avant ce virage, il doit être 2 cases au-dessus de R.",
+      "On compte les cases vers la gauche, de la colonne du robot à celle de R : il y en a 5. Le nombre qui manque est **5**.",
+      "Erreur à éviter : compter la case de départ. On ne compte que les cases où le robot entre : 6 serait une case de trop."
+    ],
+    "hint": "Repère d'abord la case où le robot doit être juste avant « tourne à gauche ».",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, Cours moyen première année, Initiation à la pensée informatique : « Au CM1, l'élève continue d'utiliser et de produire des codages de déplacements en élargissant les environnements dans lesquels ces déplacements ont lieu (quartier, ville, etc.). »"
+  },
+  {
+    "id": "EX-Q001-M-01",
+    "skill_id": "Q001",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Code du robot : « avance de 3 cases, tourne à droite, avance de 5 cases, tourne à droite, avance de 2 cases, recule de 4 cases, tourne à gauche, avance de 3 cases, tourne à gauche, avance d'une case ». Sur quelle case arrive-t-il ?",
+    "image": "figures/EX-Q001-M-01",
+    "answer": {
+      "value": "D",
+      "accepted": [
+        "la lettre D",
+        "lettre D",
+        "la case D",
+        "case D",
+        "sur la lettre D",
+        "sur la case D",
+        "sur D",
+        "le D",
+        "sur le D"
+      ]
+    },
+    "solution_steps": [
+      "Le robot regarde vers le haut : il monte de 3 cases, tourne à droite et avance de 5 cases vers la droite de la page.",
+      "Il tourne à droite : il regarde vers le bas et descend de 2 cases. Puis il recule de 4 cases : il remonte sans se retourner, et regarde toujours vers le bas.",
+      "Il tourne à gauche : quand il regarde vers le bas, sa gauche est la droite de la page. Il avance de 3 cases vers la droite.",
+      "Il tourne à gauche : il regarde vers le haut et avance d'une case. Il arrive sur la case **D**.",
+      "Erreur à éviter : faire demi-tour en reculant. Le robot regarderait vers le haut, et la suite du code le mènerait sur la case C."
+    ],
+    "hint": "Après « recule », demande-toi vers où regarde le robot : reculer ne le fait pas tourner.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, Cours moyen première année, Initiation à la pensée informatique : « Au CM1, l'élève continue d'utiliser et de produire des codages de déplacements en élargissant les environnements dans lesquels ces déplacements ont lieu (quartier, ville, etc.). »"
+  },
+  {
+    "id": "EX-Q001-M-02",
+    "skill_id": "Q001",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "Tourné vers le bas, le robot a laissé ce chemin. Dans quel ordre étaient les instructions de son code ?",
+    "image": "figures/EX-Q001-M-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Tourne à droite"
+      },
+      {
+        "key": "b",
+        "text": "Avance d'une case"
+      },
+      {
+        "key": "c",
+        "text": "Avance de 3 cases"
+      },
+      {
+        "key": "d",
+        "text": "Tourne à gauche"
+      },
+      {
+        "key": "e",
+        "text": "Avance de 4 cases"
+      }
+    ],
+    "answer": {
+      "value": "c,d,e,a,b"
+    },
+    "solution_steps": [
+      "Le robot regarde vers le bas : il descend d'abord de 3 cases, « avance de 3 cases ».",
+      "Le chemin part vers la droite de la page. Le robot regarde vers le bas, il te fait face : la droite de la page est sa gauche. « Tourne à gauche », puis « avance de 4 cases ».",
+      "Le chemin redescend d'une case : le robot regarde vers la droite de la page, le bas est sa droite. « Tourne à droite », puis « avance d'une case ».",
+      "L'ordre est c, d, e, a, b. Erreur à éviter : écrire « tourne à droite » au premier virage parce que le chemin part vers la droite de la page."
+    ],
+    "hint": "À chaque coin, tourne-toi comme le robot, qui regarde vers le bas au départ.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, Cours moyen première année, Espace et géométrie, Le repérage dans l'espace, Objectifs d'apprentissage : « Comprendre, utiliser et produire une suite d'instructions qui décrivent un déplacement en utilisant un vocabulaire spatial précis »"
+  },
+  {
+    "id": "EX-Q001-M-03",
+    "skill_id": "Q001",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Le robot a suivi le code « avance de 2 cases, tourne à droite, avance de 3 cases ». Il est arrivé sur le triangle, tourné vers sa pointe. De quelle case est-il parti ?",
+    "image": "figures/EX-Q001-M-03",
+    "answer": {
+      "value": "B",
+      "accepted": [
+        "la lettre B",
+        "lettre B",
+        "la case B",
+        "case B",
+        "sur la lettre B",
+        "sur la case B",
+        "sur B",
+        "le B",
+        "sur le B"
+      ]
+    },
+    "solution_steps": [
+      "On remonte le code à l'envers, en partant de la fin. Le robot regarde vers la gauche : juste avant « avance de 3 cases », il était 3 cases plus à droite.",
+      "Avant « tourne à droite », il regardait dans la direction qui devient la gauche après un quart de tour à droite : il regardait vers le bas.",
+      "Avant « avance de 2 cases », il regardait vers le bas : il était 2 cases plus haut. Le départ est la case **B**.",
+      "Vérification : de B, le robot descend de 2 cases, tourne à droite (il regarde vers la gauche) et avance de 3 cases : il arrive sur le triangle.",
+      "Erreur à éviter : suivre le code à partir du triangle. On arriverait sur la case D, qui n'est pas le départ."
+    ],
+    "hint": "Pars de la fin du code et défais chaque instruction, de la dernière à la première.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, Cours moyen première année, Initiation à la pensée informatique : « Au CM1, l'élève continue d'utiliser et de produire des codages de déplacements en élargissant les environnements dans lesquels ces déplacements ont lieu (quartier, ville, etc.). »"
+  },
+  {
+    "id": "EX-Q001-M-04",
+    "skill_id": "Q001",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Jeu : le robot ramasse la pièce de chaque case P où il entre. Code : « avance de 5 cases, tourne à gauche, avance de 3 cases, recule de 5 cases, tourne à droite, avance de 2 cases ». Combien de pièces ramasse-t-il ?",
+    "image": "figures/EX-Q001-M-04",
+    "answer": {
+      "value": 4,
+      "unit": "pièces",
+      "accepted": [
+        "4 pièces",
+        "quatre",
+        "quatre pièces"
+      ]
+    },
+    "solution_steps": [
+      "Le robot regarde vers la droite : il avance de 5 cases et passe sur une case P.",
+      "Il tourne à gauche : il regarde vers le haut et monte de 3 cases ; il passe sur une case P.",
+      "Il recule de 5 cases : il redescend sans se retourner, repasse sur des cases déjà vues, puis passe sur une case P.",
+      "Il tourne à droite : il regarde vers la droite, avance de 2 cases et s'arrête sur une case P. En tout : 1 + 1 + 1 + 1 = **4** pièces.",
+      "Erreur à éviter : compter deux fois une pièce. Quand le robot repasse sur une case, sa pièce est déjà ramassée : il n'y en a pas 5."
+    ],
+    "hint": "Trace le chemin du robot case par case, puis compte les cases P de ce chemin.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, Cours moyen première année, Initiation à la pensée informatique : « Au CM1, l'élève continue d'utiliser et de produire des codages de déplacements en élargissant les environnements dans lesquels ces déplacements ont lieu (quartier, ville, etc.). »"
+  }
+]

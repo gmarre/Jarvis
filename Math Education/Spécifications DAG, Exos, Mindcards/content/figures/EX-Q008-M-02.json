@@ -1,0 +1,38 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [total v] à (0)"
+     },
+     {
+      "cat": "controle",
+      "texte": "répéter (3) fois",
+      "corps": [
+       {
+        "cat": "capteurs",
+        "texte": "demander [Un nombre ?] et attendre"
+       },
+       {
+        "cat": "variables",
+        "texte": "mettre [total v] à (réponse)"
+       }
+      ]
+     },
+     {
+      "cat": "apparence",
+      "texte": "dire (total)"
+     }
+    ]
+   }
+  ],
+  "numeros": true
+ }
+}

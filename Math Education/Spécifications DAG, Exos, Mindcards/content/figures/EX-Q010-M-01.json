@@ -1,0 +1,51 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "controle",
+      "texte": "attendre (2) secondes"
+     },
+     {
+      "cat": "evenement",
+      "texte": "envoyer à tous [feu v] et attendre"
+     },
+     {
+      "cat": "apparence",
+      "texte": "dire [Bravo !]"
+     }
+    ],
+    "titre": "Lanceur"
+   },
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand je reçois [feu v]"
+     },
+     {
+      "cat": "controle",
+      "texte": "répéter (5) fois",
+      "corps": [
+       {
+        "cat": "mouvement",
+        "texte": "ajouter (20) à y"
+       },
+       {
+        "cat": "controle",
+        "texte": "attendre (0.5) secondes"
+       }
+      ]
+     }
+    ],
+    "titre": "Fusée"
+   }
+  ]
+ }
+}

@@ -1,0 +1,519 @@
+[
+  {
+    "id": "Q001",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Codage d'un déplacement : le suivre, le choisir, le compléter",
+    "description": "Suivre sur un quadrillage ou sur le plan d'un quartier une suite d'instructions qui décrit un déplacement (avancer de 3 cases, reculer d'une case, tourner à droite, tourner à gauche, d'un quart de tour sur place) et dire où arrive le personnage ou le robot ; choisir, parmi plusieurs codes, celui qui mène d'un lieu à un autre ; remettre dans l'ordre les instructions d'un chemin déjà tracé ; repérer l'instruction fausse d'un code qui n'arrive pas au bon endroit. Exemple : le robot regarde vers le haut ; « avancer de 3, tourner à droite, avancer de 2, tourner à droite, avancer de 1 » le mène 2 cases à droite et 2 cases au-dessus de sa case de départ. La difficulté propre est l'orientation : tourner à droite dépend de la direction où regarde le personnage, pas de celle du lecteur. L'erreur type est de tourner par rapport à la page, de compter la case de départ, ou de croire que tourner fait aussi avancer. Codes plus longs qu'au cycle 2 (qui s'arrête à quinze instructions dont quatre virages) ; pas de degrés (le degré est au CM2, G022), pas de bloc « répéter », pas de nombre négatif. Produire un code se fait en le remettant dans l'ordre, en le complétant ou en le corrigeant, jamais en écriture libre. Réponse : la lettre de la case d'arrivée (texte), QCM, ordre. Figure : quadrillage avec le robot et sa direction, cases ou lieux repérés par des lettres, chemin tracé quand il faut retrouver le code.",
+    "prerequisites": [
+      "G002"
+    ],
+    "difficulty": 3,
+    "school_level": "CM1",
+    "validation_test": "Le robot regarde vers le haut. Il exécute : avancer de 3 cases, tourner à droite, avancer de 2 cases, tourner à droite, avancer de 1 case. Où arrive-t-il par rapport à sa case de départ ? Quelles instructions faut-il changer pour qu'il arrive 2 cases à gauche et 2 cases au-dessus de sa case de départ ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [
+      "EX-Q001-D-01",
+      "EX-Q001-D-02",
+      "EX-Q001-D-03",
+      "EX-Q001-D-04",
+      "EX-Q001-E-01",
+      "EX-Q001-E-02",
+      "EX-Q001-E-03",
+      "EX-Q001-E-04",
+      "EX-Q001-M-01",
+      "EX-Q001-M-02",
+      "EX-Q001-M-03",
+      "EX-Q001-M-04"
+    ],
+    "mindmap_id": "MM-Q-01",
+    "programme_ref": [
+      {
+        "source": "Cycle 3, Cours moyen première année, Espace et géométrie, Le repérage dans l'espace, Objectifs d'apprentissage",
+        "quote": "Comprendre, utiliser et produire une suite d'instructions qui décrivent un déplacement en utilisant un vocabulaire spatial précis"
+      },
+      {
+        "source": "Cycle 3, Cours moyen première année, Initiation à la pensée informatique",
+        "quote": "Au CM1, l'élève continue d'utiliser et de produire des codages de déplacements en élargissant les environnements dans lesquels ces déplacements ont lieu (quartier, ville, etc.)."
+      }
+    ]
+  },
+  {
+    "id": "Q002",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Séquence d'instructions : exécuter le script de déplacement d'un lutin",
+    "description": "Distinguer une instruction (un bloc) d'une séquence d'instructions (des blocs emboîtés, lus de haut en bas, exécutés l'un après l'autre) et exécuter à la main un script de déplacement d'un lutin : « s'orienter à 90 » (vers la droite), « avancer de 40 pas », « tourner à droite de 90 degrés », « tourner à gauche de 90 degrés », « stylo en position d'écriture », « relever le stylo ». Prévoir la position finale du lutin et le dessin tracé sur un quadrillage (un carreau vaut 10 pas), choisir le script qui trace un chemin donné, remettre les blocs dans l'ordre pour tracer un chemin simple (lettre L, créneau, rectangle), trouver le bloc à changer pour corriger un tracé. Angles de 90 et 180 degrés seulement ; les autres angles viennent avec la boucle (Q006). Exemple : lutin orienté vers la droite, « avancer de 40 ; tourner à gauche de 90 ; avancer de 20 ; tourner à gauche de 90 ; avancer de 40 » trace trois côtés d'un rectangle de 40 pas sur 20 pas et laisse le lutin 20 pas au-dessus de son départ. L'erreur type est de tourner selon la page au lieu de la direction du lutin, de faire avancer le lutin pendant un « tourner », ou d'oublier qu'un trait n'est tracé que stylo baissé. Réponse : QCM (dessins candidats), ordre, nombre (distance ou nombre de carreaux). Figure : `scratch` (blocs dessinés), quadrillage avec le lutin et sa direction.",
+    "prerequisites": [
+      "Q001",
+      "G022"
+    ],
+    "difficulty": 4,
+    "school_level": "6e",
+    "validation_test": "Le lutin regarde vers la droite, stylo en position d'écriture. Il exécute : avancer de 40 pas ; tourner à gauche de 90 degrés ; avancer de 20 pas ; tourner à gauche de 90 degrés ; avancer de 40 pas. Quelle figure a-t-il tracée, et où se trouve-t-il par rapport à son point de départ ? Quelles instructions faut-il ajouter à la fin pour fermer le rectangle ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [
+      "EX-Q002-D-01",
+      "EX-Q002-D-02",
+      "EX-Q002-D-03",
+      "EX-Q002-D-04",
+      "EX-Q002-E-01",
+      "EX-Q002-E-02",
+      "EX-Q002-E-03",
+      "EX-Q002-E-04",
+      "EX-Q002-M-01",
+      "EX-Q002-M-02",
+      "EX-Q002-M-03",
+      "EX-Q002-M-04"
+    ],
+    "mindmap_id": "MM-Q-01",
+    "programme_ref": [
+      {
+        "source": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage",
+        "quote": "Identifier une instruction ou une séquence d'instructions"
+      },
+      {
+        "source": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage",
+        "quote": "Produire et exécuter une séquence d'instructions"
+      },
+      {
+        "source": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage",
+        "quote": "Programmer la construction d'un chemin simple"
+      },
+      {
+        "source": "Cycle 3, classe de 6e, Initiation à la pensée informatique",
+        "quote": "Les activités proposées peuvent être réalisées avec ou sans machine (robot ou logiciel de programmation graphique par blocs comme Scratch)."
+      }
+    ]
+  },
+  {
+    "id": "Q003",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Répéter une séquence d'instructions : la dérouler à la main",
+    "description": "Repérer dans un chemin (escalier, créneaux, frise) le motif qui se répète, trouver la séquence d'instructions qui le trace et le nombre de fois qu'il faut la répéter ; dérouler à la main une séquence répétée, écrite en entier ou sous la forme « répéter 3 fois », pour dire où arrive le lutin, combien de pas il parcourt, combien d'instructions il exécute. Exemple : « répéter 5 fois : avancer de 20 pas ; tourner à gauche de 90 degrés ; avancer de 20 pas ; tourner à droite de 90 degrés » trace un escalier de 5 marches, fait parcourir 200 pas et exécute 20 instructions. L'erreur type est de compter les marches au lieu des segments (ou l'inverse), d'oublier le dernier virage, ou de répéter une instruction de trop. Les angles restent de 90 degrés ; la boucle comme objet (paramètres, polygones) est en 5e (Q006). Réponse : nombre, QCM, ordre (séquence à répéter). Figure : `scratch`, quadrillage avec le chemin.",
+    "prerequisites": [
+      "Q002",
+      "F070"
+    ],
+    "difficulty": 4,
+    "school_level": "6e",
+    "validation_test": "Pour tracer un escalier de 5 marches, le lutin répète 5 fois : avancer de 20 pas ; tourner à gauche de 90 degrés ; avancer de 20 pas ; tourner à droite de 90 degrés. Combien de pas parcourt-il en tout ? Combien d'instructions faudrait-il écrire sans le bloc « répéter » ? Combien de fois faut-il répéter la séquence pour un escalier de 8 marches ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [
+      "EX-Q003-D-01",
+      "EX-Q003-D-02",
+      "EX-Q003-D-03",
+      "EX-Q003-D-04",
+      "EX-Q003-E-01",
+      "EX-Q003-E-02",
+      "EX-Q003-E-03",
+      "EX-Q003-E-04",
+      "EX-Q003-M-01",
+      "EX-Q003-M-02",
+      "EX-Q003-M-03",
+      "EX-Q003-M-04"
+    ],
+    "mindmap_id": "MM-Q-01",
+    "programme_ref": [
+      {
+        "source": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage",
+        "quote": "Répéter à la main une séquence d'instructions pour accomplir une tâche imposée"
+      },
+      {
+        "source": "Cycle 3, classe de 6e, Initiation à la pensée informatique",
+        "quote": "le programme de 6e permet l'initiation progressive à la compréhension de notions plus spécifiques de l'informatique : instructions, séquences d'instructions, entrées, sorties, répétitions."
+      }
+    ]
+  },
+  {
+    "id": "Q004",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Entrées et sorties d'un programme : prévoir ce qu'il affiche",
+    "description": "Dans un script qui commence par « quand le drapeau vert est cliqué », repérer l'entrée (le nombre ou le mot saisi après « demander … et attendre », rangé dans « réponse ») et les sorties (ce que le lutin dit, le dessin, le déplacement), puis prévoir les sorties pour une réponse donnée ; remettre dans l'ordre les blocs d'un script décrit en mots ; choisir le script qui fait ce qu'on demande. La variable est seulement lue : « réponse » garde la valeur saisie tant qu'on ne redemande pas. Exemple : « demander Choisis un nombre ; dire (réponse + 7) pendant 2 secondes ; dire (réponse × 2) » dit 12 puis 10 quand on répond 5. L'erreur type est d'enchaîner les calculs comme dans un programme de calcul (répondre 24 au lieu de 10), ou de prendre le texte de la question pour une sortie. Nombres entiers ou décimaux positifs ; pas de « mettre … à » (la variable que l'on modifie est en 4e, Q008). Réponse : nombre, QCM, ordre. Figure : `scratch`.",
+    "prerequisites": [
+      "Q002",
+      "B054"
+    ],
+    "difficulty": 5,
+    "school_level": "5e",
+    "validation_test": "Le programme exécute : demander « Choisis un nombre » et attendre ; dire (réponse + 7) pendant 2 secondes ; dire (réponse × 2). On répond 5. Quels sont les deux nombres dits par le lutin, dans l'ordre ? Quelle est l'entrée de ce programme et quelles sont ses sorties ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [
+      "EX-Q004-D-01",
+      "EX-Q004-D-02",
+      "EX-Q004-D-03",
+      "EX-Q004-D-04",
+      "EX-Q004-E-01",
+      "EX-Q004-E-02",
+      "EX-Q004-E-03",
+      "EX-Q004-E-04",
+      "EX-Q004-M-01",
+      "EX-Q004-M-02",
+      "EX-Q004-M-03",
+      "EX-Q004-M-04"
+    ],
+    "mindmap_id": "MM-Q-02",
+    "programme_ref": [
+      {
+        "source": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Manipuler des instructions simples et les séquencer."
+      },
+      {
+        "source": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Identifier les entrées et sorties d'un programme."
+      },
+      {
+        "source": "Cycle 4, classe de 5e, La pensée informatique",
+        "quote": "La notion de variable est vue uniquement à ce stade sous l'angle de la manipulation en lecture d'une donnée saisie."
+      }
+    ]
+  },
+  {
+    "id": "Q005",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Expression informatique : une formule écrite en blocs imbriqués",
+    "description": "Lire une expression écrite en blocs opérateurs imbriqués (le bloc intérieur est calculé en premier, comme une parenthèse) et prévoir sa valeur avant l'exécution ; choisir le bloc qui traduit une formule (2 × (x + 3), aire L × l, périmètre 2 × (L + l)) ou la formule qui traduit un bloc ; compléter la case vide d'un bloc pour qu'il calcule une formule donnée. Exemple : pour la réponse 4, « ((réponse + 3) × 2) » vaut 14 et « (réponse + (3 × 2)) » vaut 10 ; seul le premier traduit 2 × (x + 3). L'erreur type est de lire les blocs de gauche à droite sans tenir compte de l'imbrication, ou d'appliquer les priorités de l'écriture en ligne à un bloc qui les fixe autrement. Nombres positifs ; une ou deux entrées. Réponse : nombre, QCM. Figure : `scratch`.",
+    "prerequisites": [
+      "Q004",
+      "F002"
+    ],
+    "difficulty": 5,
+    "school_level": "5e",
+    "validation_test": "Quel nombre dit le lutin avec « dire ((réponse + 3) × 2) » si l'on répond 4 ? Et avec « dire (réponse + (3 × 2)) » ? Lequel des deux blocs calcule 2 × (x + 3) pour le nombre x saisi ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [
+      "EX-Q005-D-01",
+      "EX-Q005-D-02",
+      "EX-Q005-D-03",
+      "EX-Q005-D-04",
+      "EX-Q005-E-01",
+      "EX-Q005-E-02",
+      "EX-Q005-E-03",
+      "EX-Q005-E-04",
+      "EX-Q005-M-01",
+      "EX-Q005-M-02",
+      "EX-Q005-M-03",
+      "EX-Q005-M-04"
+    ],
+    "mindmap_id": "MM-Q-02",
+    "programme_ref": [
+      {
+        "source": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Représenter des formules sous la forme d'une expression informatique dans un langage de programmation par blocs."
+      },
+      {
+        "source": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Calculer la valeur de formules à l'aide d'une suite d'instruction dans un langage de programmation par blocs."
+      },
+      {
+        "source": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Prévoir la valeur d'une expression informatique avant son exécution."
+      }
+    ]
+  },
+  {
+    "id": "Q006",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Boucle « répéter n fois » : polygones réguliers et paramètres",
+    "description": "Prévoir le dessin d'un script « répéter n fois : avancer de c pas ; tourner de a degrés », et retrouver ou modifier ses paramètres : le nombre de répétitions, la longueur, l'angle dont tourne le lutin. Pour un polygone dont les côtés et les angles sont tous égaux (triangle équilatéral, carré, pentagone, hexagone réguliers), le lutin fait un tour complet en n virages et tourne donc de 360 ÷ n degrés à chaque sommet, angle supplémentaire de l'angle intérieur. Exemple : « répéter 6 fois : avancer de 50 pas ; tourner à droite de 60 degrés » trace un hexagone régulier de périmètre 300 pas ; pour un pentagone il faut 5 et 72. L'erreur type est de tourner de l'angle intérieur de la figure (60 degrés pour le triangle équilatéral au lieu de 120, 108 pour le pentagone au lieu de 72), ou de confondre le nombre de répétitions et le nombre de côtés d'un tracé ouvert. n divise 360 (3, 4, 5, 6, 8, 9, 10, 12) ; une seule boucle, pas de boucle dans une boucle. Réponse : nombre, QCM (dessins candidats). Figure : `scratch`, et le dessin tracé quand il est donné.",
+    "prerequisites": [
+      "Q003",
+      "G026",
+      "G023"
+    ],
+    "difficulty": 5,
+    "school_level": "5e",
+    "validation_test": "Le script « répéter 6 fois : avancer de 50 pas ; tourner à droite de 60 degrés » trace quelle figure, et quel est son périmètre en pas ? Pour tracer un pentagone régulier de côté 50 pas, par quels nombres faut-il remplacer 6 et 60 ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [
+      "EX-Q006-D-01",
+      "EX-Q006-D-02",
+      "EX-Q006-D-03",
+      "EX-Q006-D-04",
+      "EX-Q006-E-01",
+      "EX-Q006-E-02",
+      "EX-Q006-E-03",
+      "EX-Q006-E-04",
+      "EX-Q006-M-01",
+      "EX-Q006-M-02",
+      "EX-Q006-M-03",
+      "EX-Q006-M-04"
+    ],
+    "mindmap_id": "MM-Q-02",
+    "programme_ref": [
+      {
+        "source": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Effectuer une boucle inconditionnelle simple permettant de répéter une séquence linéaire d'instructions un nombre précis de fois."
+      },
+      {
+        "source": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Analyser un programme simple donné et modifier ses paramètres."
+      }
+    ]
+  },
+  {
+    "id": "Q007",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Instruction conditionnelle : « si … alors … sinon »",
+    "description": "Lire une condition simple (réponse > 10, réponse = 0, a < b, le lutin touche le bord), dire si elle est vraie ou fausse pour une valeur, et prévoir ce que fait un script « si … alors … sinon » pour plusieurs entrées ; trouver une entrée qui fait passer dans l'autre branche ; choisir la condition qui réalise un but donné ou compléter la case de la condition. Exemple : « si réponse > 10 alors dire (réponse − 10) sinon dire (10 − réponse) » dit 4 pour 14, 0 pour 10 et 13 pour −3. L'erreur type est d'oublier le cas d'égalité (10 n'est pas plus grand que 10), d'exécuter les deux branches, ou de se tromper de signe avec un nombre négatif. Une condition à la fois ; les conditions composées sont en 3e (Q009). Réponse : nombre, vrai ou faux, QCM. Figure : `scratch`.",
+    "prerequisites": [
+      "Q004",
+      "A023",
+      "B045"
+    ],
+    "difficulty": 5,
+    "school_level": "4e",
+    "validation_test": "Le programme demande un nombre, puis : si réponse > 10 alors dire (réponse − 10) sinon dire (10 − réponse). Qu'affiche-t-il si l'on répond 14 ? si l'on répond 10 ? si l'on répond −3 ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [
+      "EX-Q007-D-01",
+      "EX-Q007-D-02",
+      "EX-Q007-D-03",
+      "EX-Q007-D-04",
+      "EX-Q007-E-01",
+      "EX-Q007-E-02",
+      "EX-Q007-E-03",
+      "EX-Q007-E-04",
+      "EX-Q007-M-01",
+      "EX-Q007-M-02",
+      "EX-Q007-M-03",
+      "EX-Q007-M-04"
+    ],
+    "mindmap_id": "MM-Q-03",
+    "programme_ref": [
+      {
+        "source": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Représenter des conditions simples."
+      },
+      {
+        "source": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Écrire des instructions conditionnelles."
+      },
+      {
+        "source": "Cycle 4, classe de 4e, La pensée informatique",
+        "quote": "En classe de quatrième, les élèves commencent à écrire des programmes simples en autonomie et à comprendre et modifier des programmes fournis plus complexes."
+      }
+    ]
+  },
+  {
+    "id": "Q008",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Variable informatique : suivre sa valeur, la modifier",
+    "description": "Distinguer le nom d'une variable et sa valeur ; suivre la valeur d'une variable au fil d'un script (« mettre score à 5 », « ajouter 3 à score », « mettre score à (score × 2) »), y compris dans une boucle « répéter n fois », en remplissant un tableau de suivi ; reconnaître un compteur et un total qui s'accumule ; modifier une valeur de départ ou l'ordre de deux blocs pour changer le résultat. Exemple : « mettre score à 5 ; répéter 4 fois : ajouter 3 à score ; mettre score à (score × 2) » laisse score à 34, et à 24 si l'on part de 0. L'erreur type est de confondre « mettre à » et « ajouter à », de compter un tour de boucle de trop ou de moins, ou de croire qu'une variable garde son ancienne valeur après « mettre à ». Nombres entiers, relatifs permis. Réponse : nombre, QCM, ordre. Figure : `scratch`.",
+    "prerequisites": [
+      "Q005",
+      "Q006",
+      "B045"
+    ],
+    "difficulty": 6,
+    "school_level": "4e",
+    "validation_test": "Un script exécute : mettre score à 5 ; répéter 4 fois : ajouter 3 à score ; puis mettre score à (score × 2). Quelle est la valeur finale de score ? Que devient-elle si l'on remplace « mettre score à 5 » par « mettre score à 0 » ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [
+      "EX-Q008-D-01",
+      "EX-Q008-D-02",
+      "EX-Q008-D-03",
+      "EX-Q008-D-04",
+      "EX-Q008-E-01",
+      "EX-Q008-E-02",
+      "EX-Q008-E-03",
+      "EX-Q008-E-04",
+      "EX-Q008-M-01",
+      "EX-Q008-M-02",
+      "EX-Q008-M-03",
+      "EX-Q008-M-04"
+    ],
+    "mindmap_id": "MM-Q-03",
+    "programme_ref": [
+      {
+        "source": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Manipuler une variable."
+      },
+      {
+        "source": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Modifier un programme donné pour changer son comportement."
+      },
+      {
+        "source": "Cycle 4, classe de 4e, La pensée informatique",
+        "quote": "La notion de variable informatique est progressivement introduite."
+      },
+      {
+        "source": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Connaissances",
+        "quote": "Notion de variable informatique."
+      }
+    ]
+  },
+  {
+    "id": "Q009",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Boucle conditionnelle et conditions composées",
+    "description": "Exécuter une boucle « répéter jusqu'à » : dire combien de tours elle fait et quelles valeurs ont les variables à la sortie, repérer une boucle qui ne s'arrête jamais ; lire une condition composée avec « et », « ou », « non » et dire pour quelles valeurs elle est vraie ; choisir la condition d'arrêt qui réalise un but. Exemple : « mettre n à 1 ; mettre compteur à 0 ; répéter jusqu'à n > 100 : mettre n à (n × 3) ; ajouter 1 à compteur » finit avec n = 243 et compteur = 5 ; « réponse > 0 et réponse < 10 » est fausse pour 10 et vraie pour 7. La condition est testée avant chaque tour, le premier compris. L'erreur type est de lire « répéter jusqu'à » comme « tant que » (la boucle tourne tant que la condition est fausse), de s'arrêter un tour trop tôt ou trop tard, ou de confondre « et » et « ou ». Réponse : nombre, vrai ou faux, QCM. Figure : `scratch`.",
+    "prerequisites": [
+      "Q007",
+      "Q008"
+    ],
+    "difficulty": 6,
+    "school_level": "3e",
+    "validation_test": "Un script exécute : mettre n à 1 ; mettre compteur à 0 ; répéter jusqu'à n > 100 : mettre n à (n × 3), ajouter 1 à compteur. Quelles sont les valeurs de n et de compteur à la fin ? La condition « réponse > 0 et réponse < 10 » est-elle vraie pour 10 ? pour 7 ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [
+      "EX-Q009-D-01",
+      "EX-Q009-D-02",
+      "EX-Q009-D-03",
+      "EX-Q009-D-04",
+      "EX-Q009-E-01",
+      "EX-Q009-E-02",
+      "EX-Q009-E-03",
+      "EX-Q009-E-04",
+      "EX-Q009-M-01",
+      "EX-Q009-M-02",
+      "EX-Q009-M-03",
+      "EX-Q009-M-04"
+    ],
+    "mindmap_id": "MM-Q-03",
+    "programme_ref": [
+      {
+        "source": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Utiliser des conditions composées."
+      },
+      {
+        "source": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Utiliser une boucle conditionnelle."
+      },
+      {
+        "source": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Approfondir la notion de variables."
+      },
+      {
+        "source": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Connaissances",
+        "quote": "Séquences d'instructions, boucles, instructions conditionnelles."
+      }
+    ]
+  },
+  {
+    "id": "Q010",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Structurer un programme : blocs personnalisés et événements",
+    "description": "Lire un bloc personnalisé défini une fois (« définir carré (c) ») et appelé plusieurs fois avec des valeurs différentes du paramètre : prévoir le dessin, la distance parcourue, le nombre d'exécutions d'une instruction, choisir la valeur à donner au paramètre ; dire quel script se déclenche à un événement (drapeau vert, touche pressée, message reçu après « envoyer à tous ») et dans quel ordre les actions ont lieu. Exemple : avec « définir carré (c) : répéter 4 fois : avancer de c pas ; tourner à droite de 90 degrés », le script « carré (20) ; carré (40) ; carré (60) » fait parcourir 480 pas et exécute 12 fois « avancer ». L'erreur type est de croire que la définition s'exécute d'elle-même, de garder la valeur du premier appel pour les suivants, ou de lancer un script qui attend un autre événement. Réponse : nombre, QCM, ordre. Figure : `scratch`, et le dessin quand il est donné.",
+    "prerequisites": [
+      "Q006",
+      "Q008",
+      "A020"
+    ],
+    "difficulty": 6,
+    "school_level": "3e",
+    "validation_test": "Le bloc « carré (c) » est défini par : répéter 4 fois : avancer de c pas ; tourner à droite de 90 degrés. Le script principal exécute : carré (20) ; carré (40) ; carré (60). Combien de pas le lutin parcourt-il en tout ? Combien de fois l'instruction « avancer » est-elle exécutée ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [
+      "EX-Q010-D-01",
+      "EX-Q010-D-02",
+      "EX-Q010-D-03",
+      "EX-Q010-D-04",
+      "EX-Q010-E-01",
+      "EX-Q010-E-02",
+      "EX-Q010-E-03",
+      "EX-Q010-E-04",
+      "EX-Q010-M-01",
+      "EX-Q010-M-02",
+      "EX-Q010-M-03",
+      "EX-Q010-M-04"
+    ],
+    "mindmap_id": "MM-Q-03",
+    "programme_ref": [
+      {
+        "source": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Structurer des programmes."
+      },
+      {
+        "source": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Connaissances",
+        "quote": "Déclenchement d'une action par un événement."
+      }
+    ]
+  },
+  {
+    "id": "Q011",
+    "domain": "Q",
+    "domain_name": "Programmation",
+    "label": "Mettre au point un programme : tester, compléter, corriger",
+    "description": "Face à un problème posé (un programme de calcul, une règle de jeu, une figure à tracer) et à un script incomplet ou faux : tester le script sur une valeur et comparer au résultat attendu, trouver la ligne fautive et la correction, compléter les lignes ou les cases vides pour que le script réponde au problème ; dire si deux scripts donnent toujours le même résultat en écrivant l'expression obtenue pour un nombre x (F064). Exemple : pour « choisir un nombre, ajouter 3, multiplier par 2, soustraire le nombre de départ », le script « demander un nombre ; mettre x à réponse ; mettre y à (x + 3) ; mettre y à (y × 2) ; mettre y à (y − y) ; dire y » dit 0 au lieu de 11 pour 5 : la ligne fautive est la cinquième, qui doit être « mettre y à (y − x) ». L'erreur type est de conclure qu'un script est juste après un seul test réussi, ou de corriger une ligne juste. Pas d'écriture libre : compléter une case en nombre, choisir une ligne en QCM, remettre des blocs dans l'ordre. Réponse : nombre, QCM, ordre. Figure : `scratch` (lignes numérotées).",
+    "prerequisites": [
+      "Q009",
+      "Q010",
+      "F064"
+    ],
+    "difficulty": 7,
+    "school_level": "3e",
+    "validation_test": "Programme : choisir un nombre, lui ajouter 3, multiplier le résultat par 2, soustraire le nombre de départ. Le script exécute : demander un nombre ; mettre x à réponse ; mettre y à (x + 3) ; mettre y à (y × 2) ; mettre y à (y − y) ; dire y. Pour 5, que devrait-on obtenir, et que dit le script ? Quelle ligne faut-il corriger, et comment ?",
+    "mastery_threshold": {
+      "required": 3,
+      "out_of": 4
+    },
+    "exercise_ids": [
+      "EX-Q011-D-01",
+      "EX-Q011-D-02",
+      "EX-Q011-D-03",
+      "EX-Q011-D-04",
+      "EX-Q011-E-01",
+      "EX-Q011-E-02",
+      "EX-Q011-E-03",
+      "EX-Q011-E-04",
+      "EX-Q011-M-01",
+      "EX-Q011-M-02",
+      "EX-Q011-M-03",
+      "EX-Q011-M-04"
+    ],
+    "mindmap_id": "MM-Q-03",
+    "programme_ref": [
+      {
+        "source": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage",
+        "quote": "Écrire un programme donné pour réaliser un objectif ou résoudre un problème."
+      },
+      {
+        "source": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées",
+        "quote": "Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné."
+      },
+      {
+        "source": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Attendus de fin de cycle",
+        "quote": "Écrire, mettre au point et exécuter un programme simple."
+      }
+    ]
+  }
+]

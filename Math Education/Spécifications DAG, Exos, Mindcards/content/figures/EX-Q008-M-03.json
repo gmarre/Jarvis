@@ -1,0 +1,37 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "capteurs",
+      "texte": "demander [Combien d'heures ?] et attendre"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [prix v] à (6)"
+     },
+     {
+      "cat": "controle",
+      "texte": "répéter (réponse) fois",
+      "corps": [
+       {
+        "cat": "variables",
+        "texte": "ajouter (4) à [prix v]"
+       }
+      ]
+     },
+     {
+      "cat": "apparence",
+      "texte": "dire (prix)"
+     }
+    ]
+   }
+  ]
+ }
+}

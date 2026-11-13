@@ -1,0 +1,60 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "mes_blocs",
+      "texte": "définir poteau"
+     },
+     {
+      "cat": "stylo",
+      "texte": "stylo en position d'écriture"
+     },
+     {
+      "cat": "mouvement",
+      "texte": "ajouter (40) à y"
+     },
+     {
+      "cat": "stylo",
+      "texte": "relever le stylo"
+     },
+     {
+      "cat": "mouvement",
+      "texte": "ajouter (-40) à y"
+     }
+    ],
+    "titre": "Bloc poteau"
+   },
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "mouvement",
+      "texte": "aller à x: (-120) y: (0)"
+     },
+     {
+      "cat": "controle",
+      "texte": "répéter (5) fois",
+      "corps": [
+       {
+        "cat": "mes_blocs",
+        "texte": "poteau"
+       },
+       {
+        "cat": "mouvement",
+        "texte": "ajouter () à x"
+       }
+      ]
+     }
+    ],
+    "titre": "Programme principal"
+   }
+  ],
+  "numeros": true
+ }
+}

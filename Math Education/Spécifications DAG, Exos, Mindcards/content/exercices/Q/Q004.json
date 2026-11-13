@@ -1,0 +1,382 @@
+[
+  {
+    "id": "EX-Q004-D-01",
+    "skill_id": "Q004",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Ce script demande à Malo combien de billes il a, puis annonce combien il en aura s'il en gagne 10. Malo tape 25. Quel nombre le lutin dit-il ?",
+    "image": "figures/EX-Q004-D-01",
+    "answer": {
+      "value": 35,
+      "accepted": [
+        "trente-cinq",
+        "35 billes"
+      ]
+    },
+    "solution_steps": [
+      "« demander … et attendre » fait entrer une donnée : le nombre tapé par Malo, 25, est rangé dans « réponse ».",
+      "Le bloc « dire » calcule réponse + 10, soit 25 + 10 = 35. Le lutin dit **35**.",
+      "Erreur à éviter : répondre 25. C'est l'entrée du programme ; le lutin dit le résultat du calcul, qui est la sortie."
+    ],
+    "hint": "Remplace « réponse » par le nombre tapé dans le bloc « dire ».",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Identifier les entrées et sorties d'un programme. »"
+  },
+  {
+    "id": "EX-Q004-D-02",
+    "skill_id": "Q004",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Voici un script. Laquelle de ces propositions est une sortie du programme ?",
+    "image": "figures/EX-Q004-D-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le nombre tapé au clavier",
+        "misconception": "Le nombre tapé est rangé dans « réponse » : c'est l'entrée du programme, ce qu'on lui donne."
+      },
+      {
+        "key": "b",
+        "text": "Le déplacement du lutin",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "La question « Combien de pas ? »",
+        "misconception": "La question est écrite dans le script pour demander l'entrée. Elle ne dépend pas de ce qu'on tape : ce n'est pas un résultat du programme."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "L'entrée est ce que l'on donne au programme : le nombre tapé après « demander … et attendre », rangé dans « réponse ».",
+      "Une sortie est ce que le programme produit à partir de l'entrée : ici, le lutin avance d'autant de pas que le nombre tapé.",
+      "La sortie est **le déplacement du lutin** (b)."
+    ],
+    "hint": "Une entrée est ce que l'on donne au programme ; une sortie, ce qu'il produit. Classe chaque proposition.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Identifier les entrées et sorties d'un programme. »"
+  },
+  {
+    "id": "EX-Q004-D-03",
+    "skill_id": "Q004",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Sur le plateau de jeu de Lou, une case mesure 10 pas. Lou tape 8. Vrai ou faux : le lutin avance de 80 pas.",
+    "image": "figures/EX-Q004-D-03",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le nombre tapé, 8, est rangé dans « réponse ».",
+      "Le bloc « avancer » calcule réponse × 10, c'est-à-dire 8 × 10 = 80 : le lutin avance de 80 pas. L'affirmation est **vraie**.",
+      "Erreur à éviter : croire qu'il avance de 8 pas. Le nombre tapé n'est pas utilisé tel quel : il passe d'abord dans le calcul du bloc."
+    ],
+    "hint": "Remplace « réponse » par 8 dans le bloc « avancer ».",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Identifier les entrées et sorties d'un programme. »"
+  },
+  {
+    "id": "EX-Q004-D-04",
+    "skill_id": "Q004",
+    "level": "decouverte",
+    "type": "ordre",
+    "statement": "Le lutin doit se présenter, demander ton âge, dire l'âge que tu auras dans 10 ans, puis dire au revoir. Remets les blocs de son script dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "dire [Au revoir !]"
+      },
+      {
+        "key": "b",
+        "text": "demander [Quel âge as-tu ?] et attendre"
+      },
+      {
+        "key": "c",
+        "text": "quand le drapeau vert est cliqué"
+      },
+      {
+        "key": "d",
+        "text": "dire (réponse + 10) pendant 2 secondes"
+      },
+      {
+        "key": "e",
+        "text": "dire [Bonjour, je suis Léo !] pendant 2 secondes"
+      }
+    ],
+    "answer": {
+      "value": "c,e,b,d,a"
+    },
+    "solution_steps": [
+      "Un script commence par son chapeau : « quand le drapeau vert est cliqué » (c).",
+      "Le lutin se présente d'abord (e), puis pose la question (b) : « réponse » ne contient l'âge tapé qu'après « demander … et attendre ».",
+      "Il peut alors dire réponse + 10 (d), puis au revoir (a). Ordre : c, e, b, d, a.",
+      "Erreur à éviter : placer d avant b. Le lutin dirait un nombre avant que l'on ait tapé son âge."
+    ],
+    "hint": "Un bloc qui utilise « réponse » doit venir après le bloc qui pose la question.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Manipuler des instructions simples et les séquencer. »"
+  },
+  {
+    "id": "EX-Q004-E-01",
+    "skill_id": "Q004",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Inès tape un nombre. Le lutin avance de 27 pas. Quel nombre dit-il ensuite ?",
+    "image": "figures/EX-Q004-E-01",
+    "answer": {
+      "value": 17,
+      "accepted": [
+        "dix-sept"
+      ]
+    },
+    "solution_steps": [
+      "Le bloc « avancer » fait avancer le lutin de réponse × 3 = 27 pas : le nombre tapé est 27 ÷ 3 = 9.",
+      "« réponse » garde la valeur tapée, 9, jusqu'à la fin du script : le bloc « dire » calcule 9 + 8 = **17**.",
+      "Erreur à éviter : calculer 27 + 8 = 35. Le bloc « dire » ne part pas du déplacement du lutin, mais de « réponse »."
+    ],
+    "hint": "Retrouve d'abord le nombre tapé par Inès.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Identifier les entrées et sorties d'un programme. »"
+  },
+  {
+    "id": "EX-Q004-E-02",
+    "skill_id": "Q004",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Sacha tape 12, puis 30. Vrai ou faux : le dernier nombre dit par le lutin est 13.",
+    "image": "figures/EX-Q004-E-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Après la première question, « réponse » vaut 12 : le lutin dit 12 × 2 = 24.",
+      "La deuxième question range le nouveau nombre tapé dans « réponse », qui vaut alors 30.",
+      "Le dernier bloc calcule 30 + 1 = 31. L'affirmation est **fausse**.",
+      "Erreur à éviter : croire que « réponse » garde le premier nombre. Elle prend la valeur de la dernière réponse tapée."
+    ],
+    "hint": "Après chaque « demander … et attendre », regarde ce que contient « réponse ».",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Identifier les entrées et sorties d'un programme. »"
+  },
+  {
+    "id": "EX-Q004-E-03",
+    "skill_id": "Q004",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le lutin doit demander un nombre, dire le triple de ce nombre, puis dire ce nombre augmenté de 5. Quel script fait exactement cela ?",
+    "image": "figures/EX-Q004-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le script 1",
+        "misconception": "Le script 1 enchaîne les calculs : son deuxième nombre est le triple augmenté de 5. Pour 4, il dit 12, puis 17 au lieu de 9."
+      },
+      {
+        "key": "b",
+        "text": "Le script 2",
+        "misconception": "Le script 2 dit les deux nombres dans l'autre ordre : pour 4, il dit 9, puis 12."
+      },
+      {
+        "key": "c",
+        "text": "Le script 3",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Essaie avec un nombre, par exemple 4. On attend 4 × 3 = 12, puis 4 + 5 = 9.",
+      "Script 1 : 12, puis 12 + 5 = 17. Script 2 : 9, puis 12. Script 3 : 12, puis 9.",
+      "Seul le **script 3** (c) dit le triple, puis le nombre augmenté de 5 : ses deux sorties partent toutes deux de « réponse »."
+    ],
+    "hint": "Choisis un nombre et fais exécuter chaque script à la main.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Identifier les entrées et sorties d'un programme. »"
+  },
+  {
+    "id": "EX-Q004-E-04",
+    "skill_id": "Q004",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Yanis tape 80. À combien de pas de son point de départ le lutin s'arrête-t-il ?",
+    "image": "figures/EX-Q004-E-04",
+    "answer": {
+      "value": 60,
+      "unit": "pas",
+      "accepted": [
+        "60 pas",
+        "soixante",
+        "soixante pas"
+      ]
+    },
+    "solution_steps": [
+      "Le lutin avance de 80 pas vers la droite.",
+      "Il fait demi-tour, puis avance de réponse ÷ 4 = 80 ÷ 4 = 20 pas : il revient vers son point de départ.",
+      "Il s'arrête à 80 − 20 = **60 pas** de son point de départ.",
+      "Erreur à éviter : ajouter 80 + 20 = 100. Après le demi-tour, le lutin revient sur ses pas."
+    ],
+    "hint": "Après « tourner de 180 degrés », le lutin regarde dans l'autre sens.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Identifier les entrées et sorties d'un programme. »"
+  },
+  {
+    "id": "EX-Q004-M-01",
+    "skill_id": "Q004",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Jeu : le lutin est un ascenseur qui monte. Il part du parking, et le toit de l'immeuble est 190 pas plus haut. Quel étage faut-il taper pour que l'ascenseur s'arrête au niveau du toit ?",
+    "image": "figures/EX-Q004-M-01",
+    "answer": {
+      "value": 10,
+      "accepted": [
+        "dix",
+        "10e",
+        "10e étage",
+        "dixième",
+        "étage 10"
+      ]
+    },
+    "solution_steps": [
+      "Avant la question, l'ascenseur est déjà monté de 40 pas : il lui reste 190 − 40 = 150 pas.",
+      "Après la question, il monte de réponse × 15 pas : il faut que réponse × 15 = 150.",
+      "Comme 10 × 15 = 150, il faut taper **10**.",
+      "Erreur à éviter : taper 150, le nombre de pas qui reste. Le bloc multiplie la réponse par 15 : après la question, l'ascenseur monterait de 2 250 pas, bien au-dessus du toit."
+    ],
+    "hint": "Cherche d'abord de combien de pas l'ascenseur doit encore monter après la question.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Identifier les entrées et sorties d'un programme. »"
+  },
+  {
+    "id": "EX-Q004-M-02",
+    "skill_id": "Q004",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Tom veut que le lutin dise combien il faut de croissants (2 par personne), puis de tartines (3 par personne). Pour 4 personnes, le lutin dit 8, puis 24 au lieu de 12. Quel changement corrige le script ?",
+    "image": "figures/EX-Q004-M-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Ligne 4 : dire (réponse × 3)",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Ligne 3 : dire (réponse × 3) pendant 2 secondes",
+        "misconception": "La ligne 3 est juste. Avec ce changement, pour 4 personnes, le lutin dit 12, puis toujours 24 : la ligne 4 reste fausse."
+      },
+      {
+        "key": "c",
+        "text": "Ligne 4 : dire ((réponse × 2) + 3)",
+        "misconception": "Ce bloc part encore du nombre de croissants : pour 4 personnes, le lutin dirait 8 + 3 = 11 tartines."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La ligne 4 multiplie par 3 le bloc réponse × 2, c'est-à-dire le nombre de croissants, comme si le calcul s'enchaînait.",
+      "Or « réponse » contient toujours le nombre de personnes : pour les tartines, il suffit de calculer réponse × 3, soit 4 × 3 = 12.",
+      "La correction est **a** : « Ligne 4 : dire (réponse × 3) »."
+    ],
+    "hint": "Pour chaque ligne, demande-toi de quel nombre part le calcul.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Identifier les entrées et sorties d'un programme. »"
+  },
+  {
+    "id": "EX-Q004-M-03",
+    "skill_id": "Q004",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "Le lutin doit avancer d'autant de pas que la longueur tapée, dire le triple de cette longueur, et tourner à droite de l'angle tapé. Il pose deux questions : « Longueur ? », puis « Angle ? ». Remets les blocs dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "tourner ↻ de (réponse) degrés (à droite)"
+      },
+      {
+        "key": "b",
+        "text": "demander [Longueur ?] et attendre"
+      },
+      {
+        "key": "c",
+        "text": "dire (réponse × 3) pendant 2 secondes"
+      },
+      {
+        "key": "d",
+        "text": "demander [Angle ?] et attendre"
+      },
+      {
+        "key": "e",
+        "text": "avancer de (réponse) pas"
+      }
+    ],
+    "answer": {
+      "value": "b,c,e,d,a",
+      "accepted": [
+        "b,e,c,d,a"
+      ]
+    },
+    "solution_steps": [
+      "Le script commence par la question « Longueur ? » (b) : « réponse » contient alors la longueur.",
+      "Tant qu'on ne pose pas d'autre question, « réponse » garde la longueur : le lutin dit le triple (c) et avance (e), dans un ordre ou dans l'autre.",
+      "Ensuite seulement viennent la question « Angle ? » (d), puis « tourner » (a). Un ordre juste : b, c, e, d, a.",
+      "Erreur à éviter : placer « dire » ou « avancer » après la question « Angle ? ». « réponse » vaudrait alors l'angle : le lutin avancerait ou parlerait avec le mauvais nombre."
+    ],
+    "hint": "Repère les blocs qui doivent utiliser la longueur tapée.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Manipuler des instructions simples et les séquencer. »"
+  },
+  {
+    "id": "EX-Q004-M-04",
+    "skill_id": "Q004",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Au cinéma, une place coûte 7 euros. Le lutin doit demander le nombre de places, dire le prix à payer, puis dire la monnaie rendue sur un billet de 50 euros. Quel script fait exactement cela ?",
+    "image": "figures/EX-Q004-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le script 1",
+        "misconception": "« réponse » ne contient pas le prix que le lutin vient de dire, mais le nombre de places tapé. Pour 4 places, le script 1 dit 28, puis 50 − 4 = 46 au lieu de 22."
+      },
+      {
+        "key": "b",
+        "text": "Le script 2",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Le script 3",
+        "misconception": "Le script 3 dit le prix avant de poser la question : quand il calcule réponse × 7, le nombre de places n'a pas encore été tapé."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Essaie avec 4 places. On attend le prix, 4 × 7 = 28 euros, puis la monnaie, 50 − 28 = 22 euros.",
+      "Script 1 : 28, puis 50 − 4 = 46, car « réponse » vaut toujours 4. Script 3 : il dit un prix avant que l'on ait tapé le nombre de places.",
+      "« réponse » garde le nombre de places : pour la monnaie, le bloc doit refaire le calcul du prix, 50 − (réponse × 7). C'est le **script 2** (b)."
+    ],
+    "hint": "Pour chaque script, demande-toi ce que contient « réponse » au moment de chaque calcul.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Identifier les entrées et sorties d'un programme. »"
+  }
+]

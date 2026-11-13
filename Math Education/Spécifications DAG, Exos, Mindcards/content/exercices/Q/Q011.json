@@ -1,0 +1,375 @@
+[
+  {
+    "id": "EX-Q011-D-01",
+    "skill_id": "Q011",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Ce script doit appliquer le programme « choisir un nombre, lui soustraire 9, multiplier le résultat par 5 ». Quel nombre faut-il écrire dans la case vide de la ligne 4 ?",
+    "image": "figures/EX-Q011-D-01",
+    "answer": {
+      "value": -9,
+      "accepted": [
+        "moins 9",
+        "moins neuf"
+      ]
+    },
+    "solution_steps": [
+      "La ligne 4 doit soustraire 9 à n. Or le bloc « ajouter … à n » ajoute toujours le nombre écrit dans sa case.",
+      "Soustraire 9, c'est ajouter −9 : il faut écrire **−9**.",
+      "Vérification avec 12 : n vaut 12, puis 12 + (−9) = 3, puis 3 × 5 = 15. Le programme donne (12 − 9) × 5 = 15.",
+      "Erreur à éviter : écrire 9. Le script ajouterait 9 au lieu de le soustraire : pour 12, il dirait 105."
+    ],
+    "hint": "« ajouter » ne sait qu'ajouter : quel nombre faut-il ajouter pour enlever 9 ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+  },
+  {
+    "id": "EX-Q011-D-02",
+    "skill_id": "Q011",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le programme est « choisir un nombre, le multiplier par 4, ajouter 6 ». Léna teste son script avec 4 : il dit 22, comme le programme. Avec quel nombre un test montre-t-il que le script est faux ?",
+    "image": "figures/EX-Q011-D-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Avec 0",
+        "misconception": "Avec 0, le script dit 0 × 0 + 6 = 6 et le programme donne 0 × 4 + 6 = 6 : ce test réussit, il ne montre pas l'erreur."
+      },
+      {
+        "key": "b",
+        "text": "Avec 6",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Avec aucun nombre : le script est juste",
+        "misconception": "Un test réussi ne prouve pas qu'un script est juste. Pour 6, le script dit 42, et le programme donne 30."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Le script calcule réponse × réponse + 6, alors que le programme calcule réponse × 4 + 6.",
+      "Pour 0, les deux donnent 6 : ce test réussit aussi, comme celui de Léna avec 4.",
+      "Pour 6, le script dit 6 × 6 + 6 = 42 et le programme donne 6 × 4 + 6 = 30. Ce test montre l'erreur de la ligne 3 : réponse **b**."
+    ],
+    "hint": "Calcule ce que disent le script et le programme pour chaque nombre proposé.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+  },
+  {
+    "id": "EX-Q011-D-03",
+    "skill_id": "Q011",
+    "level": "decouverte",
+    "type": "ordre",
+    "statement": "Remets les blocs dans l'ordre pour que le script applique le programme « choisir un nombre, l'élever au carré, soustraire 1, diviser le résultat par 2 », puis dise le résultat.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "dire (n)"
+      },
+      {
+        "key": "b",
+        "text": "mettre n à (n − 1)"
+      },
+      {
+        "key": "c",
+        "text": "demander (Choisis un nombre) et attendre"
+      },
+      {
+        "key": "d",
+        "text": "mettre n à (n × n)"
+      },
+      {
+        "key": "e",
+        "text": "mettre n à (réponse)"
+      },
+      {
+        "key": "f",
+        "text": "mettre n à (n ÷ 2)"
+      }
+    ],
+    "answer": {
+      "value": "c,e,d,b,f,a"
+    },
+    "solution_steps": [
+      "On demande d'abord le nombre (c), puis on le range dans n (e) : n doit recevoir une valeur avant qu'on s'en serve.",
+      "On applique ensuite les étapes du programme dans leur ordre : le carré (d), puis − 1 (b), puis la division par 2 (f).",
+      "Le lutin dit le résultat à la fin (a). Ordre : **c, e, d, b, f, a**.",
+      "Erreur à éviter : soustraire 1 avant d'élever au carré. Pour 7, on obtiendrait 6 × 6 ÷ 2 = 18, au lieu de (49 − 1) ÷ 2 = 24."
+    ],
+    "hint": "Une variable doit recevoir une valeur avant qu'on s'en serve, et le lutin dit le résultat quand il est fini.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+  },
+  {
+    "id": "EX-Q011-D-04",
+    "skill_id": "Q011",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Ce script doit dire la somme 4 + 8 + 12 + 16. Pour le tester, on l'exécute. Quel nombre dit-il ?",
+    "image": "figures/EX-Q011-D-04",
+    "answer": {
+      "value": 24,
+      "accepted": [
+        "vingt-quatre"
+      ]
+    },
+    "solution_steps": [
+      "Avant chaque tour, le lutin teste « k = 16 ». k vaut 4, puis 8 et 12 : la boucle ajoute 4, 8 et 12 à somme.",
+      "Après le 3e tour, k vaut 16 : la condition est vraie, la boucle s'arrête avant d'ajouter 16.",
+      "Le script dit 4 + 8 + 12 = **24**, et non 40 : le test montre que la ligne 4 est fausse. « k = 20 » ou « k > 16 » la corrige.",
+      "Erreur à éviter : répondre 40, ce que le script devrait dire. On demande ce qu'il dit vraiment : on l'exécute bloc par bloc."
+    ],
+    "hint": "Note k et somme avant chaque test de la condition.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+  },
+  {
+    "id": "EX-Q011-E-01",
+    "skill_id": "Q011",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Ce script doit dire les multiples de 7 de 7 à 70, dans l'ordre. Le test montre qu'il dit 14, 21, …, 77. Quel changement le corrige ?",
+    "image": "figures/EX-Q011-E-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Ligne 2 : mettre n à 0",
+        "misconception": "Le lutin dit bien 7 en premier, mais il dit encore 77 : quand n vaut 70, « 70 > 70 » est faux, il fait un tour de plus."
+      },
+      {
+        "key": "b",
+        "text": "Ligne 3 : répéter jusqu'à ce que n > 63",
+        "misconception": "Le lutin s'arrête bien à 70, mais il commence toujours par 14 : il ajoute 7 avant de dire le premier nombre."
+      },
+      {
+        "key": "c",
+        "text": "Échanger les lignes 4 et 5",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Ligne 4 : ajouter 6 à n",
+        "misconception": "Le lutin dirait 13, 19, 25… : ce ne sont plus des multiples de 7."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Dans la boucle, le lutin ajoute 7 avant de dire n : le premier nombre dit est 14. Et comme le test « n > 70 » a lieu avant l'ajout, le dernier est 77.",
+      "En échangeant les lignes 4 et 5, il dit n d'abord : 7, 14, …, 70. Après avoir dit 70, n passe à 77 : la condition est vraie, la boucle s'arrête.",
+      "Les changements a et b ne corrigent qu'un bout de la liste, et d donne d'autres nombres. Réponse **c**."
+    ],
+    "hint": "Teste chaque changement sur le début et sur la fin de la liste.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+  },
+  {
+    "id": "EX-Q011-E-02",
+    "skill_id": "Q011",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le programme est « choisir un nombre, le multiplier par 4, soustraire le nombre de départ, ajouter 10 ». Quel nombre faut-il écrire dans la case de la ligne 4 pour que le script donne toujours le même résultat que le programme ?",
+    "image": "figures/EX-Q011-E-02",
+    "answer": {
+      "value": 3,
+      "accepted": [
+        "trois"
+      ]
+    },
+    "solution_steps": [
+      "Pour un nombre x, le programme donne 4 × x − x + 10.",
+      "4 × x − x = 3 × x : le programme donne 3 × x + 10.",
+      "Le script calcule x × (case) + 10 : il faut écrire **3**. Vérification avec 5 : le programme donne 20 − 5 + 10 = 25, et le script 5 × 3 + 10 = 25.",
+      "Erreur à éviter : écrire 4, le premier nombre du programme. Le script oublierait de soustraire le nombre de départ : pour 5, il dirait 30."
+    ],
+    "hint": "Écris le résultat du programme pour un nombre x, puis réduis-le.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+  },
+  {
+    "id": "EX-Q011-E-03",
+    "skill_id": "Q011",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Léo et Mia ont écrit chacun un script. Ils les testent avec 0 : les deux disent 20. Vrai ou faux : les deux scripts disent toujours le même nombre.",
+    "image": "figures/EX-Q011-E-03",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le script de Léo calcule (x + 4) × 5 = 5 × x + 20 pour le nombre x choisi.",
+      "Dans le script de Mia, la dernière ligne « mettre » repart de réponse, et non de n : elle efface le calcul précédent. Le script dit x + 20.",
+      "5 × x + 20 et x + 20 ne sont égaux que pour x = 0. Avec 1, Léo obtient 25 et Mia 21 : l'affirmation est **fausse**.",
+      "Erreur à éviter : enchaîner les lignes de Mia comme un programme de calcul, ce qui donnerait 5 × x + 20. Un test réussi, avec 0, ne prouve pas que deux scripts donnent toujours le même résultat."
+    ],
+    "hint": "Pour un nombre x, écris la valeur de n après chaque ligne, dans chacun des deux scripts.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+  },
+  {
+    "id": "EX-Q011-E-04",
+    "skill_id": "Q011",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le programme est « choisir un nombre, le multiplier par 6, soustraire 10, diviser le résultat par 2 ». Le script oublie une étape. Quel bloc faut-il ajouter entre les lignes 4 et 5 ?",
+    "image": "figures/EX-Q011-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "mettre n à (réponse − 10)",
+        "misconception": "Ce bloc repart du nombre choisi et efface la multiplication par 6 : pour 4, le script dirait (4 − 10) ÷ 2 = −3."
+      },
+      {
+        "key": "b",
+        "text": "mettre n à (n − 10)",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "mettre n à (n − 5)",
+        "misconception": "Soustraire 5 reviendrait au même après la division par 2, pas avant : placé ici, il donne (24 − 5) ÷ 2 = 9,5 pour 4, au lieu de 7."
+      },
+      {
+        "key": "d",
+        "text": "ajouter (10) à n",
+        "misconception": "Ce bloc ajoute 10 au lieu de le soustraire : pour 4, le script dirait (24 + 10) ÷ 2 = 17."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Il manque « soustraire 10 », qui doit agir sur le résultat de la multiplication, rangé dans n.",
+      "« mettre n à (n − 10) » remplace n par n − 10. Avec 4 : 4 × 6 = 24, 24 − 10 = 14, 14 ÷ 2 = 7, comme le programme.",
+      "Réponse **b**."
+    ],
+    "hint": "Teste chaque bloc proposé avec un même nombre, et compare au programme.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+  },
+  {
+    "id": "EX-Q011-M-01",
+    "skill_id": "Q011",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Jeu : le lutin doit s'arrêter sur une pièce d'or, au point (40 ; −60). On teste le script. Quelles sont les coordonnées du lutin quand il dit « Gagné ! » ? Écris-les sous la forme (abscisse ; ordonnée).",
+    "image": "figures/EX-Q011-M-01",
+    "answer": {
+      "value": "(70 ; −90)",
+      "forme": "coordonnees"
+    },
+    "solution_steps": [
+      "Le lutin part de (−80 ; 60). À chaque tour, son abscisse augmente de 30 et son ordonnée diminue de 30.",
+      "Après 4 tours, il est en (40 ; −60), sur la pièce. Mais la condition « 40 > 40 » est fausse : la boucle fait un tour de plus.",
+      "Après le 5e tour, il est en (70 ; −90). « 70 > 40 » est vrai : il s'arrête et dit « Gagné ! » en **(70 ; −90)**. Le test montre que la ligne 3 est fausse : « abscisse x = 40 » la corrige.",
+      "Erreur à éviter : répondre (40 ; −60), le point où le lutin devrait s'arrêter. On demande où il s'arrête vraiment."
+    ],
+    "hint": "Note les coordonnées du lutin avant chaque test de la condition.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+  },
+  {
+    "id": "EX-Q011-M-02",
+    "skill_id": "Q011",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Barrière : le lutin doit tracer 5 poteaux régulièrement espacés, le premier à x = −120 et le dernier à x = 120. Quel nombre faut-il écrire dans la case de la ligne 10 ?",
+    "image": "figures/EX-Q011-M-02",
+    "answer": {
+      "value": 60,
+      "accepted": [
+        "60 pas",
+        "soixante"
+      ]
+    },
+    "solution_steps": [
+      "Entre le premier poteau et le dernier, il y a 120 − (−120) = 240 pas.",
+      "5 poteaux laissent 4 espaces entre eux : chaque espace mesure 240 ÷ 4 = 60 pas.",
+      "Avec 60, les poteaux sont en −120, −60, 0, 60 et 120. Il faut écrire **60**.",
+      "Erreur à éviter : diviser 240 par 5. Avec 48, le dernier poteau serait en −120 + 4 × 48 = 72, et non en 120."
+    ],
+    "hint": "Combien d'espaces y a-t-il entre 5 poteaux ?",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+  },
+  {
+    "id": "EX-Q011-M-03",
+    "skill_id": "Q011",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Jeu : le score doit augmenter de 1 à chaque saut. Le test montre qu'après 3 sauts, le score vaut 6. Quel changement corrige le script ?",
+    "image": "figures/EX-Q011-M-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Supprimer la ligne 8",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Ligne 10 : mettre score à (−3)",
+        "misconception": "Le score vaudrait bien 3 après 3 sauts, mais il augmenterait toujours de 2 à chaque saut : après 4 sauts, il vaudrait 5."
+      },
+      {
+        "key": "c",
+        "text": "Ligne 5 : ajouter (2) à score",
+        "misconception": "Le score augmenterait de 3 à chaque saut, au lieu de 1 : après 3 sauts, il vaudrait 9."
+      },
+      {
+        "key": "d",
+        "text": "Supprimer la ligne 7",
+        "misconception": "Le score augmenterait bien de 1, mais le lutin ne sauterait plus : la ligne 7 appelle le saut."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Un appui sur espace lance le script de la touche : il appelle « saut », puis ajoute 1 à score (ligne 8).",
+      "Or la définition de « saut » ajoute déjà 1 à score (ligne 5) : chaque saut ajoute 2.",
+      "Il faut garder un seul de ces deux ajouts : supprimer la ligne 8 corrige le script. Réponse **a**."
+    ],
+    "hint": "Suis un appui sur espace bloc par bloc, comme le lutin l'exécute, et note score après chaque bloc.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+  },
+  {
+    "id": "EX-Q011-M-04",
+    "skill_id": "Q011",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Défi : le programme est « choisir un nombre, lui soustraire 2, multiplier le résultat par 3 ». Sami l'a écrit autrement, avec une boucle. Vrai ou faux : pour tout nombre choisi, son script dit le même résultat que le programme.",
+    "image": "figures/EX-Q011-M-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Pour un nombre x : à la ligne 3, n vaut x. La boucle ajoute x deux fois : n vaut x + x + x = 3 × x.",
+      "La ligne 6 enlève 6 : le script dit 3 × x − 6.",
+      "Le programme donne (x − 2) × 3 = 3 × x − 6. Les deux résultats sont égaux pour tout x : l'affirmation est **vraie**. Avec 5, par exemple, le script dit 15 − 6 = 9 et le programme donne (5 − 2) × 3 = 9.",
+      "Erreur à éviter : comparer les blocs aux étapes du programme, un par un. Le script ne soustrait jamais 2, mais soustraire 6 après avoir triplé revient à soustraire 2 avant de tripler.",
+      "Autre piège : oublier que n vaut déjà x avant la boucle. On trouverait 2 × x − 6, et l'on répondrait faux."
+    ],
+    "hint": "Écris la valeur de n après chaque ligne pour un nombre x, en comptant bien les tours de la boucle.",
+    "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+  }
+]

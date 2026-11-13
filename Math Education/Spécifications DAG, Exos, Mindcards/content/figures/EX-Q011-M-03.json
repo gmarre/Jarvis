@@ -1,0 +1,63 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "mes_blocs",
+      "texte": "définir saut"
+     },
+     {
+      "cat": "mouvement",
+      "texte": "ajouter (50) à y"
+     },
+     {
+      "cat": "controle",
+      "texte": "attendre (0.5) secondes"
+     },
+     {
+      "cat": "mouvement",
+      "texte": "ajouter (-50) à y"
+     },
+     {
+      "cat": "variables",
+      "texte": "ajouter (1) à [score v]"
+     }
+    ],
+    "titre": "Bloc saut"
+   },
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand la touche [espace v] est pressée"
+     },
+     {
+      "cat": "mes_blocs",
+      "texte": "saut"
+     },
+     {
+      "cat": "variables",
+      "texte": "ajouter (1) à [score v]"
+     }
+    ],
+    "titre": "Touche espace"
+   },
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [score v] à (0)"
+     }
+    ],
+    "titre": "Drapeau"
+   }
+  ],
+  "numeros": true
+ }
+}

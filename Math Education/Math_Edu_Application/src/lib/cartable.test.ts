@@ -56,9 +56,9 @@ function carte(cardId: string, skillId: string, p: Partial<FlashcardProgress>): 
 }
 
 describe('domaines et chapitres', () => {
-  it('donne les onze domaines dans l ordre des maquettes, avec leurs noms', () => {
+  it('donne les douze domaines dans l ordre des maquettes (Q en dernier), avec leurs noms', () => {
     const d = domainesDuCartable('4e')
-    expect(d.map((x) => x.id)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'J', 'G', 'P', 'K', 'L'])
+    expect(d.map((x) => x.id)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'J', 'G', 'P', 'K', 'L', 'Q'])
     expect(d.map((x) => x.nom).slice(0, 3)).toEqual(['Numération', 'Calcul', 'Fractions'])
     expect(nomDuDomaine('G')).toBe('Espace et géométrie')
     expect(nomDuDomaine('P')).toBe('Grandeurs et mesures')

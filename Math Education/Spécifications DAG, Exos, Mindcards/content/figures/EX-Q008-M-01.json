@@ -1,0 +1,45 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [a v] à (2)"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [b v] à (3)"
+     },
+     {
+      "cat": "controle",
+      "texte": "répéter (4) fois",
+      "corps": [
+       {
+        "cat": "variables",
+        "texte": "mettre [c v] à ((a) + (b))"
+       },
+       {
+        "cat": "variables",
+        "texte": "mettre [a v] à (b)"
+       },
+       {
+        "cat": "variables",
+        "texte": "mettre [b v] à (c)"
+       }
+      ]
+     },
+     {
+      "cat": "apparence",
+      "texte": "dire (b)"
+     }
+    ]
+   }
+  ]
+ }
+}

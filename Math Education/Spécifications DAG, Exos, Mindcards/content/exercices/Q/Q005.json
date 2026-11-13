@@ -1,0 +1,358 @@
+[
+  {
+    "id": "EX-Q005-D-01",
+    "skill_id": "Q005",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Dans un bloc opérateur, le bloc placé à l'intérieur est calculé en premier. On tape 11. Quel nombre dit le lutin ?",
+    "image": "figures/EX-Q005-D-01",
+    "answer": {
+      "value": 45,
+      "accepted": [
+        "quarante-cinq"
+      ]
+    },
+    "solution_steps": [
+      "Le bloc intérieur est réponse − 2 : il vaut 11 − 2 = 9.",
+      "Le bloc extérieur multiplie ce résultat par 5 : 5 × 9 = **45**.",
+      "Erreur à éviter : recopier le bloc en ligne, 5 × 11 − 2, et trouver 53. Les blocs imbriqués imposent la soustraction d'abord."
+    ],
+    "hint": "Commence par le bloc le plus à l'intérieur.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Prévoir la valeur d'une expression informatique avant son exécution. »"
+  },
+  {
+    "id": "EX-Q005-D-02",
+    "skill_id": "Q005",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On note x le nombre tapé. Quelle formule le lutin calcule-t-il ?",
+    "image": "figures/EX-Q005-D-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "(10 − x) ÷ 2",
+        "misconception": "C'est lire les blocs de gauche à droite. Ici, le bloc intérieur est réponse ÷ 2 : la division se fait d'abord, et elle ne porte que sur x."
+      },
+      {
+        "key": "b",
+        "text": "x ÷ 2 − 10",
+        "misconception": "L'ordre de la soustraction est inversé : le bloc retire x ÷ 2 de 10, pas 10 de x ÷ 2."
+      },
+      {
+        "key": "c",
+        "text": "10 − x ÷ 2",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "10 ÷ 2 − x",
+        "misconception": "Le bloc ne divise pas 10 par 2 : le 2 est dans le bloc intérieur, avec x."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le bloc intérieur, réponse ÷ 2, se calcule en premier : c'est x ÷ 2.",
+      "Le bloc extérieur retire ce résultat de 10 : 10 − (x ÷ 2).",
+      "En ligne, la division passe avant la soustraction : on peut écrire **10 − x ÷ 2** (c), sans parenthèses."
+    ],
+    "hint": "Repère le bloc intérieur : sur quels nombres porte-t-il ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Représenter des formules sous la forme d'une expression informatique dans un langage de programmation par blocs. »"
+  },
+  {
+    "id": "EX-Q005-D-03",
+    "skill_id": "Q005",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : pour trouver ce que dit le lutin, l'ordinateur commence par calculer 2 + 7.",
+    "image": "figures/EX-Q005-D-03",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le bloc extérieur est une addition : il ajoute 7 à un bloc intérieur, réponse × 2.",
+      "Le bloc intérieur se calcule en premier : l'ordinateur commence par multiplier la réponse par 2, puis il ajoute 7.",
+      "2 et 7 sont dans deux blocs différents : 2 + 7 n'est jamais calculé. L'affirmation est **fausse**.",
+      "Erreur à éviter : croire que 2 et 7, écrits côte à côte, vont ensemble. Si l'on tape 6, le lutin dit 6 × 2 + 7 = 19, et non 6 × 9 = 54."
+    ],
+    "hint": "Repère le bloc qui est à l'intérieur de l'autre.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Prévoir la valeur d'une expression informatique avant son exécution. »"
+  },
+  {
+    "id": "EX-Q005-D-04",
+    "skill_id": "Q005",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un carré a pour côté le nombre tapé diminué de 1. Quel nombre faut-il écrire dans la case vide pour que le lutin dise le périmètre de ce carré ?",
+    "image": "figures/EX-Q005-D-04",
+    "answer": {
+      "value": 4,
+      "accepted": [
+        "quatre"
+      ]
+    },
+    "solution_steps": [
+      "Le bloc intérieur, réponse − 1, donne la longueur d'un côté.",
+      "Un carré a quatre côtés de même longueur : son périmètre est 4 fois le côté.",
+      "Il faut écrire **4** dans la case vide : le bloc calcule (x − 1) × 4, où x est le nombre tapé.",
+      "Erreur à éviter : écrire 2, en ne comptant que deux côtés. Si l'on tape 7, le côté mesure 6 et le lutin dirait 12 au lieu de 24."
+    ],
+    "hint": "Combien le carré a-t-il de côtés, et sont-ils de même longueur ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Représenter des formules sous la forme d'une expression informatique dans un langage de programmation par blocs. »"
+  },
+  {
+    "id": "EX-Q005-E-01",
+    "skill_id": "Q005",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "On tape 7. Quel nombre dit le lutin ?",
+    "image": "figures/EX-Q005-E-01",
+    "answer": {
+      "value": 48,
+      "accepted": [
+        "quarante-huit"
+      ]
+    },
+    "solution_steps": [
+      "Le bloc extérieur multiplie deux blocs intérieurs, calculés d'abord : réponse + 1 = 8 et réponse − 1 = 6.",
+      "Puis 8 × 6 = **48**.",
+      "Erreur à éviter : recopier le bloc en ligne sans parenthèses, 7 + 1 × 7 − 1, et trouver 13."
+    ],
+    "hint": "Chaque bloc intérieur se calcule avant le bloc qui le contient.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Prévoir la valeur d'une expression informatique avant son exécution. »"
+  },
+  {
+    "id": "EX-Q005-E-02",
+    "skill_id": "Q005",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On note x le nombre tapé. Un rectangle a pour longueur le nombre tapé, et pour largeur 4 de moins. Son aire est longueur × largeur. Quel bloc fait dire au lutin l'aire de ce rectangle ?",
+    "image": "figures/EX-Q005-E-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le bloc 1",
+        "misconception": "Le bloc 1 calcule x × x, puis retire 4 : c'est l'aire d'un carré de côté x, moins 4. Pour 10, il dit 96 au lieu de 60."
+      },
+      {
+        "key": "b",
+        "text": "Le bloc 2",
+        "misconception": "Le bloc 2 multiplie la largeur par 4, et non par la longueur : pour 10, il dit 24."
+      },
+      {
+        "key": "c",
+        "text": "Le bloc 3",
+        "misconception": "Le bloc 3 additionne la longueur et la largeur : c'est la moitié du périmètre. Pour 10, il dit 16."
+      },
+      {
+        "key": "d",
+        "text": "Le bloc 4",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On note x le nombre tapé : la longueur est x et la largeur x − 4. L'aire est x × (x − 4).",
+      "La largeur doit être calculée avant la multiplication : c'est le bloc intérieur réponse − 4, multiplié par réponse.",
+      "C'est le **bloc 4** (d). Pour 10 : 10 × 6 = 60."
+    ],
+    "hint": "Écris d'abord la largeur avec x, puis l'aire.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Représenter des formules sous la forme d'une expression informatique dans un langage de programmation par blocs. »"
+  },
+  {
+    "id": "EX-Q005-E-03",
+    "skill_id": "Q005",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Nina tape 6. Vrai ou faux : le lutin dit 42.",
+    "image": "figures/EX-Q005-E-03",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le bloc intérieur multiplie la réponse par 3 : 6 × 3 = 18.",
+      "Le bloc extérieur retire ce résultat de 20 : 20 − 18 = 2. Le lutin dit 2 : l'affirmation est **fausse**.",
+      "Erreur à éviter : lire les blocs de gauche à droite, (20 − 6) × 3 = 42. Le bloc intérieur, à droite, se calcule en premier."
+    ],
+    "hint": "Le calcul ne suit pas forcément l'ordre de lecture : repère le bloc intérieur.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Prévoir la valeur d'une expression informatique avant son exécution. »"
+  },
+  {
+    "id": "EX-Q005-E-04",
+    "skill_id": "Q005",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quelle écriture en ligne traduit ce bloc, pour le nombre x tapé ?",
+    "image": "figures/EX-Q005-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "x + 2 × x + 5",
+        "misconception": "Sans parenthèses, la multiplication passe d'abord : cette écriture ajoute x, 2 × x et 5, au lieu de multiplier les deux blocs intérieurs."
+      },
+      {
+        "key": "b",
+        "text": "(x + 2) × (x + 5)",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "(x + 2) × x + 5",
+        "misconception": "Ici, seul x est multiplié par (x + 2) : il manque les parenthèses autour du deuxième bloc intérieur, x + 5."
+      },
+      {
+        "key": "d",
+        "text": "x + 2 × (x + 5)",
+        "misconception": "Ici, seul 2 est multiplié par (x + 5) : il manque les parenthèses autour du premier bloc intérieur, x + 2."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Le bloc extérieur est une multiplication ; chacun de ses deux nombres est un bloc intérieur : x + 2 et x + 5.",
+      "Les deux additions se font avant la multiplication : en ligne, chacune doit être entre parenthèses.",
+      "La bonne écriture est **(x + 2) × (x + 5)** (b). Pour 1, elle vaut 3 × 6 = 18, comme le bloc ; x + 2 × x + 5 vaut 8."
+    ],
+    "hint": "En ligne, la multiplication passe avant l'addition : où faut-il des parenthèses ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Représenter des formules sous la forme d'une expression informatique dans un langage de programmation par blocs. »"
+  },
+  {
+    "id": "EX-Q005-M-01",
+    "skill_id": "Q005",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour la fête de l'école, chaque enfant reçoit 4 bonbons et 3 sucettes. Le lutin dit le nombre total de friandises. Il a dit 161. Quel nombre d'enfants avait-on tapé ?",
+    "image": "figures/EX-Q005-M-01",
+    "answer": {
+      "value": 23,
+      "unit": "enfants",
+      "accepted": [
+        "23 enfants",
+        "vingt-trois",
+        "vingt-trois enfants"
+      ]
+    },
+    "solution_steps": [
+      "Le bloc intérieur se calcule en premier : 4 + 3 = 7 friandises par enfant.",
+      "Le lutin dit donc réponse × 7, et ce nombre vaut 161.",
+      "Comme 161 ÷ 7 = 23, on avait tapé **23**.",
+      "Erreur à éviter : recopier le bloc en ligne, réponse × 4 + 3, et chercher le nombre dont le quadruple plus 3 fait 161 : on trouve 39,5, qui ne peut pas être un nombre d'enfants."
+    ],
+    "hint": "Calcule d'abord ce que reçoit un enfant.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Calculer la valeur de formules à l'aide d'une suite d'instruction dans un langage de programmation par blocs. »"
+  },
+  {
+    "id": "EX-Q005-M-02",
+    "skill_id": "Q005",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Le four cuit les gâteaux deux par deux, en 25 minutes par fournée, et on en fait toujours un nombre pair. Le lutin doit dire le temps de cuisson total, en minutes. Pour 6 gâteaux, il dit 0,12 au lieu de 75. Quel bloc faut-il mettre à la ligne 3 ?",
+    "image": "figures/EX-Q005-M-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "dire ((réponse ÷ 2) × 25)",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "dire (réponse ÷ (2 + 25))",
+        "misconception": "Ce bloc divise encore le nombre de gâteaux par un seul nombre, 27 : pour 6 gâteaux, il ne dit même pas 1 minute."
+      },
+      {
+        "key": "c",
+        "text": "dire ((réponse × 2) × 25)",
+        "misconception": "Ce bloc multiplie le nombre de gâteaux par 2 au lieu de le diviser : pour 6 gâteaux, il dit 300 minutes."
+      },
+      {
+        "key": "d",
+        "text": "dire ((réponse ÷ 25) × 2)",
+        "misconception": "Ce bloc échange les rôles de 2 et de 25 : pour 6 gâteaux, il dit 0,48 minute."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Le bloc de la ligne 3 calcule d'abord son bloc intérieur, 2 × 25 = 50, puis 6 ÷ 50 = 0,12 : il divise par tout le produit.",
+      "Il faut d'abord le nombre de fournées, réponse ÷ 2, puis le multiplier par 25 : la division doit être le bloc intérieur.",
+      "Le bon bloc est **a** : pour 6 gâteaux, 6 ÷ 2 = 3 fournées et 3 × 25 = 75 minutes."
+    ],
+    "hint": "Essaie chaque bloc avec 6 gâteaux.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Représenter des formules sous la forme d'une expression informatique dans un langage de programmation par blocs. »"
+  },
+  {
+    "id": "EX-Q005-M-03",
+    "skill_id": "Q005",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au marché, une barquette de fraises coûte 9 euros, et un bon de réduction retire 5 euros du prix total. Max a écrit ce script pour faire dire le prix à payer. Pour 6 barquettes, de combien d'euros son lutin se trompe-t-il ?",
+    "image": "figures/EX-Q005-M-03",
+    "answer": {
+      "value": 40,
+      "unit": "euros",
+      "accepted": [
+        "40 euros",
+        "40 €",
+        "40€",
+        "quarante",
+        "quarante euros"
+      ]
+    },
+    "solution_steps": [
+      "Prix juste : 6 barquettes à 9 euros, soit 6 × 9 = 54 euros, moins 5 euros : 54 − 5 = 49 euros.",
+      "Le bloc de Max calcule d'abord son bloc intérieur, 6 − 5 = 1, puis 1 × 9 = 9 : son lutin dit 9 euros.",
+      "Il se trompe de 49 − 9 = **40 euros**.",
+      "Erreur à éviter : répondre 9, ce que dit le lutin de Max. La question demande de combien il se trompe : l'écart entre le prix juste, 49 euros, et ces 9 euros."
+    ],
+    "hint": "Calcule d'abord le prix juste, puis ce que dit le lutin de Max.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Calculer la valeur de formules à l'aide d'une suite d'instruction dans un langage de programmation par blocs. »"
+  },
+  {
+    "id": "EX-Q005-M-04",
+    "skill_id": "Q005",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Le volume d'un pavé droit est longueur × largeur × hauteur. Vrai ou faux : ce bloc dit le volume d'un pavé droit de longueur le nombre tapé, de largeur 4 et de hauteur 5.",
+    "image": "figures/EX-Q005-M-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le bloc intérieur se calcule en premier : 4 × 5 = 20, l'aire de la face de 4 sur 5.",
+      "Le bloc extérieur multiplie la longueur par 20 : x × (4 × 5), où x est le nombre tapé.",
+      "Dans un produit, on peut regrouper les facteurs comme on veut : x × (4 × 5) = x × 4 × 5. Pour 3 : 3 × 20 = 60, et 3 × 4 × 5 = 60.",
+      "Le bloc dit bien le volume : l'affirmation est **vraie**."
+    ],
+    "hint": "Essaie avec un nombre, puis compare au volume calculé dans l'ordre de la formule.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Représenter des formules sous la forme d'une expression informatique dans un langage de programmation par blocs. »"
+  }
+]

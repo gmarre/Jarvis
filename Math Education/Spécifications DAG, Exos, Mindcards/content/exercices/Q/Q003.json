@@ -1,0 +1,381 @@
+[
+  {
+    "id": "EX-Q003-D-01",
+    "skill_id": "Q003",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le lutin exécute ce script. Combien de fois exécute-t-il un bloc « avancer » ?",
+    "image": "figures/EX-Q003-D-01",
+    "answer": {
+      "value": 12,
+      "unit": "fois",
+      "accepted": [
+        "12 fois",
+        "douze",
+        "douze fois"
+      ]
+    },
+    "solution_steps": [
+      "Dans la boucle, la séquence contient 4 blocs « avancer de 10 pas ».",
+      "« Répéter 3 fois » fait exécuter cette séquence 3 fois de suite.",
+      "Le lutin exécute donc 4 × 3 = **12** blocs « avancer ».",
+      "Erreur à éviter : répondre 4. Les blocs écrits une seule fois dans la boucle sont exécutés à chaque tour."
+    ],
+    "hint": "Combien de blocs « avancer » y a-t-il dans la boucle ? Combien de tours fait-elle ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Répéter à la main une séquence d'instructions pour accomplir une tâche imposée »"
+  },
+  {
+    "id": "EX-Q003-D-02",
+    "skill_id": "Q003",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Ce script est écrit sans boucle. Quel script trace le même dessin avec un bloc « répéter » ? Les nombres sont des pas et des degrés.",
+    "image": "figures/EX-Q003-D-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Répéter 12 fois : avancer de 40 ; tourner ↻ de 90 ; avancer de 10 ; tourner ↺ de 90",
+        "misconception": "12 est le nombre de blocs, pas le nombre de fois où la séquence de 4 blocs revient : ce script trace 12 marches."
+      },
+      {
+        "key": "b",
+        "text": "Répéter 3 fois : avancer de 40 ; tourner ↻ de 90 ; avancer de 10",
+        "misconception": "La séquence oublie le dernier virage : dès le deuxième tour, le lutin part vers le bas au lieu d'aller vers la droite."
+      },
+      {
+        "key": "c",
+        "text": "Répéter 6 fois : avancer de 40 ; tourner ↻ de 90",
+        "misconception": "Les deux virages ne vont pas du même côté et les deux longueurs sont différentes : la séquence qui revient a 4 blocs, pas 2."
+      },
+      {
+        "key": "d",
+        "text": "Répéter 3 fois : avancer de 40 ; tourner ↻ de 90 ; avancer de 10 ; tourner ↺ de 90",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On cherche la séquence qui revient : « avancer de 40 pas, tourner ↻ de 90 degrés, avancer de 10 pas, tourner ↺ de 90 degrés ».",
+      "Après le stylo, il y a 12 blocs, et la séquence en a 4 : elle est écrite 12 ÷ 4 = 3 fois de suite.",
+      "Le script **d** répète 3 fois ces 4 blocs, dans le même ordre : il trace le même escalier."
+    ],
+    "hint": "Cherche le groupe de blocs qui revient à l'identique, puis compte combien de fois il revient.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Répéter à la main une séquence d'instructions pour accomplir une tâche imposée »"
+  },
+  {
+    "id": "EX-Q003-D-03",
+    "skill_id": "Q003",
+    "level": "decouverte",
+    "type": "ordre",
+    "statement": "Le lutin trace cet escalier en répétant 3 fois une séquence de quatre blocs, un carreau valant 10 pas. Remets les blocs de la séquence dans l'ordre.",
+    "image": "figures/EX-Q003-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "tourner ↻ de 90 degrés (à droite)"
+      },
+      {
+        "key": "b",
+        "text": "avancer de 10 pas"
+      },
+      {
+        "key": "c",
+        "text": "tourner ↺ de 90 degrés (à gauche)"
+      },
+      {
+        "key": "d",
+        "text": "avancer de 30 pas"
+      }
+    ],
+    "answer": {
+      "value": "d,c,b,a"
+    },
+    "solution_steps": [
+      "Le lutin regarde vers la droite. Chaque marche commence par un trait de 3 carreaux vers la droite : « avancer de 30 pas ».",
+      "Pour monter, il tourne à sa gauche (il regarde vers la droite) : « tourner ↺ de 90 degrés » (à gauche), puis « avancer de 10 pas ».",
+      "Pour la marche suivante, il doit regarder de nouveau vers la droite : « tourner ↻ de 90 degrés » (à droite). L'ordre est d, c, b, a.",
+      "Erreur à éviter : oublier le dernier virage. Sans lui, le lutin continuerait à monter au deuxième tour."
+    ],
+    "hint": "Décris une seule marche, de son début jusqu'au début de la suivante.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Répéter à la main une séquence d'instructions pour accomplir une tâche imposée »"
+  },
+  {
+    "id": "EX-Q003-D-04",
+    "skill_id": "Q003",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : à la fin de ce script, le lutin est revenu à son point de départ.",
+    "image": "figures/EX-Q003-D-04",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Premier tour : le lutin avance de 50 pas vers la droite, puis fait demi-tour.",
+      "Deuxième tour : il revient de 50 pas jusqu'à son point de départ, puis fait demi-tour.",
+      "Troisième tour : il repart de 50 pas vers la droite. À la fin, il est à 50 pas de son départ : l'affirmation est **fausse**.",
+      "Erreur à éviter : croire qu'un aller-retour répété ramène au départ. Ici, le nombre de tours est impair : le lutin finit à l'autre bout."
+    ],
+    "hint": "Déroule la boucle tour par tour, en notant où est le lutin à la fin de chaque tour.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Répéter à la main une séquence d'instructions pour accomplir une tâche imposée »"
+  },
+  {
+    "id": "EX-Q003-E-01",
+    "skill_id": "Q003",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le lutin trace une croix avec ce script. Combien de pas parcourt-il en tout ?",
+    "image": "figures/EX-Q003-E-01",
+    "answer": {
+      "value": 240,
+      "unit": "pas",
+      "accepted": [
+        "240 pas"
+      ]
+    },
+    "solution_steps": [
+      "Un tour de boucle : le lutin avance de 30 pas, fait demi-tour et avance de 60 pas. Il repasse par le centre et trace l'autre moitié de la barre.",
+      "Il refait demi-tour, revient de 30 pas au centre, puis tourne d'un quart de tour à droite pour la barre suivante. Un tour fait parcourir 30 + 60 + 30 = 120 pas.",
+      "En 2 tours : 2 × 120 = **240 pas**.",
+      "Erreur à éviter : compter seulement la longueur des branches (4 × 30 = 120). Le lutin repasse sur chaque branche pour revenir au centre."
+    ],
+    "hint": "Combien de pas le lutin fait-il pendant un seul tour de boucle ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Répéter à la main une séquence d'instructions pour accomplir une tâche imposée »"
+  },
+  {
+    "id": "EX-Q003-E-02",
+    "skill_id": "Q003",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Un carreau vaut 10 pas. Le lutin trace ce peigne en répétant la séquence « tourner à gauche de 90 degrés ; avancer de 20 pas ; tourner à droite de 180 degrés ; avancer de 20 pas ; tourner à gauche de 90 degrés ; avancer de 10 pas ». Combien de fois la répète-t-il ?",
+    "image": "figures/EX-Q003-E-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "12 fois",
+        "misconception": "12 compte une montée et une descente par dent. Mais elles se tracent sur le même trait, dans le même passage de la séquence : un passage trace une seule dent."
+      },
+      {
+        "key": "b",
+        "text": "6 fois",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "36 fois",
+        "misconception": "36 est le nombre de blocs exécutés : chaque passage de la séquence en exécute 6."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Un passage de la séquence : le lutin monte de 2 carreaux, fait demi-tour, redescend sur le même trait, puis avance d'un carreau vers la droite. Il trace une dent.",
+      "On compte les dents du peigne : il y en a 6.",
+      "Le lutin répète donc la séquence **6 fois**."
+    ],
+    "hint": "Repère le dessin tracé par un seul passage de la séquence, puis compte combien de fois il revient.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Répéter à la main une séquence d'instructions pour accomplir une tâche imposée »"
+  },
+  {
+    "id": "EX-Q003-E-03",
+    "skill_id": "Q003",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Le lutin regarde vers le bas, un carreau vaut 10 pas. Il exécute « répéter 3 fois : avancer de 30 pas ; tourner à gauche de 90 degrés ; avancer de 10 pas ; tourner à gauche de 90 degrés ; avancer de 30 pas ; tourner à droite de 90 degrés ; avancer de 10 pas ; tourner à droite de 90 degrés ». Sur quelle case arrive-t-il ?",
+    "image": "figures/EX-Q003-E-03",
+    "answer": {
+      "value": "S",
+      "accepted": [
+        "la lettre S",
+        "lettre S",
+        "la case S",
+        "case S",
+        "sur la lettre S",
+        "sur la case S",
+        "sur S",
+        "le S",
+        "sur le S"
+      ]
+    },
+    "solution_steps": [
+      "Un tour de boucle : le lutin descend de 3 carreaux, tourne à gauche (il regarde vers le bas, et sa gauche est la droite de l'écran) et avance d'un carreau vers la droite.",
+      "Il tourne à gauche (il regarde vers le haut), remonte de 3 carreaux, tourne à droite, avance d'un carreau vers la droite, puis tourne à droite : il regarde de nouveau vers le bas.",
+      "Chaque tour le déplace de 2 carreaux vers la droite et le ramène à la hauteur de son départ. En 3 tours : 6 carreaux vers la droite, sur la case **S**.",
+      "Erreur à éviter : échanger la droite et la gauche du lutin, qui regarde vers le bas et te fait face. En inversant chaque virage, il partirait vers la gauche et finirait sur la case R."
+    ],
+    "hint": "Fais le premier tour de boucle avec ton doigt, puis répète le même déplacement.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Répéter à la main une séquence d'instructions pour accomplir une tâche imposée »"
+  },
+  {
+    "id": "EX-Q003-E-04",
+    "skill_id": "Q003",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : si l'on remplace « répéter 6 fois » par « répéter 3 fois » et que l'on écrit la séquence deux fois de suite dans la boucle, le lutin trace le même dessin.",
+    "image": "figures/EX-Q003-E-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Avec « répéter 6 fois », le lutin exécute la séquence de 8 blocs 6 fois de suite.",
+      "Avec la séquence écrite deux fois dans la boucle, chaque tour l'exécute 2 fois ; en 3 tours, cela fait 2 × 3 = 6 fois, dans le même ordre.",
+      "Le lutin exécute exactement la même suite de blocs : il trace le même dessin. L'affirmation est **vraie**."
+    ],
+    "hint": "Compte combien de fois la séquence est exécutée dans chaque cas.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Répéter à la main une séquence d'instructions pour accomplir une tâche imposée »"
+  },
+  {
+    "id": "EX-Q003-M-01",
+    "skill_id": "Q003",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le lutin trace un pointillé avec ce script. Quelle longueur de trait a-t-il tracée en tout, en pas ?",
+    "image": "figures/EX-Q003-M-01",
+    "answer": {
+      "value": 150,
+      "unit": "pas",
+      "accepted": [
+        "150 pas"
+      ]
+    },
+    "solution_steps": [
+      "Un tour de boucle : le lutin pose le stylo, avance de 30 pas en traçant, lève le stylo et avance de 10 pas sans tracer.",
+      "Chaque tour trace donc un trait de 30 pas.",
+      "En 5 tours : 5 × 30 = **150 pas** de trait.",
+      "Erreur à éviter : compter les 10 pas faits stylo levé (5 × 40 = 200). Le lutin les parcourt sans tracer."
+    ],
+    "hint": "Pendant un tour de boucle, quelle partie du trajet est faite stylo baissé ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Répéter à la main une séquence d'instructions pour accomplir une tâche imposée »"
+  },
+  {
+    "id": "EX-Q003-M-02",
+    "skill_id": "Q003",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Cette frise de créneaux est tracée par un script avec un bloc « répéter » (un carreau vaut 10 pas ; nombres en pas et en degrés). Lequel ?",
+    "image": "figures/EX-Q003-M-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Répéter 3 fois : tourner à gauche de 90 ; avancer de 20 ; tourner à droite de 90 ; avancer de 10 ; tourner à droite de 90 ; avancer de 20 ; tourner à gauche de 90 ; avancer de 10",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Répéter 3 fois : tourner à gauche de 90 ; avancer de 20 ; tourner à droite de 90 ; avancer de 10 ; tourner à droite de 90 ; avancer de 20 ; avancer de 10",
+        "misconception": "La séquence oublie un virage : après la descente, le lutin continue vers le bas au lieu de repartir vers la droite."
+      },
+      {
+        "key": "c",
+        "text": "Répéter 4 fois : tourner à gauche de 90 ; avancer de 20 ; tourner à droite de 90 ; avancer de 10 ; tourner à droite de 90 ; avancer de 20 ; tourner à gauche de 90 ; avancer de 10",
+        "misconception": "Ce script fait un tour de trop : il trace 4 créneaux, la frise n'en a que 3."
+      },
+      {
+        "key": "d",
+        "text": "Répéter 3 fois : avancer de 10 ; tourner à gauche de 90 ; avancer de 20 ; tourner à droite de 90 ; avancer de 10 ; tourner à droite de 90 ; avancer de 20 ; tourner à gauche de 90",
+        "misconception": "Cette séquence commence par le trait vers la droite : le dessin commencerait par un trait plat, alors que la frise commence par une montée."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La frise commence par une montée de 2 carreaux : le lutin, qui regarde vers la droite, tourne à gauche et avance de 20 pas.",
+      "Puis il tourne à droite et avance de 10 pas, tourne à droite et redescend de 20 pas, tourne à gauche pour regarder vers la droite et avance de 10 pas. C'est un créneau.",
+      "La frise a 3 créneaux : « répéter 3 fois ». C'est le script **a**."
+    ],
+    "hint": "Décris un créneau bloc par bloc en partant du triangle, puis compte les créneaux.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Répéter à la main une séquence d'instructions pour accomplir une tâche imposée »"
+  },
+  {
+    "id": "EX-Q003-M-03",
+    "skill_id": "Q003",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Jeu : le lutin danse jusqu'à la ligne d'arrivée, tracée 160 pas à droite de son point de départ. Quel nombre faut-il écrire dans le bloc « répéter » pour qu'il s'arrête exactement sur la ligne ?",
+    "image": "figures/EX-Q003-M-03",
+    "answer": {
+      "value": 8,
+      "unit": "fois",
+      "accepted": [
+        "8 fois",
+        "huit",
+        "huit fois"
+      ]
+    },
+    "solution_steps": [
+      "Un tour de boucle : le lutin avance de 30 pas vers la ligne, fait demi-tour, avance de 10 pas en revenant, puis refait demi-tour pour regarder de nouveau vers la ligne.",
+      "À chaque tour, il se rapproche de la ligne de 30 − 10 = 20 pas.",
+      "Pour se rapprocher de 160 pas : 160 ÷ 20 = 8. Il faut écrire **8**. Au 8e tour, le lutin va jusqu'à 170 pas, puis revient de 10 pas : il s'arrête bien sur la ligne.",
+      "Erreur à éviter : diviser 160 par 40, les pas parcourus en un tour. Avec 4 tours, le lutin ne se rapproche que de 4 × 20 = 80 pas : il s'arrête loin de la ligne."
+    ],
+    "hint": "Cherche d'abord de combien de pas le lutin se rapproche de la ligne pendant un tour.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Répéter à la main une séquence d'instructions pour accomplir une tâche imposée »"
+  },
+  {
+    "id": "EX-Q003-M-04",
+    "skill_id": "Q003",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Ce script devait tracer une croix à quatre branches de 40 pas, partant toutes du point de départ. Il trace un carré. Quel changement corrige le script ?",
+    "image": "figures/EX-Q003-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Ligne 4 : répéter 2 fois",
+        "misconception": "Le nombre de tours n'est pas en cause : avec 2 tours, le lutin trace le même carré, et toujours aucune branche."
+      },
+      {
+        "key": "b",
+        "text": "Ligne 8 : tourner ↻ de 180 degrés",
+        "misconception": "Avec ce changement, le lutin trace bien une croix, mais son centre est au bout du premier trait, à 40 pas du point de départ : les branches ne partent pas du départ."
+      },
+      {
+        "key": "c",
+        "text": "Ligne 6 : tourner ↻ de 180 degrés",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Ligne 5 : avancer de 80 pas",
+        "misconception": "Le lutin trace alors un rectangle de 80 pas sur 40 : il tourne d'un quart de tour au lieu de faire demi-tour, et ne revient pas au départ après chaque trait."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Pour une branche, le lutin avance de 40 pas, fait demi-tour, revient au centre, puis tourne d'un quart de tour pour la branche suivante.",
+      "Ligne 6, il tourne de 90 degrés au lieu de faire demi-tour : il ne revient pas au centre, il trace le côté suivant d'un carré.",
+      "Avec « tourner ↻ de 180 degrés » à la ligne 6, chaque tour trace une branche et ramène le lutin au centre. Réponse **c**."
+    ],
+    "hint": "Que doit faire le lutin au bout d'une branche pour revenir au centre ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Répéter à la main une séquence d'instructions pour accomplir une tâche imposée »"
+  }
+]

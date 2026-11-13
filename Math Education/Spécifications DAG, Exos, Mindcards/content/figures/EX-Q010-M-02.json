@@ -1,0 +1,51 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "mes_blocs",
+      "texte": "définir compter (n)"
+     },
+     {
+      "cat": "controle",
+      "texte": "répéter (n) fois",
+      "corps": [
+       {
+        "cat": "variables",
+        "texte": "ajouter (n) à [total v]"
+       }
+      ]
+     }
+    ],
+    "titre": "Bloc compter"
+   },
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [total v] à (0)"
+     },
+     {
+      "cat": "mes_blocs",
+      "texte": "compter (3)"
+     },
+     {
+      "cat": "mes_blocs",
+      "texte": "compter ()"
+     },
+     {
+      "cat": "apparence",
+      "texte": "dire (total)"
+     }
+    ],
+    "titre": "Programme principal"
+   }
+  ]
+ }
+}
