@@ -303,12 +303,14 @@ def ecrire_super(sup: dict, racine: Path = CONTENT) -> None:
 def charger_sujets(racine: Path = CONTENT) -> list[dict]:
     """Sujets d'examen (A12) : `sujets/<examen>/<id>.json`, un par fichier,
     figures decrites dans le sujet lui-meme. Vide si le dossier n'existe pas.
-    Chaque sujet recoit `_fichier` (nom sans extension) pour le validateur."""
+    Chaque sujet recoit `_fichier` (nom sans extension) et `_dossier` (le
+    sous-dossier, egal a `examen`) pour le validateur."""
     dossier = Path(racine) / "sujets"
     liste = []
     for f in sorted(dossier.glob("*/*.json")):
         s = _lire(f)
         s["_fichier"] = f.stem
+        s["_dossier"] = f.parent.name
         liste.append(s)
     return liste
 
@@ -316,12 +318,12 @@ def charger_sujets(racine: Path = CONTENT) -> list[dict]:
 def sujets_avec_figures(sujets: list[dict]) -> list[dict]:
     """Copie des sujets prets a publier : chaque `images` "figures/<nom>" devient
     le SVG de la figure du sujet ; les champs de travail (`figures`, `format`,
-    `_fichier`) sont retires."""
+    `_fichier`, `_dossier`) sont retires."""
     import figures
     sortie = []
     for s in sujets:
         figs = s.get("figures") or {}
-        propre = {k: v for k, v in s.items() if k not in ("figures", "format", "format_version", "_fichier")}
+        propre = {k: v for k, v in s.items() if k not in ("figures", "format", "format_version", "_fichier", "_dossier")}
         propre["exercices"] = [
             {**ex, "images": [figures.rendre(figs[r[len("figures/"):]]) for r in ex.get("images") or []]}
             for ex in s.get("exercices") or []

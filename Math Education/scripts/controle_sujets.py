@@ -9,7 +9,9 @@ Appele par validate_content.py. Les regles :
     question = etapes + grille ;
   - etapes : cle unique dans le sujet, type connu, competence du DAG ou null
     avec une raison `hors_dag` sur la question, une seule bonne proposition ;
-  - figures : chaque `images` designe une figure du sujet, qui se dessine.
+  - figures : chaque `images` designe une figure du sujet, qui se dessine ;
+  - devoirs blancs (A11, migration 0046, decision du 13 novembre 2026) : voir
+    `_check_devoir`.
 """
 from __future__ import annotations
 
@@ -21,10 +23,16 @@ ID_SUJET = re.compile(r"^[A-Z0-9][A-Z0-9-]{3,59}$")
 CLE_ETAPE = re.compile(r"^[a-z0-9]{1,12}$")
 TYPES_ETAPE = {"numerique", "qcm", "texte", "vrai_faux", "ordre"}
 STATUTS = {"brouillon", "relu_agent", "relu_humain", "valide"}
+EXAMENS = ("dnb", "eam", "bac", "devoir")
+CURSUS = ["CP", "CE1", "CE2", "CM1", "CM2", "6e", "5e", "4e", "3e", "2nde", "1ere", "Terminale"]
+COLLEGE = ("6e", "5e", "4e", "3e")
 
 
 def check_sujets(dag: dict, sujets: list[dict], err, warn) -> None:
     skills = {s["id"] for s in dag["skills"]}
+    devoirs = [s for s in sujets if s.get("examen") == "devoir"]
+    if devoirs:
+        _check_devoirs(dag, devoirs, err, warn)
     vus: set[str] = set()
     for s in sujets:
         sid = s.get("id", "?")
@@ -37,8 +45,11 @@ def check_sujets(dag: dict, sujets: list[dict], err, warn) -> None:
         fichier = s.get("_fichier")
         if fichier and fichier != sid:
             err(f"{quoi} : le fichier s'appelle {fichier}.json")
-        if s.get("examen") not in ("dnb", "eam", "bac"):
-            err(f"{quoi} : examen « {s.get('examen')} » (dnb, eam ou bac)")
+        if s.get("examen") not in EXAMENS:
+            err(f"{quoi} : examen « {s.get('examen')} » (dnb, eam, bac ou devoir)")
+        dossier = s.get("_dossier")
+        if dossier and dossier != s.get("examen"):
+            err(f"{quoi} : range dans sujets/{dossier}/, attendu sujets/{s.get('examen')}/")
         if s.get("nature") not in ("officiel", "type"):
             err(f"{quoi} : nature « {s.get('nature')} » (officiel ou type)")
         if s.get("nature") == "officiel" and (s.get("source") or {}).get("statut_droits") != "accord":
@@ -122,3 +133,73 @@ def check_sujets(dag: dict, sujets: list[dict], err, warn) -> None:
                 err(f"{eq} : {ex.get('points')} points annonces, {somme_q} dans les questions")
         if total != s.get("total_points"):
             err(f"{quoi} : total {s.get('total_points')} annonce, {total} dans les exercices")
+
+
+def _competences(s: dict) -> list[list[str]]:
+    """Competences de chaque exercice d'un sujet (etapes, puis questions)."""
+    out = []
+    for ex in s.get("exercices") or []:
+        ids = []
+        for q in ex.get("questions") or []:
+            ids += [e["skill_id"] for e in q.get("etapes") or [] if e.get("skill_id")]
+            ids += [i for i in q.get("skill_ids") or [] if i]
+        out.append(ids)
+    return out
+
+
+def _check_devoirs(dag: dict, devoirs: list[dict], err, warn) -> None:
+    """Devoirs blancs (A11) : un par chapitre (classe, une a trois lettres de
+    domaine), sujet de college sur 20 points, 45 a 55 minutes, 3 ou 4
+    exercices. Chaque competence vient du chapitre et d'une classe qui n'est
+    pas apres celle du devoir ; chaque exercice en mele au moins deux (quand
+    le chapitre en a deux) ; le devoir couvre au moins min(4, n) competences
+    de la classe, n etant le nombre de competences du chapitre a cette classe.
+    """
+    par_id = {s["id"]: s for s in dag["skills"]}
+    lettres_dag = {s["domain"] for s in dag["skills"]}
+    vus: dict[tuple[str, str], str] = {}
+    for d in devoirs:
+        quoi = f"Devoir {d.get('id', '?')}"
+        classe = d.get("school_level")
+        serie = d.get("serie") or ""
+        if classe not in COLLEGE:
+            err(f"{quoi} : classe « {classe} » (6e, 5e, 4e ou 3e)")
+            continue
+        if not (1 <= len(serie) <= 3) or any(c not in lettres_dag for c in serie) or len(set(serie)) != len(serie):
+            err(f"{quoi} : chapitre « {serie} » (une a trois lettres de domaine du DAG, dans `serie`)")
+            continue
+        if d.get("nature") != "type":
+            err(f"{quoi} : nature « {d.get('nature')} » (un devoir est ecrit par Racine : type)")
+        if d.get("total_points") != 20:
+            err(f"{quoi} : {d.get('total_points')} points (un devoir est sur 20)")
+        if not isinstance(d.get("duree_min"), int) or not 45 <= d["duree_min"] <= 55:
+            err(f"{quoi} : {d.get('duree_min')} minutes (de 45 a 55)")
+        if d.get("parties") is not None:
+            err(f"{quoi} : un devoir n'a pas de parties")
+        n_ex = len(d.get("exercices") or [])
+        if not 3 <= n_ex <= 4:
+            err(f"{quoi} : {n_ex} exercice(s) (3 ou 4)")
+        cle = (classe, serie)
+        if cle in vus:
+            err(f"{quoi} : le chapitre {classe} {serie} a deja un devoir ({vus[cle]})")
+        vus[cle] = d.get("id", "?")
+
+        rang = CURSUS.index(classe)
+        du_chapitre = [s["id"] for s in dag["skills"] if s["domain"] in serie and s["school_level"] == classe]
+        vues: set[str] = set()
+        for i, ids in enumerate(_competences(d), start=1):
+            for sid in ids:
+                sk = par_id.get(sid)
+                if sk is None:
+                    continue  # deja signale par check_sujets
+                if sk["domain"] not in serie:
+                    err(f"{quoi}, exercice {i} : {sid} hors du chapitre {serie}")
+                elif sk["school_level"] in CURSUS and CURSUS.index(sk["school_level"]) > rang:
+                    err(f"{quoi}, exercice {i} : {sid} est de {sk['school_level']}, apres le devoir de {classe}")
+            if len(du_chapitre) >= 2 and len(set(ids)) < 2:
+                err(f"{quoi}, exercice {i} : une seule competence (un devoir en mele au moins deux par exercice)")
+            vues |= set(ids)
+        attendu = min(4, len(du_chapitre))
+        couvertes = len(vues & set(du_chapitre))
+        if couvertes < attendu:
+            err(f"{quoi} : {couvertes} competence(s) de {classe} du chapitre, au moins {attendu} attendue(s)")
