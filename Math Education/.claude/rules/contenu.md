@@ -21,7 +21,7 @@ paths:
 
 - notations contrôlées par classe (`<` et `>` libres dès le CP, 25/10/2026) : ×, ÷, virgule, %, ², ³, °, π, cos, sin, tan, vecteur, AB², ⩽ ⩾, et le vocabulaire des statistiques et probabilités (étape 10 ; « médiane » permise après K006 ou G053) ;
 - vocabulaire interdit selon la classe : « produit en croix », « formule » et « tableau de conversion » avant la 6e, « rapporteur » avant la 6e, [AB] seul avant la 6e ;
-- figure indispensable, et « peut-on répondre en regardant la figure sans la lire ? » ; le générateur refuse une figure qui trompe l'œil (angle codé droit qui ne l'est pas, angle presque droit, points presque alignés, longueurs codées égales qui ne le sont pas) ; l'angle cherché est dessiné à sa vraie mesure ;
+- figure indispensable, et « peut-on répondre en regardant la figure sans la lire ? » ; le générateur refuse une figure qui trompe l'œil (angle codé droit qui ne l'est pas, angle presque droit, points presque alignés, longueurs codées égales qui ne le sont pas) ; un angle que l'élève calcule n'est jamais dessiné à sa mesure (5° d'écart au moins, même type, même ordre, « la figure n'est pas à l'échelle »), un angle qu'il mesure au rapporteur l'est (décision du 12 novembre 2026) ;
 - un « vérifier » porte sur la figure, sans « car » ni « donc » ;
 - une lettre citée dans une proposition n'est jamais la pastille d'une autre ;
 - les étapes d'un corrigé n'utilisent que des opérations couvertes par les prérequis ;

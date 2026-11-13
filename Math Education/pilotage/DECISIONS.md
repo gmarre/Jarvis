@@ -277,4 +277,6 @@
 
 - 13/11/2026 (Gauthier), ordre de la suite d'A12 : d'abord les versions des sujets 2027 (D5 : 3 versions de plus de chaque sujet n° 03 à 10, pilote sur n° 03), puis la banque d'exercices tirés des annales 2018 à 2026. 0047 collée le même jour.
 
+- 13/11/2026 (CP), audit des angles des 14 sujets d'origine et des 29 devoirs : 9 figures où un angle calculé était dessiné à sa mesure (les 4 sujets 2018, 2027 n° 01, 02, 03, 06, 08) sont redessinées (6 à 7° d'écart). Les 7 figures où seule une longueur calculée se lisait (2027 n° 01 a7, 04, 06 ex2, 07, 09, 10, devoir DB-4E-G-01) **ne sont pas changées** : la décision du 11 novembre garde la géométrie à l'échelle en 3e. **Question pour Gauthier** : traiter aussi les longueurs calculées (figure « pas à l'échelle ») ? Copies prêtes dans `_travail/A12_variantes/audit_angles/`.
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
