@@ -35,6 +35,7 @@ import json
 import math
 import re
 import sys
+import unicodedata
 from fractions import Fraction
 from pathlib import Path
 
@@ -4373,6 +4374,685 @@ def _planisphere(p: dict) -> tuple[str, str]:
     return _svg(360, haut + hauteur + 26, corps, titre), titre
 
 
+# ---------------------------------------------------------------------------
+#  Programme Scratch (domaine Q « Programmation », A12)
+# ---------------------------------------------------------------------------
+
+# Couleurs de Scratch 3 : (remplissage, bordure). Le texte d'un bloc est blanc
+# s'il contraste d'au moins 4,5 avec le remplissage, noir sinon (comme le mode
+# contraste eleve de Scratch) ; avec ces remplissages, c'est toujours le noir.
+SCRATCH_CATEGORIES = {
+    "mouvement": ("#4C97FF", "#3373CC"),
+    "apparence": ("#9966FF", "#774DCB"),
+    "son": ("#CF63CF", "#BD42BD"),
+    "evenement": ("#FFBF00", "#CC9900"),
+    "controle": ("#FFAB19", "#CF8B17"),
+    "capteurs": ("#5CB1D6", "#2E8EB8"),
+    "operateurs": ("#59C059", "#389438"),
+    "variables": ("#FF8C1A", "#DB6E00"),
+    "listes": ("#FF661A", "#E64D00"),
+    "stylo": ("#0FBD8C", "#0B8E69"),
+    "mes_blocs": ("#FF6680", "#E64D6A"),
+}
+SCRATCH_CHAMP_TEXTE = "#575E75"   # texte des cases blanches (contraste 6,4 sur blanc)
+SCRATCH_LARGEUR_MAX = 340         # largeur du programme, marges exclues (360 px de telephone)
+SCRATCH_PROFONDEUR_MAX = 3        # blocs en C imbriques
+SCRATCH_BLOCS_MAX = 40
+
+# Geometrie (px) : police, hauteur mini d'un bloc, cases, mur du C, encoche.
+_SC_POLICE = 13
+_SC_H_BLOC = 32
+_SC_H_CHAMP = 20
+_SC_PAD = 8          # marge interieure gauche et droite d'un bloc
+_SC_ECART = 4        # entre deux elements d'une ligne
+_SC_MUR = 14         # mur gauche d'un bloc en C
+_SC_BOUCHE = 20      # bouche vide d'un bloc en C
+_SC_BAS = 18         # bras du bas d'un bloc en C
+_SC_SINON = 28       # bras du milieu (« sinon »)
+_SC_R = 4            # rayon des coins
+_SC_NX = 12          # debut de l'encoche (largeur 18, profondeur 4)
+_SC_CHAPEAU = 14     # bosse d'un chapeau
+_SC_MARGE = 8
+
+
+def _luminance(hexa: str) -> float:
+    def lin(c: float) -> float:
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (int(hexa[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+
+
+def _contraste(a: str, b: str) -> float:
+    """Rapport de contraste WCAG entre deux couleurs « #rrggbb »."""
+    la, lb = sorted((_luminance(a), _luminance(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def _scratch_texte_bloc(fond: str) -> str:
+    return "#FFFFFF" if _contraste("#FFFFFF", fond) >= 4.5 else "#000000"
+
+
+# Chasses de l'Helvetica (millièmes de corps) ; une lettre accentuee prend la
+# chasse de sa lettre de base, majoree de 2 %. Mesure sous Chromium (Segoe UI) :
+# le texte reel fait 83 a 96 % de l'estimation ; Roboto, sur telephone, a des
+# chasses voisines de l'Helvetica (_travail/A12_scratch/figure/outils).
+_CHASSES = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+                    (667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833,
+                     722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611)))
+_CHASSES.update(zip("abcdefghijklmnopqrstuvwxyz",
+                    (556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833,
+                     556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500)))
+_CHASSES.update({c: 556 for c in "0123456789"})
+_CHASSES.update({" ": 278, "!": 278, '"': 355, "#": 556, "%": 889, "&": 667, "'": 191, "’": 222,
+                 "(": 333, ")": 333, "*": 389, "+": 584, ",": 278, "-": 333, ".": 278, "/": 278,
+                 ":": 278, ";": 278, "<": 584, "=": 584, ">": 584, "?": 556, "[": 278, "]": 278,
+                 "_": 556, "«": 556, "»": 556, "°": 400, "×": 584, "÷": 584, "−": 584, "…": 1000})
+
+
+def _largeur_police(t: str, taille: float) -> float:
+    total = 0
+    for c in t:
+        w = _CHASSES.get(c)
+        if w is None:
+            w = _CHASSES.get(unicodedata.normalize("NFD", c)[0], 600)
+        total += w
+    return total * taille / 1000 * 1.02
+
+
+# --- Lecture du texte d'un bloc -------------------------------------------
+
+_SC_NOMBRE = re.compile(r"^[-−]?\d+(?:[.,]\d+)?$")
+_SC_COULEUR = re.compile(r"^#[0-9a-fA-F]{6}$")
+_SC_SURCHARGE = re.compile(r"\s*::\s*([a-z_]+)\s*$")
+
+
+def _scratch_analyser(s: str, ou: str) -> list:
+    """Texte d'un bloc -> noeuds : ("texte", t), ("icone", "drapeau"|"droite"|"gauche"),
+    ("rond", [noeuds]), ("hexa", [noeuds]), ("carre", t, menu), ("couleur", "#rrggbb").
+
+    « < » et « > » entoures d'espaces sont des comparaisons ecrites, pas des
+    bords d'hexagone : <(x) > (3)> est un hexagone contenant (x), « > » et (3)."""
+
+    def litteral(i: int) -> bool:
+        return 0 < i < len(s) - 1 and s[i - 1] == " " and s[i + 1] == " "
+
+    def suite(i: int, fin: str | None, prof: int):
+        if prof > 3:
+            raise FigureInvalide(f"{ou} : champs imbriques sur plus de 3 niveaux")
+        noeuds, tampon = [], []
+
+        def vider():
+            t = "".join(tampon)
+            tampon.clear()
+            for morceau in re.split(r"([↻↺])", t):
+                m = morceau.strip()
+                if m == "↻":
+                    noeuds.append(("icone", "droite"))
+                elif m == "↺":
+                    noeuds.append(("icone", "gauche"))
+                elif m:
+                    noeuds.append(("texte", m))
+
+        while i < len(s):
+            c = s[i]
+            if c == "(" or (c == "<" and not litteral(i)):
+                vider()
+                enfants, i = suite(i + 1, ")" if c == "(" else ">", prof + 1)
+                noeuds.append(("rond" if c == "(" else "hexa", enfants))
+                continue
+            if c == "[":
+                j = s.find("]", i + 1)
+                if j < 0 or "[" in s[i + 1:j]:
+                    raise FigureInvalide(f"{ou} : « [ » non ferme")
+                vider()
+                noeuds.append(_scratch_carre(s[i + 1:j].strip()))
+                i = j + 1
+                continue
+            if c in ")]" or (c == ">" and not litteral(i)):
+                if c == fin:
+                    vider()
+                    return noeuds, i + 1
+                raise FigureInvalide(f"{ou} : « {c} » sans ouverture correspondante")
+            tampon.append(c)
+            i += 1
+        if fin:
+            raise FigureInvalide(f"{ou} : « {'(' if fin == ')' else '<'} » non ferme")
+        vider()
+        return noeuds, i
+
+    return suite(0, None, 0)[0]
+
+
+def _scratch_carre(t: str) -> tuple:
+    if t == "drapeau":
+        return ("icone", "drapeau")
+    if _SC_COULEUR.match(t):
+        return ("couleur", t.lower())
+    if t.endswith("▾"):
+        return ("carre", t[:-1].rstrip(), True)
+    if t.endswith(" v"):
+        return ("carre", t[:-2].rstrip(), True)
+    return ("carre", t, False)
+
+
+def _scratch_surcharge(enfants: list, ou: str):
+    """Retire un « :: categorie » final : (enfants, categorie ou None)."""
+    if enfants and enfants[-1][0] == "texte":
+        m = _SC_SURCHARGE.search(enfants[-1][1])
+        if m:
+            cat = m.group(1)
+            if cat not in SCRATCH_CATEGORIES:
+                raise FigureInvalide(f"{ou} : categorie « {cat} » inconnue")
+            reste = enfants[-1][1][:m.start()].strip()
+            return enfants[:-1] + ([("texte", reste)] if reste else []), cat
+    return enfants, None
+
+
+def _scratch_mots(enfants: list) -> str:
+    return " ".join(n[1] for n in enfants if n[0] == "texte").strip()
+
+
+_SC_OPERATEURS = {"+", "-", "−", "*", "×", "/", "÷", "mod", "=", "<", ">", "et", "ou", "non",
+                  "aléatoire", "arrondi", "regroupe", "lettre", "contient", "longueur"}
+_SC_REPORTEURS = (("mouvement", ("abscisse x", "ordonnée y")),
+                  ("apparence", ("numéro de costume", "nom de costume", "arrière-plan")),
+                  ("capteurs", ("réponse", "chronomètre", "souris x", "souris y", "distance de")))
+
+
+def _scratch_cat_rond(enfants: list, ctx: dict) -> str:
+    """Categorie d'un reporteur rond, devinee a defaut de « :: categorie »."""
+    mots = _scratch_mots(enfants)
+    if any(n[0] not in ("texte", "icone") for n in enfants):
+        return "operateurs"
+    if any(m in _SC_OPERATEURS for m in mots.split()) and len(mots.split()) > 1:
+        return "operateurs"
+    if mots in ctx["parametres"]:
+        return "mes_blocs"
+    for cat, debuts in _SC_REPORTEURS:
+        if mots.lower().startswith(debuts):
+            return cat
+    return "variables"
+
+
+def _scratch_cat_hexa(enfants: list) -> str:
+    mots = _scratch_mots(enfants)
+    if "contient" in mots:
+        return "operateurs"
+    return "capteurs" if mots.endswith("?") else "operateurs"
+
+
+# --- Mesure et dessin des elements d'une ligne ------------------------------
+
+def _f(v: float) -> str:
+    return f"{v:.1f}".rstrip("0").rstrip(".")
+
+
+def _scratch_texte(x: float, yc: float, t: str, couleur: str) -> str:
+    return (f'<text x="{_f(x)}" y="{_f(yc + _SC_POLICE * 0.35)}" font-size="{_SC_POLICE}" '
+            f'fill="{couleur}">{_echapper(t)}</text>')
+
+
+def _scratch_icone(sorte: str, x: float, yc: float, couleur: str) -> str:
+    if sorte == "drapeau":
+        return (f'<path d="M {_f(x + 2)} {_f(yc + 8)} V {_f(yc - 8)}" stroke="#45993D" stroke-width="2" '
+                f'stroke-linecap="round"/>'
+                f'<path d="M {_f(x + 3)} {_f(yc - 7)} c 3 -2 6 2 9 0 c 1.5 -1 3 -1 4 0 V {_f(yc + 1)} '
+                f'c -1.5 -1 -2.5 -1 -4 0 c -3 2 -6 -2 -9 0 Z" fill="#4CBF56" stroke="#45993D" '
+                f'stroke-width="1" stroke-linejoin="round"/>')
+    # Fleche en arc de cercle : ↻ (droite, sens des aiguilles d'une montre) ou ↺.
+    cx, r = x + 7, 5.0
+    sens = 1 if sorte == "droite" else -1
+    a0, a1 = math.radians(120), math.radians(400)
+
+    def point(a, d=0.0, n=0.0):
+        px = cx + r * math.cos(a) - d * math.sin(a) + n * math.cos(a)
+        py = yc + r * math.sin(a) + d * math.cos(a) + n * math.sin(a)
+        return (cx + sens * (px - cx), py)
+
+    p0, p1 = point(a0), point(a1)
+    pointe, b1, b2 = point(a1, 3.5), point(a1, -1, 3), point(a1, -1, -3)
+    return (f'<path d="M {_f(p0[0])} {_f(p0[1])} A {_f(r)} {_f(r)} 0 1 {1 if sens == 1 else 0} '
+            f'{_f(p1[0])} {_f(p1[1])}" fill="none" stroke="{couleur}" stroke-width="1.8"/>'
+            f'<path d="M {_f(pointe[0])} {_f(pointe[1])} L {_f(b1[0])} {_f(b1[1])} L {_f(b2[0])} {_f(b2[1])} Z" '
+            f'fill="{couleur}"/>')
+
+
+def _scratch_suite(noeuds: list, hote: str, couleur: str, ctx: dict):
+    """Elements cote a cote : (largeur, hauteur, dessin(x, yc) -> [svg])."""
+    mesures = [_scratch_mesurer(n, hote, couleur, ctx) for n in noeuds]
+    w = sum(m[0] for m in mesures) + _SC_ECART * max(0, len(mesures) - 1)
+    h = max((m[1] for m in mesures), default=0)
+
+    def dessin(x, yc):
+        sortie = []
+        for m in mesures:
+            sortie += m[2](x, yc)
+            x += m[0] + _SC_ECART
+        return sortie
+    return w, h, dessin
+
+
+def _scratch_mesurer(n: tuple, hote: str, couleur: str, ctx: dict):
+    bord_hote = SCRATCH_CATEGORIES[hote][1]
+    sorte = n[0]
+    if sorte == "texte":
+        return _largeur_police(n[1], _SC_POLICE), 14, lambda x, yc: [_scratch_texte(x, yc, n[1], couleur)]
+    if sorte == "icone":
+        w = 17 if n[1] == "drapeau" else 14
+        return w, 18, lambda x, yc: [_scratch_icone(n[1], x, yc, couleur)]
+    if sorte == "couleur":
+        def d_couleur(x, yc):
+            return [f'<rect x="{_f(x)}" y="{_f(yc - 10)}" width="30" height="20" rx="3" fill="#FFFFFF" '
+                    f'stroke="{bord_hote}"/><rect x="{_f(x + 3)}" y="{_f(yc - 7)}" width="24" height="14" '
+                    f'rx="2" fill="{n[1]}"/>']
+        return 30, _SC_H_CHAMP, d_couleur
+    if sorte == "carre":
+        tw = _largeur_police(n[1], _SC_POLICE)
+        w = max(22, tw + 12) + (12 if n[2] else 0)
+
+        def d_carre(x, yc):
+            s = [f'<rect x="{_f(x)}" y="{_f(yc - 10)}" width="{_f(w)}" height="20" rx="3" fill="#FFFFFF" '
+                 f'stroke="{bord_hote}"/>', _scratch_texte(x + 6, yc, n[1], SCRATCH_CHAMP_TEXTE)]
+            if n[2]:
+                s.append(f'<path d="M {_f(x + w - 13)} {_f(yc - 2)} l 4 4 l 4 -4" fill="none" '
+                         f'stroke="{SCRATCH_CHAMP_TEXTE}" stroke-width="1.5" stroke-linecap="round"/>')
+            return s
+        return w, _SC_H_CHAMP, d_carre
+
+    enfants, cat = _scratch_surcharge(n[1], ctx["ou"])
+    compose = any(e[0] not in ("texte", "icone") for e in enfants)
+    if sorte == "rond":
+        mots = _scratch_mots(enfants)
+        if not compose and cat is None and (not enfants or _SC_NOMBRE.match(mots)):
+            fond, bord, txt = "#FFFFFF", bord_hote, SCRATCH_CHAMP_TEXTE      # case a remplir
+        else:
+            cat = cat or _scratch_cat_rond(enfants, ctx)
+            fond, bord = SCRATCH_CATEGORIES[cat]
+            txt = _scratch_texte_bloc(fond)
+        iw, ih, idessin = _scratch_suite(enfants, cat or hote, txt, ctx)
+        h = _SC_H_CHAMP if not compose else ih + 6
+        pg = 6 if not enfants or enfants[0][0] != "rond" and enfants[0][0] != "hexa" else 4
+        pd = 6 if not enfants or enfants[-1][0] != "rond" and enfants[-1][0] != "hexa" else 4
+        w = max(24, iw + pg + pd)
+
+        def d_rond(x, yc):
+            return ([f'<rect x="{_f(x)}" y="{_f(yc - h / 2)}" width="{_f(w)}" height="{_f(h)}" rx="{_f(h / 2)}" '
+                     f'fill="{fond}" stroke="{bord}"/>'] + idessin(x + (w - iw) / 2 if not compose else x + pg, yc))
+        return w, h, d_rond
+
+    # hexagone (booleen)
+    if not enfants:
+        def d_vide(x, yc):
+            return [_scratch_hexagone(x, yc, 34, _SC_H_CHAMP, bord_hote, bord_hote)]
+        return 34, _SC_H_CHAMP, d_vide
+    cat = cat or _scratch_cat_hexa(enfants)
+    fond, bord = SCRATCH_CATEGORIES[cat]
+    txt = _scratch_texte_bloc(fond)
+    iw, ih, idessin = _scratch_suite(enfants, cat, txt, ctx)
+    h = max(_SC_H_CHAMP, ih + 6)
+    pg = h / 2 + 3 if enfants[0][0] in ("texte", "icone") else 7
+    pd = h / 2 + 3 if enfants[-1][0] in ("texte", "icone") else 7
+    w = iw + pg + pd
+
+    def d_hexa(x, yc):
+        return [_scratch_hexagone(x, yc, w, h, fond, bord)] + idessin(x + pg, yc)
+    return w, h, d_hexa
+
+
+def _scratch_hexagone(x, yc, w, h, fond, bord) -> str:
+    m = h / 2
+    pts = [(x, yc), (x + m, yc - m), (x + w - m, yc - m), (x + w, yc), (x + w - m, yc + m), (x + m, yc + m)]
+    return (f'<polygon points="{" ".join(f"{_f(a)},{_f(b)}" for a, b in pts)}" fill="{fond}" '
+            f'stroke="{bord}" stroke-linejoin="round"/>')
+
+
+# --- Formes des blocs -------------------------------------------------------
+
+def _sc_haut(x: float, y: float, w: float) -> str:
+    """Bord du haut avec l'encoche, coin gauche compris, jusqu'au coin droit."""
+    R = _SC_R
+    return (f"M {_f(x)} {_f(y + R)} a {R} {R} 0 0 1 {R} {-R} H {_f(x + _SC_NX)} l 4 4 h 10 l 4 -4 "
+            f"H {_f(x + w - R)} a {R} {R} 0 0 1 {R} {R} ")
+
+
+def _sc_bas(x: float, y: float, fin: bool) -> str:
+    """De la droite du bord du bas jusqu'au depart : ergot (sauf bloc de fin), coin, retour."""
+    R = _SC_R
+    ergot = "" if fin else f"H {_f(x + _SC_NX + 18)} l -4 4 h -10 l -4 -4 "
+    return f"a {R} {R} 0 0 1 {-R} {R} {ergot}H {_f(x + R)} a {R} {R} 0 0 1 {-R} {-R} Z"
+
+
+def _sc_chemin(d: str, cat: str) -> str:
+    fond, bord = SCRATCH_CATEGORIES[cat]
+    return f'<path d="{d}" fill="{fond}" stroke="{bord}" stroke-width="1" stroke-linejoin="round"/>'
+
+
+# --- Lecture et controle des blocs ------------------------------------------
+
+_SC_CLES_BLOC = {"cat", "texte", "corps", "sinon", "forme"}
+
+
+def _scratch_lire(blocs, prof: int, tete: bool, ctx: dict, ou: str) -> list:
+    if not isinstance(blocs, list):
+        raise FigureInvalide(f"{ou} : liste de blocs attendue")
+    lus, fin_vue = [], None
+    for k, b in enumerate(blocs):
+        ctx["nb"] += 1
+        if ctx["nb"] > SCRATCH_BLOCS_MAX:
+            raise FigureInvalide(f"programme : {SCRATCH_BLOCS_MAX} blocs au plus")
+        if not isinstance(b, dict):
+            raise FigureInvalide(f"{ou}, bloc {k + 1} : objet attendu")
+        inconnues = set(b) - _SC_CLES_BLOC
+        if inconnues:
+            raise FigureInvalide(f"{ou}, bloc {k + 1} : cle(s) inconnue(s) {', '.join(sorted(inconnues))}")
+        texte = b.get("texte")
+        if not isinstance(texte, str) or not 1 <= len(texte.strip()) <= 80:
+            raise FigureInvalide(f"{ou}, bloc {k + 1} : texte de 1 a 80 caracteres attendu")
+        ici = f"{ou}, bloc « {texte} »"
+        cat = b.get("cat")
+        if cat not in SCRATCH_CATEGORIES:
+            raise FigureInvalide(f"{ici} : categorie « {cat} » inconnue ; categories : "
+                                 f"{', '.join(SCRATCH_CATEGORIES)}")
+        forme = b.get("forme")
+        if forme not in (None, "chapeau", "pile", "fin"):
+            raise FigureInvalide(f"{ici} : forme \"chapeau\", \"pile\" ou \"fin\"")
+        if fin_vue is not None:
+            raise FigureInvalide(f"{ici} : aucun bloc ne peut suivre « {fin_vue} » (bloc de fin)")
+        t = texte.strip().lower()
+        en_tete = tete and k == 0
+        definir = t.startswith("définir ")
+        chapeau = forme == "chapeau" or (forme is None and (
+            t.startswith("quand ") or definir or (en_tete and cat == "evenement")))
+        if chapeau and not en_tete:
+            raise FigureInvalide(f"{ici} : un chapeau ne se place qu'en tete d'un script")
+        if "sinon" in b and "corps" not in b:
+            raise FigureInvalide(f"{ici} : « sinon » sans « corps »")
+        bloc = {"cat": cat, "texte": texte.strip(), "noeuds": _scratch_analyser(texte.strip(), ici)}
+        if chapeau:
+            if "corps" in b:
+                raise FigureInvalide(f"{ici} : un chapeau n'a pas de corps")
+            bloc["forme"] = "definir" if definir else "chapeau"
+        elif "corps" in b:
+            if prof + 1 > SCRATCH_PROFONDEUR_MAX:
+                raise FigureInvalide(f"{ici} : plus de {SCRATCH_PROFONDEUR_MAX} blocs en C imbriques")
+            bloc["forme"] = "c"
+            bloc["fin"] = forme == "fin" or (forme is None and "indéfiniment" in t)
+            bloc["corps"] = _scratch_lire(b["corps"], prof + 1, False, ctx, ici)
+            if "sinon" in b:
+                bloc["sinon"] = _scratch_lire(b["sinon"], prof + 1, False, ctx, ici + ", sinon")
+        else:
+            if forme is None and re.match(r"(si |répéter|pour )", t):
+                raise FigureInvalide(f"{ici} : bloc en C sans « corps » (\"corps\": [] pour une bouche vide)")
+            bloc["forme"] = "pile"
+            bloc["fin"] = forme == "fin" or (forme is None and (
+                (t.startswith("stop ") and "autres" not in t) or t.startswith("supprimer ce clone")))
+        if bloc.get("fin"):
+            fin_vue = texte.strip()
+        lus.append(bloc)
+    return lus
+
+
+def _scratch_parametres(noeuds: list) -> set:
+    """Noms des parametres d'un « définir » : ses reporteurs ronds simples."""
+    return {_scratch_mots(n[1]) for n in noeuds
+            if n[0] == "rond" and n[1] and not _SC_NOMBRE.match(_scratch_mots(n[1]))}
+
+
+# --- Mise en page des blocs -------------------------------------------------
+
+def _scratch_pile(blocs: list, x: float, y: float, ctx: dict) -> float:
+    y0 = y
+    for b in blocs:
+        y += _scratch_bloc(b, x, y, ctx)
+    return y - y0
+
+
+def _scratch_bloc(b: dict, x: float, y: float, ctx: dict) -> float:
+    cat, R = b["cat"], _SC_R
+    txt = _scratch_texte_bloc(SCRATCH_CATEGORIES[cat][0])
+    lw, lh, ldessin = _scratch_suite(b["noeuds"], cat, txt, ctx)
+    hl = max(_SC_H_BLOC, lh + 10)
+    corps = ctx["corps"]
+    forme = b["forme"]
+    if forme in ("chapeau", "definir"):
+        bosse = _SC_CHAPEAU if forme == "chapeau" else 6
+        w = max(lw + 2 * _SC_PAD, 100 if forme == "chapeau" else 70)
+        h = bosse + hl
+        if forme == "chapeau":
+            k = bosse / 0.75
+            d = (f"M {_f(x)} {_f(y + bosse)} c 20 {_f(-k)} 60 {_f(-k)} 80 0 H {_f(x + w - R)} "
+                 f"a {R} {R} 0 0 1 {R} {R} ")
+        else:
+            Rd = 14
+            d = (f"M {_f(x)} {_f(y + Rd)} a {Rd} {Rd} 0 0 1 {Rd} {-Rd} H {_f(x + w - Rd)} "
+                 f"a {Rd} {Rd} 0 0 1 {Rd} {Rd} ")
+        d += f"V {_f(y + h - R)} " + _sc_bas(x, y + h, False)
+        corps.append(_sc_chemin(d, cat))
+        _scratch_ligne(b, x, w, y + bosse + hl / 2, ldessin, ctx)
+        return h
+    if forme == "pile":
+        w = max(lw + 2 * _SC_PAD, 46)
+        corps.append(_sc_chemin(_sc_haut(x, y, w) + f"V {_f(y + hl - R)} " + _sc_bas(x, y + hl, b["fin"]), cat))
+        _scratch_ligne(b, x, w, y + hl / 2, ldessin, ctx)
+        return hl
+
+    # bloc en C : le chemin passe sous les blocs interieurs, on le place d'abord
+    w = max(lw + 2 * _SC_PAD, 80)
+    rang = len(corps)
+    corps.append("")
+    _scratch_ligne(b, x, w, y + hl / 2, ldessin, ctx)
+    xi = x + _SC_MUR
+    d = _sc_haut(x, y, w)
+    y1 = y + hl
+    bouches = [b["corps"]] + ([b["sinon"]] if "sinon" in b else [])
+    for i, interieur in enumerate(bouches):
+        if i == 1:
+            corps.append(_scratch_texte(x + _SC_PAD, y1 + _SC_SINON / 2, "sinon", txt))
+            y1 += _SC_SINON
+        hi = max(_SC_BOUCHE, _scratch_pile(interieur, xi, y1, ctx))
+        y2 = y1 + hi
+        d += (f"V {_f(y1 - R)} a {R} {R} 0 0 1 {-R} {R} H {_f(xi + _SC_NX + 18)} l -4 4 h -10 l -4 -4 "
+              f"H {_f(xi + R)} a {R} {R} 0 0 0 {-R} {R} V {_f(y2 - R)} a {R} {R} 0 0 0 {R} {R} "
+              f"H {_f(xi + _SC_NX)} l 4 4 h 10 l 4 -4 H {_f(x + w - R)} a {R} {R} 0 0 1 {R} {R} ")
+        y1 = y2
+    fin_y = y1 + _SC_BAS
+    d += f"V {_f(fin_y - R)} " + _sc_bas(x, fin_y, b["fin"])
+    corps[rang] = _sc_chemin(d, cat)
+    ctx["droite"] = max(ctx["droite"], x + w)
+    return fin_y - y
+
+
+def _scratch_ligne(b: dict, x: float, w: float, yc: float, ldessin, ctx: dict) -> None:
+    ctx["corps"].extend(ldessin(x + _SC_PAD, yc))
+    ctx["numero"] += 1
+    ctx["numeros"].append((ctx["numero"], yc, ctx["gouttiere_x"]))
+    if x + w > ctx["droite"]:
+        ctx["droite"] = x + w
+    if x + w > ctx["plus_large"][0]:
+        ctx["plus_large"] = (x + w, b["texte"])
+
+
+# --- Texte alternatif -------------------------------------------------------
+
+_SC_NOMS_COULEURS = {"noir": (0, 0, 0), "blanc": (255, 255, 255), "gris": (128, 128, 128),
+                     "rouge": (230, 0, 0), "vert": (0, 160, 0), "bleu": (0, 70, 255),
+                     "jaune": (255, 220, 0), "orange": (255, 140, 0), "violet": (140, 40, 200),
+                     "rose": (255, 120, 190), "marron": (130, 70, 20), "bleu clair": (100, 200, 255)}
+
+
+def _nom_couleur(hexa: str) -> str:
+    r, g, b = (int(hexa[i:i + 2], 16) for i in (1, 3, 5))
+    return min(_SC_NOMS_COULEURS, key=lambda n: sum((u - v) ** 2 for u, v in zip(_SC_NOMS_COULEURS[n], (r, g, b))))
+
+
+def _scratch_dit(noeuds: list, dans_champ: bool = False) -> str:
+    morceaux = []
+    for n in noeuds:
+        if n[0] == "texte":
+            # « * » et « / » lus « astérisque » et « barre oblique » : on ecrit × et ÷.
+            morceaux.append({"*": "×", "/": "÷"}.get(n[1], _SC_SURCHARGE.sub("", n[1])))
+        elif n[0] == "icone":
+            morceaux.append({"drapeau": "le drapeau vert", "droite": "à droite", "gauche": "à gauche"}[n[1]])
+        elif n[0] == "carre":
+            morceaux.append(n[1] or "…")
+        elif n[0] == "couleur":
+            morceaux.append(_nom_couleur(n[1]))
+        else:
+            t = _scratch_dit(n[1], True)
+            if not t:
+                t = "…"
+            elif dans_champ and any(e[0] in ("rond", "hexa") for e in n[1]):
+                t = f"({t})"
+            morceaux.append(t)
+    return " ".join(m for m in morceaux if m).strip()
+
+
+def _scratch_alt(scripts: list, titres: list, numeros: bool) -> str:
+    lignes, compteur = ["Programme Scratch."], [0]
+
+    def ajouter(texte: str, marge: int, numero: bool) -> None:
+        if numero:
+            compteur[0] += 1
+            if numeros:
+                texte = f"ligne {compteur[0]} : {texte}"
+        if not texte.endswith((":", "?", "!", ".", "…")):
+            texte += "."
+        lignes.append("  " * marge + texte)
+
+    def pile(blocs: list, marge: int) -> None:
+        for b in blocs:
+            dit = _scratch_dit(b["noeuds"])
+            if b["forme"] != "c":
+                ajouter(dit, marge, True)
+                continue
+            ajouter(dit + " :", marge, True)
+            pile(b["corps"], marge + 1)
+            if "sinon" in b:
+                ajouter("sinon :", marge, False)
+                pile(b["sinon"], marge + 1)
+            t = b["texte"].lower()
+            ajouter("fin de la boucle" if t.startswith(("répéter", "pour")) else
+                    "fin du si" if t.startswith("si ") else "fin du bloc", marge, False)
+
+    for i, (s, titre) in enumerate(zip(scripts, titres)):
+        if len(scripts) > 1 or titre:
+            lignes.append(f"{titre or f'Script {i + 1}'} :")
+        pile(s, 1 if (len(scripts) > 1 or titre) else 0)
+    return "\n".join(lignes)
+
+
+def _scratch(p: dict) -> tuple[str, str]:
+    """Programme Scratch 3 en blocs empiles (domaine Q « Programmation »).
+
+    params :
+      scripts      liste de 1 a 4 scripts : {"blocs": [...], "titre": "Lutin"
+                   (facultatif, 24 caracteres au plus, ecrit au-dessus)}
+      disposition  "colonne" (defaut : scripts l'un sous l'autre) ou "ligne"
+                   (cote a cote, si la largeur le permet)
+      numeros      true : numerote les blocs a gauche, de haut en bas, a la
+                   suite d'un script a l'autre (« quelle ligne modifier ? »)
+
+    Un bloc : {"cat": categorie, "texte": "avancer de (10) pas",
+               "corps": [blocs] (bloc en C), "sinon": [blocs] (deuxieme bouche),
+               "forme": "chapeau" | "pile" | "fin" (facultatif, force la forme)}
+      cat     mouvement, apparence, son, evenement, controle, capteurs,
+              operateurs, variables, listes, stylo, mes_blocs (couleurs de Scratch 3)
+      texte   champs ecrits comme dans scratchblocks :
+                (50)            case nombre (ovale blanc) ; (x) reporteur colore ;
+                                ((x) + (1)) reporteur operateur
+                [Bonjour]       case texte (rectangle blanc) ; [espace v] menu
+                <(x) > (3)>     booleen (hexagone) ; <> case booleenne vide ;
+                                « < » et « > » entoures d'espaces sont du texte
+                [drapeau]       drapeau vert ; [#ff0000] case couleur ;
+                ↻ ↺             fleches de rotation dessinees
+                (x :: variables) categorie forcee d'un reporteur ou d'un booleen
+              La categorie d'un reporteur est devinee : nombre -> case blanche ;
+              compose ou avec un operateur -> operateurs ; abscisse x, reponse...
+              -> leur categorie ; parametre d'un « définir » -> mes_blocs ;
+              sinon variables. Un booleen finissant par « ? » -> capteurs.
+
+    Formes : chapeau pour le premier bloc d'un script s'il est de categorie
+    evenement ou commence par « quand » ; chapeau arrondi pour « définir » ;
+    bloc en C si "corps" ; bloc de fin (rien dessous) pour « stop tout »,
+    « stop ce script », « supprimer ce clone », « répéter indéfiniment ».
+
+    Refus : categorie inconnue ; plus de 3 blocs en C imbriques ; chapeau
+    ailleurs qu'en tete ; bloc apres un bloc de fin ; parenthese, crochet ou
+    chevron mal ferme ; « si », « répéter », « pour » sans "corps" ; plus de
+    40 blocs ; programme plus large que 340 px (illisible a 360 px).
+    """
+    scripts = p.get("scripts")
+    if not isinstance(scripts, list) or not 1 <= len(scripts) <= 4:
+        raise FigureInvalide("scripts : liste de 1 a 4 scripts")
+    inconnues = set(p) - {"scripts", "disposition", "numeros"}
+    if inconnues:
+        raise FigureInvalide(f"params : cle(s) inconnue(s) {', '.join(sorted(inconnues))}")
+    disposition = p.get("disposition", "colonne")
+    if disposition not in ("colonne", "ligne"):
+        raise FigureInvalide("disposition : \"colonne\" ou \"ligne\"")
+    numeros = p.get("numeros", False)
+    if not isinstance(numeros, bool):
+        raise FigureInvalide("numeros : true ou false")
+
+    ctx = {"nb": 0, "parametres": set(), "corps": [], "numeros": [], "numero": 0,
+           "droite": 0.0, "plus_large": (0.0, ""), "gouttiere_x": 0.0, "ou": "programme"}
+    lus, titres = [], []
+    for i, s in enumerate(scripts):
+        ou = f"script {i + 1}"
+        if not isinstance(s, dict) or set(s) - {"blocs", "titre"}:
+            raise FigureInvalide(f"{ou} : objet {{\"blocs\": [...], \"titre\": ...}} attendu")
+        titre = s.get("titre")
+        if titre is not None and (not isinstance(titre, str) or not 1 <= len(titre) <= 24):
+            raise FigureInvalide(f"{ou} : titre de 1 a 24 caracteres")
+        if not isinstance(s.get("blocs"), list) or not s["blocs"]:
+            raise FigureInvalide(f"{ou} : au moins un bloc")
+        blocs = _scratch_lire(s["blocs"], 0, True, ctx, ou)
+        if blocs[0]["forme"] == "definir":
+            ctx["parametres"] |= _scratch_parametres(blocs[0]["noeuds"])
+        lus.append(blocs)
+        titres.append(titre)
+
+    total = sum(1 for _ in _scratch_tous(lus))
+    gouttiere = _largeur_police(str(total), 12) + 10 if numeros else 0
+    M = _SC_MARGE
+    x, y, bas = M, M, M
+    for blocs, titre in zip(lus, titres):
+        haut = y
+        if titre:
+            ctx["corps"].append(_texte(x, y + 13, titre, 13, ancre="start", gras=True))
+            ctx["droite"] = max(ctx["droite"], x + _largeur_police(titre, 13) * 1.05)
+            haut += 20
+        ctx["gouttiere_x"] = x + gouttiere - 6
+        h = _scratch_pile(blocs, x + gouttiere, haut, ctx) + 4
+        bas = max(bas, haut + h)
+        if disposition == "colonne":
+            y = haut + h + 16
+        else:
+            x = ctx["droite"] + 20
+    if numeros:
+        for n, yc, xg in ctx["numeros"]:
+            ctx["corps"].append(_texte(xg, yc + 4, str(n), 12, ancre="end"))
+    largeur = ctx["droite"] - M
+    if largeur > SCRATCH_LARGEUR_MAX:
+        raise FigureInvalide(f"programme trop large : {largeur:.0f} px ({SCRATCH_LARGEUR_MAX} au plus) ; "
+                             f"bloc le plus large : « {ctx['plus_large'][1]} »")
+    alt = _scratch_alt(lus, titres, numeros)
+    return _svg(round(ctx["droite"] + M), round(bas + M), ctx["corps"], alt), alt
+
+
+def _scratch_tous(scripts: list):
+    for blocs in scripts:
+        yield from _scratch_tous_pile(blocs)
+
+
+def _scratch_tous_pile(blocs: list):
+    for b in blocs:
+        yield b
+        if b["forme"] == "c":
+            yield from _scratch_tous_pile(b["corps"])
+            yield from _scratch_tous_pile(b.get("sinon", []))
+
+
 GENERATEURS = {
     "demi_droite": _demi_droite,
     "droite_graduee": _droite_graduee,
@@ -4393,6 +5073,7 @@ GENERATEURS = {
     "arbre": _arbre,
     "boite_moustaches": _boite_moustaches,
     "planisphere": _planisphere,
+    "scratch": _scratch,
 }
 
 
