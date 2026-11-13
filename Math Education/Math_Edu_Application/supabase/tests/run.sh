@@ -152,6 +152,7 @@ verifier "Voir autrement (A7)" 31_voir_autrement.sql
 verifier "Sujets d examen (A12)" 32_sujets_examen.sql
 verifier "Devoirs blancs et domaine Q (A11, A12)" 33_devoirs_domaine_q.sql
 verifier "Sujets assembles (D5)" 34_variantes_sujets.sql
+verifier "Delai de la publication" 35_delai_publication.sql
 
 echo
 if [ "$echec" -ne 0 ]; then

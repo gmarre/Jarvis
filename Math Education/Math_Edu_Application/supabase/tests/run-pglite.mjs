@@ -70,6 +70,7 @@ const FICHIERS_DE_TEST = [
   ['Sujets d examen (A12)', '32_sujets_examen.sql'],
   ['Devoirs blancs et domaine Q (A11, A12)', '33_devoirs_domaine_q.sql'],
   ['Sujets assembles (D5)', '34_variantes_sujets.sql'],
+  ['Delai de la publication', '35_delai_publication.sql'],
 ]
 
 /**
