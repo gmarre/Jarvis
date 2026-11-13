@@ -1,0 +1,859 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-4E-G-01",
+ "examen": "devoir",
+ "serie": "G",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "4e",
+ "titre": "Devoir blanc de 4e : géométrie",
+ "duree_min": 55,
+ "calculatrice": true,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, calculatrice autorisée. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Quatrième, espace et géométrie : « Connaitre le théorème de Pythagore, sa réciproque, sa contraposée. » ; « Mener un travail de logique sur la réciproque et la contraposée. » ; « Caractériser un triangle rectangle à l'aide de son cercle circonscrit, par son inscription dans un demi-cercle dont le diamètre est un côté du triangle. » ; « Connaitre les trois théorèmes relatifs à la droite des milieux dans un triangle. » ; « Comprendre l'effet d'une translation. » ; « Reconnaitre des solides (pyramide, cône de révolution). »",
+ "notions_hors_dag": [],
+ "figures": {
+  "DB-4E-G-01-ex1": {
+   "type": "geometrie",
+   "params": {
+    "colonnes": 12,
+    "lignes": 10,
+    "points": {
+     "R": [
+      "2",
+      "5"
+     ],
+     "T": [
+      "10",
+      "5"
+     ],
+     "S": [
+      "4.88",
+      "1.16"
+     ],
+     "O": [
+      "6",
+      "5"
+     ]
+    },
+    "elements": [
+     {
+      "cercle": "O",
+      "passe_par": "R"
+     },
+     {
+      "polygone": [
+       "R",
+       "S",
+       "T"
+      ]
+     },
+     {
+      "angle_droit": [
+       "R",
+       "S",
+       "T"
+      ]
+     }
+    ],
+    "etiquettes": {
+     "R": "gauche",
+     "T": "droite",
+     "S": "haut_gauche",
+     "O": "bas"
+    },
+    "legende": "Figure pas en vraie grandeur"
+   },
+   "alt": "Le badge : un cercle de centre O et le triangle RST, rectangle en S, dont les trois sommets sont sur le cercle"
+  },
+  "DB-4E-G-01-ex3": {
+   "type": "geometrie",
+   "params": {
+    "colonnes": 12,
+    "lignes": 9,
+    "points": {
+     "A": [
+      "8.5",
+      "1.5"
+     ],
+     "B": [
+      "1",
+      "8"
+     ],
+     "C": [
+      "11",
+      "8"
+     ],
+     "I": [
+      "4.75",
+      "4.75"
+     ],
+     "J": [
+      "9.75",
+      "4.75"
+     ],
+     "K": [
+      "6",
+      "8"
+     ]
+    },
+    "elements": [
+     {
+      "polygone": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "segment": [
+       "I",
+       "J"
+      ]
+     },
+     {
+      "segment": [
+       "J",
+       "K"
+      ]
+     },
+     {
+      "segment": [
+       "K",
+       "I"
+      ]
+     },
+     {
+      "codage": [
+       [
+        "A",
+        "I"
+       ],
+       [
+        "I",
+        "B"
+       ]
+      ],
+      "marque": 1
+     },
+     {
+      "codage": [
+       [
+        "A",
+        "J"
+       ],
+       [
+        "J",
+        "C"
+       ]
+      ],
+      "marque": 2
+     },
+     {
+      "codage": [
+       [
+        "B",
+        "K"
+       ],
+       [
+        "K",
+        "C"
+       ]
+      ],
+      "marque": 3
+     }
+    ],
+    "etiquettes": {
+     "A": "haut",
+     "B": "bas_gauche",
+     "C": "bas_droite",
+     "I": "gauche",
+     "J": "droite",
+     "K": "bas"
+    },
+    "legende": "Figure pas en vraie grandeur"
+   },
+   "alt": "Le triangle ABC, les milieux I de [AB], J de [AC] et K de [BC] codés, et les segments [IJ], [JK] et [KI] qui le partagent en quatre triangles"
+  },
+  "DB-4E-G-01-ex4": {
+   "type": "solide",
+   "params": {
+    "solides": [
+     {
+      "type": "pyramide",
+      "sommets": true,
+      "hauteur": true,
+      "dimensions": {
+       "cote": 4,
+       "hauteur": "2.6"
+      }
+     }
+    ]
+   },
+   "alt": "La pyramide de cordes SABCD : base carrée ABCD au sol, de centre H, mât [SH] perpendiculaire à la base, arêtes latérales [SA], [SB], [SC] et [SD]"
+  }
+ },
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : le badge du club",
+   "points": 4,
+   "images": [
+    "figures/DB-4E-G-01-ex1"
+   ],
+   "contexte": "Le badge d'un club de randonnée est un disque. On y a dessiné un triangle RST rectangle en S, dont les trois sommets sont sur le cercle de centre O qui borde le badge : c'est le cercle circonscrit au triangle RST. La figure n'est pas en vraie grandeur.\n\nOn sait que RS = 3,9 cm et ST = 5,3 cm.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Calculer la longueur RT, arrondie au dixième de cm.",
+     "points": 2,
+     "skill_ids": [
+      "G040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1a",
+       "skill_id": "G040",
+       "statement": "Valeur exacte de RT², en cm².",
+       "type": "numerique",
+       "answer": {
+        "value": 43.3,
+        "unit": "cm²",
+        "accepted": [
+         "43,3 cm2"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le triangle RST est rectangle en S : son hypoténuse est [RT], le côté opposé à l'angle droit.",
+        "D'après le théorème de Pythagore : RT² = RS² + ST² = 3,9² + 5,3² = 15,21 + 28,09 = 43,3."
+       ]
+      },
+      {
+       "key": "e1q1b",
+       "skill_id": "G040",
+       "statement": "Longueur RT, en cm, arrondie au dixième.",
+       "type": "numerique",
+       "answer": {
+        "value": 6.6,
+        "tolerance": 0.05,
+        "unit": "cm"
+       },
+       "points": 1,
+       "solution_steps": [
+        "RT est un nombre positif dont le carré vaut 43,3 : RT = √43,3.",
+        "À la calculatrice, √43,3 ≈ 6,580 : RT ≈ 6,6 cm au dixième (contrôle : 6² = 36 et 7² = 49 encadrent 43,3)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Le triangle RST est rectangle en S, d'hypoténuse [RT].",
+      "D'après le théorème de Pythagore : RT² = RS² + ST² = 15,21 + 28,09 = 43,3.",
+      "Donc RT = √43,3 ≈ 6,6 cm."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Justifier que le point O est le milieu de [RT], puis calculer le rayon du badge.",
+     "points": 2,
+     "skill_ids": [
+      "G061"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2a",
+       "skill_id": "G061",
+       "statement": "Pourquoi O est-il le milieu de [RT] ?",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Sur la figure, le point O semble placé au milieu du segment [RT]",
+         "misconception": "La figure n'est pas en vraie grandeur : on ne prouve jamais une propriété en regardant le dessin, on la déduit des données (ici, l'angle droit en S)."
+        },
+        {
+         "key": "b",
+         "text": "Le centre du cercle circonscrit à un triangle est toujours le milieu de son plus grand côté",
+         "misconception": "C'est faux pour un triangle quelconque : le centre du cercle circonscrit n'est le milieu d'un côté que si le triangle est rectangle, et ce côté est alors l'hypoténuse."
+        },
+        {
+         "key": "c",
+         "text": "Le triangle RST est rectangle en S, donc le centre de son cercle circonscrit est le milieu de son hypoténuse [RT]",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Propriété : si un triangle est rectangle, alors le centre de son cercle circonscrit est le milieu de son hypoténuse.",
+        "Le triangle RST est rectangle en S et son hypoténuse est [RT] : O est le milieu de [RT]."
+       ]
+      },
+      {
+       "key": "e1q2b",
+       "skill_id": "G061",
+       "statement": "Rayon du badge, en cm, arrondi au dixième.",
+       "type": "numerique",
+       "answer": {
+        "value": 3.3,
+        "tolerance": 0.05,
+        "unit": "cm"
+       },
+       "points": 1,
+       "solution_steps": [
+        "O est le milieu de [RT] et R est sur le cercle : le rayon est OR, la moitié de RT.",
+        "Rayon = √43,3 ÷ 2 ≈ 3,29 cm, soit 3,3 cm au dixième (avec RT ≈ 6,6 cm, 6,6 ÷ 2 = 3,3 cm aussi)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Le triangle RST est rectangle en S. Or, si un triangle est rectangle, le centre de son cercle circonscrit est le milieu de son hypoténuse : O est le milieu de [RT].",
+      "Le rayon est donc la moitié de l'hypoténuse : environ 6,6 ÷ 2 = 3,3 cm."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : les voiles d'ombrage",
+   "points": 5,
+   "images": [],
+   "contexte": "Hugo veut tendre une voile d'ombrage triangulaire au-dessus du coin de sa terrasse. Les deux murs de ce coin sont perpendiculaires : la voile ne convient que si elle a un angle droit. Il hésite entre deux voiles.\n\n- Voile n° 1, le triangle ABC : AB = 4,8 m, AC = 5,5 m et BC = 7,3 m.\n- Voile n° 2, le triangle DEF : DE = 3,9 m, DF = 4,1 m et EF = 5,7 m.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Le théorème de Pythagore s'écrit : « Si un triangle est rectangle, alors le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés. » Laquelle de ces phrases est sa réciproque ?",
+     "points": 1,
+     "skill_ids": [
+      "G060"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1",
+       "skill_id": "G060",
+       "statement": "La réciproque du théorème de Pythagore.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Si un triangle n'est pas rectangle, alors le carré de son plus long côté n'est pas égal à la somme des carrés des deux autres côtés",
+         "misconception": "Cette phrase nie l'hypothèse et la conclusion sans les échanger : ce n'est pas la réciproque. La réciproque échange l'hypothèse (« le triangle est rectangle ») et la conclusion."
+        },
+        {
+         "key": "b",
+         "text": "Si le carré du plus long côté d'un triangle n'est pas égal à la somme des carrés des deux autres côtés, alors ce triangle n'est pas rectangle",
+         "misconception": "C'est la contraposée : elle échange l'hypothèse et la conclusion, mais en les niant toutes les deux. Elle sert à prouver qu'un triangle n'est pas rectangle."
+        },
+        {
+         "key": "c",
+         "text": "Si, dans un triangle, le carré du plus long côté est égal à la somme des carrés des deux autres côtés, alors ce triangle est rectangle",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Dans le théorème, l'hypothèse est « le triangle est rectangle » et la conclusion « le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés ».",
+        "La réciproque échange l'hypothèse et la conclusion : si le carré du plus long côté est égal à la somme des carrés des deux autres, alors le triangle est rectangle.",
+        "C'est elle qui permet de prouver qu'un triangle est rectangle quand on connaît ses trois longueurs."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "La réciproque échange l'hypothèse et la conclusion du théorème : « Si, dans un triangle, le carré du plus long côté est égal à la somme des carrés des deux autres côtés, alors ce triangle est rectangle. » C'est la proposition c."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "**Démontrer que la voile n° 1 a un angle droit, et préciser en quel sommet.**",
+     "points": 3,
+     "skill_ids": [
+      "G041"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2a",
+       "skill_id": "G041",
+       "statement": "Valeur de BC², en m² (BC est le plus long côté).",
+       "type": "numerique",
+       "answer": {
+        "value": 53.29,
+        "unit": "m²",
+        "accepted": [
+         "53,29 m2"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le plus long côté du triangle ABC est [BC], qui mesure 7,3 m.",
+        "BC² = 7,3² = 53,29."
+       ]
+      },
+      {
+       "key": "e2q2b",
+       "skill_id": "G041",
+       "statement": "Valeur de AB² + AC², en m².",
+       "type": "numerique",
+       "answer": {
+        "value": 53.29,
+        "unit": "m²",
+        "accepted": [
+         "53,29 m2"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "On calcule séparément la somme des carrés des deux autres côtés.",
+        "AB² + AC² = 4,8² + 5,5² = 23,04 + 30,25 = 53,29."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je calcule séparément BC² et AB² + AC², je constate l'égalité, je cite la réciproque du théorème de Pythagore et je conclus « rectangle en A »",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Dans le triangle ABC, le plus long côté est [BC].",
+      "D'une part, BC² = 7,3² = 53,29. D'autre part, AB² + AC² = 4,8² + 5,5² = 23,04 + 30,25 = 53,29.",
+      "On constate que BC² = AB² + AC². D'après la réciproque du théorème de Pythagore, le triangle ABC est rectangle, en A, le sommet opposé au plus long côté [BC].",
+      "La voile n° 1 a un angle droit, en A : elle convient."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "La voile n° 2 convient-elle ?",
+     "points": 1,
+     "skill_ids": [
+      "G041"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3",
+       "skill_id": "G041",
+       "statement": "Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Oui : ses côtés sont presque ceux de la voile n° 1, qui a un angle droit",
+         "misconception": "Deux triangles aux longueurs proches n'ont pas forcément les mêmes angles : on calcule EF² et DE² + DF², on ne compare pas à l'œil."
+        },
+        {
+         "key": "b",
+         "text": "Non : DE + DF n'est pas égal à EF",
+         "misconception": "La conclusion est juste, mais pas la raison : la propriété de Pythagore porte sur les carrés des longueurs, pas sur les longueurs. Pour la voile n° 1 aussi, AB + AC n'est pas égal à BC."
+        },
+        {
+         "key": "c",
+         "text": "Non : EF² n'est pas égal à DE² + DF², donc, d'après la contraposée du théorème de Pythagore, le triangle DEF n'est pas rectangle",
+         "misconception": null
+        },
+        {
+         "key": "d",
+         "text": "On ne peut pas savoir sans mesurer ses angles avec un rapporteur",
+         "misconception": "Les trois longueurs suffisent : la comparaison de EF² et de DE² + DF² dit si le triangle est rectangle ou non, sans mesurer d'angle."
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le plus long côté du triangle DEF est [EF] : EF² = 5,7² = 32,49.",
+        "DE² + DF² = 3,9² + 4,1² = 15,21 + 16,81 = 32,02.",
+        "32,49 n'est pas égal à 32,02 : d'après la contraposée du théorème de Pythagore, DEF n'est pas rectangle. La voile n° 2 ne convient pas."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "EF² = 32,49 et DE² + DF² = 15,21 + 16,81 = 32,02 : EF² n'est pas égal à DE² + DF².",
+      "D'après la contraposée du théorème de Pythagore, le triangle DEF n'est pas rectangle : la voile n° 2 ne convient pas."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : le motif du papier peint",
+   "points": 5,
+   "images": [
+    "figures/DB-4E-G-01-ex3"
+   ],
+   "contexte": "Le motif d'un papier peint est un grand triangle ABC. Les points I, J et K sont les milieux des côtés [AB], [AC] et [BC], comme l'indiquent les codages de la figure ; les segments [IJ], [JK] et [KI] partagent le grand triangle en quatre petits triangles. La figure n'est pas en vraie grandeur.\n\nSur le mur tapissé, on mesure BC = 74 cm et AC = 51 cm.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Calculer la longueur IJ.",
+     "points": 1,
+     "skill_ids": [
+      "G059"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1",
+       "skill_id": "G059",
+       "statement": "Longueur IJ, en cm.",
+       "type": "numerique",
+       "answer": {
+        "value": 37,
+        "unit": "cm"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Dans le triangle ABC, I est le milieu de [AB] et J celui de [AC].",
+        "Le segment qui joint les milieux de deux côtés d'un triangle mesure la moitié du troisième côté : IJ = BC ÷ 2 = 74 ÷ 2 = 37 cm."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "I et J sont les milieux de [AB] et [AC] : IJ = BC ÷ 2 = 74 ÷ 2 = 37 cm."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "**Démontrer que les droites (IJ) et (BC) sont parallèles.**",
+     "points": 2,
+     "skill_ids": [
+      "G059"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "G059",
+       "statement": "Quelle propriété permet de conclure ?",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Dans un triangle, la droite qui passe par le milieu d'un côté et qui est parallèle à un deuxième côté coupe le troisième côté en son milieu",
+         "misconception": "Cette propriété demande de savoir déjà qu'une droite est parallèle à un côté : c'est justement ce qu'on veut démontrer. Elle sert à prouver qu'un point est un milieu."
+        },
+        {
+         "key": "b",
+         "text": "Dans un triangle, la droite qui passe par les milieux de deux côtés est parallèle au troisième côté",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "Si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles",
+         "misconception": "Aucune droite perpendiculaire n'est donnée ici : les données sont deux milieux."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Données : dans le triangle ABC, I est le milieu de [AB] et J est le milieu de [AC].",
+        "Propriété : dans un triangle, la droite qui passe par les milieux de deux côtés est parallèle au troisième côté.",
+        "Conclusion : les droites (IJ) et (BC) sont parallèles."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'écris les données (I milieu de [AB], J milieu de [AC], dans le triangle ABC), la propriété en entier, puis la conclusion « (IJ) et (BC) sont parallèles »",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Dans le triangle ABC, I est le milieu de [AB] et J est le milieu de [AC].",
+      "Or, dans un triangle, la droite qui passe par les milieux de deux côtés est parallèle au troisième côté.",
+      "Donc les droites (IJ) et (BC) sont parallèles."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Pour dessiner le motif voisin, le fabricant fait glisser le petit triangle AIJ par la translation qui transforme A en I. Quelle est l'image du triangle AIJ ?",
+     "points": 1,
+     "skill_ids": [
+      "G058"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3",
+       "skill_id": "G058",
+       "statement": "Image du triangle AIJ par la translation qui transforme A en I.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Le triangle JKC",
+         "misconception": "Le triangle JKC est l'image de AIJ par la translation qui transforme A en J, pas en I : chaque point glisse comme A glisse vers I, c'est-à-dire de la longueur AI, dans la direction de (AB)."
+        },
+        {
+         "key": "b",
+         "text": "Le triangle KJI",
+         "misconception": "Le triangle KJI a l'air « retourné » : c'est l'image de AIJ par le demi-tour de centre le milieu de [IJ]. Une translation fait glisser la figure sans la retourner."
+        },
+        {
+         "key": "c",
+         "text": "Le triangle IBK",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "La translation qui transforme A en I fait glisser chaque point dans la direction de (AB), dans le sens de A vers I, de la longueur AI.",
+        "I est le milieu de [AB] : I glisse de la longueur AI = IB, jusqu'en B.",
+        "J glisse du même déplacement : (JK) est parallèle à (AB), JK = AI (droite des milieux dans le triangle ABC), et K est du côté de B, dans le même sens que de A vers I : J va en K. L'image de AIJ est le triangle IBK."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "La translation qui transforme A en I transforme I en B (I est le milieu de [AB]) et J en K.",
+      "L'image du triangle AIJ est le triangle IBK."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "Calculer la longueur IK.",
+     "points": 1,
+     "skill_ids": [
+      "G058"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q4",
+       "skill_id": "G058",
+       "statement": "Longueur IK, en cm.",
+       "type": "numerique",
+       "answer": {
+        "value": 25.5,
+        "unit": "cm"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Par la translation qui transforme A en I, le segment [AJ] a pour image le segment [IK].",
+        "Une translation conserve les longueurs : IK = AJ.",
+        "J est le milieu de [AC] : AJ = 51 ÷ 2 = 25,5 cm, donc IK = 25,5 cm."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Le segment [IK] est l'image de [AJ] par la translation qui transforme A en I ; une translation conserve les longueurs.",
+      "Donc IK = AJ = AC ÷ 2 = 51 ÷ 2 = 25,5 cm. (La droite des milieux dans le triangle ABC donne le même résultat : IK = AC ÷ 2.)"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : la pyramide de cordes",
+   "points": 6,
+   "images": [
+    "figures/DB-4E-G-01-ex4"
+   ],
+   "contexte": "Sur une aire de jeux, une pyramide de cordes a la forme de la pyramide SABCD de la figure (elle n'est pas en vraie grandeur). Sa base ABCD, au sol, est un carré de 4 m de côté, de centre H. Un mât vertical [SH] relie le centre H au sommet S. Quatre cordes tendues [SA], [SB], [SC] et [SD], les arêtes latérales, mesurent chacune 3,6 m.\n\nPour la sécurité, le sommet S doit être au plus à 2,30 m du sol.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quelle est la nature de la face latérale SAB ? Combien la pyramide SABCD a-t-elle d'arêtes ?",
+     "points": 2,
+     "skill_ids": [
+      "G073"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1a",
+       "skill_id": "G073",
+       "statement": "Nature de la face latérale SAB.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Un triangle équilatéral",
+         "misconception": "Les arêtes latérales SA et SB mesurent 3,6 m, mais le côté [AB] de la base mesure 4 m : les trois côtés ne sont pas égaux."
+        },
+        {
+         "key": "b",
+         "text": "Un triangle isocèle en S",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "Un triangle rectangle en S",
+         "misconception": "Rien ne dit que l'angle en S est droit, et il ne l'est pas : le plus long côté est [AB], AB² = 16 et SA² + SB² = 25,92. Ces nombres ne sont pas égaux : d'après la contraposée du théorème de Pythagore, SAB n'est pas rectangle."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "La face SAB est un triangle : deux de ses côtés sont des arêtes latérales, SA = SB = 3,6 m, le troisième est un côté de la base, AB = 4 m.",
+        "Deux côtés de même longueur, le troisième différent : SAB est isocèle en S, et pas équilatéral.",
+        "Les quatre faces latérales de la pyramide sont ainsi des triangles isocèles en S, tous de mêmes dimensions."
+       ]
+      },
+      {
+       "key": "e4q1b",
+       "skill_id": "G073",
+       "statement": "Nombre d'arêtes de la pyramide.",
+       "type": "numerique",
+       "answer": {
+        "value": 8,
+        "accepted": [
+         "8 arêtes"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Les arêtes sont les 4 côtés de la base et les 4 arêtes latérales [SA], [SB], [SC], [SD].",
+        "4 + 4 = 8 arêtes."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "La face SAB a deux côtés égaux, SA = SB = 3,6 m, et un troisième AB = 4 m : c'est un triangle isocèle en S.",
+      "Les 4 côtés de la base et les 4 arêtes latérales : 8 arêtes."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "**Calculer la hauteur SH, arrondie au centimètre. Justifier.**",
+     "points": 3,
+     "skill_ids": [
+      "G040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2a",
+       "skill_id": "G040",
+       "statement": "Longueur de la diagonale AC du carré, en m, arrondie au centimètre.",
+       "type": "numerique",
+       "answer": {
+        "value": 5.66,
+        "tolerance": 0.005,
+        "unit": "m"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le triangle ABC est rectangle en B (ABCD est un carré) : AC² = AB² + BC² = 4² + 4² = 32 (théorème de Pythagore).",
+        "AC = √32 ≈ 5,66 m."
+       ]
+      },
+      {
+       "key": "e4q2b",
+       "skill_id": "G040",
+       "statement": "Hauteur SH, en m, arrondie au centimètre.",
+       "type": "numerique",
+       "answer": {
+        "value": 2.23,
+        "tolerance": 0.005,
+        "unit": "m"
+       },
+       "points": 1,
+       "solution_steps": [
+        "H est le centre du carré, le milieu de la diagonale [AC] : AH = AC ÷ 2, et AH² = 32 ÷ 4 = 8.",
+        "Le mât [SH] est vertical et la base est au sol : le triangle SHA est rectangle en H, d'hypoténuse [SA].",
+        "D'après le théorème de Pythagore : SH² = SA² − AH² = 3,6² − 8 = 12,96 − 8 = 4,96 ; SH = √4,96 ≈ 2,23 m."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Je repère les deux triangles rectangles (ABC rectangle en B, puis SHA rectangle en H) et j'écris l'égalité de Pythagore dans chacun",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Dans le triangle ABC rectangle en B : AC² = 4² + 4² = 32, donc AC = √32 ≈ 5,66 m.",
+      "H est le milieu de [AC] : AH = AC ÷ 2 ≈ 2,83 m, et, sans arrondir, AH² = AC² ÷ 4 = 32 ÷ 4 = 8.",
+      "Le triangle SHA est rectangle en H (le mât est vertical, la base au sol). D'après le théorème de Pythagore : SA² = SH² + AH², donc SH² = 3,6² − 8 = 12,96 − 8 = 4,96.",
+      "SH = √4,96 ≈ 2,23 m."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "La pyramide de cordes respecte-t-elle la règle de sécurité ?",
+     "points": 1,
+     "skill_ids": [
+      "G073"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3",
+       "skill_id": "G073",
+       "statement": "Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Non : les cordes mesurent 3,6 m, plus que 2,30 m",
+         "misconception": "Les cordes sont les arêtes latérales, qui montent en biais vers le sommet. La hauteur de S au-dessus du sol se mesure sur le mât [SH], perpendiculaire à la base, plus court qu'une arête."
+        },
+        {
+         "key": "b",
+         "text": "Oui : la hauteur SH est inférieure à 2,30 m",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "Non : la diagonale AC du carré mesure plus de 2,30 m",
+         "misconception": "La diagonale est au sol : elle ne dit pas à quelle hauteur est le sommet. C'est la hauteur SH qu'il faut comparer à 2,30 m."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "La hauteur du sommet au-dessus du sol est la hauteur de la pyramide, SH, et non une arête latérale.",
+        "SH ≈ 2,23 m (exactement √4,96, entre 2,22 et 2,23) : SH est inférieure à 2,30 m.",
+        "La pyramide de cordes respecte la règle de sécurité."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "La hauteur du sommet est SH ≈ 2,23 m, inférieure à 2,30 m : la règle de sécurité est respectée."
+     ]
+    }
+   ]
+  }
+ ]
+}

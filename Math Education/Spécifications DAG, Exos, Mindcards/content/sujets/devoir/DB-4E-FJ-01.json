@@ -1,0 +1,603 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-4E-FJ-01",
+ "examen": "devoir",
+ "serie": "FJ",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "4e",
+ "titre": "Devoir blanc de 4e : algèbre et fonctions",
+ "duree_min": 55,
+ "calculatrice": true,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, calculatrice autorisée. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Quatrième : « Connaitre et utiliser la distributivité simple pour développer et factoriser une expression algébrique. » ; « Utiliser le calcul algébrique pour produire des démonstrations. » ; « Résoudre une équation du premier degré du type a𝑥 + b = c. » ; « Mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type a𝑥 + b = c𝑥 + d. » ; automatisme : « Tester si un nombre vérifie une égalité. » ; « Savoir appliquer un programme de calcul à deux (plusieurs) étapes à un nombre simple puis à une variable. » ; « Savoir retrouver le nombre de départ après avoir remonté un programme de calcul simple. » ; « Produire une formule littérale représentant la dépendance d'une grandeur en fonction d'une autre. » ; « Représenter l'expression d'une grandeur en fonction d'une autre par un graphique. »",
+ "notions_hors_dag": [],
+ "figures": {
+  "DB-4E-FJ-01-ex3": {
+   "type": "repere",
+   "params": {
+    "xmin": 0,
+    "xmax": 15,
+    "ymin": 0,
+    "ymax": 16,
+    "pas_x": 1,
+    "pas_y": 10,
+    "etiquettes": "une_sur_deux",
+    "nom_x": "Durée (min)",
+    "nom_y": "Température (°C)",
+    "courbes": [
+     {
+      "sorte": "affine",
+      "a": 10,
+      "b": 0,
+      "nom": "d₁",
+      "position_nom": 0.9,
+      "cote_nom": "dessous"
+     },
+     {
+      "sorte": "affine",
+      "a": 20,
+      "b": 10,
+      "nom": "d₂",
+      "position_nom": 0.85
+     },
+     {
+      "sorte": "affine",
+      "a": 10,
+      "b": 20,
+      "nom": "d₃",
+      "position_nom": 0.9
+     }
+    ]
+   },
+   "alt": "Graphique : trois droites (d₁), (d₂) et (d₃), la température en °C selon la durée en minutes, pour une durée de 0 à 15 minutes et une température de 0 à 160 °C"
+  }
+ },
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : développer et réduire",
+   "points": 4,
+   "images": [],
+   "contexte": "On considère l'expression $E = 2x(3x - 4) - 5(x - 1)$.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Pour développer $E$, on calcule notamment le produit $2x \\times 3x$. Ce produit s'écrit $k x^{2}$ : que vaut $k$ ?",
+     "points": 1,
+     "skill_ids": [
+      "F006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1",
+       "skill_id": "F006",
+       "statement": "Valeur du nombre k.",
+       "type": "numerique",
+       "answer": {
+        "value": 6,
+        "accepted": [
+         "k = 6"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "On range les facteurs : 2x × 3x = 2 × 3 × x × x.",
+        "2 × 3 = 6 et x × x = x² : 2x × 3x = 6x², donc k = 6 (et non 5, ni 6x : on multiplie les nombres entre eux et les lettres entre elles)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "2x × 3x = 2 × 3 × x × x = 6x² : k = 6."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Développer et réduire $E$.",
+     "points": 2,
+     "skill_ids": [
+      "F014"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2",
+       "skill_id": "F014",
+       "statement": "Forme développée et réduite de E.",
+       "type": "texte",
+       "answer": {
+        "value": "6x² − 13x + 5",
+        "forme": "reduite"
+       },
+       "points": 2,
+       "solution_steps": [
+        "2x(3x − 4) = 2x × 3x − 2x × 4 = 6x² − 8x ; −5(x − 1) = −5x + 5 (attention au signe du second terme : −5 × (−1) = +5).",
+        "E = 6x² − 8x − 5x + 5 = 6x² − 13x + 5."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "2x(3x − 4) = 6x² − 8x et −5(x − 1) = −5x + 5.",
+      "E = 6x² − 8x − 5x + 5 = 6x² − 13x + 5."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Calculer $E$ pour $x = -2$.",
+     "points": 1,
+     "skill_ids": [
+      "F063"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q3",
+       "skill_id": "F063",
+       "statement": "Valeur de E pour x = −2.",
+       "type": "numerique",
+       "answer": {
+        "value": 55,
+        "accepted": [
+         "E = 55"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "On remplace x par (−2), entre parenthèses, dans la forme réduite : 6 × (−2)² − 13 × (−2) + 5.",
+        "(−2)² = 4, donc 6 × 4 + 26 + 5 = 24 + 26 + 5 = 55. Contrôle avec la forme de départ : 2 × (−2) × (−10) − 5 × (−3) = 40 + 15 = 55."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Pour x = −2 : E = 6 × (−2)² − 13 × (−2) + 5 = 24 + 26 + 5 = 55.",
+      "Avec l'expression de départ : 2 × (−2) × (−6 − 4) − 5 × (−2 − 1) = 40 + 15 = 55 : le développement est confirmé."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : deux programmes de calcul",
+   "points": 5,
+   "images": [],
+   "contexte": "**Programme de Hugo** : choisir un nombre ; lui ajouter 5 ; multiplier le résultat par 3 ; soustraire 15.\n\n**Programme d'Inès** : choisir un nombre ; le multiplier par 7 ; soustraire au résultat le quadruple du nombre choisi.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quel résultat le programme de Hugo donne-t-il quand on choisit −7 ?",
+     "points": 1,
+     "skill_ids": [
+      "F064"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1",
+       "skill_id": "F064",
+       "statement": "Résultat du programme de Hugo pour −7.",
+       "type": "numerique",
+       "answer": {
+        "value": -21
+       },
+       "points": 1,
+       "solution_steps": [
+        "−7 + 5 = −2, puis −2 × 3 = −6.",
+        "−6 − 15 = −21."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "−7 + 5 = −2 ; −2 × 3 = −6 ; −6 − 15 = −21."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Avec le programme de Hugo, quel nombre faut-il choisir pour obtenir 36 ?",
+     "points": 1,
+     "skill_ids": [
+      "F064"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2",
+       "skill_id": "F064",
+       "statement": "Nombre à choisir.",
+       "type": "numerique",
+       "answer": {
+        "value": 12
+       },
+       "points": 1,
+       "solution_steps": [
+        "On remonte le programme avec les opérations inverses, dans l'ordre inverse : 36 + 15 = 51, puis 51 ÷ 3 = 17.",
+        "17 − 5 = 12. Vérification : 12 + 5 = 17 ; 17 × 3 = 51 ; 51 − 15 = 36."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "On remonte : 36 + 15 = 51 ; 51 ÷ 3 = 17 ; 17 − 5 = 12.",
+      "Il faut choisir 12 (vérification : (12 + 5) × 3 − 15 = 36)."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "On choisit un nombre $x$. Écrire, sous forme réduite, le résultat du programme de Hugo.",
+     "points": 1,
+     "skill_ids": [
+      "F014"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3",
+       "skill_id": "F014",
+       "statement": "Résultat du programme de Hugo pour x, sous forme réduite.",
+       "type": "texte",
+       "answer": {
+        "value": "3x",
+        "forme": "reduite"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le programme de Hugo donne (x + 5) × 3 − 15 = 3(x + 5) − 15.",
+        "3(x + 5) = 3x + 15 (on multiplie 3 par chaque terme), puis 3x + 15 − 15 = 3x."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Programme de Hugo : 3(x + 5) − 15 = 3x + 15 − 15 = 3x."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "**Montrer que les programmes de Hugo et d'Inès donnent toujours le même résultat.**",
+     "points": 2,
+     "skill_ids": [
+      "F065"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q4",
+       "skill_id": "F065",
+       "statement": "Quel raisonnement le démontre ?",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "On a essayé deux nombres, et les deux programmes ont donné le même résultat : c'est donc toujours vrai",
+         "misconception": "Des exemples ne démontrent pas une propriété vraie pour tous les nombres : il faut calculer avec une lettre."
+        },
+        {
+         "key": "b",
+         "text": "Le programme d'Inès multiplie par 7 et celui de Hugo par 3 : ils ne peuvent pas donner le même résultat",
+         "misconception": "Il faut réduire chaque expression avant de comparer : le programme d'Inès retire ensuite le quadruple du nombre choisi."
+        },
+        {
+         "key": "c",
+         "text": "Pour un nombre x quelconque, le programme d'Inès donne 7x − 4x ; réduite, cette expression est égale à celle obtenue avec le programme de Hugo : les deux programmes donnent le même résultat pour tout nombre x",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Avec une lettre, on traite tous les nombres à la fois : le programme d'Inès donne 7x − 4 × x = 7x − 4x.",
+        "7x − 4x est égal à l'expression réduite du programme de Hugo : les deux programmes donnent toujours le même résultat."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'écris le résultat de chaque programme avec la lettre x, je réduis les deux expressions et je conclus qu'elles sont égales pour tout nombre x",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Programme de Hugo, pour un nombre x : 3(x + 5) − 15 = 3x.",
+      "Programme d'Inès, pour le même nombre x : 7x − 4x = 3x.",
+      "Les deux expressions sont égales pour tout nombre x : les deux programmes donnent toujours le même résultat, le triple du nombre choisi."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : le four",
+   "points": 5,
+   "images": [
+    "figures/DB-4E-FJ-01-ex3"
+   ],
+   "contexte": "Léa allume son four. Au moment où elle l'allume, la température à l'intérieur du four est de 20 °C ; ensuite, elle augmente de 10 °C chaque minute, jusqu'à 220 °C. On note $T$ la température du four, en °C, au bout de $x$ minutes.\n\nLe graphique ci-dessous montre trois droites, pour une durée de 0 à 15 minutes.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Écrire une formule qui donne $T$ en fonction de $x$.",
+     "points": 1,
+     "skill_ids": [
+      "J041"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1",
+       "skill_id": "J041",
+       "statement": "Expression de T en fonction de x.",
+       "type": "texte",
+       "answer": {
+        "value": "20 + 10x",
+        "forme": "expression"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Au bout de x minutes, la température a augmenté de 10 °C, x fois : de 10 × x = 10x °C.",
+        "Elle était de 20 °C au départ : T = 20 + 10x."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "La température part de 20 °C et gagne 10 °C par minute : T = 20 + 10x."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Laquelle des trois droites représente la température $T$ en fonction de la durée $x$ ?",
+     "points": 1,
+     "skill_ids": [
+      "J042"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "J042",
+       "statement": "Quelle droite représente T en fonction de x ?",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "La droite (d₁)",
+         "misconception": "La droite (d₁) part de 0 °C : elle oublie les 20 °C du départ. Pour x = 0, la température doit valoir 20 °C."
+        },
+        {
+         "key": "b",
+         "text": "La droite (d₂)",
+         "misconception": "La droite (d₂) part de 10 °C et monte de 20 °C par minute : les deux nombres de l'énoncé sont échangés."
+        },
+        {
+         "key": "c",
+         "text": "La droite (d₃)",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Pour x = 0, T = 20 : la bonne droite passe par le point (0 ; 20). Seule (d₃) passe par ce point.",
+        "Contrôle : pour x = 4, T = 20 + 40 = 60, et (d₃) passe bien par le point (4 ; 60)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "La représentation passe par (0 ; 20) et monte de 10 °C par minute, par exemple par (4 ; 60) : c'est la droite (d₃).",
+      "(d₁) oublie la température de départ ; (d₂) échange les deux nombres (départ à 10 °C, 20 °C par minute)."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Léa veut enfourner un gâteau quand le four atteint 180 °C. Au bout de combien de minutes pourra-t-elle l'enfourner ? Écrire une équation, puis la résoudre.**",
+     "points": 3,
+     "skill_ids": [
+      "F024"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3a",
+       "skill_id": "F024",
+       "statement": "Équation qui traduit « la température atteint 180 °C ».",
+       "type": "texte",
+       "answer": {
+        "value": "20 + 10x = 180",
+        "forme": "equation"
+       },
+       "points": 1,
+       "solution_steps": [
+        "La température vaut 180 °C quand 20 + 10x = 180."
+       ]
+      },
+      {
+       "key": "e3q3b",
+       "skill_id": "F024",
+       "statement": "Solution de l'équation : durée en minutes.",
+       "type": "numerique",
+       "answer": {
+        "value": 16,
+        "unit": "min",
+        "accepted": [
+         "x = 16",
+         "16 minutes"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "20 + 10x = 180 : on retranche 20 aux deux membres, 10x = 160.",
+        "On divise les deux membres par 10 : x = 16. Vérification : 20 + 10 × 16 = 180."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'écris l'équation, je la résous étape par étape (retrancher 20, puis diviser par 10), je vérifie et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "On cherche x tel que T = 180 : 20 + 10x = 180.",
+      "On retranche 20 aux deux membres : 10x = 160 ; on divise par 10 : x = 16.",
+      "Léa pourra enfourner son gâteau au bout de 16 minutes (le graphique s'arrête avant 180 °C : le calcul est nécessaire)."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : deux zones de même aire",
+   "points": 6,
+   "images": [],
+   "contexte": "Dans la cour du collège, on veut aménager deux zones rectangulaires : un coin lecture de 6 m de large et de $x + 1{,}5$ mètres de long, et un terrain de jeux de 4,5 m de large et de $x + 4$ mètres de long. La longueur $x$, en mètres, n'est pas encore fixée.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "L'aire du coin lecture, en m², est $6(x + 1{,}5)$. Développer cette expression.",
+     "points": 1,
+     "skill_ids": [
+      "F014"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1",
+       "skill_id": "F014",
+       "statement": "Forme développée de 6(x + 1,5).",
+       "type": "texte",
+       "answer": {
+        "value": "6x + 9",
+        "forme": "developpee"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On multiplie 6 par chaque terme de la parenthèse : 6 × x + 6 × 1,5.",
+        "6(x + 1,5) = 6x + 9."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "6(x + 1,5) = 6 × x + 6 × 1,5 = 6x + 9."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "**Pour quelle valeur de $x$ les deux zones ont-elles la même aire ? Quelle est alors cette aire ? Expliquer.**",
+     "points": 5,
+     "skill_ids": [
+      "F066",
+      "F025",
+      "F063"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2a",
+       "skill_id": "F066",
+       "statement": "Quelle équation traduit « les deux zones ont la même aire » ?",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "$6(x + 1{,}5) = 4{,}5x + 4$",
+         "misconception": "Le nombre devant la parenthèse multiplie chacun de ses termes : l'aire du terrain de jeux est 4,5(x + 4) = 4,5x + 18, pas 4,5x + 4."
+        },
+        {
+         "key": "b",
+         "text": "$6(x + 1{,}5) = 4{,}5(x + 4)$",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "$2(6 + x + 1{,}5) = 2(4{,}5 + x + 4)$",
+         "misconception": "Cette équation compare les périmètres des deux zones, pas leurs aires : l'aire d'un rectangle est le produit de sa largeur par sa longueur."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "L'aire d'un rectangle est le produit de sa largeur par sa longueur : 6(x + 1,5) pour le coin lecture, 4,5(x + 4) pour le terrain de jeux.",
+        "Les deux zones ont la même aire quand 6(x + 1,5) = 4,5(x + 4)."
+       ]
+      },
+      {
+       "key": "e4q2b",
+       "skill_id": "F025",
+       "statement": "Valeur de x, en mètres.",
+       "type": "numerique",
+       "answer": {
+        "value": 6,
+        "unit": "m",
+        "accepted": [
+         "x = 6"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "On développe : 6x + 9 = 4,5x + 18. On retranche 4,5x aux deux membres : 1,5x + 9 = 18.",
+        "On retranche 9 : 1,5x = 9 ; on divise par 1,5 : x = 6."
+       ]
+      },
+      {
+       "key": "e4q2c",
+       "skill_id": "F063",
+       "statement": "Aire commune des deux zones, en m².",
+       "type": "numerique",
+       "answer": {
+        "value": 45,
+        "unit": "m²"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Pour x = 6, le coin lecture mesure 6 m sur 7,5 m : 6 × 7,5 = 45 m².",
+        "Le terrain de jeux mesure 4,5 m sur 10 m : 4,5 × 10 = 45 m². Les deux aires sont bien égales."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'écris l'équation de l'égalité des aires, je développe les deux membres et je la résous étape par étape",
+       "points": 1
+      },
+      {
+       "critere": "Rédaction : je calcule l'aire de chaque zone pour la valeur trouvée, je vérifie qu'elles sont égales et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Les deux aires sont égales quand 6(x + 1,5) = 4,5(x + 4), soit 6x + 9 = 4,5x + 18.",
+      "6x − 4,5x = 18 − 9, donc 1,5x = 9 et x = 9 ÷ 1,5 = 6.",
+      "Pour x = 6 : coin lecture 6 × 7,5 = 45 m², terrain de jeux 4,5 × 10 = 45 m².",
+      "Les deux zones ont la même aire, 45 m², quand x = 6 m."
+     ]
+    }
+   ]
+  }
+ ]
+}

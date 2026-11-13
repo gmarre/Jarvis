@@ -1,0 +1,741 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-5E-J-01",
+ "examen": "devoir",
+ "serie": "J",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "5e",
+ "titre": "Devoir blanc de 5e : tableaux, formules et graphiques",
+ "duree_min": 50,
+ "calculatrice": true,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, calculatrice autorisée. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Cinquième, fonctions : « Introduire l’expression : « en fonction de » dans des contextes concrets ou mathématiques. » ; « Lire et interpréter un tableau de valeurs. » ; « Placer dans un repère orthogonal donné des points correspondant à un tableau de valeurs. » ; « Lire et interpréter un graphique cartésien donné par une courbe ou un nuage de points. » ; « Traduire la relation de dépendance entre deux grandeurs par un tableau de valeurs à partir d’une formule. » ; « Produire une formule simple représentant la dépendance de deux grandeurs. »",
+ "notions_hors_dag": [],
+ "figures": {
+  "DB-5E-J-01-ex1": {
+   "type": "repere",
+   "params": {
+    "xmin": 0,
+    "xmax": 10,
+    "ymin": 0,
+    "ymax": 10,
+    "pas_x": 1,
+    "pas_y": 10,
+    "etiquettes": "une_sur_deux",
+    "nom_x": "jours",
+    "nom_y": "billets vendus",
+    "points": [
+     {
+      "x": 6,
+      "y": 95,
+      "nom": "R",
+      "position": "no"
+     },
+     {
+      "x": 8,
+      "y": 85,
+      "nom": "S",
+      "position": "se"
+     },
+     {
+      "x": 6,
+      "y": 85,
+      "nom": "T",
+      "position": "so"
+     }
+    ]
+   },
+   "alt": "Repère : le nombre de jours écoulés sur l'axe horizontal (une graduation pour un jour), le nombre de billets vendus sur l'axe vertical (une graduation pour 10 billets) ; trois points R, S et T"
+  },
+  "DB-5E-J-01-ex3": {
+   "type": "repere",
+   "params": {
+    "xmin": 0,
+    "xmax": 14,
+    "ymin": 0,
+    "ymax": 12,
+    "pas_x": 1,
+    "pas_y": 5,
+    "etiquettes": "une_sur_deux",
+    "nom_x": "durée (min)",
+    "nom_y": "altitude (m)",
+    "courbes": [
+     {
+      "sorte": "ligne",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        30
+       ],
+       [
+        5,
+        30
+       ],
+       [
+        6,
+        50
+       ],
+       [
+        9,
+        50
+       ],
+       [
+        14,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "alt": "Graphique : l'altitude du drone de Noa, en mètres, en fonction de la durée du vol, en minutes ; une ligne brisée qui monte, reste à la même hauteur, remonte, reste à la même hauteur, puis redescend jusqu'à 0"
+  },
+  "DB-5E-J-01-ex4": {
+   "type": "repere",
+   "params": {
+    "xmin": 0,
+    "xmax": 12,
+    "ymin": 0,
+    "ymax": 16,
+    "pas_x": 1,
+    "pas_y": 4,
+    "etiquettes": "une_sur_deux",
+    "nom_x": "nombre de semaines",
+    "nom_y": "somme (€)",
+    "courbes": [
+     {
+      "sorte": "affine",
+      "a": 6,
+      "b": 0,
+      "nom": "d₁",
+      "position_nom": 0.85
+     },
+     {
+      "sorte": "affine",
+      "a": 3,
+      "b": 24,
+      "nom": "d₂",
+      "position_nom": 0.9,
+      "cote_nom": "dessous"
+     }
+    ]
+   },
+   "alt": "Graphique : la somme contenue dans chaque tirelire, en euros, en fonction du nombre de semaines, de 0 à 12 ; la droite (d₁) part de l'origine, la droite (d₂) part de 24 € et monte moins vite"
+  }
+ },
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : la billetterie du spectacle",
+   "points": 4,
+   "images": [
+    "figures/DB-5E-J-01-ex1"
+   ],
+   "contexte": "La billetterie du spectacle de fin d'année du collège vient d'ouvrir ; 15 billets avaient déjà été vendus en prévente. Le tableau donne le nombre total de billets vendus en fonction du nombre de jours écoulés depuis l'ouverture.\n\n$\\begin{array}{|c|c|}\\hline \\text{Jours écoulés} & \\text{Billets vendus} \\\\ \\hline 0 & 15 \\\\ \\hline 2 & 45 \\\\ \\hline 4 & 70 \\\\ \\hline 6 & 85 \\\\ \\hline 8 & 95 \\\\ \\hline\\end{array}$",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Au bout de combien de jours 70 billets étaient-ils vendus ?",
+     "points": 1,
+     "skill_ids": [
+      "J036"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1",
+       "skill_id": "J036",
+       "statement": "Nombre de jours écoulés.",
+       "type": "numerique",
+       "answer": {
+        "value": 4,
+        "accepted": [
+         "4 jours"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "On cherche 70 dans la colonne « Billets vendus » du tableau.",
+        "Sur la même ligne, dans la colonne « Jours écoulés », on lit 4 : 70 billets étaient vendus au bout de 4 jours."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Dans le tableau, 70 billets vendus est sur la ligne des 4 jours écoulés."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "**Le nombre de billets vendus est-il proportionnel au nombre de jours écoulés ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "J036"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2",
+       "skill_id": "J036",
+       "statement": "Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Oui : quand le nombre de jours augmente, le nombre de billets augmente aussi",
+         "misconception": "Deux grandeurs qui augmentent ensemble ne sont pas forcément proportionnelles : il faudrait que le nombre de billets soit multiplié par 2 quand le nombre de jours est multiplié par 2."
+        },
+        {
+         "key": "b",
+         "text": "Non : quand le nombre de jours double, de 2 à 4, le nombre de billets ne double pas",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "Non : on ne vend jamais 100 billets",
+         "misconception": "Le plus grand nombre de billets ne dit rien de la proportionnalité : on compare ce que devient le nombre de billets quand le nombre de jours est multiplié par un même nombre."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Si le nombre de billets était proportionnel au nombre de jours, doubler le nombre de jours doublerait le nombre de billets.",
+        "De 2 à 4 jours, le nombre de jours double, mais le nombre de billets passe de 45 à 70, et 2 × 45 = 90 : il ne double pas.",
+        "Il n'y a donc pas proportionnalité (on le voit aussi à 0 jour : 15 billets, et non 0)."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je compare deux lignes du tableau (ou la ligne 0 jour) avec leurs nombres, et je conclus par une phrase : il n'y a pas proportionnalité",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "De 2 à 4 jours, le nombre de jours est multiplié par 2, mais le nombre de billets passe de 45 à 70, et non à 90.",
+      "Autre preuve : pour 0 jour, il y a déjà 15 billets. Une grandeur proportionnelle vaudrait 0.",
+      "Le nombre de billets vendus n'est pas proportionnel au nombre de jours écoulés."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Trois points R, S et T sont placés dans le repère ci-dessous. Lequel représente la ligne « 6 jours » du tableau ?",
+     "points": 1,
+     "skill_ids": [
+      "J039"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q3",
+       "skill_id": "J039",
+       "statement": "Point qui représente la ligne « 6 jours ».",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Le point R",
+         "misconception": "Le point R a bien pour abscisse 6, mais pour ordonnée 95 : 95 billets, c'est le total au bout de 8 jours."
+        },
+        {
+         "key": "b",
+         "text": "Le point S",
+         "misconception": "Le point S a pour ordonnée 85, mais pour abscisse 8 : il mélange la ligne « 6 jours » et la ligne « 8 jours ». Le nombre de jours se lit sur l'axe horizontal."
+        },
+        {
+         "key": "c",
+         "text": "Le point T",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "La ligne « 6 jours » donne le point d'abscisse 6 (les jours, sur l'axe horizontal) et d'ordonnée 85 (les billets, sur l'axe vertical).",
+        "Une graduation vaut 1 jour en abscisse et 10 billets en ordonnée : le point T est à 6 graduations à droite et à 8 graduations et demie vers le haut, c'est le point (6 ; 85)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "La ligne « 6 jours » correspond au point de coordonnées (6 ; 85) : c'est le point T."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : le bloc de glace",
+   "points": 5,
+   "images": [],
+   "contexte": "Pour la fête d'hiver de la ville, un sculpteur expose un bloc de glace de 18 kg. On suppose qu'il fond régulièrement : il perd 1,2 kg par heure. On note $M$ sa masse, en kg, au bout de $t$ heures.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quelle formule donne $M$ en fonction de $t$ ?",
+     "points": 1,
+     "skill_ids": [
+      "J038"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1",
+       "skill_id": "J038",
+       "statement": "Formule qui donne M en fonction de t.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "$M = 18 - 1{,}2 \\times t$",
+         "misconception": null
+        },
+        {
+         "key": "b",
+         "text": "$M = 18 + 1{,}2 \\times t$",
+         "misconception": "Le bloc fond : chaque heure, on retire 1,2 kg à sa masse, on ne l'ajoute pas."
+        },
+        {
+         "key": "c",
+         "text": "$M = 16{,}8 \\times t$",
+         "misconception": "18 − 1,2 = 16,8 est la masse au bout d'une heure seulement : ce n'est pas un nombre que l'on multiplie par la durée (pour t = 2, le bloc ne pèse pas 33,6 kg)."
+        }
+       ],
+       "answer": {
+        "value": "a"
+       },
+       "points": 1,
+       "solution_steps": [
+        "En t heures, le bloc perd 1,2 × t kilogrammes.",
+        "Sa masse est la masse de départ moins ce qu'il a perdu : M = 18 − 1,2 × t."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Au bout de t heures, le bloc a perdu 1,2 × t kg : M = 18 − 1,2 × t."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "À l'aide de cette formule, compléter le tableau :\n\n$\\begin{array}{|c|c|c|c|}\\hline t \\text{ (h)} & 0 & 5 & 7{,}5 \\\\ \\hline M \\text{ (kg)} & 18 & \\ldots & \\ldots \\\\ \\hline\\end{array}$",
+     "points": 2,
+     "skill_ids": [
+      "J037"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2a",
+       "skill_id": "J037",
+       "statement": "Masse M pour t = 5, en kg.",
+       "type": "numerique",
+       "answer": {
+        "value": 12,
+        "unit": "kg"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On remplace t par 5 : M = 18 − 1,2 × 5.",
+        "1,2 × 5 = 6, puis M = 18 − 6 = 12 kg."
+       ]
+      },
+      {
+       "key": "e2q2b",
+       "skill_id": "J037",
+       "statement": "Masse M pour t = 7,5, en kg.",
+       "type": "numerique",
+       "answer": {
+        "value": 9,
+        "unit": "kg"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On remplace t par 7,5 : M = 18 − 1,2 × 7,5.",
+        "1,2 × 7,5 = 9, puis M = 18 − 9 = 9 kg."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Pour t = 5 : M = 18 − 1,2 × 5 = 18 − 6 = 12 kg.",
+      "Pour t = 7,5 : M = 18 − 1,2 × 7,5 = 18 − 9 = 9 kg."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Au bout de combien d'heures le bloc ne pèse-t-il plus que 3 kg ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "J037"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3",
+       "skill_id": "J037",
+       "statement": "Durée, en heures.",
+       "type": "numerique",
+       "answer": {
+        "value": 12.5,
+        "unit": "h",
+        "accepted": [
+         "12 h 30",
+         "12h30",
+         "12 h 30 min",
+         "12h30min"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le bloc doit perdre 18 − 3 = 15 kg.",
+        "Il perd 1,2 kg par heure : il faut 15 ÷ 1,2 = 12,5 heures.",
+        "Vérification avec la formule : 18 − 1,2 × 12,5 = 18 − 15 = 3."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je calcule la masse que le bloc doit perdre, je la divise par 1,2 kg par heure, je vérifie avec la formule et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "On cherche t pour que 18 − 1,2 × t = 3 : le bloc doit perdre 18 − 3 = 15 kg.",
+      "À 1,2 kg par heure, cela prend 15 ÷ 1,2 = 12,5 heures.",
+      "Vérification : 18 − 1,2 × 12,5 = 3. Le bloc pèse 3 kg au bout de 12,5 heures (12 h 30 min)."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : les deux drones",
+   "points": 5,
+   "images": [
+    "figures/DB-5E-J-01-ex3"
+   ],
+   "contexte": "Noa fait voler son drone. Le graphique ci-dessous donne l'altitude du drone, en mètres, en fonction de la durée du vol, en minutes.\n\nSon amie Léa a noté l'altitude de son propre drone dans un tableau :\n\n$\\begin{array}{|c|c|}\\hline \\text{Durée (min)} & \\text{Altitude (m)} \\\\ \\hline 0 & 0 \\\\ \\hline 2 & 15 \\\\ \\hline 4 & 35 \\\\ \\hline 6 & 40 \\\\ \\hline 8 & 25 \\\\ \\hline\\end{array}$",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quelle est l'altitude du drone de Noa au bout de 7 minutes de vol ?",
+     "points": 1,
+     "skill_ids": [
+      "J040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1",
+       "skill_id": "J040",
+       "statement": "Altitude du drone de Noa au bout de 7 minutes, en mètres.",
+       "type": "numerique",
+       "answer": {
+        "value": 50,
+        "unit": "m"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On part de 7 sur l'axe horizontal et on monte jusqu'à la courbe.",
+        "Entre 6 et 9 minutes, la courbe est horizontale à la hauteur 50 : le drone est à 50 m."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Entre 6 et 9 minutes, la courbe reste à 50 m : au bout de 7 minutes, le drone de Noa est à 50 m d'altitude."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "À quels instants le drone de Noa est-il à 20 m d'altitude ?",
+     "points": 2,
+     "skill_ids": [
+      "J040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "J040",
+       "statement": "Instants, en minutes, séparés par un point-virgule.",
+       "type": "texte",
+       "answer": {
+        "value": "2 ; 12",
+        "forme": "solutions"
+       },
+       "points": 2,
+       "solution_steps": [
+        "On trace la droite horizontale d'ordonnée 20 : elle coupe la courbe en deux points.",
+        "Pendant la montée, le premier point a pour abscisse 2 ; pendant la descente, le second a pour abscisse 12.",
+        "Le drone est à 20 m au bout de 2 minutes et au bout de 12 minutes."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "La hauteur 20 m est atteinte deux fois : à la montée, au bout de 2 minutes, et à la descente, au bout de 12 minutes."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "En tout, pendant combien de minutes l'altitude du drone de Noa ne change-t-elle pas ?",
+     "points": 1,
+     "skill_ids": [
+      "J040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3",
+       "skill_id": "J040",
+       "statement": "Durée totale, en minutes.",
+       "type": "numerique",
+       "answer": {
+        "value": 5,
+        "unit": "min"
+       },
+       "points": 1,
+       "solution_steps": [
+        "L'altitude ne change pas quand la courbe est horizontale : de 3 à 5 minutes (2 minutes) et de 6 à 9 minutes (3 minutes).",
+        "En tout : 2 + 3 = 5 minutes."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "La courbe est horizontale de 3 à 5 min (2 min, à 30 m) et de 6 à 9 min (3 min, à 50 m) : 5 minutes en tout."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "Au bout de 4 minutes de vol, quel drone vole le plus haut, et de combien de mètres ?",
+     "points": 1,
+     "skill_ids": [
+      "J036"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q4",
+       "skill_id": "J036",
+       "statement": "Drone le plus haut au bout de 4 minutes, et écart.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Celui de Noa, de 5 m",
+         "misconception": "Au bout de 4 min, le drone de Noa est à 30 m (sur le graphique) et celui de Léa à 35 m (dans le tableau) : c'est celui de Léa le plus haut."
+        },
+        {
+         "key": "b",
+         "text": "Celui de Léa, de 35 m",
+         "misconception": "35 m est l'altitude du drone de Léa, pas l'écart entre les deux drones : Noa est à 30 m, l'écart est de 35 − 30 = 5 m."
+        },
+        {
+         "key": "c",
+         "text": "Celui de Léa, de 5 m",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Dans le tableau, au bout de 4 minutes, le drone de Léa est à 35 m.",
+        "Sur le graphique, au bout de 4 minutes, le drone de Noa est à 30 m.",
+        "Le drone de Léa vole le plus haut, de 35 − 30 = 5 m."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Tableau : à 4 min, le drone de Léa est à 35 m. Graphique : à 4 min, celui de Noa est à 30 m.",
+      "Le drone de Léa est le plus haut, de 5 m."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : les deux tirelires",
+   "points": 6,
+   "images": [
+    "figures/DB-5E-J-01-ex4"
+   ],
+   "contexte": "Yanis et Clara mettent leur argent de poche dans une tirelire :\n\n- **Yanis** part d'une tirelire vide et y ajoute 6 € chaque semaine ;\n- **Clara** a déjà 24 € dans sa tirelire et y ajoute 3 € chaque semaine.\n\nLe graphique ci-dessous donne la somme contenue dans chaque tirelire, en euros, en fonction du nombre de semaines écoulées : ce sont les droites (d₁) et (d₂). Seuls les points d'abscisse entière ont un sens. Yanis et Clara continuent au même rythme au-delà de 12 semaines.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quelle droite représente la somme contenue dans la tirelire de Clara ?",
+     "points": 1,
+     "skill_ids": [
+      "J040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1",
+       "skill_id": "J040",
+       "statement": "Droite de la tirelire de Clara.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "La droite (d₁) : elle passe par l'origine du repère",
+         "misconception": "Clara a déjà 24 € au départ, à 0 semaine : sa droite coupe l'axe vertical à 24, pas à l'origine."
+        },
+        {
+         "key": "b",
+         "text": "La droite (d₂) : au départ, Clara a déjà 24 €",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "La droite (d₁) : elle monte le plus vite",
+         "misconception": "La droite qui monte le plus vite est celle de la plus grosse somme ajoutée chaque semaine, 6 € : c'est celle de Yanis, pas celle de Clara."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Au départ, à 0 semaine, Clara a déjà 24 € dans sa tirelire.",
+        "La droite (d₂) coupe l'axe vertical à 24 : c'est elle. La droite (d₁) passe par l'origine (0 semaine, 0 €) : c'est celle de Yanis."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Au départ, Clara a déjà 24 € : c'est la droite (d₂), qui part de 24 sur l'axe vertical."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Lire sur le graphique au bout de combien de semaines Yanis et Clara ont la même somme, puis cette somme.",
+     "points": 2,
+     "skill_ids": [
+      "J040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2a",
+       "skill_id": "J040",
+       "statement": "Nombre de semaines au bout duquel Yanis et Clara ont la même somme.",
+       "type": "numerique",
+       "answer": {
+        "value": 8,
+        "accepted": [
+         "8 semaines"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Yanis et Clara ont la même somme au point où les droites (d₁) et (d₂) se coupent.",
+        "Ce point a pour abscisse 8 : au bout de 8 semaines."
+       ]
+      },
+      {
+       "key": "e4q2b",
+       "skill_id": "J040",
+       "statement": "Somme contenue dans chaque tirelire à ce moment, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 48,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le point d'intersection a pour ordonnée 48 : chaque tirelire contient 48 €.",
+        "Vérification : 6 × 8 = 48 et 24 + 3 × 8 = 48."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Les droites se coupent au point de coordonnées (8 ; 48) : au bout de 8 semaines, Yanis et Clara ont chacun 48 €.",
+      "Vérification : 6 × 8 = 48 € et 24 + 3 × 8 = 48 €."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Au bout des 36 semaines de l'année scolaire, qui a le plus d'argent, et combien d'euros de plus ? Justifier.**",
+     "points": 3,
+     "skill_ids": [
+      "J037"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3a",
+       "skill_id": "J037",
+       "statement": "Somme contenue dans la tirelire de Clara au bout de 36 semaines, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 132,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le graphique s'arrête à 12 semaines : on calcule. Clara : 24 + 3 × 36.",
+        "3 × 36 = 108, puis 24 + 108 = 132 €."
+       ]
+      },
+      {
+       "key": "e4q3b",
+       "skill_id": "J037",
+       "statement": "Différence entre les deux sommes au bout de 36 semaines, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 84,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Yanis : 6 × 36 = 216 €.",
+        "Yanis a le plus d'argent : 216 − 132 = 84 € de plus que Clara."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je calcule les deux sommes au bout de 36 semaines, je les compare et je conclus par une phrase qui dit qui a le plus d'argent et combien de plus",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Le graphique s'arrête à 12 semaines : on calcule.",
+      "Yanis : 6 × 36 = 216 €. Clara : 24 + 3 × 36 = 24 + 108 = 132 €.",
+      "Yanis a le plus d'argent : 216 − 132 = 84 € de plus que Clara. Clara avait de l'avance au départ, Yanis la rattrape au bout de 8 semaines, puis la dépasse."
+     ]
+    }
+   ]
+  }
+ ]
+}

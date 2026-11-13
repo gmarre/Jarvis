@@ -1,0 +1,672 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-6E-KL-01",
+ "examen": "devoir",
+ "serie": "KL",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "6e",
+ "titre": "Devoir blanc de 6e : statistiques et probabilités",
+ "duree_min": 50,
+ "calculatrice": true,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, calculatrice autorisée. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 3 (Eduscol), Sixième, organisation et gestion de données et probabilités : « Construire un tableau simple pour présenter des données (observations, caractères) » ; « Faire un choix en filtrant les données d'un tableau selon un critère » ; « Savoir que la probabilité d'un évènement est un nombre compris entre 0 et 1 » ; « Calculer des probabilités dans des situations simples d'équiprobabilité » ; « Comparer des résultats d'une expérience aléatoire répétée à une probabilité calculée ».",
+ "notions_hors_dag": [],
+ "figures": {
+  "DB-6E-KL-01-ex3": {
+   "type": "diagramme_circulaire",
+   "params": {
+    "secteurs": [
+     {
+      "nom": "Sport",
+      "valeur": 120
+     },
+     {
+      "nom": "Jeux vidéo",
+      "valeur": 60,
+      "cherche": true
+     },
+     {
+      "nom": "Lecture",
+      "valeur": 30
+     },
+     {
+      "nom": "Musique",
+      "valeur": 30
+     }
+    ],
+    "ecrire": "noms"
+   },
+   "alt": "Diagramme circulaire des loisirs préférés : sport, jeux vidéo, lecture et musique"
+  }
+ },
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : les sorties de fin d'année",
+   "points": 4,
+   "images": [],
+   "contexte": "Pour la sortie de fin d'année, une classe hésite entre cinq sorties. La règle : le prix doit être de moins de 16 € par élève, et le trajet doit durer moins de 45 minutes.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Sortie} & \\text{Prix} & \\text{Trajet} \\\\ \\text{} & \\text{(euros)} & \\text{(min)} \\\\ \\hline \\text{Escalade} & 14 & 35 \\\\ \\text{Bowling} & 9 & 50 \\\\ \\text{Château} & 22 & 45 \\\\ \\text{Patinoire} & 12 & 25 \\\\ \\text{Aquarium} & 16 & 40 \\\\ \\hline \\end{array}$$",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Combien de sorties respectent les deux conditions ?",
+     "points": 1,
+     "skill_ids": [
+      "K042"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1",
+       "skill_id": "K042",
+       "statement": "Nombre de sorties qui respectent les deux conditions.",
+       "type": "numerique",
+       "answer": {
+        "value": 2,
+        "unit": "sorties"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Prix de moins de 16 € : Escalade (14), Bowling (9), Patinoire (12). L'aquarium (16 €) ne coûte pas moins de 16 €.",
+        "Parmi elles, trajet de moins de 45 min : Escalade (35) et Patinoire (25) ; le Bowling (50 min) ne convient pas.",
+        "Deux sorties respectent les deux conditions."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Seules l'escalade (14 €, 35 min) et la patinoire (12 €, 25 min) respectent les deux conditions : 2 sorties. L'aquarium coûte 16 €, pas moins de 16 € ; le château coûte trop cher."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Parmi les sorties qui respectent les deux conditions, laquelle est la moins chère ?",
+     "points": 1,
+     "skill_ids": [
+      "K042"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2",
+       "skill_id": "K042",
+       "statement": "Nom de la sortie.",
+       "type": "texte",
+       "answer": {
+        "value": "Patinoire",
+        "accepted": [
+         "la patinoire",
+         "c'est la patinoire",
+         "la patinoire"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Les deux sorties retenues coûtent 14 € (Escalade) et 12 € (Patinoire).",
+        "La moins chère est la patinoire."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Entre l'escalade (14 €) et la patinoire (12 €), la moins chère est la patinoire."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Le professeur écrit le nom de chacune des cinq sorties sur un papier, et en tire un au hasard. Quelle est la probabilité que la sortie tirée respecte les deux conditions ?",
+     "points": 1,
+     "skill_ids": [
+      "L006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q3",
+       "skill_id": "L006",
+       "statement": "Probabilité que la sortie tirée respecte les deux conditions.",
+       "type": "numerique",
+       "answer": {
+        "value": "2/5"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Il y a 5 papiers, et chacun a la même chance d'être tiré.",
+        "2 papiers sur 5 portent une sortie qui respecte les deux conditions : la probabilité est $\\frac{2}{5}$, soit 0,4."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "2 sorties sur 5 conviennent : la probabilité est $\\frac{2}{5}$ = 0,4."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "Quelle est la probabilité que la sortie tirée coûte moins de 16 € ?",
+     "points": 1,
+     "skill_ids": [
+      "L006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q4",
+       "skill_id": "L006",
+       "statement": "Probabilité que la sortie tirée coûte moins de 16 €.",
+       "type": "numerique",
+       "answer": {
+        "value": "3/5"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Coûtent moins de 16 € : Escalade, Bowling, Patinoire, soit 3 sorties sur 5.",
+        "La probabilité est $\\frac{3}{5}$, soit 0,6."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "3 sorties sur 5 coûtent moins de 16 € : la probabilité est $\\frac{3}{5}$ = 0,6."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : le dé à douze faces",
+   "points": 5,
+   "images": [],
+   "contexte": "Samia a un dé équilibré à douze faces, numérotées de 1 à 12 : chaque face a la même chance de sortir. Elle le lance une fois.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quelle est la probabilité d'obtenir un multiple de 5 ?",
+     "points": 1,
+     "skill_ids": [
+      "L006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1",
+       "skill_id": "L006",
+       "statement": "Probabilité d'obtenir un multiple de 5.",
+       "type": "numerique",
+       "answer": {
+        "value": "2/12"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Les multiples de 5 entre 1 et 12 sont 5 et 10 : 2 faces sur 12.",
+        "La probabilité est $\\frac{2}{12}$ : 2 chances sur 12."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Les faces 5 et 10 : 2 faces sur 12, la probabilité est $\\frac{2}{12}$."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Quelle est la probabilité d'obtenir un nombre plus grand que 8 ?",
+     "points": 1,
+     "skill_ids": [
+      "L006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2",
+       "skill_id": "L006",
+       "statement": "Probabilité d'obtenir un nombre plus grand que 8.",
+       "type": "numerique",
+       "answer": {
+        "value": "4/12"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Les nombres plus grands que 8 sont 9, 10, 11 et 12 (8 n'est pas plus grand que 8) : 4 faces sur 12.",
+        "La probabilité est $\\frac{4}{12}$ : 4 chances sur 12."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Les faces 9, 10, 11 et 12 : 4 faces sur 12, la probabilité est $\\frac{4}{12}$."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Samia lance ce dé 250 fois. Le 12 sort 19 fois. Quelle est la fréquence de sortie du 12 ? Donner la réponse sous la forme d'un nombre décimal.",
+     "points": 1,
+     "skill_ids": [
+      "L037"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3",
+       "skill_id": "L037",
+       "statement": "Fréquence de sortie du 12, nombre décimal.",
+       "type": "numerique",
+       "answer": {
+        "value": 0.076,
+        "accepted": [
+         "19/250"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "La fréquence de sortie du 12 est le nombre de sorties du 12 divisé par le nombre de lancers : $\\frac{19}{250}$.",
+        "19 ÷ 250 = 0,076."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Fréquence : $\\frac{19}{250}$ = 0,076."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "**Samia affirme : « Ma fréquence de sortie du 12 n'est pas égale à la probabilité d'obtenir 12, donc mon dé est truqué. » A-t-elle raison ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "L037"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q4",
+       "skill_id": "L037",
+       "statement": "Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Oui : avec un dé équilibré, la fréquence est toujours égale à la probabilité",
+         "misconception": "Sur une série de lancers, la fréquence change d'une série à l'autre : elle est en général proche de la probabilité, mais rarement égale."
+        },
+        {
+         "key": "b",
+         "text": "Non : au prochain lancer, le 12 a plus de chances de sortir, pour rattraper son retard",
+         "misconception": "La conclusion est juste, pas la raison : le dé ne se souvient pas des lancers précédents, chaque face garde la même chance à chaque lancer."
+        },
+        {
+         "key": "c",
+         "text": "Non : la fréquence est en général proche de la probabilité, sans lui être égale",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "La probabilité d'obtenir 12 est $\\frac{1}{12}$, environ 0,083 ; la fréquence observée est 0,076.",
+        "Elles sont proches. Sur 250 lancers, il est normal que la fréquence ne tombe pas exactement sur la probabilité.",
+        "Cet écart ne prouve pas que le dé est truqué : Samia a tort."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je compare la fréquence (0,076) à la probabilité (1/12, environ 0,083), je dis qu'elles sont proches, et que cet écart ne prouve pas que le dé est truqué",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "La probabilité d'obtenir 12 est $\\frac{1}{12}$, environ 0,083, et la fréquence observée est 0,076 : elles sont proches.",
+      "Une fréquence est en général proche de la probabilité sans lui être égale : Samia a tort, son dé n'est pas forcément truqué."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : le sondage des loisirs",
+   "points": 5,
+   "images": [
+    "figures/DB-6E-KL-01-ex3"
+   ],
+   "contexte": "On a demandé aux 240 élèves de 6e d'un collège leur loisir préféré ; chacun a donné une seule réponse. Le diagramme circulaire ci-dessous donne les résultats.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Combien d'élèves préfèrent les jeux vidéo ?",
+     "points": 1,
+     "skill_ids": [
+      "K041"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1",
+       "skill_id": "K041",
+       "statement": "Nombre d'élèves qui préfèrent les jeux vidéo.",
+       "type": "numerique",
+       "answer": {
+        "value": 60,
+        "unit": "élèves"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le secteur des jeux vidéo occupe le quart du disque.",
+        "Le quart de 240 élèves, c'est 240 ÷ 4 = 60 élèves."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Les jeux vidéo occupent le quart du disque : 240 ÷ 4 = 60 élèves."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "On choisit au hasard un de ces 240 élèves. Quelle est la probabilité qu'il préfère la musique ?",
+     "points": 1,
+     "skill_ids": [
+      "L006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "L006",
+       "statement": "Probabilité que l'élève choisi préfère la musique.",
+       "type": "numerique",
+       "answer": {
+        "value": "1/8"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le secteur de la musique occupe le huitième du disque : 240 ÷ 8 = 30 élèves préfèrent la musique.",
+        "Chaque élève a la même chance d'être choisi : la probabilité est $\\frac{30}{240}$, soit 30 ÷ 240 = 0,125 ; c'est aussi 1 chance sur 8, car 240 = 8 × 30."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "30 élèves sur 240 préfèrent la musique : la probabilité est $\\frac{30}{240}$ = 0,125, 1 chance sur 8 (le huitième du disque)."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Quelle est la probabilité que l'élève choisi ne préfère pas les jeux vidéo ?",
+     "points": 1,
+     "skill_ids": [
+      "L006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3",
+       "skill_id": "L006",
+       "statement": "Probabilité que l'élève choisi ne préfère pas les jeux vidéo.",
+       "type": "numerique",
+       "answer": {
+        "value": "3/4"
+       },
+       "points": 1,
+       "solution_steps": [
+        "240 − 60 = 180 élèves ne préfèrent pas les jeux vidéo (ce sont les trois quarts du disque).",
+        "La probabilité est $\\frac{180}{240}$, soit 180 ÷ 240 = 0,75 : les trois quarts du disque."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "180 élèves sur 240 : la probabilité est $\\frac{180}{240}$ = 0,75, les trois quarts du disque."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "**Léo affirme : « Un élève choisi au hasard a plus d'une chance sur deux de préférer le sport. » A-t-il raison ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "L006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q4",
+       "skill_id": "L006",
+       "statement": "Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Oui : le sport est le loisir le plus choisi",
+         "misconception": "Être le loisir le plus choisi ne suffit pas : il faut comparer la part du sport à la moitié des élèves."
+        },
+        {
+         "key": "b",
+         "text": "Non : la probabilité de préférer le sport est exactement $\\frac{1}{2}$, ni plus ni moins",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "Non : il y a quatre loisirs, donc chacun a autant de chances d'être choisi",
+         "misconception": "La conclusion est juste, pas la raison : les quatre loisirs n'ont pas le même nombre d'élèves, ce sont les 240 élèves qui ont chacun la même chance d'être choisis."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le sport occupe la moitié du disque : 240 ÷ 2 = 120 élèves préfèrent le sport.",
+        "120 élèves, c'est la moitié des 240 élèves : la probabilité est $\\frac{120}{240}$ = 0,5, exactement une chance sur deux, pas plus. Léo a tort."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je calcule la probabilité de préférer le sport (120 élèves sur 240, la moitié) et je conclus par une phrase : c'est exactement une chance sur deux, Léo a tort",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "120 élèves sur 240 préfèrent le sport, la moitié : la probabilité est $\\frac{120}{240}$ = 0,5.",
+      "C'est exactement une chance sur deux, pas plus : Léo a tort."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : les enveloppes surprises",
+   "points": 6,
+   "images": [],
+   "contexte": "À la fête de l'école, trois stands vendent des enveloppes surprises. À chaque stand, on tire une enveloppe au hasard : certaines sont gagnantes (elles contiennent un lot), les autres sont perdantes (elles sont vides). Le tableau donne le nombre d'enveloppes gagnantes (avec lot) et perdantes (vides) de chaque stand.\n\n$$\\begin{array}{|l|c|c|} \\hline \\text{Stand} & \\text{Avec lot} & \\text{Vides} \\\\ \\hline \\text{Rouge} & 10 & 30 \\\\ \\text{Vert} & 6 & 14 \\\\ \\text{Bleu} & 9 & 51 \\\\ \\hline \\end{array}$$\n\nUne enveloppe coûte 1 € au stand Rouge, 1,50 € au stand Vert et 0,50 € au stand Bleu.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Combien d'enveloppes y a-t-il en tout au stand Vert ?",
+     "points": 1,
+     "skill_ids": [
+      "K042"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1",
+       "skill_id": "K042",
+       "statement": "Nombre d'enveloppes au stand Vert.",
+       "type": "numerique",
+       "answer": {
+        "value": 20,
+        "unit": "enveloppes"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Au stand Vert, il y a 6 enveloppes gagnantes et 14 perdantes : 6 + 14 = 20 enveloppes."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "6 + 14 = 20 enveloppes au stand Vert."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Quelle est la probabilité de tirer une enveloppe gagnante au stand Rouge ?",
+     "points": 1,
+     "skill_ids": [
+      "L006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2",
+       "skill_id": "L006",
+       "statement": "Probabilité de gagner au stand Rouge.",
+       "type": "numerique",
+       "answer": {
+        "value": "10/40"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Au stand Rouge, il y a 10 + 30 = 40 enveloppes, dont 10 gagnantes.",
+        "La probabilité est $\\frac{10}{40}$, soit 10 ÷ 40 = 0,25."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "10 gagnantes sur 40 enveloppes : $\\frac{10}{40}$ = 0,25."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Quelle est la probabilité de tirer une enveloppe gagnante au stand Vert ?",
+     "points": 1,
+     "skill_ids": [
+      "L006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3",
+       "skill_id": "L006",
+       "statement": "Probabilité de gagner au stand Vert.",
+       "type": "numerique",
+       "answer": {
+        "value": "6/20"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Au stand Vert, 6 enveloppes sur 20 sont gagnantes.",
+        "La probabilité est $\\frac{6}{20}$, soit 6 ÷ 20 = 0,3."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "6 gagnantes sur 20 : $\\frac{6}{20}$ = 0,3."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "Léo choisit un stand où une enveloppe coûte moins de 1,50 € et où la probabilité de gagner est plus grande que 0,2. Quel stand choisit-il ?",
+     "points": 1,
+     "skill_ids": [
+      "K042"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q4",
+       "skill_id": "K042",
+       "statement": "Nom du stand choisi.",
+       "type": "texte",
+       "answer": {
+        "value": "Rouge",
+        "accepted": [
+         "le stand Rouge",
+         "le rouge",
+         "stand Rouge",
+         "le stand rouge",
+         "au stand Rouge",
+         "il choisit le stand Rouge",
+         "Léo choisit le stand Rouge",
+         "stand rouge"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Prix de moins de 1,50 € : Rouge (1 €) et Bleu (0,50 €). Le stand Vert coûte 1,50 €, pas moins.",
+        "Probabilité de gagner : Rouge 0,25, plus grande que 0,2 ; Bleu $\\frac{9}{60}$ = 0,15, plus petite que 0,2.",
+        "Léo choisit le stand Rouge."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Le stand Vert coûte 1,50 € (pas moins) ; le stand Bleu a une probabilité de gagner de $\\frac{9}{60}$ = 0,15. Léo choisit le stand Rouge (1 €, probabilité 0,25)."
+     ]
+    },
+    {
+     "key": "5",
+     "enonce": "**Le stand Bleu veut que la probabilité de gagner soit la même qu'au stand Rouge, sans changer le nombre de ses enveloppes gagnantes. Combien d'enveloppes perdantes doit-il retirer ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "L006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q5",
+       "skill_id": "L006",
+       "statement": "Nombre d'enveloppes perdantes à retirer au stand Bleu.",
+       "type": "numerique",
+       "answer": {
+        "value": 24,
+        "unit": "enveloppes",
+        "accepted": [
+         "24 enveloppes perdantes",
+         "24 perdantes"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Au stand Rouge, il y a 40 enveloppes pour 10 gagnantes : 40 = 4 × 10, il y a 4 fois plus d'enveloppes que de gagnantes (probabilité 10 ÷ 40 = 0,25).",
+        "Pour la même probabilité avec 9 enveloppes gagnantes, il faut 4 × 9 = 36 enveloppes en tout, donc 36 − 9 = 27 perdantes.",
+        "Le stand Bleu a 51 perdantes : il doit en retirer 51 − 27 = 24. Contrôle : 9 ÷ 36 = 0,25."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'explique qu'il faut 4 fois plus d'enveloppes que de gagnantes, soit 4 × 9 = 36 enveloppes en tout, donc 27 perdantes, je calcule 51 − 27 et je vérifie que 9 ÷ 36 = 0,25",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Au stand Rouge, 40 enveloppes pour 10 gagnantes : 4 fois plus d'enveloppes que de gagnantes (probabilité 0,25).",
+      "Pour garder 9 gagnantes avec la même probabilité, il faut 4 × 9 = 36 enveloppes en tout, dont 27 perdantes (9 ÷ 36 = 0,25).",
+      "Le stand Bleu doit retirer 51 − 27 = 24 enveloppes perdantes."
+     ]
+    }
+   ]
+  }
+ ]
+}

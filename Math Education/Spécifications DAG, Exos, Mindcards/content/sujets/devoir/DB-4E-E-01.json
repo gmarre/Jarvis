@@ -1,0 +1,595 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-4E-E-01",
+ "examen": "devoir",
+ "serie": "E",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "4e",
+ "titre": "Devoir blanc de 4e : proportionnalité",
+ "duree_min": 55,
+ "calculatrice": true,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, calculatrice autorisée. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Quatrième : « Comparer deux nombres ou deux grandeurs à l'aide de leur rapport ou ratio. » ; « Exprimer la proportionnalité entre deux suites de nombres par des égalités de rapports ou sous forme de ratio. » ; « Déterminer une quatrième proportionnelle. » ; « Calculer avec des pourcentages. » ; « Rendre compte d'une augmentation ou une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur » ; « Résoudre des problèmes de partage proportionnel. »",
+ "notions_hors_dag": [],
+ "figures": {},
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : le format des écrans",
+   "points": 4,
+   "images": [],
+   "contexte": "Un écran rectangulaire est au format 16 : 9 quand sa largeur et sa hauteur sont dans le ratio 16 : 9 : la largeur divisée par 16 donne le même quotient que la hauteur divisée par 9.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "L'écran d'une tablette mesure 24 cm de large et 18 cm de haut. Son ratio largeur : hauteur, écrit avec les plus petits nombres entiers possibles, est 4 : $n$. Que vaut $n$ ?",
+     "points": 1,
+     "skill_ids": [
+      "E001"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1",
+       "skill_id": "E001",
+       "statement": "Valeur du nombre n.",
+       "type": "numerique",
+       "answer": {
+        "value": 3,
+        "accepted": [
+         "n = 3"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le ratio 24 : 18 se simplifie comme la fraction 24/18 : 24 et 18 sont dans la table de 6.",
+        "24 ÷ 6 = 4 et 18 ÷ 6 = 3 : le ratio est 4 : 3, donc n = 3."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "24 : 18 se simplifie par 6 : c'est 4 : 3, comme 24/18 = 4/3. Donc n = 3."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Calculer la hauteur d'un écran au format 16 : 9 de 112 cm de large, puis la largeur d'un écran au format 16 : 9 de 72 cm de haut.",
+     "points": 2,
+     "skill_ids": [
+      "E005"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2a",
+       "skill_id": "E005",
+       "statement": "Hauteur de l'écran de 112 cm de large, en cm.",
+       "type": "numerique",
+       "answer": {
+        "value": 63,
+        "unit": "cm"
+       },
+       "points": 1,
+       "solution_steps": [
+        "La largeur divisée par 16 égale la hauteur divisée par 9 : 112 ÷ 16 = 7.",
+        "La hauteur vaut 9 × 7 = 63 cm."
+       ]
+      },
+      {
+       "key": "e1q2b",
+       "skill_id": "E005",
+       "statement": "Largeur de l'écran de 72 cm de haut, en cm.",
+       "type": "numerique",
+       "answer": {
+        "value": 128,
+        "unit": "cm"
+       },
+       "points": 1,
+       "solution_steps": [
+        "La hauteur divisée par 9 égale la largeur divisée par 16 : 72 ÷ 9 = 8.",
+        "La largeur vaut 16 × 8 = 128 cm."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Premier écran : 112 ÷ 16 = 7, donc la hauteur vaut 9 × 7 = 63 cm.",
+      "Second écran : 72 ÷ 9 = 8, donc la largeur vaut 16 × 8 = 128 cm."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "L'image d'un vidéoprojecteur mesure 3,2 m de large et 1,8 m de haut. Est-elle au format 16 : 9 ?",
+     "points": 1,
+     "skill_ids": [
+      "E002"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q3",
+       "skill_id": "E002",
+       "statement": "Quelle réponse est juste ?",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Non : 3,2 − 1,8 = 1,4, alors que 16 − 9 = 7",
+         "misconception": "Un ratio se contrôle par des quotients, pas par des différences : les écarts ne disent rien du format."
+        },
+        {
+         "key": "b",
+         "text": "Oui : 3,2 ÷ 16 et 1,8 ÷ 9 donnent le même quotient",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "Non : 3,2 et 1,8 ne sont pas des nombres entiers, ils ne peuvent pas être dans le ratio 16 : 9",
+         "misconception": "Deux nombres décimaux peuvent être dans un ratio d'entiers : il suffit que leurs quotients par 16 et par 9 soient égaux."
+        },
+        {
+         "key": "d",
+         "text": "Oui : la largeur est plus grande que la hauteur",
+         "misconception": "Une largeur plus grande que la hauteur ne suffit pas : un écran de 24 cm sur 18 cm est plus large que haut, et il n'est pas au format 16 : 9."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "3,2 ÷ 16 = 0,2 et 1,8 ÷ 9 = 0,2 : les deux quotients sont égaux.",
+        "La largeur et la hauteur sont proportionnelles à 16 et 9 : l'image est au format 16 : 9."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "3,2 ÷ 16 = 0,2 et 1,8 ÷ 9 = 0,2 : les quotients sont égaux, l'image est au format 16 : 9.",
+      "Autre façon : 3,2/1,8 = 32/18 = 16/9."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : le festival",
+   "points": 5,
+   "images": [],
+   "contexte": "En 2026, le billet d'une journée au festival de musique de la ville coûtait 45 €. En 2027, tous les tarifs du festival augmentent de 8 %.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Par quel nombre multiplie-t-on un tarif de 2026 pour obtenir le tarif de 2027 ?",
+     "points": 1,
+     "skill_ids": [
+      "E016"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1",
+       "skill_id": "E016",
+       "statement": "Coefficient multiplicateur.",
+       "type": "numerique",
+       "answer": {
+        "value": 1.08,
+        "accepted": [
+         "× 1,08",
+         "×1,08"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Augmenter un prix de 8 %, c'est lui ajouter 8 % de sa valeur : prix + prix × 0,08 = prix × (1 + 0,08).",
+        "On multiplie donc par 1 + 0,08 = 1,08."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Augmenter de 8 %, c'est multiplier par 1 + 8/100 = 1,08."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Quel est le prix du billet d'une journée en 2027 ?",
+     "points": 1,
+     "skill_ids": [
+      "E016"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2",
+       "skill_id": "E016",
+       "statement": "Prix du billet d'une journée en 2027, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 48.6,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On multiplie le prix de 2026 par le coefficient multiplicateur : 45 × 1,08.",
+        "45 × 1,08 = 48,60 €."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "45 × 1,08 = 48,60 € (ou 45 + 45 × 0,08 = 45 + 3,60 = 48,60 €)."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**En 2027, le pass trois jours coûte 135 €. Quel était son prix en 2026 ? Expliquer la démarche.**",
+     "points": 2,
+     "skill_ids": [
+      "E016"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3",
+       "skill_id": "E016",
+       "statement": "Prix du pass trois jours en 2026, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 125,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le prix de 2026 multiplié par 1,08 donne 135 € : on retrouve le prix de départ en divisant par 1,08.",
+        "135 ÷ 1,08 = 125 €. Vérification : 125 × 1,08 = 135."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'explique que le prix de 2026 a été multiplié par 1,08, je divise 135 par 1,08 (et non 135 moins 8 %), je vérifie et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Prix de 2026 × 1,08 = 135 €, donc prix de 2026 = 135 ÷ 1,08 = 125 €.",
+      "Retirer 8 % de 135 € donnerait 124,20 € : faux, car les 8 % sont calculés sur le prix de 2026, pas sur celui de 2027."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "En 2027, les 3 250 festivaliers qui ont acheté un pass trois jours représentent 26 % des festivaliers. Combien de festivaliers sont venus au festival en 2027 ?",
+     "points": 1,
+     "skill_ids": [
+      "E039"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q4",
+       "skill_id": "E039",
+       "statement": "Nombre de festivaliers en 2027.",
+       "type": "numerique",
+       "answer": {
+        "value": 12500,
+        "accepted": [
+         "12 500",
+         "12500 festivaliers",
+         "12 500 festivaliers"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "26 % des festivaliers, c'est 3 250 personnes : 1 % des festivaliers, c'est 3 250 ÷ 26 = 125 personnes.",
+        "100 % des festivaliers : 125 × 100 = 12 500. Ou bien : 3 250 ÷ 0,26 = 12 500."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "0,26 × nombre de festivaliers = 3 250, donc nombre de festivaliers = 3 250 ÷ 0,26 = 12 500.",
+      "Erreur à éviter : calculer 26 % de 3 250 (845), qui ne répond pas à la question."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : le covoiturage",
+   "points": 5,
+   "images": [],
+   "contexte": "Jade fait un trajet de 210 km en voiture. Malik monte avec elle en route et parcourt 150 km dans la voiture ; Tom monte plus tard et parcourt 90 km. Les trois amis partagent les frais du trajet (essence et péage), soit 51 € en tout, proportionnellement à la distance que chacun a parcourue dans la voiture.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Les distances 210 km, 150 km et 90 km sont dans le ratio 7 : 5 : $n$. Que vaut $n$ ?",
+     "points": 1,
+     "skill_ids": [
+      "E002"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1",
+       "skill_id": "E002",
+       "statement": "Valeur du nombre n.",
+       "type": "numerique",
+       "answer": {
+        "value": 3,
+        "accepted": [
+         "n = 3"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "210, 150 et 90 sont tous dans la table de 30 : 210 = 30 × 7, 150 = 30 × 5 et 90 = 30 × 3.",
+        "210/7 = 150/5 = 90/3 = 30 : les distances sont dans le ratio 7 : 5 : 3, donc n = 3."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "210/7 = 150/5 = 30, et 90/30 = 3 : les distances sont dans le ratio 7 : 5 : 3, donc n = 3."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Combien Jade paie-t-elle ? Et Tom ?",
+     "points": 2,
+     "skill_ids": [
+      "E040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2a",
+       "skill_id": "E040",
+       "statement": "Part de Jade, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 23.8,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le ratio 7 : 5 : 3 partage les frais en 7 + 5 + 3 = 15 parts égales : une part vaut 51 ÷ 15 = 3,40 €.",
+        "Jade paie 7 parts : 7 × 3,40 = 23,80 €."
+       ]
+      },
+      {
+       "key": "e3q2b",
+       "skill_id": "E040",
+       "statement": "Part de Tom, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 10.2,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Une part vaut 51 ÷ 15 = 3,40 €.",
+        "Tom paie 3 parts : 3 × 3,40 = 10,20 €."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "7 + 5 + 3 = 15 parts ; une part vaut 51 ÷ 15 = 3,40 €.",
+      "Jade : 7 × 3,40 = 23,80 € ; Malik : 5 × 3,40 = 17 € ; Tom : 3 × 3,40 = 10,20 €.",
+      "Vérification : 23,80 + 17 + 10,20 = 51 €."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Pour un autre trajet, les trois amis partagent les frais dans le même ratio. Tom paie 12,60 €. Quel est le montant total des frais ? Expliquer.**",
+     "points": 2,
+     "skill_ids": [
+      "E040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3",
+       "skill_id": "E040",
+       "statement": "Montant total des frais, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 63,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Tom paie 3 parts sur 15 : une part vaut 12,60 ÷ 3 = 4,20 €.",
+        "Les frais totaux font 15 parts : 15 × 4,20 = 63 €."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je retrouve la valeur d'une part à partir de celle de Tom, j'en déduis le total des 15 parts et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Tom paie 3 des 15 parts : une part vaut 12,60 ÷ 3 = 4,20 €.",
+      "Le total est de 15 × 4,20 = 63 € (Jade 29,40 €, Malik 21 €, Tom 12,60 €)."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : le meilleur achat",
+   "points": 6,
+   "images": [],
+   "contexte": "M. Diallo compare trois offres de la même lessive liquide.\n\n- **Offre « Grand bidon »** : un bidon de 3 L à 13,80 €.\n- **Offre « Bonus »** : un bidon de 2 L à 9,80 €, avec « 20 % de lessive en plus offerts » : pour le même prix, le bidon contient 20 % de lessive de plus que 2 L.\n- **Offre « Duo »** : un bidon de 2,5 L à 12,40 €, avec « −30 % sur le deuxième bidon » : on achète deux bidons, et le second coûte 30 % de moins que le premier.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Avec l'offre « Grand bidon », quel est le prix d'un litre de lessive ?",
+     "points": 1,
+     "skill_ids": [
+      "E005"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1",
+       "skill_id": "E005",
+       "statement": "Prix d'un litre avec l'offre « Grand bidon », en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 4.6,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le prix est proportionnel au volume : 3 L coûtent 13,80 €, donc 1 L coûte 13,80 ÷ 3.",
+        "13,80 ÷ 3 = 4,60 € le litre."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "13,80 ÷ 3 = 4,60 € le litre."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Quel volume de lessive le bidon de l'offre « Bonus » contient-il ?",
+     "points": 1,
+     "skill_ids": [
+      "E039"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2",
+       "skill_id": "E039",
+       "statement": "Volume du bidon de l'offre « Bonus », en litres.",
+       "type": "numerique",
+       "answer": {
+        "value": 2.4,
+        "unit": "L"
+       },
+       "points": 1,
+       "solution_steps": [
+        "20 % de 2 L, c'est 0,20 × 2 = 0,4 L de lessive offerte.",
+        "Le bidon contient 2 + 0,4 = 2,4 L."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "20 % de 2 L : 0,2 × 2 = 0,4 L. Le bidon contient 2 + 0,4 = 2,4 L (ou 2 × 1,2 = 2,4 L)."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Avec l'offre « Duo », combien paie-t-on pour les deux bidons ?",
+     "points": 1,
+     "skill_ids": [
+      "E016"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3",
+       "skill_id": "E016",
+       "statement": "Prix des deux bidons de l'offre « Duo », en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 21.08,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le second bidon coûte 30 % de moins : on multiplie son prix par 1 − 0,30 = 0,7, soit 12,40 × 0,7 = 8,68 €.",
+        "Les deux bidons coûtent 12,40 + 8,68 = 21,08 €."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Second bidon : 12,40 × 0,7 = 8,68 €. Les deux bidons : 12,40 + 8,68 = 21,08 €."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "**Quelle offre donne le prix au litre le plus bas ? Justifier par des calculs.**",
+     "points": 3,
+     "skill_ids": [
+      "E005"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q4",
+       "skill_id": "E005",
+       "statement": "Quelle offre donne le prix au litre le plus bas ?",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "L'offre « Grand bidon »",
+         "misconception": "Le plus grand bidon n'est pas forcément le moins cher au litre : il faut comparer les prix d'un litre. Avec l'offre « Grand bidon », le litre coûte 4,60 €, le prix le plus élevé des trois."
+        },
+        {
+         "key": "b",
+         "text": "L'offre « Duo »",
+         "misconception": "La remise de 30 % ne porte que sur le second bidon : 21,08 € pour 5 L, soit environ 4,22 € le litre, plus que l'offre « Bonus »."
+        },
+        {
+         "key": "c",
+         "text": "L'offre « Bonus »",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Offre « Bonus » : 9,80 € pour 2,4 L, soit 9,80 ÷ 2,4 ≈ 4,08 € le litre.",
+        "Offre « Duo » : 21,08 € pour 2 × 2,5 = 5 L, soit 21,08 ÷ 5 ≈ 4,22 € le litre ; offre « Grand bidon » : 4,60 € le litre. L'offre « Bonus » est la moins chère au litre."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je calcule le prix d'un litre pour chaque offre (9,80 ÷ 2,4 pour « Bonus », 21,08 ÷ 5 pour « Duo »)",
+       "points": 1
+      },
+      {
+       "critere": "Rédaction : je compare les trois prix au litre et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Offre « Grand bidon » : 13,80 ÷ 3 = 4,60 € le litre.",
+      "Offre « Bonus » : 9,80 ÷ 2,4 ≈ 4,08 € le litre.",
+      "Offre « Duo » : 21,08 ÷ 5 ≈ 4,22 € le litre.",
+      "Le prix au litre le plus bas est celui de l'offre « Bonus »."
+     ]
+    }
+   ]
+  }
+ ]
+}

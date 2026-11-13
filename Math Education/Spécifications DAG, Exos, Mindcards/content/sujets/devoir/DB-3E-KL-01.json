@@ -1,0 +1,689 @@
+{
+  "format": "sujet",
+  "format_version": "0.1",
+  "id": "DB-3E-KL-01",
+  "examen": "devoir",
+  "serie": "KL",
+  "nature": "type",
+  "review_status": "relu_agent",
+  "school_level": "3e",
+  "titre": "Devoir blanc de 3e : statistiques et probabilités",
+  "duree_min": 50,
+  "calculatrice": true,
+  "parties": null,
+  "total_points": 20,
+  "consignes": "Devoir surveillé d'une heure en classe, calculatrice autorisée. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+  "source": {
+    "reference": null,
+    "auteur": "Racine",
+    "statut_droits": "original",
+    "reprise": "inspiree",
+    "modifications": [
+      "Devoir original écrit par Racine"
+    ],
+    "url_publique": null
+  },
+  "inspire_de": null,
+  "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Troisième : « Calculer des effectifs cumulés croissants. » ; « Donner les quartiles et la médiane d'une série donnée sous forme de tableau d'effectifs ou de diagramme en barres. » ; « Construire et utiliser des boites à moustache pour représenter les valeurs de position d'une série statistique. » ; « Connaitre et savoir appliquer la relation 𝑃(𝐴 ∪ 𝐵) + 𝑃(𝐴 ∩ 𝐵) = 𝑃(𝐴) + 𝑃(𝐵). » ; « Observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions de l'expérience aléatoire, faire le lien entre fréquence et probabilité selon le nombre de répétitions. »",
+  "notions_hors_dag": [],
+  "figures": {
+    "DB-3E-KL-01-ex2": {
+      "type": "boite_moustaches",
+      "params": {
+        "debut": 16,
+        "fin": 48,
+        "pas": 2,
+        "etiquettes": "une_sur_deux",
+        "unite": "cm",
+        "boites": [
+          {
+            "nom": "Lac Bleu",
+            "min": 22,
+            "q1": 28,
+            "mediane": 33,
+            "q3": 37,
+            "max": 46
+          },
+          {
+            "nom": "Lac Vert",
+            "min": 18,
+            "q1": 24,
+            "mediane": 29,
+            "q3": 34,
+            "max": 41
+          }
+        ]
+      },
+      "alt": "Deux boîtes à moustaches sur un axe gradué de 16 à 48 cm : les longueurs des truites du lac Bleu et du lac Vert"
+    }
+  },
+  "exercices": [
+    {
+      "key": "ex1",
+      "titre": "Exercice 1 : les portées de chiots",
+      "points": 4,
+      "images": [],
+      "contexte": "Un élevage de chiens a noté le nombre de chiots de chacune des 35 portées nées ces dernières années. Le tableau donne, pour chaque nombre de chiots, le nombre de portées.\n\n$\\begin{array}{|c|c|c|c|c|c|c|}\\hline \\text{Chiots} & 3 & 4 & 5 & 6 & 7 & 8 \\\\ \\hline \\text{Portées} & 4 & 7 & 9 & 8 & 5 & 2 \\\\ \\hline\\end{array}$",
+      "questions": [
+        {
+          "key": "1",
+          "enonce": "Combien de portées comptent au plus 5 chiots ?",
+          "points": 1,
+          "skill_ids": [
+            "K047"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e1q1",
+              "skill_id": "K047",
+              "statement": "Nombre de portées d'au plus 5 chiots.",
+              "type": "numerique",
+              "answer": {
+                "value": 20,
+                "accepted": [
+                  "20 portées"
+                ]
+              },
+              "points": 1,
+              "solution_steps": [
+                "« Au plus 5 chiots » : 3, 4 ou 5 chiots. On additionne leurs effectifs : c'est l'effectif cumulé croissant de la valeur 5.",
+                "4 + 7 + 9 = 20 portées."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "Effectifs cumulés croissants : 4 ; 11 ; 20 ; 28 ; 33 ; 35.",
+            "20 portées comptent au plus 5 chiots."
+          ]
+        },
+        {
+          "key": "2",
+          "enonce": "Déterminer la médiane du nombre de chiots par portée.",
+          "points": 1,
+          "skill_ids": [
+            "K008"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e1q2",
+              "skill_id": "K008",
+              "statement": "Médiane du nombre de chiots par portée.",
+              "type": "numerique",
+              "answer": {
+                "value": 5,
+                "accepted": [
+                  "5 chiots"
+                ]
+              },
+              "points": 1,
+              "solution_steps": [
+                "35 est impair : la médiane est la valeur du milieu, de rang (35 + 1) ÷ 2 = 18 (17 valeurs avant, 17 après).",
+                "Effectifs cumulés : 4 ; 11 ; 20 ; … Les rangs 12 à 20 valent 5 chiots : la 18e valeur est 5, la médiane est 5."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "La série compte 35 valeurs : la médiane est la 18e.",
+            "Les effectifs cumulés passent de 11 à 20 sur la valeur 5 : la médiane est 5 chiots."
+          ]
+        },
+        {
+          "key": "3",
+          "enonce": "Déterminer le premier quartile Q1 et le troisième quartile Q3 de cette série.",
+          "points": 2,
+          "skill_ids": [
+            "K008"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e1q3a",
+              "skill_id": "K008",
+              "statement": "Premier quartile Q1.",
+              "type": "numerique",
+              "answer": {
+                "value": 4
+              },
+              "points": 1,
+              "solution_steps": [
+                "Q1 est la plus petite valeur telle qu'au moins un quart des portées aient cette valeur ou moins.",
+                "35 ÷ 4 = 8,75 : il faut au moins 9 portées. Les rangs 5 à 11 valent 4 chiots : la 9e valeur est 4, Q1 = 4."
+              ]
+            },
+            {
+              "key": "e1q3b",
+              "skill_id": "K008",
+              "statement": "Troisième quartile Q3.",
+              "type": "numerique",
+              "answer": {
+                "value": 6
+              },
+              "points": 1,
+              "solution_steps": [
+                "Q3 est la plus petite valeur telle qu'au moins les trois quarts des portées aient cette valeur ou moins.",
+                "35 × 3 ÷ 4 = 26,25 : il faut au moins 27 portées. Les rangs 21 à 28 valent 6 chiots : la 27e valeur est 6, Q3 = 6. S'arrêter au cumul 20, sur la valeur 5, ne fait que 20 portées, moins des trois quarts."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "Q1 est la 9e valeur (35 ÷ 4 = 8,75) : Q1 = 4.",
+            "Q3 est la 27e valeur (35 × 3 ÷ 4 = 26,25) : Q3 = 6."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ex2",
+      "titre": "Exercice 2 : les truites des deux lacs",
+      "points": 5,
+      "images": [
+        "figures/DB-3E-KL-01-ex2"
+      ],
+      "contexte": "Deux clubs de pêche ont mesuré, en centimètres, toutes les truites pêchées pendant une saison : l'un au lac Bleu, l'autre au lac Vert. Les deux boîtes à moustaches de la figure ci-dessous résument ces longueurs.",
+      "questions": [
+        {
+          "key": "1",
+          "enonce": "Quelle est la médiane des longueurs des truites du lac Bleu ?",
+          "points": 1,
+          "skill_ids": [
+            "K013"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e2q1",
+              "skill_id": "K013",
+              "statement": "Médiane des longueurs au lac Bleu, en cm.",
+              "type": "numerique",
+              "answer": {
+                "value": 33,
+                "unit": "cm"
+              },
+              "points": 1,
+              "solution_steps": [
+                "Dans une boîte à moustaches, le trait à l'intérieur de la boîte marque la médiane ; les bords de la boîte sont Q1 et Q3.",
+                "Une graduation vaut 2 cm. Le trait intérieur de la boîte du lac Bleu est entre 32 et 34 : la médiane est 33 cm."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "Le trait intérieur de la boîte du lac Bleu est à 33 cm : la médiane est 33 cm."
+          ]
+        },
+        {
+          "key": "2",
+          "enonce": "Quelle est l'étendue des longueurs des truites du lac Vert ?",
+          "points": 1,
+          "skill_ids": [
+            "K009"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e2q2",
+              "skill_id": "K009",
+              "statement": "Étendue des longueurs au lac Vert, en cm.",
+              "type": "numerique",
+              "answer": {
+                "value": 23,
+                "unit": "cm"
+              },
+              "points": 1,
+              "solution_steps": [
+                "L'étendue est l'écart entre la plus grande et la plus petite valeur : les bouts des moustaches.",
+                "Au lac Vert : 41 − 18 = 23 cm."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "Au lac Vert, la plus petite truite mesure 18 cm et la plus grande 41 cm : l'étendue est 41 − 18 = 23 cm."
+          ]
+        },
+        {
+          "key": "3",
+          "enonce": "Calculer la différence Q3 − Q1 pour les longueurs des truites du lac Bleu.",
+          "points": 1,
+          "skill_ids": [
+            "K013"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e2q3",
+              "skill_id": "K013",
+              "statement": "Différence Q3 − Q1 au lac Bleu, en cm.",
+              "type": "numerique",
+              "answer": {
+                "value": 9,
+                "unit": "cm"
+              },
+              "points": 1,
+              "solution_steps": [
+                "Les bords de la boîte du lac Bleu sont Q1 = 28 cm et Q3 = 37 cm.",
+                "Q3 − Q1 = 37 − 28 = 9 cm : la moitié centrale des truites tient dans un écart de 9 cm."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "Au lac Bleu, Q1 = 28 cm et Q3 = 37 cm : Q3 − Q1 = 9 cm."
+          ]
+        },
+        {
+          "key": "4",
+          "enonce": "**Un pêcheur affirme : « Au lac Vert, au moins les trois quarts des truites pêchées mesuraient 24 cm ou plus. » A-t-il raison ? Justifier.**",
+          "points": 2,
+          "skill_ids": [
+            "K013"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e2q4",
+              "skill_id": "K013",
+              "statement": "Quel raisonnement permet de répondre ?",
+              "type": "qcm",
+              "choices": [
+                {
+                  "key": "a",
+                  "text": "Oui : le premier quartile des longueurs du lac Vert est 24 cm, donc au moins 75 % des truites mesurent 24 cm ou plus",
+                  "misconception": null
+                },
+                {
+                  "key": "b",
+                  "text": "Non : la plus petite truite du lac Vert mesure 18 cm, moins de 24 cm",
+                  "misconception": "Une truite plus petite ne contredit pas l'affirmation : le pêcheur parle des trois quarts des truites, pas de toutes."
+                },
+                {
+                  "key": "c",
+                  "text": "Non : la médiane du lac Vert est 29 cm, donc seule la moitié des truites mesurent 24 cm ou plus",
+                  "misconception": "La médiane dit qu'au moins la moitié des truites mesurent 29 cm ou plus ; pour 24 cm, c'est le premier quartile qu'il faut lire."
+                }
+              ],
+              "answer": {
+                "value": "a"
+              },
+              "points": 1,
+              "solution_steps": [
+                "Au lac Vert, le bord gauche de la boîte, le premier quartile, est à 24 cm.",
+                "Au plus un quart des valeurs sont plus petites que Q1 : au moins les trois quarts des truites mesurent 24 cm ou plus. Le pêcheur a raison."
+              ]
+            }
+          ],
+          "grille": [
+            {
+              "critere": "Rédaction : je lis le premier quartile du lac Vert, je dis ce qu'il signifie (au moins les trois quarts des valeurs lui sont supérieures ou égales) et je conclus par une phrase",
+              "points": 1
+            }
+          ],
+          "corrige": [
+            "Au lac Vert, Q1 = 24 cm.",
+            "Par définition du premier quartile, au moins 75 % des longueurs sont supérieures ou égales à Q1.",
+            "Le pêcheur a raison : au moins les trois quarts des truites du lac Vert mesuraient 24 cm ou plus."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ex3",
+      "titre": "Exercice 3 : les langues de l'office de tourisme",
+      "points": 5,
+      "images": [],
+      "contexte": "Dans un office de tourisme, on choisit un salarié au hasard. On note A l'évènement « le salarié parle anglais » et B l'évènement « le salarié parle espagnol ».\n\nOn sait que $P(A) = 0{,}60$ et $P(B) = 0{,}44$, et que la probabilité que le salarié parle les deux langues est 0,21.",
+      "questions": [
+        {
+          "key": "1",
+          "enonce": "Calculer la probabilité que le salarié parle anglais ou espagnol.",
+          "points": 1,
+          "skill_ids": [
+            "L008"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e3q1",
+              "skill_id": "L008",
+              "statement": "Probabilité de l'évènement « A ou B ».",
+              "type": "numerique",
+              "answer": {
+                "value": 0.83,
+                "accepted": [
+                  "83 %",
+                  "83 pour cent"
+                ]
+              },
+              "points": 1,
+              "solution_steps": [
+                "On utilise la relation $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$, où $A \\cap B$ est « il parle les deux langues ».",
+                "$P(A \\cup B) = 0{,}60 + 0{,}44 - 0{,}21 = 0{,}83$."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$, donc $P(A \\cup B) = 0{,}60 + 0{,}44 - 0{,}21 = 0{,}83$."
+          ]
+        },
+        {
+          "key": "2",
+          "enonce": "Calculer la probabilité que le salarié ne parle ni anglais ni espagnol.",
+          "points": 1,
+          "skill_ids": [
+            "L003"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e3q2",
+              "skill_id": "L003",
+              "statement": "Probabilité qu'il ne parle aucune des deux langues.",
+              "type": "numerique",
+              "answer": {
+                "value": 0.17,
+                "accepted": [
+                  "17 %",
+                  "17 pour cent"
+                ]
+              },
+              "points": 1,
+              "solution_steps": [
+                "« Ni anglais ni espagnol » est l'évènement contraire de « anglais ou espagnol ».",
+                "Sa probabilité est 1 − 0,83 = 0,17."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "C'est l'évènement contraire de « A ou B » : 1 − 0,83 = 0,17."
+          ]
+        },
+        {
+          "key": "3",
+          "enonce": "Calculer la probabilité que le salarié parle anglais, mais pas espagnol.",
+          "points": 1,
+          "skill_ids": [
+            "L004"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e3q3",
+              "skill_id": "L004",
+              "statement": "Probabilité qu'il parle anglais mais pas espagnol.",
+              "type": "numerique",
+              "answer": {
+                "value": 0.39,
+                "accepted": [
+                  "39 %",
+                  "39 pour cent"
+                ]
+              },
+              "points": 1,
+              "solution_steps": [
+                "Les salariés qui parlent anglais sont ceux qui parlent anglais seulement et ceux qui parlent les deux langues.",
+                "0,60 − 0,21 = 0,39."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "P(anglais seulement) = P(A) − P(les deux langues) = 0,60 − 0,21 = 0,39."
+          ]
+        },
+        {
+          "key": "4",
+          "enonce": "**Sami remarque que $P(A) + P(B) = 1{,}04$. Il affirme : « C'est impossible, une probabilité ne dépasse jamais 1 : les données sont fausses. » A-t-il raison ? Justifier.**",
+          "points": 2,
+          "skill_ids": [
+            "L008"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e3q4",
+              "skill_id": "L008",
+              "statement": "Quel raisonnement permet de répondre ?",
+              "type": "qcm",
+              "choices": [
+                {
+                  "key": "a",
+                  "text": "Oui : la somme des probabilités de deux évènements ne dépasse jamais 1",
+                  "misconception": "C'est vrai pour deux évènements qui ne peuvent pas se réaliser en même temps. Ici, un salarié peut parler les deux langues."
+                },
+                {
+                  "key": "b",
+                  "text": "Non : $P(A) + P(B)$ n'est la probabilité d'aucun évènement ; cette somme compte deux fois les salariés qui parlent les deux langues",
+                  "misconception": null
+                },
+                {
+                  "key": "c",
+                  "text": "Non : une probabilité peut dépasser 1 quand on étudie deux évènements",
+                  "misconception": "Une probabilité est toujours comprise entre 0 et 1. C'est la somme P(A) + P(B) qui dépasse 1, et ce n'est pas une probabilité."
+                }
+              ],
+              "answer": {
+                "value": "b"
+              },
+              "points": 1,
+              "solution_steps": [
+                "A et B peuvent se réaliser en même temps : 21 % des salariés parlent les deux langues.",
+                "Dans P(A) + P(B), ces salariés sont comptés deux fois : la somme peut dépasser 1 sans erreur.",
+                "La probabilité de « A ou B » est P(A) + P(B) − P(A et B), qui est bien entre 0 et 1. Sami a tort."
+              ]
+            }
+          ],
+          "grille": [
+            {
+              "critere": "Rédaction : j'explique que A et B peuvent se réaliser en même temps, que la somme compte deux fois les salariés qui parlent les deux langues, et je conclus par une phrase",
+              "points": 1
+            }
+          ],
+          "corrige": [
+            "Sami a tort : P(A) + P(B) n'est pas la probabilité d'un évènement.",
+            "Les salariés qui parlent les deux langues sont comptés deux fois dans cette somme ; en les retirant une fois, on obtient P(A ou B) = 1,04 − 0,21, qui est bien comprise entre 0 et 1."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ex4",
+      "titre": "Exercice 4 : la chute de la tartine",
+      "points": 6,
+      "images": [],
+      "contexte": "Des élèves font tomber d'une table une tartine en plastique dont une face est peinte en rouge : c'est la face « confiture ». À chaque chute, ils notent si la tartine tombe face confiture contre le sol. Le tableau donne les résultats cumulés : le nombre de chutes face confiture contre le sol après 50 chutes, après 200 chutes, et ainsi de suite.\n\n$\\begin{array}{|c|c|}\\hline \\text{Chutes} & \\text{Face confiture} \\\\ \\hline 50 & 34 \\\\ \\hline 200 & 124 \\\\ \\hline 500 & 318 \\\\ \\hline 1\\,000 & 630 \\\\ \\hline\\end{array}$",
+      "questions": [
+        {
+          "key": "1",
+          "enonce": "Calculer la fréquence de l'issue « face confiture contre le sol » sur les 500 premières chutes.",
+          "points": 1,
+          "skill_ids": [
+            "L024"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e4q1",
+              "skill_id": "L024",
+              "statement": "Fréquence sur les 500 premières chutes.",
+              "type": "numerique",
+              "answer": {
+                "value": 0.636,
+                "accepted": [
+                  "63,6 %",
+                  "63,6 pour cent"
+                ]
+              },
+              "points": 1,
+              "solution_steps": [
+                "La fréquence est le nombre de chutes face confiture contre le sol divisé par le nombre de chutes.",
+                "318 ÷ 500 = 0,636."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "Sur les 500 premières chutes : 318 ÷ 500 = 0,636."
+          ]
+        },
+        {
+          "key": "2",
+          "enonce": "Quelle valeur choisir pour estimer la probabilité que la tartine tombe face confiture contre le sol ?",
+          "points": 1,
+          "skill_ids": [
+            "L024"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e4q2",
+              "skill_id": "L024",
+              "statement": "Estimation de la probabilité de l'issue « face confiture contre le sol ».",
+              "type": "qcm",
+              "choices": [
+                {
+                  "key": "a",
+                  "text": "0,5, car la tartine a deux faces",
+                  "misconception": "Les deux faces ne sont pas forcément équiprobables : seule l'expérience répétée permet d'estimer la probabilité, et les fréquences observées restent loin de 0,5."
+                },
+                {
+                  "key": "b",
+                  "text": "0,68, la fréquence obtenue sur les 50 premières chutes",
+                  "misconception": "Sur un petit nombre de chutes, la fréquence fluctue beaucoup : c'est le plus grand nombre de chutes qui donne la meilleure estimation."
+                },
+                {
+                  "key": "c",
+                  "text": "0,63, la fréquence obtenue sur les 1 000 chutes",
+                  "misconception": null
+                }
+              ],
+              "answer": {
+                "value": "c"
+              },
+              "points": 1,
+              "solution_steps": [
+                "Fréquences successives : 34 ÷ 50 = 0,68 ; 124 ÷ 200 = 0,62 ; 318 ÷ 500 = 0,636 ; 630 ÷ 1 000 = 0,63.",
+                "Quand le nombre de chutes augmente, la fréquence se stabilise : on estime la probabilité par la fréquence obtenue sur le plus grand nombre de chutes, 0,63."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "Les fréquences se stabilisent autour de 0,63 quand le nombre de chutes augmente.",
+            "On estime la probabilité par la fréquence sur les 1 000 chutes : 630 ÷ 1 000 = 0,63."
+          ]
+        },
+        {
+          "key": "3",
+          "enonce": "Avec cette estimation, environ combien de fois la tartine tombera-t-elle face confiture contre le sol sur 300 nouvelles chutes ?",
+          "points": 1,
+          "skill_ids": [
+            "L024"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e4q3",
+              "skill_id": "L024",
+              "statement": "Nombre de chutes face confiture contre le sol, sur 300 chutes.",
+              "type": "numerique",
+              "answer": {
+                "value": 189,
+                "accepted": [
+                  "environ 189",
+                  "189 fois"
+                ]
+              },
+              "points": 1,
+              "solution_steps": [
+                "On multiplie le nombre de chutes par la probabilité estimée : 300 × 0,63.",
+                "300 × 0,63 = 189 : environ 189 chutes face confiture contre le sol (un nombre approché, pas une certitude)."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "300 × 0,63 = 189 : environ 189 fois sur 300 chutes."
+          ]
+        },
+        {
+          "key": "4",
+          "enonce": "**Léo a fait tomber la même tartine 80 fois : elle est tombée 44 fois face confiture contre le sol. Il affirme que la probabilité de cette issue est égale à la fréquence qu'il a obtenue. A-t-il raison ? Justifier.**",
+          "points": 3,
+          "skill_ids": [
+            "K004",
+            "L024"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e4q4a",
+              "skill_id": "K004",
+              "statement": "Fréquence obtenue par Léo.",
+              "type": "numerique",
+              "answer": {
+                "value": 0.55,
+                "accepted": [
+                  "55 %",
+                  "55 pour cent"
+                ]
+              },
+              "points": 1,
+              "solution_steps": [
+                "Léo a obtenu 44 chutes face confiture contre le sol sur 80 : 44 ÷ 80 = 0,55, soit 55 %."
+              ]
+            },
+            {
+              "key": "e4q4b",
+              "skill_id": "L024",
+              "statement": "Quel raisonnement permet de répondre ?",
+              "type": "qcm",
+              "choices": [
+                {
+                  "key": "a",
+                  "text": "Non : 80 chutes, c'est trop peu ; sa fréquence fluctue beaucoup, et celle des 1 000 chutes donne une bien meilleure estimation",
+                  "misconception": null
+                },
+                {
+                  "key": "b",
+                  "text": "Oui : il a calculé une fréquence, et une fréquence est égale à la probabilité",
+                  "misconception": "Une fréquence observée varie d'une série de chutes à l'autre ; elle ne se rapproche de la probabilité que pour un grand nombre de chutes."
+                },
+                {
+                  "key": "c",
+                  "text": "Non : il fallait diviser 80 par 44",
+                  "misconception": "La fréquence est l'effectif divisé par l'effectif total, 44 ÷ 80, toujours entre 0 et 1 ; 80 ÷ 44 dépasse 1."
+                }
+              ],
+              "answer": {
+                "value": "a"
+              },
+              "points": 1,
+              "solution_steps": [
+                "Sur 80 chutes seulement, la fréquence peut s'écarter beaucoup de la probabilité : 0,55 contre 0,63 sur 1 000 chutes.",
+                "Plus le nombre de chutes est grand, plus la fréquence se stabilise près de la probabilité : Léo a tort."
+              ]
+            }
+          ],
+          "grille": [
+            {
+              "critere": "Rédaction : je compare le nombre de chutes de Léo à celui du tableau, j'explique que la fréquence fluctue sur peu de chutes et se stabilise sur beaucoup, et je conclus par une phrase",
+              "points": 1
+            }
+          ],
+          "corrige": [
+            "Léo obtient 44 ÷ 80 = 0,55.",
+            "Mais 80 chutes, c'est peu : la fréquence fluctue beaucoup d'une série de 80 chutes à l'autre.",
+            "Sur 1 000 chutes, la fréquence s'est stabilisée vers 0,63 : c'est une bien meilleure estimation. Léo a tort."
+          ]
+        }
+      ]
+    }
+  ]
+}

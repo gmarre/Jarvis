@@ -1,0 +1,622 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-6E-D-01",
+ "examen": "devoir",
+ "serie": "D",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "6e",
+ "titre": "Devoir blanc de 6e : nombres décimaux",
+ "duree_min": 50,
+ "calculatrice": false,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, sans calculatrice : les calculs se posent. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 3 (Eduscol), Sixième, nombres et calculs : « Donner la valeur arrondie à l'unité, au dixième ou au centième, d'un nombre décimal » ; « Multiplier un nombre entier ou un nombre décimal par 0,1, par 0,01, et par 0,001 » ; « Calculer le produit de deux nombres décimaux » ; « Contrôler les résultats à l'aide d'ordres de grandeur » ; « Résoudre des problèmes mettant en jeu des multiplications entre des nombres décimaux ».",
+ "notions_hors_dag": [],
+ "figures": {},
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : les graines de gazon",
+   "points": 4,
+   "images": [],
+   "contexte": "Au rayon jardinage, les graines de gazon sont vendues au poids : 12,80 € le kilogramme.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Calculer le prix de 0,1 kg de graines.",
+     "points": 1,
+     "skill_ids": [
+      "D025"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1",
+       "skill_id": "D025",
+       "statement": "Prix de 0,1 kg de graines, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 1.28,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le prix de 0,1 kg, c'est 12,80 × 0,1.",
+        "Multiplier par 0,1, c'est diviser par 10 : chaque chiffre prend un rang plus petit. 12,80 × 0,1 = 1,28.",
+        "0,1 kg de graines coûte 1,28 €."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "12,80 × 0,1 = 12,80 ÷ 10 = 1,28 : 0,1 kg coûte 1,28 €."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Sans poser l'opération, choisir le prix de 2,4 kg de graines à l'aide d'un ordre de grandeur.",
+     "points": 1,
+     "skill_ids": [
+      "D006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2",
+       "skill_id": "D006",
+       "statement": "Prix de 2,4 kg de graines.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "3,072 €",
+         "misconception": "La virgule est mal placée : 2,4 kg, c'est plus de 2 kg, donc plus de 2 × 12 = 24 € ; 3,072 € est bien trop petit."
+        },
+        {
+         "key": "b",
+         "text": "307,2 €",
+         "misconception": "La virgule est mal placée : 2,4 kg, c'est moins de 3 kg, donc moins de 3 × 13 = 39 € ; 307,2 € est bien trop grand."
+        },
+        {
+         "key": "c",
+         "text": "30,72 €",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Ordre de grandeur : 2,4 est proche de 2, et 12,80 est proche de 13. 2 × 13 = 26 : le prix est de l'ordre de quelques dizaines d'euros.",
+        "Parmi les propositions, seule 30,72 € a cet ordre de grandeur (12,8 × 2,4 = 30,72)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "2,4 kg à environ 13 € le kilo, c'est environ 2 × 13 = 26 € : seul 30,72 € convient (12,8 × 2,4 = 30,72)."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Lina achète 0,65 kg de graines. Calculer le prix exact qu'elle paie.",
+     "points": 2,
+     "skill_ids": [
+      "D006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q3",
+       "skill_id": "D006",
+       "statement": "Prix de 0,65 kg de graines, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 8.32,
+        "unit": "€"
+       },
+       "points": 2,
+       "solution_steps": [
+        "Le prix est 12,8 × 0,65. On calcule d'abord le produit des entiers : 128 × 65 = 8 320.",
+        "12,8 a un chiffre après la virgule et 0,65 en a deux : le produit en a 1 + 2 = 3. 12,8 × 0,65 = 8,320 = 8,32.",
+        "Contrôle par un ordre de grandeur : 13 × 0,6 = 7,8, proche de 8,32. Lina paie 8,32 €."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "128 × 65 = 8 320 ; trois chiffres après la virgule en tout : 12,8 × 0,65 = 8,32 €.",
+      "Ordre de grandeur : 13 × 0,6 = 7,8 €, le résultat est vraisemblable."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : le pack de jus",
+   "points": 5,
+   "images": [],
+   "contexte": "Au supermarché, un pack de 6 briques de jus d'orange coûte 4,15 €. On cherche le prix d'une brique.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Poser la division 4,15 ÷ 6 et donner le quotient avec trois chiffres après la virgule, sans arrondir.",
+     "points": 1,
+     "skill_ids": [
+      "D007"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1",
+       "skill_id": "D007",
+       "statement": "Quotient de 4,15 par 6, avec trois chiffres après la virgule.",
+       "type": "numerique",
+       "answer": {
+        "value": 0.691
+       },
+       "points": 1,
+       "solution_steps": [
+        "4 unités ÷ 6 : 0 unité, il reste 4 unités, soit 41 dixièmes avec le 1 des dixièmes.",
+        "41 dixièmes ÷ 6 = 6 dixièmes, reste 5 dixièmes, soit 55 centièmes ; 55 ÷ 6 = 9 centièmes, reste 1 centième.",
+        "1 centième = 10 millièmes ; 10 ÷ 6 = 1 millième, reste 4. Avec trois chiffres après la virgule : 0,691."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "La division posée donne 4,15 ÷ 6 = 0,691… (le calcul ne s'arrête pas : il reste encore 4 millièmes)."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Arrondir le prix d'une brique au centime d'euro, c'est-à-dire au centième.",
+     "points": 1,
+     "skill_ids": [
+      "D009"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2",
+       "skill_id": "D009",
+       "statement": "Prix d'une brique arrondi au centième, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 0.69,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le prix d'une brique est 0,691… € : il est entre 0,69 et 0,70.",
+        "Le chiffre des millièmes est 1, plus petit que 5 : 0,691… est plus près de 0,69.",
+        "Arrondi au centime : 0,69 €."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "0,69 < 0,691… < 0,70 et le chiffre des millièmes est 1 : l'arrondi au centième est 0,69 €."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Lina arrondit le prix d'une brique au dixième d'euro, puis multiplie cet arrondi par 6. Quel prix trouve-t-elle pour le pack ?",
+     "points": 1,
+     "skill_ids": [
+      "D009"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3",
+       "skill_id": "D009",
+       "statement": "Prix du pack trouvé par Lina, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 4.2,
+        "unit": "€",
+        "accepted": [
+         "4,20",
+         "4,20 €"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le prix d'une brique, 0,691… €, est entre 0,6 et 0,7 ; le chiffre des centièmes est 9 : l'arrondi au dixième est 0,7 €.",
+        "Lina calcule 6 × 0,7 = 4,2 : elle trouve 4,20 €."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "L'arrondi au dixième de 0,691… est 0,7 ; 6 × 0,7 = 4,2 : Lina trouve 4,20 €."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "**Pourquoi Lina ne retrouve-t-elle pas le prix du pack, 4,15 € ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "D009"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q4",
+       "skill_id": "D009",
+       "statement": "Choisir la bonne explication.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Parce que le prix d'une brique est plus petit que son arrondi au dixième : en multipliant par 6, l'écart est lui aussi multiplié par 6",
+         "misconception": null
+        },
+        {
+         "key": "b",
+         "text": "Parce que le magasin s'est trompé : un pack coûte toujours 6 fois l'arrondi du prix d'une brique",
+         "misconception": "Un pack coûte 6 fois le prix exact d'une brique, pas 6 fois son arrondi : l'arrondi change un peu le prix, et ce petit écart compte 6 fois."
+        },
+        {
+         "key": "c",
+         "text": "Parce qu'un arrondi au dixième est toujours plus grand que le nombre de départ",
+         "misconception": "Un arrondi peut être plus petit que le nombre : 4,12 arrondi au dixième donne 4,1. Ici, il est plus grand parce que le chiffre des centièmes, 9, est plus grand que 5."
+        }
+       ],
+       "answer": {
+        "value": "a"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le prix exact d'une brique est 0,691… € ; son arrondi au dixième, 0,7 €, est un peu plus grand.",
+        "En multipliant l'arrondi par 6, Lina ajoute 6 fois cet écart : elle trouve 4,20 € au lieu de 4,15 €."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je compare le prix exact d'une brique (0,691… €) à son arrondi 0,7 €, et j'explique qu'en multipliant par 6 l'écart compte 6 fois",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Le prix d'une brique, 0,691… €, est plus petit que son arrondi au dixième, 0,7 €.",
+      "En multipliant 0,7 par 6, Lina compte 6 fois cet écart : elle trouve 4,20 € au lieu de 4,15 €."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : les foulées",
+   "points": 5,
+   "images": [],
+   "contexte": "Pendant une randonnée, Léa compte ses pas : une de ses foulées mesure 0,85 m.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quelle distance parcourt-elle en 1 240 foulées, en mètres ?",
+     "points": 1,
+     "skill_ids": [
+      "D024"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1",
+       "skill_id": "D024",
+       "statement": "Distance parcourue en 1 240 foulées, en m.",
+       "type": "numerique",
+       "answer": {
+        "value": 1054,
+        "unit": "m"
+       },
+       "points": 1,
+       "solution_steps": [
+        "La distance est 1 240 × 0,85. On calcule 1 240 × 85 = 105 400.",
+        "0,85 a deux chiffres après la virgule : 1 240 × 0,85 = 1 054,00 = 1 054.",
+        "Léa parcourt 1 054 m."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "1 240 × 0,85 = 1 054 : Léa parcourt 1 054 m."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Un mètre, c'est 0,001 km. Écrire cette distance en kilomètres, en la multipliant par 0,001.",
+     "points": 1,
+     "skill_ids": [
+      "D025"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "D025",
+       "statement": "Distance parcourue, en km.",
+       "type": "numerique",
+       "answer": {
+        "value": 1.054,
+        "unit": "km"
+       },
+       "points": 1,
+       "solution_steps": [
+        "1 m = 0,001 km : 1 054 m = 1 054 × 0,001 km.",
+        "Multiplier par 0,001, c'est diviser par 1 000 : 1 054 × 0,001 = 1,054.",
+        "La distance est 1,054 km."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "1 054 × 0,001 = 1 054 ÷ 1 000 = 1,054 km."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Arrondir cette distance au dixième de kilomètre.",
+     "points": 1,
+     "skill_ids": [
+      "D009"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3",
+       "skill_id": "D009",
+       "statement": "Distance arrondie au dixième, en km.",
+       "type": "numerique",
+       "answer": {
+        "value": 1.1,
+        "unit": "km"
+       },
+       "points": 1,
+       "solution_steps": [
+        "1,054 est entre 1,0 et 1,1.",
+        "Le chiffre des centièmes est 5 : on arrondit au dixième supérieur. 1,054 est plus près de 1,1 que de 1,0 (1,1 − 1,054 = 0,046 et 1,054 − 1,0 = 0,054).",
+        "Arrondi au dixième : 1,1 km."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "1,0 < 1,054 < 1,1 et le chiffre des centièmes est 5 : l'arrondi au dixième est 1,1 km."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "Une foulée de son grand frère est 1,2 fois plus longue que celle de Léa. Combien mesure-t-elle, en mètres ?",
+     "points": 1,
+     "skill_ids": [
+      "D006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q4",
+       "skill_id": "D006",
+       "statement": "Longueur d'une foulée du grand frère, en m.",
+       "type": "numerique",
+       "answer": {
+        "value": 1.02,
+        "unit": "m"
+       },
+       "points": 1,
+       "solution_steps": [
+        "La foulée du frère mesure 0,85 × 1,2. On calcule 85 × 12 = 1 020.",
+        "0,85 a deux chiffres après la virgule et 1,2 en a un : le produit en a trois. 0,85 × 1,2 = 1,020 = 1,02.",
+        "Contrôle : 0,85 est proche de 1, et 1 × 1,2 = 1,2 ; 1,02 est vraisemblable."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "85 × 12 = 1 020, trois chiffres après la virgule : 0,85 × 1,2 = 1,02 m."
+     ]
+    },
+    {
+     "key": "5",
+     "enonce": "Le grand frère fait lui aussi 1 240 foulées. Sans poser l'opération, choisir la distance qu'il parcourt.",
+     "points": 1,
+     "skill_ids": [
+      "D024"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q5",
+       "skill_id": "D024",
+       "statement": "Distance parcourue par le grand frère.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "126,48 m",
+         "misconception": "La virgule est mal placée : une foulée du frère mesure environ 1 m, donc 1 240 foulées font environ 1 240 m."
+        },
+        {
+         "key": "b",
+         "text": "1 264,8 m",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "12 648 m",
+         "misconception": "La virgule est oubliée : 1 240 foulées d'environ 1 m font environ 1 240 m, pas plus de 12 km."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Une foulée du frère mesure à peu près 1 m : 1 240 foulées font à peu près 1 240 m.",
+        "Seule 1 264,8 m a cet ordre de grandeur (et elle est un peu plus grande que 1 240 m, car une foulée dépasse 1 m)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Ordre de grandeur : 1 240 foulées d'environ 1 m, c'est environ 1 240 m ; seule 1 264,8 m convient."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : la balance du marché",
+   "points": 6,
+   "images": [],
+   "contexte": "Au marché, la balance de Mme Diallo calcule le prix d'un sac : la masse (en kg) multipliée par le prix d'un kilogramme. Elle affiche ce prix arrondi au centime, c'est-à-dire au centième d'euro. Les cerises coûtent 7,40 € le kilogramme.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Un client pose un sac de cerises de 1,235 kg. Calculer le prix exact, avant l'arrondi.",
+     "points": 1,
+     "skill_ids": [
+      "D006"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1",
+       "skill_id": "D006",
+       "statement": "Prix exact du sac de 1,235 kg, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 9.139,
+        "accepted": [
+         "9,139 €",
+         "9,139€",
+         "9,139 euros",
+         "9,139 euro"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le prix exact est 7,4 × 1,235. On calcule 74 × 1 235 = 91 390.",
+        "7,4 a un chiffre après la virgule et 1,235 en a trois : le produit en a quatre. 7,4 × 1,235 = 9,1390 = 9,139.",
+        "Contrôle : 7 × 1 = 7 et 8 × 1,3 = 10,4 ; 9,139 est entre les deux."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "74 × 1 235 = 91 390, quatre chiffres après la virgule : 7,4 × 1,235 = 9,139 €."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Quel prix la balance affiche-t-elle pour ce sac ?",
+     "points": 1,
+     "skill_ids": [
+      "D009"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2",
+       "skill_id": "D009",
+       "statement": "Prix affiché, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 9.14,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "9,139 est entre 9,13 et 9,14 ; le chiffre des millièmes est 9.",
+        "9,139 est plus près de 9,14 : la balance affiche 9,14 €."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "9,13 < 9,139 < 9,14 et le chiffre des millièmes est 9 : la balance affiche 9,14 €."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Vérifier que la balance affiche le même prix pour un sac de 0,686 kg et pour un sac de 0,687 kg.**",
+     "points": 4,
+     "skill_ids": [
+      "D006",
+      "D009"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3a",
+       "skill_id": "D006",
+       "statement": "Prix exact d'un sac de 0,686 kg, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 5.0764,
+        "accepted": [
+         "5,0764 €",
+         "5,0764€",
+         "5,0764 euros",
+         "5,0764 euro"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "7,4 × 0,686 : 74 × 686 = 50 764, et le produit a 1 + 3 = 4 chiffres après la virgule : 5,0764."
+       ]
+      },
+      {
+       "key": "e4q3b",
+       "skill_id": "D009",
+       "statement": "Prix affiché pour chacun des deux sacs, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 5.08,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Sac de 0,686 kg : 5,0764 est entre 5,07 et 5,08, chiffre des millièmes 6 : arrondi 5,08.",
+        "Sac de 0,687 kg : 7,4 × 0,687 = 5,0838, entre 5,08 et 5,09, chiffre des millièmes 3 : arrondi 5,08.",
+        "La balance affiche 5,08 € pour les deux sacs."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Je calcule aussi le prix exact du sac de 0,687 kg : 7,40 × 0,687 = 5,0838 €",
+       "points": 1
+      },
+      {
+       "critere": "Rédaction : j'arrondis les deux prix exacts au centième, je trouve 5,08 € deux fois, et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "0,686 kg : 7,4 × 0,686 = 5,0764 €, arrondi au centième : 5,08 €.",
+      "0,687 kg : 7,4 × 0,687 = 5,0838 €, arrondi au centième : 5,08 €.",
+      "Les deux sacs ont des masses différentes, mais la balance affiche le même prix : 5,08 €."
+     ]
+    }
+   ]
+  }
+ ]
+}

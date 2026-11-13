@@ -1,0 +1,579 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-5E-CD-01",
+ "examen": "devoir",
+ "serie": "CD",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "5e",
+ "titre": "Devoir blanc de 5e : fractions et décimaux",
+ "duree_min": 55,
+ "calculatrice": false,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, calculatrice interdite. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Cinquième : « Comparer des fractions. » ; « Additionner et soustraire des fractions de dénominateurs quelconques. » ; « Résoudre des problèmes avec des additions et soustractions de fractions. » ; « Diviser par un nombre décimal. »",
+ "notions_hors_dag": [],
+ "figures": {},
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : la collecte de bouchons",
+   "points": 4,
+   "images": [],
+   "contexte": "Deux clubs du collège collectent des bouchons en plastique pour une association. Chaque club a un bac, et les deux bacs sont identiques. Ce soir, le club nature a rempli $\\frac{5}{8}$ de son bac et le club théâtre $\\frac{11}{20}$ du sien.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quel est le plus petit dénominateur commun à $\\frac{5}{8}$ et $\\frac{11}{20}$ ?",
+     "points": 1,
+     "skill_ids": [
+      "C011"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1",
+       "skill_id": "C011",
+       "statement": "Plus petit dénominateur commun à $\\frac{5}{8}$ et $\\frac{11}{20}$.",
+       "type": "numerique",
+       "answer": {
+        "value": 40
+       },
+       "points": 1,
+       "solution_steps": [
+        "On cherche le plus petit nombre qui est à la fois un multiple de 8 et un multiple de 20.",
+        "Multiples de 20 : 20 ; 40 ; 60… 20 n'est pas un multiple de 8, mais 40 = 8 × 5 l'est : c'est 40 (le produit 8 × 20 = 160 est un dénominateur commun, mais pas le plus petit)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Le plus petit multiple commun à 8 et à 20 est 40 (40 = 8 × 5 = 20 × 2)."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Écrire $\\frac{5}{8}$ et $\\frac{11}{20}$ avec ce dénominateur.",
+     "points": 2,
+     "skill_ids": [
+      "C011"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2a",
+       "skill_id": "C011",
+       "statement": "Fraction égale à $\\frac{5}{8}$ écrite avec ce dénominateur. Écrire la réponse sous la forme numérateur/dénominateur.",
+       "type": "texte",
+       "answer": {
+        "value": "25/40",
+        "accepted": [
+         "25 / 40"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "40 = 8 × 5 : on multiplie le numérateur et le dénominateur de 5/8 par 5.",
+        "$\\frac{5}{8} = \\frac{5 \\times 5}{8 \\times 5} = \\frac{25}{40}$."
+       ]
+      },
+      {
+       "key": "e1q2b",
+       "skill_id": "C011",
+       "statement": "Fraction égale à $\\frac{11}{20}$ écrite avec ce dénominateur. Écrire la réponse sous la forme numérateur/dénominateur.",
+       "type": "texte",
+       "answer": {
+        "value": "22/40",
+        "accepted": [
+         "22 / 40"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "40 = 20 × 2 : on multiplie le numérateur et le dénominateur de 11/20 par 2.",
+        "$\\frac{11}{20} = \\frac{11 \\times 2}{20 \\times 2} = \\frac{22}{40}$."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "$\\frac{5}{8} = \\frac{25}{40}$ et $\\frac{11}{20} = \\frac{22}{40}$."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Quel club a rempli la plus grande part de son bac ?",
+     "points": 1,
+     "skill_ids": [
+      "C010"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q3",
+       "skill_id": "C010",
+       "statement": "Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Le club théâtre, car 20 est plus grand que 8",
+         "misconception": "Plus le dénominateur est grand, plus les parts sont petites : on ne compare pas des fractions par leurs seuls dénominateurs."
+        },
+        {
+         "key": "b",
+         "text": "Le club nature : écrites avec le même dénominateur, sa fraction a le plus grand numérateur",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "Le club théâtre, car 11 est plus grand que 5",
+         "misconception": "On ne compare les numérateurs que si les dénominateurs sont les mêmes ; ici, il faut d'abord réduire au même dénominateur."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Avec le même dénominateur : $\\frac{25}{40} > \\frac{22}{40}$, car 25 > 22.",
+        "Donc 5/8 > 11/20 : le club nature a rempli la plus grande part de son bac (3/40 de bac de plus)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "$\\frac{25}{40} > \\frac{22}{40}$, donc $\\frac{5}{8} > \\frac{11}{20}$ : le club nature a rempli la plus grande part de son bac."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : la peinture verte",
+   "points": 5,
+   "images": [],
+   "contexte": "Pour le décor de la pièce de théâtre, Zoé mélange $\\frac{4}{9}$ L de peinture jaune et $\\frac{5}{6}$ L de peinture bleue : elle obtient de la peinture verte.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quel volume de peinture verte obtient-elle, en litres ?",
+     "points": 1,
+     "skill_ids": [
+      "C013"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1",
+       "skill_id": "C013",
+       "statement": "Volume de peinture verte, en L. Écrire la réponse sous la forme numérateur/dénominateur.",
+       "type": "numerique",
+       "answer": {
+        "value": "23/18",
+        "accepted": [
+         "23 / 18",
+         "23/18 L",
+         "23/18 litre",
+         "23/18 litres"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "$\\frac{4}{9} + \\frac{5}{6}$ : le plus petit dénominateur commun à 9 et 6 est 18.",
+        "$\\frac{4}{9} = \\frac{8}{18}$ et $\\frac{5}{6} = \\frac{15}{18}$, donc $\\frac{8}{18} + \\frac{15}{18} = \\frac{23}{18}$ L."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "$\\frac{4}{9} + \\frac{5}{6} = \\frac{8}{18} + \\frac{15}{18} = \\frac{23}{18}$ L."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "**Zoé a-t-elle plus d'un litre et demi de peinture verte ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "C010"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2",
+       "skill_id": "C010",
+       "statement": "Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Oui : le volume obtenu est plus grand que 1 L",
+         "misconception": "Plus d'un litre ne veut pas dire plus d'un litre et demi : il faut comparer à 3/2 L."
+        },
+        {
+         "key": "b",
+         "text": "Non : un litre et demi, c'est 3/2 L, et le volume obtenu est plus petit que 3/2 L",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "Non : 4/9 + 5/6 = 9/15, c'est même moins d'un litre",
+         "misconception": "La conclusion est juste, mais pas le calcul : on n'additionne pas les numérateurs entre eux et les dénominateurs entre eux ; il faut d'abord réduire au même dénominateur."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Un litre et demi : $1 + \\frac{1}{2} = \\frac{3}{2} = \\frac{27}{18}$ L.",
+        "$\\frac{23}{18} < \\frac{27}{18}$ : Zoé a moins d'un litre et demi de peinture verte (mais plus d'un litre)."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'écris un litre et demi sous la forme 27/18 L, je compare avec 23/18 L et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Un litre et demi, c'est $\\frac{3}{2} = \\frac{27}{18}$ L.",
+      "Or $\\frac{23}{18} < \\frac{27}{18}$ : Zoé n'a pas plus d'un litre et demi de peinture verte."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Pour peindre un panneau, il faut $\\frac{2}{3}$ L de peinture verte. Zoé peint un premier panneau. Quel volume de peinture verte lui reste-t-il ? Quel volume lui manque-t-il pour peindre un second panneau ?",
+     "points": 2,
+     "skill_ids": [
+      "C033"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3a",
+       "skill_id": "C033",
+       "statement": "Volume de peinture verte qui reste, en L. Écrire la réponse sous la forme numérateur/dénominateur.",
+       "type": "numerique",
+       "answer": {
+        "value": "11/18",
+        "accepted": [
+         "11 / 18",
+         "11/18 L",
+         "11/18 litre",
+         "11/18 litres"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "$\\frac{2}{3} = \\frac{12}{18}$ : il reste $\\frac{23}{18} - \\frac{12}{18} = \\frac{11}{18}$ L."
+       ]
+      },
+      {
+       "key": "e2q3b",
+       "skill_id": "C033",
+       "statement": "Volume qui manque pour un second panneau, en L. Écrire la réponse sous la forme numérateur/dénominateur.",
+       "type": "numerique",
+       "answer": {
+        "value": "1/18",
+        "accepted": [
+         "1 / 18",
+         "1/18 L",
+         "1/18 litre",
+         "1/18 litres"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Pour un second panneau, il faut $\\frac{12}{18}$ L, et il reste $\\frac{11}{18}$ L.",
+        "Il manque $\\frac{12}{18} - \\frac{11}{18} = \\frac{1}{18}$ L."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Il reste $\\frac{23}{18} - \\frac{12}{18} = \\frac{11}{18}$ L.",
+      "Il manque $\\frac{12}{18} - \\frac{11}{18} = \\frac{1}{18}$ L pour un second panneau."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : le sable coloré",
+   "points": 5,
+   "images": [],
+   "contexte": "Pour un atelier d'arts plastiques, la professeure a acheté 9,6 kg de sable coloré. Elle le répartit dans des bocaux qui contiennent chacun 0,2 kg de sable.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "**Combien de bocaux remplit-elle ? Expliquer le calcul.**",
+     "points": 2,
+     "skill_ids": [
+      "D026"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1",
+       "skill_id": "D026",
+       "statement": "Nombre de bocaux remplis.",
+       "type": "numerique",
+       "answer": {
+        "value": 48,
+        "accepted": [
+         "48 bocaux"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "On cherche combien de fois 0,2 kg est contenu dans 9,6 kg : $9{,}6 \\div 0{,}2$.",
+        "On multiplie les deux nombres par 10, ce qui ne change pas le quotient : 96 ÷ 2.",
+        "96 ÷ 2 = 48 : elle remplit 48 bocaux."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'écris la division 9,6 ÷ 0,2, je la remplace par 96 ÷ 2 en expliquant pourquoi le quotient ne change pas, et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "$9{,}6 \\div 0{,}2 = 96 \\div 2 = 48$ (on a multiplié les deux nombres par 10).",
+      "Elle remplit 48 bocaux."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Le même sable est vendu en sachets de 1,25 kg, à 3,50 € le sachet. Quel est le prix d'un kilogramme de ce sable ?",
+     "points": 1,
+     "skill_ids": [
+      "D026"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "D026",
+       "statement": "Prix d'un kilogramme de sable, en €.",
+       "type": "numerique",
+       "answer": {
+        "value": 2.8,
+        "unit": "€",
+        "accepted": [
+         "2,80",
+         "2,80 €",
+         "2 € 80",
+         "2€80"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Prix d'un kilogramme : $3{,}50 \\div 1{,}25$.",
+        "On multiplie les deux nombres par 100 : 350 ÷ 125 = 2,8 (125 × 2,8 = 350). Le kilogramme coûte 2,80 €."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "$3{,}50 \\div 1{,}25 = 350 \\div 125 = 2{,}8$ : le sable coûte 2,80 € le kilogramme."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Elle donne $\\frac{1}{8}$ des bocaux à la classe de CP et $\\frac{7}{12}$ des bocaux à la classe de CE1 de l'école voisine. Quelle fraction des bocaux donne-t-elle en tout ? Combien de bocaux cela fait-il ?",
+     "points": 2,
+     "skill_ids": [
+      "C013",
+      "C004"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3a",
+       "skill_id": "C013",
+       "statement": "Fraction des bocaux donnés. Écrire la réponse sous la forme numérateur/dénominateur.",
+       "type": "numerique",
+       "answer": {
+        "value": "17/24",
+        "accepted": [
+         "17 / 24"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "$\\frac{1}{8} + \\frac{7}{12}$ : le plus petit dénominateur commun à 8 et 12 est 24.",
+        "$\\frac{1}{8} = \\frac{3}{24}$ et $\\frac{7}{12} = \\frac{14}{24}$, donc la somme vaut $\\frac{17}{24}$."
+       ]
+      },
+      {
+       "key": "e3q3b",
+       "skill_id": "C004",
+       "statement": "Nombre de bocaux donnés.",
+       "type": "numerique",
+       "answer": {
+        "value": 34,
+        "accepted": [
+         "34 bocaux"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Elle a 48 bocaux : 1/24 de 48, c'est 48 ÷ 24 = 2 bocaux.",
+        "17/24 de 48, c'est 17 × 2 = 34 bocaux (6 à la classe de CP et 28 à la classe de CE1)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "$\\frac{1}{8} + \\frac{7}{12} = \\frac{3}{24} + \\frac{14}{24} = \\frac{17}{24}$ des bocaux.",
+      "17/24 de 48 bocaux : 17 × 2 = 34 bocaux (6 à la classe de CP et 28 à la classe de CE1)."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : le rouleau de tissu",
+   "points": 6,
+   "images": [],
+   "contexte": "Un atelier de couture a acheté un rouleau de 60 m de tissu. Il en utilise $\\frac{3}{10}$ pour des rideaux et $\\frac{2}{15}$ pour des housses de coussins.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quelle fraction du rouleau l'atelier utilise-t-il pour les rideaux et les housses ?",
+     "points": 1,
+     "skill_ids": [
+      "C013"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1",
+       "skill_id": "C013",
+       "statement": "Fraction du rouleau utilisée. Écrire la réponse sous la forme numérateur/dénominateur.",
+       "type": "numerique",
+       "answer": {
+        "value": "13/30",
+        "accepted": [
+         "13 / 30"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "$\\frac{3}{10} + \\frac{2}{15}$ : le plus petit dénominateur commun à 10 et 15 est 30.",
+        "$\\frac{3}{10} = \\frac{9}{30}$ et $\\frac{2}{15} = \\frac{4}{30}$, donc la somme vaut $\\frac{13}{30}$."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "$\\frac{3}{10} + \\frac{2}{15} = \\frac{9}{30} + \\frac{4}{30} = \\frac{13}{30}$ du rouleau."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Quelle fraction du rouleau reste-t-il ? Quelle longueur de tissu cela représente-t-il ?",
+     "points": 2,
+     "skill_ids": [
+      "C033",
+      "C004"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2a",
+       "skill_id": "C033",
+       "statement": "Fraction du rouleau qui reste. Écrire la réponse sous la forme numérateur/dénominateur.",
+       "type": "numerique",
+       "answer": {
+        "value": "17/30",
+        "accepted": [
+         "17 / 30"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le rouleau entier, c'est $\\frac{30}{30}$ : il reste $\\frac{30}{30} - \\frac{13}{30} = \\frac{17}{30}$."
+       ]
+      },
+      {
+       "key": "e4q2b",
+       "skill_id": "C004",
+       "statement": "Longueur de tissu qui reste, en m.",
+       "type": "numerique",
+       "answer": {
+        "value": 34,
+        "unit": "m"
+       },
+       "points": 1,
+       "solution_steps": [
+        "1/30 de 60 m, c'est 60 ÷ 30 = 2 m ; 17/30 de 60 m, c'est 17 × 2 = 34 m.",
+        "Contrôle : rideaux 3/10 de 60 m = 18 m, housses 2/15 de 60 m = 8 m, et 60 − 18 − 8 = 34 m."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Il reste $1 - \\frac{13}{30} = \\frac{17}{30}$ du rouleau.",
+      "17/30 de 60 m = 17 × 2 = 34 m (contrôle : 60 − 18 − 8 = 34)."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Dans le tissu qui reste, l'atelier veut couper des torchons de 0,8 m de long. Combien de torchons peut-il couper au plus ? Expliquer.**",
+     "points": 3,
+     "skill_ids": [
+      "D026"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3",
+       "skill_id": "D026",
+       "statement": "Nombre de torchons de 0,8 m, au plus.",
+       "type": "numerique",
+       "answer": {
+        "value": 42,
+        "accepted": [
+         "42 torchons"
+        ]
+       },
+       "points": 2,
+       "solution_steps": [
+        "On cherche combien de fois 0,8 m est contenu dans 34 m : $34 \\div 0{,}8$, soit 340 ÷ 8.",
+        "8 × 42 = 336 et 8 × 43 = 344 : 344 dépasse 340. Le quotient est entre 42 et 43 (il vaut 42,5).",
+        "L'atelier peut couper 42 torchons au plus (il reste 34 − 42 × 0,8 = 0,4 m, trop court pour un 43e). Arrondir 42,5 à 43 serait faux : le 43e torchon manquerait de tissu."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "J'écris la division 34 ÷ 0,8, je l'encadre entre deux entiers (42 et 43) et je conclus que 42 torchons au plus peuvent être coupés, en disant pourquoi pas 43",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "$34 \\div 0{,}8 = 340 \\div 8 = 42{,}5$ ; 8 × 42 = 336 et 8 × 43 = 344 > 340.",
+      "L'atelier peut couper 42 torchons au plus ; il reste 0,4 m de tissu, moins qu'un torchon."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,682 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-5E-KL-01",
+ "examen": "devoir",
+ "serie": "KL",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "5e",
+ "titre": "Devoir blanc de 5e : statistiques et probabilités",
+ "duree_min": 50,
+ "calculatrice": true,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, calculatrice autorisée. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Cinquième, statistiques : « Recueillir et organiser des données. » ; « Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). » ; « Lire et interpréter des informations présentées sous forme de tableaux, de diagrammes et de graphiques. » ; « Représenter, sur papier ou à l’aide d’un tableur-grapheur, des données sous la forme d’un tableau, d’un diagramme (diagramme en barres, diagramme circulaire) ou d’un graphique cartésien. » ; « Calculer et interpréter la moyenne simple d’une série de données. » ; Cinquième, probabilités : « Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement. » ; « Attribuer des probabilités dans des cas simples (équiprobabilité). »",
+ "notions_hors_dag": [],
+ "figures": {
+  "DB-5E-KL-01-ex2": {
+   "type": "diagramme_barres",
+   "params": {
+    "barres": [
+     {
+      "nom": "lun.",
+      "valeur": 13
+     },
+     {
+      "nom": "mar.",
+      "valeur": 9
+     },
+     {
+      "nom": "mer.",
+      "valeur": 22
+     },
+     {
+      "nom": "jeu.",
+      "valeur": 17
+     },
+     {
+      "nom": "ven.",
+      "valeur": 10
+     },
+     {
+      "nom": "sam.",
+      "valeur": 20
+     }
+    ],
+    "pas": 2,
+    "max": 24,
+    "nom_x": "jour",
+    "nom_y": "durée (min)"
+   },
+   "alt": "Diagramme en barres du professeur : la durée de l'entraînement d'Inaya, en minutes, du lundi au samedi, axe vertical gradué de 2 en 2"
+  },
+  "DB-5E-KL-01-ex4": {
+   "type": "diagramme_barres",
+   "params": {
+    "barres": [
+     {
+      "nom": "Rouge",
+      "valeur": 135
+     },
+     {
+      "nom": "Gris",
+      "valeur": 105
+     },
+     {
+      "nom": "Bleu",
+      "valeur": 60
+     }
+    ],
+    "pas": 10,
+    "max": 140,
+    "valeurs": true,
+    "trompeur": {
+     "depart": 50
+    },
+    "nom_x": "couleur",
+    "nom_y": "nombre de voix"
+   },
+   "alt": "Diagramme en barres du journal : les voix pour le rouge, le gris et le bleu ; l'axe vertical commence à 50 ; le nombre de voix est écrit au-dessus de chaque barre"
+  }
+ },
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : les personnes du logement",
+   "points": 4,
+   "images": [],
+   "contexte": "On a demandé aux 20 élèves d'une classe de 5e combien de personnes vivent dans leur logement, eux compris. Voici leurs réponses :\n\n4 ; 5 ; 3 ; 6 ; 4 ; 3 ; 5 ; 4 ; 2 ; 5 ; 3 ; 4 ; 6 ; 3 ; 5 ; 4 ; 6 ; 3 ; 4 ; 5.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Combien d'élèves vivent dans un logement de 3 personnes ?",
+     "points": 1,
+     "skill_ids": [
+      "K003"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1",
+       "skill_id": "K003",
+       "statement": "Effectif de la valeur 3 personnes.",
+       "type": "numerique",
+       "answer": {
+        "value": 5,
+        "accepted": [
+         "5 élèves"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "On compte les 3 dans la liste, en les barrant au fur et à mesure pour n'en oublier aucun.",
+        "On en trouve 5 : l'effectif de la valeur 3 personnes est 5."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "La liste contient cinq fois la valeur 3 : 5 élèves vivent dans un logement de 3 personnes."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Combien d'élèves vivent dans un logement d'au moins 5 personnes ?",
+     "points": 1,
+     "skill_ids": [
+      "K003"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2",
+       "skill_id": "K003",
+       "statement": "Nombre d'élèves dont le logement compte au moins 5 personnes.",
+       "type": "numerique",
+       "answer": {
+        "value": 8,
+        "accepted": [
+         "8 élèves"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "« Au moins 5 personnes » veut dire 5 personnes ou plus : on compte les 5 et les 6.",
+        "La valeur 5 a pour effectif 5, la valeur 6 a pour effectif 3 : 5 + 3 = 8 élèves."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Tableau d'effectifs : 2 personnes : 1 ; 3 : 5 ; 4 : 6 ; 5 : 5 ; 6 : 3 (total 20).",
+      "Au moins 5 personnes : 5 + 3 = 8 élèves."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Calculer la fréquence de la valeur « 4 personnes », en écriture décimale.",
+     "points": 1,
+     "skill_ids": [
+      "K004"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q3",
+       "skill_id": "K004",
+       "statement": "Fréquence de la valeur 4 personnes, en écriture décimale.",
+       "type": "numerique",
+       "answer": {
+        "value": 0.3
+       },
+       "points": 1,
+       "solution_steps": [
+        "La fréquence est l'effectif de la valeur divisé par l'effectif total.",
+        "6 élèves sur 20 vivent dans un logement de 4 personnes : 6 ÷ 20 = 0,3."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "6 élèves sur 20 ont répondu 4 : la fréquence vaut 6 ÷ 20 = 0,3."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "Quel pourcentage des élèves de la classe vivent dans un logement d'au moins 5 personnes ?",
+     "points": 1,
+     "skill_ids": [
+      "K004"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q4",
+       "skill_id": "K004",
+       "statement": "Pourcentage des élèves dont le logement compte au moins 5 personnes.",
+       "type": "numerique",
+       "answer": {
+        "value": 40,
+        "unit": "%",
+        "accepted": [
+         "40 pour cent"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "8 élèves sur 20 vivent dans un logement d'au moins 5 personnes : la fréquence vaut 8 ÷ 20 = 0,4.",
+        "0,4 = 40/100 = 40 %."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "8 ÷ 20 = 0,4, soit 40 % des élèves."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : l'entraînement de piano",
+   "points": 5,
+   "images": [
+    "figures/DB-5E-KL-01-ex2"
+   ],
+   "contexte": "Inaya apprend le piano. Le tableau donne la durée de son entraînement, en minutes, chaque jour du lundi au samedi.\n\n$\\begin{array}{|c|c|}\\hline \\text{Jour} & \\text{Durée (min)} \\\\ \\hline \\text{lun.} & 13 \\\\ \\hline \\text{mar.} & 9 \\\\ \\hline \\text{mer.} & 22 \\\\ \\hline \\text{jeu.} & 17 \\\\ \\hline \\text{ven.} & 12 \\\\ \\hline \\text{sam.} & 20 \\\\ \\hline\\end{array}$\n\nPour représenter cette série, son professeur a dessiné le diagramme en barres ci-dessous.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Une barre du diagramme du professeur ne correspond pas au tableau. Laquelle ?",
+     "points": 1,
+     "skill_ids": [
+      "K012"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1",
+       "skill_id": "K012",
+       "statement": "Barre fausse du diagramme.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "La barre du mardi",
+         "misconception": "La barre du mardi monte à 9, comme dans le tableau : elle est juste. Il faut lire chaque barre sur les graduations, de 2 en 2."
+        },
+        {
+         "key": "b",
+         "text": "La barre du vendredi",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "La barre du samedi",
+         "misconception": "La barre du samedi monte à 20, comme dans le tableau : elle est juste."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On lit la hauteur de chaque barre sur l'axe gradué de 2 en 2, et on la compare au tableau.",
+        "La barre du vendredi monte à 10, alors qu'Inaya s'est entraînée 12 minutes ce jour-là : c'est elle qui est fausse."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "La barre du vendredi s'arrête à 10 au lieu de 12 : c'est la barre fausse. Les cinq autres correspondent au tableau."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Calculer la durée totale de l'entraînement d'Inaya sur ces six jours, puis sa durée moyenne par jour.",
+     "points": 2,
+     "skill_ids": [
+      "K005"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2a",
+       "skill_id": "K005",
+       "statement": "Durée totale sur les six jours, en minutes.",
+       "type": "numerique",
+       "answer": {
+        "value": 93,
+        "unit": "min"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On additionne les durées des six jours : 13 + 9 + 22 + 17 + 12 + 20 = 93 minutes."
+       ]
+      },
+      {
+       "key": "e2q2b",
+       "skill_id": "K005",
+       "statement": "Durée moyenne par jour, en minutes.",
+       "type": "numerique",
+       "answer": {
+        "value": 15.5,
+        "unit": "min"
+       },
+       "points": 1,
+       "solution_steps": [
+        "La moyenne est le total divisé par le nombre de jours : 93 ÷ 6 = 15,5 minutes.",
+        "La moyenne n'est pas forcément une valeur de la série : aucun jour ne dure 15,5 minutes."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Total : 13 + 9 + 22 + 17 + 12 + 20 = 93 minutes.",
+      "Moyenne : 93 ÷ 6 = 15,5 minutes par jour."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Inaya affirme : « Plus d'un jour sur deux, je me suis entraînée plus longtemps que ma moyenne. » A-t-elle raison ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "K005"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3",
+       "skill_id": "K005",
+       "statement": "Nombre de jours où Inaya s'est entraînée plus longtemps que sa moyenne.",
+       "type": "numerique",
+       "answer": {
+        "value": 3,
+        "accepted": [
+         "3 jours"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "On compare chaque durée à la moyenne, 15,5 minutes : 22, 17 et 20 sont plus grandes que 15,5.",
+        "Inaya s'est entraînée plus longtemps que sa moyenne 3 jours."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je compare chaque durée à la moyenne, je compte les jours au-dessus, je compare ce nombre à la moitié des 6 jours et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Les durées plus grandes que la moyenne de 15,5 minutes sont 22, 17 et 20 (mercredi, jeudi, samedi) : 3 jours sur 6.",
+      "3 jours, c'est exactement la moitié des 6 jours, pas plus d'un jour sur deux : Inaya a tort."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : l'urne",
+   "points": 5,
+   "images": [],
+   "contexte": "Une urne contient 25 boules indiscernables au toucher, numérotées de 1 à 25. On tire une boule au hasard et on note son numéro.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quelles issues réalisent l'évènement « obtenir un multiple de 6 » ?",
+     "points": 1,
+     "skill_ids": [
+      "L002"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1",
+       "skill_id": "L002",
+       "statement": "Issues qui réalisent l'évènement, séparées par des points-virgules.",
+       "type": "texte",
+       "answer": {
+        "value": "6 ; 12 ; 18 ; 24",
+        "forme": "solutions"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Les multiples de 6 sont 6, 12, 18, 24, 30, etc.",
+        "Seuls ceux qui ne dépassent pas 25 sont des issues : 6, 12, 18 et 24."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Les issues sont les numéros de 1 à 25 ; les multiples de 6 parmi eux sont 6, 12, 18 et 24."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Quelle est la probabilité d'obtenir un multiple de 6 ? Donner l'écriture décimale.",
+     "points": 1,
+     "skill_ids": [
+      "L038"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "L038",
+       "statement": "Probabilité d'obtenir un multiple de 6, en écriture décimale.",
+       "type": "numerique",
+       "answer": {
+        "value": 0.16
+       },
+       "points": 1,
+       "solution_steps": [
+        "Les 25 boules ont la même chance d'être tirées : la probabilité est le nombre d'issues favorables divisé par le nombre d'issues.",
+        "4 issues favorables sur 25 : 4 ÷ 25 = 0,16."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "4 issues sur 25 réalisent l'évènement : la probabilité vaut 4/25 = 0,16, soit 16 %."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Lequel de ces évènements est impossible ?",
+     "points": 1,
+     "skill_ids": [
+      "L002"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3",
+       "skill_id": "L002",
+       "statement": "Évènement impossible.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Obtenir un nombre pair plus grand que 23",
+         "misconception": "La boule 24 réalise cet évènement : il est possible."
+        },
+        {
+         "key": "b",
+         "text": "Obtenir un nombre qui se termine par 0",
+         "misconception": "Les boules 10 et 20 réalisent cet évènement : il est possible."
+        },
+        {
+         "key": "c",
+         "text": "Obtenir un multiple de 13 plus grand que 20",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Un évènement est impossible si aucune issue ne le réalise.",
+        "Les multiples de 13 sont 13, 26, 39, etc. : 13 n'est pas plus grand que 20, et 26 dépasse 25.",
+        "Aucune boule ne réalise « obtenir un multiple de 13 plus grand que 20 » : c'est l'évènement impossible."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Les multiples de 13 jusqu'à 25 se réduisent à 13, qui n'est pas plus grand que 20 : l'évènement c est impossible.",
+      "Les deux autres sont réalisés par 24, puis par 10 et 20."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "**Léo parie sur l'évènement « le numéro contient le chiffre 2 », Zoé sur l'évènement « le numéro est impair ». Lequel des deux évènements est le plus probable ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "L038"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q4",
+       "skill_id": "L038",
+       "statement": "Probabilité que le numéro contienne le chiffre 2, en écriture décimale.",
+       "type": "numerique",
+       "answer": {
+        "value": 0.32
+       },
+       "points": 1,
+       "solution_steps": [
+        "Les numéros qui contiennent le chiffre 2 : 2, 12, 20, 21, 22, 23, 24 et 25, soit 8 issues.",
+        "Probabilité : 8 ÷ 25 = 0,32."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je compte les issues de chacun des deux évènements, j'écris leurs deux probabilités, je les compare et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Chiffre 2 : 2, 12, 20, 21, 22, 23, 24, 25, soit 8 issues ; probabilité 8/25 = 0,32.",
+      "Numéro impair : 1, 3, 5, …, 25, soit 13 issues ; probabilité 13/25 = 0,52.",
+      "0,52 > 0,32 : l'évènement de Zoé est le plus probable."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : le sweat du collège",
+   "points": 6,
+   "images": [
+    "figures/DB-5E-KL-01-ex4"
+   ],
+   "contexte": "Les 300 élèves d'un collège ont voté pour choisir la couleur du sweat du collège : rouge, gris ou bleu. Chaque élève a voté une seule fois. Le journal du collège a publié le diagramme ci-dessous ; le nombre de voix est écrit au-dessus de chaque barre.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Sur le diagramme, la barre rouge paraît plus de huit fois plus haute que la barre bleue. Combien de fois plus de voix le rouge a-t-il réellement obtenu que le bleu ?",
+     "points": 1,
+     "skill_ids": [
+      "K043"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1",
+       "skill_id": "K043",
+       "statement": "Nombre de fois que les voix du rouge contiennent les voix du bleu.",
+       "type": "numerique",
+       "answer": {
+        "value": 2.25,
+        "accepted": [
+         "2,25 fois"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "On ne compare pas les hauteurs dessinées : l'axe vertical commence à 50, pas à 0.",
+        "On compare les nombres de voix : 135 ÷ 60 = 2,25. Le rouge a obtenu 2,25 fois plus de voix que le bleu."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "L'axe commence à 50 : la barre rouge dépasse 50 de 85, la barre bleue de 10 seulement, d'où l'impression d'un rapport de 8,5.",
+      "En réalité : 135 ÷ 60 = 2,25. Le rouge a obtenu 2,25 fois plus de voix que le bleu, pas huit fois plus."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Quel pourcentage des élèves a voté pour le gris ?",
+     "points": 1,
+     "skill_ids": [
+      "K004"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2",
+       "skill_id": "K004",
+       "statement": "Pourcentage des voix pour le gris.",
+       "type": "numerique",
+       "answer": {
+        "value": 35,
+        "unit": "%",
+        "accepted": [
+         "35 pour cent"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "105 élèves sur 300 ont voté pour le gris : 105 ÷ 300 = 0,35.",
+        "0,35 = 35 %."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "105 ÷ 300 = 0,35, soit 35 % des élèves."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Le journal remplace son diagramme par un diagramme circulaire. Calculer l'angle du secteur de chaque couleur. Justifier.**",
+     "points": 3,
+     "skill_ids": [
+      "K012"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3a",
+       "skill_id": "K012",
+       "statement": "Angle du secteur rouge, en degrés.",
+       "type": "numerique",
+       "answer": {
+        "value": 162,
+        "unit": "°"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Les 300 voix se partagent le tour complet, 360° : une voix correspond à 360 ÷ 300 = 1,2°.",
+        "Secteur rouge : 135 × 1,2 = 162°."
+       ]
+      },
+      {
+       "key": "e4q3b",
+       "skill_id": "K012",
+       "statement": "Angle du secteur bleu, en degrés.",
+       "type": "numerique",
+       "answer": {
+        "value": 72,
+        "unit": "°"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Une voix correspond à 1,2° : secteur bleu, 60 × 1,2 = 72°."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je calcule l'angle qui correspond à une voix (ou la fréquence de chaque couleur), j'écris aussi l'angle du secteur gris et je vérifie que les trois angles font 360°",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Une voix correspond à 360° ÷ 300 = 1,2°.",
+      "Rouge : 135 × 1,2 = 162° ; gris : 105 × 1,2 = 126° ; bleu : 60 × 1,2 = 72°.",
+      "Vérification : 162 + 126 + 72 = 360°."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "On tire au sort un des 300 élèves pour lui offrir un sweat. Quelle est la probabilité qu'il ait voté pour le bleu ? Donner l'écriture décimale.",
+     "points": 1,
+     "skill_ids": [
+      "L038"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q4",
+       "skill_id": "L038",
+       "statement": "Probabilité que l'élève tiré au sort ait voté pour le bleu.",
+       "type": "numerique",
+       "answer": {
+        "value": 0.2
+       },
+       "points": 1,
+       "solution_steps": [
+        "Chaque élève a la même chance d'être tiré au sort ; 60 élèves sur 300 ont voté pour le bleu.",
+        "Probabilité : 60 ÷ 300 = 0,2."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "60 élèves sur 300 ont voté pour le bleu : la probabilité vaut 60/300 = 0,2, une chance sur cinq."
+     ]
+    }
+   ]
+  }
+ ]
+}

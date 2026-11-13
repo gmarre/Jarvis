@@ -1,0 +1,648 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-6E-BC-01",
+ "examen": "devoir",
+ "serie": "BC",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "6e",
+ "titre": "Devoir blanc de 6e : calcul et fractions",
+ "duree_min": 50,
+ "calculatrice": false,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, sans calculatrice : les calculs se posent. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 3 (Eduscol), Sixième, nombres et calculs : « Effectuer la division euclidienne d'un nombre entier par un nombre entier inférieur à 100 » ; « Résoudre des problèmes mettant en jeu des divisions euclidiennes » ; « Relier une fraction au résultat exact de la division de son numérateur par son dénominateur » ; « Comprendre et connaître la définition du quotient d'un entier a par un entier b non nul » ; « Compléter des égalités à trous multiplicatives ».",
+ "notions_hors_dag": [],
+ "figures": {},
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : une égalité",
+   "points": 4,
+   "images": [],
+   "contexte": "Malo a posé une division et a écrit l'égalité suivante, qui est juste :\n\n$$2\\,024 = 37 \\times 54 + 26$$",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "De quelle division euclidienne cette égalité est-elle l'égalité ?",
+     "points": 1,
+     "skill_ids": [
+      "B040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1",
+       "skill_id": "B040",
+       "statement": "Choisir la bonne réponse.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Seulement de la division euclidienne de 2 024 par 37",
+         "misconception": "Le reste 26 est plus petit que 37, mais il est aussi plus petit que 54 : l'égalité est aussi celle de la division euclidienne de 2 024 par 54, de quotient 37."
+        },
+        {
+         "key": "b",
+         "text": "De la division euclidienne de 2 024 par 37 et de celle de 2 024 par 54",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "D'aucune division euclidienne : le reste n'est pas nul",
+         "misconception": "Le reste d'une division euclidienne n'a pas à être nul : il doit seulement être plus petit que le diviseur."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Dans la division euclidienne d'un entier par un diviseur, on écrit dividende = diviseur × quotient + reste, avec un reste plus petit que le diviseur.",
+        "Par 37 : 2 024 = 37 × 54 + 26 et 26 < 37. Par 54 : 2 024 = 54 × 37 + 26 et 26 < 54.",
+        "L'égalité est donc celle des deux divisions euclidiennes."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "26 est plus petit que 37 et plus petit que 54 : l'égalité est celle de la division euclidienne de 2 024 par 37 (quotient 54) et de celle de 2 024 par 54 (quotient 37)."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Sans poser de division, donner le reste de la division euclidienne de 2 035 par 37.",
+     "points": 1,
+     "skill_ids": [
+      "B040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2",
+       "skill_id": "B040",
+       "statement": "Reste de la division euclidienne de 2 035 par 37.",
+       "type": "numerique",
+       "answer": {
+        "value": 0
+       },
+       "points": 1,
+       "solution_steps": [
+        "2 035 = 2 024 + 11, donc 2 035 = 37 × 54 + 26 + 11 = 37 × 54 + 37.",
+        "37 × 54 + 37, c'est 37 × 55 : 2 035 = 37 × 55 + 0.",
+        "Le reste est 0 (le reste 37 n'est pas possible : il doit être plus petit que 37)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "2 035 = 37 × 54 + 37 = 37 × 55 : la division tombe juste, le reste est 0."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Compléter l'égalité à trous $37 \\times \\ldots = 2\\,024$. Donner le nombre manquant sous la forme d'une fraction.",
+     "points": 1,
+     "skill_ids": [
+      "C032"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q3",
+       "skill_id": "C032",
+       "statement": "Nombre manquant, sous la forme d'une fraction.",
+       "type": "numerique",
+       "answer": {
+        "value": "2024/37",
+        "accepted": [
+         "2 024/37"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le nombre qui, multiplié par 37, donne 2 024 est le quotient de 2 024 par 37.",
+        "Ce quotient s'écrit $\\frac{2\\,024}{37}$ : $37 \\times \\frac{2\\,024}{37} = 2\\,024$."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Le nombre manquant est le quotient de 2 024 par 37 : $\\frac{2\\,024}{37}$."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "Écrire le quotient de 2 024 par 37 sous la forme d'un nombre entier plus une fraction de dénominateur 37 plus petite que 1.",
+     "points": 1,
+     "skill_ids": [
+      "C032"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q4",
+       "skill_id": "C032",
+       "statement": "Le quotient de 2 024 par 37, sous la forme entier + fraction de dénominateur 37.",
+       "type": "texte",
+       "answer": {
+        "value": "54 + 26/37",
+        "accepted": [
+         "26/37 + 54",
+         "54 et 26/37"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "2 024 = 37 × 54 + 26 : dans 2 024, il y a 54 fois 37, et il reste 26.",
+        "Partager 2 024 en 37, c'est donner 54 à chaque part, puis partager encore les 26 qui restent : $\\frac{2\\,024}{37} = 54 + \\frac{26}{37}$.",
+        "$\\frac{26}{37}$ est plus petit que 1, car 26 < 37."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "$\\frac{2\\,024}{37} = \\frac{37 \\times 54 + 26}{37} = 54 + \\frac{26}{37}$, et $\\frac{26}{37}$ est plus petit que 1."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : la limonade",
+   "points": 5,
+   "images": [],
+   "contexte": "Pour la fête du collège, Inès a préparé 7 litres de limonade, c'est-à-dire 700 cL. Elle compare deux façons de la servir.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Première façon : elle remplit des gobelets de 15 cL, autant qu'elle le peut. Combien de gobelets pleins obtient-elle, et combien de centilitres reste-t-il ?",
+     "points": 2,
+     "skill_ids": [
+      "B040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1a",
+       "skill_id": "B040",
+       "statement": "Nombre de gobelets pleins.",
+       "type": "numerique",
+       "answer": {
+        "value": 46,
+        "unit": "gobelets",
+        "accepted": [
+         "46 gobelets pleins"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "On cherche combien de fois 15 cL tiennent dans 700 cL : c'est la division euclidienne de 700 par 15.",
+        "15 × 40 = 600 et 15 × 46 = 690, mais 15 × 47 = 705 dépasse 700 : le quotient est 46."
+       ]
+      },
+      {
+       "key": "e2q1b",
+       "skill_id": "B040",
+       "statement": "Quantité de limonade qui reste, en cL.",
+       "type": "numerique",
+       "answer": {
+        "value": 10,
+        "unit": "cL"
+       },
+       "points": 1,
+       "solution_steps": [
+        "700 − 690 = 10 : 700 = 15 × 46 + 10, et 10 < 15.",
+        "Il reste 10 cL, pas assez pour un gobelet de plus."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "700 = 15 × 46 + 10 avec 10 < 15 : 46 gobelets pleins, et il reste 10 cL."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Seconde façon : elle verse les 7 L à parts égales dans 5 carafes identiques, sans en laisser. Quelle quantité de limonade y a-t-il dans chaque carafe, en litres ? Donner la réponse sous la forme d'une fraction.",
+     "points": 1,
+     "skill_ids": [
+      "C032"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2",
+       "skill_id": "C032",
+       "statement": "Quantité dans une carafe, en L, sous la forme d'une fraction.",
+       "type": "numerique",
+       "answer": {
+        "value": "7/5",
+        "unit": "L",
+        "accepted": [
+         "7/5 L",
+         "7/5 litres",
+         "7/5 litre",
+         "14/10 L",
+         "21/15 L"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Partager 7 L en 5 parts égales, c'est diviser 7 par 5.",
+        "Le quotient de 7 par 5 s'écrit $\\frac{7}{5}$ : chaque carafe contient $\\frac{7}{5}$ L, car $5 \\times \\frac{7}{5} = 7$."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Chaque carafe contient le cinquième de 7 L, c'est-à-dire $\\frac{7}{5}$ L."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Écrire la quantité de limonade d'une carafe sous la forme d'un nombre décimal, en litres.",
+     "points": 1,
+     "skill_ids": [
+      "C032"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3",
+       "skill_id": "C032",
+       "statement": "Quantité dans une carafe, en L, nombre décimal.",
+       "type": "texte",
+       "answer": {
+        "value": "1,4",
+        "unit": "L",
+        "accepted": [
+         "1,4 L",
+         "1,40",
+         "1,40 L",
+         "1.4",
+         "1,4 litre",
+         "1,4 litres",
+         "1,4L"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "$\\frac{7}{5}$, c'est 7 ÷ 5. On pose la division : 7 = 5 × 1 + 2, puis 20 dixièmes ÷ 5 = 4 dixièmes, il ne reste rien.",
+        "7 ÷ 5 = 1,4 : chaque carafe contient 1,4 L. Contrôle : 5 × 1,4 = 7."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "7 ÷ 5 = 1,4 : chaque carafe contient 1,4 L (contrôle : 5 × 1,4 = 7)."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "Inès pose 3 de ces carafes sur la table des parents. Quelle quantité de limonade y a-t-il sur cette table, en litres ?",
+     "points": 1,
+     "skill_ids": [
+      "C031"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q4",
+       "skill_id": "C031",
+       "statement": "Quantité sur la table des parents, en L.",
+       "type": "numerique",
+       "answer": {
+        "value": "21/5",
+        "unit": "L",
+        "accepted": [
+         "21/5 L"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Chaque carafe contient $\\frac{7}{5}$ L : 3 carafes contiennent $3 \\times \\frac{7}{5} = \\frac{21}{5}$ L.",
+        "$\\frac{21}{5}$ = 4,2 : il y a 4,2 L sur la table (c'est aussi 7 L moins deux carafes : 7 − 2 × 1,4 = 4,2)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "$3 \\times \\frac{7}{5} = \\frac{21}{5}$ L, soit 4,2 L."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : la guirlande",
+   "points": 5,
+   "images": [],
+   "contexte": "Pour décorer les 12 fenêtres du réfectoire, l'agent d'entretien partage une guirlande de 15,90 m, soit 1 590 cm, en 12 morceaux de même longueur, sans chute.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Écrire la longueur d'un morceau, en centimètres, sous la forme d'une fraction.",
+     "points": 1,
+     "skill_ids": [
+      "C032"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1",
+       "skill_id": "C032",
+       "statement": "Longueur d'un morceau, en cm, sous la forme d'une fraction.",
+       "type": "numerique",
+       "answer": {
+        "value": "1590/12",
+        "unit": "cm",
+        "accepted": [
+         "1590/12 cm",
+         "1 590/12 cm",
+         "795/6 cm",
+         "265/2 cm"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Partager 1 590 cm en 12 morceaux égaux, c'est diviser 1 590 par 12.",
+        "Le quotient de 1 590 par 12 s'écrit $\\frac{1\\,590}{12}$ : un morceau mesure $\\frac{1\\,590}{12}$ cm."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Un morceau mesure le douzième de 1 590 cm : $\\frac{1\\,590}{12}$ cm."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "**Tom pose la division euclidienne de 1 590 par 12 et annonce : « Chaque morceau mesure 132,6 cm. » A-t-il raison ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "B040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "B040",
+       "statement": "Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Oui : le quotient est 132 et le reste est 6, donc on écrit 132,6",
+         "misconception": "Le reste 6 compte 6 cm qui restent à partager entre les 12 morceaux : ce n'est pas le chiffre des dixièmes du résultat."
+        },
+        {
+         "key": "b",
+         "text": "Non : il faut arrondir 132,6 cm à 133 cm",
+         "misconception": "Arrondir ne répare pas l'erreur : 132,6 vient d'une mauvaise lecture du reste, et 12 morceaux de 133 cm demanderaient 1 596 cm de guirlande."
+        },
+        {
+         "key": "c",
+         "text": "Non : il reste 6 cm, qui doivent encore être partagés entre les 12 morceaux",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "1 590 = 12 × 132 + 6 : chaque morceau reçoit d'abord 132 cm, et il reste 6 cm de guirlande.",
+        "Ces 6 cm se partagent aussi entre les 12 morceaux : chacun reçoit encore le douzième de 6 cm.",
+        "Le reste 6 n'est donc pas un chiffre à écrire après la virgule : Tom a tort."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'écris l'égalité 1 590 = 12 × 132 + 6, j'explique que les 6 cm qui restent se partagent entre les 12 morceaux, et je conclus par une phrase : Tom a tort",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "1 590 = 12 × 132 + 6 : après 132 cm par morceau, il reste 6 cm.",
+      "Ces 6 cm se partagent entre les 12 morceaux, chacun reçoit $\\frac{6}{12}$ cm de plus, c'est-à-dire 0,5 cm, et non 0,6 cm.",
+      "Tom a tort."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Donner la longueur exacte d'un morceau sous la forme d'un nombre décimal, en centimètres.",
+     "points": 1,
+     "skill_ids": [
+      "C032"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3",
+       "skill_id": "C032",
+       "statement": "Longueur d'un morceau, en cm, nombre décimal.",
+       "type": "texte",
+       "answer": {
+        "value": "132,5",
+        "unit": "cm",
+        "accepted": [
+         "132,5 cm",
+         "132,50",
+         "132,50 cm",
+         "132.5",
+         "132,5 centimètres",
+         "132,5cm"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Chaque morceau reçoit 132 cm, plus le douzième des 6 cm qui restent : 6 ÷ 12 = 0,5 cm.",
+        "Un morceau mesure 132 + 0,5 = 132,5 cm. Contrôle : 12 × 132,5 = 1 590."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "$\\frac{1\\,590}{12} = 132 + \\frac{6}{12}$, soit 132 + 0,5 = 132,5 cm (contrôle : 12 × 132,5 = 1 590)."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "L'année suivante, le réfectoire a 15 fenêtres. L'agent partage la même guirlande de 1 590 cm en 15 morceaux de même longueur, sans chute. Quelle est la longueur d'un morceau, en centimètres ?",
+     "points": 1,
+     "skill_ids": [
+      "C032"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q4",
+       "skill_id": "C032",
+       "statement": "Longueur d'un morceau, en cm.",
+       "type": "numerique",
+       "answer": {
+        "value": 106,
+        "unit": "cm"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Un morceau mesure $\\frac{1\\,590}{15}$ cm : on divise 1 590 par 15.",
+        "15 × 100 = 1 500 et 15 × 6 = 90 : 15 × 106 = 1 590, la division tombe juste.",
+        "Un morceau mesure 106 cm : cette fois, la fraction $\\frac{1\\,590}{15}$ est un nombre entier."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "$\\frac{1\\,590}{15}$ = 1 590 ÷ 15 = 106 cm : ici, le quotient est un nombre entier (15 × 106 = 1 590)."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : les nichoirs",
+   "points": 6,
+   "images": [],
+   "contexte": "Au club bricolage, Malik fabrique des nichoirs. Il achète des planches de 260 cm de long, dans lesquelles il découpe des morceaux de 18 cm. On ne tient pas compte de l'épaisseur du trait de scie.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Combien de morceaux de 18 cm peut-il découper, au plus, dans une planche ? Quelle longueur de chute reste-t-il ?",
+     "points": 2,
+     "skill_ids": [
+      "B040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1a",
+       "skill_id": "B040",
+       "statement": "Nombre de morceaux de 18 cm dans une planche.",
+       "type": "numerique",
+       "answer": {
+        "value": 14,
+        "unit": "morceaux"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On cherche combien de fois 18 cm tiennent dans 260 cm : c'est la division euclidienne de 260 par 18.",
+        "18 × 14 = 252 et 18 × 15 = 270 dépasse 260 : le quotient est 14."
+       ]
+      },
+      {
+       "key": "e4q1b",
+       "skill_id": "B040",
+       "statement": "Longueur de la chute, en cm.",
+       "type": "numerique",
+       "answer": {
+        "value": 8,
+        "unit": "cm"
+       },
+       "points": 1,
+       "solution_steps": [
+        "260 − 252 = 8 : 260 = 18 × 14 + 8, et 8 < 18.",
+        "Il reste une chute de 8 cm, trop courte pour un morceau de plus."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "260 = 18 × 14 + 8 avec 8 < 18 : 14 morceaux par planche, et une chute de 8 cm."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "**Pour les nichoirs du club, Malik a besoin de 75 morceaux de 18 cm. Combien de planches doit-il acheter, au minimum ? Justifier.**",
+     "points": 3,
+     "skill_ids": [
+      "B040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2",
+       "skill_id": "B040",
+       "statement": "Nombre de planches à acheter.",
+       "type": "numerique",
+       "answer": {
+        "value": 6,
+        "unit": "planches"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Une planche donne 14 morceaux. On divise 75 par 14 : 75 = 14 × 5 + 5.",
+        "5 planches donnent 14 × 5 = 70 morceaux : il en manque 5.",
+        "Il faut une planche de plus pour ces 5 morceaux : Malik doit acheter 6 planches."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Je divise 75 par 14, le nombre de morceaux d'une planche, et j'écris 75 = 14 × 5 + 5",
+       "points": 1
+      },
+      {
+       "critere": "Rédaction : j'explique que 5 planches ne suffisent pas (70 morceaux) et je conclus par une phrase : 6 planches",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Chaque planche donne 14 morceaux (question 1). 75 = 14 × 5 + 5.",
+      "Avec 5 planches, Malik n'a que 70 morceaux ; il lui en manque 5, qu'une sixième planche donne.",
+      "Malik doit acheter 6 planches."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Avec une autre planche de 260 cm, Malik veut découper 18 baguettes de même longueur, sans chute. Quelle est la longueur d'une baguette, en centimètres ? Donner la réponse sous la forme d'une fraction.",
+     "points": 1,
+     "skill_ids": [
+      "C032"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3",
+       "skill_id": "C032",
+       "statement": "Longueur d'une baguette, en cm, sous la forme d'une fraction.",
+       "type": "numerique",
+       "answer": {
+        "value": "260/18",
+        "unit": "cm",
+        "accepted": [
+         "260/18 cm",
+         "130/9 cm"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Partager 260 cm en 18 baguettes égales, c'est diviser 260 par 18.",
+        "Le quotient de 260 par 18 s'écrit $\\frac{260}{18}$ : une baguette mesure $\\frac{260}{18}$ cm, car $18 \\times \\frac{260}{18} = 260$."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Une baguette mesure le dix-huitième de 260 cm : $\\frac{260}{18}$ cm."
+     ]
+    }
+   ]
+  }
+ ]
+}

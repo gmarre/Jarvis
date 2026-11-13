@@ -1,0 +1,566 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-5E-B-01",
+ "examen": "devoir",
+ "serie": "B",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "5e",
+ "titre": "Devoir blanc de 5e : calcul numérique",
+ "duree_min": 50,
+ "calculatrice": false,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, calculatrice interdite. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Cinquième : « Traduire un problème, une succession donnée d'opérations, un programme de calcul, en une seule expression, en faisant appel ou non à des parenthèses. » ; « Connaitre et utiliser les priorités opératoires. » ; « Connaitre et utiliser la distributivité simple sur des exemples numériques. » ; « Calculer la valeur numérique d'expressions contenant des puissances simples, additions, soustractions et produits. » ; « Additionner deux nombres décimaux relatifs. » ; « Soustraire deux nombres décimaux relatifs. » ; « Simplifier l'écriture de sommes comportant des parenthèses. » ; « Enchainer additions et soustractions de décimaux relatifs. » ; « Résoudre des problèmes mobilisant addition et soustraction de nombres décimaux relatifs. »",
+ "notions_hors_dag": [],
+ "figures": {},
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : le programme de calcul",
+   "points": 4,
+   "images": [],
+   "contexte": "Voici un programme de calcul :\n\n- choisir un nombre ;\n- lui ajouter 7 ;\n- multiplier le résultat par 4 ;\n- soustraire au résultat le carré du nombre choisi.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "On choisit 4. Écrire le calcul en une seule expression, puis calculer le résultat.",
+     "points": 2,
+     "skill_ids": [
+      "B054",
+      "B052"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1a",
+       "skill_id": "B054",
+       "statement": "Quelle expression traduit le programme quand on choisit 4 ?",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "$4 + 7 \\times 4 - 4^2$",
+         "misconception": "Sans parenthèses, la multiplication passe avant l'addition : on multiplierait 7 par 4 au lieu de multiplier le résultat de 4 + 7."
+        },
+        {
+         "key": "b",
+         "text": "$(4 + 7) \\times 4 - 4^2$",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "$(4 + 7) \\times 4 - 4 \\times 2$",
+         "misconception": "Le carré de 4 est 4 × 4 = 4², et non 4 × 2 (le double de 4)."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On ajoute 7 à 4, puis on multiplie ce résultat par 4 : les parenthèses sont indispensables, (4 + 7) × 4.",
+        "On soustrait ensuite le carré de 4, qui s'écrit 4² : (4 + 7) × 4 − 4²."
+       ]
+      },
+      {
+       "key": "e1q1b",
+       "skill_id": "B052",
+       "statement": "Résultat du programme quand on choisit 4.",
+       "type": "numerique",
+       "answer": {
+        "value": 28
+       },
+       "points": 1,
+       "solution_steps": [
+        "On calcule d'abord la parenthèse et le carré : 4 + 7 = 11 et 4² = 16.",
+        "Puis le produit : 11 × 4 = 44. Enfin la soustraction : 44 − 16 = 28."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Avec 4 : $(4 + 7) \\times 4 - 4^2 = 11 \\times 4 - 16$, soit $44 - 16 = 28$."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "On choisit 9. Calculer le résultat du programme.",
+     "points": 2,
+     "skill_ids": [
+      "B011",
+      "B045"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2a",
+       "skill_id": "B011",
+       "statement": "Valeur de $(9 + 7) \\times 4$.",
+       "type": "numerique",
+       "answer": {
+        "value": 64
+       },
+       "points": 1,
+       "solution_steps": [
+        "La parenthèse d'abord : 9 + 7 = 16 ; puis 16 × 4 = 64."
+       ]
+      },
+      {
+       "key": "e1q2b",
+       "skill_id": "B045",
+       "statement": "Résultat du programme quand on choisit 9.",
+       "type": "numerique",
+       "answer": {
+        "value": -17
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le carré de 9 est 9² = 81 : le résultat est 64 − 81.",
+        "64 − 81 = 64 + (−81) = −17 : on soustrait un nombre plus grand, le résultat est négatif."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Avec 9 : $(9 + 7) \\times 4 - 9^2 = 16 \\times 4 - 81$, soit $64 - 81 = -17$."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : le lancement de la fusée",
+   "points": 5,
+   "images": [],
+   "contexte": "Lors du lancement d'une fusée, l'instant du décollage est noté 0 s. Les instants d'avant le décollage sont notés avec des nombres négatifs, ceux d'après avec des nombres positifs (en secondes).\n\n- fin du remplissage des réservoirs : −420 s ;\n- allumage du moteur principal : −6,5 s ;\n- décollage : 0 s ;\n- séparation des propulseurs : +142,5 s ;\n- largage de la coiffe : +205 s.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Combien de secondes s'écoulent entre l'allumage du moteur principal et la séparation des propulseurs ?",
+     "points": 1,
+     "skill_ids": [
+      "B045"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1",
+       "skill_id": "B045",
+       "statement": "Durée entre l'allumage et la séparation des propulseurs, en s.",
+       "type": "numerique",
+       "answer": {
+        "value": 149,
+        "unit": "s"
+       },
+       "points": 1,
+       "solution_steps": [
+        "La durée entre deux instants est l'instant le plus tard moins l'instant le plus tôt : 142,5 − (−6,5).",
+        "Soustraire −6,5, c'est ajouter son opposé : 142,5 + 6,5 = 149 s."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "142,5 − (−6,5) = 142,5 + 6,5 = 149 s."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Un capteur donne l'alerte à l'instant −95 s. L'équipe met 63,5 s à vérifier le capteur. À quel instant la vérification est-elle terminée ?",
+     "points": 1,
+     "skill_ids": [
+      "B044"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2",
+       "skill_id": "B044",
+       "statement": "Instant de la fin de la vérification, en s.",
+       "type": "numerique",
+       "answer": {
+        "value": -31.5,
+        "unit": "s"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On part de −95 et on avance de 63,5 s : (−95) + (+63,5).",
+        "Les deux nombres sont de signes contraires : on soustrait les distances à zéro, 95 − 63,5 = 31,5, et on garde le signe de −95, qui a la plus grande distance à zéro. L'instant est −31,5 s."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "(−95) + (+63,5) = −31,5 : la vérification se termine à l'instant −31,5 s, avant le décollage."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Tom veut calculer la durée entre la fin du remplissage des réservoirs et le largage de la coiffe. Il écrit : 205 − 420. A-t-il raison ? Calculer cette durée.**",
+     "points": 3,
+     "skill_ids": [
+      "B046",
+      "B048"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3a",
+       "skill_id": "B046",
+       "statement": "Quel calcul donne cette durée ?",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "205 − 420 : on enlève l'instant le plus tôt, 420",
+         "misconception": "L'instant le plus tôt n'est pas 420 mais −420 : on doit soustraire −420, et 205 − 420 donne un résultat négatif, impossible pour une durée."
+        },
+        {
+         "key": "b",
+         "text": "205 − (−420), c'est-à-dire 205 + 420",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "(−420) − 205",
+         "misconception": "Le calcul est fait dans le mauvais ordre : l'instant le plus tôt moins le plus tard donne un nombre négatif."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Durée = instant le plus tard − instant le plus tôt = 205 − (−420).",
+        "Soustraire −420, c'est ajouter 420 : 205 − (−420) = 205 + 420. Tom a tort."
+       ]
+      },
+      {
+       "key": "e2q3b",
+       "skill_id": "B048",
+       "statement": "Durée entre la fin du remplissage et le largage de la coiffe, en s.",
+       "type": "numerique",
+       "answer": {
+        "value": 625,
+        "unit": "s"
+       },
+       "points": 1,
+       "solution_steps": [
+        "205 + 420 = 625 s, un peu plus de 10 minutes."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'écris la durée comme l'instant le plus tard moins l'instant le plus tôt, 205 − (−420), je transforme la soustraction en addition de l'opposé et je conclus par une phrase sur Tom",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Tom a tort : l'instant de la fin du remplissage est −420 s, pas 420 s.",
+      "Durée = 205 − (−420) = 205 + 420 = 625 s."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : l'enclos de la ferme",
+   "points": 5,
+   "images": [],
+   "contexte": "Dans une ferme pédagogique, un enclos a la forme d'un rectangle de 16 m de large. Il est formé de deux prés rectangulaires placés côte à côte, tous deux de 16 m de large :\n\n- le pré des chèvres, de 47 m de long ;\n- le pré des moutons, de 53 m de long.\n\nDans le pré des moutons, on a construit un abri carré de 6 m de côté.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Écrire l'aire de l'enclos entier en une seule expression qui permet de la calculer de tête, puis la calculer.",
+     "points": 2,
+     "skill_ids": [
+      "B055"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1a",
+       "skill_id": "B055",
+       "statement": "Quelle expression donne l'aire de l'enclos entier, en m² ?",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "$16 \\times 47 + 53$",
+         "misconception": "On a oublié de multiplier 53 par 16 : l'aire du pré des moutons est 16 × 53, pas 53."
+        },
+        {
+         "key": "b",
+         "text": "$16 \\times (47 + 53)$",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "$16 \\times 47 \\times 53$",
+         "misconception": "On multiplie les deux longueurs au lieu de les ajouter : l'enclos mesure 47 + 53 m de long."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "L'aire de l'enclos est la somme des aires des deux prés : 16 × 47 + 16 × 53.",
+        "Par distributivité : 16 × 47 + 16 × 53 = 16 × (47 + 53), qui est aussi largeur × longueur de l'enclos."
+       ]
+      },
+      {
+       "key": "e3q1b",
+       "skill_id": "B055",
+       "statement": "Aire de l'enclos entier, en m².",
+       "type": "numerique",
+       "answer": {
+        "value": 1600,
+        "unit": "m²"
+       },
+       "points": 1,
+       "solution_steps": [
+        "16 × (47 + 53) = 16 × 100 = 1 600 m²."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "$16 \\times 47 + 16 \\times 53 = 16 \\times (47 + 53)$",
+      "$16 \\times (47 + 53) = 16 \\times 100 = 1\\,600$ m²."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "**Calculer l'aire du pré des moutons sans l'abri. Détailler les calculs.**",
+     "points": 2,
+     "skill_ids": [
+      "B052"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "B052",
+       "statement": "Aire du pré des moutons sans l'abri, en m².",
+       "type": "numerique",
+       "answer": {
+        "value": 812,
+        "unit": "m²"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Aire du pré des moutons : 16 × 53 = 16 × 50 + 16 × 3 = 800 + 48 = 848 m².",
+        "Aire de l'abri carré : 6² = 36 m².",
+        "Aire sans l'abri : 16 × 53 − 6² = 848 − 36 = 812 m² (le carré et le produit avant la soustraction)."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'écris le calcul en une ligne, 16 × 53 − 6², je calcule le produit et le carré avant la soustraction et je donne l'unité",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "$16 \\times 53 - 6^2 = 848 - 36 = 812$ m².",
+      "(16 × 53 = 800 + 48 = 848 ; 6² = 6 × 6 = 36.)"
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Le pré des chèvres est partagé en 8 parcs qui ont tous la même aire. Quelle expression donne l'aire d'un parc, en m² ?",
+     "points": 1,
+     "skill_ids": [
+      "B054"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3",
+       "skill_id": "B054",
+       "statement": "Expression de l'aire d'un parc.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "$16 + 47 \\div 8$",
+         "misconception": "L'aire du pré est 16 × 47, pas 16 + 47 ; et sans parenthèses, la division ne porterait que sur 47."
+        },
+        {
+         "key": "b",
+         "text": "$8 \\div 16 \\times 47$",
+         "misconception": "On divise 8 par 16 au lieu de diviser l'aire du pré par 8."
+        },
+        {
+         "key": "c",
+         "text": "$16 \\times 47 \\div 8$",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "L'aire du pré des chèvres est 16 × 47 m² ; on la partage en 8 parts égales.",
+        "Une seule expression : 16 × 47 ÷ 8 (calculée de gauche à droite : 752 ÷ 8 = 94 m²)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Aire d'un parc : $16 \\times 47 \\div 8 = 752 \\div 8 = 94$ m²."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : le carré magique",
+   "points": 6,
+   "images": [],
+   "contexte": "Dans un carré magique, les sommes des trois nombres de chaque ligne, de chaque colonne et de chacune des deux diagonales sont toutes égales. Voici un carré magique dont quatre cases, R, S, T et U, ont été effacées :\n\n$\\begin{array}{|c|c|c|}\\hline -6 & 1{,}5 & R \\\\ \\hline S & -1{,}5 & T \\\\ \\hline -3 & U & 3 \\\\ \\hline\\end{array}$",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Calculer la somme des trois nombres de la diagonale qui va de −6 à 3.",
+     "points": 1,
+     "skill_ids": [
+      "B047"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1",
+       "skill_id": "B047",
+       "statement": "Somme de la diagonale −6 ; −1,5 ; 3.",
+       "type": "numerique",
+       "answer": {
+        "value": -4.5
+       },
+       "points": 1,
+       "solution_steps": [
+        "(−6) + (−1,5) + 3 : on regroupe les négatifs, −6 − 1,5 = −7,5.",
+        "−7,5 + 3 = −4,5 : la somme de la diagonale est −4,5."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "−6 + (−1,5) + 3 = −7,5 + 3 = −4,5. Chaque ligne, colonne et diagonale a donc pour somme −4,5."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "En déduire les nombres des cases R et S.",
+     "points": 2,
+     "skill_ids": [
+      "B045"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2a",
+       "skill_id": "B045",
+       "statement": "Nombre de la case R.",
+       "type": "numerique",
+       "answer": {
+        "value": 0
+       },
+       "points": 1,
+       "solution_steps": [
+        "Dans la première ligne : −6 + 1,5 + R = −4,5, et −6 + 1,5 = −4,5.",
+        "R = −4,5 − (−4,5) = 0."
+       ]
+      },
+      {
+       "key": "e4q2b",
+       "skill_id": "B045",
+       "statement": "Nombre de la case S.",
+       "type": "numerique",
+       "answer": {
+        "value": 4.5
+       },
+       "points": 1,
+       "solution_steps": [
+        "Dans la première colonne : −6 + S + (−3) = −4,5, et −6 + (−3) = −9.",
+        "S = −4,5 − (−9) = −4,5 + 9 = 4,5."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Ligne du haut : −6 + 1,5 = −4,5, donc R = −4,5 − (−4,5) = 0.",
+      "Colonne de gauche : −6 + (−3) = −9, donc S = −4,5 − (−9) = 4,5."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Trouver les nombres des cases T et U, puis vérifier que le carré est bien magique.**",
+     "points": 3,
+     "skill_ids": [
+      "B047"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3a",
+       "skill_id": "B047",
+       "statement": "Nombre de la case T.",
+       "type": "numerique",
+       "answer": {
+        "value": -7.5
+       },
+       "points": 1,
+       "solution_steps": [
+        "Dans la ligne du milieu : S + (−1,5) + T = −4,5, avec S = 4,5 : 4,5 + (−1,5) = 3.",
+        "T = −4,5 − 3 = −7,5."
+       ]
+      },
+      {
+       "key": "e4q3b",
+       "skill_id": "B047",
+       "statement": "Nombre de la case U.",
+       "type": "numerique",
+       "answer": {
+        "value": -4.5
+       },
+       "points": 1,
+       "solution_steps": [
+        "Dans la ligne du bas : −3 + U + 3 = −4,5, et −3 + 3 = 0.",
+        "U = −4,5 − 0 = −4,5."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Je vérifie, en écrivant les calculs, la colonne du milieu, la colonne de droite et la seconde diagonale, et je conclus que toutes les sommes valent −4,5",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Ligne du milieu : 4,5 + (−1,5) + T = −4,5, donc T = −4,5 − 3 = −7,5.",
+      "Ligne du bas : −3 + U + 3 = −4,5, donc U = −4,5.",
+      "Vérification : colonne du milieu 1,5 + (−1,5) + (−4,5) = −4,5 ; colonne de droite 0 + (−7,5) + 3 = −4,5 ; seconde diagonale 0 + (−1,5) + (−3) = −4,5. Toutes les sommes valent −4,5 : le carré est magique."
+     ]
+    }
+   ]
+  }
+ ]
+}

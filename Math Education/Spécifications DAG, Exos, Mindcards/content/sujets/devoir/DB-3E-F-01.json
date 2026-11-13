@@ -1,0 +1,582 @@
+{
+  "format": "sujet",
+  "format_version": "0.1",
+  "id": "DB-3E-F-01",
+  "examen": "devoir",
+  "serie": "F",
+  "nature": "type",
+  "review_status": "relu_agent",
+  "school_level": "3e",
+  "titre": "Devoir blanc de 3e : algèbre",
+  "duree_min": 55,
+  "calculatrice": true,
+  "parties": null,
+  "total_points": 20,
+  "consignes": "Devoir surveillé d'une heure en classe, calculatrice autorisée. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+  "source": {
+    "reference": null,
+    "auteur": "Racine",
+    "statut_droits": "original",
+    "reprise": "inspiree",
+    "modifications": [
+      "Devoir original écrit par Racine"
+    ],
+    "url_publique": null
+  },
+  "inspire_de": null,
+  "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Troisième : « Simplifier des expressions produits ou des rapports comportant des facteurs communs. » ; « Utiliser la double distributivité pour développer et factoriser des expressions dont le facteur est apparent. » ; « Résoudre analytiquement et graphiquement une inéquation du premier degré du type a𝑥 ⩾ b. » ; « Résoudre une équation produit nul. » ; « Manipuler les trois identités remarquables pour développer et factoriser » ; « Résoudre analytiquement et graphiquement des équations de la forme 𝑥2 = a. »",
+  "notions_hors_dag": [],
+  "figures": {},
+  "exercices": [
+    {
+      "key": "ex1",
+      "titre": "Exercice 1 : une expression sous trois formes",
+      "points": 4,
+      "images": [],
+      "contexte": "On considère l'expression $E = (3x - 2)^2 - (3x - 2)(x + 5)$.",
+      "questions": [
+        {
+          "key": "1",
+          "enonce": "Développer et réduire $E$.",
+          "points": 2,
+          "skill_ids": [
+            "F020",
+            "F013"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e1q1a",
+              "skill_id": "F020",
+              "statement": "Développement de $(3x - 2)^2$.",
+              "type": "texte",
+              "answer": {
+                "value": "9x^2-12x+4",
+                "forme": "developpee"
+              },
+              "points": 1,
+              "solution_steps": [
+                "On utilise l'identité $(a - b)^2 = a^2 - 2ab + b^2$ avec $a = 3x$ et $b = 2$.",
+                "$(3x - 2)^2 = (3x)^2 - 2 \\times 3x \\times 2 + 2^2$, soit $9x^2 - 12x + 4$. Le double produit $12x$ ne doit pas être oublié."
+              ]
+            },
+            {
+              "key": "e1q1b",
+              "skill_id": "F013",
+              "statement": "Forme développée et réduite de $E$.",
+              "type": "texte",
+              "answer": {
+                "value": "6x^2-25x+14",
+                "forme": "developpee"
+              },
+              "points": 1,
+              "solution_steps": [
+                "Double distributivité : $(3x - 2)(x + 5) = 3x^2 + 15x - 2x - 10$, soit $3x^2 + 13x - 10$.",
+                "On soustrait tout le produit, donc on change chacun de ses signes : $E = 9x^2 - 12x + 4 - 3x^2 - 13x + 10$, d'où $E = 6x^2 - 25x + 14$."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "$(3x - 2)^2 = 9x^2 - 12x + 4$ et $(3x - 2)(x + 5) = 3x^2 + 13x - 10$.",
+            "$E = 9x^2 - 12x + 4 - (3x^2 + 13x - 10)$, donc $E = 6x^2 - 25x + 14$."
+          ]
+        },
+        {
+          "key": "2",
+          "enonce": "Factoriser $E$, puis réduire chaque facteur.",
+          "points": 1,
+          "skill_ids": [
+            "F067"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e1q2",
+              "skill_id": "F067",
+              "statement": "Forme factorisée de $E$, chaque facteur réduit.",
+              "type": "texte",
+              "answer": {
+                "value": "(3x-2)(2x-7)",
+                "forme": "factorisee"
+              },
+              "points": 1,
+              "solution_steps": [
+                "Les deux termes de $E$ ont le facteur commun $(3x - 2)$ : $E = (3x - 2)\\big[(3x - 2) - (x + 5)\\big]$.",
+                "$(3x - 2) - (x + 5) = 3x - 2 - x - 5$, soit $2x - 7$ ; donc $E = (3x - 2)(2x - 7)$."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "$E = (3x - 2)\\big[(3x - 2) - (x + 5)\\big]$, soit $E = (3x - 2)(3x - 2 - x - 5)$, donc $E = (3x - 2)(2x - 7)$."
+          ]
+        },
+        {
+          "key": "3",
+          "enonce": "Résoudre l'équation $E = 0$.",
+          "points": 1,
+          "skill_ids": [
+            "F027"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e1q3",
+              "skill_id": "F027",
+              "statement": "Solutions de l'équation E = 0, séparées par un point-virgule.",
+              "type": "texte",
+              "answer": {
+                "value": "2/3 ; 7/2",
+                "forme": "solutions",
+                "accepted": [
+                  "2/3 ; 3,5"
+                ]
+              },
+              "points": 1,
+              "solution_steps": [
+                "Avec la forme factorisée, $E = 0$ s'écrit $(3x - 2)(2x - 7) = 0$. Un produit est nul si et seulement si l'un de ses facteurs est nul.",
+                "$3x - 2 = 0$ donne $x = \\dfrac{2}{3}$ ; $2x - 7 = 0$ donne $x = \\dfrac{7}{2} = 3{,}5$.",
+                "L'équation a deux solutions : $\\dfrac{2}{3}$ et $\\dfrac{7}{2}$."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "$E = 0$ équivaut à $(3x - 2)(2x - 7) = 0$, soit $3x - 2 = 0$ ou $2x - 7 = 0$.",
+            "Les solutions sont $\\dfrac{2}{3}$ et $\\dfrac{7}{2}$."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ex2",
+      "titre": "Exercice 2 : la piste de danse",
+      "points": 5,
+      "images": [],
+      "contexte": "Une salle des fêtes a une piste de danse carrée de 6 m de côté. Pour un mariage, on l'agrandit avec des dalles : on allonge deux côtés qui se touchent de $x$ mètres chacun, et la piste reste carrée, de côté $6 + x$ mètres ($x$ est un nombre positif).",
+      "questions": [
+        {
+          "key": "1",
+          "enonce": "Exprimer l'aire de la nouvelle piste en fonction de $x$, sous forme développée et réduite.",
+          "points": 1,
+          "skill_ids": [
+            "F020"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e2q1",
+              "skill_id": "F020",
+              "statement": "Aire de la nouvelle piste, en m², développée et réduite.",
+              "type": "texte",
+              "answer": {
+                "value": "x^2+12x+36",
+                "forme": "developpee"
+              },
+              "points": 1,
+              "solution_steps": [
+                "La nouvelle piste est un carré de côté $6 + x$ : son aire est $(6 + x)^2$.",
+                "Avec $(a + b)^2 = a^2 + 2ab + b^2$ : $(6 + x)^2 = 36 + 12x + x^2 = x^2 + 12x + 36$."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "Aire de la nouvelle piste, en m² : $(6 + x)^2 = 6^2 + 2 \\times 6 \\times x + x^2$, soit $x^2 + 12x + 36$."
+          ]
+        },
+        {
+          "key": "2",
+          "enonce": "L'aire ajoutée par les dalles est $A(x) = (6 + x)^2 - 36$. Factoriser $A(x)$ à l'aide d'une identité remarquable, puis réduire chaque facteur.",
+          "points": 1,
+          "skill_ids": [
+            "F021"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e2q2",
+              "skill_id": "F021",
+              "statement": "Forme factorisée de $A(x)$, chaque facteur réduit.",
+              "type": "texte",
+              "answer": {
+                "value": "x(x+12)",
+                "forme": "factorisee"
+              },
+              "points": 1,
+              "solution_steps": [
+                "$36 = 6^2$ : $A(x) = (6 + x)^2 - 6^2$ est de la forme $a^2 - b^2 = (a - b)(a + b)$, avec $a = 6 + x$ et $b = 6$.",
+                "$A(x) = (6 + x - 6)(6 + x + 6) = x(x + 12)$."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "$A(x) = (6 + x)^2 - 6^2$ est de la forme $a^2 - b^2$ : $A(x) = (6 + x - 6)(6 + x + 6) = x(x + 12)$."
+          ]
+        },
+        {
+          "key": "3",
+          "enonce": "Pour quelles valeurs de $x$ le périmètre de la nouvelle piste dépasse-t-il 40 m ?",
+          "points": 1,
+          "skill_ids": [
+            "F031"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e2q3",
+              "skill_id": "F031",
+              "statement": "Valeurs de x pour lesquelles le périmètre dépasse 40 m : écrire une inégalité.",
+              "type": "texte",
+              "answer": {
+                "value": "x>4",
+                "forme": "inegalite"
+              },
+              "points": 1,
+              "solution_steps": [
+                "Le périmètre du carré de côté $6 + x$ est $4(6 + x) = 24 + 4x$. On résout $24 + 4x > 40$.",
+                "$4x > 16$, et on divise par 4, un nombre positif (le sens ne change pas) : $x > 4$."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "Périmètre : $4(6 + x) = 24 + 4x$. $24 + 4x > 40$ équivaut à $4x > 16$, soit $x > 4$.",
+            "Le périmètre dépasse 40 m quand on allonge les côtés de plus de 4 m."
+          ]
+        },
+        {
+          "key": "4",
+          "enonce": "**Le gérant veut que la nouvelle piste ait une aire égale au double de celle de l'ancienne. Quelle valeur de x doit-il choisir ? Donner l'arrondi au centimètre et justifier.**",
+          "points": 2,
+          "skill_ids": [
+            "F068"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e2q4",
+              "skill_id": "F068",
+              "statement": "Valeur de x, en m, arrondie au centimètre.",
+              "type": "numerique",
+              "answer": {
+                "value": 2.49,
+                "unit": "m"
+              },
+              "points": 1,
+              "solution_steps": [
+                "L'ancienne piste a une aire de 36 m² ; on veut $(6 + x)^2 = 72$.",
+                "Les nombres dont le carré vaut 72 sont $\\sqrt{72}$ et $-\\sqrt{72}$ ; $6 + x$ est une longueur, donc $6 + x = \\sqrt{72}$.",
+                "$x = \\sqrt{72} - 6 \\approx 8{,}485 - 6 = 2{,}485$, soit 2,49 m au centimètre près."
+              ]
+            }
+          ],
+          "grille": [
+            {
+              "critere": "Rédaction : j'écris l'équation $(6 + x)^2 = 72$, j'écarte la solution négative (une longueur est positive) et je conclus par une phrase avec l'arrondi demandé",
+              "points": 1
+            }
+          ],
+          "corrige": [
+            "On veut $(6 + x)^2 = 2 \\times 36 = 72$.",
+            "$6 + x$ est positif, donc $6 + x = \\sqrt{72}$ (la solution $-\\sqrt{72}$ ne convient pas pour une longueur).",
+            "$x = \\sqrt{72} - 6 \\approx 2{,}49$ m : il faut allonger les côtés d'environ 2,49 m."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ex3",
+      "titre": "Exercice 3 : trois entiers qui se suivent",
+      "points": 5,
+      "images": [],
+      "contexte": "Lina affirme : « Quand on prend trois entiers qui se suivent, le carré de celui du milieu est toujours égal au produit des deux autres, plus 1. »\n\nOn note $n$ l'entier du milieu : les deux autres sont $n - 1$ et $n + 1$.",
+      "questions": [
+        {
+          "key": "1",
+          "enonce": "Quand l'entier du milieu est 25, que vaut le produit des deux autres ?",
+          "points": 1,
+          "skill_ids": [
+            "F002"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e3q1",
+              "skill_id": "F002",
+              "statement": "Produit des deux autres entiers quand l'entier du milieu est 25.",
+              "type": "numerique",
+              "answer": {
+                "value": 624
+              },
+              "points": 1,
+              "solution_steps": [
+                "Pour $n = 25$, les deux autres entiers sont $n - 1 = 24$ et $n + 1 = 26$.",
+                "24 × 26 = 624. Et 25² = 625 = 624 + 1 : l'affirmation de Lina est vraie pour cet exemple."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "Les deux autres entiers sont 24 et 26 : 24 × 26 = 624 (et 25² = 625 = 624 + 1)."
+          ]
+        },
+        {
+          "key": "2",
+          "enonce": "Développer et réduire $(n - 1)(n + 1)$.",
+          "points": 1,
+          "skill_ids": [
+            "F020"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e3q2",
+              "skill_id": "F020",
+              "statement": "Forme développée et réduite de $(n - 1)(n + 1)$.",
+              "type": "texte",
+              "answer": {
+                "value": "n^2-1",
+                "forme": "developpee",
+                "variables": [
+                  "n"
+                ]
+              },
+              "points": 1,
+              "solution_steps": [
+                "C'est l'identité $(a - b)(a + b) = a^2 - b^2$ avec $a = n$ et $b = 1$.",
+                "$(n - 1)(n + 1) = n^2 - 1^2 = n^2 - 1$ (en développant : $n^2 + n - n - 1$)."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "$(n - 1)(n + 1) = n^2 + n - n - 1 = n^2 - 1$."
+          ]
+        },
+        {
+          "key": "3",
+          "enonce": "**Lina a-t-elle raison pour tous les entiers ? Justifier.**",
+          "points": 2,
+          "skill_ids": [
+            "F065"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e3q3",
+              "skill_id": "F065",
+              "statement": "Quel raisonnement permet de répondre ?",
+              "type": "qcm",
+              "choices": [
+                {
+                  "key": "a",
+                  "text": "Oui : elle a raison avec 12, 13 et 14, et avec 24, 25 et 26, donc elle a toujours raison",
+                  "misconception": "Des exemples ne démontrent pas une propriété vraie pour tous les entiers : il faut un calcul avec une lettre, valable pour tout entier n."
+                },
+                {
+                  "key": "b",
+                  "text": "Non : le développement de $(n - 1)(n + 1)$ n'est pas $n^2$",
+                  "misconception": "Lina n'affirme pas que le produit est égal au carré : elle dit « le produit plus 1 ». Il faut ajouter 1 avant de comparer au carré."
+                },
+                {
+                  "key": "c",
+                  "text": "Oui : pour tout entier $n$, le développement de $(n - 1)(n + 1) + 1$ est $n^2$",
+                  "misconception": null
+                }
+              ],
+              "answer": {
+                "value": "c"
+              },
+              "points": 1,
+              "solution_steps": [
+                "Pour tout entier $n$ : $(n - 1)(n + 1) + 1 = n^2 - 1 + 1 = n^2$.",
+                "Le produit des deux entiers qui entourent n, plus 1, est toujours égal au carré de n : Lina a raison pour tous les entiers."
+              ]
+            }
+          ],
+          "grille": [
+            {
+              "critere": "Rédaction : j'écris le calcul avec la lettre $n$ (le produit plus 1), je montre qu'on obtient $n^2$ et je conclus que c'est vrai pour tout entier",
+              "points": 1
+            }
+          ],
+          "corrige": [
+            "Pour tout entier $n$, $(n - 1)(n + 1) + 1 = n^2 - 1 + 1 = n^2$.",
+            "Le carré de l'entier du milieu est donc toujours égal au produit des deux autres, plus 1 : Lina a raison.",
+            "Les exemples (24, 25, 26) ne suffisent pas : c'est le calcul avec la lettre n qui le démontre pour tous les entiers."
+          ]
+        },
+        {
+          "key": "4",
+          "enonce": "On choisit trois entiers positifs qui se suivent ; le produit des deux extrêmes (le plus petit et le plus grand) vaut 1 763. Quel est l'entier du milieu ?",
+          "points": 1,
+          "skill_ids": [
+            "F068"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e3q4",
+              "skill_id": "F068",
+              "statement": "Entier du milieu.",
+              "type": "numerique",
+              "answer": {
+                "value": 42
+              },
+              "points": 1,
+              "solution_steps": [
+                "Si l'entier du milieu est $n$, le produit des deux extrêmes est $(n - 1)(n + 1) = n^2 - 1$. On résout $n^2 - 1 = 1\\,763$.",
+                "$n^2 = 1\\,764$, donc $n = \\sqrt{1\\,764} = 42$ ou $n = -42$ ; les entiers sont positifs : $n = 42$.",
+                "Vérification : 41 × 43 = 1 763."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "$(n - 1)(n + 1) = n^2 - 1 = 1\\,763$, donc $n^2 = 1\\,764$.",
+            "$n$ est positif : $n = \\sqrt{1\\,764} = 42$. Les trois entiers sont 41, 42 et 43 (41 × 43 = 1 763)."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ex4",
+      "titre": "Exercice 4 : le tapis de bain",
+      "points": 6,
+      "images": [],
+      "contexte": "Un tapis de bain est un rectangle dont la longueur dépasse la largeur de 40 cm. Son aire est de 4 500 cm².\n\nOn note $x$ la largeur du tapis, en cm : sa longueur est $x + 40$, et $x$ vérifie l'équation $x(x + 40) = 4\\,500$.",
+      "questions": [
+        {
+          "key": "1",
+          "enonce": "Développer et réduire $(x + 20)^2 - 4\\,900$.",
+          "points": 1,
+          "skill_ids": [
+            "F020"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e4q1",
+              "skill_id": "F020",
+              "statement": "Forme développée et réduite de $(x + 20)^2 - 4\\,900$.",
+              "type": "texte",
+              "answer": {
+                "value": "x^2+40x-4500",
+                "forme": "developpee"
+              },
+              "points": 1,
+              "solution_steps": [
+                "$(x + 20)^2 = x^2 + 2 \\times x \\times 20 + 20^2$, soit $x^2 + 40x + 400$.",
+                "$(x + 20)^2 = x^2 + 40x + 400$ et $400 - 4\\,900 = -4\\,500$, donc $(x + 20)^2 - 4\\,900 = x^2 + 40x - 4\\,500$."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "$(x + 20)^2 = x^2 + 40x + 400$ et $400 - 4\\,900 = -4\\,500$, donc $(x + 20)^2 - 4\\,900 = x^2 + 40x - 4\\,500$."
+          ]
+        },
+        {
+          "key": "2",
+          "enonce": "Factoriser $(x + 20)^2 - 4\\,900$, puis réduire chaque facteur.",
+          "points": 1,
+          "skill_ids": [
+            "F021"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e4q2",
+              "skill_id": "F021",
+              "statement": "Forme factorisée de $(x + 20)^2 - 4\\,900$, chaque facteur réduit.",
+              "type": "texte",
+              "answer": {
+                "value": "(x-50)(x+90)",
+                "forme": "factorisee"
+              },
+              "points": 1,
+              "solution_steps": [
+                "$4\\,900 = 70^2$ : l'expression est de la forme $a^2 - b^2 = (a - b)(a + b)$, avec $a = x + 20$ et $b = 70$.",
+                "$(x + 20 - 70)(x + 20 + 70)$, soit $(x - 50)(x + 90)$."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "$(x + 20)^2 - 70^2$ s'écrit $(x + 20 - 70)(x + 20 + 70)$, soit $(x - 50)(x + 90)$."
+          ]
+        },
+        {
+          "key": "3",
+          "enonce": "**Déterminer les dimensions du tapis. Justifier.**",
+          "points": 4,
+          "skill_ids": [
+            "F027"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e4q3a",
+              "skill_id": "F027",
+              "statement": "Solutions de l'équation $x(x + 40) = 4\\,500$, séparées par un point-virgule.",
+              "type": "texte",
+              "answer": {
+                "value": "-90 ; 50",
+                "forme": "solutions"
+              },
+              "points": 1,
+              "solution_steps": [
+                "$x(x + 40) = 4\\,500$ équivaut à $x^2 + 40x - 4\\,500 = 0$, c'est-à-dire, d'après les questions 1 et 2, à $(x - 50)(x + 90) = 0$.",
+                "Un produit est nul si et seulement si l'un de ses facteurs est nul : $x - 50 = 0$ ou $x + 90 = 0$, soit $x = 50$ ou $x = -90$."
+              ]
+            },
+            {
+              "key": "e4q3b",
+              "skill_id": "F027",
+              "statement": "Largeur du tapis, en cm.",
+              "type": "numerique",
+              "answer": {
+                "value": 50,
+                "unit": "cm"
+              },
+              "points": 1,
+              "solution_steps": [
+                "Une largeur est positive : la solution −90 ne convient pas.",
+                "La largeur du tapis est 50 cm."
+              ]
+            },
+            {
+              "key": "e4q3c",
+              "skill_id": "F027",
+              "statement": "Longueur du tapis, en cm.",
+              "type": "numerique",
+              "answer": {
+                "value": 90,
+                "unit": "cm"
+              },
+              "points": 1,
+              "solution_steps": [
+                "La longueur dépasse la largeur de 40 cm : 50 + 40 = 90 cm.",
+                "Vérification : 50 × 90 = 4 500 cm²."
+              ]
+            }
+          ],
+          "grille": [
+            {
+              "critere": "Rédaction : je relie l'équation x(x + 40) = 4 500 aux questions 1 et 2, je résous l'équation produit nul, j'écarte la solution négative et je donne les deux dimensions",
+              "points": 1
+            }
+          ],
+          "corrige": [
+            "$x(x + 40) = 4\\,500$ équivaut à $x^2 + 40x - 4\\,500 = 0$, soit $(x + 20)^2 - 4\\,900 = 0$ (question 1), soit $(x - 50)(x + 90) = 0$ (question 2).",
+            "Donc $x = 50$ ou $x = -90$. Une largeur est positive : $x = 50$.",
+            "Le tapis mesure 50 cm de large et 90 cm de long (50 × 90 = 4 500 cm²)."
+          ]
+        }
+      ]
+    }
+  ]
+}

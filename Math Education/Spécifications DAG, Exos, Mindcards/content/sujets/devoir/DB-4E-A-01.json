@@ -1,0 +1,537 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-4E-A-01",
+ "examen": "devoir",
+ "serie": "A",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "4e",
+ "titre": "Devoir blanc de 4e : numération",
+ "duree_min": 50,
+ "calculatrice": false,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, sans calculatrice : tous les calculs se font à la main. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Quatrième : « Définir les puissances d'exposant positif d'un nombre a. » ; « Résoudre des problèmes faisant intervenir des puissances. » ; « Comprendre et connaitre la définition de la racine carrée d'un nombre positif. » ; « Encadrer la racine carrée d'un entier par deux nombres entiers consécutifs. » ; automatisme : « savoir compléter 1 200 = 1,2 × … ».",
+ "notions_hors_dag": [],
+ "figures": {},
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : puissances sans calculatrice",
+   "points": 4,
+   "images": [],
+   "contexte": "On considère les nombres $A = (-6)^{4}$ et $B = -6^{4}$.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Calculer $A$, puis $B$.",
+     "points": 2,
+     "skill_ids": [
+      "A031"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1a",
+       "skill_id": "A031",
+       "statement": "Valeur de A.",
+       "type": "numerique",
+       "answer": {
+        "value": 1296,
+        "accepted": [
+         "1 296"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "A = (−6)⁴ est le produit de 4 facteurs égaux à −6 : (−6) × (−6) × (−6) × (−6).",
+        "Il y a 4 facteurs négatifs, un nombre pair : le produit est positif. Et 6⁴ = (6 × 6) × (6 × 6) = 36 × 36 = 1 296, donc A = 1 296."
+       ]
+      },
+      {
+       "key": "e1q1b",
+       "skill_id": "A031",
+       "statement": "Valeur de B.",
+       "type": "numerique",
+       "answer": {
+        "value": -1296,
+        "accepted": [
+         "-1 296",
+         "−1 296"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Sans parenthèses, l'exposant ne porte que sur 6 : B = −6⁴ = −(6 × 6 × 6 × 6).",
+        "6⁴ = 1 296, donc B = −1 296 : B est l'opposé de A, ce n'est pas le même nombre."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "A = (−6)⁴ : quatre facteurs égaux à −6, un nombre pair de facteurs négatifs, donc A est positif : A = 36 × 36 = 1 296.",
+      "B = −6⁴ : l'exposant ne porte que sur 6, donc B = −(6⁴) = −1 296. Les parenthèses changent le résultat."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Compléter l'égalité $720\\,000 = 7{,}2 \\times 10^{n}$ : que vaut $n$ ?",
+     "points": 1,
+     "skill_ids": [
+      "A032"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2",
+       "skill_id": "A032",
+       "statement": "Valeur de l'exposant n.",
+       "type": "numerique",
+       "answer": {
+        "value": 5,
+        "accepted": [
+         "n = 5"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Multiplier 7,2 par 10, c'est décaler ses chiffres d'un rang vers la gauche : 72, puis 720, 7 200, 72 000, 720 000.",
+        "Il faut multiplier 7,2 par 10 cinq fois de suite : 720 000 = 7,2 × 10⁵, donc n = 5."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "De 7,2 à 720 000, la virgule avance de cinq rangs vers la droite : 720 000 = 7,2 × 10⁵, donc n = 5."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Écrire en chiffres le nombre $7 \\times 10^{5} + 3 \\times 10^{2}$.",
+     "points": 1,
+     "skill_ids": [
+      "A032"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q3",
+       "skill_id": "A032",
+       "statement": "Ce nombre écrit en chiffres.",
+       "type": "numerique",
+       "answer": {
+        "value": 700300,
+        "accepted": [
+         "700 300"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "10⁵ s'écrit 1 suivi de 5 zéros : 7 × 10⁵ = 700 000 ; 10² = 100 : 3 × 10² = 300.",
+        "700 000 + 300 = 700 300."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "7 × 10⁵ = 700 000 et 3 × 10² = 300 : le nombre est 700 000 + 300 = 700 300."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : la mosaïque",
+   "points": 5,
+   "images": [],
+   "contexte": "Nina a 300 carreaux de mosaïque carrés, tous identiques. Avec une partie de ces carreaux, elle veut assembler un carré plein, sans trou ni chevauchement, le plus grand possible.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Si Nina avait exactement 256 carreaux, combien en placerait-elle sur chaque côté de son carré ?",
+     "points": 1,
+     "skill_ids": [
+      "A034"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1",
+       "skill_id": "A034",
+       "statement": "Nombre de carreaux sur un côté du carré de 256 carreaux.",
+       "type": "numerique",
+       "answer": {
+        "value": 16,
+        "accepted": [
+         "16 carreaux"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Un carré plein de n carreaux de côté contient n × n = n² carreaux : on cherche le nombre positif n tel que n² = 256.",
+        "C'est la racine carrée de 256 : √256 = 16, car 16² = 256 et 16 est positif."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Un carré de n carreaux de côté en contient n². On cherche n positif tel que n² = 256 : n = √256 = 16, car 16 × 16 = 256."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Le nombre $\\sqrt{300}$ est compris entre deux nombres entiers consécutifs. Lesquels ?",
+     "points": 2,
+     "skill_ids": [
+      "A035"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2a",
+       "skill_id": "A035",
+       "statement": "Le plus petit des deux entiers.",
+       "type": "numerique",
+       "answer": {
+        "value": 17
+       },
+       "points": 1,
+       "solution_steps": [
+        "On cherche les deux carrés d'entiers consécutifs qui entourent 300 : 17² = 289 et 18² = 324.",
+        "289 < 300 < 324, donc 17 < √300 < 18 : le plus petit entier est 17."
+       ]
+      },
+      {
+       "key": "e2q2b",
+       "skill_id": "A035",
+       "statement": "Le plus grand des deux entiers.",
+       "type": "numerique",
+       "answer": {
+        "value": 18
+       },
+       "points": 1,
+       "solution_steps": [
+        "17² = 289 et 18² = 324 entourent 300 : 17 < √300 < 18.",
+        "Le plus grand entier est 18."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "17² = 289 et 18² = 324 : 289 < 300 < 324, donc 17 < √300 < 18.",
+      "Attention : on encadre 300 par deux carrés d'entiers, pas par 300 et 301."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Combien de carreaux restera-t-il à Nina quand elle aura assemblé le plus grand carré plein possible ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "A035"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3",
+       "skill_id": "A035",
+       "statement": "Nombre de carreaux qui restent.",
+       "type": "numerique",
+       "answer": {
+        "value": 11,
+        "accepted": [
+         "11 carreaux"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Un carré de 18 carreaux de côté en demande 18² = 324, plus que 300 : c'est impossible.",
+        "Le plus grand carré possible a 17 carreaux de côté : il utilise 17² = 289 carreaux, et il en reste 300 − 289 = 11."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'explique pourquoi le côté compte 17 carreaux (17² = 289 ne dépasse pas 300, mais 18² = 324 le dépasse), puis je calcule 300 − 289 et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Le côté du carré compte un nombre entier de carreaux n, avec n² au plus égal à 300.",
+      "Comme 17 < √300 < 18, le côté compte au plus 17 carreaux : 18² = 324 carreaux, Nina n'en a pas assez.",
+      "Le carré de 17 carreaux de côté utilise 17² = 289 carreaux : il en reste 300 − 289 = 11."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : les abeilles",
+   "points": 5,
+   "images": [],
+   "contexte": "Pour produire 1 kg de miel, les abeilles d'une ruche butinent environ 5 millions de fleurs. Une ruche produit environ 20 kg de miel par an.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Écrire 5 millions sous la forme $5 \\times 10^{n}$ : que vaut $n$ ?",
+     "points": 1,
+     "skill_ids": [
+      "A032"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1",
+       "skill_id": "A032",
+       "statement": "Valeur de l'exposant n.",
+       "type": "numerique",
+       "answer": {
+        "value": 6,
+        "accepted": [
+         "n = 6"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Un million s'écrit 1 000 000, un 1 suivi de six zéros : un million, c'est 10⁶.",
+        "5 millions = 5 × 1 000 000 = 5 × 10⁶, donc n = 6."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Un million vaut 1 000 000 = 10⁶ (six zéros) : 5 millions = 5 × 10⁶, donc n = 6."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Combien de fleurs les abeilles d'une ruche butinent-elles en un an ? Ce nombre s'écrit $10^{n}$ : que vaut $n$ ?",
+     "points": 1,
+     "skill_ids": [
+      "A033"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "A033",
+       "statement": "Valeur de l'exposant n.",
+       "type": "numerique",
+       "answer": {
+        "value": 8,
+        "accepted": [
+         "n = 8"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "En un an, une ruche produit 20 kg de miel : ses abeilles butinent 20 × 5 × 10⁶ fleurs.",
+        "20 × 5 = 100 = 10², et 10² × 10⁶ = 100 000 000, un 1 suivi de huit zéros : c'est 10⁸, donc n = 8."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Pour 20 kg de miel : 20 × 5 × 10⁶ = 100 × 10⁶ = 100 000 000 fleurs.",
+      "100 000 000 s'écrit avec un 1 suivi de huit zéros : c'est 10⁸, donc n = 8."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Un apiculteur possède 30 ruches. Combien de fleurs ses abeilles butinent-elles en un an ? Donner le résultat sous la forme $a \\times 10^{n}$, où $a$ est un nombre entier de 1 à 9. Expliquer.**",
+     "points": 3,
+     "skill_ids": [
+      "A033"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3a",
+       "skill_id": "A033",
+       "statement": "Valeur du nombre a.",
+       "type": "numerique",
+       "answer": {
+        "value": 3,
+        "accepted": [
+         "a = 3"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Les abeilles de 30 ruches butinent 30 fois plus de fleurs que celles d'une ruche : 30 × 10⁸.",
+        "30 = 3 × 10, donc 30 × 10⁸ = 3 × 10 × 10⁸ : a = 3."
+       ]
+      },
+      {
+       "key": "e3q3b",
+       "skill_id": "A033",
+       "statement": "Valeur de l'exposant n.",
+       "type": "numerique",
+       "answer": {
+        "value": 9,
+        "accepted": [
+         "n = 9"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "10 × 10⁸ = 10⁹ : il y a neuf facteurs 10 en tout.",
+        "30 × 10⁸ = 3 × 10⁹, soit 3 000 000 000 fleurs : n = 9."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'écris le calcul 30 × 10⁸, je le transforme en 3 × 10⁹ en expliquant d'où vient le neuvième facteur 10, et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Une ruche : 10⁸ fleurs par an. Trente ruches : 30 × 10⁸ fleurs.",
+      "30 × 10⁸ = 3 × 10 × 10⁸ = 3 × 10⁹, soit 3 000 000 000 fleurs : trois milliards de fleurs.",
+      "On ne peut pas laisser 30 × 10⁸ : le nombre a doit être un entier de 1 à 9."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : les ancêtres",
+   "points": 6,
+   "images": [],
+   "contexte": "Chaque personne a 2 parents, 4 grands-parents, 8 arrière-grands-parents, et ainsi de suite. Les parents forment la génération 1 des ancêtres, les grands-parents la génération 2, les arrière-grands-parents la génération 3 : chaque fois que l'on remonte d'une génération, le nombre d'ancêtres double.\n\nOn suppose que tous les ancêtres sont des personnes différentes.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Combien d'ancêtres une personne a-t-elle à la génération 9 ?",
+     "points": 1,
+     "skill_ids": [
+      "A031"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1",
+       "skill_id": "A031",
+       "statement": "Nombre d'ancêtres à la génération 9.",
+       "type": "numerique",
+       "answer": {
+        "value": 512,
+        "accepted": [
+         "512 ancêtres"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Génération 1 : 2 ancêtres ; génération 2 : 2 × 2 = 2² ; génération 3 : 2³. À la génération n, il y a 2ⁿ ancêtres.",
+        "À la génération 9 : 2⁹ = 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 512 ancêtres."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "À chaque génération, on multiplie par 2 : la génération n compte 2ⁿ ancêtres.",
+      "Génération 9 : 2⁹ = 512 ancêtres."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "À quelle génération une personne a-t-elle 2 048 ancêtres ?",
+     "points": 1,
+     "skill_ids": [
+      "A033"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2",
+       "skill_id": "A033",
+       "statement": "Numéro de la génération.",
+       "type": "numerique",
+       "answer": {
+        "value": 11,
+        "accepted": [
+         "génération 11",
+         "la génération 11",
+         "11e",
+         "11e génération",
+         "la 11e génération"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "On cherche n tel que 2ⁿ = 2 048 : on continue de doubler à partir de 2⁹ = 512.",
+        "2¹⁰ = 1 024 et 2¹¹ = 2 048 : c'est la génération 11."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "2⁹ = 512, 2¹⁰ = 1 024, 2¹¹ = 2 048 : une personne a 2 048 ancêtres à la génération 11."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**À partir de quelle génération le nombre d'ancêtres d'une génération dépasse-t-il un million ? Expliquer.**",
+     "points": 4,
+     "skill_ids": [
+      "A033"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3",
+       "skill_id": "A033",
+       "statement": "Numéro de la première génération qui compte plus d'un million d'ancêtres.",
+       "type": "numerique",
+       "answer": {
+        "value": 20,
+        "accepted": [
+         "génération 20",
+         "la génération 20",
+         "20e",
+         "20e génération",
+         "la 20e génération"
+        ]
+       },
+       "points": 2,
+       "solution_steps": [
+        "Un million, c'est 10⁶ = 1 000 000. On a vu que 2¹⁰ = 1 024.",
+        "2²⁰ = 2¹⁰ × 2¹⁰ = 1 024 × 1 024 = 1 048 576 : c'est plus qu'un million.",
+        "2¹⁹ = 1 048 576 ÷ 2 = 524 288 : c'est moins qu'un million. La génération 20 est la première qui dépasse un million d'ancêtres."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je calcule 2²⁰ (par exemple 2¹⁰ × 2¹⁰ = 1 024 × 1 024, ou en doublant génération après génération) et je montre qu'il dépasse un million",
+       "points": 1
+      },
+      {
+       "critere": "Rédaction : je vérifie que 2¹⁹ ne dépasse pas un million, puis je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Un million s'écrit 10⁶ = 1 000 000. La génération n compte 2ⁿ ancêtres.",
+      "2¹⁰ = 1 024, donc 2²⁰ = 1 024 × 1 024 = 1 048 576, qui dépasse un million.",
+      "2¹⁹ = 524 288 ne dépasse pas un million : c'est à partir de la génération 20 que le nombre d'ancêtres dépasse un million.",
+      "Remarque : dix générations plus haut, on dépasserait un milliard d'ancêtres, plus que la population de la Terre à cette époque. En réalité, beaucoup d'ancêtres se retrouvent plusieurs fois dans un arbre généalogique."
+     ]
+    }
+   ]
+  }
+ ]
+}

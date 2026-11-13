@@ -1,0 +1,695 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-5E-A-01",
+ "examen": "devoir",
+ "serie": "A",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "5e",
+ "titre": "Devoir blanc de 5e : numération",
+ "duree_min": 50,
+ "calculatrice": false,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, calculatrice interdite. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Cinquième : « Utiliser les notions de multiples et diviseurs. » ; « Connaitre les critères de divisibilité par 3 et par 9. » ; « Définir les nombres relatifs. » ; « Définir l'opposé et la valeur absolue d'un nombre. » ; « Utiliser les nombres relatifs pour représenter des grandeurs observables qui peuvent prendre des valeurs inférieures à zéro (température, temps, altitude, etc.) » ; « Comparer et ranger dans l'ordre croissant et décroissant des nombres décimaux relatifs. » ; « Dans le plan muni d'un repère orthogonal : lire les coordonnées d'un point donné » ; « Découvrir la notion de puissance d'un nombre et sa notation dans le cas du carré et du cube. »",
+ "notions_hors_dag": [],
+ "figures": {
+  "DB-5E-A-01-ex2": {
+   "type": "repere",
+   "params": {
+    "xmin": -5,
+    "xmax": 5,
+    "ymin": -4,
+    "ymax": 4,
+    "points": [
+     {
+      "x": "-4.5",
+      "y": 2,
+      "nom": "E",
+      "position": "ne"
+     },
+     {
+      "x": 3,
+      "y": "-2.5",
+      "nom": "F",
+      "position": "ne"
+     },
+     {
+      "x": -2,
+      "y": "-3.5",
+      "nom": "G",
+      "position": "ne"
+     },
+     {
+      "x": -3,
+      "y": "2.5",
+      "nom": "H",
+      "position": "ne"
+     },
+     {
+      "x": 4,
+      "y": 1,
+      "nom": "R",
+      "position": "ne"
+     }
+    ]
+   },
+   "alt": "Repère du plan d'origine O, gradué de 1 en 1, avec les cinq bateaux de Sami aux points E, F, G, H et R"
+  }
+ },
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : le décalage horaire",
+   "points": 4,
+   "images": [],
+   "contexte": "En hiver, voici le décalage horaire de cinq villes par rapport à Paris, en heures. Un nombre positif veut dire qu'il est plus tard qu'à Paris, un nombre négatif qu'il est plus tôt.\n\nTokyo : +8 ; Rio de Janeiro : −4 ; New Delhi : +4,5 ; Los Angeles : −9 ; Reykjavik : −1.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "À Mexico, il est 7 heures plus tôt qu'à Paris. Écrire le décalage horaire de Mexico avec un nombre relatif.",
+     "points": 1,
+     "skill_ids": [
+      "A018"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1",
+       "skill_id": "A018",
+       "statement": "Décalage horaire de Mexico, en heures.",
+       "type": "numerique",
+       "answer": {
+        "value": -7,
+        "unit": "h"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Il est plus tôt à Mexico qu'à Paris : le décalage est un nombre négatif.",
+        "7 heures plus tôt s'écrit −7."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Mexico est en retard de 7 heures sur Paris : son décalage est −7 (un nombre négatif)."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Dans laquelle des cinq villes de la liste l'heure est-elle la plus éloignée de celle de Paris ?",
+     "points": 1,
+     "skill_ids": [
+      "A022"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2",
+       "skill_id": "A022",
+       "statement": "Ville la plus éloignée de Paris en heure.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Tokyo, car +8 est le plus grand des cinq nombres",
+         "misconception": "Être éloigné de Paris, c'est avoir un décalage loin de 0, dans un sens ou dans l'autre : on compare les distances à zéro, pas les nombres eux-mêmes. La distance à zéro de −9 est 9, plus grande que 8."
+        },
+        {
+         "key": "b",
+         "text": "Los Angeles, car la distance à zéro de −9 est la plus grande",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "Reykjavik, car −1 est le plus proche de zéro",
+         "misconception": "Le nombre le plus proche de zéro donne la ville dont l'heure est la plus proche de celle de Paris : c'est le contraire de ce qu'on cherche."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "L'écart avec l'heure de Paris est la distance à zéro du décalage : 8 ; 4 ; 4,5 ; 9 ; 1.",
+        "La plus grande est 9, celle de −9 : c'est Los Angeles, où il est 9 heures plus tôt qu'à Paris."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "On compare les distances à zéro des décalages : 8 ; 4 ; 4,5 ; 9 et 1.",
+      "La plus grande est 9 : l'heure de Los Angeles est la plus éloignée de celle de Paris."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Ranger les décalages horaires des cinq villes de la liste dans l'ordre croissant.",
+     "points": 1,
+     "skill_ids": [
+      "A023"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q3",
+       "skill_id": "A023",
+       "statement": "Rangement dans l'ordre croissant.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "−1 ; −4 ; −9 ; +4,5 ; +8",
+         "misconception": "Les nombres négatifs sont rangés selon leur distance à zéro : or, de deux nombres négatifs, le plus petit est celui qui a la plus grande distance à zéro (−9 est plus petit que −4)."
+        },
+        {
+         "key": "b",
+         "text": "+8 ; +4,5 ; −1 ; −4 ; −9",
+         "misconception": "Ce rangement est fait du plus grand au plus petit : c'est l'ordre décroissant."
+        },
+        {
+         "key": "c",
+         "text": "−9 ; −4 ; −1 ; +4,5 ; +8",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Les nombres négatifs sont plus petits que les positifs.",
+        "Entre deux négatifs, le plus petit est le plus éloigné de zéro : −9 < −4 < −1.",
+        "Entre les positifs : 4,5 < 8. Ordre croissant : −9 ; −4 ; −1 ; +4,5 ; +8."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Négatifs d'abord, du plus éloigné de zéro au plus proche, puis positifs :",
+      "−9 < −4 < −1 < +4,5 < +8."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "Combien des cinq villes de la liste ont un décalage horaire plus petit que −2 ?",
+     "points": 1,
+     "skill_ids": [
+      "A023"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q4",
+       "skill_id": "A023",
+       "statement": "Nombre de villes, parmi les cinq de la liste, dont le décalage est plus petit que −2.",
+       "type": "numerique",
+       "answer": {
+        "value": 2,
+        "accepted": [
+         "2 villes",
+         "deux",
+         "deux villes"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Un nombre plus petit que −2 est à gauche de −2 sur une droite graduée.",
+        "−4 et −9 sont plus petits que −2 ; −1 est plus grand que −2 (il est plus près de zéro) ; +8 et +4,5 sont positifs.",
+        "Deux villes : Rio de Janeiro et Los Angeles."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "−9 < −2 et −4 < −2, mais −1 > −2 : deux villes, Rio de Janeiro et Los Angeles."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : la bataille navale",
+   "points": 5,
+   "images": [
+    "figures/DB-5E-A-01-ex2"
+   ],
+   "contexte": "Lou et Sami jouent à la bataille navale dans un repère : chaque bateau est repéré par un point. La figure ci-dessous montre les cinq bateaux de Sami, aux points E, F, G, H et R.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Lire les coordonnées du point G.",
+     "points": 2,
+     "skill_ids": [
+      "A020"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1a",
+       "skill_id": "A020",
+       "statement": "Abscisse du point G.",
+       "type": "numerique",
+       "answer": {
+        "value": -2
+       },
+       "points": 1,
+       "solution_steps": [
+        "L'abscisse se lit sur l'axe horizontal : on descend verticalement du point G jusqu'à cet axe.",
+        "On arrive sur la graduation −2 : l'abscisse de G est −2."
+       ]
+      },
+      {
+       "key": "e2q1b",
+       "skill_id": "A020",
+       "statement": "Ordonnée du point G.",
+       "type": "numerique",
+       "answer": {
+        "value": -3.5
+       },
+       "points": 1,
+       "solution_steps": [
+        "L'ordonnée se lit sur l'axe vertical : on va horizontalement du point G jusqu'à cet axe.",
+        "On arrive au milieu des graduations −3 et −4 : l'ordonnée de G est −3,5."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Le point G a pour abscisse −2 et pour ordonnée −3,5 : ses coordonnées sont (−2 ; −3,5)."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Lou vise le point M : son abscisse est l'opposé de l'abscisse de F, et son ordonnée est l'opposé de l'ordonnée de F. Quel bateau touche-t-elle ?",
+     "points": 1,
+     "skill_ids": [
+      "A021"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2",
+       "skill_id": "A021",
+       "statement": "Bateau touché au point M.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Aucun bateau : le point M est le point (−3 ; −2,5)",
+         "misconception": "Seule l'abscisse a été changée en son opposé : l'ordonnée de M est l'opposé de −2,5, c'est-à-dire 2,5."
+        },
+        {
+         "key": "b",
+         "text": "Le bateau H",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "Aucun bateau : le point M est le point (3 ; 2,5)",
+         "misconception": "Seule l'ordonnée a été changée en son opposé : l'abscisse de M est l'opposé de 3, c'est-à-dire −3."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Sur la figure, F a pour coordonnées (3 ; −2,5).",
+        "L'opposé de 3 est −3 et l'opposé de −2,5 est 2,5 : M a pour coordonnées (−3 ; 2,5).",
+        "C'est le point H : Lou touche le bateau H."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Le point F a pour coordonnées (3 ; −2,5) ; l'opposé de 3 est −3, l'opposé de −2,5 est 2,5.",
+      "Le point M, de coordonnées (−3 ; 2,5), est le point H : Lou touche le bateau H."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Sami déplace son bateau R : il garde son ordonnée et remplace son abscisse par l'opposé de celle-ci. Lou affirme : « Maintenant, le bateau R est plus à gauche que le bateau E. » A-t-elle raison ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "A023"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3",
+       "skill_id": "A023",
+       "statement": "Lou a-t-elle raison ? Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Oui : la nouvelle abscisse de R, −4, est plus petite que −4,5, car 4 est plus petit que 4,5",
+         "misconception": "Entre deux nombres négatifs, le plus petit est celui qui a la plus grande distance à zéro : −4,5 est plus petit que −4."
+        },
+        {
+         "key": "b",
+         "text": "Non : −4 est plus grand que −4,5, donc le bateau R est à droite du bateau E",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "Oui : les bateaux R et E ont maintenant tous les deux une abscisse négative",
+         "misconception": "Deux points d'abscisse négative sont tous les deux à gauche de l'axe des ordonnées ; pour savoir lequel est le plus à gauche, il faut comparer leurs abscisses."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "R(4 ; 1) devient le point d'abscisse −4 (l'opposé de 4) et d'ordonnée 1. E a pour abscisse −4,5.",
+        "Le plus à gauche est le point qui a la plus petite abscisse. Entre deux négatifs, le plus petit est le plus éloigné de zéro : −4,5 < −4.",
+        "E est plus à gauche que le nouveau R : Lou a tort."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je lis l'abscisse de R (4) et celle de E (−4,5), j'écris la nouvelle abscisse de R (−4), je compare −4 et −4,5 et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "La nouvelle abscisse de R est −4 (l'opposé de 4) ; celle de E est −4,5.",
+      "Or −4,5 < −4 : E est plus à gauche que R.",
+      "Lou a tort."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : les badges",
+   "points": 5,
+   "images": [],
+   "contexte": "Pour financer un voyage, le collège a fait fabriquer 1 485 badges. Il veut les vendre par lots qui contiennent tous le même nombre de badges, sans qu'il reste de badge.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Sans poser de division, dire si 1 485 est divisible par 3, puis par 9.",
+     "points": 2,
+     "skill_ids": [
+      "A015"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1a",
+       "skill_id": "A015",
+       "statement": "Somme des chiffres de 1 485.",
+       "type": "numerique",
+       "answer": {
+        "value": 18
+       },
+       "points": 1,
+       "solution_steps": [
+        "On additionne les chiffres de 1 485 : 1 + 4 + 8 + 5 = 18."
+       ]
+      },
+      {
+       "key": "e3q1b",
+       "skill_id": "A015",
+       "statement": "Que peut-on conclure ?",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "1 485 est divisible par 3, mais pas par 9",
+         "misconception": "La somme des chiffres est divisible par 9 (9 × 2) : 1 485 est aussi divisible par 9."
+        },
+        {
+         "key": "b",
+         "text": "1 485 est divisible par 9, mais pas par 3",
+         "misconception": "C'est impossible : 9 = 3 × 3, donc un nombre divisible par 9 est toujours divisible par 3."
+        },
+        {
+         "key": "c",
+         "text": "1 485 est divisible par 3 et par 9",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Un nombre est divisible par 3 quand la somme de ses chiffres est divisible par 3, et par 9 quand elle est divisible par 9.",
+        "18 = 3 × 6 et 18 = 9 × 2 : 1 485 est divisible par 3 et par 9."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "1 + 4 + 8 + 5 = 18.",
+      "18 est divisible par 3 et par 9, donc 1 485 est divisible par 3 et par 9 (1 485 = 9 × 165)."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "On sait que 1 485 = 27 × 55. Quelle phrase est juste ?",
+     "points": 1,
+     "skill_ids": [
+      "A016"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "A016",
+       "statement": "Phrase juste.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "1 485 est un diviseur de 27",
+         "misconception": "Les rôles sont inversés : 1 485 = 27 × 55, donc 1 485 est un multiple de 27, et 27 est un diviseur de 1 485."
+        },
+        {
+         "key": "b",
+         "text": "55 est un multiple de 1 485",
+         "misconception": "Les rôles sont inversés : un multiple de 1 485 est au moins égal à 1 485. C'est 1 485 qui est un multiple de 55."
+        },
+        {
+         "key": "c",
+         "text": "27 est un diviseur de 1 485",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "1 485 = 27 × 55 : la division de 1 485 par 27 tombe juste, avec pour quotient 55 et un reste nul.",
+        "1 485 est un multiple de 27 et de 55 ; 27 et 55 sont des diviseurs de 1 485."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "1 485 = 27 × 55 : 27 est un diviseur de 1 485 (et 1 485 est un multiple de 27).",
+      "On peut donc faire 55 lots de 27 badges."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Peut-on vendre tous les badges par lots de 6 ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "A016"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3",
+       "skill_id": "A016",
+       "statement": "Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Oui : 1 485 est divisible par 3, et 6 = 2 × 3",
+         "misconception": "Pour être divisible par 6, un nombre doit être divisible par 2 et par 3 : divisible par 3 ne suffit pas."
+        },
+        {
+         "key": "b",
+         "text": "Non : un multiple de 6 est pair, et 1 485 est impair",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "Oui : la somme des chiffres de 1 485 est un multiple de 6",
+         "misconception": "La somme des chiffres ne sert que pour les critères de divisibilité par 3 et par 9, pas pour 6 : il faut aussi que le nombre soit pair."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "6 = 2 × 3 : un multiple de 6 est un multiple de 2, donc un nombre pair.",
+        "1 485 se termine par 5 : il est impair, donc il n'est pas divisible par 6.",
+        "On ne peut pas vendre tous les badges par lots de 6."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je dis qu'un multiple de 6 est pair (car 6 = 2 × 3), que 1 485 est impair, et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Un multiple de 6 est aussi un multiple de 2 : il est pair.",
+      "Or 1 485 se termine par 5 : il est impair, donc pas divisible par 6.",
+      "On ne peut pas faire des lots de 6 sans qu'il reste de badge (1 485 = 6 × 247 + 3)."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : la caisse de cubes",
+   "points": 6,
+   "images": [],
+   "contexte": "Une caisse de rangement a la forme d'un pavé droit. À l'intérieur, elle mesure 84 cm de long, 60 cm de large et 36 cm de haut. Chloé veut la remplir exactement, sans laisser de vide, avec des cubes en bois tous identiques, dont l'arête mesure un nombre entier de centimètres.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "**Chloé veut les cubes les plus grands possible. Quelle doit être la longueur de leur arête ? Justifier.**",
+     "points": 3,
+     "skill_ids": [
+      "A017"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1",
+       "skill_id": "A017",
+       "statement": "Arête des cubes les plus grands possible, en cm.",
+       "type": "numerique",
+       "answer": {
+        "value": 12,
+        "unit": "cm"
+       },
+       "points": 2,
+       "solution_steps": [
+        "Pour remplir la caisse sans vide, l'arête doit diviser exactement 84, 60 et 36 : c'est un diviseur commun à ces trois nombres.",
+        "Diviseurs de 36 : 1, 2, 3, 4, 6, 9, 12, 18, 36. Parmi eux, ceux qui divisent aussi 60 et 84 : 1, 2, 3, 4, 6, 12 (9 ne divise pas 60, 18 et 36 non plus).",
+        "Le plus grand est 12 : 84 = 12 × 7, 60 = 12 × 5, 36 = 12 × 3. L'arête mesure 12 cm."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Je cherche les diviseurs communs à 84, 60 et 36, je vérifie que 12 divise les trois nombres et j'explique pourquoi aucun nombre plus grand ne convient",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "L'arête doit être un diviseur commun à 84, 60 et 36, le plus grand possible.",
+      "Diviseurs de 36 : 1, 2, 3, 4, 6, 9, 12, 18, 36 ; 9, 18 et 36 ne divisent pas 60.",
+      "12 divise 84 (12 × 7), 60 (12 × 5) et 36 (12 × 3) : l'arête mesure 12 cm."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Combien de cubes de cette taille faut-il pour remplir la caisse ?",
+     "points": 2,
+     "skill_ids": [
+      "A016",
+      "A017"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2a",
+       "skill_id": "A016",
+       "statement": "Nombre de cubes alignés sur la longueur de 84 cm.",
+       "type": "numerique",
+       "answer": {
+        "value": 7
+       },
+       "points": 1,
+       "solution_steps": [
+        "84 ÷ 12 = 7 : on aligne 7 cubes sur la longueur."
+       ]
+      },
+      {
+       "key": "e4q2b",
+       "skill_id": "A017",
+       "statement": "Nombre total de cubes dans la caisse.",
+       "type": "numerique",
+       "answer": {
+        "value": 105,
+        "accepted": [
+         "105 cubes"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Sur la largeur : 60 ÷ 12 = 5 cubes ; sur la hauteur : 36 ÷ 12 = 3 cubes.",
+        "Une couche contient 7 × 5 = 35 cubes, et il y a 3 couches : 35 × 3 = 105 cubes."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Sur la longueur : 84 ÷ 12 = 7 ; sur la largeur : 60 ÷ 12 = 5 ; sur la hauteur : 36 ÷ 12 = 3.",
+      "Il faut 7 × 5 × 3 = 105 cubes."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Calculer le volume d'un de ces cubes, en cm³.",
+     "points": 1,
+     "skill_ids": [
+      "A029"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3",
+       "skill_id": "A029",
+       "statement": "Volume d'un cube, en cm³.",
+       "type": "numerique",
+       "answer": {
+        "value": 1728,
+        "unit": "cm³"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le volume d'un cube d'arête 12 cm est 12³ = 12 × 12 × 12.",
+        "12 × 12 = 144 et 144 × 12 = 1 728 : le volume est 1 728 cm³."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "V = 12³ = 12 × 12 × 12 = 144 × 12 = 1 728 cm³.",
+      "Contrôle : 105 cubes de 1 728 cm³ font 181 440 cm³, et 84 × 60 × 36 = 181 440 cm³."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,617 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-5E-E-01",
+ "examen": "devoir",
+ "serie": "E",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "5e",
+ "titre": "Devoir blanc de 5e : proportionnalité et pourcentages",
+ "duree_min": 50,
+ "calculatrice": true,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, calculatrice autorisée. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Cinquième, proportionnalité : « Identifier des situations de proportionnalité dans des contextes concrets (prix, recettes, distances, échelles). » ; « Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.). » ; « Reconnaitre une situation de proportionnalité à partir d'un tableau ou d'un graphique. » ; « Calculer, appliquer des proportions, des pourcentages. » ; « Prendre 1 %, 10 % ou 50 % d'un nombre, en lien avec la proportionnalité. »",
+ "notions_hors_dag": [],
+ "figures": {
+  "DB-5E-E-01-ex2": {
+   "type": "repere",
+   "params": {
+    "xmin": 0,
+    "xmax": 8,
+    "ymin": 0,
+    "ymax": 7,
+    "pas_x": 1,
+    "pas_y": 40,
+    "nom_x": "Durée (min)",
+    "nom_y": "Volume (L)",
+    "courbes": [
+     {
+      "sorte": "affine",
+      "a": 30,
+      "b": 0,
+      "nom": "d₁",
+      "position_nom": 0.85,
+      "cote_nom": "dessous"
+     },
+     {
+      "sorte": "affine",
+      "a": 20,
+      "b": 100,
+      "nom": "d₂",
+      "position_nom": 0.85,
+      "cote_nom": "dessus"
+     }
+    ]
+   },
+   "alt": "Graphique : le volume d'eau en litres selon la durée de remplissage en minutes ; la droite d₁ pour la citerne n° 1, la droite d₂ pour la citerne n° 2"
+  }
+ },
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : les photocopies du CDI",
+   "points": 4,
+   "images": [],
+   "contexte": "Au CDI du collège, les photocopies sont payantes. Trois élèves ont noté ce qu'ils ont payé :\n\n- Nina : 15 photocopies pour 0,90 € ;\n- Malik : 40 photocopies pour 2,40 € ;\n- Jade : 70 photocopies pour 4,20 €.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Le prix payé est-il proportionnel au nombre de photocopies ?",
+     "points": 1,
+     "skill_ids": [
+      "E035"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1",
+       "skill_id": "E035",
+       "statement": "Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Oui : le prix augmente quand le nombre de photocopies augmente",
+         "misconception": "Un prix qui augmente avec la quantité n'est pas forcément proportionnel (un abonnement plus un prix par photocopie augmente aussi) : il faut que les quotients prix ÷ nombre soient égaux."
+        },
+        {
+         "key": "b",
+         "text": "Non : les nombres de photocopies 15, 40 et 70 n'augmentent pas régulièrement",
+         "misconception": "Les quantités peuvent être quelconques : la proportionnalité se teste en divisant chaque prix par le nombre de photocopies."
+        },
+        {
+         "key": "c",
+         "text": "Oui : en divisant chaque prix par le nombre de photocopies, on trouve toujours le même nombre",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On divise chaque prix par le nombre de photocopies : 0,90 ÷ 15 ; 2,40 ÷ 40 ; 4,20 ÷ 70.",
+        "Les trois quotients sont égaux : le prix est proportionnel au nombre de photocopies."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "0,90 ÷ 15 = 0,06 ; 2,40 ÷ 40 = 0,06 ; 4,20 ÷ 70 = 0,06.",
+      "Les quotients sont égaux : le prix est proportionnel au nombre de photocopies."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Par quel nombre multiplie-t-on le nombre de photocopies pour obtenir le prix, en euros ?",
+     "points": 1,
+     "skill_ids": [
+      "E034"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2",
+       "skill_id": "E034",
+       "statement": "Coefficient de proportionnalité.",
+       "type": "numerique",
+       "answer": {
+        "value": 0.06,
+        "accepted": [
+         "0,06 €"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "0,90 ÷ 15 = 0,06 : on multiplie le nombre de photocopies par 0,06 (une photocopie coûte 0,06 €)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Le coefficient est 0,90 ÷ 15 = 0,06 : une photocopie coûte 0,06 €."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Combien coûtent 150 photocopies ? Combien de photocopies peut-on faire avec 5,40 € ?",
+     "points": 2,
+     "skill_ids": [
+      "E034"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q3a",
+       "skill_id": "E034",
+       "statement": "Prix de 150 photocopies, en €.",
+       "type": "numerique",
+       "answer": {
+        "value": 9,
+        "unit": "€",
+        "accepted": [
+         "9,00",
+         "9,00 €"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "150 × 0,06 = 9 €."
+       ]
+      },
+      {
+       "key": "e1q3b",
+       "skill_id": "E034",
+       "statement": "Nombre de photocopies pour 5,40 €.",
+       "type": "numerique",
+       "answer": {
+        "value": 90,
+        "accepted": [
+         "90 photocopies"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "On fait le chemin inverse : on divise le prix par le coefficient, 5,40 ÷ 0,06 = 90 photocopies."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "150 × 0,06 = 9 € ; 5,40 ÷ 0,06 = 90 photocopies."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : les deux citernes",
+   "points": 5,
+   "images": [
+    "figures/DB-5E-E-01-ex2"
+   ],
+   "contexte": "Deux citernes se remplissent en même temps, chacune avec un robinet dont le débit est constant. Le graphique ci-dessous donne le volume d'eau dans chaque citerne (en L) en fonction de la durée de remplissage (en min) : la droite d₁ pour la citerne n° 1, la droite d₂ pour la citerne n° 2. Le remplissage continue après 8 minutes, au même débit.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "**Pour laquelle des deux citernes le volume d'eau est-il proportionnel à la durée de remplissage ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "E023"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1",
+       "skill_id": "E023",
+       "statement": "Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Pour la citerne n° 2 : sa droite est au-dessus de l'autre",
+         "misconception": "La position d'une droite au-dessus de l'autre dit quelle citerne contient le plus d'eau, pas si le volume est proportionnel à la durée."
+        },
+        {
+         "key": "b",
+         "text": "Pour les deux : chaque graphique est une droite",
+         "misconception": "Des points alignés ne suffisent pas : pour une situation de proportionnalité, la droite doit aussi passer par l'origine du repère."
+        },
+        {
+         "key": "c",
+         "text": "Pour la citerne n° 1 seulement : sa droite passe par l'origine du repère",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Une situation de proportionnalité est représentée par des points alignés avec l'origine du repère.",
+        "La droite d₁ passe par l'origine : le volume de la citerne n° 1 est proportionnel à la durée.",
+        "La droite d₂ ne passe pas par l'origine (à 0 min, la citerne n° 2 contient déjà de l'eau) : pas de proportionnalité."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je dis que la droite d₁ passe par l'origine et que la droite d₂ ne passe pas par l'origine, et je conclus pour chaque citerne",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Les deux graphiques sont des droites, mais seule la droite d₁ passe par l'origine du repère.",
+      "Le volume est proportionnel à la durée pour la citerne n° 1 seulement (la citerne n° 2 contenait déjà de l'eau au départ)."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Lire le volume d'eau dans la citerne n° 1 au bout de 4 minutes, puis en déduire le débit de son robinet, en litres par minute.",
+     "points": 2,
+     "skill_ids": [
+      "E023",
+      "E034"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2a",
+       "skill_id": "E023",
+       "statement": "Volume d'eau dans la citerne n° 1 au bout de 4 min, en L.",
+       "type": "numerique",
+       "answer": {
+        "value": 120,
+        "unit": "L"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On part de 4 sur l'axe des durées, on monte jusqu'à la droite d₁, puis on lit sur l'axe des volumes.",
+        "On lit 120 : au bout de 4 minutes, la citerne n° 1 contient 120 L."
+       ]
+      },
+      {
+       "key": "e2q2b",
+       "skill_id": "E034",
+       "statement": "Débit du robinet de la citerne n° 1, en L par minute.",
+       "type": "numerique",
+       "answer": {
+        "value": 30,
+        "unit": "L/min",
+        "accepted": [
+         "30 L par minute"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le volume est proportionnel à la durée : le coefficient est le volume versé en 1 minute.",
+        "120 ÷ 4 = 30 : le robinet verse 30 L par minute."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Au bout de 4 min, on lit 120 L sur la droite d₁.",
+      "120 ÷ 4 = 30 : le débit est de 30 L par minute."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Quel volume d'eau la citerne n° 1 contiendra-t-elle au bout de 25 minutes ?",
+     "points": 1,
+     "skill_ids": [
+      "E034"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3",
+       "skill_id": "E034",
+       "statement": "Volume dans la citerne n° 1 au bout de 25 min, en L.",
+       "type": "numerique",
+       "answer": {
+        "value": 750,
+        "unit": "L"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le volume s'obtient en multipliant la durée par le coefficient 30.",
+        "25 × 30 = 750 L."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "25 × 30 = 750 : au bout de 25 minutes, la citerne n° 1 contiendra 750 L."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : le pain de la cantine",
+   "points": 5,
+   "images": [],
+   "contexte": "Lundi, la cantine du collège a servi 320 repas. Le soir, 72 plateaux étaient revenus avec du pain qui n'avait pas été mangé.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quel pourcentage des plateaux de lundi sont revenus avec du pain ?",
+     "points": 1,
+     "skill_ids": [
+      "E036"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1",
+       "skill_id": "E036",
+       "statement": "Pourcentage des plateaux revenus avec du pain lundi.",
+       "type": "numerique",
+       "answer": {
+        "value": 22.5,
+        "unit": "%"
+       },
+       "points": 1,
+       "solution_steps": [
+        "La proportion des plateaux revenus avec du pain est 72 ÷ 320 = 0,225.",
+        "0,225 = 22,5/100 : c'est 22,5 % des plateaux."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "72 ÷ 320 = 0,225 = 22,5 % : 22,5 % des plateaux sont revenus avec du pain."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "**Jeudi, 63 plateaux sur 280 sont revenus avec du pain. Lucas dit : « Il y a eu moins de plateaux avec du pain que lundi, donc la part des plateaux avec du pain a baissé. » A-t-il raison ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "E036"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "E036",
+       "statement": "Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Oui : 63 plateaux, c'est moins que 72 plateaux",
+         "misconception": "Moins de plateaux ne veut pas dire une part plus petite : jeudi, il y a eu aussi moins de repas. Il faut comparer des pourcentages."
+        },
+        {
+         "key": "b",
+         "text": "Non : jeudi, la part des plateaux revenus avec du pain est la même que lundi",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "Non : la part a augmenté, car 280 est plus petit que 320",
+         "misconception": "Le nombre de repas seul ne donne pas la part : il faut diviser 63 par 280."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Jeudi : 63 ÷ 280 = 0,225, soit le même pourcentage que lundi.",
+        "La part des plateaux avec du pain n'a pas baissé : Lucas a tort."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je calcule le pourcentage de jeudi (63 ÷ 280), je le compare à celui de lundi et je conclus par une phrase sur Lucas",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Jeudi : 63 ÷ 280 = 0,225 = 22,5 %, comme lundi.",
+      "Le nombre de plateaux a baissé, mais le nombre de repas aussi : la part est la même. Lucas a tort."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Le chef commande 40 kg de pain par semaine. Il veut réduire cette commande de 15 %. En calculant d'abord 10 %, puis 5 % de 40 kg, trouver de combien de kilogrammes il doit réduire sa commande, puis sa nouvelle commande.",
+     "points": 2,
+     "skill_ids": [
+      "E037"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3a",
+       "skill_id": "E037",
+       "statement": "Réduction de la commande, en kg.",
+       "type": "numerique",
+       "answer": {
+        "value": 6,
+        "unit": "kg"
+       },
+       "points": 1,
+       "solution_steps": [
+        "10 % de 40 kg : 40 ÷ 10 = 4 kg ; 5 %, c'est la moitié de 10 % : 2 kg.",
+        "15 % = 10 % + 5 % : la réduction est 4 + 2 = 6 kg."
+       ]
+      },
+      {
+       "key": "e3q3b",
+       "skill_id": "E037",
+       "statement": "Nouvelle commande, en kg.",
+       "type": "numerique",
+       "answer": {
+        "value": 34,
+        "unit": "kg"
+       },
+       "points": 1,
+       "solution_steps": [
+        "40 − 6 = 34 kg."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "10 % de 40 kg = 4 kg ; 5 % de 40 kg = 2 kg ; 15 % de 40 kg = 6 kg.",
+      "Nouvelle commande : 40 − 6 = 34 kg de pain par semaine."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : le trail sur la carte",
+   "points": 6,
+   "images": [],
+   "contexte": "Léna prépare un trail, une course à pied en pleine nature. Sur une carte à l'échelle $\\dfrac{1}{25\\,000}$, son parcours mesure 18 cm.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quelle est la longueur réelle du parcours, en km ?",
+     "points": 1,
+     "skill_ids": [
+      "E038"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1",
+       "skill_id": "E038",
+       "statement": "Longueur réelle du parcours, en km.",
+       "type": "numerique",
+       "answer": {
+        "value": 4.5,
+        "unit": "km"
+       },
+       "points": 1,
+       "solution_steps": [
+        "À l'échelle 1/25 000, 1 cm sur la carte représente 25 000 cm en réalité.",
+        "18 × 25 000 = 450 000 cm = 4 500 m = 4,5 km."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "18 × 25 000 = 450 000 cm, soit 4,5 km."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Léna court à la vitesse moyenne de 10 km/h. Combien de minutes met-elle pour faire le parcours ?",
+     "points": 1,
+     "skill_ids": [
+      "E007"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2",
+       "skill_id": "E007",
+       "statement": "Durée du parcours en courant, en min.",
+       "type": "numerique",
+       "answer": {
+        "value": 27,
+        "unit": "min"
+       },
+       "points": 1,
+       "solution_steps": [
+        "À 10 km/h, Léna parcourt 10 km en 60 min, donc 1 km en 6 min.",
+        "4,5 km : 4,5 × 6 = 27 min."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "10 km en 60 min, donc 1 km en 6 min ; 4,5 × 6 = 27 min."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Le lendemain, elle fait le même parcours en marchant, en 1 h 15 min. Quelle est sa vitesse moyenne, en km/h ? Expliquer la démarche.**",
+     "points": 3,
+     "skill_ids": [
+      "E007"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3",
+       "skill_id": "E007",
+       "statement": "Vitesse moyenne de la marche, en km/h.",
+       "type": "numerique",
+       "answer": {
+        "value": 3.6,
+        "unit": "km/h"
+       },
+       "points": 2,
+       "solution_steps": [
+        "1 h 15 min = 1 h + 1/4 h = 1,25 h.",
+        "Vitesse moyenne = distance ÷ durée = 4,5 ÷ 1,25 = 3,6 km/h.",
+        "Contrôle : en 1,25 h à 3,6 km/h, on fait 3,6 × 1,25 = 4,5 km."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je convertis 1 h 15 min en 1,25 h (et non 1,15 h), je divise la distance par la durée et je conclus avec l'unité km/h",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "1 h 15 min = 1,25 h.",
+      "Vitesse moyenne = 4,5 ÷ 1,25 = 3,6 km/h."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "Sur une autre carte, à l'échelle $\\dfrac{1}{75\\,000}$, quelle longueur représente ce parcours, en cm ?",
+     "points": 1,
+     "skill_ids": [
+      "E038"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q4",
+       "skill_id": "E038",
+       "statement": "Longueur du parcours sur la carte au 1/75 000, en cm.",
+       "type": "numerique",
+       "answer": {
+        "value": 6,
+        "unit": "cm"
+       },
+       "points": 1,
+       "solution_steps": [
+        "4,5 km = 450 000 cm.",
+        "Sur la carte, la longueur est 75 000 fois plus petite : 450 000 ÷ 75 000 = 6 cm."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "4,5 km = 450 000 cm ; 450 000 ÷ 75 000 = 6 cm."
+     ]
+    }
+   ]
+  }
+ ]
+}

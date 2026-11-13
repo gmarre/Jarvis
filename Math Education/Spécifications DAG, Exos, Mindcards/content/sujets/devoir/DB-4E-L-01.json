@@ -1,0 +1,738 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-4E-L-01",
+ "examen": "devoir",
+ "serie": "L",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "4e",
+ "titre": "Devoir blanc de 4e : probabilités",
+ "duree_min": 50,
+ "calculatrice": true,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, calculatrice autorisée. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Quatrième, probabilités : « Calculer la probabilité d'un évènement et de l'évènement contraire. » ; « Définir : complémentaire, réunion, intersection, ensemble vide (évènement impossible). » ; « Exemples simples d'expériences aléatoires à deux épreuves (par exemple, lancer de deux pièces, d'une pièce et d'un dé, de deux dés, etc.). » ; « Observer la fluctuation des fréquences pour un nombre de répétitions fixé de l'expérience aléatoire. »",
+ "notions_hors_dag": [],
+ "figures": {
+  "DB-4E-L-01-ex2": {
+   "type": "arbre",
+   "params": {
+    "branches": [
+     {
+      "nom": "P",
+      "branches": [
+       {
+        "nom": "P"
+       },
+       {
+        "nom": "F"
+       },
+       {
+        "nom": "C"
+       }
+      ]
+     },
+     {
+      "nom": "F",
+      "branches": [
+       {
+        "nom": "P"
+       },
+       {
+        "nom": "F"
+       },
+       {
+        "nom": "C"
+       }
+      ]
+     },
+     {
+      "nom": "C",
+      "branches": [
+       {
+        "nom": "P"
+       },
+       {
+        "nom": "F"
+       },
+       {
+        "nom": "C"
+       }
+      ]
+     }
+    ],
+    "titres": [
+     "Léo",
+     "Mia"
+    ]
+   },
+   "alt": "Arbre des choix : Léo choisit P, F ou C, puis, pour chacun, Mia choisit P, F ou C"
+  },
+  "DB-4E-L-01-ex3": {
+   "type": "diagramme_barres",
+   "params": {
+    "barres": [
+     {
+      "nom": "1",
+      "valeur": 13
+     },
+     {
+      "nom": "2",
+      "valeur": 7
+     },
+     {
+      "nom": "3",
+      "valeur": 10
+     },
+     {
+      "nom": "4",
+      "valeur": 9
+     },
+     {
+      "nom": "5",
+      "valeur": 11
+     }
+    ],
+    "pas": 2,
+    "nom_x": "face obtenue",
+    "nom_y": "nombre de lancers"
+   },
+   "alt": "Diagramme en barres : les résultats des 50 lancers de Noah, face par face"
+  }
+ },
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : la liste d'appel",
+   "points": 4,
+   "images": [],
+   "contexte": "Les 24 élèves d'une classe sont numérotés de 1 à 24 dans la liste d'appel. Pour désigner l'élève qui corrige un exercice au tableau, le professeur tire un numéro au hasard : les 24 numéros ont la même probabilité d'être tirés.\n\nOn note A l'évènement « le numéro tiré est un multiple de 5 » et B l'évènement « le numéro tiré est au moins égal à 15 ».",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quelles issues réalisent l'évènement $A \\cap B$ (« A et B ») ?",
+     "points": 1,
+     "skill_ids": [
+      "L004"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1",
+       "skill_id": "L004",
+       "statement": "Issues de $A \\cap B$, séparées par des points-virgules.",
+       "type": "texte",
+       "answer": {
+        "value": "15 ; 20",
+        "forme": "solutions"
+       },
+       "points": 1,
+       "solution_steps": [
+        "A est réalisé par 5 ; 10 ; 15 ; 20, et B par 15 ; 16 ; … ; 24.",
+        "A ∩ B (« A et B ») est réalisé par les issues qui sont dans les deux listes : 15 et 20."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "A = {5 ; 10 ; 15 ; 20} et B = {15 ; 16 ; 17 ; … ; 24} : A ∩ B = {15 ; 20}."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Combien d'issues réalisent l'évènement $A \\cup B$ (« A ou B ») ?",
+     "points": 1,
+     "skill_ids": [
+      "L004"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2",
+       "skill_id": "L004",
+       "statement": "Nombre d'issues de $A \\cup B$.",
+       "type": "numerique",
+       "answer": {
+        "value": 12,
+        "accepted": [
+         "12 issues"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "A ∪ B (« A ou B ») est réalisé par les issues d'au moins une des deux listes.",
+        "A a 4 issues, B en a 10, et 2 sont communes (15 et 20) : on ne les compte qu'une fois, 4 + 10 − 2 = 12.",
+        "Ce sont 5 ; 10 et les dix numéros de 15 à 24."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "A ∪ B = {5 ; 10 ; 15 ; 16 ; … ; 24} : 4 + 10 − 2 = 12 issues (les deux issues communes comptées une fois)."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Quelle est la probabilité que l'élève tiré ait un numéro strictement inférieur à 15 ?",
+     "points": 1,
+     "skill_ids": [
+      "L003"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q3",
+       "skill_id": "L003",
+       "statement": "Probabilité d'obtenir un numéro strictement inférieur à 15.",
+       "type": "numerique",
+       "answer": {
+        "value": "14/24",
+        "accepted": [
+         "7/12"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "« Le numéro est strictement inférieur à 15 » est l'évènement contraire de B.",
+        "P(B) = 10/24, car B a 10 issues sur 24 équiprobables.",
+        "P(non B) = 1 − 10/24 = 14/24 = 7/12 (les 14 numéros de 1 à 14 ; 15 n'est pas strictement inférieur à 15)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "C'est l'évènement contraire de B : $P(\\overline{B}) = 1 - \\frac{10}{24} = \\frac{14}{24} = \\frac{7}{12}$."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "Calculer $P(A \\cup B)$.",
+     "points": 1,
+     "skill_ids": [
+      "L003"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q4",
+       "skill_id": "L003",
+       "statement": "Probabilité de l'évènement $A \\cup B$.",
+       "type": "numerique",
+       "answer": {
+        "value": "12/24",
+        "accepted": [
+         "1/2",
+         "0,5",
+         "50 %",
+         "50 pour cent"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Les 24 issues sont équiprobables et 12 réalisent A ∪ B.",
+        "P(A ∪ B) = 12/24 = 1/2."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "$P(A \\cup B) = \\frac{12}{24} = \\frac{1}{2}$."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : pierre, feuille, ciseaux",
+   "points": 5,
+   "images": [
+    "figures/DB-4E-L-01-ex2"
+   ],
+   "contexte": "Léo et Mia jouent à « pierre, feuille, ciseaux ». Chacun choisit au hasard, sans voir l'autre, entre pierre (P), feuille (F) et ciseaux (C) : les trois choix ont la même probabilité, pour Léo comme pour Mia. La pierre bat les ciseaux, les ciseaux battent la feuille et la feuille bat la pierre ; deux choix identiques donnent un match nul.\n\nL'arbre de la figure représente toutes les issues d'une partie.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Combien d'issues une partie a-t-elle ?",
+     "points": 1,
+     "skill_ids": [
+      "L039"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1",
+       "skill_id": "L039",
+       "statement": "Nombre d'issues d'une partie.",
+       "type": "numerique",
+       "answer": {
+        "value": 9,
+        "accepted": [
+         "9 issues"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Léo a 3 choix et, pour chacun d'eux, Mia en a 3 : l'arbre a 3 × 3 = 9 branches au bout.",
+        "Les 9 issues, de (P ; P) à (C ; C), sont équiprobables."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "3 × 3 = 9 issues équiprobables."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Quelle est la probabilité d'un match nul ?",
+     "points": 1,
+     "skill_ids": [
+      "L039"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2",
+       "skill_id": "L039",
+       "statement": "Probabilité d'un match nul.",
+       "type": "numerique",
+       "answer": {
+        "value": "3/9",
+        "accepted": [
+         "1/3"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le match est nul quand les deux choix sont identiques : (P ; P), (F ; F) et (C ; C).",
+        "3 issues sur 9 : la probabilité est 3/9 = 1/3."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "3 issues sur 9 : $\\frac{3}{9} = \\frac{1}{3}$."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Quelle est la probabilité qu'au moins l'un des deux joueurs choisisse ciseaux ?",
+     "points": 1,
+     "skill_ids": [
+      "L039"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3",
+       "skill_id": "L039",
+       "statement": "Probabilité qu'au moins un joueur choisisse ciseaux.",
+       "type": "numerique",
+       "answer": {
+        "value": "5/9"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Les issues avec ciseaux pour Léo : (C ; P), (C ; F), (C ; C) ; pour Mia : (P ; C), (F ; C), (C ; C).",
+        "(C ; C) est dans les deux listes : on ne la compte qu'une fois, 3 + 3 − 1 = 5 issues.",
+        "Probabilité : 5/9. On peut aussi passer au contraire : aucun ciseaux, 2 × 2 = 4 issues, 1 − 4/9 = 5/9."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "5 issues sur 9 contiennent au moins un C : $\\frac{5}{9}$ (ou $1 - \\frac{4}{9}$, les 4 issues sans ciseaux)."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "**Mia affirme : « J'ai plus d'une chance sur deux de ne pas perdre la partie. » A-t-elle raison ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "L003"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q4",
+       "skill_id": "L003",
+       "statement": "Probabilité que Mia ne perde pas.",
+       "type": "numerique",
+       "answer": {
+        "value": "6/9",
+        "accepted": [
+         "2/3"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Mia perd quand Léo gagne : (P ; C), (F ; P), (C ; F), soit 3 issues sur 9.",
+        "« Mia ne perd pas » est l'évènement contraire : 1 − 3/9 = 6/9 = 2/3.",
+        "2/3 est plus grand que 1/2 : Mia a raison."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Je passe par l'évènement contraire (ou je compte les nuls et les victoires de Mia), je compare le résultat à 1/2 et je conclus par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Mia perd dans 3 issues sur 9 : (P ; C), (F ; P) et (C ; F).",
+      "P(Mia ne perd pas) $= 1 - \\frac{3}{9} = \\frac{6}{9} = \\frac{2}{3}$.",
+      "Or $\\frac{2}{3} > \\frac{1}{2}$ : Mia a raison."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : la toupie à cinq faces",
+   "points": 5,
+   "images": [
+    "figures/DB-4E-L-01-ex3"
+   ],
+   "contexte": "Une toupie a cinq faces numérotées de 1 à 5. Quand elle s'arrête, elle tombe sur l'une de ses faces. Camille et Noah la lancent chacun 50 fois et notent la face obtenue.\n\nRésultats de Camille :\n\n$\\begin{array}{|c|c|c|c|c|c|} \\hline \\text{Face} & 1 & 2 & 3 & 4 & 5 \\\\ \\hline \\text{Effectif} & 8 & 11 & 9 & 12 & 10 \\\\ \\hline \\end{array}$\n\nLes résultats de Noah sont donnés par la figure.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quelle est la fréquence de la face 4 dans les lancers de Camille ?",
+     "points": 1,
+     "skill_ids": [
+      "L040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1",
+       "skill_id": "L040",
+       "statement": "Fréquence de la face 4 chez Camille, en écriture décimale.",
+       "type": "numerique",
+       "answer": {
+        "value": 0.24,
+        "accepted": [
+         "12/50",
+         "6/25",
+         "24 %",
+         "24 pour cent"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "La face 4 est sortie 12 fois sur 50 lancers.",
+        "Fréquence : 12 ÷ 50 = 0,24."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "12 ÷ 50 = 0,24."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Si la toupie est équilibrée, quelle est la probabilité de ne pas obtenir la face 4 ?",
+     "points": 1,
+     "skill_ids": [
+      "L003"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "L003",
+       "statement": "Probabilité de ne pas obtenir la face 4.",
+       "type": "numerique",
+       "answer": {
+        "value": 0.8,
+        "accepted": [
+         "4/5",
+         "80 %",
+         "80 pour cent"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Toupie équilibrée : les 5 faces ont la même probabilité, 1/5 = 0,2.",
+        "« Ne pas obtenir 4 » est le contraire de « obtenir 4 » : 1 − 0,2 = 0,8."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "P(obtenir 4) = 1/5 = 0,2, donc P(ne pas obtenir 4) = 1 − 0,2 = 0,8."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Quelle est la fréquence de la face 1 dans les lancers de Noah ?",
+     "points": 1,
+     "skill_ids": [
+      "L040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3",
+       "skill_id": "L040",
+       "statement": "Fréquence de la face 1 chez Noah, en écriture décimale.",
+       "type": "numerique",
+       "answer": {
+        "value": 0.26,
+        "accepted": [
+         "13/50",
+         "26 %",
+         "26 pour cent"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "On lit sur la figure : la face 1 est sortie 13 fois sur les 50 lancers de Noah.",
+        "Fréquence : 13 ÷ 50 = 0,26."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "La face 1 est sortie 13 fois : 13 ÷ 50 = 0,26."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "**Noah affirme : « Nos deux séries ne donnent pas les mêmes fréquences, donc la toupie est truquée. » A-t-il raison ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "L040"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q4",
+       "skill_id": "L040",
+       "statement": "Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Oui : une toupie équilibrée donnerait chaque face exactement 10 fois sur 50 lancers",
+         "misconception": "La probabilité 0,2 ne prédit pas le résultat d'une série : sur 50 lancers d'une toupie équilibrée, une face sort rarement exactement 10 fois."
+        },
+        {
+         "key": "b",
+         "text": "Oui : la face 1 est sortie plus souvent que les autres chez Noah",
+         "misconception": "Une face qui sort un peu plus souvent dans une seule série de 50 lancers est un effet du hasard : chez Camille, c'est la face 4 qui sort le plus."
+        },
+        {
+         "key": "c",
+         "text": "Non : pour un même nombre de lancers, les fréquences changent d'une série à l'autre ; ces écarts ne prouvent pas que la toupie est truquée",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Pour un nombre de lancers fixé, les fréquences fluctuent : deux séries de 50 lancers de la même toupie donnent presque toujours des fréquences différentes.",
+        "Les fréquences observées (de 0,14 à 0,26) restent proches de la probabilité 0,2 d'une toupie équilibrée, avec des écarts dus au hasard.",
+        "Noah a tort : ces résultats ne prouvent pas que la toupie est truquée."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'explique que les fréquences varient d'une série à l'autre (fluctuation) et que des écarts avec 0,2 ne suffisent pas pour conclure ; je réponds par une phrase",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Les fréquences fluctuent d'une série à l'autre pour un même nombre de lancers.",
+      "Celles de Camille et de Noah restent proches de 0,2 : ces écarts ne prouvent pas que la toupie est truquée. Noah a tort."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : le capitaine et le vice-capitaine",
+   "points": 6,
+   "images": [],
+   "contexte": "Pour un tournoi, une équipe de quatre joueurs, Inès, Jules, Kenza et Lucas, tire au sort son capitaine, puis son vice-capitaine parmi les trois autres joueurs. Toutes les issues de ce tirage sont équiprobables.\n\nOn note A l'évènement « Inès est capitaine » et B l'évènement « Kenza est capitaine ou vice-capitaine ».",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Combien d'issues ce tirage a-t-il ? On pourra construire un arbre.",
+     "points": 1,
+     "skill_ids": [
+      "L039"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1",
+       "skill_id": "L039",
+       "statement": "Nombre d'issues du tirage.",
+       "type": "numerique",
+       "answer": {
+        "value": 12,
+        "accepted": [
+         "12 issues"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Arbre : 4 branches pour le capitaine (Inès, Jules, Kenza, Lucas), puis, au bout de chacune, 3 branches pour le vice-capitaine, choisi parmi les trois autres joueurs.",
+        "4 × 3 = 12 issues : on ne remet pas le capitaine dans le tirage du vice-capitaine (pas de branche « Inès ; Inès »)."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "4 choix de capitaine, puis 3 choix de vice-capitaine : l'arbre a 4 × 3 = 12 issues (tirage sans remise)."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Calculer P(A).",
+     "points": 1,
+     "skill_ids": [
+      "L039"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2",
+       "skill_id": "L039",
+       "statement": "Probabilité de l'évènement A.",
+       "type": "numerique",
+       "answer": {
+        "value": "3/12",
+        "accepted": [
+         "1/4",
+         "0,25",
+         "25 %",
+         "25 pour cent"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "A est réalisé par les 3 issues où Inès est capitaine : (Inès ; Jules), (Inès ; Kenza), (Inès ; Lucas).",
+        "P(A) = 3/12 = 1/4."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "3 issues sur 12 : $P(A) = \\frac{3}{12} = \\frac{1}{4}$."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Calculer P(B).",
+     "points": 1,
+     "skill_ids": [
+      "L039"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3",
+       "skill_id": "L039",
+       "statement": "Probabilité de l'évènement B.",
+       "type": "numerique",
+       "answer": {
+        "value": "6/12",
+        "accepted": [
+         "1/2",
+         "0,5",
+         "50 %",
+         "50 pour cent"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "Kenza est capitaine dans 3 issues, et vice-capitaine dans 3 autres (une par capitaine possible).",
+        "B a 3 + 3 = 6 issues sur 12 : P(B) = 6/12 = 1/2."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Kenza capitaine : 3 issues ; Kenza vice-capitaine : 3 issues. $P(B) = \\frac{6}{12} = \\frac{1}{2}$."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "**Jules et Lucas espèrent que ni A ni B ne se réalise. Quelle est la probabilité de cet évènement ? Justifier.**",
+     "points": 3,
+     "skill_ids": [
+      "L004",
+      "L003"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q4a",
+       "skill_id": "L004",
+       "statement": "Nombre d'issues de l'évènement $A \\cup B$.",
+       "type": "numerique",
+       "answer": {
+        "value": 8,
+        "accepted": [
+         "8 issues"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "A ∩ B est réalisé par une seule issue : Inès capitaine et Kenza vice-capitaine.",
+        "A ∪ B : 3 + 6 − 1 = 8 issues (l'issue commune comptée une seule fois)."
+       ]
+      },
+      {
+       "key": "e4q4b",
+       "skill_id": "L003",
+       "statement": "Probabilité que ni A ni B ne se réalise.",
+       "type": "numerique",
+       "answer": {
+        "value": "4/12",
+        "accepted": [
+         "1/3"
+        ]
+       },
+       "points": 1,
+       "solution_steps": [
+        "« Ni A ni B » est l'évènement contraire de A ∪ B.",
+        "P = 1 − 8/12 = 4/12 = 1/3.",
+        "Contrôle sur l'arbre : (Jules ; Inès), (Jules ; Lucas), (Lucas ; Inès), (Lucas ; Jules), soit 4 issues."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Je reconnais le contraire de « A ou B », je compte l'issue commune une seule fois, et je contrôle sur l'arbre les 4 issues sans Inès capitaine ni Kenza",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "A ∩ B a une seule issue (Inès capitaine, Kenza vice-capitaine), donc A ∪ B a 3 + 6 − 1 = 8 issues.",
+      "« Ni A ni B » est le contraire de $A \\cup B$ : sa probabilité est $1 - \\frac{8}{12} = \\frac{4}{12} = \\frac{1}{3}$."
+     ]
+    }
+   ]
+  }
+ ]
+}

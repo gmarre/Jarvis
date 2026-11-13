@@ -1,0 +1,566 @@
+{
+  "format": "sujet",
+  "format_version": "0.1",
+  "id": "DB-3E-ABC-01",
+  "examen": "devoir",
+  "serie": "ABC",
+  "nature": "type",
+  "review_status": "relu_agent",
+  "school_level": "3e",
+  "titre": "Devoir blanc de 3e : numération, calcul et fractions",
+  "duree_min": 55,
+  "calculatrice": false,
+  "parties": null,
+  "total_points": 20,
+  "consignes": "Devoir surveillé d'une heure en classe, sans calculatrice : tous les calculs se font à la main. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+  "source": {
+    "reference": null,
+    "auteur": "Racine",
+    "statut_droits": "original",
+    "reprise": "inspiree",
+    "modifications": [
+      "Devoir original écrit par Racine"
+    ],
+    "url_publique": null
+  },
+  "inspire_de": null,
+  "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Troisième : « Factoriser un nombre entier positif : 60 = 2² × 3 × 5. » ; « Rendre irréductible une fraction. » ; « Définir les puissances d'exposant négatif d'un nombre. » ; « Multiplier et diviser des puissances. » ; « Déterminer la notation scientifique d'un nombre. » ; « Résoudre des problèmes notamment en utilisant la notation scientifique. » ; « Résoudre des problèmes utilisant la racine carrée. »",
+  "notions_hors_dag": [],
+  "figures": {},
+  "exercices": [
+    {
+      "key": "ex1",
+      "titre": "Exercice 1 : deux décompositions",
+      "points": 4,
+      "images": [],
+      "contexte": "On considère les nombres 1 386 et 2 340.\n\nPour décomposer 1 386 en produit de facteurs premiers, Inès a écrit : $1\\,386 = 2 \\times 9 \\times 7 \\times 11$.",
+      "questions": [
+        {
+          "key": "1",
+          "enonce": "Inès a-t-elle écrit la décomposition de 1 386 en produit de facteurs premiers ?",
+          "points": 1,
+          "skill_ids": [
+            "A024"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e1q1",
+              "skill_id": "A024",
+              "statement": "Choisir la réponse et sa raison.",
+              "type": "qcm",
+              "choices": [
+                {
+                  "key": "a",
+                  "text": "Oui : le produit 2 × 9 × 7 × 11 est bien égal à 1 386",
+                  "misconception": "Un produit juste ne suffit pas : dans une décomposition en produit de facteurs premiers, chaque facteur doit être un nombre premier, et 9 ne l'est pas."
+                },
+                {
+                  "key": "b",
+                  "text": "Non : 9 n'est pas un nombre premier, car 9 = 3 × 3",
+                  "misconception": null
+                },
+                {
+                  "key": "c",
+                  "text": "Non : 11 n'est pas un nombre premier",
+                  "misconception": "11 n'a que deux diviseurs, 1 et 11 : c'est un nombre premier. Le facteur qui ne l'est pas est 9."
+                }
+              ],
+              "answer": {
+                "value": "b"
+              },
+              "points": 1,
+              "solution_steps": [
+                "Un nombre premier a exactement deux diviseurs : 1 et lui-même. 2, 7 et 11 sont premiers.",
+                "9 a trois diviseurs, 1, 3 et 9 : il n'est pas premier. La décomposition d'Inès n'est pas terminée.",
+                "En remplaçant 9 par 3 × 3 : 1 386 = 2 × 3 × 3 × 7 × 11 = 2 × 3² × 7 × 11."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "Non : 9 = 3 × 3 n'est pas un nombre premier.",
+            "La décomposition de 1 386 en produit de facteurs premiers est 1 386 = 2 × 3² × 7 × 11."
+          ]
+        },
+        {
+          "key": "2",
+          "enonce": "Décomposer 2 340 en produit de facteurs premiers.",
+          "points": 2,
+          "skill_ids": [
+            "A025"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e1q2a",
+              "skill_id": "A025",
+              "statement": "Exposant du facteur 2 dans la décomposition de 2 340.",
+              "type": "numerique",
+              "answer": {
+                "value": 2
+              },
+              "points": 1,
+              "solution_steps": [
+                "On divise par les nombres premiers, du plus petit au plus grand : 2 340 ÷ 2 = 1 170, puis 1 170 ÷ 2 = 585.",
+                "585 est impair : on ne peut plus diviser par 2. Le facteur 2 apparaît deux fois, son exposant est 2."
+              ]
+            },
+            {
+              "key": "e1q2b",
+              "skill_id": "A025",
+              "statement": "Plus grand facteur premier de 2 340.",
+              "type": "numerique",
+              "answer": {
+                "value": 13
+              },
+              "points": 1,
+              "solution_steps": [
+                "On continue : 585 ÷ 3 = 195, 195 ÷ 3 = 65, puis 65 ÷ 5 = 13, et 13 est premier.",
+                "2 340 = 2² × 3² × 5 × 13 : le plus grand facteur premier est 13."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "2 340 ÷ 2 = 1 170 ; 1 170 ÷ 2 = 585 ; 585 ÷ 3 = 195 ; 195 ÷ 3 = 65 ; 65 ÷ 5 = 13, et 13 est premier.",
+            "Donc 2 340 = 2² × 3² × 5 × 13."
+          ]
+        },
+        {
+          "key": "3",
+          "enonce": "En utilisant les deux décompositions, rendre irréductible la fraction $\\dfrac{1\\,386}{2\\,340}$.",
+          "points": 1,
+          "skill_ids": [
+            "C008"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e1q3",
+              "skill_id": "C008",
+              "statement": "Fraction irréductible égale à 1 386/2 340, sous la forme numérateur/dénominateur.",
+              "type": "texte",
+              "answer": {
+                "value": "77/130",
+                "accepted": [
+                  "77 / 130"
+                ]
+              },
+              "points": 1,
+              "solution_steps": [
+                "1 386 = 2 × 3² × 7 × 11 et 2 340 = 2² × 3² × 5 × 13 : leurs facteurs premiers communs sont 2 et 3², soit 2 × 9 = 18.",
+                "On divise le numérateur et le dénominateur par 18 : 1 386 ÷ 18 = 77 et 2 340 ÷ 18 = 130.",
+                "77 = 7 × 11 et 130 = 2 × 5 × 13 n'ont plus aucun facteur premier commun : 77/130 est irréductible."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "$\\dfrac{1\\,386}{2\\,340} = \\dfrac{2 \\times 3^2 \\times 7 \\times 11}{2^2 \\times 3^2 \\times 5 \\times 13}$ ; on simplifie par $2 \\times 3^2$ : $\\dfrac{7 \\times 11}{2 \\times 5 \\times 13} = \\dfrac{77}{130}$.",
+            "77 et 130 n'ont plus de facteur premier commun : la fraction 77/130 est irréductible."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ex2",
+      "titre": "Exercice 2 : les formats de papier",
+      "points": 5,
+      "images": [],
+      "contexte": "Une feuille de papier au format A0 a une aire de 1 m². En la coupant en deux parties égales, on obtient deux feuilles au format A1 ; en coupant une feuille A1 en deux parties égales, on obtient deux feuilles A2, et ainsi de suite jusqu'au format A10. Une feuille au format A$n$ a donc une aire de $2^{-n}$ m².",
+      "questions": [
+        {
+          "key": "1",
+          "enonce": "Donner l'écriture décimale de l'aire d'une feuille A5, en m².",
+          "points": 1,
+          "skill_ids": [
+            "A036"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e2q1",
+              "skill_id": "A036",
+              "statement": "Aire d'une feuille A5, en m², en écriture décimale.",
+              "type": "texte",
+              "answer": {
+                "value": "0,03125",
+                "accepted": [
+                  "0,031 25",
+                  "0,03125 m²",
+                  "0,031 25 m²",
+                  "0,03125 m2"
+                ]
+              },
+              "points": 1,
+              "solution_steps": [
+                "Une feuille A5 a une aire de $2^{-5}$ m². Un exposant négatif désigne un inverse : $2^{-5} = \\dfrac{1}{2^5} = \\dfrac{1}{32}$.",
+                "On divise 1 par 2 cinq fois : 0,5 ; 0,25 ; 0,125 ; 0,062 5 ; 0,031 25. Une feuille A5 a une aire de 0,031 25 m², soit 312,5 cm².",
+                "La question demande l'écriture décimale : 1/32 est égal, mais ce n'est pas l'écriture demandée."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "$2^{-5} = \\dfrac{1}{2^5} = \\dfrac{1}{32} = 0{,}031\\,25$ : une feuille A5 a une aire de 0,031 25 m²."
+          ]
+        },
+        {
+          "key": "2",
+          "enonce": "Combien de feuilles A7 peut-on découper dans une feuille A3 ?",
+          "points": 2,
+          "skill_ids": [
+            "B023"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e2q2a",
+              "skill_id": "B023",
+              "statement": "Le quotient $2^{-3} \\div 2^{-7}$ s'écrit $2^n$ : valeur de n.",
+              "type": "numerique",
+              "answer": {
+                "value": 4
+              },
+              "points": 1,
+              "solution_steps": [
+                "Une feuille A3 a une aire de $2^{-3}$ m², une feuille A7 une aire de $2^{-7}$ m² : on divise la grande aire par la petite.",
+                "Pour diviser deux puissances d'un même nombre, on soustrait les exposants : $2^{-3} \\div 2^{-7} = 2^{-3 - (-7)} = 2^{4}$."
+              ]
+            },
+            {
+              "key": "e2q2b",
+              "skill_id": "B023",
+              "statement": "Nombre de feuilles A7 découpées dans une feuille A3.",
+              "type": "numerique",
+              "answer": {
+                "value": 16,
+                "accepted": [
+                  "16 feuilles"
+                ]
+              },
+              "points": 1,
+              "solution_steps": [
+                "$2^4 = 2 \\times 2 \\times 2 \\times 2 = 16$.",
+                "On peut découper 16 feuilles A7 dans une feuille A3 (chaque coupe double le nombre de feuilles : A4, A5, A6, A7, soit 4 coupes)."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "$2^{-3} \\div 2^{-7} = 2^{-3 + 7} = 2^4 = 16$.",
+            "On peut découper 16 feuilles A7 dans une feuille A3."
+          ]
+        },
+        {
+          "key": "3",
+          "enonce": "**Une feuille A10 a-t-elle une aire inférieure à 10 cm² ? Justifier. On rappelle que 1 cm² = $10^{-4}$ m².**",
+          "points": 2,
+          "skill_ids": [
+            "A036"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e2q3",
+              "skill_id": "A036",
+              "statement": "Quel raisonnement permet de répondre ?",
+              "type": "qcm",
+              "choices": [
+                {
+                  "key": "a",
+                  "text": "Oui : $2^{10} = 1\\,024$ est plus grand que $10^{3} = 1\\,000$, donc $2^{-10}$ est plus petit que $10^{-3}$, et 10 cm² valent $10^{-3}$ m²",
+                  "misconception": null
+                },
+                {
+                  "key": "b",
+                  "text": "Non : $2^{-10}$ est un nombre négatif, ce qui n'a pas de sens pour une aire",
+                  "misconception": "Un exposant négatif ne rend pas le nombre négatif : $2^{-10} = \\dfrac{1}{2^{10}}$, un petit nombre positif."
+                },
+                {
+                  "key": "c",
+                  "text": "Oui : −10 est plus petit que −3, donc $2^{-10}$ est plus petit que $10^{-3}$",
+                  "misconception": "La conclusion est juste, pas la raison : comparer les exposants ne suffit pas quand les bases sont différentes. −6 est plus petit que −3, et pourtant $2^{-6} = 0{,}015\\,625$ est plus grand que $10^{-3} = 0{,}001$."
+                }
+              ],
+              "answer": {
+                "value": "a"
+              },
+              "points": 1,
+              "solution_steps": [
+                "10 cm² = 10 × $10^{-4}$ m² = $10^{-3}$ m², soit $\\dfrac{1}{1\\,000}$ m².",
+                "Une feuille A10 a une aire de $2^{-10}$ m² = $\\dfrac{1}{2^{10}}$ m² = $\\dfrac{1}{1\\,024}$ m².",
+                "1 024 est plus grand que 1 000, donc $\\dfrac{1}{1\\,024}$ est plus petit que $\\dfrac{1}{1\\,000}$ : l'aire d'une feuille A10 est inférieure à 10 cm²."
+              ]
+            }
+          ],
+          "grille": [
+            {
+              "critere": "Rédaction : j'écris 10 cm² en m² ($10^{-3}$ m²), je compare $2^{-10}$ et $10^{-3}$ (par exemple en comparant 1 024 et 1 000) et je conclus par une phrase",
+              "points": 1
+            }
+          ],
+          "corrige": [
+            "10 cm² = 10 × $10^{-4}$ m² = $10^{-3}$ m² = $\\dfrac{1}{1\\,000}$ m².",
+            "Une feuille A10 a une aire de $2^{-10}$ m² = $\\dfrac{1}{1\\,024}$ m², et 1 024 > 1 000, donc $\\dfrac{1}{1\\,024} < \\dfrac{1}{1\\,000}$.",
+            "Oui : une feuille A10 a une aire inférieure à 10 cm² (environ 9,8 cm²)."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ex3",
+      "titre": "Exercice 3 : la baleine bleue et le krill",
+      "points": 5,
+      "images": [],
+      "contexte": "La baleine bleue est le plus gros animal du monde. Elle se nourrit de krill, un petit crustacé : un krill a une masse d'environ 1,2 g et mesure environ 6 cm de long. Une baleine bleue peut avaler environ 3,6 tonnes de krill en une journée (1 tonne = 1 000 kg).",
+      "questions": [
+        {
+          "key": "1",
+          "enonce": "Écrire la masse d'un krill en kilogrammes, en notation scientifique.",
+          "points": 1,
+          "skill_ids": [
+            "A037"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e3q1",
+              "skill_id": "A037",
+              "statement": "Exposant n de l'écriture $1{,}2 \\times 10^n$ kg de la masse d'un krill.",
+              "type": "numerique",
+              "answer": {
+                "value": -3
+              },
+              "points": 1,
+              "solution_steps": [
+                "1 g = 0,001 kg = $10^{-3}$ kg (un gramme est un millième de kilogramme).",
+                "1,2 g = 1,2 × $10^{-3}$ kg : 1,2 est compris entre 1 et 10, c'est la notation scientifique, et n = −3."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "1 g = $10^{-3}$ kg, donc un krill a une masse de 1,2 g = $1{,}2 \\times 10^{-3}$ kg."
+          ]
+        },
+        {
+          "key": "2",
+          "enonce": "Écrire en grammes, en notation scientifique, la masse de krill avalée en une journée.",
+          "points": 1,
+          "skill_ids": [
+            "A038"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e3q2",
+              "skill_id": "A038",
+              "statement": "Exposant n de l'écriture $3{,}6 \\times 10^n$ g.",
+              "type": "numerique",
+              "answer": {
+                "value": 6
+              },
+              "points": 1,
+              "solution_steps": [
+                "1 tonne = 1 000 kg = 1 000 000 g = $10^{6}$ g.",
+                "3,6 tonnes = 3,6 × $10^{6}$ g = 3 600 000 g : n = 6."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "1 t = $10^3$ kg = $10^6$ g, donc 3,6 t = $3{,}6 \\times 10^6$ g."
+          ]
+        },
+        {
+          "key": "3",
+          "enonce": "Combien de krills une baleine bleue avale-t-elle environ en une journée ? Donner le résultat en notation scientifique.",
+          "points": 2,
+          "skill_ids": [
+            "A039"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e3q3a",
+              "skill_id": "A039",
+              "statement": "Facteur a de la notation scientifique $a \\times 10^n$ du nombre de krills.",
+              "type": "numerique",
+              "answer": {
+                "value": 3
+              },
+              "points": 1,
+              "solution_steps": [
+                "On divise la masse avalée par la masse d'un krill, dans la même unité (le gramme).",
+                "$\\dfrac{3{,}6 \\times 10^6}{1{,}2} = \\dfrac{3{,}6}{1{,}2} \\times 10^6 = 3 \\times 10^6$ : le facteur est 3."
+              ]
+            },
+            {
+              "key": "e3q3b",
+              "skill_id": "A039",
+              "statement": "Exposant n de cette notation scientifique.",
+              "type": "numerique",
+              "answer": {
+                "value": 6
+              },
+              "points": 1,
+              "solution_steps": [
+                "Le nombre de krills est $3 \\times 10^6$, soit 3 millions : l'exposant est 6.",
+                "Même calcul en kilogrammes : $\\dfrac{3{,}6 \\times 10^3}{1{,}2 \\times 10^{-3}} = 3 \\times 10^{3 - (-3)} = 3 \\times 10^6$."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "$\\dfrac{3{,}6 \\times 10^6 \\text{ g}}{1{,}2 \\text{ g}} = 3 \\times 10^6$ : une baleine bleue avale environ 3 millions de krills par jour."
+          ]
+        },
+        {
+          "key": "4",
+          "enonce": "Si l'on alignait bout à bout tous les krills avalés en une journée, quelle longueur obtiendrait-on, en kilomètres ?",
+          "points": 1,
+          "skill_ids": [
+            "A039"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e3q4",
+              "skill_id": "A039",
+              "statement": "Longueur obtenue, en km.",
+              "type": "numerique",
+              "answer": {
+                "value": 180,
+                "unit": "km"
+              },
+              "points": 1,
+              "solution_steps": [
+                "$3 \\times 10^6$ krills de 6 cm : $3 \\times 10^6 \\times 6 = 18 \\times 10^6 = 1{,}8 \\times 10^7$ cm.",
+                "1 km = 1 000 m = 100 000 cm = $10^5$ cm, donc $1{,}8 \\times 10^7$ cm = $1{,}8 \\times 10^{7-5}$ km = $1{,}8 \\times 10^2$ km = 180 km."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "$3 \\times 10^6 \\times 6$ cm = $1{,}8 \\times 10^7$ cm = $1{,}8 \\times 10^5$ m = 180 km."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ex4",
+      "titre": "Exercice 4 : le capteur d'une caméra",
+      "points": 6,
+      "images": [],
+      "contexte": "Une caméra de laboratoire a un capteur carré, formé de $9 \\times 10^6$ pixels. Les pixels sont rangés en lignes et en colonnes, avec autant de pixels sur chaque ligne que sur chaque colonne. Chaque pixel est un petit carré de 1,4 µm (micromètre) de côté, collé à ses voisins.",
+      "questions": [
+        {
+          "key": "1",
+          "enonce": "Combien de pixels y a-t-il sur une ligne du capteur ?",
+          "points": 1,
+          "skill_ids": [
+            "A040"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e4q1",
+              "skill_id": "A040",
+              "statement": "Nombre de pixels sur une ligne.",
+              "type": "numerique",
+              "answer": {
+                "value": 3000,
+                "accepted": [
+                  "3 000 pixels",
+                  "3000 pixels"
+                ]
+              },
+              "points": 1,
+              "solution_steps": [
+                "S'il y a n pixels sur chaque ligne et n lignes, le capteur compte n × n = n² pixels.",
+                "n² = $9 \\times 10^6$ = 9 000 000 et n est positif : n = √9 000 000 = 3 000 (en effet, 3 000 × 3 000 = 9 000 000)."
+              ]
+            }
+          ],
+          "grille": [],
+          "corrige": [
+            "Le capteur compte n² pixels, avec n pixels par ligne : n² = 9 000 000.",
+            "n = √9 000 000 = 3 000 : il y a 3 000 pixels sur une ligne."
+          ]
+        },
+        {
+          "key": "2",
+          "enonce": "**Quelle est la longueur du côté du capteur, en mètres ? Donner le résultat en notation scientifique et expliquer la démarche.**",
+          "points": 5,
+          "skill_ids": [
+            "A037",
+            "A039",
+            "A038"
+          ],
+          "hors_dag": null,
+          "etapes": [
+            {
+              "key": "e4q2a",
+              "skill_id": "A037",
+              "statement": "Côté d'un pixel en mètres : exposant n de l'écriture $1{,}4 \\times 10^n$ m.",
+              "type": "numerique",
+              "answer": {
+                "value": -6
+              },
+              "points": 1,
+              "solution_steps": [
+                "Le préfixe micro signifie un millionième : 1 µm = $10^{-6}$ m.",
+                "1,4 µm = $1{,}4 \\times 10^{-6}$ m : n = −6."
+              ]
+            },
+            {
+              "key": "e4q2b",
+              "skill_id": "A039",
+              "statement": "Côté du capteur, écrit $a \\times 10^n$ m en notation scientifique : valeur de a.",
+              "type": "numerique",
+              "answer": {
+                "value": 4.2
+              },
+              "points": 1,
+              "solution_steps": [
+                "Une ligne est faite de 3 000 pixels collés : le côté du capteur vaut 3 000 fois le côté d'un pixel.",
+                "$3\\,000 = 3 \\times 10^3$, donc le côté vaut $3 \\times 1{,}4 \\times 10^3 \\times 10^{-6}$, soit $4{,}2 \\times 10^{3 + (-6)}$ : a = 4,2."
+              ]
+            },
+            {
+              "key": "e4q2c",
+              "skill_id": "A038",
+              "statement": "Côté du capteur : valeur de l'exposant n.",
+              "type": "numerique",
+              "answer": {
+                "value": -3
+              },
+              "points": 1,
+              "solution_steps": [
+                "$10^{3} \\times 10^{-6} = 10^{-3}$ : le côté mesure $4{,}2 \\times 10^{-3}$ m, et 4,2 est compris entre 1 et 10.",
+                "C'est 0,004 2 m, soit 4,2 mm."
+              ]
+            }
+          ],
+          "grille": [
+            {
+              "critere": "Je multiplie le nombre de pixels d'une ligne par le côté d'un pixel, exprimé en mètres",
+              "points": 1
+            },
+            {
+              "critere": "Rédaction : j'écris le résultat en notation scientifique, avec un facteur compris entre 1 et 10, et je conclus par une phrase",
+              "points": 1
+            }
+          ],
+          "corrige": [
+            "Un pixel mesure 1,4 µm = $1{,}4 \\times 10^{-6}$ m, et une ligne compte 3 000 pixels collés.",
+            "Côté du capteur : $3 \\times 10^3 \\times 1{,}4 \\times 10^{-6} = 4{,}2 \\times 10^{-3}$ m.",
+            "Le côté du capteur mesure $4{,}2 \\times 10^{-3}$ m, soit 4,2 mm."
+          ]
+        }
+      ]
+    }
+  ]
+}

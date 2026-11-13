@@ -1,0 +1,621 @@
+{
+ "format": "sujet",
+ "format_version": "0.1",
+ "id": "DB-5E-F-01",
+ "examen": "devoir",
+ "serie": "F",
+ "nature": "type",
+ "review_status": "relu_agent",
+ "school_level": "5e",
+ "titre": "Devoir blanc de 5e : calcul littéral",
+ "duree_min": 50,
+ "calculatrice": true,
+ "parties": null,
+ "total_points": 20,
+ "consignes": "Devoir surveillé d'une heure en classe, calculatrice autorisée. Toutes les réponses doivent être justifiées, sauf indication contraire. Un travail non terminé laisse une trace de la recherche : elle compte.\n\nBarème sur 20 : les réponses courtes sont corrigées par Racine ; les points de rédaction (questions en gras), tu te les attribues face au corrigé.",
+ "source": {
+  "reference": null,
+  "auteur": "Racine",
+  "statut_droits": "original",
+  "reprise": "inspiree",
+  "modifications": [
+   "Devoir original écrit par Racine"
+  ],
+  "url_publique": null
+ },
+ "inspire_de": null,
+ "programme_ref": "Programme de mathématiques pour le cycle 4 (Eduscol), Cinquième, calcul littéral et algébrique : « Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.). » ; « Calculer la valeur d’une expression littérale par substitution. » ; « Tester si une égalité entre expressions algébriques comportant une variable est vraie ou fausse. » ; « Déterminer si une expression littérale est une somme ou un produit. » ; « Exploiter les relations k(a + b) = ka + kb ou k(a − b) = ka − kb pour factoriser, ou développer une expression littérale. » ; « Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux. » ; « Démontrer une propriété générale par le calcul littéral. » ; « Utiliser un contre-exemple pour démontrer qu’une assertion est fausse. » ; « Résoudre des équations du type a𝑥 = c ou 𝑥 + b = c par des méthodes arithmétiques s'appuyant sur les opérations inverses. »",
+ "notions_hors_dag": [],
+ "figures": {},
+ "exercices": [
+  {
+   "key": "ex1",
+   "titre": "Exercice 1 : trois expressions",
+   "points": 4,
+   "images": [],
+   "contexte": "Au tableau, le professeur a écrit trois expressions :\n\n- $A = 5(x + 2)$ ;\n- $B = 5x + 2$ ;\n- $C = 8x + 10 - 3x$.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quelle est la nature de l'expression $A$ : une somme ou un produit ?",
+     "points": 1,
+     "skill_ids": [
+      "F061"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q1",
+       "skill_id": "F061",
+       "statement": "Nature de l'expression A.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Une somme de deux termes, $5$ et $x + 2$",
+         "misconception": "5 et x + 2 ne sont pas ajoutés : 5(x + 2) veut dire 5 × (x + 2). Ce sont deux facteurs, pas deux termes."
+        },
+        {
+         "key": "b",
+         "text": "Un produit de deux facteurs, $5$ et $x + 2$",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "Une somme, car on commence le calcul par $x + 2$",
+         "misconception": "On commence bien par la parenthèse, mais la nature d'une expression est donnée par la dernière opération effectuée : ici, la multiplication par 5."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Pour calculer A, on calcule d'abord x + 2, puis on multiplie le résultat par 5.",
+        "La dernière opération effectuée est une multiplication : A est un produit, de facteurs 5 et x + 2."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "A = 5 × (x + 2) : la dernière opération est la multiplication par 5, donc A est un produit de deux facteurs, 5 et x + 2."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "Calculer la valeur de $A$, puis celle de $B$, pour $x = 1{,}4$.",
+     "points": 2,
+     "skill_ids": [
+      "F002"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q2a",
+       "skill_id": "F002",
+       "statement": "Valeur de A pour x = 1,4.",
+       "type": "numerique",
+       "answer": {
+        "value": 17
+       },
+       "points": 1,
+       "solution_steps": [
+        "On remplace x par 1,4 : A = 5 × (1,4 + 2).",
+        "On calcule d'abord la parenthèse : 1,4 + 2 = 3,4 ; puis A = 5 × 3,4 = 17."
+       ]
+      },
+      {
+       "key": "e1q2b",
+       "skill_id": "F002",
+       "statement": "Valeur de B pour x = 1,4.",
+       "type": "numerique",
+       "answer": {
+        "value": 9
+       },
+       "points": 1,
+       "solution_steps": [
+        "On remplace x par 1,4 : B = 5 × 1,4 + 2.",
+        "La multiplication passe avant l'addition : 5 × 1,4 = 7, puis B = 7 + 2 = 9."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "A = 5 × (1,4 + 2) = 5 × 3,4 = 17.",
+      "B = 5 × 1,4 + 2 = 7 + 2 = 9. Les deux expressions ne sont donc pas égales : les parenthèses changent tout."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Réduire l'expression $C$.",
+     "points": 1,
+     "skill_ids": [
+      "F010"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e1q3",
+       "skill_id": "F010",
+       "statement": "Forme réduite de C.",
+       "type": "texte",
+       "answer": {
+        "value": "5x + 10",
+        "forme": "reduite"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On regroupe les termes en x : 8x − 3x = (8 − 3)x = 5x.",
+        "Le terme sans x, 10, reste seul : C = 5x + 10."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "C = 8x − 3x + 10 = 5x + 10.",
+      "Remarque : en développant A, on trouve aussi 5 × x + 5 × 2 = 5x + 10. A et C sont égales pour tout nombre x."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex2",
+   "titre": "Exercice 2 : la sortie au parc animalier",
+   "points": 5,
+   "images": [],
+   "contexte": "Pour la sortie de fin d'année, les 28 élèves d'une classe de 5e vont au parc animalier. Le car coûte 175 € pour toute la classe, et l'entrée du parc coûte $x$ euros par élève.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Quelle expression donne le prix total de la sortie, en euros ?",
+     "points": 1,
+     "skill_ids": [
+      "F003"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q1",
+       "skill_id": "F003",
+       "statement": "Expression du prix total de la sortie, en euros.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "$175 + 28x$",
+         "misconception": null
+        },
+        {
+         "key": "b",
+         "text": "$175 + x$",
+         "misconception": "Cette expression ne compte qu'une seule entrée : 28 élèves paient chacun x euros, soit 28 × x euros d'entrées."
+        },
+        {
+         "key": "c",
+         "text": "$203x$",
+         "misconception": "175 + 28 = 203, mais on ne peut pas ajouter le prix du car (175 €) et le nombre d'élèves (28) : seul le prix des entrées dépend de x."
+        }
+       ],
+       "answer": {
+        "value": "a"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le prix des entrées : 28 élèves à x euros chacun, soit 28 × x = 28x euros.",
+        "On ajoute le prix du car, qui ne dépend pas du nombre d'élèves : 175 + 28x."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Prix total = prix du car + prix des 28 entrées = 175 + 28 × x = 175 + 28x euros."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "L'entrée coûte 9,50 € par élève. Calculer le prix total de la sortie.",
+     "points": 1,
+     "skill_ids": [
+      "F002"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q2",
+       "skill_id": "F002",
+       "statement": "Prix total de la sortie pour une entrée à 9,50 €, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 441,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On remplace x par 9,5 dans 175 + 28x : 175 + 28 × 9,5.",
+        "28 × 9,5 = 266, puis 175 + 266 = 441 €."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "175 + 28 × 9,5 = 175 + 266 = 441 : la sortie coûte 441 €."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Le professeur et une assistante d'éducation viennent aussi : ils montent dans le même car et paient l'entrée, $x$ euros chacun. Écrire le nouveau prix total de la sortie, en euros, sous forme réduite.",
+     "points": 1,
+     "skill_ids": [
+      "F010"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q3",
+       "skill_id": "F010",
+       "statement": "Nouveau prix total, en euros, sous forme réduite.",
+       "type": "texte",
+       "answer": {
+        "value": "30x + 175",
+        "forme": "reduite"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le car ne coûte pas plus cher ; il y a maintenant 28 + 2 = 30 entrées à x euros.",
+        "Prix total : 175 + 28x + 2x = 175 + 30x, que l'on peut aussi écrire 30x + 175."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "175 + 28x + 2x = 175 + (28 + 2)x = 175 + 30x euros."
+     ]
+    },
+    {
+     "key": "4",
+     "enonce": "Pour une autre sortie, les entrées des 28 élèves coûtent 259 € en tout. On note $x$ le prix d'une entrée, en euros. Choisir l'équation qui traduit cette situation, puis la résoudre.",
+     "points": 2,
+     "skill_ids": [
+      "F023"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e2q4a",
+       "skill_id": "F023",
+       "statement": "Équation qui traduit la situation.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "$x + 28 = 259$",
+         "misconception": "Les 28 entrées coûtent 28 fois x euros : on multiplie x par 28, on ne lui ajoute pas 28."
+        },
+        {
+         "key": "b",
+         "text": "$259x = 28$",
+         "misconception": "Les rôles sont inversés : ce sont 28 entrées à x euros qui coûtent 259 €, donc 28 × x = 259."
+        },
+        {
+         "key": "c",
+         "text": "$28x = 259$",
+         "misconception": null
+        }
+       ],
+       "answer": {
+        "value": "c"
+       },
+       "points": 1,
+       "solution_steps": [
+        "28 entrées à x euros coûtent 28 × x euros, et ce prix vaut 259 € : 28x = 259."
+       ]
+      },
+      {
+       "key": "e2q4b",
+       "skill_id": "F023",
+       "statement": "Prix d'une entrée, en euros.",
+       "type": "numerique",
+       "answer": {
+        "value": 9.25,
+        "unit": "€"
+       },
+       "points": 1,
+       "solution_steps": [
+        "28x = 259 : x est le nombre qui, multiplié par 28, donne 259.",
+        "On utilise l'opération inverse : x = 259 ÷ 28 = 9,25. Une entrée coûte 9,25 €."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "28 entrées à x euros : 28x = 259.",
+      "x = 259 ÷ 28 = 9,25. Vérification : 28 × 9,25 = 259. Une entrée coûte 9,25 €."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex3",
+   "titre": "Exercice 3 : l'égalité de Lucie",
+   "points": 5,
+   "images": [],
+   "contexte": "Lucie étudie l'égalité $4(x + 1{,}5) = 3x + 8$.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Tester cette égalité pour $x = 2$ : calculer chacun de ses deux membres.",
+     "points": 2,
+     "skill_ids": [
+      "F022"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q1a",
+       "skill_id": "F022",
+       "statement": "Valeur du membre de gauche, 4(x + 1,5), pour x = 2.",
+       "type": "numerique",
+       "answer": {
+        "value": 14
+       },
+       "points": 1,
+       "solution_steps": [
+        "On remplace x par 2 : 4 × (2 + 1,5) = 4 × 3,5 = 14."
+       ]
+      },
+      {
+       "key": "e3q1b",
+       "skill_id": "F022",
+       "statement": "Valeur du membre de droite, 3x + 8, pour x = 2.",
+       "type": "numerique",
+       "answer": {
+        "value": 14
+       },
+       "points": 1,
+       "solution_steps": [
+        "On remplace x par 2 : 3 × 2 + 8 = 6 + 8 = 14.",
+        "Les deux membres valent 14 : l'égalité est vraie pour x = 2."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Pour x = 2 : 4 × (2 + 1,5) = 4 × 3,5 = 14 et 3 × 2 + 8 = 14.",
+      "Les deux membres sont égaux : l'égalité est vraie pour x = 2."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "**Lucie en conclut : « Cette égalité est vraie pour tous les nombres $x$. » A-t-elle raison ? Justifier.**",
+     "points": 2,
+     "skill_ids": [
+      "F022"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q2",
+       "skill_id": "F022",
+       "statement": "Lucie a-t-elle raison ? Choisir la réponse et sa raison.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "Non : pour $x = 0$, le membre de gauche vaut 6 et celui de droite vaut 8",
+         "misconception": null
+        },
+        {
+         "key": "b",
+         "text": "Oui : l'égalité est vraie pour $x = 2$, donc pour tous les nombres",
+         "misconception": "Un essai réussi ne démontre pas qu'une égalité est toujours vraie : il suffit d'un seul nombre pour lequel elle est fausse pour montrer qu'elle ne l'est pas toujours."
+        },
+        {
+         "key": "c",
+         "text": "Non : les deux membres ne sont pas écrits avec les mêmes nombres",
+         "misconception": "Deux expressions écrites différemment peuvent être égales pour tout nombre, comme 2(x + 1) et 2x + 2 : on ne conclut qu'en calculant les deux membres pour un nombre."
+        }
+       ],
+       "answer": {
+        "value": "a"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Pour montrer qu'une égalité n'est pas vraie pour tous les nombres, il suffit d'un contre-exemple.",
+        "Pour x = 0 : 4 × (0 + 1,5) = 6 et 3 × 0 + 8 = 8. Les deux membres sont différents.",
+        "L'égalité est fausse pour x = 0 : Lucie a tort."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : je donne une valeur de x pour laquelle les deux membres sont différents, je calcule les deux membres et je conclus par une phrase : Lucie a tort",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Pour x = 0, le membre de gauche vaut 4 × 1,5 = 6 et le membre de droite vaut 8 : 6 ≠ 8.",
+      "x = 0 est un contre-exemple : l'égalité n'est pas vraie pour tous les nombres. Lucie a tort.",
+      "Un seul essai réussi (x = 2) ne suffit jamais à démontrer qu'une égalité est toujours vraie."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "Développer le membre de gauche, $4(x + 1{,}5)$.",
+     "points": 1,
+     "skill_ids": [
+      "F012"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e3q3",
+       "skill_id": "F012",
+       "statement": "Forme développée de 4(x + 1,5).",
+       "type": "texte",
+       "answer": {
+        "value": "4x + 6",
+        "forme": "developpee"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On distribue le facteur 4 sur chaque terme de la parenthèse : 4 × x + 4 × 1,5.",
+        "4(x + 1,5) = 4x + 6."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "4(x + 1,5) = 4 × x + 4 × 1,5 = 4x + 6.",
+      "On voit pourquoi l'égalité n'est pas toujours vraie : 4x + 6 et 3x + 8 n'ont ni le même nombre de x, ni le même terme sans x."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ex4",
+   "titre": "Exercice 4 : le rectangle et le carré",
+   "points": 6,
+   "images": [],
+   "contexte": "Un rectangle a pour longueur $x + 5$ et pour largeur $x$. Un carré a pour côté $x + 2{,}5$. Les longueurs sont en centimètres, et $x$ est un nombre plus grand que 0.",
+   "questions": [
+    {
+     "key": "1",
+     "enonce": "Pour $x = 3$, calculer le périmètre du carré.",
+     "points": 1,
+     "skill_ids": [
+      "F002"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q1",
+       "skill_id": "F002",
+       "statement": "Périmètre du carré pour x = 3, en cm.",
+       "type": "numerique",
+       "answer": {
+        "value": 22,
+        "unit": "cm"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Pour x = 3, le côté du carré mesure 3 + 2,5 = 5,5 cm.",
+        "Périmètre du carré : 4 × 5,5 = 22 cm."
+       ]
+      }
+     ],
+     "grille": [],
+     "corrige": [
+      "Pour x = 3, le côté mesure 5,5 cm : le périmètre du carré vaut 4 × 5,5 = 22 cm.",
+      "Le rectangle mesure alors 8 cm sur 3 cm : son périmètre vaut 2 × (8 + 3) = 22 cm, lui aussi."
+     ]
+    },
+    {
+     "key": "2",
+     "enonce": "**Démontrer que, quelle que soit la valeur de $x$, le rectangle et le carré ont le même périmètre.**",
+     "points": 3,
+     "skill_ids": [
+      "F003",
+      "F062"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q2a",
+       "skill_id": "F003",
+       "statement": "Expression du périmètre du rectangle.",
+       "type": "qcm",
+       "choices": [
+        {
+         "key": "a",
+         "text": "$x + 5 + x$",
+         "misconception": "C'est la somme d'une longueur et d'une largeur, la moitié du périmètre : le rectangle a deux longueurs et deux largeurs."
+        },
+        {
+         "key": "b",
+         "text": "$2 \\times (x + 5 + x)$",
+         "misconception": null
+        },
+        {
+         "key": "c",
+         "text": "$2 \\times x + 5 + x$",
+         "misconception": "Sans parenthèses, seule la largeur x est doublée : il faut doubler toute la somme x + 5 + x."
+        }
+       ],
+       "answer": {
+        "value": "b"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le périmètre d'un rectangle vaut 2 × (longueur + largeur).",
+        "Ici : 2 × (x + 5 + x)."
+       ]
+      },
+      {
+       "key": "e4q2b",
+       "skill_id": "F062",
+       "statement": "Périmètre du rectangle, écrit sous forme réduite.",
+       "type": "texte",
+       "answer": {
+        "value": "4x + 10",
+        "forme": "reduite"
+       },
+       "points": 1,
+       "solution_steps": [
+        "On réduit la parenthèse : x + 5 + x = 2x + 5.",
+        "On développe : 2 × (2x + 5) = 2 × 2x + 2 × 5 = 4x + 10."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'écris aussi le périmètre du carré, je le développe, je constate que les deux périmètres ont la même forme réduite et je conclus pour toute valeur de x (un essai ne suffit pas)",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Périmètre du rectangle : 2 × (x + 5 + x) = 2 × (2x + 5) = 4x + 10.",
+      "Périmètre du carré : 4 × (x + 2,5) = 4x + 4 × 2,5 = 4x + 10.",
+      "Les deux périmètres s'écrivent 4x + 10 : ils sont égaux pour toute valeur de x. Un essai comme x = 3 ne le démontrait pas ; le calcul littéral, si."
+     ]
+    },
+    {
+     "key": "3",
+     "enonce": "**Pour quelle valeur de $x$ le carré a-t-il un périmètre de 31 cm ? Expliquer la démarche.**",
+     "points": 2,
+     "skill_ids": [
+      "F023"
+     ],
+     "hors_dag": null,
+     "etapes": [
+      {
+       "key": "e4q3",
+       "skill_id": "F023",
+       "statement": "Valeur de x, en cm.",
+       "type": "numerique",
+       "answer": {
+        "value": 5.25,
+        "unit": "cm"
+       },
+       "points": 1,
+       "solution_steps": [
+        "Le périmètre du carré vaut 4 fois son côté : 4 × côté = 31, donc côté = 31 ÷ 4 = 7,75 cm.",
+        "Le côté vaut x + 2,5 : x + 2,5 = 7,75, donc x = 7,75 − 2,5 = 5,25."
+       ]
+      }
+     ],
+     "grille": [
+      {
+       "critere": "Rédaction : j'écris une équation (4 × côté = 31, puis x + 2,5 = côté), je la résous par les opérations inverses et je vérifie ma réponse",
+       "points": 1
+      }
+     ],
+     "corrige": [
+      "Le côté c du carré vérifie 4 × c = 31 : c = 31 ÷ 4 = 7,75 cm.",
+      "Or c = x + 2,5 : x + 2,5 = 7,75, donc x = 7,75 − 2,5 = 5,25.",
+      "Vérification : 4 × (5,25 + 2,5) = 4 × 7,75 = 31. Pour x = 5,25, le rectangle aussi a un périmètre de 31 cm."
+     ]
+    }
+   ]
+  }
+ ]
+}
