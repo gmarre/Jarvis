@@ -77,7 +77,7 @@
 - [x] A10 : 4e (11/11 : 7 lots C, F, G, AJ, BP, E, KL ; 4,2 %, 4,2 %, 4,2 %, 2,4 %, 2,1 %, 0 %, 0 % de bloquants avant relecture ; en ligne, 28 136 saisies identiques en ligne)
 - [x] A10 : 5e (12/11 : 10 lots A1, A2, B, CL, E, F, G1, G2, JK, P ; bloquants avant relecture 5,6 %, 0 %, 9,3 %, 0 %, 2,4 %, 4,2 %, 4,2 %, 4,2 %, 1,7 %, 4,8 % ; A1 et B au-dessus du seuil, leçons 43 à 52 ajoutées à la consigne ; 11 petits problèmes repris après coup (leçon 48) ; en ligne, 32 980 saisies identiques)
 - [x] A12, code : fait en phase 1 (voir plus haut)
-- [ ] A12 : domaine « pensée informatique » (Scratch)
+- [x] A12 : domaine « pensée informatique » (Scratch) (13/11 : domaine Q « Programmation », 11 compétences du CM1 à la 3e, 132 exercices relus, 3 cartes mentales, figure `scratch` ; en ligne après le collage de 0046 ; cartes défi et super exercices Q plus tard)
 - [x] A12 : 10 sujets « type brevet » au format 2027 (11/11 : 8 tirés d'annales 2019 à 2026, relus, 1,6 % et 0 % de questions bloquantes avant relecture, en ligne)
 - [ ] A12 : variantes par exercice
 - [ ] Taille du texte à 14 px au moins

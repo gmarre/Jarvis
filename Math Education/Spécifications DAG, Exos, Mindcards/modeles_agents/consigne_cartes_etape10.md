@@ -40,3 +40,7 @@ Modifier quoi que ce soit hors de tes fichiers de cartes et de tes scripts `_tra
 
 ## Ta réponse finale
 8 lignes maximum : le fichier, le nombre de lignes par carte, le résultat des vérifications, ce qui reste à trancher.
+
+## Leçon des cartes du domaine Q (relecture du 13 novembre 2026, 9,5 % de lignes bloquantes)
+
+- **Un exemple de carte se compare au `validation_test` de sa compétence par l'objet, la suite d'étapes et la question, pas par les nombres** : même objet et même question avec d'autres nombres, c'est une reprise. Relancer le filet des données à la fin contre les exercices tels qu'ils sont fusionnés (une correction de relecture peut créer une coïncidence).

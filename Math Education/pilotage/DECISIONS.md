@@ -271,4 +271,8 @@
 
 - 13/11/2026 (CP), A11 : les 29 devoirs blancs sont fusionnés. Bloquants avant relecture : pilote 0 %, 6e 4,1 %, 5e_a 10,2 %, 5e_b 0 %, 4e_a 0 %, 4e_b 0 %, 3e 1,9 %. Le lot 5e_a dépasse le seuil pour une seule cause (6 étapes de type texte qui n'acceptaient que les fractions listées : une fraction égale juste était comptée fausse) ; sa copie relue est fusionnée, comme pour les lots A10 au-dessus du seuil, la cause est vérifiée dans les autres lots et les leçons 10 à 14 vont à la consigne. Règle : une fraction attendue est une étape numérique « a/b », sauf si la question fixe la forme.
 
+- 13/11/2026 (CP), test d'entrée et domaine Q : la règle de Gauthier du 26 octobre (deux questions au plus par domaine) est gardée telle quelle, Q compris ; le plafond passe donc de 22 à 24 questions. À revoir par Gauthier s'il préfère sortir Q du test d'entrée (domaine petit, hors des maths « cœur »).
+
+- 13/11/2026 (CP), A12 domaine Q fusionné : 11 compétences, 132 exercices (bloquants avant relecture : pilote 5,6 %, B 0 %, C 4,2 %, D 2,8 %), 3 cartes mentales (9,5 % de lignes bloquantes avant relecture, au-dessus du seuil : des exemples reprenaient la forme du test de leur compétence ; copie relue fusionnée, leçon ajoutée à `modeles_agents/consigne_cartes_etape10.md`). B045 prérequis de Q007 et Q008. Cartes défi et super exercices du domaine Q : plus tard.
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
