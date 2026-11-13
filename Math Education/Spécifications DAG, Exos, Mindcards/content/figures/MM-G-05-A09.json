@@ -1,0 +1,78 @@
+{
+  "type": "geometrie",
+  "params": {
+    "colonnes": 9,
+    "lignes": 8,
+    "points": {
+      "P": [
+        2,
+        2
+      ],
+      "H": [
+        4.5,
+        4.5
+      ],
+      "_u": [
+        2,
+        7
+      ],
+      "_v": [
+        8,
+        1
+      ]
+    },
+    "etiquettes": {
+      "H": "gauche"
+    },
+    "elements": [
+      {
+        "droite": [
+          "_u",
+          "_v"
+        ],
+        "nom": "(d)"
+      },
+      {
+        "image": [
+          "P"
+        ],
+        "par": {
+          "symetrie": [
+            "_u",
+            "_v"
+          ]
+        },
+        "noms": [
+          "P'"
+        ]
+      },
+      {
+        "segment": [
+          "P",
+          "P'"
+        ]
+      },
+      {
+        "codage": [
+          [
+            "P",
+            "H"
+          ],
+          [
+            "H",
+            "P'"
+          ]
+        ],
+        "marque": 1
+      },
+      {
+        "angle_droit": [
+          "P",
+          "H",
+          "_v"
+        ]
+      }
+    ]
+  },
+  "alt": "La droite (d) coupe le segment [PP'] en H ; PH et HP' portent le même codage, et un petit carré marque l'angle droit en H"
+}

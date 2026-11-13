@@ -258,4 +258,8 @@
 
 - 12/11/2026 (CP), A10 5e : les lots A1 (5,6 %) et B (9,3 %) dépassent le seuil de 5 % de bloquants avant relecture. Leurs copies relues sont fusionnées, comme pour les lots A et G2 de 3e, et leurs leçons sont ajoutées à `_travail/A10_5e/consigne_5e.md` (43 à 52) pour les lots suivants. La leçon 48 (un « Calcule d'abord » qui efface la compétence) est appliquée après coup aux autres lots de 5e par un relecteur dédié.
 
+- 12/11/2026 (CP), A8 lot 3, étiquette des exercices : un patron plié en pensée est `concret`, même quand la figure du patron est dessinée, car le pliage est ce sans quoi l'exercice ne marche pas (désaccord du relecteur à froid de M2, tranché pour tout le lot). Le critère `image` est unifié entre M1 et M2 : la réponse se lit, se compte ou se mesure sur la figure. Les deux règles sont dans `_travail/A7_pedagogies/charte.md` §5 (2 bis, 2 ter).
+
+- 13/11/2026 (CP), A8 lot 3 : le rôle A dépasse le seuil (8,4 % d'explications bloquantes avant relecture, 7 données reprises que le filet du rédacteur n'avait pas vues : verso des cartes défi, réponses des tests, valeurs des propositions de QCM). Sa copie relue est fusionnée, comme pour les lots A10 au-dessus du seuil, et la leçon est ajoutée à `_travail/A8_pedagogies/lot3/consigne_lot3.md` (leçon 11) pour tout travail « Voir autrement » à venir.
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.

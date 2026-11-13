@@ -4,7 +4,7 @@
 
 ## 1. Contenu
 
-**331 compétences, 3 201 exercices (A10 : tout le collège, 12 par compétence), 79 cartes mentales (172 explications « Voir autrement » sur 19 cartes, domaines C, E, F), 1 801 cartes défi, 478 super exercices, 14 sujets d'examen (10 au format 2027)**, tous en `relu_agent` (relus par agents), en attente de la recette. **En ligne** : tout (publication du 11 novembre 2026, commit 79a5639 ; `comparer-correction.mjs` le 11 novembre : A et G 8 184 saisies identiques, P et E 5 430, puis après la 6e P et G 8 940, B, C, D, K, L 10 578 ; après la 4e (publication commit 9206780), tous les domaines touchés : 28 136 saisies identiques ; après la 5e (commit 8cab337), 11 domaines : 32 980 saisies identiques).
+**331 compétences, 3 201 exercices (A10 : tout le collège, 12 par compétence), 79 cartes mentales (719 explications « Voir autrement », sur toutes les cartes ; 756 exercices et 361 cartes défi étiquetés par méthode), 1 801 cartes défi, 478 super exercices, 14 sujets d'examen (10 au format 2027)**, tous en `relu_agent` (relus par agents), en attente de la recette. **En ligne** : tout (publication du 11 novembre 2026, commit 79a5639 ; `comparer-correction.mjs` le 11 novembre : A et G 8 184 saisies identiques, P et E 5 430, puis après la 6e P et G 8 940, B, C, D, K, L 10 578 ; après la 4e (publication commit 9206780), tous les domaines touchés : 28 136 saisies identiques ; après la 5e (commit 8cab337), 11 domaines : 32 980 saisies identiques).
 
 | Domaine | Compétences | Classes couvertes |
 |---|---|---|

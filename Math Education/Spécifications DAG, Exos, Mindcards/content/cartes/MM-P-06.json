@@ -12,5 +12,52 @@
   ],
   "review_status": "relu_agent",
   "programme_ref": "Cycle 3. CM2 : la compréhension du système sexagésimal (base soixante) utilisé pour les unités de durée s'étend avec l'introduction des secondes ; résoudre des problèmes à une ou plusieurs étapes impliquant des durées. 6e : connaître les unités de mesure de durées jour, heure, minute et seconde et les relations qui les lient ; convertir des durées ; résoudre des problèmes mobilisant des conversions entre le système décimal et le système sexagésimal.",
-  "markdown": "# Secondes et durées décimales\n\n## Heures, minutes, secondes (CM2)\n### **1 min = 60 s**\n### 6 min 40 s, c'est $6 \\times 60 + 40 = 400$ s\n### 250 s, c'est 4 min (240 s) et 10 s : **4 min 10 s**\n### Une course part à 14 h 52 min 40 s et dure 3 min 35 s\n#### 40 s + 35 s = 75 s, soit 1 min 15 s ; 52 min + 3 min + 1 min = 56 min : elle finit à **14 h 56 min 15 s**\n### Erreur à éviter : croire que 3 min 25 s = 325 s ; c'est **faux**, 3 min 25 s = **205 s**\n\n## Durées et nombres décimaux (6e)\n### **1 jour = 24 h** ; 1 h = 60 min ; 1 min = 60 s\n### 0,5 h = une demi-heure = **30 min**\n### 0,1 h = un dixième d'heure = **6 min** : 3,4 h = **3 h 24 min**\n### Dans l'autre sens : 4 h 30 min = 4 h et une demi-heure = **4,5 h**\n### Erreur à éviter : lire 4,3 h comme 4 h 30 min ; c'est **faux**, 0,3 h = 18 min, donc 4,3 h = **4 h 18 min**"
+  "markdown": "# Secondes et durées décimales\n\n## Heures, minutes, secondes (CM2)\n### **1 min = 60 s**\n### 6 min 40 s, c'est $6 \\times 60 + 40 = 400$ s\n### 250 s, c'est 4 min (240 s) et 10 s : **4 min 10 s**\n### Une course part à 14 h 52 min 40 s et dure 3 min 35 s\n#### 40 s + 35 s = 75 s, soit 1 min 15 s ; 52 min + 3 min + 1 min = 56 min : elle finit à **14 h 56 min 15 s**\n### Erreur à éviter : croire que 3 min 25 s = 325 s ; c'est **faux**, 3 min 25 s = **205 s**\n\n## Durées et nombres décimaux (6e)\n### **1 jour = 24 h** ; 1 h = 60 min ; 1 min = 60 s\n### 0,5 h = une demi-heure = **30 min**\n### 0,1 h = un dixième d'heure = **6 min** : 3,4 h = **3 h 24 min**\n### Dans l'autre sens : 4 h 30 min = 4 h et une demi-heure = **4,5 h**\n### Erreur à éviter : lire 4,3 h comme 4 h 30 min ; c'est **faux**, 0,3 h = 18 min, donc 4,3 h = **4 h 18 min**",
+  "autrement": [
+    {
+      "id": "MM-P-06-A01",
+      "idee": "250 s, c'est 4 min (240 s) et 10 s",
+      "methode": "barres",
+      "titre": "Des morceaux de 60 s",
+      "texte": "La barre A, ce sont les 250 s. La barre B met bout à bout 4 morceaux de 60 s, 4 minutes : $4 \\times 60 = 240$ s. B s'arrête juste avant le bout de A : il reste $250 - 240 = 10$ s, trop peu pour une minute de plus. Donc 250 s, c'est **4 min 10 s**.",
+      "image": "figures/MM-P-06-A01",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-P-06-A02",
+      "idee": "Une course part à 14 h 52 min 40 s",
+      "methode": "exemple_resolu",
+      "titre": "Une retenue de secondes",
+      "texte": "L'étape qui coince : $40 + 35 = 75$ s. 75 s, c'est plus d'une minute : on garde 15 s et on ajoute 1 min aux minutes, comme une retenue quand on pose une addition. Les minutes : $52 + 3 + 1 = 56$. La course finit à **14 h 56 min 15 s**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-P-06-A03",
+      "idee": "Erreur à éviter : croire que 3 min 25 s = 325 s",
+      "methode": "autocontrole",
+      "titre": "Le test d'une minute",
+      "texte": "Teste la règle « coller les nombres » sur un cas que tu connais : 1 min 00 s. Elle donne 100 s ; or une minute, c'est 60 s. La règle est déjà fausse ici. Pour 3 min 25 s, compte les minutes en secondes : $60 + 60 + 60 + 25 = 205$, soit **205 s**, et non 325 s.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-P-06-A04",
+      "idee": "0,1 h = un dixième d'heure",
+      "methode": "variation",
+      "titre": "Un dixième de plus",
+      "texte": "Garde 3 h et change seulement les dixièmes d'heure. 3,1 h : 3 h 6 min. 3,3 h : 3 h 18 min. 3,4 h : 3 h 24 min. Chaque dixième d'heure ajoute 6 min, car une heure de 60 min se partage en 10 morceaux de 6 min : 0,1 h = **6 min**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-P-06-A05",
+      "idee": "Erreur à éviter : lire 4,3 h comme 4 h 30 min",
+      "methode": "mots",
+      "titre": "Trois dixièmes, pas trente",
+      "texte": "Lis 4,3 h à voix haute : « 4 heures et 3 dixièmes d'heure ». Un dixième d'heure, ce sont 6 min ; 3 dixièmes, 18 min. 30 min, c'est une demi-heure, 5 dixièmes : 4 h 30 min s'écrit 4,5 h. Donc 4,3 h = **4 h 18 min**, et non 4 h 30 min.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
 }

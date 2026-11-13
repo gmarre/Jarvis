@@ -1,0 +1,77 @@
+{
+  "type": "geometrie",
+  "params": {
+    "colonnes": 12,
+    "lignes": 10,
+    "fond": "quadrille",
+    "points": {
+      "O": [
+        6,
+        5
+      ],
+      "A": [
+        5,
+        1
+      ],
+      "B": [
+        2,
+        2
+      ],
+      "C": [
+        2,
+        4
+      ]
+    },
+    "etiquettes": {
+      "O": "bas_gauche"
+    },
+    "elements": [
+      {
+        "polygone": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rempli": true
+      },
+      {
+        "image": [
+          "A",
+          "B",
+          "C"
+        ],
+        "par": {
+          "demi_tour": "O"
+        },
+        "noms": [
+          "A'",
+          "B'",
+          "C'"
+        ],
+        "polygone": true
+      },
+      {
+        "segment": [
+          "A",
+          "A'"
+        ],
+        "style": "pointille"
+      },
+      {
+        "segment": [
+          "B",
+          "B'"
+        ],
+        "style": "pointille"
+      },
+      {
+        "segment": [
+          "C",
+          "C'"
+        ],
+        "style": "pointille"
+      }
+    ]
+  },
+  "alt": "Quadrillage : triangle ABC, triangle A'B'C', point O ; segments [AA'], [BB'], [CC'] en pointillés"
+}

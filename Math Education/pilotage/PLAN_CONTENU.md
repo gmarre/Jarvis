@@ -84,7 +84,7 @@
 
 ## Phase 3 : puis
 
-- [ ] A8 : « Voir autrement » sur les 79 leçons (19 faites, 172 explications en ligne : C ; 11/11 lot 2, E et F, 121 explications, 1,8 % et 1,5 % de bloquantes avant relecture, étiquette méthode sur 80 exercices et 65 défis ; reste 60 leçons : A, B, D, G, J, K, L, P)
+- [x] A8 : « Voir autrement » sur les 79 leçons (13/11 : lot 3, 60 leçons A, B, D, G, J, K, L, P, 547 explications, 116 figures ; bloquantes avant relecture A 8,4 %, B 2,5 %, DJ 2,7 %, G1 2,7 %, G2 2,6 %, KL 2,9 %, P 1,1 % ; étiquette méthode sur 629 exercices et 261 défis, 3,1 % et 4,7 % fausses avant relecture ; en tout 719 explications sur les 79 cartes, 756 exercices et 361 défis étiquetés)
 - [ ] A11 : un devoir blanc par chapitre (barème, corrigé)
 - [ ] A12 : banque d'exercices tirés des annales 2018 à 2026
 - [ ] Go : « Cherche d'abord » avant la leçon, séances mélangées
@@ -96,6 +96,7 @@ En parallèle, à son rythme : le lycée (`PLAN_LYCEE.md`), puis l'épreuve anti
 ## Journal
 
 - 11/11/2026 : 0044 et 0045 collées ; « Voir autrement » (51 explications) et 6 sujets en ligne ; 3e complète, 2 302 exercices en ligne (A et G comparés en ligne : 8 184 saisies identiques) ; annales réputées autorisées, 8 examens blancs 2027 tirés d'annales relus et en ligne (14 sujets) ; 6e complète en ligne (2 427 exercices) ; « Voir autrement » en E et F (172 explications en ligne sur 19 leçons) ; application installée sur le téléphone ; 4e complète en ligne (2 751 exercices).
+- 13/11/2026 : A8 terminé, « Voir autrement » sur les 79 leçons (719 explications), en ligne.
 - 12/11/2026 : 5e complète en ligne, collège entier à 12 exercices par compétence (3 201 exercices).
 - 10/11/2026 : plan validé. Application installée sur le téléphone.
 - 10/11/2026 (soir) : lots F, J et mixte de 3e en ligne (2 194 exercices) ; pilote « Voir autrement » et 4 sujets type brevet fusionnés, en attente de 0044 et 0045 ; code des annales fait ; lots A, G1, G2 en rédaction.
