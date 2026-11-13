@@ -262,4 +262,6 @@
 
 - 13/11/2026 (CP), A8 lot 3 : le rôle A dépasse le seuil (8,4 % d'explications bloquantes avant relecture, 7 données reprises que le filet du rédacteur n'avait pas vues : verso des cartes défi, réponses des tests, valeurs des propositions de QCM). Sa copie relue est fusionnée, comme pour les lots A10 au-dessus du seuil, et la leçon est ajoutée à `_travail/A8_pedagogies/lot3/consigne_lot3.md` (leçon 11) pour tout travail « Voir autrement » à venir.
 
+- 13/11/2026 (CP, par délégation), A11 et A12 : un devoir blanc est un sujet (`examen = 'devoir'`, 20 points, 45 à 55 minutes, 3 ou 4 exercices qui mêlent plusieurs compétences, corrigé par `rendre-sujet`, ne change pas les niveaux), un par chapitre du collège ; chapitre = (classe, domaine), rangé dans `serie`. Les 11 chapitres de 1 ou 2 compétences sont regroupés avec un voisin de la même classe (par exemple 6e B et C), soit environ 30 devoirs. Le domaine « pensée informatique » prend la lettre Q, nom court « Programmation » (cycle 4 : « Algorithmique et programmation »). Une seule migration, 0046, pour les deux.
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
