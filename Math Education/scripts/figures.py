@@ -4600,9 +4600,12 @@ def _scratch_icone(sorte: str, x: float, yc: float, couleur: str) -> str:
                 f'c -1.5 -1 -2.5 -1 -4 0 c -3 2 -6 -2 -9 0 Z" fill="#4CBF56" stroke="#45993D" '
                 f'stroke-width="1" stroke-linejoin="round"/>')
     # Fleche en arc de cercle : ↻ (droite, sens des aiguilles d'une montre) ou ↺.
-    cx, r = x + 7, 5.0
+    # Demi-cercle par le haut, pointe du cote ou l'on tourne : un cercle presque
+    # entier ne se distinguait de son miroir que par la pointe, illisible a
+    # 360 px (constate par le redacteur du lot pilote Q).
+    cx, r = x + 7, 5.5
     sens = 1 if sorte == "droite" else -1
-    a0, a1 = math.radians(120), math.radians(400)
+    a0, a1 = math.radians(180), math.radians(385)
 
     def point(a, d=0.0, n=0.0):
         px = cx + r * math.cos(a) - d * math.sin(a) + n * math.cos(a)
