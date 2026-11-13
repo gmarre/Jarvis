@@ -85,7 +85,7 @@
 ## Phase 3 : puis
 
 - [x] A8 : « Voir autrement » sur les 79 leçons (13/11 : lot 3, 60 leçons A, B, D, G, J, K, L, P, 547 explications, 116 figures ; bloquantes avant relecture A 8,4 %, B 2,5 %, DJ 2,7 %, G1 2,7 %, G2 2,6 %, KL 2,9 %, P 1,1 % ; étiquette méthode sur 629 exercices et 261 défis, 3,1 % et 4,7 % fausses avant relecture ; en tout 719 explications sur les 79 cartes, 756 exercices et 361 défis étiquetés)
-- [ ] A11 : un devoir blanc par chapitre (barème, corrigé)
+- [x] A11 : un devoir blanc par chapitre (barème, corrigé) (13/11 : 29 devoirs, 6e à 3e, petits chapitres regroupés ; bloquants avant relecture de 0 à 4,1 %, sauf 5e_a 10,2 % ; page « Devoirs blancs » et raccourci du Cartable ; en ligne après le collage de 0046)
 - [ ] A12 : banque d'exercices tirés des annales 2018 à 2026
 - [ ] Go : « Cherche d'abord » avant la leçon, séances mélangées
 - [ ] A10 : primaire
