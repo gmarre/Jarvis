@@ -54,7 +54,7 @@ test('eleve : le cartable, du domaine au chapitre et ses quatre onglets', async 
   // Le chapitre s'ouvre sur Exercices : une ligne par notion.
   await expect(page.getByRole('tab', { name: 'Exercices' })).toHaveAttribute('aria-selected', 'true')
   await expect(page.getByText("Inverse d'un nombre").first()).toBeVisible()
-  await expect(page.getByRole('img', { name: /sur 6 faits/ }).first()).toBeVisible()
+  await expect(page.getByRole('img', { name: /sur 12 faits/ }).first()).toBeVisible()
 
   // Lecon : les cartes de la lecon (R2), la carte mentale au bouton et la fiche a imprimer ;
   await page.getByRole('tab', { name: 'Leçon' }).click()

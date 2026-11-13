@@ -24,6 +24,7 @@ import {
   type OngletChapitre,
   type TypeResultat,
 } from '@/lib/cartable'
+import { devoirsParClasse, sujetsDesAnnales } from '@/lib/annales'
 import { cn } from '@/lib/cn'
 import { construireIndex, rechercher } from '@/lib/recherche'
 import { AppShell, PageBody } from '@/components/layout/AppShell'
@@ -117,7 +118,7 @@ function RaccourciAnnales() {
     let annule = false
     repository
       .getSujets()
-      .then((s) => !annule && setNb(s.length))
+      .then((s) => !annule && setNb(sujetsDesAnnales(s).length))
       .catch(() => undefined)
     return () => {
       annule = true
@@ -133,6 +134,43 @@ function RaccourciAnnales() {
         <span className="text-[15px] font-semibold">Annales du brevet</span>
         <span className="text-[14px] text-ink-subtle">
           {nb} sujet{nb > 1 ? 's' : ''} complet{nb > 1 ? 's' : ''}, corrigé{nb > 1 ? 's' : ''} par Racine
+        </span>
+      </span>
+      <IconChevronRight size={16} className="shrink-0 text-ink-subtle" />
+    </Link>
+  )
+}
+
+/**
+ * Devoirs blancs (A11) : un raccourci des la 6e, seulement s'il y a un devoir
+ * de la classe de l'eleve ou d'avant (jamais de lien vers une page vide).
+ */
+function RaccourciDevoirs() {
+  const { session } = useAuthenticatedSession()
+  const classe = session.profile.niveau_scolaire
+  const concerne = !!classe && levelRank(classe) >= levelRank('6e')
+  const [nb, setNb] = useState(0)
+  useEffect(() => {
+    if (!concerne) return
+    let annule = false
+    repository
+      .getSujets()
+      .then((s) => !annule && setNb(devoirsParClasse(s, classe).reduce((n, g) => n + g.devoirs.length, 0)))
+      .catch(() => undefined)
+    return () => {
+      annule = true
+    }
+  }, [concerne, classe])
+  if (!concerne || nb === 0) return null
+  return (
+    <Link
+      to="/devoirs-blancs"
+      className="flex min-h-[52px] items-center justify-between gap-3 rounded-panel border border-line bg-surface px-3.5 py-3 text-ink transition hover:shadow-card"
+    >
+      <span className="flex flex-col">
+        <span className="text-[15px] font-semibold">Devoirs blancs</span>
+        <span className="text-[14px] text-ink-subtle">
+          {nb} devoir{nb > 1 ? 's' : ''} sur 20, un par chapitre, corrigé{nb > 1 ? 's' : ''} par Racine
         </span>
       </span>
       <IconChevronRight size={16} className="shrink-0 text-ink-subtle" />
@@ -278,6 +316,7 @@ function Accueil() {
         Chercher une leçon, un exercice…
       </Link>
       {controle && <RaccourciControle controle={controle} />}
+      <RaccourciDevoirs />
       <RaccourciAnnales />
       <h2 className="mt-1 text-[14px] font-bold text-ink-soft">Tous les domaines</h2>
       <ul className="flex flex-col gap-2.5">
@@ -514,6 +553,7 @@ function CartableOrdinateur({ vue, domaine, mindmap }: { vue: VueCartable; domai
             autoFocus={vue === 'recherche'}
           />
           {controle && <RaccourciControle controle={controle} />}
+          <RaccourciDevoirs />
           <RaccourciAnnales />
           <ul className="flex flex-col gap-1.5">
             {domaines.map((d) => {

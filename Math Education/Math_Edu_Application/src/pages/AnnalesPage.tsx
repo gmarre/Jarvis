@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react'
 
 import { repository, RepositoryError } from '@/data'
-import { formatDateShort } from '@/lib/format'
-import { EXAMENS, duree, origineDuSujet } from '@/lib/annales'
+import { EXAMENS, sujetsDesAnnales } from '@/lib/annales'
 import type { SujetAttempt, SujetResume } from '@/lib/sujet'
+import { CarteDuSujet } from '@/components/annales/CarteDuSujet'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
-import { Badge } from '@/components/ui/Badge'
-import { ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { EmptyState, LoadingScreen, Notice } from '@/components/ui/Misc'
 
@@ -23,7 +21,8 @@ export default function AnnalesPage() {
   useEffect(() => {
     Promise.all([repository.getSujets(), repository.getMesPassagesSujets()])
       .then(([s, p]) => {
-        setSujets(s)
+        // Les devoirs blancs (A11) ont leur page : /devoirs-blancs.
+        setSujets(sujetsDesAnnales(s))
         setPassages(p)
       })
       .catch((cause) => {
@@ -58,32 +57,9 @@ export default function AnnalesPage() {
             <h2 className="font-display text-[20px] font-medium text-ink">{EXAMENS[examen]}</h2>
             {sujets
               .filter((s) => s.examen === examen)
-              .map((s) => {
-                const derniers = passages.filter((p) => p.sujet_id === s.id)
-                const epreuve = derniers.find((p) => p.mode === 'epreuve')
-                return (
-                  <Card key={s.id} className="flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                      <span className="text-[16px] font-semibold text-ink">{s.titre}</span>
-                      <span className="text-[14px] text-ink-subtle">{origineDuSujet(s)}</span>
-                      <span className="flex flex-wrap gap-2">
-                        <Badge>{duree(s.duree_min)}</Badge>
-                        <Badge>{s.calculatrice ? 'Calculatrice permise' : 'Sans calculatrice'}</Badge>
-                        <Badge>{s.total_points} points</Badge>
-                        {epreuve && (
-                          <Badge tone="mastered">
-                            Fait le {formatDateShort(epreuve.created_at)} : {epreuve.points_corriges} sur {epreuve.total_corriges}
-                          </Badge>
-                        )}
-                        {!epreuve && derniers.length > 0 && <Badge tone="progress">Commencé en mode guidé</Badge>}
-                      </span>
-                    </div>
-                    <ButtonLink to={`/sujet/${s.id}`} size="sm">
-                      Ouvrir
-                    </ButtonLink>
-                  </Card>
-                )
-              })}
+              .map((s) => (
+                <CarteDuSujet key={s.id} sujet={s} passages={passages} />
+              ))}
           </section>
         ))}
       </PageBody>

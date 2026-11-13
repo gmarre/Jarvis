@@ -22,6 +22,7 @@ import WorkspacePage from '@/pages/WorkspacePage'
 // trafic sera mobile, le premier chargement doit rester leger.
 const GoPage = lazy(() => import('@/pages/GoPage'))
 const AnnalesPage = lazy(() => import('@/pages/AnnalesPage'))
+const DevoirsPage = lazy(() => import('@/pages/DevoirsPage'))
 const SujetPage = lazy(() => import('@/pages/SujetPage'))
 const RythmePage = lazy(() => import('@/pages/RythmePage'))
 const TestControlePage = lazy(() => import('@/pages/TestControlePage'))
@@ -294,6 +295,15 @@ export default function App() {
           element={
             <RequireAuth roles={ELEVE}>
               <AnnalesPage />
+            </RequireAuth>
+          }
+        />
+        {/* Devoirs blancs (A11) : un par chapitre du college, corriges comme un sujet. */}
+        <Route
+          path="/devoirs-blancs"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <DevoirsPage />
             </RequireAuth>
           }
         />

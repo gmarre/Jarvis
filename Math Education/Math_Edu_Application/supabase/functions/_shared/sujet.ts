@@ -160,7 +160,8 @@ export function phraseDeLaNote(corriges: { points: number; total: number }, auto
 
 export interface SujetResume {
   id: string
-  examen: 'dnb' | 'eam' | 'bac'
+  /** 'devoir' : devoir blanc d'un chapitre du college (A11, migration 0046), chapitre dans `serie`. */
+  examen: 'dnb' | 'eam' | 'bac' | 'devoir'
   serie: string | null
   nature: 'officiel' | 'type'
   school_level: string

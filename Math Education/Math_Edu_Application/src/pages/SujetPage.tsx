@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 
 import { repository, RepositoryError } from '@/data'
 import { getSkill } from '@/content'
-import { chrono, duree, libellePartie, origineDuSujet } from '@/lib/annales'
+import { chrono, duree, libellePartie, libellesDesModes, origineDuSujet, retourDe } from '@/lib/annales'
 import { cn } from '@/lib/cn'
 import type { Correction } from '@/lib/exercise'
 import { etapesDansLOrdre } from '@/lib/revue'
@@ -111,7 +111,9 @@ function Sujet({ sujet }: { sujet: SujetPublic }) {
   /** Debut de la partie en cours (format 2027 : automatismes, puis problemes). */
   const debutPartie = useRef(Date.now())
   const [maintenant, setMaintenant] = useState(Date.now())
-  const quitter = () => navigate('/annales', { replace: true })
+  const retour = retourDe(sujet)
+  const modes = libellesDesModes(sujet)
+  const quitter = () => navigate(retour.to, { replace: true })
   // Rien n'est enregistre avant la copie rendue : le bouton ne dit pas le contraire.
   const libelleQuitter = etat.phase === 'corrige' ? 'Quitter : ta copie est enregistrée' : 'Quitter : ta copie n’est pas encore rendue'
   const repli = sujet.exercices.flatMap((ex) => ex.questions.flatMap((q) => q.skill_ids))[0] ?? ''
@@ -198,7 +200,7 @@ function Sujet({ sujet }: { sujet: SujetPublic }) {
               }}
               className="flex flex-col gap-1.5 rounded-card border border-accent-200 bg-accent-50 p-5 text-left hover:border-accent"
             >
-              <span className="text-[16px] font-semibold text-accent-700">Comme le jour de l’examen</span>
+              <span className="text-[16px] font-semibold text-accent-700">{modes.epreuve}</span>
               <span className="text-[14px] leading-relaxed text-ink-muted">
                 Tout le sujet et un chronomètre de {duree(sujet.duree_min)}. Tu composes sur papier, puis tu saisis tes
                 résultats.
@@ -214,7 +216,7 @@ function Sujet({ sujet }: { sujet: SujetPublic }) {
             >
               <span className="text-[16px] font-semibold text-ink">Exercice par exercice</span>
               <span className="text-[14px] leading-relaxed text-ink-muted">
-                Corrigé après chaque exercice, avec les étapes pour te guider. Plus facile que l’examen.
+                {modes.guide}
               </span>
             </button>
           </div>
@@ -360,13 +362,13 @@ function Sujet({ sujet }: { sujet: SujetPublic }) {
                 Exercice suivant : {suivant.titre}
               </Button>
             ) : (
-              <ButtonLink to="/annales" size="lg">
+              <ButtonLink to={retour.to} size="lg">
                 Tous les exercices sont faits
               </ButtonLink>
             )
           ) : (
-            <ButtonLink to="/annales" size="lg">
-              Retour aux annales
+            <ButtonLink to={retour.to} size="lg">
+              {retour.libelle}
             </ButtonLink>
           )
         }
