@@ -35,7 +35,7 @@ Petites dettes : `figures.py` mesure 340 px pour un programme `scratch` sans mar
 ## 4. À faire par Gauthier
 
 1. (Fait : application installée.)
-2. **Coller `Math_Edu_Application/supabase/migrations/0047_variantes_sujets.sql` seule** dans le SQL Editor (une colonne `composition` sur `sujet_attempts`), puis le dire à Claude, qui déploie `rendre-sujet` v3. (0046 faite le 13/11.)
+2. (Fait le 13/11 : 0046 et 0047 collées et vérifiées.)
 3. Créer le mot de passe de son compte Google dans Profil (ordinateur), pour se connecter au téléphone.
 4. Essais de `TESTS_MANUELS.md` : n° 41 à 46 (en attente), **47** (Voir autrement), **48** (14 sujets d'examen), **49** (10 exercices tirés par lot, 3e et 6e).
 5. Facultatif : géométrie « pas en vraie grandeur » plutôt qu'à l'échelle ? (arbitrage du CP du 11/11, à revoir s'il le souhaite).

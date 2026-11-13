@@ -275,4 +275,6 @@
 
 - 13/11/2026 (CP), A12 domaine Q fusionné : 11 compétences, 132 exercices (bloquants avant relecture : pilote 5,6 %, B 0 %, C 4,2 %, D 2,8 %), 3 cartes mentales (9,5 % de lignes bloquantes avant relecture, au-dessus du seuil : des exemples reprenaient la forme du test de leur compétence ; copie relue fusionnée, leçon ajoutée à `modeles_agents/consigne_cartes_etape10.md`). B045 prérequis de Q007 et Q008. Cartes défi et super exercices du domaine Q : plus tard.
 
+- 13/11/2026 (Gauthier), ordre de la suite d'A12 : d'abord les versions des sujets 2027 (D5 : 3 versions de plus de chaque sujet n° 03 à 10, pilote sur n° 03), puis la banque d'exercices tirés des annales 2018 à 2026. 0047 collée le même jour.
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
