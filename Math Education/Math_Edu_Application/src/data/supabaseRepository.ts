@@ -698,14 +698,19 @@ export const supabaseRepository: DataRepository = {
       if (['42P01', 'PGRST205'].includes(error.code)) return []
       throw erreur('Lecture des passages de sujets', error)
     }
-    return (data ?? []) as SujetAttempt[]
+    // Avant 0047, pas de colonne composition : un passage est alors un sujet servi tel quel.
+    return ((data ?? []) as SujetAttempt[]).map((p) => ({ ...p, composition: p.composition ?? null }))
   },
 
-  async rendreSujet(sujetId, mode, exercice, reponses, dureeS) {
+  async rendreSujet(sujetId, mode, exercice, reponses, dureeS, composition) {
     return appelerCorrection<SujetRendu>('rendre-sujet', {
       sujet_id: sujetId,
       mode,
       ...(exercice ? { exercice } : {}),
+      // Seulement pour un sujet assemble. Attention : `rendre-sujet` v2 ignore
+      // ce champ et corrigerait sur la base ; v3 doit etre en ligne (apres
+      // 0047) avant qu'une version `?v=` soit servie.
+      ...(composition ? { composition } : {}),
       reponses,
       duree_s: dureeS,
     })

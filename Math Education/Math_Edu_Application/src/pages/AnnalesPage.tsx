@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { repository, RepositoryError } from '@/data'
-import { EXAMENS, sujetsDesAnnales } from '@/lib/annales'
+import { EXAMENS, modeles, sujetsDesAnnales } from '@/lib/annales'
 import type { SujetAttempt, SujetResume } from '@/lib/sujet'
 import { CarteDuSujet } from '@/components/annales/CarteDuSujet'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
@@ -12,6 +12,8 @@ import { EmptyState, LoadingScreen, Notice } from '@/components/ui/Misc'
 // `pilotage/PLAN_CONTENU.md`) : les sujets du brevet, puis de l'epreuve
 // anticipee et du bac. Un sujet « type » est ecrit par Racine d'apres un sujet
 // officiel ; un sujet officiel n'apparait qu'avec l'accord ecrit du ministere.
+// Les sujets freres (meme examen, meme `inspire_de`, decision D5) forment un
+// modele : une seule carte, qui ouvre le premier ou un sujet assemble.
 
 export default function AnnalesPage() {
   const [sujets, setSujets] = useState<SujetResume[] | null>(null)
@@ -55,11 +57,9 @@ export default function AnnalesPage() {
         {examens.map((examen) => (
           <section key={examen} aria-label={EXAMENS[examen]} className="mb-8 flex flex-col gap-3">
             <h2 className="font-display text-[20px] font-medium text-ink">{EXAMENS[examen]}</h2>
-            {sujets
-              .filter((s) => s.examen === examen)
-              .map((s) => (
-                <CarteDuSujet key={s.id} sujet={s} passages={passages} />
-              ))}
+            {modeles(sujets.filter((s) => s.examen === examen)).map((m) => (
+              <CarteDuSujet key={m.base.id} sujet={m.base} versions={m.versions} passages={passages} />
+            ))}
           </section>
         ))}
       </PageBody>

@@ -1,21 +1,39 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 
 import { repository, RepositoryError } from '@/data'
 import { getSkill } from '@/content'
-import { chrono, duree, libellePartie, libellesDesModes, origineDuSujet, retourDe } from '@/lib/annales'
+import {
+  chrono,
+  duree,
+  libellePartie,
+  libellesDesModes,
+  lireVersion,
+  modeles,
+  origineDuSujet,
+  retourDe,
+  tirerVersion,
+  titreDeLaVersion,
+  versionDeBase,
+} from '@/lib/annales'
 import { cn } from '@/lib/cn'
 import type { Correction } from '@/lib/exercise'
 import { etapesDansLOrdre } from '@/lib/revue'
 import {
+  assemblerSujet,
   cleCritere,
+  cleDuModele,
+  ErreurAssemblage,
   phraseDeLaNote,
+  sourceDeLExercice,
   type CleQuestion,
+  type Composition,
   type EtapePublique,
   type ExercicePublic,
   type SujetAttempt,
   type SujetPublic,
   type SujetRendu,
+  type SujetResume,
 } from '@/lib/sujet'
 import type { PublicExercise } from '@/types/content'
 import { AnswerInput } from '@/components/exercise/AnswerInput'
@@ -38,6 +56,13 @@ import { IconCheck, IconClose } from '@/components/ui/icons'
 //     face au corrige pour ce que Racine ne corrige pas seul, puis le bilan.
 // La note dit toujours a part ce qui est corrige et ce qui est auto-evalue, et
 // que la redaction n'est pas notee. Un sujet ne change aucun niveau.
+//
+// Sujets assembles (decision D5) : `?v=3142231` prend chaque exercice dans un
+// sujet frere (un chiffre par exercice, rang du frere trie par identifiant).
+// La version tient dans l'adresse, pour qu'un rechargement rouvre le meme
+// sujet. Sans `v`, ou avec un `v` qui ne convient pas, le sujet est servi tel
+// quel. En epreuve, la copie part avec sa composition ; en mode guide, chaque
+// exercice est rendu au frere d'ou il vient.
 
 type Etat =
   | { phase: 'accueil' }
@@ -71,23 +96,74 @@ function reponseLisible(e: EtapePublique, reponse: string): string {
   return reponse
 }
 
+interface SujetCharge {
+  /** Le sujet servi : la base, ou le sujet assemble (exercices des sources). */
+  sujet: SujetPublic
+  /** Les freres du modele, tries par identifiant (la base seule sans modele). */
+  versions: SujetResume[]
+  /** La version lue dans l'adresse, si elle convient. */
+  version: string | null
+  composition: Composition | null
+}
+
+/** La base, ses freres et, si `v` convient, le sujet assemble. */
+async function chargerSujet(sujetId: string, v: string | null): Promise<SujetCharge | null> {
+  const [base, tous] = await Promise.all([
+    repository.getSujet(sujetId),
+    // Sans la liste, pas de version : on ne la reclame que si l'adresse en donne une.
+    repository.getSujets().catch((cause: unknown) => {
+      if (v) throw cause
+      return [] as SujetResume[]
+    }),
+  ])
+  if (!base) return null
+  const freres = tous.filter((s) => s.id !== base.id && cleDuModele(s) === cleDuModele(base))
+  const versions = modeles<SujetResume>([base, ...freres])[0].versions
+  const rangs = lireVersion(v, base.exercices.length, versions.length)
+  if (!v || !rangs) return { sujet: base, versions, version: null, composition: null }
+
+  const composition: Composition = Object.fromEntries(base.exercices.map((ex, i) => [ex.key, versions[rangs[i]].id]))
+  const ids = [...new Set(Object.values(composition))].filter((id) => id !== base.id)
+  const sources = await Promise.all(ids.map((id) => repository.getSujet(id)))
+  if (sources.some((s) => !s)) throw new RepositoryError('Une version de ce sujet n’existe plus.', undefined, true)
+  try {
+    const assemble = assemblerSujet(base, sources as SujetPublic[], composition)
+    return { sujet: { ...assemble, titre: titreDeLaVersion(base, v) }, versions, version: v, composition }
+  } catch (cause) {
+    if (cause instanceof ErreurAssemblage) throw new RepositoryError('Cette version du sujet ne peut pas être assemblée.', undefined, true)
+    throw cause
+  }
+}
+
 export default function SujetPage() {
   const { sujetId = '' } = useParams()
-  const [sujet, setSujet] = useState<SujetPublic | null | undefined>(undefined)
+  const [params] = useSearchParams()
+  const v = params.get('v')
+  const [charge, setCharge] = useState<SujetCharge | null | undefined>(undefined)
   const [erreur, setErreur] = useState<string | null>(null)
 
   useEffect(() => {
-    repository
-      .getSujet(sujetId)
-      .then(setSujet)
+    // Une autre version du meme sujet change seulement `v` : on recharge, et
+    // on ignore une reponse arrivee apres le changement.
+    let actif = true
+    setCharge(undefined)
+    setErreur(null)
+    chargerSujet(sujetId, v)
+      .then((r) => {
+        if (actif) setCharge(r)
+      })
       .catch((cause) => {
-        setSujet(null)
+        if (!actif) return
+        setCharge(null)
         setErreur(cause instanceof RepositoryError ? cause.message : 'Le sujet n’a pas pu être lu.')
       })
-  }, [sujetId])
+    return () => {
+      actif = false
+    }
+  }, [sujetId, v])
 
-  if (sujet === undefined) return <LoadingScreen label="Lecture du sujet…" />
-  if (!sujet) {
+  if (charge === undefined) return <LoadingScreen label="Lecture du sujet…" />
+  if (!charge) {
     return (
       <FocusFrame title="Annales" onQuit={() => history.back()}>
         <Notice tone="progress">{erreur ?? 'Ce sujet n’existe pas, ou plus.'}</Notice>
@@ -97,10 +173,10 @@ export default function SujetPage() {
       </FocusFrame>
     )
   }
-  return <Sujet sujet={sujet} />
+  return <Sujet key={`${charge.sujet.id}?${charge.version ?? ''}`} {...charge} />
 }
 
-function Sujet({ sujet }: { sujet: SujetPublic }) {
+function Sujet({ sujet, versions, version, composition }: SujetCharge) {
   const navigate = useNavigate()
   const [etat, setEtat] = useState<Etat>({ phase: 'accueil' })
   const [reponses, setReponses] = useState<Record<string, string>>({})
@@ -114,6 +190,18 @@ function Sujet({ sujet }: { sujet: SujetPublic }) {
   const retour = retourDe(sujet)
   const modes = libellesDesModes(sujet)
   const quitter = () => navigate(retour.to, { replace: true })
+  const nbEx = sujet.exercices.length
+  // Jamais de bouton inerte : un autre sujet du modele demande au moins deux freres.
+  const autreSujet =
+    versions.length >= 2 ? (
+      <Button
+        size="lg"
+        variant="secondary"
+        onClick={() => navigate(`/sujet/${sujet.id}?v=${tirerVersion(nbEx, versions.length, version ?? versionDeBase(nbEx))}`)}
+      >
+        Un autre sujet du même modèle
+      </Button>
+    ) : null
   // Rien n'est enregistre avant la copie rendue : le bouton ne dit pas le contraire.
   const libelleQuitter = etat.phase === 'corrige' ? 'Quitter : ta copie est enregistrée' : 'Quitter : ta copie n’est pas encore rendue'
   const repli = sujet.exercices.flatMap((ex) => ex.questions.flatMap((q) => q.skill_ids))[0] ?? ''
@@ -140,12 +228,15 @@ function Sujet({ sujet }: { sujet: SujetPublic }) {
       const etapes = sujet.exercices
         .filter((ex) => !exercice || ex.key === exercice)
         .flatMap((ex) => ex.questions.flatMap((q) => q.etapes))
+      // En epreuve, la base et sa composition ; en mode guide, le frere d'ou
+      // vient l'exercice (ses cles corrigent ses etapes).
       const rendu = await repository.rendreSujet(
-        sujet.id,
+        exercice ? sourceDeLExercice(sujet.id, composition, exercice) : sujet.id,
         exercice ? 'guide' : 'epreuve',
         exercice,
         Object.fromEntries(etapes.map((e) => [e.key, reponses[e.key] ?? ''])),
         Math.round((Date.now() - debut.current) / 1000),
+        exercice ? null : composition,
       )
       if (exercice) setFaits((f) => new Set(f).add(exercice))
       setEtat({ phase: 'corrige', rendu, exercice })
@@ -362,14 +453,20 @@ function Sujet({ sujet }: { sujet: SujetPublic }) {
                 Exercice suivant : {suivant.titre}
               </Button>
             ) : (
-              <ButtonLink to={retour.to} size="lg">
-                Tous les exercices sont faits
-              </ButtonLink>
+              <>
+                {autreSujet}
+                <ButtonLink to={retour.to} size="lg">
+                  Tous les exercices sont faits
+                </ButtonLink>
+              </>
             )
           ) : (
-            <ButtonLink to={retour.to} size="lg">
-              {retour.libelle}
-            </ButtonLink>
+            <>
+              {autreSujet}
+              <ButtonLink to={retour.to} size="lg">
+                {retour.libelle}
+              </ButtonLink>
+            </>
           )
         }
       />
@@ -544,7 +641,7 @@ function Corrige({
         </Card>
       )}
 
-      <div className="flex justify-end">{suite}</div>
+      <div className="flex flex-wrap justify-end gap-3">{suite}</div>
     </div>
   )
 }

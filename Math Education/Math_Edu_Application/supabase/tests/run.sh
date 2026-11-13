@@ -72,7 +72,7 @@ done
 
 # Les tests attendent certains refus : ce sont eux qui prouvent que les gardes
 # fonctionnent. Tout autre ERROR est un vrai probleme.
-REFUS_ATTENDUS='Creneau complet|content_sujets_devoir_chapitre|violates row-level security|ne se modifie pas depuis le client|se confirme par le lien|duplicate key value|permission denied for function publier_contenu|Publication reservee au serveur|invalide_avec_commentaire|accord du parent|profiles_chemins_choisis_format|skill_progress_niveau_borne|flashcard_progress_box_check|super_attempts_score_borne|profiles_rythme_jours_borne|profiles_jours_travail_valides|rappels_heure_plage|permission denied for table rappels|course_offers_valides|permission denied for table seances_visio|Professeur inconnu|permission denied for table messages_suivi|progression ecrite par le serveur|competences non reussies pendant le test|positionnement reserve aux eleves|se repasse 24 h|fige l adresse du parent|Compte bloque : le parent a refuse|refus du consentement ne se modifie pas|permission denied for function supprimer_comptes_refuses|controles_prevus_(chapitres|competences)_valides|profiles_(theme|tableau)_valide|Reserve aux professeurs verifies|Seul un professeur verifie propose un suivi|Seul un eleve demande un suivi|Eleve introuvable|refuse il y a moins de 30 jours|Dix propositions par jour au plus|Demande introuvable|teachers_photo_chemin_format|teachers_photo_attente_format|Cours deja commence|La classe d.un mineur se modifie avec l.accord du parent|positionnement : aucun test en cours|positionnement : aucune reponse dans ce test|positionnement : test commence il y a plus de 7 jours|Seance fermee|Seance reservee a son professeur|Element de seance inconnu|permission denied for table (seances_direct|seance_reponses)|permission denied for table (exercise_attempts|super_attempts|placement_results|placement_reponses|skill_progress)'
+REFUS_ATTENDUS='Creneau complet|content_sujets_devoir_chapitre|violates row-level security|ne se modifie pas depuis le client|se confirme par le lien|duplicate key value|permission denied for function publier_contenu|Publication reservee au serveur|invalide_avec_commentaire|accord du parent|profiles_chemins_choisis_format|skill_progress_niveau_borne|flashcard_progress_box_check|super_attempts_score_borne|profiles_rythme_jours_borne|profiles_jours_travail_valides|rappels_heure_plage|permission denied for table rappels|course_offers_valides|permission denied for table seances_visio|Professeur inconnu|permission denied for table messages_suivi|progression ecrite par le serveur|competences non reussies pendant le test|positionnement reserve aux eleves|se repasse 24 h|fige l adresse du parent|Compte bloque : le parent a refuse|refus du consentement ne se modifie pas|permission denied for function supprimer_comptes_refuses|controles_prevus_(chapitres|competences)_valides|profiles_(theme|tableau)_valide|Reserve aux professeurs verifies|Seul un professeur verifie propose un suivi|Seul un eleve demande un suivi|Eleve introuvable|refuse il y a moins de 30 jours|Dix propositions par jour au plus|Demande introuvable|teachers_photo_chemin_format|teachers_photo_attente_format|Cours deja commence|La classe d.un mineur se modifie avec l.accord du parent|positionnement : aucun test en cours|positionnement : aucune reponse dans ce test|positionnement : test commence il y a plus de 7 jours|Seance fermee|Seance reservee a son professeur|Element de seance inconnu|permission denied for table (seances_direct|seance_reponses)|permission denied for table (exercise_attempts|super_attempts|placement_results|placement_reponses|skill_progress)|Contrôle introuvable, ou pas encore passé|controles_prevus_(ressenti_valide|note_valide|test_resultat_borne)|content_exercises_type_check|profiles_(voie_lycee_valide|serie_techno_valide|options_maths_valides)|teachers_ville_valide|sujet_attempts_(mode_exercice|corriges_borne|composition_valide)|permission denied for table (content_sujet_keys|sujet_attempts)'
 
 verifier() {
   local titre="$1" fichier="$2"
@@ -143,6 +143,15 @@ verifier "Nom affiche d un professeur" 22_nom_professeur.sql
 verifier "Controles prevus" 23_controles_prevus.sql
 verifier "Theme et tableau" 24_theme_et_tableau.sql
 verifier "Mise en relation" 25_mise_en_relation.sql
+verifier "Test du controle et ressenti" 26_controle_test_ressenti.sql
+verifier "Exercice a remettre dans l ordre" 27_exercice_ordre.sql
+verifier "Voie et maths du lycee" 28_parcours_lycee.sql
+verifier "Ville du professeur" 29_ville_professeur.sql
+verifier "Maitrise revue (R4)" 30_maitrise_r4.sql
+verifier "Voir autrement (A7)" 31_voir_autrement.sql
+verifier "Sujets d examen (A12)" 32_sujets_examen.sql
+verifier "Devoirs blancs et domaine Q (A11, A12)" 33_devoirs_domaine_q.sql
+verifier "Sujets assembles (D5)" 34_variantes_sujets.sql
 
 echo
 if [ "$echec" -ne 0 ]; then

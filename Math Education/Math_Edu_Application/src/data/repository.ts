@@ -20,7 +20,7 @@ import type { DefiProgressMap } from '@/lib/defis'
 import type { Correction } from '@/lib/exercise'
 import type { IssueControle } from '@/lib/maitrise'
 import type { SuperExercise } from '@/types/content'
-import type { SujetAttempt, SujetPublic, SujetRendu, SujetResume } from '@/lib/sujet'
+import type { Composition, SujetAttempt, SujetPublic, SujetRendu, SujetResume } from '@/lib/sujet'
 import type {
   AvailabilitySlot,
   Booking,
@@ -229,6 +229,9 @@ export interface DataRepository {
   /**
    * Copie rendue : le serveur corrige chaque etape, compte les points et
    * renvoie corriges et grilles. Un sujet ne change aucun niveau.
+   * `composition` (mode epreuve, decision D5) : sujet assemble, exercice ->
+   * sujet frere d'ou il vient ; `sujetId` est alors la base. En mode guide,
+   * `sujetId` est directement le frere de l'exercice.
    */
   rendreSujet(
     sujetId: string,
@@ -236,6 +239,7 @@ export interface DataRepository {
     exercice: string | null,
     reponses: Record<string, string>,
     dureeS: number,
+    composition?: Composition | null,
   ): Promise<SujetRendu>
   /** Auto-evaluation face au corrige, une seule fois par passage. */
   autoEvaluerSujet(passageId: string, coches: Record<string, boolean>): Promise<SujetAttempt>

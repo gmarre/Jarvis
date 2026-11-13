@@ -198,6 +198,12 @@ export interface SujetAttempt {
   bilan: BilanCompetence[]
   duree_s: number
   created_at: string
+  /**
+   * Sujet assemble (decision D5, migration 0047) : exercice -> sujet frere
+   * d'ou il vient, en mode epreuve. Null pour un sujet servi tel quel (et
+   * absent avant 0047).
+   */
+  composition: Composition | null
 }
 
 export interface SujetRendu {
@@ -260,4 +266,127 @@ export function versSujetPublic(s: SujetComplet): SujetPublic {
 /** Corriges et grilles d'un sujet complet (demonstration). */
 export function clesDesQuestions(s: SujetComplet): CleQuestion[] {
   return s.exercices.flatMap((ex) => ex.questions.map((q) => ({ exercice: ex.key, key: q.key, corrige: q.corrige, grille: q.grille })))
+}
+
+// --- Modeles et sujets assembles (decision D5) ------------------------------------
+//
+// Un modele est l'ensemble des sujets freres : meme examen (jamais un devoir
+// blanc), nature « type », meme `inspire_de`. Les freres ont les memes
+// exercices, questions et etapes (memes cles, memes points : controle par
+// scripts/controle_sujets.py), seuls les nombres et les situations changent.
+// Un sujet assemble prend chaque exercice dans un frere : l'eleve qui refait
+// le sujet de 2018 tombe sur un sujet neuf, que `rendre-sujet` corrige etape
+// par etape avec les cles du frere d'ou vient l'etape.
+
+/** Exercice (cle) -> identifiant du sujet frere d'ou il est pris. */
+export type Composition = Record<string, string>
+
+type SujetDeModele = Pick<SujetResume, 'id' | 'examen' | 'nature' | 'inspire_de'>
+
+/** Cle du modele d'un sujet ; un sujet sans frere possible est son propre modele. */
+export function cleDuModele(s: SujetDeModele): string {
+  if (s.examen === 'devoir' || s.nature !== 'type' || !s.inspire_de) return `seul:${s.id}`
+  return `${s.examen}:${s.inspire_de}`
+}
+
+export function memeModele(a: SujetDeModele, b: SujetDeModele): boolean {
+  return a.id === b.id || cleDuModele(a) === cleDuModele(b)
+}
+
+/** Refus d'assemblage : la fonction le rend en 400, l'application en message. */
+export class ErreurAssemblage extends Error {}
+
+interface ExerciceAssemblable {
+  key: string
+  points: number
+  partie?: string | null
+  questions: { key: string; points: number; etapes: { key: string; points: number }[] }[]
+}
+
+/** Ce qui doit etre identique entre l'exercice de la base et celui de sa source. */
+function empreinte(ex: ExerciceAssemblable): string {
+  return JSON.stringify([
+    ex.points,
+    ex.partie ?? null,
+    ex.questions.map((q) => [q.key, q.points, q.etapes.map((e) => [e.key, e.points])]),
+  ])
+}
+
+/**
+ * Le sujet assemble : les exercices dans l'ordre de la base, chacun pris dans
+ * la source que la composition lui donne. La base peut etre l'une des
+ * sources. Refuse une source d'un autre modele ou absente, un exercice sans
+ * source, une cle inconnue, et un exercice dont les questions, les etapes ou
+ * les points different de ceux de la base. Le total est recompte sur les
+ * exercices servis.
+ */
+export function assemblerSujet<S extends SujetDeModele & { total_points: number; exercices: ExerciceAssemblable[] }>(
+  base: S,
+  sources: S[],
+  composition: Composition,
+): S {
+  const parId = new Map<string, S>([[base.id, base], ...sources.map((s) => [s.id, s] as [string, S])])
+  const cles = new Set(base.exercices.map((ex) => ex.key))
+  for (const cle of Object.keys(composition)) {
+    if (!cles.has(cle)) throw new ErreurAssemblage(`Exercice inconnu dans la composition : ${cle}`)
+  }
+  const exercices = base.exercices.map((exBase) => {
+    const id = composition[exBase.key]
+    if (typeof id !== 'string') throw new ErreurAssemblage(`Exercice ${exBase.key} sans source`)
+    const source = parId.get(id)
+    if (!source) throw new ErreurAssemblage(`Source introuvable : ${id}`)
+    if (!memeModele(base, source)) throw new ErreurAssemblage(`${id} n'est pas du même modèle que ${base.id}`)
+    const ex = source.exercices.find((x) => x.key === exBase.key)
+    if (!ex) throw new ErreurAssemblage(`${id} n'a pas d'exercice ${exBase.key}`)
+    if (empreinte(ex) !== empreinte(exBase)) {
+      throw new ErreurAssemblage(`L'exercice ${exBase.key} de ${id} n'a pas les questions ou les points de ${base.id}`)
+    }
+    return ex
+  })
+  return { ...base, exercices, total_points: exercices.reduce((n, ex) => n + ex.points, 0) }
+}
+
+/** Le sujet d'ou vient un exercice : sa source, ou la base sans composition. */
+export function sourceDeLExercice(baseId: string, composition: Composition | null | undefined, exercice: string): string {
+  return composition?.[exercice] ?? baseId
+}
+
+/**
+ * Corriges et grilles d'un sujet assemble : pour chaque exercice, les
+ * questions de sa source. `cles` est indexe par identifiant de sujet.
+ */
+export function questionsAssemblees(
+  baseId: string,
+  composition: Composition | null | undefined,
+  cles: Record<string, { questions: CleQuestion[] } | undefined>,
+  exercices: string[],
+): CleQuestion[] {
+  return exercices.flatMap((ex) => {
+    const id = sourceDeLExercice(baseId, composition, ex)
+    const c = cles[id]
+    if (!c) throw new ErreurAssemblage(`Clés introuvables pour ${id}`)
+    return c.questions.filter((q) => q.exercice === ex)
+  })
+}
+
+/**
+ * Cles des etapes d'un sujet assemble : chaque etape servie prend la cle de
+ * la source de son exercice (les freres partagent leurs cles d'etape, pas
+ * leurs reponses). Une etape sans cle est un refus, jamais une etape comptee
+ * fausse en silence.
+ */
+export function etapesAssemblees<K extends { key: string }>(
+  baseId: string,
+  composition: Composition | null | undefined,
+  cles: Record<string, { etapes: K[] } | undefined>,
+  etapes: EtapeSituee[],
+): Map<string, K> {
+  const out = new Map<string, K>()
+  for (const { etape, exercice } of etapes) {
+    const id = sourceDeLExercice(baseId, composition, exercice)
+    const k = cles[id]?.etapes.find((x) => x.key === etape.key)
+    if (!k) throw new ErreurAssemblage(`Clé absente pour ${id}#${etape.key}`)
+    out.set(etape.key, k)
+  }
+  return out
 }

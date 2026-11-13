@@ -25,11 +25,14 @@ import { getSuperForSkill, skills } from '@/content'
 import { assurerContenu, chargerContenuLocal, versContenuPublic } from '@/content/chargement'
 import { checkAnswer, type Correction } from '@/lib/exercise'
 import {
+  assemblerSujet,
   bilanSujet,
   clesDesQuestions,
+  ErreurAssemblage,
   etapesDuSujet,
   pointsAutoEvalues,
   versSujetPublic,
+  type Composition,
   type SujetAttempt,
   type SujetComplet,
 } from '@/lib/sujet'
@@ -289,6 +292,23 @@ async function chargerSujets(): Promise<SujetComplet[]> {
   return sujetsDemo
 }
 
+/**
+ * Le sujet complet tel que l'eleve l'a recu : la base, ou le sujet assemble
+ * de sa composition (decision D5), avec les memes refus que `rendre-sujet`.
+ */
+async function sujetComplet(sujetId: string, composition: Composition | null | undefined): Promise<SujetComplet> {
+  const tous = await chargerSujets()
+  const base = tous.find((x) => x.id === sujetId)
+  if (!base) throw new RepositoryError('Sujet inconnu', undefined, true)
+  if (!composition) return base
+  try {
+    return assemblerSujet(base, tous.filter((x) => Object.values(composition).includes(x.id)), composition)
+  } catch (cause) {
+    if (cause instanceof ErreurAssemblage) throw new RepositoryError(cause.message, undefined, true)
+    throw cause
+  }
+}
+
 export const mockRepository: DataRepository = {
   async getSession() {
     await contenu()
@@ -468,10 +488,10 @@ export const mockRepository: DataRepository = {
   },
 
   // Demonstration : le calcul de `rendre-sujet`.
-  async rendreSujet(sujetId, mode, exercice, reponses, dureeS) {
+  async rendreSujet(sujetId, mode, exercice, reponses, dureeS, composition) {
     exigerSession()
-    const complet = (await chargerSujets()).find((x) => x.id === sujetId)
-    if (!complet) throw new RepositoryError('Sujet inconnu', undefined, true)
+    if (composition && mode !== 'epreuve') throw new RepositoryError('composition en mode épreuve seulement', undefined, true)
+    const complet = await sujetComplet(sujetId, composition)
     const etapes = etapesDuSujet(versSujetPublic(complet).exercices, mode === 'guide' ? exercice : null)
     const sources = new Map(complet.exercices.flatMap((ex) => ex.questions.flatMap((q) => q.etapes)).map((e) => [e.key, e]))
     const corrections: Record<string, Correction> = {}
@@ -499,6 +519,7 @@ export const mockRepository: DataRepository = {
       bilan: bilan.parCompetence,
       duree_s: Math.max(0, Math.round(dureeS)),
       created_at: new Date().toISOString(),
+      composition: composition ?? null,
     }
     passagesSujetsMock = [passage, ...passagesSujetsMock]
     return wait({ corrections, bilan, questions, passage })
@@ -509,8 +530,8 @@ export const mockRepository: DataRepository = {
     const p = passagesSujetsMock.find((x) => x.id === passageId)
     if (!p) throw new RepositoryError('Passage introuvable', undefined, true)
     if (p.auto_le) throw new RepositoryError('Ton auto-évaluation est déjà enregistrée.', undefined, true)
-    const complet = (await chargerSujets()).find((x) => x.id === p.sujet_id)
-    if (!complet) throw new RepositoryError('Sujet inconnu', undefined, true)
+    // Sujet assemble : les grilles des freres de la composition.
+    const complet = await sujetComplet(p.sujet_id, p.composition)
     const auto = pointsAutoEvalues(clesDesQuestions(complet), coches, p.exercice)
     const maj: SujetAttempt = {
       ...p,
@@ -1345,6 +1366,7 @@ export function resetMockRepository() {
   relecteurMock = false
   verdicts = []
   abonnes.clear()
+  passagesSujetsMock = []
   try {
     window.localStorage.removeItem(STORAGE_KEY)
   } catch {

@@ -1,6 +1,7 @@
 // Annales (A12), en mode demonstration : raccourci du Cartable en 3e, liste des
 // sujets, mode guide (un exercice corrige), mode epreuve (copie rendue,
-// auto-evaluation face au corrige, note qui dit ce qui est auto-evalue).
+// auto-evaluation face au corrige, note qui dit ce qui est auto-evalue), et
+// sujets assembles d'un modele (decision D5, adresse en `?v=`).
 
 const { expect, test } = require('@playwright/test')
 
@@ -79,4 +80,66 @@ test('eleve de 3e : un sujet au format 2027, automatismes puis problemes', async
   await expect(page.getByText(/^Reste 1:(39|40):/)).toBeVisible()
   await page.getByRole('button', { name: 'J’ai fini, je saisis mes résultats' }).click()
   await expect(page.getByRole('button', { name: 'Rendre ma copie' })).toBeVisible()
+})
+
+test('eleve de 3e : le modele de 2018 sur une carte, et un autre sujet du meme modele', async ({ page }) => {
+  test.setTimeout(120_000)
+  await connexionEnTroisieme(page)
+  await page.goto('/annales')
+  // Les quatre sujets freres de 2018 tiennent sur une seule carte ; un sujet
+  // sans frere (2027) n'a pas le bouton (jamais de bouton inerte).
+  await expect(page.getByText('Sujet comme celui de 2018', { exact: true })).toHaveCount(1, { timeout: 30_000 })
+  await expect(page.getByText('4 versions')).toBeVisible()
+  await expect(page.getByText(/Sujet type brevet n/)).toHaveCount(0)
+  await expect(page.getByText('Examen blanc 2027 n° 1', { exact: true })).toBeVisible()
+  const autre = page.getByRole('button', { name: 'Un autre sujet du même modèle' })
+  await expect(autre).toHaveCount(1)
+  await autre.click()
+
+  // Un chiffre par exercice (7), chacun de 1 a 4 ; jamais le premier sujet tel quel.
+  await expect(page).toHaveURL(/\/sujet\/TB-DNB-2018-MET-06-1\?v=[1-4]{7}$/, { timeout: 30_000 })
+  const v = new URL(page.url()).searchParams.get('v')
+  expect(v).not.toBe('1111111')
+  const titre = `Sujet comme celui de 2018, version ${v}`
+  await expect(page.getByRole('heading', { name: titre })).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading', { name: titre })).toBeVisible({ timeout: 30_000 })
+})
+
+test('eleve de 3e : une version stable au rechargement, rendue sur 100', async ({ page }) => {
+  test.setTimeout(120_000)
+  await connexionEnTroisieme(page)
+  // Exercice 5 pris dans le 3e frere (programme « multiplier par 3 »), le reste dans le 1er.
+  await page.goto('/sujet/TB-DNB-2018-MET-06-1?v=1111311')
+  await expect(page.getByRole('heading', { name: 'Sujet comme celui de 2018, version 1111311' })).toBeVisible({ timeout: 30_000 })
+  await page.getByRole('button', { name: /Comme le jour de l’examen/ }).click()
+  await expect(page.getByText(/Multiplier ce nombre par 3[^0-9]/)).toBeVisible()
+  await expect(page.getByText(/Multiplier ce nombre par 6[^0-9]/)).toHaveCount(0)
+
+  // Le contexte ne change pas au rechargement : la version tient dans l'adresse.
+  await page.reload()
+  await page.getByRole('button', { name: /Comme le jour de l’examen/ }).click({ timeout: 30_000 })
+  await expect(page.getByText(/Multiplier ce nombre par 3[^0-9]/)).toBeVisible()
+
+  await page.getByRole('button', { name: 'J’ai fini, je saisis mes résultats' }).click()
+  await page.getByRole('button', { name: 'Rendre ma copie' }).click()
+  await expect(page.getByText('Ta copie est corrigée')).toBeVisible({ timeout: 30_000 })
+  // 98 points corriges par Racine et 2 a se donner face au corrige : la copie est sur 100.
+  await expect(page.getByText(/^0 sur 98 corrigés par Racine/)).toBeVisible()
+  await expect(page.getByText('Encore 2 points à te donner face au corrigé, plus bas.')).toBeVisible()
+  // L'exercice 5 de la version 3 a son propre corrige (6x + 9).
+  await expect(page.getByText(/6x \+ 9/).first()).toBeVisible()
+
+  await page.getByRole('button', { name: 'Un autre sujet du même modèle' }).click()
+  await expect(page).toHaveURL(/\?v=[1-4]{7}$/)
+  expect(new URL(page.url()).searchParams.get('v')).not.toBe('1111311')
+  await expect(page.getByRole('heading', { name: /^Sujet comme celui de 2018, version [1-4]{7}$/ })).toBeVisible({ timeout: 30_000 })
+})
+
+test('eleve de 3e : une version invalide est ignoree, le sujet est servi tel quel', async ({ page }) => {
+  test.setTimeout(120_000)
+  await connexionEnTroisieme(page)
+  await page.goto('/sujet/TB-DNB-2018-MET-06-1?v=19')
+  await expect(page.getByRole('heading', { name: /^Sujet type brevet n° 1/ })).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByText(/version 19/)).toHaveCount(0)
 })

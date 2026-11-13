@@ -3,7 +3,7 @@
 // autre (meme correction, ne change pas les niveaux), rattache a un chapitre
 // du college : sa classe dans `school_level`, ses lettres de domaine dans `serie`.
 import { NOM_COURT, rangDansLaListe } from '@/lib/domaines'
-import type { SujetResume } from '@/lib/sujet'
+import { cleDuModele, type SujetResume } from '@/lib/sujet'
 
 export const EXAMENS: Record<SujetResume['examen'], string> = {
   dnb: 'Brevet',
@@ -98,4 +98,71 @@ export function libellePartie(key: string): string {
   if (key === 'automatismes') return 'Automatismes'
   if (key === 'problemes') return 'Problèmes'
   return key.charAt(0).toUpperCase() + key.slice(1)
+}
+
+// --- Modeles et versions (decision D5) ------------------------------------------
+//
+// Un modele regroupe les sujets freres (meme examen, nature « type », meme
+// `inspire_de`, jamais un devoir blanc : `cleDuModele`). Une version s'ecrit
+// dans l'adresse, un chiffre par exercice : `?v=3142231` prend l'exercice 1
+// dans le 3e frere, l'exercice 2 dans le 1er, etc. (freres tries par
+// identifiant). Elle tient dans l'adresse pour qu'un rechargement ou un lien
+// partage rouvre le meme sujet.
+
+export interface Modele<T> {
+  /** Le premier frere par identifiant : la carte ouvre celui-ci. */
+  base: T
+  /** Tous les freres, tries par identifiant (le rang d'un chiffre de `v`). */
+  versions: T[]
+}
+
+/** Les modeles d'une liste, dans l'ordre ou chacun apparait pour la premiere fois. */
+export function modeles<T extends Pick<SujetResume, 'id' | 'examen' | 'nature' | 'inspire_de'>>(sujets: T[]): Modele<T>[] {
+  const groupes = new Map<string, T[]>()
+  for (const s of sujets) {
+    const cle = cleDuModele(s)
+    groupes.set(cle, [...(groupes.get(cle) ?? []), s])
+  }
+  return [...groupes.values()].map((freres) => {
+    // Ordre des codes, comme le validateur (Python) : le rang ne depend pas de la langue.
+    const versions = [...freres].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+    return { base: versions[0], versions }
+  })
+}
+
+/**
+ * Les rangs (0 pour le premier frere) d'une version lue dans l'adresse, ou
+ * null si elle ne convient pas : un chiffre de 1 a nbVersions par exercice.
+ */
+export function lireVersion(v: string | null | undefined, nbEx: number, nbVersions: number): number[] | null {
+  if (!v || nbEx < 1 || nbVersions < 2 || v.length !== nbEx || !/^[1-9]+$/.test(v)) return null
+  const rangs = [...v].map((c) => Number(c) - 1)
+  return rangs.every((r) => r < nbVersions) ? rangs : null
+}
+
+/**
+ * Une version tiree au hasard, differente de `eviter` (la version qu'on
+ * quitte). Au plus 9 freres comptent : un chiffre par exercice.
+ */
+export function tirerVersion(nbEx: number, nbVersions: number, eviter: string | null, alea: () => number = Math.random): string {
+  const n = Math.min(nbVersions, 9)
+  const chiffres = Array.from({ length: nbEx }, () => 1 + Math.min(n - 1, Math.floor(alea() * n)))
+  if (n >= 2 && chiffres.join('') === eviter) chiffres[0] = (chiffres[0] % n) + 1
+  return chiffres.join('')
+}
+
+/** La version que sert un sujet sans `v` : tout le premier frere. */
+export function versionDeBase(nbEx: number): string {
+  return '1'.repeat(nbEx)
+}
+
+/** « Sujet comme celui de 2018 » : le nom d'un modele, sans numero de frere. */
+export function titreDuModele(s: Pick<SujetResume, 'titre' | 'inspire_de'>): string {
+  const annee = s.inspire_de?.match(/(\d{4})/)?.[1]
+  return annee ? `Sujet comme celui de ${annee}` : s.titre
+}
+
+/** « Sujet comme celui de 2018, version 3142231 ». */
+export function titreDeLaVersion(s: Pick<SujetResume, 'titre' | 'inspire_de'>, v: string): string {
+  return `${titreDuModele(s)}, version ${v}`
 }

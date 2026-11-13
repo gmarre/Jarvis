@@ -1,6 +1,19 @@
 import { describe, expect, it } from 'vitest'
 
-import { bilanSujet, cleCritere, etapesDuSujet, phraseDeLaNote, pointsAutoEvalues, type ExercicePublic } from './sujet'
+import {
+  assemblerSujet,
+  bilanSujet,
+  cleCritere,
+  cleDuModele,
+  ErreurAssemblage,
+  etapesAssemblees,
+  etapesDuSujet,
+  phraseDeLaNote,
+  pointsAutoEvalues,
+  questionsAssemblees,
+  type ExercicePublic,
+  type SujetPublic,
+} from './sujet'
 
 const etape = (key: string, skill_id: string | null, points: number) => ({ key, skill_id, statement: 's', type: 'numerique', points })
 
@@ -62,5 +75,95 @@ describe('sujets : points et bilan (A12)', () => {
       '86 sur 98 corrigés par Racine, et 1 sur 2 que tu t’es donnés face au corrigé. La rédaction n’est pas notée.',
     )
     expect(phraseDeLaNote({ points: 3, total: 4 }, null)).toBe('3 sur 4 corrigés par Racine. La rédaction n’est pas notée.')
+  })
+})
+
+// --- Sujets assembles (decision D5) ------------------------------------------
+
+/** Un frere du modele 2018 : memes cles et points, enonces propres a la version. */
+function frere(n: number, inspire_de: string | null = 'DNB-2018-MET-06'): SujetPublic {
+  const ex = (key: string, points: number, etapes: [string, number][]): ExercicePublic => ({
+    key,
+    titre: `${key} version ${n}`,
+    points,
+    contexte: `Contexte ${key} de la version ${n}`,
+    images: [],
+    questions: [{ key: '1', enonce: 'e', points, skill_ids: [], points_grille: 0, etapes: etapes.map(([k, p]) => etape(k, 'G042', p)) }],
+  })
+  return {
+    id: `TB-DNB-2018-MET-06-${n}`,
+    examen: 'dnb',
+    serie: 'generale',
+    nature: 'type',
+    school_level: '3e',
+    titre: `Sujet type n° ${n}`,
+    duree_min: 120,
+    calculatrice: true,
+    parties: null,
+    total_points: 9,
+    inspire_de,
+    consignes: '',
+    source: {},
+    programme_ref: null,
+    notions_hors_dag: [],
+    exercices: [ex('ex1', 3, [['e1a', 2], ['e1b', 1]]), ex('ex2', 2, [['e2a', 2]]), ex('ex3', 4, [['e3a', 4]])],
+  }
+}
+
+describe('sujets assembles exercice par exercice (D5)', () => {
+  const [v1, v2, v3] = [frere(1), frere(2), frere(3)]
+
+  it('garde l ordre de la base et prend chaque exercice dans sa source', () => {
+    const s = assemblerSujet(v1, [v2, v3], { ex1: v3.id, ex2: v1.id, ex3: v2.id })
+    expect(s.id).toBe(v1.id)
+    expect(s.exercices.map((ex) => ex.titre)).toEqual(['ex1 version 3', 'ex2 version 1', 'ex3 version 2'])
+    expect(s.total_points).toBe(9)
+  })
+
+  it('refuse une source d un autre modele, absente, ou un exercice sans source', () => {
+    const etranger = { ...frere(4, 'DNB-2019-MET-06'), id: 'TB-DNB-2027-03' }
+    expect(() => assemblerSujet(v1, [etranger], { ex1: etranger.id, ex2: v1.id, ex3: v1.id })).toThrow(ErreurAssemblage)
+    expect(() => assemblerSujet(v1, [], { ex1: v2.id, ex2: v1.id, ex3: v1.id })).toThrow(/introuvable/)
+    expect(() => assemblerSujet(v1, [v2], { ex1: v2.id, ex2: v1.id })).toThrow(/ex3 sans source/)
+    expect(() => assemblerSujet(v1, [v2], { ex1: v2.id, ex2: v1.id, ex3: v1.id, ex9: v2.id })).toThrow(/inconnu/)
+  })
+
+  it('un sujet seul (sans inspire_de) n a pas de frere', () => {
+    const seul = frere(5, null)
+    expect(cleDuModele(seul)).toBe(`seul:${seul.id}`)
+    expect(() => assemblerSujet(frere(6, null), [seul], { ex1: seul.id, ex2: seul.id, ex3: seul.id })).toThrow(ErreurAssemblage)
+  })
+
+  it('refuse une source incomplete ou aux points differents', () => {
+    const incomplet = { ...v2, exercices: v2.exercices.slice(0, 2) }
+    expect(() => assemblerSujet(v1, [incomplet], { ex1: v1.id, ex2: v1.id, ex3: v2.id })).toThrow(/pas d'exercice ex3/)
+    const autresPoints = frere(2)
+    autresPoints.exercices[0].questions[0].etapes[0].points = 1
+    autresPoints.exercices[0].questions[0].etapes[1].points = 2
+    expect(() => assemblerSujet(v1, [autresPoints], { ex1: v2.id, ex2: v1.id, ex3: v1.id })).toThrow(/points/)
+  })
+
+  it('compte le total des seuls exercices servis, et chaque etape avec la cle de sa source', () => {
+    const composition = { ex1: v3.id, ex2: v1.id, ex3: v2.id }
+    const s = assemblerSujet(v1, [v2, v3], composition)
+    const etapes = etapesDuSujet(s.exercices)
+    expect(bilanSujet(etapes, () => true).total).toBe(9)
+    expect(bilanSujet(etapesDuSujet(s.exercices, 'ex2'), () => true).total).toBe(2)
+    const cles = Object.fromEntries(
+      [v1, v2, v3].map((v) => [
+        v.id,
+        {
+          etapes: v.exercices.flatMap((ex) => ex.questions.flatMap((q) => q.etapes.map((e) => ({ key: e.key, de: v.id })))),
+          questions: v.exercices.map((ex) => ({ exercice: ex.key, key: '1', corrige: [v.id], grille: [] })),
+        },
+      ]),
+    )
+    const parCle = etapesAssemblees(v1.id, composition, cles, etapes)
+    expect(parCle.get('e1a')?.de).toBe(v3.id)
+    expect(parCle.get('e3a')?.de).toBe(v2.id)
+    expect(questionsAssemblees(v1.id, composition, cles, ['ex1', 'ex2', 'ex3']).map((q) => q.corrige[0])).toEqual([v3.id, v1.id, v2.id])
+    // Sans composition, tout vient de la base.
+    expect(questionsAssemblees(v1.id, null, cles, ['ex1']).map((q) => q.corrige[0])).toEqual([v1.id])
+    expect(() => etapesAssemblees(v1.id, { ex1: 'TB-INCONNU' }, cles, etapes)).toThrow(ErreurAssemblage)
   })
 })

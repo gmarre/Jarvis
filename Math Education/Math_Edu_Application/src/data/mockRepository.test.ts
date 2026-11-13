@@ -609,3 +609,50 @@ describe('test d entree par domaine', () => {
     for (const p of posee.prerequisites) expect(acquises).toContain(p)
   })
 })
+
+describe('sujets assembles (D5)', () => {
+  const BASE = 'TB-DNB-2018-MET-06-1'
+  const V3 = 'TB-DNB-2018-MET-06-3'
+  const COMPOSITION = { ex1: BASE, ex2: BASE, ex3: BASE, ex4: BASE, ex5: V3, ex6: V3, ex7: BASE }
+
+  it('corrige chaque etape avec la cle du frere d ou vient son exercice, et garde la composition', async () => {
+    await inscrire()
+    // e5q4a1 : x < -3 dans la version 1, x > -1,5 dans la version 3.
+    const assemble = await mockRepository.rendreSujet(BASE, 'epreuve', null, { e5q4a1: 'x>-1.5' }, 600, COMPOSITION)
+    expect(assemble.corrections.e5q4a1.isCorrect).toBe(true)
+    expect(assemble.passage.composition).toEqual(COMPOSITION)
+    expect(assemble.passage.sujet_id).toBe(BASE)
+    // Le meme sujet servi tel quel attend la reponse de la version 1.
+    const tel = await mockRepository.rendreSujet(BASE, 'epreuve', null, { e5q4a1: 'x>-1.5' }, 600)
+    expect(tel.corrections.e5q4a1.isCorrect).toBe(false)
+    expect(tel.passage.composition).toBeNull()
+    // Les freres ont les memes points : le total ne change pas.
+    expect(assemble.passage.total_corriges).toBe(tel.passage.total_corriges)
+    expect(assemble.passage.total_corriges + assemble.passage.total_auto).toBe(100)
+    // Les corriges servis sont ceux des sources.
+    const corrige = (r: typeof tel) => r.questions.find((q) => q.exercice === 'ex5' && q.key === '4a')?.corrige.join(' ')
+    expect(corrige(assemble)).toMatch(/6x \+ 9/)
+    expect(corrige(tel)).not.toMatch(/6x \+ 9/)
+  })
+
+  it('refuse une source d un autre modele, un exercice manquant, et une composition en mode guide', async () => {
+    await inscrire()
+    await expect(mockRepository.rendreSujet(BASE, 'epreuve', null, {}, 1, { ...COMPOSITION, ex1: 'TB-DNB-2027-03' })).rejects.toThrow(
+      /même modèle/,
+    )
+    const sansEx7: Record<string, string> = { ...COMPOSITION }
+    delete sansEx7.ex7
+    await expect(mockRepository.rendreSujet(BASE, 'epreuve', null, {}, 1, sansEx7)).rejects.toThrow(/ex7 sans source/)
+    await expect(mockRepository.rendreSujet(BASE, 'guide', 'ex5', {}, 1, COMPOSITION)).rejects.toBeInstanceOf(RepositoryError)
+    expect(await mockRepository.getMesPassagesSujets()).toEqual([])
+  })
+
+  it('l auto-evaluation d un sujet assemble relit la composition du passage', async () => {
+    await inscrire()
+    const r = await mockRepository.rendreSujet(BASE, 'epreuve', null, {}, 60, COMPOSITION)
+    const p = await mockRepository.autoEvaluerSujet(r.passage.id, { 'ex6.1a.0': true })
+    expect(p.points_auto).toBe(1)
+    expect(p.total_auto).toBe(r.passage.total_auto)
+    expect(p.composition).toEqual(COMPOSITION)
+  })
+})

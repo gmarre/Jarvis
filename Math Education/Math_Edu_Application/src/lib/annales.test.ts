@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest'
 
-import { devoirsParClasse, libellesDesModes, nomDuChapitre, origineDuSujet, retourDe, sujetsDesAnnales } from '@/lib/annales'
+import {
+  devoirsParClasse,
+  libellesDesModes,
+  lireVersion,
+  modeles,
+  nomDuChapitre,
+  origineDuSujet,
+  retourDe,
+  sujetsDesAnnales,
+  tirerVersion,
+  titreDeLaVersion,
+} from '@/lib/annales'
 import type { SujetResume } from '@/lib/sujet'
 
 function sujet(id: string, examen: SujetResume['examen'], school_level: string, serie: string | null): SujetResume {
@@ -56,5 +67,62 @@ describe('devoirs blancs (A11)', () => {
     expect(retourDe(SUJETS[0]).to).toBe('/annales')
     expect(libellesDesModes(SUJETS[1]).epreuve).toBe('Comme en classe')
     expect(libellesDesModes(SUJETS[0]).epreuve).toBe('Comme le jour de l’examen')
+  })
+})
+
+describe('modeles et versions (D5)', () => {
+  const frere = (n: number, inspire_de: string | null = 'DNB-2018-MET-06') => ({
+    ...sujet(`TB-DNB-2018-MET-06-${n}`, 'dnb', '3e', 'generale'),
+    inspire_de,
+  })
+
+  it('regroupe les freres, tries par identifiant ; seuls, devoirs et sujets sans modele', () => {
+    const liste = [
+      frere(3),
+      sujet('TB-DNB-2027-01', 'dnb', '3e', 'generale'),
+      frere(1),
+      { ...sujet('TB-DNB-2027-03', 'dnb', '3e', 'generale'), inspire_de: 'DNB-2019-MET-06' },
+      frere(2),
+      { ...sujet('DB-5E-G-01', 'devoir', '5e', 'G'), inspire_de: 'DNB-2018-MET-06' },
+    ]
+    const m = modeles(liste)
+    expect(m.map((x) => x.versions.map((s) => s.id))).toEqual([
+      ['TB-DNB-2018-MET-06-1', 'TB-DNB-2018-MET-06-2', 'TB-DNB-2018-MET-06-3'],
+      ['TB-DNB-2027-01'],
+      ['TB-DNB-2027-03'],
+      ['DB-5E-G-01'],
+    ])
+    expect(m[0].base.id).toBe('TB-DNB-2018-MET-06-1')
+  })
+
+  it('lit une version : un chiffre de 1 a n par exercice, sinon rien', () => {
+    expect(lireVersion('3142231', 7, 4)).toEqual([2, 0, 3, 1, 1, 2, 0])
+    expect(lireVersion('3142', 7, 4)).toBeNull()
+    expect(lireVersion('3152231', 7, 4)).toBeNull()
+    expect(lireVersion('3102231', 7, 4)).toBeNull()
+    expect(lireVersion('31a2231', 7, 4)).toBeNull()
+    expect(lireVersion(null, 7, 4)).toBeNull()
+    // Un sujet sans frere n'a pas de version.
+    expect(lireVersion('1111111', 7, 1)).toBeNull()
+  })
+
+  it('tire une version valide, jamais celle qu on quitte', () => {
+    const v = tirerVersion(7, 4, null, () => 0.5)
+    expect(v).toBe('3333333')
+    expect(lireVersion(v, 7, 4)).not.toBeNull()
+    // Le hasard retombe sur la version quittee : elle change quand meme.
+    expect(tirerVersion(7, 4, '1111111', () => 0)).toBe('2111111')
+    expect(tirerVersion(7, 4, '4444444', () => 0.999)).toBe('1444444')
+    let graine = 1
+    const alea = () => ((graine = (graine * 16807) % 2147483647) / 2147483647)
+    for (let i = 0; i < 200; i++) {
+      const w = tirerVersion(5, 3, '11111', alea)
+      expect(w).not.toBe('11111')
+      expect(lireVersion(w, 5, 3)).not.toBeNull()
+    }
+  })
+
+  it('nomme une version d apres l annee du sujet', () => {
+    expect(titreDeLaVersion(frere(1), '3142231')).toBe('Sujet comme celui de 2018, version 3142231')
   })
 })

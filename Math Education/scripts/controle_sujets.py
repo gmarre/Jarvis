@@ -11,7 +11,9 @@ Appele par validate_content.py. Les regles :
     avec une raison `hors_dag` sur la question, une seule bonne proposition ;
   - figures : chaque `images` designe une figure du sujet, qui se dessine ;
   - devoirs blancs (A11, migration 0046, decision du 13 novembre 2026) : voir
-    `_check_devoir`.
+    `_check_devoir` ;
+  - modeles (decision D5, variantes assemblees exercice par exercice) : voir
+    `_check_modeles`.
 """
 from __future__ import annotations
 
@@ -133,6 +135,84 @@ def check_sujets(dag: dict, sujets: list[dict], err, warn) -> None:
                 err(f"{eq} : {ex.get('points')} points annonces, {somme_q} dans les questions")
         if total != s.get("total_points"):
             err(f"{quoi} : total {s.get('total_points')} annonce, {total} dans les exercices")
+    _check_modeles(sujets, err, warn)
+
+
+# --- Modeles de sujets (decision D5 : variantes par exercice, assemblees) ------
+#
+# Un modele est l'ensemble des sujets freres : meme examen (jamais un devoir
+# blanc), nature « type », meme `inspire_de`. L'application assemble un sujet en
+# prenant chaque exercice dans un frere (`?v=3142231`) et `rendre-sujet` corrige
+# chaque etape avec les cles de son frere : il faut donc que les freres soient
+# interchangeables exercice par exercice (memes cles, memes points, memes
+# competences mesurees), sinon le total ou le bilan d'un sujet assemble ment.
+
+# Ecarts connus, en avertissement le temps de corriger le contenu. Chaque
+# entree (sujet, exercice) ne couvre que l'ecart des competences de cet
+# exercice ; a retirer des que le contenu est corrige. Vide depuis le 13
+# novembre 2026 (ex5 de TB-DNB-2018-MET-06-3 corrige : e5q4a2 sur F031).
+EXCEPTIONS_MODELES: dict[tuple[str, str], str] = {}
+
+
+def cle_de_modele(s: dict) -> tuple[str, str] | None:
+    """(examen, inspire_de) d'un sujet type qui peut avoir des freres, sinon None."""
+    if s.get("examen") == "devoir" or s.get("nature") != "type" or not s.get("inspire_de"):
+        return None
+    return (s["examen"], s["inspire_de"])
+
+
+def modeles(sujets: list[dict]) -> dict[tuple[str, str], list[dict]]:
+    """Les modeles d'au moins deux freres, chacun trie par identifiant."""
+    out: dict[tuple[str, str], list[dict]] = {}
+    for s in sujets:
+        cle = cle_de_modele(s)
+        if cle is not None:
+            out.setdefault(cle, []).append(s)
+    return {k: sorted(v, key=lambda s: str(s.get("id"))) for k, v in out.items() if len(v) >= 2}
+
+
+def _empreinte_exercice(ex: dict) -> tuple:
+    """Ce qui doit etre identique d'un frere a l'autre pour un exercice."""
+    questions = []
+    for q in ex.get("questions") or []:
+        grille = sum(c.get("points", 0) for c in q.get("grille") or [])
+        etapes = tuple((e.get("key"), e.get("points")) for e in q.get("etapes") or [])
+        questions.append((q.get("key"), q.get("points"), grille, etapes))
+    return (ex.get("key"), ex.get("points"), ex.get("partie")), tuple(questions)
+
+
+def _competences_etapes(ex: dict) -> set[str]:
+    return {e["skill_id"] for q in ex.get("questions") or [] for e in q.get("etapes") or [] if e.get("skill_id")}
+
+
+def _check_modeles(sujets: list[dict], err, warn) -> None:
+    for (examen, inspire), freres in modeles(sujets).items():
+        ref = freres[0]
+        for s in freres[1:]:
+            quoi = f"Modele {examen} {inspire} : {s.get('id')} face a {ref.get('id')}"
+            if s.get("total_points") != ref.get("total_points"):
+                err(f"{quoi} : total {s.get('total_points')} au lieu de {ref.get('total_points')}")
+            if s.get("parties") != ref.get("parties"):
+                err(f"{quoi} : parties differentes")
+            exs, exr = s.get("exercices") or [], ref.get("exercices") or []
+            entetes = [_empreinte_exercice(e)[0] for e in exs]
+            entetes_ref = [_empreinte_exercice(e)[0] for e in exr]
+            if entetes != entetes_ref:
+                err(f"{quoi} : exercices differents (cle, points, partie) : {entetes} au lieu de {entetes_ref}")
+                continue
+            for ex, exref in zip(exs, exr):
+                eq = f"{quoi}, exercice {ex.get('key')}"
+                if _empreinte_exercice(ex)[1] != _empreinte_exercice(exref)[1]:
+                    err(f"{eq} : questions ou etapes differentes (cle, points, points de grille)")
+                comp, comp_ref = _competences_etapes(ex), _competences_etapes(exref)
+                if comp != comp_ref:
+                    ecart = (f"{eq} : competences differentes, en trop {sorted(comp - comp_ref)},"
+                             f" manquantes {sorted(comp_ref - comp)}")
+                    exception = EXCEPTIONS_MODELES.get((s.get("id"), ex.get("key")))
+                    if exception:
+                        warn(f"{ecart} (exception connue : {exception})")
+                    else:
+                        err(ecart)
 
 
 def _competences(s: dict) -> list[list[str]]:
