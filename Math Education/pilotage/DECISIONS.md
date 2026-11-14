@@ -295,4 +295,6 @@
 
 - 14/11/2026 (CP), super exercices du domaine Q : 10,6 % de questions bloquantes avant relecture (au-dessus du seuil) : un résultat Scratch en flottants (19.439999999999998), des sorties des compétences permises, une forme de la finale donnée par une question associée. Copie relue fusionnée (11 super exercices) ; leçon : exécuter chaque programme comme Scratch (flottants) et vérifier chaque opération contre la chaîne des compétences mobilisées, ajoutée à `modeles_agents/consigne_super_etape11.md`.
 
+- 14/11/2026 (CP), A10 primaire : pilote CP_B à 7,1 % de bloquants avant relecture (champ numérique par type de problème, problème mixte du CE1 au CP, figure qui trompe l'œil) ; copie relue fusionnée, 10 leçons dans `_travail/A10_primaire/consigne_primaire.md`, 18 lots suivants découpés. Nom de l'objet après le nombre (« 26 crêpe ») : réglé dans le contenu (nombre seul, pluriel et singulier dans `accepted`), sans toucher `correction.ts`.
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
