@@ -57,6 +57,52 @@
     "programme_ref": "Cycle 2, CP : l'élève sait résoudre des problèmes consistant, dans un partage équitable, à chercher le nombre de parts à partir de la quantité totale d'objets et de la quantité de chaque part."
   },
   {
+    "id": "EX-B036-D-03",
+    "skill_id": "B036",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Partage ces bonbons, autant pour chaque enfant.\n\nCombien chacun en a-t-il ?",
+    "image": "figures/EX-B036-D-03",
+    "answer": {
+      "value": 2,
+      "accepted": [
+        "deux",
+        "deux bonbons"
+      ],
+      "unit": "bonbons"
+    },
+    "solution_steps": [
+      "On compte : 5 enfants et 10 bonbons. Chacun doit en avoir **autant** : c'est un partage équitable.",
+      "On distribue les bonbons un par un, un enfant après l'autre. Au premier tour, chaque enfant reçoit 1 bonbon ; on compte ceux qui restent à donner : 5.",
+      "Au deuxième tour, chaque enfant en reçoit encore 1 : il ne reste plus aucun bonbon.",
+      "Il y a eu 2 tours : chaque enfant a **2** bonbons. Vérification : $5 + 5 = 10$."
+    ],
+    "hint": "Donne un bonbon à chaque enfant, puis recommence.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : l'élève sait résoudre des problèmes consistant à rechercher la valeur d'une part dans un partage équitable."
+  },
+  {
+    "id": "EX-B036-D-04",
+    "skill_id": "B036",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : ces 2 amis ont autant de biscuits.",
+    "image": "figures/EX-B036-D-04",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On compte les biscuits de chaque ami sur le dessin : 7 pour le premier, 6 pour le second.",
+      "Le second ami en a moins : les deux parts ne sont pas égales, le partage n'est pas équitable.",
+      "C'est **faux**. Dans un partage équitable, chacun en a autant."
+    ],
+    "hint": "Compte les biscuits de chaque ami, une rangée après l'autre.",
+    "estimated_duration_s": 30,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : l'élève sait résoudre des problèmes consistant à rechercher la valeur d'une part dans un partage équitable."
+  },
+  {
     "id": "EX-B036-E-01",
     "skill_id": "B036",
     "level": "entrainement",
@@ -95,6 +141,75 @@
     "estimated_duration_s": 50,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : l'élève sait résoudre des problèmes consistant, dans un partage équitable, à chercher le nombre de parts à partir de la quantité totale d'objets et de la quantité de chaque part."
+  },
+  {
+    "id": "EX-B036-E-03",
+    "skill_id": "B036",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Alice fait des bouquets de 3 fleurs.\n\nCombien de bouquets fait-elle ?",
+    "image": "figures/EX-B036-E-03",
+    "answer": {
+      "value": 9,
+      "accepted": [
+        "neuf",
+        "neuf bouquets"
+      ],
+      "unit": "bouquets"
+    },
+    "solution_steps": [
+      "On compte les fleurs du dessin : deux rangées de 10 et une rangée de 7. Alice a 27 fleurs.",
+      "Chaque bouquet a 3 fleurs : on entoure les carrés 3 par 3, sans en oublier.",
+      "On compte les groupes entourés : 1, 2, 3, 4, 5, 6, 7, 8, 9. Il ne reste aucune fleur seule.",
+      "Alice fait **9** bouquets. Erreur à éviter : répondre 3, c'est le nombre de fleurs d'un bouquet, pas le nombre de bouquets."
+    ],
+    "hint": "Entoure les fleurs 3 par 3, puis compte les groupes.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : l'élève sait résoudre des problèmes consistant, dans un partage équitable, à chercher le nombre de parts à partir de la quantité totale d'objets et de la quantité de chaque part."
+  },
+  {
+    "id": "EX-B036-E-04",
+    "skill_id": "B036",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Chaque table partage ses images à parts égales.\n\nOù chacun en a-t-il le plus ?",
+    "image": "figures/EX-B036-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "À la table de Lisa",
+        "misconception": "L'élève compare les images des deux tables, 21 contre 20, sans les partager : la table de Lisa a plus d'images, mais aussi plus d'enfants."
+      },
+      {
+        "key": "b",
+        "text": "Autant aux deux tables",
+        "misconception": "L'élève voit 1 image de plus et 1 enfant de plus à la table de Lisa, et croit que cela s'équilibre : il faut faire les deux partages."
+      },
+      {
+        "key": "c",
+        "text": "On ne peut pas savoir",
+        "misconception": "L'élève pense qu'on ne compare pas deux tables qui n'ont pas le même nombre d'enfants : en faisant les deux partages, on peut comparer."
+      },
+      {
+        "key": "d",
+        "text": "À la table de Yann",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Table de Yann : 2 enfants et 20 images. On distribue une par une : chaque enfant en reçoit 10.",
+      "Table de Lisa : 3 enfants et 21 images. On distribue une par une : chaque enfant en reçoit 7.",
+      "10, c'est plus que 7 : à la table de Yann, chaque enfant a plus d'images, alors que la table en a moins.",
+      "La bonne réponse est : à la table de Yann."
+    ],
+    "hint": "Fais le partage à chaque table, puis compare.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : l'élève sait résoudre des problèmes consistant à rechercher la valeur d'une part dans un partage équitable."
   },
   {
     "id": "EX-B036-M-01",
@@ -153,5 +268,58 @@
     "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : l'élève sait résoudre des problèmes consistant à rechercher la valeur d'une part dans un partage équitable."
+  },
+  {
+    "id": "EX-B036-M-03",
+    "skill_id": "B036",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Sacha et Léna se partagent 2 paquets de 10 cartes et 6 cartes, autant chacun.\n\nCombien chacun ?",
+    "image": null,
+    "answer": {
+      "value": 13,
+      "unit": "cartes",
+      "accepted": [
+        "treize",
+        "treize cartes"
+      ]
+    },
+    "solution_steps": [
+      "On partage d'abord les paquets, sans les ouvrir : 2 paquets pour 2 enfants, chacun en reçoit 1. Un paquet de 10, c'est 10 cartes.",
+      "On partage ensuite les 6 cartes seules, une par une : à chaque tour, 2 cartes partent. 2, 4, 6 : cela fait 3 tours, chacun en reçoit 3.",
+      "Chacun a 1 paquet de 10 et 3 cartes : $10 + 3 = 13$. Chaque enfant a **13** cartes.",
+      "Vérification : $13 + 13 = 26$, et 2 paquets de 10 et 6 cartes font bien 26 cartes."
+    ],
+    "hint": "Partage d'abord les paquets, puis les cartes seules.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : l'élève sait résoudre des problèmes consistant à rechercher la valeur d'une part dans un partage équitable."
+  },
+  {
+    "id": "EX-B036-M-04",
+    "skill_id": "B036",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour sortir, les 22 enfants de la classe se rangent 2 par 2.\n\nCombien de rangées ?",
+    "image": null,
+    "answer": {
+      "value": 11,
+      "unit": "rangées",
+      "accepted": [
+        "onze",
+        "onze rangées",
+        "onze rangees"
+      ]
+    },
+    "solution_steps": [
+      "Chaque rangée a 2 enfants : on cherche combien de groupes de 2 on peut faire avec les 22 enfants.",
+      "On dessine 22 croix, une par enfant, et on les entoure 2 par 2 : un groupe, c'est une rangée.",
+      "On compte les groupes entourés : 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11. Il ne reste aucune croix seule.",
+      "Il y a **11** rangées. Erreur à éviter : répondre 2, le nombre d'enfants dans une rangée ; on cherche le nombre de rangées."
+    ],
+    "hint": "Une rangée, c'est un groupe de 2 enfants. Combien de groupes peux-tu faire ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : l'élève sait résoudre des problèmes consistant, dans un partage équitable, à chercher le nombre de parts à partir de la quantité totale d'objets et de la quantité de chaque part."
   }
 ]

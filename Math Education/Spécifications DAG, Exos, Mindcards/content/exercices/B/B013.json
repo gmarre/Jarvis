@@ -57,6 +57,56 @@
     "programme_ref": "Cycle 2, CP : ajouter ou soustraire 20, 30, 40, 50, 60, 70, 80 ou 90 à un nombre ; l'élève sait que c'est ajouter ou soustraire 2, 3, 4, 5, 6, 7, 8 ou 9 dizaines à ce nombre."
   },
   {
+    "id": "EX-B013-D-03",
+    "skill_id": "B013",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Combien faut-il ajouter à 52 pour arriver à 60 ?",
+    "image": "figures/EX-B013-D-03",
+    "answer": {
+      "value": 8,
+      "accepted": [
+        "huit"
+      ]
+    },
+    "solution_steps": [
+      "52, c'est 5 dizaines et 2 unités. Pour arriver à 60, il faut une dizaine de plus : 6 dizaines.",
+      "Sur le dessin, la dernière rangée a 2 cases coloriées : il faut colorier les cases blanches pour la remplir. Le complément à 10 de 2 est 8, car $2 + 8 = 10$.",
+      "Donc $52 + 8 = 60$ : il faut ajouter **8**."
+    ],
+    "hint": "Combien de cases blanches faut-il colorier pour finir la dernière rangée ?",
+    "estimated_duration_s": 30,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : ajouter un nombre inférieur à 9 à un nombre ; si l'ajout conduit à changer le nombre de dizaines, l'élève cherche d'abord combien il faut ajouter pour aller à la dizaine supérieure."
+  },
+  {
+    "id": "EX-B013-D-04",
+    "skill_id": "B013",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Lina a 15 crayons. On lui donne 4 boîtes de 10 crayons.\n\nCombien en a-t-elle ?",
+    "image": "figures/EX-B013-D-04",
+    "answer": {
+      "value": 55,
+      "unit": "crayons",
+      "accepted": [
+        "cinquante cinq",
+        "cinquante cinq crayons",
+        "cinquante-cinq",
+        "cinquante-cinq crayons"
+      ]
+    },
+    "solution_steps": [
+      "4 boîtes de 10 crayons, c'est 4 dizaines : on ajoute 40, $15 + 40$.",
+      "15, c'est 1 dizaine et 5 unités. 1 dizaine et 4 dizaines font 5 dizaines. Les 5 unités ne changent pas.",
+      "$15 + 40 = 55$ : Lina a **55** crayons. Sur le dessin, on compte 5 barres de 10 et 5 crayons seuls."
+    ],
+    "hint": "Combien de barres de 10 y a-t-il en tout sur le dessin ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : ajouter ou soustraire 20, 30, 40, 50, 60, 70, 80 ou 90 à un nombre ; l'élève sait que c'est ajouter ou soustraire 2, 3, 4, 5, 6, 7, 8 ou 9 dizaines à ce nombre."
+  },
+  {
     "id": "EX-B013-E-01",
     "skill_id": "B013",
     "level": "entrainement",
@@ -95,6 +145,54 @@
     "estimated_duration_s": 40,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : ajouter un nombre inférieur à 9 à un nombre ; si l'ajout conduit à changer le nombre de dizaines, l'élève cherche d'abord combien il faut ajouter pour aller à la dizaine supérieure."
+  },
+  {
+    "id": "EX-B013-E-03",
+    "skill_id": "B013",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Rose a cet argent. Pour son anniversaire, elle reçoit 9 euros.\n\nCombien a-t-elle d'euros ?",
+    "image": "figures/EX-B013-E-03",
+    "answer": {
+      "value": 43,
+      "accepted": [
+        "quarante trois",
+        "quarante trois euros",
+        "quarante-trois",
+        "quarante-trois euros"
+      ],
+      "unit": "€"
+    },
+    "solution_steps": [
+      "Sur le dessin, Rose a 3 billets de 10 euros et 4 pièces de 1 euro : 34 euros. On calcule $34 + 9$.",
+      "Ajouter 9, c'est ajouter 10, puis enlever 1. Ajouter 10, c'est un billet de plus : $34 + 10 = 44$.",
+      "On a ajouté 1 de trop : on recule d'un, et le nombre juste avant 44 est 43.",
+      "$34 + 9 = 43$ : Rose a **43** euros."
+    ],
+    "hint": "Ajouter 9, c'est presque ajouter un billet de 10.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : ajouter 9 à un nombre ; l'élève sait que, pour ajouter 9 à un nombre, il peut ajouter 10 puis soustraire 1."
+  },
+  {
+    "id": "EX-B013-E-04",
+    "skill_id": "B013",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Pour $52 + 9$, Eva fait $52 + 10 = 62$, puis $62 + 1 = 63$.\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "9, c'est 1 de moins que 10. En ajoutant 10, Eva a ajouté **1 de trop**.",
+      "Il faut donc reculer d'un, pas avancer : le nombre juste avant 62 est 61. Donc $52 + 9 = 61$.",
+      "Eva a **tort** : elle a ajouté 1 au lieu de l'enlever. Son calcul revient à $52 + 11 = 63$."
+    ],
+    "hint": "9, est-ce plus ou moins que 10 ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : ajouter 9 à un nombre ; l'élève sait que, pour ajouter 9 à un nombre, il peut ajouter 10 puis soustraire 1."
   },
   {
     "id": "EX-B013-M-01",
@@ -154,5 +252,75 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : ajouter deux nombres inférieurs à 100 ; l'élève sait les décomposer pour ajouter les dizaines entre elles et les unités entre elles, puis additionner les deux nombres trouvés.",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-B013-M-03",
+    "skill_id": "B013",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "À la plage, Lucie a 47 coquillages. Elle en ramasse 30, puis 6.\n\nCombien a-t-elle de coquillages ?",
+    "image": null,
+    "answer": {
+      "value": 83,
+      "accepted": [
+        "quatre vingt trois",
+        "quatre vingt trois coquillages",
+        "quatre-vingt-trois",
+        "quatre-vingt-trois coquillages"
+      ],
+      "unit": "coquillages"
+    },
+    "solution_steps": [
+      "Lucie ramasse des coquillages en deux étapes : d'abord 30, puis 6.",
+      "D'abord 30, c'est 3 dizaines : 4 dizaines et 3 dizaines font 7 dizaines, donc $47 + 30 = 77$.",
+      "Ensuite 6 : on passe par 80. De 77 à 80, il faut 3 ; 6, c'est 3 et 3, il reste 3 à ajouter : $80 + 3 = 83$.",
+      "Lucie a **83** coquillages."
+    ],
+    "hint": "Ajoute d'abord les 30 coquillages, puis les 6.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : ajouter deux nombres inférieurs à 100 ; l'élève sait les décomposer pour ajouter les dizaines entre elles et les unités entre elles, puis additionner les deux nombres trouvés."
+  },
+  {
+    "id": "EX-B013-M-04",
+    "skill_id": "B013",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Pour aller de 41 à 91, quel nombre faut-il ajouter ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "5",
+        "misconception": "L'élève compte bien 5 bonds de 10, mais répond 5 : 5 bonds de 10, c'est 5 dizaines, soit 50."
+      },
+      {
+        "key": "b",
+        "text": "40",
+        "misconception": "L'élève compte les nombres entre 41 et 91, 51, 61, 71, 81, sans compter l'arrivée : il trouve 4 bonds, soit 40, un de moins."
+      },
+      {
+        "key": "c",
+        "text": "60",
+        "misconception": "L'élève compte 41 comme premier bond : « 41, 51, 61, 71, 81, 91 », cela fait 6 nombres ; or le départ n'est pas un bond."
+      },
+      {
+        "key": "d",
+        "text": "50",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "41 et 91 ont le même chiffre des unités, 1 : on n'ajoute que des dizaines.",
+      "On avance de 10 en 10 à partir de 41 : 51, 61, 71, 81, 91. Cela fait 5 bonds de 10.",
+      "5 bonds de 10, c'est 5 dizaines, soit 50 : $41 + 50 = 91$. La bonne réponse est **50**."
+    ],
+    "hint": "Compte de 10 en 10 à partir de 41. Combien de bonds fais-tu ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : ajouter ou soustraire 20, 30, 40, 50, 60, 70, 80 ou 90 à un nombre ; l'élève sait que c'est ajouter ou soustraire 2, 3, 4, 5, 6, 7, 8 ou 9 dizaines à ce nombre."
   }
 ]

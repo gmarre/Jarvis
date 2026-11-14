@@ -58,6 +58,57 @@
     "programme_ref": "Cycle 2, CP : résoudre des problèmes additifs en deux étapes (champ numérique inférieur ou égal à 30)."
   },
   {
+    "id": "EX-B037-D-03",
+    "skill_id": "B037",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Clara donne 6 de ces perles.\n\nCombien lui en reste-t-il ?",
+    "image": "figures/EX-B037-D-03",
+    "answer": {
+      "value": 13,
+      "accepted": [
+        "treize",
+        "treize perles"
+      ],
+      "unit": "perles"
+    },
+    "solution_steps": [
+      "Il y a deux étapes. D'abord, on compte toutes les perles de Clara : 11 bleues et 8 jaunes, $11 + 8 = 19$ perles.",
+      "Ensuite, Clara en donne 6 : il lui en reste moins. $19 - 6 = 13$.",
+      "Il reste **13** perles à Clara."
+    ],
+    "hint": "Compte d'abord toutes les perles, puis enlève celles qu'elle donne.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : résoudre des problèmes additifs en deux étapes (champ numérique inférieur ou égal à 30)."
+  },
+  {
+    "id": "EX-B037-D-04",
+    "skill_id": "B037",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Avec cet argent, Malik paie 3 euros puis 1.\n\nQue lui reste-t-il ?",
+    "image": "figures/EX-B037-D-04",
+    "answer": {
+      "value": 12,
+      "accepted": [
+        "douze",
+        "douze euros"
+      ],
+      "unit": "€"
+    },
+    "solution_steps": [
+      "Sur le dessin, Malik a 1 billet de 10 euros et 6 pièces de 1 euro : 16 euros.",
+      "Première étape : il paie 3 euros. $16 - 3 = 13$ euros.",
+      "Deuxième étape : il paie 1 euro. $13 - 1 = 12$ euros.",
+      "Il reste **12** euros à Malik. Autre chemin : il paie $3 + 1 = 4$ euros en tout, et $16 - 4 = 12$."
+    ],
+    "hint": "Compte d'abord l'argent de Malik, puis enlève ce qu'il paie, étape par étape.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : résoudre des problèmes additifs en deux étapes (champ numérique inférieur ou égal à 30)."
+  },
+  {
     "id": "EX-B037-E-01",
     "skill_id": "B037",
     "level": "entrainement",
@@ -94,6 +145,74 @@
       "Il reste bien **11** cahiers : c'est **vrai**. Autre chemin : il a distribué $5 + 3 = 8$ cahiers en tout, et $19 - 8 = 11$."
     ],
     "hint": "Enlève les cahiers distribués, en deux fois.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : résoudre des problèmes additifs en deux étapes (champ numérique inférieur ou égal à 30)."
+  },
+  {
+    "id": "EX-B037-E-03",
+    "skill_id": "B037",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Enzo marque 11 points, puis 2. Il en faut 29 pour gagner.\n\nCombien en manque-t-il ?",
+    "image": null,
+    "answer": {
+      "value": 16,
+      "accepted": [
+        "seize",
+        "seize points"
+      ],
+      "unit": "points"
+    },
+    "solution_steps": [
+      "D'abord, on cherche les points d'Enzo : $11 + 2 = 13$ points.",
+      "Ensuite, on cherche ce qui manque à 13 pour arriver à 29 : $13 + \\dots = 29$, c'est $29 - 13$.",
+      "$29 - 13$ : unités $9 - 3 = 6$, dizaines $2 - 1 = 1$. Donc $29 - 13 = 16$.",
+      "Il manque **16** points à Enzo. On vérifie : $13 + 16 = 29$."
+    ],
+    "hint": "Combien de points Enzo a-t-il déjà ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : résoudre des problèmes additifs en deux étapes (champ numérique inférieur ou égal à 30)."
+  },
+  {
+    "id": "EX-B037-E-04",
+    "skill_id": "B037",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Anna a 26 feutres, Victor 3. Anna en perd 2.\n\nCombien en ont-ils ensemble ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "29",
+        "misconception": "L'élève oublie les feutres perdus : il ajoute $26 + 3 = 29$, mais les 2 feutres perdus ne sont plus à Anna."
+      },
+      {
+        "key": "b",
+        "text": "24",
+        "misconception": "L'élève s'arrête au résultat intermédiaire : 24, ce sont les feutres d'Anna seule, il manque ceux de Victor."
+      },
+      {
+        "key": "c",
+        "text": "21",
+        "misconception": "L'élève enlève les feutres de Victor au lieu de les ajouter : $26 - 2 - 3 = 21$."
+      },
+      {
+        "key": "d",
+        "text": "27",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "D'abord, Anna perd 2 feutres : $26 - 2 = 24$ feutres.",
+      "Ensuite, on réunit les feutres d'Anna et ceux de Victor : $24 + 3 = 27$.",
+      "Ensemble, ils ont **27** feutres."
+    ],
+    "hint": "Combien de feutres Anna a-t-elle après en avoir perdu ?",
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : résoudre des problèmes additifs en deux étapes (champ numérique inférieur ou égal à 30)."
@@ -153,6 +272,55 @@
     ],
     "hint": "Combien Max a-t-il d'argent juste avant de dépenser ?",
     "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : résoudre des problèmes additifs en deux étapes (champ numérique inférieur ou égal à 30)."
+  },
+  {
+    "id": "EX-B037-M-03",
+    "skill_id": "B037",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Bilal a 17 cartes, Jonas 11. Bilal en donne 2 à Jonas.\n\nCombien en ont-ils ensemble ?",
+    "image": null,
+    "answer": {
+      "value": 28,
+      "accepted": [
+        "vingt huit",
+        "vingt huit cartes",
+        "vingt-huit",
+        "vingt-huit cartes"
+      ],
+      "unit": "cartes"
+    },
+    "solution_steps": [
+      "Après le don, Bilal a $17 - 2 = 15$ cartes et Jonas $11 + 2 = 13$ cartes.",
+      "Ensemble : $15 + 13 = 28$ cartes.",
+      "On pouvait le voir sans calculer le don : les 2 cartes passent de Bilal à Jonas, elles restent entre eux. Ensemble, ils en ont autant qu'avant : $17 + 11 = 28$.",
+      "Ils ont **28** cartes ensemble. Erreur à éviter : enlever les 2 cartes données, $28 - 2 = 26$."
+    ],
+    "hint": "Les cartes données par Bilal sont-elles perdues ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : résoudre des problèmes additifs en deux étapes (champ numérique inférieur ou égal à 30)."
+  },
+  {
+    "id": "EX-B037-M-04",
+    "skill_id": "B037",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Zoé a 22 jetons. Elle en gagne, puis en perd 3. Elle en a 26.\n\nElle a gagné 4.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On remonte la dernière étape : avant de perdre 3 jetons, Zoé en avait 3 de plus qu'à la fin, $26 + 3 = 29$.",
+      "Zoé est passée de 22 à 29 jetons en gagnant : $22 + \\dots = 29$. De 22 à 29, on compte 23, 24, 25, 26, 27, 28, 29 : elle a gagné 7 jetons.",
+      "Elle a gagné 7 jetons, pas 4 : c'est **faux**. On vérifie dans l'ordre de l'histoire : $22 + 7 = 29$, puis $29 - 3 = 26$.",
+      "Erreur à éviter : comparer seulement le début et la fin, 22 et 26, en oubliant les 3 jetons perdus."
+    ],
+    "hint": "Combien de jetons Zoé avait-elle juste avant d'en perdre 3 ?",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : résoudre des problèmes additifs en deux étapes (champ numérique inférieur ou égal à 30)."
   }

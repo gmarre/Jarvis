@@ -57,6 +57,71 @@
     "programme_ref": "Cycle 2, CP : comprendre le sens de l'addition et de la soustraction ; la soustraction est comprise par l'élève comme l'opération inverse de l'addition."
   },
   {
+    "id": "EX-B003-D-03",
+    "skill_id": "B003",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Mia a 48 jetons. Elle en donne 5.\n\nCombien lui reste-t-il de jetons ?",
+    "image": "figures/EX-B003-D-03",
+    "answer": {
+      "value": 43,
+      "accepted": [
+        "quarante trois",
+        "quarante trois jetons",
+        "quarante-trois",
+        "quarante-trois jetons"
+      ],
+      "unit": "jetons"
+    },
+    "solution_steps": [
+      "Mia donne des jetons : il lui en reste moins. On enlève, c'est une soustraction : $48 - 5$.",
+      "48, c'est 4 dizaines et 8 unités. Les 5 jetons donnés sont des unités : on les enlève aux 8 unités, $8 - 5 = 3$.",
+      "Les 4 dizaines ne bougent pas : $48 - 5 = 43$. Il reste **43** jetons à Mia. On vérifie : $43 + 5 = 48$."
+    ],
+    "hint": "Enlève les 5 jetons aux jetons seuls, sans toucher aux barres de 10.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : comprendre le sens de l'addition et de la soustraction ; l'élève montre sa compréhension du sens de l'addition et de la soustraction lors de la résolution de problèmes."
+  },
+  {
+    "id": "EX-B003-D-04",
+    "skill_id": "B003",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On enlève un nombre à 8. Il reste 2.\n\nQuel nombre a-t-on enlevé ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "6",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "10",
+        "misconception": "L'élève ajoute les deux nombres qu'il voit, $8 + 2 = 10$ : or on enlève un nombre à 8, il ne peut pas rester plus que 8."
+      },
+      {
+        "key": "c",
+        "text": "5",
+        "misconception": "L'élève compte à rebours de 8 à 2 en ne disant que les nombres d'entre les deux, 7, 6, 5, 4, 3 : il oublie le dernier pas, celui qui arrive sur 2."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On part de 8, on enlève un nombre, et il reste 2. On cherche ce qu'on a enlevé.",
+      "La soustraction est l'inverse de l'addition : on cherche le nombre qui complète $2 + \\dots = 8$.",
+      "De 2 à 8, on compte : 3, 4, 5, 6, 7, 8. Cela fait 6 pas. Donc $2 + 6 = 8$, et $8 - 6 = 2$.",
+      "Le nombre qui manque est **6**."
+    ],
+    "hint": "Combien faut-il ajouter à 2 pour arriver à 8 ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : comprendre le sens de l'addition et de la soustraction ; la soustraction est comprise par l'élève comme l'opération inverse de l'addition (on a 32 + 15 = 47, donc 47 - 32 = 15 et 47 - 15 = 32)."
+  },
+  {
     "id": "EX-B003-E-01",
     "skill_id": "B003",
     "level": "entrainement",
@@ -99,6 +164,69 @@
     "methode": "exemple_resolu"
   },
   {
+    "id": "EX-B003-E-03",
+    "skill_id": "B003",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Léa gagne 12 étoiles. Elle en a alors 39.\n\nQuel calcul donne ses étoiles d'avant ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$39 + 12$",
+        "misconception": "L'élève lit « gagne » et ajoute : mais on cherche les étoiles d'avant, quand Léa en avait moins."
+      },
+      {
+        "key": "b",
+        "text": "$12 - 39$",
+        "misconception": "L'élève écrit les nombres dans l'ordre de l'énoncé : on ne peut pas enlever 39 à 12."
+      },
+      {
+        "key": "c",
+        "text": "$39 - 12$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Avant de gagner, Léa avait moins d'étoiles. Avec les 12 étoiles gagnées, elle en a 39 : $\\dots + 12 = 39$.",
+      "Pour retrouver le début, on défait ce qui s'est passé : on enlève les 12 étoiles gagnées. La soustraction est l'inverse de l'addition : $39 - 12$.",
+      "$39 - 12$ : unités $9 - 2 = 7$, dizaines $3 - 1 = 2$, cela fait 27. On vérifie : $27 + 12 = 39$. La bonne réponse est $39 - 12$."
+    ],
+    "hint": "Avant de gagner, Léa avait-elle plus ou moins d'étoiles ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : comprendre le sens de l'addition et de la soustraction ; la soustraction est comprise par l'élève comme l'opération inverse de l'addition."
+  },
+  {
+    "id": "EX-B003-E-04",
+    "skill_id": "B003",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "La classe a 27 élèves. 14 sont des filles.\n\nCombien y a-t-il de garçons ?",
+    "image": null,
+    "answer": {
+      "value": 13,
+      "accepted": [
+        "treize",
+        "treize garçons"
+      ],
+      "unit": "garçons"
+    },
+    "solution_steps": [
+      "Les élèves de la classe, ce sont les filles et les garçons : $14 + \\dots = 27$.",
+      "Les garçons, ce sont les élèves qui ne sont pas des filles : on enlève les filles, $27 - 14$.",
+      "Unités : $7 - 4 = 3$. Dizaines : $2 - 1 = 1$. Donc $27 - 14 = 13$.",
+      "Il y a **13** garçons. On vérifie : $13 + 14 = 27$."
+    ],
+    "hint": "Si on enlève les filles, qui reste dans la classe ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : résoudre des problèmes additifs en une étape du type parties-tout ; par exemple « Il y avait 36 oiseaux dans l'arbre. Il n'en reste plus que 21. Combien d'oiseaux se sont envolés ? »"
+  },
+  {
     "id": "EX-B003-M-01",
     "skill_id": "B003",
     "level": "maitrise",
@@ -139,5 +267,54 @@
     "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : comprendre le sens de l'addition et de la soustraction ; la soustraction est comprise par l'élève comme l'opération inverse de l'addition (on a 32 + 15 = 47, donc 47 - 32 = 15 et 47 - 15 = 32)."
+  },
+  {
+    "id": "EX-B003-M-03",
+    "skill_id": "B003",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au jeu de l'oie, Hugo est sur la case 20. L'arrivée est la case 57.\n\nCombien lui manque-t-il de cases ?",
+    "image": null,
+    "answer": {
+      "value": 37,
+      "unit": "cases",
+      "accepted": [
+        "trente sept",
+        "trente sept cases",
+        "trente-sept",
+        "trente-sept cases"
+      ]
+    },
+    "solution_steps": [
+      "Hugo doit aller de la case 20 à la case 57 : on cherche ce qui manque à 20 pour arriver à 57, $20 + \\dots = 57$.",
+      "La soustraction est l'inverse de l'addition : le nombre cherché est $57 - 20$.",
+      "Unités : $7 - 0 = 7$. Dizaines : $5 - 2 = 3$. Donc $57 - 20 = 37$.",
+      "Il lui manque **37** cases. On vérifie : $20 + 37 = 57$. Erreur à éviter : ajouter les deux nombres, $20 + 57 = 77$ ; Hugo ne va pas plus loin que la case 57."
+    ],
+    "hint": "Combien faut-il ajouter à 20 pour arriver à 57 ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : résoudre des problèmes additifs en une étape du type parties-tout ; par exemple « Il y avait 36 oiseaux dans l'arbre. Il n'en reste plus que 21. Combien d'oiseaux se sont envolés ? »"
+  },
+  {
+    "id": "EX-B003-M-04",
+    "skill_id": "B003",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Inès et Noé ont 79 points chacun. Inès en perd 24, Noé 34.\n\nVrai ou faux : Inès en garde plus.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Inès : $79 - 24$. Unités $9 - 4 = 5$, dizaines $7 - 2 = 5$. Il lui reste 55 points.",
+      "Noé : $79 - 34$. Unités $9 - 4 = 5$, dizaines $7 - 3 = 4$. Il lui reste 45 points.",
+      "55 est plus grand que 45 : Inès garde plus de points. C'est **vrai**.",
+      "On pouvait le prévoir : ils partent du même nombre de points, et Inès en perd moins que Noé. Elle en garde donc plus."
+    ],
+    "hint": "Calcule ce qui reste à chacun, puis compare.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : comprendre le sens de l'addition et de la soustraction ; l'élève montre sa compréhension du sens de l'addition et de la soustraction lors de la résolution de problèmes."
   }
 ]

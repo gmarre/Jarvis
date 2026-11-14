@@ -59,6 +59,71 @@
     "programme_ref": "Cycle 2, CP : poser et effectuer des additions en colonnes ; l'élève sait poser une addition de deux ou trois nombres à un ou deux chiffres, en positionnant les unités sous les unités, les dizaines sous les dizaines, et en calculer le résultat."
   },
   {
+    "id": "EX-B002-D-03",
+    "skill_id": "B002",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Adam a ces cubes. Il en reçoit 17.\n\nPose l'addition : combien de cubes a-t-il ?",
+    "image": "figures/EX-B002-D-03",
+    "answer": {
+      "value": 53,
+      "accepted": [
+        "cinquante trois",
+        "cinquante trois cubes",
+        "cinquante-trois",
+        "cinquante-trois cubes"
+      ],
+      "unit": "cubes"
+    },
+    "solution_steps": [
+      "Sur le dessin, Adam a 3 barres de 10 et 6 cubes seuls : 36 cubes. On pose $36 + 17$ : le 7 sous le 6, colonne des unités ; le 1 sous le 3, colonne des dizaines.",
+      "Unités : $6 + 7 = 13$. 13 cubes seuls, c'est 1 barre de 10 et 3 cubes. On écrit 3 en bas des unités, et on écrit la **retenue** 1 en haut de la colonne des dizaines : c'est la nouvelle barre.",
+      "Dizaines : la retenue plus les deux chiffres, $1 + 3 + 1 = 5$. On écrit 5.",
+      "$36 + 17 = 53$ : Adam a **53** cubes."
+    ],
+    "hint": "Commence par les unités : 6 cubes et 7 cubes, cela fait-il une barre de 10 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : poser et effectuer des additions en colonnes ; l'élève sait poser une addition de deux ou trois nombres à un ou deux chiffres, en positionnant les unités sous les unités, les dizaines sous les dizaines, et en calculer le résultat."
+  },
+  {
+    "id": "EX-B002-D-04",
+    "skill_id": "B002",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quand on la pose, quelle addition a une retenue ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$26 + 37$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$42 + 35$",
+        "misconception": "L'élève croit qu'une addition de deux grands nombres a une retenue ; mais aux unités, $2 + 5 = 7$, moins que 10."
+      },
+      {
+        "key": "c",
+        "text": "$51 + 18$",
+        "misconception": "L'élève voit le chiffre 8, qui est grand, et croit qu'il y aura une retenue ; mais aux unités, $1 + 8 = 9$, moins que 10."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Une retenue arrive quand la colonne des unités fait 10 ou plus : 10 unités forment une nouvelle dizaine.",
+      "On regarde seulement les unités : $6 + 7 = 13$ ; $2 + 5 = 7$ ; $1 + 8 = 9$.",
+      "Seule $26 + 37$ a des unités qui font plus de 10 : 13, c'est 1 dizaine et 3 unités, on écrit 3 et on retient 1. La bonne réponse est $26 + 37$."
+    ],
+    "hint": "Additionne seulement les chiffres des unités.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : poser et effectuer des additions en colonnes ; l'élève sait poser une addition de deux ou trois nombres à un ou deux chiffres, en positionnant les unités sous les unités, les dizaines sous les dizaines, et en calculer le résultat."
+  },
+  {
     "id": "EX-B002-E-01",
     "skill_id": "B002",
     "level": "entrainement",
@@ -99,6 +164,77 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : poser et effectuer des additions en colonnes ; l'élève sait poser une addition de deux ou trois nombres à un ou deux chiffres et en calculer le résultat.",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-B002-E-03",
+    "skill_id": "B002",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Jade a 46 perles. Sa sœur lui en donne 34.\n\nCombien de perles a-t-elle ?",
+    "image": null,
+    "answer": {
+      "value": 80,
+      "accepted": [
+        "quatre vingts",
+        "quatre vingts perles",
+        "quatre-vingts",
+        "quatre-vingts perles"
+      ],
+      "unit": "perles"
+    },
+    "solution_steps": [
+      "Jade a ses perles **et** celles de sa sœur : on pose $46 + 34$, unités sous unités, dizaines sous dizaines.",
+      "Unités : $6 + 4 = 10$. 10 unités, c'est 1 dizaine et 0 unité. On écrit **0** en bas des unités et on retient 1 dizaine.",
+      "Dizaines : $1 + 4 + 3 = 8$. On écrit 8. Donc $46 + 34 = 80$.",
+      "Jade a **80** perles. Erreur à éviter : écrire 10 en bas de la colonne des unités ; on n'écrit qu'un chiffre par colonne, et la dizaine part en retenue."
+    ],
+    "hint": "Aux unités, tu trouves 10 : que dois-tu écrire, et que dois-tu retenir ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : résoudre des problèmes additifs en une étape du type parties-tout."
+  },
+  {
+    "id": "EX-B002-E-04",
+    "skill_id": "B002",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Laquelle de ces additions fait 61 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$45 + 26$",
+        "misconception": "L'élève oublie la retenue : $5 + 6 = 11$, il écrit 1, puis $4 + 2 = 6$ ; il trouve 61, alors que $45 + 26 = 71$."
+      },
+      {
+        "key": "b",
+        "text": "$54 + 17$",
+        "misconception": "L'élève oublie la retenue : $4 + 7 = 11$, il écrit 1, puis $5 + 1 = 6$ ; il trouve 61, alors que $54 + 17 = 71$."
+      },
+      {
+        "key": "c",
+        "text": "$16 + 55$",
+        "misconception": "L'élève oublie la retenue : $6 + 5 = 11$, il écrit 1, puis $1 + 5 = 6$ ; il trouve 61, alors que $16 + 55 = 71$."
+      },
+      {
+        "key": "d",
+        "text": "$38 + 23$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On pose chaque addition, sans oublier la retenue.",
+      "$45 + 26$ : unités $5 + 6 = 11$, on écrit 1 et on retient 1 ; dizaines $1 + 4 + 2 = 7$. Cela fait 71. De même, $54 + 17 = 71$ et $16 + 55 = 71$.",
+      "$38 + 23$ : unités $8 + 3 = 11$, on écrit 1 et on retient 1 ; dizaines $1 + 3 + 2 = 6$. Cela fait 61 : c'est la bonne réponse.",
+      "Celui qui oublie la retenue trouve 61 pour les trois autres : la retenue change le chiffre des dizaines."
+    ],
+    "hint": "Pose chaque addition. Les unités font-elles 10 ou plus ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : poser et effectuer des additions en colonnes ; l'élève sait poser une addition de deux ou trois nombres à un ou deux chiffres, en positionnant les unités sous les unités, les dizaines sous les dizaines, et en calculer le résultat."
   },
   {
     "id": "EX-B002-M-01",
@@ -155,6 +291,51 @@
       "$8 + 57 + 29 = 94$ : la bonne réponse est **94**."
     ],
     "hint": "Combien de dizaines y a-t-il dans le total des unités ? C'est ta retenue.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : poser et effectuer des additions en colonnes ; l'élève sait poser une addition de deux ou trois nombres à un ou deux chiffres, en positionnant les unités sous les unités, les dizaines sous les dizaines, et en calculer le résultat."
+  },
+  {
+    "id": "EX-B002-M-03",
+    "skill_id": "B002",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Tom a 37 cartes. À la récréation, il en gagne 38.\n\nVrai ou faux : il a alors plus de 70 cartes.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On pose $37 + 38$. Unités : $7 + 8 = 15$, on écrit 5 et on retient 1.",
+      "Dizaines : $1 + 3 + 3 = 7$. Donc $37 + 38 = 75$.",
+      "75 est plus grand que 70 : Tom a plus de 70 cartes, c'est **vrai**.",
+      "Erreur à éviter : oublier la retenue. On trouverait 65, moins que 70, et on répondrait faux."
+    ],
+    "hint": "Calcule d'abord combien de cartes Tom a, puis compare à 70.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : résoudre des problèmes additifs en une étape du type parties-tout."
+  },
+  {
+    "id": "EX-B002-M-04",
+    "skill_id": "B002",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Quel chiffre faut-il écrire dans la case ?\n\n$3\\square + 25 = 64$",
+    "image": null,
+    "answer": {
+      "value": 9,
+      "accepted": [
+        "neuf"
+      ]
+    },
+    "solution_steps": [
+      "On regarde d'abord la colonne des unités : le chiffre de la case plus 5 doit donner un nombre qui finit par 4.",
+      "Avec les tables, $9 + 5 = 14$ : 14 finit bien par 4. Le chiffre de la case est 9, et 14 donne une retenue de 1.",
+      "On vérifie les dizaines : la retenue plus les deux chiffres, $1 + 3 + 2 = 6$. On trouve bien le 6 de 64.",
+      "L'addition est $39 + 25 = 64$ : le chiffre de la case est **9**."
+    ],
+    "hint": "Commence par les unités : quel chiffre ajouté à 5 donne un nombre qui finit par 4 ?",
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : poser et effectuer des additions en colonnes ; l'élève sait poser une addition de deux ou trois nombres à un ou deux chiffres, en positionnant les unités sous les unités, les dizaines sous les dizaines, et en calculer le résultat."

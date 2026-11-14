@@ -57,6 +57,67 @@
     "programme_ref": "Cycle 2, CP : l'élève montre sa compréhension du sens de l'addition et de la soustraction lors de la résolution de problèmes."
   },
   {
+    "id": "EX-B001-D-03",
+    "skill_id": "B001",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Lou a ces billes.\n\nQuel calcul donne le nombre de ses billes ?",
+    "image": "figures/EX-B001-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$7 - 2$",
+        "misconception": "L'élève voit deux groupes et enlève le petit du grand : or Lou réunit ses billes, elle n'en perd aucune."
+      },
+      {
+        "key": "b",
+        "text": "$9 + 2$",
+        "misconception": "L'élève compte toutes les billes, 9, puis ajoute encore les 2 jaunes : il ajoute de nouveau les billes jaunes, déjà comptées dans les 9."
+      },
+      {
+        "key": "c",
+        "text": "$7 + 2$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On compte les billes bleues : il y en a 7. On compte les billes jaunes : il y en a 2.",
+      "Lou a les billes bleues **et** les billes jaunes : on réunit les deux groupes. Réunir, c'est ajouter : $7 + 2$.",
+      "On part de 7 et on avance de 2 : 8, 9. Donc $7 + 2 = 9$, Lou a 9 billes. La bonne réponse est $7 + 2$."
+    ],
+    "hint": "Compte les billes de chaque couleur. Faut-il les réunir ou en enlever ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : comprendre le sens de l'addition ; l'élève montre sa compréhension du sens de l'addition lors de la résolution de problèmes."
+  },
+  {
+    "id": "EX-B001-D-04",
+    "skill_id": "B001",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "La grenouille est en A, sur 13. Elle avance de 5 graduations.\n\nOù arrive-t-elle ?",
+    "image": "figures/EX-B001-D-04",
+    "answer": {
+      "value": 18,
+      "accepted": [
+        "dix huit",
+        "dix-huit"
+      ]
+    },
+    "solution_steps": [
+      "Avancer de 5 graduations, c'est ajouter 5 : on calcule $13 + 5$.",
+      "On part de 13 et on compte 5 sauts : 14, 15, 16, 17, 18. Le point de départ n'est pas un saut.",
+      "On peut aussi ajouter les unités : $3 + 5 = 8$, et la dizaine de 13 ne bouge pas. Donc $13 + 5 = 18$ : la grenouille arrive sur **18**."
+    ],
+    "hint": "Pose ton doigt sur A, puis compte un saut à chaque graduation.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : comprendre le sens de l'addition ; l'élève montre sa compréhension du sens de l'addition lors de la résolution de problèmes."
+  },
+  {
     "id": "EX-B001-E-01",
     "skill_id": "B001",
     "level": "entrainement",
@@ -95,6 +156,55 @@
     "estimated_duration_s": 40,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : l'élève comprend que l'ordre des termes n'a pas d'importance pour l'addition."
+  },
+  {
+    "id": "EX-B001-E-03",
+    "skill_id": "B001",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une barre a 10 cubes.\n\nCombien de cubes y a-t-il en tout ?",
+    "image": "figures/EX-B001-E-03",
+    "answer": {
+      "value": 78,
+      "accepted": [
+        "soixante dix huit",
+        "soixante dix huit cubes",
+        "soixante-dix-huit",
+        "soixante-dix-huit cubes"
+      ],
+      "unit": "cubes"
+    },
+    "solution_steps": [
+      "Cubes bleus : 3 barres de 10 et 3 cubes seuls, c'est 33. Cubes jaunes : 4 barres de 10 et 5 cubes seuls, c'est 45.",
+      "On réunit les deux couleurs : $33 + 45$. Les dizaines ensemble : 3 barres et 4 barres font 7 barres, soit 70 cubes.",
+      "Les unités ensemble : $3 + 5 = 8$. Il y a moins de 10 cubes seuls : pas de nouvelle barre.",
+      "$70 + 8 = 78$, donc $33 + 45 = 78$. Il y a **78** cubes en tout."
+    ],
+    "hint": "Compte d'abord toutes les barres, puis tous les cubes seuls.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : poser et effectuer des additions de deux nombres à un ou deux chiffres, en positionnant les unités sous les unités."
+  },
+  {
+    "id": "EX-B001-E-04",
+    "skill_id": "B001",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Léo dit : « $32 + 6$ fait plus que $14 + 25$. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On calcule les deux additions. $32 + 6$ : aux unités, $2 + 6 = 8$, et les 3 dizaines ne bougent pas. Donc $32 + 6 = 38$.",
+      "$14 + 25$ : aux unités, $4 + 5 = 9$ ; aux dizaines, 1 dizaine et 2 dizaines font 3 dizaines. Donc $14 + 25 = 39$.",
+      "38 est plus petit que 39 : $32 + 6$ fait **moins** que $14 + 25$. Léo a **tort**.",
+      "Erreur à éviter : comparer seulement 32 et 14. Il faut calculer chaque addition avant de comparer."
+    ],
+    "hint": "Calcule chaque addition, puis compare les deux résultats.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : l'élève montre sa compréhension du sens de l'addition et de la soustraction lors de la résolution de problèmes."
   },
   {
     "id": "EX-B001-M-01",
@@ -136,5 +246,71 @@
     "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : résoudre des problèmes additifs en deux étapes (champ numérique inférieur ou égal à 30)."
+  },
+  {
+    "id": "EX-B001-M-03",
+    "skill_id": "B001",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au goûter, Nina a 12 crêpes et 3 jus. Sami a 14 crêpes.\n\nCombien de crêpes en tout ?",
+    "image": null,
+    "answer": {
+      "value": 26,
+      "accepted": [
+        "vingt six",
+        "vingt six crêpes",
+        "vingt-six",
+        "vingt-six crêpes"
+      ],
+      "unit": "crêpes"
+    },
+    "solution_steps": [
+      "On cherche des **crêpes** : les jus ne sont pas des crêpes, le 3 ne sert pas ici.",
+      "On réunit les crêpes de Nina et celles de Sami : $12 + 14$.",
+      "Aux unités, $2 + 4 = 6$ ; aux dizaines, 1 dizaine et 1 dizaine font 2 dizaines. Donc $12 + 14 = 26$.",
+      "Il y a **26** crêpes. Erreur à éviter : ajouter aussi les jus, $12 + 3 + 14 = 29$ : ce n'est pas un nombre de crêpes."
+    ],
+    "hint": "Relis la question : que faut-il compter ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : comprendre le sens de l'addition ; l'élève montre sa compréhension du sens de l'addition lors de la résolution de problèmes."
+  },
+  {
+    "id": "EX-B001-M-04",
+    "skill_id": "B001",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Quel nombre manque pour que l'égalité soit juste ?\n\n$16 + \\dots = 10 + 9$",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "3",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "19",
+        "misconception": "L'élève calcule $10 + 9 = 19$ et écrit ce résultat dans la case : il lit le signe = comme « ça donne », alors qu'il relie deux écritures qui valent autant."
+      },
+      {
+        "key": "c",
+        "text": "26",
+        "misconception": "L'élève ajoute les deux nombres qu'il voit en premier, $16 + 10 = 26$, sans regarder ce qui est de l'autre côté du signe =."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Le signe = veut dire « vaut autant que ». À droite, $10 + 9 = 19$.",
+      "À gauche, il faut aussi 19 : on cherche le nombre qui complète $16 + \\dots = 19$.",
+      "De 16 à 19, on compte : 17, 18, 19. Cela fait 3 pas. Donc $16 + 3 = 19$.",
+      "$16 + 3 = 10 + 9$ : les deux côtés valent 19. Le nombre qui manque est **3**."
+    ],
+    "hint": "Calcule d'abord le côté droit du signe =.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : connaitre dans les deux sens les tables d'addition ; l'élève sait donner l'un des trois nombres d'une égalité du type A + B = C."
   }
 ]
