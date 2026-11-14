@@ -87,7 +87,7 @@
 - [x] A8 : « Voir autrement » sur les 79 leçons (13/11 : lot 3, 60 leçons A, B, D, G, J, K, L, P, 547 explications, 116 figures ; bloquantes avant relecture A 8,4 %, B 2,5 %, DJ 2,7 %, G1 2,7 %, G2 2,6 %, KL 2,9 %, P 1,1 % ; étiquette méthode sur 629 exercices et 261 défis, 3,1 % et 4,7 % fausses avant relecture ; en tout 719 explications sur les 79 cartes, 756 exercices et 361 défis étiquetés)
 - [x] A11 : un devoir blanc par chapitre (barème, corrigé) (13/11 : 29 devoirs, 6e à 3e, petits chapitres regroupés ; bloquants avant relecture de 0 à 4,1 %, sauf 5e_a 10,2 % ; page « Devoirs blancs » et raccourci du Cartable ; en ligne après le collage de 0046)
 - [x] A12 : banque d'exercices tirés des annales 2018 à 2026 (14/11 : 13 annales 2023 à 2026, 51 problèmes relus ; avec les sujets, 98 problèmes distincts rangés par thème ; cible de Gauthier : environ 100)
-- [ ] Go : « Cherche d'abord » avant la leçon, séances mélangées
+- [x] Go : « Cherche d'abord » avant la leçon (14/11 : explication de la carte, non notée, compétences nouvelles de 6e et au-delà) ; séances mélangées reportées après la bêta (décision du CP)
 - [ ] A10 : primaire
 - [ ] M1, mentorat (12 questions dans `_travail/M1_mentorat/propositions.md`)
 

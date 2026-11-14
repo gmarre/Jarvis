@@ -291,4 +291,6 @@
 
 - 14/11/2026 (CP, dans le cadre des décisions 10 et 11 de Gauthier) : « Cherche d'abord » dans Go = l'explication `probleme_ouvert` de la carte (non corrigée, ne compte pas pour la maîtrise, « ce n'est pas noté »), étape juste avant la leçon, pour une compétence nouvelle de 6e et au-delà dont la carte en a une (143 compétences du collège sur 210). Séances mélangées **reportées après la bêta** (10 à 14 h et un risque sur le cœur de Go) ; définition notée pour plus tard : en mode « à débloquer », 4 exercices de la compétence du jour et 2 de compétences acquises récemment (niveau 4, pas encore dues), sans changer la règle de maîtrise. Option de contenu : écrire les 18 « Cherche d'abord » manquants des cartes du collège.
 
+- 14/11/2026 (CP), cartes défi du domaine Q : 12,1 % de cartes bloquantes avant relecture (au-dessus du seuil), une seule cause : une carte qui donne la réponse d'un exercice ou du test de sa compétence, risque propre aux domaines étroits. Copie relue fusionnée (61 cartes, 4 à 6 par compétence, les règles au cœur d'une compétence restent dans les cartes mentales) ; leçon ajoutée à `modeles_agents/consigne_defis_etape10.md`.
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
