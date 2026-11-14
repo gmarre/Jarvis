@@ -69,7 +69,7 @@ export function AnswerInput({
             >
               <span
                 className={cn(
-                  'grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[12px] font-semibold uppercase leading-none',
+                  'grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[14px] font-semibold uppercase leading-none',
                   selected ? 'border-transparent bg-accent text-on-accent' : 'border-line text-ink-faint',
                   revealed && isExpected && 'border-transparent bg-mastered text-on-accent',
                 )}

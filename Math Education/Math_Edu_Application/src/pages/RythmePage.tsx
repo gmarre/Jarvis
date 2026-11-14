@@ -49,7 +49,7 @@ export default function RythmePage() {
       <div className="flex w-full max-w-[460px] flex-col gap-4">
         <div className="flex items-center justify-between">
           <Wordmark className="text-base" />
-          <span className="text-[12px] text-ink-muted">Étape {etape === 'combien' ? 1 : 2} sur 2</span>
+          <span className="text-[14px] text-ink-muted">Étape {etape === 'combien' ? 1 : 2} sur 2</span>
         </div>
 
         {etape === 'combien' ? (
@@ -74,7 +74,7 @@ export default function RythmePage() {
                   )}
                 >
                   <span className="text-[24px] font-bold">{n}</span>
-                  <span className="text-[12px] font-medium">{n === 3 ? 'conseillé' : 'fois'}</span>
+                  <span className="text-[14px] font-medium">{n === 3 ? 'conseillé' : 'fois'}</span>
                 </button>
               ))}
             </div>
@@ -119,7 +119,7 @@ export default function RythmePage() {
             </span>
             {noms.length > 0 && (
               <div className="flex flex-col gap-1 rounded-panel border border-line bg-surface px-3.5 py-3">
-                <span className="text-[12px] font-semibold text-ink-muted">Ton planning</span>
+                <span className="text-[14px] font-semibold text-ink-muted">Ton planning</span>
                 <span className="text-[14px] leading-5 text-ink">Chaque {noms.join(', ')}.</span>
               </div>
             )}

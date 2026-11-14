@@ -316,7 +316,7 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
       </Card>
 
       {/* Ecrit en clair, et pas seulement dans l'infobulle de la croix (audit UX). */}
-      <p className="mt-3 text-center text-[12px] text-ink-faint">
+      <p className="mt-3 text-center text-[14px] text-ink-faint">
         Tu peux quitter quand tu veux : tes réponses sont déjà enregistrées.
       </p>
 
@@ -440,7 +440,7 @@ function CorrectionPanel({
         <ol className="mt-3 flex flex-col gap-2.5">
           {solutionSteps.map((step, stepIndex) => (
             <li key={stepIndex} className="flex gap-3">
-              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-muted text-[12px] font-semibold text-ink-muted">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-muted text-[14px] font-semibold text-ink-muted">
                 {stepIndex + 1}
               </span>
               <RichText className="text-[14px] leading-relaxed text-ink-muted">{step}</RichText>

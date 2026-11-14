@@ -262,7 +262,7 @@ function VueProf({
                 </div>
                 {apercu === carte.id && (
                   <div className="mt-3">
-                    <p className="mb-2 text-[12px] font-semibold text-ink-subtle">
+                    <p className="mb-2 text-[14px] font-semibold text-ink-subtle">
                       Aperçu pour toi seul : les élèves ne la voient pas encore.
                     </p>
                     <MindmapView markdown={carte.markdown} title={carte.title} className="h-[360px]" />
@@ -284,7 +284,7 @@ function VueProf({
             {exercices.map((ex) => (
               <div key={ex.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-divider px-3 py-2.5">
                 <div className="min-w-0 flex-1">
-                  <p className="text-[12px] font-semibold text-ink-faint">{NIVEAUX[ex.level]}</p>
+                  <p className="text-[14px] font-semibold text-ink-faint">{NIVEAUX[ex.level]}</p>
                   <RichText className="line-clamp-2 text-[14px] text-ink">{ex.statement}</RichText>
                 </div>
                 <Button size="sm" disabled={envoi} onClick={() => void pousser('exercice', ex.id)}>
@@ -322,7 +322,7 @@ function Affiche({ seance }: { seance: SeanceDirect | null }) {
   const ex = getExercise(seance.element_id)
   return (
     <div>
-      <p className="mb-1 text-[12px] font-semibold text-ink-faint">Exercice · {getSkill(ex?.skill_id ?? '')?.label}</p>
+      <p className="mb-1 text-[14px] font-semibold text-ink-faint">Exercice · {getSkill(ex?.skill_id ?? '')?.label}</p>
       <RichText className="text-[14px] text-ink">{ex?.statement ?? seance.element_id}</RichText>
     </div>
   )

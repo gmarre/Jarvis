@@ -153,7 +153,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
           <form onSubmit={handleSubmit} noValidate>
             {roleOuvert && (
               <>
-                <p className="mb-2.5 text-[12px] font-semibold uppercase leading-none tracking-[0.06em] text-ink-faint">
+                <p className="mb-2.5 text-[14px] font-semibold uppercase leading-none tracking-[0.06em] text-ink-faint">
                   Je suis
                 </p>
                 <Segmented<UserRole>
@@ -167,7 +167,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
                     { value: 'parent', label: 'Parent' },
                   ]}
                 />
-                <p className="mb-5 text-[12px] leading-relaxed text-ink-subtle">
+                <p className="mb-5 text-[14px] leading-relaxed text-ink-subtle">
                   Ce choix est définitif pour ce compte.
                 </p>
               </>
@@ -255,7 +255,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
                   scolaires. Il recevra un email de confirmation.
                 </Checkbox>
                 {errors.consentement && (
-                  <p role="alert" className="mt-2 text-[12px] font-medium text-wrong-600">
+                  <p role="alert" className="mt-2 text-[14px] font-medium text-wrong-600">
                     {errors.consentement}
                   </p>
                 )}
@@ -268,7 +268,7 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
           </form>
         </Card>
 
-        <p className="mt-6 text-center text-[12px] leading-relaxed text-ink-faint">
+        <p className="mt-6 text-center text-[14px] leading-relaxed text-ink-faint">
           Données hébergées dans l'Union européenne. Un parent peut retirer son accord et
           supprimer le compte à tout moment.
         </p>

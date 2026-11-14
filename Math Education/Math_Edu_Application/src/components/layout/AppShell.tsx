@@ -241,7 +241,7 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
                 {/* Le trait des maquettes C9 : a l'accent sur l'onglet courant. */}
                 <span aria-hidden className={cn('block h-1 w-[22px] rounded', isActive ? 'bg-accent' : 'bg-locked-200')} />
                 <item.icon size={21} strokeWidth={isActive ? 2 : 1.6} />
-                <span className={cn('text-[12px] leading-none', isActive ? 'font-bold' : 'font-semibold')}>
+                <span className={cn('text-[14px] leading-none', isActive ? 'font-bold' : 'font-semibold')}>
                   {item.shortLabel}
                 </span>
               </NavLink>

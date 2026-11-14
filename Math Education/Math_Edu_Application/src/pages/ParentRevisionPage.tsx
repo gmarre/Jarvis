@@ -112,7 +112,7 @@ export default function ParentRevisionPage() {
                     </ol>
                   </details>
                 ) : (
-                  <p className="mt-3 text-[12px] text-ink-faint">Corrigé indisponible.</p>
+                  <p className="mt-3 text-[14px] text-ink-faint">Corrigé indisponible.</p>
                 )}
               </Card>
             )

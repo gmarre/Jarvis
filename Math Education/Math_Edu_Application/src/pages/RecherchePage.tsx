@@ -110,7 +110,7 @@ export default function RecherchePage() {
                       >
                         <span className="min-w-0 flex-1">
                           <RichText className="text-[14px] leading-snug text-ink">{objet.recto}</RichText>
-                          {skill && <span className="mt-1 block text-[12px] text-ink-faint">{skill.label}</span>}
+                          {skill && <span className="mt-1 block text-[14px] text-ink-faint">{skill.label}</span>}
                         </span>
                         <IconChevronRight size={16} className="shrink-0 text-locked-200" />
                       </Link>
@@ -152,7 +152,7 @@ function LigneCompetence({ skill }: { skill: Skill }) {
         <p className="min-w-0 flex-1 text-[14px] font-semibold leading-snug text-ink">{skill.label}</p>
         <StatusBadge status={statut} />
       </div>
-      <p className="mt-0.5 text-[12px] text-ink-faint">
+      <p className="mt-0.5 text-[14px] text-ink-faint">
         {skill.domain_name} · <Level value={skill.school_level} />
       </p>
       <div className="mt-2.5 flex flex-wrap gap-2">
@@ -172,7 +172,7 @@ function LigneCompetence({ skill }: { skill: Skill }) {
           </Link>
         )}
         {exercices > 0 && statut === 'locked' && (
-          <span className="inline-flex min-h-[44px] items-center text-[12px] text-ink-faint">Exercices après ses prérequis</span>
+          <span className="inline-flex min-h-[44px] items-center text-[14px] text-ink-faint">Exercices après ses prérequis</span>
         )}
       </div>
     </li>

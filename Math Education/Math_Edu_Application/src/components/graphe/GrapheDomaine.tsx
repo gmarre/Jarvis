@@ -68,7 +68,7 @@ export function Rond({ etat, className }: { etat: EtatPoint; className?: string 
 export function LegendeDomaine({ className, longue = false }: { className?: string; longue?: boolean }) {
   const etats: EtatPoint[] = ['acquis', 'cours', 'debloquer', 'faire']
   return (
-    <div className={cn('flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-ink-soft lg:text-[12px]', className)}>
+    <div className={cn('flex flex-wrap gap-x-3 gap-y-1 text-[14px] text-ink-soft', className)}>
       {etats.map((e) => (
         <span key={e} className="inline-flex items-center gap-1">
           <Rond etat={e} className="h-2.5 w-2.5 border-2" />
@@ -76,6 +76,7 @@ export function LegendeDomaine({ className, longue = false }: { className?: stri
         </span>
       ))}
       <span className="inline-flex items-center gap-1">
+        {/* Copie de la pastille des points : meme taille qu'eux (etiquette de graphique, decision 22). */}
         <span className="rounded-lg bg-progress-50 px-1 text-[12px] font-bold text-progress-900 ring-1 ring-progress-200">1/2</span>
         {longue ? 'prérequis acquis dans d’autres domaines' : 'autres domaines'}
       </span>
@@ -117,7 +118,7 @@ export function DessinDomaine({ graphe, grille, taillePoint, choix, surbrillance
     <div className="relative mx-auto" style={{ width: graphe.largeur, height: graphe.hauteur + margeBas }}>
       {graphe.titres.map((t) => (
         <div key={t.rang} className="absolute inset-x-0 flex h-[26px] items-center gap-2" style={{ top: t.y }}>
-          <span className={cn('text-[12px] font-bold lg:text-[14px]', t.saClasse ? 'text-accent' : 'text-ink-muted')}>{t.texte}</span>
+          <span className={cn('text-[14px] font-bold', t.saClasse ? 'text-accent' : 'text-ink-muted')}>{t.texte}</span>
           <span aria-hidden className="h-px flex-1 bg-line" />
         </div>
       ))}
@@ -184,6 +185,9 @@ export function DessinDomaine({ graphe, grille, taillePoint, choix, surbrillance
               ) : (
                 p.etat === 'acquis' && <IconCheck size={15} strokeWidth={3} className="text-surface" />
               )}
+              {/* Pastille et nom du point restent a 12 px : etiquettes du graphique,
+                  exception de la decision 22 ; a 14 px, le nom ne tient plus dans la
+                  cellule de 82 px et les noms voisins se chevauchent. */}
               {nAutres > 0 && (
                 <span
                   className={cn(
@@ -197,7 +201,7 @@ export function DessinDomaine({ graphe, grille, taillePoint, choix, surbrillance
             </span>
             <span
               className={cn(
-                'line-clamp-3 shrink-0 rounded bg-canvas px-0.5 text-center text-[12px] leading-[12.5px] text-ink lg:bg-surface lg:text-[12px] lg:leading-[13.5px]',
+                'line-clamp-3 shrink-0 rounded bg-canvas px-0.5 text-center text-[12px] leading-[12.5px] text-ink lg:bg-surface lg:leading-[13.5px]',
                 p.etat === 'debloquer' || estChoisi ? 'font-bold' : 'font-medium',
               )}
               style={{ maxWidth: grille.cellule - 2 }}
@@ -259,7 +263,7 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
     <div className="flex flex-col gap-3">
       <div className="flex items-start gap-2">
         <div className="flex flex-1 flex-col gap-1">
-          <span className={cn('self-start rounded-full px-2 py-0.5 text-[12px] font-bold lg:text-[12px]', PASTILLE[fiche.etat])}>
+          <span className={cn('self-start rounded-full px-2 py-0.5 text-[14px] font-bold', PASTILLE[fiche.etat])}>
             {LIBELLE_ETAT[fiche.etat]}
           </span>
           <h2 className={cn('font-semibold text-ink', large ? 'font-display text-[20px] leading-[26px]' : 'text-[16px] leading-[21px]')}>
@@ -297,7 +301,7 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
       )}
 
       <div className="flex flex-col gap-1.5">
-        <span className="text-[12px] font-bold text-racine lg:text-[12px]">Il faut d’abord{large ? ', dans ce domaine' : ''}</span>
+        <span className="text-[14px] font-bold text-racine">Il faut d’abord{large ? ', dans ce domaine' : ''}</span>
         {fiche.avant.length === 0 ? (
           <span className="text-[14px] text-ink-muted">Rien : c’est un point de départ du domaine.</span>
         ) : (
@@ -311,7 +315,7 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
               >
                 <Rond etat={p.etat} className="h-3 w-3" />
                 <span className="flex-1 text-[14px] text-ink">{nomCourt(p.skill.label)}</span>
-                <span className="text-[12px] text-ink-muted">{LIBELLE_ETAT[p.etat].toLowerCase()}</span>
+                <span className="text-[14px] text-ink-muted">{LIBELLE_ETAT[p.etat].toLowerCase()}</span>
               </button>
             ))}
           </div>
@@ -320,22 +324,22 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
 
       {fiche.autres.length > 0 && (
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] font-bold text-lien lg:text-[12px]">
+          <span className="text-[14px] font-bold text-lien">
             Il faut aussi, dans d’autres domaines ({fiche.autres.filter((o) => o.etat === 'acquis').length} sur{' '}
             {fiche.autres.length} acquis)
           </span>
           {fiche.autres.map((o) => (
             <div key={o.skill.id} className="flex min-h-[48px] items-center gap-2 rounded-xl border border-lien/30 py-0.5 pl-2.5 pr-0.5">
               <Rond etat={o.etat} className="h-2.5 w-2.5" />
-              <span className="flex min-w-0 flex-1 flex-col text-[14px] leading-4">
+              <span className="flex min-w-0 flex-1 flex-col text-[14px] leading-[18px]">
                 <span className="font-semibold text-ink">{nomCourt(o.skill.label)}</span>
-                <span className="text-[12px] text-ink-muted">
+                <span className="text-[14px] text-ink-muted">
                   {o.skill.domain_name} ({classeEnClair(o.skill.school_level)}), {LIBELLE_ETAT[o.etat].toLowerCase()}
                 </span>
               </span>
               <Link
                 to={`/graphe/${o.skill.domain}?point=${o.skill.id}`}
-                className="flex h-11 shrink-0 items-center rounded-[10px] bg-lien-50 px-2.5 text-[12px] font-bold text-lien"
+                className="flex h-11 shrink-0 items-center rounded-[10px] bg-lien-50 px-2.5 text-[14px] font-bold text-lien"
               >
                 Voir en {nomCourtDomaine(o.skill.domain)}
               </Link>
@@ -346,7 +350,7 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
 
       {(ouvre.length > 0 || derniereClasse) && (
         <div className="flex flex-col gap-1">
-          <span className="text-[12px] font-bold text-accent-700">Ça ouvre</span>
+          <span className="text-[14px] font-bold text-accent-700">Ça ouvre</span>
           <span className="text-[14px] leading-[19px] text-ink">{ouvre.length > 0 ? ouvre.join(', ') : 'la suite au lycée.'}</span>
         </div>
       )}
@@ -388,7 +392,7 @@ function NiveauDeMaitrise({ niveau, supposee }: { niveau: number; supposee: bool
   return (
     <div className="flex flex-col gap-1.5 rounded-xl border border-divider px-3 py-2.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[12px] font-bold text-ink-muted">Maîtrise</span>
+        <span className="text-[14px] font-bold text-ink-muted">Maîtrise</span>
         <span className="text-[14px] font-semibold text-ink">Niveau {niveau} sur 5</span>
       </div>
       <span aria-hidden className="flex gap-1">
@@ -396,7 +400,7 @@ function NiveauDeMaitrise({ niveau, supposee }: { niveau: number; supposee: bool
           <span key={n} className={cn('h-1.5 flex-1 rounded', n <= niveau ? (niveau >= 4 ? 'bg-mastered' : 'bg-progress') : 'bg-divider')} />
         ))}
       </span>
-      <span className="text-[12px] leading-[17px] text-ink-muted">
+      <span className="text-[14px] leading-[19px] text-ink-muted">
         {supposee ? 'Supposée acquise par le test de départ : pas encore vérifiée par un exercice.' : SENS_DU_NIVEAU[niveau]}
       </span>
     </div>

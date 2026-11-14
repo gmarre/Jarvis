@@ -389,7 +389,7 @@ export default function PlacementTestPage() {
             aide à trouver par où commencer.
           </p>
 
-          <p className="mt-7 rounded-card border border-divider bg-canvas p-4 text-xs leading-relaxed text-ink-subtle">
+          <p className="mt-7 rounded-card border border-divider bg-canvas p-4 text-[14px] leading-relaxed text-ink-subtle">
             Environ 10 à 15 minutes, avec une pause si tu veux : en revenant dans les 7 jours, tu
             reprends où tu en étais. Rien n'est noté : le test sert à construire ton parcours.
           </p>
@@ -427,11 +427,11 @@ function AccueilTest({
         </h1>
         <dl className="mt-5 grid grid-cols-2 gap-3">
           <div className="rounded-xl bg-canvas p-3">
-            <dt className="text-[12px] text-ink-subtle">Ta classe</dt>
+            <dt className="text-[14px] text-ink-subtle">Ta classe</dt>
             <dd className="text-[15px] font-semibold text-ink">{classe ? <Level value={classe} /> : 'Pas indiquée'}</dd>
           </div>
           <div className="rounded-xl bg-canvas p-3">
-            <dt className="text-[12px] text-ink-subtle">Durée</dt>
+            <dt className="text-[14px] text-ink-subtle">Durée</dt>
             <dd className="text-[15px] font-semibold text-ink">10 à 15 minutes</dd>
           </div>
         </dl>
@@ -573,7 +573,7 @@ function EtapeResultat({ titre, nom, active = false }: { titre: ReactNode; nom: 
     <li
       className={cn('rounded-card border px-4 py-3', active ? 'border-accent bg-accent-50' : 'border-divider bg-surface')}
     >
-      <p className={cn('text-[12px] font-semibold', active ? 'text-accent-700' : 'text-ink-subtle')}>{titre}</p>
+      <p className={cn('text-[14px] font-semibold', active ? 'text-accent-700' : 'text-ink-subtle')}>{titre}</p>
       <p className="mt-0.5 text-[15px] font-semibold leading-snug text-ink">{nom}</p>
     </li>
   )

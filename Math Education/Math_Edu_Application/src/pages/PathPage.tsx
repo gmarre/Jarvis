@@ -219,7 +219,7 @@ function DomainSummary() {
           </div>
         ))}
       </div>
-      <p className="mt-5 border-t border-divider pt-4 text-[12px] leading-relaxed text-ink-faint">
+      <p className="mt-5 border-t border-divider pt-4 text-[14px] leading-relaxed text-ink-faint">
         Le contenu couvre aujourd'hui {skills.length} compétences, du CP à la 3e.
       </p>
     </Card>
@@ -257,7 +257,7 @@ function MonChemin({
     <section aria-label="Chemins">
       {actif ? (
         <Card tone="accent" className="mb-5">
-          <p className="mb-1.5 text-[12px] font-semibold uppercase tracking-wide text-accent-700">Mon chemin actif</p>
+          <p className="mb-1.5 text-[14px] font-semibold uppercase tracking-wide text-accent-700">Mon chemin actif</p>
           <p className="font-display text-[19px] font-medium leading-snug text-ink">{actif.titre}</p>
           <p className="mt-1 text-[14px] leading-relaxed text-ink-subtle">{actif.description}</p>
         </Card>
@@ -283,7 +283,7 @@ function MonChemin({
                 >
                   <span className="flex w-full items-start justify-between gap-3">
                     <span className="text-[14px] font-semibold leading-snug text-ink">{chemin.titre}</span>
-                    <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-[12px] font-semibold text-ink-muted">
+                    <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-[14px] font-semibold text-ink-muted">
                       Prendre ce chemin
                     </span>
                   </span>

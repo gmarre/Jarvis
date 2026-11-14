@@ -117,11 +117,11 @@ function ChoixDuDomaine() {
                   <span className="min-w-0 text-[14px] font-semibold text-ink">{d.nom}</span>
                   <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
                     {d.aDebloquer && (
-                      <span className="whitespace-nowrap rounded-full bg-racine-50 px-[7px] py-0.5 text-[12px] font-semibold text-ink ring-1 ring-racine">
+                      <span className="whitespace-nowrap rounded-full bg-racine-50 px-[7px] py-0.5 text-[14px] font-semibold text-ink ring-1 ring-racine">
                         {MOTS.aDebloquer.toLowerCase()}
                       </span>
                     )}
-                    <span className="text-[12px] text-ink-muted">
+                    <span className="text-[14px] text-ink-muted">
                       {d.acquises} sur {d.total}
                     </span>
                   </span>
@@ -199,7 +199,7 @@ function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
       type="button"
       onClick={() => setTout((t) => !t)}
       aria-pressed={tout}
-      className="min-h-[44px] shrink-0 rounded-full border border-accent-200 bg-accent-50 px-3 text-[12px] font-semibold text-accent-700 lg:px-3.5 lg:text-[14px]"
+      className="min-h-[44px] shrink-0 rounded-full border border-accent-200 bg-accent-50 px-3 text-[14px] font-semibold text-accent-700 lg:px-3.5"
     >
       {tout ? `Jusqu’à la ${nomDeClasse(graphe.plafond)}` : `Jusqu’à ma classe${large ? ` (${nomDeClasse(rangClasse)})` : ''}`}
     </button>
@@ -215,7 +215,8 @@ function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
             <Link to="/graphe?liste=1" aria-label="Retour aux domaines" className="flex h-11 w-11 items-center justify-center rounded-xl text-ink">
               <IconChevronLeft size={22} strokeWidth={2} />
             </Link>
-            <h1 className="min-w-0 flex-1 truncate text-[16px] font-semibold text-ink">{domaine.name}</h1>
+            {/* Sur deux lignes plutot que coupe : le filtre a 14 px (decision 22) laisse moins de place au nom. */}
+            <h1 className="min-w-0 flex-1 text-[16px] font-semibold leading-tight text-ink">{domaine.name}</h1>
             {filtre}
           </div>
           <LegendeDomaine className="px-4 pb-2" />

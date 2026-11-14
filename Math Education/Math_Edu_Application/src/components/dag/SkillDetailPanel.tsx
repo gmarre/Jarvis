@@ -90,11 +90,11 @@ export function SkillDetailPanel({
               {entry?.niveau ?? 0} / 5, {libelleNiveau((entry?.niveau ?? 0) as Niveau).toLowerCase()}
               {/* D2 du 10 novembre 2026 : le sans-faute n'ouvre plus le 5, c'est une etoile. */}
               {epreuve.sansFaute && (
-                <span className="text-[12px] font-normal text-ink-faint" title="Grand problème réussi sans faute du premier coup">
+                <span className="text-[14px] font-normal text-ink-faint" title="Grand problème réussi sans faute du premier coup">
                   ★ sans-faute
                 </span>
               )}
-              {estSupposee(entry) && <span className="text-[12px] font-normal text-ink-faint">supposée au test de départ</span>}
+              {estSupposee(entry) && <span className="text-[14px] font-normal text-ink-faint">supposée au test de départ</span>}
             </span>
           }
           tone={status === 'mastered' ? 'text-mastered' : 'text-progress'}
@@ -123,7 +123,7 @@ export function SkillDetailPanel({
 
       {missingPrerequisites.length > 0 && (
         <div className="mb-4 rounded-card border border-divider bg-canvas p-3.5">
-          <p className="mb-2 text-[12px] font-semibold text-ink-muted">À travailler avant</p>
+          <p className="mb-2 text-[14px] font-semibold text-ink-muted">À travailler avant</p>
           <ul className="flex flex-col gap-1.5">
             {missingPrerequisites.map((id) => {
               const prerequisite = getSkill(id)
@@ -175,7 +175,7 @@ export function SkillDetailPanel({
       )}
 
       {teacherName && (
-        <p className="mt-5 border-t border-divider pt-4 text-[12px] leading-relaxed text-ink-faint">
+        <p className="mt-5 border-t border-divider pt-4 text-[14px] leading-relaxed text-ink-faint">
           Vue professeur : {teacherName} voit ce même graphe avant votre prochain cours.{' '}
           <Link to="/cours" className="font-semibold text-accent">
             Calendrier

@@ -68,19 +68,19 @@ export default function TeacherPublicPage() {
                   ))}
                 </div>
                 {prof.nb_cours > 0 && (
-                  <p className="mt-2 text-[12px] text-ink-faint">{prof.nb_cours} cours donnés sur Racine</p>
+                  <p className="mt-2 text-[14px] text-ink-faint">{prof.nb_cours} cours donnés sur Racine</p>
                 )}
               </div>
             </div>
             {prof.experience && (
               <>
-                <p className="mt-4 text-xs font-semibold text-ink-soft">Expérience</p>
+                <p className="mt-4 text-[14px] font-semibold text-ink-soft">Expérience</p>
                 <p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed text-ink-muted">{prof.experience}</p>
               </>
             )}
             {prof.methode && (
               <>
-                <p className="mt-4 text-xs font-semibold text-ink-soft">Méthode</p>
+                <p className="mt-4 text-[14px] font-semibold text-ink-soft">Méthode</p>
                 <p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed text-ink-muted">{prof.methode}</p>
               </>
             )}
@@ -144,12 +144,12 @@ export default function TeacherPublicPage() {
                 {offres.map((o) => (
                   <li key={o.id} className="rounded-xl border border-divider px-3.5 py-3">
                     <p className="text-[14px] font-semibold text-ink">{o.titre}</p>
-                    <p className="text-[12px] text-ink-faint">
+                    <p className="text-[14px] text-ink-faint">
                       {o.niveau} · {dureeLisible(o.duree_min)} · {o.places} élève{o.places > 1 ? 's' : ''} au plus ·{' '}
                       {o.prix_eur} €
                     </p>
                     {o.description && <p className="mt-1.5 text-[14px] text-ink-muted">{o.description}</p>}
-                    <p className="mt-1.5 text-[12px] text-ink-subtle">
+                    <p className="mt-1.5 text-[14px] text-ink-subtle">
                       {o.skill_ids.map((id) => getSkill(id)?.label ?? id).join(' · ')}
                     </p>
                   </li>

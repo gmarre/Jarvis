@@ -151,7 +151,7 @@ export default function TestControlePage() {
 
         {phase === 'intro' && (
           <div className="flex flex-col gap-3">
-            <span className="self-start rounded-full bg-accent px-2.5 py-0.5 text-[12px] font-semibold text-on-accent">
+            <span className="self-start rounded-full bg-accent px-2.5 py-0.5 text-[14px] font-semibold text-on-accent">
               {nom}, {jourDuControle(controle.date_controle)}
             </span>
             <h1 className="font-display text-[24px] font-semibold leading-[30px] text-ink">Avant de réviser, on fait le point sur ton contrôle</h1>
@@ -250,7 +250,7 @@ export default function TestControlePage() {
             </div>
             {resultat.racines[0] && (
               <div className="flex flex-col gap-0.5 rounded-[14px] bg-progress-50 px-3.5 py-2.5">
-                <span className="text-[12px] font-bold text-progress-900">On commence par</span>
+                <span className="text-[14px] font-bold text-progress-900">On commence par</span>
                 <span className="text-[14px] leading-5 text-ink">
                   {getSkill(resultat.racines[0])?.label} : c’est ce qui manque pour la suite.
                 </span>

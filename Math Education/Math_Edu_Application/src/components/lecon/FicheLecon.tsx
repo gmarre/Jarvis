@@ -38,9 +38,9 @@ function BlocAutrement({ a, grand }: { a: Autrement; grand?: boolean }) {
   const [reponse, setReponse] = useState(false)
   return (
     <div className="flex flex-col gap-2 rounded-[14px] border border-accent-200 bg-accent-50 px-4 py-3.5">
-      <span className="flex flex-wrap items-center gap-2 text-[12px] font-bold uppercase tracking-[0.04em] text-accent-700">
+      <span className="flex flex-wrap items-center gap-2 text-[14px] font-bold uppercase tracking-[0.04em] text-accent-700">
         {a.methode === 'probleme_ouvert' ? 'Avant la règle' : 'Voir autrement'}
-        <span className="rounded-full bg-surface px-2 py-0.5 text-[12px] font-semibold normal-case tracking-normal text-accent-700">
+        <span className="rounded-full bg-surface px-2 py-0.5 text-[14px] font-semibold normal-case tracking-normal text-accent-700">
           {LIBELLE_METHODE[a.methode]}
         </span>
       </span>
@@ -67,7 +67,7 @@ function RectoIdee({ idee, grand, bouton }: { idee: Idee; grand?: boolean; bouto
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <div className="flex items-center justify-between gap-3">
-        <span className={cn('flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.04em]', s.texte)}>
+        <span className={cn('flex items-center gap-1.5 text-[14px] font-bold uppercase tracking-[0.04em]', s.texte)}>
           <span aria-hidden className={cn('h-2 w-2 rounded-full', s.point)} />
           {LIBELLE_TYPE[idee.type]}
         </span>
@@ -83,7 +83,7 @@ function RectoIdee({ idee, grand, bouton }: { idee: Idee; grand?: boolean; bouto
       </p>
       {idee.calculs.length > 0 && (
         <div className="mt-1 flex flex-col gap-1.5 rounded-[12px] bg-muted px-3.5 py-3">
-          <span className="text-[12px] font-bold text-ink-soft">Par exemple</span>
+          <span className="text-[14px] font-bold text-ink-soft">Par exemple</span>
           {idee.calculs.map((c, i) => (
             <p key={i} className={cn('text-ink', grand ? 'text-[18px] leading-[30px]' : 'text-[16px] leading-[27px]')}>
               <EnLigne texte={c} />
@@ -165,7 +165,7 @@ export function CartesDeLaLecon({ lecon, grand }: { lecon: LeconEnCartes; grand?
         <section key={k} aria-label={p.titre || `Partie ${k + 1}`} className="flex flex-col gap-3">
           {(p.titre || lecon.parties.length > 1) && (
             <h2 className="mt-3 flex flex-col gap-0.5">
-              <span className="text-[12px] font-bold uppercase tracking-[0.04em] text-ink-subtle">Partie {k + 1}</span>
+              <span className="text-[14px] font-bold uppercase tracking-[0.04em] text-ink-subtle">Partie {k + 1}</span>
               {p.titre && (
                 <span className={cn('font-display font-semibold text-ink', grand ? 'text-[24px] leading-8' : 'text-[20px] leading-[26px]')}>
                   <EnLigne texte={p.titre} />
@@ -250,7 +250,7 @@ export function SommaireLecon({
                       <span aria-hidden className={cn('mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full', STYLE_TYPE[i.type].point)} />
                       <EnLigne texte={nomDansLeSommaire(i)} className="line-clamp-2 flex-1" />
                       {i.autrement && (
-                        <span className="mt-0.5 shrink-0 rounded-full bg-accent-50 px-1.5 text-[12px] font-semibold text-accent-700">
+                        <span className="mt-0.5 shrink-0 rounded-full bg-accent-50 px-1.5 text-[14px] font-semibold text-accent-700">
                           autrement
                         </span>
                       )}
@@ -291,13 +291,13 @@ export function JeVerifie({ cartes, grand }: { cartes: Flashcard[]; grand?: bool
         const vue = vues.has(c.id)
         return (
           <article key={c.id} className={cn('flex flex-col gap-3 rounded-panel border border-line bg-surface', grand ? 'px-6 py-5' : 'px-4 py-3.5')}>
-            <span className="text-[12px] font-bold uppercase tracking-[0.04em] text-accent-700">
+            <span className="text-[14px] font-bold uppercase tracking-[0.04em] text-accent-700">
               Question éclair {k + 1} sur {cartes.length}
             </span>
             <RichText className={cn('font-medium text-ink', grand ? 'text-[19px] leading-[30px]' : 'text-[17px] leading-[27px]')}>{c.recto}</RichText>
             {vue ? (
               <div className="rounded-[12px] bg-mastered-50 px-3.5 py-3">
-                <span className="text-[12px] font-bold text-mastered-700">La réponse</span>
+                <span className="text-[14px] font-bold text-mastered-700">La réponse</span>
                 <RichText className="text-[16px] leading-[26px] text-ink">{c.verso}</RichText>
               </div>
             ) : (
@@ -339,7 +339,7 @@ export function CarteMentaleEnGrand({ markdown, titre, onFermer }: { markdown: s
       <div className="relative flex-1">
         <MindmapView markdown={markdown} title={titre} toutDeplie={toutDeplie} className="absolute inset-0 h-full w-full p-2" />
       </div>
-      <p className="py-2 text-center text-[12px] text-ink-faint">
+      <p className="py-2 text-center text-[14px] text-ink-faint">
         <span className="lg:hidden">Touche</span>
         <span className="hidden lg:inline">Clique</span> un rond pour déplier ou replier une branche.
       </p>

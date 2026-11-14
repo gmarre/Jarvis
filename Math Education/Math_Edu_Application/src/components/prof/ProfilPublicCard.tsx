@@ -84,7 +84,7 @@ export function ProfilPublicCard() {
 
   const puce = (actif: boolean) =>
     cn(
-      'inline-flex min-h-[36px] items-center rounded-full px-3.5 text-xs font-semibold transition',
+      'inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[14px] font-semibold transition',
       actif ? 'bg-accent-50 text-accent-700' : 'border border-dashed border-locked-200 text-ink-faint hover:bg-muted',
     )
 
@@ -189,7 +189,7 @@ export function ProfilPublicCard() {
           />
         </Field>
         <div>
-          <p className="mb-2 text-xs font-semibold text-ink-soft">Classes</p>
+          <p className="mb-2 text-[14px] font-semibold text-ink-soft">Classes</p>
           <div className="flex flex-wrap gap-2">
             {NIVEAUX.map((n) => (
               <button key={n} type="button" aria-pressed={profil.niveaux.includes(n)} onClick={() => basculer('niveaux', n)} className={puce(profil.niveaux.includes(n))}>
@@ -199,7 +199,7 @@ export function ProfilPublicCard() {
           </div>
         </div>
         <div>
-          <p className="mb-2 text-xs font-semibold text-ink-soft">Domaines</p>
+          <p className="mb-2 text-[14px] font-semibold text-ink-soft">Domaines</p>
           <div className="flex flex-wrap gap-2">
             {domains.map((d) => (
               <button key={d.id} type="button" aria-pressed={profil.domaines.includes(d.id)} onClick={() => basculer('domaines', d.id)} className={puce(profil.domaines.includes(d.id))}>

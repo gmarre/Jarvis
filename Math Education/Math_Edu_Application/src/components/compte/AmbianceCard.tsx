@@ -16,7 +16,7 @@ export function AmbianceCard() {
   return (
     <Card>
       <CardTitle>Ambiance</CardTitle>
-      <p className="-mt-2 mb-3 text-[12px] text-ink-subtle">La même sur ton téléphone et ton ordinateur.</p>
+      <p className="-mt-2 mb-3 text-[14px] text-ink-subtle">La même sur ton téléphone et ton ordinateur.</p>
       <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
         {THEMES.map((t) => {
           const actif = t.id === theme

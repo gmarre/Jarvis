@@ -76,6 +76,8 @@ function SkillNode({ data }: NodeProps<SkillNodeData>) {
       style={{ width: NODE_WIDTH, height: NODE_HEIGHT }}
     >
       <Handle type="target" position={Position.Top} className="!h-1 !w-1 !border-0 !bg-locked-200" />
+      {/* Nom et etat du noeud a 12 px : etiquettes d'un graphique (exception de la
+          decision 22), dans un noeud de taille fixe que React Flow place lui-meme. */}
       <p className="line-clamp-2 text-[12px] font-semibold leading-tight">{skill.label}</p>
       <p
         className={cn(
@@ -224,7 +226,8 @@ function DagGraphInner({
         <Background variant={BackgroundVariant.Dots} gap={22} size={1} color={COULEURS.divider} />
       </ReactFlow>
 
-      {/* Reperes de niveau scolaire, cales sur les rangees. */}
+      {/* Reperes de niveau scolaire, cales sur les rangees : un axe du graphique,
+          laisse a 12 px (exception de la decision 22) pour ne pas couvrir les noeuds. */}
       <ul className="pointer-events-none absolute left-4 top-4 space-y-1 rounded-xl bg-canvas/85 px-3 py-2 backdrop-blur-sm">
         {rowLabels.map((row) => (
           <li

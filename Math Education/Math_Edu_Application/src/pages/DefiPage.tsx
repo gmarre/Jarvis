@@ -124,7 +124,7 @@ export default function DefiPage() {
       progress={{ current: index + 1, total: file.length }}
       counter={`${index + 1} / ${file.length}`}
     >
-      <p className="mb-3 text-[12px] font-semibold uppercase tracking-wide text-ink-subtle">
+      <p className="mb-3 text-[14px] font-semibold uppercase tracking-wide text-ink-subtle">
         Carte défi · {skill.label}
       </p>
       <Card key={`${carte.id}-${index}`} className="animate-fade-up p-6 sm:p-8">
@@ -134,7 +134,7 @@ export default function DefiPage() {
 
         {retournee ? (
           <div className="mt-6 animate-fade-up border-t border-divider pt-5">
-            <p className="mb-2 text-[12px] font-semibold uppercase tracking-wide text-accent">Réponse</p>
+            <p className="mb-2 text-[14px] font-semibold uppercase tracking-wide text-accent">Réponse</p>
             <RichText className="text-[15px] leading-relaxed text-ink">{carte.verso}</RichText>
           </div>
         ) : (

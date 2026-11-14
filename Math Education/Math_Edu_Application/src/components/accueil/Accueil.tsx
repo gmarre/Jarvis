@@ -34,15 +34,15 @@ function ContenuJour({ s, grand }: { s: SeancePlanning | JourDeSemaine; grand?: 
   const faite = s.type === 'faite' || s.type === 'aujourdhui_faite'
   return (
     <>
-      <span className={cn('font-medium leading-none', grand ? 'text-[12px]' : 'text-[12px]')}>{s.jourCourt}</span>
+      <span className={cn('font-medium leading-none', grand ? 'text-[14px]' : 'text-[14px]')}>{s.jourCourt}</span>
       <span className={cn('font-bold leading-tight', grand ? 'text-[16px]' : 'text-[15px]')}>{s.numero}</span>
       {faite && <IconStreak size={grand ? 15 : 14} className="text-flamme" />}
-      {s.type === 'manquee' && <span className="text-[12px] leading-none">raté</span>}
+      {s.type === 'manquee' && <span className="text-[14px] leading-none">raté</span>}
       {(s.type === 'avenir' || s.type === 'aujourdhui') && s.minutes && (
-        <span className="text-[12px] font-semibold leading-none">{s.minutes} min</span>
+        <span className="text-[14px] font-semibold leading-none">{s.minutes} min</span>
       )}
-      {s.type === 'controle' && <span className="text-[12px] font-semibold leading-none">{grand ? 'Contrôle' : '◎'}</span>}
-      {s.type === 'repos' && <span className="text-[12px] leading-none">repos</span>}
+      {s.type === 'controle' && <span className="text-[14px] font-semibold leading-none">{grand ? 'Contrôle' : '◎'}</span>}
+      {s.type === 'repos' && <span className="text-[14px] leading-none">repos</span>}
     </>
   )
 }
@@ -56,7 +56,7 @@ function choixParDefaut<T extends { type: TypeJour }>(liste: T[]): number {
 
 function PastilleSemaine({ planning, aDejaTravaille }: { planning: Planning; aDejaTravaille: boolean }) {
   return (
-    <span className="flex shrink-0 items-center gap-1 rounded-full bg-flamme-50 px-2 py-0.5 text-[12px] font-semibold text-ink">
+    <span className="flex shrink-0 items-center gap-1 rounded-full bg-flamme-50 px-2 py-0.5 text-[14px] font-semibold text-ink">
       <IconStreak size={13} className="text-flamme" />
       {texteSemainePlanning(planning, aDejaTravaille)}
     </span>
@@ -95,7 +95,7 @@ export function BarrePlanning({ planning, aDejaTravaille }: { planning: Planning
           ))}
         </div>
       )}
-      <p className="min-h-[16px] text-[12px] leading-4 text-ink-muted" aria-live="polite">
+      <p className="min-h-[18px] text-[14px] leading-[18px] text-ink-muted" aria-live="polite">
         {detail}
         {planning.joursSupposes && (
           <>
@@ -132,7 +132,7 @@ export function PlanningSemaines({
       </div>
       {semaines.map((s) => (
         <div key={s.titre} className="flex flex-col gap-1.5">
-          <span className="text-[12px] font-semibold text-ink-muted">{s.titre}</span>
+          <span className="text-[14px] font-semibold text-ink-muted">{s.titre}</span>
           <div className="grid grid-cols-7 gap-1.5">
             {s.jours.map((j) => (
               <button
@@ -194,10 +194,12 @@ export function BandeauRevision({
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+        {/* Etiquette et niveau sur une ligne a 360 px : a 14 px (decision 22), il manquait
+            2 px, et la ligne de plus poussait la revision sous la barre d'onglets a 640 px de haut. */}
         <span className="flex flex-wrap items-center gap-2">
           <span
             className={cn(
-              'rounded-full px-2.5 py-0.5 text-[12px] font-semibold',
+              'rounded-full px-2 py-0.5 text-[14px] font-semibold',
               b.mode === 'controle'
                 ? 'bg-accent text-on-accent'
                 : b.mode === 'fait'
@@ -209,7 +211,7 @@ export function BandeauRevision({
           </span>
           {b.mode === 'debloquer' && <NiveauEnClair ligne={ligne} court />}
         </span>
-        {b.autre && <span className="text-[12px] font-medium text-ink-muted">{b.autre}</span>}
+        {b.autre && <span className="text-[14px] font-medium text-ink-muted">{b.autre}</span>}
       </div>
       <h2 className={cn('font-display font-semibold text-ink', grand ? 'text-[26px] leading-8' : 'text-[21px] leading-[26px]')}>
         {b.titre}
@@ -217,7 +219,7 @@ export function BandeauRevision({
       <p className={cn('text-ink-muted', grand ? 'text-[14px] leading-5' : 'text-[14px] leading-[18px]')}>{b.sous}</p>
       {b.etapesTexte && (
         <div className={cn('flex flex-col gap-1.5', grand && 'max-w-[420px]')}>
-          <span className="text-[12px] font-medium text-ink-soft">{b.etapesTexte}</span>
+          <span className="text-[14px] font-medium text-ink-soft">{b.etapesTexte}</span>
           {b.etapes && (
             <div className="flex gap-1" aria-hidden>
               {b.etapes.map((e, i) => (
@@ -267,7 +269,7 @@ export function BandeauRevision({
 export function CarteTestDepart({ adresse, libelle }: { adresse: string; libelle: string }) {
   return (
     <section aria-label="Test de départ" className="flex flex-col gap-2.5 rounded-panel border-2 border-accent bg-surface p-4">
-      <span className="self-start rounded-full bg-accent px-2.5 py-0.5 text-[12px] font-semibold text-on-accent">
+      <span className="self-start rounded-full bg-accent px-2.5 py-0.5 text-[14px] font-semibold text-on-accent">
         Pour commencer
       </span>
       <h2 className="font-display text-[22px] font-semibold leading-[26px] text-ink">On fait le point ?</h2>
@@ -295,7 +297,7 @@ export function BandeauCours({ prochainCours }: { prochainCours: ProchainCours }
           <span className="text-[14px] font-semibold">
             {commence ? 'Ton cours a commencé' : `Ton cours commence à ${formatHour(prochainCours.slot.start_at)}`}
           </span>
-          <span className="truncate text-[12px] text-on-hero-soft">Avec {prochainCours.teacher.nom_court}</span>
+          <span className="truncate text-[14px] text-on-hero-soft">Avec {prochainCours.teacher.nom_court}</span>
         </span>
         <Link
           to={`/seance/${prochainCours.slot.id}`}
@@ -314,7 +316,7 @@ export function BandeauCours({ prochainCours }: { prochainCours: ProchainCours }
       <IconCalendar size={22} className="shrink-0 text-accent" />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-[14px] font-semibold">Réserver un cours</span>
-        <span className="truncate text-[12px] text-ink-muted">{sous}</span>
+        <span className="truncate text-[14px] text-ink-muted">{sous}</span>
       </span>
       <IconChevronRight size={16} className="shrink-0 text-ink-muted" />
     </Link>
@@ -354,7 +356,7 @@ export function CheminCompact({ titre, marches }: { titre: string; marches: Marc
               <div className="flex min-w-0 flex-1 flex-col gap-0.5 pb-3.5">
                 <div className="flex flex-wrap items-baseline gap-1.5">
                   <span className="text-[14px] font-semibold text-ink">{m.nom}</span>
-                  <span className={cn('rounded-full px-1.5 text-[12px] font-semibold', s.pastille)}>{s.texte}</span>
+                  <span className={cn('rounded-full px-1.5 text-[14px] font-semibold', s.pastille)}>{s.texte}</span>
                 </div>
                 <span className="text-[14px] leading-[18px] text-ink-muted">{m.pourquoi}</span>
               </div>

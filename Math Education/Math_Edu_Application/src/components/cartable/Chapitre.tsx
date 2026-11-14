@@ -53,7 +53,7 @@ const TON_GRAND: Record<EtatGrand, string> = {
 
 function Pastille({ className, children }: { className: string; children: string }) {
   return (
-    <span className={cn('inline-flex shrink-0 rounded-full px-2 py-0.5 text-[12px] font-bold leading-4', className)}>
+    <span className={cn('inline-flex shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[14px] font-bold leading-4', className)}>
       {children}
     </span>
   )
@@ -93,7 +93,9 @@ export function OngletsDuChapitre({
       aria-label="Contenu du chapitre"
       className={cn(
         'gap-1 rounded-card bg-muted p-1',
-        ordinateur ? 'flex flex-wrap self-start' : 'grid grid-cols-4',
+        // Au telephone, chaque onglet prend la largeur de son mot : a 14 px, quatre
+        // colonnes egales coupaient « Problemes » a 360 px (decision 22).
+        ordinateur ? 'flex flex-wrap self-start' : 'flex',
       )}
     >
       {ONGLETS.map((o) => {
@@ -106,8 +108,8 @@ export function OngletsDuChapitre({
             aria-selected={choisi}
             onClick={() => onChoisir(o)}
             className={cn(
-              'min-h-[44px] rounded-[9px] px-1 font-semibold transition-colors',
-              ordinateur ? 'px-[18px] text-[14px]' : 'text-[12px]',
+              'min-h-[44px] rounded-[9px] text-[14px] font-semibold transition-colors',
+              ordinateur ? 'px-[18px]' : 'flex-auto px-2',
               choisi ? 'bg-surface text-accent-700 shadow-card' : 'text-ink-subtle hover:text-ink',
             )}
           >
@@ -150,7 +152,7 @@ function Lecon({ mindmap, ordinateur }: { mindmap: Mindmap; ordinateur: boolean 
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[12px] text-ink-subtle">{lecon.nbIdees} idées</span>
+        <span className="text-[14px] text-ink-subtle">{lecon.nbIdees} idées</span>
         <span className="flex flex-wrap gap-2">
           <Button variant="secondary" size="sm" onClick={() => setCarteMentale(true)}>
             Voir la carte mentale
@@ -225,7 +227,7 @@ function Exercices({ mindmap }: { mindmap: Mindmap }) {
   const notions = useNotions(mindmap)
   return (
     <div className="flex flex-col gap-2.5">
-      <p className="text-[12px] text-ink-subtle">{phraseDesNotions(notions)}</p>
+      <p className="text-[14px] text-ink-subtle">{phraseDesNotions(notions)}</p>
       <ul className="flex flex-col gap-2.5">
         {notions.map((n) => {
           const contenu = (
@@ -236,12 +238,14 @@ function Exercices({ mindmap }: { mindmap: Mindmap }) {
                 <NiveauMaitrise niveau={(session.progress[n.skill.id]?.niveau ?? 0) as Niveau} className="mt-1 shrink-0" />
               </span>
               {n.manquants.length > 0 && (
-                <span className="text-[12px] leading-4 text-ink-muted">{texteIlFautDabord(n.manquants)}</span>
+                <span className="text-[14px] leading-[18px] text-ink-muted">{texteIlFautDabord(n.manquants)}</span>
               )}
-              <span className="flex w-full items-center gap-2">
+              {/* Sur deux lignes au telephone : a 14 px (decision 22), les douze cases, le
+                  compte et la pastille ne tiennent plus cote a cote a 360 px. */}
+              <span className="flex w-full flex-wrap items-center gap-x-2 gap-y-1">
                 {n.total > 0 && <Cases cases={n.cases} aide={aideDesCases(n)} />}
-                <span className="min-w-0 flex-1 text-[12px] text-ink-subtle">{texteDesExercices(n)}</span>
-                <Pastille className={TON_ETAT[n.etat]}>{LIBELLE_ETAT[n.etat]}</Pastille>
+                <span className="whitespace-nowrap text-[14px] text-ink-subtle">{texteDesExercices(n)}</span>
+                <Pastille className={cn('ml-auto', TON_ETAT[n.etat])}>{LIBELLE_ETAT[n.etat]}</Pastille>
               </span>
             </>
           )
@@ -268,12 +272,13 @@ function TableauDesNotions({ mindmap }: { mindmap: Mindmap }) {
   const { session } = useAuthenticatedSession()
   const notions = useNotions(mindmap)
   const maintenant = new Date()
-  const colonnes = 'grid grid-cols-[minmax(0,2.4fr)_120px_110px_minmax(0,1.6fr)_96px] items-center gap-2.5'
+  // Colonne de l'etat a 120 px : la pastille « Il faut d'abord » tient sur une ligne a 14 px.
+  const colonnes = 'grid grid-cols-[minmax(0,2.4fr)_120px_110px_minmax(0,1.6fr)_120px] items-center gap-2.5'
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[640px] border-collapse text-[14px]">
         <thead>
-          <tr className={cn(colonnes, 'border-b border-divider pb-2 text-left text-[12px] font-bold text-ink-subtle')}>
+          <tr className={cn(colonnes, 'border-b border-divider pb-2 text-left text-[14px] font-bold text-ink-subtle')}>
             <th scope="col">Notion</th>
             <th scope="col">Exercices</th>
             <th scope="col">Défis</th>
@@ -292,13 +297,13 @@ function TableauDesNotions({ mindmap }: { mindmap: Mindmap }) {
                     <Link to={`/exercice/${n.skill.id}`} className="inline-flex min-h-[44px] flex-col justify-center font-semibold text-ink hover:text-accent">
                       {n.skill.label}
                       {n.manquants.length > 0 && (
-                        <span className="block text-[12px] font-normal text-ink-muted">{texteIlFautDabord(n.manquants)}</span>
+                        <span className="block text-[14px] font-normal text-ink-muted">{texteIlFautDabord(n.manquants)}</span>
                       )}
                     </Link>
                   ) : (
                     <span className="font-semibold text-ink">
                       {n.skill.label}
-                      <span className="block text-[12px] font-normal text-ink-faint">{texteDesExercices(n)}</span>
+                      <span className="block text-[14px] font-normal text-ink-faint">{texteDesExercices(n)}</span>
                     </span>
                   )}
                 </td>
@@ -361,7 +366,7 @@ function Defis({ mindmap, ordinateur }: { mindmap: Mindmap; ordinateur: boolean 
   return (
     <div className={cn('flex gap-3', ordinateur ? 'flex-wrap items-start' : 'flex-col')}>
       <div className={cn('flex flex-col gap-2 rounded-panel bg-hero p-4 text-on-hero', ordinateur && 'flex-[1_1_260px]')}>
-        <span className="text-[12px] text-on-hero-soft">
+        <span className="text-[14px] text-on-hero-soft">
           {chapitre.total} carte{chapitre.total > 1 ? 's' : ''} défi dans ce chapitre
         </span>
         <span className="font-display text-[20px] font-semibold leading-snug">{resume}</span>
@@ -408,7 +413,7 @@ function Problemes({ mindmap, ordinateur }: { mindmap: Mindmap; ordinateur: bool
 
   return (
     <div className="flex flex-col gap-2.5">
-      {!ordinateur && <p className="text-[12px] text-ink-subtle">Un grand problème mélange plusieurs notions, comme au contrôle.</p>}
+      {!ordinateur && <p className="text-[14px] text-ink-subtle">Un grand problème mélange plusieurs notions, comme au contrôle.</p>}
       <ul className={cn('gap-2.5', ordinateur ? 'grid grid-cols-2' : 'flex flex-col')}>
         {grands.map(({ sx, etat, meilleur }) => {
           const notion = getSkill(sx.skill_id)?.label ?? sx.skill_id
@@ -425,7 +430,7 @@ function Problemes({ mindmap, ordinateur }: { mindmap: Mindmap; ordinateur: bool
               >
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="text-[14px] font-semibold text-ink">{sx.title}</span>
-                  <span className="text-[12px] text-ink-subtle">{detail}</span>
+                  <span className="text-[14px] text-ink-subtle">{detail}</span>
                 </span>
                 <Pastille className={TON_GRAND[etat]}>{LIBELLE_GRAND[etat]}</Pastille>
               </Link>

@@ -108,7 +108,7 @@ function TravailDeLaMarche({ m, large }: { m: Marche; large: boolean }) {
             <Link
               key={a.libelle}
               to={a.adresse}
-              className="flex min-h-[44px] flex-1 items-center justify-center rounded-[10px] bg-accent-50 text-[12px] font-semibold text-accent-700 hover:bg-accent-100"
+              className="flex min-h-[44px] flex-1 items-center justify-center rounded-[10px] bg-accent-50 text-[14px] font-semibold text-accent-700 hover:bg-accent-100"
             >
               {a.libelle}
             </Link>
@@ -123,17 +123,17 @@ function TravailDeLaMarche({ m, large }: { m: Marche; large: boolean }) {
 function AutreDomaine({ m, cible }: { m: Marche; cible: CibleRevision }) {
   if (m.skill.domain === cible.skill.domain) return null
   return (
-    <span className="rounded-full bg-lien-50 px-[7px] py-px text-[12px] font-bold text-lien">en {nomCourtDomaine(m.skill.domain)}</span>
+    <span className="rounded-full bg-lien-50 px-[7px] py-px text-[14px] font-bold text-lien">en {nomCourtDomaine(m.skill.domain)}</span>
   )
 }
 
 function PastilleMarche({ m, cible }: { m: Marche; cible: CibleRevision }) {
   if (m.estCible) {
     return (
-      <span className="rounded-full bg-accent px-[7px] py-px text-[12px] font-bold text-on-accent">{libelleCible(cible)}</span>
+      <span className="rounded-full bg-accent px-[7px] py-px text-[14px] font-bold text-on-accent">{libelleCible(cible)}</span>
     )
   }
-  return <span className={cn('rounded-full px-[7px] py-px text-[12px] font-bold', PASTILLE_MARCHE[m.etat])}>{LIBELLE_MARCHE[m.etat]}</span>
+  return <span className={cn('rounded-full px-[7px] py-px text-[14px] font-bold', PASTILLE_MARCHE[m.etat])}>{LIBELLE_MARCHE[m.etat]}</span>
 }
 
 const ETAT_NOTION: Record<EtatRevision, { texte: string; rond: string }> = {
@@ -203,7 +203,7 @@ export default function ComprendrePage() {
             <button
               type="button"
               onClick={rejouerEtFermer}
-              className="min-h-[44px] rounded-full border border-line bg-surface px-3 text-[12px] font-semibold text-ink-soft"
+              className="min-h-[44px] rounded-full border border-line bg-surface px-3 text-[14px] font-semibold text-ink-soft"
             >
               Rejouer
             </button>
@@ -324,7 +324,7 @@ export default function ComprendrePage() {
                     m.estCible ? 'border-2 border-accent' : m.etat === 'racine' ? 'border-2 border-racine' : m.etat === 'cours' ? 'border-2 border-progress' : 'border border-line',
                   )}
                 >
-                  <span className="text-[12px] font-bold uppercase tracking-[0.04em] text-ink-muted">{titre}</span>
+                  <span className="text-[14px] font-bold uppercase tracking-[0.04em] text-ink-muted">{titre}</span>
                   <span className="text-[15px] font-semibold leading-5 text-ink">{m.skill.label}</span>
                   <span className="flex flex-wrap gap-1.5">
                     <PastilleMarche m={m} cible={cible} />

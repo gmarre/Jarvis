@@ -121,13 +121,13 @@ export default function StudentGraphPage() {
                 {skill ? (
                   <>
                     <p className="text-[14px] font-semibold text-ink">{skill.label}</p>
-                    <p className="mt-1 text-[12px] text-ink-faint">{classeEnClair(skill.school_level)}</p>
+                    <p className="mt-1 text-[14px] text-ink-faint">{classeEnClair(skill.school_level)}</p>
                     <div className="mt-3 flex items-center gap-2 text-[14px] text-ink-soft">
                       <NiveauMaitrise niveau={(entree?.niveau ?? 0) as Niveau} />
                       {libelleNiveau((entree?.niveau ?? 0) as Niveau)}
                       {estSupposee(entree) && ' (supposée au test de départ, pas encore vérifiée)'}
                     </div>
-                    <p className="mt-2 text-[12px] text-ink-subtle">
+                    <p className="mt-2 text-[14px] text-ink-subtle">
                       {statusOf(progress, skill.id) === 'locked'
                         ? 'Ses prérequis ne sont pas encore acquis.'
                         : `${entree?.attempts ?? 0} réponse${(entree?.attempts ?? 0) > 1 ? 's' : ''} récente${(entree?.attempts ?? 0) > 1 ? 's' : ''}.`}

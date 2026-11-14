@@ -101,10 +101,10 @@ export default function RecettePage() {
                     to={`/exercice/${skill.id}`}
                     className="flex items-center gap-3 px-4 py-3 transition hover:bg-muted"
                   >
-                    <span className="w-12 shrink-0 font-mono text-[12px] text-ink-faint">{skill.id}</span>
+                    <span className="w-12 shrink-0 font-mono text-[14px] text-ink-faint">{skill.id}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[14px] font-semibold text-ink">{skill.label}</span>
-                      <span className="block text-[12px] text-ink-faint">
+                      <span className="block text-[14px] text-ink-faint">
                         <Level value={skill.school_level} />
                       </span>
                     </span>
@@ -130,7 +130,7 @@ export default function RecettePage() {
                     to={`/cartes/${mindmap.id}`}
                     className="flex items-center gap-3 px-4 py-3 transition hover:bg-muted"
                   >
-                    <span className="w-16 shrink-0 font-mono text-[12px] text-ink-faint">{mindmap.id}</span>
+                    <span className="w-16 shrink-0 font-mono text-[14px] text-ink-faint">{mindmap.id}</span>
                     <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-ink">
                       {mindmap.title}
                     </span>
@@ -157,7 +157,7 @@ function Synthese({ titre, compte }: { titre: string; compte: Compte }) {
   const pourcentage = compte.total === 0 ? 0 : Math.round((100 * juges) / compte.total)
   return (
     <Card>
-      <p className="text-[12px] font-semibold uppercase tracking-wide text-ink-subtle">{titre}</p>
+      <p className="text-[14px] font-semibold uppercase tracking-wide text-ink-subtle">{titre}</p>
       <p className="mt-1 font-display text-[26px] font-medium text-ink">
         {juges} / {compte.total}
         <span className="ml-2 text-[14px] text-ink-faint">jugés ({pourcentage} %)</span>

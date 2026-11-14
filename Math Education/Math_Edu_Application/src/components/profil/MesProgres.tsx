@@ -56,7 +56,7 @@ function Barre({ nom, part, valeur, aide, ton }: { nom: string; part: number; va
       role="img"
       aria-label={aide}
       title={aide}
-      className="grid grid-cols-[116px_minmax(0,1fr)_44px] items-center gap-2 text-[12px] lg:grid-cols-[150px_minmax(0,1fr)_56px] lg:gap-2.5 lg:text-[14px]"
+      className="grid grid-cols-[116px_minmax(0,1fr)_56px] items-center gap-2 text-[14px] lg:grid-cols-[150px_minmax(0,1fr)_56px] lg:gap-2.5"
     >
       <span className="text-ink">{nom}</span>
       <span className="h-2.5 overflow-hidden rounded-r bg-divider">
@@ -96,7 +96,9 @@ function Semaines({ semaines }: { semaines: Semaine[] }) {
                 )}
               />
             ))}
-            <span className={cn('text-[12px]', s.enCours ? 'font-bold text-ink' : 'text-ink-subtle')}>{dateCourte(s.lundi)}</span>
+            {/* Axe du petit graphique des semaines, laisse a 12 px (exception de la decision 22) :
+                a 14 px, « 12/10 » deborde de sa colonne (huit colonnes a 360 px, douze sur ordinateur). */}
+            <span className={cn('whitespace-nowrap text-[12px] tabular-nums', s.enCours ? 'font-bold text-ink' : 'text-ink-subtle')}>{dateCourte(s.lundi)}</span>
           </div>
         )
       })}
@@ -184,7 +186,7 @@ export function MesProgres({ ordinateur }: { ordinateur: boolean }) {
   ].filter((b): b is { nom: string; part: number; valeur: string; aide: string } => Boolean(b))
 
   const semainesTitre = ordinateur ? `Mes ${nbSemaines} dernières semaines` : 'Mes semaines'
-  const enTeteSemaines = <span className="text-[12px] text-ink-subtle lg:text-[12px]">séances faites sur {profile.rythme_jours}</span>
+  const enTeteSemaines = <span className="text-[14px] text-ink-subtle">séances faites sur {profile.rythme_jours}</span>
 
   const blocSemaines = (
     <Section titre={semainesTitre} aDroite={enTeteSemaines} className={ordinateur ? 'flex-[1_1_360px] min-w-0' : undefined}>
@@ -199,7 +201,7 @@ export function MesProgres({ ordinateur }: { ordinateur: boolean }) {
 
   const blocMarche = (
     <Section titre="Ce qui marche pour toi" className={ordinateur ? 'flex-[1_1_360px] min-w-0' : undefined}>
-      <span className="-mt-1.5 text-[12px] text-ink-subtle lg:text-[12px]">Selon le travail, ces 4 semaines</span>
+      <span className="-mt-1.5 text-[14px] text-ink-subtle">Selon le travail, ces 4 semaines</span>
       {barres.length === 0 ? (
         <p className="text-[14px] leading-relaxed text-ink-subtle">
           Fais quelques exercices et cartes défi : tu verras ici ce qui te réussit le mieux.
@@ -241,7 +243,7 @@ export function MesProgres({ ordinateur }: { ordinateur: boolean }) {
   const blocNiveaux = (
     <Section
       titre="Mes niveaux"
-      aDroite={<span className="text-[12px] text-ink-subtle lg:text-[12px]">notions travaillées</span>}
+      aDroite={<span className="text-[14px] text-ink-subtle">notions travaillées</span>}
     >
       {stats.niveaux.total === 0 ? (
         <p className="text-[14px] leading-relaxed text-ink-subtle">Réussis un premier exercice : tes niveaux apparaîtront ici.</p>
@@ -275,18 +277,18 @@ export function MesProgres({ ordinateur }: { ordinateur: boolean }) {
           {stats.controles.slice(0, 6).map((c) => (
             <li key={c.controle.id} className="flex items-center gap-2.5 border-t border-divider py-2 first:border-t-0 first:pt-0">
               <div className="flex min-w-0 flex-1 flex-col gap-px">
-                <span className="text-[14px] font-semibold text-ink lg:text-[14px]">{c.chapitres.join(' · ') || 'Contrôle'}</span>
-                <span className="text-[12px] text-ink-subtle">{dateDuControle(c.controle.date_controle)}</span>
+                <span className="text-[14px] font-semibold text-ink">{c.chapitres.join(' · ') || 'Contrôle'}</span>
+                <span className="text-[14px] text-ink-subtle">{dateDuControle(c.controle.date_controle)}</span>
               </div>
               {c.aVenir ? (
-                <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[12px] font-bold text-on-accent">
+                <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[14px] font-bold text-on-accent">
                   {c.pretes} notion{(c.pretes ?? 0) > 1 ? 's' : ''} prête{(c.pretes ?? 0) > 1 ? 's' : ''} sur {c.notions}
                 </span>
               ) : c.controle.ressenti ? (
                 // Le ressenti du lendemain et la note facultative (C15, migration 0039).
                 <span
                   className={cn(
-                    'shrink-0 rounded-full px-2 py-0.5 text-[12px] font-bold',
+                    'shrink-0 rounded-full px-2 py-0.5 text-[14px] font-bold',
                     c.controle.ressenti === 'bien'
                       ? 'bg-mastered-50 text-mastered-700'
                       : c.controle.ressenti === 'moyen'
@@ -300,7 +302,7 @@ export function MesProgres({ ordinateur }: { ordinateur: boolean }) {
                     : ''}
                 </span>
               ) : (
-                <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[12px] font-bold text-ink-soft">Passé</span>
+                <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[14px] font-bold text-ink-soft">Passé</span>
               )}
             </li>
           ))}
@@ -312,8 +314,8 @@ export function MesProgres({ ordinateur }: { ordinateur: boolean }) {
   const blocMois = (
     <section aria-label={titreDuMois(maintenant)} className="flex flex-col gap-1 rounded-panel bg-accent-50 px-3.5 py-3 lg:px-[18px] lg:py-4">
       <h2 className="text-[14px] font-bold text-ink lg:text-[15px]">{titreDuMois(maintenant)}</h2>
-      <span className="text-[14px] leading-[19px] text-ink lg:text-[14px]">{stats.mois.phrase}</span>
-      <span className="text-[12px] text-ink-soft lg:text-[14px]">Ton parent et le prof qui te suit voient aussi ce bilan.</span>
+      <span className="text-[14px] leading-[19px] text-ink">{stats.mois.phrase}</span>
+      <span className="text-[14px] text-ink-soft">Ton parent et le prof qui te suit voient aussi ce bilan.</span>
     </section>
   )
 
@@ -333,9 +335,9 @@ export function MesProgres({ ordinateur }: { ordinateur: boolean }) {
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-3">
         {tuiles.map((t) => (
           <div key={t.nom} className="flex flex-col gap-0.5 rounded-panel border border-line bg-surface px-3 py-2.5 lg:gap-1 lg:px-4 lg:py-3.5">
-            <span className="text-[12px] font-medium text-ink-subtle lg:text-[14px]">{t.nom}</span>
+            <span className="text-[14px] font-medium text-ink-subtle">{t.nom}</span>
             <span className="text-[22px] font-bold leading-7 text-ink lg:text-[28px] lg:leading-[34px]">{t.valeur}</span>
-            <span className="text-[12px] text-ink-subtle lg:text-[12px]">{t.sous}</span>
+            <span className="text-[14px] text-ink-subtle">{t.sous}</span>
           </div>
         ))}
       </div>

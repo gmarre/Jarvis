@@ -221,7 +221,7 @@ export default function LoginPage() {
 
               <div className="mb-5 flex items-center gap-3">
                 <span className="h-px flex-1 bg-line" />
-                <span className="text-[12px] text-ink-faint">ou par email</span>
+                <span className="text-[14px] text-ink-faint">ou par email</span>
                 <span className="h-px flex-1 bg-line" />
               </div>
             </>
@@ -264,7 +264,7 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} noValidate>
             {mode === 'inscription' && (
               <>
-                <p className="mb-2.5 text-[12px] font-semibold uppercase leading-none tracking-[0.06em] text-ink-faint">
+                <p className="mb-2.5 text-[14px] font-semibold uppercase leading-none tracking-[0.06em] text-ink-faint">
                   Je suis
                 </p>
                 <Segmented<UserRole>
@@ -344,7 +344,7 @@ export default function LoginPage() {
                 </div>
 
                 {form.role === 'eleve' && (
-                  <p className="mt-4 text-[12px] leading-relaxed text-ink-subtle">
+                  <p className="mt-4 text-[14px] leading-relaxed text-ink-subtle">
                     Tu indiqueras ensuite ton niveau et ta date de naissance. Avant 15 ans,
                     l'accord d'un parent sera demandé.
                   </p>
@@ -391,10 +391,10 @@ export default function LoginPage() {
               surtout elles ne doivent pas occuper la place de Google. */}
           {isDemo && (
             <div className="mt-6 rounded-card border border-dashed border-locked-200 p-4">
-              <p className="mb-3 text-[12px] font-semibold uppercase leading-none tracking-[0.06em] text-ink-faint">
+              <p className="mb-3 text-[14px] font-semibold uppercase leading-none tracking-[0.06em] text-ink-faint">
                 Mode démonstration
               </p>
-              <p className="mb-3 text-[12px] leading-relaxed text-ink-subtle">
+              <p className="mb-3 text-[14px] leading-relaxed text-ink-subtle">
                 Le backend n'est pas configuré. Ces deux comptes ouvrent des données factices.
               </p>
               <div className="flex flex-col gap-2">
@@ -420,7 +420,7 @@ export default function LoginPage() {
             </div>
           )}
 
-          <p className="mt-6 text-center text-[12px] leading-relaxed text-ink-faint">
+          <p className="mt-6 text-center text-[14px] leading-relaxed text-ink-faint">
             Données hébergées dans l'Union européenne. Un parent peut retirer son accord et
             supprimer le compte à tout moment.
           </p>

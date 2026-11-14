@@ -26,7 +26,7 @@ interface AvatarProps {
 }
 
 const AVATAR_SIZES = {
-  sm: 'h-9 w-9 text-[12px]',
+  sm: 'h-9 w-9 text-[14px]',
   md: 'h-10 w-10 text-[14px]',
   lg: 'h-11 w-11 text-sm',
   xl: 'h-16 w-16 font-display text-xl',
@@ -153,7 +153,7 @@ export function Notice({
   return (
     <div
       className={cn(
-        'flex items-start gap-3 rounded-card border p-4 text-xs leading-relaxed',
+        'flex items-start gap-3 rounded-card border p-4 text-[14px] leading-relaxed',
         tones[tone],
         className,
       )}
@@ -161,7 +161,7 @@ export function Notice({
       <span
         aria-hidden
         className={cn(
-          'mt-px grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full text-[12px] font-bold text-on-accent',
+          'mt-px grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full text-[14px] font-bold text-on-accent',
           marks[tone],
         )}
       >

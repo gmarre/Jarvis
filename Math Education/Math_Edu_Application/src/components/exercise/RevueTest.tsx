@@ -94,7 +94,7 @@ function QuestionDetail({ numero, question }: { numero: number; question: Questi
           <ol className="mt-3 flex flex-col gap-2">
             {correction.solutionSteps.map((step, i) => (
               <li key={i} className="flex gap-3">
-                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-muted text-[12px] font-semibold text-ink-muted">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-muted text-[14px] font-semibold text-ink-muted">
                   {i + 1}
                 </span>
                 <RichText className="text-[14px] leading-relaxed text-ink-muted">{step}</RichText>

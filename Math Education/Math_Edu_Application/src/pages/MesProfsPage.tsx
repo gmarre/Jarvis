@@ -112,7 +112,7 @@ export default function MesProfsPage() {
                         <Link to={`/profs/${s.prof_id}`} className="text-[14px] font-semibold text-accent hover:text-accent-600">
                           {prof?.nom_court ?? 'Professeur'}
                         </Link>
-                        <p className="text-[12px] text-ink-faint">
+                        <p className="text-[14px] text-ink-faint">
                           {s.demande_par === 'prof' ? 'Proposé' : 'Demandé'} le {formatDateShort(s.demande_le)}
                         </p>
                       </div>

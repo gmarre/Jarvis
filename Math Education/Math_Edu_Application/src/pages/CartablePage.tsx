@@ -89,7 +89,7 @@ function useControle(): { titre: string; chapitres: Mindmap[] } | null {
 function RaccourciControle({ controle }: { controle: { titre: string; chapitres: Mindmap[] } }) {
   return (
     <section aria-label={controle.titre} className="flex flex-col gap-2 rounded-panel bg-accent-50 px-3.5 py-3">
-      <h2 className="text-[12px] font-bold text-accent-700">{controle.titre}</h2>
+      <h2 className="text-[14px] font-bold text-accent-700">{controle.titre}</h2>
       {controle.chapitres.map((m) => (
         <Link
           key={m.id}
@@ -224,10 +224,10 @@ function CarteChapitre({
       <span className="flex w-full items-start justify-between gap-2">
         <span className="text-[14px] font-semibold leading-[19px]">{titre}</span>
         {controle && (
-          <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[12px] font-bold text-on-accent">contrôle</span>
+          <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[14px] font-bold text-on-accent">contrôle</span>
         )}
       </span>
-      {avecContenu && <span className="text-[12px] text-ink-subtle">{texteDuContenu(r)}</span>}
+      {avecContenu && <span className="text-[14px] text-ink-subtle">{texteDuContenu(r)}</span>}
       <span className="flex w-full items-center gap-2">
         <span
           className="h-1.5 flex-1 overflow-hidden rounded-[3px] bg-divider"
@@ -236,7 +236,7 @@ function CarteChapitre({
         >
           <span className="block h-1.5 bg-mastered" style={{ width: `${largeur}%` }} />
         </span>
-        <span className="text-[12px] text-ink-soft">
+        <span className="text-[14px] text-ink-soft">
           {r.acquises} acquise{r.acquises > 1 ? 's' : ''} sur {r.notions}
         </span>
       </span>
@@ -328,7 +328,7 @@ function Accueil() {
               className="flex min-h-[48px] items-center gap-2.5 rounded-card border border-line bg-surface px-3 py-1.5 text-ink transition hover:border-accent-200"
             >
               <span className="flex-1 text-[14px] font-semibold">{d.nom}</span>
-              <span className="text-[12px] text-ink-subtle">{texteDesChapitres(d.chapitres)}</span>
+              <span className="text-[14px] text-ink-subtle">{texteDesChapitres(d.chapitres)}</span>
               <IconChevronRight size={16} className="text-ink-subtle" />
             </Link>
           </li>
@@ -496,7 +496,7 @@ function ResultatsDeRecherche({ requete }: { requete: string }) {
     <div className="flex flex-col gap-3">
       {nonVides.map(([type, items]) => (
         <section key={type} aria-label={TITRE_DU_TYPE[type]} className="flex flex-col gap-1.5">
-          <h2 className="text-[12px] font-bold text-ink-subtle">{TITRE_DU_TYPE[type]}</h2>
+          <h2 className="text-[14px] font-bold text-ink-subtle">{TITRE_DU_TYPE[type]}</h2>
           <ul className="flex flex-col gap-1.5">
             {items.map((i) => (
               <li key={i.id}>
@@ -514,7 +514,7 @@ function LigneTrouvee({ trouve }: { trouve: Trouve }) {
   const contenu: ReactNode = (
     <>
       <span className="text-[14px] font-semibold text-ink">{trouve.titre}</span>
-      <span className="text-[12px] text-ink-subtle">{trouve.detail}</span>
+      <span className="text-[14px] text-ink-subtle">{trouve.detail}</span>
     </>
   )
   const classe = 'flex min-h-[48px] flex-col justify-center gap-0.5 rounded-card border border-line bg-surface px-3 py-2'
@@ -570,7 +570,7 @@ function CartableOrdinateur({ vue, domaine, mindmap }: { vue: VueCartable; domai
                     )}
                   >
                     <span className="text-[14px] font-semibold">{d.nom}</span>
-                    <span className="text-[12px] text-ink-subtle">{d.chapitres}</span>
+                    <span className="text-[14px] text-ink-subtle">{d.chapitres}</span>
                   </Link>
                 </li>
               )

@@ -155,9 +155,9 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
         <div>
           <p className="text-[14px] font-semibold text-ink">
             {formatMinutes(debut)} – {formatMinutes(debut + slot.duree_min)}
-            <span className="ml-2 text-[12px] font-normal text-ink-faint">{dureeLisible(slot.duree_min)}</span>
+            <span className="ml-2 text-[14px] font-normal text-ink-faint">{dureeLisible(slot.duree_min)}</span>
           </p>
-          <p className="text-[12px] text-ink-subtle">{offre?.titre ?? 'Cours libre'}</p>
+          <p className="text-[14px] text-ink-subtle">{offre?.titre ?? 'Cours libre'}</p>
         </div>
         <Badge tone={slot.places_prises > 0 ? 'mastered' : 'neutral'}>
           {slot.places_prises} / {slot.capacite} inscrit{slot.places_prises > 1 ? 's' : ''}
@@ -175,7 +175,7 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
                   Voir son graphe
                 </Link>
               ) : (
-                <span className="text-[12px] text-ink-faint">progression non partagée</span>
+                <span className="text-[14px] text-ink-faint">progression non partagée</span>
               )}
             </li>
           ))}

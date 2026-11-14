@@ -99,7 +99,7 @@ export function BandeauMonProf() {
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-[15px] font-semibold text-ink">{nom}</span>
           {actif.accepte_le && (
-            <span className="text-[12px] text-ink-muted">Te suit depuis le {DATE.format(new Date(actif.accepte_le))}</span>
+            <span className="text-[14px] text-ink-muted">Te suit depuis le {DATE.format(new Date(actif.accepte_le))}</span>
           )}
         </span>
         <Link
@@ -120,7 +120,7 @@ export function BandeauMonProf() {
           className={cn('flex min-h-[44px] items-center gap-2 border-t border-divider pt-2 text-[14px] text-ink hover:text-accent-700')}
         >
           <span className="min-w-0 flex-1">
-            <span className="block text-[12px] text-ink-subtle">Dernier message, {JOUR.format(new Date(dernier.cree_le))}</span>
+            <span className="block text-[14px] text-ink-subtle">Dernier message, {JOUR.format(new Date(dernier.cree_le))}</span>
             <span className="block truncate">{dernier.texte}</span>
           </span>
           <IconChevronRight size={15} className="shrink-0 text-ink-muted" />

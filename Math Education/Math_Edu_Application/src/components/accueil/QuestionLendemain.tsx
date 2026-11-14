@@ -90,7 +90,7 @@ export function QuestionLendemain({ controle, nom }: { controle: ControlePrevu; 
       )}
       {choisi && avecNote && (
         <div className="flex flex-wrap items-end gap-2">
-          <label className="flex flex-col gap-1 text-[12px] text-ink-muted">
+          <label className="flex flex-col gap-1 text-[14px] text-ink-muted">
             Ma note
             <input
               inputMode="decimal"
@@ -99,7 +99,7 @@ export function QuestionLendemain({ controle, nom }: { controle: ControlePrevu; 
               className="h-11 w-20 rounded-btn border border-line px-2 text-[16px] text-ink"
             />
           </label>
-          <label className="flex flex-col gap-1 text-[12px] text-ink-muted">
+          <label className="flex flex-col gap-1 text-[14px] text-ink-muted">
             sur
             <input
               inputMode="numeric"

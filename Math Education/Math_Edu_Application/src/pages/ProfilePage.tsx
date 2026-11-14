@@ -181,7 +181,7 @@ function Ligne({
       <div className="flex items-center gap-2.5">
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="text-[14px] font-semibold text-ink">{titre}</span>
-          {detail && <span className="text-[12px] leading-4 text-ink-subtle">{detail}</span>}
+          {detail && <span className="text-[14px] leading-[18px] text-ink-subtle">{detail}</span>}
         </div>
         {lien && action && (
           <Link to={lien} className={cn(bouton, 'inline-flex items-center')}>
@@ -380,7 +380,7 @@ function MesReglages({ compact = false }: { compact?: boolean }) {
         onBasculer={basculer('donnees')}
       >
         <div>
-          <p className="text-[12px] leading-relaxed text-ink-subtle">
+          <p className="text-[14px] leading-relaxed text-ink-subtle">
             Données hébergées dans l'Union européenne. Seules les informations nécessaires au suivi pédagogique
             sont conservées.
           </p>
@@ -390,7 +390,7 @@ function MesReglages({ compact = false }: { compact?: boolean }) {
 
       <Ambiances compact={compact} />
 
-      <p className="mt-1 text-[12px] text-ink-subtle">Connecté en tant que {profile.email}.</p>
+      <p className="mt-1 text-[14px] text-ink-subtle">Connecté en tant que {profile.email}.</p>
       <Button
         variant="secondary"
         fullWidth
@@ -437,7 +437,7 @@ function Ambiances({ compact }: { compact: boolean }) {
                 )}
               >
                 <span data-theme={t.id} aria-hidden className="h-[22px] w-[22px] rounded-full bg-accent" />
-                <span className="flex items-center gap-0.5 text-[12px] text-ink-soft">
+                <span className="flex items-center gap-0.5 text-[14px] text-ink-soft">
                   {court}
                   {actif && <IconCheck size={10} className="text-accent" />}
                 </span>
@@ -712,7 +712,7 @@ function MonCompte({ onDemandeEnvoyee }: { onDemandeEnvoyee: () => void }) {
         <button
           type="button"
           onClick={() => updateProfile({ consentement_parental_at: new Date().toISOString() })}
-          className="mt-2 min-h-[44px] text-[12px] font-semibold text-ink-subtle underline underline-offset-2"
+          className="mt-2 min-h-[44px] text-[14px] font-semibold text-ink-subtle underline underline-offset-2"
         >
           Simuler la confirmation du parent (démo)
         </button>
@@ -732,7 +732,7 @@ function ReadOnlyField({
 }) {
   return (
     <div>
-      <dt className="mb-1.5 text-[12px] font-semibold text-ink-faint">{label}</dt>
+      <dt className="mb-1.5 text-[14px] font-semibold text-ink-faint">{label}</dt>
       <dd
         className={`min-h-[46px] rounded-xl border border-divider bg-canvas px-3.5 py-3 text-[14px] ${
           muted ? 'text-ink-faint' : 'text-ink'
@@ -884,14 +884,14 @@ function DataRights() {
         )}
       </div>
       {confirming && (
-        <p role="alert" className="mt-2.5 text-[12px] leading-relaxed text-wrong-600">
+        <p role="alert" className="mt-2.5 text-[14px] leading-relaxed text-wrong-600">
           Cette action efface définitivement ton compte, ta progression, tes tentatives et tes réservations.
           Elle est irréversible. Pense à exporter tes données avant. Tape SUPPRIMER pour confirmer.
           {isDemo && ' (Mode démonstration : la session locale est effacée.)'}
         </p>
       )}
       {erreur && (
-        <p role="alert" className="mt-2 text-[12px] text-wrong-600">
+        <p role="alert" className="mt-2 text-[14px] text-wrong-600">
           {erreur}
         </p>
       )}

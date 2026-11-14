@@ -46,7 +46,7 @@ export default function GoPage() {
             <IconClose size={20} />
           </Link>
           <span className="flex-1 text-[15px] font-semibold text-ink">Séance du {JOUR.format(new Date())}</span>
-          <span className="text-[12px] text-ink-muted">{seance.minutes} min environ</span>
+          <span className="text-[14px] text-ink-muted">{seance.minutes} min environ</span>
         </div>
 
         <div className="flex flex-col gap-3">
@@ -54,7 +54,7 @@ export default function GoPage() {
           {/* Ou en est la competence du jour, et ce qui lui reste a faire (P6). */}
           {!entree.controle && plan.priority && <NiveauEnClair ligne={session.progress[plan.priority.id]} phrase />}
           <div className="flex flex-col gap-1 rounded-[14px] bg-accent-50 px-3.5 py-3">
-            <span className="text-[12px] font-bold text-accent-700">Pourquoi ?</span>
+            <span className="text-[14px] font-bold text-accent-700">Pourquoi ?</span>
             <span className="text-[14px] leading-5 text-ink">{seance.pourquoi}</span>
           </div>
           <ol className="flex flex-col gap-2">
@@ -64,7 +64,7 @@ export default function GoPage() {
                   {i + 1}
                 </span>
                 <span className="flex-1 text-[14px] font-medium text-ink">{e.quoi}</span>
-                <span className="text-[12px] text-ink-muted">{e.duree}</span>
+                <span className="text-[14px] text-ink-muted">{e.duree}</span>
               </li>
             ))}
           </ol>

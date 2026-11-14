@@ -241,7 +241,7 @@ function MindmapCard({
       <h3 className="font-display text-[16px] font-medium leading-snug text-ink">
         {mindmap.title}
       </h3>
-      <p className="mt-1 text-[12px] text-ink-faint">
+      <p className="mt-1 text-[14px] text-ink-faint">
         {levels.map((level, index) => (
           <span key={level}>
             {index > 0 && ' · '}
@@ -251,7 +251,7 @@ function MindmapCard({
       </p>
 
       <div className="mt-4">
-        <div className="mb-1.5 flex items-baseline justify-between text-[12px] text-ink-subtle">
+        <div className="mb-1.5 flex items-baseline justify-between text-[14px] text-ink-subtle">
           <span>Compétences acquises</span>
           <span className="font-semibold text-ink-faint">
             {mastered} / {skills.length}
@@ -265,7 +265,7 @@ function MindmapCard({
       </div>
 
       <div className="mt-4 flex items-center justify-between border-t border-divider pt-3.5">
-        <span className="text-[12px] text-ink-faint">
+        <span className="text-[14px] text-ink-faint">
           {due > 0
             ? 'Échéance atteinte'
             : nextReview

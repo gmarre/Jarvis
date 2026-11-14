@@ -129,13 +129,13 @@ export default function AnnuaireProfsPage() {
                         >
                           {teacher.nom_court}
                         </Link>
-                        <p className="text-[12px] text-ink-subtle">
+                        <p className="text-[14px] text-ink-subtle">
                           {teacher.titre}
                           {teacher.niveaux.length > 0 && ` · ${teacher.niveaux.join(', ')}`}
                         </p>
                         <PastillesDomaines ids={teacher.domaines} forts={couverts} className="mt-2.5" />
                         {couverts.length > 0 && (
-                          <p className="mt-2 text-[12px] font-semibold text-accent-700">
+                          <p className="mt-2 text-[14px] font-semibold text-accent-700">
                             Couvre {couverts.length > 1 ? `${couverts.length} de tes domaines` : 'un de tes domaines'} à
                             travailler
                           </p>

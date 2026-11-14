@@ -63,7 +63,7 @@ export function BilanMoisCard({ titre, tentatives, passagesSuper, progress, devo
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {chiffres.map(([valeur, libelle]) => (
           <div key={libelle} className="rounded-xl bg-canvas p-3">
-            <dt className="text-[12px] text-ink-subtle">{libelle}</dt>
+            <dt className="text-[14px] text-ink-subtle">{libelle}</dt>
             <dd className="font-display text-[22px] font-medium text-ink">{valeur}</dd>
           </div>
         ))}
@@ -77,7 +77,7 @@ export function BilanMoisCard({ titre, tentatives, passagesSuper, progress, devo
       ) : (
         <ul className="flex flex-wrap gap-1.5">
           {b.acquises.map((id) => (
-            <li key={id} className="rounded-lg bg-mastered-50 px-2 py-1 text-[12px] text-mastered-700">
+            <li key={id} className="rounded-lg bg-mastered-50 px-2 py-1 text-[14px] text-mastered-700">
               {getSkill(id)?.label ?? id}
             </li>
           ))}

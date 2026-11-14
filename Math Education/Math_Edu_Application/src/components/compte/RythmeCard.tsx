@@ -129,13 +129,13 @@ export function RythmeCard() {
           )
         })}
       </div>
-      <p className="mb-5 text-[12px] leading-relaxed text-ink-faint">
+      <p className="mb-5 text-[14px] leading-relaxed text-ink-faint">
         Change-les quand tu veux : rien ne se perd si tu sautes un jour.
       </p>
 
       <div className="border-t border-divider pt-4">
         <p className="mb-1 text-[14px] font-semibold text-ink-soft">Rappel par email</p>
-        <p className="mb-3 text-[12px] leading-relaxed text-ink-subtle">
+        <p className="mb-3 text-[14px] leading-relaxed text-ink-subtle">
           {pourParent
             ? 'Un petit email à ton parent, tes jours de travail, si tu n’as encore rien fait. Il partira seulement si ton parent l’accepte.'
             : 'Un petit email tes jours de travail, si tu n’as encore rien fait : au plus un par jour et trois par semaine.'}
@@ -225,7 +225,7 @@ export function RythmeCard() {
           )}
         </div>
         {profile.jours_travail.length === 0 && !actif && (
-          <p className="mt-2 text-[12px] text-ink-faint">Choisis d’abord tes jours de travail.</p>
+          <p className="mt-2 text-[14px] text-ink-faint">Choisis d’abord tes jours de travail.</p>
         )}
         {retour && (
           <Notice tone={retour.ton} className="mt-3">

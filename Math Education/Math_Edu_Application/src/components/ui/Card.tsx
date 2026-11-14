@@ -64,7 +64,7 @@ export function SectionLabel({
   return (
     <div
       className={cn(
-        'text-[12px] font-semibold uppercase leading-none tracking-[0.08em] text-ink-faint',
+        'text-[14px] font-semibold uppercase leading-none tracking-[0.08em] text-ink-faint',
         className,
       )}
     >

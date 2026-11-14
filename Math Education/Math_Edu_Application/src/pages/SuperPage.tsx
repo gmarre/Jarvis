@@ -183,7 +183,7 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
                       {r.correction.isCorrect ? <IconCheck size={15} /> : <IconClose size={15} />}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[12px] font-semibold text-ink-subtle">
+                      <p className="text-[14px] font-semibold text-ink-subtle">
                         Question {i + 1}
                         {!primaire && ` · ${r.correction.isCorrect ? q.points : 0} / ${q.points} point${q.points > 1 ? 's' : ''}`}
                       </p>
@@ -279,7 +279,7 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
       counter={`${index + 1} / ${sx.questions.length}`}
     >
       <details open className="mb-5 rounded-card border border-divider bg-surface p-4 sm:p-5">
-        <summary className="cursor-pointer text-[12px] font-semibold uppercase tracking-wide text-ink-subtle marker:text-ink-faint">
+        <summary className="cursor-pointer text-[14px] font-semibold uppercase tracking-wide text-ink-subtle marker:text-ink-faint">
           L'énoncé
         </summary>
         <RichText className="mt-3 text-[14.5px] leading-relaxed text-ink">{sx.contexte}</RichText>
@@ -287,7 +287,7 @@ function SuperEpreuve({ sx }: { sx: SuperExercise }) {
       </details>
 
       <Card key={q.key} className="animate-fade-up p-6 sm:p-7">
-        <p className="mb-2 text-[12px] font-semibold text-ink-subtle">
+        <p className="mb-2 text-[14px] font-semibold text-ink-subtle">
           Question {index + 1}
           {!primaire && ` · ${q.points} point${q.points > 1 ? 's' : ''}`}
         </p>

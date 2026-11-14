@@ -156,7 +156,7 @@ export default function MesElevesPage() {
                       Son graphe
                     </ButtonLink>
                   ) : (
-                    <span className="self-center text-[12px] text-ink-faint">progression non partagée</span>
+                    <span className="self-center text-[14px] text-ink-faint">progression non partagée</span>
                   )}
                   <Button size="sm" variant="ghost" disabled={enCours} onClick={() => void agir(() => repository.terminerSuivi(s.suivi_id))}>
                     Mettre fin au suivi
@@ -168,7 +168,7 @@ export default function MesElevesPage() {
         )}
 
         {anciens.length > 0 && (
-          <p className="mt-5 text-[12px] text-ink-faint">
+          <p className="mt-5 text-[14px] text-ink-faint">
             {anciens.length} suivi{anciens.length > 1 ? 's' : ''} terminé{anciens.length > 1 ? 's' : ''} : les fils restent
             lisibles depuis leurs liens.
           </p>

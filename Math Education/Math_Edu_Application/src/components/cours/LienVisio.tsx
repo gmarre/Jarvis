@@ -22,7 +22,7 @@ export function LienVisio({ slotId }: { slotId: string }) {
     }
   }, [slotId])
 
-  if (erreur) return <p className="text-center text-[12px] text-ink-faint">Le lien de la visio n'a pas pu être lu.</p>
+  if (erreur) return <p className="text-center text-[14px] text-ink-faint">Le lien de la visio n'a pas pu être lu.</p>
   if (!lien) return null
   return (
     <a

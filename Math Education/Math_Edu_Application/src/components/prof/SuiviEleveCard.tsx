@@ -114,7 +114,7 @@ export function SuiviEleveCard({ eleveId, prenom, niveau, actif, progress }: Pro
                   <span className="text-ink">
                     {getSkill(d.skill_id)?.label ?? d.skill_id} · pour le {dateDe(d.echeance)}
                     {progress && (
-                      <span className="ml-2 text-[12px] font-semibold text-ink-subtle">
+                      <span className="ml-2 text-[14px] font-semibold text-ink-subtle">
                         {etat === 'fait' ? 'fait' : etat === 'en_retard' ? 'en retard' : 'à faire'}
                       </span>
                     )}
@@ -208,7 +208,7 @@ export function SuiviEleveCard({ eleveId, prenom, niveau, actif, progress }: Pro
 
       <section className="border-t border-divider pt-4">
         <p className="mb-1 text-[14px] font-semibold text-ink-soft">Note privée</p>
-        <p className="mb-2 text-[12px] text-ink-faint">Toi seul la lis : ni {prenom}, ni son parent, ni un autre professeur.</p>
+        <p className="mb-2 text-[14px] text-ink-faint">Toi seul la lis : ni {prenom}, ni son parent, ni un autre professeur.</p>
         {actif ? (
           <>
             <textarea
@@ -220,7 +220,7 @@ export function SuiviEleveCard({ eleveId, prenom, niveau, actif, progress }: Pro
               className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[14px] text-ink"
             />
             <div className="mt-2 flex items-center justify-between gap-2">
-              <span className="text-[12px] text-ink-faint">
+              <span className="text-[14px] text-ink-faint">
                 {note ? `Enregistrée le ${formatDateLong(note.modifie_le)}.` : 'Pas encore enregistrée.'}
               </span>
               <Button

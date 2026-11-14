@@ -42,7 +42,7 @@ export function DagPath({ path, progress, onStart }: DagPathProps) {
   const ici = path.find((e) => e.isRootGap)?.skill.id
   const etape = (step: PathStep) => (
     <li key={step.skill.id} className="flex items-center gap-3 sm:gap-5">
-      <span className="hidden w-14 shrink-0 text-right text-[12px] font-semibold text-ink-faint sm:block">
+      <span className="hidden w-14 shrink-0 text-right text-[14px] font-semibold text-ink-faint sm:block">
         <Level value={step.skill.school_level} />
       </span>
       <StepDot step={step} />
@@ -123,11 +123,11 @@ function StepCard({
       <div className="flex min-w-0 flex-1 items-center justify-between gap-4 rounded-card bg-hero px-4 py-4">
         <div className="min-w-0">
           <p className="break-words text-sm font-semibold leading-snug text-on-hero">{skill.label}</p>
-          <p className="text-[12px] leading-relaxed text-ink-faint">
+          <p className="text-[14px] leading-relaxed text-ink-faint">
             Ton objectif · niveau <Level value={skill.school_level} />
           </p>
         </div>
-        <span className="shrink-0 text-[12px] font-semibold text-on-hero-soft">OBJECTIF</span>
+        <span className="shrink-0 text-[14px] font-semibold text-on-hero-soft">OBJECTIF</span>
       </div>
     )
   }
@@ -142,7 +142,7 @@ function StepCard({
             {skill.label}
           </p>
           {/* Supposé n'est pas acquis : le test n'a pas pose de question dessus. */}
-          <p className="text-[12px] leading-relaxed text-mastered-700">
+          <p className="text-[14px] leading-relaxed text-mastered-700">
             {suppose ? 'Supposé acquis · pas encore vérifié' : 'Acquis'}
           </p>
         </div>
@@ -155,7 +155,7 @@ function StepCard({
     return (
       <div className="min-w-0 flex-1 rounded-card border border-progress-200 bg-progress-50 px-4 py-3.5">
         <p className="text-sm font-semibold leading-snug text-progress-900">{skill.label}</p>
-        <p className="text-[12px] leading-relaxed text-progress-700">
+        <p className="text-[14px] leading-relaxed text-progress-700">
           Fragile · {skill.exercise_ids.length} exercices prévus
         </p>
       </div>
@@ -165,7 +165,7 @@ function StepCard({
   return (
     <div className="min-w-0 flex-1 rounded-card border border-dashed border-locked-200 bg-locked-50 px-4 py-3.5">
       <p className="text-sm font-semibold leading-snug text-ink-muted">{skill.label}</p>
-      <p className="text-[12px] leading-relaxed text-ink-faint">
+      <p className="text-[14px] leading-relaxed text-ink-faint">
         Verrouillé · dépend de ce qui précède
       </p>
     </div>
@@ -212,7 +212,7 @@ function RootGapCard({
                 {ouvert ? 'Masquer l’explication' : 'Voir l’explication'}
               </button>
               {ouvert && (
-                <p className="mt-0.5 max-w-[380px] text-xs leading-relaxed text-ink-subtle">{skill.description}</p>
+                <p className="mt-0.5 max-w-[380px] text-[14px] leading-relaxed text-ink-subtle">{skill.description}</p>
               )}
             </>
           )}

@@ -202,7 +202,7 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
             if (dp.mastered === 0 && dp.inProgress === 0) return null
             return (
               <div key={d.id}>
-                <div className="mb-1 flex justify-between text-[12px] text-ink-soft">
+                <div className="mb-1 flex justify-between text-[14px] text-ink-soft">
                   <span>{d.name}</span>
                   <span className="text-ink-faint">
                     {dp.mastered} / {dp.total} acquises{dp.supposees > 0 && `, dont ${dp.supposees} supposées au test`}
@@ -288,7 +288,7 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
           </Button>
         ) : (
           <div className="flex w-full flex-col gap-2">
-            <p role="alert" className="text-[12px] leading-relaxed text-wrong-600">
+            <p role="alert" className="text-[14px] leading-relaxed text-wrong-600">
               Le compte de {enfant.prenom} et toutes ses données seront effacés définitivement. Tapez SUPPRIMER pour
               confirmer.
             </p>

@@ -267,7 +267,7 @@ export default function SchedulePage() {
                       </p>
                       <p
                         className={cn(
-                          'text-[12px] leading-relaxed',
+                          'text-[14px] leading-relaxed',
                           hasBooking ? 'text-accent' : 'text-ink-faint',
                         )}
                       >
@@ -289,7 +289,7 @@ export default function SchedulePage() {
                 {hours.map((hour, rowIndex) => (
                   <div
                     key={`h-${hour}`}
-                    className="px-2 py-2.5 text-right text-[12px] font-medium text-ink-faint"
+                    className="px-2 py-2.5 text-right text-[14px] font-medium text-ink-faint"
                     style={{ gridColumn: 1, gridRow: rowIndex + 1 }}
                   >
                     {hour}h
@@ -360,7 +360,7 @@ export default function SchedulePage() {
                     >
                       <span
                         className={cn(
-                          'block text-[12px] capitalize',
+                          'block text-[14px] capitalize',
                           isSelected ? 'text-on-accent/80' : 'text-ink-faint',
                         )}
                       >
@@ -426,7 +426,7 @@ export default function SchedulePage() {
                       >
                         {selected.teacher.nom_court}
                       </Link>
-                      <p className="truncate text-[12px] text-ink-faint">
+                      <p className="text-[14px] leading-[18px] text-ink-faint">
                         {selected.teacher.titre} · {selected.teacher.note} ★ ·{' '}
                         {selected.teacher.nb_cours} cours
                       </p>
@@ -451,7 +451,7 @@ export default function SchedulePage() {
                   </dl>
 
                   {plan.priority && (
-                    <p className="my-3.5 rounded-[11px] bg-accent-50 p-3 text-[12px] leading-relaxed text-accent-700">
+                    <p className="my-3.5 rounded-[11px] bg-accent-50 p-3 text-[14px] leading-relaxed text-accent-700">
                       Séance préparée sur <b>{plan.priority.label}</b>, ce que tu as à débloquer en ce moment.
                     </p>
                   )}
@@ -497,7 +497,7 @@ export default function SchedulePage() {
 
               <Card>
                 <CardTitle>Profs conseillés</CardTitle>
-                <p className="mb-3.5 text-[12px] leading-relaxed text-ink-subtle">
+                <p className="mb-3.5 text-[14px] leading-relaxed text-ink-subtle">
                   Ceux qui couvrent ce que tu dois débloquer.
                 </p>
                 {recommendedTeachers.length === 0 ? (
@@ -524,7 +524,7 @@ export default function SchedulePage() {
                           >
                             {teacher.nom_court}
                           </Link>
-                          <p className="truncate text-[12px] text-ink-faint">
+                          <p className="text-[14px] leading-[18px] text-ink-faint">
                             {free} créneau{free > 1 ? 'x' : ''} libre{free > 1 ? 's' : ''}
                           </p>
                         </div>
@@ -562,8 +562,8 @@ function SlotCell({
   if (item.isFull && !item.isBooked) {
     return (
       <div className="flex min-h-[44px] flex-1 flex-col justify-center rounded-[10px] border border-dashed border-line bg-muted px-2.5 py-2">
-        <p className="text-[12px] font-semibold leading-tight text-ink-faint">Complet</p>
-        <p className="truncate text-[12px] text-ink-faint">{item.teacher.nom_court}</p>
+        <p className="text-[14px] font-semibold leading-tight text-ink-faint">Complet</p>
+        <p className="truncate text-[14px] text-ink-faint">{item.teacher.nom_court}</p>
       </div>
     )
   }
@@ -583,7 +583,7 @@ function SlotCell({
     >
       <p
         className={cn(
-          'truncate text-[12px] font-semibold leading-tight',
+          'truncate text-[14px] font-semibold leading-tight',
           item.isBooked ? 'text-on-accent' : 'text-ink',
         )}
       >
@@ -592,7 +592,7 @@ function SlotCell({
       </p>
       <p
         className={cn(
-          'truncate text-[12px] leading-relaxed',
+          'truncate text-[14px] leading-relaxed',
           item.isBooked ? 'text-on-accent/80' : 'text-ink-subtle',
         )}
       >
@@ -644,7 +644,7 @@ function SlotRow({
           </Link>{' '}
           · {formatHour(item.slot.start_at)}
         </p>
-        <p className="truncate text-[12px] leading-relaxed text-ink-faint">
+        <p className="truncate text-[14px] leading-relaxed text-ink-faint">
           {item.isFull && !item.isBooked
             ? 'Complet'
             : `${item.slot.duree_min} min · ${formatEuros(item.slot.prix_eur)}`}
@@ -657,7 +657,7 @@ function SlotRow({
           <button
             type="button"
             onClick={onCancel}
-            className="text-[12px] font-semibold text-wrong-600"
+            className="text-[14px] font-semibold text-wrong-600"
           >
             Annuler
           </button>
@@ -805,7 +805,7 @@ function FiltresDesProfs({
           <Puce key={t.id} actif={filtres.profs.has(t.id)} onClick={() => basculer(t.id)}>
             <Avatar initials={initiales(t.nom_court)} photo={t.photo_url} tone="neutral" size="sm" />
             {t.nom_court}
-            {tuteurs.has(t.id) && <span className="text-[12px] font-medium text-ink-faint">tuteur</span>}
+            {tuteurs.has(t.id) && <span className="text-[14px] font-medium text-ink-faint">tuteur</span>}
           </Puce>
         ))}
       </div>

@@ -100,7 +100,7 @@ export default function SubscriptionPage() {
               {NON_INCLUS.map((item) => (
                 <li key={item.titre} className="rounded-xl border border-divider px-3.5 py-3">
                   <p className="text-[14px] font-semibold text-ink">{item.titre}</p>
-                  <p className="mt-1 text-[12px] leading-relaxed text-ink-subtle">
+                  <p className="mt-1 text-[14px] leading-relaxed text-ink-subtle">
                     {item.detail}
                   </p>
                 </li>
@@ -147,7 +147,7 @@ function Etape({ titre, detail }: { titre: string; detail: string }) {
   return (
     <li className="py-3.5 first:pt-0 last:pb-0">
       <p className="text-[14px] font-semibold leading-snug text-ink">{titre}</p>
-      <p className="mt-1 text-[12px] leading-relaxed text-ink-subtle">{detail}</p>
+      <p className="mt-1 text-[14px] leading-relaxed text-ink-subtle">{detail}</p>
     </li>
   )
 }

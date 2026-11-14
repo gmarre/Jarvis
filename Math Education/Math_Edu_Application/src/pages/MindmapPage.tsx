@@ -145,7 +145,7 @@ export default function MindmapPage() {
       <div className="flex flex-1">
         {large && (
           <aside className="sticky top-[57px] h-[calc(100vh-57px)] w-[300px] shrink-0 overflow-y-auto border-r border-divider bg-surface px-5 py-5">
-            <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.04em] text-ink-subtle">Sommaire</p>
+            <p className="mb-2 text-[14px] font-bold uppercase tracking-[0.04em] text-ink-subtle">Sommaire</p>
             {sommaire}
           </aside>
         )}
@@ -184,7 +184,7 @@ export default function MindmapPage() {
           {questions.length > 0 && (
             <section id={ANCRE_VERIFIER} aria-label="Je vérifie" className="flex scroll-mt-24 flex-col gap-3">
               <h2 className="mt-3 flex flex-col gap-0.5">
-                <span className="text-[12px] font-bold uppercase tracking-[0.04em] text-ink-subtle">Pour finir</span>
+                <span className="text-[14px] font-bold uppercase tracking-[0.04em] text-ink-subtle">Pour finir</span>
                 <span className={cn('font-display font-semibold text-ink', large ? 'text-[24px] leading-8' : 'text-[20px] leading-[26px]')}>
                   Je vérifie
                 </span>
@@ -202,7 +202,7 @@ export default function MindmapPage() {
                   <li key={skill.id} className="flex items-center justify-between gap-3 rounded-xl border border-divider px-3 py-2.5">
                     <span className="min-w-0">
                       <span className="block text-[14px] font-semibold text-ink">{skill.label}</span>
-                      <span className="block text-[12px] text-ink-faint">
+                      <span className="block text-[14px] text-ink-faint">
                         <Level value={skill.school_level} />
                       </span>
                     </span>
@@ -214,18 +214,18 @@ export default function MindmapPage() {
 
             <Card tone="flat" className="p-4">
               <p className="mb-1 text-[14px] font-semibold text-ink">Revoir la leçon</p>
-              <p className="mb-4 text-[12px] leading-relaxed text-ink-subtle">
+              <p className="mb-4 text-[14px] leading-relaxed text-ink-subtle">
                 La revoir au bon moment, de plus en plus espacé, c’est ce qui la fait tenir.
               </p>
               {reviewable.length === 0 ? (
-                <p className="rounded-card border border-divider bg-canvas p-3 text-[12px] leading-relaxed text-ink-subtle">
+                <p className="rounded-card border border-divider bg-canvas p-3 text-[14px] leading-relaxed text-ink-subtle">
                   Aucune compétence de cette leçon n'est encore acquise. Travaille d'abord les exercices, la révision viendra
                   ensuite.
                 </p>
               ) : reviewed ? (
                 <div className="flex items-start gap-2.5 rounded-card border border-mastered-200 bg-mastered-50 p-3.5">
                   <IconCheck size={16} className="mt-px shrink-0 text-mastered-700" />
-                  <p className="text-[12px] leading-relaxed text-mastered-900">
+                  <p className="text-[14px] leading-relaxed text-mastered-900">
                     Leçon révisée. Prochaine échéance : {reviewLabel(nextBox)}, soit{' '}
                     {relativeDays(new Date(Date.now() + REVIEW_INTERVALS_DAYS[nextBox - 1] * 86_400_000).toISOString())}.
                   </p>
@@ -257,7 +257,7 @@ export default function MindmapPage() {
             {/* Relecteurs seulement : ne rend rien pour un eleve. */}
             <RecettePanel itemType="mindmap" itemId={mindmap.id} />
             {relecteur && mindmap.review_status !== 'valide' && (
-              <p className="text-[12px] leading-relaxed text-ink-faint">
+              <p className="text-[14px] leading-relaxed text-ink-faint">
                 <Badge tone="neutral" className="mr-1.5 align-middle">
                   {mindmap.review_status}
                 </Badge>

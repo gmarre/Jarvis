@@ -109,11 +109,11 @@ export default function TrouverElevesPage() {
                   </p>
                   {e.domaines.length > 0 ? (
                     <>
-                      <p className="mb-1.5 mt-2.5 text-[12px] font-semibold text-ink-subtle">À travailler</p>
+                      <p className="mb-1.5 mt-2.5 text-[14px] font-semibold text-ink-subtle">À travailler</p>
                       <PastillesDomaines ids={e.domaines} />
                     </>
                   ) : (
-                    <p className="mt-2.5 text-[12px] text-ink-subtle">Test d’entrée pas encore passé.</p>
+                    <p className="mt-2.5 text-[14px] text-ink-subtle">Test d’entrée pas encore passé.</p>
                   )}
                   <div className="mt-3.5">
                     <EtatOuAction eleve={e} occupe={enCours !== null} onProposer={() => void proposer(e.eleve_id)} />

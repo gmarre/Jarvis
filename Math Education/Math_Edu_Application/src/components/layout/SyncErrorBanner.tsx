@@ -26,7 +26,7 @@ export function SyncErrorBanner() {
       <div className="mx-auto flex w-full max-w-[1180px] items-start gap-3">
         <span
           aria-hidden
-          className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-wrong-600 text-[12px] font-bold leading-none text-on-accent"
+          className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-wrong-600 text-[14px] font-bold leading-none text-on-accent"
         >
           !
         </span>
@@ -34,7 +34,7 @@ export function SyncErrorBanner() {
           <p className="text-[14px] font-semibold leading-snug text-wrong-600">
             {syncError.message}
           </p>
-          <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
+          <p className="mt-1 text-[14px] leading-relaxed text-ink-muted">
             {/* Un refus de regle n'est pas une panne : envoyer l'eleve verifier
                 son wifi lui ferait chercher un probleme qui n'existe pas. */}
             {syncError.refus

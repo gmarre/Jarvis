@@ -128,18 +128,18 @@ export default function SuiviPage() {
                         m.auteur_id === moi.id ? 'ml-8 bg-accent-50' : 'mr-8 bg-canvas',
                       )}
                     >
-                      <p className="text-[12px] font-semibold text-ink-soft">
+                      <p className="text-[14px] font-semibold text-ink-soft">
                         {qui(m)} · {formatDateShort(m.cree_le)}
                       </p>
                       <p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed text-ink">{m.texte}</p>
                       {m.auteur_id !== moi.id &&
                         (m.signale_le ? (
-                          <p className="mt-1 text-[12px] text-ink-faint">Signalé à l’équipe.</p>
+                          <p className="mt-1 text-[14px] text-ink-faint">Signalé à l’équipe.</p>
                         ) : (
                           <button
                             type="button"
                             onClick={() => void signaler(m)}
-                            className="mt-1 text-[12px] font-semibold text-ink-faint underline"
+                            className="mt-1 text-[14px] font-semibold text-ink-faint underline"
                           >
                             Signaler ce message
                           </button>
@@ -151,7 +151,7 @@ export default function SuiviPage() {
 
               {actif && (
                 <form onSubmit={(e) => void envoyer(e)} className="mt-4 flex flex-col gap-2 border-t border-divider pt-4">
-                  <label htmlFor="message" className="text-xs font-semibold text-ink-soft">
+                  <label htmlFor="message" className="text-[14px] font-semibold text-ink-soft">
                     Ton message
                   </label>
                   <textarea

@@ -114,7 +114,7 @@ export function OffresCard() {
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[14px] font-semibold text-ink">{offre.titre}</p>
-                <p className="text-[12px] text-ink-faint">
+                <p className="text-[14px] text-ink-faint">
                   {offre.niveau} · {dureeLisible(offre.duree_min)} · {offre.places} élève{offre.places > 1 ? 's' : ''}{' '}
                   au plus · {offre.prix_eur} €
                 </p>
@@ -208,7 +208,7 @@ export function OffresCard() {
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-semibold text-ink-soft">
+            <p className="mb-2 text-[14px] font-semibold text-ink-soft">
               Compétences travaillées ({edition.offre.skill_ids.length} / {MAX_COMPETENCES})
             </p>
             <div className="flex max-h-[220px] flex-col gap-2 overflow-y-auto pr-1">
@@ -233,7 +233,7 @@ export function OffresCard() {
             </Button>
           </div>
           {!competencesValides && (
-            <p className="text-[12px] text-ink-faint">Choisis au moins une compétence.</p>
+            <p className="text-[14px] text-ink-faint">Choisis au moins une compétence.</p>
           )}
         </div>
       )}

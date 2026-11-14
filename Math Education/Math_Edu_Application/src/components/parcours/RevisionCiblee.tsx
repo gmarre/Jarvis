@@ -98,7 +98,7 @@ export function JaiUnControle() {
                 </li>
               ))}
             </ul>
-            <p className="mb-4 text-[12px] leading-relaxed text-ink-faint">
+            <p className="mb-4 text-[14px] leading-relaxed text-ink-faint">
               Vert : prête · bleu : acquise, à réviser · ambre : à travailler
             </p>
             <div className="flex flex-wrap gap-2.5">
@@ -191,7 +191,7 @@ function ControleForm({ avant, onFini }: { avant: ControlePrevu | null; onFini: 
       <div className="flex flex-col gap-5">
         {parDomaine.map(([domaine, liste]) => (
           <section key={domaine} aria-label={domaine}>
-            <h3 className="mb-2 text-[12px] font-semibold uppercase tracking-wide text-ink-faint">{domaine}</h3>
+            <h3 className="mb-2 text-[14px] font-semibold uppercase tracking-wide text-ink-faint">{domaine}</h3>
             <ul className="flex flex-col gap-2">
               {liste.map((c) => {
                 const coche = choisis.includes(c.mindmap.id)
@@ -206,7 +206,7 @@ function ControleForm({ avant, onFini }: { avant: ControlePrevu | null; onFini: 
                       <span className="text-[14px] font-semibold leading-snug text-ink">{c.mindmap.title}</span>
                       <span
                         className={cn(
-                          'shrink-0 rounded-full px-2.5 py-1 text-[12px] font-semibold',
+                          'shrink-0 rounded-full px-2.5 py-1 text-[14px] font-semibold',
                           coche ? 'bg-accent text-on-accent' : 'bg-muted text-ink-muted',
                         )}
                       >
@@ -292,8 +292,8 @@ export function ControlesDeLEleve({ eleveId, prenom, className }: { eleveId: str
         {controles.map((c) => (
           <li key={c.id} className="rounded-xl border border-divider px-3.5 py-3">
             <p className="text-[14px] font-semibold leading-snug text-ink">{dateDuControle(c.date_controle)}</p>
-            <p className="text-[12px] leading-relaxed text-ink-subtle">{titreDesChapitres(c.chapitres)}</p>
-            <p className="text-[12px] leading-relaxed text-ink-faint">
+            <p className="text-[14px] leading-relaxed text-ink-subtle">{titreDesChapitres(c.chapitres)}</p>
+            <p className="text-[14px] leading-relaxed text-ink-faint">
               {c.competences.map((id) => getSkill(id)?.label ?? id).join(' · ')}
             </p>
           </li>

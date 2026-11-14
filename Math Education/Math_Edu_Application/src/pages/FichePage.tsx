@@ -61,7 +61,7 @@ export default function FichePage() {
 
       <article className="fiche mx-auto max-w-[800px] bg-surface px-6 py-8 text-ink sm:my-6 sm:rounded-panel sm:border sm:border-line sm:px-10 print:my-0 print:max-w-none print:border-0 print:p-0">
         <header className="mb-6 border-b-2 border-ink pb-4">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-accent">Racine · fiche de révision</p>
+          <p className="text-[14px] font-semibold uppercase tracking-[0.08em] text-accent">Racine · fiche de révision</p>
           <h1 className="mt-1 font-display text-[26px] font-medium leading-tight">{carte.title}</h1>
           <p className="mt-1 text-[14px] text-ink-subtle">
             {carte.school_levels.map((niveau, i) => (
@@ -82,7 +82,7 @@ export default function FichePage() {
         {avecDefis.length > 0 && (
           <section>
             <h2 className="mb-1 font-display text-[19px] font-medium">Cartes défi</h2>
-            <p className="mb-4 text-[12px] text-ink-subtle">
+            <p className="mb-4 text-[14px] text-ink-subtle">
               Cache la colonne de droite avec la main, réponds de tête, puis vérifie.
             </p>
             {avecDefis.map((s) => (
@@ -90,7 +90,7 @@ export default function FichePage() {
                 <h3 className="mb-2 text-[14px] font-semibold">{s.label}</h3>
                 <table className="w-full border-collapse text-[14px] leading-relaxed">
                   <thead>
-                    <tr className="text-left text-[12px] uppercase tracking-[0.06em] text-ink-faint">
+                    <tr className="text-left text-[14px] uppercase tracking-[0.06em] text-ink-faint">
                       <th className="w-1/2 border-b border-line pb-1.5 pr-3 font-semibold">Question</th>
                       <th className="w-1/2 border-b border-line pb-1.5 pl-3 font-semibold">Réponse</th>
                     </tr>
@@ -113,7 +113,7 @@ export default function FichePage() {
           </section>
         )}
 
-        <footer className="mt-8 border-t border-line pt-3 text-[12px] text-ink-faint">
+        <footer className="mt-8 border-t border-line pt-3 text-[14px] text-ink-faint">
           Fiche Racine du {DATE.format(new Date())} · {carte.id}
         </footer>
       </article>
