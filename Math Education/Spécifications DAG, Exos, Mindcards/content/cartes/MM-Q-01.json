@@ -13,5 +13,98 @@
   ],
   "review_status": "relu_agent",
   "programme_ref": "Cycle 3, Cours moyen première année, Espace et géométrie, Le repérage dans l'espace, Objectifs d'apprentissage : « Comprendre, utiliser et produire une suite d'instructions qui décrivent un déplacement en utilisant un vocabulaire spatial précis » Cycle 3, Cours moyen première année, Initiation à la pensée informatique : « Au CM1, l'élève continue d'utiliser et de produire des codages de déplacements en élargissant les environnements dans lesquels ces déplacements ont lieu (quartier, ville, etc.). » Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Identifier une instruction ou une séquence d'instructions » ; « Produire et exécuter une séquence d'instructions » ; « Programmer la construction d'un chemin simple » ; « Répéter à la main une séquence d'instructions pour accomplir une tâche imposée » Cycle 3, classe de 6e, Initiation à la pensée informatique : « Les activités proposées peuvent être réalisées avec ou sans machine (robot ou logiciel de programmation graphique par blocs comme Scratch). » ; « le programme de 6e permet l'initiation progressive à la compréhension de notions plus spécifiques de l'informatique : instructions, séquences d'instructions, entrées, sorties, répétitions. »",
-  "markdown": "# Déplacements codés, séquences et répétitions\n\n## Suivre un code de déplacement (CM1)\n### Un **code** est une suite d'instructions que le robot exécute **une par une, dans l'ordre** : « avance de … cases », « recule de … cases », « tourne à droite », « tourne à gauche »\n### « Tourne à droite » et « tourne à gauche » : un **quart de tour sur place**, le robot reste sur sa case\n### Sa droite et sa gauche dépendent de **la direction où il regarde**, pas de la page : tourne la feuille pour qu'il regarde vers le haut, comme toi\n### « Recule » : le robot va en arrière **sans se retourner**, il regarde toujours du même côté\n### On compte les cases où le robot **entre** ; sa case de départ ne compte pas\n#### le robot regarde vers la gauche de la page ; code : « tourne à droite, avance de 2 cases, tourne à droite, recule de 3 cases »\n#### quand il regarde vers la gauche de la page, sa droite est le haut : il tourne vers le haut et monte de 2 cases\n#### il tourne encore à droite : il regarde vers la droite de la page ; en reculant de 3 cases, il va vers la gauche de la page, sans se retourner\n#### il finit 3 cases à gauche de son départ et 2 cases plus haut, en regardant vers la droite de la page\n### Retrouver le code d'un chemin : un « avance » pour chaque trait droit, un virage à chaque coin, en se mettant à la place du robot\n### Corriger un code : on le suit sur le quadrillage instruction par instruction, en notant où regarde le robot ; après un changement, on suit de nouveau tout le code\n### Erreur à éviter : croire que « tourne à gauche » envoie toujours vers la gauche de la page ; c'est **faux**, cela dépend de la direction où regarde le robot\n### Erreur à éviter : compter la case de départ ; c'est **faux**, « avance de 6 cases » fait entrer le robot dans 6 nouvelles cases\n### Erreur à éviter : croire que tourner fait aussi avancer ; c'est **faux**, le robot tourne sur place\n### Erreur à éviter : faire demi-tour pour reculer ; c'est **faux**, en reculant le robot regarde toujours du même côté\n\n## Exécuter une séquence d'instructions (6e)\n### Une **instruction** est un bloc ; une **séquence d'instructions** est une pile de blocs emboîtés, lus **de haut en bas** et exécutés **l'un après l'autre**\n### Un script commence par un bloc de départ, par exemple « quand le drapeau vert est cliqué »\n### « s'orienter à (90) » tourne le lutin vers la droite ; « s'orienter à (0) » vers le haut, « s'orienter à (180) » vers le bas\n### « avancer de (…) pas » le déplace droit devant lui, dans la direction où il regarde\n### « tourner ↻ de (90) degrés » (à droite) et « tourner ↺ de (90) degrés » (à gauche) : un quart de tour **sur place** ; de (180) degrés : un **demi-tour**\n### Le lutin ne trace que **stylo en position d'écriture** ; après « relever le stylo », il se déplace sans tracer\n#### script : « s'orienter à (0) » ; « stylo en position d'écriture » ; « avancer de (35) pas » ; « tourner ↻ de (90) degrés » (à droite) ; « avancer de (10) pas » ; « tourner ↻ de (180) degrés » ; « avancer de (20) pas »\n#### le lutin trace un trait vertical de 35 pas vers le haut, tourne à droite et avance de 10 pas\n#### le demi-tour le fait regarder vers la gauche : il repasse sur ces 10 pas, puis continue de 10 pas de l'autre côté\n#### il a tracé un **T**, avec une barre de $10 + 10 = 20$ pas ; il finit 10 pas à gauche du haut du trait, et il regarde vers la gauche\n### Pour prévoir un dessin : note après chaque bloc **où est le lutin** et **vers où il regarde**\n### Erreur à éviter : tourner selon l'écran ; c'est **faux**, ↻ tourne vers la droite du lutin, qui n'est la droite de l'écran que s'il regarde vers le haut\n### Erreur à éviter : faire avancer le lutin pendant un « tourner » ; c'est **faux**, il tourne sur place\n### Erreur à éviter : pour trouver où est le lutin, ajouter la longueur parcourue après un demi-tour ; c'est **faux**, après un demi-tour il revient sur ses pas, dans le sens opposé\n### Erreur à éviter : compter un trajet fait stylo relevé comme un trait ; c'est **faux**, le lutin ne laisse une trace que stylo en position d'écriture\n\n## Répéter une séquence à la main (6e)\n### Dans un chemin qui se répète, on cherche le **motif**, la séquence d'instructions qui le trace, et **combien de fois** il revient\n### « répéter (n) fois » exécute n fois de suite les blocs placés **dans** la boucle, toujours dans le même ordre\n### Pour dérouler à la main : fais **le premier tour** bloc par bloc, note où arrive le lutin et vers où il regarde, puis recommence\n### Instructions exécutées : nombre de blocs dans la boucle × nombre de tours ; sans la boucle, il faudrait toutes les écrire\n#### « répéter (2) fois : avancer de (45) pas ; tourner ↻ de (90) degrés (à droite) ; avancer de (25) pas ; tourner ↻ de (90) degrés (à droite) »\n#### un tour trace deux côtés et fait faire un demi-tour au lutin : le deuxième tour trace les deux autres côtés\n#### en 2 tours, la séquence de 4 blocs trace un rectangle de 45 pas sur 25 pas, avec $2 \\times 4 = 8$ instructions exécutées, et le lutin revient à son départ\n### Erreur à éviter : compter seulement les blocs écrits dans la boucle ; c'est **faux**, chacun est exécuté à chaque tour\n### Erreur à éviter : oublier le dernier virage de la séquence ; c'est **faux**, sans lui le lutin ne regarde plus du bon côté au début du tour suivant\n### Erreur à éviter : compter les tours au lieu des traits ; c'est **faux**, ici 2 tours tracent 4 traits"
+  "markdown": "# Déplacements codés, séquences et répétitions\n\n## Suivre un code de déplacement (CM1)\n### Un **code** est une suite d'instructions que le robot exécute **une par une, dans l'ordre** : « avance de … cases », « recule de … cases », « tourne à droite », « tourne à gauche »\n### « Tourne à droite » et « tourne à gauche » : un **quart de tour sur place**, le robot reste sur sa case\n### Sa droite et sa gauche dépendent de **la direction où il regarde**, pas de la page : tourne la feuille pour qu'il regarde vers le haut, comme toi\n### « Recule » : le robot va en arrière **sans se retourner**, il regarde toujours du même côté\n### On compte les cases où le robot **entre** ; sa case de départ ne compte pas\n#### le robot regarde vers la gauche de la page ; code : « tourne à droite, avance de 2 cases, tourne à droite, recule de 3 cases »\n#### quand il regarde vers la gauche de la page, sa droite est le haut : il tourne vers le haut et monte de 2 cases\n#### il tourne encore à droite : il regarde vers la droite de la page ; en reculant de 3 cases, il va vers la gauche de la page, sans se retourner\n#### il finit 3 cases à gauche de son départ et 2 cases plus haut, en regardant vers la droite de la page\n### Retrouver le code d'un chemin : un « avance » pour chaque trait droit, un virage à chaque coin, en se mettant à la place du robot\n### Corriger un code : on le suit sur le quadrillage instruction par instruction, en notant où regarde le robot ; après un changement, on suit de nouveau tout le code\n### Erreur à éviter : croire que « tourne à gauche » envoie toujours vers la gauche de la page ; c'est **faux**, cela dépend de la direction où regarde le robot\n### Erreur à éviter : compter la case de départ ; c'est **faux**, « avance de 6 cases » fait entrer le robot dans 6 nouvelles cases\n### Erreur à éviter : croire que tourner fait aussi avancer ; c'est **faux**, le robot tourne sur place\n### Erreur à éviter : faire demi-tour pour reculer ; c'est **faux**, en reculant le robot regarde toujours du même côté\n\n## Exécuter une séquence d'instructions (6e)\n### Une **instruction** est un bloc ; une **séquence d'instructions** est une pile de blocs emboîtés, lus **de haut en bas** et exécutés **l'un après l'autre**\n### Un script commence par un bloc de départ, par exemple « quand le drapeau vert est cliqué »\n### « s'orienter à (90) » tourne le lutin vers la droite ; « s'orienter à (0) » vers le haut, « s'orienter à (180) » vers le bas\n### « avancer de (…) pas » le déplace droit devant lui, dans la direction où il regarde\n### « tourner ↻ de (90) degrés » (à droite) et « tourner ↺ de (90) degrés » (à gauche) : un quart de tour **sur place** ; de (180) degrés : un **demi-tour**\n### Le lutin ne trace que **stylo en position d'écriture** ; après « relever le stylo », il se déplace sans tracer\n#### script : « s'orienter à (0) » ; « stylo en position d'écriture » ; « avancer de (35) pas » ; « tourner ↻ de (90) degrés » (à droite) ; « avancer de (10) pas » ; « tourner ↻ de (180) degrés » ; « avancer de (20) pas »\n#### le lutin trace un trait vertical de 35 pas vers le haut, tourne à droite et avance de 10 pas\n#### le demi-tour le fait regarder vers la gauche : il repasse sur ces 10 pas, puis continue de 10 pas de l'autre côté\n#### il a tracé un **T**, avec une barre de $10 + 10 = 20$ pas ; il finit 10 pas à gauche du haut du trait, et il regarde vers la gauche\n### Pour prévoir un dessin : note après chaque bloc **où est le lutin** et **vers où il regarde**\n### Erreur à éviter : tourner selon l'écran ; c'est **faux**, ↻ tourne vers la droite du lutin, qui n'est la droite de l'écran que s'il regarde vers le haut\n### Erreur à éviter : faire avancer le lutin pendant un « tourner » ; c'est **faux**, il tourne sur place\n### Erreur à éviter : pour trouver où est le lutin, ajouter la longueur parcourue après un demi-tour ; c'est **faux**, après un demi-tour il revient sur ses pas, dans le sens opposé\n### Erreur à éviter : compter un trajet fait stylo relevé comme un trait ; c'est **faux**, le lutin ne laisse une trace que stylo en position d'écriture\n\n## Répéter une séquence à la main (6e)\n### Dans un chemin qui se répète, on cherche le **motif**, la séquence d'instructions qui le trace, et **combien de fois** il revient\n### « répéter (n) fois » exécute n fois de suite les blocs placés **dans** la boucle, toujours dans le même ordre\n### Pour dérouler à la main : fais **le premier tour** bloc par bloc, note où arrive le lutin et vers où il regarde, puis recommence\n### Instructions exécutées : nombre de blocs dans la boucle × nombre de tours ; sans la boucle, il faudrait toutes les écrire\n#### « répéter (2) fois : avancer de (45) pas ; tourner ↻ de (90) degrés (à droite) ; avancer de (25) pas ; tourner ↻ de (90) degrés (à droite) »\n#### un tour trace deux côtés et fait faire un demi-tour au lutin : le deuxième tour trace les deux autres côtés\n#### en 2 tours, la séquence de 4 blocs trace un rectangle de 45 pas sur 25 pas, avec $2 \\times 4 = 8$ instructions exécutées, et le lutin revient à son départ\n### Erreur à éviter : compter seulement les blocs écrits dans la boucle ; c'est **faux**, chacun est exécuté à chaque tour\n### Erreur à éviter : oublier le dernier virage de la séquence ; c'est **faux**, sans lui le lutin ne regarde plus du bon côté au début du tour suivant\n### Erreur à éviter : compter les tours au lieu des traits ; c'est **faux**, ici 2 tours tracent 4 traits",
+  "autrement": [
+    {
+      "id": "MM-Q-01-A01",
+      "idee": "On compte les cases où le robot **entre**",
+      "methode": "concret",
+      "titre": "Comme au jeu de l'oie",
+      "texte": "Au jeu de l'oie, tu fais 3 au dé. Tu ne comptes pas la case où est ton pion : tu dis « 1 » sur la case suivante, puis « 2 », puis « 3 ». Le robot avance de la même façon. « Avance de 3 cases », ce sont les 3 cases où il **entre** : sa case de départ ne compte pas.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-01-A02",
+      "idee": "Erreur à éviter : croire que « tourne à gauche » envoie toujours",
+      "methode": "image",
+      "titre": "Sa gauche, pas celle de la page",
+      "texte": "Sur la figure, le robot regarde vers la droite de la page. Son code : « tourne à gauche, avance de 2 cases ». Mets-toi à sa place : quand tu regardes vers la droite de la page, ta gauche est vers le haut. Le robot arrive donc en B, pas en A. « Tourne à gauche » suit **sa** gauche, qui dépend de la direction où il regarde.",
+      "image": "figures/MM-Q-01-A02",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-01-A03",
+      "idee": "Erreur à éviter : faire demi-tour pour reculer",
+      "methode": "variation",
+      "titre": "Un seul mot change tout",
+      "texte": "Robot tourné vers le haut, avec « recule de 3 cases, tourne à droite, avance d'une case », il descend de 3 cases sans se retourner, puis d'une case vers la droite de la page. Change seulement le recul : demi-tour, puis « avance de 3 cases ». Il regarde alors vers le bas : « tourne à droite » l'envoie vers la gauche de la page, 2 cases à gauche de sa première arrivée. En reculant, le robot **ne se retourne pas**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-01-A04",
+      "idee": "Erreur à éviter : tourner selon l'écran",
+      "methode": "autocontrole",
+      "titre": "Deux quarts de tour",
+      "texte": "Vérifie ta façon de tourner sur un cas que tu connais : deux quarts de tour font un demi-tour. Le lutin regarde vers le haut ; « tourner ↻ de (90) degrés » le tourne vers la droite de l'écran. Un second ↻ doit le faire regarder vers le bas. La règle « ↻ envoie vers la droite de l'écran » dirait encore « vers la droite » : elle est fausse. ↻ tourne vers la droite **du lutin**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-01-A05",
+      "idee": "Erreur à éviter : pour trouver où est le lutin, ajouter la longueur",
+      "methode": "barres",
+      "titre": "Le retour se prend sur l'aller",
+      "texte": "Le lutin exécute « avancer de (68) pas ; tourner ↻ de (180) degrés ; avancer de (17) pas ». La barre est l'aller, 68 pas. Après le demi-tour, il revient sur ses pas : les 17 pas du retour se prennent sur la **fin** de la barre, ils ne s'y ajoutent pas. Il reste $68 - 17 = 51$ pas : le lutin est à 51 pas de son départ, pas à 85.",
+      "image": "figures/MM-Q-01-A05",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-01-A06",
+      "idee": "Erreur à éviter : compter un trajet fait stylo relevé",
+      "methode": "concret",
+      "titre": "Le feutre levé",
+      "texte": "Pense à un feutre sur une feuille. Tant que sa pointe est posée sur le papier, ta main qui bouge laisse un trait ; feutre levé, tu la déplaces sans rien dessiner. Le lutin fait pareil : « relever le stylo » lève la pointe, « stylo en position d'écriture » la pose. Un trajet fait stylo relevé ne laisse **aucune trace** : ce n'est pas un trait du dessin.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-01-A07",
+      "idee": "Répéter une séquence à la main (6e)",
+      "methode": "probleme_ouvert",
+      "titre": "Huit blocs pour un dessin",
+      "texte": "Cherche avant de lire la règle. Stylo en position d'écriture, le lutin exécute 8 blocs : « avancer de (25) pas ; tourner ↻ de (90) degrés », écrits 4 fois de suite. Que dessine-t-il ? Peux-tu dire ce script en une phrase plus courte ? Coup de pouce : dessine le premier morceau, puis le deuxième.",
+      "reponse": "Chaque morceau trace un côté de 25 pas, puis fait un quart de tour : 4 morceaux font un carré de 25 pas de côté. Plus court : « répète 4 fois : avance de 25 pas, tourne d'un quart de tour à droite ». Suivre les blocs **un par un**, puis chercher le **motif** qui revient : c'est ce qui suit.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-01-A08",
+      "idee": "Dans un chemin qui se répète, on cherche le **motif**",
+      "methode": "image",
+      "titre": "Un rempart, quatre fois",
+      "texte": "Sur la figure, cherche le morceau de chemin qui revient : monter d'un carreau, avancer d'un, descendre d'un, avancer de deux. C'est le **motif**, et chaque carreau fait 10 pas. Compte les créneaux : le motif revient 4 fois. Le chemin s'écrit donc « répéter (4) fois », avec dans la boucle les blocs d'un seul motif.",
+      "image": "figures/MM-Q-01-A08",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-01-A09",
+      "idee": "Instructions exécutées : nombre de blocs dans la boucle",
+      "methode": "plusieurs_methodes",
+      "titre": "Recopier ou multiplier",
+      "texte": "Deux chemins pour compter les instructions de « répéter (2) fois », avec 4 blocs dans la boucle. Chemin 1 : écris le script sans boucle, « avancer de (45) pas ; tourner ; avancer de (25) pas ; tourner », puis encore une fois : 8 lignes. Chemin 2 : 4 blocs par tour, 2 tours, $2 \\times 4 = 8$. Même arrivée, parce que sans la boucle on recopie les 4 blocs **une fois par tour**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-01-A10",
+      "idee": "Erreur à éviter : oublier le dernier virage",
+      "methode": "exemple_resolu",
+      "titre": "Le virage du bout",
+      "texte": "Léo veut le rectangle de 45 pas sur 25 pas, mais son script, sur la figure, oublie le dernier virage. Premier tour : 45 pas vers la droite, il tourne, 25 pas vers le bas. Il regarde encore vers le bas : le deuxième tour avance de 45 pas vers le bas au lieu de repartir vers la gauche. Avec le virage final, chaque tour finit en regardant à l'opposé de son départ, et le rectangle **se ferme**.",
+      "image": "figures/MM-Q-01-A10",
+      "review_status": "relu_agent"
+    }
+  ]
 }

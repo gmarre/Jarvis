@@ -12,5 +12,99 @@
   ],
   "review_status": "relu_agent",
   "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Manipuler des instructions simples et les séquencer. » ; « Identifier les entrées et sorties d'un programme. » ; « Représenter des formules sous la forme d'une expression informatique dans un langage de programmation par blocs. » ; « Calculer la valeur de formules à l'aide d'une suite d'instruction dans un langage de programmation par blocs. » ; « Prévoir la valeur d'une expression informatique avant son exécution. » ; « Effectuer une boucle inconditionnelle simple permettant de répéter une séquence linéaire d'instructions un nombre précis de fois. » ; « Analyser un programme simple donné et modifier ses paramètres. » Cycle 4, classe de 5e, La pensée informatique : « La notion de variable est vue uniquement à ce stade sous l'angle de la manipulation en lecture d'une donnée saisie. »",
-  "markdown": "# Entrées, sorties, expressions et boucle « répéter »\n\n## Entrées et sorties d'un programme (5e)\n### **Entrée** : ce que l'on donne au programme ; après « demander (…) et attendre », le nombre ou le mot tapé est rangé dans **« réponse »**\n### **Sorties** : ce que le programme produit à partir de l'entrée : ce que dit le lutin, son déplacement, son dessin\n### La question posée par « demander » n'est pas une sortie : c'est le texte qui invite à taper l'entrée\n### « réponse » **garde** la valeur tapée jusqu'à la question suivante : chaque bloc qui l'utilise repart de cette valeur\n#### « demander (Ton nombre ?) et attendre » ; « avancer de ((réponse) × (2)) pas » ; « dire ((réponse) + (10)) »\n#### on tape 16 : l'entrée est 16 ; les sorties sont le déplacement de $16 \\times 2 = 32$ pas, puis le nombre dit, $16 + 10 = 26$\n### Une nouvelle question remplace la valeur de « réponse » par le nouveau nombre tapé\n### Un bloc qui utilise « réponse » se place **après** la question\n### Erreur à éviter : enchaîner les calculs comme dans un programme de calcul, $32 + 10 = 42$ ; c'est **faux**, le bloc « dire » repart de « réponse », qui vaut toujours 16\n### Erreur à éviter : prendre la question « Ton nombre ? » pour une sortie ; c'est **faux**, elle sert seulement à faire entrer la donnée\n\n## Expression informatique : une formule en blocs imbriqués (5e)\n### Un bloc opérateur calcule avec deux cases : ((a) + (b)), ((a) − (b)), ((a) × (b)), ((a) ÷ (b)) ; une case peut contenir un autre bloc ; dans Scratch, × s'affiche comme une étoile et ÷ comme une barre oblique\n### Le **bloc intérieur** se calcule **en premier**, comme une parenthèse ; on remonte ensuite vers le bloc extérieur\n### Pour prévoir la valeur : remplace « réponse » par le nombre tapé, puis calcule du bloc le plus intérieur vers l'extérieur\n#### « (((réponse) × (8)) − ((réponse) + (5))) » a deux blocs intérieurs, calculés d'abord ; pour 9 : $9 \\times 8 = 72$ et $9 + 5 = 14$\n#### le bloc extérieur soustrait ensuite : $72 - 14 = 58$ ; en ligne, avec $x$ le nombre tapé, il calcule $8 \\times x - (x + 5)$\n### Une formule devient un bloc : le calcul fait **en dernier** est le bloc extérieur, les calculs faits avant sont à l'intérieur\n#### $(x - 8) \\div 3$ : la soustraction se fait d'abord, le bloc s'écrit « (((réponse) − (8)) ÷ (3)) »\n### Traduire un bloc en ligne : un bloc intérieur que les priorités habituelles ne feraient pas passer en premier s'écrit **entre parenthèses**\n### Erreur à éviter : lire les blocs de gauche à droite sans tenir compte de l'imbrication ; c'est **faux**, l'ordre des calculs est fixé par les blocs\n### Erreur à éviter : recopier « (((réponse) × (8)) − ((réponse) + (5))) » en ligne sans parenthèses, $8 \\times x - x + 5$ ; c'est **faux**, on ajouterait 5 au lieu de le soustraire : 68 au lieu de 58 pour 9\n\n## Boucle « répéter n fois » et polygones réguliers (5e)\n### « répéter (n) fois » exécute n fois la séquence placée dans la boucle ; ses **paramètres** se changent : nombre de tours, longueur, angle\n### « répéter (n) fois : avancer de (c) pas ; tourner ↻ de (a) degrés » trace n côtés de c pas, avec un virage de a degrés après chacun\n### **Polygone régulier** : le lutin fait **un tour complet**, 360 degrés, en autant de virages égaux que de côtés ; à chaque sommet, il tourne donc de **360 degrés divisés par le nombre de côtés**\n### L'angle dont tourne le lutin et l'angle de la figure au même sommet sont **supplémentaires** : leur somme vaut 180 degrés\n#### « répéter (24) fois : avancer de (8) pas ; tourner ↻ de (15) degrés » trace un polygone régulier à 24 côtés, presque un cercle\n#### $360 \\div 24 = 15$ : en 24 virages de 15 degrés, le lutin fait bien un tour complet ; angle de la figure : $180 - 15 = 165$ degrés\n### Changer la longueur agrandit ou réduit la figure ; pour changer de polygone, on change **ensemble** le nombre de tours et l'angle\n### Si les virages font moins d'un tour complet, le dessin reste **ouvert**\n### Erreur à éviter : tourner de l'angle de la figure, 165 degrés pour le polygone à 24 côtés ; c'est **faux**, le lutin tourne de l'angle supplémentaire, $180 - 165 = 15$ degrés\n### Erreur à éviter : croire que le nombre de tours suffit pour tracer un polygone régulier ; c'est **faux**, l'angle décide de la forme : 360 degrés divisés par le nombre de côtés"
+  "markdown": "# Entrées, sorties, expressions et boucle « répéter »\n\n## Entrées et sorties d'un programme (5e)\n### **Entrée** : ce que l'on donne au programme ; après « demander (…) et attendre », le nombre ou le mot tapé est rangé dans **« réponse »**\n### **Sorties** : ce que le programme produit à partir de l'entrée : ce que dit le lutin, son déplacement, son dessin\n### La question posée par « demander » n'est pas une sortie : c'est le texte qui invite à taper l'entrée\n### « réponse » **garde** la valeur tapée jusqu'à la question suivante : chaque bloc qui l'utilise repart de cette valeur\n#### « demander (Ton nombre ?) et attendre » ; « avancer de ((réponse) × (2)) pas » ; « dire ((réponse) + (10)) »\n#### on tape 16 : l'entrée est 16 ; les sorties sont le déplacement de $16 \\times 2 = 32$ pas, puis le nombre dit, $16 + 10 = 26$\n### Une nouvelle question remplace la valeur de « réponse » par le nouveau nombre tapé\n### Un bloc qui utilise « réponse » se place **après** la question\n### Erreur à éviter : enchaîner les calculs comme dans un programme de calcul, $32 + 10 = 42$ ; c'est **faux**, le bloc « dire » repart de « réponse », qui vaut toujours 16\n### Erreur à éviter : prendre la question « Ton nombre ? » pour une sortie ; c'est **faux**, elle sert seulement à faire entrer la donnée\n\n## Expression informatique : une formule en blocs imbriqués (5e)\n### Un bloc opérateur calcule avec deux cases : ((a) + (b)), ((a) − (b)), ((a) × (b)), ((a) ÷ (b)) ; une case peut contenir un autre bloc ; dans Scratch, × s'affiche comme une étoile et ÷ comme une barre oblique\n### Le **bloc intérieur** se calcule **en premier**, comme une parenthèse ; on remonte ensuite vers le bloc extérieur\n### Pour prévoir la valeur : remplace « réponse » par le nombre tapé, puis calcule du bloc le plus intérieur vers l'extérieur\n#### « (((réponse) × (8)) − ((réponse) + (5))) » a deux blocs intérieurs, calculés d'abord ; pour 9 : $9 \\times 8 = 72$ et $9 + 5 = 14$\n#### le bloc extérieur soustrait ensuite : $72 - 14 = 58$ ; en ligne, avec $x$ le nombre tapé, il calcule $8 \\times x - (x + 5)$\n### Une formule devient un bloc : le calcul fait **en dernier** est le bloc extérieur, les calculs faits avant sont à l'intérieur\n#### $(x - 8) \\div 3$ : la soustraction se fait d'abord, le bloc s'écrit « (((réponse) − (8)) ÷ (3)) »\n### Traduire un bloc en ligne : un bloc intérieur que les priorités habituelles ne feraient pas passer en premier s'écrit **entre parenthèses**\n### Erreur à éviter : lire les blocs de gauche à droite sans tenir compte de l'imbrication ; c'est **faux**, l'ordre des calculs est fixé par les blocs\n### Erreur à éviter : recopier « (((réponse) × (8)) − ((réponse) + (5))) » en ligne sans parenthèses, $8 \\times x - x + 5$ ; c'est **faux**, on ajouterait 5 au lieu de le soustraire : 68 au lieu de 58 pour 9\n\n## Boucle « répéter n fois » et polygones réguliers (5e)\n### « répéter (n) fois » exécute n fois la séquence placée dans la boucle ; ses **paramètres** se changent : nombre de tours, longueur, angle\n### « répéter (n) fois : avancer de (c) pas ; tourner ↻ de (a) degrés » trace n côtés de c pas, avec un virage de a degrés après chacun\n### **Polygone régulier** : le lutin fait **un tour complet**, 360 degrés, en autant de virages égaux que de côtés ; à chaque sommet, il tourne donc de **360 degrés divisés par le nombre de côtés**\n### L'angle dont tourne le lutin et l'angle de la figure au même sommet sont **supplémentaires** : leur somme vaut 180 degrés\n#### « répéter (24) fois : avancer de (8) pas ; tourner ↻ de (15) degrés » trace un polygone régulier à 24 côtés, presque un cercle\n#### $360 \\div 24 = 15$ : en 24 virages de 15 degrés, le lutin fait bien un tour complet ; angle de la figure : $180 - 15 = 165$ degrés\n### Changer la longueur agrandit ou réduit la figure ; pour changer de polygone, on change **ensemble** le nombre de tours et l'angle\n### Si les virages font moins d'un tour complet, le dessin reste **ouvert**\n### Erreur à éviter : tourner de l'angle de la figure, 165 degrés pour le polygone à 24 côtés ; c'est **faux**, le lutin tourne de l'angle supplémentaire, $180 - 165 = 15$ degrés\n### Erreur à éviter : croire que le nombre de tours suffit pour tracer un polygone régulier ; c'est **faux**, l'angle décide de la forme : 360 degrés divisés par le nombre de côtés",
+  "autrement": [
+    {
+      "id": "MM-Q-02-A01",
+      "idee": "« réponse » **garde** la valeur tapée jusqu'à la question suivante",
+      "methode": "concret",
+      "titre": "Une ardoise nommée réponse",
+      "texte": "Imagine une ardoise marquée « réponse ». Quand tu tapes 16, le lutin écrit 16 dessus. Chaque bloc qui a besoin de « réponse » lit l'ardoise **sans l'effacer** : « avancer de ((réponse) × (2)) pas » lit 16, puis « dire ((réponse) + (10)) » lit encore 16. Seule une nouvelle question efface l'ardoise et y écrit le nouveau nombre tapé.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-02-A02",
+      "idee": "Entrées et sorties d'un programme (5e)",
+      "methode": "probleme_ouvert",
+      "titre": "Un nombre encore inconnu",
+      "texte": "Cherche avant de lire la règle. Léo écrit un jeu : le lutin doit avancer de deux fois le nombre que choisira le joueur. Mais Léo ne connaît pas ce nombre quand il écrit le script. Comment le lutin peut-il le connaître, et que fait-il ensuite ? Coup de pouce : pense à une conversation.",
+      "reponse": "Il le demande : « demander (Ton nombre ?) et attendre » range le nombre tapé dans « réponse », puis « avancer de ((réponse) × (2)) pas » calcule avec lui. Le nombre tapé est l'**entrée**, le déplacement une **sortie** ; la question n'en est pas une, elle invite à taper l'entrée.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-02-A03",
+      "idee": "Erreur à éviter : enchaîner les calculs comme dans un programme de calcul",
+      "methode": "variation",
+      "titre": "Échange deux blocs",
+      "texte": "Garde le script et échange seulement les deux derniers blocs : « dire ((réponse) + (10)) », puis « avancer de ((réponse) × (2)) pas ». Pour 16, le lutin dit 26 et avance de 32 pas : les mêmes sorties qu'avant, dans l'autre ordre. Si les blocs s'enchaînaient, changer leur ordre changerait les nombres. Rien ne change, car chaque bloc repart de « réponse », qui vaut **toujours 16**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-02-A04",
+      "idee": "Le **bloc intérieur** se calcule **en premier**",
+      "methode": "mots",
+      "titre": "Lu de l'extérieur",
+      "texte": "Lis le bloc « (((réponse) × (8)) − ((réponse) + (5))) » à voix haute, de l'extérieur vers l'intérieur : « la différence entre réponse fois 8 et réponse plus 5 ». Pour faire une différence, il te faut d'abord ses deux nombres. Le bloc extérieur attend donc : les deux blocs intérieurs se calculent **en premier**, pour 9, 72 et 14, puis $72 - 14 = 58$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-02-A05",
+      "idee": "Une formule devient un bloc : le calcul fait **en dernier**",
+      "methode": "exemple_resolu",
+      "titre": "Commencer par la fin",
+      "texte": "Pour traduire $(x - 8) \\div 3$ en blocs, $x$ étant le nombre tapé, cherche le calcul fait en dernier : la division, car les parenthèses font soustraire d'abord. C'est le bloc extérieur, « (( ) ÷ (3)) », et dans sa case vide va le calcul fait avant : « (((réponse) − (8)) ÷ (3)) ». Vérifie pour 11 : $(11 - 8) \\div 3 = 1$, et le bloc donne aussi $3 \\div 3 = 1$. Le calcul fait **en dernier** est le bloc extérieur.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-02-A06",
+      "idee": "Erreur à éviter : recopier « (((réponse) × (8)) − ((réponse) + (5))) » en ligne",
+      "methode": "concret",
+      "titre": "On donne tout le paquet",
+      "texte": "Tu as 72 billes, 8 sacs de 9. Tu donnes un paquet fait d'un sac de 9 billes et de 5 billes en plus. Tu perds les 9 **et** les 5 : il te reste $72 - 14 = 58$ billes. Écrire $72 - 9 + 5$, ce serait donner 9 billes puis en recevoir 5 : 68. Le bloc retire tout le paquet ((réponse) + (5)) : en ligne, il faut $8 \\times x - (x + 5)$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-02-A07",
+      "idee": "Boucle « répéter n fois » et polygones réguliers (5e)",
+      "methode": "probleme_ouvert",
+      "titre": "Le tour du terrain",
+      "texte": "Cherche avant de lire la règle. Tu fais le tour d'un terrain rectangulaire en longeant ses bords : à chaque coin, tu tournes d'un quart de tour. Revenu à ton départ, tourné comme au début, de combien de degrés as-tu tourné en tout ? Et un lutin qui trace un polygone régulier à 24 côtés, de combien tourne-t-il à chaque sommet ? Coup de pouce : compte tes quarts de tour.",
+      "reponse": "4 quarts de tour font un tour complet : $4 \\times 90 = 360$ degrés. Le lutin aussi fait un tour complet, en 24 virages égaux : $360 \\div 24 = 15$ degrés à chaque sommet. C'est la règle qui suit.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-02-A08",
+      "idee": "L'angle dont tourne le lutin et l'angle de la figure",
+      "methode": "concret",
+      "titre": "Au coin de la rue",
+      "texte": "Tu marches sur un trottoir et tu tournes au coin de la rue. Si tu tournes de 15 degrés seulement, le coin de la rue est très ouvert. Le trottoir que tu quittes, prolongé tout droit, fait un angle plat : ton virage et le coin se le partagent. Le coin mesure donc $180 - 15 = 165$ degrés. Au sommet d'un polygone, le virage du lutin et l'angle de la figure sont **supplémentaires**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-02-A09",
+      "idee": "Changer la longueur agrandit ou réduit la figure",
+      "methode": "variation",
+      "titre": "Un réglage à la fois",
+      "texte": "Pars de « répéter (24) fois : avancer de (8) pas ; tourner ↻ de (15) degrés ». Change seulement 8 en 16 : même polygone, deux fois plus grand. Change seulement 24 en 36 : $36 \\times 15 = 540$ degrés, plus d'un tour, le lutin repasse sur ses traits. Change 24 en 36 **et** 15 en 10 : $36 \\times 10 = 360$, un polygone régulier à 36 côtés. Pour changer de polygone, on change les deux ensemble.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-02-A10",
+      "idee": "Si les virages font moins d'un tour complet",
+      "methode": "image",
+      "titre": "Moins d'un tour complet",
+      "texte": "Sur la figure, le lutin a exécuté « répéter (16) fois : avancer de (8) pas ; tourner ↻ de (15) degrés », parti de D vers le haut. Compte ses côtés : 16. Il a tourné de $16 \\times 15 = 240$ degrés : il s'arrête en F, loin de D. Il faudrait 24 virages, 360 degrés, pour revenir en D : avec moins d'un tour complet, le dessin reste **ouvert**.",
+      "image": "figures/MM-Q-02-A10",
+      "review_status": "relu_agent"
+    }
+  ]
 }
