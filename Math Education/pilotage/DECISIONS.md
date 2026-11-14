@@ -279,4 +279,6 @@
 
 - 13/11/2026 (CP), audit des angles des 14 sujets d'origine et des 29 devoirs : 9 figures où un angle calculé était dessiné à sa mesure (les 4 sujets 2018, 2027 n° 01, 02, 03, 06, 08) sont redessinées (6 à 7° d'écart). Les 7 figures où seule une longueur calculée se lisait (2027 n° 01 a7, 04, 06 ex2, 07, 09, 10, devoir DB-4E-G-01) **ne sont pas changées** : la décision du 11 novembre garde la géométrie à l'échelle en 3e. **Question pour Gauthier** : traiter aussi les longueurs calculées (figure « pas à l'échelle ») ? Copies prêtes dans `_travail/A12_variantes/audit_angles/`.
 
+- 14/11/2026 (Gauthier), échelle des figures : « si vraiment on ne peut pas faire autrement, ce n'est pas grave que les schémas ne soient pas à l'échelle si toutes les autres informations sont présentes ». Application par le CP : à l'écran une figure n'a pas d'échelle en cm, une longueur ne s'y mesure donc pas, mais un angle se lit au rapporteur quel que soit le zoom. Les longueurs restent à l'échelle (les 7 figures de l'audit ne changent pas) ; seuls les angles calculés sont dessinés hors mesure, avec « la figure n'est pas à l'échelle » et toutes les données dans l'énoncé.
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
