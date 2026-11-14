@@ -1,7 +1,8 @@
 // Annales (A12), en mode demonstration : raccourci du Cartable en 3e, liste des
 // sujets, mode guide (un exercice corrige), mode epreuve (copie rendue,
-// auto-evaluation face au corrige, note qui dit ce qui est auto-evalue), et
-// sujets assembles d'un modele (decision D5, adresse en `?v=`).
+// auto-evaluation face au corrige, note qui dit ce qui est auto-evalue),
+// sujets assembles d'un modele (decision D5, adresse en `?v=`), et problemes
+// du brevet par theme ouverts seuls en mode guide (etape T0, `?exercice=`).
 
 const { expect, test } = require('@playwright/test')
 
@@ -92,7 +93,8 @@ test('eleve de 3e : le modele de 2018 sur une carte, et un autre sujet du meme m
   await expect(page.getByText('Sujet comme celui de 2018', { exact: true })).toHaveCount(1, { timeout: 30_000 })
   await expect(page.getByText('4 versions')).toHaveCount(9)
   await expect(page.getByText(/Sujet type brevet n/)).toHaveCount(0)
-  await expect(page.getByText('Examen blanc 2027 n° 1', { exact: true })).toBeVisible()
+  // Dans la section des cartes : la liste par theme cite aussi ce titre comme origine d'un probleme.
+  await expect(page.getByRole('region', { name: 'Brevet', exact: true }).getByText('Examen blanc 2027 n° 1', { exact: true })).toBeVisible()
   const autres = page.getByRole('button', { name: 'Un autre sujet du même modèle' })
   await expect(autres).toHaveCount(9)
   // La carte du modele de 2018 : celle qui porte son titre.
@@ -145,4 +147,41 @@ test('eleve de 3e : une version invalide est ignoree, le sujet est servi tel que
   await page.goto('/sujet/TB-DNB-2018-MET-06-1?v=19')
   await expect(page.getByRole('heading', { name: /^Sujet type brevet n° 1/ })).toBeVisible({ timeout: 30_000 })
   await expect(page.getByText(/version 19/)).toHaveCount(0)
+})
+
+test('eleve de 3e : les problemes du brevet par theme, un probleme ouvert en mode guide', async ({ page }) => {
+  test.setTimeout(120_000)
+  await connexionEnTroisieme(page)
+  await page.goto('/annales')
+  const section = page.getByRole('region', { name: 'Problèmes du brevet par thème' })
+  await expect(section.getByRole('heading', { name: 'Problèmes du brevet par thème' })).toBeVisible({ timeout: 30_000 })
+  // Les themes du college dans l'ordre des listes : l'algebre avant la geometrie.
+  const themes = section.locator('summary')
+  const noms = await themes.allTextContents()
+  expect(noms.findIndex((n) => n.startsWith('Algèbre'))).toBeLessThan(noms.findIndex((n) => n.startsWith('Géométrie')))
+
+  await section.locator('summary', { hasText: /^Géométrie ·/ }).click()
+  // Un modele D5 de 4 versions ne donne qu'une entree par probleme : celle de sa base.
+  const decor = section.getByRole('link', { name: /Le décor de théâtre/ })
+  await expect(decor).toHaveCount(1)
+  await expect(decor).toContainText('D’après le brevet de juin 2019, Métropole')
+  await expect(decor).toContainText('18 points')
+  await decor.click()
+
+  await expect(page).toHaveURL(/\/sujet\/TB-DNB-2027-03\?exercice=ex1$/)
+  // Directement en mode guide, sur ce probleme (l'exercice 1 du sujet vient apres les automatismes).
+  await expect(page.getByText('Exercice 2 sur 5')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByRole('heading', { name: /le décor de théâtre/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Comme le jour de l’examen/ })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Corriger cet exercice' }).click()
+  await expect(page.getByText('Exercice corrigé')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByRole('button', { name: /Exercice suivant/ })).toBeVisible()
+})
+
+test('eleve de 3e : un exercice inconnu dans l adresse est ignore', async ({ page }) => {
+  test.setTimeout(120_000)
+  await connexionEnTroisieme(page)
+  await page.goto('/sujet/TB-DNB-2027-03?exercice=ex9')
+  await expect(page.getByRole('button', { name: /Comme le jour de l’examen/ })).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByRole('button', { name: /Exercice par exercice/ })).toBeVisible()
 })

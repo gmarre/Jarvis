@@ -13,7 +13,9 @@ Appele par validate_content.py. Les regles :
   - devoirs blancs (A11, migration 0046, decision du 13 novembre 2026) : voir
     `_check_devoir` ;
   - modeles (decision D5, variantes assemblees exercice par exercice) : voir
-    `_check_modeles`.
+    `_check_modeles` ;
+  - banque d'exercices des annales (`serie = "banque"`, A12, etape T0) : voir
+    `_check_banque`.
 """
 from __future__ import annotations
 
@@ -136,6 +138,7 @@ def check_sujets(dag: dict, sujets: list[dict], err, warn) -> None:
         if total != s.get("total_points"):
             err(f"{quoi} : total {s.get('total_points')} annonce, {total} dans les exercices")
     _check_modeles(sujets, err, warn)
+    _check_banque(sujets, err, warn)
 
 
 # --- Modeles de sujets (decision D5 : variantes par exercice, assemblees) ------
@@ -155,8 +158,11 @@ EXCEPTIONS_MODELES: dict[tuple[str, str], str] = {}
 
 
 def cle_de_modele(s: dict) -> tuple[str, str] | None:
-    """(examen, inspire_de) d'un sujet type qui peut avoir des freres, sinon None."""
+    """(examen, inspire_de) d'un sujet type qui peut avoir des freres, sinon None.
+    Un sujet de la banque n'a jamais de frere : il ne se compose pas."""
     if s.get("examen") == "devoir" or s.get("nature") != "type" or not s.get("inspire_de"):
+        return None
+    if est_de_la_banque(s):
         return None
     return (s["examen"], s["inspire_de"])
 
@@ -283,3 +289,69 @@ def _check_devoirs(dag: dict, devoirs: list[dict], err, warn) -> None:
         couvertes = len(vues & set(du_chapitre))
         if couvertes < attendu:
             err(f"{quoi} : {couvertes} competence(s) de {classe} du chapitre, au moins {attendu} attendue(s)")
+
+
+# --- Banque d'exercices des annales (A12, etape T0) ------------------------------
+#
+# Pour s'entrainer par theme sur des problemes de brevet : un fichier par
+# annale, au format `sujet`, partie 2 seule (les problemes), `serie = "banque"`.
+# L'application range chaque probleme sous son theme et l'ouvre en mode guide
+# (`rendre-sujet` corrige exercice par exercice) ; elle ne montre pas ces
+# fichiers comme des sujets complets. Pourquoi chaque regle :
+#   - pas de parties ni d'automatismes : ce n'est pas une epreuve a deux temps ;
+#   - 3 a 6 problemes : la partie 2 d'une annale, sans la decouper ;
+#   - un critere de grille par probleme au moins : la redaction se juge face au
+#     corrige, comme dans les sujets complets ;
+#   - un seul fichier par annale, et jamais l'annale d'un modele D5 : deux
+#     sujets de meme `inspire_de` seraient groupes en modele par
+#     l'application (`cleDuModele`) et proposes en versions assemblables.
+
+SERIE_BANQUE = "banque"
+
+
+def est_de_la_banque(s: dict) -> bool:
+    return s.get("serie") == SERIE_BANQUE
+
+
+def _check_banque(sujets: list[dict], err, warn) -> None:
+    banque = [s for s in sujets if est_de_la_banque(s)]
+    if not banque:
+        return
+    # Annales deja prises par un sujet type hors banque (modele D5, ou sujet
+    # seul qui pourrait recevoir des freres).
+    des_modeles: dict[tuple[str, str], str] = {}
+    for s in sujets:
+        cle = cle_de_modele(s)
+        if cle is not None:
+            des_modeles.setdefault(cle, str(s.get("id")))
+    vues: dict[str, str] = {}
+    for s in banque:
+        quoi = f"Banque {s.get('id', '?')}"
+        if s.get("examen") != "dnb":
+            err(f"{quoi} : examen « {s.get('examen')} » (la banque ne reprend que le brevet : dnb)")
+        if s.get("nature") != "type":
+            err(f"{quoi} : nature « {s.get('nature')} » (un probleme de la banque est ecrit par Racine : type)")
+        if s.get("parties") is not None:
+            err(f"{quoi} : la banque n'a pas de parties (partie 2 seule)")
+        inspire = s.get("inspire_de")
+        if not isinstance(inspire, str) or not inspire.strip():
+            err(f"{quoi} : inspire_de manquant (l'annale reprise)")
+        else:
+            if inspire in vues:
+                err(f"{quoi} : l'annale {inspire} a deja son fichier dans la banque ({vues[inspire]})")
+            vues.setdefault(inspire, str(s.get("id")))
+            modele = des_modeles.get((s.get("examen"), inspire))
+            if modele:
+                err(f"{quoi} : l'annale {inspire} est deja celle du sujet {modele} (modele D5)")
+        exercices = s.get("exercices") or []
+        if not 3 <= len(exercices) <= 6:
+            err(f"{quoi} : {len(exercices)} probleme(s) (de 3 a 6)")
+        for ex in exercices:
+            eq = f"{quoi}, exercice {ex.get('key')}"
+            if ex.get("key") == "auto" or ex.get("partie") == "automatismes":
+                err(f"{eq} : pas d'automatismes dans la banque (partie 2 seule)")
+            elif ex.get("partie") is not None:
+                err(f"{eq} : partie « {ex.get('partie')} » (aucune : la banque n'a pas de parties)")
+            criteres = sum(len(q.get("grille") or []) for q in ex.get("questions") or [])
+            if criteres == 0:
+                err(f"{eq} : aucun critere de grille de redaction (au moins un par probleme)")

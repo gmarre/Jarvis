@@ -166,3 +166,147 @@ export function titreDuModele(s: Pick<SujetResume, 'titre' | 'inspire_de'>): str
 export function titreDeLaVersion(s: Pick<SujetResume, 'titre' | 'inspire_de'>, v: string): string {
   return `${titreDuModele(s)}, version ${v}`
 }
+
+// --- Problemes du brevet par theme (A12, etape T0) -------------------------------
+//
+// Pour s'entrainer par theme : chaque probleme (exercice hors automatismes)
+// d'un sujet du brevet est range sous un domaine du DAG et s'ouvre seul, en
+// mode guide (`/sujet/<id>?exercice=<cle>`). La banque (`serie = "banque"`,
+// un fichier par annale, problemes seuls) n'a pas de carte de sujet : ce
+// n'est pas une epreuve complete. Un modele D5 ne donne qu'une entree par
+// probleme, celle de sa base : ses versions posent le meme probleme.
+
+export const SERIE_BANQUE = 'banque'
+
+export function estDeLaBanque(s: Pick<SujetResume, 'serie'>): boolean {
+  return s.serie === SERIE_BANQUE
+}
+
+/** Les sujets complets des annales, ceux qui ont une carte (ni devoir blanc, ni banque). */
+export function sujetsEnCartes<T extends Pick<SujetResume, 'examen' | 'serie'>>(sujets: T[]): T[] {
+  return sujetsDesAnnales(sujets).filter((s) => !estDeLaBanque(s))
+}
+
+/** Ce qu'il faut d'un exercice pour le ranger : ni enonce, ni reponse. */
+export interface ExerciceResume {
+  key: string
+  titre: string
+  points: number
+  partie?: string | null
+  questions: { points: number; skill_ids: string[]; etapes: { skill_id: string | null; points: number }[] }[]
+}
+
+/** Un sujet complet (contenu de demonstration), lisible (base) ou deja resume. */
+export type SujetAClasser = Pick<SujetResume, 'id' | 'examen' | 'nature' | 'inspire_de' | 'titre' | 'serie'> & {
+  exercices: ExerciceResume[]
+}
+
+/** La coupe de `ExerciceResume`, sur la forme lisible ou complete d'un exercice. */
+export function resumerExercices(exercices: ExerciceResume[]): ExerciceResume[] {
+  return exercices.map((ex) => ({
+    key: ex.key,
+    titre: ex.titre,
+    points: ex.points,
+    partie: ex.partie ?? null,
+    questions: ex.questions.map((q) => ({
+      points: q.points,
+      skill_ids: q.skill_ids ?? [],
+      etapes: q.etapes.map((e) => ({ skill_id: e.skill_id ?? null, points: e.points })),
+    })),
+  }))
+}
+
+export function estUnProbleme(ex: Pick<ExerciceResume, 'key' | 'partie'>): boolean {
+  return ex.partie !== 'automatismes' && ex.key !== 'auto'
+}
+
+/**
+ * Le domaine qui porte le plus de points d'etapes ; a egalite, le premier
+ * dans l'ordre des listes. Sans etape rattachee au DAG, les competences des
+ * questions (points de la question) ; sans rien, null.
+ */
+export function themeDuProbleme(ex: ExerciceResume): string | null {
+  const points = new Map<string, number>()
+  const ajouter = (skill: string | null | undefined, n: number) => {
+    if (skill) points.set(skill[0], (points.get(skill[0]) ?? 0) + n)
+  }
+  for (const q of ex.questions) for (const e of q.etapes) ajouter(e.skill_id, e.points)
+  if (points.size === 0) for (const q of ex.questions) for (const s of q.skill_ids) ajouter(s, q.points)
+  const classes = [...points.entries()].sort((a, b) => b[1] - a[1] || rangDansLaListe(a[0]) - rangDansLaListe(b[0]))
+  return classes[0]?.[0] ?? null
+}
+
+// Les codes de centre des annales deja reprises ; un code nouveau s'ajoute ici
+// (sinon l'origine retombe sur le titre du sujet, jamais sur un nom devine).
+const CENTRES: Record<string, string> = {
+  MET: 'Métropole',
+  AN: 'Amérique du Nord',
+}
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+
+/**
+ * « D’après le brevet de juin 2019, Amérique du Nord », lu dans `inspire_de`
+ * (« DNB-2019-AN-06 ») ; un code qu'on ne sait pas lire ne s'invente pas : le
+ * titre du sujet.
+ */
+export function origineDuProbleme(s: Pick<SujetResume, 'titre' | 'inspire_de'>): string {
+  const m = s.inspire_de?.match(/^DNB-(\d{4})-([A-Z]+)-(\d{2})$/)
+  const centre = m ? CENTRES[m[2]] : undefined
+  const mois = m ? MOIS[Number(m[3]) - 1] : undefined
+  if (!m || !centre || !mois) return s.titre
+  return `D’après le brevet de ${mois} ${m[1]}, ${centre}`
+}
+
+/**
+ * « Exercice 1 : le décor de théâtre » -> « Le décor de théâtre » : rangé
+ * sous un thème, le numéro dans le sujet d'origine ne dit plus rien.
+ */
+export function titreDuProbleme(titre: string): string {
+  const reste = titre.replace(/^Exercice\s+\d+\s*:\s*/i, '').trim()
+  return reste ? reste.charAt(0).toUpperCase() + reste.slice(1) : titre
+}
+
+export interface ProblemeDuBrevet {
+  sujetId: string
+  exercice: string
+  titre: string
+  points: number
+  origine: string
+  /** Ouvre le mode guide sur ce probleme. */
+  lien: string
+}
+
+export interface ThemeDeProblemes {
+  /** Lettre du domaine, null pour un probleme hors du DAG. */
+  domaine: string | null
+  nom: string
+  problemes: ProblemeDuBrevet[]
+}
+
+/**
+ * Tous les problemes des sujets du brevet (modeles, sujets seuls et banque),
+ * ranges par theme dans l'ordre des listes. Un modele D5 compte une fois :
+ * sa base (`modeles`). Dans un theme, l'ordre des sujets puis des exercices.
+ */
+export function problemesParTheme(sujets: SujetAClasser[]): ThemeDeProblemes[] {
+  const bases = modeles(sujets.filter((s) => s.examen === 'dnb')).map((m) => m.base)
+  const parTheme = new Map<string | null, ProblemeDuBrevet[]>()
+  for (const s of bases) {
+    for (const ex of s.exercices.filter(estUnProbleme)) {
+      const theme = themeDuProbleme(ex)
+      const liste = parTheme.get(theme) ?? []
+      liste.push({
+        sujetId: s.id,
+        exercice: ex.key,
+        titre: titreDuProbleme(ex.titre),
+        points: ex.points,
+        origine: origineDuProbleme(s),
+        lien: `/sujet/${encodeURIComponent(s.id)}?exercice=${encodeURIComponent(ex.key)}`,
+      })
+      parTheme.set(theme, liste)
+    }
+  }
+  return [...parTheme.entries()]
+    .sort((a, b) => (a[0] === null ? 1 : b[0] === null ? -1 : rangDansLaListe(a[0]) - rangDansLaListe(b[0])))
+    .map(([domaine, problemes]) => ({ domaine, nom: domaine ? (NOM_COURT[domaine] ?? domaine) : 'Autres problèmes', problemes }))
+}

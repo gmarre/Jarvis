@@ -659,3 +659,16 @@ describe('sujets assembles (D5)', { timeout: 30_000 }, () => {
     expect(p.composition).toEqual(COMPOSITION)
   })
 })
+
+describe('problemes des sujets (T0)', { timeout: 30_000 }, () => {
+  it('rend la coupe des exercices demandes, sans enonce ni reponse, sujets inconnus omis', async () => {
+    const lus = await mockRepository.getExercicesDesSujets(['TB-DNB-2027-01', 'INCONNU'])
+    expect(lus.map((s) => s.id)).toEqual(['TB-DNB-2027-01'])
+    const ex = lus[0].exercices
+    expect(ex.map((e) => e.key)).toEqual(['auto', 'ex1', 'ex2', 'ex3', 'ex4'])
+    expect(ex[1].partie).toBe('problemes')
+    expect(ex[1].questions.flatMap((q) => q.etapes).every((e) => typeof e.points === 'number')).toBe(true)
+    expect(JSON.stringify(lus)).not.toMatch(/"(answer|enonce|contexte|statement|choices|corrige|grille)"/)
+    expect(await mockRepository.getExercicesDesSujets([])).toEqual([])
+  })
+})

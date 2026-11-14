@@ -24,7 +24,7 @@ import {
   type OngletChapitre,
   type TypeResultat,
 } from '@/lib/cartable'
-import { devoirsParClasse, sujetsDesAnnales } from '@/lib/annales'
+import { devoirsParClasse, sujetsEnCartes } from '@/lib/annales'
 import { cn } from '@/lib/cn'
 import { construireIndex, rechercher } from '@/lib/recherche'
 import { AppShell, PageBody } from '@/components/layout/AppShell'
@@ -118,7 +118,8 @@ function RaccourciAnnales() {
     let annule = false
     repository
       .getSujets()
-      .then((s) => !annule && setNb(sujetsDesAnnales(s).length))
+      // La banque n'est pas faite de sujets complets : elle ne compte pas ici.
+      .then((s) => !annule && setNb(sujetsEnCartes(s).length))
       .catch(() => undefined)
     return () => {
       annule = true

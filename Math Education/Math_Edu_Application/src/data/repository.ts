@@ -21,6 +21,7 @@ import type { Correction } from '@/lib/exercise'
 import type { IssueControle } from '@/lib/maitrise'
 import type { SuperExercise } from '@/types/content'
 import type { Composition, SujetAttempt, SujetPublic, SujetRendu, SujetResume } from '@/lib/sujet'
+import type { ExerciceResume } from '@/lib/annales'
 import type {
   AvailabilitySlot,
   Booking,
@@ -224,6 +225,13 @@ export interface DataRepository {
   getSujets(): Promise<SujetResume[]>
   /** Un sujet, partie lisible seulement : ni reponse, ni corrige, ni grille. */
   getSujet(id: string): Promise<SujetPublic | null>
+  /**
+   * Les exercices des sujets demandes, reduits a ce que la liste « par theme »
+   * range (titre, partie, points, competence et points de chaque etape) :
+   * lus dans la partie lisible de `content_sujets`, sans enonce ni reponse.
+   * Sujets inconnus omis ; liste vide sans requete pour aucun identifiant.
+   */
+  getExercicesDesSujets(ids: string[]): Promise<{ id: string; exercices: ExerciceResume[] }[]>
   /** Les passages de l'eleve connecte, du plus recent au plus ancien. */
   getMesPassagesSujets(): Promise<SujetAttempt[]>
   /**

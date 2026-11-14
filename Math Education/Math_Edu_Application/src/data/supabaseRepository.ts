@@ -19,6 +19,7 @@ import { jourLocal } from '@/lib/devoirs'
 import type { DefiProgressMap } from '@/lib/defis'
 import type { Correction } from '@/lib/exercise'
 import type { SujetAttempt, SujetPublic, SujetRendu, SujetResume } from '@/lib/sujet'
+import { resumerExercices, type ExerciceResume } from '@/lib/annales'
 import type { SchoolLevel } from '@/types/content'
 import { skills } from '@/content'
 import { assurerContenu, chargerContenuSupabase } from '@/content/chargement'
@@ -689,6 +690,20 @@ export const supabaseRepository: DataRepository = {
       throw erreur('Lecture du sujet', error)
     }
     return (data ?? null) as SujetPublic | null
+  },
+
+  async getExercicesDesSujets(ids) {
+    if (ids.length === 0) return []
+    const db = requireSupabase()
+    // Pas de colonne resumee en base (aucune migration pour une liste) : on lit
+    // `exercices`, deja sans reponse pour l'eleve (0045), et on ne garde que la coupe.
+    const { data, error } = await db.from('content_sujets').select('id, exercices').in('id', ids)
+    if (error) {
+      if (['42P01', 'PGRST205'].includes(error.code)) return []
+      throw erreur('Lecture des problemes des sujets', error)
+    }
+    const lus = (data ?? []) as { id: string; exercices: ExerciceResume[] }[]
+    return lus.map((s) => ({ id: s.id, exercices: resumerExercices(s.exercices ?? []) }))
   },
 
   async getMesPassagesSujets() {

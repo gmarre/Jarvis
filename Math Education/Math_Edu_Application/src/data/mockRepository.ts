@@ -20,6 +20,7 @@ import {
 import { applyAttempt, applySuper, emptyProgress } from '@/lib/dag'
 import { epreuveDe, prochainPassage, resultatSuper, sansFauteDuPassage } from '@/lib/super'
 import { jourLocal } from '@/lib/devoirs'
+import { resumerExercices } from '@/lib/annales'
 import { newId } from '@/lib/id'
 import { getSuperForSkill, skills } from '@/content'
 import { assurerContenu, chargerContenuLocal, versContenuPublic } from '@/content/chargement'
@@ -480,6 +481,16 @@ export const mockRepository: DataRepository = {
   async getSujet(id) {
     const s = (await chargerSujets()).find((x) => x.id === id)
     return wait(s ? versSujetPublic(s) : null)
+  },
+
+  async getExercicesDesSujets(ids) {
+    const voulus = new Set(ids)
+    // La forme lisible d'abord (comme la base), puis la coupe de la liste.
+    return wait(
+      (await chargerSujets())
+        .filter((s) => voulus.has(s.id))
+        .map((s) => ({ id: s.id, exercices: resumerExercices(versSujetPublic(s).exercices) })),
+    )
   },
 
   async getMesPassagesSujets() {

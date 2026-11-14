@@ -2,6 +2,15 @@ import { describe, expect, it } from 'vitest'
 
 import {
   devoirsParClasse,
+  estDeLaBanque,
+  origineDuProbleme,
+  problemesParTheme,
+  resumerExercices,
+  sujetsEnCartes,
+  themeDuProbleme,
+  titreDuProbleme,
+  type ExerciceResume,
+  type SujetAClasser,
   libellesDesModes,
   lireVersion,
   modeles,
@@ -124,5 +133,105 @@ describe('modeles et versions (D5)', () => {
 
   it('nomme une version d apres l annee du sujet', () => {
     expect(titreDeLaVersion(frere(1), '3142231')).toBe('Sujet comme celui de 2018, version 3142231')
+  })
+})
+
+// --- Problemes du brevet par theme (etape T0) ------------------------------------
+
+function probleme(key: string, etapes: [string | null, number][], partie: string | null = 'problemes'): ExerciceResume {
+  return {
+    key,
+    titre: `Exercice ${key.slice(2)} : le probleme ${key}`,
+    points: etapes.reduce((n, [, p]) => n + p, 0),
+    partie,
+    questions: [{ points: etapes.reduce((n, [, p]) => n + p, 0), skill_ids: [], etapes: etapes.map(([skill_id, points]) => ({ skill_id, points })) }],
+  }
+}
+
+function aClasser(id: string, inspire_de: string | null, exercices: ExerciceResume[], serie = 'generale', examen: SujetResume['examen'] = 'dnb'): SujetAClasser {
+  return { id, examen, nature: 'type', inspire_de, titre: `Titre de ${id}`, serie, exercices }
+}
+
+describe('problemes du brevet par theme (T0)', () => {
+  it('le theme est le domaine qui porte le plus de points d etapes', () => {
+    expect(themeDuProbleme(probleme('ex1', [['G063', 3], ['F012', 2], ['G064', 1]]))).toBe('G')
+    expect(themeDuProbleme(probleme('ex1', [['G063', 1], ['K010', 4], [null, 9]]))).toBe('K')
+  })
+
+  it('a egalite, l ordre des listes (lib/domaines.ts) : F avant G, A avant K', () => {
+    expect(themeDuProbleme(probleme('ex1', [['G063', 3], ['F012', 3]]))).toBe('F')
+    expect(themeDuProbleme(probleme('ex1', [['K010', 2], ['A001', 2]]))).toBe('A')
+  })
+
+  it('sans etape du DAG, les competences des questions ; sans rien, aucun theme', () => {
+    const ex = probleme('ex1', [[null, 4]])
+    expect(themeDuProbleme(ex)).toBeNull()
+    ex.questions[0].skill_ids = ['P029']
+    expect(themeDuProbleme(ex)).toBe('P')
+  })
+
+  it('range tous les problemes : une entree par probleme de base d un modele, la banque comprise, sans automatismes', () => {
+    const exo = (n: number) => [
+      probleme('auto', [['B001', 30]], 'automatismes'),
+      probleme('ex1', [['G063', 4]]),
+      probleme('ex2', [['F012', 4]]),
+    ][n]
+    const freres = ['TB-DNB-2027-03-2', 'TB-DNB-2027-03', 'TB-DNB-2027-03-3'].map((id) =>
+      aClasser(id, 'DNB-2019-MET-06', [exo(0), exo(1), exo(2)]),
+    )
+    const banque = aClasser('BQ-DNB-2019-AN-06', 'DNB-2019-AN-06', [probleme('ex1', [['K010', 3]]), probleme('ex2', [['G064', 5]])], 'banque')
+    const devoir = aClasser('DB-3E-G-01', null, [probleme('ex1', [['G063', 4]])], 'G', 'devoir')
+    const themes = problemesParTheme([...freres, banque, devoir])
+    expect(themes.map((t) => t.nom)).toEqual(['Algèbre', 'Géométrie', 'Statistiques'])
+    const geo = themes[1].problemes
+    // La base du modele (premier frere par identifiant), puis la banque.
+    expect(geo.map((p) => `${p.sujetId} ${p.exercice}`)).toEqual(['TB-DNB-2027-03 ex1', 'BQ-DNB-2019-AN-06 ex2'])
+    expect(geo[0]).toEqual({
+      sujetId: 'TB-DNB-2027-03',
+      exercice: 'ex1',
+      titre: 'Le probleme ex1',
+      points: 4,
+      origine: 'D’après le brevet de juin 2019, Métropole',
+      lien: '/sujet/TB-DNB-2027-03?exercice=ex1',
+    })
+    expect(geo[1].origine).toBe('D’après le brevet de juin 2019, Amérique du Nord')
+    expect(themes.flatMap((t) => t.problemes)).toHaveLength(4)
+  })
+
+  it('accepte les sujets complets de la demonstration (meme forme, reponses comprises)', () => {
+    const complet = {
+      ...aClasser('TB-DNB-2027-01', null, []),
+      exercices: [
+        {
+          key: 'ex1',
+          titre: 'Exercice 1 : les livres',
+          points: 3,
+          partie: 'problemes',
+          contexte: 'c',
+          images: [],
+          questions: [{ key: '1', enonce: 'e', points: 3, skill_ids: ['K010'], etapes: [{ key: 'e1', skill_id: 'K010', points: 3, answer: { value: 4 } }] }],
+        },
+      ],
+    }
+    const themes = problemesParTheme([complet])
+    expect(themes[0].problemes[0]).toMatchObject({ titre: 'Les livres', origine: 'Titre de TB-DNB-2027-01' })
+    // La coupe garde seulement ce qui se range : aucune reponse.
+    expect(JSON.stringify(resumerExercices(complet.exercices))).not.toMatch(/answer|enonce|contexte/)
+  })
+
+  it('titre et origine d un probleme', () => {
+    expect(titreDuProbleme('Exercice 3 : le décor de théâtre')).toBe('Le décor de théâtre')
+    expect(titreDuProbleme('La boule à neige de Rio')).toBe('La boule à neige de Rio')
+    expect(origineDuProbleme({ titre: 'T', inspire_de: 'DNB-2018-MET-06' })).toBe('D’après le brevet de juin 2018, Métropole')
+    // Un centre ou un mois qu'on ne sait pas lire ne s'invente pas.
+    expect(origineDuProbleme({ titre: 'T', inspire_de: 'DNB-2018-XYZ-06' })).toBe('T')
+    expect(origineDuProbleme({ titre: 'T', inspire_de: 'DNB-2018-MET-13' })).toBe('T')
+    expect(origineDuProbleme({ titre: 'T', inspire_de: null })).toBe('T')
+  })
+
+  it('la banque n a pas de carte de sujet', () => {
+    const liste = [sujet('TB-DNB-2027-01', 'dnb', '3e', 'generale'), sujet('BQ-DNB-2019-AN-06', 'dnb', '3e', 'banque'), sujet('DB-5E-A-01', 'devoir', '5e', 'A')]
+    expect(estDeLaBanque(liste[1])).toBe(true)
+    expect(sujetsEnCartes(liste).map((s) => s.id)).toEqual(['TB-DNB-2027-01'])
   })
 })

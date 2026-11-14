@@ -63,6 +63,9 @@ import { IconCheck, IconClose } from '@/components/ui/icons'
 // sujet. Sans `v`, ou avec un `v` qui ne convient pas, le sujet est servi tel
 // quel. En epreuve, la copie part avec sa composition ; en mode guide, chaque
 // exercice est rendu au frere d'ou il vient.
+//
+// `?exercice=ex2` (problemes par theme, etape T0) ouvre directement le mode
+// guide sur ce probleme ; une cle inconnue est ignoree (accueil du sujet).
 
 type Etat =
   | { phase: 'accueil' }
@@ -139,6 +142,7 @@ export default function SujetPage() {
   const { sujetId = '' } = useParams()
   const [params] = useSearchParams()
   const v = params.get('v')
+  const exercice = params.get('exercice')
   const [charge, setCharge] = useState<SujetCharge | null | undefined>(undefined)
   const [erreur, setErreur] = useState<string | null>(null)
 
@@ -173,12 +177,14 @@ export default function SujetPage() {
       </FocusFrame>
     )
   }
-  return <Sujet key={`${charge.sujet.id}?${charge.version ?? ''}`} {...charge} />
+  const ouvert = exercice && charge.sujet.exercices.some((ex) => ex.key === exercice) ? exercice : null
+  // L'exercice ouvert fait partie de la cle : changer d'exercice par l'adresse repart de zero.
+  return <Sujet key={`${charge.sujet.id}?${charge.version ?? ''}#${ouvert ?? ''}`} {...charge} exerciceOuvert={ouvert} />
 }
 
-function Sujet({ sujet, versions, version, composition }: SujetCharge) {
+function Sujet({ sujet, versions, version, composition, exerciceOuvert }: SujetCharge & { exerciceOuvert: string | null }) {
   const navigate = useNavigate()
-  const [etat, setEtat] = useState<Etat>({ phase: 'accueil' })
+  const [etat, setEtat] = useState<Etat>(exerciceOuvert ? { phase: 'saisie', exercice: exerciceOuvert } : { phase: 'accueil' })
   const [reponses, setReponses] = useState<Record<string, string>>({})
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState<string | null>(null)
