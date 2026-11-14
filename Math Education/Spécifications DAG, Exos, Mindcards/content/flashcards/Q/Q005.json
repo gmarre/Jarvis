@@ -1,0 +1,44 @@
+[
+  {
+    "id": "FC-Q005-01",
+    "skill_id": "Q005",
+    "recto": "Dans un bloc opérateur, une case contient un autre bloc opérateur. Lequel des deux blocs est calculé en premier ?",
+    "verso": "**Le bloc intérieur** : on calcule du bloc le plus intérieur vers le bloc extérieur, comme avec des parenthèses.",
+    "review_status": "relu_agent"
+  },
+  {
+    "id": "FC-Q005-02",
+    "skill_id": "Q005",
+    "recto": "On tape 8. Quelle est la valeur du bloc (((réponse) − (3)) × (4)) ?",
+    "verso": "**20** : le bloc intérieur donne 8 − 3 = 5, puis le bloc extérieur 5 × 4 = 20.",
+    "review_status": "relu_agent"
+  },
+  {
+    "id": "FC-Q005-03",
+    "skill_id": "Q005",
+    "recto": "On tape 9. Quelle est la valeur du bloc ((5) + ((réponse) × (4))) ?",
+    "verso": "**41** : le bloc intérieur donne 9 × 4 = 36, puis 5 + 36 = 41 ; en lisant de gauche à droite, on trouverait (5 + 9) × 4 = 56, ce qui est faux.",
+    "review_status": "relu_agent"
+  },
+  {
+    "id": "FC-Q005-04",
+    "skill_id": "Q005",
+    "recto": "On traduit 5 × x + 1 en blocs, x étant le nombre tapé. Quelle opération est le bloc extérieur ?",
+    "verso": "**L'addition** : on multiplie d'abord, donc ((5) × (réponse)) est le bloc intérieur ; l'addition de 1, faite en dernier, est le bloc extérieur.",
+    "review_status": "relu_agent"
+  },
+  {
+    "id": "FC-Q005-05",
+    "skill_id": "Q005",
+    "recto": "Vrai ou faux : le bloc (((réponse) × (4)) − ((réponse) + (1))) calcule 4 × x − x + 1, x étant le nombre tapé.",
+    "verso": "**Faux** : le bloc (réponse) + (1) se retire en entier ; en ligne, il faut des parenthèses : 4 × x − (x + 1).",
+    "review_status": "relu_agent"
+  },
+  {
+    "id": "FC-Q005-06",
+    "skill_id": "Q005",
+    "recto": "Dans Scratch, que signifie l'étoile dans le bloc ((réponse) * (3)) ?",
+    "verso": "**Multiplier** : Scratch affiche × comme une étoile et ÷ comme une barre oblique ; ce bloc calcule réponse × 3.",
+    "review_status": "relu_agent"
+  }
+]

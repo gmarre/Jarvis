@@ -24,3 +24,8 @@ Les cartes mentales sont dans `Spécifications DAG, Exos, Mindcards\content\cart
 
 ## Ta réponse finale
 8 lignes maximum, comme dit la consigne générale.
+
+## Leçon des cartes défi du domaine Q (relecture du 14 novembre 2026, 12,1 % de cartes bloquantes)
+
+- **Dans une compétence étroite, une règle de la compétence tranche souvent un exercice** : avant d'écrire une carte, lister ce que tranchent les 12 exercices et le test (réponse, proposition éliminée, misconception mot pour mot) ; une règle qui en élimine un reste dans la carte mentale. Une carte peut compter moins de 6 cartes par compétence plutôt que d'en donner la réponse.
+

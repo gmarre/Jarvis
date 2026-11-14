@@ -2,7 +2,7 @@
   "metadata": {
     "version": "1.0",
     "scope": "Cartes defi, CP a 3e",
-    "total_flashcards": 1801
+    "total_flashcards": 1862
   },
   "flashcards": [
     {
@@ -12971,6 +12971,433 @@
       "skill_id": "P038",
       "recto": "Vrai ou faux : le volume d'une boule de rayon r est $\\pi \\times r^3$.",
       "verso": "**Faux** : il manque le facteur $\\frac{4}{3}$ ; le volume est $\\frac{4}{3} \\times \\pi \\times r^3$, un tiers de plus que $\\pi \\times r^3$.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q001-01",
+      "skill_id": "Q001",
+      "recto": "Le robot exécute « tourne à droite ». De combien de cases avance-t-il ?",
+      "verso": "**D'aucune case** : il fait un quart de tour sur place et reste sur sa case ; seul « avance » le fait changer de case.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q001-02",
+      "skill_id": "Q001",
+      "recto": "Le robot regarde vers le haut de la page. Il tourne à gauche. Vers où regarde-t-il maintenant ?",
+      "verso": "**Vers la gauche de la page** : quand il regarde vers le haut, comme toi, sa gauche est aussi la gauche de la page.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q001-03",
+      "skill_id": "Q001",
+      "recto": "Le robot regarde vers la gauche de la page. Il tourne à gauche. Vers où regarde-t-il maintenant ?",
+      "verso": "**Vers le bas de la page** : un quart de tour à sa gauche, dans le sens inverse des aiguilles d'une montre, le fait passer de la gauche au bas de la page.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q001-04",
+      "skill_id": "Q001",
+      "recto": "Vrai ou faux : pour « avance de 4 cases », on ne compte pas la case où se trouve le robot au départ.",
+      "verso": "**Vrai** : on compte les cases où il entre ; en comptant la case de départ, il s'arrêterait une case avant la bonne.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q001-05",
+      "skill_id": "Q001",
+      "recto": "Vrai ou faux : pour « recule de 2 cases », le robot fait demi-tour, puis avance de 2 cases.",
+      "verso": "**Faux** : il recule sans se retourner et regarde toujours du même côté ; après un demi-tour, le virage suivant l'enverrait du mauvais côté.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q001-06",
+      "skill_id": "Q001",
+      "recto": "Sur une rangée de cases numérotées de 1 à 9, le robot est sur la case 6 et regarde vers la case 9. Code : « avance de 2 cases, recule de 5 cases ». Sur quelle case finit-il ?",
+      "verso": "**Sur la case 3** : il avance jusqu'à la case 8, puis recule de 5 cases sans se retourner, vers les petits numéros : 7, 6, 5, 4, 3.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q002-01",
+      "skill_id": "Q002",
+      "recto": "Dans Scratch, un bloc seul est une instruction. Comment appelle-t-on des blocs emboîtés, exécutés l'un après l'autre de haut en bas ?",
+      "verso": "**Une séquence d'instructions** : le lutin exécute les blocs un par un, dans l'ordre où ils sont empilés.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q002-02",
+      "skill_id": "Q002",
+      "recto": "Dans Scratch, que fait le bloc « tourner ↺ de (90) degrés » ?",
+      "verso": "**Un quart de tour à gauche, sur place** : ↺ tourne dans le sens inverse des aiguilles d'une montre, ↻ dans le sens des aiguilles ; le lutin ne se déplace pas.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q002-03",
+      "skill_id": "Q002",
+      "recto": "Quel nombre faut-il écrire dans « s'orienter à ( ) » pour que le lutin regarde vers le bas ?",
+      "verso": "**180** : « s'orienter à (0) » le tourne vers le haut, « s'orienter à (90) » vers la droite, « s'orienter à (180) » vers le bas.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q002-04",
+      "skill_id": "Q002",
+      "recto": "Pour prévoir le dessin d'un script de déplacement, que notes-tu après chaque bloc ?",
+      "verso": "**Où est le lutin et vers où il regarde** : le bloc suivant part de cette position et de cette direction.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q002-05",
+      "skill_id": "Q002",
+      "recto": "Le lutin regarde vers la gauche de l'écran. Vrai ou faux : « tourner ↻ de (90) degrés » (à droite) le fait regarder vers la droite de l'écran.",
+      "verso": "**Faux** : il regarde vers le haut ; ↻ le tourne vers sa propre droite, et quand il regarde vers la gauche, sa droite est le haut de l'écran.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q002-06",
+      "skill_id": "Q002",
+      "recto": "Stylo en position d'écriture, le lutin avance de (70) pas, exécute « tourner ↻ de (180) degrés », puis avance de (70) pas. Combien de traits voit-on ?",
+      "verso": "**Un seul trait, de 70 pas** : après le demi-tour, le lutin revient sur ses pas et repasse sur le trait qu'il vient de tracer.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q003-01",
+      "skill_id": "Q003",
+      "recto": "Comment s'appelle le bloc de Scratch qui exécute plusieurs fois de suite les blocs placés à l'intérieur ?",
+      "verso": "**La boucle « répéter … fois »** : elle exécute les blocs qu'elle contient autant de fois que le nombre écrit, toujours dans le même ordre.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q003-02",
+      "skill_id": "Q003",
+      "recto": "Vrai ou faux : pour répéter un motif 9 fois avec « répéter (9) fois », on écrit le motif 9 fois dans la boucle.",
+      "verso": "**Faux** : on écrit le motif une seule fois dans la boucle ; c'est la boucle qui l'exécute 9 fois de suite.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q003-03",
+      "skill_id": "Q003",
+      "recto": "Un bloc est placé juste sous la boucle « répéter (5) fois », pas dedans. Combien de fois est-il exécuté ?",
+      "verso": "**Une fois** : il s'exécute après les 5 tours ; seuls les blocs placés dans la boucle sont répétés.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q003-04",
+      "skill_id": "Q003",
+      "recto": "Le lutin exécute « répéter (3) fois : avancer de (7) pas », sans tourner. Quel seul bloc « avancer » fait le même trajet ?",
+      "verso": "**« avancer de (21) pas »** : les 3 tours le font avancer 3 fois de 7 pas dans la même direction, soit 3 × 7 = 21 pas.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q003-05",
+      "skill_id": "Q003",
+      "recto": "Le lutin regarde vers le haut. Il exécute « répéter (3) fois : tourner ↺ de (90) degrés » (à gauche). Vers où regarde-t-il à la fin ?",
+      "verso": "**Vers la droite** : sans bouger de place, il passe du haut à la gauche, puis au bas, puis à la droite.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q003-06",
+      "skill_id": "Q003",
+      "recto": "Tu déroules une boucle à la main. D'où part le lutin au début du deuxième tour ?",
+      "verso": "**De là où le premier tour l'a laissé, dans la direction où il regarde alors** : chaque tour repart de la fin du tour précédent.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q004-01",
+      "skill_id": "Q004",
+      "recto": "Quel bloc de Scratch pose une question et attend que l'on tape la réponse au clavier ?",
+      "verso": "**« demander (…) et attendre »** : le script s'arrête jusqu'à ce que l'on ait tapé la réponse, puis passe au bloc suivant.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q004-02",
+      "skill_id": "Q004",
+      "recto": "Après « demander (Ta taille ?) et attendre », dans quel bloc retrouve-t-on le nombre tapé ?",
+      "verso": "**Dans « réponse »** : « demander … et attendre » range le nombre tapé dans ce bloc, que l'on peut placer dans les cases des autres blocs.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q004-03",
+      "skill_id": "Q004",
+      "recto": "On tape 15. Le lutin exécute « dire ((réponse) − (6)) ». Quel nombre dit-il ?",
+      "verso": "**9** : « réponse » vaut 15, et le bloc calcule 15 − 6 = 9.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q004-04",
+      "skill_id": "Q004",
+      "recto": "Le lutin exécute « dire (Salut) pendant (2) secondes ». Quand le bloc suivant s'exécute-t-il ?",
+      "verso": "**Après les 2 secondes** : le lutin dit Salut, la bulle s'efface, puis le script continue ; « dire (Salut) » seul passe tout de suite au bloc suivant.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q004-05",
+      "skill_id": "Q004",
+      "recto": "On tape 6. Le lutin exécute « dire ((réponse) × (réponse)) ». Quel nombre dit-il ?",
+      "verso": "**36** : les deux cases lisent la même valeur de « réponse », 6, et 6 × 6 = 36.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q005-01",
+      "skill_id": "Q005",
+      "recto": "Dans un bloc opérateur, une case contient un autre bloc opérateur. Lequel des deux blocs est calculé en premier ?",
+      "verso": "**Le bloc intérieur** : on calcule du bloc le plus intérieur vers le bloc extérieur, comme avec des parenthèses.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q005-02",
+      "skill_id": "Q005",
+      "recto": "On tape 8. Quelle est la valeur du bloc (((réponse) − (3)) × (4)) ?",
+      "verso": "**20** : le bloc intérieur donne 8 − 3 = 5, puis le bloc extérieur 5 × 4 = 20.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q005-03",
+      "skill_id": "Q005",
+      "recto": "On tape 9. Quelle est la valeur du bloc ((5) + ((réponse) × (4))) ?",
+      "verso": "**41** : le bloc intérieur donne 9 × 4 = 36, puis 5 + 36 = 41 ; en lisant de gauche à droite, on trouverait (5 + 9) × 4 = 56, ce qui est faux.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q005-04",
+      "skill_id": "Q005",
+      "recto": "On traduit 5 × x + 1 en blocs, x étant le nombre tapé. Quelle opération est le bloc extérieur ?",
+      "verso": "**L'addition** : on multiplie d'abord, donc ((5) × (réponse)) est le bloc intérieur ; l'addition de 1, faite en dernier, est le bloc extérieur.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q005-05",
+      "skill_id": "Q005",
+      "recto": "Vrai ou faux : le bloc (((réponse) × (4)) − ((réponse) + (1))) calcule 4 × x − x + 1, x étant le nombre tapé.",
+      "verso": "**Faux** : le bloc (réponse) + (1) se retire en entier ; en ligne, il faut des parenthèses : 4 × x − (x + 1).",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q005-06",
+      "skill_id": "Q005",
+      "recto": "Dans Scratch, que signifie l'étoile dans le bloc ((réponse) * (3)) ?",
+      "verso": "**Multiplier** : Scratch affiche × comme une étoile et ÷ comme une barre oblique ; ce bloc calcule réponse × 3.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q006-01",
+      "skill_id": "Q006",
+      "recto": "Comment appelle-t-on un polygone dont tous les côtés ont la même longueur et tous les angles la même mesure ?",
+      "verso": "**Un polygone régulier** : par exemple le triangle équilatéral, le carré ou l'hexagone régulier.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q006-02",
+      "skill_id": "Q006",
+      "recto": "Dans un script « répéter (…) fois : avancer de (…) pas ; tourner ↻ de (…) degrés », comment appelle-t-on les trois nombres écrits dans les cases, que l'on peut changer ?",
+      "verso": "**Les paramètres du script** : le nombre de tours, la longueur d'un côté et l'angle dont tourne le lutin.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q006-03",
+      "skill_id": "Q006",
+      "recto": "Un script « répéter : avancer ; tourner » trace un polygone régulier. Quel paramètre faut-il changer pour agrandir la figure sans changer sa forme ?",
+      "verso": "**La longueur** : avancer de plus de pas allonge tous les côtés de la même façon, et la figure garde sa forme.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q006-04",
+      "skill_id": "Q006",
+      "recto": "Pour passer d'un polygone régulier à un polygone régulier d'un autre nombre de côtés, quels paramètres du script faut-il changer ensemble ?",
+      "verso": "**Le nombre de tours et l'angle** : un côté de plus ou de moins change aussi le virage à chaque sommet.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q007-01",
+      "skill_id": "Q007",
+      "recto": "Une condition comme « réponse > 8 » peut prendre deux valeurs. Lesquelles ?",
+      "verso": "**Vraie ou fausse** : selon le nombre tapé, la comparaison est vraie ou fausse, et le script choisit sa branche.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q007-02",
+      "skill_id": "Q007",
+      "recto": "Dans « si … alors … sinon … », combien de branches le lutin exécute-t-il à chaque passage ?",
+      "verso": "**Une seule** : « alors » quand la condition est vraie, « sinon » quand elle est fausse, jamais les deux.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q007-03",
+      "skill_id": "Q007",
+      "recto": "Vrai ou faux : la condition « réponse > −5 » est vraie pour la réponse −8.",
+      "verso": "**Faux** : −8 est plus petit que −5, car il est plus loin de zéro du côté des négatifs ; on ne compare pas 8 et 5.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q007-04",
+      "skill_id": "Q007",
+      "recto": "Deux blocs « si … alors », sans « sinon », sont placés l'un sous l'autre. La condition du premier est vraie. Le second bloc est-il testé ?",
+      "verso": "**Oui** : chaque bloc « si » est testé à son tour ; seul un bloc « si … alors … sinon » ne fait exécuter qu'une de ses deux branches.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q007-05",
+      "skill_id": "Q007",
+      "recto": "Vrai ou faux : les conditions « réponse < 7 » et « 7 > réponse » sont vraies pour les mêmes réponses.",
+      "verso": "**Vrai** : les deux disent que la réponse est plus petite que 7 ; seul l'ordre de lecture change.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q008-01",
+      "skill_id": "Q008",
+      "recto": "Dans le bloc « mettre score à (8) », quel est le nom de la variable et quelle est sa valeur ?",
+      "verso": "**Nom : score ; valeur : 8** : le nom reste le même pendant tout le script, la valeur peut changer.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q008-02",
+      "skill_id": "Q008",
+      "recto": "Le script exécute « mettre n à (4) », puis « ajouter (−7) à n ». Que vaut n ?",
+      "verso": "**−3** : « ajouter (−7) à n » augmente n de −7, c'est-à-dire le diminue de 7 : 4 + (−7) = −3.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q008-03",
+      "skill_id": "Q008",
+      "recto": "La variable n vaut 9. Que vaut-elle après « mettre n à ((n) × (n)) » ?",
+      "verso": "**81** : le bloc calcule avec la valeur actuelle de n, 9 × 9 = 81, puis range le résultat dans n.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q008-04",
+      "skill_id": "Q008",
+      "recto": "La variable n vaut 8. Le script exécute « ajouter (1) à n », puis « mettre n à ((n) × (4)) ». Que vaut n ?",
+      "verso": "**36** : n passe à 9, puis à 9 × 4 = 36 ; avec les deux blocs dans l'autre ordre, on trouverait 8 × 4 + 1 = 33.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q008-05",
+      "skill_id": "Q008",
+      "recto": "Comment s'appelle le tableau où l'on note la valeur de chaque variable après chaque bloc ou chaque tour de boucle ?",
+      "verso": "**Un tableau de suivi** : une colonne par variable, une ligne par étape du script.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q008-06",
+      "skill_id": "Q008",
+      "recto": "Vrai ou faux : les blocs « mettre n à ((n) + (1)) » et « ajouter (1) à n » changent n de la même façon.",
+      "verso": "**Vrai** : les deux augmentent n de 1, quelle que soit sa valeur avant le bloc.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q009-01",
+      "skill_id": "Q009",
+      "recto": "Une boucle « répéter jusqu'à ce que » teste sa condition et la trouve fausse. Que fait-elle ?",
+      "verso": "**Elle fait un tour** : elle tourne tant que sa condition est fausse et s'arrête dès qu'elle est vraie, à l'inverse d'une boucle « tant que ».",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q009-02",
+      "skill_id": "Q009",
+      "recto": "La condition d'une boucle « répéter jusqu'à ce que » est vraie dès le départ. Combien de tours fait la boucle ?",
+      "verso": "**Aucun** : la condition est testée avant chaque tour, le premier compris ; vraie dès le départ, elle arrête la boucle tout de suite.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q009-03",
+      "skill_id": "Q009",
+      "recto": "Le script exécute « mettre k à (33) », puis « répéter jusqu'à ce que k < 0 : ajouter (−10) à k ». Que vaut k à la fin ?",
+      "verso": "**−7** : k vaut 33, puis 23, 13, 3 et −7 ; −7 < 0 est vraie, la boucle s'arrête.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q009-04",
+      "skill_id": "Q009",
+      "recto": "Quand la condition « A ou B » est-elle fausse ?",
+      "verso": "**Seulement quand A et B sont fausses toutes les deux** : il suffit que l'une soit vraie pour que « A ou B » soit vraie.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q009-05",
+      "skill_id": "Q009",
+      "recto": "La condition « non (score = 0) » est-elle vraie pour score = 3 ?",
+      "verso": "**Oui** : « score = 0 » est fausse pour 3, et « non » donne le contraire, donc la condition est vraie.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q010-01",
+      "skill_id": "Q010",
+      "recto": "Par quel bloc chapeau commence la définition d'un bloc personnalisé ?",
+      "verso": "**« définir »**, suivi du nom du bloc et de ses paramètres, par exemple « définir bond (h) ».",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q010-02",
+      "skill_id": "Q010",
+      "recto": "Le bloc « définir case (a) (b) » est appelé par « case (7) (2) ». Quelle valeur prend le paramètre b ?",
+      "verso": "**2** : les valeurs d'un appel remplissent les paramètres dans l'ordre ; a reçoit 7 et b reçoit 2.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q010-03",
+      "skill_id": "Q010",
+      "recto": "Le lutin est au point (43 ; 63). Il exécute « ajouter (−61) à x ». Où est-il ?",
+      "verso": "**Au point (−18 ; 63)** : le bloc change seulement l'abscisse, 43 + (−61) = −18 ; l'ordonnée reste 63.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q010-04",
+      "skill_id": "Q010",
+      "recto": "Quel bloc chapeau lance un script quand on appuie sur la barre d'espace ?",
+      "verso": "**« quand la touche (espace) est pressée »** : chaque appui sur la barre d'espace lance ce script une fois.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q010-05",
+      "skill_id": "Q010",
+      "recto": "Le lutin est au point (−84 ; 66). Vrai ou faux : après « aller à x : (115) y : (−65) », il est au point (31 ; 1).",
+      "verso": "**Faux** : il est au point (115 ; −65) ; « aller à » le place en ce point, d'où qu'il parte, sans rien ajouter à sa position de départ.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q010-06",
+      "skill_id": "Q010",
+      "recto": "Le bloc « bond (h) » fait sauter le lutin de h pas. Vrai ou faux : après « bond (30) », l'appel « bond (45) » le fait encore sauter de 30 pas.",
+      "verso": "**Faux** : à chaque appel, le paramètre prend la valeur écrite dans cet appel ; « bond (45) » le fait sauter de 45 pas.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q011-01",
+      "skill_id": "Q011",
+      "recto": "Pour un nombre testé, un script dit 41, alors que le problème demande 35. Que prouve ce test ?",
+      "verso": "**Que le script est faux** : un seul test raté suffit à le prouver ; il reste à trouver la ligne fausse.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q011-02",
+      "skill_id": "Q011",
+      "recto": "Comment prouver que deux scripts de calcul disent toujours le même nombre ?",
+      "verso": "**On écrit le résultat de chacun pour un nombre x, puis on réduit** : si les deux expressions réduites sont égales, les scripts disent toujours le même nombre.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q011-03",
+      "skill_id": "Q011",
+      "recto": "Le lutin dit (((réponse) + (9)) × (2)). Quelle expression réduite obtient-on pour un nombre x ?",
+      "verso": "**2x + 18** : le script calcule (x + 9) × 2 = 2 × x + 9 × 2 = 2x + 18.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q011-04",
+      "skill_id": "Q011",
+      "recto": "Pour trouver la ligne à corriger, on suit le script ligne par ligne. Quelle ligne cherche-t-on ?",
+      "verso": "**La première ligne où la valeur s'écarte de celle attendue** : on la corrige, puis on teste de nouveau.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q011-05",
+      "skill_id": "Q011",
+      "recto": "Vrai ou faux : tester un script pour un nombre, c'est dire ce qu'il devrait afficher pour ce nombre.",
+      "verso": "**Faux** : tester, c'est exécuter ce qui est écrit pour ce nombre, puis comparer avec ce que demande le problème.",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "FC-Q011-06",
+      "skill_id": "Q011",
+      "recto": "Programme : « choisir un nombre, le multiplier par 6, puis ajouter 30 ». Le script dit (((réponse) + ( )) × (6)). Quel nombre faut-il écrire dans la case vide ?",
+      "verso": "**5** : (x + 5) × 6 = 6x + 30, comme le programme ; avec 30 dans la case, on trouverait 6x + 180.",
       "review_status": "relu_agent"
     }
   ]
