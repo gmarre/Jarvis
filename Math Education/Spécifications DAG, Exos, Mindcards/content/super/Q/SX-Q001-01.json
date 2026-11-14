@@ -1,0 +1,133 @@
+{
+  "id": "SX-Q001-01",
+  "skill_id": "Q001",
+  "skill_ids": [
+    "Q001",
+    "B041",
+    "P014"
+  ],
+  "school_level": "CM1",
+  "title": "Le robot livreur du quartier",
+  "contexte": "Dans le quartier de Lina, un petit robot livre les colis. Sur le plan, chaque case est un carré de 40 m de côté. Les lettres marquent les lieux : B la boulangerie, P la pharmacie, L la librairie, M la mairie, G la gare, E l'école et F le fleuriste.\n\nLe robot suit un code. « Tourne à droite » et « tourne à gauche » le font tourner d'un quart de tour sur place, par rapport à la direction où il regarde. « Recule » le fait aller en arrière sans se retourner.\n\nPour avancer ou reculer d'une case, le robot met 3 minutes. Pour un quart de tour, il met 1 minute. Il peut porter 6 colis à la fois, et sa batterie se recharge en 2 heures.\n\nCe matin, il part à 9 h 25 de la case du triangle, tourné vers le haut du plan, avec le **code A** : « avance de 4 cases, tourne à droite, avance de 3 cases, tourne à droite, avance d'une case, recule de 3 cases, tourne à gauche, avance de 2 cases ».",
+  "image": "figures/SX-Q001-01",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "Q001",
+      "statement": "Avec le code A, sur quelle case arrive le robot ? Écris sa lettre.",
+      "type": "texte",
+      "answer": {
+        "value": "L",
+        "accepted": [
+          "la case L",
+          "case L",
+          "la librairie",
+          "librairie",
+          "sur L",
+          "sur la case L"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le robot regarde vers le haut : il monte de 4 cases.",
+        "Il tourne à droite : il regarde vers la droite du plan et avance de 3 cases.",
+        "Il tourne encore à droite : il regarde vers le bas du plan et descend d'une case.",
+        "Il recule de 3 cases : il remonte de 3 cases sans se retourner, il regarde toujours vers le bas.",
+        "Il tourne à gauche. Quand il regarde vers le bas du plan, sa gauche est la droite du plan : il avance de 2 cases vers la droite et arrive sur la case **L**, la librairie.",
+        "Erreur à éviter : tourner à gauche du plan au dernier virage. Le robot regarde vers le bas : sa gauche est la droite du plan."
+      ],
+      "hint": "Tourne la feuille pour regarder dans le même sens que le robot à chaque virage."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B041",
+      "statement": "Combien de mètres le robot parcourt-il en suivant le code A ?",
+      "type": "numerique",
+      "answer": {
+        "value": 520,
+        "unit": "m",
+        "accepted": [
+          "520 m",
+          "520 mètres",
+          "520m"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On compte les cases où le robot entre en avançant ou en reculant : 4 + 3 + 1 + 3 + 2 = 13 cases. Les quarts de tour se font sur place.",
+        "Chaque case mesure 40 m : 13 × 40 = 13 × 4 × 10 = 52 × 10 = 520.",
+        "Le robot parcourt **520 m**."
+      ],
+      "hint": "Les cases où il entre en reculant comptent aussi."
+    },
+    {
+      "key": "q3",
+      "skill_id": "P014",
+      "statement": "À quelle heure le robot finit-il le code A ? Écris l'heure sous la forme 8 h 05.",
+      "type": "texte",
+      "answer": {
+        "value": "10 h 07",
+        "accepted": [
+          "10h07",
+          "10 h 7",
+          "10h7",
+          "10 h 07 min",
+          "10h07min",
+          "10:07",
+          "10 heures 7",
+          "10 heures 07",
+          "10 heures 7 minutes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le robot entre dans 13 cases : 13 × 3 = 39 minutes.",
+        "Il fait 3 quarts de tour : 3 × 1 = 3 minutes. En tout : 39 + 3 = 42 minutes.",
+        "9 h 25 + 35 minutes = 10 h ; il reste 42 − 35 = 7 minutes : il finit à **10 h 07**."
+      ],
+      "hint": "Compte d'abord la durée des cases, puis celle des quarts de tour."
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q001",
+      "statement": "Le robot part maintenant de la boulangerie B, tourné vers la gauche du plan. Il doit aller à la pharmacie P avec le code « avance de 3 cases, …, avance de 2 cases, tourne à droite, recule d'une case », où il manque une instruction. Laquelle ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Tourne à droite.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Tourne à gauche.",
+          "misconception": "Le robot regarde vers la gauche du plan : sa gauche est le bas. Il descendrait de 2 cases et arriverait sur F, le fleuriste."
+        },
+        {
+          "key": "c",
+          "text": "Avance d'une case.",
+          "misconception": "Le seul virage du code serait alors « tourne à droite », après 6 cases vers la gauche du plan : le robot arrive sur le bord gauche du plan, deux cases sous G."
+        },
+        {
+          "key": "d",
+          "text": "Recule d'une case.",
+          "misconception": "Le robot reviendrait d'une case en arrière, repartirait vers la gauche, puis tournerait vers le haut et reculerait : il descend d'une case et arrive trois cases sous P."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Avec « tourne à droite » : le robot avance de 3 cases vers la gauche du plan.",
+        "Quand il regarde vers la gauche du plan, sa droite est le haut du plan : il tourne et monte de 2 cases.",
+        "Il tourne à droite : il regarde vers la droite du plan. Il recule d'une case, donc va d'une case vers la gauche du plan, sans se retourner : il arrive sur **P**. La réponse est la **a**.",
+        "Erreur à éviter : tourner vers la droite du plan. Le robot regarde vers la gauche : sa droite est le haut."
+      ],
+      "hint": "Suis le code instruction par instruction sur le plan, en notant à chaque fois où regarde le robot."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, Cours moyen première année, Espace et géométrie, Le repérage dans l'espace, Objectifs d'apprentissage : « Comprendre, utiliser et produire une suite d'instructions qui décrivent un déplacement en utilisant un vocabulaire spatial précis »"
+}

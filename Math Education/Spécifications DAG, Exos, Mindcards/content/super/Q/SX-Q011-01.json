@@ -1,0 +1,157 @@
+{
+  "id": "SX-Q011-01",
+  "skill_id": "Q011",
+  "skill_ids": [
+    "Q011",
+    "E039",
+    "F064"
+  ],
+  "school_level": "3e",
+  "title": "Le tarif du cinéma",
+  "contexte": "Le cinéma de la ville propose deux formules pour l'année.\n\n**Tarif plein** : 8 € la séance.\n\n**Formule carte** : 18 € pour l'année, payés à l'achat de la carte, et 5 € par séance.\n\nLes films en 3D ont un supplément de 2 € avec les deux formules, mais Léo ne va voir que des films en 2D. Le cinéma compte 5 salles.\n\nLéo écrit un script (ci-contre) qui demande le nombre de séances prévues dans l'année, calcule le prix avec chaque formule et conseille la moins chère. À prix égal, il doit conseiller la carte, qui donne aussi des places pour les avant-premières.\n\nIl veut tester son script avant de le donner à ses amis, qui ne vont pas tous au cinéma aussi souvent que lui. Un test consiste à taper un nombre de séances, puis à comparer ce que fait le script avec un calcul fait à la main. Si un test montre une erreur, Léo cherche la ligne fausse et la corrige, puis il teste de nouveau, avec d'autres nombres de séances.\n\nLe cinéma est ouvert tous les jours de l'année, et une séance dure en moyenne deux heures.",
+  "image": "figures/SX-Q011-01",
+  "duree_estimee_min": 20,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E039",
+      "statement": "Pour 10 séances dans l'année, quel pourcentage du prix au tarif plein économise-t-on avec la formule carte ?",
+      "type": "numerique",
+      "answer": {
+        "value": 15,
+        "unit": "%",
+        "accepted": [
+          "15 %",
+          "15%",
+          "15 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Tarif plein : 10 × 8 = 80 €. Formule carte : 18 + 10 × 5 = 18 + 50 = 68 €.",
+        "Économie : 80 − 68 = 12 €.",
+        "Part du prix au tarif plein : $\\dfrac{12}{80} = \\dfrac{3}{20} = \\dfrac{15}{100}$, soit **15 %**.",
+        "Erreur à éviter : répondre 12 %. L'économie de 12 € se compare aux 80 € du tarif plein, pas à 100 €."
+      ],
+      "hint": "Calcule d'abord le prix avec chaque formule, puis l'économie."
+    },
+    {
+      "key": "q2",
+      "skill_id": "F064",
+      "statement": "L'an dernier, la mère de Léo a payé 78 € en tout avec la formule carte. Combien de séances a-t-elle vues ?",
+      "type": "numerique",
+      "answer": {
+        "value": 12,
+        "unit": "séances",
+        "accepted": [
+          "12 séances",
+          "douze",
+          "douze séances"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Avec la formule carte, on prend le nombre de séances, on le multiplie par 5, puis on ajoute 18 : on obtient 78.",
+        "On remonte le calcul avec les opérations inverses : 78 − 18 = 60, puis 60 ÷ 5 = 12.",
+        "Vérification : 18 + 12 × 5 = 18 + 60 = 78. Elle a vu **12** séances.",
+        "Erreur à éviter : diviser 78 par 5 sans retirer d'abord le prix de la carte."
+      ],
+      "hint": "Retire d'abord ce qui ne se paie qu'une fois."
+    },
+    {
+      "key": "q3",
+      "skill_id": "Q011",
+      "statement": "Léo teste son script en tapant 4. Quelle valeur prend la variable carte à la ligne 5 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 110
+      },
+      "points": 2,
+      "solution_steps": [
+        "La ligne 3 met n à 4.",
+        "À la ligne 5, le bloc intérieur se calcule d'abord : 18 + 4 = 22 ; puis 22 × 5 = 110.",
+        "La variable carte vaut **110**, alors qu'à la main, 4 séances avec la carte coûtent 18 + 5 × 4 = 38 € : le test montre une erreur.",
+        "Erreur à éviter : répondre 38, ce que le script devrait calculer. Tester, c'est exécuter ce qui est écrit."
+      ],
+      "hint": "Remplace n par 4 et calcule du bloc le plus intérieur vers l'extérieur."
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q011",
+      "statement": "Par quel bloc Léo doit-il remplacer la ligne 5 pour que la variable carte contienne le prix de la formule carte ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "mettre carte à ((n + 18) × 5)",
+          "misconception": "Changer l'ordre de l'addition ne change rien : le bloc ajoute toujours 18 avant de multiplier par 5, comme la ligne 5."
+        },
+        {
+          "key": "b",
+          "text": "mettre carte à ((18 × n) + 5)",
+          "misconception": "Ce bloc multiplie 18 par le nombre de séances : il fait payer la carte à chaque séance. Pour 4 séances, il donne 77 au lieu de 38."
+        },
+        {
+          "key": "c",
+          "text": "mettre carte à (18 + (n × 5))",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "mettre carte à (18 + (n × 8))",
+          "misconception": "Ce bloc compte 8 € par séance, le prix du tarif plein. Avec la carte, une séance coûte 5 €."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le prix de la formule carte est 18 € plus 5 € par séance : on multiplie n par 5, puis on ajoute 18.",
+        "La multiplication se fait en premier : elle doit être dans le bloc intérieur.",
+        "Le bloc c calcule d'abord n × 5, puis ajoute 18. Avec 4, il donne 20 + 18 = 38, comme le calcul à la main. Réponse **c**."
+      ],
+      "hint": "Teste chaque bloc avec 4 séances et compare au prix calculé à la main."
+    },
+    {
+      "key": "q5",
+      "skill_id": "Q011",
+      "statement": "Une fois la ligne 5 corrigée, le conseil n'est toujours pas juste quand les deux prix sont égaux. Quelle condition faut-il mettre à la ligne 6 pour que le conseil soit toujours juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "plein < carte",
+          "misconception": "Avec cette condition, le lutin dit « Carte » quand le tarif plein est le moins cher : le conseil est inversé."
+        },
+        {
+          "key": "b",
+          "text": "plein > carte ou plein = carte",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "plein > carte et plein = carte",
+          "misconception": "Les deux comparaisons ne sont jamais vraies en même temps : la condition est toujours fausse et le lutin dit toujours « Tarif plein »."
+        },
+        {
+          "key": "d",
+          "text": "plein = carte",
+          "misconception": "Avec cette condition, le lutin ne dit « Carte » que pour des prix égaux, même quand la carte est moins chère."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le lutin doit dire « Carte » quand la carte coûte moins cher et quand les deux prix sont égaux, c'est-à-dire quand plein est plus grand que carte ou égal à carte.",
+        "Avec « plein > carte » seul, deux prix égaux rendent la condition fausse : le lutin dit « Tarif plein ».",
+        "Il faut « plein > carte ou plein = carte ». Réponse **b**."
+      ],
+      "hint": "Teste la condition dans les trois cas : plein plus grand, plus petit, égal à carte."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, programme de 2020 commun aux trois classes, Thème E, Algorithmique et programmation, Compétences associées : « Écrire, mettre au point (tester, corriger) et exécuter un programme en réponse à un problème donné. »"
+}

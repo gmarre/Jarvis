@@ -1,0 +1,99 @@
+{
+ "type": "scratch",
+ "params": {
+  "scripts": [
+   {
+    "titre": "Bloc panneau",
+    "blocs": [
+     {
+      "cat": "mes_blocs",
+      "texte": "définir panneau (L) (h)"
+     },
+     {
+      "cat": "controle",
+      "texte": "répéter (2) fois",
+      "corps": [
+       {
+        "cat": "mouvement",
+        "texte": "avancer de (L) pas"
+       },
+       {
+        "cat": "mouvement",
+        "texte": "tourner ↺ de (90) degrés"
+       },
+       {
+        "cat": "mouvement",
+        "texte": "avancer de (h) pas"
+       },
+       {
+        "cat": "mouvement",
+        "texte": "tourner ↺ de (90) degrés"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "titre": "Programme principal",
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "mouvement",
+      "texte": "aller à x: (-170) y: (-80)"
+     },
+     {
+      "cat": "mouvement",
+      "texte": "s'orienter à (90)"
+     },
+     {
+      "cat": "stylo",
+      "texte": "stylo en position d'écriture"
+     },
+     {
+      "cat": "mes_blocs",
+      "texte": "panneau (60) (50)"
+     },
+     {
+      "cat": "stylo",
+      "texte": "relever le stylo"
+     },
+     {
+      "cat": "mouvement",
+      "texte": "ajouter (100) à x"
+     },
+     {
+      "cat": "mouvement",
+      "texte": "ajouter (25) à y"
+     },
+     {
+      "cat": "stylo",
+      "texte": "stylo en position d'écriture"
+     },
+     {
+      "cat": "mes_blocs",
+      "texte": "panneau (50) (60)"
+     },
+     {
+      "cat": "stylo",
+      "texte": "relever le stylo"
+     },
+     {
+      "cat": "mouvement",
+      "texte": "ajouter (85) à x"
+     },
+     {
+      "cat": "stylo",
+      "texte": "stylo en position d'écriture"
+     },
+     {
+      "cat": "mes_blocs",
+      "texte": "panneau () ()"
+     }
+    ]
+   }
+  ]
+ }
+}

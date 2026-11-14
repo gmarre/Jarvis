@@ -1,0 +1,42 @@
+{
+ "type": "scratch",
+ "params": {
+  "numeros": true,
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [hauteur v] à (250)"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [rebonds v] à (0)"
+     },
+     {
+      "cat": "controle",
+      "texte": "répéter jusqu'à ce que <(hauteur) < (35)>",
+      "corps": [
+       {
+        "cat": "variables",
+        "texte": "mettre [hauteur v] à ((hauteur) * (0.6))"
+       },
+       {
+        "cat": "variables",
+        "texte": "ajouter (1) à [rebonds v]"
+       }
+      ]
+     },
+     {
+      "cat": "apparence",
+      "texte": "dire (rebonds)"
+     }
+    ]
+   }
+  ]
+ }
+}

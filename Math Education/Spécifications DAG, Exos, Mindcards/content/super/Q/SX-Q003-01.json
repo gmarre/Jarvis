@@ -1,0 +1,105 @@
+{
+  "id": "SX-Q003-01",
+  "skill_id": "Q003",
+  "skill_ids": [
+    "Q003",
+    "F070",
+    "P018"
+  ],
+  "school_level": "6e",
+  "title": "La frise de fenêtres",
+  "contexte": "Pour illustrer le journal du collège, Inès dessine avec Scratch la façade d'un immeuble : une rangée de fenêtres carrées, toutes de la même taille. Dans le journal, 10 pas du lutin font 1 cm.\n\nLe lutin exécute le script ci-contre. ↻ fait tourner le lutin à droite (sens des aiguilles d'une montre), ↺ à gauche ; il tourne sur place. Stylo relevé, il se déplace sans tracer.\n\nLe dessin des fenêtres commence au point de départ du lutin. Il doit tenir dans la largeur utile de la page du journal, qui mesure 22 cm. Le journal est imprimé en 400 exemplaires et paraît chaque mois.",
+  "image": "figures/SX-Q003-01",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "Q003",
+      "statement": "À la fin du script, à combien de pas à droite de son point de départ se trouve le lutin ?",
+      "type": "numerique",
+      "answer": {
+        "value": 200,
+        "unit": "pas",
+        "accepted": [
+          "200 pas"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Dans un tour de boucle, le lutin trace un carré et revient à son coin de départ, de nouveau tourné vers la droite : les quatre virages de 90 degrés font un tour complet.",
+        "Puis, stylo relevé, il avance de 50 pas vers la droite.",
+        "Chaque tour le déplace donc de 50 pas vers la droite : 4 × 50 = **200** pas.",
+        "Erreur à éviter : oublier le déplacement du dernier tour, fait après la dernière fenêtre, et répondre 150."
+      ],
+      "hint": "Où est le lutin, et vers où regarde-t-il, à la fin d'un tour de boucle ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "F070",
+      "statement": "Le coin en bas à gauche de la 1re fenêtre est au point de départ, celui de la 2e est 50 pas à sa droite, et ainsi de suite. Si Inès écrit un nombre plus grand dans « répéter », à combien de pas du point de départ commencera la 15e fenêtre ?",
+      "type": "numerique",
+      "answer": {
+        "value": 700,
+        "unit": "pas",
+        "accepted": [
+          "700 pas"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les coins sont à 0 pas, 50 pas, 100 pas… : on ajoute 50 pas d'une fenêtre à la suivante.",
+        "De la 1re à la 15e fenêtre, on fait 14 pas de 50 : 14 × 50 = **700** pas.",
+        "Erreur à éviter : compter 15 × 50 = 750. La 1re fenêtre commence à 0 pas."
+      ],
+      "hint": "Écris la suite des positions des coins pour les premières fenêtres."
+    },
+    {
+      "key": "q3",
+      "skill_id": "P018",
+      "statement": "Dans le journal, quelle est l'aire totale des fenêtres dessinées par ce script, en cm² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 16,
+        "unit": "cm²",
+        "accepted": [
+          "16 cm²",
+          "16 cm2",
+          "16 centimètres carrés"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une fenêtre est un carré de 20 pas de côté : 2 cm dans le journal.",
+        "Aire d'une fenêtre : 2 × 2 = 4 cm².",
+        "La boucle trace 4 fenêtres : 4 × 4 = **16 cm²**."
+      ],
+      "hint": "Commence par le côté d'une fenêtre, en centimètres."
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q003",
+      "statement": "Inès garde des fenêtres de 20 pas et les 50 pas entre deux coins. Quel est le plus grand nombre qu'elle peut écrire dans « répéter » pour que le dessin des fenêtres tienne dans la largeur utile de la page ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5,
+        "accepted": [
+          "5 fois",
+          "cinq",
+          "5 fenêtres",
+          "cinq fois"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "La largeur utile mesure 22 cm, soit 220 pas.",
+        "Avec n tours, la dernière fenêtre commence à (n − 1) × 50 pas et finit 20 pas plus loin.",
+        "Pour 5 tours : 4 × 50 + 20 = 200 + 20 = 220 pas, le dessin tient tout juste.",
+        "Pour 6 tours : 5 × 50 + 20 = 270 pas, il dépasse. Le plus grand nombre est **5**.",
+        "Erreur à éviter : diviser 220 par 50 et garder 4. Après la dernière fenêtre, le déplacement de 50 pas se fait stylo relevé : il ne dessine rien."
+      ],
+      "hint": "Calcule la largeur du dessin pour le nombre de tours du script, puis pour un tour de plus, et ainsi de suite."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Répéter à la main une séquence d'instructions pour accomplir une tâche imposée »"
+}

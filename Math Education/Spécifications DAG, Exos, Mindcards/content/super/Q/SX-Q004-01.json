@@ -1,0 +1,102 @@
+{
+  "id": "SX-Q004-01",
+  "skill_id": "Q004",
+  "skill_ids": [
+    "Q004",
+    "E031",
+    "P015"
+  ],
+  "school_level": "5e",
+  "title": "Le stand de citronnade",
+  "contexte": "Pour la brocante du quartier, Nour tient un stand de citronnade. Sa recette : 6 citrons et 160 g de sucre pour 10 verres, et 15 cl d'eau dans chaque verre.\n\nElle programme un lutin qui l'aide à préparer le stand (script ci-contre). Le lutin doit d'abord dire la masse de sucre, en grammes, puis le volume d'eau, en centilitres, pour le nombre de verres tapé. Ensuite, pour le prix d'un verre tapé en euros, il doit dire la somme gagnée si tous ces verres sont vendus.\n\nDans Scratch, on tape un nombre décimal avec un point (1.5 pour 1,5), et le lutin l'écrit de la même façon. Les verres du stand contiennent 25 cl, et le stand ouvre à 9 h.",
+  "image": "figures/SX-Q004-01",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E031",
+      "statement": "Nour a un paquet de 1 kg de sucre. Les citrons et l'eau ne manquent pas. Combien de verres de citronnade peut-elle préparer au plus avec sa recette ?",
+      "type": "numerique",
+      "answer": {
+        "value": 62,
+        "unit": "verres",
+        "accepted": [
+          "62 verres",
+          "soixante-deux"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La recette demande 160 g de sucre pour 10 verres, donc 16 g pour un verre.",
+        "1 kg = 1 000 g. 62 × 16 = 992 g : le sucre suffit pour 62 verres.",
+        "63 × 16 = 1 008 g, plus que 1 000 g : il n'y en a pas assez pour 63 verres. Nour peut en préparer **62** au plus.",
+        "Erreur à éviter : arrondir 1 000 ÷ 16 = 62,5 à 63. Il faut assez de sucre pour chaque verre."
+      ],
+      "hint": "Cherche la masse de sucre pour un seul verre."
+    },
+    {
+      "key": "q2",
+      "skill_id": "Q004",
+      "statement": "On tape 14 à la première question. Quel est le deuxième nombre que dit le lutin ?",
+      "type": "numerique",
+      "answer": {
+        "value": 210
+      },
+      "points": 2,
+      "solution_steps": [
+        "La réponse tapée, 14, est rangée dans « réponse ».",
+        "La ligne 3 dit 14 × 16 = 224 pendant 2 secondes.",
+        "La ligne 4 repart de « réponse », qui vaut toujours 14 : elle dit 14 × 15 = **210**.",
+        "Erreur à éviter : enchaîner les calculs, 224 × 15 = 3 360. Le bloc « dire » ne change pas « réponse »."
+      ],
+      "hint": "Que contient « réponse » au moment de la ligne 4 ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "P015",
+      "statement": "Avec sa recette, combien de litres d'eau faut-il pour 20 verres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "unit": "L",
+        "accepted": [
+          "3 L",
+          "3 litres",
+          "3 l",
+          "3L"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Il faut 15 cl d'eau dans chaque verre : 20 × 15 = 300 cl.",
+        "1 L = 100 cl, donc 300 cl = 3 L.",
+        "Il faut **3 L** d'eau.",
+        "Erreur à éviter : diviser par 1 000 comme pour passer des grammes aux kilogrammes, et trouver 0,3 L. Un litre fait 100 centilitres."
+      ],
+      "hint": "Combien de centilitres font 1 litre ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q004",
+      "statement": "Nour tape 30 à la première question, puis 1.5 à la seconde. Quel nombre le lutin dit-il à la ligne 6 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2.25,
+        "accepted": [
+          "2,25",
+          "2.25"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "À la ligne 5, la nouvelle réponse, 1.5, remplace 30 dans « réponse ».",
+        "La ligne 6 calcule donc « réponse × réponse » avec 1,5 dans les deux cases : 1,5 × 1,5 = 2,25.",
+        "Le lutin dit **2.25**, et non 45 € comme le voulait Nour : le nombre de verres est perdu.",
+        "Erreur à éviter : croire que « réponse » garde chaque nombre tapé. Elle ne garde que le dernier."
+      ],
+      "hint": "Après la ligne 5, quel nombre contient « réponse » ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Identifier les entrées et sorties d'un programme. »"
+}

@@ -1,0 +1,109 @@
+{
+  "id": "SX-Q008-01",
+  "skill_id": "Q008",
+  "skill_ids": [
+    "Q008",
+    "P024",
+    "D006"
+  ],
+  "school_level": "4e",
+  "title": "Les cadres du menuisier",
+  "contexte": "Un menuisier fabrique 5 cadres carrés pour une exposition de photos. Le plus petit mesure 20 cm de côté, et chaque cadre a 10 cm de côté de plus que le précédent. Il fait le tour de chaque cadre avec une baguette de bois.\n\nPour savoir quelle longueur de baguette acheter, il écrit le script ci-contre : il veut que la variable côté donne le côté d'un cadre, en cm, et que la variable total donne la longueur de baguette, en cm.\n\nLa baguette coûte 3,40 € le mètre. Les cadres seront livrés dans 3 jours, et les photos sont imprimées sur du papier mat.",
+  "image": "figures/SX-Q008-01",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "Q008",
+      "statement": "Quelle est la valeur de la variable côté à la fin du script ?",
+      "type": "numerique",
+      "answer": {
+        "value": 70,
+        "accepted": [
+          "70 cm",
+          "soixante-dix"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "côté part de 20. La ligne 5 lui ajoute 10 à chaque tour de boucle, et la boucle fait 5 tours.",
+        "côté vaut 30, 40, 50, 60, puis 70 à la fin du 5e tour.",
+        "À la fin du script, côté vaut **70**.",
+        "Erreur à éviter : répondre 60, le côté du plus grand cadre. La boucle ajoute 10 cinq fois de suite à 20."
+      ],
+      "hint": "Remplis un tableau de suivi : une ligne par tour de boucle."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P024",
+      "statement": "Quelle est l'aire de la surface délimitée par le plus grand des 5 cadres, en cm² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3600,
+        "unit": "cm²",
+        "accepted": [
+          "3 600 cm²",
+          "3600 cm²",
+          "3600 cm2",
+          "3 600"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les côtés des cadres sont 20, 30, 40, 50 et 60 cm : le plus grand mesure 60 cm.",
+        "Aire d'un carré : côté × côté = 60 × 60 = **3 600 cm²**."
+      ],
+      "hint": "Écris d'abord le côté de chacun des 5 cadres."
+    },
+    {
+      "key": "q3",
+      "skill_id": "D006",
+      "statement": "Combien coûte la baguette nécessaire au plus petit cadre ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2.72,
+        "unit": "€",
+        "accepted": [
+          "2,72 €",
+          "2,72",
+          "2,72 euros",
+          "2.72 €",
+          "2€72",
+          "2 € 72"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le plus petit cadre a 4 côtés de 20 cm : 4 × 20 = 80 cm de baguette, soit 0,8 m.",
+        "0,8 × 3,40 = 2,72.",
+        "La baguette coûte **2,72 €**."
+      ],
+      "hint": "Convertis la longueur en mètres avant de multiplier par le prix d'un mètre."
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q008",
+      "statement": "Quel nombre dit le lutin à la fin du script ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1000,
+        "accepted": [
+          "1 000",
+          "1000 cm",
+          "1 000 cm"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "total part de 0. À chaque tour, la ligne 5 augmente d'abord côté de 10, puis la ligne 6 ajoute à total 4 fois la nouvelle valeur de côté.",
+        "1er tour : côté = 30, total = 120. 2e : côté = 40, total = 280. 3e : côté = 50, total = 480.",
+        "4e : côté = 60, total = 720. 5e : côté = 70, total = 1 000.",
+        "Le lutin dit **1000**. Ce n'est pas la longueur de baguette voulue, 800 cm : le script augmente côté avant de s'en servir, il compte des cadres de 30 à 70 cm.",
+        "Erreur à éviter : répondre 800, la longueur dont le menuisier a besoin. Le lutin exécute les lignes dans l'ordre où elles sont écrites."
+      ],
+      "hint": "Note, tour par tour, la valeur de côté au moment de la ligne 6."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Manipuler une variable. »"
+}

@@ -1,0 +1,147 @@
+{
+  "id": "SX-Q002-01",
+  "skill_id": "Q002",
+  "skill_ids": [
+    "Q002",
+    "D014",
+    "P018"
+  ],
+  "school_level": "6e",
+  "title": "Le plan du potager",
+  "contexte": "La classe de Noé dessine avec Scratch le plan du potager de l'école. Sur l'écran, un pas du lutin représente 5 cm dans le jardin.\n\nLe lutin part du coin en bas à gauche du potager et exécute le script ci-contre, de haut en bas. ↻ fait tourner le lutin à droite (sens des aiguilles d'une montre), ↺ à gauche ; il tourne sur place. Le stylo est en position d'écriture : chaque « avancer » trace un côté du contour, et le contour se ferme à la fin du script.\n\nLe potager est longé par une allée de 0,8 m de large, et la classe compte 27 élèves. Noé veut y planter des tomates et des radis.",
+  "image": "figures/SX-Q002-01",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "Q002",
+      "statement": "Juste après la ligne 9, vers où regarde le lutin ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Vers la droite.",
+          "misconception": "C'est la droite de l'écran. ↻ tourne vers la droite du lutin, qui regarde alors vers la gauche : sa droite est le haut."
+        },
+        {
+          "key": "b",
+          "text": "Vers le haut.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Vers le bas.",
+          "misconception": "C'est ce que ferait un virage à gauche. ↻ tourne le lutin à sa droite : regardant vers la gauche, il se tourne vers le haut."
+        },
+        {
+          "key": "d",
+          "text": "Vers la gauche.",
+          "misconception": "C'est la direction du lutin avant la ligne 9 : un bloc « tourner » le fait bien tourner, d'un quart de tour."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "« s'orienter à (90) » le tourne vers la droite. Après la ligne 5 (↺, à gauche), il regarde vers le haut.",
+        "Après la ligne 7 (↺, à gauche), il regarde vers la gauche.",
+        "La ligne 9 le fait tourner à sa droite : quand il regarde vers la gauche, sa droite est le haut. Il regarde vers le **haut**. La réponse est la **b**."
+      ],
+      "hint": "Note après chaque bloc « tourner » vers où regarde le lutin."
+    },
+    {
+      "key": "q2",
+      "skill_id": "D014",
+      "statement": "Noé veut aussi dessiner l'allée sur le plan, à la même échelle. De combien de pas le lutin doit-il avancer pour tracer sa largeur ?",
+      "type": "numerique",
+      "answer": {
+        "value": 16,
+        "unit": "pas",
+        "accepted": [
+          "16 pas",
+          "seize"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1 m = 100 cm, donc 0,8 m = 80 cm.",
+        "Un pas représente 5 cm : 80 ÷ 5 = 16.",
+        "Le lutin doit avancer de **16** pas.",
+        "Erreur à éviter : avancer de 80 pas, comme si un pas valait 1 cm."
+      ],
+      "hint": "Écris d'abord la largeur de l'allée en centimètres."
+    },
+    {
+      "key": "q3",
+      "skill_id": "P018",
+      "statement": "Quelle est l'aire réelle du potager, en m² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 18,
+        "unit": "m²",
+        "accepted": [
+          "18 m²",
+          "18 m2",
+          "18 mètres carrés",
+          "18m²"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Un pas représente 5 cm : 20 pas représentent 20 × 5 = 100 cm, soit 1 m. On quadrille le potager en carrés de 1 m de côté (20 pas sur 20 pas), d'aire 1 m² chacun.",
+        "En bas, le potager a 120 pas de long et 40 pas de haut : 2 rangées de 6 carrés, soit 12 carrés.",
+        "Au-dessus, à gauche, il a 40 pas de large et 60 pas de haut : 3 rangées de 2 carrés, soit 6 carrés.",
+        "En tout : 12 + 6 = 18 carrés de 1 m². L'aire du potager est **18 m²**.",
+        "Erreur à éviter : multiplier la plus grande longueur par la plus grande hauteur, 6 × 5 = 30 m², comme si le potager était un rectangle."
+      ],
+      "hint": "Combien de pas fait 1 m ? Quadrille le contour en carrés de 1 m de côté."
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q002",
+      "statement": "Paul a recopié ce script en changeant le sens d'un seul virage : une flèche ↻ à la place d'une flèche ↺, ou l'inverse. Son lutin finit 240 pas à droite et 80 pas au-dessus de son point de départ. Quelle ligne Paul a-t-il changée ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La ligne 5.",
+          "misconception": "Avec ↻ à la ligne 5, le lutin descendrait au lieu de monter : il finirait 240 pas à droite, à la hauteur de son point de départ."
+        },
+        {
+          "key": "b",
+          "text": "La ligne 7.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "La ligne 9.",
+          "misconception": "Avec ↺ à la ligne 9, le lutin descendrait de 60 pas : il finirait 80 pas à droite et 80 pas au-dessus du départ, pas 240."
+        },
+        {
+          "key": "d",
+          "text": "La ligne 11.",
+          "misconception": "Avec ↻ à la ligne 11, le lutin finirait 80 pas à droite et 200 pas au-dessus du départ."
+        },
+        {
+          "key": "e",
+          "text": "La ligne 13.",
+          "misconception": "Avec ↻ à la ligne 13, le lutin monterait au lieu de descendre : il finirait 200 pas au-dessus de son point de départ, sans s'être déplacé vers la droite."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "On garde le script juste et on change un seul virage, ligne par ligne, en suivant le lutin.",
+        "Ligne 7 en ↻ : après 120 pas vers la droite et 40 pas vers le haut, le lutin tourne à sa droite et regarde vers la droite. Il avance de 80 pas : il est 200 pas à droite, 40 pas au-dessus.",
+        "Ligne 9 (↻) : il regarde vers le bas et descend de 60 pas ; ligne 11 (↺) : il regarde vers la droite et avance de 40 pas ; ligne 13 (↺) : il regarde vers le haut et monte de 100 pas.",
+        "Il finit 120 + 80 + 40 = 240 pas à droite et 40 − 60 + 100 = 80 pas au-dessus du départ : c'est la **ligne 7**, réponse **b**."
+      ],
+      "hint": "Pour chaque proposition, suis le lutin bloc par bloc avec le virage changé."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 3, classe de 6e, Initiation à la pensée informatique, Objectifs d'apprentissage : « Produire et exécuter une séquence d'instructions »"
+}

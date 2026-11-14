@@ -1,0 +1,48 @@
+{
+ "type": "scratch",
+ "params": {
+  "numeros": true,
+  "scripts": [
+   {
+    "blocs": [
+     {
+      "cat": "evenement",
+      "texte": "quand [drapeau] est cliqué"
+     },
+     {
+      "cat": "capteurs",
+      "texte": "demander [Nombre de séances ?] et attendre"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [n v] à (réponse)"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [plein v] à ((n) * (8))"
+     },
+     {
+      "cat": "variables",
+      "texte": "mettre [carte v] à (((18) + (n)) * (5))"
+     },
+     {
+      "cat": "controle",
+      "texte": "si <(plein) > (carte)> alors",
+      "corps": [
+       {
+        "cat": "apparence",
+        "texte": "dire [Carte]"
+       }
+      ],
+      "sinon": [
+       {
+        "cat": "apparence",
+        "texte": "dire [Tarif plein]"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

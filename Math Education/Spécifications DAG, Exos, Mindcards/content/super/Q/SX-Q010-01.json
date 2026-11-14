@@ -1,0 +1,105 @@
+{
+  "id": "SX-Q010-01",
+  "skill_id": "Q010",
+  "skill_ids": [
+    "Q010",
+    "A020",
+    "G058"
+  ],
+  "school_level": "3e",
+  "title": "Les panneaux de l'exposition",
+  "contexte": "Pour l'exposition du foyer, Malik dessine avec Scratch les panneaux d'affichage du mur, vus de face. Un point de la scène est repéré par ses coordonnées (abscisse ; ordonnée), en pas.\n\nLe bloc « panneau » est défini une fois, puis appelé trois fois par le programme principal (ci-contre). À chaque appel, L prend la première valeur écrite et h la seconde. ↻ fait tourner le lutin à droite (sens des aiguilles d'une montre), ↺ à gauche ; il tourne sur place. Le troisième appel n'est pas encore complet.\n\nL'exposition dure deux semaines, et chaque panneau a coûté 35 €.",
+  "image": "figures/SX-Q010-01",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A020",
+      "statement": "Quelles sont les coordonnées du coin en haut à droite du panneau tracé par le 1er appel ? Écris-les sous la forme (x ; y).",
+      "type": "texte",
+      "answer": {
+        "value": "(−110 ; −30)",
+        "accepted": [
+          "(-110 ; -30)",
+          "(-110;-30)",
+          "(−110;−30)",
+          "-110 ; -30",
+          "(-110, -30)",
+          "(−110 , −30)",
+          "( -110 ; -30 )"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le 1er appel commence au point (−170 ; −80), le lutin tourné vers la droite.",
+        "Le panneau a L = 60 pas de large, vers la droite, et h = 50 pas de haut, vers le haut.",
+        "Coin en haut à droite : abscisse −170 + 60 = −110, ordonnée −80 + 50 = −30, soit **(−110 ; −30)**."
+      ],
+      "hint": "Dessine le 1er panneau à partir de son coin de départ."
+    },
+    {
+      "key": "q2",
+      "skill_id": "G058",
+      "statement": "Vrai ou faux : le panneau tracé par le 2e appel est l'image du panneau tracé par le 1er appel par une translation.",
+      "type": "vrai_faux",
+      "answer": {
+        "value": false
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une translation fait glisser une figure sans la tourner : l'image d'un rectangle a la même largeur et la même hauteur.",
+        "Le 1er panneau a 60 pas de large et 50 pas de haut. Au 2e appel, L vaut 50 et h vaut 60 : le panneau a 50 pas de large et 60 pas de haut.",
+        "Il n'a pas la même largeur : ce n'est pas l'image du premier panneau par une translation. L'affirmation est **fausse**."
+      ],
+      "hint": "Compare la largeur et la hauteur des deux panneaux."
+    },
+    {
+      "key": "q3",
+      "skill_id": "Q010",
+      "statement": "Quelles sont les coordonnées du lutin à la fin du programme principal, quelles que soient les valeurs du 3e appel ? Écris-les sous la forme (x ; y).",
+      "type": "texte",
+      "answer": {
+        "value": "(15 ; −55)",
+        "accepted": [
+          "(15 ; -55)",
+          "(15;-55)",
+          "(15;−55)",
+          "15 ; -55",
+          "(15, -55)",
+          "( 15 ; -55 )"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Dans la définition, la boucle fait 2 tours de « avancer, tourner d'un quart de tour, avancer, tourner » : 4 quarts de tour, le lutin revient à son coin de départ, tourné vers la droite.",
+        "Chaque appel laisse donc le lutin là où il a commencé. Seuls les blocs « ajouter » le déplacent.",
+        "Abscisse : −170 + 100 + 85 = 15. Ordonnée : −80 + 25 = −55. Le lutin finit en **(15 ; −55)**.",
+        "Erreur à éviter : croire que le lutin finit au coin opposé du dernier panneau."
+      ],
+      "hint": "Où est le lutin à la fin d'un appel du bloc « panneau » ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q010",
+      "statement": "Malik veut que le 3e appel trace un carré de même périmètre que le panneau du 1er appel. Quel nombre doit-il écrire dans chacune des deux cases du 3e appel ?",
+      "type": "numerique",
+      "answer": {
+        "value": 55,
+        "accepted": [
+          "55 pas",
+          "cinquante-cinq"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le panneau du 1er appel a pour périmètre 2 × (60 + 50) = 220 pas.",
+        "Un carré a 4 côtés égaux : 220 ÷ 4 = 55 pas.",
+        "Le carré a la même largeur et la même hauteur : L et h valent tous les deux 55. Il faut écrire **55** dans chaque case.",
+        "Erreur à éviter : écrire 110, la somme L + h, qui n'est que la moitié du périmètre."
+      ],
+      "hint": "Calcule d'abord le périmètre du 1er panneau."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Structurer des programmes. »"
+}

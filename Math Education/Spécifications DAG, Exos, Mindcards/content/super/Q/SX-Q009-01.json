@@ -1,0 +1,121 @@
+{
+  "id": "SX-Q009-01",
+  "skill_id": "Q009",
+  "skill_ids": [
+    "Q009",
+    "E039",
+    "C035"
+  ],
+  "school_level": "3e",
+  "title": "Les rebonds de la balle",
+  "contexte": "En sciences, Yanis lâche une balle d'une hauteur de 250 cm. À chaque rebond, elle remonte aux trois cinquièmes de la hauteur qu'elle avait atteinte juste avant.\n\nIl simule les rebonds avec le script ci-contre : la variable hauteur donne, en cm, la hauteur atteinte, et la variable rebonds compte les rebonds. « Répéter jusqu'à ce que » teste sa condition avant chaque tour, le premier compris, et s'arrête dès qu'elle est vraie. Scratch écrit les nombres décimaux avec un point.\n\nLa balle pèse 58 g, et Yanis la filme à 60 images par seconde.",
+  "image": "figures/SX-Q009-01",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E039",
+      "statement": "Quel pourcentage de sa hauteur la balle perd-elle à chaque rebond ?",
+      "type": "numerique",
+      "answer": {
+        "value": 40,
+        "unit": "%",
+        "accepted": [
+          "40 %",
+          "40%",
+          "40 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La balle remonte aux trois cinquièmes de sa hauteur : $\\dfrac{3}{5} = \\dfrac{60}{100}$, soit 60 %.",
+        "Elle perd donc 100 % − 60 % = **40 %** de sa hauteur à chaque rebond."
+      ],
+      "hint": "Écris trois cinquièmes sous la forme d'un pourcentage."
+    },
+    {
+      "key": "q2",
+      "skill_id": "C035",
+      "statement": "À quelle hauteur la balle remonte-t-elle après le 2e rebond ?",
+      "type": "numerique",
+      "answer": {
+        "value": 90,
+        "unit": "cm",
+        "accepted": [
+          "90 cm",
+          "90 centimètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Après le 1er rebond : $\\dfrac{3}{5}$ de 250 cm, soit 250 ÷ 5 × 3 = 150 cm.",
+        "Après le 2e rebond : $\\dfrac{3}{5}$ de 150 cm, soit 150 ÷ 5 × 3 = **90 cm**."
+      ],
+      "hint": "Prends les trois cinquièmes une fois, puis une deuxième fois."
+    },
+    {
+      "key": "q3",
+      "skill_id": "Q009",
+      "statement": "Quelle est la valeur de la variable hauteur quand la boucle s'arrête ?",
+      "type": "numerique",
+      "answer": {
+        "value": 32.4,
+        "accepted": [
+          "32,4",
+          "32.4",
+          "32,4 cm",
+          "32,40"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On teste la condition avant chaque tour : 250 < 35 est fausse, la boucle tourne.",
+        "hauteur vaut ensuite 150, 90, puis 54 : à chaque test, hauteur < 35 est fausse.",
+        "Au tour suivant, hauteur = 54 × 0,6 = 32,4. Le test 32,4 < 35 est vrai : la boucle s'arrête.",
+        "hauteur vaut **32.4**.",
+        "Erreur à éviter : s'arrêter à 54. La boucle tourne tant que la condition est fausse, et 54 n'est pas plus petit que 35."
+      ],
+      "hint": "Écris la valeur de hauteur à chaque test de la condition."
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q009",
+      "statement": "Yanis remplace la condition de la ligne 4 par « hauteur < 35 ou rebonds = 3 ». Que se passe-t-il ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La boucle ne fait aucun tour et le lutin dit 0.",
+          "misconception": "C'est la lecture de « répéter jusqu'à ce que » comme « tant que » : la condition est fausse au départ, donc la boucle tourne."
+        },
+        {
+          "key": "b",
+          "text": "Le lutin dit 3.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Le lutin dit 4.",
+          "misconception": "C'est ce que dit le script de départ. Avec « ou », la boucle s'arrête dès que rebonds vaut 3, avant que hauteur passe sous 35."
+        },
+        {
+          "key": "d",
+          "text": "La boucle ne s'arrête jamais.",
+          "misconception": "Ce serait le cas avec « et » : quand rebonds vaut 3, hauteur vaut 54, et elle ne passe sous 35 que quand rebonds vaut 4. Avec « ou », une seule comparaison vraie suffit."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "La boucle s'arrête dès que l'une des deux comparaisons est vraie.",
+        "Tests : (250 ; 0), (150 ; 1), (90 ; 2) : les deux comparaisons sont fausses, la boucle tourne.",
+        "Au test suivant, hauteur vaut 54 et rebonds vaut 3 : « rebonds = 3 » est vraie, donc la condition avec « ou » aussi. La boucle s'arrête et le lutin dit 3. Réponse **b**."
+      ],
+      "hint": "Note les valeurs de hauteur et de rebonds à chaque test de la condition."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 3e, La pensée informatique, Objectifs d'apprentissage : « Utiliser une boucle conditionnelle. »"
+}

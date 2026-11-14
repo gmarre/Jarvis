@@ -1,0 +1,122 @@
+{
+  "id": "SX-Q007-01",
+  "skill_id": "Q007",
+  "skill_ids": [
+    "Q007",
+    "E033",
+    "B045"
+  ],
+  "school_level": "4e",
+  "title": "Le congélateur de la cantine",
+  "contexte": "Le congélateur de la cantine doit rester à −18 °C ou plus froid. Chaque matin à 7 h, le cuisinier relève sa température et la tape dans le programme ci-contre, qui l'aide à surveiller la limite.\n\nRelevés de la semaine :\n\nlundi, −21 °C ; mardi, −19,5 °C ; mercredi, −22 °C ; jeudi, −18 °C ; vendredi, −13 °C.\n\nDans Scratch, on tape un nombre décimal avec un point (−19.5). Le congélateur contient 45 kg de légumes et il a été réparé l'an dernier.",
+  "image": "figures/SX-Q007-01",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E033",
+      "statement": "Quel pourcentage des cinq relevés de la semaine est plus froid que −18 °C ?",
+      "type": "numerique",
+      "answer": {
+        "value": 60,
+        "unit": "%",
+        "accepted": [
+          "60 %",
+          "60%",
+          "60 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Plus froid que −18 °C, c'est plus petit que −18 : −21, −19,5 et −22. Jeudi, −18 °C n'est pas plus froid que −18 °C.",
+        "3 relevés sur 5 : $\\dfrac{3}{5} = \\dfrac{60}{100}$.",
+        "Cela fait **60 %** des relevés."
+      ],
+      "hint": "Range d'abord les relevés du plus froid au plus chaud."
+    },
+    {
+      "key": "q2",
+      "skill_id": "Q007",
+      "statement": "Mardi, le cuisinier tape −19.5. Quel nombre dit le lutin ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1.5,
+        "accepted": [
+          "1,5",
+          "1.5",
+          "1,50"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La condition de la ligne 3 est −19,5 > −18. Elle est fausse : −19,5 est plus petit que −18.",
+        "Le lutin exécute seulement la partie « sinon », la ligne 5 : −18 − (−19,5) = −18 + 19,5 = 1,5.",
+        "Il dit **1.5** : la température est 1,5 degré sous la limite.",
+        "Erreur à éviter : croire que −19,5 est plus grand que −18 parce que 19,5 est plus grand que 18."
+      ],
+      "hint": "La condition de la ligne 3 est-elle vraie ou fausse pour −19,5 ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "B045",
+      "statement": "De combien de degrés le relevé de vendredi est-il plus chaud que celui de mercredi ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9,
+        "unit": "°C",
+        "accepted": [
+          "9 °C",
+          "9 degrés",
+          "9°C",
+          "9 °"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On calcule l'écart : −13 − (−22) = −13 + 22 = 9.",
+        "Le relevé de vendredi est plus chaud de **9 °C**."
+      ],
+      "hint": "Soustraire −22, c'est ajouter son opposé."
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q007",
+      "statement": "Samedi, le lutin a dit 2.5. Quelle température le cuisinier a-t-il pu taper ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "−15,5 °C seulement.",
+          "misconception": "C'est la température trouvée avec la partie « alors ». La partie « sinon » peut aussi dire 2.5 : pour −20,5 °C, elle calcule −18 − (−20,5) = 2,5."
+        },
+        {
+          "key": "b",
+          "text": "−20,5 °C seulement.",
+          "misconception": "C'est la température trouvée avec la partie « sinon ». La partie « alors » peut aussi dire 2.5 : pour −15,5 °C, elle calcule −15,5 + 18 = 2,5."
+        },
+        {
+          "key": "c",
+          "text": "−15,5 °C ou −20,5 °C.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "−20,5 °C ou 15,5 °C.",
+          "misconception": "Pour 15,5, la condition est vraie et le lutin dirait 15,5 + 18 = 33,5. Dans la partie « alors », réponse + 18 = 2,5 donne réponse = −15,5 : une erreur de signe."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Si la condition était vraie, le lutin a dit réponse + 18 = 2,5 : réponse = 2,5 − 18 = −15,5. Et −15,5 > −18 est bien vraie.",
+        "Si elle était fausse, le lutin a dit −18 − réponse = 2,5 : réponse = −18 − 2,5 = −20,5. Et −20,5 > −18 est bien fausse.",
+        "Les deux températures sont possibles : −15,5 °C ou −20,5 °C. Réponse **c**."
+      ],
+      "hint": "Essaie chaque branche du « si … alors … sinon », puis vérifie la condition avec le nombre trouvé."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 4e, La pensée informatique, Objectifs d'apprentissage : « Représenter des conditions simples. »"
+}

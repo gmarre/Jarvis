@@ -103,3 +103,9 @@ Le plan complet est `_travail\archive\plan_super_etape11.json` : pour chaque él
 
 ## Ta réponse finale
 10 lignes au plus : fichier, pour chaque super exercice ses domaines et son barème (porteuse/total), résultat des vérifications, ce qui reste à trancher.
+
+## Leçon des super exercices du domaine Q (relecture du 14 novembre 2026, 10,6 %)
+
+- **Un programme s'exécute comme Scratch** (nombres en flottants : 0,1 × 3 affiche 0.30000000000000004) : choisir des données dont l'affichage reste exact, ou demander un arrondi.
+- **Chaque opération d'une question associée reste dans la chaîne de sa compétence** (unité plus grande, découpage d'aire, conversion à résultat décimal), et aucune question associée ne donne la forme de la finale.
+

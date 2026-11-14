@@ -1,0 +1,163 @@
+{
+  "id": "SX-Q006-01",
+  "skill_id": "Q006",
+  "skill_ids": [
+    "Q006",
+    "G026",
+    "P021",
+    "G027"
+  ],
+  "school_level": "5e",
+  "title": "Le kiosque à musique",
+  "contexte": "Au parc de la ville, le sol du kiosque à musique est un octogone régulier : 8 côtés de même longueur et 8 angles de même mesure.\n\nLéna en dessine le plan avec Scratch (script ci-contre). Sur le plan, 1 pas du lutin représente 5 cm. ↻ fait tourner le lutin à droite (sens des aiguilles d'une montre), ↺ à gauche ; il tourne sur place. Le lutin part d'un coin du kiosque, stylo en position d'écriture.\n\nLe kiosque a été construit en 1905, son toit est en zinc et il peut accueillir un orchestre de 25 musiciens.",
+  "image": "figures/SX-Q006-01",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G026",
+      "statement": "Quelle est la mesure de l'angle du sol du kiosque entre deux côtés qui se suivent ?",
+      "type": "numerique",
+      "answer": {
+        "value": 135,
+        "unit": "°",
+        "accepted": [
+          "135°",
+          "135 °",
+          "135 degrés"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "À chaque coin, le lutin tourne de 45 degrés : c'est l'angle entre la direction où il allait et la direction du côté suivant.",
+        "Cet angle et l'angle du sol au même coin forment un angle plat : ils sont supplémentaires.",
+        "180 − 45 = **135°**."
+      ],
+      "hint": "Dessine un coin : la direction du lutin avant le virage prolonge le côté qu'il vient de tracer."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P021",
+      "statement": "Quelle est la longueur réelle du contour du kiosque, en mètres ?",
+      "type": "numerique",
+      "answer": {
+        "value": 14,
+        "unit": "m",
+        "accepted": [
+          "14 m",
+          "14 mètres",
+          "14m"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le lutin trace 8 côtés de 35 pas : 8 × 35 = 280 pas.",
+        "Un pas représente 5 cm : 280 × 5 = 1 400 cm.",
+        "1 m = 100 cm : 1 400 cm = **14 m**."
+      ],
+      "hint": "Calcule d'abord le contour en pas, puis en centimètres."
+    },
+    {
+      "key": "q3",
+      "skill_id": "Q006",
+      "statement": "Léna remplace seulement 8 par 6 dans le bloc « répéter ». Que trace le lutin ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Un hexagone régulier, de 6 côtés.",
+          "misconception": "Pour un hexagone régulier, il faudrait aussi changer l'angle : 360 ÷ 6 = 60 degrés. Avec 45 degrés, 6 virages font 270 degrés seulement."
+        },
+        {
+          "key": "b",
+          "text": "L'octogone en entier, plus petit.",
+          "misconception": "La longueur des côtés ne change pas, et le lutin fait 6 tours : il ne trace que 6 côtés de 35 pas."
+        },
+        {
+          "key": "c",
+          "text": "Six côtés de l'octogone : le contour reste ouvert.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Un octogone dont deux côtés sont tracés deux fois.",
+          "misconception": "C'est ce qui arriverait avec plus de 8 tours, par exemple 10. Avec 6 tours, il manque deux côtés."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le lutin trace 6 côtés de 35 pas et tourne 6 fois de 45 degrés : 6 × 45 = 270 degrés.",
+        "Il ne fait pas un tour complet (360 degrés) : il ne revient pas à son point de départ.",
+        "Il trace 6 des 8 côtés de l'octogone, et le contour reste ouvert. Réponse **c**."
+      ],
+      "hint": "De combien de degrés le lutin a-t-il tourné en tout après 6 tours ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "G027",
+      "statement": "Depuis son centre, le sol du kiosque est partagé en 8 triangles isocèles identiques. L'angle de chaque triangle au centre mesure 360 ÷ 8 degrés. Combien mesure chacun des deux autres angles d'un de ces triangles ?",
+      "type": "numerique",
+      "answer": {
+        "value": 67.5,
+        "unit": "°",
+        "accepted": [
+          "67,5°",
+          "67,5 °",
+          "67,5 degrés",
+          "67.5°",
+          "67,5"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Angle au centre : 360 ÷ 8 = 45 degrés.",
+        "La somme des angles d'un triangle vaut 180 degrés : les deux angles égaux font 180 − 45 = 135 degrés à eux deux.",
+        "Chacun mesure 135 ÷ 2 = **67,5°**."
+      ],
+      "hint": "Que vaut la somme des angles d'un triangle ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "Q006",
+      "statement": "Léna veut tracer un polygone régulier qui a deux fois moins de côtés que le kiosque et le même périmètre. Quelles valeurs doit-elle écrire dans les blocs « répéter », « avancer » et « tourner » ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Répéter (4) fois, avancer de (70) pas, tourner ↻ de (45) degrés.",
+          "misconception": "Avec 45 degrés, 4 virages font 180 degrés : le lutin ne fait qu'un demi-tour, le dessin reste ouvert. Pour 4 côtés, il faut tourner de 360 ÷ 4 = 90 degrés."
+        },
+        {
+          "key": "b",
+          "text": "Répéter (4) fois, avancer de (70) pas, tourner ↻ de (90) degrés.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Répéter (4) fois, avancer de (35) pas, tourner ↻ de (90) degrés.",
+          "misconception": "Avec des côtés de 35 pas, comme ceux du kiosque, le carré a un périmètre de 140 pas, la moitié de celui du kiosque."
+        },
+        {
+          "key": "d",
+          "text": "Répéter (4) fois, avancer de (140) pas, tourner ↻ de (90) degrés.",
+          "misconception": "140 pas, c'est la moitié du périmètre du kiosque : chaque côté serait deux fois trop long, et le carré aurait un périmètre de 560 pas, le double de celui du kiosque."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Deux fois moins de côtés : 8 ÷ 2 = 4 côtés, donc 4 tours de boucle.",
+        "Même périmètre, 280 pas, avec 4 côtés : 280 ÷ 4 = 70 pas par côté.",
+        "Pour un tour complet en 4 virages : 360 ÷ 4 = 90 degrés. Réponse **b** : répéter 4 fois, avancer de 70 pas, tourner de 90 degrés."
+      ],
+      "hint": "Change ensemble le nombre de tours et l'angle, puis cherche la longueur d'un côté."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Analyser un programme simple donné et modifier ses paramètres. »"
+}

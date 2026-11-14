@@ -1,0 +1,119 @@
+{
+  "id": "SX-Q005-01",
+  "skill_id": "Q005",
+  "skill_ids": [
+    "Q005",
+    "P021",
+    "D024"
+  ],
+  "school_level": "5e",
+  "title": "Le prix du karting",
+  "contexte": "Au karting, un tour de piste coûte 4,50 € par pilote. Chaque pilote loue aussi un casque, 6 €, payés une seule fois.\n\nLa piste mesure 740 m. Le moniteur veut un lutin qui dise le prix à payer par un pilote, en euros, pour le nombre de tours tapé : dans chaque bloc ci-contre, « réponse » est ce nombre de tours. Il a essayé trois blocs, A, B et C.\n\nLes pilotes doivent mesurer au moins 1,40 m. Le karting ouvre de 10 h à 19 h et le parking est gratuit.",
+  "image": "figures/SX-Q005-01",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "Q005",
+      "statement": "On tape 3. Quel nombre dit le bloc A ?",
+      "type": "numerique",
+      "answer": {
+        "value": 40.5,
+        "accepted": [
+          "40,5",
+          "40.5",
+          "40,50"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le bloc intérieur se calcule en premier : 3 + 6 = 9.",
+        "Puis le bloc extérieur : 9 × 4,5 = 40,5.",
+        "Le bloc A dit **40.5**.",
+        "Erreur à éviter : lire de gauche à droite avec les priorités habituelles, 3 + 6 × 4,5 = 30. Ici, l'addition est à l'intérieur : elle passe en premier."
+      ],
+      "hint": "Commence par le bloc le plus intérieur."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P021",
+      "statement": "Quelle distance, en kilomètres, parcourt un pilote qui fait 12 tours de piste ?",
+      "type": "numerique",
+      "answer": {
+        "value": 8.88,
+        "unit": "km",
+        "accepted": [
+          "8,88 km",
+          "8,88 kilomètres",
+          "8.88 km",
+          "8,880 km"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "12 tours de 740 m : 12 × 740 = 8 880 m.",
+        "1 km = 1 000 m : 8 880 m = **8,88 km**."
+      ],
+      "hint": "Calcule d'abord la distance en mètres."
+    },
+    {
+      "key": "q3",
+      "skill_id": "D024",
+      "statement": "Combien coûtent 14 tours en kart solo ?",
+      "type": "numerique",
+      "answer": {
+        "value": 69,
+        "unit": "€",
+        "accepted": [
+          "69 €",
+          "69 euros",
+          "69,00 €",
+          "69€"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Prix des tours : 14 × 4,50 = 63 €.",
+        "On ajoute le casque, payé une seule fois : 63 + 6 = **69 €**.",
+        "Erreur à éviter : payer le casque à chaque tour, 14 × 10,50 = 147 €."
+      ],
+      "hint": "Le casque se paie-t-il à chaque tour ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "Q005",
+      "statement": "Lequel des blocs A, B et C fait dire au lutin le prix d'un kart solo, pour tout nombre de tours tapé ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le bloc A.",
+          "misconception": "Le bloc A ajoute 6 au nombre de tours avant de multiplier par 4,5 : il fait payer le casque à chaque tour. Pour 1 tour, il dit 31.5 au lieu de 10,50 €."
+        },
+        {
+          "key": "b",
+          "text": "Le bloc B.",
+          "misconception": "Le bloc B multiplie le nombre de tours par 4,5 + 6 = 10,5 : il fait payer le casque à chaque tour. Il tombe juste pour 1 tour seulement ; pour 2 tours, il dit 21 au lieu de 15 €."
+        },
+        {
+          "key": "c",
+          "text": "Le bloc C.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le prix solo se calcule en multipliant le nombre de tours par 4,50, puis en ajoutant 6 : la multiplication se fait d'abord, elle est dans le bloc intérieur.",
+        "Le bloc C calcule d'abord réponse × 4.5, puis ajoute 6 : c'est le bon.",
+        "Le bloc A ajoute 6 avant de multiplier : pour 1 tour, il dit 31.5 au lieu de 10,50 €.",
+        "Le bloc B multiplie le nombre de tours par 10,5 : il dit 10.5 pour 1 tour, comme le bloc C, mais 21 pour 2 tours au lieu de 15 €. Un seul test ne suffit pas. Réponse **c**."
+      ],
+      "hint": "Teste chaque bloc avec 1 tour, puis avec 2 tours, et compare aux prix calculés à la main."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Cycle 4, classe de 5e, La pensée informatique, Objectifs d'apprentissage : « Représenter des formules sous la forme d'une expression informatique dans un langage de programmation par blocs. »"
+}
