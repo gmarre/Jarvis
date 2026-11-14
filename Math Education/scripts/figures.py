@@ -3236,7 +3236,9 @@ def _repere(p: dict) -> tuple[str, str]:
                               (« durée (h) », « distance (km) »)
       courbes                 au plus 3 : {"sorte": "affine", "a": 2, "b": -1}
                               (y = ax + b), {"sorte": "carre", "a": 1, "b": 0}
-                              (y = ax² + b) ou {"sorte": "ligne", "points":
+                              (y = ax² + b), {"sorte": "second_degre", "a": 1,
+                              "b": 2, "c": -3} (y = ax² + bx + c, sommet sur un
+                              noeud) ou {"sorte": "ligne", "points":
                               [[0, 1], [2, 3], ...]} (ligne brisee, abscisses
                               croissantes, sommets sur la demi-graduation,
                               "marques": true pour les dessiner) ; "nom" (« d »,
@@ -3517,6 +3519,24 @@ def _courbes_repere(p: dict, bornes: dict, pas_x: Fraction, pas_y: Fraction) -> 
                 return (a * v * v + b) / pas_y
             morceaux = _echantillonner(lambda g: float(f(Fraction(g))), bornes)
             fonction = ("carre", f)
+        elif sorte == "second_degre":
+            # Trinome quelconque (annales : f(x) = (x - 1)(x + 3)), range avec la
+            # fonction carre : meme trace echantillonne, memes intersections.
+            a = _nombre(cb.get("a", 1), f"{quoi}.a")
+            b = _nombre(cb.get("b", 0), f"{quoi}.b")
+            c = _nombre(cb.get("c", 0), f"{quoi}.c")
+            if a == 0:
+                raise FigureInvalide(f"{quoi} : a non nul")
+            xs = -b / (2 * a)
+            ys = a * xs * xs + b * xs + c
+            if (xs / pas_x).denominator != 1 or (ys / pas_y).denominator != 1                     or not (x0 <= xs / pas_x <= x1 and y0 <= ys / pas_y <= y1):
+                raise FigureInvalide(f"{quoi} : le sommet ({_coord(xs)} ; {_coord(ys)}) doit être un nœud du cadre")
+
+            def f(gx: Fraction, a=a, b=b, c=c) -> Fraction:
+                v = gx * pas_x
+                return (a * v * v + b * v + c) / pas_y
+            morceaux = _echantillonner(lambda g: float(f(Fraction(g))), bornes)
+            fonction = ("carre", f)
         elif sorte == "ligne":
             pts = cb.get("points")
             if not isinstance(pts, list) or len(pts) < 2:
@@ -3538,7 +3558,7 @@ def _courbes_repere(p: dict, bornes: dict, pas_x: Fraction, pas_y: Fraction) -> 
                 marques = [(float(gx), float(gy)) for gx, gy in sommets]
             fonction = ("ligne", sommets)
         else:
-            raise FigureInvalide(f"{quoi} : sorte \"affine\", \"carre\" ou \"ligne\"")
+            raise FigureInvalide(f"{quoi} : sorte \"affine\", \"carre\", \"second_degre\" ou \"ligne\"")
         res.append({"sorte": sorte, "nom": nom, "tirets": bool(cb.get("tirets")), "cote_nom": cote,
                     "morceaux": morceaux, "marques": marques, "fonction": fonction,
                     "position_nom": pos})
@@ -3639,28 +3659,19 @@ def _morceaux_lineaires(fonction, bornes: dict) -> list[tuple[Fraction, Fraction
 def _intersections(f1, f2, bornes: dict) -> list[Fraction]:
     """Abscisses (en graduations) ou deux courbes se coupent dans le cadre."""
     if f1[0] == "carre" and f2[0] == "carre":
-        a1 = f1[1](Fraction(1)) - f1[1](Fraction(0))
-        a2 = f2[1](Fraction(1)) - f2[1](Fraction(0))
-        if a1 == a2:
-            return []
-        r = (f2[1](Fraction(0)) - f1[1](Fraction(0))) / (a1 - a2)
-        return _racines_exactes_ou_non(r, bornes)
+        a1, b1, c1 = _trinome(f1[1])
+        a2, b2, c2 = _trinome(f2[1])
+        return [gx for gx in _racines_trinome(a1 - a2, b1 - b2, c1 - c2)
+                if bornes["xmin"] <= gx <= bornes["xmax"]]
     if f2[0] == "carre":
         f1, f2 = f2, f1
     if f1[0] == "carre":
-        # a x² + c = p x + q sur chaque morceau lineaire.
-        c = f1[1](Fraction(0))
-        a = f1[1](Fraction(1)) - c
+        # A x² + B x + C = p x + q sur chaque morceau lineaire (carre ou
+        # trinome quelconque, en graduations).
+        a, b, c = _trinome(f1[1])
         res = []
         for xa, xb, pe, q in _morceaux_lineaires(f2, bornes):
-            disc = pe * pe - 4 * a * (c - q)
-            if disc < 0:
-                continue
-            for s in (1, -1):
-                r = _racine(disc)
-                gx = (pe + s * r) / (2 * a) if isinstance(r, Fraction) else (float(pe) + s * r) / (2 * float(a))
-                if xa <= gx <= xb:
-                    res.append(gx if isinstance(gx, Fraction) else Fraction(gx).limit_denominator(10 ** 6) + Fraction(1, 10 ** 7))
+            res += [gx for gx in _racines_trinome(a, b - pe, c - q) if xa <= gx <= xb]
         return res
     res = []
     for xa, xb, p1, q1 in _morceaux_lineaires(f1, bornes):
@@ -3673,23 +3684,38 @@ def _intersections(f1, f2, bornes: dict) -> list[Fraction]:
     return res
 
 
+def _trinome(f) -> tuple[Fraction, Fraction, Fraction]:
+    """Coefficients (A, B, C) d'une fonction du second degre (en graduations),
+    lus sur trois valeurs exactes."""
+    c = f(Fraction(0))
+    p, m = f(Fraction(1)), f(Fraction(-1))
+    return (p + m) / 2 - c, (p - m) / 2, c
+
+
+def _racines_trinome(a: Fraction, b: Fraction, c: Fraction) -> list[Fraction]:
+    """Solutions de a x² + b x + c = 0 ; une racine irrationnelle est renvoyee
+    legerement decalee de la grille, pour etre refusee si elle doit se lire."""
+    if a == 0:
+        return [] if b == 0 else [-c / b]
+    disc = b * b - 4 * a * c
+    if disc < 0:
+        return []
+    r = _racine(disc)
+    res = []
+    for sg in (1, -1):
+        if isinstance(r, Fraction):
+            res.append((-b + sg * r) / (2 * a))
+        else:
+            res.append(Fraction((-float(b) + sg * r) / (2 * float(a))).limit_denominator(10 ** 6) + Fraction(1, 10 ** 7))
+    return sorted(set(res))
+
+
 def _racine(d: Fraction):
     """Racine exacte d'une fraction si elle existe, sinon flottant."""
     n, m = math.isqrt(d.numerator), math.isqrt(d.denominator)
     if n * n == d.numerator and m * m == d.denominator:
         return Fraction(n, m)
     return math.sqrt(d)
-
-
-def _racines_exactes_ou_non(r2: Fraction, bornes: dict) -> list[Fraction]:
-    """Solutions de x² = r2 dans le cadre ; une racine irrationnelle est
-    renvoyee legerement decalee de la grille, pour etre refusee."""
-    if r2 < 0:
-        return []
-    r = _racine(r2)
-    if not isinstance(r, Fraction):
-        r = Fraction(r).limit_denominator(10 ** 6) + Fraction(1, 10 ** 7)
-    return [x for x in {r, -r} if bornes["xmin"] <= x <= bornes["xmax"]]
 
 
 def _lectures_repere(p: dict, courbes: list[dict], bornes: dict, pas_x: Fraction, pas_y: Fraction):
