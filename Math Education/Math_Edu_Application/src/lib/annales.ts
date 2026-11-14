@@ -242,7 +242,9 @@ const CENTRES: Record<string, string> = {
   MET: 'Métropole',
   AN: 'Amérique du Nord',
   CE: 'centres étrangers',
-  AS: 'Asie',
+  // « AS » est l'Amerique du Sud chez Eduscol ; l'Asie prend « ASI ».
+  AS: 'Amérique du Sud',
+  ASI: 'Asie',
   POL: 'Polynésie',
 }
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
