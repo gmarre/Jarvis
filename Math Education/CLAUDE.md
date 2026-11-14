@@ -19,7 +19,7 @@ Application web d'apprentissage adaptatif des mathématiques, CP à Terminale à
 
 ## 2. État en bref (9 novembre 2026, détail dans `pilotage/ETAT.md`)
 
-- **Contenu :** 342 compétences, 3 333 exercices (collège complet, 12 par compétence ; domaine Q « Programmation » depuis le 13 novembre 2026), 82 cartes mentales (719 explications « Voir autrement »), 1 801 cartes défi, 478 super exercices, 14 sujets d'examen, 29 devoirs blancs (A11, en ligne après 0046), tous `relu_agent`, recette à venir. Tout est publié et vérifié en base (11 novembre 2026).
+- **Contenu :** 342 compétences, 3 333 exercices (collège complet, 12 par compétence ; domaine Q « Programmation » depuis le 13 novembre 2026), 82 cartes mentales (719 explications « Voir autrement »), 1 801 cartes défi, 478 super exercices, 38 sujets d'examen (9 modèles de 4 versions assemblables, D5), 29 devoirs blancs, tous `relu_agent`, recette à venir. Tout est publié et vérifié en base (11 novembre 2026).
 - **Application :** React, Supabase, application Android par Capacitor (installée par câble) ; **rien n'est déployé ni sur les stores.** Progression écrite côté serveur (`corriger` v30, `rendre-super` v13, 13 novembre 2026, lettre Q ; `rendre-sujet` v3, 13 novembre 2026, sujets assemblés D5 ; `accord-parental` v7).
 - **Cron** posé (rappels, rapport du dimanche, comptes refusés), secret géré par la base. Dernière migration appliquée : 0048 (13 novembre 2026, 120 s pour la publication). Bloc C : C1 à C9 et C12 clos ; C10 et C11 codés, en essai. **Refonte de l'accueil (`pilotage/PLAN_ACCUEIL.md`) codée, C13 à C20 clos le 9 novembre 2026** ; reste le test avec cinq enfants. **Lycée : `PLAN_LYCEE.md` validé, sprint L0b (application) en cours.**
 

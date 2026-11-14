@@ -79,7 +79,7 @@
 - [x] A12, code : fait en phase 1 (voir plus haut)
 - [x] A12 : domaine « pensée informatique » (Scratch) (13/11 : domaine Q « Programmation », 11 compétences du CM1 à la 3e, 132 exercices relus, 3 cartes mentales, figure `scratch` ; en ligne après le collage de 0046 ; cartes défi et super exercices Q plus tard)
 - [x] A12 : 10 sujets « type brevet » au format 2027 (11/11 : 8 tirés d'annales 2019 à 2026, relus, 1,6 % et 0 % de questions bloquantes avant relecture, en ligne)
-- [ ] A12 : variantes par exercice
+- [x] A12 : variantes par exercice (14/11 : D5 codée, sujets assemblés « Un autre sujet du même modèle » ; 3 versions de plus des examens blancs 2027 n° 03 à 10, soit 24 sujets relus, bloquants avant relecture de 0 à 3,4 % ; 9 modèles de 4 versions avec 2018 ; audit des angles des sujets d'origine)
 - [ ] Taille du texte à 14 px au moins
 
 ## Phase 3 : puis

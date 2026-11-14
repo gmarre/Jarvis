@@ -281,4 +281,6 @@
 
 - 14/11/2026 (Gauthier), échelle des figures : « si vraiment on ne peut pas faire autrement, ce n'est pas grave que les schémas ne soient pas à l'échelle si toutes les autres informations sont présentes ». Application par le CP : à l'écran une figure n'a pas d'échelle en cm, une longueur ne s'y mesure donc pas, mais un angle se lit au rapporteur quel que soit le zoom. Les longueurs restent à l'échelle (les 7 figures de l'audit ne changent pas) ; seuls les angles calculés sont dessinés hors mesure, avec « la figure n'est pas à l'échelle » et toutes les données dans l'énoncé.
 
+- 14/11/2026 (CP), D5 versions des examens blancs 2027 n° 04 à 10 fusionnées : 21 sujets relus (bloquants avant relecture : m04 0 %, m05 0 %, m06 3,2 %, m07 0 % à 3,2 % selon la grille, m08 0 %, m09 0 %, m10 0 % ; pilote m03 3,4 %). Règles appliquées partout : même tolérance que l'origine dans toutes les versions d'un exercice, longueurs à l'échelle et seuls les angles calculés hors mesure (décision du 14 novembre), difficulté comparée étape par étape. Défauts des origines relevés par les rédacteurs et relecteurs : listés dans les dettes de `REPRISE.md`, à corriger en une passe.
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
