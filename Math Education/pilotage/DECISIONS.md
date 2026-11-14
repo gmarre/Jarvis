@@ -289,4 +289,6 @@
 
 - 14/11/2026 (Gauthier) : la banque de problèmes tirés des annales s'arrête à environ 100 problèmes (« 100 is enough ») ; elle en compte 98 distincts (13 annales de la banque et problèmes des sujets existants : géométrie 24, algèbre 17, statistiques 10, fonctions 9, grandeurs 9, probabilités 9, numération 7, programmation 7, proportionnalité 3, calcul 2, décimaux 1). Fractions KaTeX en ligne : laissées telles quelles, à regarder sur le téléphone (essai n° 54).
 
+- 14/11/2026 (CP, dans le cadre des décisions 10 et 11 de Gauthier) : « Cherche d'abord » dans Go = l'explication `probleme_ouvert` de la carte (non corrigée, ne compte pas pour la maîtrise, « ce n'est pas noté »), étape juste avant la leçon, pour une compétence nouvelle de 6e et au-delà dont la carte en a une (143 compétences du collège sur 210). Séances mélangées **reportées après la bêta** (10 à 14 h et un risque sur le cœur de Go) ; définition notée pour plus tard : en mode « à débloquer », 4 exercices de la compétence du jour et 2 de compétences acquises récemment (niveau 4, pas encore dues), sans changer la règle de maîtrise. Option de contenu : écrire les 18 « Cherche d'abord » manquants des cartes du collège.
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
