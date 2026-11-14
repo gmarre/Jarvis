@@ -293,4 +293,6 @@
 
 - 14/11/2026 (CP), cartes défi du domaine Q : 12,1 % de cartes bloquantes avant relecture (au-dessus du seuil), une seule cause : une carte qui donne la réponse d'un exercice ou du test de sa compétence, risque propre aux domaines étroits. Copie relue fusionnée (61 cartes, 4 à 6 par compétence, les règles au cœur d'une compétence restent dans les cartes mentales) ; leçon ajoutée à `modeles_agents/consigne_defis_etape10.md`.
 
+- 14/11/2026 (CP), super exercices du domaine Q : 10,6 % de questions bloquantes avant relecture (au-dessus du seuil) : un résultat Scratch en flottants (19.439999999999998), des sorties des compétences permises, une forme de la finale donnée par une question associée. Copie relue fusionnée (11 super exercices) ; leçon : exécuter chaque programme comme Scratch (flottants) et vérifier chaque opération contre la chaîne des compétences mobilisées, ajoutée à `modeles_agents/consigne_super_etape11.md`.
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
