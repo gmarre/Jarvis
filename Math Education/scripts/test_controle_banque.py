@@ -136,5 +136,18 @@ class Banque(unittest.TestCase):
         self.assertEqual(list(controle_sujets.modeles([modele(1), modele(2), b])), [("dnb", "DNB-2021-MET-06")])
 
 
+class Fuites(unittest.TestCase):
+    def test_proposition_qui_affiche_la_reponse_d_une_autre_etape(self):
+        avertis = []
+        sujet = {"id": "S", "exercices": [{"key": "ex1", "questions": [{"key": "1", "etapes": [
+            {"key": "a", "type": "numerique", "answer": {"value": "37,5"}},
+            {"key": "b", "type": "qcm", "choices": [{"key": "x", "text": "Il mesure 37,5 cm"},
+                                                     {"key": "y", "text": "Il mesure 8 cm"}],
+             "answer": {"value": "x"}}]}]}]}
+        controle_sujets._check_fuites([sujet], avertis.append)
+        self.assertEqual(len(avertis), 1)
+        self.assertIn("37.5", avertis[0])
+
+
 if __name__ == "__main__":
     unittest.main()

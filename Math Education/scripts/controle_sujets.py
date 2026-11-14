@@ -139,6 +139,7 @@ def check_sujets(dag: dict, sujets: list[dict], err, warn) -> None:
             err(f"{quoi} : total {s.get('total_points')} annonce, {total} dans les exercices")
     _check_modeles(sujets, err, warn)
     _check_banque(sujets, err, warn)
+    _check_fuites(sujets, warn)
 
 
 # --- Modeles de sujets (decision D5 : variantes par exercice, assemblees) ------
@@ -355,3 +356,47 @@ def _check_banque(sujets: list[dict], err, warn) -> None:
             criteres = sum(len(q.get("grille") or []) for q in ex.get("questions") or [])
             if criteres == 0:
                 err(f"{eq} : aucun critere de grille de redaction (au moins un par probleme)")
+
+
+_NOMBRE = re.compile(r"-?\d+(?:[.,]\d+)?")
+
+
+def _nombres(texte: str) -> set[str]:
+    """Nombres ecrits dans un texte, normalises (virgule en point, signe moins)."""
+    t = str(texte).replace("−", "-").replace("{,}", ",").replace("\,", "")
+    return {m.group().replace(",", ".") for m in _NOMBRE.finditer(t)}
+
+
+def _significatif(n: str) -> bool:
+    """Un nombre qui ne se retrouve pas par hasard : decimal, ou entier de plus de 12."""
+    try:
+        v = float(n)
+    except ValueError:
+        return False
+    return "." in n or abs(v) > 12
+
+
+def _check_fuites(sujets: list[dict], warn) -> None:
+    """Proposition de QCM qui affiche la reponse numerique d'une autre etape du
+    meme exercice. Le mode guide montre tout l'exercice d'un bloc : l'eleve lit
+    la reponse avant de la chercher (lots b1 et b3 de la banque d'annales, 14
+    novembre 2026, 6,9 % et 7,4 % de bloquants pour cette seule cause).
+    Avertissement, a juger : une donnee du sujet peut legitimement y figurer."""
+    for s in sujets:
+        for ex in s.get("exercices") or []:
+            etapes = [e for q in ex.get("questions") or [] for e in q.get("etapes") or []]
+            reponses = {}
+            for e in etapes:
+                if e.get("type") == "numerique" and isinstance(e.get("answer"), dict):
+                    for n in _nombres(e["answer"].get("value", "")):
+                        if _significatif(n):
+                            reponses.setdefault(n, e.get("key"))
+            for e in etapes:
+                if e.get("type") != "qcm":
+                    continue
+                for c in e.get("choices") or []:
+                    for n in _nombres(c.get("text", "")):
+                        cle = reponses.get(n)
+                        if cle and cle != e.get("key"):
+                            warn(f"Sujet {s.get('id')}, exercice {ex.get('key')}, etape {e.get('key')} : la proposition "
+                                 f"« {str(c.get('text'))[:40]} » affiche {n}, reponse de l'etape {cle}")
