@@ -241,6 +241,9 @@ export function themeDuProbleme(ex: ExerciceResume): string | null {
 const CENTRES: Record<string, string> = {
   MET: 'Métropole',
   AN: 'Amérique du Nord',
+  CE: 'centres étrangers',
+  AS: 'Asie',
+  POL: 'Polynésie',
 }
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 

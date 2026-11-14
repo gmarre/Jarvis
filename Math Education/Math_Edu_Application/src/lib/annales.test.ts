@@ -225,6 +225,9 @@ describe('problemes du brevet par theme (T0)', () => {
     expect(origineDuProbleme({ titre: 'T', inspire_de: 'DNB-2018-MET-06' })).toBe('D’après le brevet de juin 2018, Métropole')
     // Un centre ou un mois qu'on ne sait pas lire ne s'invente pas.
     expect(origineDuProbleme({ titre: 'T', inspire_de: 'DNB-2018-XYZ-06' })).toBe('T')
+    expect(origineDuProbleme({ titre: 'T', inspire_de: 'DNB-2025-MET-09' })).toBe('D’après le brevet de septembre 2025, Métropole')
+    expect(origineDuProbleme({ titre: 'T', inspire_de: 'DNB-2026-CE-06' })).toBe('D’après le brevet de juin 2026, centres étrangers')
+    expect(origineDuProbleme({ titre: 'T', inspire_de: 'DNB-2025-POL-06' })).toBe('D’après le brevet de juin 2025, Polynésie')
     expect(origineDuProbleme({ titre: 'T', inspire_de: 'DNB-2018-MET-13' })).toBe('T')
     expect(origineDuProbleme({ titre: 'T', inspire_de: null })).toBe('T')
   })
