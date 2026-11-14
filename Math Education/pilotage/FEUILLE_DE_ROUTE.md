@@ -79,7 +79,7 @@ Fait en C5 : nom de famille (1), profil du professeur depuis /cours (2), carte m
 
 ## Bloc D : sprint final, déploiement et référencement, puis bêta
 
-**Gauthier connaît mal le sujet** : produire un **guide pas à pas**, avec chaque clic, chaque écran et chaque valeur à saisir, et le dérouler avec lui.
+**Gauthier connaît mal le sujet** : le **guide pas à pas** est prêt dans `pilotage/GUIDE_DEPLOIEMENT.md` (14 novembre 2026 : 14 étapes, environ 35 à 40 € la première année, décisions à prendre, séance 1 de 4 h). À retenir dès maintenant : un compte Google Play personnel neuf exige 14 jours de test fermé avec 12 testeurs avant publication (ouvrir le compte tôt, la bêta servira de test) ; application sur `app.<domaine>` plutôt que `/app` ; Node 24 (`.nvmrc`) ; ping hebdomadaire plutôt que Supabase Pro pendant la bêta.
 1. dépôt GitHub privé dédié `math-education`, avec accès pour Marius ;
 2. achat du domaine (OVH, environ 12 €/an, nom à choisir avec Gauthier) ;
 3. Netlify relié au dépôt, avec les variables `VITE_*` recopiées **avant** le premier build, et `NODE_VERSION=20` (react-router 7) ;
