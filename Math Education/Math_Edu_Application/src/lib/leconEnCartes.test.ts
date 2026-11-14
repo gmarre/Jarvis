@@ -128,7 +128,7 @@ describe('« Cherche d’abord » d’une carte (décision 10)', () => {
     expect(chercheDAbordDe(undefined)).toBeNull()
   })
 
-  it('sur le contenu : 46 cartes en ont un (les 43 d'A8 et les 3 du domaine Q), et chacun a sa réponse', () => {
+  it('sur le contenu : 46 cartes en ont un (les 43 d’A8 et les 3 du domaine Q), et chacun a sa réponse', () => {
     const avec = mindmaps.map((m) => chercheDAbordDe(m)).filter((a): a is Autrement => a !== null)
     expect(avec).toHaveLength(46)
     expect(avec.every((a) => Boolean(a.reponse))).toBe(true)
