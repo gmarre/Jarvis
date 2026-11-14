@@ -41,7 +41,8 @@
    "Exercice 2 : question 2, « Montrer que DE = 6 cm et AE = 3,6 cm » devient « Calculer DE et AE » ; questions 3 et 4 en QCM de justification, avec grille de rédaction à la question 3 ; figure redessinée en vraie proportion.",
    "Exercice 3, partie A : la courbe du volume de la boule (fonction de degré 3) ne peut pas être dessinée par scripts/figures.py ; la lecture graphique est remplacée par un calcul d'image (question A1) et un antécédent cherché parmi quatre valeurs (question A2). Question B1 : l'étape demande le volume au dixième (plus précis que la valeur à montrer) ; question B3 : volume de 65 cm³ imposé.",
    "Exercice 4 : question 1 découpée en deux divisions puis un vrai ou faux ; décomposition de 140 en QCM (fiche A025).",
-   "Corrigés écrits par Racine."
+   "Corrigés écrits par Racine.",
+   "Correction du 14 novembre 2026 (défauts relevés par les versions de D5) : automatisme 4, proposition a remplacée par 16/20 (1/4 et 4/16 étaient égales) ; exercice 1, pays notés par leur code (tableau de 270 px au plus) ; exercice 3, bobine de 1 100 cm³ (avec 1 000 cm³, l'arrondi au plus proche de 15,3 donnait la réponse)."
   ],
   "auteur": "Racine, d'après le sujet officiel du diplôme national du brevet (ministère de l'Éducation nationale)",
   "statut_droits": "a_verifier",
@@ -379,8 +380,8 @@
        "choices": [
         {
          "key": "a",
-         "text": "$\\frac{1}{4}$",
-         "misconception": "1/4 = 4/16 : on a divisé le nombre de boules bleues par le nombre de boules qui ne sont pas bleues (16), au lieu du nombre total de boules (20)."
+         "text": "$\\frac{16}{20}$",
+         "misconception": "16/20 est la probabilité de ne pas obtenir une boule bleue : 16 boules sur 20 ne sont pas bleues ; il y a 4 boules bleues sur 20."
         },
         {
          "key": "b",
@@ -663,7 +664,7 @@
    "titre": "Exercice 1 : les Jeux paralympiques",
    "points": 18,
    "images": [],
-   "contexte": "Le tableau ci-dessous donne le nombre de médailles gagnées par 9 pays aux Jeux paralympiques de Paris, en 2024.\n\n| Pays | Or | Argent | Bronze | Total |\n|---|---|---|---|---|\n| Chine | 94 | 76 | 50 | 220 |\n| Grande-Bretagne | 49 | 44 | 31 | 124 |\n| États-Unis | 36 | 42 | 27 | 105 |\n| Pays-Bas | 27 | 17 | 12 | 56 |\n| Brésil | 25 | 26 | 38 | 89 |\n| Italie | 24 | 15 | 32 | 71 |\n| Ukraine | 22 | 28 | 32 | 82 |\n| France | 19 | 28 | 28 | 75 |\n| Australie | ? | 17 | 28 | 63 |",
+   "contexte": "Le tableau ci-dessous donne le nombre de médailles d'or, d'argent (Arg.) et de bronze gagnées par 9 pays aux Jeux paralympiques de Paris, en 2024. Les pays sont notés par leur code : CHN Chine, GBR Grande-Bretagne, USA États-Unis, NED Pays-Bas, BRA Brésil, ITA Italie, UKR Ukraine, FRA France, AUS Australie.\n\n| Pays | Or | Arg. | Bronze | Total |\n|---|---|---|---|---|\n| CHN | 94 | 76 | 50 | 220 |\n| GBR | 49 | 44 | 31 | 124 |\n| USA | 36 | 42 | 27 | 105 |\n| NED | 27 | 17 | 12 | 56 |\n| BRA | 25 | 26 | 38 | 89 |\n| ITA | 24 | 15 | 32 | 71 |\n| UKR | 22 | 28 | 32 | 82 |\n| FRA | 19 | 28 | 28 | 75 |\n| AUS | ? | 17 | 28 | 63 |",
    "questions": [
     {
      "key": "1",
@@ -1326,7 +1327,7 @@
     },
     {
      "key": "B2",
-     "enonce": "**Pour utiliser cette imprimante, on dispose d'une bobine de 1 000 cm³ de plastique. Combien de boules peut-on fabriquer au maximum ? Expliquer la démarche.**",
+     "enonce": "**Pour utiliser cette imprimante, on dispose d'une bobine de 1 100 cm³ de plastique. Combien de boules peut-on fabriquer au maximum ? Expliquer la démarche.**",
      "points": 5,
      "skill_ids": [
       "D026"
@@ -1339,13 +1340,13 @@
        "statement": "Nombre maximal de boules.",
        "type": "numerique",
        "answer": {
-        "value": 15,
+        "value": 16,
         "unit": "boules"
        },
        "points": 3,
        "solution_steps": [
-        "On cherche combien de fois 65,45 cm³ tient dans 1 000 cm³ : 1 000 ÷ 65,45 ≈ 15,3.",
-        "On ne fabrique que des boules entières : 15 boules (15 × 65,45 ≈ 982 cm³), il ne reste pas assez pour une 16e (16 × 65,45 ≈ 1 047 cm³)."
+        "On cherche combien de fois 65,45 cm³ tient dans 1 100 cm³ : 1 100 ÷ 65,45 ≈ 16,8.",
+        "On ne fabrique que des boules entières : 16 boules (16 × 65,45 ≈ 1 047 cm³), il ne reste pas assez pour une 17e (17 × 65,45 ≈ 1 113 cm³). Arrondir 16,8 à 17 serait une erreur."
        ]
       }
      ],
@@ -1361,8 +1362,8 @@
      ],
      "corrige": [
       "Une boule utilise environ 65,45 cm³ de plastique.",
-      "1 000 ÷ 65,45 ≈ 15,3 : la bobine permet 15 boules entières, mais pas 16 (16 × 65,45 ≈ 1 047 cm³ > 1 000 cm³).",
-      "On peut fabriquer au maximum 15 boules."
+      "1 100 ÷ 65,45 ≈ 16,8 : la bobine permet 16 boules entières, mais pas 17 (17 × 65,45 ≈ 1 113 cm³ > 1 100 cm³).",
+      "On peut fabriquer au maximum 16 boules."
      ]
     },
     {

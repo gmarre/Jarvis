@@ -49,7 +49,8 @@
    "Exercice 1 = exercice 1 du sujet (rivière) : dessin redessiné sans les arbres ; angles droits écrits dans l'énoncé ; « Montrer que CE vaut 13,3 m » devenu « Calculer CE ».",
    "Exercice 2 = exercice 3 du sujet : nom de marque des cartes remplacé par « cartes à collectionner » ; décomposition de 156 demandée en QCM (règle de la fiche A025).",
    "Exercice 3 = exercice 4 du sujet (rectangle et carré) : « Montrer que l'aire du rectangle vaut x² + 4x − 21 » devenu « Exprimer l'aire sous forme développée » ; script Scratch réécrit en texte ; dessins des deux figures retirés.",
-   "Exercice 4 = exercice 5 du sujet (fuite d'eau) : « Montrer » devenu « Calculer » (86 400 gouttes, 18,85 L) ; photographie de la vasque retirée."
+   "Exercice 4 = exercice 5 du sujet (fuite d'eau) : « Montrer » devenu « Calculer » (86 400 gouttes, 18,85 L) ; photographie de la vasque retirée.",
+   "Correction du 14 novembre 2026 (défauts relevés par les versions de D5) : automatisme 10 écrit par Racine (il reprenait la donnée « 20 gouttes = 1 mL » de l'exercice 4) ; exercice 1, durée du bâton de 8 s (avec 5 s, le calcul sans arrondi tombait au bord de la tolérance et 9,6 km/h valait 10 km/h à l'unité) ; exercice 4, question 5, donnée inutile de 16 litres (17 était la réponse de la question)."
   ],
   "url_publique": "https://eduscol.education.fr/document/49484/download"
  },
@@ -455,7 +456,7 @@
     },
     {
      "key": "10",
-     "enonce": "En moyenne, 20 gouttes d'eau font 1 mL. Combien de gouttes faut-il pour 15 mL ?",
+     "enonce": "Une boîte contient 30 trombones. Combien de trombones y a-t-il dans 13 boîtes ?",
      "points": 3,
      "skill_ids": [
       "E005"
@@ -465,22 +466,22 @@
       {
        "key": "a10",
        "skill_id": "E005",
-       "statement": "Nombre de gouttes pour 15 mL.",
+       "statement": "Nombre de trombones dans 13 boîtes.",
        "type": "numerique",
        "answer": {
-        "value": 300,
-        "unit": "gouttes"
+        "value": 390,
+        "unit": "trombones"
        },
        "points": 3,
        "solution_steps": [
-        "Le nombre de gouttes est proportionnel au volume : 15 mL, c'est 15 fois 1 mL.",
-        "15 × 20 = 300 gouttes."
+        "Le nombre de trombones est proportionnel au nombre de boîtes : 13 boîtes, c'est 13 fois une boîte.",
+        "13 × 30 = 390 trombones."
        ]
       }
      ],
      "grille": [],
      "corrige": [
-      "15 × 20 = 300 gouttes."
+      "13 × 30 = 390 trombones."
      ]
     }
    ]
@@ -677,7 +678,7 @@
     },
     {
      "key": "4a",
-     "enonce": "L'un des enfants lâche un bâton dans la rivière au niveau du point E. Avec le courant, le bâton se déplace en ligne droite en 5 secondes jusqu'au point C. Calculer la vitesse du bâton en m/s, arrondie au centième.",
+     "enonce": "L'un des enfants lâche un bâton dans la rivière au niveau du point E. Avec le courant, le bâton se déplace en ligne droite en 8 secondes jusqu'au point C. Calculer la vitesse du bâton en m/s, arrondie au centième.",
      "points": 2,
      "skill_ids": [
       "P036"
@@ -690,19 +691,19 @@
        "statement": "Vitesse du bâton, en m/s, arrondie au centième.",
        "type": "numerique",
        "answer": {
-        "value": 2.66,
+        "value": 1.66,
         "tolerance": 0.01,
         "unit": "m/s"
        },
        "points": 2,
        "solution_steps": [
-        "Vitesse = distance ÷ durée = 13,3 ÷ 5 = 2,66 m/s."
+        "Vitesse = distance ÷ durée = 13,3 ÷ 8 = 1,6625, soit 1,66 m/s au centième près."
        ]
       }
      ],
      "grille": [],
      "corrige": [
-      "v = 13,3 ÷ 5 = 2,66 m/s."
+      "v = 13,3 ÷ 8 ≈ 1,66 m/s."
      ]
     },
     {
@@ -720,14 +721,14 @@
        "statement": "Vitesse du bâton, en km/h, arrondie au dixième.",
        "type": "numerique",
        "answer": {
-        "value": 9.6,
+        "value": 6.0,
         "tolerance": 0.1,
         "unit": "km/h"
        },
        "points": 2,
        "solution_steps": [
-        "En une heure (3 600 s), le bâton parcourt 2,66 × 3 600 = 9 576 m, soit 9,576 km.",
-        "Sa vitesse est donc environ 9,6 km/h."
+        "En une heure (3 600 s), le bâton parcourt 1,66 × 3 600 = 5 976 m, soit 5,976 km.",
+        "Sa vitesse est donc environ 6,0 km/h."
        ]
       },
       {
@@ -740,13 +741,13 @@
        },
        "points": 1,
        "solution_steps": [
-        "9,6 km/h < 10 km/h : c'est vrai."
+        "6,0 km/h < 10 km/h : c'est vrai."
        ]
       }
      ],
      "grille": [],
      "corrige": [
-      "2,66 m/s = 2,66 × 3 600 m/h = 9 576 m/h ≈ 9,6 km/h, ce qui est inférieur à 10 km/h : c'est vrai."
+      "1,66 m/s = 1,66 × 3 600 m/h = 5 976 m/h ≈ 6,0 km/h, ce qui est inférieur à 10 km/h : c'est vrai."
      ]
     }
    ]
@@ -1504,7 +1505,7 @@
     },
     {
      "key": "5",
-     "enonce": "À la fin du XIXe siècle, la consommation domestique d'eau en France était d'environ 17 litres par jour et par habitant. Elle est passée à 165 litres par jour et par habitant en 2004, puis a baissé pour atteindre 148 litres en 2018. Calculer le pourcentage de diminution de la consommation quotidienne d'eau par habitant entre 2004 et 2018, arrondi à l'unité.",
+     "enonce": "À la fin du XIXe siècle, la consommation domestique d'eau en France était d'environ 16 litres par jour et par habitant. Elle est passée à 165 litres par jour et par habitant en 2004, puis a baissé pour atteindre 148 litres en 2018. Calculer le pourcentage de diminution de la consommation quotidienne d'eau par habitant entre 2004 et 2018, arrondi à l'unité.",
      "points": 3,
      "skill_ids": [
       "E013"
