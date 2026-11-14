@@ -19,7 +19,7 @@
 //
 // Module pur.
 
-import type { Autrement, Flashcard } from '@/types/content'
+import type { Autrement, Flashcard, Mindmap } from '@/types/content'
 
 export type TypeIdee = 'regle' | 'methode' | 'controle' | 'piege'
 
@@ -191,6 +191,16 @@ function rattacherAutrement(parties: Partie[], autrement: Autrement[]): number {
     }
   }
   return n
+}
+
+/**
+ * Le « Cherche d'abord » d'une carte (decision 10 du plan du contenu) : sa
+ * premiere explication `probleme_ouvert`, ou null. Go le sert avant la lecon ;
+ * on ne demande pas que son ancre touche une partie, la page a part n'en a
+ * pas besoin.
+ */
+export function chercheDAbordDe(mindmap: Pick<Mindmap, 'autrement'> | null | undefined): Autrement | null {
+  return mindmap?.autrement?.find((a) => a.methode === 'probleme_ouvert') ?? null
 }
 
 /** Ce que l'eleve lit a cote de « Voir autrement » (charte A7, §2). */

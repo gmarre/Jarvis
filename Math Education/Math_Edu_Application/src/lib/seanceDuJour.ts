@@ -9,7 +9,8 @@
 // on ne coche pas ce qu'on ignore. Seule la journee finie, que le serveur
 // connait, dit « Séance faite ».
 
-import { getDomain, getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSuperForSkill } from '@/content'
+import { getDomain, getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSuperForSkill, levelRank } from '@/content'
+import { chercheDAbordDe } from './leconEnCartes'
 import { adresseEtapeControle, adresseRappel, REPONSES_D_UN_JEU } from './prochainPas'
 import { jourDuControle } from './revision'
 import type { EntreeSeanceGo } from './seanceGo'
@@ -20,9 +21,9 @@ import type { DailyPlan } from '@/state/usePlan'
 const minuscule = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
 
 /**
- * Les etapes concretes de la seance, dans l'ordre annonce : rappels, lecon si
- * la notion est nouvelle, cartes defi, exercices (ou grand probleme). Avec un
- * controle, son travail du jour.
+ * Les etapes concretes de la seance, dans l'ordre annonce : rappels, « Cherche
+ * d'abord » puis lecon si la notion est nouvelle, cartes defi, exercices (ou
+ * grand probleme). Avec un controle, son travail du jour.
  */
 export function etapesDe(plan: DailyPlan, e: EntreeSeanceGo): EtapeSeance[] {
   const c = plan.controle
@@ -34,6 +35,8 @@ export function etapesDe(plan: DailyPlan, e: EntreeSeanceGo): EtapeSeance[] {
   }
   const p = plan.priority
   const etapes: EtapeSeance[] = plan.pas.rappels.map((r) => ({ quoi: 'Un rappel', adresse: adresseRappel(r) }))
+  // Une adresse a part : sur /cartes/:id, marquerFaite confondrait les deux etapes.
+  if (p && e.lecon && e.chercheDAbord && p.mindmap_id) etapes.push({ quoi: 'Cherche d’abord', adresse: `/cartes/${p.mindmap_id}/cherche` })
   if (p && e.lecon && p.mindmap_id) etapes.push({ quoi: 'La leçon', adresse: `/cartes/${p.mindmap_id}` })
   if (p && e.cartesDefi > 0) etapes.push({ quoi: 'Les cartes défi', adresse: `/defi/${p.id}` })
   if (p && e.grandProbleme && plan.pas.etat === 'super') etapes.push({ quoi: 'Le grand problème', adresse: plan.pas.adresse })
@@ -74,6 +77,7 @@ export function entreeDe(plan: DailyPlan, session: Session): EntreeSeanceGo {
       besoinPour: null,
       rappels: 0,
       lecon: false,
+      chercheDAbord: false,
       cartesDefi: cartes,
       exercices,
       dureeExercices_s: duree,
@@ -84,13 +88,18 @@ export function entreeDe(plan: DailyPlan, session: Session): EntreeSeanceGo {
   const exos = p ? getExercisesForSkill(p.id).slice(0, REPONSES_D_UN_JEU) : []
   const super_ = plan.pas.etat === 'super' && p ? getSuperForSkill(p.id)[0] : undefined
   const jamaisTravaillee = p ? !session.attempts.some((a) => a.skill_id === p.id) : false
+  const carte = p ? getMindmap(p.mindmap_id) : undefined
+  const lecon = Boolean(p && jamaisTravaillee && carte)
   return {
     controle: null,
     devoir: plan.pas.etat === 'devoir' && plan.devoirs[0] ? jourDuControle(plan.devoirs[0].echeance) : null,
     competence: p?.label ?? null,
     besoinPour: suivante ? minuscule(suivante.label) : null,
     rappels: plan.pas.rappels.length,
-    lecon: Boolean(p && jamaisTravaillee && getMindmap(p.mindmap_id)),
+    lecon,
+    // La charte A7 reserve « Cherche d'abord » a la 6e et au-dela : en primaire,
+    // la lecon vient seule.
+    chercheDAbord: Boolean(lecon && p && levelRank(p.school_level) >= levelRank('6e') && chercheDAbordDe(carte)),
     cartesDefi: p && plan.pas.travailAFaire ? Math.min(3, getFlashcardsForSkill(p.id).length) : 0,
     exercices: plan.pas.travailAFaire && !super_ ? exos.length : 0,
     dureeExercices_s: plan.pas.travailAFaire && !super_ ? exos.reduce((t, x) => t + x.estimated_duration_s, 0) : 0,
@@ -103,7 +112,7 @@ export function entreeDe(plan: DailyPlan, session: Session): EntreeSeanceGo {
 export type EtatEtapeSeance = 'faite' | 'prochaine' | 'a_faire'
 
 export interface EtapeAffichee {
-  /** « Rappel », « Leçon », « Défis », « Exercices » : sous le rond, au telephone. */
+  /** « Rappel », « Cherche », « Leçon », « Défis », « Exercices » : sous le rond, au telephone. */
   court: string
   /** « Un rappel », « Cartes défi : Fractions égales » : la ligne complete. */
   quoi: string
@@ -122,6 +131,7 @@ export interface MaSeance {
 /** Le mot sous le rond : le debut de l'etape, sans article. */
 export function motCourt(quoi: string): string {
   if (/^Un rappel/.test(quoi)) return 'Rappel'
+  if (/^Cherche/.test(quoi)) return 'Cherche'
   if (/^La leçon/.test(quoi)) return 'Leçon'
   if (/cartes défi/i.test(quoi)) return 'Défis'
   if (/^(Les )?[Ee]xercices/.test(quoi)) return 'Exercices'

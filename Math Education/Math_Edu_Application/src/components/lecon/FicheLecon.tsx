@@ -33,8 +33,8 @@ function EnLigne({ texte, className }: { texte: string; className?: string }) {
   return <span className={className} dangerouslySetInnerHTML={{ __html: html }} />
 }
 
-/** L'autre explication d'une idee : sa methode, son texte, sa figure. */
-function BlocAutrement({ a, grand }: { a: Autrement; grand?: boolean }) {
+/** L'autre explication d'une idee : sa methode, son texte, sa figure. Aussi la page « Cherche d'abord » de Go. */
+export function BlocAutrement({ a, grand }: { a: Autrement; grand?: boolean }) {
   const [reponse, setReponse] = useState(false)
   return (
     <div className="flex flex-col gap-2 rounded-[14px] border border-accent-200 bg-accent-50 px-4 py-3.5">

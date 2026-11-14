@@ -58,6 +58,7 @@ const AnnuaireProfsPage = lazy(() => import('@/pages/AnnuaireProfsPage'))
 const SeancePage = lazy(() => import('@/pages/SeancePage'))
 const RecherchePage = lazy(() => import('@/pages/RecherchePage'))
 const FichePage = lazy(() => import('@/pages/FichePage'))
+const ChercheDAbordPage = lazy(() => import('@/pages/ChercheDAbordPage'))
 const CartablePage = lazy(() => import('@/pages/CartablePage'))
 
 /** Accueil propre a chaque role. */
@@ -353,6 +354,15 @@ export default function App() {
           element={
             <RequireAuth roles={ELEVE}>
               <MindmapPage />
+            </RequireAuth>
+          }
+        />
+        {/* « Cherche d'abord » (decision 10) : adresse a part, la seance Go en fait une etape distincte de la lecon. */}
+        <Route
+          path="/cartes/:mindmapId/cherche"
+          element={
+            <RequireAuth roles={ELEVE}>
+              <ChercheDAbordPage />
             </RequireAuth>
           }
         />

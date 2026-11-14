@@ -9,6 +9,7 @@ const base: EntreeSeanceGo = {
   besoinPour: 'additionner des fractions',
   rappels: 2,
   lecon: true,
+  chercheDAbord: false,
   cartesDefi: 3,
   exercices: 6,
   dureeExercices_s: 600,
@@ -27,6 +28,27 @@ describe('seanceGo', () => {
       { quoi: '6 exercices', duree: '10 min' },
     ])
     expect(s.minutes).toBe(20)
+  })
+
+  it('« Cherche d’abord » (décision 10) : 2 min juste avant la leçon, comptées dans la durée', () => {
+    const sans = seanceGo({ ...base, dureeExercices_s: 840 })
+    const avec = seanceGo({ ...base, dureeExercices_s: 840, chercheDAbord: true })
+    expect(avec.etapes.map((e) => e.quoi)).toEqual([
+      '2 rappels',
+      'Cherche d’abord : un problème avant la leçon',
+      'La leçon : fractions égales',
+      '3 cartes défi',
+      '6 exercices',
+    ])
+    expect(avec.etapes[1].duree).toBe('2 min')
+    // 22 min sans, 24 avec : l'arrondi aux cinq passe de 20 a 25.
+    expect(sans.minutes).toBe(20)
+    expect(avec.minutes).toBe(25)
+  })
+
+  it('jamais de « Cherche d’abord » sans la leçon', () => {
+    const s = seanceGo({ ...base, lecon: false, chercheDAbord: true })
+    expect(s.etapes.some((e) => e.quoi.startsWith('Cherche'))).toBe(false)
   })
 
   it('relie la séance au contrôle quand il y en a un', () => {

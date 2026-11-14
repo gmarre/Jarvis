@@ -6,7 +6,8 @@
 //
 // Les durees sont des estimations honnetes, sur les memes reperes que le plan
 // du jour : un rappel 1 min 30, une carte defi 20 s, une lecon 4 min, les
-// exercices selon leur duree prevue.
+// exercices selon leur duree prevue. Le « Cherche d'abord » 2 min : un probleme
+// court, cherche sans etre note.
 //
 // Module pur.
 
@@ -24,6 +25,11 @@ export interface EntreeSeanceGo {
   rappels: number
   /** La lecon est utile : la competence n'a encore jamais ete travaillee. */
   lecon: boolean
+  /**
+   * « Cherche d'abord » avant la lecon (decision 10) : la carte en a un et la
+   * competence est de 6e ou au-dela (charte A7). Jamais sans la lecon.
+   */
+  chercheDAbord: boolean
   cartesDefi: number
   exercices: number
   /** Duree prevue des exercices de la seance, en secondes. */
@@ -57,6 +63,7 @@ export function seanceGo(e: EntreeSeanceGo): SeanceGo {
   }
 
   if (e.rappels > 0) ajouter(e.rappels > 1 ? `${e.rappels} rappels` : '1 rappel', e.rappels * 90)
+  if (e.lecon && e.chercheDAbord && e.competence) ajouter('Cherche d’abord : un problème avant la leçon', 120)
   if (e.lecon && e.competence) ajouter(`La leçon : ${minuscule(e.competence)}`, 240)
   if (e.cartesDefi > 0) ajouter(e.cartesDefi > 1 ? `${e.cartesDefi} cartes défi` : '1 carte défi', e.cartesDefi * 20)
   if (e.exercices > 0) ajouter(e.exercices > 1 ? `${e.exercices} exercices` : '1 exercice', e.dureeExercices_s)

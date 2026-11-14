@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { mindmaps } from '@/content'
-import { cartesAVerifier, couperTitre, leconEnCartes } from './leconEnCartes'
+import { cartesAVerifier, chercheDAbordDe, couperTitre, leconEnCartes } from './leconEnCartes'
 import type { Autrement, Flashcard } from '@/types/content'
 
 const MD = `# Additionner des fractions
@@ -102,5 +102,35 @@ describe('voir autrement : chaque explication sur son idee (A7)', () => {
   it('sans explication, aucune idee n’a de verso', () => {
     const l = leconEnCartes(MD)
     expect(l.parties.flatMap((p) => p.idees).some((i) => i.autrement)).toBe(false)
+  })
+})
+
+describe('« Cherche d’abord » d’une carte (décision 10)', () => {
+  const ouvert = (id: string, titre: string): Autrement => ({
+    id,
+    idee: 'Partie',
+    methode: 'probleme_ouvert',
+    titre,
+    texte: 'Cherche.',
+    reponse: 'La réponse.',
+    image: null,
+    review_status: 'relu_agent',
+  })
+  const image: Autrement = { ...ouvert('X-A01', 'Une image'), methode: 'image', reponse: null }
+
+  it('la première explication « probleme_ouvert », jamais une autre méthode', () => {
+    expect(chercheDAbordDe({ autrement: [image, ouvert('X-A02', 'Premier'), ouvert('X-A03', 'Second')] })?.titre).toBe('Premier')
+  })
+
+  it('rien sans explication, ni pour une carte absente', () => {
+    expect(chercheDAbordDe({ autrement: [image] })).toBeNull()
+    expect(chercheDAbordDe({})).toBeNull()
+    expect(chercheDAbordDe(undefined)).toBeNull()
+  })
+
+  it('sur le contenu : 43 cartes en ont un, et chacun a sa réponse', () => {
+    const avec = mindmaps.map((m) => chercheDAbordDe(m)).filter((a): a is Autrement => a !== null)
+    expect(avec).toHaveLength(43)
+    expect(avec.every((a) => Boolean(a.reponse))).toBe(true)
   })
 })
