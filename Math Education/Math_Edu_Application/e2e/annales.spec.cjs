@@ -86,15 +86,18 @@ test('eleve de 3e : le modele de 2018 sur une carte, et un autre sujet du meme m
   test.setTimeout(120_000)
   await connexionEnTroisieme(page)
   await page.goto('/annales')
-  // Les quatre sujets freres de 2018 tiennent sur une seule carte ; un sujet
-  // sans frere (2027) n'a pas le bouton (jamais de bouton inerte).
+  // Les quatre sujets freres de 2018 tiennent sur une seule carte, comme
+  // chaque modele 2027 a 4 versions (n° 03 a 10) ; un sujet sans frere
+  // (2027 n° 1 et 2) n'a pas le bouton (jamais de bouton inerte).
   await expect(page.getByText('Sujet comme celui de 2018', { exact: true })).toHaveCount(1, { timeout: 30_000 })
-  await expect(page.getByText('4 versions')).toBeVisible()
+  await expect(page.getByText('4 versions')).toHaveCount(9)
   await expect(page.getByText(/Sujet type brevet n/)).toHaveCount(0)
   await expect(page.getByText('Examen blanc 2027 n° 1', { exact: true })).toBeVisible()
-  const autre = page.getByRole('button', { name: 'Un autre sujet du même modèle' })
-  await expect(autre).toHaveCount(1)
-  await autre.click()
+  const autres = page.getByRole('button', { name: 'Un autre sujet du même modèle' })
+  await expect(autres).toHaveCount(9)
+  // La carte du modele de 2018 : celle qui porte son titre.
+  const carte2018 = page.locator('div').filter({ has: page.getByText('Sujet comme celui de 2018', { exact: true }) }).filter({ has: autres }).last()
+  await carte2018.getByRole('button', { name: 'Un autre sujet du même modèle' }).click()
 
   // Un chiffre par exercice (7), chacun de 1 a 4 ; jamais le premier sujet tel quel.
   await expect(page).toHaveURL(/\/sujet\/TB-DNB-2018-MET-06-1\?v=[1-4]{7}$/, { timeout: 30_000 })
