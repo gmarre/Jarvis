@@ -287,4 +287,6 @@
 
 - 14/11/2026 (CP), banque d'annales lots b2, b3, b4 : 10,4 %, 7,4 % et 6,0 % de bloquants avant relecture, tous pour la cause de b1 (une réponse affichée avant d'être cherchée), aucune réponse fausse. Copies relues fusionnées (12 annales, 47 problèmes), leçons ajoutées à la consigne, et un avertissement automatique dans `scripts/controle_sujets.py` (proposition de QCM qui affiche la réponse numérique d'une autre étape). Il sort 40 avertissements sur les sujets existants, à juger un par un (certains sont des données légitimes, d'autres de vraies fuites, par exemple dans les versions de 2027 n° 03).
 
+- 14/11/2026 (Gauthier) : la banque de problèmes tirés des annales s'arrête à environ 100 problèmes (« 100 is enough ») ; elle en compte 98 distincts (13 annales de la banque et problèmes des sujets existants : géométrie 24, algèbre 17, statistiques 10, fonctions 9, grandeurs 9, probabilités 9, numération 7, programmation 7, proportionnalité 3, calcul 2, décimaux 1). Fractions KaTeX en ligne : laissées telles quelles, à regarder sur le téléphone (essai n° 54).
+
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
