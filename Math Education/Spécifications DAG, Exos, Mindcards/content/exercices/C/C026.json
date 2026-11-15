@@ -61,6 +61,82 @@
     "methode": "image"
   },
   {
+    "id": "EX-C026-D-03",
+    "skill_id": "C026",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Nina verse une bouteille d'eau dans 2 verres, à parts égales. Sami verse une bouteille pareille dans 8 verres, à parts égales.\n\nQui a le plus d'eau par verre ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Les bouteilles sont pareilles : c'est le même tout. Un verre de Nina contient $\\frac{1}{2}$ de la bouteille, un verre de Sami $\\frac{1}{8}$.",
+      "Les deux fractions ont pour numérateur 1 : on compare une part de chaque partage.",
+      "Sami verse la même quantité d'eau dans plus de verres : chaque verre en reçoit moins. Plus on fait de parts dans un même tout, plus chaque part est petite.",
+      "$\\frac{1}{2}$ est plus grand que $\\frac{1}{8}$ : c'est **Nina** qui a le plus d'eau par verre."
+    ],
+    "hint": "Imagine la même bouteille vidée dans 2 verres, puis dans 8 verres.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : comparer des fractions dont le numérateur est 1.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Sami",
+        "misconception": "L'élève applique aux verres l'ordre des entiers : 8 est plus grand que 2. Or la même bouteille versée dans plus de verres donne moins d'eau dans chacun."
+      },
+      {
+        "key": "b",
+        "text": "Ils ont autant d'eau par verre",
+        "misconception": "L'élève voit deux bouteilles pareilles et croit que les verres reçoivent autant. Mais Sami verse la sienne dans plus de verres."
+      },
+      {
+        "key": "c",
+        "text": "Nina",
+        "misconception": null
+      }
+    ]
+  },
+  {
+    "id": "EX-C026-D-04",
+    "skill_id": "C026",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quelle fraction de cette bande est plus petite que la part coloriée ?",
+    "image": "figures/EX-C026-D-04",
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On compte les parts de la bande : 8 parts égales. La part coloriée est $\\frac{1}{8}$ de la bande.",
+      "Toutes les propositions ont pour numérateur 1 : chacune est une part d'un partage de la même bande.",
+      "Une part plus petite vient d'un partage en plus de 8 parts. Parmi 10, 2 et 8, seul 10 est plus grand que 8.",
+      "$\\frac{1}{10}$ est plus petit que $\\frac{1}{8}$ : la bonne réponse est $\\frac{1}{10}$. Un demi est plus grand ; $\\frac{1}{8}$ est la part coloriée elle-même."
+    ],
+    "hint": "Compte les parts de la bande. Quel partage donne des parts plus petites ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : l'élève sait dire et expliquer pourquoi 1/5 est plus petit que 1/3, en s'appuyant sur deux partages distincts d'un même tout.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{1}{10}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{1}{2}$",
+        "misconception": "L'élève applique aux dénominateurs l'ordre des entiers : 2 est plus petit que 8, il croit que la part est plus petite. Or en 2 parts, chaque part est bien plus grande que la part coloriée."
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{1}{8}$",
+        "misconception": "L'élève compte les 8 parts de la bande et choisit la part coloriée elle-même : elle a la même taille, elle n'est pas plus petite."
+      }
+    ]
+  },
+  {
     "id": "EX-C026-E-01",
     "skill_id": "C026",
     "level": "entrainement",
@@ -157,6 +233,37 @@
     "methode": "image"
   },
   {
+    "id": "EX-C026-E-04",
+    "skill_id": "C026",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Combien de ces fractions sont plus grandes que $\\frac{1}{5}$ ?\n\n$$\\frac{1}{3} ~;~ \\frac{1}{10} ~;~ \\frac{1}{4} ~;~ \\frac{1}{8} ~;~ \\frac{1}{6}$$",
+    "image": null,
+    "answer": {
+      "value": 2,
+      "unit": "fractions",
+      "accepted": [
+        "2",
+        "deux",
+        "2 fractions",
+        "2 fraction",
+        "deux fractions",
+        "deux fraction"
+      ]
+    },
+    "solution_steps": [
+      "Toutes ces fractions ont pour numérateur 1 : chacune est une part d'un même tout. On compare chacune à $\\frac{1}{5}$, une part du tout partagé en 5.",
+      "Une part plus grande que $\\frac{1}{5}$ vient d'un partage en moins de 5 parts : moins de parts dans le même tout, ce sont des parts plus grandes.",
+      "$\\frac{1}{3}$ (3 parts) et $\\frac{1}{4}$ (4 parts) sont plus grandes que $\\frac{1}{5}$. $\\frac{1}{10}$, $\\frac{1}{8}$ et $\\frac{1}{6}$ (plus de 5 parts) sont plus petites.",
+      "Il y en a **2**.",
+      "Erreur à éviter : répondre 3 en comptant les fractions dont le dénominateur est plus grand que 5. Un grand dénominateur donne une petite part."
+    ],
+    "hint": "Pour chaque fraction, demande-toi si le tout est partagé en moins de 5 parts ou en plus de 5 parts.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : comparer des fractions dont le numérateur est 1."
+  },
+  {
     "id": "EX-C026-M-01",
     "skill_id": "C026",
     "level": "maitrise",
@@ -226,5 +333,78 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : comparer des fractions dont le numérateur est 1.",
     "methode": "image"
+  },
+  {
+    "id": "EX-C026-M-03",
+    "skill_id": "C026",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Au goûter, Zoé, Tom et Hugo ont des gaufres pareilles. Zoé coupe la sienne en 3, Tom en 10, Hugo en 4. Chacun mange une part.\n\nQui mange le plus ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Tom",
+        "misconception": "L'élève choisit le plus grand nombre, 10. Mais Tom coupe sa gaufre en le plus de parts : sa part est la plus petite."
+      },
+      {
+        "key": "b",
+        "text": "Ils mangent autant",
+        "misconception": "L'élève voit que chacun mange une seule part. Mais les parts n'ont pas la même taille d'une gaufre à l'autre."
+      },
+      {
+        "key": "c",
+        "text": "On ne peut pas savoir",
+        "misconception": "L'élève croit qu'il faut voir les gaufres pour comparer. Elles sont pareilles : le nombre de parts suffit."
+      },
+      {
+        "key": "d",
+        "text": "Zoé",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Les gaufres sont pareilles : c'est le même tout. Chacun mange une part : $\\frac{1}{3}$ pour Zoé, $\\frac{1}{10}$ pour Tom, $\\frac{1}{4}$ pour Hugo.",
+      "Moins on coupe de parts dans un même tout, plus chaque part est grosse. Zoé coupe sa gaufre en le moins de parts : 3.",
+      "C'est **Zoé** qui mange le plus : $\\frac{1}{3}$ est plus grand que $\\frac{1}{4}$, qui est plus grand que $\\frac{1}{10}$."
+    ],
+    "hint": "Qui coupe sa gaufre en le moins de parts ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : comparer des fractions dont le numérateur est 1."
+  },
+  {
+    "id": "EX-C026-M-04",
+    "skill_id": "C026",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Inès coupe une pastèque en parts égales, plus grosses qu'un quart.\n\nCombien de parts peut-elle faire, au plus ?",
+    "image": null,
+    "answer": {
+      "value": 3,
+      "accepted": [
+        "3",
+        "trois",
+        "3 parts",
+        "3 part",
+        "trois parts",
+        "trois part",
+        "en 3",
+        "en 3 parts"
+      ]
+    },
+    "solution_steps": [
+      "Plus on coupe de parts dans un même tout, plus chaque part est petite.",
+      "En 4 parts, chaque part est un quart : elle n'est pas plus grosse qu'un quart, elle est pareille. Avec plus de 4 parts, chaque part est plus petite qu'un quart.",
+      "En 3 parts, chaque part est un tiers, plus gros qu'un quart. En 2 parts, un demi, plus gros que le quart.",
+      "Le plus grand nombre de parts possible est **3**. Erreur à éviter : répondre 4, car un quart n'est pas plus gros qu'un quart."
+    ],
+    "hint": "Essaie 4 parts, puis 3 parts : chaque part est-elle plus grosse qu'un quart ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : comparer des fractions dont le numérateur est 1."
   }
 ]

@@ -42,6 +42,79 @@
     "programme_ref": "Cycle 2, CE1 : connaitre la valeur des chiffres en fonction de leur position dans un nombre."
   },
   {
+    "id": "EX-A003-D-03",
+    "skill_id": "A003",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "En classe, Léo joue avec ces billets et ces pièces.\n\nCombien d'euros a-t-il en tout ?",
+    "image": "figures/EX-A003-D-03",
+    "answer": {
+      "value": 243,
+      "accepted": [
+        "243",
+        "243 euros",
+        "243 euro",
+        "deux cent quarante trois",
+        "deux cent quarante trois euros",
+        "deux cent quarante trois euro",
+        "deux cent quarante-trois",
+        "deux cent quarante-trois euros",
+        "deux cent quarante-trois euro",
+        "deux cent-quarante trois",
+        "deux cent-quarante trois euros",
+        "deux cent-quarante trois euro",
+        "deux cent-quarante-trois",
+        "deux cent-quarante-trois euros",
+        "deux cent-quarante-trois euro",
+        "deux-cent quarante trois",
+        "deux-cent quarante trois euros",
+        "deux-cent quarante trois euro",
+        "deux-cent quarante-trois",
+        "deux-cent quarante-trois euros",
+        "deux-cent quarante-trois euro",
+        "deux-cent-quarante trois",
+        "deux-cent-quarante trois euros",
+        "deux-cent-quarante trois euro",
+        "deux-cent-quarante-trois",
+        "deux-cent-quarante-trois euros",
+        "deux-cent-quarante-trois euro"
+      ],
+      "unit": "€"
+    },
+    "solution_steps": [
+      "Un billet de 100 € vaut 1 centaine, un billet de 10 € vaut 1 dizaine, une pièce de 1 € vaut 1 unité.",
+      "Les 2 billets de 100 € font 2 centaines : deux-cents euros.",
+      "On continue de 10 en 10 avec les billets de 10 : 210, 220, 230, 240. Cela fait 4 dizaines.",
+      "On finit de 1 en 1 avec les pièces : 241, 242, 243. Cela fait 3 unités.",
+      "2 centaines, 4 dizaines et 3 unités : Léo a **243** €."
+    ],
+    "hint": "Commence par les billets qui valent le plus, puis compte les autres.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : connaitre et utiliser la relation entre unités et dizaines, entre dizaines et centaines, entre unités et centaines."
+  },
+  {
+    "id": "EX-A003-D-04",
+    "skill_id": "A003",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Tom compte de 10 en 10 :\n\n370, 380, 390, 300.\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "De 10 en 10, on ajoute 1 dizaine à chaque pas : 370, 380, 390. Jusque-là, Tom a raison.",
+      "390, c'est 3 centaines et 9 dizaines. Avec 1 dizaine de plus, on a 10 dizaines, c'est-à-dire 1 centaine de plus.",
+      "On passe donc à 4 centaines et 0 dizaine : après 390 vient **400**.",
+      "Tom a écrit 300 : il a remis les dizaines à 0, mais il a oublié la centaine de plus. Il a **tort**."
+    ],
+    "hint": "Combien de dizaines y a-t-il dans 390 ? Que se passe-t-il quand on en ajoute une ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : les nombres jusqu'à mille."
+  },
+  {
     "id": "EX-A003-E-01",
     "skill_id": "A003",
     "level": "entrainement",
@@ -83,6 +156,65 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : l'élève sait placer un nombre, ou déterminer le nombre correspondant à un point sur une demi-droite graduée de un en un, ou de dix en dix, ou de cent en cent.",
     "methode": "image"
+  },
+  {
+    "id": "EX-A003-E-03",
+    "skill_id": "A003",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quelle écriture vaut 507 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "5 centaines et 7 dizaines",
+        "misconception": "L'élève voit le 7 juste après le 5 et le place aux dizaines : il oublie que le 0 tient la place des dizaines. Cette écriture vaut 570."
+      },
+      {
+        "key": "b",
+        "text": "$50 + 7$",
+        "misconception": "L'élève ne garde que les deux chiffres qu'il voit, 5 et 7, et oublie un rang : cette écriture vaut 57."
+      },
+      {
+        "key": "c",
+        "text": "$500 + 7$"
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "507, c'est 5 centaines, 0 dizaine et 7 unités. Le 0 dit qu'il n'y a aucune dizaine.",
+      "5 centaines, c'est 500. Avec 7 unités, on écrit $500 + 7$.",
+      "5 centaines et 7 dizaines, c'est 570, et $50 + 7$, c'est 57 : ce ne sont pas 507.",
+      "La bonne écriture est $500 + 7$."
+    ],
+    "hint": "Quel chiffre est au rang des dizaines dans 507 ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : connaitre la valeur des chiffres en fonction de leur position dans un nombre."
+  },
+  {
+    "id": "EX-A003-E-04",
+    "skill_id": "A003",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Mia dit : « 634, c'est 63 dizaines et 4 unités. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "634, c'est 6 centaines, 3 dizaines et 4 unités.",
+      "1 centaine, c'est 10 dizaines. Donc 6 centaines, c'est 60 dizaines.",
+      "60 dizaines et 3 dizaines font 63 dizaines.",
+      "634, c'est bien 63 dizaines et 4 unités : Mia a **raison**.",
+      "Attention : 3 est le chiffre des dizaines, mais 634 contient 63 dizaines en tout."
+    ],
+    "hint": "Combien de dizaines y a-t-il dans 1 centaine ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : connaitre et utiliser la relation entre unités et dizaines, entre dizaines et centaines, entre unités et centaines."
   },
   {
     "id": "EX-A003-M-01",
@@ -142,5 +274,70 @@
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : connaitre et utiliser la relation entre unités et dizaines, entre dizaines et centaines, entre unités et centaines."
+  },
+  {
+    "id": "EX-A003-M-03",
+    "skill_id": "A003",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour son album, Zoé veut 284 images. Elle a une boîte de 100 images et 4 images seules.\n\nCombien lui manque-t-il de paquets de 10 images ?",
+    "image": null,
+    "answer": {
+      "value": 18,
+      "unit": "paquets",
+      "accepted": [
+        "18",
+        "18 paquets",
+        "18 paquet",
+        "dix-huit",
+        "dix huit",
+        "dix-huit paquets",
+        "dix huit paquets",
+        "dix-huit paquet",
+        "18 paquets de 10",
+        "18 paquets de 10 images",
+        "18 paquets de dix",
+        "18 dizaines"
+      ]
+    },
+    "solution_steps": [
+      "284, c'est 2 centaines, 8 dizaines et 4 unités.",
+      "La boîte de 100 images donne 1 centaine. Les 4 images seules donnent les 4 unités.",
+      "Il manque 1 centaine et 8 dizaines. Les paquets de 10 sont des dizaines : il faut casser la centaine.",
+      "1 centaine, c'est 10 dizaines. 10 dizaines et 8 dizaines font 18 dizaines.",
+      "Il manque **18** paquets de 10 images. Erreur à éviter : répondre 8, le chiffre des dizaines, ou 28, toutes les dizaines de 284 : la boîte de 100 est déjà là."
+    ],
+    "hint": "Que manque-t-il à Zoé, en centaines et en dizaines ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : connaitre et utiliser la relation entre unités et dizaines, entre dizaines et centaines, entre unités et centaines."
+  },
+  {
+    "id": "EX-A003-M-04",
+    "skill_id": "A003",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Sur quel nombre est le point A ?",
+    "image": "figures/EX-A003-M-04",
+    "answer": {
+      "value": 704,
+      "accepted": [
+        "704",
+        "sept-cent-quatre",
+        "sept cent quatre",
+        "sept-cent quatre",
+        "sept cent-quatre"
+      ]
+    },
+    "solution_steps": [
+      "Entre 690 et 710, la demi-droite a 20 petits intervalles égaux : de 690 à 710, on compte de 1 en 1.",
+      "La graduation du milieu, la dixième après 690, est 700 : on passe à la centaine suivante.",
+      "Après 700, on compte encore 4 graduations jusqu'au point A : 701, 702, 703, 704.",
+      "Le point A est sur **704**. Erreur à éviter : compter le trait de 700 lui-même comme 701 ; on arriverait à 705."
+    ],
+    "hint": "Cherche d'abord où se trouve 700 sur la demi-droite.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : l'élève sait placer un nombre, ou déterminer le nombre correspondant à un point sur une demi-droite graduée de un en un, ou de dix en dix, ou de cent en cent."
   }
 ]

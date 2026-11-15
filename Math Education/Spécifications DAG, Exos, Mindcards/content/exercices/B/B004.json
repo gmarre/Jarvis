@@ -61,6 +61,80 @@
     "programme_ref": "Cycle 2, CE1 : poser et effectuer des additions et des soustractions en colonnes ; l'élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »)."
   },
   {
+    "id": "EX-B004-D-03",
+    "skill_id": "B004",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Mia a 73 images. Elle en colle 39 dans son album.\n\nCombien lui reste-t-il d'images ?",
+    "image": null,
+    "answer": {
+      "value": 34,
+      "unit": "images",
+      "accepted": [
+        "34",
+        "trente quatre",
+        "trente-quatre",
+        "34 images",
+        "34 image",
+        "trente quatre images",
+        "trente-quatre images"
+      ]
+    },
+    "solution_steps": [
+      "Elle enlève les images collées : on pose $73 - 39$, les unités sous les unités, les dizaines sous les dizaines.",
+      "Unités : on ne peut pas enlever 9 à 3. On casse une des 7 dizaines : il reste 6 dizaines, et on a $10 + 3 = 13$ unités. Sur ta feuille, barre le 7 et écris 6 au-dessus, puis écris un petit 1 devant le 3.",
+      "$13 - 9 = 4$. Dizaines : $6 - 3 = 3$.",
+      "$73 - 39 = 34$ : il lui reste **34** images. On vérifie : $34 + 39 = 73$."
+    ],
+    "hint": "Aux unités, 3 est trop petit pour enlever 9.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : poser et effectuer des additions et des soustractions en colonnes ; l'élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »)."
+  },
+  {
+    "id": "EX-B004-D-04",
+    "skill_id": "B004",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Pour laquelle de ces soustractions faut-il casser une dizaine ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$41 - 16$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$39 - 24$",
+        "misconception": "L'élève compare les mauvais chiffres, le 3 du haut et le 4 du bas. On compare les unités : on peut enlever 4 à 9."
+      },
+      {
+        "key": "c",
+        "text": "$89 - 35$",
+        "misconception": "L'élève pense qu'un grand nombre demande de casser une dizaine. Aux unités, on peut enlever 5 à 9."
+      },
+      {
+        "key": "d",
+        "text": "$75 - 45$",
+        "misconception": "L'élève croit qu'on casse quand les deux chiffres des unités sont pareils. 5 moins 5 font 0 : pas besoin de casser."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On casse une dizaine quand, aux unités, le chiffre du haut est plus petit que celui du bas.",
+      "$41 - 16$ : on ne peut pas enlever 6 à 1. On casse une dizaine : $11 - 6 = 5$, puis $3 - 1 = 2$. Donc $41 - 16 = 25$.",
+      "$39 - 24$ : $9 - 4 = 5$. $89 - 35$ : $9 - 5 = 4$. $75 - 45$ : $5 - 5 = 0$. Aux unités, on enlève directement, sans casser.",
+      "La bonne réponse est $41 - 16$."
+    ],
+    "hint": "Regarde seulement la colonne des unités de chaque soustraction.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : poser et effectuer des additions et des soustractions en colonnes ; l'élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »)."
+  },
+  {
     "id": "EX-B004-E-01",
     "skill_id": "B004",
     "level": "entrainement",
@@ -102,6 +176,61 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : poser et effectuer des additions et des soustractions en colonnes ; l'élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »).",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-B004-E-03",
+    "skill_id": "B004",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "La bibliothèque de l'école a 600 livres. 274 sont prêtés aux élèves.\n\nCombien de livres restent à la bibliothèque ?",
+    "image": null,
+    "answer": {
+      "value": 326,
+      "unit": "livres",
+      "accepted": [
+        "326",
+        "trois cent vingt six",
+        "trois cent vingt-six",
+        "trois-cent-vingt-six",
+        "326 livres",
+        "326 livre",
+        "trois cent vingt six livres",
+        "trois cent vingt-six livres",
+        "trois-cent-vingt-six livres"
+      ]
+    },
+    "solution_steps": [
+      "On enlève les livres prêtés : on pose $600 - 274$.",
+      "Unités : on ne peut pas enlever 4 à 0, et il n'y a aucune dizaine à casser. On casse d'abord une des 6 centaines : il reste 5 centaines, et on a 10 dizaines. Barre le 6 et écris 5 au-dessus, barre le 0 des dizaines et écris 10.",
+      "On casse une de ces 10 dizaines : il reste 9 dizaines, et on a 10 unités. $10 - 4 = 6$.",
+      "Dizaines : $9 - 7 = 2$. Centaines : $5 - 2 = 3$.",
+      "$600 - 274 = 326$ : il reste **326** livres. On vérifie : $326 + 274 = 600$."
+    ],
+    "hint": "600 n'a ni dizaine ni unité : commence par casser une centaine.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : poser et effectuer des additions et des soustractions en colonnes ; l'élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »)."
+  },
+  {
+    "id": "EX-B004-E-04",
+    "skill_id": "B004",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : $61 - 19$ fait plus que $80 - 39$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On pose $61 - 19$. Unités : on ne peut pas enlever 9 à 1, on casse une dizaine : $11 - 9 = 2$. Dizaines : $5 - 1 = 4$. Donc $61 - 19 = 42$.",
+      "On pose $80 - 39$. Unités : on ne peut pas enlever 9 à 0, on casse une dizaine : $10 - 9 = 1$. Dizaines : $7 - 3 = 4$. Donc $80 - 39 = 41$.",
+      "42 est plus grand que 41 : $61 - 19$ fait plus. C'est **vrai**.",
+      "Erreur à éviter : comparer seulement 61 et 80. Il faut calculer chaque soustraction : 61 est plus petit que 80, et pourtant $61 - 19$ fait plus."
+    ],
+    "hint": "Calcule chaque soustraction, puis compare les deux résultats.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : poser et effectuer des additions et des soustractions en colonnes ; l'élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »)."
   },
   {
     "id": "EX-B004-M-01",
@@ -162,5 +291,64 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : résoudre des problèmes additifs de comparaison en une étape."
+  },
+  {
+    "id": "EX-B004-M-03",
+    "skill_id": "B004",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour faire des bracelets, la classe a 243 perles. 76 sont rouges, les autres sont bleues.\n\nCombien y a-t-il de perles bleues ?",
+    "image": null,
+    "answer": {
+      "value": 167,
+      "unit": "perles",
+      "accepted": [
+        "167",
+        "cent soixante sept",
+        "cent soixante-sept",
+        "cent-soixante-sept",
+        "167 perles",
+        "167 perle",
+        "cent soixante sept perles",
+        "cent soixante-sept perles",
+        "cent-soixante-sept perles"
+      ]
+    },
+    "solution_steps": [
+      "Les perles rouges et les bleues font les 243 perles. On cherche une partie : on enlève l'autre partie du tout. On pose $243 - 76$.",
+      "Unités : on ne peut pas enlever 6 à 3. On casse une des 4 dizaines : il reste 3 dizaines, et $13 - 6 = 7$.",
+      "Dizaines : on ne peut pas enlever 7 à 3. On casse une des 2 centaines : il reste 1 centaine, et on a 13 dizaines. $13 - 7 = 6$.",
+      "Centaines : il reste 1, rien à enlever. $243 - 76 = 167$ : il y a **167** perles bleues. On vérifie : $167 + 76 = 243$.",
+      "Erreur à éviter : ajouter les deux nombres. Les 76 perles rouges sont déjà dans les 243."
+    ],
+    "hint": "Le tout, c'est 243 perles. Quelle partie connais-tu ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : résoudre des problèmes additifs en une étape de type parties-tout."
+  },
+  {
+    "id": "EX-B004-M-04",
+    "skill_id": "B004",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Quel chiffre faut-il écrire dans la case ?\n\n$742 - 2\\square 6 = 486$",
+    "image": null,
+    "answer": {
+      "value": 5,
+      "accepted": [
+        "5",
+        "cinq"
+      ]
+    },
+    "solution_steps": [
+      "Le nombre caché est ce qu'on enlève à 742 pour trouver 486 : on le trouve en calculant $742 - 486$.",
+      "On pose $742 - 486$. Unités : on ne peut pas enlever 6 à 2, on casse une dizaine : $12 - 6 = 6$. Il reste 3 dizaines.",
+      "Dizaines : on ne peut pas enlever 8 à 3, on casse une centaine : $13 - 8 = 5$. Il reste 6 centaines.",
+      "Centaines : $6 - 4 = 2$. Donc $742 - 486 = 256$ : le chiffre caché est **5**. On vérifie : $742 - 256 = 486$."
+    ],
+    "hint": "Ce qu'on enlève à 742 pour trouver 486, c'est l'écart entre les deux nombres.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : poser et effectuer des additions et des soustractions en colonnes ; l'élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »)."
   }
 ]

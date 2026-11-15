@@ -41,6 +41,64 @@
     "methode": "image"
   },
   {
+    "id": "EX-C003-D-03",
+    "skill_id": "C003",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quelle fraction de la bande est coloriée ?",
+    "image": "figures/EX-C003-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{2}{3}$",
+        "misconception": "L'élève met en bas seulement les parts blanches. Or le dénominateur compte toutes les parts de la bande, coloriées ou non : 5."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{2}{5}$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{3}{5}$",
+        "misconception": "L'élève compte bien toutes les parts en bas, mais met en haut les parts blanches. Le numérateur compte les parts coloriées : 2."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On compte toutes les parts de la bande : 5 parts égales. Le dénominateur, en bas, est 5.",
+      "On compte les parts coloriées : 2. Le numérateur, en haut, est 2.",
+      "La fraction coloriée est $\\frac{2}{5}$, deux cinquièmes. Les 3 parts blanches comptent dans le dénominateur."
+    ],
+    "hint": "En bas, compte toutes les parts ; en haut, les parts coloriées.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées."
+  },
+  {
+    "id": "EX-C003-D-04",
+    "skill_id": "C003",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Lina lit « cinq sixièmes ».\n\nVrai ou faux : le tout est partagé en 5 parts égales.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "« Sixièmes » dit le partage : le tout est partagé en 6 parts égales. C'est le dénominateur, en bas.",
+      "« Cinq » dit combien de parts on prend : c'est le numérateur, en haut.",
+      "« Cinq sixièmes » s'écrit $\\frac{5}{6}$ : le tout est partagé en 6 parts égales, pas en 5. C'est **faux**.",
+      "Erreur à éviter : prendre le premier nombre entendu, cinq, pour le nombre de parts du tout."
+    ],
+    "hint": "Quel mot dit en combien de parts le tout est partagé ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : le dénominateur indique le nombre total de parts égales."
+  },
+  {
     "id": "EX-C003-E-01",
     "skill_id": "C003",
     "level": "entrainement",
@@ -81,6 +139,58 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : connaître et utiliser les mots « dénominateur » et « numérateur ».",
     "methode": "image"
+  },
+  {
+    "id": "EX-C003-E-03",
+    "skill_id": "C003",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Lou sème des radis dans les carrés coloriés de ce jardin.\n\nQuel est le dénominateur de la fraction du jardin semée ?",
+    "image": "figures/EX-C003-E-03",
+    "answer": {
+      "value": 10,
+      "accepted": [
+        "10",
+        "dix",
+        "10 parts",
+        "10 part",
+        "10 carrés",
+        "10 carré",
+        "dix parts",
+        "dix carrés"
+      ]
+    },
+    "solution_steps": [
+      "Le tout, c'est le jardin entier. On compte tous ses carrés, coloriés et blancs, rangée après rangée.",
+      "Première rangée : 1, 2, 3, 4, 5. Deuxième rangée : 6, 7, 8, 9, 10. Le jardin a 10 parts égales : le dénominateur est **10**.",
+      "Lou sème dans 3 carrés : le numérateur est 3. Elle sème $\\frac{3}{10}$ du jardin.",
+      "Erreur à éviter : répondre 3, les carrés coloriés seulement, ou 5, les carrés d'une seule rangée. Le dénominateur compte toutes les parts du tout."
+    ],
+    "hint": "Compte tous les carrés du jardin, pas seulement les carrés coloriés.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : le dénominateur indique le nombre total de parts égales."
+  },
+  {
+    "id": "EX-C003-E-04",
+    "skill_id": "C003",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Une bande a 1 part coloriée et 4 parts blanches, toutes égales.\n\nVrai ou faux : sa fraction coloriée a pour dénominateur 5.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Le dénominateur compte toutes les parts de la bande, coloriées ou blanches.",
+      "On compte : la part coloriée, 1, puis les 4 blanches, 2, 3, 4, 5. La bande a 5 parts égales.",
+      "Le dénominateur est 5 : la fraction coloriée est $\\frac{1}{5}$. C'est **vrai**.",
+      "Erreur à éviter : prendre 4, le nombre de parts blanches, comme dénominateur."
+    ],
+    "hint": "Combien de parts la bande a-t-elle en tout ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées."
   },
   {
     "id": "EX-C003-M-01",
@@ -142,5 +252,67 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : les fractions rencontrées au CE1 sont les fractions d'un tout.",
     "methode": "image"
+  },
+  {
+    "id": "EX-C003-M-03",
+    "skill_id": "C003",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au goûter, Tom partage une crêpe en parts égales, entre lui et ses 2 sœurs. Chacun a une part.\n\nQuel est le dénominateur de la part de Tom ?",
+    "image": null,
+    "answer": {
+      "value": 3,
+      "accepted": [
+        "3",
+        "trois"
+      ]
+    },
+    "solution_steps": [
+      "Le dénominateur dit en combien de parts égales la crêpe est partagée.",
+      "Chacun a une part : une pour Tom, une pour chaque sœur. On compte les enfants : Tom, 1, puis ses sœurs, 2 et 3.",
+      "La crêpe a 3 parts égales : le dénominateur est **3**. Tom a $\\frac{1}{3}$ de la crêpe, un tiers.",
+      "Erreur à éviter : répondre 2 en oubliant Tom. Il mange lui aussi une part."
+    ],
+    "hint": "Combien d'enfants mangent la crêpe ? N'oublie personne.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : le dénominateur indique le nombre total de parts égales."
+  },
+  {
+    "id": "EX-C003-M-04",
+    "skill_id": "C003",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Hugo colorie 5 parts égales d'une bande. Il en laisse 3 blanches.\n\nQuelle fraction de la bande reste blanche ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{3}{5}$",
+        "misconception": "L'élève met en bas seulement les parts coloriées. Le dénominateur compte toutes les parts de la bande : les 5 coloriées et les 3 blanches, 8 parts."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{5}{8}$",
+        "misconception": "L'élève écrit la fraction coloriée. La question porte sur les parts blanches : le numérateur est 3."
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{3}{8}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le dénominateur compte toutes les parts de la bande. On compte les 5 parts coloriées, puis les 3 blanches : 6, 7, 8. La bande a 8 parts égales.",
+      "Le numérateur compte les parts dont on parle, ici les parts blanches : 3.",
+      "La fraction blanche est $\\frac{3}{8}$. La fraction coloriée est $\\frac{5}{8}$ : elle a le même dénominateur, 8."
+    ],
+    "hint": "Compte d'abord toutes les parts de la bande.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées."
   }
 ]

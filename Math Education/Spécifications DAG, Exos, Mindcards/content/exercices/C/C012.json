@@ -68,6 +68,58 @@
     "methode": "image"
   },
   {
+    "id": "EX-C012-D-03",
+    "skill_id": "C012",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Lina colorie les carrés bleus, Tom les jaunes.\n\nQuelle fraction de la grille est coloriée ? Écris ta réponse avec une barre.",
+    "image": "figures/EX-C012-D-03",
+    "answer": {
+      "value": "6/10",
+      "accepted": [
+        "6 / 10",
+        "6 dixieme",
+        "6 dixiemes",
+        "6 dixième",
+        "6 dixièmes",
+        "six dixieme",
+        "six dixiemes",
+        "six dixième",
+        "six dixièmes"
+      ]
+    },
+    "solution_steps": [
+      "La grille a 10 carrés égaux : ce sont des dixièmes.",
+      "Lina colorie 2 carrés, $\\frac{2}{10}$ de la grille. Tom en colorie 4, $\\frac{4}{10}$.",
+      "Ensemble : $\\frac{2}{10} + \\frac{4}{10}$. On ajoute les numérateurs, $2 + 4 = 6$ ; le dénominateur reste 10, car les carrés gardent leur taille.",
+      "Ils ont colorié $\\frac{6}{10}$ de la grille : $\\frac{2}{10} + \\frac{4}{10} = \\frac{6}{10}$."
+    ],
+    "hint": "Compte les carrés bleus, puis les jaunes. Combien de dixièmes en tout ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : additionner et soustraire des fractions de même dénominateur."
+  },
+  {
+    "id": "EX-C012-D-04",
+    "skill_id": "C012",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Au goûter, Lou mange $\\frac{2}{5}$ de la brioche, puis $\\frac{2}{5}$.\n\nVrai ou faux : elle a mangé toute la brioche.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Ce sont des cinquièmes de la même brioche : on ajoute les numérateurs, $2 + 2 = 4$, et le dénominateur reste 5.",
+      "$\\frac{2}{5} + \\frac{2}{5} = \\frac{4}{5}$ : Lou a mangé 4 parts sur 5.",
+      "Toute la brioche, c'est $\\frac{5}{5}$ : il manque encore une part de la brioche. C'est **faux**."
+    ],
+    "hint": "Combien de cinquièmes faut-il pour avoir toute la brioche ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : additionner et soustraire des fractions de même dénominateur."
+  },
+  {
     "id": "EX-C012-E-01",
     "skill_id": "C012",
     "level": "entrainement",
@@ -116,6 +168,70 @@
       "Piège : soustraire aussi les dénominateurs donnerait $8 - 8 = 0$ part dans le tout, ce qui n'a pas de sens."
     ],
     "hint": "Combien de huitièmes y avait-il, et combien Tom en mange-t-il ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : additionner et soustraire des fractions de même dénominateur."
+  },
+  {
+    "id": "EX-C012-E-03",
+    "skill_id": "C012",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Voici un flan entier. Hugo en mange $\\frac{1}{5}$.\n\nQuelle est la fraction du flan qui reste ?",
+    "image": "figures/EX-C012-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{1}{5}$",
+        "misconception": "L'élève donne la part que Hugo mange. La question porte sur ce qui reste du flan après."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{5}{5}$",
+        "misconception": "L'élève lit la figure et oublie d'enlever ce que Hugo mange."
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{4}{5}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On compte les parts du flan : 5 parts égales, des cinquièmes. Le flan entier, c'est $\\frac{5}{5}$.",
+      "Hugo mange $\\frac{1}{5}$ : on enlève des cinquièmes à des cinquièmes, $\\frac{5}{5} - \\frac{1}{5}$.",
+      "On soustrait les numérateurs, $5 - 1 = 4$ ; le dénominateur reste 5, car les parts gardent leur taille.",
+      "Il reste $\\frac{4}{5}$ du flan."
+    ],
+    "hint": "Le flan entier, c'est combien de cinquièmes ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : l'élève sait calculer 2/3 - 1/3 ou 1/5 + 2/5."
+  },
+  {
+    "id": "EX-C012-E-04",
+    "skill_id": "C012",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Trouve le numérateur qui manque.\n\n$\\frac{1}{8} + \\frac{\\square}{8} = \\frac{4}{8}$",
+    "image": null,
+    "answer": {
+      "value": 3,
+      "accepted": [
+        "3",
+        "trois",
+        "3/8",
+        "3 / 8"
+      ]
+    },
+    "solution_steps": [
+      "Ce sont des huitièmes : le dénominateur reste 8, on ne cherche qu'un numérateur.",
+      "On a 1 huitième. Pour arriver à 4 huitièmes, il manque $4 - 1 = 3$ huitièmes.",
+      "Le numérateur qui manque est **3** : $\\frac{1}{8} + \\frac{3}{8} = \\frac{4}{8}$."
+    ],
+    "hint": "Combien de huitièmes faut-il ajouter à un huitième pour en avoir 4 ?",
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : additionner et soustraire des fractions de même dénominateur."
@@ -181,5 +297,58 @@
     "estimated_duration_s": 100,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : l'élève sait trouver le complément d'une fraction d'un tout par rapport à ce tout."
+  },
+  {
+    "id": "EX-C012-M-03",
+    "skill_id": "C012",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Au goûter, Malo et Inès ont chacun un cake pareil. Chacun mange $\\frac{4}{10}$ de son cake.\n\nEnsemble, quelle fraction d'un cake est mangée ? Écris ta réponse avec une barre.",
+    "image": null,
+    "answer": {
+      "value": "8/10",
+      "accepted": [
+        "8 / 10",
+        "8 dixieme",
+        "8 dixiemes",
+        "8 dixième",
+        "8 dixièmes",
+        "huit dixieme",
+        "huit dixiemes",
+        "huit dixième",
+        "huit dixièmes"
+      ]
+    },
+    "solution_steps": [
+      "Chacun mange 4 dixièmes de son cake. Ensemble : $\\frac{4}{10} + \\frac{4}{10}$.",
+      "Les cakes sont pareils : leurs parts ont la même taille, ce sont des dixièmes. On ajoute les numérateurs, $4 + 4 = 8$ ; le dénominateur reste 10.",
+      "Ensemble, ils ont mangé $\\frac{8}{10}$ d'un cake.",
+      "Erreur à éviter : mettre en bas les 20 parts des deux cakes. La question demande une fraction d'un seul cake : les parts restent des dixièmes."
+    ],
+    "hint": "Les parts des deux cakes ont la même taille : ce sont des dixièmes.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : additionner et soustraire des fractions de même dénominateur."
+  },
+  {
+    "id": "EX-C012-M-04",
+    "skill_id": "C012",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Lou a $\\frac{7}{8}$ d'un ruban. Elle en coupe une partie, il lui reste $\\frac{1}{8}$.\n\nVrai ou faux : Lou a coupé $\\frac{6}{8}$ du ruban.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Ce sont des huitièmes du même ruban : les parts ont la même taille.",
+      "Lou avait 7 huitièmes, il lui en reste 1. La partie coupée, c'est ce qui manque : on soustrait les numérateurs, $7 - 1 = 6$, et le dénominateur reste 8.",
+      "Lou a coupé $\\frac{7}{8} - \\frac{1}{8} = \\frac{6}{8}$ du ruban. On vérifie : $\\frac{6}{8} + \\frac{1}{8} = \\frac{7}{8}$. C'est **vrai**.",
+      "Erreur à éviter : ajouter les deux fractions. Cela donnerait $\\frac{8}{8}$, le ruban entier, alors que Lou n'en avait que $\\frac{7}{8}$ ; $\\frac{1}{8}$, c'est ce qui reste."
+    ],
+    "hint": "Combien de huitièmes Lou avait-elle ? Combien lui en reste-t-il ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : additionner et soustraire des fractions de même dénominateur."
   }
 ]

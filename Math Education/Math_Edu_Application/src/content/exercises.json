@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 3489,
+    "total_exercises": 3571,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -722,6 +722,79 @@
       "programme_ref": "Cycle 2, CE1 : connaitre la valeur des chiffres en fonction de leur position dans un nombre."
     },
     {
+      "id": "EX-A003-D-03",
+      "skill_id": "A003",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "En classe, Léo joue avec ces billets et ces pièces.\n\nCombien d'euros a-t-il en tout ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 308 184\" width=\"308\" height=\"184\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>2 billets de 100 euros, 4 billets de 10 euros et 3 pièces de 1 euro</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"12\" y=\"12\" width=\"86\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"55.0\" y=\"41.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">100 €</text><rect x=\"108\" y=\"12\" width=\"86\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"151.0\" y=\"41.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">100 €</text><rect x=\"204\" y=\"12\" width=\"86\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"247.0\" y=\"41.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">10 €</text><rect x=\"12\" y=\"70\" width=\"86\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"55.0\" y=\"99.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">10 €</text><rect x=\"108\" y=\"70\" width=\"86\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"151.0\" y=\"99.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">10 €</text><rect x=\"204\" y=\"70\" width=\"86\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"247.0\" y=\"99.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">10 €</text><circle cx=\"36\" cy=\"152\" r=\"22\" fill=\"#fde68a\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"36.0\" y=\"157.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1 €</text><circle cx=\"90\" cy=\"152\" r=\"22\" fill=\"#fde68a\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"90.0\" y=\"157.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1 €</text><circle cx=\"144\" cy=\"152\" r=\"22\" fill=\"#fde68a\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"144.0\" y=\"157.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1 €</text></svg>",
+      "answer": {
+        "value": 243,
+        "accepted": [
+          "243",
+          "243 euros",
+          "243 euro",
+          "deux cent quarante trois",
+          "deux cent quarante trois euros",
+          "deux cent quarante trois euro",
+          "deux cent quarante-trois",
+          "deux cent quarante-trois euros",
+          "deux cent quarante-trois euro",
+          "deux cent-quarante trois",
+          "deux cent-quarante trois euros",
+          "deux cent-quarante trois euro",
+          "deux cent-quarante-trois",
+          "deux cent-quarante-trois euros",
+          "deux cent-quarante-trois euro",
+          "deux-cent quarante trois",
+          "deux-cent quarante trois euros",
+          "deux-cent quarante trois euro",
+          "deux-cent quarante-trois",
+          "deux-cent quarante-trois euros",
+          "deux-cent quarante-trois euro",
+          "deux-cent-quarante trois",
+          "deux-cent-quarante trois euros",
+          "deux-cent-quarante trois euro",
+          "deux-cent-quarante-trois",
+          "deux-cent-quarante-trois euros",
+          "deux-cent-quarante-trois euro"
+        ],
+        "unit": "€"
+      },
+      "solution_steps": [
+        "Un billet de 100 € vaut 1 centaine, un billet de 10 € vaut 1 dizaine, une pièce de 1 € vaut 1 unité.",
+        "Les 2 billets de 100 € font 2 centaines : deux-cents euros.",
+        "On continue de 10 en 10 avec les billets de 10 : 210, 220, 230, 240. Cela fait 4 dizaines.",
+        "On finit de 1 en 1 avec les pièces : 241, 242, 243. Cela fait 3 unités.",
+        "2 centaines, 4 dizaines et 3 unités : Léo a **243** €."
+      ],
+      "hint": "Commence par les billets qui valent le plus, puis compte les autres.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaitre et utiliser la relation entre unités et dizaines, entre dizaines et centaines, entre unités et centaines."
+    },
+    {
+      "id": "EX-A003-D-04",
+      "skill_id": "A003",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Tom compte de 10 en 10 :\n\n370, 380, 390, 300.\n\nA-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "De 10 en 10, on ajoute 1 dizaine à chaque pas : 370, 380, 390. Jusque-là, Tom a raison.",
+        "390, c'est 3 centaines et 9 dizaines. Avec 1 dizaine de plus, on a 10 dizaines, c'est-à-dire 1 centaine de plus.",
+        "On passe donc à 4 centaines et 0 dizaine : après 390 vient **400**.",
+        "Tom a écrit 300 : il a remis les dizaines à 0, mais il a oublié la centaine de plus. Il a **tort**."
+      ],
+      "hint": "Combien de dizaines y a-t-il dans 390 ? Que se passe-t-il quand on en ajoute une ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : les nombres jusqu'à mille."
+    },
+    {
       "id": "EX-A003-E-01",
       "skill_id": "A003",
       "level": "entrainement",
@@ -763,6 +836,65 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : l'élève sait placer un nombre, ou déterminer le nombre correspondant à un point sur une demi-droite graduée de un en un, ou de dix en dix, ou de cent en cent.",
       "methode": "image"
+    },
+    {
+      "id": "EX-A003-E-03",
+      "skill_id": "A003",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Quelle écriture vaut 507 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "5 centaines et 7 dizaines",
+          "misconception": "L'élève voit le 7 juste après le 5 et le place aux dizaines : il oublie que le 0 tient la place des dizaines. Cette écriture vaut 570."
+        },
+        {
+          "key": "b",
+          "text": "$50 + 7$",
+          "misconception": "L'élève ne garde que les deux chiffres qu'il voit, 5 et 7, et oublie un rang : cette écriture vaut 57."
+        },
+        {
+          "key": "c",
+          "text": "$500 + 7$"
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "507, c'est 5 centaines, 0 dizaine et 7 unités. Le 0 dit qu'il n'y a aucune dizaine.",
+        "5 centaines, c'est 500. Avec 7 unités, on écrit $500 + 7$.",
+        "5 centaines et 7 dizaines, c'est 570, et $50 + 7$, c'est 57 : ce ne sont pas 507.",
+        "La bonne écriture est $500 + 7$."
+      ],
+      "hint": "Quel chiffre est au rang des dizaines dans 507 ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaitre la valeur des chiffres en fonction de leur position dans un nombre."
+    },
+    {
+      "id": "EX-A003-E-04",
+      "skill_id": "A003",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Mia dit : « 634, c'est 63 dizaines et 4 unités. »\n\nA-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "634, c'est 6 centaines, 3 dizaines et 4 unités.",
+        "1 centaine, c'est 10 dizaines. Donc 6 centaines, c'est 60 dizaines.",
+        "60 dizaines et 3 dizaines font 63 dizaines.",
+        "634, c'est bien 63 dizaines et 4 unités : Mia a **raison**.",
+        "Attention : 3 est le chiffre des dizaines, mais 634 contient 63 dizaines en tout."
+      ],
+      "hint": "Combien de dizaines y a-t-il dans 1 centaine ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaitre et utiliser la relation entre unités et dizaines, entre dizaines et centaines, entre unités et centaines."
     },
     {
       "id": "EX-A003-M-01",
@@ -822,6 +954,71 @@
       "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : connaitre et utiliser la relation entre unités et dizaines, entre dizaines et centaines, entre unités et centaines."
+    },
+    {
+      "id": "EX-A003-M-03",
+      "skill_id": "A003",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour son album, Zoé veut 284 images. Elle a une boîte de 100 images et 4 images seules.\n\nCombien lui manque-t-il de paquets de 10 images ?",
+      "image": null,
+      "answer": {
+        "value": 18,
+        "unit": "paquets",
+        "accepted": [
+          "18",
+          "18 paquets",
+          "18 paquet",
+          "dix-huit",
+          "dix huit",
+          "dix-huit paquets",
+          "dix huit paquets",
+          "dix-huit paquet",
+          "18 paquets de 10",
+          "18 paquets de 10 images",
+          "18 paquets de dix",
+          "18 dizaines"
+        ]
+      },
+      "solution_steps": [
+        "284, c'est 2 centaines, 8 dizaines et 4 unités.",
+        "La boîte de 100 images donne 1 centaine. Les 4 images seules donnent les 4 unités.",
+        "Il manque 1 centaine et 8 dizaines. Les paquets de 10 sont des dizaines : il faut casser la centaine.",
+        "1 centaine, c'est 10 dizaines. 10 dizaines et 8 dizaines font 18 dizaines.",
+        "Il manque **18** paquets de 10 images. Erreur à éviter : répondre 8, le chiffre des dizaines, ou 28, toutes les dizaines de 284 : la boîte de 100 est déjà là."
+      ],
+      "hint": "Que manque-t-il à Zoé, en centaines et en dizaines ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaitre et utiliser la relation entre unités et dizaines, entre dizaines et centaines, entre unités et centaines."
+    },
+    {
+      "id": "EX-A003-M-04",
+      "skill_id": "A003",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Sur quel nombre est le point A ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 96\" width=\"380\" height=\"96\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Portion de demi-droite graduée de 1 en 1, de 690 à 710, avec le point A</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"50.0\" y1=\"54.0\" x2=\"352.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M352.0,54.0 l-9,-5 v10 z\" fill=\"#334155\"/><line x1=\"20\" y1=\"54\" x2=\"50\" y2=\"54\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><line x1=\"50.0\" y1=\"45.0\" x2=\"50.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"64.4\" y1=\"45.0\" x2=\"64.4\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"78.8\" y1=\"45.0\" x2=\"78.8\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"93.2\" y1=\"45.0\" x2=\"93.2\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"107.6\" y1=\"45.0\" x2=\"107.6\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"122.0\" y1=\"45.0\" x2=\"122.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"136.4\" y1=\"45.0\" x2=\"136.4\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"150.8\" y1=\"45.0\" x2=\"150.8\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"165.2\" y1=\"45.0\" x2=\"165.2\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"179.6\" y1=\"45.0\" x2=\"179.6\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"194.0\" y1=\"45.0\" x2=\"194.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"208.4\" y1=\"45.0\" x2=\"208.4\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"222.8\" y1=\"45.0\" x2=\"222.8\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"237.2\" y1=\"45.0\" x2=\"237.2\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"251.6\" y1=\"45.0\" x2=\"251.6\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"266.0\" y1=\"45.0\" x2=\"266.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"280.4\" y1=\"45.0\" x2=\"280.4\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"294.8\" y1=\"45.0\" x2=\"294.8\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"309.2\" y1=\"45.0\" x2=\"309.2\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"323.6\" y1=\"45.0\" x2=\"323.6\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"338.0\" y1=\"45.0\" x2=\"338.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"50.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">690</text><text x=\"338.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">710</text><circle cx=\"251.6\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"251.6\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">A</text></svg>",
+      "answer": {
+        "value": 704,
+        "accepted": [
+          "704",
+          "sept-cent-quatre",
+          "sept cent quatre",
+          "sept-cent quatre",
+          "sept cent-quatre"
+        ]
+      },
+      "solution_steps": [
+        "Entre 690 et 710, la demi-droite a 20 petits intervalles égaux : de 690 à 710, on compte de 1 en 1.",
+        "La graduation du milieu, la dixième après 690, est 700 : on passe à la centaine suivante.",
+        "Après 700, on compte encore 4 graduations jusqu'au point A : 701, 702, 703, 704.",
+        "Le point A est sur **704**. Erreur à éviter : compter le trait de 700 lui-même comme 701 ; on arriverait à 705."
+      ],
+      "hint": "Cherche d'abord où se trouve 700 sur la demi-droite.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait placer un nombre, ou déterminer le nombre correspondant à un point sur une demi-droite graduée de un en un, ou de dix en dix, ou de cent en cent."
     },
     {
       "id": "EX-A004-D-01",
@@ -900,6 +1097,78 @@
       "programme_ref": "Cycle 2, CE1 : il sait également lire un nombre écrit en chiffres et l'écrire en lettres."
     },
     {
+      "id": "EX-A004-D-03",
+      "skill_id": "A004",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Léa compte à voix haute. Elle dit :\n\nhuit-cent-soixante-dix-huit,\nhuit-cent-soixante-dix-neuf…\n\nQuel nombre dit-elle ensuite ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "huit-cent-soixante-dix-dix",
+          "misconception": "L'élève continue « dix-sept, dix-huit, dix-neuf » par « dix-dix ». Or après soixante-dix-neuf, on passe à la dizaine suivante, qui a son propre nom : quatre-vingts."
+        },
+        {
+          "key": "b",
+          "text": "huit-cent-quatre-vingt-dix",
+          "misconception": "L'élève change bien de mot, mais confond quatre-vingts (80) et quatre-vingt-dix (90) : il saute une dizaine."
+        },
+        {
+          "key": "c",
+          "text": "huit-cent-quatre-vingts"
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Léa dit 878, puis 879 : 8 centaines, 7 dizaines et 9 unités.",
+        "Juste après 879 vient 880 : on passe à la dizaine suivante, 8 centaines et 8 dizaines.",
+        "8 dizaines, c'est 80, qui se dit « quatre-vingts ».",
+        "Léa dit ensuite **huit-cent-quatre-vingts**. Erreur à éviter : dire « soixante-dix-dix », comme si l'on disait « dix-dix » après dix-neuf."
+      ],
+      "hint": "Écris en chiffres les deux nombres que dit Léa. Quel nombre vient juste après ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaitre la suite écrite et la suite orale des nombres jusqu'à mille."
+    },
+    {
+      "id": "EX-A004-D-04",
+      "skill_id": "A004",
+      "level": "decouverte",
+      "type": "ordre",
+      "statement": "Remets les morceaux dans l'ordre pour lire 586.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "six"
+        },
+        {
+          "key": "b",
+          "text": "cinq-cent"
+        },
+        {
+          "key": "c",
+          "text": "quatre-vingt"
+        }
+      ],
+      "answer": {
+        "value": "b,c,a"
+      },
+      "solution_steps": [
+        "On lit d'abord les centaines : 5 centaines, « cinq-cent ».",
+        "On lit ensuite les dizaines : 8 dizaines, c'est 80, « quatre-vingt ».",
+        "On finit par les unités : 6, « six ».",
+        "L'ordre est : cinq-cent, quatre-vingt, six (b, c, a). On lit « cinq-cent-quatre-vingt-six »."
+      ],
+      "hint": "Par quel rang commence-t-on pour lire un nombre ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaitre la suite écrite et la suite orale des nombres jusqu'à mille."
+    },
+    {
       "id": "EX-A004-E-01",
       "skill_id": "A004",
       "level": "entrainement",
@@ -958,6 +1227,53 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : connaitre la suite écrite et la suite orale des nombres jusqu'à mille.",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-A004-E-03",
+      "skill_id": "A004",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Écris en lettres le nombre 94.",
+      "image": null,
+      "answer": {
+        "value": "quatre-vingt-quatorze",
+        "accepted": [
+          "quatre vingt quatorze",
+          "quatre vingt-quatorze",
+          "quatre-vingt quatorze"
+        ]
+      },
+      "solution_steps": [
+        "94, c'est 9 dizaines et 4 unités.",
+        "Après quatre-vingts, on compte : quatre-vingt-un, quatre-vingt-deux… jusqu'à quatre-vingt-dix pour 90.",
+        "94, c'est 80 et 14 : on dit « quatre-vingt » puis « quatorze ».",
+        "94 s'écrit **quatre-vingt-quatorze**. Erreur à éviter : « neuf-dix-quatre » ou « quatre-vingt-dix-quatre »."
+      ],
+      "hint": "Commence par le nom de 80.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : il sait également lire un nombre écrit en chiffres et l'écrire en lettres."
+    },
+    {
+      "id": "EX-A004-E-04",
+      "skill_id": "A004",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Pour lire 671, on dit le mot « et ».",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "671, c'est 6 centaines, 7 dizaines et 1 unité.",
+        "6 centaines se lisent « six-cent ». 71 se lit « soixante-et-onze ».",
+        "On lit « six-cent-soixante-et-onze » : on dit bien le mot « et ». L'affirmation est **vraie**.",
+        "Erreur à éviter : lire « six-cent-soixante-dix-un ». Après soixante-dix vient soixante-et-onze."
+      ],
+      "hint": "Comment dit-on 71 ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaitre la suite écrite et la suite orale des nombres jusqu'à mille."
     },
     {
       "id": "EX-A004-M-01",
@@ -1048,6 +1364,70 @@
       "programme_ref": "Cycle 2, CE1 : il sait également lire un nombre écrit en chiffres et l'écrire en lettres."
     },
     {
+      "id": "EX-A004-M-03",
+      "skill_id": "A004",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Au cross de l'école, Tom porte le dossard 815.\n\nÉcris ce nombre en lettres.",
+      "image": null,
+      "answer": {
+        "value": "huit-cent-quinze",
+        "accepted": [
+          "huit cent quinze",
+          "huit cent-quinze",
+          "huit-cent quinze"
+        ]
+      },
+      "solution_steps": [
+        "815, c'est 8 centaines, 1 dizaine et 5 unités.",
+        "8 centaines s'écrivent « huit-cent ».",
+        "1 dizaine et 5 unités, c'est 15 : « quinze ».",
+        "815 s'écrit **huit-cent-quinze**. Erreur à éviter : « huit-cent-dix-cinq » : 15 a son propre nom, quinze."
+      ],
+      "hint": "Lis d'abord les centaines, puis le nombre formé par les deux derniers chiffres.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : il sait également lire un nombre écrit en chiffres et l'écrire en lettres."
+    },
+    {
+      "id": "EX-A004-M-04",
+      "skill_id": "A004",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Lina compte à l'envers :\n\ndeux-cent-quatre-vingt-onze,\ndeux-cent-quatre-vingt-dix…\n\nÉcris en lettres le nombre qu'elle dit ensuite.",
+      "image": null,
+      "answer": {
+        "value": "deux-cent-quatre-vingt-neuf",
+        "accepted": [
+          "deux cent quatre vingt neuf",
+          "deux cent quatre vingt-neuf",
+          "deux cent quatre-vingt neuf",
+          "deux cent quatre-vingt-neuf",
+          "deux cent-quatre vingt neuf",
+          "deux cent-quatre vingt-neuf",
+          "deux cent-quatre-vingt neuf",
+          "deux cent-quatre-vingt-neuf",
+          "deux-cent quatre vingt neuf",
+          "deux-cent quatre vingt-neuf",
+          "deux-cent quatre-vingt neuf",
+          "deux-cent quatre-vingt-neuf",
+          "deux-cent-quatre vingt neuf",
+          "deux-cent-quatre vingt-neuf",
+          "deux-cent-quatre-vingt neuf"
+        ]
+      },
+      "solution_steps": [
+        "Lina dit 291, puis 290 : elle recule de 1 en 1.",
+        "Juste avant 290 vient 289 : 2 centaines, 8 dizaines et 9 unités.",
+        "8 dizaines, c'est 80 : « quatre-vingt ». Puis 9 unités : « neuf ». 89 se dit « quatre-vingt-neuf ».",
+        "Lina dit ensuite **deux-cent-quatre-vingt-neuf**. Erreur à éviter : dire « quatre-vingt-dix-neuf », qui vaut 99 : sous quatre-vingt-dix, le « dix » disparaît."
+      ],
+      "hint": "Quel nombre vient juste avant 290 ? Dis-le à voix haute, puis écris-le.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaitre la suite écrite et la suite orale des nombres jusqu'à mille."
+    },
+    {
       "id": "EX-A005-D-01",
       "skill_id": "A005",
       "level": "decouverte",
@@ -1105,6 +1485,50 @@
       "programme_ref": "Cycle 2, CE1 : l'élève sait écrire en chiffres un nombre dicté."
     },
     {
+      "id": "EX-A005-D-03",
+      "skill_id": "A005",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Sami écrit en chiffres le nombre dicté :\n\n**quatre-cent-dix**\n\nQuel nombre écrit-il ?",
+      "image": null,
+      "answer": {
+        "value": 410,
+        "accepted": [
+          "410"
+        ]
+      },
+      "solution_steps": [
+        "« Quatre-cent » : 4 centaines.",
+        "« Dix » : 1 dizaine et 0 unité.",
+        "On écrit 4 aux centaines, 1 aux dizaines et 0 aux unités : **410**.",
+        "Erreur à éviter : écrire 400 puis 10, côte à côte."
+      ],
+      "hint": "Combien de dizaines entends-tu dans « dix » ?",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait écrire en chiffres un nombre dicté."
+    },
+    {
+      "id": "EX-A005-D-04",
+      "skill_id": "A005",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Léo écrit « mille » ainsi : 100.\n\nA-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "100 s'écrit avec trois chiffres et se dit « cent » : c'est 1 centaine.",
+        "Mille, c'est 10 centaines. On l'écrit avec quatre chiffres : **1 000**.",
+        "Léo a écrit cent, pas mille : il a **tort**."
+      ],
+      "hint": "Combien de centaines y a-t-il dans mille ?",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait écrire en chiffres un nombre dicté."
+    },
+    {
       "id": "EX-A005-E-01",
       "skill_id": "A005",
       "level": "entrainement",
@@ -1145,6 +1569,67 @@
       "estimated_duration_s": 45,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : connaitre et utiliser diverses représentations d'un nombre et passer de l'une à l'autre."
+    },
+    {
+      "id": "EX-A005-E-03",
+      "skill_id": "A005",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "À la dictée de nombres, Léa entend :\n\n**neuf-cent-soixante-seize**\n\nQuel nombre doit-elle écrire ?",
+      "image": null,
+      "answer": {
+        "value": 976,
+        "accepted": [
+          "976"
+        ]
+      },
+      "solution_steps": [
+        "« Neuf-cent » : 9 centaines.",
+        "« Soixante-seize » : c'est 60 et 16, soit 7 dizaines et 6 unités.",
+        "On écrit 9 aux centaines, 7 aux dizaines et 6 aux unités : **976**.",
+        "Erreur à éviter : écrire 966 en prenant « soixante » pour 6 dizaines : après soixante-dix viennent soixante-et-onze… soixante-seize."
+      ],
+      "hint": "Récite la suite des nombres après 70.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait écrire en chiffres un nombre dicté."
+    },
+    {
+      "id": "EX-A005-E-04",
+      "skill_id": "A005",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Sami dicte :\n\n« neuf-cent-dix-huit »\n\nQuelle écriture est juste ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "908",
+          "misconception": "L'élève n'écrit que « huit » et oublie le « dix » : dix-huit, c'est 1 dizaine et 8 unités, pas 8 unités seules."
+        },
+        {
+          "key": "b",
+          "text": "9108",
+          "misconception": "L'élève écrit « dix » avec 10, puis « huit » avec 8 : 108 pour dix-huit. Or dix-huit est un seul nombre, 18 : 1 dizaine et 8 unités."
+        },
+        {
+          "key": "c",
+          "text": "918"
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "« Neuf-cent » : 9 centaines.",
+        "« Dix-huit » : c'est 18, soit 1 dizaine et 8 unités.",
+        "On écrit 9 aux centaines, 1 aux dizaines et 8 aux unités : **918**.",
+        "Le « dix » de dix-huit compte : sans lui, on écrirait 908. Et il ne s'écrit pas 10 : dix-huit est un seul nombre, 18, et le nombre dicté n'a que trois chiffres."
+      ],
+      "hint": "Dix-huit, c'est combien de dizaines et d'unités ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait écrire en chiffres un nombre dicté."
     },
     {
       "id": "EX-A005-M-01",
@@ -1188,6 +1673,61 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : l'élève sait écrire en chiffres un nombre dicté.",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-A005-M-03",
+      "skill_id": "A005",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Au loto de la classe, Tom annonce :\n\n**cent-quatre-vingt-treize**\n\nÉcris ce nombre en chiffres.",
+      "image": null,
+      "answer": {
+        "value": 193,
+        "accepted": [
+          "193"
+        ]
+      },
+      "solution_steps": [
+        "« Cent » : 1 centaine.",
+        "« Quatre-vingt-treize » : c'est 80 et 13, soit 9 dizaines et 3 unités.",
+        "On écrit 1 aux centaines, 9 aux dizaines et 3 aux unités : **193**.",
+        "Erreur à éviter : écrire 183, en prenant « treize » pour « trois », ou écrire 100 puis 93, côte à côte."
+      ],
+      "hint": "« Quatre-vingt-treize » : quel nombre est-ce ? Compte après quatre-vingt-dix.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait écrire en chiffres un nombre dicté."
+    },
+    {
+      "id": "EX-A005-M-04",
+      "skill_id": "A005",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Lou écrit ce nombre en chiffres :\n\n**trois-cent-treize**\n\nCombien écrit-elle de chiffres 3 ?",
+      "image": null,
+      "answer": {
+        "value": 2,
+        "accepted": [
+          "2",
+          "2 chiffres",
+          "2 chiffre",
+          "deux",
+          "deux chiffres",
+          "deux chiffre",
+          "2 fois",
+          "deux fois"
+        ]
+      },
+      "solution_steps": [
+        "« Trois-cent » : 3 centaines.",
+        "« Treize » : c'est 13, soit 1 dizaine et 3 unités.",
+        "Lou écrit 313 : 3 aux centaines, 1 aux dizaines, 3 aux unités.",
+        "Elle écrit **2** chiffres 3. Erreur à éviter : répondre 1, parce qu'on n'entend « trois » qu'au début : le 3 des unités est caché dans « treize »."
+      ],
+      "hint": "Écris d'abord le nombre en chiffres.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaitre et utiliser diverses représentations d'un nombre et passer de l'une à l'autre."
     },
     {
       "id": "EX-A006-D-01",
@@ -1246,6 +1786,67 @@
       "estimated_duration_s": 35,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CP : l'élève sait placer le symbole qui convient (= ou < ou >) entre deux nombres, par exemple entre 49 et 53."
+    },
+    {
+      "id": "EX-A006-D-03",
+      "skill_id": "A006",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Lina a 358 images. Tom en a 361.\n\nQui en a le plus ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Lina",
+          "misconception": "L'élève compare les unités, 8 contre 1, au lieu de s'arrêter au premier chiffre différent, celui des dizaines."
+        },
+        {
+          "key": "b",
+          "text": "Tom"
+        },
+        {
+          "key": "c",
+          "text": "Ils en ont autant",
+          "misconception": "L'élève voit le même chiffre des centaines, 3, et s'arrête là : il conclut à l'égalité."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Les deux nombres ont 3 chiffres : on compare de gauche à droite.",
+        "Centaines : 3 et 3, c'est pareil.",
+        "Dizaines : 5 et 6. Comme $5 < 6$, on peut conclure sans regarder les unités.",
+        "$361 > 358$ : c'est **Tom** qui a le plus d'images."
+      ],
+      "hint": "Compare d'abord les centaines, puis les dizaines.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comparer les entiers."
+    },
+    {
+      "id": "EX-A006-D-04",
+      "skill_id": "A006",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Quel nombre peut-on écrire dans la case ?\n\n$459 < \\square < 461$",
+      "image": null,
+      "answer": {
+        "value": 460,
+        "accepted": [
+          "460"
+        ]
+      },
+      "solution_steps": [
+        "$459 < \\square$ : le nombre est plus grand que 459.",
+        "$\\square < 461$ : le nombre est plus petit que 461.",
+        "Entre 459 et 461, un seul nombre : celui qui vient juste après 459, **460**.",
+        "On vérifie : $459 < 460$ et $460 < 461$."
+      ],
+      "hint": "Le signe < se lit « est plus petit que ». Lis l'écriture de gauche à droite.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comparer, encadrer, intercaler des nombres entiers en utilisant les symboles (=, <, >)."
     },
     {
       "id": "EX-A006-E-01",
@@ -1325,6 +1926,69 @@
       "programme_ref": "Cycle 2, CE1 : comprendre et savoir utiliser les expressions « égal à », « supérieur à », « inférieur à », « compris entre … et … »."
     },
     {
+      "id": "EX-A006-E-03",
+      "skill_id": "A006",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Le nombre 716 est inférieur à 689.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "« Est inférieur à » veut dire « est plus petit que ».",
+        "716 et 689 ont 3 chiffres : on compare de gauche à droite, en commençant par les centaines.",
+        "Centaines : 7 contre 6. Comme $7 > 6$, on a $716 > 689$, sans regarder les dizaines ni les unités.",
+        "716 est plus grand que 689 : il n'est pas inférieur. L'affirmation est **fausse**. Erreur à éviter : comparer d'abord les dizaines (1 contre 8) ou les unités (6 contre 9)."
+      ],
+      "hint": "« Inférieur à » veut dire « plus petit que ». Par quel rang commence-t-on ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comprendre et savoir utiliser les expressions « égal à », « supérieur à », « inférieur à », « compris entre … et … »."
+    },
+    {
+      "id": "EX-A006-E-04",
+      "skill_id": "A006",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Lequel de ces nombres est plus grand que 538 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "529",
+          "misconception": "L'élève compare les unités, 9 contre 8, au lieu des dizaines, 2 contre 3."
+        },
+        {
+          "key": "b",
+          "text": "99",
+          "misconception": "L'élève voit deux grands chiffres, 9 et 9, sans compter que 99 n'a que 2 chiffres."
+        },
+        {
+          "key": "c",
+          "text": "498",
+          "misconception": "L'élève compare les dizaines, 9 contre 3, sans regarder d'abord les centaines, 4 contre 5."
+        },
+        {
+          "key": "d",
+          "text": "541"
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Pour chaque nombre, on le compare à 538, de gauche à droite.",
+        "529 : mêmes centaines, puis 2 dizaines contre 3. $529 < 538$.",
+        "99 n'a que 2 chiffres : il est plus petit que 538. 498 n'a que 4 centaines : $498 < 538$.",
+        "541 : mêmes centaines, puis 4 dizaines contre 3. $541 > 538$. La réponse est **541**."
+      ],
+      "hint": "Combien de chiffres a chaque nombre ? Puis compare les centaines.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comprendre et savoir utiliser les expressions « égal à », « supérieur à », « inférieur à », « compris entre … et … »."
+    },
+    {
       "id": "EX-A006-M-01",
       "skill_id": "A006",
       "level": "maitrise",
@@ -1383,6 +2047,73 @@
       ],
       "hint": "Essaie de mettre 8 dans la case. L'écriture est-elle vraie ?",
       "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comparer, encadrer, intercaler des nombres entiers en utilisant les symboles (=, <, >)."
+    },
+    {
+      "id": "EX-A006-M-03",
+      "skill_id": "A006",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Sami a des cartes numérotées de 790 à 810. Il garde les numéros plus grands que 795 et plus petits que 800.\n\nCombien de cartes garde-t-il ?",
+      "image": null,
+      "answer": {
+        "value": 4,
+        "accepted": [
+          "4",
+          "4 cartes",
+          "4 carte",
+          "quatre",
+          "quatre cartes",
+          "quatre carte"
+        ],
+        "unit": "cartes"
+      },
+      "solution_steps": [
+        "Plus grand que 795 : on commence juste après 795, à 796. 795 n'est pas gardée.",
+        "Plus petit que 800 : on s'arrête juste avant 800, à 799. 800 n'est pas gardée.",
+        "Sami garde 796, 797, 798 et 799 : il garde **4** cartes.",
+        "Erreur à éviter : compter 795 ou 800. On répondrait 5 ou 6."
+      ],
+      "hint": "Écris les numéros qu'il garde, un par un.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comprendre et savoir utiliser les expressions « égal à », « supérieur à », « inférieur à », « compris entre … et … »."
+    },
+    {
+      "id": "EX-A006-M-04",
+      "skill_id": "A006",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Quel signe faut-il écrire ?\n\n42 dizaines $\\;\\ldots\\;$ 420",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$<$",
+          "misconception": "L'élève compare 42 et 420 sans lire le mot « dizaines » : 42 a moins de chiffres, il le croit plus petit."
+        },
+        {
+          "key": "b",
+          "text": "$>$",
+          "misconception": "L'élève sait qu'une dizaine vaut plus qu'une unité et croit que 42 dizaines dépassent 420 unités, sans calculer."
+        },
+        {
+          "key": "c",
+          "text": "$=$"
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "42 dizaines, c'est 40 dizaines et 2 dizaines.",
+        "40 dizaines, c'est 4 centaines, et 2 dizaines, c'est 20 : 42 dizaines, c'est 420.",
+        "Les deux quantités sont égales : on écrit le signe **=**.",
+        "Erreur à éviter : comparer 42 et 420 sans lire le mot « dizaines »."
+      ],
+      "hint": "Combien vaut 1 dizaine ? Écris 42 dizaines en chiffres.",
+      "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : comparer, encadrer, intercaler des nombres entiers en utilisant les symboles (=, <, >)."
     },
@@ -1618,6 +2349,62 @@
       "programme_ref": "Cycle 2, CE1, Les nombres entiers : « L'élève sait écrire en chiffres un nombre dicté. »"
     },
     {
+      "id": "EX-A008-D-03",
+      "skill_id": "A008",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Dans 539, que vaut le chiffre 5 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "500"
+        },
+        {
+          "key": "b",
+          "text": "5",
+          "misconception": "L'élève donne le chiffre seul, sans regarder sa place dans le nombre."
+        },
+        {
+          "key": "c",
+          "text": "50",
+          "misconception": "L'élève place le 5 au rang des dizaines, le deuxième, en comptant depuis la gauche comme pour un nombre de deux chiffres."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Dans 539, on repère les rangs de droite à gauche : 9 unités, 3 dizaines, 5 centaines.",
+        "Le chiffre 5 est au rang des centaines : il compte 5 centaines.",
+        "5 centaines, c'est **500**. Le même chiffre 5 vaudrait 5 aux unités et 50 aux dizaines."
+      ],
+      "hint": "À quel rang est le chiffre 5 ?",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaitre la valeur des chiffres en fonction de leur position dans un nombre."
+    },
+    {
+      "id": "EX-A008-D-04",
+      "skill_id": "A008",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Dans 906, le chiffre des dizaines est 0.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On repère les rangs de droite à gauche : 6 unités, 0 dizaine, 9 centaines.",
+        "Le chiffre des dizaines est le deuxième en partant de la droite : c'est **0**.",
+        "L'affirmation est **vraie**. Le 0 est un chiffre comme les autres : il dit qu'il n'y a aucune dizaine."
+      ],
+      "hint": "Le rang des dizaines est le deuxième en partant de la droite.",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : distinguer chiffre et nombre."
+    },
+    {
       "id": "EX-A008-E-01",
       "skill_id": "A008",
       "level": "entrainement",
@@ -1661,6 +2448,67 @@
       "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1, Les nombres entiers : « Connaitre la suite écrite et la suite orale des nombres jusqu'à mille. »"
+    },
+    {
+      "id": "EX-A008-E-03",
+      "skill_id": "A008",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Je suis un nombre. Mon chiffre des unités est 3, celui des centaines est 8 et celui des dizaines est 1.\n\nQui suis-je ?",
+      "image": null,
+      "answer": {
+        "value": 813,
+        "accepted": [
+          "813"
+        ]
+      },
+      "solution_steps": [
+        "On place chaque chiffre à son rang, de gauche à droite : centaines, dizaines, unités.",
+        "Centaines : 8. Dizaines : 1. Unités : 3.",
+        "Le nombre est **813**.",
+        "Erreur à éviter : écrire les chiffres dans l'ordre de l'énoncé, 381."
+      ],
+      "hint": "Prépare trois cases : centaines, dizaines, unités.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : distinguer chiffre et nombre."
+    },
+    {
+      "id": "EX-A008-E-04",
+      "skill_id": "A008",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Lequel de ces nombres a 5 comme chiffre des dizaines ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "503",
+          "misconception": "L'élève voit le 5 en premier et ne regarde pas son rang : dans 503, le 5 est le chiffre des centaines."
+        },
+        {
+          "key": "b",
+          "text": "235",
+          "misconception": "L'élève voit un 5 dans le nombre sans regarder son rang : dans 235, le 5 est le chiffre des unités."
+        },
+        {
+          "key": "c",
+          "text": "852"
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Le chiffre des dizaines est le deuxième en partant de la droite.",
+        "503 : son chiffre des dizaines est 0. 235 : son chiffre des dizaines est 3.",
+        "852 : son chiffre des dizaines est **5**.",
+        "Le 5 de 503 compte des centaines, celui de 235 compte des unités."
+      ],
+      "hint": "Dans chaque nombre, cherche le deuxième chiffre en partant de la droite.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : distinguer chiffre et nombre."
     },
     {
       "id": "EX-A008-M-01",
@@ -1725,6 +2573,64 @@
       "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CP, Les nombres entiers : « L'élève sait expliquer, en s'appuyant sur la numération, pourquoi 23 n'est pas le même nombre que 32 bien que les écritures des deux nombres soient composées des mêmes chiffres. »"
+    },
+    {
+      "id": "EX-A008-M-03",
+      "skill_id": "A008",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Au jeu de la classe, Tom forme le nombre 405 avec trois étiquettes. Il échange deux étiquettes et obtient un nombre plus grand que 500.\n\nQuelles étiquettes a-t-il échangées ?",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Dans 405, le 4 est aux centaines, le 0 aux dizaines, le 5 aux unités.",
+        "Le 0 et le 5 échangés donnent 450. Le 4 et le 0 échangés donnent 045, c'est-à-dire 45.",
+        "Le 4 et le 5 échangés donnent 504 : le 5 passe aux centaines, il vaut 500. Seul 504 est plus grand que 500.",
+        "Tom a échangé **le 4 et le 5**. Avec les mêmes chiffres, on obtient d'autres nombres : un chiffre vaut plus ou moins selon son rang."
+      ],
+      "hint": "Essaie chaque échange et écris le nombre obtenu.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CP, Les nombres entiers : « L'élève sait expliquer, en s'appuyant sur la numération, pourquoi 23 n'est pas le même nombre que 32 bien que les écritures des deux nombres soient composées des mêmes chiffres. »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "le 0 et le 5",
+          "misconception": "L'élève voit le 5 avancer, mais il ne va qu'aux dizaines : on obtient 450, plus petit que 500."
+        },
+        {
+          "key": "b",
+          "text": "le 4 et le 5"
+        },
+        {
+          "key": "c",
+          "text": "le 4 et le 0",
+          "misconception": "L'élève met le 0 en premier : 045 s'écrit 45, un nombre de deux chiffres, plus petit que 500."
+        }
+      ]
+    },
+    {
+      "id": "EX-A008-M-04",
+      "skill_id": "A008",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Dans 555, les trois chiffres 5 ont des valeurs différentes.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Dans 555, le premier 5 est au rang des centaines : il vaut 500.",
+        "Le deuxième 5 est au rang des dizaines : il vaut 50. Le dernier est au rang des unités : il vaut 5.",
+        "Le même chiffre vaut 500, 50 ou 5 selon sa place : l'affirmation est **vraie**.",
+        "Un chiffre est un signe ; ce qu'il vaut dépend de son rang dans le nombre."
+      ],
+      "hint": "Que vaut un 5 au rang des centaines ? Et au rang des unités ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : distinguer chiffre et nombre."
     },
     {
       "id": "EX-A009-D-01",
@@ -2116,6 +3022,63 @@
       "methode": "concret"
     },
     {
+      "id": "EX-A011-D-03",
+      "skill_id": "A011",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Qui a un nombre pair de jetons ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 248 228\" width=\"248\" height=\"228\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Lina : une rangée de 10 carrés bleus et une de 5 ; Tom : une rangée de 10 carrés bleus et une de 4</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"14\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"124\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"146\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"168\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"190\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"212\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"14\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"14\" y=\"146\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"146\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"146\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"146\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"146\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"124\" y=\"146\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"146\" y=\"146\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"168\" y=\"146\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"190\" y=\"146\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"212\" y=\"146\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"14\" y=\"168\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"168\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"168\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"168\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"14\" y=\"36\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"14\" y=\"124\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"14.0\" x2=\"146.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"14.0\" x2=\"168.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"14.0\" x2=\"190.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"212.0\" y1=\"14.0\" x2=\"212.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"14.0\" x2=\"234.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"234.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"234.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"234.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"80.0\" x2=\"234.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"102.0\" x2=\"234.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"124.0\" x2=\"234.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"146.0\" x2=\"234.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"168.0\" x2=\"234.0\" y2=\"168.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"190.0\" x2=\"234.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M19.0,56.0 v-4 q0,-5 6,-5 q6,0 6,5 v4 z\" fill=\"#60a5fa\" stroke=\"#334155\" stroke-width=\"1.2\"/><circle cx=\"25.0\" cy=\"42.0\" r=\"4\" fill=\"#fcd34d\" stroke=\"#334155\" stroke-width=\"1.2\"/><path d=\"M19.0,144.0 v-4 q0,-5 6,-5 q6,0 6,5 v4 z\" fill=\"#60a5fa\" stroke=\"#334155\" stroke-width=\"1.2\"/><circle cx=\"25.0\" cy=\"130.0\" r=\"4\" fill=\"#fcd34d\" stroke=\"#334155\" stroke-width=\"1.2\"/><text stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" x=\"25.0\" y=\"29.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Lina</text><text stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" x=\"25.0\" y=\"117.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Tom</text><text x=\"124.0\" y=\"218.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">1 carré bleu = 1 jeton</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Lina",
+          "misconception": "L'élève choisit l'enfant qui a le plus de jetons : avoir plus de jetons ne dit pas si leur nombre est pair."
+        },
+        {
+          "key": "b",
+          "text": "Tom"
+        },
+        {
+          "key": "c",
+          "text": "Les deux",
+          "misconception": "L'élève voit une rangée de 10 jetons chez chacun et croit les deux enfants pareils, sans compter la deuxième rangée. Les jetons de Lina, groupés deux par deux, laissent un jeton seul."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Lina a une rangée de 10 jetons et 5 jetons : 15 jetons. Tom a une rangée de 10 jetons et 4 jetons : 14 jetons.",
+        "15 se termine par 5 : impair. Si on range les jetons de Lina deux par deux, il en reste un seul.",
+        "14 se termine par 4 : pair. Les jetons de Tom se rangent tous deux par deux.",
+        "C'est **Tom** qui a un nombre pair de jetons."
+      ],
+      "hint": "Compte les jetons de chaque enfant, puis regarde le chiffre des unités.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Les quatre opérations : « Connaitre la notion de parité d'un nombre. »"
+    },
+    {
+      "id": "EX-A011-D-04",
+      "skill_id": "A011",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Juste après 86 vient un nombre impair.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Juste après 86 vient 87.",
+        "87 se termine par 7. 7 n'est pas dans la liste 0, 2, 4, 6, 8 : 87 est impair.",
+        "L'affirmation est **vraie** : 86 est pair, et le nombre qui le suit est impair."
+      ],
+      "hint": "Quel nombre vient juste après 86 ? Regarde son chiffre des unités.",
+      "estimated_duration_s": 35,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait dire si un nombre est pair ou impair."
+    },
+    {
       "id": "EX-A011-E-01",
       "skill_id": "A011",
       "level": "entrainement",
@@ -2175,6 +3138,76 @@
       "programme_ref": "Cycle 2, CE1, Les quatre opérations : « L'élève sait dire si un nombre est pair ou impair. »"
     },
     {
+      "id": "EX-A011-E-03",
+      "skill_id": "A011",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "$73\\square$ est un nombre impair.\n\nQuel chiffre peut-on écrire dans la case ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "0",
+          "misconception": "L'élève ne compte pas le 0 : il regarde le 3 qui le précède, impair. Or 730 se termine par 0, il est pair."
+        },
+        {
+          "key": "b",
+          "text": "6",
+          "misconception": "L'élève confond pair et impair : 736 se termine par 6, il est pair."
+        },
+        {
+          "key": "c",
+          "text": "2",
+          "misconception": "L'élève voit que 7 et 3 sont impairs et croit que le nombre l'est déjà, quel que soit le chiffre de la case : 732 est pair."
+        },
+        {
+          "key": "d",
+          "text": "9"
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Seul le chiffre des unités dit si un nombre est pair ou impair. Ici, c'est le chiffre de la case.",
+        "Un nombre impair se termine par 1, 3, 5, 7 ou 9.",
+        "Avec 0, 6 ou 2, on obtient 730, 736 ou 732 : trois nombres pairs.",
+        "Avec 9, on obtient 739 : il est impair. La réponse est **9**."
+      ],
+      "hint": "Le chiffre de la case est le chiffre des unités.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Les quatre opérations : « L'élève sait dire si un nombre est pair ou impair. »"
+    },
+    {
+      "id": "EX-A011-E-04",
+      "skill_id": "A011",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Je suis un nombre pair entre 80 et 90. Mon chiffre des unités est plus grand que 6.\n\nQui suis-je ?",
+      "image": null,
+      "answer": {
+        "value": 88,
+        "accepted": [
+          "88",
+          "quatre vingt huit",
+          "quatre vingt-huit",
+          "quatre-vingt huit",
+          "quatre-vingt-huit"
+        ]
+      },
+      "solution_steps": [
+        "Entre 80 et 90, les nombres ont 8 comme chiffre des dizaines : 81, 82, … 89.",
+        "Le chiffre des unités est plus grand que 6 : c'est 7, 8 ou 9. Il reste 87, 88 et 89.",
+        "Un nombre pair se termine par 0, 2, 4, 6 ou 8 : 88 est pair, 87 et 89 sont impairs.",
+        "Je suis **88**."
+      ],
+      "hint": "Quels chiffres sont plus grands que 6 ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait dire si un nombre est pair ou impair."
+    },
+    {
       "id": "EX-A011-M-01",
       "skill_id": "A011",
       "level": "maitrise",
@@ -2225,6 +3258,51 @@
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1, Les quatre opérations : « Connaitre la notion de parité d'un nombre. »"
+    },
+    {
+      "id": "EX-A011-M-03",
+      "skill_id": "A011",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Mia a des billes. Elle en gagne une. Elle a alors 50 billes.\n\nAu début, Mia avait un nombre pair de billes.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Avec une bille de plus, Mia arrive à 50. Au début, elle avait donc le nombre qui vient juste avant 50.",
+        "Juste avant 50 vient 49 : Mia avait 49 billes.",
+        "49 se termine par 9 : c'est un nombre impair.",
+        "L'affirmation est **fausse**. Erreur à éviter : regarder 50, le nombre de billes à la fin, au lieu du nombre du début."
+      ],
+      "hint": "Combien de billes Mia avait-elle avant de gagner ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Les quatre opérations : « Connaitre la notion de parité d'un nombre. »"
+    },
+    {
+      "id": "EX-A011-M-04",
+      "skill_id": "A011",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Quel est le plus grand nombre pair de trois chiffres ?",
+      "image": null,
+      "answer": {
+        "value": 998,
+        "accepted": [
+          "998"
+        ]
+      },
+      "solution_steps": [
+        "Le plus grand nombre de trois chiffres est 999.",
+        "999 se termine par 9 : il est impair.",
+        "Juste avant 999 vient 998. Il se termine par 8 : il est pair.",
+        "La réponse est **998**. Erreur à éviter : répondre 1 000, qui est pair mais s'écrit avec quatre chiffres."
+      ],
+      "hint": "Cherche d'abord le plus grand nombre de trois chiffres.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait dire si un nombre est pair ou impair."
     },
     {
       "id": "EX-A012-D-01",
@@ -12182,6 +13260,80 @@
       "programme_ref": "Cycle 2, CE1 : poser et effectuer des additions et des soustractions en colonnes ; l'élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »)."
     },
     {
+      "id": "EX-B004-D-03",
+      "skill_id": "B004",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Mia a 73 images. Elle en colle 39 dans son album.\n\nCombien lui reste-t-il d'images ?",
+      "image": null,
+      "answer": {
+        "value": 34,
+        "unit": "images",
+        "accepted": [
+          "34",
+          "trente quatre",
+          "trente-quatre",
+          "34 images",
+          "34 image",
+          "trente quatre images",
+          "trente-quatre images"
+        ]
+      },
+      "solution_steps": [
+        "Elle enlève les images collées : on pose $73 - 39$, les unités sous les unités, les dizaines sous les dizaines.",
+        "Unités : on ne peut pas enlever 9 à 3. On casse une des 7 dizaines : il reste 6 dizaines, et on a $10 + 3 = 13$ unités. Sur ta feuille, barre le 7 et écris 6 au-dessus, puis écris un petit 1 devant le 3.",
+        "$13 - 9 = 4$. Dizaines : $6 - 3 = 3$.",
+        "$73 - 39 = 34$ : il lui reste **34** images. On vérifie : $34 + 39 = 73$."
+      ],
+      "hint": "Aux unités, 3 est trop petit pour enlever 9.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : poser et effectuer des additions et des soustractions en colonnes ; l'élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »)."
+    },
+    {
+      "id": "EX-B004-D-04",
+      "skill_id": "B004",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Pour laquelle de ces soustractions faut-il casser une dizaine ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$41 - 16$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$39 - 24$",
+          "misconception": "L'élève compare les mauvais chiffres, le 3 du haut et le 4 du bas. On compare les unités : on peut enlever 4 à 9."
+        },
+        {
+          "key": "c",
+          "text": "$89 - 35$",
+          "misconception": "L'élève pense qu'un grand nombre demande de casser une dizaine. Aux unités, on peut enlever 5 à 9."
+        },
+        {
+          "key": "d",
+          "text": "$75 - 45$",
+          "misconception": "L'élève croit qu'on casse quand les deux chiffres des unités sont pareils. 5 moins 5 font 0 : pas besoin de casser."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On casse une dizaine quand, aux unités, le chiffre du haut est plus petit que celui du bas.",
+        "$41 - 16$ : on ne peut pas enlever 6 à 1. On casse une dizaine : $11 - 6 = 5$, puis $3 - 1 = 2$. Donc $41 - 16 = 25$.",
+        "$39 - 24$ : $9 - 4 = 5$. $89 - 35$ : $9 - 5 = 4$. $75 - 45$ : $5 - 5 = 0$. Aux unités, on enlève directement, sans casser.",
+        "La bonne réponse est $41 - 16$."
+      ],
+      "hint": "Regarde seulement la colonne des unités de chaque soustraction.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : poser et effectuer des additions et des soustractions en colonnes ; l'élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »)."
+    },
+    {
       "id": "EX-B004-E-01",
       "skill_id": "B004",
       "level": "entrainement",
@@ -12223,6 +13375,61 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : poser et effectuer des additions et des soustractions en colonnes ; l'élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »).",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-B004-E-03",
+      "skill_id": "B004",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "La bibliothèque de l'école a 600 livres. 274 sont prêtés aux élèves.\n\nCombien de livres restent à la bibliothèque ?",
+      "image": null,
+      "answer": {
+        "value": 326,
+        "unit": "livres",
+        "accepted": [
+          "326",
+          "trois cent vingt six",
+          "trois cent vingt-six",
+          "trois-cent-vingt-six",
+          "326 livres",
+          "326 livre",
+          "trois cent vingt six livres",
+          "trois cent vingt-six livres",
+          "trois-cent-vingt-six livres"
+        ]
+      },
+      "solution_steps": [
+        "On enlève les livres prêtés : on pose $600 - 274$.",
+        "Unités : on ne peut pas enlever 4 à 0, et il n'y a aucune dizaine à casser. On casse d'abord une des 6 centaines : il reste 5 centaines, et on a 10 dizaines. Barre le 6 et écris 5 au-dessus, barre le 0 des dizaines et écris 10.",
+        "On casse une de ces 10 dizaines : il reste 9 dizaines, et on a 10 unités. $10 - 4 = 6$.",
+        "Dizaines : $9 - 7 = 2$. Centaines : $5 - 2 = 3$.",
+        "$600 - 274 = 326$ : il reste **326** livres. On vérifie : $326 + 274 = 600$."
+      ],
+      "hint": "600 n'a ni dizaine ni unité : commence par casser une centaine.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : poser et effectuer des additions et des soustractions en colonnes ; l'élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »)."
+    },
+    {
+      "id": "EX-B004-E-04",
+      "skill_id": "B004",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : $61 - 19$ fait plus que $80 - 39$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On pose $61 - 19$. Unités : on ne peut pas enlever 9 à 1, on casse une dizaine : $11 - 9 = 2$. Dizaines : $5 - 1 = 4$. Donc $61 - 19 = 42$.",
+        "On pose $80 - 39$. Unités : on ne peut pas enlever 9 à 0, on casse une dizaine : $10 - 9 = 1$. Dizaines : $7 - 3 = 4$. Donc $80 - 39 = 41$.",
+        "42 est plus grand que 41 : $61 - 19$ fait plus. C'est **vrai**.",
+        "Erreur à éviter : comparer seulement 61 et 80. Il faut calculer chaque soustraction : 61 est plus petit que 80, et pourtant $61 - 19$ fait plus."
+      ],
+      "hint": "Calcule chaque soustraction, puis compare les deux résultats.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : poser et effectuer des additions et des soustractions en colonnes ; l'élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »)."
     },
     {
       "id": "EX-B004-M-01",
@@ -12285,6 +13492,65 @@
       "programme_ref": "Cycle 2, CE1 : résoudre des problèmes additifs de comparaison en une étape."
     },
     {
+      "id": "EX-B004-M-03",
+      "skill_id": "B004",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour faire des bracelets, la classe a 243 perles. 76 sont rouges, les autres sont bleues.\n\nCombien y a-t-il de perles bleues ?",
+      "image": null,
+      "answer": {
+        "value": 167,
+        "unit": "perles",
+        "accepted": [
+          "167",
+          "cent soixante sept",
+          "cent soixante-sept",
+          "cent-soixante-sept",
+          "167 perles",
+          "167 perle",
+          "cent soixante sept perles",
+          "cent soixante-sept perles",
+          "cent-soixante-sept perles"
+        ]
+      },
+      "solution_steps": [
+        "Les perles rouges et les bleues font les 243 perles. On cherche une partie : on enlève l'autre partie du tout. On pose $243 - 76$.",
+        "Unités : on ne peut pas enlever 6 à 3. On casse une des 4 dizaines : il reste 3 dizaines, et $13 - 6 = 7$.",
+        "Dizaines : on ne peut pas enlever 7 à 3. On casse une des 2 centaines : il reste 1 centaine, et on a 13 dizaines. $13 - 7 = 6$.",
+        "Centaines : il reste 1, rien à enlever. $243 - 76 = 167$ : il y a **167** perles bleues. On vérifie : $167 + 76 = 243$.",
+        "Erreur à éviter : ajouter les deux nombres. Les 76 perles rouges sont déjà dans les 243."
+      ],
+      "hint": "Le tout, c'est 243 perles. Quelle partie connais-tu ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : résoudre des problèmes additifs en une étape de type parties-tout."
+    },
+    {
+      "id": "EX-B004-M-04",
+      "skill_id": "B004",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Quel chiffre faut-il écrire dans la case ?\n\n$742 - 2\\square 6 = 486$",
+      "image": null,
+      "answer": {
+        "value": 5,
+        "accepted": [
+          "5",
+          "cinq"
+        ]
+      },
+      "solution_steps": [
+        "Le nombre caché est ce qu'on enlève à 742 pour trouver 486 : on le trouve en calculant $742 - 486$.",
+        "On pose $742 - 486$. Unités : on ne peut pas enlever 6 à 2, on casse une dizaine : $12 - 6 = 6$. Il reste 3 dizaines.",
+        "Dizaines : on ne peut pas enlever 8 à 3, on casse une centaine : $13 - 8 = 5$. Il reste 6 centaines.",
+        "Centaines : $6 - 4 = 2$. Donc $742 - 486 = 256$ : le chiffre caché est **5**. On vérifie : $742 - 256 = 486$."
+      ],
+      "hint": "Ce qu'on enlève à 742 pour trouver 486, c'est l'écart entre les deux nombres.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : poser et effectuer des additions et des soustractions en colonnes ; l'élève connait un algorithme de soustraction posée (« par cassage » ou « par compensation »)."
+    },
+    {
       "id": "EX-B005-D-01",
       "skill_id": "B005",
       "level": "decouverte",
@@ -12337,6 +13603,73 @@
         "La bonne réponse est $4 \\times 5$, qui fait 20 biscuits."
       ],
       "hint": "Combien de fois faut-il compter les 5 biscuits ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comprendre et utiliser le symbole « × » ; le symbole « × » est lu « fois » par l'élève."
+    },
+    {
+      "id": "EX-B005-D-03",
+      "skill_id": "B005",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Lina colle des gommettes sur son cahier, comme ceci.\n\nCombien y a-t-il de gommettes ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 226 118\" width=\"226\" height=\"118\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>3 rangées de 9 carrés coloriés : les gommettes</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"14\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"14\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"14\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"124\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"124\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"124\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"146\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"146\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"146\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"168\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"168\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"168\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"190\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"190\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"190\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"14.0\" x2=\"146.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"14.0\" x2=\"168.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"14.0\" x2=\"190.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"212.0\" y1=\"14.0\" x2=\"212.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"212.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"212.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"212.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"80.0\" x2=\"212.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"113.0\" y=\"108.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">1 carré colorié = 1 gommette</text></svg>",
+      "answer": {
+        "value": 27,
+        "unit": "gommettes",
+        "accepted": [
+          "27",
+          "vingt sept",
+          "vingt-sept",
+          "27 gommettes",
+          "27 gommette",
+          "vingt sept gommettes",
+          "vingt-sept gommettes"
+        ]
+      },
+      "solution_steps": [
+        "Les gommettes forment 9 colonnes de 3 gommettes : c'est 9 fois 3, $9 \\times 3$.",
+        "On compte de 3 en 3, une fois par colonne : 3, 6, 9, 12, 15, 18, 21, 24, 27.",
+        "$9 \\times 3 = 27$ : il y a **27** gommettes. On peut aussi voir 3 rangées de 9 : $3 \\times 9 = 27$."
+      ],
+      "hint": "Chaque colonne a 3 gommettes. Compte de 3 en 3.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comprendre et utiliser le symbole « × » ; le symbole « × » est lu « fois » par l'élève."
+    },
+    {
+      "id": "EX-B005-D-04",
+      "skill_id": "B005",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Lou a ces pièces.\n\nCombien d'euros a-t-elle ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 122\" width=\"344\" height=\"122\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>7 pièces de 2 euros</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"36\" cy=\"36\" r=\"22\" fill=\"#fde68a\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"36.0\" y=\"41.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2 €</text><circle cx=\"90\" cy=\"36\" r=\"22\" fill=\"#fde68a\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"90.0\" y=\"41.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2 €</text><circle cx=\"144\" cy=\"36\" r=\"22\" fill=\"#fde68a\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"144.0\" y=\"41.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2 €</text><circle cx=\"198\" cy=\"36\" r=\"22\" fill=\"#fde68a\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"198.0\" y=\"41.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2 €</text><circle cx=\"252\" cy=\"36\" r=\"22\" fill=\"#fde68a\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"252.0\" y=\"41.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2 €</text><circle cx=\"306\" cy=\"36\" r=\"22\" fill=\"#fde68a\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"306.0\" y=\"41.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2 €</text><circle cx=\"36\" cy=\"90\" r=\"22\" fill=\"#fde68a\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"36.0\" y=\"95.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2 €</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "9 €",
+          "misconception": "L'élève ajoute le nombre de pièces et la valeur d'une pièce, $7 + 2 = 9$. Or les 2 euros se répètent pour chaque pièce."
+        },
+        {
+          "key": "b",
+          "text": "14 €",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "7 €",
+          "misconception": "L'élève compte les pièces une à une, comme si chacune valait 1 euro."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Lou a 7 pièces, et chaque pièce vaut 2 euros.",
+        "On compte de 2 en 2, une fois par pièce : 2, 4, 6, 8, 10, 12, 14.",
+        "7 fois 2 euros, c'est $7 \\times 2 = 14$ : Lou a **14** euros."
+      ],
+      "hint": "Chaque pièce vaut 2 euros. Compte de 2 en 2.",
       "estimated_duration_s": 45,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : comprendre et utiliser le symbole « × » ; le symbole « × » est lu « fois » par l'élève."
@@ -12402,6 +13735,44 @@
       "programme_ref": "Cycle 2, CE1 : comprendre et savoir que la multiplication est commutative."
     },
     {
+      "id": "EX-B005-E-04",
+      "skill_id": "B005",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Quelle phrase va avec le calcul $5 \\times 6$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "5 assiettes de 6 fraises",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Une assiette de 5 fraises et une de 6 fraises",
+          "misconception": "L'élève voit deux nombres et les réunit : cette phrase va avec une addition de 5 et de 6, pas avec une multiplication."
+        },
+        {
+          "key": "c",
+          "text": "6 fraises en tout, dans 5 assiettes",
+          "misconception": "L'élève voit les deux nombres sans regarder ce qui se répète. Ici, il n'y a que 6 fraises en tout : ce n'est pas 5 fois 6 fraises."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "$5 \\times 6$ se lit « 5 fois 6 » : on prend 6, cinq fois.",
+        "5 assiettes de 6 fraises : on compte 6 fraises pour chaque assiette, cinq fois. $5 \\times 6 = 30$ fraises.",
+        "Une assiette de 5 et une de 6 : on réunit deux nombres différents, rien ne se répète. 6 fraises en tout dans 5 assiettes : il n'y a que 6 fraises, pas 5 fois 6 fraises.",
+        "La bonne phrase est « 5 assiettes de 6 fraises »."
+      ],
+      "hint": "Dans quelle phrase prend-on le même nombre plusieurs fois ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comprendre et utiliser le symbole « × » ; le symbole « × » est lu « fois » par l'élève."
+    },
+    {
       "id": "EX-B005-M-01",
       "skill_id": "B005",
       "level": "maitrise",
@@ -12440,6 +13811,57 @@
       "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : résoudre des problèmes mixtes en deux étapes (une étape additive et une étape multiplicative)."
+    },
+    {
+      "id": "EX-B005-M-03",
+      "skill_id": "B005",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "À la récré, 4 équipes de 4 enfants jouent au ballon. 3 autres enfants regardent le match.\n\nCombien d'enfants jouent au ballon ?",
+      "image": null,
+      "answer": {
+        "value": 16,
+        "unit": "enfants",
+        "accepted": [
+          "16",
+          "seize",
+          "16 enfants",
+          "16 enfant",
+          "seize enfants",
+          "seize enfant"
+        ]
+      },
+      "solution_steps": [
+        "Les enfants qui jouent sont dans les 4 équipes. Les 3 enfants qui regardent ne jouent pas : on ne les compte pas.",
+        "4 équipes de 4 enfants, c'est $4 \\times 4$. On compte de 4 en 4 : 4, 8, 12, 16.",
+        "**16** enfants jouent au ballon.",
+        "Erreur à éviter : ajouter les 3 enfants qui regardent, $16 + 3 = 19$, ou ajouter 4 et 4, $4 + 4 = 8$."
+      ],
+      "hint": "Qui joue au ballon ? Qui ne fait que regarder ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comprendre et utiliser le symbole « × » ; le symbole « × » est lu « fois » par l'élève."
+    },
+    {
+      "id": "EX-B005-M-04",
+      "skill_id": "B005",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Pour trouver $3 \\times 8$, Tom part de $3 \\times 7 = 21$. Puis il ajoute 7.\n\nVrai ou faux : Tom trouve le bon résultat.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "$3 \\times 8$, c'est 3 fois 8 : 8 pris trois fois. $3 \\times 7$, c'est 7 pris trois fois.",
+        "De 3 fois 7 à 3 fois 8, chacun des trois nombres grandit de 1 : on ajoute 3 en tout, $21 + 3 = 24$.",
+        "On vérifie en comptant de 3 en 3, huit fois : 3, 6, 9, 12, 15, 18, 21, 24. Donc $3 \\times 8 = 24$.",
+        "Tom calcule $21 + 7 = 28$, et 28, c'est 4 fois 7. Ce n'est pas 24 : c'est **faux**."
+      ],
+      "hint": "De 3 fois 7 à 3 fois 8, de combien grandit le résultat ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaitre dans les deux sens les tables de multiplication."
     },
     {
       "id": "EX-B006-D-01",
@@ -22286,6 +23708,71 @@
       "methode": "image"
     },
     {
+      "id": "EX-C001-D-03",
+      "skill_id": "C001",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Dix enfants se partagent une longue bande de papier en parts égales.\n\nQuelle fraction de la bande a chacun ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{1}{2}$",
+          "misconception": "L'élève croit qu'une part est une moitié, comme dans un partage en 2. Or la bande est partagée en 10."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{10}{1}$",
+          "misconception": "L'élève met en haut le nombre d'enfants et en bas la part d'un enfant : il inverse le haut et le bas."
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{10}{10}$",
+          "misconception": "L'élève écrit 10 en haut, pour les 10 enfants : mais 10 parts sur 10, c'est toute la bande."
+        },
+        {
+          "key": "d",
+          "text": "$\\frac{1}{10}$"
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "La bande est le **tout**. Elle est partagée en 10 parts égales, une par enfant.",
+        "Chaque enfant a 1 part sur les 10.",
+        "En bas, le nombre de parts du tout : 10. En haut, le nombre de parts prises : 1.",
+        "Chacun a $\\frac{1}{10}$ de la bande : un dixième."
+      ],
+      "hint": "En combien de parts égales la bande est-elle partagée ? Combien de parts a un enfant ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : les fractions rencontrées au CE1 sont les fractions d'un tout."
+    },
+    {
+      "id": "EX-C001-D-04",
+      "skill_id": "C001",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "Écris avec une barre la fraction **cinq huitièmes**.",
+      "image": null,
+      "answer": {
+        "value": "5/8",
+        "accepted": [
+          "5 / 8"
+        ]
+      },
+      "solution_steps": [
+        "« Huitièmes » dit le partage : le tout est partagé en 8 parts égales. En bas, on écrit 8.",
+        "« Cinq » dit combien de ces parts on prend : 5. En haut, on écrit 5.",
+        "Cinq huitièmes s'écrit **5/8**, soit $\\frac{5}{8}$."
+      ],
+      "hint": "Le nom des parts dit en combien de parts égales on partage le tout.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : savoir interpréter, représenter, écrire et lire des fractions inférieures ou égales à 1."
+    },
+    {
       "id": "EX-C001-E-01",
       "skill_id": "C001",
       "level": "entrainement",
@@ -22351,6 +23838,53 @@
       "methode": "image"
     },
     {
+      "id": "EX-C001-E-03",
+      "skill_id": "C001",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Tout le rectangle est colorié.\n\nÉcris avec une barre la fraction coloriée.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 272 152\" width=\"272\" height=\"152\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Rectangle partagé en 6 parts égales, toutes coloriées</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"16.0\" y=\"16\" width=\"40.0\" height=\"120\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"56.0\" y=\"16\" width=\"40.0\" height=\"120\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"96.0\" y=\"16\" width=\"40.0\" height=\"120\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"136.0\" y=\"16\" width=\"40.0\" height=\"120\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"176.0\" y=\"16\" width=\"40.0\" height=\"120\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"216.0\" y=\"16\" width=\"40.0\" height=\"120\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/></svg>",
+      "answer": {
+        "value": "6/6",
+        "accepted": [
+          "6 / 6",
+          "1",
+          "six sixièmes"
+        ]
+      },
+      "solution_steps": [
+        "On compte les parts du rectangle : 6 parts égales. En bas, on écrit 6.",
+        "On compte les parts coloriées : les 6 parts. En haut, on écrit 6.",
+        "La fraction coloriée est **6/6** : six sixièmes.",
+        "Quand on prend toutes les parts, on a tout le rectangle : $\\frac{6}{6}$, c'est le tout entier."
+      ],
+      "hint": "Compte d'abord toutes les parts, puis les parts coloriées.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : savoir interpréter, représenter, écrire et lire des fractions inférieures ou égales à 1."
+    },
+    {
+      "id": "EX-C001-E-04",
+      "skill_id": "C001",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "On a colorié deux tiers du disque.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" width=\"180\" height=\"180\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Disque partagé en 3 parts égales, 2 coloriées</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><path d=\"M90,90 L90.00,16.00 A74,74 0 0 1 154.09,127.00 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M90,90 L154.09,127.00 A74,74 0 0 1 25.91,127.00 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M90,90 L25.91,127.00 A74,74 0 0 1 90.00,16.00 Z\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "« Tiers » veut dire que le tout est partagé en 3 parts égales.",
+        "Le disque est partagé en 3 parts égales : ce sont des tiers.",
+        "2 parts sont coloriées : deux tiers, $\\frac{2}{3}$.",
+        "L'affirmation est **vraie**. Attention : la part blanche compte aussi dans le partage en 3."
+      ],
+      "hint": "En combien de parts égales le disque est-il partagé ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait repérer une partie correspondant à une fraction comme 1/2, 1/3 ou 1/6."
+    },
+    {
       "id": "EX-C001-M-01",
       "skill_id": "C001",
       "level": "maitrise",
@@ -22411,6 +23945,55 @@
       "methode": "image"
     },
     {
+      "id": "EX-C001-M-03",
+      "skill_id": "C001",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Le jardin de l'école est partagé en 10 parcelles égales. Inès et ses 5 amis plantent chacun une parcelle.\n\nQuelle fraction du jardin est plantée ? Écris-la avec une barre.",
+      "image": null,
+      "answer": {
+        "value": "6/10",
+        "accepted": [
+          "6 / 10",
+          "six dixièmes",
+          "6 dixièmes",
+          "3/5",
+          "3 / 5"
+        ]
+      },
+      "solution_steps": [
+        "Le jardin est le tout : 10 parcelles égales. En bas, on écrit 10.",
+        "On compte les enfants qui plantent une parcelle : les 5 amis, et Inès. 5, puis 6 : 6 parcelles sont plantées. En haut, on écrit 6.",
+        "La fraction plantée est **6/10** : six dixièmes.",
+        "Erreur à éviter : oublier la parcelle d'Inès et écrire 5 en haut."
+      ],
+      "hint": "Combien d'enfants plantent une parcelle ? N'oublie personne.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : les fractions rencontrées au CE1 sont les fractions d'un tout."
+    },
+    {
+      "id": "EX-C001-M-04",
+      "skill_id": "C001",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Ce carré est partagé en 4 parts égales.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Carré de 6 carreaux sur 6, partagé en 4 parts de couleurs différentes, de même forme tournée</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"14\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"14\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"14\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"14\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"124\" y=\"14\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"102\" y=\"14\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"80\" y=\"14\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"58\" y=\"14\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"124\" y=\"36\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"102\" y=\"36\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"80\" y=\"36\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"58\" y=\"36\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"58\" y=\"58\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"124\" y=\"124\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"124\" y=\"102\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"124\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"124\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"102\" y=\"124\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"102\" y=\"102\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"102\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"102\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"80\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"14\" y=\"124\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><rect x=\"36\" y=\"124\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><rect x=\"58\" y=\"124\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><rect x=\"80\" y=\"124\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><rect x=\"14\" y=\"102\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><rect x=\"36\" y=\"102\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><rect x=\"58\" y=\"102\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><rect x=\"80\" y=\"102\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><rect x=\"80\" y=\"80\" width=\"22\" height=\"22\" fill=\"#fecaca\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"14.0\" x2=\"146.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"146.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"146.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"146.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"80.0\" x2=\"146.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"102.0\" x2=\"146.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"124.0\" x2=\"146.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"146.0\" x2=\"146.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On compte les carreaux de chaque couleur : 9 carreaux, 9 carreaux, 9 carreaux et 9 carreaux.",
+        "Les 4 parts ont la même forme, mais tournée : si on découpe une part et qu'on la tourne, elle se pose exactement sur chacune des autres.",
+        "Les 4 parts ont donc la même taille : le carré est bien partagé en 4 parts égales.",
+        "L'affirmation est **vraie** : chaque part est un quart du carré. Une part n'a pas besoin d'être tournée comme les autres pour être égale."
+      ],
+      "hint": "Compte les carreaux de chaque couleur. Puis regarde la forme de chaque part.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : partage d'un tout en parts égales."
+    },
+    {
       "id": "EX-C002-D-01",
       "skill_id": "C002",
       "level": "decouverte",
@@ -22450,6 +24033,68 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées.",
       "methode": "image"
+    },
+    {
+      "id": "EX-C002-D-03",
+      "skill_id": "C002",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Léo écrit « un quart » avec une barre.\n\nQuel nombre écrit-il en haut ?",
+      "image": null,
+      "answer": {
+        "value": 1,
+        "accepted": [
+          "1",
+          "un"
+        ]
+      },
+      "solution_steps": [
+        "« Un quart », c'est une part, quand on partage le tout en 4 parts égales. On l'écrit $\\frac{1}{4}$.",
+        "Le numérateur est le nombre écrit en haut : il dit combien de parts on prend. Ici, on prend **une** part.",
+        "Le numérateur est **1**. Le 4, en bas, vient du mot « quart » : c'est le dénominateur.",
+        "Erreur à éviter : répondre 4 parce qu'on entend « quart ». Le mot « quart » dit en combien de parts on partage, pas combien on en prend."
+      ],
+      "hint": "« Un quart », c'est combien de parts prises ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaître et utiliser les mots « dénominateur » et « numérateur »."
+    },
+    {
+      "id": "EX-C002-D-04",
+      "skill_id": "C002",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Lina va colorier 4 parts de cette bande.\n\nQuelle est la fraction coloriée par Lina ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 352 92\" width=\"352\" height=\"92\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Bande partagée en 6 parts égales, toutes blanches</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"16.0\" y=\"16\" width=\"53.3\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"69.3\" y=\"16\" width=\"53.3\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"122.7\" y=\"16\" width=\"53.3\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"176.0\" y=\"16\" width=\"53.3\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"229.3\" y=\"16\" width=\"53.3\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"282.7\" y=\"16\" width=\"53.3\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{2}{4}$",
+          "misconception": "L'élève met en haut les parts blanches et en bas les parts coloriées : il mélange les deux rôles. Le numérateur compte les parts coloriées, 4 ; le dénominateur toutes les parts, 6."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{2}{6}$",
+          "misconception": "L'élève met en haut les parts qui restent blanches. Le numérateur compte les parts que Lina colorie : 4."
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{4}{6}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "On compte les parts de la bande : 6 parts égales. Le dénominateur, en bas, est 6.",
+        "Lina colorie 4 parts : le numérateur, en haut, compte les parts coloriées. Il vaut 4.",
+        "Lina va colorier $\\frac{4}{6}$ de la bande, quatre sixièmes. Les 2 parts qui restent blanches ne vont pas en haut."
+      ],
+      "hint": "En haut, on écrit le nombre de parts que Lina colorie.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées."
     },
     {
       "id": "EX-C002-E-01",
@@ -22529,6 +24174,63 @@
       "methode": "image"
     },
     {
+      "id": "EX-C002-E-03",
+      "skill_id": "C002",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Les bandes A et B sont pareilles.\n\nVrai ou faux : leurs fractions coloriées ont le même numérateur.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 354 122\" width=\"354\" height=\"122\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Deux bandes pareilles : A partagée en 4 parts égales, 3 coloriées ; B en 6, 3 coloriées</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"40.0\" y=\"14\" width=\"75.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"115.0\" y=\"14\" width=\"75.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"190.0\" y=\"14\" width=\"75.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"265.0\" y=\"14\" width=\"75.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"22.0\" y=\"39.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><rect x=\"40.0\" y=\"68\" width=\"50.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"90.0\" y=\"68\" width=\"50.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"140.0\" y=\"68\" width=\"50.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"190.0\" y=\"68\" width=\"50.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"240.0\" y=\"68\" width=\"50.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"290.0\" y=\"68\" width=\"50.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"22.0\" y=\"93.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Bande A : 4 parts égales, dont 3 coloriées. Sa fraction coloriée est $\\frac{3}{4}$.",
+        "Bande B : 6 parts égales, dont 3 coloriées. Sa fraction coloriée est $\\frac{3}{6}$.",
+        "Le numérateur compte les parts coloriées : 3 sur A, 3 sur B. Les deux fractions ont le même numérateur, 3 : c'est **vrai**.",
+        "Les parts de B sont plus petites. Mais le numérateur ne mesure pas la taille des parts : il les compte."
+      ],
+      "hint": "Compte les parts coloriées de chaque bande, sans regarder leur taille.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : le numérateur le nombre de parts coloriées."
+    },
+    {
+      "id": "EX-C002-E-04",
+      "skill_id": "C002",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Zoé veut que $\\frac{8}{10}$ de cette bande soient coloriés.\n\nCombien de parts doit-elle colorier en plus ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 352 92\" width=\"352\" height=\"92\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Bande partagée en 10 parts égales, 6 coloriées</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"16.0\" y=\"16\" width=\"32.0\" height=\"60\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"48.0\" y=\"16\" width=\"32.0\" height=\"60\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"80.0\" y=\"16\" width=\"32.0\" height=\"60\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"112.0\" y=\"16\" width=\"32.0\" height=\"60\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"144.0\" y=\"16\" width=\"32.0\" height=\"60\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"176.0\" y=\"16\" width=\"32.0\" height=\"60\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"208.0\" y=\"16\" width=\"32.0\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"240.0\" y=\"16\" width=\"32.0\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"272.0\" y=\"16\" width=\"32.0\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"304.0\" y=\"16\" width=\"32.0\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/></svg>",
+      "answer": {
+        "value": 2,
+        "accepted": [
+          "2",
+          "deux",
+          "2 parts",
+          "2 part",
+          "deux parts",
+          "deux part",
+          "2 parts en plus",
+          "2 de plus",
+          "2 parts de plus",
+          "deux parts en plus",
+          "deux de plus",
+          "deux parts de plus"
+        ]
+      },
+      "solution_steps": [
+        "Pour $\\frac{8}{10}$ de la bande, il faut 8 parts coloriées : le numérateur, 8, compte les parts coloriées.",
+        "Sur la bande, 6 parts sont déjà coloriées.",
+        "On compte à partir de 6 jusqu'à 8 : 7, 8. Cela fait 2 parts.",
+        "Zoé doit colorier **2** parts en plus. Le dénominateur ne bouge pas : la bande garde ses 10 parts.",
+        "Erreur à éviter : répondre 6, les parts déjà coloriées, ou colorier 8 parts de plus : il ne reste que 4 parts blanches."
+      ],
+      "hint": "Combien de parts coloriées faut-il en tout ? Combien y en a-t-il déjà ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées."
+    },
+    {
       "id": "EX-C002-M-01",
       "skill_id": "C002",
       "level": "maitrise",
@@ -22594,6 +24296,56 @@
       "methode": "image"
     },
     {
+      "id": "EX-C002-M-03",
+      "skill_id": "C002",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "À son anniversaire, Sami coupe un gâteau en 10 parts égales. Il en donne 3 à Inès et 4 à Paul.\n\nQuel est le numérateur de la fraction de gâteau donnée ?",
+      "image": null,
+      "answer": {
+        "value": 7,
+        "accepted": [
+          "7",
+          "sept",
+          "7 parts",
+          "7 part",
+          "sept parts",
+          "sept part"
+        ]
+      },
+      "solution_steps": [
+        "Le gâteau a 10 parts égales : le dénominateur est 10.",
+        "On compte les parts données : les 3 d'Inès, 1, 2, 3, puis les 4 de Paul, 4, 5, 6, 7. Sami donne 7 parts.",
+        "Le numérateur compte les parts prises : il vaut **7**. La fraction de gâteau donnée est $\\frac{7}{10}$.",
+        "Erreur à éviter : répondre 3 ou 4, les parts d'un seul enfant, ou 10, le nombre de parts du gâteau."
+      ],
+      "hint": "Compte toutes les parts que Sami donne.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaître et utiliser les mots « dénominateur » et « numérateur »."
+    },
+    {
+      "id": "EX-C002-M-04",
+      "skill_id": "C002",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Léo a une bande de 4 parts égales. Il dit : « J'en colorie une fraction de numérateur 5. »\n\nVrai ou faux : c'est possible.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Le numérateur compte les parts coloriées. Pour un numérateur 5, il faut colorier 5 parts.",
+        "La bande n'a que 4 parts : Léo peut en colorier 1, 2, 3 ou 4, pas 5.",
+        "Avec 4 parts coloriées, toute la bande est coloriée : $\\frac{4}{4}$, c'est le tout. On ne peut pas colorier plus que le tout : c'est **faux**.",
+        "Pour une fraction d'un tout, le numérateur ne dépasse pas le dénominateur."
+      ],
+      "hint": "Combien de parts Léo peut-il colorier au plus ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées."
+    },
+    {
       "id": "EX-C003-D-01",
       "skill_id": "C003",
       "level": "decouverte",
@@ -22633,6 +24385,64 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées.",
       "methode": "image"
+    },
+    {
+      "id": "EX-C003-D-03",
+      "skill_id": "C003",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Quelle fraction de la bande est coloriée ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 352 92\" width=\"352\" height=\"92\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Bande partagée en 5 parts égales, 2 coloriées</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"16.0\" y=\"16\" width=\"64.0\" height=\"60\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"80.0\" y=\"16\" width=\"64.0\" height=\"60\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"144.0\" y=\"16\" width=\"64.0\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"208.0\" y=\"16\" width=\"64.0\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"272.0\" y=\"16\" width=\"64.0\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{2}{3}$",
+          "misconception": "L'élève met en bas seulement les parts blanches. Or le dénominateur compte toutes les parts de la bande, coloriées ou non : 5."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{2}{5}$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{3}{5}$",
+          "misconception": "L'élève compte bien toutes les parts en bas, mais met en haut les parts blanches. Le numérateur compte les parts coloriées : 2."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On compte toutes les parts de la bande : 5 parts égales. Le dénominateur, en bas, est 5.",
+        "On compte les parts coloriées : 2. Le numérateur, en haut, est 2.",
+        "La fraction coloriée est $\\frac{2}{5}$, deux cinquièmes. Les 3 parts blanches comptent dans le dénominateur."
+      ],
+      "hint": "En bas, compte toutes les parts ; en haut, les parts coloriées.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées."
+    },
+    {
+      "id": "EX-C003-D-04",
+      "skill_id": "C003",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Lina lit « cinq sixièmes ».\n\nVrai ou faux : le tout est partagé en 5 parts égales.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "« Sixièmes » dit le partage : le tout est partagé en 6 parts égales. C'est le dénominateur, en bas.",
+        "« Cinq » dit combien de parts on prend : c'est le numérateur, en haut.",
+        "« Cinq sixièmes » s'écrit $\\frac{5}{6}$ : le tout est partagé en 6 parts égales, pas en 5. C'est **faux**.",
+        "Erreur à éviter : prendre le premier nombre entendu, cinq, pour le nombre de parts du tout."
+      ],
+      "hint": "Quel mot dit en combien de parts le tout est partagé ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : le dénominateur indique le nombre total de parts égales."
     },
     {
       "id": "EX-C003-E-01",
@@ -22675,6 +24485,58 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : connaître et utiliser les mots « dénominateur » et « numérateur ».",
       "methode": "image"
+    },
+    {
+      "id": "EX-C003-E-03",
+      "skill_id": "C003",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Lou sème des radis dans les carrés coloriés de ce jardin.\n\nQuel est le dénominateur de la fraction du jardin semée ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 138 96\" width=\"138\" height=\"96\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Jardin de 2 rangées de 5 carrés égaux ; 3 carrés coloriés : 2 dans la première rangée, 1 dans la deuxième</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"14\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"124.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"124.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"124.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"69.0\" y=\"86.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">1 carré = 1 part</text></svg>",
+      "answer": {
+        "value": 10,
+        "accepted": [
+          "10",
+          "dix",
+          "10 parts",
+          "10 part",
+          "10 carrés",
+          "10 carré",
+          "dix parts",
+          "dix carrés"
+        ]
+      },
+      "solution_steps": [
+        "Le tout, c'est le jardin entier. On compte tous ses carrés, coloriés et blancs, rangée après rangée.",
+        "Première rangée : 1, 2, 3, 4, 5. Deuxième rangée : 6, 7, 8, 9, 10. Le jardin a 10 parts égales : le dénominateur est **10**.",
+        "Lou sème dans 3 carrés : le numérateur est 3. Elle sème $\\frac{3}{10}$ du jardin.",
+        "Erreur à éviter : répondre 3, les carrés coloriés seulement, ou 5, les carrés d'une seule rangée. Le dénominateur compte toutes les parts du tout."
+      ],
+      "hint": "Compte tous les carrés du jardin, pas seulement les carrés coloriés.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : le dénominateur indique le nombre total de parts égales."
+    },
+    {
+      "id": "EX-C003-E-04",
+      "skill_id": "C003",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Une bande a 1 part coloriée et 4 parts blanches, toutes égales.\n\nVrai ou faux : sa fraction coloriée a pour dénominateur 5.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Le dénominateur compte toutes les parts de la bande, coloriées ou blanches.",
+        "On compte : la part coloriée, 1, puis les 4 blanches, 2, 3, 4, 5. La bande a 5 parts égales.",
+        "Le dénominateur est 5 : la fraction coloriée est $\\frac{1}{5}$. C'est **vrai**.",
+        "Erreur à éviter : prendre 4, le nombre de parts blanches, comme dénominateur."
+      ],
+      "hint": "Combien de parts la bande a-t-elle en tout ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées."
     },
     {
       "id": "EX-C003-M-01",
@@ -22736,6 +24598,68 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : les fractions rencontrées au CE1 sont les fractions d'un tout.",
       "methode": "image"
+    },
+    {
+      "id": "EX-C003-M-03",
+      "skill_id": "C003",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Au goûter, Tom partage une crêpe en parts égales, entre lui et ses 2 sœurs. Chacun a une part.\n\nQuel est le dénominateur de la part de Tom ?",
+      "image": null,
+      "answer": {
+        "value": 3,
+        "accepted": [
+          "3",
+          "trois"
+        ]
+      },
+      "solution_steps": [
+        "Le dénominateur dit en combien de parts égales la crêpe est partagée.",
+        "Chacun a une part : une pour Tom, une pour chaque sœur. On compte les enfants : Tom, 1, puis ses sœurs, 2 et 3.",
+        "La crêpe a 3 parts égales : le dénominateur est **3**. Tom a $\\frac{1}{3}$ de la crêpe, un tiers.",
+        "Erreur à éviter : répondre 2 en oubliant Tom. Il mange lui aussi une part."
+      ],
+      "hint": "Combien d'enfants mangent la crêpe ? N'oublie personne.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : le dénominateur indique le nombre total de parts égales."
+    },
+    {
+      "id": "EX-C003-M-04",
+      "skill_id": "C003",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Hugo colorie 5 parts égales d'une bande. Il en laisse 3 blanches.\n\nQuelle fraction de la bande reste blanche ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{3}{5}$",
+          "misconception": "L'élève met en bas seulement les parts coloriées. Le dénominateur compte toutes les parts de la bande : les 5 coloriées et les 3 blanches, 8 parts."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{5}{8}$",
+          "misconception": "L'élève écrit la fraction coloriée. La question porte sur les parts blanches : le numérateur est 3."
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{3}{8}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Le dénominateur compte toutes les parts de la bande. On compte les 5 parts coloriées, puis les 3 blanches : 6, 7, 8. La bande a 8 parts égales.",
+        "Le numérateur compte les parts dont on parle, ici les parts blanches : 3.",
+        "La fraction blanche est $\\frac{3}{8}$. La fraction coloriée est $\\frac{5}{8}$ : elle a le même dénominateur, 8."
+      ],
+      "hint": "Compte d'abord toutes les parts de la bande.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées."
     },
     {
       "id": "EX-C004-D-01",
@@ -23980,6 +25904,62 @@
       "methode": "image"
     },
     {
+      "id": "EX-C009-D-03",
+      "skill_id": "C009",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Les bandes A et B sont pareilles.\n\nVrai ou faux : la fraction coloriée de B est plus grande que celle de A.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 354 122\" width=\"354\" height=\"122\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Deux bandes pareilles en 10 parts égales : 8 coloriées sur A, 3 sur B</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"40.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"70.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"100.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"130.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"160.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"190.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"220.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"250.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"280.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"310.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"22.0\" y=\"39.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><rect x=\"40.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"70.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"100.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"130.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"160.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"190.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"220.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"250.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"280.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"310.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"22.0\" y=\"93.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text></svg>",
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Les deux bandes sont partagées en 10 parts égales : les parts ont la même taille, ce sont des dixièmes.",
+        "Bande A : 8 parts coloriées, $\\frac{8}{10}$. Bande B : 3 parts coloriées, $\\frac{3}{10}$.",
+        "Même dénominateur : on compare les numérateurs. $3 < 8$ : 3 parts, c'est moins que 8 parts de la même taille.",
+        "$\\frac{3}{10} < \\frac{8}{10}$ : la fraction coloriée de B est plus petite. C'est **faux**.",
+        "Erreur à éviter : regarder les parts blanches, plus nombreuses sur B."
+      ],
+      "hint": "Compte les parts coloriées de chaque bande.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comparer des fractions ayant le même dénominateur."
+    },
+    {
+      "id": "EX-C009-D-04",
+      "skill_id": "C009",
+      "level": "decouverte",
+      "type": "ordre",
+      "statement": "Range ces trois bandes pareilles, de la moins coloriée à la plus coloriée.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 354 176\" width=\"354\" height=\"176\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Trois bandes pareilles en 8 parts égales : 5 coloriées sur A, 2 sur B, 7 sur C</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"40.0\" y=\"14\" width=\"37.5\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"77.5\" y=\"14\" width=\"37.5\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"115.0\" y=\"14\" width=\"37.5\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"152.5\" y=\"14\" width=\"37.5\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"190.0\" y=\"14\" width=\"37.5\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"227.5\" y=\"14\" width=\"37.5\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"265.0\" y=\"14\" width=\"37.5\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"302.5\" y=\"14\" width=\"37.5\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"22.0\" y=\"39.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><rect x=\"40.0\" y=\"68\" width=\"37.5\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"77.5\" y=\"68\" width=\"37.5\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"115.0\" y=\"68\" width=\"37.5\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"152.5\" y=\"68\" width=\"37.5\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"190.0\" y=\"68\" width=\"37.5\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"227.5\" y=\"68\" width=\"37.5\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"265.0\" y=\"68\" width=\"37.5\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"302.5\" y=\"68\" width=\"37.5\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"22.0\" y=\"93.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><rect x=\"40.0\" y=\"122\" width=\"37.5\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"77.5\" y=\"122\" width=\"37.5\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"115.0\" y=\"122\" width=\"37.5\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"152.5\" y=\"122\" width=\"37.5\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"190.0\" y=\"122\" width=\"37.5\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"227.5\" y=\"122\" width=\"37.5\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"265.0\" y=\"122\" width=\"37.5\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"302.5\" y=\"122\" width=\"37.5\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"22.0\" y=\"147.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">C</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La bande A"
+        },
+        {
+          "key": "b",
+          "text": "La bande B"
+        },
+        {
+          "key": "c",
+          "text": "La bande C"
+        }
+      ],
+      "answer": {
+        "value": "b,a,c"
+      },
+      "solution_steps": [
+        "Les trois bandes ont 8 parts égales : ce sont des huitièmes, de même taille.",
+        "A : $\\frac{5}{8}$. B : $\\frac{2}{8}$. C : $\\frac{7}{8}$. On compare les numérateurs : $2 < 5 < 7$.",
+        "De la moins coloriée à la plus coloriée : B, puis A, puis C (b, a, c)."
+      ],
+      "hint": "Toutes les parts ont la même taille : compte les parts coloriées.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comparer des fractions ayant le même dénominateur."
+    },
+    {
       "id": "EX-C009-E-01",
       "skill_id": "C009",
       "level": "entrainement",
@@ -24057,6 +26037,69 @@
       "programme_ref": "Cycle 2, CE1 : comparer des fractions ayant le même dénominateur."
     },
     {
+      "id": "EX-C009-E-03",
+      "skill_id": "C009",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Avec quel numérateur cette comparaison est-elle juste ?\n\n$\\frac{\\square}{4} < \\frac{2}{4}$",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "3",
+          "misconception": "L'élève lit le signe à l'envers : $\\frac{3}{4}$ est plus grand que $\\frac{2}{4}$. La pointe du signe < est tournée vers la plus petite fraction, celle de la case."
+        },
+        {
+          "key": "b",
+          "text": "2",
+          "misconception": "L'élève écrit le même numérateur : $\\frac{2}{4}$ est égal à $\\frac{2}{4}$, pas plus petit."
+        },
+        {
+          "key": "c",
+          "text": "4",
+          "misconception": "L'élève recopie le dénominateur : $\\frac{4}{4}$, c'est le tout, plus grand que $\\frac{2}{4}$."
+        },
+        {
+          "key": "d",
+          "text": "1",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Les deux fractions sont des quarts : les parts ont la même taille. On compare les numérateurs.",
+        "Le signe < dit que la fraction de la case est plus petite que $\\frac{2}{4}$ : elle prend moins de 2 parts.",
+        "Parmi 3, 2, 4 et 1, seul 1 est plus petit que 2 : $\\frac{1}{4} < \\frac{2}{4}$. On écrit **1**."
+      ],
+      "hint": "La fraction de la case doit prendre moins de parts.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comparer des fractions ayant le même dénominateur."
+    },
+    {
+      "id": "EX-C009-E-04",
+      "skill_id": "C009",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : la fraction blanche de ce disque est plus petite que sa fraction coloriée.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" width=\"180\" height=\"180\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Disque partagé en 6 parts égales, 5 coloriées, une blanche</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><path d=\"M90,90 L90.00,16.00 A74,74 0 0 1 154.09,53.00 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M90,90 L154.09,53.00 A74,74 0 0 1 154.09,127.00 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M90,90 L154.09,127.00 A74,74 0 0 1 90.00,164.00 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M90,90 L90.00,164.00 A74,74 0 0 1 25.91,127.00 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M90,90 L25.91,127.00 A74,74 0 0 1 25.91,53.00 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M90,90 L25.91,53.00 A74,74 0 0 1 90.00,16.00 Z\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Le disque a 6 parts égales : ce sont des sixièmes.",
+        "Parts coloriées : 5, la fraction coloriée est $\\frac{5}{6}$. Part blanche : 1, la fraction blanche est $\\frac{1}{6}$.",
+        "Même dénominateur : on compare les numérateurs. $1 < 5$, donc $\\frac{1}{6} < \\frac{5}{6}$.",
+        "La fraction blanche est plus petite : c'est **vrai**."
+      ],
+      "hint": "Écris la fraction blanche, puis la fraction coloriée.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comparer des fractions ayant le même dénominateur."
+    },
+    {
       "id": "EX-C009-M-01",
       "skill_id": "C009",
       "level": "maitrise",
@@ -24109,6 +26152,66 @@
       ],
       "hint": "Le dénominateur est le même pour tous. Cherche un numérateur entre celui d'Inès et celui de Léo.",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comparer des fractions ayant le même dénominateur."
+    },
+    {
+      "id": "EX-C009-M-03",
+      "skill_id": "C009",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Au goûter, Lou boit $\\frac{2}{3}$ de son jus, et Malo $\\frac{1}{3}$ du sien. Leurs verres sont pareils.\n\nÀ qui reste-t-il le plus de jus ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Lou",
+          "misconception": "L'élève choisit la plus grande fraction de l'énoncé, $\\frac{2}{3}$. Or c'est ce que Lou a bu : plus elle boit, moins il lui en reste."
+        },
+        {
+          "key": "b",
+          "text": "Malo",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Il leur en reste autant",
+          "misconception": "L'élève voit le même dénominateur et croit que les deux verres sont pareils à la fin. Les parts ont la même taille, mais ils n'en boivent pas autant."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Les verres sont pareils et les fractions sont des tiers : les parts ont la même taille.",
+        "Lou boit 2 tiers, Malo 1 tiers. $\\frac{1}{3} < \\frac{2}{3}$ : Malo boit moins que Lou.",
+        "Chaque verre a 3 parts. Lou en boit 2, il lui en reste 1. Malo en boit 1, il lui en reste 2.",
+        "Il reste le plus de jus à **Malo** : il a bu le moins."
+      ],
+      "hint": "Dessine deux verres en 3 parts, puis barre ce que chacun boit.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comparer des fractions ayant le même dénominateur."
+    },
+    {
+      "id": "EX-C009-M-04",
+      "skill_id": "C009",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Ana et Théo ont des bandes pareilles de 10 parts égales. Ana colorie 6 parts. Théo colorie toutes les parts sauf 3.\n\nVrai ou faux : Ana a colorié plus que Théo.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Les deux bandes sont pareilles, partagées en 10 parts égales : ce sont des dixièmes, de même taille.",
+        "Ana colorie 6 parts : $\\frac{6}{10}$ de sa bande.",
+        "Théo laisse 3 parts blanches et colorie les autres. On compte les parts coloriées, de la 4e à la 10e : 4, 5, 6, 7, 8, 9, 10. Cela fait 7 parts : Théo colorie $\\frac{7}{10}$ de sa bande.",
+        "Même dénominateur : on compare les numérateurs. $6 < 7$, donc $\\frac{6}{10} < \\frac{7}{10}$ : Théo a colorié plus qu'Ana. C'est **faux**.",
+        "Erreur à éviter : comparer 6 et 3. Le 3 compte les parts blanches de Théo, pas ses parts coloriées."
+      ],
+      "hint": "Combien de parts Théo colorie-t-il ?",
+      "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : comparer des fractions ayant le même dénominateur."
     },
@@ -24880,6 +26983,58 @@
       "methode": "image"
     },
     {
+      "id": "EX-C012-D-03",
+      "skill_id": "C012",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "Lina colorie les carrés bleus, Tom les jaunes.\n\nQuelle fraction de la grille est coloriée ? Écris ta réponse avec une barre.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 138 72\" width=\"138\" height=\"72\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Grille de 10 carrés égaux : 2 bleus, 4 jaunes, 4 blancs</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"14\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"14\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"80\" y=\"14\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"102\" y=\"14\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"14\" y=\"36\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"124.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"124.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"124.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/></svg>",
+      "answer": {
+        "value": "6/10",
+        "accepted": [
+          "6 / 10",
+          "6 dixieme",
+          "6 dixiemes",
+          "6 dixième",
+          "6 dixièmes",
+          "six dixieme",
+          "six dixiemes",
+          "six dixième",
+          "six dixièmes"
+        ]
+      },
+      "solution_steps": [
+        "La grille a 10 carrés égaux : ce sont des dixièmes.",
+        "Lina colorie 2 carrés, $\\frac{2}{10}$ de la grille. Tom en colorie 4, $\\frac{4}{10}$.",
+        "Ensemble : $\\frac{2}{10} + \\frac{4}{10}$. On ajoute les numérateurs, $2 + 4 = 6$ ; le dénominateur reste 10, car les carrés gardent leur taille.",
+        "Ils ont colorié $\\frac{6}{10}$ de la grille : $\\frac{2}{10} + \\frac{4}{10} = \\frac{6}{10}$."
+      ],
+      "hint": "Compte les carrés bleus, puis les jaunes. Combien de dixièmes en tout ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : additionner et soustraire des fractions de même dénominateur."
+    },
+    {
+      "id": "EX-C012-D-04",
+      "skill_id": "C012",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Au goûter, Lou mange $\\frac{2}{5}$ de la brioche, puis $\\frac{2}{5}$.\n\nVrai ou faux : elle a mangé toute la brioche.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Ce sont des cinquièmes de la même brioche : on ajoute les numérateurs, $2 + 2 = 4$, et le dénominateur reste 5.",
+        "$\\frac{2}{5} + \\frac{2}{5} = \\frac{4}{5}$ : Lou a mangé 4 parts sur 5.",
+        "Toute la brioche, c'est $\\frac{5}{5}$ : il manque encore une part de la brioche. C'est **faux**."
+      ],
+      "hint": "Combien de cinquièmes faut-il pour avoir toute la brioche ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : additionner et soustraire des fractions de même dénominateur."
+    },
+    {
       "id": "EX-C012-E-01",
       "skill_id": "C012",
       "level": "entrainement",
@@ -24928,6 +27083,70 @@
         "Piège : soustraire aussi les dénominateurs donnerait $8 - 8 = 0$ part dans le tout, ce qui n'a pas de sens."
       ],
       "hint": "Combien de huitièmes y avait-il, et combien Tom en mange-t-il ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : additionner et soustraire des fractions de même dénominateur."
+    },
+    {
+      "id": "EX-C012-E-03",
+      "skill_id": "C012",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Voici un flan entier. Hugo en mange $\\frac{1}{5}$.\n\nQuelle est la fraction du flan qui reste ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" width=\"180\" height=\"180\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Flan partagé en 5 parts égales, toutes coloriées</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><path d=\"M90,90 L90.00,16.00 A74,74 0 0 1 160.38,67.13 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M90,90 L160.38,67.13 A74,74 0 0 1 133.50,149.87 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M90,90 L133.50,149.87 A74,74 0 0 1 46.50,149.87 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M90,90 L46.50,149.87 A74,74 0 0 1 19.62,67.13 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M90,90 L19.62,67.13 A74,74 0 0 1 90.00,16.00 Z\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{1}{5}$",
+          "misconception": "L'élève donne la part que Hugo mange. La question porte sur ce qui reste du flan après."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{5}{5}$",
+          "misconception": "L'élève lit la figure et oublie d'enlever ce que Hugo mange."
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{4}{5}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "On compte les parts du flan : 5 parts égales, des cinquièmes. Le flan entier, c'est $\\frac{5}{5}$.",
+        "Hugo mange $\\frac{1}{5}$ : on enlève des cinquièmes à des cinquièmes, $\\frac{5}{5} - \\frac{1}{5}$.",
+        "On soustrait les numérateurs, $5 - 1 = 4$ ; le dénominateur reste 5, car les parts gardent leur taille.",
+        "Il reste $\\frac{4}{5}$ du flan."
+      ],
+      "hint": "Le flan entier, c'est combien de cinquièmes ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait calculer 2/3 - 1/3 ou 1/5 + 2/5."
+    },
+    {
+      "id": "EX-C012-E-04",
+      "skill_id": "C012",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Trouve le numérateur qui manque.\n\n$\\frac{1}{8} + \\frac{\\square}{8} = \\frac{4}{8}$",
+      "image": null,
+      "answer": {
+        "value": 3,
+        "accepted": [
+          "3",
+          "trois",
+          "3/8",
+          "3 / 8"
+        ]
+      },
+      "solution_steps": [
+        "Ce sont des huitièmes : le dénominateur reste 8, on ne cherche qu'un numérateur.",
+        "On a 1 huitième. Pour arriver à 4 huitièmes, il manque $4 - 1 = 3$ huitièmes.",
+        "Le numérateur qui manque est **3** : $\\frac{1}{8} + \\frac{3}{8} = \\frac{4}{8}$."
+      ],
+      "hint": "Combien de huitièmes faut-il ajouter à un huitième pour en avoir 4 ?",
       "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : additionner et soustraire des fractions de même dénominateur."
@@ -24993,6 +27212,59 @@
       "estimated_duration_s": 100,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : l'élève sait trouver le complément d'une fraction d'un tout par rapport à ce tout."
+    },
+    {
+      "id": "EX-C012-M-03",
+      "skill_id": "C012",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Au goûter, Malo et Inès ont chacun un cake pareil. Chacun mange $\\frac{4}{10}$ de son cake.\n\nEnsemble, quelle fraction d'un cake est mangée ? Écris ta réponse avec une barre.",
+      "image": null,
+      "answer": {
+        "value": "8/10",
+        "accepted": [
+          "8 / 10",
+          "8 dixieme",
+          "8 dixiemes",
+          "8 dixième",
+          "8 dixièmes",
+          "huit dixieme",
+          "huit dixiemes",
+          "huit dixième",
+          "huit dixièmes"
+        ]
+      },
+      "solution_steps": [
+        "Chacun mange 4 dixièmes de son cake. Ensemble : $\\frac{4}{10} + \\frac{4}{10}$.",
+        "Les cakes sont pareils : leurs parts ont la même taille, ce sont des dixièmes. On ajoute les numérateurs, $4 + 4 = 8$ ; le dénominateur reste 10.",
+        "Ensemble, ils ont mangé $\\frac{8}{10}$ d'un cake.",
+        "Erreur à éviter : mettre en bas les 20 parts des deux cakes. La question demande une fraction d'un seul cake : les parts restent des dixièmes."
+      ],
+      "hint": "Les parts des deux cakes ont la même taille : ce sont des dixièmes.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : additionner et soustraire des fractions de même dénominateur."
+    },
+    {
+      "id": "EX-C012-M-04",
+      "skill_id": "C012",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Lou a $\\frac{7}{8}$ d'un ruban. Elle en coupe une partie, il lui reste $\\frac{1}{8}$.\n\nVrai ou faux : Lou a coupé $\\frac{6}{8}$ du ruban.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Ce sont des huitièmes du même ruban : les parts ont la même taille.",
+        "Lou avait 7 huitièmes, il lui en reste 1. La partie coupée, c'est ce qui manque : on soustrait les numérateurs, $7 - 1 = 6$, et le dénominateur reste 8.",
+        "Lou a coupé $\\frac{7}{8} - \\frac{1}{8} = \\frac{6}{8}$ du ruban. On vérifie : $\\frac{6}{8} + \\frac{1}{8} = \\frac{7}{8}$. C'est **vrai**.",
+        "Erreur à éviter : ajouter les deux fractions. Cela donnerait $\\frac{8}{8}$, le ruban entier, alors que Lou n'en avait que $\\frac{7}{8}$ ; $\\frac{1}{8}$, c'est ce qui reste."
+      ],
+      "hint": "Combien de huitièmes Lou avait-elle ? Combien lui en reste-t-il ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : additionner et soustraire des fractions de même dénominateur."
     },
     {
       "id": "EX-C013-D-01",
@@ -26575,6 +28847,82 @@
       "methode": "image"
     },
     {
+      "id": "EX-C026-D-03",
+      "skill_id": "C026",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Nina verse une bouteille d'eau dans 2 verres, à parts égales. Sami verse une bouteille pareille dans 8 verres, à parts égales.\n\nQui a le plus d'eau par verre ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Les bouteilles sont pareilles : c'est le même tout. Un verre de Nina contient $\\frac{1}{2}$ de la bouteille, un verre de Sami $\\frac{1}{8}$.",
+        "Les deux fractions ont pour numérateur 1 : on compare une part de chaque partage.",
+        "Sami verse la même quantité d'eau dans plus de verres : chaque verre en reçoit moins. Plus on fait de parts dans un même tout, plus chaque part est petite.",
+        "$\\frac{1}{2}$ est plus grand que $\\frac{1}{8}$ : c'est **Nina** qui a le plus d'eau par verre."
+      ],
+      "hint": "Imagine la même bouteille vidée dans 2 verres, puis dans 8 verres.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comparer des fractions dont le numérateur est 1.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Sami",
+          "misconception": "L'élève applique aux verres l'ordre des entiers : 8 est plus grand que 2. Or la même bouteille versée dans plus de verres donne moins d'eau dans chacun."
+        },
+        {
+          "key": "b",
+          "text": "Ils ont autant d'eau par verre",
+          "misconception": "L'élève voit deux bouteilles pareilles et croit que les verres reçoivent autant. Mais Sami verse la sienne dans plus de verres."
+        },
+        {
+          "key": "c",
+          "text": "Nina",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "id": "EX-C026-D-04",
+      "skill_id": "C026",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Quelle fraction de cette bande est plus petite que la part coloriée ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 352 92\" width=\"352\" height=\"92\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Bande partagée en 8 parts égales, une coloriée</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"16.0\" y=\"16\" width=\"40.0\" height=\"60\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"56.0\" y=\"16\" width=\"40.0\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"96.0\" y=\"16\" width=\"40.0\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"136.0\" y=\"16\" width=\"40.0\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"176.0\" y=\"16\" width=\"40.0\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"216.0\" y=\"16\" width=\"40.0\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"256.0\" y=\"16\" width=\"40.0\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"296.0\" y=\"16\" width=\"40.0\" height=\"60\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/></svg>",
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On compte les parts de la bande : 8 parts égales. La part coloriée est $\\frac{1}{8}$ de la bande.",
+        "Toutes les propositions ont pour numérateur 1 : chacune est une part d'un partage de la même bande.",
+        "Une part plus petite vient d'un partage en plus de 8 parts. Parmi 10, 2 et 8, seul 10 est plus grand que 8.",
+        "$\\frac{1}{10}$ est plus petit que $\\frac{1}{8}$ : la bonne réponse est $\\frac{1}{10}$. Un demi est plus grand ; $\\frac{1}{8}$ est la part coloriée elle-même."
+      ],
+      "hint": "Compte les parts de la bande. Quel partage donne des parts plus petites ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait dire et expliquer pourquoi 1/5 est plus petit que 1/3, en s'appuyant sur deux partages distincts d'un même tout.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{1}{10}$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{1}{2}$",
+          "misconception": "L'élève applique aux dénominateurs l'ordre des entiers : 2 est plus petit que 8, il croit que la part est plus petite. Or en 2 parts, chaque part est bien plus grande que la part coloriée."
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{1}{8}$",
+          "misconception": "L'élève compte les 8 parts de la bande et choisit la part coloriée elle-même : elle a la même taille, elle n'est pas plus petite."
+        }
+      ]
+    },
+    {
       "id": "EX-C026-E-01",
       "skill_id": "C026",
       "level": "entrainement",
@@ -26671,6 +29019,37 @@
       "methode": "image"
     },
     {
+      "id": "EX-C026-E-04",
+      "skill_id": "C026",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Combien de ces fractions sont plus grandes que $\\frac{1}{5}$ ?\n\n$$\\frac{1}{3} ~;~ \\frac{1}{10} ~;~ \\frac{1}{4} ~;~ \\frac{1}{8} ~;~ \\frac{1}{6}$$",
+      "image": null,
+      "answer": {
+        "value": 2,
+        "unit": "fractions",
+        "accepted": [
+          "2",
+          "deux",
+          "2 fractions",
+          "2 fraction",
+          "deux fractions",
+          "deux fraction"
+        ]
+      },
+      "solution_steps": [
+        "Toutes ces fractions ont pour numérateur 1 : chacune est une part d'un même tout. On compare chacune à $\\frac{1}{5}$, une part du tout partagé en 5.",
+        "Une part plus grande que $\\frac{1}{5}$ vient d'un partage en moins de 5 parts : moins de parts dans le même tout, ce sont des parts plus grandes.",
+        "$\\frac{1}{3}$ (3 parts) et $\\frac{1}{4}$ (4 parts) sont plus grandes que $\\frac{1}{5}$. $\\frac{1}{10}$, $\\frac{1}{8}$ et $\\frac{1}{6}$ (plus de 5 parts) sont plus petites.",
+        "Il y en a **2**.",
+        "Erreur à éviter : répondre 3 en comptant les fractions dont le dénominateur est plus grand que 5. Un grand dénominateur donne une petite part."
+      ],
+      "hint": "Pour chaque fraction, demande-toi si le tout est partagé en moins de 5 parts ou en plus de 5 parts.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comparer des fractions dont le numérateur est 1."
+    },
+    {
       "id": "EX-C026-M-01",
       "skill_id": "C026",
       "level": "maitrise",
@@ -26740,6 +29119,79 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : comparer des fractions dont le numérateur est 1.",
       "methode": "image"
+    },
+    {
+      "id": "EX-C026-M-03",
+      "skill_id": "C026",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Au goûter, Zoé, Tom et Hugo ont des gaufres pareilles. Zoé coupe la sienne en 3, Tom en 10, Hugo en 4. Chacun mange une part.\n\nQui mange le plus ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Tom",
+          "misconception": "L'élève choisit le plus grand nombre, 10. Mais Tom coupe sa gaufre en le plus de parts : sa part est la plus petite."
+        },
+        {
+          "key": "b",
+          "text": "Ils mangent autant",
+          "misconception": "L'élève voit que chacun mange une seule part. Mais les parts n'ont pas la même taille d'une gaufre à l'autre."
+        },
+        {
+          "key": "c",
+          "text": "On ne peut pas savoir",
+          "misconception": "L'élève croit qu'il faut voir les gaufres pour comparer. Elles sont pareilles : le nombre de parts suffit."
+        },
+        {
+          "key": "d",
+          "text": "Zoé",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Les gaufres sont pareilles : c'est le même tout. Chacun mange une part : $\\frac{1}{3}$ pour Zoé, $\\frac{1}{10}$ pour Tom, $\\frac{1}{4}$ pour Hugo.",
+        "Moins on coupe de parts dans un même tout, plus chaque part est grosse. Zoé coupe sa gaufre en le moins de parts : 3.",
+        "C'est **Zoé** qui mange le plus : $\\frac{1}{3}$ est plus grand que $\\frac{1}{4}$, qui est plus grand que $\\frac{1}{10}$."
+      ],
+      "hint": "Qui coupe sa gaufre en le moins de parts ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comparer des fractions dont le numérateur est 1."
+    },
+    {
+      "id": "EX-C026-M-04",
+      "skill_id": "C026",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Inès coupe une pastèque en parts égales, plus grosses qu'un quart.\n\nCombien de parts peut-elle faire, au plus ?",
+      "image": null,
+      "answer": {
+        "value": 3,
+        "accepted": [
+          "3",
+          "trois",
+          "3 parts",
+          "3 part",
+          "trois parts",
+          "trois part",
+          "en 3",
+          "en 3 parts"
+        ]
+      },
+      "solution_steps": [
+        "Plus on coupe de parts dans un même tout, plus chaque part est petite.",
+        "En 4 parts, chaque part est un quart : elle n'est pas plus grosse qu'un quart, elle est pareille. Avec plus de 4 parts, chaque part est plus petite qu'un quart.",
+        "En 3 parts, chaque part est un tiers, plus gros qu'un quart. En 2 parts, un demi, plus gros que le quart.",
+        "Le plus grand nombre de parts possible est **3**. Erreur à éviter : répondre 4, car un quart n'est pas plus gros qu'un quart."
+      ],
+      "hint": "Essaie 4 parts, puis 3 parts : chaque part est-elle plus grosse qu'un quart ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : comparer des fractions dont le numérateur est 1."
     },
     {
       "id": "EX-C027-D-01",

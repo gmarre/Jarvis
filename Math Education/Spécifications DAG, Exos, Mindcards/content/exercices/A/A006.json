@@ -58,6 +58,67 @@
     "programme_ref": "Cycle 2, CP : l'élève sait placer le symbole qui convient (= ou < ou >) entre deux nombres, par exemple entre 49 et 53."
   },
   {
+    "id": "EX-A006-D-03",
+    "skill_id": "A006",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Lina a 358 images. Tom en a 361.\n\nQui en a le plus ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Lina",
+        "misconception": "L'élève compare les unités, 8 contre 1, au lieu de s'arrêter au premier chiffre différent, celui des dizaines."
+      },
+      {
+        "key": "b",
+        "text": "Tom"
+      },
+      {
+        "key": "c",
+        "text": "Ils en ont autant",
+        "misconception": "L'élève voit le même chiffre des centaines, 3, et s'arrête là : il conclut à l'égalité."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Les deux nombres ont 3 chiffres : on compare de gauche à droite.",
+      "Centaines : 3 et 3, c'est pareil.",
+      "Dizaines : 5 et 6. Comme $5 < 6$, on peut conclure sans regarder les unités.",
+      "$361 > 358$ : c'est **Tom** qui a le plus d'images."
+    ],
+    "hint": "Compare d'abord les centaines, puis les dizaines.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : comparer les entiers."
+  },
+  {
+    "id": "EX-A006-D-04",
+    "skill_id": "A006",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Quel nombre peut-on écrire dans la case ?\n\n$459 < \\square < 461$",
+    "image": null,
+    "answer": {
+      "value": 460,
+      "accepted": [
+        "460"
+      ]
+    },
+    "solution_steps": [
+      "$459 < \\square$ : le nombre est plus grand que 459.",
+      "$\\square < 461$ : le nombre est plus petit que 461.",
+      "Entre 459 et 461, un seul nombre : celui qui vient juste après 459, **460**.",
+      "On vérifie : $459 < 460$ et $460 < 461$."
+    ],
+    "hint": "Le signe < se lit « est plus petit que ». Lis l'écriture de gauche à droite.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : comparer, encadrer, intercaler des nombres entiers en utilisant les symboles (=, <, >)."
+  },
+  {
     "id": "EX-A006-E-01",
     "skill_id": "A006",
     "level": "entrainement",
@@ -135,6 +196,69 @@
     "programme_ref": "Cycle 2, CE1 : comprendre et savoir utiliser les expressions « égal à », « supérieur à », « inférieur à », « compris entre … et … »."
   },
   {
+    "id": "EX-A006-E-03",
+    "skill_id": "A006",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Le nombre 716 est inférieur à 689.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "« Est inférieur à » veut dire « est plus petit que ».",
+      "716 et 689 ont 3 chiffres : on compare de gauche à droite, en commençant par les centaines.",
+      "Centaines : 7 contre 6. Comme $7 > 6$, on a $716 > 689$, sans regarder les dizaines ni les unités.",
+      "716 est plus grand que 689 : il n'est pas inférieur. L'affirmation est **fausse**. Erreur à éviter : comparer d'abord les dizaines (1 contre 8) ou les unités (6 contre 9)."
+    ],
+    "hint": "« Inférieur à » veut dire « plus petit que ». Par quel rang commence-t-on ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : comprendre et savoir utiliser les expressions « égal à », « supérieur à », « inférieur à », « compris entre … et … »."
+  },
+  {
+    "id": "EX-A006-E-04",
+    "skill_id": "A006",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Lequel de ces nombres est plus grand que 538 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "529",
+        "misconception": "L'élève compare les unités, 9 contre 8, au lieu des dizaines, 2 contre 3."
+      },
+      {
+        "key": "b",
+        "text": "99",
+        "misconception": "L'élève voit deux grands chiffres, 9 et 9, sans compter que 99 n'a que 2 chiffres."
+      },
+      {
+        "key": "c",
+        "text": "498",
+        "misconception": "L'élève compare les dizaines, 9 contre 3, sans regarder d'abord les centaines, 4 contre 5."
+      },
+      {
+        "key": "d",
+        "text": "541"
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Pour chaque nombre, on le compare à 538, de gauche à droite.",
+      "529 : mêmes centaines, puis 2 dizaines contre 3. $529 < 538$.",
+      "99 n'a que 2 chiffres : il est plus petit que 538. 498 n'a que 4 centaines : $498 < 538$.",
+      "541 : mêmes centaines, puis 4 dizaines contre 3. $541 > 538$. La réponse est **541**."
+    ],
+    "hint": "Combien de chiffres a chaque nombre ? Puis compare les centaines.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : comprendre et savoir utiliser les expressions « égal à », « supérieur à », « inférieur à », « compris entre … et … »."
+  },
+  {
     "id": "EX-A006-M-01",
     "skill_id": "A006",
     "level": "maitrise",
@@ -193,6 +317,73 @@
     ],
     "hint": "Essaie de mettre 8 dans la case. L'écriture est-elle vraie ?",
     "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : comparer, encadrer, intercaler des nombres entiers en utilisant les symboles (=, <, >)."
+  },
+  {
+    "id": "EX-A006-M-03",
+    "skill_id": "A006",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Sami a des cartes numérotées de 790 à 810. Il garde les numéros plus grands que 795 et plus petits que 800.\n\nCombien de cartes garde-t-il ?",
+    "image": null,
+    "answer": {
+      "value": 4,
+      "accepted": [
+        "4",
+        "4 cartes",
+        "4 carte",
+        "quatre",
+        "quatre cartes",
+        "quatre carte"
+      ],
+      "unit": "cartes"
+    },
+    "solution_steps": [
+      "Plus grand que 795 : on commence juste après 795, à 796. 795 n'est pas gardée.",
+      "Plus petit que 800 : on s'arrête juste avant 800, à 799. 800 n'est pas gardée.",
+      "Sami garde 796, 797, 798 et 799 : il garde **4** cartes.",
+      "Erreur à éviter : compter 795 ou 800. On répondrait 5 ou 6."
+    ],
+    "hint": "Écris les numéros qu'il garde, un par un.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : comprendre et savoir utiliser les expressions « égal à », « supérieur à », « inférieur à », « compris entre … et … »."
+  },
+  {
+    "id": "EX-A006-M-04",
+    "skill_id": "A006",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Quel signe faut-il écrire ?\n\n42 dizaines $\\;\\ldots\\;$ 420",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$<$",
+        "misconception": "L'élève compare 42 et 420 sans lire le mot « dizaines » : 42 a moins de chiffres, il le croit plus petit."
+      },
+      {
+        "key": "b",
+        "text": "$>$",
+        "misconception": "L'élève sait qu'une dizaine vaut plus qu'une unité et croit que 42 dizaines dépassent 420 unités, sans calculer."
+      },
+      {
+        "key": "c",
+        "text": "$=$"
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "42 dizaines, c'est 40 dizaines et 2 dizaines.",
+      "40 dizaines, c'est 4 centaines, et 2 dizaines, c'est 20 : 42 dizaines, c'est 420.",
+      "Les deux quantités sont égales : on écrit le signe **=**.",
+      "Erreur à éviter : comparer 42 et 420 sans lire le mot « dizaines »."
+    ],
+    "hint": "Combien vaut 1 dizaine ? Écris 42 dizaines en chiffres.",
+    "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : comparer, encadrer, intercaler des nombres entiers en utilisant les symboles (=, <, >)."
   }

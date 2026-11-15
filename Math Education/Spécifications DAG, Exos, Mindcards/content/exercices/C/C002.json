@@ -41,6 +41,68 @@
     "methode": "image"
   },
   {
+    "id": "EX-C002-D-03",
+    "skill_id": "C002",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Léo écrit « un quart » avec une barre.\n\nQuel nombre écrit-il en haut ?",
+    "image": null,
+    "answer": {
+      "value": 1,
+      "accepted": [
+        "1",
+        "un"
+      ]
+    },
+    "solution_steps": [
+      "« Un quart », c'est une part, quand on partage le tout en 4 parts égales. On l'écrit $\\frac{1}{4}$.",
+      "Le numérateur est le nombre écrit en haut : il dit combien de parts on prend. Ici, on prend **une** part.",
+      "Le numérateur est **1**. Le 4, en bas, vient du mot « quart » : c'est le dénominateur.",
+      "Erreur à éviter : répondre 4 parce qu'on entend « quart ». Le mot « quart » dit en combien de parts on partage, pas combien on en prend."
+    ],
+    "hint": "« Un quart », c'est combien de parts prises ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : connaître et utiliser les mots « dénominateur » et « numérateur »."
+  },
+  {
+    "id": "EX-C002-D-04",
+    "skill_id": "C002",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Lina va colorier 4 parts de cette bande.\n\nQuelle est la fraction coloriée par Lina ?",
+    "image": "figures/EX-C002-D-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{2}{4}$",
+        "misconception": "L'élève met en haut les parts blanches et en bas les parts coloriées : il mélange les deux rôles. Le numérateur compte les parts coloriées, 4 ; le dénominateur toutes les parts, 6."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{2}{6}$",
+        "misconception": "L'élève met en haut les parts qui restent blanches. Le numérateur compte les parts que Lina colorie : 4."
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{4}{6}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On compte les parts de la bande : 6 parts égales. Le dénominateur, en bas, est 6.",
+      "Lina colorie 4 parts : le numérateur, en haut, compte les parts coloriées. Il vaut 4.",
+      "Lina va colorier $\\frac{4}{6}$ de la bande, quatre sixièmes. Les 2 parts qui restent blanches ne vont pas en haut."
+    ],
+    "hint": "En haut, on écrit le nombre de parts que Lina colorie.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées."
+  },
+  {
     "id": "EX-C002-E-01",
     "skill_id": "C002",
     "level": "entrainement",
@@ -118,6 +180,63 @@
     "methode": "image"
   },
   {
+    "id": "EX-C002-E-03",
+    "skill_id": "C002",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Les bandes A et B sont pareilles.\n\nVrai ou faux : leurs fractions coloriées ont le même numérateur.",
+    "image": "figures/EX-C002-E-03",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Bande A : 4 parts égales, dont 3 coloriées. Sa fraction coloriée est $\\frac{3}{4}$.",
+      "Bande B : 6 parts égales, dont 3 coloriées. Sa fraction coloriée est $\\frac{3}{6}$.",
+      "Le numérateur compte les parts coloriées : 3 sur A, 3 sur B. Les deux fractions ont le même numérateur, 3 : c'est **vrai**.",
+      "Les parts de B sont plus petites. Mais le numérateur ne mesure pas la taille des parts : il les compte."
+    ],
+    "hint": "Compte les parts coloriées de chaque bande, sans regarder leur taille.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : le numérateur le nombre de parts coloriées."
+  },
+  {
+    "id": "EX-C002-E-04",
+    "skill_id": "C002",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Zoé veut que $\\frac{8}{10}$ de cette bande soient coloriés.\n\nCombien de parts doit-elle colorier en plus ?",
+    "image": "figures/EX-C002-E-04",
+    "answer": {
+      "value": 2,
+      "accepted": [
+        "2",
+        "deux",
+        "2 parts",
+        "2 part",
+        "deux parts",
+        "deux part",
+        "2 parts en plus",
+        "2 de plus",
+        "2 parts de plus",
+        "deux parts en plus",
+        "deux de plus",
+        "deux parts de plus"
+      ]
+    },
+    "solution_steps": [
+      "Pour $\\frac{8}{10}$ de la bande, il faut 8 parts coloriées : le numérateur, 8, compte les parts coloriées.",
+      "Sur la bande, 6 parts sont déjà coloriées.",
+      "On compte à partir de 6 jusqu'à 8 : 7, 8. Cela fait 2 parts.",
+      "Zoé doit colorier **2** parts en plus. Le dénominateur ne bouge pas : la bande garde ses 10 parts.",
+      "Erreur à éviter : répondre 6, les parts déjà coloriées, ou colorier 8 parts de plus : il ne reste que 4 parts blanches."
+    ],
+    "hint": "Combien de parts coloriées faut-il en tout ? Combien y en a-t-il déjà ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées."
+  },
+  {
     "id": "EX-C002-M-01",
     "skill_id": "C002",
     "level": "maitrise",
@@ -181,5 +300,55 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées.",
     "methode": "image"
+  },
+  {
+    "id": "EX-C002-M-03",
+    "skill_id": "C002",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "À son anniversaire, Sami coupe un gâteau en 10 parts égales. Il en donne 3 à Inès et 4 à Paul.\n\nQuel est le numérateur de la fraction de gâteau donnée ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "7",
+        "sept",
+        "7 parts",
+        "7 part",
+        "sept parts",
+        "sept part"
+      ]
+    },
+    "solution_steps": [
+      "Le gâteau a 10 parts égales : le dénominateur est 10.",
+      "On compte les parts données : les 3 d'Inès, 1, 2, 3, puis les 4 de Paul, 4, 5, 6, 7. Sami donne 7 parts.",
+      "Le numérateur compte les parts prises : il vaut **7**. La fraction de gâteau donnée est $\\frac{7}{10}$.",
+      "Erreur à éviter : répondre 3 ou 4, les parts d'un seul enfant, ou 10, le nombre de parts du gâteau."
+    ],
+    "hint": "Compte toutes les parts que Sami donne.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : connaître et utiliser les mots « dénominateur » et « numérateur »."
+  },
+  {
+    "id": "EX-C002-M-04",
+    "skill_id": "C002",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Léo a une bande de 4 parts égales. Il dit : « J'en colorie une fraction de numérateur 5. »\n\nVrai ou faux : c'est possible.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le numérateur compte les parts coloriées. Pour un numérateur 5, il faut colorier 5 parts.",
+      "La bande n'a que 4 parts : Léo peut en colorier 1, 2, 3 ou 4, pas 5.",
+      "Avec 4 parts coloriées, toute la bande est coloriée : $\\frac{4}{4}$, c'est le tout. On ne peut pas colorier plus que le tout : c'est **faux**.",
+      "Pour une fraction d'un tout, le numérateur ne dépasse pas le dénominateur."
+    ],
+    "hint": "Combien de parts Léo peut-il colorier au plus ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : il sait que le dénominateur indique le nombre total de parts égales et le numérateur le nombre de parts coloriées."
   }
 ]

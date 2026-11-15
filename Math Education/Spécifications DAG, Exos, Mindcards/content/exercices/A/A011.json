@@ -59,6 +59,63 @@
     "methode": "concret"
   },
   {
+    "id": "EX-A011-D-03",
+    "skill_id": "A011",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Qui a un nombre pair de jetons ?",
+    "image": "figures/EX-A011-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Lina",
+        "misconception": "L'élève choisit l'enfant qui a le plus de jetons : avoir plus de jetons ne dit pas si leur nombre est pair."
+      },
+      {
+        "key": "b",
+        "text": "Tom"
+      },
+      {
+        "key": "c",
+        "text": "Les deux",
+        "misconception": "L'élève voit une rangée de 10 jetons chez chacun et croit les deux enfants pareils, sans compter la deuxième rangée. Les jetons de Lina, groupés deux par deux, laissent un jeton seul."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Lina a une rangée de 10 jetons et 5 jetons : 15 jetons. Tom a une rangée de 10 jetons et 4 jetons : 14 jetons.",
+      "15 se termine par 5 : impair. Si on range les jetons de Lina deux par deux, il en reste un seul.",
+      "14 se termine par 4 : pair. Les jetons de Tom se rangent tous deux par deux.",
+      "C'est **Tom** qui a un nombre pair de jetons."
+    ],
+    "hint": "Compte les jetons de chaque enfant, puis regarde le chiffre des unités.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Les quatre opérations : « Connaitre la notion de parité d'un nombre. »"
+  },
+  {
+    "id": "EX-A011-D-04",
+    "skill_id": "A011",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Juste après 86 vient un nombre impair.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Juste après 86 vient 87.",
+      "87 se termine par 7. 7 n'est pas dans la liste 0, 2, 4, 6, 8 : 87 est impair.",
+      "L'affirmation est **vraie** : 86 est pair, et le nombre qui le suit est impair."
+    ],
+    "hint": "Quel nombre vient juste après 86 ? Regarde son chiffre des unités.",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : l'élève sait dire si un nombre est pair ou impair."
+  },
+  {
     "id": "EX-A011-E-01",
     "skill_id": "A011",
     "level": "entrainement",
@@ -118,6 +175,76 @@
     "programme_ref": "Cycle 2, CE1, Les quatre opérations : « L'élève sait dire si un nombre est pair ou impair. »"
   },
   {
+    "id": "EX-A011-E-03",
+    "skill_id": "A011",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "$73\\square$ est un nombre impair.\n\nQuel chiffre peut-on écrire dans la case ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "0",
+        "misconception": "L'élève ne compte pas le 0 : il regarde le 3 qui le précède, impair. Or 730 se termine par 0, il est pair."
+      },
+      {
+        "key": "b",
+        "text": "6",
+        "misconception": "L'élève confond pair et impair : 736 se termine par 6, il est pair."
+      },
+      {
+        "key": "c",
+        "text": "2",
+        "misconception": "L'élève voit que 7 et 3 sont impairs et croit que le nombre l'est déjà, quel que soit le chiffre de la case : 732 est pair."
+      },
+      {
+        "key": "d",
+        "text": "9"
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Seul le chiffre des unités dit si un nombre est pair ou impair. Ici, c'est le chiffre de la case.",
+      "Un nombre impair se termine par 1, 3, 5, 7 ou 9.",
+      "Avec 0, 6 ou 2, on obtient 730, 736 ou 732 : trois nombres pairs.",
+      "Avec 9, on obtient 739 : il est impair. La réponse est **9**."
+    ],
+    "hint": "Le chiffre de la case est le chiffre des unités.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Les quatre opérations : « L'élève sait dire si un nombre est pair ou impair. »"
+  },
+  {
+    "id": "EX-A011-E-04",
+    "skill_id": "A011",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Je suis un nombre pair entre 80 et 90. Mon chiffre des unités est plus grand que 6.\n\nQui suis-je ?",
+    "image": null,
+    "answer": {
+      "value": 88,
+      "accepted": [
+        "88",
+        "quatre vingt huit",
+        "quatre vingt-huit",
+        "quatre-vingt huit",
+        "quatre-vingt-huit"
+      ]
+    },
+    "solution_steps": [
+      "Entre 80 et 90, les nombres ont 8 comme chiffre des dizaines : 81, 82, … 89.",
+      "Le chiffre des unités est plus grand que 6 : c'est 7, 8 ou 9. Il reste 87, 88 et 89.",
+      "Un nombre pair se termine par 0, 2, 4, 6 ou 8 : 88 est pair, 87 et 89 sont impairs.",
+      "Je suis **88**."
+    ],
+    "hint": "Quels chiffres sont plus grands que 6 ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : l'élève sait dire si un nombre est pair ou impair."
+  },
+  {
     "id": "EX-A011-M-01",
     "skill_id": "A011",
     "level": "maitrise",
@@ -168,5 +295,50 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1, Les quatre opérations : « Connaitre la notion de parité d'un nombre. »"
+  },
+  {
+    "id": "EX-A011-M-03",
+    "skill_id": "A011",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Mia a des billes. Elle en gagne une. Elle a alors 50 billes.\n\nAu début, Mia avait un nombre pair de billes.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Avec une bille de plus, Mia arrive à 50. Au début, elle avait donc le nombre qui vient juste avant 50.",
+      "Juste avant 50 vient 49 : Mia avait 49 billes.",
+      "49 se termine par 9 : c'est un nombre impair.",
+      "L'affirmation est **fausse**. Erreur à éviter : regarder 50, le nombre de billes à la fin, au lieu du nombre du début."
+    ],
+    "hint": "Combien de billes Mia avait-elle avant de gagner ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Les quatre opérations : « Connaitre la notion de parité d'un nombre. »"
+  },
+  {
+    "id": "EX-A011-M-04",
+    "skill_id": "A011",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Quel est le plus grand nombre pair de trois chiffres ?",
+    "image": null,
+    "answer": {
+      "value": 998,
+      "accepted": [
+        "998"
+      ]
+    },
+    "solution_steps": [
+      "Le plus grand nombre de trois chiffres est 999.",
+      "999 se termine par 9 : il est impair.",
+      "Juste avant 999 vient 998. Il se termine par 8 : il est pair.",
+      "La réponse est **998**. Erreur à éviter : répondre 1 000, qui est pair mais s'écrit avec quatre chiffres."
+    ],
+    "hint": "Cherche d'abord le plus grand nombre de trois chiffres.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : l'élève sait dire si un nombre est pair ou impair."
   }
 ]
