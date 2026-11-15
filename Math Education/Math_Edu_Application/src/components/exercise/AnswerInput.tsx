@@ -262,13 +262,15 @@ function EtapesDansLOrdre({
   return (
     <div className="grid gap-4">
       <div>
-        <p className="mb-2 text-[14px] font-semibold text-ink-muted">Ta démonstration</p>
+        {/* « Ton ordre » et non « Ta démonstration » : le type sert aussi au CE1 et
+            aux blocs Scratch, pas seulement aux preuves du lycée (texte honnête). */}
+        <p className="mb-2 text-[14px] font-semibold text-ink-muted">Ton ordre</p>
         {placees.length === 0 ? (
           <p className="rounded-[14px] border border-dashed border-line p-4 text-[14px] text-ink-faint">
             Touche les étapes ci-dessous dans l’ordre.
           </p>
         ) : (
-          <ol aria-label="Ta démonstration" className="grid gap-2">
+          <ol aria-label="Ton ordre" className="grid gap-2">
             {placees.map((cle, i) => {
               const bienPlacee = feedback === 'correct' || attendue[i] === cle
               return (
