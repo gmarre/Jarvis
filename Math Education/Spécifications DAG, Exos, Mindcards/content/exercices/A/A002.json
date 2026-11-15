@@ -47,6 +47,58 @@
     "methode": "concret"
   },
   {
+    "id": "EX-A002-D-03",
+    "skill_id": "A002",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Voici les cubes d'Adam. Une barre a 10 cubes.\n\nCombien de cubes a-t-il ?",
+    "image": "figures/EX-A002-D-03",
+    "answer": {
+      "value": 43,
+      "accepted": [
+        "43 cubes",
+        "43 cube",
+        "quarante trois",
+        "quarante trois cube",
+        "quarante trois cubes",
+        "quarante-trois",
+        "quarante-trois cube",
+        "quarante-trois cubes"
+      ]
+    },
+    "solution_steps": [
+      "Adam a 4 barres de 10 cubes et 3 cubes seuls.",
+      "On compte les barres de dix en dix : 10, 20, 30, 40.",
+      "On continue avec les cubes seuls, un par un : 41, 42, 43.",
+      "Adam a **43** cubes : 4 dizaines et 3 unités. Erreur à éviter : répondre 7, en comptant chaque barre comme un seul cube."
+    ],
+    "hint": "Compte les barres de dix en dix, puis les cubes seuls un par un.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : comparer et dénombrer des collections en les organisant."
+  },
+  {
+    "id": "EX-A002-D-04",
+    "skill_id": "A002",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Zoé écrit : 85 > 89.\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le signe > se lit « est plus grand que ». Zoé écrit que 85 est plus grand que 89.",
+      "On compare d'abord les dizaines : 85 et 89 ont tous les deux 8 dizaines.",
+      "Les dizaines sont les mêmes : on compare les unités, 5 contre 9. Quand on compte, 5 vient avant 9 : 85 est plus petit que 89.",
+      "Il fallait écrire 85 < 89. Zoé a **tort**."
+    ],
+    "hint": "Les deux nombres ont autant de dizaines. Que compares-tu ensuite ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : comparer, encadrer, intercaler des nombres entiers en utilisant les symboles =, < et >."
+  },
+  {
     "id": "EX-A002-E-01",
     "skill_id": "A002",
     "level": "entrainement",
@@ -87,6 +139,69 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : savoir placer des nombres sur une demi-droite graduée de un en un.",
     "methode": "image"
+  },
+  {
+    "id": "EX-A002-E-03",
+    "skill_id": "A002",
+    "level": "entrainement",
+    "type": "ordre",
+    "statement": "Range ces nombres du plus petit au plus grand.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "72"
+      },
+      {
+        "key": "b",
+        "text": "27"
+      },
+      {
+        "key": "c",
+        "text": "7"
+      },
+      {
+        "key": "d",
+        "text": "20"
+      }
+    ],
+    "answer": {
+      "value": "c,d,b,a"
+    },
+    "solution_steps": [
+      "7 n'a qu'un chiffre : aucune dizaine. C'est le plus petit.",
+      "20, 27 et 72 ont deux chiffres. On compare d'abord les dizaines : 2, 2 et 7. 72 a le plus de dizaines : c'est le plus grand.",
+      "20 et 27 ont 2 dizaines tous les deux : on compare les unités, 0 contre 7. 20 est plus petit que 27.",
+      "L'ordre est : **7, 20, 27, 72**. Erreur à éviter : croire que 27 et 72 sont pareils, car ils s'écrivent avec les mêmes chiffres."
+    ],
+    "hint": "Compte les chiffres de chaque nombre, puis compare les dizaines.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : ordonner des nombres dans l'ordre croissant ou décroissant."
+  },
+  {
+    "id": "EX-A002-E-04",
+    "skill_id": "A002",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Écris le nombre 41 en lettres.",
+    "image": null,
+    "answer": {
+      "value": "quarante et un",
+      "accepted": [
+        "quarante-et-un"
+      ]
+    },
+    "solution_steps": [
+      "41, c'est 4 dizaines et 1 unité.",
+      "4 dizaines, c'est quarante : on écrit « quarante ».",
+      "1 unité, après les dizaines : on dit « et un », comme dans vingt et un ou trente et un.",
+      "41 s'écrit **quarante et un**."
+    ],
+    "hint": "41, c'est 4 dizaines et 1 unité. Comment dit-on 4 dizaines ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : à la fin du CP, l'élève maîtrise l'écriture en lettres des nombres jusqu'à cinquante."
   },
   {
     "id": "EX-A002-M-01",
@@ -163,5 +278,64 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : comparer et dénombrer des collections en les organisant.",
     "methode": "concret"
+  },
+  {
+    "id": "EX-A002-M-03",
+    "skill_id": "A002",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Au jeu de billes, Inès a 76 billes. Malo en a 81.\n\nQui a le plus de billes ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Inès",
+        "misconception": "L'élève compare les unités : 6 est plus grand que 1. Mais on compare d'abord les dizaines."
+      },
+      {
+        "key": "b",
+        "text": "Malo",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "On ne peut pas savoir sans les recompter",
+        "misconception": "L'élève croit qu'il faut recompter les billes une à une. Les nombres écrits suffisent : on compare leurs dizaines."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Pour comparer deux nombres, on regarde d'abord les dizaines.",
+      "76, c'est 7 dizaines et 6 unités. 81, c'est 8 dizaines et 1 unité.",
+      "8 dizaines, c'est plus que 7 dizaines : 81 est plus grand que 76. Pas besoin de regarder les unités.",
+      "C'est **Malo** qui a le plus de billes. Erreur à éviter : comparer les unités, 6 et 1. On choisirait Inès."
+    ],
+    "hint": "Combien de dizaines a chaque nombre ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : l'élève sait comparer les cardinaux de deux collections"
+  },
+  {
+    "id": "EX-A002-M-04",
+    "skill_id": "A002",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Théo dit : « Entre 58 et 61, il y a 2 nombres. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On cherche les nombres plus grands que 58 et plus petits que 61, sans 58 ni 61.",
+      "Après 58 vient 59. Après 59, on passe à la dizaine suivante : 60. Après 60 vient 61, où l'on s'arrête.",
+      "Entre 58 et 61, il y a 59 et 60 : 2 nombres. Théo a **raison**.",
+      "Erreur à éviter : compter aussi 58 et 61. On trouverait 4 nombres."
+    ],
+    "hint": "Écris les nombres qui viennent après 58, jusqu'à 61.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : comparer, encadrer, intercaler des nombres entiers en utilisant les symboles =, < et >."
   }
 ]

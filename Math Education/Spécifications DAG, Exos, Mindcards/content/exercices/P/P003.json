@@ -63,6 +63,63 @@
     "programme_ref": "Cycle 2, CP, la monnaie : l'élève sait comparer deux ensembles constitués de pièces ou de billets du point de vue de leur valeur et non de celui du nombre de pièces ou de billets ; l'élève sait que dix pièces de 1 € ont la même valeur qu'un billet de 10 €."
   },
   {
+    "id": "EX-P003-D-03",
+    "skill_id": "P003",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Voici l'argent de Jade.\n\nCombien d'euros a-t-elle ?",
+    "image": "figures/EX-P003-D-03",
+    "answer": {
+      "value": 47,
+      "accepted": [
+        "47 euros",
+        "47 euro",
+        "47 €",
+        "47€",
+        "quarante sept",
+        "quarante sept euro",
+        "quarante sept euros",
+        "quarante-sept",
+        "quarante-sept euro",
+        "quarante-sept euros",
+        "quarante sept €",
+        "quarante-sept €"
+      ],
+      "unit": "€"
+    },
+    "solution_steps": [
+      "On compte la valeur des billets et des pièces, pas leur nombre. On commence par les billets, du plus grand au plus petit.",
+      "Les deux billets de 20 € : 20, puis 40. 2 dizaines et 2 dizaines font 4 dizaines.",
+      "Le billet de 5 € : de 40, on avance de 5 et on arrive à 45. La pièce de 2 € : 46, 47.",
+      "Jade a **47 €**. Erreur à éviter : répondre 4, le nombre de billets et de pièces."
+    ],
+    "hint": "Compte les billets d'abord, puis la pièce.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, la monnaie : déterminer la valeur en euro d'un ensemble constitué de pièces et de billets."
+  },
+  {
+    "id": "EX-P003-D-04",
+    "skill_id": "P003",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Avec cet argent, Hugo peut acheter une peluche à 12 €.",
+    "image": "figures/EX-P003-D-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Hugo n'a que 3 billets et pièces, mais on compte leur valeur.",
+      "Le billet de 10 € : 10. Le billet de 5 € : 15. La pièce de 2 € : 16, 17. Hugo a 17 €.",
+      "Quand on compte, 12 vient avant 17 : 17 €, c'est plus que 12 €. Hugo a assez d'argent pour la peluche.",
+      "La phrase est **vraie**. Erreur à éviter : penser que 3 billets et pièces ne suffisent pas pour payer 12 €."
+    ],
+    "hint": "Combien d'euros Hugo a-t-il en tout ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, la monnaie : l'élève sait comparer deux ensembles constitués de pièces ou de billets du point de vue de leur valeur et non de celui du nombre de pièces ou de billets ; l'élève sait que dix pièces de 1 € ont la même valeur qu'un billet de 10 €."
+  },
+  {
     "id": "EX-P003-E-01",
     "skill_id": "P003",
     "level": "entrainement",
@@ -108,6 +165,76 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP, la monnaie : déterminer la valeur en euro d'un ensemble constitué de pièces et de billets.",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-P003-E-03",
+    "skill_id": "P003",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Mia paie 14 € sans pièce de 1 €.\n\nQue donne-t-elle ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "1 billet de 10 € et 2 pièces de 2 €",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "1 billet de 10 € et 1 billet de 5 €",
+        "misconception": "L'élève prend le billet de 5 € pour les 4 € qui manquent, sans vérifier la somme : 10, puis 15. Cela fait 15 €, pas 14 €."
+      },
+      {
+        "key": "c",
+        "text": "1 billet de 10 € et 4 pièces de 1 €",
+        "misconception": "La somme est juste, 14 €, mais l'élève oublie la règle : Mia ne donne aucune pièce de 1 €."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On part du plus gros billet qui ne dépasse pas 14 € : le billet de 10 €. De 10 à 14, il manque 4 €.",
+      "Sans pièce de 1 €, on fait 4 € avec des pièces de 2 € : 2, puis 4. Il faut 2 pièces de 2 €.",
+      "On vérifie : 10, puis 12, puis 14. Mia donne **1 billet de 10 € et 2 pièces de 2 €**.",
+      "La réponse b fait 15 €, c'est trop. La réponse c fait bien 14 €, mais avec des pièces de 1 €."
+    ],
+    "hint": "Après le billet de 10 €, combien manque-t-il ? Avec quelles pièces fais-tu cette somme ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, la monnaie : constituer une somme d'argent donnée avec des pièces et des billets ; « Produire 48 € en utilisant le moins de pièces possible et le moins de billets possible »."
+  },
+  {
+    "id": "EX-P003-E-04",
+    "skill_id": "P003",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Sami a cet argent. Le puzzle coûte 40 €.\n\nCombien manque-t-il d'euros ?",
+    "image": "figures/EX-P003-E-04",
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "7 euros",
+        "7 euro",
+        "7 €",
+        "7€",
+        "sept",
+        "sept euro",
+        "sept euros",
+        "sept €"
+      ],
+      "unit": "€"
+    },
+    "solution_steps": [
+      "On compte l'argent de Sami, le plus grand billet d'abord : 20, puis le billet de 10 € : 30, puis les pièces : 32, 33. Sami a 33 €.",
+      "Le puzzle coûte 40 €. On avance de 33 jusqu'à 40 : 34, 35, 36, 37, 38, 39, 40. On a avancé de 7.",
+      "Il manque **7 €** à Sami. Vérification : 33 + 7 = 40.",
+      "Erreur à éviter : compter 1 € pour chaque billet ou pièce. Sami n'aurait que 4 €."
+    ],
+    "hint": "Compte l'argent de Sami, puis avance jusqu'à 40.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, la monnaie : simuler des achats en manipulant des pièces et des billets fictifs. Rendre la monnaie."
   },
   {
     "id": "EX-P003-M-01",
@@ -172,5 +299,86 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP, la monnaie : simuler des achats en manipulant des pièces et des billets fictifs. Rendre la monnaie."
+  },
+  {
+    "id": "EX-P003-M-03",
+    "skill_id": "P003",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au marché, Lina a 3 billets de 10 €. Elle achète une bougie à 9 €.\n\nCombien lui reste-t-il ?",
+    "image": null,
+    "answer": {
+      "value": 21,
+      "accepted": [
+        "21 euros",
+        "21 euro",
+        "21 €",
+        "21€",
+        "vingt et un",
+        "vingt et un euro",
+        "vingt et un euros",
+        "vingt-et-un",
+        "vingt-et-un euro",
+        "vingt-et-un euros",
+        "vingt et un €",
+        "vingt-et-un €"
+      ],
+      "unit": "€"
+    },
+    "solution_steps": [
+      "Lina a 3 billets de 10 € : 10, 20, 30. Elle a 30 €.",
+      "Elle paie la bougie : on enlève 9 € aux 30 €.",
+      "On casse un billet de 10 € : 30 €, c'est 20 € et 10 €. On enlève les 9 € des 10 € : 10 − 9 = 1. Il reste 20 € et 1 €.",
+      "Il reste **21 €** à Lina. Vérification : 21 + 9 = 30.",
+      "Erreur à éviter : ajouter le prix, 30 + 9 = 39. Lina paie la bougie : son argent diminue."
+    ],
+    "hint": "Combien d'euros Lina a-t-elle avant d'acheter ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, la monnaie : simuler des achats en manipulant des pièces et des billets fictifs. Rendre la monnaie."
+  },
+  {
+    "id": "EX-P003-M-04",
+    "skill_id": "P003",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Lou échange son billet de 20 € contre d'autres billets ou pièces qui valent autant.\n\nQue peut-elle recevoir ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "2 billets de 5 €",
+        "misconception": "L'élève compte les billets : 2 billets pour un billet de 20 €, comme 2 dizaines. Mais deux billets de 5 € ne valent que 10 €."
+      },
+      {
+        "key": "b",
+        "text": "1 billet de 10 € et 10 pièces de 2 €",
+        "misconception": "L'élève croit que dix pièces valent 10 €, quelles que soient les pièces. C'est vrai pour des pièces de 1 €. Dix pièces de 2 € valent 20 € : avec le billet de 10 €, cela fait 30 €."
+      },
+      {
+        "key": "c",
+        "text": "20 pièces de 2 €",
+        "misconception": "L'élève donne une pièce pour chaque euro, comme avec des pièces de 1 €. Mais chaque pièce vaut 2 € : vingt pièces de 2 € valent bien plus que 20 €."
+      },
+      {
+        "key": "d",
+        "text": "1 billet de 10 € et 10 pièces de 1 €",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Un échange juste garde la valeur : Lou doit recevoir 20 € en tout, ni plus ni moins.",
+      "Proposition d : le billet de 10 € vaut 10 €, et dix pièces de 1 € valent 10 €. On compte 10, puis 20 : cela fait bien 20 €.",
+      "Proposition a : deux billets de 5 €, c'est 5, puis 10 : seulement 10 €. Proposition b : dix pièces de 2 €, c'est 2, 4, 6, 8, 10, 12, 14, 16, 18, 20 ; avec le billet de 10 €, 10 + 20 = 30 : trop.",
+      "Proposition c : chaque pièce de 2 € vaut deux pièces de 1 € ; vingt pièces de 2 € valent donc bien plus que 20 €.",
+      "Lou peut recevoir **1 billet de 10 € et 10 pièces de 1 €** (réponse d)."
+    ],
+    "hint": "Combien d'euros vaut chaque proposition ? Il faut 20 € tout juste.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : l'élève sait que dix pièces de 1 € ont la même valeur qu'un billet de 10 €"
   }
 ]

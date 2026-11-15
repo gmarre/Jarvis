@@ -73,6 +73,74 @@
     "methode": "image"
   },
   {
+    "id": "EX-G002-D-03",
+    "skill_id": "G002",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Le robot tourne, puis avance de 3 cases jusqu'à B.\n\nDe quel côté a-t-il tourné ?",
+    "image": "figures/EX-G002-D-03",
+    "answer": {
+      "value": "droite",
+      "accepted": [
+        "à droite",
+        "a droite",
+        "la droite",
+        "vers la droite",
+        "à sa droite",
+        "sa droite",
+        "sur la droite",
+        "du côté droit",
+        "côté droit",
+        "le côté droit",
+        "tourne à droite",
+        "tourner à droite",
+        "il tourne à droite",
+        "tourné à droite",
+        "il a tourné à droite",
+        "il a tourné vers la droite"
+      ]
+    },
+    "solution_steps": [
+      "Au départ, le robot regarde vers le haut : la pointe du triangle montre le haut.",
+      "Il avance de 3 cases et arrive sur B, à droite de sa case : après avoir tourné, il regardait donc vers la droite de la feuille.",
+      "Le robot regarde vers le haut, comme toi devant la feuille : sa droite est la même que la tienne.",
+      "Pour regarder vers la droite, il a tourné à **droite**.",
+      "En tournant à gauche, il serait allé sur E. Sans tourner, il serait monté tout droit sur F."
+    ],
+    "hint": "Le robot regarde vers le haut, comme toi devant la feuille. De quel côté de lui est B ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, Le repérage dans l'espace : « L'élève comprend et utilise les instructions suivantes : avancer, reculer, tourner à droite, tourner à gauche, monter, descendre. »"
+  },
+  {
+    "id": "EX-G002-D-04",
+    "skill_id": "G002",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Combien de cases le robot avance-t-il jusqu'à E ?",
+    "image": "figures/EX-G002-D-04",
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "sept",
+        "7 cases",
+        "sept cases",
+        "7 case",
+        "sept case"
+      ]
+    },
+    "solution_steps": [
+      "Le robot regarde vers la gauche : il avance tout droit vers la gauche, jusqu'à la lettre E.",
+      "On compte les cases où il arrive, une par une, sans compter celle d'où il part : 1, 2, 3, 4, 5, 6, 7.",
+      "La septième case est celle de la lettre E : le robot avance de **7 cases**.",
+      "En comptant aussi la case de départ, on trouve 8 : c'est une case de trop."
+    ],
+    "hint": "Avance ton doigt case par case, depuis le robot. Ne compte pas sa case.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, Le repérage dans l'espace : « L'élève sait coder un déplacement qu'un autre élève doit ensuite effectuer »"
+  },
+  {
     "id": "EX-G002-E-01",
     "skill_id": "G002",
     "level": "entrainement",
@@ -146,6 +214,81 @@
     "methode": "image"
   },
   {
+    "id": "EX-G002-E-03",
+    "skill_id": "G002",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le robot avance de 6 cases et tourne à gauche.\n\nCombien de cases doit-il avancer jusqu'à F ?",
+    "image": "figures/EX-G002-E-03",
+    "answer": {
+      "value": 4,
+      "accepted": [
+        "quatre",
+        "4 cases",
+        "quatre cases",
+        "4 case",
+        "quatre case",
+        "4 carreaux",
+        "quatre carreaux",
+        "4 carreau",
+        "quatre carreau"
+      ]
+    },
+    "solution_steps": [
+      "Le robot regarde vers la droite. Il avance de 6 cases vers la droite : 1, 2, 3, 4, 5, 6.",
+      "Il tourne à gauche, sur place : il ne change pas de case. Un robot qui regarde vers la droite et tourne à gauche regarde ensuite vers le haut.",
+      "F est plus haut, dans sa colonne. On compte les cases jusqu'à F, sans compter la sienne : 1, 2, 3, 4. Il doit avancer de **4 cases**.",
+      "Erreur à éviter : croire que le robot a déjà bougé d'une case en tournant, et répondre 3. En comptant sa case, on trouverait 5."
+    ],
+    "hint": "Fais le chemin avec ton doigt, puis compte les cases jusqu'à F.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, Le repérage dans l'espace : « L'élève comprend et utilise les instructions suivantes : avancer, reculer, tourner à droite, tourner à gauche, monter, descendre. »"
+  },
+  {
+    "id": "EX-G002-E-04",
+    "skill_id": "G002",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le robot doit aller sur E.\n\nQue doit-il faire d'abord ?",
+    "image": "figures/EX-G002-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Tourner à droite",
+        "misconception": "L'élève tourne vers sa propre droite au lieu de se mettre à la place du robot. Un robot qui regarde vers la gauche et tourne à droite regarde ensuite vers le haut, à l'opposé de E."
+      },
+      {
+        "key": "b",
+        "text": "Avancer",
+        "misconception": "L'élève fait bouger le robot tout de suite. Mais le robot avance vers la gauche, là où il regarde : il s'éloigne de la colonne de E."
+      },
+      {
+        "key": "c",
+        "text": "Reculer",
+        "misconception": "L'élève pense que reculer fait descendre. Mais le robot recule à l'opposé de sa pointe, vers la droite de la feuille : il ne va pas vers E."
+      },
+      {
+        "key": "d",
+        "text": "Tourner à gauche",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le robot regarde vers la gauche de la feuille. La lettre E est en dessous de lui : il doit tourner pour regarder vers le bas.",
+      "Mets-toi à sa place : tourne-toi pour regarder vers la gauche de ta feuille. Ta main gauche montre alors le bas de la feuille.",
+      "Pour regarder vers le bas, le robot tourne donc vers **sa gauche**.",
+      "Il doit donc d'abord **tourner à gauche**, puis avancer vers E."
+    ],
+    "hint": "Tourne-toi pour regarder comme le robot. De quel côté est le bas de la feuille ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, Le repérage dans l'espace : « L'élève comprend et utilise les instructions suivantes : avancer, reculer, tourner à droite, tourner à gauche, monter, descendre. »"
+  },
+  {
     "id": "EX-G002-M-01",
     "skill_id": "G002",
     "level": "maitrise",
@@ -217,5 +360,77 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP, Le repérage dans l'espace : « Les déplacements à programmer comprennent au maximum dix instructions, dont deux virages. »",
     "methode": "image"
+  },
+  {
+    "id": "EX-G002-M-03",
+    "skill_id": "G002",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Enzo joue au robot. Il recule d'une case, tourne à gauche, avance de 3 cases.\n\nQuel ordre est faux pour aller sur H ?",
+    "image": "figures/EX-G002-M-03",
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Enzo regarde vers le bas de la feuille : il te fait face.",
+      "Il recule d'une case : il va à reculons, sans se tourner, donc il monte d'une case. Il est sur la rangée de H.",
+      "Il tourne à gauche. Il te fait face : sa gauche est du côté de ta main droite. Il regarde vers H.",
+      "Il avance de 3 cases : 1, 2, 3. Il s'arrête sur la case juste avant H : il fallait avancer de 4 cases.",
+      "L'ordre faux est **« Avance de 3 cases »**. Les deux premiers ordres sont justes."
+    ],
+    "hint": "Fais les ordres un par un avec ton doigt. Où Enzo s'arrête-t-il ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, Le repérage dans l'espace : « Les déplacements à programmer comprennent au maximum dix instructions, dont deux virages. »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Recule d'une case",
+        "misconception": "L'élève fait reculer Enzo vers le bas, du côté de sa pointe. Mais Enzo regarde vers le bas : en reculant, il monte d'une case, sur la rangée de H. Cet ordre est juste."
+      },
+      {
+        "key": "b",
+        "text": "Tourne à gauche",
+        "misconception": "L'élève tourne vers sa gauche à lui, vers la gauche de la feuille. Mais Enzo te fait face : sa gauche est du côté de ta main droite, du côté de H. Cet ordre est juste."
+      },
+      {
+        "key": "c",
+        "text": "Avance de 3 cases",
+        "misconception": null
+      }
+    ]
+  },
+  {
+    "id": "EX-G002-M-04",
+    "skill_id": "G002",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Le robot a reculé de 3 cases.\n\nD'où est-il parti ?",
+    "image": "figures/EX-G002-M-04",
+    "answer": {
+      "value": "F",
+      "accepted": [
+        "la lettre F",
+        "lettre F",
+        "sur la lettre F",
+        "la case F",
+        "case F",
+        "sur la case F",
+        "sur F",
+        "le F",
+        "sur le F",
+        "en F"
+      ]
+    },
+    "solution_steps": [
+      "Le robot regarde vers le haut. Reculer, c'est aller à l'opposé de la pointe : en reculant, il est descendu.",
+      "Il est donc parti d'une case plus haute. Pour retrouver sa case de départ, on remonte de 3 cases, vers la pointe : 1, 2, 3.",
+      "On arrive sur la lettre **F** : c'est la case d'où il est parti.",
+      "Erreur à éviter : refaire le recul au lieu de le défaire, ce qui mène sur G. En comptant la case du robot, on s'arrête sur H."
+    ],
+    "hint": "Le robot est descendu en reculant. Où était-il avant ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, Le repérage dans l'espace : « L'élève comprend et utilise les instructions suivantes : avancer, reculer, tourner à droite, tourner à gauche, monter, descendre. »"
   }
 ]

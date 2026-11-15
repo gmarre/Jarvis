@@ -59,6 +59,75 @@
     "programme_ref": "Cycle 2, CE1 : multiplier par 10 un nombre inférieur à 100 ; chaque chiffre du nombre initial prend une valeur 10 fois plus grande."
   },
   {
+    "id": "EX-B015-D-03",
+    "skill_id": "B015",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Ces cubes montrent un nombre.\n\nOn multiplie ce nombre par 10. Qu'obtient-on ?",
+    "image": "figures/EX-B015-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "4 centaines et 1 unité",
+        "misconception": "L'élève change les 4 dizaines en 4 centaines, mais laisse le cube seul comme une unité : il obtient 401. Or l'unité devient elle aussi une dizaine."
+      },
+      {
+        "key": "b",
+        "text": "4 centaines et 1 dizaine",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "5 dizaines et 1 unité",
+        "misconception": "L'élève ajoute une barre de dix au lieu de multiplier par 10 : $41 + 10 = 51$, soit 5 dizaines et 1 unité."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Sur la figure, il y a 4 barres de dix et 1 cube seul : le nombre est 41, soit 4 dizaines et 1 unité.",
+      "Quand on multiplie par 10, chaque unité devient une dizaine : l'unité seule devient 1 dizaine.",
+      "Chaque dizaine devient une centaine : les 4 dizaines deviennent 4 centaines.",
+      "On obtient 4 centaines et 1 dizaine, c'est-à-dire 410 : $41 \\times 10 = 410$. La bonne réponse est b."
+    ],
+    "hint": "Que devient le cube seul quand on multiplie par 10 ? Et chaque barre de dix ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : multiplier par 10 un nombre inférieur à 100 ; lors d'une multiplication par 10, une unité devient une dizaine et une dizaine devient une centaine."
+  },
+  {
+    "id": "EX-B015-D-04",
+    "skill_id": "B015",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Voici une planche de 10 rangées de 7 timbres.\n\nCombien y a-t-il de timbres ?",
+    "image": "figures/EX-B015-D-04",
+    "answer": {
+      "value": 70,
+      "unit": "timbres",
+      "accepted": [
+        "70",
+        "70 timbres",
+        "70 timbre",
+        "soixante dix",
+        "soixante dix timbres",
+        "soixante-dix",
+        "soixante-dix timbres"
+      ]
+    },
+    "solution_steps": [
+      "10 rangées de 7 timbres : 7 se répète 10 fois, on calcule $10 \\times 7$.",
+      "Sur la figure, chaque colonne a 10 timbres : c'est une dizaine de timbres. Il y a 7 colonnes, donc 7 dizaines.",
+      "Quand on multiplie par 10, chaque unité devient une dizaine : 7 unités deviennent 7 dizaines, soit 70.",
+      "$10 \\times 7 = 70$ : il y a **70** timbres. Erreur à éviter : répondre 17, en ajoutant 10 et 7 au lieu de multiplier."
+    ],
+    "hint": "Combien de timbres y a-t-il dans une colonne ? Combien de colonnes ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : multiplier par 10 un nombre inférieur à 100 ; lors d'une multiplication par 10, une unité devient une dizaine et une dizaine devient une centaine."
+  },
+  {
     "id": "EX-B015-E-01",
     "skill_id": "B015",
     "level": "entrainement",
@@ -97,6 +166,51 @@
     ],
     "hint": "Calcule $29 \\times 10$, puis regarde la place du chiffre 2.",
     "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : multiplier par 10 un nombre inférieur à 100 ; le chiffre des unités devient le chiffre des dizaines et le chiffre des dizaines devient le chiffre des centaines."
+  },
+  {
+    "id": "EX-B015-E-03",
+    "skill_id": "B015",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Léo dit : « $10 \\times 38$, c'est 8 centaines et 3 dizaines. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "38, c'est 3 dizaines et 8 unités.",
+      "Quand on multiplie par 10, chaque unité devient une dizaine : les 8 unités deviennent 8 dizaines.",
+      "Chaque dizaine devient une centaine : les 3 dizaines deviennent 3 centaines.",
+      "$10 \\times 38$, c'est 3 centaines et 8 dizaines, soit 380. Léo a échangé les deux chiffres : il a **tort**. 8 centaines et 3 dizaines, ce serait 830."
+    ],
+    "hint": "Que deviennent les 3 dizaines de 38 ? Et ses 8 unités ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : multiplier par 10 un nombre inférieur à 100 ; le chiffre des unités devient le chiffre des dizaines et le chiffre des dizaines devient le chiffre des centaines."
+  },
+  {
+    "id": "EX-B015-E-04",
+    "skill_id": "B015",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Quel chiffre manque dans la case ?\n\n$10 \\times 6\\square = 640$",
+    "image": null,
+    "answer": {
+      "value": 4,
+      "accepted": [
+        "quatre"
+      ]
+    },
+    "solution_steps": [
+      "Quand on multiplie par 10, le chiffre des unités devient le chiffre des dizaines, et le chiffre des dizaines devient le chiffre des centaines.",
+      "640, c'est 6 centaines, 4 dizaines et 0 unité.",
+      "Les 6 centaines viennent des 6 dizaines du nombre de départ. Les 4 dizaines viennent de ses unités : le chiffre des unités du nombre de départ est 4.",
+      "Le chiffre qui manque est **4** : $10 \\times 64 = 640$."
+    ],
+    "hint": "Que devient le chiffre des unités quand on multiplie par 10 ?",
+    "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : multiplier par 10 un nombre inférieur à 100 ; le chiffre des unités devient le chiffre des dizaines et le chiffre des dizaines devient le chiffre des centaines."
   },
@@ -159,5 +273,81 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : résoudre des problèmes multiplicatifs en une étape ; exemple du programme : ranger 189 photos, 10 par page, combien de pages faut-il ?"
+  },
+  {
+    "id": "EX-B015-M-03",
+    "skill_id": "B015",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Tom range ses cartes, 10 par page. Il remplit 26 pages et il lui reste 7 cartes.\n\nCombien de cartes a-t-il ?",
+    "image": null,
+    "answer": {
+      "value": 267,
+      "unit": "cartes",
+      "accepted": [
+        "267",
+        "267 cartes",
+        "267 carte",
+        "deux cent soixante sept",
+        "deux cent soixante sept cartes",
+        "deux cent soixante-sept",
+        "deux cent soixante-sept cartes",
+        "deux-cent-soixante-sept",
+        "deux-cent-soixante-sept cartes"
+      ]
+    },
+    "solution_steps": [
+      "D'abord les pages pleines : 26 pages de 10 cartes, c'est $26 \\times 10$.",
+      "26, c'est 2 dizaines et 6 unités. Multipliées par 10, elles deviennent 2 centaines et 6 dizaines : 260 cartes.",
+      "On ajoute les 7 cartes qui restent : $260 + 7 = 267$.",
+      "Tom a **267** cartes. Erreur à éviter : répondre 260, en oubliant les 7 cartes seules."
+    ],
+    "hint": "Compte d'abord les cartes des pages pleines.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : multiplier par 10 un nombre inférieur à 100 ; lors d'une multiplication par 10, une unité devient une dizaine et une dizaine devient une centaine."
+  },
+  {
+    "id": "EX-B015-M-04",
+    "skill_id": "B015",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Zoé calcule $10 \\times 48$ et trouve 408.\n\nQuelle est son erreur ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle a ajouté 10 au lieu de multiplier par 10.",
+        "misconception": "L'élève ne refait pas le calcul de Zoé : en ajoutant 10, elle aurait trouvé $48 + 10 = 58$, pas 408."
+      },
+      {
+        "key": "b",
+        "text": "Elle n'a pas changé les 4 dizaines en 4 centaines.",
+        "misconception": "Le 4 de 408 est bien le chiffre des centaines : les 4 dizaines sont devenues 4 centaines. Ce n'est pas l'erreur."
+      },
+      {
+        "key": "c",
+        "text": "Elle a écrit un zéro de trop.",
+        "misconception": "408 n'a qu'un zéro, comme le bon résultat 480 : le zéro n'est pas en trop, il est mal placé."
+      },
+      {
+        "key": "d",
+        "text": "Elle n'a pas changé les 8 unités en 8 dizaines.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On refait le calcul : 48, c'est 4 dizaines et 8 unités.",
+      "Quand on multiplie par 10, les 4 dizaines deviennent 4 centaines et les 8 unités deviennent 8 dizaines : $10 \\times 48 = 480$.",
+      "Zoé a écrit 408 : 4 centaines, 0 dizaine et 8 unités. Ses 4 centaines sont justes, mais ses 8 unités sont restées des unités.",
+      "Son erreur : **elle n'a pas changé les 8 unités en 8 dizaines**. La bonne réponse est d."
+    ],
+    "hint": "Calcule $10 \\times 48$, puis compare chaque chiffre avec ceux de 408.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : multiplier par 10 un nombre inférieur à 100 ; le chiffre des unités devient le chiffre des dizaines et le chiffre des dizaines devient le chiffre des centaines."
   }
 ]

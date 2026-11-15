@@ -69,6 +69,73 @@
     "methode": "concret"
   },
   {
+    "id": "EX-G009-D-03",
+    "skill_id": "G009",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quel angle de la figure KLMN est droit ?",
+    "image": "figures/EX-G009-D-03",
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le petit carré dessiné dans un coin est le code de l'angle droit : il dit que cet angle est droit.",
+      "Le code est en M : l'angle de sommet M est droit, même s'il est penché et qu'aucun de ses côtés n'est couché.",
+      "En K et en L, les angles sont plus ouverts que le coin d'une feuille : ils sont obtus. En N, l'angle est plus fermé : il est aigu.",
+      "L'angle droit est **l'angle de sommet M** : la bonne réponse est c."
+    ],
+    "hint": "Un angle droit a la forme du coin d'une feuille, même s'il est penché.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, La géométrie plane : « L'élève sait indiquer qu'un angle est droit en utilisant le code usuel. »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "L'angle de sommet K",
+        "misconception": "L'élève choisit l'angle qui a un côté couché, comme le coin d'une table. Mais il est plus ouvert que le coin d'une feuille : il est obtus, et il n'a pas de code."
+      },
+      {
+        "key": "b",
+        "text": "L'angle de sommet N",
+        "misconception": "L'élève choisit le coin le plus pointu. Mais il est plus fermé que le coin d'une feuille : il est aigu."
+      },
+      {
+        "key": "c",
+        "text": "L'angle de sommet M",
+        "misconception": null
+      }
+    ]
+  },
+  {
+    "id": "EX-G009-D-04",
+    "skill_id": "G009",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Combien de ces angles sont obtus ?",
+    "image": "figures/EX-G009-D-04",
+    "answer": {
+      "value": 2,
+      "unit": "angles",
+      "accepted": [
+        "2",
+        "2 angles",
+        "2 angle",
+        "deux",
+        "deux angles"
+      ]
+    },
+    "solution_steps": [
+      "Un angle obtus est plus grand qu'un angle droit : plus ouvert que le coin d'une feuille.",
+      "L'angle 1 est plus fermé que le coin d'une feuille : il est aigu.",
+      "L'angle 3 a exactement la forme du coin d'une feuille : il est droit.",
+      "Les angles 2 et 4 sont plus ouverts que le coin d'une feuille : ils sont obtus. Il y a **2** angles obtus."
+    ],
+    "hint": "Pose le coin d'une feuille sur l'écran, sur chaque angle.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, La géométrie plane : « Il sait alors dire si l'angle est aigu (plus petit qu'un angle droit) ou obtus (plus grand qu'un angle droit). »"
+  },
+  {
     "id": "EX-G009-E-01",
     "skill_id": "G009",
     "level": "entrainement",
@@ -120,6 +187,70 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1, La géométrie plane : « Utiliser la règle pour vérifier des alignements et l'équerre pour vérifier qu'un angle est droit. »",
     "methode": "image"
+  },
+  {
+    "id": "EX-G009-E-03",
+    "skill_id": "G009",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Comment sont les angles du triangle EFG ?",
+    "image": "figures/EX-G009-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Trois angles aigus",
+        "misconception": "L'élève regarde les angles en E et en G, très fermés, et oublie celui de F, plus ouvert qu'un angle droit."
+      },
+      {
+        "key": "b",
+        "text": "Un angle droit et deux angles aigus",
+        "misconception": "L'élève prend l'angle en F pour un angle droit. Le coin d'une feuille posé en F montre qu'il est plus ouvert : il est obtus."
+      },
+      {
+        "key": "c",
+        "text": "Deux angles obtus et un angle aigu",
+        "misconception": "Un seul angle est plus ouvert que le coin d'une feuille, celui de F. En E et en G, les angles sont plus fermés."
+      },
+      {
+        "key": "d",
+        "text": "Un angle obtus et deux angles aigus",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On compare chaque angle au coin d'une feuille posé sur l'écran.",
+      "En F, l'angle est plus ouvert que le coin de la feuille : il est obtus.",
+      "En E et en G, les angles sont plus fermés que le coin de la feuille : ils sont aigus.",
+      "Le triangle a **un angle obtus et deux angles aigus** : la bonne réponse est d."
+    ],
+    "hint": "Compare chacun des trois angles au coin d'une feuille.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, La géométrie plane : « Il sait alors dire si l'angle est aigu (plus petit qu'un angle droit) ou obtus (plus grand qu'un angle droit). »"
+  },
+  {
+    "id": "EX-G009-E-04",
+    "skill_id": "G009",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "L'équerre est posée sur l'angle de sommet P.\n\nVrai ou faux : cet angle est droit.",
+    "image": "figures/EX-G009-E-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Pour vérifier un angle droit, on pose le coin de l'équerre sur le sommet, et un bord le long d'un côté.",
+      "Ici, le coin de l'équerre est sur P, et un bord suit le côté PQ : l'équerre est bien posée.",
+      "L'autre bord de l'équerre suit exactement le côté PR, sans écart, jusqu'au bout de l'équerre.",
+      "L'angle de sommet P a la forme du coin de l'équerre : il est droit, même penché. C'est **vrai**."
+    ],
+    "hint": "Le côté PR suit-il le second bord de l'équerre ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, La géométrie plane : « Utiliser la règle pour vérifier des alignements et l'équerre pour vérifier qu'un angle est droit. »"
   },
   {
     "id": "EX-G009-M-01",
@@ -199,5 +330,63 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1, La géométrie plane : « L'élève sait identifier et tracer des angles droits avec un gabarit en carton, puis avec une équerre. »",
     "methode": "concret"
+  },
+  {
+    "id": "EX-G009-M-03",
+    "skill_id": "G009",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour un jeu, Lili suit ce chemin de D à A. À chaque virage en angle droit, elle saute.\n\nCombien de sauts fait-elle ?",
+    "image": "figures/EX-G009-M-03",
+    "answer": {
+      "value": 5,
+      "unit": "sauts",
+      "accepted": [
+        "5",
+        "5 sauts",
+        "5 saut",
+        "cinq",
+        "cinq sauts"
+      ]
+    },
+    "solution_steps": [
+      "Le chemin a 8 virages. On pose le coin d'une feuille sur l'écran, sur chacun.",
+      "4 virages passent d'une ligne horizontale du quadrillage à une ligne verticale : ce sont des angles droits.",
+      "En haut à droite, le chemin monte en biais puis redescend en biais : ce virage est aussi un angle droit, mais penché. Le coin d'une feuille le confirme.",
+      "Les 3 autres virages, entre une ligne du quadrillage et un trait en biais, sont plus ouverts ou plus fermés : ce ne sont pas des angles droits. Lili fait **5** sauts."
+    ],
+    "hint": "Un angle droit peut être penché : vérifie les virages en biais.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, La géométrie plane : « L'élève sait identifier et tracer des angles droits avec un gabarit en carton, puis avec une équerre. »"
+  },
+  {
+    "id": "EX-G009-M-04",
+    "skill_id": "G009",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Les quatre segments partent du point O.\n\nCombien d'angles droits ont pour sommet O ?",
+    "image": "figures/EX-G009-M-04",
+    "answer": {
+      "value": 4,
+      "unit": "angles droits",
+      "accepted": [
+        "4",
+        "4 angles droits",
+        "4 angle droit",
+        "quatre",
+        "quatre angles droits"
+      ]
+    },
+    "solution_steps": [
+      "Deux segments voisins forment un angle de sommet O : entre OA et OB, entre OB et OC, entre OC et OD, entre OD et OA.",
+      "On pose le coin d'une feuille sur l'écran en O, un bord contre OA : l'autre bord suit OB. On recommence pour les trois autres coins : à chaque coin, les bords suivent les deux segments.",
+      "OA et OC sont dans le prolongement l'un de l'autre, comme OB et OD : ils ne forment pas un angle droit.",
+      "Il y a **4** angles droits de sommet O. Erreur à éviter : répondre 1, en ne regardant qu'un seul coin."
+    ],
+    "hint": "Combien de coins y a-t-il autour du point O ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, La géométrie plane : « L'élève sait identifier et tracer des angles droits avec un gabarit en carton, puis avec une équerre. »"
   }
 ]

@@ -57,6 +57,71 @@
     "programme_ref": "Cycle 2, CP : construire des collections de cardinal donné."
   },
   {
+    "id": "EX-A001-D-03",
+    "skill_id": "A001",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Combien y a-t-il d'étoiles ?",
+    "image": "figures/EX-A001-D-03",
+    "answer": {
+      "value": 6,
+      "accepted": [
+        "6 étoiles",
+        "6 étoile",
+        "six",
+        "six étoile",
+        "six étoiles"
+      ]
+    },
+    "solution_steps": [
+      "Les étoiles sont en désordre : pour n'en oublier aucune, on les compte rangée par rangée, de haut en bas.",
+      "On pose le doigt sur chaque carré colorié, un par un, en disant la suite des nombres : 1, 2, 3, 4, 5, 6.",
+      "Le dernier nombre dit donne la quantité : il y a **6** étoiles.",
+      "Erreur à éviter : compter les carrés blancs. Seuls les carrés coloriés sont des étoiles."
+    ],
+    "hint": "Pose ton doigt sur chaque étoile, une par une, de haut en bas.",
+    "estimated_duration_s": 30,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : comparer et dénombrer des collections en les organisant."
+  },
+  {
+    "id": "EX-A001-D-04",
+    "skill_id": "A001",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quel mot dit combien il y a de billes ?",
+    "image": "figures/EX-A001-D-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "trois",
+        "misconception": "L'élève oublie une bille en comptant : il en trouve une de moins."
+      },
+      {
+        "key": "b",
+        "text": "cinq",
+        "misconception": "L'élève dit deux nombres sur la même bille, ou un nombre de trop à la fin."
+      },
+      {
+        "key": "c",
+        "text": "quatre",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On pose le doigt sur chaque bille, une par une : 1, 2, 3, 4. Il y a 4 billes.",
+      "Le nombre 4 s'écrit en lettres **quatre**.",
+      "« Trois », c'est une bille de moins. « Cinq », c'est une bille de trop."
+    ],
+    "hint": "Compte les billes, puis cherche le mot de ce nombre.",
+    "estimated_duration_s": 30,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : les nombres entiers jusqu'à cent."
+  },
+  {
     "id": "EX-A001-E-01",
     "skill_id": "A001",
     "level": "entrainement",
@@ -101,6 +166,76 @@
     "estimated_duration_s": 45,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : comparer et dénombrer des collections en les organisant."
+  },
+  {
+    "id": "EX-A001-E-03",
+    "skill_id": "A001",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quelle rangée a le plus de cubes ?",
+    "image": "figures/EX-A001-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "La rangée du bas",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "La rangée du haut",
+        "misconception": "L'élève regarde la longueur : la rangée du haut est plus longue, car ses cubes sont écartés. Mais elle n'a que 5 cubes."
+      },
+      {
+        "key": "c",
+        "text": "Les deux en ont autant",
+        "misconception": "L'élève compte aussi un carré blanc de la rangée du haut, et trouve 6 dans les deux rangées. Les carrés blancs ne sont pas des cubes."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La longueur d'une rangée ne dit pas combien elle a de cubes : on les compte.",
+      "Rangée du haut : 1, 2, 3, 4, 5. Elle a 5 cubes, écartés.",
+      "Rangée du bas : 1, 2, 3, 4, 5, 6. Elle a 6 cubes, serrés.",
+      "Quand on compte, 6 vient après 5 : c'est **la rangée du bas** qui a le plus de cubes, même si elle est plus courte."
+    ],
+    "hint": "Ne regarde pas la longueur : compte les cubes de chaque rangée.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : comparer et dénombrer des collections en les organisant."
+  },
+  {
+    "id": "EX-A001-E-04",
+    "skill_id": "A001",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Hugo lance un dé. Voici la face du dessus.\n\nCombien de points y a-t-il ?",
+    "image": "figures/EX-A001-E-04",
+    "answer": {
+      "value": 5,
+      "accepted": [
+        "5 points",
+        "5 point",
+        "cinq",
+        "cinq points",
+        "cinq point",
+        "5 carrés",
+        "5 carré",
+        "cinq carrés",
+        "cinq carré"
+      ]
+    },
+    "solution_steps": [
+      "Seuls les carrés coloriés sont des points : on ne compte pas les carrés blancs.",
+      "On touche les points un par un, sans en oublier : les quatre coins, puis celui du milieu. 1, 2, 3, 4, 5.",
+      "Le dernier nombre dit donne la quantité : il y a **5** points. C'est la face « cinq » du dé.",
+      "Erreur à éviter : compter une diagonale, puis l'autre. On compterait le point du milieu dans les deux, et on trouverait 6."
+    ],
+    "hint": "Pose ton doigt sur chaque carré colorié, un par un. Connais-tu cette face du dé ?",
+    "estimated_duration_s": 30,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : connaitre et utiliser diverses représentations d'un nombre et passer de l'une à l'autre"
   },
   {
     "id": "EX-A001-M-01",
@@ -148,5 +283,53 @@
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP : l'élève sait compter, à l'oral et à l'écrit, de un en un, de deux en deux et de dix en dix en partant de n'importe quel nombre."
+  },
+  {
+    "id": "EX-A001-M-03",
+    "skill_id": "A001",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans la file du toboggan, Léo est le cinquième.\n\nCombien d'enfants sont devant lui ?",
+    "image": null,
+    "answer": {
+      "value": 4,
+      "accepted": [
+        "4 enfants",
+        "4 enfant",
+        "quatre",
+        "quatre enfant",
+        "quatre enfants"
+      ]
+    },
+    "solution_steps": [
+      "Être le cinquième, c'est être le 5e quand on compte les enfants depuis le début de la file.",
+      "Les enfants devant Léo sont le premier, le deuxième, le troisième et le quatrième : 1, 2, 3, 4.",
+      "Il y a **4** enfants devant Léo.",
+      "Erreur à éviter : répondre 5. Le cinquième, c'est Léo lui-même : il n'est pas devant lui."
+    ],
+    "hint": "Dessine la file : un rond pour chaque enfant, jusqu'à Léo.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : les nombres entiers jusqu'à cent."
+  },
+  {
+    "id": "EX-A001-M-04",
+    "skill_id": "A001",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Sami fait le compte à rebours de la fusée : 10, 9… Après 4, il dit 5.\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Compter à rebours, c'est reculer d'un nombre à chaque pas : 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0.",
+      "Juste après 4, on recule d'un pas : on dit 3. Le 5 a été dit juste avant le 4.",
+      "Sami a **tort** : après 4, il doit dire 3."
+    ],
+    "hint": "À rebours, on recule d'un nombre à chaque pas.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : l'élève sait compter, à l'oral comme à l'écrit, à rebours, de un en un en partant de n'importe quel nombre."
   }
 ]

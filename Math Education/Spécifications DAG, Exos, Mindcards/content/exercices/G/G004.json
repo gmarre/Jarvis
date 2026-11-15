@@ -61,6 +61,55 @@
     "methode": "concret"
   },
   {
+    "id": "EX-G004-D-03",
+    "skill_id": "G004",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : les points E, F et G sont alignés.",
+    "image": "figures/EX-G004-D-03",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Trois points sont alignés quand un même trait droit passe par les trois.",
+      "E, F et G sont l'un au-dessus de l'autre. Le trait droit qui va de E à G descend tout droit, et il passe par F.",
+      "E, F et G sont **alignés** : la phrase est **vraie**. Ici, on le voit sans règle : il n'y a aucun doute.",
+      "Une droite peut être verticale, comme ici, horizontale ou penchée."
+    ],
+    "hint": "Peux-tu tracer un seul trait droit qui touche E, F et G ?",
+    "estimated_duration_s": 30,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, La géométrie plane : « Repérer visuellement des alignements. »"
+  },
+  {
+    "id": "EX-G004-D-04",
+    "skill_id": "G004",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Combien de points sont sur la droite ?",
+    "image": "figures/EX-G004-D-04",
+    "answer": {
+      "value": 4,
+      "accepted": [
+        "quatre",
+        "4 points",
+        "quatre points",
+        "4 point",
+        "quatre point"
+      ]
+    },
+    "solution_steps": [
+      "Un point est sur la droite si la droite passe exactement par sa croix.",
+      "On suit la droite avec le doigt, d'un bout à l'autre : elle passe par E, F, G et H.",
+      "K, L et M sont à côté de la droite : elle ne passe pas par leur croix.",
+      "Il y a **4 points** sur la droite : E, F, G et H. Ils sont alignés."
+    ],
+    "hint": "Suis la droite avec ton doigt et compte les croix qu'elle touche.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, La géométrie plane : « Repérer visuellement des alignements. »"
+  },
+  {
     "id": "EX-G004-E-01",
     "skill_id": "G004",
     "level": "entrainement",
@@ -122,6 +171,87 @@
     "methode": "image"
   },
   {
+    "id": "EX-G004-E-03",
+    "skill_id": "G004",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quels trois points sont alignés ?",
+    "image": "figures/EX-G004-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "E, F et G",
+        "misconception": "L'élève prend trois points proches du bord gauche et du haut. Mais le trait droit qui va de F à G passe loin de E."
+      },
+      {
+        "key": "b",
+        "text": "E, G et K",
+        "misconception": "L'élève voit trois points presque à la même hauteur. E et G sont bien à la même hauteur, mais K est plus bas : le trait de E à G, prolongé, passe au-dessus de K."
+      },
+      {
+        "key": "c",
+        "text": "E, H et K",
+        "misconception": "L'élève relie E à H, puis H à K : cela fait deux traits qui ne vont pas dans la même direction. Ce n'est pas un seul trait droit."
+      },
+      {
+        "key": "d",
+        "text": "F, H et K",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Trois points sont alignés si un même trait droit passe par les trois.",
+      "On pose le bord d'une feuille sur F et K : il passe aussi par H. F, H et K sont alignés, sur une droite qui monte.",
+      "Pour les autres, le trait droit qui relie deux des points passe à côté du troisième.",
+      "Les points alignés sont **F, H et K**."
+    ],
+    "hint": "Pour chaque proposition, pose le bord d'une feuille sur deux points. Touche-t-il le troisième ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, La géométrie plane : « Repérer visuellement des alignements. »"
+  },
+  {
+    "id": "EX-G004-E-04",
+    "skill_id": "G004",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quelle droite passe par trois points ?",
+    "image": "figures/EX-G004-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "La droite 1",
+        "misconception": "L'élève s'arrête aux deux croix que touche la droite 1, F et H. Elle passe près de G, mais pas sur sa croix."
+      },
+      {
+        "key": "b",
+        "text": "La droite 2",
+        "misconception": "L'élève voit que la droite 2 croise les deux autres droites. Mais ces croisements ne sont pas des points marqués : elle ne touche que L et M."
+      },
+      {
+        "key": "c",
+        "text": "La droite 3",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On suit chaque droite avec le doigt et on compte les croix qu'elle touche.",
+      "La droite 1 touche F et H : 2 points. La droite 2 touche L et M : 2 points.",
+      "La droite 3 touche E, G et K : 3 points.",
+      "La droite qui passe par trois points est **la droite 3**."
+    ],
+    "hint": "Suis chaque droite avec ton doigt et compte les croix qu'elle touche.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, La géométrie plane : « L'élève trace une droite passant par deux points à l'aide d'une règle. »"
+  },
+  {
     "id": "EX-G004-M-01",
     "skill_id": "G004",
     "level": "maitrise",
@@ -173,5 +303,69 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CP, La géométrie plane : « Repérer visuellement des alignements. »",
     "methode": "concret"
+  },
+  {
+    "id": "EX-G004-M-03",
+    "skill_id": "G004",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "À la récréation, Nolan veut être aligné avec E et F, et en même temps avec G et K.\n\nSur quelle croix va-t-il ?",
+    "image": "figures/EX-G004-M-03",
+    "answer": {
+      "value": "H",
+      "accepted": [
+        "la croix H",
+        "croix H",
+        "sur la croix H",
+        "le point H",
+        "point H",
+        "sur H",
+        "en H",
+        "le H",
+        "sur le H",
+        "c'est H"
+      ]
+    },
+    "solution_steps": [
+      "Nolan doit être sur le trait droit qui passe par E et F, et aussi sur celui qui passe par G et K.",
+      "On pose le bord d'une feuille sur E et F, et on prolonge le trait : il touche H, puis L.",
+      "On pose le bord d'une feuille sur G et K, et on prolonge le trait : il touche H, puis N.",
+      "Seule H est sur les deux traits : Nolan va sur la croix **H**.",
+      "Erreur à éviter : s'arrêter à une seule paire. L est aligné avec E et F, mais pas avec G et K ; N est aligné avec G et K, mais pas avec E et F."
+    ],
+    "hint": "Pose le bord d'une feuille sur E et F, puis sur G et K. Quelle croix est sur les deux traits ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, La géométrie plane : « Repérer visuellement des alignements. »"
+  },
+  {
+    "id": "EX-G004-M-04",
+    "skill_id": "G004",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Iris veut que tous les points restants soient alignés.\n\nCombien de points, au moins, doit-elle effacer ?",
+    "image": "figures/EX-G004-M-04",
+    "answer": {
+      "value": 2,
+      "accepted": [
+        "deux",
+        "2 points",
+        "deux points",
+        "2 point",
+        "deux point",
+        "2 croix",
+        "deux croix"
+      ]
+    },
+    "solution_steps": [
+      "On cherche d'abord le plus grand groupe de points alignés.",
+      "Le bord d'une feuille posé sur E et K passe aussi par H et par F : E, H, F et K sont alignés, sur une droite qui descend.",
+      "G et L sont loin de cette droite. Si on les efface, les 4 points qui restent sont alignés.",
+      "Il faut effacer au moins **2 points**, G et L. Aucun autre trait droit ne passe par autant de points."
+    ],
+    "hint": "Cherche d'abord le trait droit qui passe par le plus de points.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP, La géométrie plane : « Repérer visuellement des alignements. »"
   }
 ]

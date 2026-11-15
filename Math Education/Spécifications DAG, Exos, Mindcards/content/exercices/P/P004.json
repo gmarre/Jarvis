@@ -55,6 +55,67 @@
     "methode": "image"
   },
   {
+    "id": "EX-P004-D-03",
+    "skill_id": "P004",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Le soir, après son bain, Nina regarde l'horloge.\n\nQuelle heure est-il ?",
+    "image": "figures/EX-P004-D-03",
+    "answer": {
+      "value": "6 heures",
+      "accepted": [
+        "6 h",
+        "6 h 00",
+        "6",
+        "six heures",
+        "six heure",
+        "6 heure",
+        "six",
+        "18 h",
+        "18 h 00",
+        "18 heures",
+        "dix-huit heures",
+        "dix-huit heure",
+        "18",
+        "6 heures du soir",
+        "six heures du soir",
+        "dix huit heures",
+        "dix huit heure"
+      ]
+    },
+    "solution_steps": [
+      "La grande aiguille est tout en haut, sur le 12 : l'heure est juste.",
+      "La petite aiguille montre l'heure : elle est tout en bas, sur le 6.",
+      "Il est **6 heures**, le soir : Nina a pris son bain avant le dîner.",
+      "Erreur à éviter : lire la grande aiguille. On répondrait 12 heures, ce qui est faux."
+    ],
+    "hint": "Sur quel nombre est la petite aiguille ?",
+    "estimated_duration_s": 30,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : l'élève sait lire des heures entières (par exemple trois heures, neuf heures, mais aussi midi) montrées sur un cadran à aiguilles."
+  },
+  {
+    "id": "EX-P004-D-04",
+    "skill_id": "P004",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Mia veut montrer 3 heures. Elle place les aiguilles comme sur le dessin.\n\nA-t-elle raison ?",
+    "image": "figures/EX-P004-D-04",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Pour 3 heures, la petite aiguille doit montrer le 3. La grande aiguille doit être tout en haut, sur le 12 : l'heure est juste.",
+      "Sur le dessin, la petite aiguille montre bien le 3. Mais la grande aiguille est sur le 1, pas sur le 12.",
+      "Ce n'est pas une heure juste : Mia a **tort**.",
+      "Erreur à éviter : ne regarder que la petite aiguille. Pour une heure juste, la grande aiguille est sur le 12."
+    ],
+    "hint": "Regarde où est la petite aiguille, puis où est la grande.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : positionner les aiguilles d'une horloge correspondant à une heure donnée (uniquement des heures entières inférieures ou égales à douze)."
+  },
+  {
     "id": "EX-P004-E-01",
     "skill_id": "P004",
     "level": "entrainement",
@@ -127,6 +188,64 @@
     "methode": "image"
   },
   {
+    "id": "EX-P004-E-03",
+    "skill_id": "P004",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Le judo de Tom commence à l'heure de l'horloge.\n\nÀ quelle heure commence-t-il ?",
+    "image": "figures/EX-P004-E-03",
+    "answer": {
+      "value": "5 heures",
+      "accepted": [
+        "5 h",
+        "5 h 00",
+        "5",
+        "cinq heures",
+        "cinq heure",
+        "5 heure",
+        "17 h",
+        "17 h 00",
+        "17 heures",
+        "dix-sept heures",
+        "dix-sept heure",
+        "17"
+      ]
+    },
+    "solution_steps": [
+      "La grande aiguille est sur le 12 : l'heure est juste.",
+      "Seuls le 12, le 3, le 6 et le 9 sont écrits. Chaque grand trait est à la place d'un nombre.",
+      "La petite aiguille est un grand trait avant le 6. Le nombre qui vient juste avant 6 est 5.",
+      "On vérifie en partant du 3, en tournant comme les aiguilles : 4, puis 5. Le judo commence à **5 heures**.",
+      "Erreur à éviter : lire le 6, le nombre écrit le plus proche. La petite aiguille ne l'a pas atteint."
+    ],
+    "hint": "Trouve le nombre écrit le plus proche de la petite aiguille, puis compte les grands traits.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : l'élève sait lire des heures entières (par exemple trois heures, neuf heures, mais aussi midi) montrées sur un cadran à aiguilles."
+  },
+  {
+    "id": "EX-P004-E-04",
+    "skill_id": "P004",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Sur cette horloge sans nombres, Hugo lit 9 heures.\n\nA-t-il raison ?",
+    "image": "figures/EX-P004-E-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La grande aiguille est tout en haut, à la place du 12 : l'heure est juste.",
+      "Le grand trait tout en bas est celui du 6. En tournant comme les aiguilles, on compte les grands traits après lui jusqu'à la petite aiguille : 7, 8, 9.",
+      "La petite aiguille est à la place du 9 : il est 9 heures. Hugo a **raison**.",
+      "Autre chemin : depuis le haut, on compte les grands traits un par un, en tournant comme les aiguilles : 1, 2, 3, 4, 5, 6, 7, 8, 9.",
+      "Erreur à éviter : compter dans l'autre sens, vers la gauche depuis le haut. On trouverait 3 heures."
+    ],
+    "hint": "Le grand trait tout en bas est celui du 6. Continue de compter à partir de lui.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : l'élève sait lire des heures entières (par exemple trois heures, neuf heures, mais aussi midi) montrées sur un cadran à aiguilles."
+  },
+  {
     "id": "EX-P004-M-01",
     "skill_id": "P004",
     "level": "maitrise",
@@ -195,5 +314,86 @@
     "programme_ref": "Cycle 2, CP : l'élève sait lire des heures entières (par exemple trois heures, neuf heures, mais aussi midi) montrées sur un cadran à aiguilles.",
     "review_status": "relu_agent",
     "methode": "image"
+  },
+  {
+    "id": "EX-P004-M-03",
+    "skill_id": "P004",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "L'école ouvre à 9 heures. Léo arrive à l'heure de l'horloge.\n\nArrive-t-il avant 9 heures ?",
+    "image": "figures/EX-P004-M-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Oui, il arrive avant.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Non, il arrive à 9 heures juste.",
+        "misconception": "L'élève lit le 9, le nombre écrit le plus proche de la petite aiguille. Mais elle est un grand trait avant le 9 : il est 8 heures."
+      },
+      {
+        "key": "c",
+        "text": "Non, il arrive après.",
+        "misconception": "L'élève lit la grande aiguille, sur le 12, et croit qu'il est 12 heures. La grande aiguille dit seulement que l'heure est juste."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La grande aiguille est sur le 12 : l'heure est juste.",
+      "La petite aiguille est un grand trait avant le 9. Le nombre qui vient juste avant 9 est 8 : il est 8 heures.",
+      "On vérifie en partant du 6, en tournant comme les aiguilles : 7, puis 8.",
+      "Quand on compte, 8 vient avant 9 : Léo arrive avant l'ouverture. La réponse est **Oui, il arrive avant**."
+    ],
+    "hint": "Sur quel grand trait est la petite aiguille ? Compte à partir du 6.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : l'élève sait associer des actions familières (se lever, aller à l'école, déjeuner, etc.) à des heures affichées sur des horloges."
+  },
+  {
+    "id": "EX-P004-M-04",
+    "skill_id": "P004",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Rose veut montrer 1 heure. Voici son horloge.\n\nQue doit-elle faire ?",
+    "image": "figures/EX-P004-M-04",
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Pour 1 heure, la petite aiguille doit montrer le 1, et la grande doit être tout en haut, sur le 12 : l'heure est juste.",
+      "Sur le dessin, c'est l'inverse : la petite aiguille est en haut, sur le 12, et la grande est sur le 1. Rose a échangé les aiguilles.",
+      "Elle doit les échanger : la petite aiguille va sur le 1, la grande sur le 12 (réponse d).",
+      "Avec b, les deux aiguilles seraient sur le 12 : il serait 12 heures. Avec c, la grande aiguille serait sur le 6 : ce ne serait pas une heure juste."
+    ],
+    "hint": "Pour 1 heure, où doit être la petite aiguille ? Et la grande ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CP : positionner les aiguilles d'une horloge correspondant à une heure donnée (uniquement des heures entières inférieures ou égales à douze).",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Rien : les aiguilles sont bien placées.",
+        "misconception": "L'élève lit l'heure sur la grande aiguille, qui est sur le 1. C'est la petite aiguille qui montre l'heure : ici, elle est sur le 12."
+      },
+      {
+        "key": "b",
+        "text": "Mettre la grande aiguille sur le 12.",
+        "misconception": "L'élève sait que la grande aiguille va sur le 12, mais oublie la petite : les deux aiguilles seraient sur le 12, il serait 12 heures."
+      },
+      {
+        "key": "c",
+        "text": "Mettre la petite aiguille sur le 1 et la grande sur le 6.",
+        "misconception": "L'élève place bien la petite aiguille, mais met la grande sur le 6 : ce ne serait pas une heure juste."
+      },
+      {
+        "key": "d",
+        "text": "Mettre la petite aiguille sur le 1 et la grande sur le 12.",
+        "misconception": null
+      }
+    ]
   }
 ]
