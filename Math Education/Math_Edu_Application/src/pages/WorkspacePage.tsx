@@ -33,7 +33,7 @@ import type { DailyPlan } from '@/state/usePlan'
 // L'accueil (refonte du 8 novembre 2026, PLAN_ACCUEIL.md §2 ; bandeaux et
 // mises en page retenus en R1 le 10 novembre, maquettes
 // `Management de Projet/maquettes/R1_accueil/`). Telephone (combinaison A) :
-// le planning et le bandeau revision, qui tiennent sans defiler a 360 x 640,
+// le bandeau revision (Go) puis le planning, qui tiennent sans defiler a 360 x 640,
 // puis Ma seance d'aujourd'hui, Mes 7 derniers jours et la reservation de
 // cours au college. Ordinateur (ordinateur 1) : trois colonnes des 1280 px,
 // aujourd'hui, la semaine, les cours et les domaines ; deux en dessous.
@@ -93,9 +93,9 @@ export default function WorkspacePage() {
             </div>
             <div className="flex min-w-0 flex-col gap-4">
               {rejoindre}
-              <PlanningSemaines semaines={semaines} planning={planning} aDejaTravaille={aDejaTravaille} />
               {question}
               {revision(true)}
+              <PlanningSemaines semaines={semaines} planning={planning} aDejaTravaille={aDejaTravaille} />
               <BandeauSemaine semaine={semaine} grand />
             </div>
             <div className="flex min-w-0 flex-col gap-4">
@@ -109,9 +109,9 @@ export default function WorkspacePage() {
           <div className="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-5">
             <div className="flex min-w-0 flex-col gap-4">
               {rejoindre}
-              <PlanningSemaines semaines={semaines} planning={planning} aDejaTravaille={aDejaTravaille} />
               {question}
               {revision(true)}
+              <PlanningSemaines semaines={semaines} planning={planning} aDejaTravaille={aDejaTravaille} />
               <BandeauSemaine semaine={semaine} grand />
             </div>
             <div className="flex min-w-0 flex-col gap-4">
@@ -123,12 +123,13 @@ export default function WorkspacePage() {
             </div>
           </div>
         ) : (
-          // Telephone (R6, combinaison A) : le planning et la revision tiennent sans
-          // defiler a 360 x 640 ; Ma seance et Ma semaine viennent dessous.
+          // Telephone (R6, combinaison A) : la revision et son Go en tete, le planning
+          // dessous (Gauthier, 23 novembre 2026 : l'enfant doit vouloir commencer tout de
+          // suite) ; les deux tiennent sans defiler a 360 x 640, puis Ma seance et Ma semaine.
           <div className="flex flex-col gap-2">
-            <BarrePlanning planning={planning} aDejaTravaille={aDejaTravaille} />
             {question}
             {revision()}
+            <BarrePlanning planning={planning} aDejaTravaille={aDejaTravaille} />
             {maSeance}
             <BandeauSemaine semaine={semaine} />
             {!primaire && <BandeauCours prochainCours={prochainCours} />}

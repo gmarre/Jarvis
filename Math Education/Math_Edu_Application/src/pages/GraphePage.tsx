@@ -291,12 +291,9 @@ function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
         <section aria-label="Graphe du domaine" className="flex min-w-0 flex-1 flex-col gap-2.5 rounded-card border border-line bg-surface px-[18px] py-4">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <h1 className="font-display text-[24px] font-semibold text-ink">{domaine.name}</h1>
-            <div className="flex flex-wrap items-center gap-2">
-              {filtre}
-              <Link to={`/graphe/dessin?depuis=${domaineId}`} className="flex min-h-[44px] items-center px-1 text-[14px] font-semibold text-accent-700 hover:text-accent">
-                Voir le dessin complet
-              </Link>
-            </div>
+            {/* Plus de lien « Voir le dessin complet » (Gauthier, 23 novembre 2026) :
+                le graphe par domaine suffit ; /graphe/dessin reste dans le code, sans lien. */}
+            <div className="flex flex-wrap items-center gap-2">{filtre}</div>
           </div>
           <LegendeDomaine longue />
           {plan.needsPlacement && <NoticeTest adresse={plan.pas.adresse} />}

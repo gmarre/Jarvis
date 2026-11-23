@@ -88,7 +88,7 @@ test('graphe : un domaine inconnu ramene au graphe', async ({ page }) => {
 })
 
 // Retours de Gauthier du 9 novembre 2026.
-test('graphe : « Graphe » ouvre un domaine, niveaux et dessin complet', async ({ page }, testInfo) => {
+test('graphe : « Graphe » ouvre un domaine, niveaux, sans lien vers le dessin complet', async ({ page }, testInfo) => {
   const telephone = testInfo.project.name === 'telephone'
   await lea(page)
   await page.goto('/graphe')
@@ -104,15 +104,8 @@ test('graphe : « Graphe » ouvre un domaine, niveaux et dessin complet', async 
   const fiche = page.getByRole('region', { name: 'Fiche de la compétence' })
   await expect(fiche.getByText(/Niveau \d sur 5/)).toBeVisible()
   await expect(fiche.getByText(/Il faut aussi, dans d’autres domaines \(\d+ sur \d+ acquis\)/)).toBeVisible()
-  await page.getByRole('link', { name: 'Voir le dessin complet' }).click()
-  await expect(page).toHaveURL(/\/graphe\/dessin\?depuis=G$/)
-  await expect(page.getByRole('heading', { name: 'Tout le programme' })).toBeVisible({ timeout: 20_000 })
-  // Plus les anciens onglets du parcours, ni « Racines ».
-  await expect(page.getByRole('tab', { name: 'Ma classe' })).toHaveCount(0)
-  await expect(page.getByRole('tab', { name: "J'ai un contrôle" })).toHaveCount(0)
-  await expect(page.getByRole('radio', { name: 'Racines', exact: true })).toHaveCount(0)
-  await page.getByRole('link', { name: 'Retour au domaine' }).click()
-  await expect(page).toHaveURL(/\/graphe\/G$/)
+  // Le dessin complet n'est plus proposé (Gauthier, 23 novembre 2026).
+  await expect(page.getByRole('link', { name: 'Voir le dessin complet' })).toHaveCount(0)
 })
 
 /** Toutes les marches allumees, l'une apres l'autre (environ 700 ms chacune). */
