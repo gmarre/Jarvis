@@ -43,6 +43,79 @@
     "methode": "exemple_resolu"
   },
   {
+    "id": "EX-B041-D-03",
+    "skill_id": "B041",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Une planche a 128 gommettes.\n\nCombien de gommettes ont 10 planches pareilles ?",
+    "image": null,
+    "answer": {
+      "value": 1280,
+      "unit": "gommettes",
+      "accepted": [
+        "1280",
+        "1 280",
+        "1280 gommettes",
+        "1280 gommette",
+        "1 280 gommettes",
+        "1 280 gommette",
+        "mille deux cent quatre-vingts",
+        "mille deux cent quatre-vingts gommettes",
+        "mille deux cent quatre vingts",
+        "mille deux cent quatre vingts gommettes",
+        "mille-deux-cent-quatre-vingts",
+        "mille-deux-cent-quatre-vingts gommettes",
+        "mille deux cent quatre-vingt",
+        "mille deux cent quatre-vingt gommettes",
+        "mille deux cent quatre vingt",
+        "mille deux cent quatre vingt gommettes"
+      ]
+    },
+    "solution_steps": [
+      "10 planches de 128 gommettes : on calcule $128 \\times 10$.",
+      "128, c'est 1 centaine, 2 dizaines et 8 unités.",
+      "Quand on multiplie par 10, chaque unité devient une dizaine, chaque dizaine une centaine, chaque centaine un millier.",
+      "On obtient 1 millier, 2 centaines, 8 dizaines et 0 unité : $128 \\times 10 = 1\\,280$. Les 10 planches ont **1 280** gommettes.",
+      "Erreur à éviter : ajouter 10, $128 + 10 = 138$."
+    ],
+    "hint": "Que devient la centaine de 128 quand on multiplie par 10 ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : multiplier un nombre entier par 10 ou 100 ; lors d'une multiplication par 10, une unité devient une dizaine, une dizaine devient une centaine et une centaine devient un millier."
+  },
+  {
+    "id": "EX-B041-D-04",
+    "skill_id": "B041",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Lina a ces billets.\n\nCombien d'euros a-t-elle ?",
+    "image": "figures/EX-B041-D-04",
+    "answer": {
+      "value": 140,
+      "unit": "€",
+      "accepted": [
+        "140",
+        "140 €",
+        "140 euros",
+        "cent quarante",
+        "cent quarante €",
+        "cent-quarante",
+        "cent-quarante €",
+        "140 euro"
+      ]
+    },
+    "solution_steps": [
+      "Il y a 7 billets de 20 € : on calcule $7 \\times 20$.",
+      "20, c'est 2 dizaines. 7 fois 2 dizaines, c'est 14 dizaines, car $7 \\times 2 = 14$.",
+      "14 dizaines, c'est 140.",
+      "$7 \\times 20 = 140$ : Lina a **140 €**. Erreur à éviter : répondre 14, en oubliant que ce sont des dizaines."
+    ],
+    "hint": "Combien de dizaines d'euros vaut un billet de 20 € ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : multiplier un nombre inférieur à 10 par un nombre entier de dizaines, en décomposant le nombre de dizaines puis en appliquant la multiplication par 10."
+  },
+  {
     "id": "EX-B041-E-01",
     "skill_id": "B041",
     "level": "entrainement",
@@ -98,6 +171,66 @@
     ],
     "hint": "Une dizaine multipliée par 100, que devient-elle ?",
     "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : multiplier un nombre entier par 10 ou 100 ; lors d'une multiplication par 10, une unité devient une dizaine, une dizaine devient une centaine et une centaine devient un millier."
+  },
+  {
+    "id": "EX-B041-E-03",
+    "skill_id": "B041",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Quel nombre manque dans la case ?\n\n$3 \\times \\square = 180$",
+    "image": null,
+    "answer": {
+      "value": 60,
+      "accepted": [
+        "60",
+        "soixante"
+      ]
+    },
+    "solution_steps": [
+      "180, c'est 18 dizaines.",
+      "On cherche combien de dizaines il faut prendre 3 fois pour avoir 18 dizaines. Dans la table de 3 : $3 \\times 6 = 18$.",
+      "3 fois 6 dizaines, c'est 18 dizaines : $3 \\times 60 = 180$.",
+      "Le nombre qui manque est **60**. Erreur à éviter : répondre 6, car $3 \\times 6$ ne fait que 18, et non 180."
+    ],
+    "hint": "180, c'est combien de dizaines ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : multiplier un nombre inférieur à 10 par un nombre entier de dizaines, en décomposant le nombre de dizaines puis en appliquant la multiplication par 10."
+  },
+  {
+    "id": "EX-B041-E-04",
+    "skill_id": "B041",
+    "level": "entrainement",
+    "type": "ordre",
+    "statement": "Range ces calculs selon leur résultat, du plus petit au plus grand.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$37 \\times 10$"
+      },
+      {
+        "key": "b",
+        "text": "$2 \\times 60$"
+      },
+      {
+        "key": "c",
+        "text": "$5 \\times 100$"
+      }
+    ],
+    "answer": {
+      "value": "b,a,c"
+    },
+    "solution_steps": [
+      "$37 \\times 10$ : les 7 unités deviennent 7 dizaines, les 3 dizaines 3 centaines. On obtient 370.",
+      "$2 \\times 60$ : 2 fois 6 dizaines, c'est 12 dizaines, car $2 \\times 6 = 12$. On obtient 120.",
+      "$5 \\times 100$ : 5 unités deviennent 5 centaines. On obtient 500.",
+      "On range 120, 370, 500 : $2 \\times 60$, puis $37 \\times 10$, puis $5 \\times 100$ (b, a, c). Ranger les calculs par leur premier nombre (2, 5, 37) ne donne pas l'ordre des résultats."
+    ],
+    "hint": "Calcule chaque résultat en pensant aux unités, dizaines et centaines.",
+    "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2 : multiplier un nombre entier par 10 ou 100 ; lors d'une multiplication par 10, une unité devient une dizaine, une dizaine devient une centaine et une centaine devient un millier."
   },
@@ -159,5 +292,74 @@
     "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2 : multiplier un nombre inférieur à 10 par un nombre entier de dizaines, en décomposant le nombre de dizaines puis en appliquant la multiplication par 10."
+  },
+  {
+    "id": "EX-B041-M-03",
+    "skill_id": "B041",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Sami fait 50 sauts à la corde à chaque récréation. Il a 3 récréations par jour.\n\nCombien de sauts fait-il en 3 jours ?",
+    "image": null,
+    "answer": {
+      "value": 450,
+      "unit": "sauts",
+      "accepted": [
+        "450",
+        "450 sauts",
+        "450 saut",
+        "quatre cent cinquante",
+        "quatre cent cinquante sauts",
+        "quatre-cent-cinquante",
+        "quatre-cent-cinquante sauts"
+      ]
+    },
+    "solution_steps": [
+      "D'abord, le nombre de récréations : 3 par jour pendant 3 jours, $3 \\times 3 = 9$ récréations.",
+      "Ensuite, 9 récréations de 50 sauts : $9 \\times 50$.",
+      "50, c'est 5 dizaines. 9 fois 5 dizaines, c'est 45 dizaines, car $9 \\times 5 = 45$.",
+      "45 dizaines, c'est 450 : Sami fait **450** sauts. Erreur à éviter : ne compter qu'une récréation par jour."
+    ],
+    "hint": "Compte d'abord les récréations des 3 jours.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : multiplier un nombre inférieur à 10 par un nombre entier de dizaines, en décomposant le nombre de dizaines puis en appliquant la multiplication par 10."
+  },
+  {
+    "id": "EX-B041-M-04",
+    "skill_id": "B041",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Un seul de ces calculs ne donne **pas** 2 100.\n\nLequel ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$3 \\times 70$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$21 \\times 100$",
+        "misconception": "L'élève croit que multiplier par 100 fait gagner un seul rang : il trouve 210 et pense que ce calcul est l'intrus."
+      },
+      {
+        "key": "c",
+        "text": "$210 \\times 10$",
+        "misconception": "L'élève multiplie 21 par 10 en oubliant le 0 de 210 : il trouve 210 et pense que ce calcul est l'intrus."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "$21 \\times 100$ : chaque unité devient une centaine, chaque dizaine un millier. On obtient 2 100.",
+      "$210 \\times 10$ : chaque unité devient une dizaine, chaque dizaine une centaine, chaque centaine un millier. On obtient 2 100.",
+      "$3 \\times 70$ : 3 fois 7 dizaines, c'est 21 dizaines, car $3 \\times 7 = 21$. On obtient 210, et non 2 100.",
+      "Le calcul qui ne donne pas 2 100 est $3 \\times 70$ : la bonne réponse est a."
+    ],
+    "hint": "Calcule chaque produit en unités de numération.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : multiplier un nombre entier par 10 ou 100 ; lors d'une multiplication par 10, une unité devient une dizaine, une dizaine devient une centaine et une centaine devient un millier."
   }
 ]

@@ -66,6 +66,75 @@
     "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
   },
   {
+    "id": "EX-G013-D-03",
+    "skill_id": "G013",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Chaque carreau du quadrillage mesure 1 cm de côté. Le point O est le centre du cercle.\n\nCombien de centimètres mesure le rayon du cercle ?",
+    "image": "figures/EX-G013-D-03",
+    "answer": {
+      "value": 3,
+      "unit": "cm",
+      "accepted": [
+        "3",
+        "3 cm",
+        "3 centimètres",
+        "3 centimètre",
+        "trois",
+        "trois cm",
+        "trois centimètres"
+      ]
+    },
+    "solution_steps": [
+      "Un rayon va du centre O jusqu'à un point du cercle.",
+      "On part de O et on compte les carreaux jusqu'au cercle, par exemple vers la droite : 3 carreaux.",
+      "Un carreau représente 1 cm : le rayon mesure **3 cm**.",
+      "Erreur à éviter : répondre 6 cm, le nombre de carreaux d'un bord du cercle à l'autre en passant par O : c'est le diamètre."
+    ],
+    "hint": "Un rayon va du centre jusqu'au cercle. Compte les carreaux.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
+  },
+  {
+    "id": "EX-G013-D-04",
+    "skill_id": "G013",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sur cette figure, un seul segment est un rayon du cercle de centre O.\n\nLequel ?",
+    "image": "figures/EX-G013-D-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le segment [OH]",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Le segment [OE]",
+        "misconception": "L'élève voit que le segment part du centre O et s'arrête là. Mais E n'est pas sur le cercle : le segment ne va pas jusqu'au bord."
+      },
+      {
+        "key": "c",
+        "text": "Le segment [FG]",
+        "misconception": "L'élève voit les deux bouts du segment posés sur le cercle. Mais un rayon part du centre O, et celui-ci n'y passe pas."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Un rayon va du centre O jusqu'à un point du cercle.",
+      "Le segment qui va de O à H part du centre, et H est sur le cercle : c'est un rayon.",
+      "Le segment qui va de O à E part du centre, mais E est à l'intérieur du cercle : il s'arrête trop tôt.",
+      "Le segment qui va de F à G a ses deux bouts sur le cercle, mais il ne part pas du centre. La bonne réponse est a."
+    ],
+    "hint": "Regarde où commence et où finit chaque segment.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
+  },
+  {
     "id": "EX-G013-E-01",
     "skill_id": "G013",
     "level": "entrainement",
@@ -111,6 +180,61 @@
     ],
     "hint": "Lequel de ces deux segments est un rayon ? Lequel est un diamètre ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
+  },
+  {
+    "id": "EX-G013-E-03",
+    "skill_id": "G013",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Mia pique la pointe de son compas sur le point O et écarte son compas de 11 cm. Elle trace ce cercle.\n\nCombien de centimètres mesure le segment [AB] ?",
+    "image": "figures/EX-G013-E-03",
+    "answer": {
+      "value": 22,
+      "unit": "cm",
+      "accepted": [
+        "22",
+        "22 cm",
+        "22 centimètres",
+        "22 centimètre",
+        "vingt-deux",
+        "vingt-deux cm",
+        "vingt-deux centimètres",
+        "vingt deux",
+        "vingt deux cm",
+        "vingt deux centimètres"
+      ]
+    },
+    "solution_steps": [
+      "L'écart du compas va de la pointe, en O, à la mine, sur le cercle : c'est le rayon, 11 cm.",
+      "Le segment [AB] passe par le centre O et ses bouts sont sur le cercle : c'est un diamètre.",
+      "Un diamètre, c'est deux rayons bout à bout : $11 + 11 = 22$.",
+      "Le segment [AB] mesure **22 cm**. Erreur à éviter : répondre 11 cm, le rayon."
+    ],
+    "hint": "De A jusqu'à O, puis de O jusqu'à B : combien de rayons ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
+  },
+  {
+    "id": "EX-G013-E-04",
+    "skill_id": "G013",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Tom dit : « Le cercle de centre P a un plus grand rayon que le cercle de centre O. »\n\nA-t-il raison ?",
+    "image": "figures/EX-G013-E-04",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le cercle de centre O a un rayon de 7 cm : c'est écrit sur le segment qui va de O jusqu'au cercle.",
+      "Pour le cercle de centre P, on lit 12 cm sur le segment qui le traverse en passant par P : c'est un diamètre.",
+      "Son rayon est la moitié du diamètre : $2 \\times 6 = 12$, il mesure 6 cm.",
+      "6 cm, c'est moins que 7 cm : Tom a **tort**. Il a comparé 12 et 7 sans voir que 12 cm est un diamètre."
+    ],
+    "hint": "Le nombre écrit sur le cercle de centre P est-il un rayon ou un diamètre ?",
+    "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
   },
@@ -176,6 +300,68 @@
       "3 + 3 + 3 = 9 : le segment [CD] mesure **9 cm**. Répondre 12 cm, c'est mettre deux diamètres bout à bout, alors que les deux cercles se chevauchent."
     ],
     "hint": "Découpe le segment [CD] en morceaux qui vont d'un point à un centre. Combien mesure chaque morceau ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
+  },
+  {
+    "id": "EX-G013-M-03",
+    "skill_id": "G013",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour le goûter, une galette ronde est posée dans une boîte carrée. Elle touche les 4 côtés de la boîte.\n\nCombien mesure le rayon de la galette ?",
+    "image": "figures/EX-G013-M-03",
+    "answer": {
+      "value": 14,
+      "unit": "cm",
+      "accepted": [
+        "14",
+        "14 cm",
+        "14 centimètres",
+        "quatorze",
+        "quatorze cm",
+        "quatorze centimètres",
+        "14 centimètre"
+      ]
+    },
+    "solution_steps": [
+      "La galette touche deux côtés d'en face de la boîte : de l'un à l'autre, en passant par le centre O, c'est un diamètre.",
+      "Ce diamètre est aussi long que le côté de la boîte : 28 cm.",
+      "Le rayon est la moitié du diamètre : on partage 28 cm en 2 parts égales, $2 \\times 14 = 28$.",
+      "Le rayon de la galette mesure **14 cm**. Erreur à éviter : répondre 28 cm, le diamètre."
+    ],
+    "hint": "D'un côté de la boîte au côté d'en face, que traverse-t-on de la galette ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
+  },
+  {
+    "id": "EX-G013-M-04",
+    "skill_id": "G013",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Les deux cercles ont le même centre O. Le petit a un rayon de 4 cm, le grand un diamètre de 12 cm.\n\nCombien de centimètres mesure le segment [AB] ?",
+    "image": "figures/EX-G013-M-04",
+    "answer": {
+      "value": 10,
+      "unit": "cm",
+      "accepted": [
+        "10",
+        "10 cm",
+        "10 centimètres",
+        "dix",
+        "dix cm",
+        "dix centimètres",
+        "10 centimètre"
+      ]
+    },
+    "solution_steps": [
+      "Le segment [AB] passe par O : il va de A, sur le petit cercle, jusqu'à B, sur le grand.",
+      "De A jusqu'à O, c'est un rayon du petit cercle : 4 cm.",
+      "De O jusqu'à B, c'est un rayon du grand cercle : on partage son diamètre en 2, $2 \\times 6 = 12$, il mesure 6 cm.",
+      "$4 + 6 = 10$ : le segment [AB] mesure **10 cm**. Erreur à éviter : ajouter le diamètre du grand cercle, $4 + 12 = 16$."
+    ],
+    "hint": "Coupe le segment [AB] en deux morceaux au point O.",
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"

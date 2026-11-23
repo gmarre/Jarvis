@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 3571,
+    "total_exercises": 3613,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -14061,6 +14061,67 @@
       "programme_ref": "Cycle 2, CE2 : poser et effectuer des multiplications d'un nombre à deux ou trois chiffres par un nombre à un ou deux chiffres."
     },
     {
+      "id": "EX-B007-D-03",
+      "skill_id": "B007",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Lou range ses perles dans 6 boîtes de 145 perles.\n\nPose $145 \\times 6$ : combien de perles a-t-elle ?",
+      "image": null,
+      "answer": {
+        "value": 870,
+        "unit": "perles",
+        "accepted": [
+          "870",
+          "870 perles",
+          "870 perle",
+          "huit cent soixante dix",
+          "huit cent soixante dix perles",
+          "huit cent soixante-dix",
+          "huit cent soixante-dix perles",
+          "huit-cent-soixante-dix",
+          "huit-cent-soixante-dix perles"
+        ]
+      },
+      "solution_steps": [
+        "On pose 145 en haut et 6 en dessous, sous le chiffre des unités.",
+        "Unités : $6 \\times 5 = 30$. On écrit 0 aux unités et on retient 3 dizaines.",
+        "Dizaines : $6 \\times 4 = 24$ dizaines, puis on ajoute la retenue : $24 + 3 = 27$. On écrit 7 et on retient 2 centaines.",
+        "Centaines : $6 \\times 1 = 6$ centaines, puis $6 + 2 = 8$. On écrit 8.",
+        "$145 \\times 6 = 870$ : Lou a **870** perles. Erreur à éviter : oublier les retenues, on trouverait 640."
+      ],
+      "hint": "Commence par les unités : $6 \\times 5$. La retenue s'ajoute après la multiplication suivante.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : poser et effectuer des multiplications d'un nombre à deux ou trois chiffres par un nombre à un ou deux chiffres."
+    },
+    {
+      "id": "EX-B007-D-04",
+      "skill_id": "B007",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Combien vaut le produit $307 \\times 3$ ? Pose l'opération.",
+      "image": null,
+      "answer": {
+        "value": 921,
+        "accepted": [
+          "921",
+          "neuf cent vingt et un",
+          "neuf-cent-vingt-et-un"
+        ]
+      },
+      "solution_steps": [
+        "On pose 307 en haut et 3 en dessous, sous le chiffre des unités.",
+        "Unités : $3 \\times 7 = 21$. On écrit 1 et on retient 2 dizaines.",
+        "Dizaines : $3 \\times 0 = 0$ dizaine, plus les 2 dizaines de retenue : 2. On écrit 2 aux dizaines.",
+        "Centaines : $3 \\times 3 = 9$. On écrit 9.",
+        "$307 \\times 3 = 921$. Erreur à éviter : écrire 0 aux dizaines en oubliant la retenue, ce qui donne 901."
+      ],
+      "hint": "Aux dizaines, $3 \\times 0 = 0$. Et la retenue ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : poser et effectuer des multiplications d'un nombre à deux ou trois chiffres par un nombre à un ou deux chiffres."
+    },
+    {
       "id": "EX-B007-E-01",
       "skill_id": "B007",
       "level": "entrainement",
@@ -14106,6 +14167,78 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE2 : poser et effectuer des multiplications d'un nombre à deux ou trois chiffres par un nombre à un ou deux chiffres.",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-B007-E-03",
+      "skill_id": "B007",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Sami pose $64 \\times 38$. Il écrit 512 sur la première ligne et 1 820 sur la deuxième.\n\nQuelle erreur a-t-il faite ?",
+      "image": null,
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "$64 \\times 8$ : $8 \\times 4 = 32$, on écrit 2 et on retient 3 ; $8 \\times 6 = 48$, puis $48 + 3 = 51$ : 512 est juste.",
+        "$64 \\times 30$ : un 0 aux unités, puis $3 \\times 4 = 12$, on écrit 2 et on retient 1 ; $3 \\times 6 = 18$, puis $18 + 1 = 19$ : la ligne juste est 1 920.",
+        "Sami a écrit 18 au lieu de 19 : il a oublié la retenue 1.",
+        "Le bon résultat est $512 + 1\\,920 = 2\\,432$. La bonne réponse est d."
+      ],
+      "hint": "Refais chaque ligne et compare chiffre par chiffre.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : poser et effectuer des multiplications d'un nombre à deux ou trois chiffres par un nombre à un ou deux chiffres.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il a oublié le 0 de la deuxième ligne.",
+          "misconception": "L'élève répète l'erreur la plus connue sans regarder : 1 820 finit bien par un 0."
+        },
+        {
+          "key": "b",
+          "text": "Il s'est trompé sur la première ligne.",
+          "misconception": "La première ligne est juste : $64 \\times 8 = 512$."
+        },
+        {
+          "key": "c",
+          "text": "Il a ajouté la retenue avant de multiplier.",
+          "misconception": "Ajouter la retenue au 6 avant de multiplier donnerait $3 \\times 7 = 21$, donc 2 120, pas 1 820."
+        },
+        {
+          "key": "d",
+          "text": "Il a oublié une retenue.",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "id": "EX-B007-E-04",
+      "skill_id": "B007",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Pose la multiplication $152 \\times 34$.\n\nQuel résultat trouves-tu ?",
+      "image": null,
+      "answer": {
+        "value": 5168,
+        "accepted": [
+          "5168",
+          "5 168",
+          "cinq mille cent soixante huit",
+          "cinq mille cent soixante-huit",
+          "cinq-mille-cent-soixante-huit"
+        ]
+      },
+      "solution_steps": [
+        "On place 34 en dessous : il a moins de chiffres. Comme $34 = 4 + 30$, on calcule deux lignes.",
+        "Première ligne, $152 \\times 4$ : $4 \\times 2 = 8$ ; $4 \\times 5 = 20$, on écrit 0 et on retient 2 ; $4 \\times 1 = 4$, puis $4 + 2 = 6$. La ligne est 608.",
+        "Deuxième ligne, $152 \\times 30$ : on écrit d'abord un 0 aux unités. Puis $3 \\times 2 = 6$ ; $3 \\times 5 = 15$, on écrit 5 et on retient 1 ; $3 \\times 1 = 3$, puis $3 + 1 = 4$. La ligne est 4 560.",
+        "On additionne les deux lignes : $608 + 4\\,560 = 5\\,168$.",
+        "$152 \\times 34 = 5\\,168$. Erreur à éviter : oublier le 0 de la deuxième ligne, $608 + 456 = 1\\,064$."
+      ],
+      "hint": "Deux lignes : une pour les 4 unités de 34, une pour ses 3 dizaines.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : poser et effectuer des multiplications d'un nombre à deux ou trois chiffres par un nombre à un ou deux chiffres."
     },
     {
       "id": "EX-B007-M-01",
@@ -14165,6 +14298,84 @@
       "estimated_duration_s": 180,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE2 : poser et effectuer des multiplications d'un nombre à deux ou trois chiffres par un nombre à un ou deux chiffres ; résoudre des problèmes mixtes en deux ou trois étapes."
+    },
+    {
+      "id": "EX-B007-M-03",
+      "skill_id": "B007",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour la fête de l'école, chacun des 26 élèves de la classe fabrique 3 guirlandes de 12 fanions.\n\nCombien de fanions la classe fabrique-t-elle ?",
+      "image": null,
+      "answer": {
+        "value": 936,
+        "unit": "fanions",
+        "accepted": [
+          "936",
+          "936 fanions",
+          "936 fanion",
+          "neuf cent trente six",
+          "neuf cent trente six fanions",
+          "neuf cent trente-six",
+          "neuf cent trente-six fanions",
+          "neuf-cent-trente-six",
+          "neuf-cent-trente-six fanions"
+        ]
+      },
+      "solution_steps": [
+        "Un élève fabrique 3 guirlandes de 12 fanions : $12 + 12 + 12 = 36$ fanions.",
+        "Les 26 élèves en fabriquent chacun 36 : on pose $36 \\times 26$, une ligne pour les 6 unités de 26, une pour ses 2 dizaines.",
+        "Première ligne : $6 \\times 6 = 36$, on écrit 6 et on retient 3 ; $6 \\times 3 = 18$, puis $18 + 3 = 21$. La ligne est 216.",
+        "Deuxième ligne, celle des dizaines : un 0 aux unités, puis $2 \\times 6 = 12$, on écrit 2 et on retient 1 ; $2 \\times 3 = 6$, puis $6 + 1 = 7$. La ligne est 720.",
+        "$216 + 720 = 936$ : la classe fabrique **936** fanions. Erreur à éviter : répondre 36, les fanions d'un seul élève."
+      ],
+      "hint": "Combien de fanions fabrique un seul élève ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : poser et effectuer des multiplications d'un nombre à deux ou trois chiffres par un nombre à un ou deux chiffres ; résoudre des problèmes mixtes en deux ou trois étapes."
+    },
+    {
+      "id": "EX-B007-M-04",
+      "skill_id": "B007",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Une seule de ces multiplications posées est juste.\n\nLaquelle ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$46 \\times 7 = 322$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$38 \\times 6 = 188$",
+          "misconception": "L'élève oublie la retenue : il écrit 8 pour $6 \\times 8 = 48$, puis $6 \\times 3 = 18$ sans ajouter les 4 dizaines. Il obtient 188 et le croit juste."
+        },
+        {
+          "key": "c",
+          "text": "$29 \\times 4 = 206$",
+          "misconception": "L'élève ajoute la retenue avant de multiplier : il écrit 6 et retient 3, puis calcule $2 + 3 = 5$ et $4 \\times 5 = 20$. Il obtient 206 et le croit juste."
+        },
+        {
+          "key": "d",
+          "text": "$57 \\times 3 = 1\\,521$",
+          "misconception": "L'élève écrit les produits en entier côte à côte : $3 \\times 5 = 15$ et $3 \\times 7 = 21$ donnent 1 521. Il oublie qu'on n'écrit qu'un chiffre par colonne."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On refait chaque calcul en posant l'opération.",
+        "$46 \\times 7$ : $7 \\times 6 = 42$, on écrit 2 et on retient 4 ; $7 \\times 4 = 28$, puis $28 + 4 = 32$. On trouve 322 : c'est juste.",
+        "$38 \\times 6$ : $6 \\times 8 = 48$, on écrit 8 et on retient 4 ; $6 \\times 3 = 18$, puis $18 + 4 = 22$. Le résultat est 228, pas 188.",
+        "$29 \\times 4$ : $4 \\times 9 = 36$, on écrit 6 et on retient 3 ; $4 \\times 2 = 8$, puis $8 + 3 = 11$. Le résultat est 116, pas 206.",
+        "$57 \\times 3$ : $3 \\times 7 = 21$, on écrit 1 et on retient 2 ; $3 \\times 5 = 15$, puis $15 + 2 = 17$. Le résultat est 171. La bonne réponse est a."
+      ],
+      "hint": "Refais chaque calcul colonne par colonne, sans oublier les retenues.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : poser et effectuer des multiplications d'un nombre à deux ou trois chiffres par un nombre à un ou deux chiffres."
     },
     {
       "id": "EX-B008-D-01",
@@ -17882,6 +18093,73 @@
       "programme_ref": "Cycle 2, CE2 : comprendre le sens de la division et utiliser le symbole « ÷ » ; l'élève comprend que la division est l'opération inverse de la multiplication."
     },
     {
+      "id": "EX-B039-D-03",
+      "skill_id": "B039",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Ces 21 cubes sont rangés en rangées de 7.\n\nQuelle division donne le nombre de rangées ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 182 118\" width=\"182\" height=\"118\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>21 cubes rangés en 3 rangées de 7</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"14\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"124\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"146\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"14\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"124\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"146\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"14\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"124\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"146\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"14.0\" x2=\"146.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"14.0\" x2=\"168.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"168.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"168.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"168.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"80.0\" x2=\"168.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"91.0\" y=\"108.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">1 carré colorié = 1 cube</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$21 \\div 7$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$7 \\div 21$",
+          "misconception": "L'élève écrit les nombres dans l'ordre de la phrase « rangées de 7 » puis « 21 cubes ». Or une division part de la quantité qu'on range : 21."
+        },
+        {
+          "key": "c",
+          "text": "$21 \\div 3$",
+          "misconception": "L'élève compte les 3 rangées sur la figure et divise par 3 : $21 \\div 3 = 7$ donne les cubes d'une rangée. Il confond le nombre de rangées et la taille d'une rangée."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On cherche combien de rangées de 7 cubes on fait avec 21 cubes : combien de fois 7 dans 21.",
+        "C'est un groupement : il s'écrit $21 \\div 7$, on part des 21 cubes.",
+        "$7 \\times 3 = 21$, donc $21 \\div 7 = 3$ : il y a 3 rangées, comme sur la figure.",
+        "$21 \\div 3 = 7$ donnerait le nombre de cubes d'une rangée, pas le nombre de rangées. La bonne réponse est a."
+      ],
+      "hint": "Une division part du nombre qu'on range en groupes.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : comprendre le sens de la division et utiliser le symbole « ÷ » ; l'élève montre sa compréhension du sens de la division lors de la résolution de problèmes."
+    },
+    {
+      "id": "EX-B039-D-04",
+      "skill_id": "B039",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Le schéma montre 15 images partagées en 3 parts égales.\n\nCombien d'images y a-t-il dans une part ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 98\" width=\"360\" height=\"98\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Une barre de 15 images partagée en 3 parts égales ; une part est marquée d'un point d'interrogation</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"14.0\" y=\"48.0\" width=\"110.7\" height=\"36\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"69.3\" y=\"71.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">?</text><rect x=\"124.7\" y=\"48.0\" width=\"110.7\" height=\"36\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"235.3\" y=\"48.0\" width=\"110.7\" height=\"36\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M16.0,45.0 Q16.0,38.0 24.0,38.0 L172.0,38.0 Q180.0,38.0 180.0,31.0 Q180.0,38.0 188.0,38.0 L336.0,38.0 Q344.0,38.0 344.0,45.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"180.0\" y=\"26.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">15 images</text></svg>",
+      "answer": {
+        "value": 5,
+        "unit": "images",
+        "accepted": [
+          "5",
+          "5 images",
+          "5 image",
+          "cinq",
+          "cinq images"
+        ]
+      },
+      "solution_steps": [
+        "La barre entière vaut 15 images. Elle est coupée en 3 morceaux égaux : on partage 15 en 3.",
+        "Ce partage s'écrit $15 \\div 3$.",
+        "On cherche dans la table de 3 le nombre qui donne 15 : $3 \\times 5 = 15$.",
+        "$15 \\div 3 = 5$ : il y a **5** images dans une part : 3 parts de 5 font bien 15."
+      ],
+      "hint": "Dans la table de 3, quel nombre donne 15 ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : comprendre le sens de la division et utiliser le symbole « ÷ » ; l'élève montre sa compréhension du sens de la division lors de la résolution de problèmes."
+    },
+    {
       "id": "EX-B039-E-01",
       "skill_id": "B039",
       "level": "entrainement",
@@ -17920,6 +18198,67 @@
       ],
       "hint": "Combien de fois 9 est-il contenu dans 36 ?",
       "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : comprendre le sens de la division et utiliser le symbole « ÷ » ; l'élève comprend que la division est l'opération inverse de la multiplication."
+    },
+    {
+      "id": "EX-B039-E-03",
+      "skill_id": "B039",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Quel nombre manque dans la case ?\n\n$54 \\div \\square = 9$",
+      "image": null,
+      "answer": {
+        "value": 6,
+        "accepted": [
+          "6",
+          "six"
+        ]
+      },
+      "solution_steps": [
+        "On cherche par quel nombre diviser 54 pour trouver 9.",
+        "La division défait la multiplication : on cherche le nombre qui, multiplié par 9, donne 54.",
+        "Dans la table de 9 : $9 \\times 6 = 54$.",
+        "Donc $54 \\div 6 = 9$ : le nombre qui manque est **6**."
+      ],
+      "hint": "Quel nombre de la table de 9 donne 54 ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : comprendre le sens de la division et utiliser le symbole « ÷ » ; l'élève comprend que la division est l'opération inverse de la multiplication."
+    },
+    {
+      "id": "EX-B039-E-04",
+      "skill_id": "B039",
+      "level": "entrainement",
+      "type": "ordre",
+      "statement": "Range ces divisions de la plus petite à la plus grande.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$16 \\div 2$"
+        },
+        {
+          "key": "b",
+          "text": "$25 \\div 5$"
+        },
+        {
+          "key": "c",
+          "text": "$12 \\div 2$"
+        }
+      ],
+      "answer": {
+        "value": "b,c,a"
+      },
+      "solution_steps": [
+        "On calcule chaque division avec les tables.",
+        "$16 \\div 2 = 8$, car $2 \\times 8 = 16$.",
+        "$25 \\div 5 = 5$, car $5 \\times 5 = 25$.",
+        "$12 \\div 2 = 6$, car $2 \\times 6 = 12$.",
+        "On range 5, 6, 8 : $25 \\div 5$, puis $12 \\div 2$, puis $16 \\div 2$ (b, c, a). L'ordre des nombres partagés, 12, 16, 25, donnerait c, a, b."
+      ],
+      "hint": "Calcule d'abord chaque division, puis compare les résultats.",
+      "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE2 : comprendre le sens de la division et utiliser le symbole « ÷ » ; l'élève comprend que la division est l'opération inverse de la multiplication."
     },
@@ -17978,6 +18317,56 @@
       ],
       "hint": "Pour chaque problème, demande-toi : fait-on des groupes égaux, ou cherche-t-on un total ?",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : comprendre le sens de la division et utiliser le symbole « ÷ » ; l'élève montre sa compréhension du sens de la division lors de la résolution de problèmes."
+    },
+    {
+      "id": "EX-B039-M-03",
+      "skill_id": "B039",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour le goûter, Sami a 2 paquets de 6 biscuits. Il les partage entre 4 amis, autant pour chacun.\n\nCombien de biscuits reçoit chaque ami ?",
+      "image": null,
+      "answer": {
+        "value": 3,
+        "unit": "biscuits",
+        "accepted": [
+          "3",
+          "3 biscuits",
+          "3 biscuit",
+          "trois",
+          "trois biscuits"
+        ]
+      },
+      "solution_steps": [
+        "D'abord, le nombre de biscuits : 2 paquets de 6, c'est $2 \\times 6 = 12$ biscuits.",
+        "Ensuite, on partage 12 biscuits entre 4 amis, en parts égales : $12 \\div 4$.",
+        "Dans la table de 4 : $4 \\times 3 = 12$.",
+        "$12 \\div 4 = 3$ : chaque ami reçoit **3** biscuits. On vérifie : $3 + 3 + 3 + 3 = 12$."
+      ],
+      "hint": "Combien de biscuits Sami a-t-il en tout ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : comprendre le sens de la division et utiliser le symbole « ÷ » ; l'élève montre sa compréhension du sens de la division lors de la résolution de problèmes."
+    },
+    {
+      "id": "EX-B039-M-04",
+      "skill_id": "B039",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Tom partage 18 bonbons entre 2 amis. Jade partage 18 bonbons entre 9 amis. Chaque fois, les parts sont égales.\n\nVrai ou faux : un ami de Jade reçoit plus de bonbons qu'un ami de Tom.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Tom : $18 \\div 2 = 9$, car $2 \\times 9 = 18$. Chaque ami de Tom reçoit 9 bonbons.",
+        "Jade : $18 \\div 9 = 2$, car $9 \\times 2 = 18$. Chaque ami de Jade reçoit 2 bonbons.",
+        "2 bonbons, c'est moins que 9 bonbons : l'affirmation est **fausse**.",
+        "Les mêmes bonbons partagés entre plus d'amis font des parts plus petites."
+      ],
+      "hint": "Calcule la part d'un ami de Tom, puis celle d'un ami de Jade.",
+      "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE2 : comprendre le sens de la division et utiliser le symbole « ÷ » ; l'élève montre sa compréhension du sens de la division lors de la résolution de problèmes."
     },
@@ -18351,6 +18740,79 @@
       "methode": "exemple_resolu"
     },
     {
+      "id": "EX-B041-D-03",
+      "skill_id": "B041",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Une planche a 128 gommettes.\n\nCombien de gommettes ont 10 planches pareilles ?",
+      "image": null,
+      "answer": {
+        "value": 1280,
+        "unit": "gommettes",
+        "accepted": [
+          "1280",
+          "1 280",
+          "1280 gommettes",
+          "1280 gommette",
+          "1 280 gommettes",
+          "1 280 gommette",
+          "mille deux cent quatre-vingts",
+          "mille deux cent quatre-vingts gommettes",
+          "mille deux cent quatre vingts",
+          "mille deux cent quatre vingts gommettes",
+          "mille-deux-cent-quatre-vingts",
+          "mille-deux-cent-quatre-vingts gommettes",
+          "mille deux cent quatre-vingt",
+          "mille deux cent quatre-vingt gommettes",
+          "mille deux cent quatre vingt",
+          "mille deux cent quatre vingt gommettes"
+        ]
+      },
+      "solution_steps": [
+        "10 planches de 128 gommettes : on calcule $128 \\times 10$.",
+        "128, c'est 1 centaine, 2 dizaines et 8 unités.",
+        "Quand on multiplie par 10, chaque unité devient une dizaine, chaque dizaine une centaine, chaque centaine un millier.",
+        "On obtient 1 millier, 2 centaines, 8 dizaines et 0 unité : $128 \\times 10 = 1\\,280$. Les 10 planches ont **1 280** gommettes.",
+        "Erreur à éviter : ajouter 10, $128 + 10 = 138$."
+      ],
+      "hint": "Que devient la centaine de 128 quand on multiplie par 10 ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : multiplier un nombre entier par 10 ou 100 ; lors d'une multiplication par 10, une unité devient une dizaine, une dizaine devient une centaine et une centaine devient un millier."
+    },
+    {
+      "id": "EX-B041-D-04",
+      "skill_id": "B041",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Lina a ces billets.\n\nCombien d'euros a-t-elle ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 308 186\" width=\"308\" height=\"186\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>7 billets de 20 euros</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"12\" y=\"12\" width=\"86\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"55.0\" y=\"41.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">20 €</text><rect x=\"108\" y=\"12\" width=\"86\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"151.0\" y=\"41.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">20 €</text><rect x=\"204\" y=\"12\" width=\"86\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"247.0\" y=\"41.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">20 €</text><rect x=\"12\" y=\"70\" width=\"86\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"55.0\" y=\"99.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">20 €</text><rect x=\"108\" y=\"70\" width=\"86\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"151.0\" y=\"99.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">20 €</text><rect x=\"204\" y=\"70\" width=\"86\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"247.0\" y=\"99.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">20 €</text><rect x=\"12\" y=\"128\" width=\"86\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"55.0\" y=\"157.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">20 €</text></svg>",
+      "answer": {
+        "value": 140,
+        "unit": "€",
+        "accepted": [
+          "140",
+          "140 €",
+          "140 euros",
+          "cent quarante",
+          "cent quarante €",
+          "cent-quarante",
+          "cent-quarante €",
+          "140 euro"
+        ]
+      },
+      "solution_steps": [
+        "Il y a 7 billets de 20 € : on calcule $7 \\times 20$.",
+        "20, c'est 2 dizaines. 7 fois 2 dizaines, c'est 14 dizaines, car $7 \\times 2 = 14$.",
+        "14 dizaines, c'est 140.",
+        "$7 \\times 20 = 140$ : Lina a **140 €**. Erreur à éviter : répondre 14, en oubliant que ce sont des dizaines."
+      ],
+      "hint": "Combien de dizaines d'euros vaut un billet de 20 € ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : multiplier un nombre inférieur à 10 par un nombre entier de dizaines, en décomposant le nombre de dizaines puis en appliquant la multiplication par 10."
+    },
+    {
       "id": "EX-B041-E-01",
       "skill_id": "B041",
       "level": "entrainement",
@@ -18406,6 +18868,66 @@
       ],
       "hint": "Une dizaine multipliée par 100, que devient-elle ?",
       "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : multiplier un nombre entier par 10 ou 100 ; lors d'une multiplication par 10, une unité devient une dizaine, une dizaine devient une centaine et une centaine devient un millier."
+    },
+    {
+      "id": "EX-B041-E-03",
+      "skill_id": "B041",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Quel nombre manque dans la case ?\n\n$3 \\times \\square = 180$",
+      "image": null,
+      "answer": {
+        "value": 60,
+        "accepted": [
+          "60",
+          "soixante"
+        ]
+      },
+      "solution_steps": [
+        "180, c'est 18 dizaines.",
+        "On cherche combien de dizaines il faut prendre 3 fois pour avoir 18 dizaines. Dans la table de 3 : $3 \\times 6 = 18$.",
+        "3 fois 6 dizaines, c'est 18 dizaines : $3 \\times 60 = 180$.",
+        "Le nombre qui manque est **60**. Erreur à éviter : répondre 6, car $3 \\times 6$ ne fait que 18, et non 180."
+      ],
+      "hint": "180, c'est combien de dizaines ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : multiplier un nombre inférieur à 10 par un nombre entier de dizaines, en décomposant le nombre de dizaines puis en appliquant la multiplication par 10."
+    },
+    {
+      "id": "EX-B041-E-04",
+      "skill_id": "B041",
+      "level": "entrainement",
+      "type": "ordre",
+      "statement": "Range ces calculs selon leur résultat, du plus petit au plus grand.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$37 \\times 10$"
+        },
+        {
+          "key": "b",
+          "text": "$2 \\times 60$"
+        },
+        {
+          "key": "c",
+          "text": "$5 \\times 100$"
+        }
+      ],
+      "answer": {
+        "value": "b,a,c"
+      },
+      "solution_steps": [
+        "$37 \\times 10$ : les 7 unités deviennent 7 dizaines, les 3 dizaines 3 centaines. On obtient 370.",
+        "$2 \\times 60$ : 2 fois 6 dizaines, c'est 12 dizaines, car $2 \\times 6 = 12$. On obtient 120.",
+        "$5 \\times 100$ : 5 unités deviennent 5 centaines. On obtient 500.",
+        "On range 120, 370, 500 : $2 \\times 60$, puis $37 \\times 10$, puis $5 \\times 100$ (b, a, c). Ranger les calculs par leur premier nombre (2, 5, 37) ne donne pas l'ordre des résultats."
+      ],
+      "hint": "Calcule chaque résultat en pensant aux unités, dizaines et centaines.",
+      "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE2 : multiplier un nombre entier par 10 ou 100 ; lors d'une multiplication par 10, une unité devient une dizaine, une dizaine devient une centaine et une centaine devient un millier."
     },
@@ -18467,6 +18989,75 @@
       "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE2 : multiplier un nombre inférieur à 10 par un nombre entier de dizaines, en décomposant le nombre de dizaines puis en appliquant la multiplication par 10."
+    },
+    {
+      "id": "EX-B041-M-03",
+      "skill_id": "B041",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Sami fait 50 sauts à la corde à chaque récréation. Il a 3 récréations par jour.\n\nCombien de sauts fait-il en 3 jours ?",
+      "image": null,
+      "answer": {
+        "value": 450,
+        "unit": "sauts",
+        "accepted": [
+          "450",
+          "450 sauts",
+          "450 saut",
+          "quatre cent cinquante",
+          "quatre cent cinquante sauts",
+          "quatre-cent-cinquante",
+          "quatre-cent-cinquante sauts"
+        ]
+      },
+      "solution_steps": [
+        "D'abord, le nombre de récréations : 3 par jour pendant 3 jours, $3 \\times 3 = 9$ récréations.",
+        "Ensuite, 9 récréations de 50 sauts : $9 \\times 50$.",
+        "50, c'est 5 dizaines. 9 fois 5 dizaines, c'est 45 dizaines, car $9 \\times 5 = 45$.",
+        "45 dizaines, c'est 450 : Sami fait **450** sauts. Erreur à éviter : ne compter qu'une récréation par jour."
+      ],
+      "hint": "Compte d'abord les récréations des 3 jours.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : multiplier un nombre inférieur à 10 par un nombre entier de dizaines, en décomposant le nombre de dizaines puis en appliquant la multiplication par 10."
+    },
+    {
+      "id": "EX-B041-M-04",
+      "skill_id": "B041",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Un seul de ces calculs ne donne **pas** 2 100.\n\nLequel ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$3 \\times 70$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$21 \\times 100$",
+          "misconception": "L'élève croit que multiplier par 100 fait gagner un seul rang : il trouve 210 et pense que ce calcul est l'intrus."
+        },
+        {
+          "key": "c",
+          "text": "$210 \\times 10$",
+          "misconception": "L'élève multiplie 21 par 10 en oubliant le 0 de 210 : il trouve 210 et pense que ce calcul est l'intrus."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "$21 \\times 100$ : chaque unité devient une centaine, chaque dizaine un millier. On obtient 2 100.",
+        "$210 \\times 10$ : chaque unité devient une dizaine, chaque dizaine une centaine, chaque centaine un millier. On obtient 2 100.",
+        "$3 \\times 70$ : 3 fois 7 dizaines, c'est 21 dizaines, car $3 \\times 7 = 21$. On obtient 210, et non 2 100.",
+        "Le calcul qui ne donne pas 2 100 est $3 \\times 70$ : la bonne réponse est a."
+      ],
+      "hint": "Calcule chaque produit en unités de numération.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2 : multiplier un nombre entier par 10 ou 100 ; lors d'une multiplication par 10, une unité devient une dizaine, une dizaine devient une centaine et une centaine devient un millier."
     },
     {
       "id": "EX-B042-D-01",
@@ -18868,6 +19459,65 @@
       "methode": "mots"
     },
     {
+      "id": "EX-B043-D-03",
+      "skill_id": "B043",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Le schéma montre les cartes d'Adam et de Lise.\n\nQuelle phrase est juste ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 112\" width=\"360\" height=\"112\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Schéma en barres : la barre d'Adam a 1 morceau de 3, celle de Lise 5 morceaux de 3</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"57.2\" y=\"14.0\" width=\"57.8\" height=\"36\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"86.1\" y=\"37.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><text x=\"14.0\" y=\"37.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">Adam</text><rect x=\"57.2\" y=\"62.0\" width=\"57.8\" height=\"36\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"86.1\" y=\"85.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><rect x=\"115.0\" y=\"62.0\" width=\"57.8\" height=\"36\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"143.9\" y=\"85.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><rect x=\"172.7\" y=\"62.0\" width=\"57.8\" height=\"36\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"201.6\" y=\"85.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><rect x=\"230.5\" y=\"62.0\" width=\"57.8\" height=\"36\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"259.4\" y=\"85.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><rect x=\"288.2\" y=\"62.0\" width=\"57.8\" height=\"36\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"317.1\" y=\"85.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><text x=\"14.0\" y=\"85.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">Lise</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Lise a 5 cartes de plus qu'Adam.",
+          "misconception": "L'élève compte les 5 morceaux de Lise et lit « 5 de plus ». Or chaque morceau vaut 3 cartes : Lise en a 15, bien plus que $3 + 5 = 8$."
+        },
+        {
+          "key": "b",
+          "text": "Lise a 5 fois plus de cartes qu'Adam.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Adam a 5 fois plus de cartes que Lise.",
+          "misconception": "L'élève reconnaît « 5 fois plus » mais se trompe de personne : c'est la barre de Lise qui est la plus longue."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Adam a 1 morceau de 3 cartes. Lise a 5 morceaux pareils.",
+        "La barre de Lise, c'est 5 fois la barre d'Adam : Lise a 5 fois plus de cartes qu'Adam.",
+        "On le vérifie : Adam a 3 cartes et Lise en a $3 \\times 5 = 15$.",
+        "« 5 cartes de plus » donnerait $3 + 5 = 8$ cartes, et non 15. La bonne réponse est b."
+      ],
+      "hint": "Combien de barres d'Adam font celle de Lise ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
+    },
+    {
+      "id": "EX-B043-D-04",
+      "skill_id": "B043",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Sami a 5 livres. Jade en a 25.\n\nVrai ou faux : Jade a 5 fois plus de livres que Sami.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "« 5 fois plus que Sami », c'est 5 fois les livres de Sami : $5 \\times 5$.",
+        "$5 \\times 5 = 25$, exactement les livres de Jade.",
+        "L'affirmation est **vraie** : Jade a 5 fois plus de livres que Sami.",
+        "Attention : « 5 livres de plus que Sami » ne ferait que 10 livres, car $5 + 5 = 10$."
+      ],
+      "hint": "Combien font 5 fois les livres de Sami ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
+    },
+    {
       "id": "EX-B043-E-01",
       "skill_id": "B043",
       "level": "entrainement",
@@ -18913,6 +19563,72 @@
       ],
       "hint": "Dans la table de 4, quel nombre donne 36 ?",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
+    },
+    {
+      "id": "EX-B043-E-03",
+      "skill_id": "B043",
+      "level": "entrainement",
+      "type": "ordre",
+      "statement": "La tour de Léa a 15 cubes. Celle de Tom est 5 fois moins haute. Celle de Mia a 4 cubes de plus que celle de Léa.\n\nRange les tours de la plus basse à la plus haute.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "la tour de Léa"
+        },
+        {
+          "key": "b",
+          "text": "la tour de Mia"
+        },
+        {
+          "key": "c",
+          "text": "la tour de Tom"
+        }
+      ],
+      "answer": {
+        "value": "c,a,b"
+      },
+      "solution_steps": [
+        "La tour de Tom est 5 fois moins haute que celle de Léa : $15 \\div 5 = 3$, car $5 \\times 3 = 15$. Elle a 3 cubes.",
+        "La tour de Mia a 4 cubes de plus que celle de Léa : $15 + 4 = 19$. Elle a 19 cubes.",
+        "On range 3, 15, 19 : la tour de Tom, celle de Léa, puis celle de Mia (c, a, b).",
+        "Erreur à éviter : ranger les nombres écrits, 4, 5 et 15. « 5 fois moins » ne veut pas dire 5 cubes : la tour de Tom a 3 cubes."
+      ],
+      "hint": "« 5 fois moins » : multiplie-t-on ou divise-t-on ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
+    },
+    {
+      "id": "EX-B043-E-04",
+      "skill_id": "B043",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Lina a 35 coquillages et Léon en a 5.\n\nLina a combien de fois plus de coquillages que Léon ?",
+      "image": null,
+      "answer": {
+        "value": 7,
+        "accepted": [
+          "7",
+          "sept",
+          "7 fois",
+          "sept fois",
+          "7 fois plus",
+          "sept fois plus",
+          "7 fois plus de coquillages",
+          "sept fois plus de coquillages"
+        ]
+      },
+      "solution_steps": [
+        "On cherche combien de fois les coquillages de Léon il faut pour faire ceux de Lina : $5 \\times \\square = 35$.",
+        "Dans la table de 5 : $5 \\times 7 = 35$.",
+        "C'est aussi $35 \\div 5 = 7$.",
+        "Lina a **7** fois plus de coquillages que Léon. Erreur à éviter : répondre 5, les coquillages de Léon. On cherche combien de fois 5 coquillages il faut pour faire 35 coquillages."
+      ],
+      "hint": "Combien de fois faut-il prendre 5 coquillages pour arriver à 35 ?",
+      "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
     },
@@ -18977,6 +19693,64 @@
       ],
       "hint": "Lequel des deux objets coûte le plus cher ?",
       "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
+    },
+    {
+      "id": "EX-B043-M-03",
+      "skill_id": "B043",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "À la récréation, Noé a 4 autocollants. Lou en a 3 fois plus que lui.\n\nQuel est le nombre total de leurs autocollants ?",
+      "image": null,
+      "answer": {
+        "value": 16,
+        "unit": "autocollants",
+        "accepted": [
+          "16",
+          "16 autocollants",
+          "16 autocollant",
+          "seize",
+          "seize autocollants"
+        ]
+      },
+      "solution_steps": [
+        "Lou a 3 fois plus d'autocollants que Noé : $4 \\times 3 = 12$.",
+        "À eux deux : les 12 de Lou et les 4 de Noé, $12 + 4 = 16$.",
+        "Ils ont **16** autocollants à eux deux.",
+        "Erreurs à éviter : répondre 12, les autocollants de Lou seule ; ou lire « 3 de plus » et donner $4 + 3 = 7$ autocollants à Lou."
+      ],
+      "hint": "Combien d'autocollants a Lou ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
+    },
+    {
+      "id": "EX-B043-M-04",
+      "skill_id": "B043",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "À la sortie en forêt, Rayan ramasse 4 glands. Adèle en ramasse 5 fois plus et les range dans 2 sacs, autant dans chacun.\n\nCombien de glands y a-t-il dans un sac ?",
+      "image": null,
+      "answer": {
+        "value": 10,
+        "unit": "glands",
+        "accepted": [
+          "10",
+          "10 glands",
+          "10 gland",
+          "dix",
+          "dix glands"
+        ]
+      },
+      "solution_steps": [
+        "Adèle ramasse 5 fois plus de glands que Rayan : $4 \\times 5 = 20$ glands.",
+        "Elle partage ses 20 glands entre 2 sacs, autant dans chacun : $20 \\div 2 = 10$, car $2 \\times 10 = 20$.",
+        "Il y a **10** glands dans un sac.",
+        "Erreurs à éviter : répondre 20, tous les glands d'Adèle ; ou lire « 5 de plus » et compter $4 + 5 = 9$ glands pour Adèle."
+      ],
+      "hint": "Cherche d'abord combien de glands ramasse Adèle.",
+      "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
     },
@@ -56442,6 +57216,65 @@
       "methode": "concret"
     },
     {
+      "id": "EX-G011-D-03",
+      "skill_id": "G011",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Cet assemblage n'est pas un patron de cube.\n\nPourquoi ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 214 188\" width=\"214\" height=\"188\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Un assemblage de six faces : cinq carrés et un rectangle</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"68.0,42.0 94.0,42.0 94.0,68.0 68.0,68.0\" fill=\"#bfdbfe\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"68.0,68.0 94.0,68.0 94.0,94.0 68.0,94.0\" fill=\"#bfdbfe\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"68.0,94.0 94.0,94.0 94.0,120.0 68.0,120.0\" fill=\"#bfdbfe\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"68.0,120.0 94.0,120.0 94.0,146.0 68.0,146.0\" fill=\"#bfdbfe\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"42.0,68.0 68.0,68.0 68.0,94.0 42.0,94.0\" fill=\"#bfdbfe\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"94.0,68.0 146.0,68.0 146.0,94.0 94.0,94.0\" fill=\"#bfdbfe\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Une face n'est pas un carré.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Il n'a pas 6 faces.",
+          "misconception": "L'élève compte mal : il croit que le rectangle compte pour deux faces, ou il oublie une face. L'assemblage a bien 6 faces."
+        },
+        {
+          "key": "c",
+          "text": "Deux faces se superposent au pliage.",
+          "misconception": "L'élève répète la raison habituelle sans regarder la figure : les faces sont placées comme celles d'un patron, le problème est la forme du rectangle."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On compte les faces : il y en a 6, comme sur un cube.",
+        "On regarde leur nature : cinq sont des carrés pareils, mais celle de droite est un rectangle, plus long que large.",
+        "Les faces d'un cube sont des carrés tous de même taille : ce rectangle ne peut pas en être une.",
+        "La position des faces, une colonne de 4 avec une face de chaque côté, conviendrait. La bonne réponse est a."
+      ],
+      "hint": "Compte les faces, puis regarde leur forme.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, Les solides : « L'élève sait dire si un assemblage de polygones est ou non un patron d'un cube en argumentant sur le nombre de faces, la nature des faces et la position des faces les unes par rapport aux autres. »"
+    },
+    {
+      "id": "EX-G011-D-04",
+      "skill_id": "G011",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Malo veut fabriquer un cube avec ces 6 carrés collés.\n\nVrai ou faux : c'est un patron de cube.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 188 162\" width=\"188\" height=\"162\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Six carrés collés en escalier ; le dernier, à droite, est deux fois plus petit</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"42.0,42.0 68.0,42.0 68.0,68.0 42.0,68.0\" fill=\"#bfdbfe\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"42.0,68.0 68.0,68.0 68.0,94.0 42.0,94.0\" fill=\"#bfdbfe\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"68.0,68.0 94.0,68.0 94.0,94.0 68.0,94.0\" fill=\"#bfdbfe\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"94.0,68.0 120.0,68.0 120.0,94.0 94.0,94.0\" fill=\"#bfdbfe\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"94.0,94.0 120.0,94.0 120.0,120.0 94.0,120.0\" fill=\"#bfdbfe\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"120.0,94.0 133.0,94.0 133.0,107.0 120.0,107.0\" fill=\"#bfdbfe\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>",
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "L'assemblage a 6 carrés, comme les 6 faces d'un cube, et leurs places conviendraient : avec un carré de la bonne taille au bout, il se plierait en cube.",
+        "Mais le carré tout à droite est plus petit que les autres : son côté n'est que la moitié du leur.",
+        "Les faces d'un cube sont des carrés tous de même taille : ce petit carré ne peut pas faire une face. C'est **faux**.",
+        "Erreur à éviter : compter les carrés sans regarder leur taille."
+      ],
+      "hint": "Compte les carrés, puis compare leurs tailles et leurs places.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, Les solides : « L'élève sait dire si un assemblage de polygones est ou non un patron d'un cube en argumentant sur le nombre de faces, la nature des faces et la position des faces les unes par rapport aux autres. »"
+    },
+    {
       "id": "EX-G011-E-01",
       "skill_id": "G011",
       "level": "entrainement",
@@ -56511,6 +57344,59 @@
       "methode": "concret"
     },
     {
+      "id": "EX-G011-E-03",
+      "skill_id": "G011",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "On plie ce patron pour fabriquer un cube.\n\nVrai ou faux : les carrés 5 et 4 se touchent par un côté.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 138\" width=\"160\" height=\"138\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Quadrillage avec un patron de cube aux carrés numérotés</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"36\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"14.0\" x2=\"146.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"146.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"146.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"146.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"80.0\" x2=\"146.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"102.0\" x2=\"146.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"124.0\" x2=\"146.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"47.0\" y=\"74.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><text x=\"69.0\" y=\"74.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><text x=\"91.0\" y=\"74.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><text x=\"113.0\" y=\"74.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">4</text><text x=\"47.0\" y=\"52.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">5</text><text x=\"91.0\" y=\"96.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">6</text></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "La rangée des carrés 1, 2, 3 et 4 se replie pour faire le tour du cube : le carré 4 vient contre le carré 1.",
+        "Le carré 5, accroché en haut du carré 1, ferme un bout du tour : il touche les quatre carrés de la rangée.",
+        "Il touche donc aussi le carré 4, même s'ils sont loin l'un de l'autre sur le dessin : c'est **vrai**.",
+        "Le seul carré que le carré 5 ne touche pas est le carré 6 : il ferme l'autre bout, en face."
+      ],
+      "hint": "Plie dans ta tête la rangée de 4 carrés. Où va le carré 5 ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, Les solides : « Construire un cube à partir d'un patron. »"
+    },
+    {
+      "id": "EX-G011-E-04",
+      "skill_id": "G011",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Avec un sixième carré, ces 5 carrés feront un patron de cube.\n\nSur combien des cases lettrées ce carré peut-il aller ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 182 138\" width=\"182\" height=\"138\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Quadrillage avec un assemblage de 5 carrés et des cases marquées de lettres</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"58\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"14.0\" x2=\"146.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"14.0\" x2=\"168.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"168.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"168.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"168.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"80.0\" x2=\"168.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"102.0\" x2=\"168.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"124.0\" x2=\"168.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"47.0\" y=\"52.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><text x=\"91.0\" y=\"52.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><text x=\"47.0\" y=\"74.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">C</text><text x=\"135.0\" y=\"74.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">D</text><text x=\"91.0\" y=\"96.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><text x=\"135.0\" y=\"96.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">F</text><text x=\"113.0\" y=\"52.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">G</text></svg>",
+      "answer": {
+        "value": 4,
+        "unit": "cases",
+        "accepted": [
+          "4",
+          "4 cases",
+          "4 case",
+          "quatre",
+          "quatre cases",
+          "A, C, D et F",
+          "A C D F"
+        ]
+      },
+      "solution_steps": [
+        "La rangée de 3 carrés fait trois faces à la suite ; le carré du haut et le carré du bas ferment deux côtés opposés.",
+        "Avec A ou C, à gauche, et avec D ou F, à droite, le nouveau carré ferme une face libre : on a un patron.",
+        "Avec B ou G, au-dessus de la rangée, le nouveau carré vient sur la même face que le carré du haut : deux carrés se superposent.",
+        "Avec E, sous la rangée, il vient sur la même face que le carré du bas.",
+        "On peut le placer sur **4** cases : A, C, D et F."
+      ],
+      "hint": "Pour chaque case, demande-toi quelle face du cube elle fermerait.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, Les solides : « L'élève sait dire si un assemblage de polygones est ou non un patron d'un cube en argumentant sur le nombre de faces, la nature des faces et la position des faces les unes par rapport aux autres. »"
+    },
+    {
       "id": "EX-G011-M-01",
       "skill_id": "G011",
       "level": "maitrise",
@@ -56577,6 +57463,70 @@
       "methode": "concret"
     },
     {
+      "id": "EX-G011-M-03",
+      "skill_id": "G011",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Yanis veut une boîte en forme de cube, sans couvercle. Il découpe cet assemblage de 5 carrés.\n\nVrai ou faux : il se plie en boîte sans que deux carrés se superposent.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 138 138\" width=\"138\" height=\"138\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Quadrillage avec un assemblage de 5 carrés</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"36\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"36\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"124.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"124.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"124.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"80.0\" x2=\"124.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"102.0\" x2=\"124.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"124.0\" x2=\"124.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/></svg>",
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Une boîte sans couvercle a 5 faces : le fond et 4 côtés. Il y a bien 5 carrés.",
+        "Le carré du coin, en bas à gauche, fait le fond. Le carré posé sur lui dans la colonne et le carré à sa droite se relèvent : deux côtés.",
+        "Le carré tout en haut se rabat par-dessus : il ferme le haut de la boîte.",
+        "Le carré tout à droite se rabat aussi par-dessus : il vient sur le précédent. Deux carrés se superposent, et deux côtés restent ouverts : c'est **faux**."
+      ],
+      "hint": "Choisis le fond de la boîte, puis relève les carrés un par un.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, Les solides : « L'élève sait dire si un assemblage de polygones est ou non un patron d'un cube en argumentant sur le nombre de faces, la nature des faces et la position des faces les unes par rapport aux autres. »"
+    },
+    {
+      "id": "EX-G011-M-04",
+      "skill_id": "G011",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Chloé a collé ces 7 carrés. Elle veut en enlever un seul pour avoir un patron de cube.\n\nQuel carré doit-elle enlever ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 182 116\" width=\"182\" height=\"116\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Quadrillage avec un assemblage de 7 carrés numérotés de 1 à 7 : 1, 2, 3 sur une rangée, 4, 5, 6, 7 sur la rangée du dessous, décalée d'une case</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"58\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"58\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"124\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"146\" y=\"80\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"14.0\" x2=\"146.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"14.0\" x2=\"168.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"168.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"168.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"168.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"80.0\" x2=\"168.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"102.0\" x2=\"168.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"69.0\" y=\"74.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><text x=\"91.0\" y=\"74.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><text x=\"113.0\" y=\"74.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><text x=\"91.0\" y=\"96.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">4</text><text x=\"113.0\" y=\"96.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">5</text><text x=\"135.0\" y=\"96.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">6</text><text x=\"157.0\" y=\"96.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">7</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le carré 1",
+          "misconception": "L'élève enlève un carré du bout. Mais les carrés 2, 3, 4 et 5 forment encore un grand carré : quatre carrés autour d'un même coin, et un coin de cube ne touche que 3 faces. Au pliage, deux carrés se superposent."
+        },
+        {
+          "key": "b",
+          "text": "Le carré 3",
+          "misconception": "L'élève casse bien le grand carré. Mais la rangée 4, 5, 6, 7 fait le tour du cube, le carré 2 ferme un bout, et le carré 1, accroché au carré 2, vient sur le carré 7 : deux carrés se superposent et l'autre bout reste ouvert."
+        },
+        {
+          "key": "c",
+          "text": "Le carré 7",
+          "misconception": "L'élève enlève le carré le plus loin. Mais les carrés 2, 3, 4 et 5 forment encore un grand carré, et au pliage deux d'entre eux se superposent."
+        },
+        {
+          "key": "d",
+          "text": "Le carré 4",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Un patron de cube a 6 carrés : il faut en enlever un, et que les 6 qui restent se plient sans se superposer.",
+        "Les carrés 2, 3, 4 et 5 forment un grand carré : ils se touchent par un même coin, alors qu'un coin de cube ne touche que 3 faces. Il faut enlever l'un d'eux : enlever le carré 1 ou le carré 7 ne suffit pas.",
+        "Sans le carré 3, la rangée 4, 5, 6, 7 fait le tour du cube et le carré 2 ferme un bout. Le carré 1, accroché au carré 2, se rabat sur le carré 7 : deux carrés se superposent.",
+        "Sans le carré 4, il reste deux rangées de 3 en escalier, 1, 2, 3 et 5, 6, 7 : chaque carré ferme une face différente, c'est un patron. Chloé doit enlever **le carré 4** : la bonne réponse est d."
+      ],
+      "hint": "Pour chaque carré proposé, imagine l'assemblage sans lui, puis plie-le dans ta tête.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, Les solides : « Construire un cube à partir d'un patron. »"
+    },
+    {
       "id": "EX-G012-D-01",
       "skill_id": "G012",
       "level": "decouverte",
@@ -56623,6 +57573,77 @@
       "estimated_duration_s": 40,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE2, La géométrie plane : « L'élève sait dire qu'un quadrilatère est un polygone ayant quatre côtés et quatre sommets. »"
+    },
+    {
+      "id": "EX-G012-D-03",
+      "skill_id": "G012",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Observe les codages de l'hexagone ABCDEF.\n\nCombien de côtés ont la même longueur que AB, sans compter AB ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 214\" width=\"240\" height=\"214\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Un hexagone ABCDEF et des codages de longueur</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"68.0,42.0 146.0,42.0 172.0,94.0 146.0,146.0 68.0,146.0 42.0,94.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"109.0\" y1=\"36.0\" x2=\"105.0\" y2=\"48.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"152.0\" x2=\"109.0\" y2=\"140.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"164.1\" y1=\"64.9\" x2=\"151.6\" y2=\"66.7\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"166.4\" y1=\"69.3\" x2=\"153.9\" y2=\"71.1\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"164.6\" y1=\"122.2\" x2=\"155.6\" y2=\"113.3\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"162.4\" y1=\"126.7\" x2=\"153.4\" y2=\"117.8\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"49.9\" y1=\"123.1\" x2=\"62.4\" y2=\"121.3\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"47.6\" y1=\"118.7\" x2=\"60.1\" y2=\"116.9\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"49.4\" y1=\"65.8\" x2=\"58.4\" y2=\"74.7\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"51.6\" y1=\"61.3\" x2=\"60.6\" y2=\"70.2\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"38.0\" x2=\"72.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"46.0\" x2=\"72.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"59.6\" y=\"35.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><line x1=\"142.0\" y1=\"38.0\" x2=\"150.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"46.0\" x2=\"150.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"154.4\" y=\"35.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"168.0\" y1=\"90.0\" x2=\"176.0\" y2=\"98.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"98.0\" x2=\"176.0\" y2=\"90.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"186.0\" y=\"99.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">C</text><line x1=\"142.0\" y1=\"142.0\" x2=\"150.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"150.0\" x2=\"150.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"154.4\" y=\"162.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">D</text><line x1=\"64.0\" y1=\"142.0\" x2=\"72.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"150.0\" x2=\"72.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"59.6\" y=\"162.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><line x1=\"38.0\" y1=\"90.0\" x2=\"46.0\" y2=\"98.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"38.0\" y1=\"98.0\" x2=\"46.0\" y2=\"90.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"99.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">F</text></svg>",
+      "answer": {
+        "value": 1,
+        "unit": "côtés",
+        "accepted": [
+          "1",
+          "1 côtés",
+          "1 côté",
+          "un",
+          "un côtés",
+          "un côté",
+          "un seul",
+          "DE",
+          "le côté DE"
+        ]
+      },
+      "solution_steps": [
+        "Des côtés qui portent le même codage ont la même longueur.",
+        "AB porte un petit trait. Le seul autre côté qui porte un petit trait est DE.",
+        "BC, CD, EF et FA portent deux petits traits : ils ont une autre longueur.",
+        "**1** seul côté, DE, a la même longueur que AB."
+      ],
+      "hint": "Cherche les côtés qui portent le même petit trait que AB.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, La géométrie plane : « L'élève sait dire qu'un losange a quatre sommets et quatre côtés de même longueur. »"
+    },
+    {
+      "id": "EX-G012-D-04",
+      "skill_id": "G012",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Laquelle de ces trois figures est un polygone ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 188\" width=\"344\" height=\"188\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Trois figures numérotées : 1, fermée avec un bord courbe ; 2, trois segments qui ne se referment pas ; 3, une figure fermée de cinq segments</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"42.0\" y1=\"42.0\" x2=\"42.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><path d=\"M42.0,146.0 A52.0,52.0 0 0 0 42.0,42.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"133.0\" y1=\"133.0\" x2=\"146.0\" y2=\"55.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"55.0\" x2=\"211.0\" y2=\"42.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"211.0\" y1=\"42.0\" x2=\"198.0\" y2=\"133.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><polygon points=\"250.0,42.0 302.0,55.0 315.0,120.0 263.0,146.0 237.0,94.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"65.4\" y=\"99.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><text x=\"172.0\" y=\"99.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><text x=\"276.0\" y=\"99.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text></svg>",
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Un polygone est une figure fermée dont tous les bords sont des segments : ce sont ses côtés.",
+        "La figure 1 est fermée, mais un de ses bords est courbe, comme un morceau de cercle : ce n'est pas un polygone.",
+        "La figure 2 est faite de segments, mais elle n'est pas fermée : en suivant ses bords, on ne revient pas au point de départ.",
+        "La figure 3 est fermée et faite de 5 segments : c'est **un polygone**, un pentagone. La bonne réponse est c."
+      ],
+      "hint": "Suis le bord de chaque figure avec ton doigt : reviens-tu au départ ? Les bords sont-ils droits ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, La géométrie plane : « polygone, triangle, quadrilatère, pentagone et hexagone »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La figure 1",
+          "misconception": "L'élève voit une figure fermée. Mais un de ses bords est courbe : les côtés d'un polygone sont tous des segments."
+        },
+        {
+          "key": "b",
+          "text": "La figure 2",
+          "misconception": "L'élève voit des segments. Mais la figure n'est pas fermée : en suivant ses bords, on ne revient pas au point de départ."
+        },
+        {
+          "key": "c",
+          "text": "La figure 3",
+          "misconception": null
+        }
+      ]
     },
     {
       "id": "EX-G012-E-01",
@@ -56682,6 +57703,69 @@
       "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE2, La géométrie plane : « L'élève sait dire qu'un quadrilatère n'est pas d'une nature donnée en s'appuyant sur l'une des propriétés de ce quadrilatère. »"
+    },
+    {
+      "id": "EX-G012-E-03",
+      "skill_id": "G012",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Combien de segments bleus sont des diagonales ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 214\" width=\"344\" height=\"214\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Deux quadrilatères et des segments bleus</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"42.0,42.0 146.0,42.0 146.0,172.0 42.0,120.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"198.0,42.0 302.0,42.0 302.0,172.0 198.0,94.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"42.0\" y1=\"42.0\" x2=\"146.0\" y2=\"172.0\" stroke=\"#2563eb\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"42.0\" x2=\"42.0\" y2=\"120.0\" stroke=\"#2563eb\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"42.0\" y1=\"120.0\" x2=\"146.0\" y2=\"107.0\" stroke=\"#2563eb\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"198.0\" y1=\"42.0\" x2=\"302.0\" y2=\"172.0\" stroke=\"#2563eb\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"302.0\" y1=\"42.0\" x2=\"198.0\" y2=\"94.0\" stroke=\"#2563eb\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"250.0\" y1=\"42.0\" x2=\"250.0\" y2=\"133.0\" stroke=\"#2563eb\" stroke-width=\"2.0\" stroke-linecap=\"round\"/></svg>",
+      "answer": {
+        "value": 4,
+        "unit": "segments",
+        "accepted": [
+          "4",
+          "4 segments",
+          "4 segment",
+          "quatre",
+          "quatre segments",
+          "4 diagonales",
+          "4 diagonale",
+          "quatre diagonales"
+        ]
+      },
+      "solution_steps": [
+        "Une diagonale relie deux sommets d'un quadrilatère qui ne se suivent pas.",
+        "Dans le quadrilatère de gauche, deux segments bleus relient des sommets opposés : ce sont ses deux diagonales. Le troisième part d'un sommet mais finit au milieu d'un côté : ce n'en est pas une.",
+        "Dans le quadrilatère de droite, deux segments bleus relient des sommets opposés : ce sont ses diagonales. Le segment qui va d'un côté à l'autre n'a aucun bout sur un sommet.",
+        "En tout, 2 et encore 2 : **4** diagonales."
+      ],
+      "hint": "Regarde les deux bouts de chaque segment : sont-ils des sommets qui ne se suivent pas ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, La géométrie plane : « diagonale (pour un quadrilatère), longueur du rectangle, largeur du rectangle »"
+    },
+    {
+      "id": "EX-G012-E-04",
+      "skill_id": "G012",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Lis les longueurs écrites et les codages du quadrilatère EFGH.\n\nCombien de centimètres mesure le côté GH ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 292 188\" width=\"292\" height=\"188\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Un quadrilatère EFGH codé, avec deux longueurs écrites</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"42.0,42.0 172.0,42.0 224.0,120.0 94.0,120.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"109.0\" y1=\"36.0\" x2=\"105.0\" y2=\"48.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"157.0\" y1=\"126.0\" x2=\"161.0\" y2=\"114.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"202.7\" y1=\"77.3\" x2=\"190.5\" y2=\"80.6\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"205.5\" y1=\"81.4\" x2=\"193.3\" y2=\"84.7\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"63.3\" y1=\"84.7\" x2=\"75.5\" y2=\"81.4\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"60.5\" y1=\"80.6\" x2=\"72.7\" y2=\"77.3\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"107.0\" y=\"34.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">6 cm</text><text x=\"204.7\" y=\"81.6\" font-size=\"13\" text-anchor=\"start\" fill=\"#334155\">4 cm</text><line x1=\"38.0\" y1=\"38.0\" x2=\"46.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"38.0\" y1=\"46.0\" x2=\"46.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"32.2\" y=\"37.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><line x1=\"168.0\" y1=\"38.0\" x2=\"176.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"46.0\" x2=\"176.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"181.8\" y=\"37.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">F</text><line x1=\"220.0\" y1=\"116.0\" x2=\"228.0\" y2=\"124.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"220.0\" y1=\"124.0\" x2=\"228.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"233.8\" y=\"134.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">G</text><line x1=\"90.0\" y1=\"116.0\" x2=\"98.0\" y2=\"124.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"90.0\" y1=\"124.0\" x2=\"98.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"84.2\" y=\"134.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">H</text></svg>",
+      "answer": {
+        "value": 6,
+        "unit": "cm",
+        "accepted": [
+          "6",
+          "6 cm",
+          "6 centimètres",
+          "six",
+          "six cm",
+          "six centimètres",
+          "6 centimètre"
+        ]
+      },
+      "solution_steps": [
+        "Des côtés qui portent le même codage ont la même longueur.",
+        "GH porte un petit trait, comme EF. FG et HE portent deux petits traits : ils ont une autre longueur.",
+        "Le côté GH mesure donc autant que EF : **6 cm**.",
+        "Erreur à éviter : répondre 4 cm, la longueur de FG, qui ne porte pas le même codage. La figure n'est pas en vraie grandeur : on lit le codage, on ne mesure pas."
+      ],
+      "hint": "Cherche le côté qui porte le même codage que GH.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, La géométrie plane : « L'élève sait dire qu'un losange a quatre sommets et quatre côtés de même longueur. »"
     },
     {
       "id": "EX-G012-M-01",
@@ -56746,6 +57830,73 @@
       "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE2, La géométrie plane : « diagonale (pour un quadrilatère), longueur du rectangle, largeur du rectangle »"
+    },
+    {
+      "id": "EX-G012-M-03",
+      "skill_id": "G012",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Ces 2 cerfs-volants sont ceux de Tom. Sur chacun, il colle une baguette sur chaque côté et une sur chaque diagonale.\n\nCombien de baguettes lui faut-il ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 266\" width=\"344\" height=\"266\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Deux cerfs-volants : un losange KLMN, ses quatre côtés codés de même longueur, et un triangle PQR</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"120.0,42.0 198.0,146.0 120.0,250.0 42.0,146.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"165.0\" y1=\"92.0\" x2=\"153.0\" y2=\"96.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"162.6\" y1=\"203.2\" x2=\"155.4\" y2=\"192.8\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"75.0\" y1=\"200.0\" x2=\"87.0\" y2=\"196.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"77.4\" y1=\"88.8\" x2=\"84.6\" y2=\"99.2\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"276.0,42.0 302.0,172.0 224.0,237.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"116.0\" y1=\"38.0\" x2=\"124.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"116.0\" y1=\"46.0\" x2=\"124.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"112.8\" y=\"35.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">K</text><line x1=\"194.0\" y1=\"142.0\" x2=\"202.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"194.0\" y1=\"150.0\" x2=\"202.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"211.9\" y=\"149.3\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">L</text><line x1=\"116.0\" y1=\"246.0\" x2=\"124.0\" y2=\"254.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"116.0\" y1=\"254.0\" x2=\"124.0\" y2=\"246.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"112.6\" y=\"263.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">M</text><line x1=\"38.0\" y1=\"142.0\" x2=\"46.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"38.0\" y1=\"150.0\" x2=\"46.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"150.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">N</text><line x1=\"272.0\" y1=\"38.0\" x2=\"280.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"272.0\" y1=\"46.0\" x2=\"280.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"285.2\" y=\"36.5\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">P</text><line x1=\"298.0\" y1=\"168.0\" x2=\"306.0\" y2=\"176.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"298.0\" y1=\"176.0\" x2=\"306.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"315.7\" y=\"179.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">Q</text><line x1=\"220.0\" y1=\"233.0\" x2=\"228.0\" y2=\"241.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"220.0\" y1=\"241.0\" x2=\"228.0\" y2=\"233.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"229.8\" y=\"254.7\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">R</text></svg>",
+      "answer": {
+        "value": 9,
+        "unit": "baguettes",
+        "accepted": [
+          "9",
+          "9 baguettes",
+          "9 baguette",
+          "neuf",
+          "neuf baguettes"
+        ]
+      },
+      "solution_steps": [
+        "Le losange KLMN a 4 côtés et 2 diagonales, KM et LN, qui relient les sommets qui ne se suivent pas : $4 + 2 = 6$ baguettes.",
+        "Le triangle PQR a 3 côtés. Ses trois sommets se suivent tous : il n'a aucune diagonale. Cela fait 3 baguettes.",
+        "En tout : $6 + 3 = 9$.",
+        "Il faut **9** baguettes. Erreurs à éviter : oublier les diagonales du losange ($4 + 3 = 7$), ou en compter dans le triangle."
+      ],
+      "hint": "Combien de diagonales a le losange ? Et le triangle ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, La géométrie plane : « diagonale (pour un quadrilatère), longueur du rectangle, largeur du rectangle »"
+    },
+    {
+      "id": "EX-G012-M-04",
+      "skill_id": "G012",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Lis les codages des trois quadrilatères.\n\nLequel est un losange ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 318 292\" width=\"318\" height=\"292\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Trois quadrilatères codés, numérotés de 1 à 3</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"68.0,42.0 107.0,120.0 68.0,159.0 29.0,120.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"93.8\" y1=\"80.1\" x2=\"81.2\" y2=\"81.9\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"44.0\" y1=\"76.5\" x2=\"53.0\" y2=\"85.5\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"92.1\" y1=\"143.4\" x2=\"86.4\" y2=\"132.1\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"88.6\" y1=\"146.9\" x2=\"82.9\" y2=\"135.6\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"44.6\" y1=\"144.1\" x2=\"55.9\" y2=\"138.4\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"41.1\" y1=\"140.6\" x2=\"52.4\" y2=\"134.9\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"172.0,42.0 250.0,68.0 276.0,146.0 198.0,120.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"214.8\" y1=\"49.9\" x2=\"207.2\" y2=\"60.1\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"269.3\" y1=\"107.0\" x2=\"256.7\" y2=\"107.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"233.2\" y1=\"138.1\" x2=\"240.8\" y2=\"127.9\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"178.7\" y1=\"81.0\" x2=\"191.3\" y2=\"81.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"94.0,185.0 198.0,185.0 224.0,263.0 120.0,263.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"148.0\" y1=\"179.0\" x2=\"144.0\" y2=\"191.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"170.0\" y1=\"269.0\" x2=\"174.0\" y2=\"257.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"216.5\" y1=\"221.6\" x2=\"203.9\" y2=\"221.6\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"218.1\" y1=\"226.4\" x2=\"205.5\" y2=\"226.4\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"101.5\" y1=\"226.4\" x2=\"114.1\" y2=\"226.4\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"99.9\" y1=\"221.6\" x2=\"112.5\" y2=\"221.6\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"68.0\" y=\"114.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><text x=\"224.0\" y=\"99.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><text x=\"159.0\" y=\"229.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La figure 1",
+          "misconception": "L'élève reconnaît le losange à sa position, posé sur une pointe. Mais ses côtés ne portent pas tous le même codage."
+        },
+        {
+          "key": "b",
+          "text": "La figure 2",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "La figure 3",
+          "misconception": "L'élève voit un codage sur chaque côté et croit qu'ils sont tous égaux. Or deux côtés portent un trait et deux en portent deux."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Un losange a ses quatre côtés de même longueur : il faut le même codage sur les quatre côtés.",
+        "La figure 1 est posée sur une pointe, mais ses côtés portent deux codages différents : deux côtés ont un trait, deux en ont deux. Ce n'est pas un losange.",
+        "La figure 3 a ses côtés d'en face de même longueur, mais deux codages différents : ce n'est pas un losange.",
+        "La figure 2 porte le même petit trait sur ses quatre côtés : c'est **un losange**, même couché. La bonne réponse est b."
+      ],
+      "hint": "Ne te fie pas à la forme : compte les codages pareils.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, La géométrie plane : « L'élève sait dire qu'un quadrilatère n'est pas d'une nature donnée en s'appuyant sur l'une des propriétés de ce quadrilatère. »"
     },
     {
       "id": "EX-G013-D-01",
@@ -56814,6 +57965,75 @@
       "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
     },
     {
+      "id": "EX-G013-D-03",
+      "skill_id": "G013",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Chaque carreau du quadrillage mesure 1 cm de côté. Le point O est le centre du cercle.\n\nCombien de centimètres mesure le rayon du cercle ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 292 240\" width=\"292\" height=\"240\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Cercle de centre O tracé sur un quadrillage</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"16.0\" y1=\"16.0\" x2=\"16.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.0\" y1=\"16.0\" x2=\"42.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"16.0\" x2=\"68.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"16.0\" x2=\"94.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"16.0\" x2=\"120.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"16.0\" x2=\"146.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"172.0\" y1=\"16.0\" x2=\"172.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"198.0\" y1=\"16.0\" x2=\"198.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"16.0\" x2=\"224.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"250.0\" y1=\"16.0\" x2=\"250.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"276.0\" y1=\"16.0\" x2=\"276.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"16.0\" x2=\"276.0\" y2=\"16.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"42.0\" x2=\"276.0\" y2=\"42.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"68.0\" x2=\"276.0\" y2=\"68.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"94.0\" x2=\"276.0\" y2=\"94.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"120.0\" x2=\"276.0\" y2=\"120.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"146.0\" x2=\"276.0\" y2=\"146.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"172.0\" x2=\"276.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"198.0\" x2=\"276.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"224.0\" x2=\"276.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><circle cx=\"146.0\" cy=\"120.0\" r=\"78.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"142.0\" y1=\"116.0\" x2=\"150.0\" y2=\"124.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"124.0\" x2=\"150.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"136.2\" y=\"134.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": 3,
+        "unit": "cm",
+        "accepted": [
+          "3",
+          "3 cm",
+          "3 centimètres",
+          "3 centimètre",
+          "trois",
+          "trois cm",
+          "trois centimètres"
+        ]
+      },
+      "solution_steps": [
+        "Un rayon va du centre O jusqu'à un point du cercle.",
+        "On part de O et on compte les carreaux jusqu'au cercle, par exemple vers la droite : 3 carreaux.",
+        "Un carreau représente 1 cm : le rayon mesure **3 cm**.",
+        "Erreur à éviter : répondre 6 cm, le nombre de carreaux d'un bord du cercle à l'autre en passant par O : c'est le diamètre."
+      ],
+      "hint": "Un rayon va du centre jusqu'au cercle. Compte les carreaux.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
+    },
+    {
+      "id": "EX-G013-D-04",
+      "skill_id": "G013",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Sur cette figure, un seul segment est un rayon du cercle de centre O.\n\nLequel ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 292 292\" width=\"292\" height=\"292\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Cercle de centre O et trois segments, avec les points E, F, G et H</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"146.0\" cy=\"146.0\" r=\"104.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"146.0\" y1=\"146.0\" x2=\"229.2\" y2=\"83.6\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"146.0\" x2=\"107.0\" y2=\"107.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"42.0\" y1=\"146.0\" x2=\"83.6\" y2=\"229.2\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"142.0\" x2=\"150.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"150.0\" x2=\"150.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"146.0\" y=\"165.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"225.2\" y1=\"79.6\" x2=\"233.2\" y2=\"87.6\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"225.2\" y1=\"87.6\" x2=\"233.2\" y2=\"79.6\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"239.0\" y=\"78.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">H</text><line x1=\"103.0\" y1=\"103.0\" x2=\"111.0\" y2=\"111.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"103.0\" y1=\"111.0\" x2=\"111.0\" y2=\"103.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"107.0\" y=\"98.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><line x1=\"38.0\" y1=\"142.0\" x2=\"46.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"38.0\" y1=\"150.0\" x2=\"46.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"151.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">F</text><line x1=\"79.6\" y1=\"225.2\" x2=\"87.6\" y2=\"233.2\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"79.6\" y1=\"233.2\" x2=\"87.6\" y2=\"225.2\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"73.8\" y=\"244.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">G</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le segment [OH]",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Le segment [OE]",
+          "misconception": "L'élève voit que le segment part du centre O et s'arrête là. Mais E n'est pas sur le cercle : le segment ne va pas jusqu'au bord."
+        },
+        {
+          "key": "c",
+          "text": "Le segment [FG]",
+          "misconception": "L'élève voit les deux bouts du segment posés sur le cercle. Mais un rayon part du centre O, et celui-ci n'y passe pas."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Un rayon va du centre O jusqu'à un point du cercle.",
+        "Le segment qui va de O à H part du centre, et H est sur le cercle : c'est un rayon.",
+        "Le segment qui va de O à E part du centre, mais E est à l'intérieur du cercle : il s'arrête trop tôt.",
+        "Le segment qui va de F à G a ses deux bouts sur le cercle, mais il ne part pas du centre. La bonne réponse est a."
+      ],
+      "hint": "Regarde où commence et où finit chaque segment.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
+    },
+    {
       "id": "EX-G013-E-01",
       "skill_id": "G013",
       "level": "entrainement",
@@ -56859,6 +58079,61 @@
       ],
       "hint": "Lequel de ces deux segments est un rayon ? Lequel est un diamètre ?",
       "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
+    },
+    {
+      "id": "EX-G013-E-03",
+      "skill_id": "G013",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Mia pique la pointe de son compas sur le point O et écarte son compas de 11 cm. Elle trace ce cercle.\n\nCombien de centimètres mesure le segment [AB] ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 292 292\" width=\"292\" height=\"292\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Cercle de centre O et son diamètre AB</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"146.0\" cy=\"146.0\" r=\"104.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"42.0\" y1=\"146.0\" x2=\"250.0\" y2=\"146.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"142.0\" x2=\"150.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"150.0\" x2=\"150.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"146.0\" y=\"137.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"38.0\" y1=\"142.0\" x2=\"46.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"38.0\" y1=\"150.0\" x2=\"46.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"151.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><line x1=\"246.0\" y1=\"142.0\" x2=\"254.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"246.0\" y1=\"150.0\" x2=\"254.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"264.0\" y=\"151.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text></svg>",
+      "answer": {
+        "value": 22,
+        "unit": "cm",
+        "accepted": [
+          "22",
+          "22 cm",
+          "22 centimètres",
+          "22 centimètre",
+          "vingt-deux",
+          "vingt-deux cm",
+          "vingt-deux centimètres",
+          "vingt deux",
+          "vingt deux cm",
+          "vingt deux centimètres"
+        ]
+      },
+      "solution_steps": [
+        "L'écart du compas va de la pointe, en O, à la mine, sur le cercle : c'est le rayon, 11 cm.",
+        "Le segment [AB] passe par le centre O et ses bouts sont sur le cercle : c'est un diamètre.",
+        "Un diamètre, c'est deux rayons bout à bout : $11 + 11 = 22$.",
+        "Le segment [AB] mesure **22 cm**. Erreur à éviter : répondre 11 cm, le rayon."
+      ],
+      "hint": "De A jusqu'à O, puis de O jusqu'à B : combien de rayons ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
+    },
+    {
+      "id": "EX-G013-E-04",
+      "skill_id": "G013",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Tom dit : « Le cercle de centre P a un plus grand rayon que le cercle de centre O. »\n\nA-t-il raison ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 214\" width=\"344\" height=\"214\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Deux cercles de centres O et P, avec des longueurs écrites</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"99.2\" cy=\"107.0\" r=\"78.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"99.2\" y1=\"107.0\" x2=\"99.2\" y2=\"29.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><text x=\"91.2\" y=\"73.0\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\">7 cm</text><circle cx=\"255.2\" cy=\"107.0\" r=\"65.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"255.2\" y1=\"42.0\" x2=\"255.2\" y2=\"172.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><text x=\"263.2\" y=\"112.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#334155\">12 cm</text><line x1=\"95.2\" y1=\"103.0\" x2=\"103.2\" y2=\"111.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"95.2\" y1=\"111.0\" x2=\"103.2\" y2=\"103.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"99.2\" y=\"126.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"251.2\" y1=\"103.0\" x2=\"259.2\" y2=\"111.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"251.2\" y1=\"111.0\" x2=\"259.2\" y2=\"103.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"241.2\" y=\"112.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">P</text></svg>",
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Le cercle de centre O a un rayon de 7 cm : c'est écrit sur le segment qui va de O jusqu'au cercle.",
+        "Pour le cercle de centre P, on lit 12 cm sur le segment qui le traverse en passant par P : c'est un diamètre.",
+        "Son rayon est la moitié du diamètre : $2 \\times 6 = 12$, il mesure 6 cm.",
+        "6 cm, c'est moins que 7 cm : Tom a **tort**. Il a comparé 12 et 7 sans voir que 12 cm est un diamètre."
+      ],
+      "hint": "Le nombre écrit sur le cercle de centre P est-il un rayon ou un diamètre ?",
+      "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
     },
@@ -56924,6 +58199,68 @@
         "3 + 3 + 3 = 9 : le segment [CD] mesure **9 cm**. Répondre 12 cm, c'est mettre deux diamètres bout à bout, alors que les deux cercles se chevauchent."
       ],
       "hint": "Découpe le segment [CD] en morceaux qui vont d'un point à un centre. Combien mesure chaque morceau ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
+    },
+    {
+      "id": "EX-G013-M-03",
+      "skill_id": "G013",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour le goûter, une galette ronde est posée dans une boîte carrée. Elle touche les 4 côtés de la boîte.\n\nCombien mesure le rayon de la galette ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 266 266\" width=\"266\" height=\"266\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Une galette ronde de centre O posée dans une boîte carrée, avec une longueur écrite</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"42.0,42.0 224.0,42.0 224.0,224.0 42.0,224.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"133.0\" cy=\"133.0\" r=\"91.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M42.0,53.0 L53.0,53.0 L53.0,42.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M213.0,42.0 L213.0,53.0 L224.0,53.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M224.0,213.0 L213.0,213.0 L213.0,224.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M53.0,224.0 L53.0,213.0 L42.0,213.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"133.0\" y=\"242.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">28 cm</text><line x1=\"129.0\" y1=\"129.0\" x2=\"137.0\" y2=\"137.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"129.0\" y1=\"137.0\" x2=\"137.0\" y2=\"129.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"133.0\" y=\"152.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": 14,
+        "unit": "cm",
+        "accepted": [
+          "14",
+          "14 cm",
+          "14 centimètres",
+          "quatorze",
+          "quatorze cm",
+          "quatorze centimètres",
+          "14 centimètre"
+        ]
+      },
+      "solution_steps": [
+        "La galette touche deux côtés d'en face de la boîte : de l'un à l'autre, en passant par le centre O, c'est un diamètre.",
+        "Ce diamètre est aussi long que le côté de la boîte : 28 cm.",
+        "Le rayon est la moitié du diamètre : on partage 28 cm en 2 parts égales, $2 \\times 14 = 28$.",
+        "Le rayon de la galette mesure **14 cm**. Erreur à éviter : répondre 28 cm, le diamètre."
+      ],
+      "hint": "D'un côté de la boîte au côté d'en face, que traverse-t-on de la galette ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"
+    },
+    {
+      "id": "EX-G013-M-04",
+      "skill_id": "G013",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Les deux cercles ont le même centre O. Le petit a un rayon de 4 cm, le grand un diamètre de 12 cm.\n\nCombien de centimètres mesure le segment [AB] ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 292\" width=\"344\" height=\"292\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Deux cercles de même centre O, avec le segment AB</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"172.0\" cy=\"146.0\" r=\"78.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"172.0\" cy=\"146.0\" r=\"117.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"250.0\" y1=\"146.0\" x2=\"55.0\" y2=\"146.0\" stroke=\"#2563eb\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"142.0\" x2=\"176.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"150.0\" x2=\"176.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"172.0\" y=\"165.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"246.0\" y1=\"142.0\" x2=\"254.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"246.0\" y1=\"150.0\" x2=\"254.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"259.8\" y=\"141.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><line x1=\"51.0\" y1=\"142.0\" x2=\"59.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"51.0\" y1=\"150.0\" x2=\"59.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"41.0\" y=\"151.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text></svg>",
+      "answer": {
+        "value": 10,
+        "unit": "cm",
+        "accepted": [
+          "10",
+          "10 cm",
+          "10 centimètres",
+          "dix",
+          "dix cm",
+          "dix centimètres",
+          "10 centimètre"
+        ]
+      },
+      "solution_steps": [
+        "Le segment [AB] passe par O : il va de A, sur le petit cercle, jusqu'à B, sur le grand.",
+        "De A jusqu'à O, c'est un rayon du petit cercle : 4 cm.",
+        "De O jusqu'à B, c'est un rayon du grand cercle : on partage son diamètre en 2, $2 \\times 6 = 12$, il mesure 6 cm.",
+        "$4 + 6 = 10$ : le segment [AB] mesure **10 cm**. Erreur à éviter : ajouter le diamètre du grand cercle, $4 + 12 = 16$."
+      ],
+      "hint": "Coupe le segment [AB] en deux morceaux au point O.",
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE2, La géométrie plane : « disque, cercle, centre, rayon, diamètre »"

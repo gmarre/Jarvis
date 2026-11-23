@@ -65,6 +65,65 @@
     "methode": "mots"
   },
   {
+    "id": "EX-B043-D-03",
+    "skill_id": "B043",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le schéma montre les cartes d'Adam et de Lise.\n\nQuelle phrase est juste ?",
+    "image": "figures/EX-B043-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Lise a 5 cartes de plus qu'Adam.",
+        "misconception": "L'élève compte les 5 morceaux de Lise et lit « 5 de plus ». Or chaque morceau vaut 3 cartes : Lise en a 15, bien plus que $3 + 5 = 8$."
+      },
+      {
+        "key": "b",
+        "text": "Lise a 5 fois plus de cartes qu'Adam.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Adam a 5 fois plus de cartes que Lise.",
+        "misconception": "L'élève reconnaît « 5 fois plus » mais se trompe de personne : c'est la barre de Lise qui est la plus longue."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Adam a 1 morceau de 3 cartes. Lise a 5 morceaux pareils.",
+      "La barre de Lise, c'est 5 fois la barre d'Adam : Lise a 5 fois plus de cartes qu'Adam.",
+      "On le vérifie : Adam a 3 cartes et Lise en a $3 \\times 5 = 15$.",
+      "« 5 cartes de plus » donnerait $3 + 5 = 8$ cartes, et non 15. La bonne réponse est b."
+    ],
+    "hint": "Combien de barres d'Adam font celle de Lise ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
+  },
+  {
+    "id": "EX-B043-D-04",
+    "skill_id": "B043",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Sami a 5 livres. Jade en a 25.\n\nVrai ou faux : Jade a 5 fois plus de livres que Sami.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "« 5 fois plus que Sami », c'est 5 fois les livres de Sami : $5 \\times 5$.",
+      "$5 \\times 5 = 25$, exactement les livres de Jade.",
+      "L'affirmation est **vraie** : Jade a 5 fois plus de livres que Sami.",
+      "Attention : « 5 livres de plus que Sami » ne ferait que 10 livres, car $5 + 5 = 10$."
+    ],
+    "hint": "Combien font 5 fois les livres de Sami ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
+  },
+  {
     "id": "EX-B043-E-01",
     "skill_id": "B043",
     "level": "entrainement",
@@ -110,6 +169,72 @@
     ],
     "hint": "Dans la table de 4, quel nombre donne 36 ?",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
+  },
+  {
+    "id": "EX-B043-E-03",
+    "skill_id": "B043",
+    "level": "entrainement",
+    "type": "ordre",
+    "statement": "La tour de Léa a 15 cubes. Celle de Tom est 5 fois moins haute. Celle de Mia a 4 cubes de plus que celle de Léa.\n\nRange les tours de la plus basse à la plus haute.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "la tour de Léa"
+      },
+      {
+        "key": "b",
+        "text": "la tour de Mia"
+      },
+      {
+        "key": "c",
+        "text": "la tour de Tom"
+      }
+    ],
+    "answer": {
+      "value": "c,a,b"
+    },
+    "solution_steps": [
+      "La tour de Tom est 5 fois moins haute que celle de Léa : $15 \\div 5 = 3$, car $5 \\times 3 = 15$. Elle a 3 cubes.",
+      "La tour de Mia a 4 cubes de plus que celle de Léa : $15 + 4 = 19$. Elle a 19 cubes.",
+      "On range 3, 15, 19 : la tour de Tom, celle de Léa, puis celle de Mia (c, a, b).",
+      "Erreur à éviter : ranger les nombres écrits, 4, 5 et 15. « 5 fois moins » ne veut pas dire 5 cubes : la tour de Tom a 3 cubes."
+    ],
+    "hint": "« 5 fois moins » : multiplie-t-on ou divise-t-on ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
+  },
+  {
+    "id": "EX-B043-E-04",
+    "skill_id": "B043",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Lina a 35 coquillages et Léon en a 5.\n\nLina a combien de fois plus de coquillages que Léon ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "7",
+        "sept",
+        "7 fois",
+        "sept fois",
+        "7 fois plus",
+        "sept fois plus",
+        "7 fois plus de coquillages",
+        "sept fois plus de coquillages"
+      ]
+    },
+    "solution_steps": [
+      "On cherche combien de fois les coquillages de Léon il faut pour faire ceux de Lina : $5 \\times \\square = 35$.",
+      "Dans la table de 5 : $5 \\times 7 = 35$.",
+      "C'est aussi $35 \\div 5 = 7$.",
+      "Lina a **7** fois plus de coquillages que Léon. Erreur à éviter : répondre 5, les coquillages de Léon. On cherche combien de fois 5 coquillages il faut pour faire 35 coquillages."
+    ],
+    "hint": "Combien de fois faut-il prendre 5 coquillages pour arriver à 35 ?",
+    "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
   },
@@ -174,6 +299,64 @@
     ],
     "hint": "Lequel des deux objets coûte le plus cher ?",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
+  },
+  {
+    "id": "EX-B043-M-03",
+    "skill_id": "B043",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "À la récréation, Noé a 4 autocollants. Lou en a 3 fois plus que lui.\n\nQuel est le nombre total de leurs autocollants ?",
+    "image": null,
+    "answer": {
+      "value": 16,
+      "unit": "autocollants",
+      "accepted": [
+        "16",
+        "16 autocollants",
+        "16 autocollant",
+        "seize",
+        "seize autocollants"
+      ]
+    },
+    "solution_steps": [
+      "Lou a 3 fois plus d'autocollants que Noé : $4 \\times 3 = 12$.",
+      "À eux deux : les 12 de Lou et les 4 de Noé, $12 + 4 = 16$.",
+      "Ils ont **16** autocollants à eux deux.",
+      "Erreurs à éviter : répondre 12, les autocollants de Lou seule ; ou lire « 3 de plus » et donner $4 + 3 = 7$ autocollants à Lou."
+    ],
+    "hint": "Combien d'autocollants a Lou ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
+  },
+  {
+    "id": "EX-B043-M-04",
+    "skill_id": "B043",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "À la sortie en forêt, Rayan ramasse 4 glands. Adèle en ramasse 5 fois plus et les range dans 2 sacs, autant dans chacun.\n\nCombien de glands y a-t-il dans un sac ?",
+    "image": null,
+    "answer": {
+      "value": 10,
+      "unit": "glands",
+      "accepted": [
+        "10",
+        "10 glands",
+        "10 gland",
+        "dix",
+        "dix glands"
+      ]
+    },
+    "solution_steps": [
+      "Adèle ramasse 5 fois plus de glands que Rayan : $4 \\times 5 = 20$ glands.",
+      "Elle partage ses 20 glands entre 2 sacs, autant dans chacun : $20 \\div 2 = 10$, car $2 \\times 10 = 20$.",
+      "Il y a **10** glands dans un sac.",
+      "Erreurs à éviter : répondre 20, tous les glands d'Adèle ; ou lire « 5 de plus » et compter $4 + 5 = 9$ glands pour Adèle."
+    ],
+    "hint": "Cherche d'abord combien de glands ramasse Adèle.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, la résolution de problèmes : résoudre des problèmes de comparaison multiplicative en une étape ; l'élève comprend le sens des locutions « fois plus » et « fois moins » et les distingue des locutions « de plus » et « de moins »."
   }

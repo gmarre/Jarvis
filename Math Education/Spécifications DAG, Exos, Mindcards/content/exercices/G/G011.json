@@ -64,6 +64,65 @@
     "methode": "concret"
   },
   {
+    "id": "EX-G011-D-03",
+    "skill_id": "G011",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Cet assemblage n'est pas un patron de cube.\n\nPourquoi ?",
+    "image": "figures/EX-G011-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Une face n'est pas un carré.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Il n'a pas 6 faces.",
+        "misconception": "L'élève compte mal : il croit que le rectangle compte pour deux faces, ou il oublie une face. L'assemblage a bien 6 faces."
+      },
+      {
+        "key": "c",
+        "text": "Deux faces se superposent au pliage.",
+        "misconception": "L'élève répète la raison habituelle sans regarder la figure : les faces sont placées comme celles d'un patron, le problème est la forme du rectangle."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On compte les faces : il y en a 6, comme sur un cube.",
+      "On regarde leur nature : cinq sont des carrés pareils, mais celle de droite est un rectangle, plus long que large.",
+      "Les faces d'un cube sont des carrés tous de même taille : ce rectangle ne peut pas en être une.",
+      "La position des faces, une colonne de 4 avec une face de chaque côté, conviendrait. La bonne réponse est a."
+    ],
+    "hint": "Compte les faces, puis regarde leur forme.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Les solides : « L'élève sait dire si un assemblage de polygones est ou non un patron d'un cube en argumentant sur le nombre de faces, la nature des faces et la position des faces les unes par rapport aux autres. »"
+  },
+  {
+    "id": "EX-G011-D-04",
+    "skill_id": "G011",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Malo veut fabriquer un cube avec ces 6 carrés collés.\n\nVrai ou faux : c'est un patron de cube.",
+    "image": "figures/EX-G011-D-04",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "L'assemblage a 6 carrés, comme les 6 faces d'un cube, et leurs places conviendraient : avec un carré de la bonne taille au bout, il se plierait en cube.",
+      "Mais le carré tout à droite est plus petit que les autres : son côté n'est que la moitié du leur.",
+      "Les faces d'un cube sont des carrés tous de même taille : ce petit carré ne peut pas faire une face. C'est **faux**.",
+      "Erreur à éviter : compter les carrés sans regarder leur taille."
+    ],
+    "hint": "Compte les carrés, puis compare leurs tailles et leurs places.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Les solides : « L'élève sait dire si un assemblage de polygones est ou non un patron d'un cube en argumentant sur le nombre de faces, la nature des faces et la position des faces les unes par rapport aux autres. »"
+  },
+  {
     "id": "EX-G011-E-01",
     "skill_id": "G011",
     "level": "entrainement",
@@ -133,6 +192,59 @@
     "methode": "concret"
   },
   {
+    "id": "EX-G011-E-03",
+    "skill_id": "G011",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "On plie ce patron pour fabriquer un cube.\n\nVrai ou faux : les carrés 5 et 4 se touchent par un côté.",
+    "image": "figures/EX-G011-E-03",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La rangée des carrés 1, 2, 3 et 4 se replie pour faire le tour du cube : le carré 4 vient contre le carré 1.",
+      "Le carré 5, accroché en haut du carré 1, ferme un bout du tour : il touche les quatre carrés de la rangée.",
+      "Il touche donc aussi le carré 4, même s'ils sont loin l'un de l'autre sur le dessin : c'est **vrai**.",
+      "Le seul carré que le carré 5 ne touche pas est le carré 6 : il ferme l'autre bout, en face."
+    ],
+    "hint": "Plie dans ta tête la rangée de 4 carrés. Où va le carré 5 ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Les solides : « Construire un cube à partir d'un patron. »"
+  },
+  {
+    "id": "EX-G011-E-04",
+    "skill_id": "G011",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Avec un sixième carré, ces 5 carrés feront un patron de cube.\n\nSur combien des cases lettrées ce carré peut-il aller ?",
+    "image": "figures/EX-G011-E-04",
+    "answer": {
+      "value": 4,
+      "unit": "cases",
+      "accepted": [
+        "4",
+        "4 cases",
+        "4 case",
+        "quatre",
+        "quatre cases",
+        "A, C, D et F",
+        "A C D F"
+      ]
+    },
+    "solution_steps": [
+      "La rangée de 3 carrés fait trois faces à la suite ; le carré du haut et le carré du bas ferment deux côtés opposés.",
+      "Avec A ou C, à gauche, et avec D ou F, à droite, le nouveau carré ferme une face libre : on a un patron.",
+      "Avec B ou G, au-dessus de la rangée, le nouveau carré vient sur la même face que le carré du haut : deux carrés se superposent.",
+      "Avec E, sous la rangée, il vient sur la même face que le carré du bas.",
+      "On peut le placer sur **4** cases : A, C, D et F."
+    ],
+    "hint": "Pour chaque case, demande-toi quelle face du cube elle fermerait.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Les solides : « L'élève sait dire si un assemblage de polygones est ou non un patron d'un cube en argumentant sur le nombre de faces, la nature des faces et la position des faces les unes par rapport aux autres. »"
+  },
+  {
     "id": "EX-G011-M-01",
     "skill_id": "G011",
     "level": "maitrise",
@@ -197,5 +309,69 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, Les solides : « L'élève sait dire si un assemblage de polygones est ou non un patron d'un cube en argumentant sur le nombre de faces, la nature des faces et la position des faces les unes par rapport aux autres. »",
     "methode": "concret"
+  },
+  {
+    "id": "EX-G011-M-03",
+    "skill_id": "G011",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Yanis veut une boîte en forme de cube, sans couvercle. Il découpe cet assemblage de 5 carrés.\n\nVrai ou faux : il se plie en boîte sans que deux carrés se superposent.",
+    "image": "figures/EX-G011-M-03",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Une boîte sans couvercle a 5 faces : le fond et 4 côtés. Il y a bien 5 carrés.",
+      "Le carré du coin, en bas à gauche, fait le fond. Le carré posé sur lui dans la colonne et le carré à sa droite se relèvent : deux côtés.",
+      "Le carré tout en haut se rabat par-dessus : il ferme le haut de la boîte.",
+      "Le carré tout à droite se rabat aussi par-dessus : il vient sur le précédent. Deux carrés se superposent, et deux côtés restent ouverts : c'est **faux**."
+    ],
+    "hint": "Choisis le fond de la boîte, puis relève les carrés un par un.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Les solides : « L'élève sait dire si un assemblage de polygones est ou non un patron d'un cube en argumentant sur le nombre de faces, la nature des faces et la position des faces les unes par rapport aux autres. »"
+  },
+  {
+    "id": "EX-G011-M-04",
+    "skill_id": "G011",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Chloé a collé ces 7 carrés. Elle veut en enlever un seul pour avoir un patron de cube.\n\nQuel carré doit-elle enlever ?",
+    "image": "figures/EX-G011-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le carré 1",
+        "misconception": "L'élève enlève un carré du bout. Mais les carrés 2, 3, 4 et 5 forment encore un grand carré : quatre carrés autour d'un même coin, et un coin de cube ne touche que 3 faces. Au pliage, deux carrés se superposent."
+      },
+      {
+        "key": "b",
+        "text": "Le carré 3",
+        "misconception": "L'élève casse bien le grand carré. Mais la rangée 4, 5, 6, 7 fait le tour du cube, le carré 2 ferme un bout, et le carré 1, accroché au carré 2, vient sur le carré 7 : deux carrés se superposent et l'autre bout reste ouvert."
+      },
+      {
+        "key": "c",
+        "text": "Le carré 7",
+        "misconception": "L'élève enlève le carré le plus loin. Mais les carrés 2, 3, 4 et 5 forment encore un grand carré, et au pliage deux d'entre eux se superposent."
+      },
+      {
+        "key": "d",
+        "text": "Le carré 4",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Un patron de cube a 6 carrés : il faut en enlever un, et que les 6 qui restent se plient sans se superposer.",
+      "Les carrés 2, 3, 4 et 5 forment un grand carré : ils se touchent par un même coin, alors qu'un coin de cube ne touche que 3 faces. Il faut enlever l'un d'eux : enlever le carré 1 ou le carré 7 ne suffit pas.",
+      "Sans le carré 3, la rangée 4, 5, 6, 7 fait le tour du cube et le carré 2 ferme un bout. Le carré 1, accroché au carré 2, se rabat sur le carré 7 : deux carrés se superposent.",
+      "Sans le carré 4, il reste deux rangées de 3 en escalier, 1, 2, 3 et 5, 6, 7 : chaque carré ferme une face différente, c'est un patron. Chloé doit enlever **le carré 4** : la bonne réponse est d."
+    ],
+    "hint": "Pour chaque carré proposé, imagine l'assemblage sans lui, puis plie-le dans ta tête.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Les solides : « Construire un cube à partir d'un patron. »"
   }
 ]
