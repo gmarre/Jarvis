@@ -68,6 +68,79 @@
     "programme_ref": "Cycle 2, CE2, les masses : « Connaitre et utiliser les unités gramme, kilogramme et tonne et les symboles associés (g, kg, t). »"
   },
   {
+    "id": "EX-P011-D-03",
+    "skill_id": "P011",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Un melon pèse 1 140 g. On sait que 1 kg = 1 000 g.\n\nÉcris sa masse en kilogrammes et grammes.",
+    "image": null,
+    "answer": {
+      "value": "1 kg 140 g",
+      "accepted": [
+        "1 kg et 140 g",
+        "1kg140g",
+        "1 kilogramme 140 grammes",
+        "1 kilogramme et 140 grammes",
+        "1 kilo 140 g",
+        "1 kilo et 140 g",
+        "un kilogramme et 140 grammes",
+        "1 kg 140 grammes"
+      ]
+    },
+    "solution_steps": [
+      "On décompose : 1 140 g = 1 000 g + 140 g.",
+      "1 000 g, c'est 1 kg.",
+      "Le melon pèse **1 kg et 140 g**.",
+      "Erreur à éviter : écrire 1 kg et 14 g en oubliant le 0. 140 g, c'est 1 centaine et 4 dizaines de grammes ; 14 g n'en a qu'une dizaine."
+    ],
+    "hint": "Combien de grammes font 1 kg ? Que reste-t-il ensuite ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les masses : « L'élève sait convertir entre les unités gramme et kilogramme »"
+  },
+  {
+    "id": "EX-P011-D-04",
+    "skill_id": "P011",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quelle est la masse la plus vraisemblable d'une voiture ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "1 t",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "100 kg",
+        "misconception": "L'élève choisit un grand nombre de kilogrammes, mais 100 kg, c'est à peu près la masse de trois enfants : une voiture pèse bien plus."
+      },
+      {
+        "key": "c",
+        "text": "1 000 g",
+        "misconception": "L'élève voit le grand nombre 1 000 et croit à une grande masse. Or 1 000 g, c'est 1 kg, la masse d'un paquet de sucre."
+      },
+      {
+        "key": "d",
+        "text": "10 kg",
+        "misconception": "L'élève choisit le kilogramme sans penser à la taille de l'objet : 10 kg, c'est la masse d'un seau d'eau bien rempli."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Un paquet de sucre pèse 1 kg. Un enfant de CE2 pèse environ 30 kg.",
+      "Une voiture pèse bien plus que plusieurs adultes ensemble : on exprime sa masse en tonnes, et 1 t = 1 000 kg.",
+      "La masse vraisemblable d'une voiture est **1 t**."
+    ],
+    "hint": "Une voiture pèse-t-elle plus ou moins qu'un enfant ? Que 10 enfants ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les masses : « Choisir l'unité la mieux adaptée pour exprimer une masse. »"
+  },
+  {
     "id": "EX-P011-E-01",
     "skill_id": "P011",
     "level": "entrainement",
@@ -115,6 +188,59 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, les masses : « Comparer des masses. »",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-P011-E-03",
+    "skill_id": "P011",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un tas de sable pèse 2 t. On en retire 650 kg pour le bac à sable de l'école.\n\nQuelle masse de sable reste dans le tas, en kilogrammes ?",
+    "image": null,
+    "answer": {
+      "value": 1350,
+      "unit": "kg",
+      "accepted": [
+        "1350",
+        "1350 kg",
+        "1350 kilogrammes",
+        "1350 kilogramme",
+        "1 350",
+        "1 350 kg",
+        "1 350 kilogrammes",
+        "1 350 kilogramme"
+      ]
+    },
+    "solution_steps": [
+      "Les masses ne sont pas dans la même unité : on écrit 2 t en kilogrammes. 1 t = 1 000 kg, donc 2 t = 2 000 kg.",
+      "On enlève les 650 kg : $2\\,000 - 650 = 1\\,350$.",
+      "Il reste **1 350 kg** de sable, soit 1 t et 350 kg. Vérification : $1\\,350 + 650 = 2\\,000$.",
+      "Erreur à éviter : enlever 650 au nombre 2 sans écrire les tonnes en kilogrammes : 2 t, ce n'est pas 2 kg, ce sont 2 000 kg."
+    ],
+    "hint": "Écris d'abord 2 t en kilogrammes.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les masses : « Connaitre les relations entre les unités de masse usuelles. »"
+  },
+  {
+    "id": "EX-P011-E-04",
+    "skill_id": "P011",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : 4 caisses de 700 kg pèsent, ensemble, moins de 3 t.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Les 4 caisses pèsent 4 fois 700 kg : 4 fois 7 centaines font 28 centaines, $4 \\times 700 = 2\\,800$.",
+      "1 t = 1 000 kg, donc 3 t = 3 000 kg. Et 2 800 < 3 000.",
+      "C'est **vrai** : les 4 caisses pèsent 2 800 kg, soit 2 t et 800 kg, moins de 3 t.",
+      "Erreur à éviter : comparer 2 800 et 3 sans regarder les unités, et répondre faux."
+    ],
+    "hint": "Calcule la masse des 4 caisses, puis écris 3 t en kilogrammes.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les masses : « Comparer des masses. »"
   },
   {
     "id": "EX-P011-M-01",
@@ -180,5 +306,79 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, les masses : « Comparer des masses. »"
+  },
+  {
+    "id": "EX-P011-M-03",
+    "skill_id": "P011",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le cartable de Léo pèse 3 kg et 200 g. Il en sort un livre de 480 g.\n\nCombien pèse son cartable, en grammes ?",
+    "image": null,
+    "answer": {
+      "value": 2720,
+      "unit": "g",
+      "accepted": [
+        "2720",
+        "2720 g",
+        "2720 grammes",
+        "2720 gramme",
+        "2 720",
+        "2 720 g",
+        "2 720 grammes",
+        "2 720 gramme"
+      ]
+    },
+    "solution_steps": [
+      "On écrit d'abord la masse du cartable en grammes : 1 kg = 1 000 g, donc 3 kg = 3 000 g, et le cartable pèse $3\\,000 + 200 = 3\\,200$ : 3 200 g.",
+      "Léo sort un livre de 480 g : $3\\,200 - 480 = 2\\,720$.",
+      "Le cartable pèse **2 720 g**, soit 2 kg et 720 g.",
+      "Vérification : $2\\,720 + 480 = 3\\,200$."
+    ],
+    "hint": "Écris d'abord 3 kg et 200 g en grammes.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les masses : « Connaitre les relations entre les unités de masse usuelles. »"
+  },
+  {
+    "id": "EX-P011-M-04",
+    "skill_id": "P011",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "À la ferme, 9 vaches pèsent chacune 600 kg.\n\nQuelle est leur masse totale ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "54 kg",
+        "misconception": "L'élève calcule $9 \\times 6 = 54$ et oublie que 600, ce sont 6 centaines : 54 kg, c'est moins que la masse d'une seule vache."
+      },
+      {
+        "key": "b",
+        "text": "54 t",
+        "misconception": "L'élève calcule $9 \\times 6 = 54$ et écrit des tonnes. Or 54 t, c'est 54 fois 1 000 kg, bien plus que 9 fois 600 kg."
+      },
+      {
+        "key": "c",
+        "text": "5 t et 40 kg",
+        "misconception": "L'élève trouve bien 5 400 kg, mais il écrit 40 kg au lieu de 400 kg pour ce qui reste après les 5 t."
+      },
+      {
+        "key": "d",
+        "text": "5 t et 400 kg",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "9 fois 600 kg : $9 \\times 6 = 54$, donc 9 fois 6 centaines font 54 centaines, $9 \\times 600 = 5\\,400$. Les vaches pèsent 5 400 kg.",
+      "1 t = 1 000 kg. Dans 5 400 kg, il y a 5 000 kg, soit 5 t, et il reste 400 kg.",
+      "La masse totale est **5 t et 400 kg**."
+    ],
+    "hint": "Combien font 9 fois 6 centaines ? Et 1 t, c'est combien de kilogrammes ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les masses : « Connaitre les relations entre les unités de masse usuelles. »"
   }
 ]

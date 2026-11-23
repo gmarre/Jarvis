@@ -61,6 +61,73 @@
     "programme_ref": "Cycle 2, CE2, les contenances : « L'élève sait effectuer des conversions en utilisant les unités litre, décilitre et centilitre »"
   },
   {
+    "id": "EX-P012-D-03",
+    "skill_id": "P012",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Une casserole contient 6 dL de lait. On sait que 1 dL = 10 cL.\n\nCombien de centilitres de lait contient-elle ?",
+    "image": null,
+    "answer": {
+      "value": 60,
+      "unit": "cL",
+      "accepted": [
+        "60",
+        "60 cL",
+        "60 centilitres",
+        "60 centilitre",
+        "soixante",
+        "soixante centilitres"
+      ]
+    },
+    "solution_steps": [
+      "1 dL = 10 cL : dans un décilitre, il y a 10 centilitres.",
+      "6 dL, c'est 6 fois 10 cL : $6 \\times 10 = 60$.",
+      "La casserole contient **60 cL** de lait. Le centilitre est plus petit que le décilitre : il en faut plus pour la même quantité.",
+      "Erreur à éviter : croire qu'un décilitre vaut cent centilitres, comme un litre, et répondre 600 cL. 600 cL, c'est 6 L."
+    ],
+    "hint": "Combien de centilitres y a-t-il dans 1 dL ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les contenances : « Savoir que 1 L est égal à 10 dL et également à 100 cL. »"
+  },
+  {
+    "id": "EX-P012-D-04",
+    "skill_id": "P012",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Trois pichets sont pleins : un de 95 cL, un de 1 L et un de 9 dL.\n\nLequel contient le plus ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "le pichet de 95 cL",
+        "misconception": "L'élève choisit le plus grand nombre écrit, 95. Or 1 L = 100 cL, plus que 95 cL."
+      },
+      {
+        "key": "b",
+        "text": "le pichet de 1 L",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "le pichet de 9 dL",
+        "misconception": "L'élève compare 9 et 1 sans regarder les unités. Or 9 dL, c'est seulement 90 cL, alors que 1 L = 100 cL."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On écrit les trois contenances dans la même unité, le centilitre.",
+      "1 L = 100 cL. 1 dL = 10 cL, donc 9 dL = 90 cL.",
+      "On compare : 100 > 95 > 90. C'est **le pichet de 1 L** qui contient le plus."
+    ],
+    "hint": "Écris les trois contenances en centilitres.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les contenances : « L'élève sait effectuer des conversions en utilisant les unités litre, décilitre et centilitre »"
+  },
+  {
     "id": "EX-P012-E-01",
     "skill_id": "P012",
     "level": "entrainement",
@@ -130,6 +197,59 @@
     "methode": "concret"
   },
   {
+    "id": "EX-P012-E-03",
+    "skill_id": "P012",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une marmite contient 2 L et 4 dL de compote.\n\nQuelle quantité de compote contient-elle, en décilitres ?",
+    "image": null,
+    "answer": {
+      "value": 24,
+      "unit": "dL",
+      "accepted": [
+        "24",
+        "24 dL",
+        "24 décilitres",
+        "24 décilitre",
+        "vingt quatre",
+        "vingt quatre décilitres",
+        "vingt-quatre",
+        "vingt-quatre décilitres"
+      ]
+    },
+    "solution_steps": [
+      "1 L = 10 dL, donc 2 L = 20 dL, car $2 \\times 10 = 20$.",
+      "On ajoute les 4 dL : $20 + 4 = 24$.",
+      "La marmite contient **24 dL** de compote.",
+      "Erreur à éviter : calculer $2 + 4 = 6$, comme si les litres et les décilitres étaient la même unité."
+    ],
+    "hint": "Combien de décilitres y a-t-il dans 1 L ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les contenances : « L'élève sait effectuer des conversions en utilisant les unités litre, décilitre et centilitre »"
+  },
+  {
+    "id": "EX-P012-E-04",
+    "skill_id": "P012",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Le vase d'Ali contient 7 dL et 4 cL d'eau. Celui de Zoé en contient 72 cL.\n\nVrai ou faux : le vase de Zoé contient plus d'eau.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "1 dL = 10 cL, donc 7 dL = 70 cL.",
+      "Le vase d'Ali contient $70 + 4 = 74$ : 74 cL.",
+      "72 cL, c'est moins que 74 cL : le vase de Zoé contient moins d'eau, c'est **faux**.",
+      "Erreur à éviter : compter les 7 dL comme 7 cL, trouver $7 + 4 = 11$ cL et répondre vrai."
+    ],
+    "hint": "Écris l'eau du vase d'Ali en centilitres.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les contenances : « L'élève sait effectuer des conversions en utilisant les unités litre, décilitre et centilitre »"
+  },
+  {
     "id": "EX-P012-M-01",
     "skill_id": "P012",
     "level": "maitrise",
@@ -173,6 +293,72 @@
     ],
     "hint": "Décompose 605 cL en centaines et en unités de centilitres.",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les contenances : « L'élève sait effectuer des conversions en utilisant les unités litre, décilitre et centilitre »"
+  },
+  {
+    "id": "EX-P012-M-03",
+    "skill_id": "P012",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour la sortie scolaire, Noé remplit des gourdes de 50 cL avec un bidon de 3 L d'eau.\n\nCombien de gourdes pleines peut-il remplir ?",
+    "image": null,
+    "answer": {
+      "value": 6,
+      "unit": "gourdes",
+      "accepted": [
+        "6",
+        "6 gourdes",
+        "6 gourde",
+        "six",
+        "six gourdes"
+      ]
+    },
+    "solution_steps": [
+      "On écrit tout en centilitres : 1 L = 100 cL, donc 3 L = 300 cL.",
+      "2 gourdes de 50 cL font 100 cL, soit 1 L. Avec 3 L, Noé remplit 3 fois 2 gourdes.",
+      "$3 \\times 2 = 6$ : Noé remplit **6** gourdes. Vérification : $6 \\times 50 = 300$, soit 300 cL."
+    ],
+    "hint": "Combien de gourdes de 50 cL faut-il pour 1 L ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les contenances : « L'élève sait effectuer des conversions en utilisant les unités litre, décilitre et centilitre »"
+  },
+  {
+    "id": "EX-P012-M-04",
+    "skill_id": "P012",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Lou veut remplir exactement un bocal vide de 1 L en y vidant deux flacons pleins.\n\nQuels flacons choisit-elle ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "5 dL et 5 cL",
+        "misconception": "L'élève ajoute 5 et 5 et trouve 10, comme 10 dL = 1 L, sans voir que les unités sont différentes : 5 dL et 5 cL, c'est 50 cL et 5 cL, soit 55 cL."
+      },
+      {
+        "key": "b",
+        "text": "30 cL et 70 dL",
+        "misconception": "L'élève ajoute 30 et 70 et trouve 100, comme 100 cL = 1 L. Mais 70 dL, c'est 700 cL : les deux flacons feraient 730 cL."
+      },
+      {
+        "key": "c",
+        "text": "6 dL et 40 cL",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "1 L = 100 cL : les deux flacons doivent faire 100 cL ensemble.",
+      "On écrit chaque paire de flacons en centilitres, avec 1 dL = 10 cL.",
+      "6 dL et 40 cL : 6 dL = 60 cL, et $60 + 40 = 100$. Ces deux flacons remplissent exactement le bocal.",
+      "5 dL et 5 cL ne font que 55 cL ; 30 cL et 70 dL font 730 cL, bien trop. La bonne réponse est **6 dL et 40 cL**."
+    ],
+    "hint": "Écris les contenances de chaque paire de flacons en centilitres.",
+    "estimated_duration_s": 100,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, les contenances : « L'élève sait effectuer des conversions en utilisant les unités litre, décilitre et centilitre »"
   }

@@ -61,6 +61,78 @@
     "programme_ref": "Cycle 2, CE2, les longueurs : « Connaitre et utiliser les unités mètre, décimètre, centimètre, millimètre, kilomètre et les symboles associés (m, dm, cm, mm, km). »"
   },
   {
+    "id": "EX-P009-D-03",
+    "skill_id": "P009",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un trombone mesure 30 mm de long. On sait que 1 cm = 10 mm.\n\nQuelle est sa longueur, en centimètres ?",
+    "image": null,
+    "answer": {
+      "value": 3,
+      "unit": "cm",
+      "accepted": [
+        "3",
+        "3 cm",
+        "3 centimètres",
+        "3 centimètre",
+        "trois",
+        "trois centimètres"
+      ]
+    },
+    "solution_steps": [
+      "1 cm = 10 mm : il faut 10 millimètres pour faire 1 centimètre.",
+      "30 mm, ce sont 3 paquets de 10 mm, car $3 \\times 10 = 30$. Chaque paquet de 10 mm fait 1 cm.",
+      "Le trombone mesure **3 cm**. Le nombre est plus petit qu'en millimètres, car le centimètre est une unité plus grande : il en faut moins pour la même longueur.",
+      "Erreur à éviter : multiplier par 10 et répondre 300 cm. 300 cm, c'est 3 m, bien trop long pour un trombone."
+    ],
+    "hint": "Combien de paquets de 10 mm y a-t-il dans 30 mm ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les longueurs : « L'élève sait que 1 cm = 10 mm et 1 m = 1 000 mm. »"
+  },
+  {
+    "id": "EX-P009-D-04",
+    "skill_id": "P009",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Un grain de riz mesure environ 7 …\n\nQuelle unité de longueur manque ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "cm",
+        "misconception": "L'élève choisit le centimètre, l'unité qu'il emploie le plus souvent. Mais 7 cm, c'est à peu près la longueur d'un doigt : bien trop long pour un grain de riz."
+      },
+      {
+        "key": "b",
+        "text": "mm",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "dm",
+        "misconception": "L'élève prend le décimètre pour une petite unité. Or 1 dm = 10 cm : 7 dm, c'est 70 cm, presque la hauteur d'une table."
+      },
+      {
+        "key": "d",
+        "text": "m",
+        "misconception": "L'élève choisit le mètre sans penser à la taille de l'objet : 7 m, c'est plus long qu'une voiture."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Un grain de riz est tout petit : il est bien plus court qu'un doigt.",
+      "Le millimètre est la plus petite unité de la règle : 1 cm = 10 mm. On l'emploie pour de toutes petites longueurs.",
+      "Le grain de riz mesure environ **7 mm**."
+    ],
+    "hint": "Sur ta règle, montre 7 cm, puis 7 mm. Lequel ressemble à un grain de riz ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les longueurs : « Choisir l'unité la mieux adaptée pour exprimer une longueur. »"
+  },
+  {
     "id": "EX-P009-E-01",
     "skill_id": "P009",
     "level": "entrainement",
@@ -107,6 +179,59 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, les longueurs : « L'élève sait que 1 cm = 10 mm et 1 m = 1 000 mm. »",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-P009-E-03",
+    "skill_id": "P009",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le segment AB est posé sur la règle.\n\nQuelle est sa longueur, en millimètres ?",
+    "image": "figures/EX-P009-E-03",
+    "answer": {
+      "value": 65,
+      "unit": "mm",
+      "accepted": [
+        "65",
+        "65 mm",
+        "65 millimètres",
+        "65 millimètre",
+        "soixante cinq",
+        "soixante cinq millimètres",
+        "soixante-cinq",
+        "soixante-cinq millimètres"
+      ]
+    },
+    "solution_steps": [
+      "Le segment ne part pas du 0 : A est sur le 2. B est sur le trait moyen, à mi-chemin entre le 8 et le 9.",
+      "Du 2 au 8, il y a 6 cm, car $8 - 2 = 6$. Et 6 cm = 60 mm, car $6 \\times 10 = 60$.",
+      "Après le 8, B a avancé de 5 petits traits, soit 5 mm : $60 + 5 = 65$.",
+      "AB mesure **65 mm**. Erreur à éviter : lire 85 mm au bout du segment, comme s'il partait du 0."
+    ],
+    "hint": "Où commence le segment ? Compte les centimètres de A jusqu'au 8, puis les petits traits.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les longueurs : « L'élève mesure la longueur de segments ou trace des segments de longueur donnée. »"
+  },
+  {
+    "id": "EX-P009-E-04",
+    "skill_id": "P009",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : une corde de 5 m est plus longue qu'une corde de 4 900 mm.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On ne compare deux longueurs que dans la même unité : on écrit 5 m en millimètres.",
+      "1 m = 1 000 mm, donc 5 m = 5 000 mm, car $5 \\times 1\\,000 = 5\\,000$.",
+      "On compare 5 000 mm et 4 900 mm : 5 000 > 4 900.",
+      "C'est **vrai** : la corde de 5 m est la plus longue. Erreur à éviter : comparer les nombres 5 et 4 900 sans regarder les unités, et répondre faux."
+    ],
+    "hint": "Écris les deux longueurs dans la même unité avant de les comparer.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les longueurs : « Comparer des longueurs. »"
   },
   {
     "id": "EX-P009-M-01",
@@ -175,6 +300,77 @@
     ],
     "hint": "Décompose 185 cm en centaines, dizaines et unités de centimètres.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les longueurs : « Connaitre les relations entre les unités de longueur. »"
+  },
+  {
+    "id": "EX-P009-M-03",
+    "skill_id": "P009",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "En classe, la ficelle de Lina mesure 1 m et 3 dm. Celle de Nina mesure 116 cm.\n\nDe combien de centimètres la ficelle de Lina est-elle plus longue ?",
+    "image": null,
+    "answer": {
+      "value": 14,
+      "unit": "cm",
+      "accepted": [
+        "14",
+        "14 cm",
+        "14 centimètres",
+        "14 centimètre",
+        "quatorze",
+        "quatorze centimètres"
+      ]
+    },
+    "solution_steps": [
+      "On écrit la ficelle de Lina en centimètres : 1 m = 100 cm, et 1 dm = 10 cm, donc 3 dm = 30 cm.",
+      "La ficelle de Lina mesure $100 + 30 = 130$ : 130 cm.",
+      "On cherche l'écart entre les deux ficelles : $130 - 116 = 14$.",
+      "La ficelle de Lina est **14 cm** plus longue que celle de Nina.",
+      "Erreur à éviter : lire 1 m et 3 dm comme 103 cm, en prenant les 3 dm pour 3 cm. La ficelle de Nina semblerait alors la plus longue, de $116 - 103 = 13$ cm."
+    ],
+    "hint": "Écris d'abord la ficelle de Lina en centimètres.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, les longueurs : « L'élève sait effectuer des conversions (cm-mm ; m-dm-cm et km-m), notamment pour pouvoir effectuer des calculs avec des longueurs qui ne sont pas données dans la même unité »"
+  },
+  {
+    "id": "EX-P009-M-04",
+    "skill_id": "P009",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "Quatre rubans ont ces longueurs.\n\nRange-les du plus court au plus long.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "3 dm"
+      },
+      {
+        "key": "b",
+        "text": "2 dm et 8 cm"
+      },
+      {
+        "key": "c",
+        "text": "31 cm"
+      },
+      {
+        "key": "d",
+        "text": "290 mm"
+      }
+    ],
+    "answer": {
+      "value": "b,d,a,c"
+    },
+    "solution_steps": [
+      "On écrit les quatre longueurs dans la même unité, le millimètre.",
+      "1 dm = 10 cm et 1 cm = 10 mm. 3 dm = 30 cm, soit 300 mm. 31 cm = 310 mm.",
+      "2 dm et 8 cm, c'est 20 cm et 8 cm, soit 28 cm, ou 280 mm.",
+      "On range les nombres de millimètres : 280 < 290 < 300 < 310.",
+      "L'ordre est : **2 dm et 8 cm ; 290 mm ; 3 dm ; 31 cm**. Erreur à éviter : ranger les nombres écrits sans les unités : 290 mm, le plus grand nombre, n'est pas le ruban le plus long."
+    ],
+    "hint": "Écris toutes les longueurs en millimètres.",
+    "estimated_duration_s": 100,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, les longueurs : « Connaitre les relations entre les unités de longueur. »"
   }

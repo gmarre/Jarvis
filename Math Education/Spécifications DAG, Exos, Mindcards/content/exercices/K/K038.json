@@ -69,6 +69,66 @@
     "programme_ref": "Cycle 2, CE2, Organisation et gestion de données : « Résoudre des problèmes en utilisant les données d'un tableau à double entrée ou d'un diagramme en barre. »"
   },
   {
+    "id": "EX-K038-D-03",
+    "skill_id": "K038",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le diagramme montre le sport choisi par chaque élève de CE2.\n\nCombien d'élèves ont choisi le judo ?",
+    "image": "figures/EX-K038-D-03",
+    "answer": {
+      "value": 13,
+      "accepted": [
+        "13",
+        "13 élèves",
+        "13 élève",
+        "treize",
+        "treize élèves"
+      ],
+      "unit": "élèves"
+    },
+    "solution_steps": [
+      "On lit les nombres écrits le long de l'axe : 0, 2, 4, 6… L'axe compte de 2 en 2.",
+      "La barre du judo s'arrête à mi-chemin entre 12 et 14.",
+      "Le nombre du milieu entre 12 et 14 est 13 : **13** élèves ont choisi le judo.",
+      "Erreur à éviter : lire 12 ou 14, la graduation voisine."
+    ],
+    "hint": "De combien augmentent les nombres de l'axe d'une graduation à la suivante ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à double entrée ou d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K038-D-04",
+    "skill_id": "K038",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Le diagramme montre les pommes ramassées par quatre classes au verger.\n\nEn tout, combien de pommes ont été ramassées ?",
+    "image": "figures/EX-K038-D-04",
+    "answer": {
+      "value": 170,
+      "accepted": [
+        "170",
+        "170 pommes",
+        "170 pomme",
+        "cent soixante-dix",
+        "cent soixante-dix pommes",
+        "cent-soixante-dix",
+        "cent-soixante-dix pommes"
+      ],
+      "unit": "pommes"
+    },
+    "solution_steps": [
+      "L'axe compte de 10 en 10. On lit chaque barre : CP 30, CE1 50, CE2 20, CM1 70.",
+      "On additionne : $30 + 50 = 80$, puis $80 + 20 = 100$, puis $100 + 70 = 170$.",
+      "En tout, **170** pommes ont été ramassées.",
+      "Erreur à éviter : additionner les graduations, $3 + 5 + 2 + 7 = 17$, comme si l'axe comptait de 1 en 1."
+    ],
+    "hint": "Lis d'abord chaque barre, puis additionne.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à double entrée ou d'un diagramme en barres. »"
+  },
+  {
     "id": "EX-K038-E-01",
     "skill_id": "K038",
     "level": "entrainement",
@@ -118,6 +178,75 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à double entrée ou d'un diagramme en barres. »",
     "methode": "image"
+  },
+  {
+    "id": "EX-K038-E-03",
+    "skill_id": "K038",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le tableau donne le nombre d'élèves qui mangent à la cantine. Une case est effacée.\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{mardi} & \\text{vendredi} \\\\ \\hline \\text{CP et CE1} & 51 & 47 \\\\ \\hline \\text{CE2 et CM1} & 63 & 58 \\\\ \\hline \\text{CM2} & 37 & 36 \\\\ \\hline \\text{total} & 151 & ? \\\\ \\hline \\end{array}$$\n\nCombien d'élèves mangent à la cantine le vendredi ?",
+    "image": null,
+    "answer": {
+      "value": 141,
+      "accepted": [
+        "141",
+        "141 élèves",
+        "141 élève",
+        "cent quarante et un",
+        "cent quarante et un élèves",
+        "cent-quarante-et-un",
+        "cent-quarante-et-un élèves"
+      ],
+      "unit": "élèves"
+    },
+    "solution_steps": [
+      "La case effacée est le total de la colonne « vendredi » : elle réunit les trois cases de cette colonne.",
+      "$47 + 58 = 105$, puis $105 + 36 = 141$.",
+      "**141** élèves mangent à la cantine le vendredi.",
+      "Erreur à éviter : lire 151, le total du mardi, dans la colonne voisine."
+    ],
+    "hint": "La case effacée est un total : quelles cases réunit-il ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Organisation et gestion de données : « Résoudre des problèmes en utilisant les données d'un tableau à double entrée ou d'un diagramme en barre. »"
+  },
+  {
+    "id": "EX-K038-E-04",
+    "skill_id": "K038",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Le diagramme montre les bouchons collectés par la classe chaque mois.\n\nQuel mois la classe a-t-elle collecté 75 bouchons ?",
+    "image": "figures/EX-K038-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "En octobre",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "En novembre",
+        "misconception": "L'élève cherche une barre qui s'arrête entre deux nombres écrits et prend celle de novembre. Mais elle est à mi-chemin entre 80 et 90 : elle vaut 85."
+      },
+      {
+        "key": "c",
+        "text": "En décembre",
+        "misconception": "L'élève voit le 7 de 75 et prend la barre qui s'arrête sur 70. Mais 75 est plus haut que 70, à mi-chemin entre 70 et 80."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "L'axe compte de 10 en 10. 75 est à mi-chemin entre 70 et 80.",
+      "Septembre : la barre s'arrête sur 90. Décembre : sur 70.",
+      "Octobre : la barre s'arrête à mi-chemin entre 70 et 80, elle vaut 75. Novembre : à mi-chemin entre 80 et 90, elle vaut 85.",
+      "La classe a collecté 75 bouchons **en octobre**."
+    ],
+    "hint": "Où se trouve 75 sur l'axe ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à double entrée ou d'un diagramme en barres. »"
   },
   {
     "id": "EX-K038-M-01",
@@ -189,5 +318,73 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, Organisation et gestion de données : « Résoudre des problèmes en utilisant les données d'un tableau à double entrée ou d'un diagramme en barre. »",
     "methode": "image"
+  },
+  {
+    "id": "EX-K038-M-03",
+    "skill_id": "K038",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au goûter, chaque élève de la classe a choisi un fruit ou un gâteau.\n\n$$\\begin{array}{|l|c|c|c|} \\hline  & \\text{fruit} & \\text{gâteau} & \\text{total} \\\\ \\hline \\text{filles} & 9 & 7 & ? \\\\ \\hline \\text{garçons} & ? & 4 & ? \\\\ \\hline \\text{total} & ? & ? & 26 \\\\ \\hline \\end{array}$$\n\nCombien de garçons ont choisi un fruit ?",
+    "image": null,
+    "answer": {
+      "value": 6,
+      "accepted": [
+        "6",
+        "6 garçons",
+        "6 garçon",
+        "six",
+        "six garçons"
+      ],
+      "unit": "garçons"
+    },
+    "solution_steps": [
+      "Ligne « filles » : $9 + 7 = 16$ filles.",
+      "La classe compte 26 élèves : $26 - 16 = 10$ garçons.",
+      "Ligne « garçons » : 10 en tout, dont 4 ont choisi un gâteau : $10 - 4 = 6$.",
+      "**6** garçons ont choisi un fruit. On vérifie : $9 + 6 = 15$ fruits, $7 + 4 = 11$ gâteaux, et $15 + 11 = 26$.",
+      "Erreur à éviter : s'arrêter à 10, le nombre de garçons."
+    ],
+    "hint": "Commence par une ligne ou une colonne où il ne manque qu'un nombre.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Organisation et gestion de données : « Résoudre des problèmes en utilisant les données d'un tableau à double entrée ou d'un diagramme en barre. »"
+  },
+  {
+    "id": "EX-K038-M-04",
+    "skill_id": "K038",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Le tableau donne le nombre de tours de piste courus par la classe. Une case est effacée.\n\n$$\\begin{array}{|l|c|} \\hline \\text{jour} & \\text{tours} \\\\ \\hline \\text{lundi} & 34 \\\\ \\hline \\text{mardi} & ? \\\\ \\hline \\text{jeudi} & 29 \\\\ \\hline \\text{vendredi} & 31 \\\\ \\hline \\text{total} & 137 \\\\ \\hline \\end{array}$$\n\nQuel jour la classe a-t-elle couru le plus de tours ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le lundi",
+        "misconception": "L'élève compare seulement les cases écrites : 34 est la plus grande. Mais la case effacée se retrouve avec le total : mardi vaut 43."
+      },
+      {
+        "key": "b",
+        "text": "Le mardi",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "On ne peut pas savoir",
+        "misconception": "L'élève croit qu'une case effacée est perdue. On la retrouve : on part du total et on enlève les cases connues."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On retrouve d'abord la case effacée : on part du total et on enlève les cases connues.",
+      "$34 + 29 = 63$, puis $63 + 31 = 94$ tours lundi, jeudi et vendredi.",
+      "$137 - 94 = 43$ : la classe a couru 43 tours mardi. On vérifie : $94 + 43 = 137$.",
+      "43 est plus grand que 34, 31 et 29 : la classe a couru le plus de tours **le mardi**."
+    ],
+    "hint": "Retrouve d'abord le nombre de tours courus mardi.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Organisation et gestion de données : « Résoudre des problèmes en utilisant les données d'un tableau à double entrée ou d'un diagramme en barre. »"
   }
 ]

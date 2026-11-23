@@ -59,6 +59,69 @@
     "methode": "image"
   },
   {
+    "id": "EX-C006-D-03",
+    "skill_id": "C006",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Les bandes sont pareilles.\n\nQuelle bande a la même partie coloriée que la bande A ?",
+    "image": "figures/EX-C006-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "La bande 1",
+        "misconception": "L'élève cherche autant de parts coloriées que sur A : trois parts. Mais les parts de la bande 1 sont deux fois plus petites : la partie coloriée est deux fois plus courte."
+      },
+      {
+        "key": "b",
+        "text": "La bande 2",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "La bande 3",
+        "misconception": "L'élève ajoute 1 en haut et en bas : $\\frac{3}{4}$ devient $\\frac{4}{5}$. Mais ajouter change la part : la partie coloriée de la bande 3 est plus longue que sur A."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Bande A : 4 parts égales, 3 coloriées. C'est $\\frac{3}{4}$.",
+      "Bande 2 : 8 parts égales, 6 coloriées, $\\frac{6}{8}$. Chaque quart est coupé en 2 : la partie coloriée a la même longueur que sur A.",
+      "$\\frac{3}{4} = \\frac{3 \\times 2}{4 \\times 2} = \\frac{6}{8}$ : des parts deux fois plus petites, et deux fois plus de parts coloriées.",
+      "La bonne réponse est **la bande 2**."
+    ],
+    "hint": "Compare la longueur coloriée sur chaque bande avec celle de A.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : savoir établir des égalités de fractions inférieures ou égales à 1."
+  },
+  {
+    "id": "EX-C006-D-04",
+    "skill_id": "C006",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Quel dénominateur faut-il écrire pour que les deux fractions soient égales ?\n\n$\\frac{3}{6} = \\frac{6}{\\ldots}$",
+    "image": null,
+    "answer": {
+      "value": 12,
+      "accepted": [
+        "12",
+        "douze"
+      ]
+    },
+    "solution_steps": [
+      "En haut, on passe de 3 à 6 : $3 \\times 2 = 6$, on a multiplié par 2.",
+      "Pour garder la même part, on multiplie aussi le dénominateur par 2 : $6 \\times 2 = 12$.",
+      "$\\frac{3}{6} = \\frac{6}{12}$ : il faut écrire **12**.",
+      "Erreur à éviter : écrire 9, en ajoutant 3 en haut et en bas."
+    ],
+    "hint": "Par combien a-t-on multiplié le numérateur ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : établir des égalités entre fractions."
+  },
+  {
     "id": "EX-C006-E-01",
     "skill_id": "C006",
     "level": "entrainement",
@@ -103,6 +166,58 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2 : savoir établir des égalités de fractions inférieures ou égales à 1.",
     "methode": "image"
+  },
+  {
+    "id": "EX-C006-E-03",
+    "skill_id": "C006",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Malo dit : « $\\frac{3}{4} = \\frac{6}{12}$, car j'ai multiplié le numérateur et le dénominateur. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Pour obtenir une fraction égale, on multiplie le numérateur et le dénominateur par le **même** nombre.",
+      "En haut, $3 \\times 2 = 6$ : Malo a multiplié par 2. En bas, $4 \\times 3 = 12$ : il a multiplié par 3.",
+      "Ce ne sont pas les mêmes nombres : $\\frac{6}{12}$ n'est pas égale à $\\frac{3}{4}$. En multipliant les deux par 3, on obtient $\\frac{3 \\times 3}{4 \\times 3} = \\frac{9}{12}$.",
+      "Malo a **tort**."
+    ],
+    "hint": "Par quel nombre Malo a-t-il multiplié en haut ? Et en bas ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : établir des égalités entre fractions."
+  },
+  {
+    "id": "EX-C006-E-04",
+    "skill_id": "C006",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Une bande est partagée en 3 parts égales, et 1 part est coloriée. On coupe chaque part en 4 parts égales.\n\nQuelle fraction de la bande est coloriée ? Écris-la sous la forme numérateur/dénominateur.",
+    "image": null,
+    "answer": {
+      "value": "4/12",
+      "accepted": [
+        "4 / 12",
+        "4/ 12",
+        "4 /12",
+        "quatre douzièmes",
+        "4 douzièmes",
+        "1/3",
+        "1 / 3",
+        "un tiers"
+      ]
+    },
+    "solution_steps": [
+      "Après le découpage, la bande a $3 \\times 4 = 12$ petites parts égales.",
+      "La part coloriée est coupée en 4 : elle fait 4 petites parts.",
+      "$\\frac{1}{3} = \\frac{1 \\times 4}{3 \\times 4} = \\frac{4}{12}$ : la partie coloriée n'a pas changé, elle s'écrit $\\frac{4}{12}$.",
+      "Erreur à éviter : écrire $\\frac{1}{12}$, en oubliant que la part coloriée est coupée elle aussi."
+    ],
+    "hint": "Combien de petites parts a la bande ? Combien sont coloriées ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : savoir établir des égalités de fractions inférieures ou égales à 1."
   },
   {
     "id": "EX-C006-M-01",
@@ -180,5 +295,69 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2 : l'élève sait expliquer pourquoi six huitièmes d'un tout est égal à trois quarts de ce tout.",
     "methode": "image"
+  },
+  {
+    "id": "EX-C006-M-03",
+    "skill_id": "C006",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Nora colorie $\\frac{4}{5}$ d'une bande. Timéo colorie 8 parts d'une bande pareille, partagée en parts égales : il colorie la même longueur que Nora.\n\nEn combien de parts la bande de Timéo est-elle partagée ?",
+    "image": null,
+    "answer": {
+      "value": 10,
+      "accepted": [
+        "10",
+        "10 parts",
+        "10 part",
+        "dix",
+        "dix parts",
+        "dix part",
+        "en 10 parts",
+        "en 10",
+        "10 parts égales",
+        "en 10 parts égales",
+        "en dix parts"
+      ],
+      "unit": "parts"
+    },
+    "solution_steps": [
+      "Les deux bandes sont pareilles : c'est le même tout. Pour colorier la même longueur, Timéo colorie une fraction égale à $\\frac{4}{5}$ : on multiplie le numérateur et le dénominateur par le même nombre.",
+      "En haut, on passe de 4 parts à 8 parts : $4 \\times 2 = 8$. On a multiplié par 2.",
+      "On multiplie aussi le dénominateur par 2 : $5 \\times 2 = 10$. Les parts de Timéo sont deux fois plus petites que des cinquièmes, et il en colorie deux fois plus : $\\frac{4}{5} = \\frac{8}{10}$.",
+      "La bande de Timéo est partagée en **10** parts. Erreur à éviter : répondre 9, en ajoutant 4 en haut et en bas."
+    ],
+    "hint": "De 4 parts coloriées à 8 parts coloriées, par combien a-t-on multiplié ? Fais de même en bas.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : l'élève sait expliquer pourquoi six huitièmes d'un tout est égal à trois quarts de ce tout."
+  },
+  {
+    "id": "EX-C006-M-04",
+    "skill_id": "C006",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au pique-nique, Inès mange $\\frac{1}{5}$ d'une quiche. Sami coupe une quiche pareille en 10 parts égales.\n\nCombien de parts doit-il manger pour en manger autant qu'Inès ?",
+    "image": null,
+    "answer": {
+      "value": 2,
+      "accepted": [
+        "2",
+        "2 parts",
+        "2 part",
+        "deux",
+        "deux parts"
+      ],
+      "unit": "parts"
+    },
+    "solution_steps": [
+      "Une quiche en 10 parts égales : 10, c'est $5 \\times 2$. Les parts de Sami sont deux fois plus petites que des cinquièmes.",
+      "Pour manger autant, il faut deux fois plus de parts : $1 \\times 2 = 2$.",
+      "$\\frac{1}{5} = \\frac{1 \\times 2}{5 \\times 2} = \\frac{2}{10}$ : Sami doit manger **2** parts.",
+      "Erreur à éviter : répondre 1, une seule part, alors que ses parts sont plus petites."
+    ],
+    "hint": "Combien de parts de Sami tiennent dans un cinquième de quiche ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : savoir établir des égalités de fractions inférieures ou égales à 1."
   }
 ]

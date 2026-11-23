@@ -56,6 +56,73 @@
     "programme_ref": "Cycle 2, CE2, Les nombres entiers : « Connaitre la valeur des chiffres en fonction de leur position dans un nombre. »"
   },
   {
+    "id": "EX-A009-D-03",
+    "skill_id": "A009",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Dans quel nombre le chiffre 4 vaut-il 4 centaines ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "4 312",
+        "misconception": "L'élève prend le premier chiffre à gauche pour celui des centaines, comme dans un nombre de trois chiffres. Dans 4 312, le 4 vaut 4 milliers."
+      },
+      {
+        "key": "b",
+        "text": "3 412",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "3 142",
+        "misconception": "L'élève compte trois rangs en partant de la gauche au lieu de la droite. Dans 3 142, le 4 est au rang des dizaines : il vaut 4 dizaines."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On repère les rangs en partant de la droite : unités, dizaines, centaines, milliers.",
+      "Dans 4 312, le 4 est le quatrième chiffre en partant de la droite : il vaut 4 milliers.",
+      "Dans 3 142, le 4 est le deuxième chiffre en partant de la droite : il vaut 4 dizaines.",
+      "Dans 3 412, le 4 est le troisième chiffre en partant de la droite : il vaut **4 centaines**. La bonne réponse est b."
+    ],
+    "hint": "Pars de la droite : le premier rang est celui des unités.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Les nombres entiers : « Connaitre la valeur des chiffres en fonction de leur position dans un nombre. »"
+  },
+  {
+    "id": "EX-A009-D-04",
+    "skill_id": "A009",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Combien de centaines faut-il ajouter à 2 600 pour obtenir 3 000 ?",
+    "image": null,
+    "answer": {
+      "value": 4,
+      "accepted": [
+        "4",
+        "4 centaines",
+        "4 centaine",
+        "quatre",
+        "quatre centaines"
+      ],
+      "unit": "centaines"
+    },
+    "solution_steps": [
+      "2 600, c'est 26 centaines.",
+      "3 000, c'est 3 milliers. Un millier vaut 10 centaines : 3 000, c'est 30 centaines.",
+      "De 26 centaines à 30 centaines, on compte : 27, 28, 29, 30. Cela fait 4 centaines : 2 700, 2 800, 2 900, 3 000.",
+      "Il faut ajouter **4** centaines. Erreur à éviter : répondre 400, la valeur de ces centaines, alors qu'on demande leur nombre."
+    ],
+    "hint": "Combien de centaines y a-t-il dans 3 000 ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : unités de numération."
+  },
+  {
     "id": "EX-A009-E-01",
     "skill_id": "A009",
     "level": "entrainement",
@@ -101,6 +168,52 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, Les nombres entiers : « Connaitre et utiliser les relations entre les unités de numération. »",
     "methode": "concret"
+  },
+  {
+    "id": "EX-A009-E-03",
+    "skill_id": "A009",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "On ajoute 1 centaine à 4 960.\n\nQuel nombre obtient-on ?",
+    "image": null,
+    "answer": {
+      "value": 5060,
+      "accepted": [
+        "5 060",
+        "5060"
+      ]
+    },
+    "solution_steps": [
+      "4 960, c'est 49 centaines et 6 dizaines.",
+      "On ajoute 1 centaine : après 49 centaines viennent 50 centaines. Or 10 centaines font 1 millier : 50 centaines font 5 milliers.",
+      "On obtient 5 milliers, 0 centaine et 6 dizaines : **5 060**.",
+      "Erreur à éviter : répondre 4 970, en ajoutant 1 dizaine au lieu d'1 centaine."
+    ],
+    "hint": "Combien de centaines y a-t-il dans 4 960 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : unités de numération."
+  },
+  {
+    "id": "EX-A009-E-04",
+    "skill_id": "A009",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Léo dit : « 92 dizaines, c'est 920. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "10 dizaines font 1 centaine : 90 dizaines font 9 centaines, c'est 900.",
+      "92 dizaines, c'est 9 centaines et 2 dizaines : $900 + 20 = 920$.",
+      "Léo a **raison** : 92 dizaines s'écrivent 920.",
+      "Erreur à éviter : écrire 9 200, avec deux zéros comme pour des centaines. 9 200, ce sont 92 centaines."
+    ],
+    "hint": "Combien de dizaines font une centaine ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : unités de numération."
   },
   {
     "id": "EX-A009-M-01",
@@ -177,5 +290,66 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, Les nombres entiers : « Connaitre et utiliser les relations entre les unités de numération. »"
+  },
+  {
+    "id": "EX-A009-M-03",
+    "skill_id": "A009",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "À un jeu de la kermesse, chaque étoile gagnée rapporte 100 points. Nolan a 2 850 points, puis il gagne 4 étoiles.\n\nCombien de points a-t-il en tout ?",
+    "image": null,
+    "answer": {
+      "value": 3250,
+      "accepted": [
+        "3250",
+        "3 250",
+        "3250 points",
+        "3250 point",
+        "3 250 points",
+        "3 250 point",
+        "trois-mille-deux-cent-cinquante",
+        "trois-mille-deux-cent-cinquante points",
+        "trois mille deux cent cinquante",
+        "trois mille deux cent cinquante points"
+      ],
+      "unit": "points"
+    },
+    "solution_steps": [
+      "Une étoile rapporte 100 points, c'est-à-dire 1 centaine : 4 étoiles rapportent 4 centaines de points.",
+      "On ajoute les centaines une par une, en comptant de 100 en 100 à partir de 2 850 : 2 950, 3 050, 3 150, 3 250.",
+      "De 2 950 à 3 050, on passe le millier : 10 centaines font 1 millier, le nombre passe de 2 à 3 milliers.",
+      "Nolan a **3 250** points. Erreur à éviter : répondre 2 890, en ajoutant 4 dizaines au lieu de 4 centaines."
+    ],
+    "hint": "4 étoiles, combien de centaines de points ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Les nombres entiers : « Connaitre et utiliser les relations entre les unités de numération. »"
+  },
+  {
+    "id": "EX-A009-M-04",
+    "skill_id": "A009",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Devinette : mon chiffre 5 vaut 500, mon chiffre 1 vaut 1 et mon chiffre 7 vaut 7 000. Mon autre chiffre est un 0.\n\nQui suis-je ?",
+    "image": null,
+    "answer": {
+      "value": 7501,
+      "accepted": [
+        "7501",
+        "7 501",
+        "sept-mille-cinq-cent-un",
+        "sept mille cinq cent un"
+      ]
+    },
+    "solution_steps": [
+      "Chaque valeur dit le rang du chiffre : 500, ce sont 5 centaines ; 1, c'est 1 unité ; 7 000, ce sont 7 milliers.",
+      "Les rangs des milliers, des centaines et des unités sont pris. Le 0 va au rang qui reste, celui des dizaines.",
+      "On écrit les chiffres de gauche à droite, des milliers aux unités : 7, 5, 0, 1. Le nombre est **7 501**.",
+      "Erreur à éviter : écrire 5 170, en recopiant les chiffres dans l'ordre de la devinette au lieu de les ranger par rang."
+    ],
+    "hint": "Pour chaque chiffre, cherche son rang : milliers, centaines, dizaines ou unités.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Les nombres entiers : « Connaitre la valeur des chiffres en fonction de leur position dans un nombre. »"
   }
 ]

@@ -80,6 +80,66 @@
     "methode": "image"
   },
   {
+    "id": "EX-G014-D-03",
+    "skill_id": "G014",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Laquelle de ces trois figures a un axe de symétrie ?",
+    "image": "figures/EX-G014-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "La figure 1",
+        "misconception": "L'élève voit deux morceaux pareils, en haut à gauche et en bas à droite. Ils se posent l'un sur l'autre si on fait tourner la figure, mais aucun pliage ne les superpose."
+      },
+      {
+        "key": "b",
+        "text": "La figure 2",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "La figure 3",
+        "misconception": "L'élève pense au pli en biais, d'un coin à l'autre, comme pour un L aux bras égaux. Mais ici la barre debout a 4 cases et la barre couchée 3 : en pliant, elles ne se superposent pas."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Une figure a un axe de symétrie si on peut la plier le long d'une droite et que ses deux parties se posent exactement l'une sur l'autre.",
+      "Figure 2 : on la plie le long de la colonne du milieu, de haut en bas. La case de gauche de la grande rangée tombe sur la case de droite, et les cases de la colonne du milieu restent sur le pli. Les deux parties se superposent.",
+      "Figure 1 : quel que soit le pli, une case coloriée tombe sur une case vide. Ses deux morceaux pareils se posent l'un sur l'autre seulement si on fait tourner la figure, pas si on la plie.",
+      "Figure 3 : la barre debout a 4 cases et la barre couchée en a 3. Aucun pli, même en biais, ne pose l'une sur l'autre.",
+      "La figure qui a un axe de symétrie est **la figure 2**."
+    ],
+    "hint": "Pour chaque figure, cherche un pli, de haut en bas, de gauche à droite ou en biais, qui pose une partie sur l'autre.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, La géométrie plane : « Reconnaitre si une figure possède un ou plusieurs axes de symétrie en utilisant des pliages ou du papier calque. »"
+  },
+  {
+    "id": "EX-G014-D-04",
+    "skill_id": "G014",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Paul dit : « La droite en pointillés est un axe de symétrie de ce rectangle. »\n\nA-t-il raison ?",
+    "image": "figures/EX-G014-D-04",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Une droite est un axe de symétrie si, en pliant le long de cette droite, les deux parties se posent exactement l'une sur l'autre.",
+      "La droite en pointillés va d'un coin du rectangle au coin d'en face : elle coupe le rectangle en deux triangles.",
+      "On plie le long de cette droite : le coin du haut à droite ne tombe pas sur un coin du rectangle. Le rectangle est bien plus long que haut (8 carreaux contre 4) : ce coin tombe en dehors, sous le rectangle.",
+      "Les deux triangles sont pareils, mais ils se posent l'un sur l'autre seulement si on fait tourner l'un d'eux, pas en pliant. La droite n'est pas un axe de symétrie : Paul a **tort**."
+    ],
+    "hint": "Imagine que tu plies le rectangle le long de la droite : où tombe le coin du haut à droite ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, La géométrie plane : « Reconnaitre si une figure possède un ou plusieurs axes de symétrie en utilisant des pliages ou du papier calque. »"
+  },
+  {
     "id": "EX-G014-E-01",
     "skill_id": "G014",
     "level": "entrainement",
@@ -128,6 +188,84 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, La géométrie plane : « L'élève complète une figure sur une feuille quadrillée ou pointée pour la rendre symétrique (l'axe étant vertical ou horizontal). »",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-G014-E-03",
+    "skill_id": "G014",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On complète cette figure pour qu'elle soit symétrique par rapport à l'axe.\n\nOù va le sommet B ?",
+    "image": "figures/EX-G014-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Au point F",
+        "misconception": "L'élève compte les points au lieu des écarts : il compte 3 points sous l'axe en comptant celui qui est sur l'axe, et s'arrête un écart trop tôt."
+      },
+      {
+        "key": "b",
+        "text": "Au point G",
+        "misconception": "L'élève trouve la bonne distance à l'axe, mais il décale le sommet d'une colonne vers la droite. La place de B doit être juste en face, sur la même colonne."
+      },
+      {
+        "key": "c",
+        "text": "Au point E",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "En pliant le long de l'axe, le sommet B doit tomber sur sa place de l'autre côté : juste en face, sur la même colonne de points, à la même distance de l'axe.",
+      "On compte les écarts entre deux points du réseau : B est 3 écarts au-dessus de l'axe.",
+      "De l'autre côté, on descend de 3 écarts sur la même colonne, en partant de l'axe : on arrive au point E.",
+      "F n'est qu'à 2 écarts sous l'axe. G est à 3 écarts, mais une colonne trop à droite.",
+      "Le sommet B va **au point E**."
+    ],
+    "hint": "Compte les écarts entre B et l'axe, puis compte-en autant de l'autre côté, juste en face.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, La géométrie plane : « L'élève complète une figure sur une feuille quadrillée ou pointée pour la rendre symétrique (l'axe étant vertical ou horizontal). »"
+  },
+  {
+    "id": "EX-G014-E-04",
+    "skill_id": "G014",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Pour que la figure soit symétrique par rapport à l'axe, il faut colorier des cases lettrées.\n\nLesquelles ? Écris leurs lettres.",
+    "image": "figures/EX-G014-E-04",
+    "answer": {
+      "value": "A, C",
+      "accepted": [
+        "A et C",
+        "C, A",
+        "C et A",
+        "A C",
+        "C A",
+        "AC",
+        "CA",
+        "A,C",
+        "C,A",
+        "A ; C",
+        "a, c",
+        "a et c",
+        "les cases A et C",
+        "la case A et la case C",
+        "A et C."
+      ]
+    },
+    "solution_steps": [
+      "Chaque case bleue doit avoir sa jumelle de l'autre côté de l'axe : dans la même colonne, à la même distance de l'axe.",
+      "Les deux cases bleues qui touchent l'axe ont déjà leurs jumelles jaunes, juste sous l'axe.",
+      "Deuxième rangée au-dessus de l'axe : deux cases bleues. Celle de droite a sa jumelle jaune dans la deuxième rangée sous l'axe ; celle de gauche n'en a pas : c'est la case C.",
+      "Troisième rangée au-dessus de l'axe : une case bleue. Sa jumelle est dans la troisième rangée sous l'axe, même colonne : c'est la case A.",
+      "B est une colonne trop à gauche, et D une rangée trop loin de l'axe. Il faut colorier **A et C**."
+    ],
+    "hint": "Rangée par rangée, compte à quelle distance de l'axe sont les cases bleues, puis cherche leurs jumelles.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, La géométrie plane : « L'élève complète une figure sur une feuille quadrillée ou pointée pour la rendre symétrique (l'axe étant vertical ou horizontal). »"
   },
   {
     "id": "EX-G014-M-01",
@@ -195,5 +333,59 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, La géométrie plane : « L'élève complète une figure sur une feuille quadrillée ou pointée pour la rendre symétrique (l'axe étant vertical ou horizontal). »",
     "methode": "image"
+  },
+  {
+    "id": "EX-G014-M-03",
+    "skill_id": "G014",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Hugo dit : « Cette figure a un axe de symétrie, et il est horizontal. »\n\nA-t-il raison ?",
+    "image": "figures/EX-G014-M-03",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On cherche un pli qui pose une partie de la figure exactement sur l'autre.",
+      "Pli de gauche à droite : la colonne de gauche a 5 cases, celle de droite seulement 4. Elles ne se superposent pas : il n'y a pas d'axe vertical.",
+      "Pli de haut en bas, au milieu de la rangée du centre : la rangée du haut (4 cases) tombe sur celle du bas (4 cases, aux mêmes colonnes), et les 2 cases de la deuxième rangée tombent sur les 2 cases de l'avant-dernière.",
+      "La case de la rangée du milieu reste sur le pli. La figure a un axe de symétrie horizontal : Hugo a **raison**."
+    ],
+    "hint": "Compare les rangées du haut et du bas, puis les colonnes de gauche et de droite.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, La géométrie plane : « Reconnaitre si une figure possède un ou plusieurs axes de symétrie en utilisant des pliages ou du papier calque. »"
+  },
+  {
+    "id": "EX-G014-M-04",
+    "skill_id": "G014",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Maya pose des perles sur une plaque : chaque case coloriée est une perle. Elle ajoute des perles pour que son motif soit symétrique par rapport à l'axe.\n\nCombien de perles aura son motif, au moins ?",
+    "image": "figures/EX-G014-M-04",
+    "answer": {
+      "value": 10,
+      "accepted": [
+        "10",
+        "10 perles",
+        "10 perle",
+        "dix",
+        "dix perles",
+        "dix perle",
+        "10 cases",
+        "10 case"
+      ],
+      "unit": "perles"
+    },
+    "solution_steps": [
+      "Chaque perle doit avoir sa jumelle de l'autre côté de l'axe, dans la même colonne et à la même distance de l'axe. Il y a des perles des deux côtés : on vérifie les deux.",
+      "En haut, il y a 4 perles. Sous l'axe, la perle qui touche l'axe a déjà sa jumelle en haut. L'autre perle du bas, deux rangées sous l'axe, n'en a pas : il faut ajouter sa jumelle en haut, dans la même colonne, deux rangées plus haut que l'axe.",
+      "Le haut du motif a alors 5 perles. Le bas doit avoir une jumelle pour chacune : 5 perles aussi.",
+      "On compte les perles du motif fini, 5 en haut et 5 en bas : il en aura **10**.",
+      "Erreur à éviter : répondre 8, en doublant les 4 perles du haut sans voir la perle du bas qui n'a pas de jumelle."
+    ],
+    "hint": "Cherche d'abord les perles qui n'ont pas de jumelle, en haut comme en bas.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, La géométrie plane : « L'élève complète une figure sur une feuille quadrillée ou pointée pour la rendre symétrique (l'axe étant vertical ou horizontal). »"
   }
 ]

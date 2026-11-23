@@ -63,6 +63,68 @@
     "programme_ref": "Cycle 2, CE2, Les nombres entiers : « décomposition additive sous la forme 4 000 + 600 + 30 + 5 »"
   },
   {
+    "id": "EX-A010-D-03",
+    "skill_id": "A010",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Complète : $5\\,803 = (5 \\times 1\\,000) + (8 \\times \\ldots) + (3 \\times 1)$",
+    "image": null,
+    "answer": {
+      "value": 100,
+      "accepted": [
+        "100",
+        "cent"
+      ]
+    },
+    "solution_steps": [
+      "5 803, c'est 5 milliers, 8 centaines, 0 dizaine et 3 unités.",
+      "Le chiffre 8 est au rang des centaines : il compte 8 centaines, $8 \\times 100 = 800$.",
+      "On vérifie : $5\\,000 + 800 + 3 = 5\\,803$. Le nombre manquant est **100**.",
+      "Erreur à éviter : écrire 10, en prenant le 8 pour des dizaines parce que l'écriture n'a que trois termes. Le rang vide des dizaines n'apparaît pas, mais il compte : $5\\,000 + 80 + 3 = 5\\,083$."
+    ],
+    "hint": "À quel rang est le chiffre 8 dans 5 803 ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Les nombres entiers : « décomposition additive sous la forme 4 000 + 600 + 30 + 5 »"
+  },
+  {
+    "id": "EX-A010-D-04",
+    "skill_id": "A010",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quelle est la décomposition de trois-mille-quarante ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$3\\,000 + 40$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$3\\,000 + 400$",
+        "misconception": "L'élève place le 4 de quarante juste après le 3, au rang des centaines : il pense à 3 400. Or quarante, ce sont 4 dizaines : 40."
+      },
+      {
+        "key": "c",
+        "text": "$300 + 40$",
+        "misconception": "L'élève oublie que trois-mille, ce sont 3 milliers : il écrit 300, soit 3 centaines. Cette somme vaut 340."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Trois-mille-quarante, c'est 3 milliers et 4 dizaines : il s'écrit 3 040.",
+      "Il n'y a ni centaine ni unité : ces rangs n'apparaissent pas dans la somme.",
+      "$3\\,040 = 3\\,000 + 40$ : la bonne réponse est a."
+    ],
+    "hint": "Écris d'abord le nombre en chiffres.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : décomposition additive sous la forme 4 000 + 600 + 30 + 5."
+  },
+  {
     "id": "EX-A010-E-01",
     "skill_id": "A010",
     "level": "entrainement",
@@ -103,6 +165,65 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, Les nombres entiers : « décomposition additive sous la forme 4 000 + 600 + 30 + 5 »",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-A010-E-03",
+    "skill_id": "A010",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quelle écriture est égale à 8 063 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(8 \\times 1\\,000) + (6 \\times 100) + (3 \\times 10)$",
+        "misconception": "L'élève place 8, 6 et 3 sur les trois premiers rangs, sans tenir compte du 0 des centaines. Cette écriture vaut 8 630."
+      },
+      {
+        "key": "b",
+        "text": "$(8 \\times 1\\,000) + (6 \\times 10) + (3 \\times 1)$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$(8 \\times 100) + (6 \\times 10) + (3 \\times 1)$",
+        "misconception": "L'élève oublie le 0 : il prend le 8 pour des centaines. Cette écriture vaut 863."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "8 063, c'est 8 milliers, 0 centaine, 6 dizaines et 3 unités.",
+      "Chaque chiffre dit combien de milliers, de dizaines et d'unités : $8 \\times 1\\,000 = 8\\,000$ ; $6 \\times 10 = 60$ ; $3 \\times 1 = 3$.",
+      "Il n'y a aucune centaine : l'écriture n'a pas de terme avec 100.",
+      "$8\\,000 + 60 + 3 = 8\\,063$ : la bonne réponse est b."
+    ],
+    "hint": "Quel est le chiffre des centaines de 8 063 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : décomposition du type (4 × 1 000) + (6 × 100) + (3 × 10) + (5 × 1)."
+  },
+  {
+    "id": "EX-A010-E-04",
+    "skill_id": "A010",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : $4\\,000 + 1\\,600 + 20$ est une décomposition de 5 620.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Ce n'est pas la décomposition habituelle : on calcule la somme pour vérifier.",
+      "$4\\,000 + 1\\,600 = 5\\,600$ : 4 milliers et 1 millier font 5 milliers, et il reste les 6 centaines.",
+      "$5\\,600 + 20 = 5\\,620$ : la somme redonne bien le nombre. L'affirmation est **vraie**.",
+      "Un même nombre se décompose de plusieurs façons : $5\\,620 = 5\\,000 + 600 + 20$ aussi."
+    ],
+    "hint": "Calcule la somme, terme après terme.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Les nombres entiers : « décomposition additive sous la forme 4 000 + 600 + 30 + 5 »"
   },
   {
     "id": "EX-A010-M-01",
@@ -149,5 +270,58 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2, Les nombres entiers : « décomposition additive sous la forme 4 000 + 600 + 30 + 5 »"
+  },
+  {
+    "id": "EX-A010-M-03",
+    "skill_id": "A010",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Quel nombre manque dans cette écriture ?\n\n$6\\,305 = (\\ldots \\times 100) + 5$",
+    "image": null,
+    "answer": {
+      "value": 63,
+      "accepted": [
+        "63"
+      ]
+    },
+    "solution_steps": [
+      "Il n'y a pas de terme pour les milliers : toutes les centaines de 6 305 sont dans le premier terme.",
+      "6 305, c'est 6 milliers, 3 centaines et 5 unités. 1 millier vaut 10 centaines : 6 milliers valent 60 centaines.",
+      "Avec les 3 centaines : $60 + 3 = 63$ centaines. On vérifie : $63 \\times 100 = 6\\,300$, et $6\\,300 + 5 = 6\\,305$.",
+      "Le nombre manquant est **63**. Erreur à éviter : écrire 3, le chiffre des centaines : $3 \\times 100 + 5 = 305$."
+    ],
+    "hint": "Combien de centaines y a-t-il en tout dans 6 305 ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2, Les nombres entiers : « décomposition additive sous la forme 4 000 + 600 + 30 + 5 »"
+  },
+  {
+    "id": "EX-A010-M-04",
+    "skill_id": "A010",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Yanis a des cartes $1\\,000$, $100$, $10$ et $1$, autant qu'il veut. Il forme 5 020 avec le moins de cartes possible.\n\nCombien de cartes prend-il ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "7",
+        "7 cartes",
+        "7 carte",
+        "sept",
+        "sept cartes"
+      ],
+      "unit": "cartes"
+    },
+    "solution_steps": [
+      "Pour prendre le moins de cartes, on prend les plus grandes possible : avec des cartes de 100, il en faudrait 10 pour un seul millier.",
+      "$5\\,020 = 5\\,000 + 20$ : 5 cartes de 1 000 pour les milliers, 2 cartes de 10 pour les dizaines.",
+      "$5 + 2 = 7$ : Yanis prend **7** cartes.",
+      "Erreur à éviter : répondre 2, le nombre de termes de la somme, au lieu du nombre de cartes."
+    ],
+    "hint": "Décompose 5 020 en milliers, centaines, dizaines et unités.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : décomposition additive sous la forme 4 000 + 600 + 30 + 5."
   }
 ]

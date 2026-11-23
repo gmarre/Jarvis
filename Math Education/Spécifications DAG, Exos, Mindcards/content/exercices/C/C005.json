@@ -50,6 +50,65 @@
     "methode": "image"
   },
   {
+    "id": "EX-C005-D-03",
+    "skill_id": "C005",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "De 0 à 1, la demi-droite est partagée en intervalles égaux.\n\nQue vaut un intervalle ? Écris la fraction sous la forme numérateur/dénominateur.",
+    "image": "figures/EX-C005-D-03",
+    "answer": {
+      "value": "1/7",
+      "accepted": [
+        "1 / 7",
+        "1/ 7",
+        "1 /7",
+        "un septième",
+        "1 septième",
+        "un 7e"
+      ]
+    },
+    "solution_steps": [
+      "On compte les intervalles égaux entre 0 et 1 : il y en a 7.",
+      "L'unité, de 0 à 1, est partagée en 7 parts égales : chaque intervalle vaut un septième.",
+      "Un intervalle vaut $\\frac{1}{7}$.",
+      "Erreur à éviter : compter les traits. De 0 à 1, il y a 8 traits, mais seulement 7 intervalles."
+    ],
+    "hint": "Compte les espaces entre deux traits voisins, de 0 jusqu'à 1.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : graduer une bande-unité en fractions de cette unité."
+  },
+  {
+    "id": "EX-C005-D-04",
+    "skill_id": "C005",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Une bande-unité va de 0 à 1. Elle est graduée en neuvièmes. Le point R repère $\\frac{2}{9}$.\n\nCombien d'intervalles y a-t-il entre R et 1 ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "7",
+        "7 intervalles",
+        "7 intervalle",
+        "sept",
+        "sept intervalles",
+        "sept intervalle"
+      ],
+      "unit": "intervalles"
+    },
+    "solution_steps": [
+      "Graduée en neuvièmes : de 0 à 1, il y a 9 intervalles égaux, et 1 est à 9 intervalles de 0.",
+      "R repère $\\frac{2}{9}$ : il est à 2 intervalles de 0.",
+      "De R à 1, on compte les intervalles un par un : $\\frac{3}{9}$, $\\frac{4}{9}$, $\\frac{5}{9}$, $\\frac{6}{9}$, $\\frac{7}{9}$, $\\frac{8}{9}$, puis $\\frac{9}{9}$, c'est-à-dire 1. Cela fait 7 intervalles.",
+      "Il y a **7** intervalles entre R et 1. Erreur à éviter : répondre 2, le numérateur, qui compte les intervalles depuis 0, pas jusqu'à 1."
+    ],
+    "hint": "Sur une bande graduée en neuvièmes, à combien d'intervalles de 0 se trouve 1 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : positionner des fractions sur une bande-unité graduée."
+  },
+  {
     "id": "EX-C005-E-01",
     "skill_id": "C005",
     "level": "entrainement",
@@ -112,6 +171,74 @@
     "methode": "image"
   },
   {
+    "id": "EX-C005-E-03",
+    "skill_id": "C005",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Hugo voulait placer $\\frac{5}{7}$. Il a placé le point H.\n\nQuelle est son erreur ?",
+    "image": "figures/EX-C005-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il est parti de 1 et a reculé de 5 intervalles.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Il a compté 5 traits, celui de 0 compris.",
+        "misconception": "L'élève pense à l'erreur la plus connue, compter les traits. Mais en comptant 5 traits depuis celui de 0, Hugo serait arrivé à $\\frac{4}{7}$, pas au point H."
+      },
+      {
+        "key": "c",
+        "text": "Il a partagé l'unité en 5 intervalles.",
+        "misconception": "L'élève confond numérateur et dénominateur. Mais la demi-droite est bien partagée en 7 intervalles, et H est sur l'une de ces graduations."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "L'unité est partagée en 7 intervalles égaux : $\\frac{5}{7}$ est à 5 intervalles de 0.",
+      "Le point H n'est qu'à 2 intervalles de 0 : il repère $\\frac{2}{7}$.",
+      "En partant de 1 et en reculant de 5 intervalles, on passe par $\\frac{6}{7}$, $\\frac{5}{7}$, $\\frac{4}{7}$, $\\frac{3}{7}$, et on arrive à $\\frac{2}{7}$ : c'est le point H.",
+      "La bonne réponse est a : on compte les intervalles depuis 0, pas depuis 1."
+    ],
+    "hint": "Quelle fraction repère H ? Cherche ensuite quelle erreur mène à ce point.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : positionner des fractions sur une bande-unité graduée."
+  },
+  {
+    "id": "EX-C005-E-04",
+    "skill_id": "C005",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le point E repère $\\frac{2}{5}$. On partage chaque intervalle en 2 intervalles égaux.\n\nCombien de petits intervalles y a-t-il de 0 à E ?",
+    "image": "figures/EX-C005-E-04",
+    "answer": {
+      "value": 4,
+      "accepted": [
+        "4",
+        "4 intervalles",
+        "4 intervalle",
+        "quatre",
+        "quatre intervalles",
+        "4 petits intervalles"
+      ],
+      "unit": "intervalles"
+    },
+    "solution_steps": [
+      "De 0 à E, il y a 2 intervalles : E repère $\\frac{2}{5}$.",
+      "Chaque intervalle devient 2 petits intervalles : $2 \\times 2 = 4$.",
+      "L'unité a alors $5 \\times 2 = 10$ petits intervalles : E repère aussi $\\frac{4}{10}$.",
+      "Il y a **4** petits intervalles de 0 à E. Erreur à éviter : répondre 2, en oubliant de partager."
+    ],
+    "hint": "Combien d'intervalles y a-t-il de 0 à E ? Que devient chacun ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : positionnement de fractions égales au niveau de la même graduation."
+  },
+  {
     "id": "EX-C005-M-01",
     "skill_id": "C005",
     "level": "maitrise",
@@ -160,5 +287,73 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2 : graduer une bande-unité en fractions de cette unité.",
     "methode": "image"
+  },
+  {
+    "id": "EX-C005-M-03",
+    "skill_id": "C005",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Pendant la sortie scolaire, la classe marche du car (0) jusqu'au lac (1). Lina est au point L. Elle avance de 4 intervalles.\n\nÉcris, sous la forme numérateur/dénominateur, la fraction du chemin qu'elle a faite.",
+    "image": "figures/EX-C005-M-03",
+    "answer": {
+      "value": "9/12",
+      "accepted": [
+        "9 / 12",
+        "9/ 12",
+        "9 /12",
+        "neuf douzièmes",
+        "9 douzièmes",
+        "3/4",
+        "3 / 4",
+        "trois quarts"
+      ]
+    },
+    "solution_steps": [
+      "De 0 à 1, le chemin est partagé en 12 intervalles égaux : chaque intervalle vaut $\\frac{1}{12}$.",
+      "Le point L est à 5 intervalles de 0.",
+      "Lina avance de 4 intervalles : $5 + 4 = 9$ intervalles depuis 0.",
+      "Elle a fait $\\frac{9}{12}$ du chemin. Erreur à éviter : répondre $\\frac{4}{12}$, en oubliant le chemin déjà fait jusqu'au point L."
+    ],
+    "hint": "Combien d'intervalles de 0 à L ? Combien après ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : graduer une bande-unité en fractions de cette unité."
+  },
+  {
+    "id": "EX-C005-M-04",
+    "skill_id": "C005",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Sur cette demi-droite, seul 0 est écrit. Le point P repère $\\frac{3}{5}$.\n\nQuel point repère 1 ?",
+    "image": "figures/EX-C005-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le point F",
+        "misconception": "L'élève croit que P est au milieu du chemin de 0 à 1 et compte deux fois 3 intervalles. Mais chaque intervalle vaut $\\frac{1}{5}$ : 1 est à 5 intervalles de 0, pas à 6."
+      },
+      {
+        "key": "b",
+        "text": "Le point E",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Le point G",
+        "misconception": "L'élève compte 5 intervalles en partant de P au lieu de partir de 0. La fraction se compte toujours depuis 0."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "P repère $\\frac{3}{5}$ : de 0 à P, il y a 3 intervalles, et chacun vaut $\\frac{1}{5}$.",
+      "1, c'est $\\frac{5}{5}$ : il faut 5 intervalles depuis 0.",
+      "On compte 5 intervalles en partant de 0 : on arrive au point E. La bonne réponse est b."
+    ],
+    "hint": "Que vaut un intervalle ? Combien en faut-il pour aller de 0 à 1 ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : graduer une bande-unité en fractions de cette unité."
   }
 ]

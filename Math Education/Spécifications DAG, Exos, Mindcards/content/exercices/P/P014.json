@@ -63,6 +63,81 @@
     "programme_ref": "Cycle 2, CE2 : comparer et mesurer des durées écoulées entre deux instants affichés sur une horloge (pour des intervalles de temps situés dans une même journée)."
   },
   {
+    "id": "EX-P014-D-03",
+    "skill_id": "P014",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "La sortie à vélo de Malo dure 128 minutes. Une heure, c'est 60 minutes.\n\nCombien de temps est-ce, en heures et minutes ?",
+    "image": null,
+    "answer": {
+      "value": "2 h 8 min",
+      "accepted": [
+        "2h08",
+        "2 h 08",
+        "2 h 8",
+        "2h8",
+        "2h08min",
+        "2 h 08 min",
+        "2 heures 8 minutes",
+        "2 heures et 8 minutes",
+        "2 heures 8",
+        "2 h et 8 min",
+        "deux heures et 8 minutes",
+        "deux heures huit minutes",
+        "deux heures et huit minutes",
+        "2 heures huit minutes",
+        "2 heures et huit minutes"
+      ]
+    },
+    "solution_steps": [
+      "Dans 128 minutes, on prend d'abord 60 minutes : c'est 1 heure. Il reste $128 - 60 = 68$ minutes.",
+      "Dans 68 minutes, on prend encore 60 minutes : c'est une deuxième heure. Il reste $68 - 60 = 8$ minutes.",
+      "La sortie dure **2 h 8 min**.",
+      "Erreur à éviter : croire qu'une heure vaut 100 minutes et écrire 1 h 28 min."
+    ],
+    "hint": "Une heure, ce sont 60 minutes : combien d'heures entières tiennent dans 128 minutes ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : l'élève sait déterminer le nombre de minutes qu'il y a dans deux heures et vingt minutes."
+  },
+  {
+    "id": "EX-P014-D-04",
+    "skill_id": "P014",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Lou lit 35 minutes avant le dîner et 30 minutes après.\n\nCombien de temps lit-elle en tout ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "6 h 5 min",
+        "misconception": "L'élève trouve 65 minutes, puis lit le 6 des dizaines comme 6 heures. Or 6 heures, c'est presque toute une journée d'école."
+      },
+      {
+        "key": "b",
+        "text": "1 h 65 min",
+        "misconception": "L'élève ajoute 1 heure sans enlever les 60 minutes qu'elle contient. Une durée écrite en heures et minutes n'a jamais 60 minutes ou plus."
+      },
+      {
+        "key": "c",
+        "text": "1 h 5 min",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "$35 + 30 = 65$ : Lou lit 65 minutes.",
+      "65 minutes, c'est 60 minutes et 5 minutes, car $60 + 5 = 65$.",
+      "60 minutes font 1 heure : Lou lit **1 h 5 min**."
+    ],
+    "hint": "Ajoute les minutes, puis cherche combien d'heures entières il y a dedans.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : résoudre des problèmes à une ou deux étapes impliquant des durées."
+  },
+  {
     "id": "EX-P014-E-01",
     "skill_id": "P014",
     "level": "entrainement",
@@ -110,6 +185,64 @@
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2 : l'élève sait déterminer le nombre de minutes qu'il y a dans deux heures et vingt minutes. Il sait dire laquelle de ces deux durées est la plus longue."
+  },
+  {
+    "id": "EX-P014-E-03",
+    "skill_id": "P014",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Nour lit de 17 h 46 à 18 h 08. Yanis lit de 18 h 31 à 18 h 53.\n\nQui lit le plus longtemps ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Ils lisent autant de temps",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Nour lit plus longtemps",
+        "misconception": "L'élève compte comme si une heure valait 100 minutes : de 17 h 46 à 18 h 08, il trouve 62 minutes. Or de 17 h 46 à 18 h, il n'y a que 14 minutes."
+      },
+      {
+        "key": "c",
+        "text": "Yanis lit plus longtemps",
+        "misconception": "L'élève ne compte pour Nour qu'un des deux morceaux, les 14 minutes jusqu'à 18 h ou les 8 minutes après. Il faut les ajouter : $14 + 8 = 22$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Nour : de 17 h 46 à 18 h, il y a 14 minutes, car $46 + 14 = 60$. De 18 h à 18 h 08, 8 minutes. En tout, $14 + 8 = 22$ : 22 minutes.",
+      "Yanis : de 18 h 31 à 18 h 53, il y a 22 minutes, car $31 + 22 = 53$.",
+      "22 minutes chacun : ils lisent **autant de temps**."
+    ],
+    "hint": "Pour Nour, avance d'abord jusqu'à l'heure ronde.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : l'élève sait déterminer le nombre de minutes qu'il y a dans deux heures et vingt minutes. Il sait dire laquelle de ces deux durées est la plus longue."
+  },
+  {
+    "id": "EX-P014-E-04",
+    "skill_id": "P014",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Nathan dit : « De 7 h 40 à 9 h 10, il s'écoule 2 h 30 min. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "De 7 h 40 à 8 h : 20 minutes, car $40 + 20 = 60$.",
+      "De 8 h à 9 h : 1 heure. De 9 h à 9 h 10 : 10 minutes.",
+      "En tout : 1 heure, et $20 + 10 = 30$ minutes. Il s'écoule 1 h 30 min.",
+      "Nathan a **tort**, c'est faux. Il a fait $9 - 7 = 2$ pour les heures et $40 - 10 = 30$ pour les minutes. Mais 2 heures après 7 h 40, il serait 9 h 40."
+    ],
+    "hint": "Avance d'abord de 7 h 40 jusqu'à l'heure ronde.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : comparer et mesurer des durées écoulées entre deux instants affichés sur une horloge (pour des intervalles de temps situés dans une même journée)."
   },
   {
     "id": "EX-P014-M-01",
@@ -179,6 +312,66 @@
     ],
     "hint": "Recule d'abord jusqu'à 14 h, puis continue à reculer.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : l'élève sait utiliser un axe chronologiquement orienté pour positionner des instants et repérer une durée, notamment dans le cadre de la résolution de problèmes."
+  },
+  {
+    "id": "EX-P014-M-03",
+    "skill_id": "P014",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Mercredi, Mia est à l'atelier de poterie de 15 h 45 à 17 h 25.\n\nCombien de minutes dure son atelier ?",
+    "image": null,
+    "answer": {
+      "value": 100,
+      "unit": "min",
+      "accepted": [
+        "100",
+        "100 min",
+        "100 minutes",
+        "100 minute",
+        "cent",
+        "cent minutes"
+      ]
+    },
+    "solution_steps": [
+      "De 15 h 45 à 16 h : 15 minutes, car $45 + 15 = 60$.",
+      "De 16 h à 17 h : 1 heure, soit 60 minutes. De 17 h à 17 h 25 : 25 minutes.",
+      "En tout : $15 + 60 + 25 = 100$. Mia passe **100 minutes** à l'atelier, soit 1 h 40 min.",
+      "Erreur à éviter : oublier l'heure entière de 16 h à 17 h, et répondre $15 + 25 = 40$ minutes."
+    ],
+    "hint": "Avance jusqu'à 16 h, puis jusqu'à 17 h, puis jusqu'à 17 h 25.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : résoudre des problèmes à une ou deux étapes impliquant des durées."
+  },
+  {
+    "id": "EX-P014-M-04",
+    "skill_id": "P014",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Une pièce de théâtre finit à 20 h 05. Elle dure 1 h 55 min.\n\nÀ quelle heure a-t-elle commencé ?",
+    "image": null,
+    "answer": {
+      "value": "18 h 10",
+      "accepted": [
+        "18h10",
+        "18:10",
+        "18 heures 10",
+        "18 h 10 min",
+        "18 heures 10 minutes",
+        "18 heures et 10 minutes"
+      ]
+    },
+    "solution_steps": [
+      "La pièce a commencé avant sa fin : on recule dans le temps à partir de 20 h 05, d'abord de 1 heure, puis de 55 minutes.",
+      "1 heure avant 20 h 05, il est 19 h 05.",
+      "On recule de 5 minutes jusqu'à 19 h. Il reste $55 - 5 = 50$ minutes à enlever.",
+      "50 minutes avant 19 h, il est 18 h 10, car $10 + 50 = 60$. La pièce a commencé à **18 h 10**.",
+      "Erreur à éviter : ajouter la durée au lieu de l'enlever. On trouverait 22 h, après la fin de la pièce."
+    ],
+    "hint": "Recule d'abord d'une heure, puis jusqu'à l'heure ronde.",
+    "estimated_duration_s": 100,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE2 : l'élève sait utiliser un axe chronologiquement orienté pour positionner des instants et repérer une durée, notamment dans le cadre de la résolution de problèmes."
   }

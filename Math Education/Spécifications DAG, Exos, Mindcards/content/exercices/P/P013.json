@@ -72,6 +72,78 @@
     "methode": "image"
   },
   {
+    "id": "EX-P013-D-03",
+    "skill_id": "P013",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Regarde la grande aiguille de l'horloge.\n\nQuel est le nombre de minutes montré par la grande aiguille ?",
+    "image": "figures/EX-P013-D-03",
+    "answer": {
+      "value": 10,
+      "unit": "min",
+      "accepted": [
+        "10",
+        "10 min",
+        "10 minutes",
+        "10 minute",
+        "dix",
+        "dix minutes"
+      ]
+    },
+    "solution_steps": [
+      "La grande aiguille est sur le 2.",
+      "D'un nombre au suivant, la grande aiguille avance de 5 minutes. On compte depuis le 12 : 5, 10.",
+      "Elle indique **10 minutes**.",
+      "Erreur à éviter : répondre 2, le nombre sous la grande aiguille. Pour la grande aiguille, le 2 veut dire 10 minutes."
+    ],
+    "hint": "Compte de 5 en 5 depuis le 12 jusqu'à la grande aiguille.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : l'élève lit l'heure sur un cadran à aiguilles ou sur un affichage digital (huit heures et demie, neuf heures, dix heures trente-cinq, sept heures moins le quart, sept heures quinze, quatre heures moins vingt, quinze heures quarante-deux, midi, etc.)."
+  },
+  {
+    "id": "EX-P013-D-04",
+    "skill_id": "P013",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "C'est le matin.\n\nQuel affichage digital montre l'heure de l'horloge ?",
+    "image": "figures/EX-P013-D-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "6 : 10",
+        "misconception": "L'élève compte de 10 en 10 avec la grande aiguille. D'un nombre au suivant, elle n'avance que de 5 minutes."
+      },
+      {
+        "key": "b",
+        "text": "1 : 30",
+        "misconception": "L'élève lit l'heure sur la grande aiguille (le 1) et les minutes sur la petite (le 6, 30 minutes). C'est la petite aiguille qui montre l'heure."
+      },
+      {
+        "key": "c",
+        "text": "6 : 01",
+        "misconception": "L'élève lit le 1, où est la grande aiguille, comme 1 minute. Pour la grande aiguille, le 1 veut dire 5 minutes."
+      },
+      {
+        "key": "d",
+        "text": "6 : 05",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "La petite aiguille vient de dépasser le 6 : 6 heures sont passées.",
+      "La grande aiguille est sur le 1 : on compte depuis le 12, 5. Il est 5 minutes.",
+      "Il est **6 h 05**. Une horloge digitale affiche 6 : 05, avec un 0 devant le 5."
+    ],
+    "hint": "Quelle aiguille montre les heures ? De combien de minutes la grande aiguille a-t-elle avancé ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : l'élève lit l'heure sur un cadran à aiguilles ou sur un affichage digital (huit heures et demie, neuf heures, dix heures trente-cinq, sept heures moins le quart, sept heures quinze, quatre heures moins vingt, quinze heures quarante-deux, midi, etc.)."
+  },
+  {
     "id": "EX-P013-E-01",
     "skill_id": "P013",
     "level": "entrainement",
@@ -121,6 +193,56 @@
     "programme_ref": "Cycle 2, CE2 : l'élève lit l'heure sur un cadran à aiguilles ou sur un affichage digital (huit heures et demie, neuf heures, dix heures trente-cinq, sept heures moins le quart, sept heures quinze, quatre heures moins vingt, quinze heures quarante-deux, midi, etc.).",
     "review_status": "relu_agent",
     "methode": "image"
+  },
+  {
+    "id": "EX-P013-E-03",
+    "skill_id": "P013",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Inès regarde l'horloge en partant à l'école.\n\nQuelle heure est-il, à la minute près ?",
+    "image": "figures/EX-P013-E-03",
+    "answer": {
+      "value": "7 h 33",
+      "accepted": [
+        "7h33",
+        "7:33",
+        "7 heures 33",
+        "7 h 33 min",
+        "7 heures 33 minutes",
+        "7 heures et 33 minutes"
+      ]
+    },
+    "solution_steps": [
+      "La petite aiguille a dépassé le 7 sans atteindre le 8 : 7 heures sont passées.",
+      "La grande aiguille est 2 petits traits avant le 7. Sur le 7, il serait 35 minutes : 5, 10, 15, 20, 25, 30, 35.",
+      "2 petits traits avant le 7, c'est 2 minutes de moins : on compte à rebours, 34, 33.",
+      "Il est **7 h 33**. Erreur à éviter : compter les 2 petits traits après le 7 et lire 7 h 37 ; la grande aiguille n'a pas encore atteint le 7."
+    ],
+    "hint": "Sur quel nombre la grande aiguille va-t-elle bientôt arriver ? Combien de petits traits lui manque-t-il ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : l'élève lit l'heure sur un cadran à aiguilles ou sur un affichage digital (huit heures et demie, neuf heures, dix heures trente-cinq, sept heures moins le quart, sept heures quinze, quatre heures moins vingt, quinze heures quarante-deux, midi, etc.)."
+  },
+  {
+    "id": "EX-P013-E-04",
+    "skill_id": "P013",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Pour montrer 5 h 07, Zoé a placé les aiguilles comme sur le dessin.\n\nVrai ou faux : elle les a bien placées.",
+    "image": "figures/EX-P013-E-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "À 5 h 07, 5 heures sont passées depuis 7 minutes seulement. La petite aiguille doit avoir à peine dépassé le 5. Elle y est.",
+      "Pour 7 minutes, la grande aiguille doit être 2 petits traits après le 1 : sur le 1, c'est 5 minutes, puis 6, 7. Elle y est.",
+      "C'est **vrai** : Zoé a bien placé les deux aiguilles.",
+      "Erreur à éviter : croire que la grande aiguille doit être sur le 7. Sur le 7, elle montrerait 35 minutes."
+    ],
+    "hint": "Où doit être la grande aiguille pour 7 minutes ? Compte de 5 en 5 depuis le 12, puis les petits traits.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : « Positionner les aiguilles d'une horloge correspondant à une heure donnée en heures entières ou en heures et minutes. »"
   },
   {
     "id": "EX-P013-M-01",
@@ -195,5 +317,69 @@
     "programme_ref": "Cycle 2, CE2 : l'élève lit l'heure sur un cadran à aiguilles ou sur un affichage digital (huit heures et demie, neuf heures, dix heures trente-cinq, sept heures moins le quart, sept heures quinze, quatre heures moins vingt, quinze heures quarante-deux, midi, etc.).",
     "review_status": "relu_agent",
     "methode": "image"
+  },
+  {
+    "id": "EX-P013-M-03",
+    "skill_id": "P013",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "L'école ouvre ses portes à 8 h 20. Mia arrive et regarde l'horloge du préau.\n\nVrai ou faux : les portes sont déjà ouvertes.",
+    "image": "figures/EX-P013-M-03",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "La petite aiguille a dépassé le 8 sans atteindre le 9 : 8 heures sont passées.",
+      "La grande aiguille a dépassé le 4 de deux petits traits. Sur le 4, c'est 20 minutes ; avec les petits traits, il est 8 h 22.",
+      "8 h 22, c'est après 8 h 20 : les portes sont déjà ouvertes, c'est **vrai**.",
+      "Erreur à éviter : lire 8 h 4, en prenant le 4 pour 4 minutes, et répondre faux."
+    ],
+    "hint": "Lis l'heure à la minute près, puis compare-la à 8 h 20.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : l'élève lit l'heure sur un cadran à aiguilles ou sur un affichage digital (huit heures et demie, neuf heures, dix heures trente-cinq, sept heures moins le quart, sept heures quinze, quatre heures moins vingt, quinze heures quarante-deux, midi, etc.)."
+  },
+  {
+    "id": "EX-P013-M-04",
+    "skill_id": "P013",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "C'est le matin. Les nombres de cette horloge sont effacés.\n\nQuel affichage digital montre cette heure ?",
+    "image": "figures/EX-P013-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "7 : 08",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "7 : 03",
+        "misconception": "L'élève compte les 3 petits traits après le premier grand trait, mais oublie les 5 minutes de ce grand trait."
+      },
+      {
+        "key": "c",
+        "text": "1 : 35",
+        "misconception": "L'élève lit l'heure sur la grande aiguille (après le 1) et les minutes sur la petite (après le 7, 35 minutes). C'est la petite aiguille qui montre l'heure."
+      },
+      {
+        "key": "d",
+        "text": "7 : 13",
+        "misconception": "L'élève compte de 10 en 10 avec la grande aiguille : 10 pour le premier grand trait, puis 3 petits traits, 13. D'un grand trait au suivant, il n'y a que 5 minutes."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Sans nombres, on repère les grands traits : celui du haut est le 12 ; on compte ensuite 1, 2, 3… en tournant comme les aiguilles.",
+      "La petite aiguille a dépassé le 7e grand trait sans atteindre le 8e : 7 heures sont passées.",
+      "La grande aiguille a dépassé le 1er grand trait de 3 petits traits : 5, puis 6, 7, 8. Il est 8 minutes.",
+      "Il est **7 h 08** : une horloge digitale affiche 7 : 08."
+    ],
+    "hint": "Repère d'abord le 12 en haut, puis compte les grands traits.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE2 : l'élève lit l'heure sur un cadran à aiguilles ou sur un affichage digital (huit heures et demie, neuf heures, dix heures trente-cinq, sept heures moins le quart, sept heures quinze, quatre heures moins vingt, quinze heures quarante-deux, midi, etc.)."
   }
 ]
