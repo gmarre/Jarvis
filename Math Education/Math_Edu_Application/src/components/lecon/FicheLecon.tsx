@@ -4,7 +4,8 @@ import { ExerciseFigure } from '@/components/exercise/ExerciseFigure'
 import { MindmapView } from '@/components/mindmap/MindmapView'
 import { Button } from '@/components/ui/Button'
 import { RichText } from '@/components/ui/RichText'
-import { IconClose } from '@/components/ui/icons'
+import { IconChevronRight, IconClose } from '@/components/ui/icons'
+import { PictoMethode } from '@/components/lecon/PictoMethode'
 import { cn } from '@/lib/cn'
 import { LIBELLE_METHODE, LIBELLE_TYPE, ancreIdee, type Idee, type LeconEnCartes, type TypeIdee } from '@/lib/leconEnCartes'
 import { allerA } from '@/state/useIdeeActive'
@@ -17,8 +18,11 @@ import type { Autrement, Flashcard } from '@/types/content'
 // sommaire ; la carte mentale au bouton ; « Je vérifie » avec les cartes defi
 // de la lecon. Le verso « Voir autrement » (A7, A8) : sur ordinateur, la carte
 // s'ouvre en deux (la regle a gauche, l'autre explication a droite) ; au
-// telephone, deux faces « La règle » et « Autrement ». Une idee sans
-// explication n'a aucun bouton.
+// telephone, l'explication remplace la regle dans la carte. Une idee sans
+// explication n'a aucun bouton. R8 (Gauthier, 23 novembre 2026 : « beaucoup
+// plus visuel, que le bouton ressorte ») : bouton plein sur toute la largeur de
+// la carte avec le pictogramme de la methode, bandeau en tete de lecon qui
+// compte les explications et les ouvre toutes d'un geste.
 
 const STYLE_TYPE: Record<TypeIdee, { point: string; texte: string; carte: string }> = {
   regle: { point: 'bg-accent', texte: 'text-accent-700', carte: 'border-line' },
@@ -37,18 +41,28 @@ function EnLigne({ texte, className }: { texte: string; className?: string }) {
 export function BlocAutrement({ a, grand }: { a: Autrement; grand?: boolean }) {
   const [reponse, setReponse] = useState(false)
   return (
-    <div className="flex flex-col gap-2 rounded-[14px] border border-accent-200 bg-accent-50 px-4 py-3.5">
-      <span className="flex flex-wrap items-center gap-2 text-[14px] font-bold uppercase tracking-[0.04em] text-accent-700">
-        {a.methode === 'probleme_ouvert' ? 'Avant la règle' : 'Voir autrement'}
-        <span className="rounded-full bg-surface px-2 py-0.5 text-[14px] font-semibold normal-case tracking-normal text-accent-700">
-          {LIBELLE_METHODE[a.methode]}
+    <div className="flex flex-col gap-2.5 rounded-[14px] border-2 border-accent-200 bg-accent-50 px-4 py-3.5">
+      <div className="flex items-center gap-3">
+        <span className={cn('grid shrink-0 place-items-center rounded-full bg-accent text-on-accent', grand ? 'h-12 w-12' : 'h-11 w-11')}>
+          <PictoMethode methode={a.methode} size={grand ? 26 : 24} />
         </span>
-      </span>
+        <span className="flex min-w-0 flex-col">
+          <span className="text-[14px] font-bold uppercase tracking-[0.04em] text-accent-700">
+            {a.methode === 'probleme_ouvert' ? 'Avant la règle' : 'Voir autrement'}
+          </span>
+          <span className="text-[16px] font-semibold text-ink">{LIBELLE_METHODE[a.methode]}</span>
+        </span>
+      </div>
       <p className={cn('font-semibold text-ink', grand ? 'text-[18px] leading-6' : 'text-[16px] leading-[22px]')}>
         <EnLigne texte={a.titre} />
       </p>
+      {/* La figure avant le texte quand il y en a une : l'image porte l'explication. */}
+      {a.image && (
+        <div className="rounded-[12px] bg-surface p-2">
+          <ExerciseFigure image={a.image} />
+        </div>
+      )}
       <RichText className={cn('text-ink', grand ? 'text-[17px] leading-[28px]' : 'text-[16px] leading-[26px]')}>{a.texte}</RichText>
-      {a.image && <ExerciseFigure image={a.image} className="my-2" />}
       {a.reponse &&
         (reponse ? (
           <RichText className="rounded-[10px] bg-surface px-3 py-2 text-[16px] leading-[26px] text-ink">{a.reponse}</RichText>
@@ -58,6 +72,40 @@ export function BlocAutrement({ a, grand }: { a: Autrement; grand?: boolean }) {
           </Button>
         ))}
     </div>
+  )
+}
+
+/** Le bouton « Voir autrement » d'une carte : plein, sur toute la largeur, avec le pictogramme de la methode. */
+function BoutonAutrement({ a, ouvert, onClick }: { a: Autrement; ouvert: boolean; onClick: () => void }) {
+  if (ouvert) {
+    return (
+      <button
+        type="button"
+        aria-expanded
+        onClick={onClick}
+        className="flex min-h-[48px] w-full items-center justify-center rounded-btn border-2 border-accent bg-surface px-4 text-[15px] font-bold text-accent-700"
+      >
+        Masquer l’autre explication
+      </button>
+    )
+  }
+  return (
+    <button
+      type="button"
+      aria-expanded={false}
+      aria-label="Voir autrement"
+      onClick={onClick}
+      className="group flex min-h-[60px] w-full items-center gap-3 rounded-btn bg-accent px-3.5 py-2 text-left text-on-accent shadow-sm transition hover:brightness-110"
+    >
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-surface text-accent-700">
+        <PictoMethode methode={a.methode} />
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="text-[16px] font-bold leading-5">Voir autrement</span>
+        <span className="text-[14px] font-medium leading-[18px] opacity-90">{LIBELLE_METHODE[a.methode]}</span>
+      </span>
+      <IconChevronRight size={20} className="shrink-0 transition group-hover:translate-x-0.5" />
+    </button>
   )
 }
 
@@ -95,72 +143,84 @@ function RectoIdee({ idee, grand, bouton }: { idee: Idee; grand?: boolean; bouto
   )
 }
 
-export function CarteIdee({ idee, grand }: { idee: Idee; grand?: boolean }) {
-  const [ouvert, setOuvert] = useState(false)
+export function CarteIdee({ idee, grand, ouvertAuDepart = false }: { idee: Idee; grand?: boolean; ouvertAuDepart?: boolean }) {
+  const [ouvert, setOuvert] = useState(ouvertAuDepart)
   const s = STYLE_TYPE[idee.type]
   const a = idee.autrement
-  const cadre = cn('flex scroll-mt-24 flex-col gap-2 rounded-panel border bg-surface', grand ? 'px-6 py-5' : 'px-4 py-3.5', s.carte)
+  const cadre = cn('flex scroll-mt-24 flex-col gap-3 rounded-panel border bg-surface', grand ? 'px-6 py-5' : 'px-4 py-3.5', s.carte)
 
-  // Ordinateur : la carte s'ouvre en deux, la regle reste a gauche.
-  if (a && grand) {
-    const bouton = (
-      <button
-        type="button"
-        aria-expanded={ouvert}
-        onClick={() => setOuvert((o) => !o)}
-        className="min-h-[40px] shrink-0 rounded-btn px-2 text-[14px] font-semibold text-accent-700 hover:bg-accent-50"
-      >
-        {ouvert ? 'Masquer l’autre explication' : 'Voir autrement'}
-      </button>
-    )
+  if (!a) {
     return (
       <article id={ancreIdee(idee.id)} data-idee={idee.id} className={cadre}>
-        <div className={cn(ouvert && 'grid grid-cols-2 items-start gap-6')}>
-          <RectoIdee idee={idee} grand bouton={bouton} />
-          {ouvert && <BlocAutrement a={a} grand />}
-        </div>
+        <RectoIdee idee={idee} grand={grand} />
       </article>
     )
   }
 
-  // Telephone : deux faces dans la carte.
-  if (a) {
-    const face = (autre: boolean, libelle: string) => (
-      <button
-        type="button"
-        role="tab"
-        aria-selected={ouvert === autre}
-        onClick={() => setOuvert(autre)}
-        className={cn(
-          'min-h-[40px] flex-1 rounded-[10px] text-[14px] font-semibold',
-          ouvert === autre ? 'bg-surface text-ink shadow-sm' : 'text-ink-muted',
-        )}
-      >
-        {libelle}
-      </button>
+  const bouton = <BoutonAutrement a={a} ouvert={ouvert} onClick={() => setOuvert((o) => !o)} />
+  let corps: ReactNode
+  if (grand) {
+    // Ordinateur : la carte s'ouvre en deux, la regle reste a gauche.
+    corps = (
+      <div className={cn(ouvert && 'grid grid-cols-2 items-start gap-6')}>
+        <RectoIdee idee={idee} grand />
+        {ouvert && <BlocAutrement a={a} grand />}
+      </div>
     )
-    return (
-      <article id={ancreIdee(idee.id)} data-idee={idee.id} className={cadre}>
-        <div role="tablist" aria-label="Deux façons de lire l’idée" className="flex gap-1 rounded-[12px] bg-muted p-1">
-          {face(false, 'La règle')}
-          {face(true, 'Autrement')}
-        </div>
-        {ouvert ? <BlocAutrement a={a} /> : <RectoIdee idee={idee} />}
-      </article>
-    )
+  } else {
+    // Telephone : l'autre explication prend la place de la regle.
+    corps = ouvert ? <BlocAutrement a={a} /> : <RectoIdee idee={idee} />
   }
-
   return (
-    <article id={ancreIdee(idee.id)} data-idee={idee.id} className={cadre}>
-      <RectoIdee idee={idee} grand={grand} />
+    <article id={ancreIdee(idee.id)} data-idee={idee.id} data-autrement={ouvert ? 'ouvert' : 'ferme'} className={cadre}>
+      {corps}
+      {grand ? <div className={cn('w-full', ouvert ? 'max-w-[300px] self-end' : 'max-w-[420px]')}>{bouton}</div> : bouton}
     </article>
   )
 }
 
-/** Les parties et leurs cartes, de haut en bas. */
+/** En tete de lecon : combien d'explications « Voir autrement », leurs methodes, et tout ouvrir d'un geste. */
+function BandeauAutrement({ lecon, tout, onBasculer }: { lecon: LeconEnCartes; tout: boolean; onBasculer: () => void }) {
+  const autres = lecon.parties.flatMap((p) => p.idees.flatMap((i) => (i.autrement ? [i.autrement] : [])))
+  if (autres.length === 0) return null
+  const methodes = [...new Set(autres.map((x) => x.methode))]
+  return (
+    <section
+      aria-label="Voir autrement dans cette leçon"
+      className="flex flex-col gap-3 rounded-panel border-2 border-accent-200 bg-accent-50 px-4 py-3.5 sm:flex-row sm:items-center"
+    >
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <span className="text-[16px] font-bold text-ink">
+          {autres.length === 1 ? 'Une idée s’explique aussi autrement' : `${autres.length} idées s’expliquent aussi autrement`}
+        </span>
+        <ul className="flex flex-wrap gap-1.5">
+          {methodes.map((m) => (
+            <li key={m} className="flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-[14px] font-semibold text-accent-700">
+              <PictoMethode methode={m} size={18} />
+              {LIBELLE_METHODE[m]}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <button
+        type="button"
+        onClick={onBasculer}
+        className="flex min-h-[48px] shrink-0 items-center justify-center rounded-btn bg-accent px-4 text-[15px] font-bold text-on-accent"
+      >
+        {tout ? 'Revenir aux règles' : 'Tout voir autrement'}
+      </button>
+    </section>
+  )
+}
+
+/** Les parties et leurs cartes, de haut en bas, sous le bandeau « Voir autrement ». */
 export function CartesDeLaLecon({ lecon, grand }: { lecon: LeconEnCartes; grand?: boolean }) {
+  // « Tout voir autrement » : chaque carte repart de cet etat (cle), puis l'eleve
+  // ouvre ou ferme encore chacune.
+  const [tout, setTout] = useState(false)
   return (
     <>
+      <BandeauAutrement lecon={lecon} tout={tout} onBasculer={() => setTout((v) => !v)} />
       {lecon.parties.map((p, k) => (
         <section key={k} aria-label={p.titre || `Partie ${k + 1}`} className="flex flex-col gap-3">
           {(p.titre || lecon.parties.length > 1) && (
@@ -175,7 +235,7 @@ export function CartesDeLaLecon({ lecon, grand }: { lecon: LeconEnCartes; grand?
           )}
           {p.chercheDAbord && <BlocAutrement a={p.chercheDAbord} grand={grand} />}
           {p.idees.map((i) => (
-            <CarteIdee key={i.id} idee={i} grand={grand} />
+            <CarteIdee key={`${i.id}-${tout}`} idee={i} grand={grand} ouvertAuDepart={tout} />
           ))}
         </section>
       ))}
@@ -250,7 +310,8 @@ export function SommaireLecon({
                       <span aria-hidden className={cn('mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full', STYLE_TYPE[i.type].point)} />
                       <EnLigne texte={nomDansLeSommaire(i)} className="line-clamp-2 flex-1" />
                       {i.autrement && (
-                        <span className="mt-0.5 shrink-0 rounded-full bg-accent-50 px-1.5 text-[14px] font-semibold text-accent-700">
+                        <span className="mt-0.5 flex shrink-0 items-center gap-1 rounded-full bg-accent px-1.5 text-[14px] font-semibold text-on-accent">
+                          <PictoMethode methode={i.autrement.methode} size={14} />
                           autrement
                         </span>
                       )}

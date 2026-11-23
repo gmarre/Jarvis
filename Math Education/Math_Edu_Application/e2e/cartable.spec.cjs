@@ -64,9 +64,8 @@ test('eleve : le cartable, du domaine au chapitre et ses quatre onglets', async 
   await expect(page.getByRole('dialog', { name: 'Carte mentale' })).toBeVisible()
   await page.getByRole('button', { name: 'Fermer la carte mentale' }).click()
   await expect(page.getByRole('link', { name: 'Fiche à imprimer' })).toBeVisible()
-  // « Voir autrement » (A8, pilote Fractions) : bouton sur ordinateur, onglet au telephone.
-  if ((page.viewportSize()?.width ?? 0) >= 1024) await expect(page.getByRole('button', { name: 'Voir autrement' }).first()).toBeVisible()
-  else await expect(page.getByRole('tab', { name: 'Autrement' }).first()).toBeVisible()
+  // « Voir autrement » (A8, R8) : un bouton plein sur chaque carte, ordinateur et telephone.
+  await expect(page.getByRole('button', { name: 'Voir autrement', exact: true }).first()).toBeVisible()
 
   // Cartes defi : le compte du chapitre, et « Réviser » ouvre les cartes.
   await page.getByRole('tab', { name: ordinateur ? 'Cartes défi' : 'Défis' }).click()
