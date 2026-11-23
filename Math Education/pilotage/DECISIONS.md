@@ -298,3 +298,23 @@
 - 14/11/2026 (CP), A10 primaire : pilote CP_B à 7,1 % de bloquants avant relecture (champ numérique par type de problème, problème mixte du CE1 au CP, figure qui trompe l'œil) ; copie relue fusionnée, 10 leçons dans `_travail/A10_primaire/consigne_primaire.md`, 18 lots suivants découpés. Nom de l'objet après le nombre (« 26 crêpe ») : réglé dans le contenu (nombre seul, pluriel et singulier dans `accepted`), sans toucher `correction.ts`.
 
 Le détail des sprints 1 à 6 (ce qui a été codé, quand, et pourquoi) est dans `archive/CLAUDE_avant_decoupage_2026-10-23.md`, §6.
+
+- 23/11/2026 (Gauthier), accueil : « Ma révision » et son Go en tête, le planning dessous (téléphone et ordinateur) : l'enfant doit vouloir commencer tout de suite. Fait le même jour.
+- 23/11/2026 (Gauthier), graphe : plus de lien « Voir le dessin complet » (`/graphe/dessin`) ; le graphe par domaine suffit. Fait le même jour (la page reste dans le code, sans lien).
+- 23/11/2026 (Gauthier), « Voir autrement » : beaucoup plus visible et plus graphique dans la leçon, bouton qui ressort nettement. Sprint R8 (`FEUILLE_DE_ROUTE.md`).
+- 23/11/2026 (Gauthier), visio : remplacer Jitsi (Gauthier l'a désinstallé après des échos de fuite de données). Le CP n'a trouvé aucune fuite documentée de meet.jit.si en 2026 (outils d'analyse Amplitude et Datadog sur le service public, faille du SDK Electron CVE-2026-92299 qui ne touche pas le site), mais un service hébergé en Europe est plus sûr pour des mineurs. Proposition du CP : Digital Samba (hébergé dans l'UE, 10 000 minutes gratuites par mois, salle intégrée à l'application, créée par une Edge Function) ; repli : Whereby Embedded (2 000 minutes gratuites). Sprint R10, compte à ouvrir par Gauthier.
+- 23/11/2026 (Gauthier), espace professeur : à compléter ; le CP propose et code, Gauthier juge ensuite. Sprint R9.
+- 23/11/2026 (Gauthier), mentorat M1, réponses aux 12 questions de `_travail/M1_mentorat/propositions.md` §6 :
+  1. formule A (mentor du trimestre) d'abord ; C (méthode) et D (objectif examen) très importantes, à faire vite ; B (entre pairs) plus tard. Faire un document qui présente le mentorat, ses sources et le travail du CP, et l'ajouter à la page Abonnement avec les différences entre abonnements expliquées simplement ;
+  2. durée : **9 semaines** (un trimestre), bilans à 3 et 6 semaines, bilan de fin ;
+  3. mentors : professeurs ou étudiants formés, avec une **charte très stricte imposée par Racine** (aucune marge dans le processus, sinon la relation s'étiole) ;
+  4. vérification proposée : oui ;
+  5. visio individuelle : oui, comme pour les cours particuliers ; le parent est prévenu et doit accepter ;
+  6. prix : proposition du CP (29,99 €/mois abonnement compris, 18 € au mentor ; gratuit pendant la bêta) ;
+  7. **2 mentorés au plus par mentor** au départ, **10 au plus pendant la bêta** ;
+  8. onglet visible de tous (élèves et professeurs) ; qui n'est pas membre voit qu'il n'y a pas accès et peut souscrire (au CP de trouver la forme ; règle des boutons : l'onglet mène à une page vraie, jamais à un bouton inerte) ;
+  9. accord du parent dans l'espace parent, sinon par le lien d'accord : oui ;
+  10. mentorat entre mineurs : oui, plus tard ;
+  11. « Objectif brevet » pour juin 2027 : on essaie ;
+  12. premiers mentors : Gauthier, dans son entourage.
+- 23/11/2026 (Gauthier), visio : **Digital Samba retenu**, choisi pour protéger les données des utilisateurs (des mineurs pour la plupart) : hébergement et sous-traitants dans l'Union européenne, conformité RGPD, salle intégrée à l'application sans compte tiers pour l'élève. La raison doit être écrite telle quelle dans la politique de confidentialité, la page Abonnement et le document du mentorat. Gauthier ouvre le compte ; le CP vérifie le contrat de sous-traitance (DPA) et l'hébergement réel avant de brancher.

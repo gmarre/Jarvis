@@ -1,4 +1,4 @@
-# Reprise : où en est le chef de projet (23 novembre 2026)
+# Reprise : où en est le chef de projet (23 novembre 2026, soir)
 
 > À lire en premier à l'ouverture d'une nouvelle discussion. Suivi détaillé : `PLAN_CONTENU.md` (cible **brevet de juin 2027**). Historique des livraisons : `DECISIONS.md` et `git log`. Rien n'est poussé.
 
@@ -13,10 +13,11 @@
 
 ## 2. À faire par Claude ensuite (dans l'ordre)
 
-1. Relancer les 4 relecteurs de la vague 2 (gabarit et points par lot dans `lancement_agents.md`), 4 agents au plus à la fois.
+1. Relectures de la vague 2 **relancées le 23/11** (4 agents). Si une discussion neuve les trouve coupées, relancer des agents neufs avec `lancement_agents.md` (ils repartent de leur dossier `relu/`), 4 au plus à la fois.
 2. À chaque relecture rendue : fusion de la copie relue (simulation puis `--apply`), export, **tests dans un appel séparé et lus avant le commit**, commit, publication, leçons ajoutées à `lecons_vague1.md`.
 3. Puis les rédacteurs CM1 (vague 3), relus de même, puis CM2 (vague 4). Fin du primaire : cocher A10 dans `PLAN_CONTENU.md`, ligne dans DECISIONS, tirage n° 49.
-4. Ensuite selon `PLAN_CONTENU.md` : M1 mentorat (12 questions dans `_travail/M1_mentorat/propositions.md`, présentées à Gauthier avec recommandations, réponse attendue), puis la suite du plan ; le bloc D (déploiement) en dernier (`GUIDE_DEPLOIEMENT.md`), puis la bêta fermée (5 à 10 élèves, à planifier avec Gauthier). Séances mélangées de Go : reportées après la bêta (le « Cherche d'abord » avant la leçon est fait).
+4. **En parallèle, côté application (retours du 23 novembre, `FEUILLE_DE_ROUTE.md` §« Retours de Gauthier du 23 novembre »)** : R7 fait (accueil, lien du dessin complet) ; ensuite R8 « Voir autrement » visible et graphique, R9 espace professeur v2 (propositions puis code), R10 visio sans Jitsi (Digital Samba retenu le 23/11 pour la protection des données ; compte à ouvrir par Gauthier, DPA à vérifier), puis M1 mentorat (les 12 réponses de Gauthier sont dans DECISIONS, 23/11), M2 et M3. Avant Google Play : la liste « mentorat et mineurs » de la feuille de route.
+4 bis. Le bloc D (déploiement) en dernier (`GUIDE_DEPLOIEMENT.md`), puis la bêta fermée (5 à 10 élèves, à planifier avec Gauthier). Séances mélangées de Go : reportées après la bêta.
 5. Réinstaller l'APK si le code web change : `npm run build`, `npx cap sync android`, `android/gradlew.bat assembleDebug -q` avec `JAVA_HOME="C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot"`, `gradlew --stop`, puis `"$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe" install -r Math_Edu_Application/android/app/build/outputs/apk/debug/app-debug.apk`.
 6. Tests : `npx vitest run --maxWorkers=1 --minWorkers=1`, `npm run lint`, `npm run build`, e2e si un écran change ; Python `.venv/Scripts/python.exe -m unittest discover -s scripts -p "test_*.py"`. `comparer-correction.mjs` : `--max 12000`, deux appels si plusieurs gros domaines.
 
@@ -31,6 +32,6 @@ Petites dettes : à la recette, B005-M-02 de la banque est un problème mixte (o
 3. Créer le mot de passe de son compte Google dans Profil (ordinateur), pour se connecter au téléphone.
 4. Essais de `TESTS_MANUELS.md` : n° 41 à 55 (téléphone à réinstaller d'abord ; fractions KaTeX à regarder sur le portable).
 5 bis. Essai n° 40 sur téléphone, puis clôture du sprint L0b (skill `cloture-sprint`, avec Claude).
-6. Répondre aux 12 questions du mentorat M1 (`_travail/M1_mentorat/propositions.md`).
+6. (Fait le 23/11 : réponses au mentorat M1.) Ouvrir le compte Digital Samba (visio, R10, retenu le 23/11) et transmettre la clé API au CP sans la coller dans un fichier commité ; trouver 2 ou 3 mentors dans son entourage.
 7. Ouvrir tôt le compte Google Play (25 $), décisions de `GUIDE_DEPLOIEMENT.md`.
 5. (Tranché le 14/11 : longueurs à l'échelle, seuls les angles calculés hors mesure, voir DECISIONS.)

@@ -54,6 +54,20 @@ C12 clos sans essai (l'écran disparaît) ; le test avec cinq enfants passe apr�
 
 R0 fait le 9 novembre (test d'entrée, graphe, réservation). Ordre proposé : R1 maquettes (leçon, bandeaux, accueil web), R2 leçon, R5 écrans, R4 maîtrise, R3 réservation, R6 accueil ; contenu A10 (plus d'exercices), A11 (devoirs blancs), A12 (annales) après les questions Q3 et Q4. M1 (mentorat) plus tard.
 
+### Retours de Gauthier du 23 novembre 2026 (décisions dans `DECISIONS.md`, même date)
+
+| Sprint | Contenu | État |
+|---|---|---|
+| R7 | Accueil : « Ma révision » et Go en tête, planning dessous ; lien « Voir le dessin complet » retiré du graphe | fait le 23/11 |
+| R8 | **« Voir autrement » visible et graphique** : bouton qui ressort nettement dans la leçon (couleur pleine, icône, nombre d'explications) ; explications présentées en cartes illustrées, figure en grand ; proposé de lui-même après deux erreurs sur un exercice ; figure en barres étendue (morceaux inégaux, plus de 12 morceaux) puis lot de contenu « Singapour » (partage, comparaison, fractions, CE2 à 5e, 60 à 100 explications) et figures ajoutées aux explications qui n'en ont pas quand une image aide | à faire |
+| R9 | **Espace professeur v2** : propositions dans `_travail/R9_prof/propositions.md`, codées par le CP, jugées ensuite par Gauthier | à faire |
+| R10 | **Visio sans Jitsi** : Digital Samba retenu le 23/11 pour protéger les données des utilisateurs (UE, RGPD, 10 000 min gratuites par mois ; raison écrite dans la politique de confidentialité et la page Abonnement), salle créée par une Edge Function, migration du lien de `seances_visio`, cours et mentorat ; Gauthier ouvre le compte et confirme | Gauthier, puis CP |
+| M1 | **Mentorat, formule A** (9 semaines, bilans à 3 et 6 semaines, 2 mentorés par mentor, 10 en bêta, onglet visible de tous et verrouillé pour les non-membres, accord du parent, visio acceptée par le parent) ; charte stricte du mentor ; document de présentation (mentorat, sources, travail du CP) ; page Abonnement qui compare les formules simplement | à faire, après R10 pour la visio |
+| M2, M3 | Formules C (méthode, 6 semaines) et D (« Objectif brevet », tenté pour juin 2027) | après M1 |
+| M4 | Formule B (entre pairs) | plus tard |
+
+**Avant la publication sur Google Play (mentorat et mineurs)** : charte du mentor acceptée et datée en base ; vérification du mentor (identité, diplôme, entretien, bulletin n° 3) datée en base ; signalement envoyé par email à Gauthier et mentor suspendu ; détection des coordonnées dans les messages ; politique de confidentialité qui nomme le mentorat, la visio et son sous-traitant ; règles « Familles » de Google Play (application utilisée par des moins de 13 ans : publicité, SDK tiers, formulaire « Sécurité des données »), classification du contenu, comptes de test pour la revue de Google ; rien d'encaissé pendant la bêta, écrit sur la page Abonnement.
+
 ### Retours de Gauthier du 2 novembre 2026 (25 points, tous rangés ici)
 
 Fait en C8 : recherche, filtres des cartes (12, 22), fiches imprimables, Android compris (4).
