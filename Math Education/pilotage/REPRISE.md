@@ -16,7 +16,7 @@
 1. Relancer les 4 relecteurs de la vague 2 (gabarit et points par lot dans `lancement_agents.md`), 4 agents au plus à la fois.
 2. À chaque relecture rendue : fusion de la copie relue (simulation puis `--apply`), export, **tests dans un appel séparé et lus avant le commit**, commit, publication, leçons ajoutées à `lecons_vague1.md`.
 3. Puis les rédacteurs CM1 (vague 3), relus de même, puis CM2 (vague 4). Fin du primaire : cocher A10 dans `PLAN_CONTENU.md`, ligne dans DECISIONS, tirage n° 49.
-4. Ensuite selon `PLAN_CONTENU.md` : M1 mentorat (12 questions dans `_travail/M1_mentorat/propositions.md`, présentées à Gauthier avec recommandations, réponse attendue), puis la suite du plan ; le bloc D (déploiement) en dernier (`GUIDE_DEPLOIEMENT.md`).
+4. Ensuite selon `PLAN_CONTENU.md` : M1 mentorat (12 questions dans `_travail/M1_mentorat/propositions.md`, présentées à Gauthier avec recommandations, réponse attendue), puis la suite du plan ; le bloc D (déploiement) en dernier (`GUIDE_DEPLOIEMENT.md`), puis la bêta fermée (5 à 10 élèves, à planifier avec Gauthier). Séances mélangées de Go : reportées après la bêta (le « Cherche d'abord » avant la leçon est fait).
 5. Réinstaller l'APK si le code web change : `npm run build`, `npx cap sync android`, `android/gradlew.bat assembleDebug -q` avec `JAVA_HOME="C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot"`, `gradlew --stop`, puis `"$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe" install -r Math_Edu_Application/android/app/build/outputs/apk/debug/app-debug.apk`.
 6. Tests : `npx vitest run --maxWorkers=1 --minWorkers=1`, `npm run lint`, `npm run build`, e2e si un écran change ; Python `.venv/Scripts/python.exe -m unittest discover -s scripts -p "test_*.py"`. `comparer-correction.mjs` : `--max 12000`, deux appels si plusieurs gros domaines.
 
@@ -30,6 +30,7 @@ Petites dettes : à la recette, B005-M-02 de la banque est un problème mixte (o
 2. (Fait le 13/11 : 0046, 0047 et 0048 collées et vérifiées.)
 3. Créer le mot de passe de son compte Google dans Profil (ordinateur), pour se connecter au téléphone.
 4. Essais de `TESTS_MANUELS.md` : n° 41 à 55 (téléphone à réinstaller d'abord ; fractions KaTeX à regarder sur le portable).
+5 bis. Essai n° 40 sur téléphone, puis clôture du sprint L0b (skill `cloture-sprint`, avec Claude).
 6. Répondre aux 12 questions du mentorat M1 (`_travail/M1_mentorat/propositions.md`).
 7. Ouvrir tôt le compte Google Play (25 $), décisions de `GUIDE_DEPLOIEMENT.md`.
 5. (Tranché le 14/11 : longueurs à l'échelle, seuls les angles calculés hors mesure, voir DECISIONS.)
