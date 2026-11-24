@@ -9,12 +9,12 @@
   - pilote CP_B et vague 1 (CP_PA, CP_GP, CE1_AC, CE1_BG, CE1_CB) relus et **en ligne** (dernier commit `bdda9d6`) ; leçons dans `_travail/A10_primaire/lecons_vague1.md` ;
   - vague 2 terminée et **en ligne le 24/11** : CE2_BG (9,5 %, copie relue), CE2_GACDK (2,1 %), CE2_PB (0 %), CE1_PKD (7,1 %, copie relue) ; 3 745 exercices en base (commit `94e6f70`) ;
   - vague 3 : CM1_D, CM1_DG, CM1_GB en rédaction (relancés le 24/11) ; CM1_BAC, CM1_CPE, CM1_FKL et les 3 lots de CM2 pas lancés.
-- **Application (24/11)** : R7 fait (`3d615d9`) ; R8 partie 1 faite (`ec896cf` : bouton « Voir autrement » plein avec pictogramme, figure en tête, bandeau « Tout voir autrement ») ; reste de R8 : proposé après deux erreurs, figure en barres étendue, lot Singapour. R9 P1 et P2 faits (`ad9cc1b`, « Aujourd'hui » du professeur ; fiche élève dans le temps) ; ensuite P3 (compte rendu de cours) et P4 (devoirs enrichis), qui demandent chacun une migration. Essais n° 56 à 59 ajoutés.
+- **Application (24/11)** : R7 fait (`3d615d9`) ; R8 partie 1 faite (`ec896cf` : bouton « Voir autrement » plein avec pictogramme, figure en tête, bandeau « Tout voir autrement ») ; reste de R8 : proposé après deux erreurs, figure en barres étendue, lot Singapour. R8 partie 2 faite (`d7c7d2f`, « Voir autrement » proposé après deux erreurs). R9 P1, P2 et P3 faits (« Aujourd'hui » du professeur, fiche élève dans le temps, compte rendu de cours `d1f9308`) ; **migration 0049 écrite et testée (TEST 319 à 328), à coller par Gauthier** (compte rendu, devoirs d'entraînement) ; ensuite l'écran de P4 (donner un sujet ou un problème en devoir), puis P5 à P7. Essais n° 56 à 60 ajoutés.
 - **Arrêt du 15 novembre** : limite hebdomadaire atteinte, 7 agents coupés. État exact et gabarits de relance : `_travail/A10_primaire/lancement_agents.md`.
 
 ## 2. À faire par Claude ensuite (dans l'ordre)
 
-1. Relire CM1_D, CM1_DG, CM1_GB dès qu'ils rendent. Si une discussion neuve trouve des agents coupés, relancer des agents neufs avec `lancement_agents.md` (ils repartent de leur dossier), 4 au plus à la fois.
+1. CM1_D en relecture (rédaction rendue le 24/11) ; relire CM1_DG et CM1_GB dès qu'ils rendent ; puis CM1_BAC, CM1_CPE, CM1_FKL. Si une discussion neuve trouve des agents coupés, relancer des agents neufs avec `lancement_agents.md` (ils repartent de leur dossier), 4 au plus à la fois.
 2. À chaque relecture rendue : fusion de la copie relue (simulation puis `--apply`), export, **tests dans un appel séparé et lus avant le commit**, commit, publication, leçons ajoutées à `lecons_vague1.md`.
 3. Puis les rédacteurs CM1 (vague 3), relus de même, puis CM2 (vague 4). Fin du primaire : cocher A10 dans `PLAN_CONTENU.md`, ligne dans DECISIONS, tirage n° 49.
 4. **En parallèle, côté application (retours du 23 novembre, `FEUILLE_DE_ROUTE.md` §« Retours de Gauthier du 23 novembre »)** : R7 fait (accueil, lien du dessin complet) ; ensuite R8 « Voir autrement » visible et graphique, R9 espace professeur v2 (propositions puis code), R10 visio sans Jitsi (Digital Samba retenu le 23/11 pour la protection des données ; compte à ouvrir par Gauthier, DPA à vérifier), puis M1 mentorat (les 12 réponses de Gauthier sont dans DECISIONS, 23/11), M2 et M3. Avant Google Play : la liste « mentorat et mineurs » de la feuille de route.
@@ -29,7 +29,7 @@ Petites dettes : P008-E-02 de la banque convertit 1 h 10 min en 70 min (tâche d
 ## 4. À faire par Gauthier
 
 1. (Fait : application installée.)
-2. (Fait le 13/11 : 0046, 0047 et 0048 collées et vérifiées.)
+2. **Coller la migration 0049** (`Math_Edu_Application/supabase/migrations/0049_compte_rendu_devoirs_sujets.sql`) dans le SQL Editor ; le CP la vérifie ensuite en base.
 3. Créer le mot de passe de son compte Google dans Profil (ordinateur), pour se connecter au téléphone.
 4. Essais de `TESTS_MANUELS.md` : n° 41 à 55 (téléphone à réinstaller d'abord ; fractions KaTeX à regarder sur le portable).
 5 bis. Essai n° 40 sur téléphone, puis clôture du sprint L0b (skill `cloture-sprint`, avec Claude).
