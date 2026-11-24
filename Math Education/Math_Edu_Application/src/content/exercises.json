@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 3703,
+    "total_exercises": 3745,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -36073,6 +36073,82 @@
       "programme_ref": "Cycle 2, CE1 : une attention particulière est portée à l'écriture à virgule d'expressions du type « deux euros et cinq centimes », en la distinguant de celle de « deux euros et cinquante centimes »."
     },
     {
+      "id": "EX-D016-D-03",
+      "skill_id": "D016",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Une gomme coûte 1,25 €.\n\nCombien de centimes faut-il pour la payer ?",
+      "image": null,
+      "answer": {
+        "value": 125,
+        "unit": "centimes",
+        "accepted": [
+          "125",
+          "125 centimes",
+          "125 centime",
+          "cent vingt cinq",
+          "cent vingt cinq centimes",
+          "cent vingt-cinq",
+          "cent vingt-cinq centimes",
+          "cent-vingt-cinq",
+          "cent-vingt-cinq centimes"
+        ]
+      },
+      "solution_steps": [
+        "1,25 €, c'est 1 € et 25 centimes : avant la virgule les euros, après la virgule les centimes.",
+        "1 € = 100 centimes.",
+        "1 € et 25 centimes, c'est 100 centimes et 25 centimes : $100 + 25 = 125$.",
+        "Il faut **125 centimes**."
+      ],
+      "hint": "Combien de centimes vaut 1 € ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaitre le sens de l'écriture à virgule d'une somme d'argent ; l'élève sait passer d'une écriture à une autre, par exemple 345 centimes = 300 centimes + 45 centimes = 3 € + 45 centimes."
+    },
+    {
+      "id": "EX-D016-D-04",
+      "skill_id": "D016",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Sur une étiquette, Tom lit : 7,03 €.\n\nQue veut dire ce prix ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "7 € et 30 centimes",
+          "misconception": "L'élève lit 03 comme 30. Mais juste après la virgule, le 0 dit qu'il n'y a aucune dizaine de centimes : 7 € et 30 centimes s'écrit 7,30 €."
+        },
+        {
+          "key": "b",
+          "text": "703 €",
+          "misconception": "L'élève oublie la virgule. Mais 703 €, c'est sept cent trois euros, bien plus que 7 €."
+        },
+        {
+          "key": "c",
+          "text": "73 centimes",
+          "misconception": "L'élève colle les chiffres sans le zéro et oublie les euros. Mais avant la virgule, il y a 7 euros."
+        },
+        {
+          "key": "d",
+          "text": "7 € et 3 centimes",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Avant la virgule, il y a les euros : 7 €.",
+        "Après la virgule, il y a deux chiffres de centimes : d'abord le chiffre des dizaines de centimes, 0, puis celui des centimes, 3.",
+        "0 dizaine de centimes et 3 centimes, c'est 3 centimes.",
+        "7,03 €, c'est **7 € et 3 centimes**. La bonne réponse est d."
+      ],
+      "hint": "Après la virgule, que compte le premier chiffre ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : une attention particulière est portée à l'écriture à virgule d'expressions du type « deux euros et cinq centimes », en la distinguant de celle de « deux euros et cinquante centimes »."
+    },
+    {
       "id": "EX-D016-E-01",
       "skill_id": "D016",
       "level": "entrainement",
@@ -36119,6 +36195,71 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : l'élève exprime la valeur d'un ensemble constitué de pièces et de billets en euro et en centime d'euro, avec un nombre final de centimes strictement inférieur à 100 ou en utilisant l'écriture à virgule.",
       "methode": "image"
+    },
+    {
+      "id": "EX-D016-E-03",
+      "skill_id": "D016",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Nina garde cet argent pour la fête.\n\nÉcris sa somme en euros, avec une virgule.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 126\" width=\"290\" height=\"126\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Pièces et billets en euros</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"12\" y=\"12\" width=\"86\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"55.0\" y=\"41.0\" font-size=\"16\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">10 €</text><circle cx=\"36\" cy=\"94\" r=\"22\" fill=\"#fde68a\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"36.0\" y=\"99.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2 €</text><circle cx=\"90\" cy=\"94\" r=\"18\" fill=\"#fed7aa\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"90.0\" y=\"99.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">50 c</text><circle cx=\"144\" cy=\"94\" r=\"18\" fill=\"#fed7aa\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"144.0\" y=\"99.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">20 c</text><circle cx=\"198\" cy=\"94\" r=\"18\" fill=\"#fed7aa\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"198.0\" y=\"99.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">20 c</text><circle cx=\"252\" cy=\"94\" r=\"18\" fill=\"#fed7aa\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"252.0\" y=\"99.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">5 c</text></svg>",
+      "answer": {
+        "value": 12.95,
+        "unit": "€",
+        "accepted": [
+          "12,95 €",
+          "12,95 euros",
+          "12,95"
+        ]
+      },
+      "solution_steps": [
+        "On compte d'abord les euros : le billet de 10 € et la pièce de 2 €, $10 + 2 = 12$. Cela fait 12 €.",
+        "On compte ensuite les centimes, pas à pas : $50 + 20 = 70$, puis $70 + 20 = 90$, puis $90 + 5 = 95$. Cela fait 95 centimes.",
+        "95 centimes, c'est moins que 100 centimes : il ne reste pas d'euro à faire.",
+        "12 € et 95 centimes s'écrit **12,95 €**."
+      ],
+      "hint": "Compte d'abord les euros, puis les centimes. Lis bien la valeur écrite sur chaque pièce.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève exprime la valeur d'un ensemble constitué de pièces et de billets en euro et en centime d'euro, avec un nombre final de centimes strictement inférieur à 100 ou en utilisant l'écriture à virgule."
+    },
+    {
+      "id": "EX-D016-E-04",
+      "skill_id": "D016",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Tom doit payer 1,30 € tout juste.\n\nAvec quelles pièces peut-il le faire ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "1 pièce de 1 € et 3 pièces de 10 centimes",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "1 pièce de 1 € et 3 pièces de 1 centime",
+          "misconception": "L'élève prend le 3 pour 3 centimes. Mais juste après la virgule, le 3 compte des dizaines de centimes : 3 centimes, ce serait 1,03 €."
+        },
+        {
+          "key": "c",
+          "text": "1 pièce de 1 € et 1 pièce de 30 centimes",
+          "misconception": "L'élève fait le bon compte, mais il n'existe pas de pièce de 30 centimes : les pièces de centimes valent 1, 2, 5, 10, 20 ou 50 centimes."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "1,30 €, c'est 1 € et 30 centimes : le 3 juste après la virgule compte les dizaines de centimes.",
+        "Pour 1 €, il faut une pièce de 1 €.",
+        "Pour 30 centimes, il faut 3 pièces de 10 centimes : 10, 20, 30.",
+        "Tom paie avec **1 pièce de 1 € et 3 pièces de 10 centimes**. La bonne réponse est a."
+      ],
+      "hint": "Combien d'euros et combien de centimes faut-il ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève exprime la valeur d'un ensemble constitué de pièces et de billets en euro et en centime d'euro, avec un nombre final de centimes strictement inférieur à 100 ou en utilisant l'écriture à virgule."
     },
     {
       "id": "EX-D016-M-01",
@@ -36184,6 +36325,82 @@
       "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : l'élève sait passer d'une écriture à une autre, par exemple 1 € et 120 centimes = 1 € + 1 € + 20 centimes = 2 € + 20 centimes = 2,20 €."
+    },
+    {
+      "id": "EX-D016-M-03",
+      "skill_id": "D016",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Pendant la sortie au château, Inès achète une carte postale à 1,70 €. Elle n'a pas de pièce de 1 €.\n\nQuelles pièces donne-t-elle pour payer tout juste ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "1,70 €, c'est 1 € et 70 centimes : le 7 juste après la virgule compte les dizaines de centimes.",
+        "Sans pièce de 1 €, Inès fait l'euro avec des centimes : 100 centimes font 1 €. Elle doit donner 170 centimes.",
+        "Trois pièces de 50 centimes font 50, 100, 150 centimes ; avec une pièce de 20 centimes, $150 + 20 = 170$ centimes.",
+        "Inès donne **3 pièces de 50 centimes et 1 pièce de 20 centimes**. La bonne réponse est c."
+      ],
+      "hint": "Sans pièce de 1 €, avec quelles pièces fait-on 1 € ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, la monnaie : « L'élève est en mesure de constituer un montant donné avec des pièces et des billets. »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "1 pièce de 50 centimes et 1 pièce de 20 centimes",
+          "misconception": "L'élève oublie l'euro du prix : ces deux pièces font 70 centimes, pas 1,70 €."
+        },
+        {
+          "key": "b",
+          "text": "1 pièce de 1 €, 1 pièce de 50 centimes et 1 pièce de 20 centimes",
+          "misconception": "Le compte est bon, 1,70 €, mais Inès n'a pas de pièce de 1 € : elle doit faire l'euro avec des pièces de centimes."
+        },
+        {
+          "key": "c",
+          "text": "3 pièces de 50 centimes et 1 pièce de 20 centimes",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "id": "EX-D016-M-04",
+      "skill_id": "D016",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Dans une boîte, Lou a 5,02 € en pièces de 1 centime.\n\nCombien de pièces a-t-elle ?",
+      "image": null,
+      "answer": {
+        "value": 502,
+        "unit": "pièces",
+        "accepted": [
+          "502",
+          "502 pièces",
+          "502 pièce",
+          "502 centimes",
+          "cinq cent deux",
+          "cinq cent deux pièces",
+          "cinq cent deux pièce",
+          "cinq cent deux centimes",
+          "cinq-cent-deux",
+          "cinq-cent-deux pièces",
+          "cinq-cent-deux pièce",
+          "cinq-cent-deux centimes",
+          "502 pièces de 1 centime",
+          "502 pièces de 1 centimes"
+        ]
+      },
+      "solution_steps": [
+        "5,02 €, c'est 5 € et 2 centimes : juste après la virgule, 0 dizaine de centimes, puis 2 centimes.",
+        "1 € vaut 100 pièces de 1 centime. Pour 5 €, il faut donc 5 centaines de pièces : 500 pièces.",
+        "Avec les 2 centimes : $500 + 2 = 502$. Lou a **502** pièces de 1 centime.",
+        "Erreur à éviter : lire 02 comme 20 ; on trouverait 520 pièces, c'est-à-dire 5,20 €."
+      ],
+      "hint": "Combien de pièces de 1 centime faut-il pour faire 1 € ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, la monnaie : « L'élève doit savoir qu'une pièce d'un euro a la même valeur que cent pièces d'un centime. »"
     },
     {
       "id": "EX-D017-D-01",
@@ -86184,6 +86401,65 @@
       "methode": "image"
     },
     {
+      "id": "EX-K036-D-03",
+      "skill_id": "K036",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Le diagramme montre la saison préférée des élèves.\n\nQuelle saison a autant d'élèves que l'hiver ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 266\" width=\"360\" height=\"266\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres de la saison préférée des élèves : hiver, printemps, été, automne</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"214.0\" x2=\"346.0\" y2=\"214.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"214.0\" x2=\"33.3\" y2=\"214.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"218.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"33.3\" y1=\"194.0\" x2=\"346.0\" y2=\"194.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"194.0\" x2=\"33.3\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"198.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"174.0\" x2=\"346.0\" y2=\"174.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"174.0\" x2=\"33.3\" y2=\"174.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"178.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"33.3\" y1=\"154.0\" x2=\"346.0\" y2=\"154.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"154.0\" x2=\"33.3\" y2=\"154.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"158.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"134.0\" x2=\"33.3\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"33.3\" y1=\"114.0\" x2=\"346.0\" y2=\"114.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"114.0\" x2=\"33.3\" y2=\"114.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"118.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"94.0\" x2=\"346.0\" y2=\"94.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"94.0\" x2=\"33.3\" y2=\"94.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"98.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"33.3\" y1=\"74.0\" x2=\"346.0\" y2=\"74.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"74.0\" x2=\"33.3\" y2=\"74.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"78.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"54.0\" x2=\"346.0\" y2=\"54.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"54.0\" x2=\"33.3\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"58.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">9</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><text x=\"72.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">hiver</text><rect x=\"48.9\" y=\"94.0\" width=\"46.9\" height=\"140.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"150.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">printemps</text><rect x=\"127.1\" y=\"74.0\" width=\"46.9\" height=\"160.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"228.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">été</text><rect x=\"205.3\" y=\"34.0\" width=\"46.9\" height=\"200.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"306.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">automne</text><rect x=\"283.5\" y=\"94.0\" width=\"46.9\" height=\"140.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "l'automne",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "l'été",
+          "misconception": "L'élève choisit la barre la plus haute. Mais l'été a 10 élèves, plus que l'hiver."
+        },
+        {
+          "key": "c",
+          "text": "le printemps",
+          "misconception": "L'élève lit la graduation voisine : la barre du printemps s'arrête sur 8, juste au-dessus de celle de l'hiver, qui s'arrête sur 7."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On lit la barre de l'hiver : son haut arrive sur la graduation 7.",
+        "Autant d'élèves, c'est une barre de la même hauteur : on cherche une autre barre qui s'arrête sur 7.",
+        "La barre de l'automne s'arrête aussi sur 7. Celle du printemps s'arrête sur 8, celle de l'été sur 10.",
+        "**L'automne** a autant d'élèves que l'hiver. La bonne réponse est a."
+      ],
+      "hint": "Cherche une barre qui s'arrête à la même hauteur que celle de l'hiver.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+    },
+    {
+      "id": "EX-K036-D-04",
+      "skill_id": "K036",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Le diagramme montre les buts marqués par quatre équipes.\n\nVrai ou faux : les Lions ont marqué plus de buts que les Ours.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 266\" width=\"360\" height=\"266\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres des buts marqués par quatre équipes : Lions, Tigres, Ours, Loups</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"217.3\" x2=\"346.0\" y2=\"217.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"217.3\" x2=\"33.3\" y2=\"217.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"221.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"33.3\" y1=\"200.7\" x2=\"346.0\" y2=\"200.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"200.7\" x2=\"33.3\" y2=\"200.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"204.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"184.0\" x2=\"33.3\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"188.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"33.3\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"167.3\" x2=\"33.3\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"150.7\" x2=\"346.0\" y2=\"150.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"150.7\" x2=\"33.3\" y2=\"150.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"154.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"33.3\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"134.0\" x2=\"33.3\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"117.3\" x2=\"346.0\" y2=\"117.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"117.3\" x2=\"33.3\" y2=\"117.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"121.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"33.3\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"100.7\" x2=\"33.3\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"84.0\" x2=\"33.3\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"88.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">9</text><line x1=\"33.3\" y1=\"67.3\" x2=\"346.0\" y2=\"67.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"67.3\" x2=\"33.3\" y2=\"67.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"71.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"33.3\" y1=\"50.7\" x2=\"346.0\" y2=\"50.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"50.7\" x2=\"33.3\" y2=\"50.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"54.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">11</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">12</text><text x=\"72.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Lions</text><rect x=\"48.9\" y=\"134.0\" width=\"46.9\" height=\"100.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"150.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Tigres</text><rect x=\"127.1\" y=\"67.3\" width=\"46.9\" height=\"166.7\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"228.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Ours</text><rect x=\"205.3\" y=\"150.7\" width=\"46.9\" height=\"83.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"306.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Loups</text><rect x=\"283.5\" y=\"34.0\" width=\"46.9\" height=\"200.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre de buts</text></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On lit la barre des Lions : son haut arrive sur la graduation 6.",
+        "On lit la barre des Ours : son haut arrive sur la graduation 5.",
+        "6 est plus grand que 5 : $6 > 5$. Les Lions ont marqué plus de buts que les Ours.",
+        "C'est **vrai**. Les deux barres sont proches : on suit le haut de chacune jusqu'à l'axe, sans sauter de graduation."
+      ],
+      "hint": "Suis le haut de chaque barre jusqu'à l'axe des nombres.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+    },
+    {
       "id": "EX-K036-E-01",
       "skill_id": "K036",
       "level": "entrainement",
@@ -86233,6 +86509,74 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »",
       "methode": "image"
+    },
+    {
+      "id": "EX-K036-E-03",
+      "skill_id": "K036",
+      "level": "entrainement",
+      "type": "ordre",
+      "statement": "Le diagramme montre comment les élèves viennent à l'école.\n\nRange les façons de venir, de la plus choisie à la moins choisie.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 266\" width=\"360\" height=\"266\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres : comment les élèves viennent à l'école, à pied, en vélo, en bus, en voiture</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"217.3\" x2=\"346.0\" y2=\"217.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"217.3\" x2=\"33.3\" y2=\"217.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"221.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"33.3\" y1=\"200.7\" x2=\"346.0\" y2=\"200.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"200.7\" x2=\"33.3\" y2=\"200.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"204.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"184.0\" x2=\"33.3\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"188.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"33.3\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"167.3\" x2=\"33.3\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"150.7\" x2=\"346.0\" y2=\"150.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"150.7\" x2=\"33.3\" y2=\"150.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"154.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"33.3\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"134.0\" x2=\"33.3\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"117.3\" x2=\"346.0\" y2=\"117.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"117.3\" x2=\"33.3\" y2=\"117.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"121.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"33.3\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"100.7\" x2=\"33.3\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"84.0\" x2=\"33.3\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"88.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">9</text><line x1=\"33.3\" y1=\"67.3\" x2=\"346.0\" y2=\"67.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"67.3\" x2=\"33.3\" y2=\"67.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"71.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"33.3\" y1=\"50.7\" x2=\"346.0\" y2=\"50.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"50.7\" x2=\"33.3\" y2=\"50.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"54.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">11</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">12</text><text x=\"72.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">à pied</text><rect x=\"48.9\" y=\"34.0\" width=\"46.9\" height=\"200.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"150.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">vélo</text><rect x=\"127.1\" y=\"200.7\" width=\"46.9\" height=\"33.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"228.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">bus</text><rect x=\"205.3\" y=\"67.3\" width=\"46.9\" height=\"166.7\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"306.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">voiture</text><rect x=\"283.5\" y=\"134.0\" width=\"46.9\" height=\"100.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "en bus"
+        },
+        {
+          "key": "b",
+          "text": "en voiture"
+        },
+        {
+          "key": "c",
+          "text": "à pied"
+        },
+        {
+          "key": "d",
+          "text": "à vélo"
+        }
+      ],
+      "answer": {
+        "value": "c,a,b,d"
+      },
+      "solution_steps": [
+        "On lit chaque barre : à pied 12, en bus 10, en voiture 6, en vélo 2.",
+        "La plus choisie a la barre la plus haute : à pied, avec 12 élèves.",
+        "Puis on range les autres : 10, puis 6, puis 2.",
+        "L'ordre est : **à pied, bus, voiture, à vélo**. Erreur à éviter : garder l'ordre des barres sur le diagramme."
+      ],
+      "hint": "Lis chaque barre, puis commence par la plus haute.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+    },
+    {
+      "id": "EX-K036-E-04",
+      "skill_id": "K036",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le diagramme montre les quilles renversées par cinq enfants.\n\nCombien d'enfants ont renversé plus de 6 quilles ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 266\" width=\"360\" height=\"266\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres des quilles renversées par cinq enfants</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"215.8\" x2=\"346.0\" y2=\"215.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"215.8\" x2=\"33.3\" y2=\"215.8\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"219.8\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"33.3\" y1=\"197.6\" x2=\"346.0\" y2=\"197.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"197.6\" x2=\"33.3\" y2=\"197.6\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"201.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"179.5\" x2=\"346.0\" y2=\"179.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"179.5\" x2=\"33.3\" y2=\"179.5\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"183.5\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"33.3\" y1=\"161.3\" x2=\"346.0\" y2=\"161.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"161.3\" x2=\"33.3\" y2=\"161.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"165.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"143.1\" x2=\"346.0\" y2=\"143.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"143.1\" x2=\"33.3\" y2=\"143.1\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"147.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"33.3\" y1=\"124.9\" x2=\"346.0\" y2=\"124.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"124.9\" x2=\"33.3\" y2=\"124.9\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"128.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"106.7\" x2=\"346.0\" y2=\"106.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"106.7\" x2=\"33.3\" y2=\"106.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"110.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"33.3\" y1=\"88.5\" x2=\"346.0\" y2=\"88.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"88.5\" x2=\"33.3\" y2=\"88.5\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"92.5\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"70.4\" x2=\"346.0\" y2=\"70.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"70.4\" x2=\"33.3\" y2=\"70.4\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"74.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">9</text><line x1=\"33.3\" y1=\"52.2\" x2=\"346.0\" y2=\"52.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"52.2\" x2=\"33.3\" y2=\"52.2\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"56.2\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">11</text><text x=\"64.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Sacha</text><rect x=\"45.8\" y=\"52.2\" width=\"37.5\" height=\"181.8\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"127.1\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Lou</text><rect x=\"108.3\" y=\"124.9\" width=\"37.5\" height=\"109.1\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"189.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Nils</text><rect x=\"170.9\" y=\"34.0\" width=\"37.5\" height=\"200.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"252.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Maé</text><rect x=\"233.4\" y=\"143.1\" width=\"37.5\" height=\"90.9\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"314.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Timéo</text><rect x=\"296.0\" y=\"161.3\" width=\"37.5\" height=\"72.7\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre de quilles</text></svg>",
+      "answer": {
+        "value": 2,
+        "unit": "enfants",
+        "accepted": [
+          "2",
+          "2 enfants",
+          "2 enfant",
+          "deux",
+          "deux enfants"
+        ]
+      },
+      "solution_steps": [
+        "On lit chaque barre : Sacha 10, Lou 6, Nils 11, Maé 5, Timéo 4.",
+        "Plus de 6, c'est 7, 8, 9 ou plus : 6 ne compte pas.",
+        "Sacha (10) et Nils (11) ont renversé plus de 6 quilles. Lou en a 6 tout juste, Maé 5 et Timéo 4.",
+        "**2** enfants ont renversé plus de 6 quilles. Erreur à éviter : compter Lou, qui a renversé 6 quilles, pas plus."
+      ],
+      "hint": "Lis la barre de chaque enfant, puis garde celles qui dépassent la graduation 6.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
     },
     {
       "id": "EX-K036-M-01",
@@ -86303,6 +86647,87 @@
       "methode": "image"
     },
     {
+      "id": "EX-K036-M-03",
+      "skill_id": "K036",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "La classe ira à la sortie qui a le plus de voix. Deux élèves absents votent ensuite, tous les deux pour la ferme.\n\nOù ira la classe ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 266\" width=\"360\" height=\"266\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres des votes pour la sortie : zoo, ferme, cirque, musée</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"215.8\" x2=\"346.0\" y2=\"215.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"215.8\" x2=\"33.3\" y2=\"215.8\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"219.8\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"33.3\" y1=\"197.6\" x2=\"346.0\" y2=\"197.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"197.6\" x2=\"33.3\" y2=\"197.6\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"201.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"179.5\" x2=\"346.0\" y2=\"179.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"179.5\" x2=\"33.3\" y2=\"179.5\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"183.5\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"33.3\" y1=\"161.3\" x2=\"346.0\" y2=\"161.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"161.3\" x2=\"33.3\" y2=\"161.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"165.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"143.1\" x2=\"346.0\" y2=\"143.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"143.1\" x2=\"33.3\" y2=\"143.1\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"147.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"33.3\" y1=\"124.9\" x2=\"346.0\" y2=\"124.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"124.9\" x2=\"33.3\" y2=\"124.9\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"128.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"106.7\" x2=\"346.0\" y2=\"106.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"106.7\" x2=\"33.3\" y2=\"106.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"110.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"33.3\" y1=\"88.5\" x2=\"346.0\" y2=\"88.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"88.5\" x2=\"33.3\" y2=\"88.5\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"92.5\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"70.4\" x2=\"346.0\" y2=\"70.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"70.4\" x2=\"33.3\" y2=\"70.4\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"74.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">9</text><line x1=\"33.3\" y1=\"52.2\" x2=\"346.0\" y2=\"52.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"52.2\" x2=\"33.3\" y2=\"52.2\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"56.2\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">11</text><text x=\"72.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">zoo</text><rect x=\"48.9\" y=\"34.0\" width=\"46.9\" height=\"200.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"150.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">ferme</text><rect x=\"127.1\" y=\"52.2\" width=\"46.9\" height=\"181.8\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"228.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">cirque</text><rect x=\"205.3\" y=\"124.9\" width=\"46.9\" height=\"109.1\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"306.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">musée</text><rect x=\"283.5\" y=\"179.5\" width=\"46.9\" height=\"54.5\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre de voix</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "au zoo",
+          "misconception": "L'élève lit le diagramme sans ajouter les deux voix des absents. Avec elles, la ferme a 12 voix, plus que le zoo (11)."
+        },
+        {
+          "key": "b",
+          "text": "à la ferme",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "au musée",
+          "misconception": "L'élève cherche la barre la plus basse. Mais la classe ira à la sortie qui a le plus de voix, pas le moins."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On lit chaque barre : zoo 11, ferme 10, cirque 6, musée 3. Pour l'instant, le zoo a le plus de voix.",
+        "Les deux absents votent pour la ferme : $10 + 2 = 12$. La ferme a maintenant 12 voix.",
+        "On compare : $12 > 11$. La ferme a plus de voix que le zoo.",
+        "La classe ira **à la ferme**. La bonne réponse est b."
+      ],
+      "hint": "Lis la barre de la ferme et celle du zoo. Que change le vote des deux absents ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+    },
+    {
+      "id": "EX-K036-M-04",
+      "skill_id": "K036",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Le diagramme montre le fruit préféré des élèves.\n\nQuel fruit a plus d'élèves que la poire, mais moins que la cerise ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 266\" width=\"360\" height=\"266\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres du fruit préféré des élèves : cerise, poire, pêche, prune, melon, figue</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"234.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"33.3\" y1=\"217.3\" x2=\"346.0\" y2=\"217.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"217.3\" x2=\"33.3\" y2=\"217.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"221.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"33.3\" y1=\"200.7\" x2=\"346.0\" y2=\"200.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"200.7\" x2=\"33.3\" y2=\"200.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"204.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"33.3\" y1=\"184.0\" x2=\"346.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"184.0\" x2=\"33.3\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"188.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"33.3\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"167.3\" x2=\"33.3\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"33.3\" y1=\"150.7\" x2=\"346.0\" y2=\"150.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"150.7\" x2=\"33.3\" y2=\"150.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"154.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"33.3\" y1=\"134.0\" x2=\"346.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"134.0\" x2=\"33.3\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"138.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"33.3\" y1=\"117.3\" x2=\"346.0\" y2=\"117.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"117.3\" x2=\"33.3\" y2=\"117.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"121.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><line x1=\"33.3\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"100.7\" x2=\"33.3\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"33.3\" y1=\"84.0\" x2=\"346.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"84.0\" x2=\"33.3\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"88.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">9</text><line x1=\"33.3\" y1=\"67.3\" x2=\"346.0\" y2=\"67.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"67.3\" x2=\"33.3\" y2=\"67.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"71.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"33.3\" y1=\"50.7\" x2=\"346.0\" y2=\"50.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"50.7\" x2=\"33.3\" y2=\"50.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"54.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">11</text><line x1=\"33.3\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"29.3\" y1=\"34.0\" x2=\"33.3\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"26.3\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">12</text><text x=\"59.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">cerise</text><rect x=\"43.7\" y=\"50.7\" width=\"31.3\" height=\"183.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"111.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">poire</text><rect x=\"95.8\" y=\"184.0\" width=\"31.3\" height=\"50.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"163.6\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">pêche</text><rect x=\"148.0\" y=\"100.7\" width=\"31.3\" height=\"133.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"215.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">prune</text><rect x=\"200.1\" y=\"34.0\" width=\"31.3\" height=\"200.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"267.8\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">melon</text><rect x=\"252.2\" y=\"200.7\" width=\"31.3\" height=\"33.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"319.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">figue</text><rect x=\"304.3\" y=\"184.0\" width=\"31.3\" height=\"50.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"33.3\" y1=\"28.0\" x2=\"33.3\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"33.3\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"29.3\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "la prune",
+          "misconception": "La prune a bien plus d'élèves que la poire, mais elle en a aussi plus que la cerise : 12 contre 11."
+        },
+        {
+          "key": "b",
+          "text": "le melon",
+          "misconception": "Le melon a moins d'élèves que la cerise, mais aussi moins que la poire : 2 contre 3."
+        },
+        {
+          "key": "c",
+          "text": "la figue",
+          "misconception": "La figue a autant d'élèves que la poire, 3 : elle n'en a pas plus."
+        },
+        {
+          "key": "d",
+          "text": "la pêche",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "On lit les deux barres de l'énoncé : la poire 3, la cerise 11.",
+        "On cherche une barre qui s'arrête plus haut que 3 et plus bas que 11.",
+        "Prune 12 : plus que la cerise. Melon 2 : moins que la poire. Figue 3 : autant que la poire. Pêche 8 : entre 3 et 11.",
+        "C'est **la pêche**. La bonne réponse est d."
+      ],
+      "hint": "Lis d'abord la barre de la poire et celle de la cerise.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+    },
+    {
       "id": "EX-K037-D-01",
       "skill_id": "K037",
       "level": "decouverte",
@@ -86370,6 +86795,62 @@
       "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à double entrée. »"
     },
     {
+      "id": "EX-K037-D-03",
+      "skill_id": "K037",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Livres empruntés à la bibliothèque :\n\n$$\\begin{array}{|l|c|c|c|} \\hline  & \\text{lundi} & \\text{jeudi} & \\text{total} \\\\ \\hline \\text{contes} & 32 & 47 & 79 \\\\ \\hline \\text{albums} & 53 & 38 & 91 \\\\ \\hline \\text{poèmes} & 19 & 31 & 50 \\\\ \\hline \\end{array}$$\n\nCombien d'albums ont été empruntés jeudi ?",
+      "image": null,
+      "answer": {
+        "value": 38,
+        "unit": "albums",
+        "accepted": [
+          "38",
+          "38 albums",
+          "38 album",
+          "38 livres",
+          "38 livre",
+          "trente huit",
+          "trente huit albums",
+          "trente huit livres",
+          "trente-huit",
+          "trente-huit albums",
+          "trente-huit livres"
+        ]
+      },
+      "solution_steps": [
+        "On cherche la ligne « albums » et la colonne « jeudi ».",
+        "La case où elles se croisent contient 38 : 38 albums ont été empruntés jeudi.",
+        "91, au bout de la ligne, est le total des albums du lundi et du jeudi : ce n'est pas la case demandée.",
+        "53, dans la même ligne, compte les albums du lundi."
+      ],
+      "hint": "Un doigt sur la ligne « albums », un autre sur la colonne « jeudi ».",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à double entrée. »"
+    },
+    {
+      "id": "EX-K037-D-04",
+      "skill_id": "K037",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Animaux des élèves de l'école :\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{filles} & \\text{garçons} \\\\ \\hline \\text{chien} & 33 & 46 \\\\ \\hline \\text{chat} & 58 & 29 \\\\ \\hline \\text{poisson} & 19 & 37 \\\\ \\hline \\end{array}$$\n\nVrai ou faux : plus de filles que de garçons ont un chat.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On lit la ligne « chat » : 58 dans la colonne « filles », 29 dans la colonne « garçons ».",
+        "58 est plus grand que 29 : $58 > 29$.",
+        "Plus de filles que de garçons ont un chat : c'est **vrai**.",
+        "Erreur à éviter : lire la ligne voisine, « chien », où les garçons sont plus nombreux, 46 contre 33."
+      ],
+      "hint": "Lis les deux cases de la ligne « chat ».",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »"
+    },
+    {
       "id": "EX-K037-E-01",
       "skill_id": "K037",
       "level": "entrainement",
@@ -86415,6 +86896,86 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-K037-E-03",
+      "skill_id": "K037",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Enfants montés sur chaque manège :\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{matin} & \\text{après-midi} \\\\ \\hline \\text{chevaux} & 64 & 53 \\\\ \\hline \\text{train} & 87 & 69 \\\\ \\hline \\text{avions} & 42 & 71 \\\\ \\hline \\end{array}$$\n\nL'après-midi, quel manège a eu le plus d'enfants ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "les chevaux",
+          "misconception": "L'élève lit la première ligne du tableau. Mais l'après-midi, les chevaux n'ont eu que 53 enfants, le plus petit nombre de la colonne."
+        },
+        {
+          "key": "b",
+          "text": "le train",
+          "misconception": "L'élève cherche le plus grand nombre du tableau, 87. Mais 87 est dans la colonne « matin » : l'après-midi, le train a eu 69 enfants."
+        },
+        {
+          "key": "c",
+          "text": "les avions",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "On ne regarde que la colonne « après-midi ».",
+        "Dans cette colonne : chevaux 53, train 69, avions 71.",
+        "Le plus grand des trois est 71 : $71 > 69$ et $69 > 53$.",
+        "L'après-midi, ce sont **les avions** qui ont eu le plus d'enfants. La bonne réponse est c."
+      ],
+      "hint": "Reste dans la colonne « après-midi ».",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »"
+    },
+    {
+      "id": "EX-K037-E-04",
+      "skill_id": "K037",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Photos prises pendant la classe verte :\n\n$$\\begin{array}{|l|c|c|c|} \\hline  & \\text{lundi} & \\text{mardi} & \\text{jeudi} \\\\ \\hline \\text{animaux} & 46 & 31 & 57 \\\\ \\hline \\text{fleurs} & 28 & 42 & 35 \\\\ \\hline \\text{amis} & 63 & 54 & 26 \\\\ \\hline \\end{array}$$\n\nPour les photos de fleurs de mardi, Nina lit 31. Quelle erreur fait-elle ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle lit la ligne des animaux.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Elle lit la colonne du lundi.",
+          "misconception": "Dans la colonne du lundi, la ligne des fleurs donne 28, pas 31."
+        },
+        {
+          "key": "c",
+          "text": "Elle lit la colonne du jeudi.",
+          "misconception": "Dans la colonne du jeudi, la ligne des fleurs donne 35, pas 31."
+        },
+        {
+          "key": "d",
+          "text": "Elle lit la ligne des amis.",
+          "misconception": "Dans la ligne des amis, la colonne du mardi donne 54, pas 31."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Pour les photos de fleurs de mardi, il faut la case où la ligne « fleurs » croise la colonne « mardi » : 42.",
+        "Le nombre 31 est bien dans la colonne « mardi », mais dans la ligne « animaux ».",
+        "Nina a gardé la bonne colonne et pris la ligne voisine : elle lit la ligne des animaux. La bonne réponse est a."
+      ],
+      "hint": "Où le nombre 31 est-il écrit dans le tableau ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »"
     },
     {
       "id": "EX-K037-M-01",
@@ -86476,6 +87037,65 @@
       ],
       "hint": "Cherche la ligne qui réunit toutes les classes.",
       "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »"
+    },
+    {
+      "id": "EX-K037-M-03",
+      "skill_id": "K037",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "À la récré, quatre amis comparent leurs billes :\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{petites} & \\text{grosses} \\\\ \\hline \\text{Lou} & 32 & 19 \\\\ \\hline \\text{Max} & 28 & 46 \\\\ \\hline \\text{Inès} & 61 & 37 \\\\ \\hline \\text{Tim} & 13 & 39 \\\\ \\hline \\end{array}$$\n\nQui a le plus de grosses billes ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Inès",
+          "misconception": "L'élève cherche le plus grand nombre du tableau, 61. Mais il est dans la colonne « petites » : Inès n'a que 37 grosses billes."
+        },
+        {
+          "key": "b",
+          "text": "Tim",
+          "misconception": "L'élève compare les unités : 9 est plus grand que 6. Mais on compare d'abord les dizaines : Max a 4 dizaines, Tim 3. Max a 46 grosses billes, plus que 39."
+        },
+        {
+          "key": "c",
+          "text": "Max",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "On ne regarde que la colonne « grosses ».",
+        "Dans cette colonne : Lou 19, Max 46, Inès 37, Tim 39.",
+        "On compare d'abord les dizaines : 4 dizaines pour Max, 3 au plus pour les autres. Le plus grand nombre est 46.",
+        "C'est **Max** qui a le plus de grosses billes. La bonne réponse est c."
+      ],
+      "hint": "Quelle colonne compte les grosses billes ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »"
+    },
+    {
+      "id": "EX-K037-M-04",
+      "skill_id": "K037",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Élèves inscrits au club de sport :\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{CE1} & \\text{CE2} \\\\ \\hline \\text{tennis} & 33 & 54 \\\\ \\hline \\text{basket} & 19 & 41 \\\\ \\hline \\text{escalade} & 47 & 32 \\\\ \\hline \\end{array}$$\n\nLéo dit : « Il y a plus d'élèves de CE1 au tennis que d'élèves de CE2 au basket. » A-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Ligne « tennis », colonne « CE1 » : 33 élèves de CE1 font du tennis.",
+        "Ligne « basket », colonne « CE2 » : 41 élèves de CE2 font du basket.",
+        "33 est plus petit que 41 : $33 < 41$.",
+        "Léo a **tort**. Erreur à éviter : lire 54 (tennis, CE2) et 19 (basket, CE1), en croisant les mauvaises colonnes."
+      ],
+      "hint": "Cherche deux cases : une pour le tennis, une pour le basket. Regarde bien la colonne de chacune.",
+      "estimated_duration_s": 80,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »"
     },
@@ -95430,6 +96050,83 @@
       "programme_ref": "Cycle 2, CE1, les longueurs : l'élève sait que 1 m = 100 cm et 1 km = 1 000 m."
     },
     {
+      "id": "EX-P005-D-03",
+      "skill_id": "P005",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "Lou marche 600 … pour aller à l'école.\n\nÉcris l'unité qui convient : cm, m ou km.",
+      "image": null,
+      "answer": {
+        "value": "m",
+        "accepted": [
+          "mètre",
+          "mètres",
+          "le mètre",
+          "les mètres",
+          "en mètres",
+          "en mètre",
+          "en m",
+          "le m",
+          "des mètres",
+          "600 m",
+          "600 mètres",
+          "600 mètre",
+          "metre",
+          "metres",
+          "un mètre",
+          "un metre"
+        ]
+      },
+      "solution_steps": [
+        "600 cm, c'est 6 m : six grands pas d'adulte, bien trop court pour aller à l'école.",
+        "600 km, c'est la distance entre deux grandes villes : on ne la fait pas à pied pour aller à l'école.",
+        "Le chemin de Lou mesure 600 m : une distance que l'on fait à pied.",
+        "L'unité qui convient est **m**, le mètre."
+      ],
+      "hint": "600 cm, ce serait combien de mètres ? Et 600 km, est-ce un chemin d'école ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, les longueurs : choisir l'unité la mieux adaptée pour exprimer une longueur."
+    },
+    {
+      "id": "EX-P005-D-04",
+      "skill_id": "P005",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Tom mesure une fourchette de la cantine.\n\nQuelle mesure est possible ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "20 cm",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "2 cm",
+          "misconception": "L'élève a pris la bonne unité, mais 2 cm, c'est plus court qu'une gomme : une fourchette est bien plus longue."
+        },
+        {
+          "key": "c",
+          "text": "2 m",
+          "misconception": "L'élève choisit le mètre, l'unité des grandes longueurs. Mais 2 m, c'est 200 cm, plus haut qu'une porte : beaucoup trop pour une fourchette."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Une fourchette est un petit objet : on la mesure en centimètres.",
+        "Une fourchette tient dans la main : elle est bien plus courte que 1 m, qui fait 100 cm.",
+        "Une fourchette est plus longue qu'une gomme, mais plus courte qu'une règle de 30 cm.",
+        "La mesure possible est **20 cm**. La bonne réponse est a."
+      ],
+      "hint": "Une fourchette est-elle plus longue ou plus courte qu'une règle de 30 cm ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, les longueurs : « Estimer la longueur d'un objet du quotidien. »"
+    },
+    {
       "id": "EX-P005-E-01",
       "skill_id": "P005",
       "level": "entrainement",
@@ -95475,6 +96172,82 @@
       "estimated_duration_s": 45,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1, les longueurs : comparer des longueurs ; l'élève sait que 1 m = 100 cm et 1 km = 1 000 m."
+    },
+    {
+      "id": "EX-P005-E-03",
+      "skill_id": "P005",
+      "level": "entrainement",
+      "type": "ordre",
+      "statement": "Range ces ficelles de la plus courte à la plus longue.",
+      "image": null,
+      "answer": {
+        "value": "d,c,a,b"
+      },
+      "solution_steps": [
+        "On écrit les quatre longueurs dans la même unité, le centimètre, avec 1 m = 100 cm.",
+        "1 m, c'est 100 cm. 1 m et 3 cm, c'est $100 + 3 = 103$ cm : 1 centaine, 0 dizaine et 3 unités.",
+        "96 cm n'a pas de centaine : c'est la plus courte. Puis 100 cm. Entre 103 cm et 130 cm, on compare les dizaines : 0 est plus petit que 3.",
+        "L'ordre est : **96 cm ; 1 m ; 1 m et 3 cm ; 130 cm**. Erreur à éviter : mettre 1 m en premier parce que 1 est le plus petit nombre, ou lire 1 m et 3 cm comme 130 cm."
+      ],
+      "hint": "Écris d'abord chaque longueur en centimètres.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, les longueurs : comparer des longueurs.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "1 m et 3 cm"
+        },
+        {
+          "key": "b",
+          "text": "130 cm"
+        },
+        {
+          "key": "c",
+          "text": "1 m"
+        },
+        {
+          "key": "d",
+          "text": "96 cm"
+        }
+      ]
+    },
+    {
+      "id": "EX-P005-E-04",
+      "skill_id": "P005",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Dans la classe, on met bout à bout une table de 1 m et 40 cm et une table de 85 cm.\n\nCombien mesurent les deux tables, en centimètres ?",
+      "image": null,
+      "answer": {
+        "value": 225,
+        "unit": "cm",
+        "accepted": [
+          "225",
+          "225 cm",
+          "225 centimètres",
+          "225 centimètre",
+          "deux cent vingt cinq",
+          "deux cent vingt cinq cm",
+          "deux cent vingt cinq centimètres",
+          "deux cent vingt-cinq",
+          "deux cent vingt-cinq cm",
+          "deux cent vingt-cinq centimètres",
+          "deux-cent-vingt-cinq",
+          "deux-cent-vingt-cinq cm",
+          "deux-cent-vingt-cinq centimètres"
+        ]
+      },
+      "solution_steps": [
+        "On écrit les deux longueurs en centimètres. 1 m = 100 cm, donc 1 m et 40 cm, c'est $100 + 40 = 140$ cm.",
+        "On ajoute la table de 85 cm : on pose 140 + 85. Unités : 0 + 5 = 5. Dizaines : 4 + 8 = 12, on écrit 2 et on retient 1.",
+        "Centaines : 1 + 1 de retenue = 2. On trouve 225 : $140 + 85 = 225$.",
+        "Les deux tables mesurent **225 cm**. Erreur à éviter : ajouter 40 et 85 en oubliant le mètre ; on trouverait 125."
+      ],
+      "hint": "Écris d'abord la première table en centimètres.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, les longueurs : l'élève sait que 1 m + 46 cm = 146 cm."
     },
     {
       "id": "EX-P005-M-01",
@@ -95554,6 +96327,81 @@
       "programme_ref": "Cycle 2, CE1, les longueurs : comparer des longueurs."
     },
     {
+      "id": "EX-P005-M-03",
+      "skill_id": "P005",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "À la récré, Rose trace une ligne à la craie en trois morceaux : 1 m, 1 m et 15 cm, puis 70 cm.\n\nCombien mesure la ligne, en centimètres ?",
+      "image": null,
+      "answer": {
+        "value": 285,
+        "unit": "cm",
+        "accepted": [
+          "285",
+          "285 cm",
+          "285 centimètres",
+          "285 centimètre",
+          "deux cent quatre vingt cinq",
+          "deux cent quatre vingt cinq cm",
+          "deux cent quatre vingt cinq centimètres",
+          "deux cent quatre-vingt-cinq",
+          "deux cent quatre-vingt-cinq cm",
+          "deux cent quatre-vingt-cinq centimètres",
+          "deux-cent-quatre-vingt-cinq",
+          "deux-cent-quatre-vingt-cinq cm",
+          "deux-cent-quatre-vingt-cinq centimètres"
+        ]
+      },
+      "solution_steps": [
+        "On écrit les trois morceaux en centimètres, avec 1 m = 100 cm : 100 cm, 115 cm et 70 cm.",
+        "On ajoute les deux premiers : $100 + 115 = 215$.",
+        "On ajoute le troisième : $215 + 70 = 285$. Dizaines : 1 + 7 = 8, sans retenue.",
+        "La ligne mesure **285 cm**, soit 2 m et 85 cm. Erreur à éviter : oublier le mètre du deuxième morceau, $100 + 15 + 70$ ; on trouverait 185."
+      ],
+      "hint": "Écris chaque morceau en centimètres avant d'ajouter.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, les longueurs : connaitre les relations entre les unités de longueur usuelles ; l'élève sait que 1 m + 46 cm = 146 cm."
+    },
+    {
+      "id": "EX-P005-M-04",
+      "skill_id": "P005",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Lou met bout à bout une corde de 92 cm et une autre de 1 m et 13 cm.\n\nQue peut-on dire de la longueur obtenue ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "On écrit tout en centimètres, avec 1 m = 100 cm : 1 m et 13 cm, c'est $100 + 13 = 113$ cm.",
+        "Les deux cordes bout à bout : $92 + 113 = 205$. Unités : 2 + 3 = 5. Dizaines : 9 + 1 = 10, on écrit 0 et on retient 1. Centaines : 1 + 1 = 2. Cela fait 205 cm.",
+        "2 m, c'est 200 cm, et $205 > 200$ : la corde fait plus de 2 m.",
+        "La bonne réponse est c. Erreur à éviter : oublier le mètre de la deuxième corde."
+      ],
+      "hint": "Écris les deux cordes en centimètres, puis 2 m en centimètres.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, les longueurs : l'élève sait que 1 m + 46 cm = 146 cm.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle fait moins de 2 m.",
+          "misconception": "L'élève oublie le mètre de la deuxième corde : $92 + 13 = 105$ cm. Mais 1 m et 13 cm, c'est 113 cm."
+        },
+        {
+          "key": "b",
+          "text": "Elle fait 2 m tout juste.",
+          "misconception": "L'élève compte 1 m pour chaque corde sans regarder les centimètres : 92 cm, c'est moins de 1 m, et l'autre corde dépasse 1 m de 13 cm."
+        },
+        {
+          "key": "c",
+          "text": "Elle fait plus de 2 m.",
+          "misconception": null
+        }
+      ]
+    },
+    {
       "id": "EX-P006-D-01",
       "skill_id": "P006",
       "level": "decouverte",
@@ -95621,6 +96469,86 @@
       "programme_ref": "Cycle 2, CE1, les masses : savoir que 1 kg est égal à 1 000 g."
     },
     {
+      "id": "EX-P006-D-03",
+      "skill_id": "P006",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Un paquet de sucre pèse 1 kg.\n\nLequel de ces objets pèse plus de 1 kg ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "une gomme",
+          "misconception": "L'élève pense qu'une gomme est lourde parce qu'elle est dure. Mais une gomme pèse quelques grammes, bien moins qu'un paquet de sucre."
+        },
+        {
+          "key": "b",
+          "text": "une cuillère",
+          "misconception": "L'élève pense au métal, qui paraît lourd. Mais une cuillère se soulève d'un doigt : elle pèse bien moins qu'un paquet de sucre."
+        },
+        {
+          "key": "c",
+          "text": "une feuille",
+          "misconception": "L'élève pense à une grande feuille. Mais une feuille de papier est très légère, bien plus qu'un paquet de sucre."
+        },
+        {
+          "key": "d",
+          "text": "un vélo d'enfant",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Un paquet de sucre pèse 1 kg : on compare chaque objet à ce paquet.",
+        "Une gomme, une cuillère et une feuille sont bien plus légères qu'un paquet de sucre : elles pèsent quelques grammes.",
+        "Un vélo d'enfant est bien plus lourd qu'un paquet de sucre : il pèse plusieurs kilogrammes.",
+        "L'objet qui pèse plus de 1 kg est **le vélo d'enfant**. La bonne réponse est d."
+      ],
+      "hint": "Lequel est plus lourd qu'un paquet de sucre ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, les masses : l'élève estime la masse d'un objet du quotidien en la comparant à des masses connues."
+    },
+    {
+      "id": "EX-P006-D-04",
+      "skill_id": "P006",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Sur la balance, un sac de billes descend face à 1 kg.\n\nQue sait-on du sac ?",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Sur une balance à deux plateaux, l'objet le plus lourd fait descendre son plateau.",
+        "Le sac descend face à 1 kg : il est plus lourd que 1 kg.",
+        "1 kg = 1 000 g. Le sac pèse donc **plus de 1 000 g**. La bonne réponse est b."
+      ],
+      "hint": "Quel plateau descend : celui de l'objet le plus lourd ou le plus léger ? Et combien de grammes dans 1 kg ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, les masses : « L'élève pèse des objets pour déterminer leur masse en gramme ou en kilogramme (balance du type Roberval ou balance digitale). »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il pèse moins de 1 000 g.",
+          "misconception": "L'élève croit que le plateau qui descend porte l'objet le plus léger. Mais c'est l'objet le plus lourd qui fait descendre son plateau."
+        },
+        {
+          "key": "b",
+          "text": "Il pèse plus de 1 000 g.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Il pèse plus de 100 g, mais moins de 1 000 g.",
+          "misconception": "L'élève croit que 1 kg = 100 g, comme 1 m = 100 cm. Mais 1 kg = 1 000 g, et le sac est plus lourd que 1 kg."
+        }
+      ]
+    },
+    {
       "id": "EX-P006-E-01",
       "skill_id": "P006",
       "level": "entrainement",
@@ -95682,6 +96610,81 @@
       "methode": "concret"
     },
     {
+      "id": "EX-P006-E-03",
+      "skill_id": "P006",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Sur la balance, la trousse descend face à la gomme, le livre face au cahier, le cahier face à la trousse.\n\nLequel est le plus lourd ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "la trousse",
+          "misconception": "L'élève s'arrête à la première pesée, où la trousse descend. Mais face au cahier, la trousse monte : le cahier est plus lourd qu'elle."
+        },
+        {
+          "key": "b",
+          "text": "le cahier",
+          "misconception": "L'élève voit le cahier dans deux pesées et le croit le plus lourd. Mais face au livre, le cahier monte : le livre est plus lourd."
+        },
+        {
+          "key": "c",
+          "text": "le livre",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "la gomme",
+          "misconception": "L'élève croit que le plateau qui descend porte l'objet le plus léger. Mais c'est l'objet le plus lourd qui fait descendre son plateau : la gomme est la plus légère."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Sur une balance, l'objet le plus lourd fait descendre son plateau.",
+        "La trousse est plus lourde que la gomme ; le cahier, plus lourd que la trousse ; le livre, plus lourd que le cahier.",
+        "Du plus lourd au plus léger : le livre, le cahier, la trousse, la gomme.",
+        "Le plus lourd est **le livre**. La bonne réponse est c."
+      ],
+      "hint": "Range les objets deux par deux, puis enchaîne les pesées.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, les masses : « L'élève sait identifier l'objet le plus léger (ou le plus lourd) parmi trois ou quatre objets en les soupesant ou en utilisant une balance de type Roberval. »"
+    },
+    {
+      "id": "EX-P006-E-04",
+      "skill_id": "P006",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Balance en équilibre : un dictionnaire ; en face, 500 g, 200 g, 200 g et 100 g.\n\nCombien pèse-t-il, en kilogrammes ?",
+      "image": null,
+      "answer": {
+        "value": 1,
+        "unit": "kg",
+        "accepted": [
+          "1",
+          "1 kg",
+          "1 kilo",
+          "1 kilogramme",
+          "un kilogramme",
+          "un kilo",
+          "un",
+          "1 kilogrammes"
+        ]
+      },
+      "solution_steps": [
+        "La balance est en équilibre : le dictionnaire pèse autant que les quatre masses ensemble.",
+        "On ajoute : $500 + 200 = 700$, puis $700 + 200 = 900$, puis $900 + 100 = 1000$. Cela fait 1 000 g.",
+        "1 000 g = 1 kg : le dictionnaire pèse **1 kg**.",
+        "Erreur à éviter : compter les masses posées, 4, ou croire que 1 kg = 100 g ; on trouverait 10 kg."
+      ],
+      "hint": "Ajoute les masses en grammes, puis écris le résultat en kilogrammes.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, les masses : « L'élève pèse des objets pour déterminer leur masse en gramme ou en kilogramme (balance du type Roberval ou balance digitale). »"
+    },
+    {
       "id": "EX-P006-M-01",
       "skill_id": "P006",
       "level": "maitrise",
@@ -95741,6 +96744,61 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1, les masses : comparer des masses ; savoir que 1 kg est égal à 1 000 g.",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-P006-M-03",
+      "skill_id": "P006",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour équilibrer la balance, Lila met en face de son panier de pommes 500 g, 200 g, 100 g et 50 g.\n\nCombien pèse le panier, en grammes ?",
+      "image": null,
+      "answer": {
+        "value": 850,
+        "unit": "g",
+        "accepted": [
+          "850",
+          "850 g",
+          "850 grammes",
+          "850 gramme",
+          "huit cent cinquante",
+          "huit cent cinquante g",
+          "huit cent cinquante grammes",
+          "huit-cent-cinquante",
+          "huit-cent-cinquante g",
+          "huit-cent-cinquante grammes"
+        ]
+      },
+      "solution_steps": [
+        "Quand la balance est en équilibre, les deux côtés ont la même masse : le panier pèse autant que les quatre masses.",
+        "On ajoute les masses une par une : $500 + 200 = 700$, puis $700 + 100 = 800$, puis $800 + 50 = 850$.",
+        "Le panier pèse **850 g**. C'est moins que 1 kg.",
+        "Erreur à éviter : compter les masses posées, 4, au lieu d'ajouter ce qu'elles pèsent."
+      ],
+      "hint": "Quand les deux côtés sont à la même hauteur, que peut-on dire de leurs masses ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, les masses : l'élève estime la masse d'un objet du quotidien en la comparant à des masses connues."
+    },
+    {
+      "id": "EX-P006-M-04",
+      "skill_id": "P006",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "La classe a un pain de pâte à modeler de 1 kg et deux de 450 g.\n\nVrai ou faux : elle a 2 kg de pâte.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "On ajoute d'abord les deux pains de 450 g : $450 + 450 = 900$. Cela fait 900 g.",
+        "La classe a donc 1 kg et 900 g de pâte.",
+        "Pour avoir 2 kg, il faudrait 1 kg et encore 1 kg, c'est-à-dire 1 kg et 1 000 g. Or 900 g, c'est moins que 1 000 g.",
+        "La classe a moins de 2 kg : c'est **faux**. Erreur à éviter : prendre 450 g pour 500 g, et deux pains pour un kilogramme."
+      ],
+      "hint": "Combien pèsent les deux pains de 450 g ensemble ? Est-ce 1 kg ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, les masses : comparer des masses ; savoir que 1 kg est égal à 1 000 g."
     },
     {
       "id": "EX-P007-D-01",
@@ -95812,6 +96870,77 @@
       "methode": "image"
     },
     {
+      "id": "EX-P007-D-03",
+      "skill_id": "P007",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "L'après-midi, Mia rentre du parc. Quelle heure indique l'horloge ?\n\nÉcris-la de 0 h à 23 h.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Horloge à aiguilles</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"100\" cy=\"100\" r=\"84\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/><line x1=\"100.0\" y1=\"26.0\" x2=\"100.0\" y2=\"18.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"108.3\" y1=\"21.4\" x2=\"108.6\" y2=\"18.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"116.4\" y1=\"22.7\" x2=\"117.0\" y2=\"19.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.4\" y1=\"24.9\" x2=\"125.3\" y2=\"22.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"132.1\" y1=\"27.8\" x2=\"133.4\" y2=\"25.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"137.0\" y1=\"35.9\" x2=\"141.0\" y2=\"29.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"146.4\" y1=\"36.1\" x2=\"148.2\" y2=\"33.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"152.9\" y1=\"41.3\" x2=\"154.9\" y2=\"39.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"158.7\" y1=\"47.1\" x2=\"160.9\" y2=\"45.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"163.9\" y1=\"53.6\" x2=\"166.3\" y2=\"51.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.1\" y1=\"63.0\" x2=\"171.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"172.2\" y1=\"67.9\" x2=\"174.9\" y2=\"66.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"175.1\" y1=\"75.6\" x2=\"178.0\" y2=\"74.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"177.3\" y1=\"83.6\" x2=\"180.2\" y2=\"83.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"178.6\" y1=\"91.7\" x2=\"181.6\" y2=\"91.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"174.0\" y1=\"100.0\" x2=\"182.0\" y2=\"100.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"178.6\" y1=\"108.3\" x2=\"181.6\" y2=\"108.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"177.3\" y1=\"116.4\" x2=\"180.2\" y2=\"117.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"175.1\" y1=\"124.4\" x2=\"178.0\" y2=\"125.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"172.2\" y1=\"132.1\" x2=\"174.9\" y2=\"133.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.1\" y1=\"137.0\" x2=\"171.0\" y2=\"141.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"163.9\" y1=\"146.4\" x2=\"166.3\" y2=\"148.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"158.7\" y1=\"152.9\" x2=\"160.9\" y2=\"154.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"152.9\" y1=\"158.7\" x2=\"154.9\" y2=\"160.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.4\" y1=\"163.9\" x2=\"148.2\" y2=\"166.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"137.0\" y1=\"164.1\" x2=\"141.0\" y2=\"171.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"132.1\" y1=\"172.2\" x2=\"133.4\" y2=\"174.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.4\" y1=\"175.1\" x2=\"125.3\" y2=\"178.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"116.4\" y1=\"177.3\" x2=\"117.0\" y2=\"180.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"108.3\" y1=\"178.6\" x2=\"108.6\" y2=\"181.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"174.0\" x2=\"100.0\" y2=\"182.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"91.7\" y1=\"178.6\" x2=\"91.4\" y2=\"181.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"83.6\" y1=\"177.3\" x2=\"83.0\" y2=\"180.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"75.6\" y1=\"175.1\" x2=\"74.7\" y2=\"178.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"67.9\" y1=\"172.2\" x2=\"66.6\" y2=\"174.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"164.1\" x2=\"59.0\" y2=\"171.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"53.6\" y1=\"163.9\" x2=\"51.8\" y2=\"166.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"47.1\" y1=\"158.7\" x2=\"45.1\" y2=\"160.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"41.3\" y1=\"152.9\" x2=\"39.1\" y2=\"154.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.1\" y1=\"146.4\" x2=\"33.7\" y2=\"148.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"137.0\" x2=\"29.0\" y2=\"141.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"27.8\" y1=\"132.1\" x2=\"25.1\" y2=\"133.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.9\" y1=\"124.4\" x2=\"22.0\" y2=\"125.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"116.4\" x2=\"19.8\" y2=\"117.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"108.3\" x2=\"18.4\" y2=\"108.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"100.0\" x2=\"18.0\" y2=\"100.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"91.7\" x2=\"18.4\" y2=\"91.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"83.6\" x2=\"19.8\" y2=\"83.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.9\" y1=\"75.6\" x2=\"22.0\" y2=\"74.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"27.8\" y1=\"67.9\" x2=\"25.1\" y2=\"66.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"63.0\" x2=\"29.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"36.1\" y1=\"53.6\" x2=\"33.7\" y2=\"51.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"41.3\" y1=\"47.1\" x2=\"39.1\" y2=\"45.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"47.1\" y1=\"41.3\" x2=\"45.1\" y2=\"39.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"53.6\" y1=\"36.1\" x2=\"51.8\" y2=\"33.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"35.9\" x2=\"59.0\" y2=\"29.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"67.9\" y1=\"27.8\" x2=\"66.6\" y2=\"25.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"75.6\" y1=\"24.9\" x2=\"74.7\" y2=\"22.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"83.6\" y1=\"22.7\" x2=\"83.0\" y2=\"19.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"91.7\" y1=\"21.4\" x2=\"91.4\" y2=\"18.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"100.0\" x2=\"140.0\" y2=\"100.0\" stroke=\"#334155\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"100.0\" x2=\"100.0\" y2=\"20.0\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"132.0\" y=\"49.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1</text><text x=\"155.4\" y=\"73.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2</text><text x=\"164.0\" y=\"105.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">3</text><text x=\"155.4\" y=\"137.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">4</text><text x=\"132.0\" y=\"160.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">5</text><text x=\"100.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">6</text><text x=\"68.0\" y=\"160.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">7</text><text x=\"44.6\" y=\"137.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">8</text><text x=\"36.0\" y=\"105.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">9</text><text x=\"44.6\" y=\"73.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">10</text><text x=\"68.0\" y=\"49.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">11</text><text x=\"100.0\" y=\"41.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">12</text><circle cx=\"100\" cy=\"100\" r=\"5\" fill=\"#334155\"/></svg>",
+      "answer": {
+        "value": "15 h",
+        "accepted": [
+          "15h",
+          "15:00",
+          "15 : 00",
+          "15 h 00",
+          "15h00",
+          "15 heures",
+          "quinze heures",
+          "15 h 0",
+          "15 h pile",
+          "15 heures pile"
+        ]
+      },
+      "solution_steps": [
+        "La grande aiguille est sur le 12 : c'est une heure juste, sans minutes.",
+        "La petite aiguille est sur le 3 : il est 3 heures.",
+        "C'est l'après-midi. Après midi, on continue de compter les heures : 3 heures de l'après-midi s'écrit 15 h.",
+        "Il est **15 h**. Erreurs à éviter : écrire 3 h, l'heure de la nuit ; lire 12 h 15 en confondant les aiguilles."
+      ],
+      "hint": "Quel nombre montre la petite aiguille ? Puis souviens-toi que c'est l'après-midi.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : sachant qu'on parle d'un instant de l'après-midi, l'élève sait lire sur une horloge à aiguilles qu'il est « 2 heures et quart » ou « 14 heures et 15 minutes » et il sait que sur une horloge digitale, il est alors écrit « 14 : 15 »."
+    },
+    {
+      "id": "EX-P007-D-04",
+      "skill_id": "P007",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Léo se couche à l'heure de l'horloge.\n\nQuelle phrase dit cette heure ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Horloge à aiguilles</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"100\" cy=\"100\" r=\"84\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/><line x1=\"100.0\" y1=\"26.0\" x2=\"100.0\" y2=\"18.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"108.3\" y1=\"21.4\" x2=\"108.6\" y2=\"18.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"116.4\" y1=\"22.7\" x2=\"117.0\" y2=\"19.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.4\" y1=\"24.9\" x2=\"125.3\" y2=\"22.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"132.1\" y1=\"27.8\" x2=\"133.4\" y2=\"25.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"137.0\" y1=\"35.9\" x2=\"141.0\" y2=\"29.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"146.4\" y1=\"36.1\" x2=\"148.2\" y2=\"33.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"152.9\" y1=\"41.3\" x2=\"154.9\" y2=\"39.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"158.7\" y1=\"47.1\" x2=\"160.9\" y2=\"45.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"163.9\" y1=\"53.6\" x2=\"166.3\" y2=\"51.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.1\" y1=\"63.0\" x2=\"171.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"172.2\" y1=\"67.9\" x2=\"174.9\" y2=\"66.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"175.1\" y1=\"75.6\" x2=\"178.0\" y2=\"74.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"177.3\" y1=\"83.6\" x2=\"180.2\" y2=\"83.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"178.6\" y1=\"91.7\" x2=\"181.6\" y2=\"91.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"174.0\" y1=\"100.0\" x2=\"182.0\" y2=\"100.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"178.6\" y1=\"108.3\" x2=\"181.6\" y2=\"108.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"177.3\" y1=\"116.4\" x2=\"180.2\" y2=\"117.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"175.1\" y1=\"124.4\" x2=\"178.0\" y2=\"125.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"172.2\" y1=\"132.1\" x2=\"174.9\" y2=\"133.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.1\" y1=\"137.0\" x2=\"171.0\" y2=\"141.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"163.9\" y1=\"146.4\" x2=\"166.3\" y2=\"148.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"158.7\" y1=\"152.9\" x2=\"160.9\" y2=\"154.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"152.9\" y1=\"158.7\" x2=\"154.9\" y2=\"160.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.4\" y1=\"163.9\" x2=\"148.2\" y2=\"166.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"137.0\" y1=\"164.1\" x2=\"141.0\" y2=\"171.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"132.1\" y1=\"172.2\" x2=\"133.4\" y2=\"174.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.4\" y1=\"175.1\" x2=\"125.3\" y2=\"178.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"116.4\" y1=\"177.3\" x2=\"117.0\" y2=\"180.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"108.3\" y1=\"178.6\" x2=\"108.6\" y2=\"181.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"174.0\" x2=\"100.0\" y2=\"182.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"91.7\" y1=\"178.6\" x2=\"91.4\" y2=\"181.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"83.6\" y1=\"177.3\" x2=\"83.0\" y2=\"180.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"75.6\" y1=\"175.1\" x2=\"74.7\" y2=\"178.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"67.9\" y1=\"172.2\" x2=\"66.6\" y2=\"174.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"164.1\" x2=\"59.0\" y2=\"171.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"53.6\" y1=\"163.9\" x2=\"51.8\" y2=\"166.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"47.1\" y1=\"158.7\" x2=\"45.1\" y2=\"160.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"41.3\" y1=\"152.9\" x2=\"39.1\" y2=\"154.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.1\" y1=\"146.4\" x2=\"33.7\" y2=\"148.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"137.0\" x2=\"29.0\" y2=\"141.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"27.8\" y1=\"132.1\" x2=\"25.1\" y2=\"133.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.9\" y1=\"124.4\" x2=\"22.0\" y2=\"125.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"116.4\" x2=\"19.8\" y2=\"117.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"108.3\" x2=\"18.4\" y2=\"108.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"100.0\" x2=\"18.0\" y2=\"100.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"91.7\" x2=\"18.4\" y2=\"91.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"83.6\" x2=\"19.8\" y2=\"83.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.9\" y1=\"75.6\" x2=\"22.0\" y2=\"74.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"27.8\" y1=\"67.9\" x2=\"25.1\" y2=\"66.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"63.0\" x2=\"29.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"36.1\" y1=\"53.6\" x2=\"33.7\" y2=\"51.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"41.3\" y1=\"47.1\" x2=\"39.1\" y2=\"45.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"47.1\" y1=\"41.3\" x2=\"45.1\" y2=\"39.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"53.6\" y1=\"36.1\" x2=\"51.8\" y2=\"33.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"35.9\" x2=\"59.0\" y2=\"29.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"67.9\" y1=\"27.8\" x2=\"66.6\" y2=\"25.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"75.6\" y1=\"24.9\" x2=\"74.7\" y2=\"22.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"83.6\" y1=\"22.7\" x2=\"83.0\" y2=\"19.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"91.7\" y1=\"21.4\" x2=\"91.4\" y2=\"18.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"100.0\" x2=\"63.0\" y2=\"115.3\" stroke=\"#334155\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"100.0\" x2=\"180.0\" y2=\"100.0\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"132.0\" y=\"49.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1</text><text x=\"155.4\" y=\"73.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2</text><text x=\"164.0\" y=\"105.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">3</text><text x=\"155.4\" y=\"137.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">4</text><text x=\"132.0\" y=\"160.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">5</text><text x=\"100.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">6</text><text x=\"68.0\" y=\"160.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">7</text><text x=\"44.6\" y=\"137.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">8</text><text x=\"36.0\" y=\"105.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">9</text><text x=\"44.6\" y=\"73.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">10</text><text x=\"68.0\" y=\"49.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">11</text><text x=\"100.0\" y=\"41.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">12</text><circle cx=\"100\" cy=\"100\" r=\"5\" fill=\"#334155\"/></svg>",
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "La petite aiguille vient de dépasser le 8 : il est 8 heures et quelques minutes.",
+        "La grande aiguille est sur le 3 : depuis le 12, elle a fait un quart du tour. C'est « et quart ».",
+        "Léo se couche le soir : on dit « huit heures et quart du soir ».",
+        "La bonne réponse est a."
+      ],
+      "hint": "La petite aiguille donne l'heure, la grande les minutes. À quel moment de la journée se couche-t-on ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : sachant qu'on parle d'un instant de l'après-midi, l'élève sait lire sur une horloge à aiguilles qu'il est « 2 heures et quart » ou « 14 heures et 15 minutes » et il sait que sur une horloge digitale, il est alors écrit « 14 : 15 ».",
+      "choices": [
+        {
+          "key": "a",
+          "text": "huit heures et quart du soir",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "huit heures et quart du matin",
+          "misconception": "L'élève lit bien l'horloge, mais oublie le moment : on se couche le soir. Huit heures et quart du matin, c'est l'heure d'aller à l'école."
+        },
+        {
+          "key": "c",
+          "text": "huit heures et demie du soir",
+          "misconception": "L'élève confond le quart et la demie. Or la grande aiguille est sur le 3 : elle a fait un quart du tour, pas la moitié."
+        }
+      ]
+    },
+    {
       "id": "EX-P007-E-01",
       "skill_id": "P007",
       "level": "entrainement",
@@ -95861,6 +96990,78 @@
       "programme_ref": "Cycle 2, CE1 : lire l'heure sur une horloge à aiguilles (lorsque l'heure est donnée en heures entières, en heures et demi-heure ou en heures et quarts d'heure).",
       "review_status": "relu_agent",
       "methode": "image"
+    },
+    {
+      "id": "EX-P007-E-03",
+      "skill_id": "P007",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Le feu d'artifice de la fête du village commence à l'heure de l'horloge, quand il fait nuit.\n\nÉcris cette heure de 0 h à 23 h.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Horloge à aiguilles</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"100\" cy=\"100\" r=\"84\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/><line x1=\"100.0\" y1=\"26.0\" x2=\"100.0\" y2=\"18.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"108.3\" y1=\"21.4\" x2=\"108.6\" y2=\"18.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"116.4\" y1=\"22.7\" x2=\"117.0\" y2=\"19.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.4\" y1=\"24.9\" x2=\"125.3\" y2=\"22.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"132.1\" y1=\"27.8\" x2=\"133.4\" y2=\"25.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"137.0\" y1=\"35.9\" x2=\"141.0\" y2=\"29.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"146.4\" y1=\"36.1\" x2=\"148.2\" y2=\"33.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"152.9\" y1=\"41.3\" x2=\"154.9\" y2=\"39.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"158.7\" y1=\"47.1\" x2=\"160.9\" y2=\"45.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"163.9\" y1=\"53.6\" x2=\"166.3\" y2=\"51.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.1\" y1=\"63.0\" x2=\"171.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"172.2\" y1=\"67.9\" x2=\"174.9\" y2=\"66.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"175.1\" y1=\"75.6\" x2=\"178.0\" y2=\"74.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"177.3\" y1=\"83.6\" x2=\"180.2\" y2=\"83.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"178.6\" y1=\"91.7\" x2=\"181.6\" y2=\"91.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"174.0\" y1=\"100.0\" x2=\"182.0\" y2=\"100.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"178.6\" y1=\"108.3\" x2=\"181.6\" y2=\"108.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"177.3\" y1=\"116.4\" x2=\"180.2\" y2=\"117.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"175.1\" y1=\"124.4\" x2=\"178.0\" y2=\"125.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"172.2\" y1=\"132.1\" x2=\"174.9\" y2=\"133.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.1\" y1=\"137.0\" x2=\"171.0\" y2=\"141.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"163.9\" y1=\"146.4\" x2=\"166.3\" y2=\"148.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"158.7\" y1=\"152.9\" x2=\"160.9\" y2=\"154.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"152.9\" y1=\"158.7\" x2=\"154.9\" y2=\"160.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.4\" y1=\"163.9\" x2=\"148.2\" y2=\"166.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"137.0\" y1=\"164.1\" x2=\"141.0\" y2=\"171.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"132.1\" y1=\"172.2\" x2=\"133.4\" y2=\"174.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.4\" y1=\"175.1\" x2=\"125.3\" y2=\"178.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"116.4\" y1=\"177.3\" x2=\"117.0\" y2=\"180.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"108.3\" y1=\"178.6\" x2=\"108.6\" y2=\"181.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"174.0\" x2=\"100.0\" y2=\"182.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"91.7\" y1=\"178.6\" x2=\"91.4\" y2=\"181.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"83.6\" y1=\"177.3\" x2=\"83.0\" y2=\"180.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"75.6\" y1=\"175.1\" x2=\"74.7\" y2=\"178.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"67.9\" y1=\"172.2\" x2=\"66.6\" y2=\"174.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"164.1\" x2=\"59.0\" y2=\"171.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"53.6\" y1=\"163.9\" x2=\"51.8\" y2=\"166.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"47.1\" y1=\"158.7\" x2=\"45.1\" y2=\"160.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"41.3\" y1=\"152.9\" x2=\"39.1\" y2=\"154.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.1\" y1=\"146.4\" x2=\"33.7\" y2=\"148.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"137.0\" x2=\"29.0\" y2=\"141.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"27.8\" y1=\"132.1\" x2=\"25.1\" y2=\"133.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.9\" y1=\"124.4\" x2=\"22.0\" y2=\"125.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"116.4\" x2=\"19.8\" y2=\"117.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"108.3\" x2=\"18.4\" y2=\"108.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"100.0\" x2=\"18.0\" y2=\"100.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"91.7\" x2=\"18.4\" y2=\"91.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"83.6\" x2=\"19.8\" y2=\"83.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.9\" y1=\"75.6\" x2=\"22.0\" y2=\"74.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"27.8\" y1=\"67.9\" x2=\"25.1\" y2=\"66.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"63.0\" x2=\"29.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"36.1\" y1=\"53.6\" x2=\"33.7\" y2=\"51.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"41.3\" y1=\"47.1\" x2=\"39.1\" y2=\"45.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"47.1\" y1=\"41.3\" x2=\"45.1\" y2=\"39.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"53.6\" y1=\"36.1\" x2=\"51.8\" y2=\"33.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"35.9\" x2=\"59.0\" y2=\"29.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"67.9\" y1=\"27.8\" x2=\"66.6\" y2=\"25.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"75.6\" y1=\"24.9\" x2=\"74.7\" y2=\"22.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"83.6\" y1=\"22.7\" x2=\"83.0\" y2=\"19.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"91.7\" y1=\"21.4\" x2=\"91.4\" y2=\"18.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"100.0\" x2=\"65.4\" y2=\"80.0\" stroke=\"#334155\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"100.0\" x2=\"100.0\" y2=\"20.0\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"132.0\" y=\"49.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1</text><text x=\"155.4\" y=\"73.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2</text><text x=\"164.0\" y=\"105.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">3</text><text x=\"155.4\" y=\"137.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">4</text><text x=\"132.0\" y=\"160.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">5</text><text x=\"100.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">6</text><text x=\"68.0\" y=\"160.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">7</text><text x=\"44.6\" y=\"137.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">8</text><text x=\"36.0\" y=\"105.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">9</text><text x=\"44.6\" y=\"73.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">10</text><text x=\"68.0\" y=\"49.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">11</text><text x=\"100.0\" y=\"41.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">12</text><circle cx=\"100\" cy=\"100\" r=\"5\" fill=\"#334155\"/></svg>",
+      "answer": {
+        "value": "22 h",
+        "accepted": [
+          "22h",
+          "22:00",
+          "22 : 00",
+          "22 h 00",
+          "22h00",
+          "22 heures",
+          "vingt-deux heures",
+          "vingt deux heures",
+          "22 h 0",
+          "22 h pile",
+          "22 heures pile"
+        ]
+      },
+      "solution_steps": [
+        "La grande aiguille est tout en haut : c'est une heure juste. La petite aiguille est sur le 10 : il est 10 heures.",
+        "Quand il fait nuit, 10 heures, ce n'est pas le matin : c'est 10 heures du soir. À 10 heures du matin, il fait jour.",
+        "Après midi, on continue de compter les heures : 10 heures du soir s'écrit 22 h.",
+        "Le feu d'artifice commence à **22 h**. Erreur à éviter : écrire 10 h, l'heure du matin."
+      ],
+      "hint": "Il fait nuit : est-ce le matin ou le soir ?",
+      "estimated_duration_s": 55,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : sachant qu'on parle d'un instant de l'après-midi, l'élève sait lire sur une horloge à aiguilles qu'il est « 2 heures et quart » ou « 14 heures et 15 minutes » et il sait que sur une horloge digitale, il est alors écrit « 14 : 15 »."
+    },
+    {
+      "id": "EX-P007-E-04",
+      "skill_id": "P007",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Tom regarde l'horloge et lit 4 h 45.\n\nQuelle erreur fait-il ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Horloge à aiguilles</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"100\" cy=\"100\" r=\"84\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/><line x1=\"100.0\" y1=\"26.0\" x2=\"100.0\" y2=\"18.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"108.3\" y1=\"21.4\" x2=\"108.6\" y2=\"18.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"116.4\" y1=\"22.7\" x2=\"117.0\" y2=\"19.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.4\" y1=\"24.9\" x2=\"125.3\" y2=\"22.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"132.1\" y1=\"27.8\" x2=\"133.4\" y2=\"25.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"137.0\" y1=\"35.9\" x2=\"141.0\" y2=\"29.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"146.4\" y1=\"36.1\" x2=\"148.2\" y2=\"33.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"152.9\" y1=\"41.3\" x2=\"154.9\" y2=\"39.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"158.7\" y1=\"47.1\" x2=\"160.9\" y2=\"45.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"163.9\" y1=\"53.6\" x2=\"166.3\" y2=\"51.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.1\" y1=\"63.0\" x2=\"171.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"172.2\" y1=\"67.9\" x2=\"174.9\" y2=\"66.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"175.1\" y1=\"75.6\" x2=\"178.0\" y2=\"74.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"177.3\" y1=\"83.6\" x2=\"180.2\" y2=\"83.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"178.6\" y1=\"91.7\" x2=\"181.6\" y2=\"91.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"174.0\" y1=\"100.0\" x2=\"182.0\" y2=\"100.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"178.6\" y1=\"108.3\" x2=\"181.6\" y2=\"108.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"177.3\" y1=\"116.4\" x2=\"180.2\" y2=\"117.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"175.1\" y1=\"124.4\" x2=\"178.0\" y2=\"125.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"172.2\" y1=\"132.1\" x2=\"174.9\" y2=\"133.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.1\" y1=\"137.0\" x2=\"171.0\" y2=\"141.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"163.9\" y1=\"146.4\" x2=\"166.3\" y2=\"148.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"158.7\" y1=\"152.9\" x2=\"160.9\" y2=\"154.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"152.9\" y1=\"158.7\" x2=\"154.9\" y2=\"160.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.4\" y1=\"163.9\" x2=\"148.2\" y2=\"166.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"137.0\" y1=\"164.1\" x2=\"141.0\" y2=\"171.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"132.1\" y1=\"172.2\" x2=\"133.4\" y2=\"174.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.4\" y1=\"175.1\" x2=\"125.3\" y2=\"178.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"116.4\" y1=\"177.3\" x2=\"117.0\" y2=\"180.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"108.3\" y1=\"178.6\" x2=\"108.6\" y2=\"181.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"174.0\" x2=\"100.0\" y2=\"182.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"91.7\" y1=\"178.6\" x2=\"91.4\" y2=\"181.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"83.6\" y1=\"177.3\" x2=\"83.0\" y2=\"180.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"75.6\" y1=\"175.1\" x2=\"74.7\" y2=\"178.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"67.9\" y1=\"172.2\" x2=\"66.6\" y2=\"174.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"164.1\" x2=\"59.0\" y2=\"171.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"53.6\" y1=\"163.9\" x2=\"51.8\" y2=\"166.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"47.1\" y1=\"158.7\" x2=\"45.1\" y2=\"160.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"41.3\" y1=\"152.9\" x2=\"39.1\" y2=\"154.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.1\" y1=\"146.4\" x2=\"33.7\" y2=\"148.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"137.0\" x2=\"29.0\" y2=\"141.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"27.8\" y1=\"132.1\" x2=\"25.1\" y2=\"133.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.9\" y1=\"124.4\" x2=\"22.0\" y2=\"125.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"116.4\" x2=\"19.8\" y2=\"117.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"108.3\" x2=\"18.4\" y2=\"108.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"100.0\" x2=\"18.0\" y2=\"100.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"91.7\" x2=\"18.4\" y2=\"91.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"83.6\" x2=\"19.8\" y2=\"83.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.9\" y1=\"75.6\" x2=\"22.0\" y2=\"74.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"27.8\" y1=\"67.9\" x2=\"25.1\" y2=\"66.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"63.0\" x2=\"29.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"36.1\" y1=\"53.6\" x2=\"33.7\" y2=\"51.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"41.3\" y1=\"47.1\" x2=\"39.1\" y2=\"45.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"47.1\" y1=\"41.3\" x2=\"45.1\" y2=\"39.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"53.6\" y1=\"36.1\" x2=\"51.8\" y2=\"33.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"35.9\" x2=\"59.0\" y2=\"29.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"67.9\" y1=\"27.8\" x2=\"66.6\" y2=\"25.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"75.6\" y1=\"24.9\" x2=\"74.7\" y2=\"22.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"83.6\" y1=\"22.7\" x2=\"83.0\" y2=\"19.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"91.7\" y1=\"21.4\" x2=\"91.4\" y2=\"18.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"100.0\" x2=\"137.0\" y2=\"115.3\" stroke=\"#334155\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"100.0\" x2=\"20.0\" y2=\"100.0\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"132.0\" y=\"49.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1</text><text x=\"155.4\" y=\"73.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2</text><text x=\"164.0\" y=\"105.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">3</text><text x=\"155.4\" y=\"137.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">4</text><text x=\"132.0\" y=\"160.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">5</text><text x=\"100.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">6</text><text x=\"68.0\" y=\"160.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">7</text><text x=\"44.6\" y=\"137.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">8</text><text x=\"36.0\" y=\"105.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">9</text><text x=\"44.6\" y=\"73.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">10</text><text x=\"68.0\" y=\"49.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">11</text><text x=\"100.0\" y=\"41.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">12</text><circle cx=\"100\" cy=\"100\" r=\"5\" fill=\"#334155\"/></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il confond la petite aiguille et la grande aiguille.",
+          "misconception": "S'il confondait les aiguilles, Tom lirait l'heure sur la grande, sur le 9 : il ne dirait pas 4 heures."
+        },
+        {
+          "key": "b",
+          "text": "Il lit le nombre dont la petite aiguille s'approche.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Il prend le 9 de la grande aiguille pour 9 minutes.",
+          "misconception": "S'il prenait le 9 pour 9 minutes, Tom lirait 3 h 9. Or il dit 45 minutes : ses minutes sont justes."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "La grande aiguille est sur le 9 : trois quarts du tour, 45 minutes. Les minutes de Tom sont justes.",
+        "La petite aiguille est entre le 3 et le 4, tout près du 4, sans l'avoir atteint : 3 heures sont passées, 4 heures pas encore.",
+        "Il est 3 h 45. Tom a lu le 4, le nombre dont la petite aiguille s'approche.",
+        "La bonne réponse est b."
+      ],
+      "hint": "Les minutes de Tom sont-elles justes ? Et l'heure ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : lire l'heure sur une horloge à aiguilles (lorsque l'heure est donnée en heures entières, en heures et demi-heure ou en heures et quarts d'heure)."
     },
     {
       "id": "EX-P007-M-01",
@@ -95939,6 +97140,76 @@
       "methode": "image"
     },
     {
+      "id": "EX-P007-M-03",
+      "skill_id": "P007",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Au club, mercredi : repas à 12 h, goûter à 16 h, spectacle à 18 h.\n\nQuelle activité commence à l'heure de l'horloge ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Horloge à aiguilles</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"100\" cy=\"100\" r=\"84\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/><line x1=\"100.0\" y1=\"26.0\" x2=\"100.0\" y2=\"18.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"108.3\" y1=\"21.4\" x2=\"108.6\" y2=\"18.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"116.4\" y1=\"22.7\" x2=\"117.0\" y2=\"19.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.4\" y1=\"24.9\" x2=\"125.3\" y2=\"22.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"132.1\" y1=\"27.8\" x2=\"133.4\" y2=\"25.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"137.0\" y1=\"35.9\" x2=\"141.0\" y2=\"29.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"146.4\" y1=\"36.1\" x2=\"148.2\" y2=\"33.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"152.9\" y1=\"41.3\" x2=\"154.9\" y2=\"39.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"158.7\" y1=\"47.1\" x2=\"160.9\" y2=\"45.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"163.9\" y1=\"53.6\" x2=\"166.3\" y2=\"51.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.1\" y1=\"63.0\" x2=\"171.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"172.2\" y1=\"67.9\" x2=\"174.9\" y2=\"66.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"175.1\" y1=\"75.6\" x2=\"178.0\" y2=\"74.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"177.3\" y1=\"83.6\" x2=\"180.2\" y2=\"83.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"178.6\" y1=\"91.7\" x2=\"181.6\" y2=\"91.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"174.0\" y1=\"100.0\" x2=\"182.0\" y2=\"100.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"178.6\" y1=\"108.3\" x2=\"181.6\" y2=\"108.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"177.3\" y1=\"116.4\" x2=\"180.2\" y2=\"117.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"175.1\" y1=\"124.4\" x2=\"178.0\" y2=\"125.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"172.2\" y1=\"132.1\" x2=\"174.9\" y2=\"133.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.1\" y1=\"137.0\" x2=\"171.0\" y2=\"141.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"163.9\" y1=\"146.4\" x2=\"166.3\" y2=\"148.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"158.7\" y1=\"152.9\" x2=\"160.9\" y2=\"154.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"152.9\" y1=\"158.7\" x2=\"154.9\" y2=\"160.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.4\" y1=\"163.9\" x2=\"148.2\" y2=\"166.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"137.0\" y1=\"164.1\" x2=\"141.0\" y2=\"171.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"132.1\" y1=\"172.2\" x2=\"133.4\" y2=\"174.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.4\" y1=\"175.1\" x2=\"125.3\" y2=\"178.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"116.4\" y1=\"177.3\" x2=\"117.0\" y2=\"180.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"108.3\" y1=\"178.6\" x2=\"108.6\" y2=\"181.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"174.0\" x2=\"100.0\" y2=\"182.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"91.7\" y1=\"178.6\" x2=\"91.4\" y2=\"181.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"83.6\" y1=\"177.3\" x2=\"83.0\" y2=\"180.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"75.6\" y1=\"175.1\" x2=\"74.7\" y2=\"178.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"67.9\" y1=\"172.2\" x2=\"66.6\" y2=\"174.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"164.1\" x2=\"59.0\" y2=\"171.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"53.6\" y1=\"163.9\" x2=\"51.8\" y2=\"166.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"47.1\" y1=\"158.7\" x2=\"45.1\" y2=\"160.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"41.3\" y1=\"152.9\" x2=\"39.1\" y2=\"154.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.1\" y1=\"146.4\" x2=\"33.7\" y2=\"148.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"137.0\" x2=\"29.0\" y2=\"141.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"27.8\" y1=\"132.1\" x2=\"25.1\" y2=\"133.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.9\" y1=\"124.4\" x2=\"22.0\" y2=\"125.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"116.4\" x2=\"19.8\" y2=\"117.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"108.3\" x2=\"18.4\" y2=\"108.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"100.0\" x2=\"18.0\" y2=\"100.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"91.7\" x2=\"18.4\" y2=\"91.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"83.6\" x2=\"19.8\" y2=\"83.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.9\" y1=\"75.6\" x2=\"22.0\" y2=\"74.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"27.8\" y1=\"67.9\" x2=\"25.1\" y2=\"66.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"63.0\" x2=\"29.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"36.1\" y1=\"53.6\" x2=\"33.7\" y2=\"51.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"41.3\" y1=\"47.1\" x2=\"39.1\" y2=\"45.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"47.1\" y1=\"41.3\" x2=\"45.1\" y2=\"39.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"53.6\" y1=\"36.1\" x2=\"51.8\" y2=\"33.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"35.9\" x2=\"59.0\" y2=\"29.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"67.9\" y1=\"27.8\" x2=\"66.6\" y2=\"25.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"75.6\" y1=\"24.9\" x2=\"74.7\" y2=\"22.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"83.6\" y1=\"22.7\" x2=\"83.0\" y2=\"19.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"91.7\" y1=\"21.4\" x2=\"91.4\" y2=\"18.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"100.0\" x2=\"100.0\" y2=\"140.0\" stroke=\"#334155\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"100.0\" x2=\"100.0\" y2=\"20.0\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"132.0\" y=\"49.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1</text><text x=\"155.4\" y=\"73.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2</text><text x=\"164.0\" y=\"105.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">3</text><text x=\"155.4\" y=\"137.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">4</text><text x=\"132.0\" y=\"160.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">5</text><text x=\"100.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">6</text><text x=\"68.0\" y=\"160.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">7</text><text x=\"44.6\" y=\"137.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">8</text><text x=\"36.0\" y=\"105.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">9</text><text x=\"44.6\" y=\"73.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">10</text><text x=\"68.0\" y=\"49.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">11</text><text x=\"100.0\" y=\"41.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">12</text><circle cx=\"100\" cy=\"100\" r=\"5\" fill=\"#334155\"/></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "le repas",
+          "misconception": "L'élève lit l'heure sur la grande aiguille, sur le 12. Or c'est la petite aiguille qui donne l'heure : elle est sur le 6."
+        },
+        {
+          "key": "b",
+          "text": "le goûter",
+          "misconception": "L'élève met un 1 devant le 6 et lit 16 h. Mais 16 h, c'est 4 heures de l'après-midi : 6 heures du soir s'écrit 18 h."
+        },
+        {
+          "key": "c",
+          "text": "le spectacle",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "La grande aiguille est sur le 12 : c'est une heure juste. La petite aiguille est sur le 6 : il est 6 heures.",
+        "Le club a lieu après midi : 6 heures, c'est 6 heures du soir. Après midi, on continue de compter les heures : 6 heures du soir s'écrit 18 h.",
+        "Dans le programme, c'est à 18 h que commence le spectacle.",
+        "La bonne réponse est c, **le spectacle**."
+      ],
+      "hint": "Lis l'heure de l'horloge, puis écris-la comme dans le programme, de 0 h à 23 h.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : sachant qu'on parle d'un instant de l'après-midi, l'élève sait lire sur une horloge à aiguilles qu'il est « 2 heures et quart » ou « 14 heures et 15 minutes » et il sait que sur une horloge digitale, il est alors écrit « 14 : 15 »."
+    },
+    {
+      "id": "EX-P007-M-04",
+      "skill_id": "P007",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Les enfants mangent à la cantine. L'horloge montre l'heure.\n\nÉcris-la comme sur une horloge digitale, de 0 h à 23 h.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"200\" height=\"200\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Horloge à aiguilles</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><circle cx=\"100\" cy=\"100\" r=\"84\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/><line x1=\"100.0\" y1=\"26.0\" x2=\"100.0\" y2=\"18.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"108.3\" y1=\"21.4\" x2=\"108.6\" y2=\"18.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"116.4\" y1=\"22.7\" x2=\"117.0\" y2=\"19.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.4\" y1=\"24.9\" x2=\"125.3\" y2=\"22.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"132.1\" y1=\"27.8\" x2=\"133.4\" y2=\"25.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"137.0\" y1=\"35.9\" x2=\"141.0\" y2=\"29.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"146.4\" y1=\"36.1\" x2=\"148.2\" y2=\"33.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"152.9\" y1=\"41.3\" x2=\"154.9\" y2=\"39.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"158.7\" y1=\"47.1\" x2=\"160.9\" y2=\"45.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"163.9\" y1=\"53.6\" x2=\"166.3\" y2=\"51.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.1\" y1=\"63.0\" x2=\"171.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"172.2\" y1=\"67.9\" x2=\"174.9\" y2=\"66.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"175.1\" y1=\"75.6\" x2=\"178.0\" y2=\"74.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"177.3\" y1=\"83.6\" x2=\"180.2\" y2=\"83.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"178.6\" y1=\"91.7\" x2=\"181.6\" y2=\"91.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"174.0\" y1=\"100.0\" x2=\"182.0\" y2=\"100.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"178.6\" y1=\"108.3\" x2=\"181.6\" y2=\"108.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"177.3\" y1=\"116.4\" x2=\"180.2\" y2=\"117.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"175.1\" y1=\"124.4\" x2=\"178.0\" y2=\"125.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"172.2\" y1=\"132.1\" x2=\"174.9\" y2=\"133.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.1\" y1=\"137.0\" x2=\"171.0\" y2=\"141.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"163.9\" y1=\"146.4\" x2=\"166.3\" y2=\"148.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"158.7\" y1=\"152.9\" x2=\"160.9\" y2=\"154.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"152.9\" y1=\"158.7\" x2=\"154.9\" y2=\"160.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.4\" y1=\"163.9\" x2=\"148.2\" y2=\"166.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"137.0\" y1=\"164.1\" x2=\"141.0\" y2=\"171.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"132.1\" y1=\"172.2\" x2=\"133.4\" y2=\"174.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.4\" y1=\"175.1\" x2=\"125.3\" y2=\"178.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"116.4\" y1=\"177.3\" x2=\"117.0\" y2=\"180.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"108.3\" y1=\"178.6\" x2=\"108.6\" y2=\"181.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"174.0\" x2=\"100.0\" y2=\"182.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"91.7\" y1=\"178.6\" x2=\"91.4\" y2=\"181.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"83.6\" y1=\"177.3\" x2=\"83.0\" y2=\"180.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"75.6\" y1=\"175.1\" x2=\"74.7\" y2=\"178.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"67.9\" y1=\"172.2\" x2=\"66.6\" y2=\"174.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"164.1\" x2=\"59.0\" y2=\"171.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"53.6\" y1=\"163.9\" x2=\"51.8\" y2=\"166.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"47.1\" y1=\"158.7\" x2=\"45.1\" y2=\"160.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"41.3\" y1=\"152.9\" x2=\"39.1\" y2=\"154.9\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.1\" y1=\"146.4\" x2=\"33.7\" y2=\"148.2\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"137.0\" x2=\"29.0\" y2=\"141.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"27.8\" y1=\"132.1\" x2=\"25.1\" y2=\"133.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.9\" y1=\"124.4\" x2=\"22.0\" y2=\"125.3\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"116.4\" x2=\"19.8\" y2=\"117.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"108.3\" x2=\"18.4\" y2=\"108.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"100.0\" x2=\"18.0\" y2=\"100.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"91.7\" x2=\"18.4\" y2=\"91.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"83.6\" x2=\"19.8\" y2=\"83.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.9\" y1=\"75.6\" x2=\"22.0\" y2=\"74.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"27.8\" y1=\"67.9\" x2=\"25.1\" y2=\"66.6\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"63.0\" x2=\"29.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"36.1\" y1=\"53.6\" x2=\"33.7\" y2=\"51.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"41.3\" y1=\"47.1\" x2=\"39.1\" y2=\"45.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"47.1\" y1=\"41.3\" x2=\"45.1\" y2=\"39.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"53.6\" y1=\"36.1\" x2=\"51.8\" y2=\"33.7\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"35.9\" x2=\"59.0\" y2=\"29.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"67.9\" y1=\"27.8\" x2=\"66.6\" y2=\"25.1\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"75.6\" y1=\"24.9\" x2=\"74.7\" y2=\"22.0\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"83.6\" y1=\"22.7\" x2=\"83.0\" y2=\"19.8\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"91.7\" y1=\"21.4\" x2=\"91.4\" y2=\"18.4\" stroke=\"#334155\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"100.0\" x2=\"110.4\" y2=\"61.4\" stroke=\"#334155\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"100.0\" x2=\"100.0\" y2=\"180.0\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"132.0\" y=\"49.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">1</text><text x=\"155.4\" y=\"73.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">2</text><text x=\"164.0\" y=\"105.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">3</text><text x=\"155.4\" y=\"137.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">4</text><text x=\"132.0\" y=\"160.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">5</text><text x=\"100.0\" y=\"169.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">6</text><text x=\"68.0\" y=\"160.4\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">7</text><text x=\"44.6\" y=\"137.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">8</text><text x=\"36.0\" y=\"105.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">9</text><text x=\"44.6\" y=\"73.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">10</text><text x=\"68.0\" y=\"49.6\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">11</text><text x=\"100.0\" y=\"41.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">12</text><circle cx=\"100\" cy=\"100\" r=\"5\" fill=\"#334155\"/></svg>",
+      "answer": {
+        "value": "12 h 30",
+        "accepted": [
+          "12h30",
+          "12:30",
+          "12 heures 30",
+          "12 h 30 min",
+          "12 heures 30 minutes",
+          "midi et demie",
+          "midi trente",
+          "12 h et demie",
+          "12 heures et demie"
+        ]
+      },
+      "solution_steps": [
+        "La grande aiguille est sur le 6 : la moitié du tour. C'est « et demie », 30 minutes.",
+        "La petite aiguille est entre le 12 et le 1 : midi est passé, 1 heure pas encore.",
+        "Midi s'écrit 12 h. On mange à midi et demie : il est **12 h 30**.",
+        "Erreur à éviter : compter 12 heures de plus, comme pour les autres heures après midi. On trouverait 24 h 30, une heure qui n'existe pas : après 12 h vient 13 h."
+      ],
+      "hint": "Regarde le nombre que la petite aiguille vient de dépasser. Pense à l'écriture de midi.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : sachant qu'on parle d'un instant de l'après-midi, l'élève sait lire sur une horloge à aiguilles qu'il est « 2 heures et quart » ou « 14 heures et 15 minutes » et il sait que sur une horloge digitale, il est alors écrit « 14 : 15 »."
+    },
+    {
       "id": "EX-P008-D-01",
       "skill_id": "P008",
       "level": "decouverte",
@@ -96004,6 +97275,87 @@
       "methode": "mots"
     },
     {
+      "id": "EX-P008-D-03",
+      "skill_id": "P008",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Maé dessine pendant 1 heure. Noé dessine pendant 65 minutes.\n\nQui dessine le plus longtemps ?",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Pour comparer deux durées, on les écrit dans la même unité : en minutes.",
+        "1 h = 60 min. Maé dessine 60 minutes.",
+        "60 minutes, c'est moins que 65 minutes : $60 < 65$.",
+        "C'est **Noé** qui dessine le plus longtemps. La bonne réponse est b."
+      ],
+      "hint": "Combien de minutes y a-t-il dans 1 heure ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait comparer des durées comme 2 heures et 130 minutes.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Maé",
+          "misconception": "L'élève croit qu'une heure dure 100 minutes, plus que 65. Mais 1 h = 60 min."
+        },
+        {
+          "key": "b",
+          "text": "Noé",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Ils dessinent autant de temps.",
+          "misconception": "L'élève pense que 65 minutes font une heure. Mais une heure, c'est 60 minutes, et 65 minutes, c'est 5 minutes de plus."
+        }
+      ]
+    },
+    {
+      "id": "EX-P008-D-04",
+      "skill_id": "P008",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Le dîner est à 19 h.\n\nQuelle phrase dit la même heure ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "9 heures du soir",
+          "misconception": "L'élève garde le dernier chiffre de 19. Mais 9 heures du soir, c'est 21 h."
+        },
+        {
+          "key": "b",
+          "text": "7 heures du matin",
+          "misconception": "L'élève trouve bien 7, mais 7 heures du matin, c'est 7 h. 19 h, c'est après midi."
+        },
+        {
+          "key": "c",
+          "text": "8 heures du soir",
+          "misconception": "L'élève compte les nombres de 12 à 19, 12 compris : cela fait 8 nombres, mais seulement 7 heures de 12 h à 19 h."
+        },
+        {
+          "key": "d",
+          "text": "7 heures du soir",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "19 h vient après 12 h, midi : c'est une heure de l'après-midi ou du soir.",
+        "Après midi, on continue de compter les heures : on compte combien d'heures il y a de midi à 19 h.",
+        "De 12 h à 19 h, il y a 7 heures, car $19 - 12 = 7$.",
+        "19 h, c'est **7 heures du soir**. La bonne réponse est d."
+      ],
+      "hint": "Combien d'heures après midi est 19 h ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : connaitre, utiliser et distinguer les heures du matin et celles de l'après-midi ; l'élève comprend et utilise les expressions « trois heures du matin », « trois heures de l'après-midi »."
+    },
+    {
       "id": "EX-P008-E-01",
       "skill_id": "P008",
       "level": "entrainement",
@@ -96050,6 +97402,73 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : l'élève sait comparer des durées comme 2 heures et 130 minutes.",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-P008-E-03",
+      "skill_id": "P008",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Une demi-heure de vélo, un quart d'heure de puzzle, un quart d'heure de chant : c'est le mercredi de Léo.\n\nCombien de temps en tout ?",
+      "image": null,
+      "answer": {
+        "value": "1 h",
+        "accepted": [
+          "1h",
+          "1 heure",
+          "une heure",
+          "60 min",
+          "60 minutes",
+          "1 h 0 min",
+          "1 heure pile",
+          "60",
+          "1 h 00",
+          "soixante minutes"
+        ]
+      },
+      "solution_steps": [
+        "Un quart d'heure, c'est 15 minutes ; une demi-heure, c'est 30 minutes.",
+        "On ajoute les trois durées : $30 + 15 = 45$, puis $45 + 15 = 60$.",
+        "60 minutes, c'est une heure : Léo a fait **1 h** d'activités. On peut aussi dire : deux quarts d'heure font une demi-heure, et deux demi-heures font une heure.",
+        "Erreur à éviter : compter la demi-heure comme un quart d'heure ; on trouverait trois quarts d'heure, 45 minutes."
+      ],
+      "hint": "Écris chaque durée en minutes, puis ajoute-les.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait ajouter ou soustraire des durées. Il sait aussi que trois quarts d'heure c'est un quart d'heure plus un quart d'heure plus un quart d'heure, c'est-à-dire trois fois un quart d'heure."
+    },
+    {
+      "id": "EX-P008-E-04",
+      "skill_id": "P008",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Le tournoi de l'école dure 2 heures, pause d'un quart d'heure comprise.\n\nCombien de temps joue-t-on ?",
+      "image": null,
+      "answer": {
+        "value": "1 h 45 min",
+        "accepted": [
+          "1 h 45",
+          "1h45",
+          "1h45min",
+          "1 h 45 minutes",
+          "1 heure 45 minutes",
+          "1 heure et 45 minutes",
+          "1 h et 45 min",
+          "1 heure 45",
+          "1 heure et trois quarts",
+          "105 min",
+          "105 minutes"
+        ]
+      },
+      "solution_steps": [
+        "On enlève la pause à la durée du tournoi : 2 heures moins un quart d'heure.",
+        "On garde une heure entière. L'autre heure, c'est 4 quarts d'heure : on en enlève 1, il en reste 3. Trois quarts d'heure, c'est 45 minutes.",
+        "On joue donc 1 heure et 45 minutes : **1 h 45 min**.",
+        "Erreur à éviter : croire que 1 h = 100 min ; on trouverait 1 h 85 min."
+      ],
+      "hint": "Enlève la pause aux 2 heures. Une heure, c'est combien de quarts d'heure ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait ajouter ou soustraire des durées. Il sait aussi que trois quarts d'heure c'est un quart d'heure plus un quart d'heure plus un quart d'heure, c'est-à-dire trois fois un quart d'heure."
     },
     {
       "id": "EX-P008-M-01",
@@ -96117,6 +97536,69 @@
       "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1 : connaitre, utiliser et distinguer les heures du matin et celles de l'après-midi ; l'élève sait dire que 8 heures est la durée qui s'écoule entre midi et 20 h."
+    },
+    {
+      "id": "EX-P008-M-03",
+      "skill_id": "P008",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "À l'atelier de jeux, chaque partie dure un quart d'heure. L'atelier dure deux heures et demie.\n\nCombien de parties les enfants font-ils ?",
+      "image": null,
+      "answer": {
+        "value": 10,
+        "unit": "parties",
+        "accepted": [
+          "10",
+          "10 parties",
+          "10 partie",
+          "dix",
+          "dix parties",
+          "dix partie",
+          "10 jeux",
+          "dix jeux"
+        ]
+      },
+      "solution_steps": [
+        "Une heure, c'est 4 quarts d'heure. Deux heures, c'est donc $4 + 4 = 8$ quarts d'heure.",
+        "Une demi-heure, c'est 2 quarts d'heure.",
+        "Deux heures et demie, c'est $8 + 2 = 10$ quarts d'heure : les enfants font **10** parties.",
+        "Erreur à éviter : ne compter que les deux heures ; on trouverait 8 parties."
+      ],
+      "hint": "Une heure, c'est combien de quarts d'heure ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1, repérage dans le temps et durées : « L'élève sait que deux quarts d'heure font une demi-heure, que deux demi-heures ou quatre quarts d'heure font une heure. »"
+    },
+    {
+      "id": "EX-P008-M-04",
+      "skill_id": "P008",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "La sortie au musée dure 3 heures, avec une demi-heure de car à l'aller et une au retour.\n\nCombien d'heures les enfants restent-ils au musée ?",
+      "image": null,
+      "answer": {
+        "value": 2,
+        "unit": "h",
+        "accepted": [
+          "2",
+          "2 h",
+          "2 heures",
+          "2 heure",
+          "deux",
+          "deux h",
+          "deux heures"
+        ]
+      },
+      "solution_steps": [
+        "On cherche d'abord le temps passé dans le car : une demi-heure à l'aller et une demi-heure au retour.",
+        "Une demi-heure, c'est 30 minutes : $30 + 30 = 60$. 60 minutes, c'est 1 heure de car.",
+        "La sortie dure 3 heures, dont 1 heure de car : $3 - 1 = 2$.",
+        "Les enfants restent **2 heures** au musée. Erreur à éviter : n'enlever qu'une demi-heure ; on trouverait 2 h 30 min."
+      ],
+      "hint": "Combien de temps dure le car, aller et retour ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 2, CE1 : l'élève sait ajouter ou soustraire des durées. Il sait aussi que trois quarts d'heure c'est un quart d'heure plus un quart d'heure plus un quart d'heure, c'est-à-dire trois fois un quart d'heure."
     },
     {
       "id": "EX-P009-D-01",

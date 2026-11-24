@@ -64,6 +64,82 @@
     "programme_ref": "Cycle 2, CE1 : une attention particulière est portée à l'écriture à virgule d'expressions du type « deux euros et cinq centimes », en la distinguant de celle de « deux euros et cinquante centimes »."
   },
   {
+    "id": "EX-D016-D-03",
+    "skill_id": "D016",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Une gomme coûte 1,25 €.\n\nCombien de centimes faut-il pour la payer ?",
+    "image": null,
+    "answer": {
+      "value": 125,
+      "unit": "centimes",
+      "accepted": [
+        "125",
+        "125 centimes",
+        "125 centime",
+        "cent vingt cinq",
+        "cent vingt cinq centimes",
+        "cent vingt-cinq",
+        "cent vingt-cinq centimes",
+        "cent-vingt-cinq",
+        "cent-vingt-cinq centimes"
+      ]
+    },
+    "solution_steps": [
+      "1,25 €, c'est 1 € et 25 centimes : avant la virgule les euros, après la virgule les centimes.",
+      "1 € = 100 centimes.",
+      "1 € et 25 centimes, c'est 100 centimes et 25 centimes : $100 + 25 = 125$.",
+      "Il faut **125 centimes**."
+    ],
+    "hint": "Combien de centimes vaut 1 € ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : connaitre le sens de l'écriture à virgule d'une somme d'argent ; l'élève sait passer d'une écriture à une autre, par exemple 345 centimes = 300 centimes + 45 centimes = 3 € + 45 centimes."
+  },
+  {
+    "id": "EX-D016-D-04",
+    "skill_id": "D016",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sur une étiquette, Tom lit : 7,03 €.\n\nQue veut dire ce prix ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "7 € et 30 centimes",
+        "misconception": "L'élève lit 03 comme 30. Mais juste après la virgule, le 0 dit qu'il n'y a aucune dizaine de centimes : 7 € et 30 centimes s'écrit 7,30 €."
+      },
+      {
+        "key": "b",
+        "text": "703 €",
+        "misconception": "L'élève oublie la virgule. Mais 703 €, c'est sept cent trois euros, bien plus que 7 €."
+      },
+      {
+        "key": "c",
+        "text": "73 centimes",
+        "misconception": "L'élève colle les chiffres sans le zéro et oublie les euros. Mais avant la virgule, il y a 7 euros."
+      },
+      {
+        "key": "d",
+        "text": "7 € et 3 centimes",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Avant la virgule, il y a les euros : 7 €.",
+      "Après la virgule, il y a deux chiffres de centimes : d'abord le chiffre des dizaines de centimes, 0, puis celui des centimes, 3.",
+      "0 dizaine de centimes et 3 centimes, c'est 3 centimes.",
+      "7,03 €, c'est **7 € et 3 centimes**. La bonne réponse est d."
+    ],
+    "hint": "Après la virgule, que compte le premier chiffre ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : une attention particulière est portée à l'écriture à virgule d'expressions du type « deux euros et cinq centimes », en la distinguant de celle de « deux euros et cinquante centimes »."
+  },
+  {
     "id": "EX-D016-E-01",
     "skill_id": "D016",
     "level": "entrainement",
@@ -110,6 +186,71 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : l'élève exprime la valeur d'un ensemble constitué de pièces et de billets en euro et en centime d'euro, avec un nombre final de centimes strictement inférieur à 100 ou en utilisant l'écriture à virgule.",
     "methode": "image"
+  },
+  {
+    "id": "EX-D016-E-03",
+    "skill_id": "D016",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Nina garde cet argent pour la fête.\n\nÉcris sa somme en euros, avec une virgule.",
+    "image": "figures/EX-D016-E-03",
+    "answer": {
+      "value": 12.95,
+      "unit": "€",
+      "accepted": [
+        "12,95 €",
+        "12,95 euros",
+        "12,95"
+      ]
+    },
+    "solution_steps": [
+      "On compte d'abord les euros : le billet de 10 € et la pièce de 2 €, $10 + 2 = 12$. Cela fait 12 €.",
+      "On compte ensuite les centimes, pas à pas : $50 + 20 = 70$, puis $70 + 20 = 90$, puis $90 + 5 = 95$. Cela fait 95 centimes.",
+      "95 centimes, c'est moins que 100 centimes : il ne reste pas d'euro à faire.",
+      "12 € et 95 centimes s'écrit **12,95 €**."
+    ],
+    "hint": "Compte d'abord les euros, puis les centimes. Lis bien la valeur écrite sur chaque pièce.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : l'élève exprime la valeur d'un ensemble constitué de pièces et de billets en euro et en centime d'euro, avec un nombre final de centimes strictement inférieur à 100 ou en utilisant l'écriture à virgule."
+  },
+  {
+    "id": "EX-D016-E-04",
+    "skill_id": "D016",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Tom doit payer 1,30 € tout juste.\n\nAvec quelles pièces peut-il le faire ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "1 pièce de 1 € et 3 pièces de 10 centimes",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "1 pièce de 1 € et 3 pièces de 1 centime",
+        "misconception": "L'élève prend le 3 pour 3 centimes. Mais juste après la virgule, le 3 compte des dizaines de centimes : 3 centimes, ce serait 1,03 €."
+      },
+      {
+        "key": "c",
+        "text": "1 pièce de 1 € et 1 pièce de 30 centimes",
+        "misconception": "L'élève fait le bon compte, mais il n'existe pas de pièce de 30 centimes : les pièces de centimes valent 1, 2, 5, 10, 20 ou 50 centimes."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "1,30 €, c'est 1 € et 30 centimes : le 3 juste après la virgule compte les dizaines de centimes.",
+      "Pour 1 €, il faut une pièce de 1 €.",
+      "Pour 30 centimes, il faut 3 pièces de 10 centimes : 10, 20, 30.",
+      "Tom paie avec **1 pièce de 1 € et 3 pièces de 10 centimes**. La bonne réponse est a."
+    ],
+    "hint": "Combien d'euros et combien de centimes faut-il ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : l'élève exprime la valeur d'un ensemble constitué de pièces et de billets en euro et en centime d'euro, avec un nombre final de centimes strictement inférieur à 100 ou en utilisant l'écriture à virgule."
   },
   {
     "id": "EX-D016-M-01",
@@ -175,5 +316,81 @@
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : l'élève sait passer d'une écriture à une autre, par exemple 1 € et 120 centimes = 1 € + 1 € + 20 centimes = 2 € + 20 centimes = 2,20 €."
+  },
+  {
+    "id": "EX-D016-M-03",
+    "skill_id": "D016",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Pendant la sortie au château, Inès achète une carte postale à 1,70 €. Elle n'a pas de pièce de 1 €.\n\nQuelles pièces donne-t-elle pour payer tout juste ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "1,70 €, c'est 1 € et 70 centimes : le 7 juste après la virgule compte les dizaines de centimes.",
+      "Sans pièce de 1 €, Inès fait l'euro avec des centimes : 100 centimes font 1 €. Elle doit donner 170 centimes.",
+      "Trois pièces de 50 centimes font 50, 100, 150 centimes ; avec une pièce de 20 centimes, $150 + 20 = 170$ centimes.",
+      "Inès donne **3 pièces de 50 centimes et 1 pièce de 20 centimes**. La bonne réponse est c."
+    ],
+    "hint": "Sans pièce de 1 €, avec quelles pièces fait-on 1 € ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, la monnaie : « L'élève est en mesure de constituer un montant donné avec des pièces et des billets. »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "1 pièce de 50 centimes et 1 pièce de 20 centimes",
+        "misconception": "L'élève oublie l'euro du prix : ces deux pièces font 70 centimes, pas 1,70 €."
+      },
+      {
+        "key": "b",
+        "text": "1 pièce de 1 €, 1 pièce de 50 centimes et 1 pièce de 20 centimes",
+        "misconception": "Le compte est bon, 1,70 €, mais Inès n'a pas de pièce de 1 € : elle doit faire l'euro avec des pièces de centimes."
+      },
+      {
+        "key": "c",
+        "text": "3 pièces de 50 centimes et 1 pièce de 20 centimes",
+        "misconception": null
+      }
+    ]
+  },
+  {
+    "id": "EX-D016-M-04",
+    "skill_id": "D016",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans une boîte, Lou a 5,02 € en pièces de 1 centime.\n\nCombien de pièces a-t-elle ?",
+    "image": null,
+    "answer": {
+      "value": 502,
+      "unit": "pièces",
+      "accepted": [
+        "502",
+        "502 pièces",
+        "502 pièce",
+        "502 centimes",
+        "cinq cent deux",
+        "cinq cent deux pièces",
+        "cinq cent deux pièce",
+        "cinq cent deux centimes",
+        "cinq-cent-deux",
+        "cinq-cent-deux pièces",
+        "cinq-cent-deux pièce",
+        "cinq-cent-deux centimes",
+        "502 pièces de 1 centime",
+        "502 pièces de 1 centimes"
+      ]
+    },
+    "solution_steps": [
+      "5,02 €, c'est 5 € et 2 centimes : juste après la virgule, 0 dizaine de centimes, puis 2 centimes.",
+      "1 € vaut 100 pièces de 1 centime. Pour 5 €, il faut donc 5 centaines de pièces : 500 pièces.",
+      "Avec les 2 centimes : $500 + 2 = 502$. Lou a **502** pièces de 1 centime.",
+      "Erreur à éviter : lire 02 comme 20 ; on trouverait 520 pièces, c'est-à-dire 5,20 €."
+    ],
+    "hint": "Combien de pièces de 1 centime faut-il pour faire 1 € ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, la monnaie : « L'élève doit savoir qu'une pièce d'un euro a la même valeur que cent pièces d'un centime. »"
   }
 ]

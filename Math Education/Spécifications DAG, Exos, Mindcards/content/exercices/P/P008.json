@@ -65,6 +65,87 @@
     "methode": "mots"
   },
   {
+    "id": "EX-P008-D-03",
+    "skill_id": "P008",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Maé dessine pendant 1 heure. Noé dessine pendant 65 minutes.\n\nQui dessine le plus longtemps ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Pour comparer deux durées, on les écrit dans la même unité : en minutes.",
+      "1 h = 60 min. Maé dessine 60 minutes.",
+      "60 minutes, c'est moins que 65 minutes : $60 < 65$.",
+      "C'est **Noé** qui dessine le plus longtemps. La bonne réponse est b."
+    ],
+    "hint": "Combien de minutes y a-t-il dans 1 heure ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : l'élève sait comparer des durées comme 2 heures et 130 minutes.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Maé",
+        "misconception": "L'élève croit qu'une heure dure 100 minutes, plus que 65. Mais 1 h = 60 min."
+      },
+      {
+        "key": "b",
+        "text": "Noé",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Ils dessinent autant de temps.",
+        "misconception": "L'élève pense que 65 minutes font une heure. Mais une heure, c'est 60 minutes, et 65 minutes, c'est 5 minutes de plus."
+      }
+    ]
+  },
+  {
+    "id": "EX-P008-D-04",
+    "skill_id": "P008",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le dîner est à 19 h.\n\nQuelle phrase dit la même heure ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "9 heures du soir",
+        "misconception": "L'élève garde le dernier chiffre de 19. Mais 9 heures du soir, c'est 21 h."
+      },
+      {
+        "key": "b",
+        "text": "7 heures du matin",
+        "misconception": "L'élève trouve bien 7, mais 7 heures du matin, c'est 7 h. 19 h, c'est après midi."
+      },
+      {
+        "key": "c",
+        "text": "8 heures du soir",
+        "misconception": "L'élève compte les nombres de 12 à 19, 12 compris : cela fait 8 nombres, mais seulement 7 heures de 12 h à 19 h."
+      },
+      {
+        "key": "d",
+        "text": "7 heures du soir",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "19 h vient après 12 h, midi : c'est une heure de l'après-midi ou du soir.",
+      "Après midi, on continue de compter les heures : on compte combien d'heures il y a de midi à 19 h.",
+      "De 12 h à 19 h, il y a 7 heures, car $19 - 12 = 7$.",
+      "19 h, c'est **7 heures du soir**. La bonne réponse est d."
+    ],
+    "hint": "Combien d'heures après midi est 19 h ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : connaitre, utiliser et distinguer les heures du matin et celles de l'après-midi ; l'élève comprend et utilise les expressions « trois heures du matin », « trois heures de l'après-midi »."
+  },
+  {
     "id": "EX-P008-E-01",
     "skill_id": "P008",
     "level": "entrainement",
@@ -111,6 +192,73 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : l'élève sait comparer des durées comme 2 heures et 130 minutes.",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-P008-E-03",
+    "skill_id": "P008",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Une demi-heure de vélo, un quart d'heure de puzzle, un quart d'heure de chant : c'est le mercredi de Léo.\n\nCombien de temps en tout ?",
+    "image": null,
+    "answer": {
+      "value": "1 h",
+      "accepted": [
+        "1h",
+        "1 heure",
+        "une heure",
+        "60 min",
+        "60 minutes",
+        "1 h 0 min",
+        "1 heure pile",
+        "60",
+        "1 h 00",
+        "soixante minutes"
+      ]
+    },
+    "solution_steps": [
+      "Un quart d'heure, c'est 15 minutes ; une demi-heure, c'est 30 minutes.",
+      "On ajoute les trois durées : $30 + 15 = 45$, puis $45 + 15 = 60$.",
+      "60 minutes, c'est une heure : Léo a fait **1 h** d'activités. On peut aussi dire : deux quarts d'heure font une demi-heure, et deux demi-heures font une heure.",
+      "Erreur à éviter : compter la demi-heure comme un quart d'heure ; on trouverait trois quarts d'heure, 45 minutes."
+    ],
+    "hint": "Écris chaque durée en minutes, puis ajoute-les.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : l'élève sait ajouter ou soustraire des durées. Il sait aussi que trois quarts d'heure c'est un quart d'heure plus un quart d'heure plus un quart d'heure, c'est-à-dire trois fois un quart d'heure."
+  },
+  {
+    "id": "EX-P008-E-04",
+    "skill_id": "P008",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Le tournoi de l'école dure 2 heures, pause d'un quart d'heure comprise.\n\nCombien de temps joue-t-on ?",
+    "image": null,
+    "answer": {
+      "value": "1 h 45 min",
+      "accepted": [
+        "1 h 45",
+        "1h45",
+        "1h45min",
+        "1 h 45 minutes",
+        "1 heure 45 minutes",
+        "1 heure et 45 minutes",
+        "1 h et 45 min",
+        "1 heure 45",
+        "1 heure et trois quarts",
+        "105 min",
+        "105 minutes"
+      ]
+    },
+    "solution_steps": [
+      "On enlève la pause à la durée du tournoi : 2 heures moins un quart d'heure.",
+      "On garde une heure entière. L'autre heure, c'est 4 quarts d'heure : on en enlève 1, il en reste 3. Trois quarts d'heure, c'est 45 minutes.",
+      "On joue donc 1 heure et 45 minutes : **1 h 45 min**.",
+      "Erreur à éviter : croire que 1 h = 100 min ; on trouverait 1 h 85 min."
+    ],
+    "hint": "Enlève la pause aux 2 heures. Une heure, c'est combien de quarts d'heure ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : l'élève sait ajouter ou soustraire des durées. Il sait aussi que trois quarts d'heure c'est un quart d'heure plus un quart d'heure plus un quart d'heure, c'est-à-dire trois fois un quart d'heure."
   },
   {
     "id": "EX-P008-M-01",
@@ -178,5 +326,68 @@
     "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1 : connaitre, utiliser et distinguer les heures du matin et celles de l'après-midi ; l'élève sait dire que 8 heures est la durée qui s'écoule entre midi et 20 h."
+  },
+  {
+    "id": "EX-P008-M-03",
+    "skill_id": "P008",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "À l'atelier de jeux, chaque partie dure un quart d'heure. L'atelier dure deux heures et demie.\n\nCombien de parties les enfants font-ils ?",
+    "image": null,
+    "answer": {
+      "value": 10,
+      "unit": "parties",
+      "accepted": [
+        "10",
+        "10 parties",
+        "10 partie",
+        "dix",
+        "dix parties",
+        "dix partie",
+        "10 jeux",
+        "dix jeux"
+      ]
+    },
+    "solution_steps": [
+      "Une heure, c'est 4 quarts d'heure. Deux heures, c'est donc $4 + 4 = 8$ quarts d'heure.",
+      "Une demi-heure, c'est 2 quarts d'heure.",
+      "Deux heures et demie, c'est $8 + 2 = 10$ quarts d'heure : les enfants font **10** parties.",
+      "Erreur à éviter : ne compter que les deux heures ; on trouverait 8 parties."
+    ],
+    "hint": "Une heure, c'est combien de quarts d'heure ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, repérage dans le temps et durées : « L'élève sait que deux quarts d'heure font une demi-heure, que deux demi-heures ou quatre quarts d'heure font une heure. »"
+  },
+  {
+    "id": "EX-P008-M-04",
+    "skill_id": "P008",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "La sortie au musée dure 3 heures, avec une demi-heure de car à l'aller et une au retour.\n\nCombien d'heures les enfants restent-ils au musée ?",
+    "image": null,
+    "answer": {
+      "value": 2,
+      "unit": "h",
+      "accepted": [
+        "2",
+        "2 h",
+        "2 heures",
+        "2 heure",
+        "deux",
+        "deux h",
+        "deux heures"
+      ]
+    },
+    "solution_steps": [
+      "On cherche d'abord le temps passé dans le car : une demi-heure à l'aller et une demi-heure au retour.",
+      "Une demi-heure, c'est 30 minutes : $30 + 30 = 60$. 60 minutes, c'est 1 heure de car.",
+      "La sortie dure 3 heures, dont 1 heure de car : $3 - 1 = 2$.",
+      "Les enfants restent **2 heures** au musée. Erreur à éviter : n'enlever qu'une demi-heure ; on trouverait 2 h 30 min."
+    ],
+    "hint": "Combien de temps dure le car, aller et retour ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1 : l'élève sait ajouter ou soustraire des durées. Il sait aussi que trois quarts d'heure c'est un quart d'heure plus un quart d'heure plus un quart d'heure, c'est-à-dire trois fois un quart d'heure."
   }
 ]

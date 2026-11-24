@@ -67,6 +67,62 @@
     "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à double entrée. »"
   },
   {
+    "id": "EX-K037-D-03",
+    "skill_id": "K037",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Livres empruntés à la bibliothèque :\n\n$$\\begin{array}{|l|c|c|c|} \\hline  & \\text{lundi} & \\text{jeudi} & \\text{total} \\\\ \\hline \\text{contes} & 32 & 47 & 79 \\\\ \\hline \\text{albums} & 53 & 38 & 91 \\\\ \\hline \\text{poèmes} & 19 & 31 & 50 \\\\ \\hline \\end{array}$$\n\nCombien d'albums ont été empruntés jeudi ?",
+    "image": null,
+    "answer": {
+      "value": 38,
+      "unit": "albums",
+      "accepted": [
+        "38",
+        "38 albums",
+        "38 album",
+        "38 livres",
+        "38 livre",
+        "trente huit",
+        "trente huit albums",
+        "trente huit livres",
+        "trente-huit",
+        "trente-huit albums",
+        "trente-huit livres"
+      ]
+    },
+    "solution_steps": [
+      "On cherche la ligne « albums » et la colonne « jeudi ».",
+      "La case où elles se croisent contient 38 : 38 albums ont été empruntés jeudi.",
+      "91, au bout de la ligne, est le total des albums du lundi et du jeudi : ce n'est pas la case demandée.",
+      "53, dans la même ligne, compte les albums du lundi."
+    ],
+    "hint": "Un doigt sur la ligne « albums », un autre sur la colonne « jeudi ».",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à double entrée. »"
+  },
+  {
+    "id": "EX-K037-D-04",
+    "skill_id": "K037",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Animaux des élèves de l'école :\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{filles} & \\text{garçons} \\\\ \\hline \\text{chien} & 33 & 46 \\\\ \\hline \\text{chat} & 58 & 29 \\\\ \\hline \\text{poisson} & 19 & 37 \\\\ \\hline \\end{array}$$\n\nVrai ou faux : plus de filles que de garçons ont un chat.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On lit la ligne « chat » : 58 dans la colonne « filles », 29 dans la colonne « garçons ».",
+      "58 est plus grand que 29 : $58 > 29$.",
+      "Plus de filles que de garçons ont un chat : c'est **vrai**.",
+      "Erreur à éviter : lire la ligne voisine, « chien », où les garçons sont plus nombreux, 46 contre 33."
+    ],
+    "hint": "Lis les deux cases de la ligne « chat ».",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »"
+  },
+  {
     "id": "EX-K037-E-01",
     "skill_id": "K037",
     "level": "entrainement",
@@ -112,6 +168,86 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-K037-E-03",
+    "skill_id": "K037",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Enfants montés sur chaque manège :\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{matin} & \\text{après-midi} \\\\ \\hline \\text{chevaux} & 64 & 53 \\\\ \\hline \\text{train} & 87 & 69 \\\\ \\hline \\text{avions} & 42 & 71 \\\\ \\hline \\end{array}$$\n\nL'après-midi, quel manège a eu le plus d'enfants ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "les chevaux",
+        "misconception": "L'élève lit la première ligne du tableau. Mais l'après-midi, les chevaux n'ont eu que 53 enfants, le plus petit nombre de la colonne."
+      },
+      {
+        "key": "b",
+        "text": "le train",
+        "misconception": "L'élève cherche le plus grand nombre du tableau, 87. Mais 87 est dans la colonne « matin » : l'après-midi, le train a eu 69 enfants."
+      },
+      {
+        "key": "c",
+        "text": "les avions",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On ne regarde que la colonne « après-midi ».",
+      "Dans cette colonne : chevaux 53, train 69, avions 71.",
+      "Le plus grand des trois est 71 : $71 > 69$ et $69 > 53$.",
+      "L'après-midi, ce sont **les avions** qui ont eu le plus d'enfants. La bonne réponse est c."
+    ],
+    "hint": "Reste dans la colonne « après-midi ».",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »"
+  },
+  {
+    "id": "EX-K037-E-04",
+    "skill_id": "K037",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Photos prises pendant la classe verte :\n\n$$\\begin{array}{|l|c|c|c|} \\hline  & \\text{lundi} & \\text{mardi} & \\text{jeudi} \\\\ \\hline \\text{animaux} & 46 & 31 & 57 \\\\ \\hline \\text{fleurs} & 28 & 42 & 35 \\\\ \\hline \\text{amis} & 63 & 54 & 26 \\\\ \\hline \\end{array}$$\n\nPour les photos de fleurs de mardi, Nina lit 31. Quelle erreur fait-elle ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle lit la ligne des animaux.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Elle lit la colonne du lundi.",
+        "misconception": "Dans la colonne du lundi, la ligne des fleurs donne 28, pas 31."
+      },
+      {
+        "key": "c",
+        "text": "Elle lit la colonne du jeudi.",
+        "misconception": "Dans la colonne du jeudi, la ligne des fleurs donne 35, pas 31."
+      },
+      {
+        "key": "d",
+        "text": "Elle lit la ligne des amis.",
+        "misconception": "Dans la ligne des amis, la colonne du mardi donne 54, pas 31."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Pour les photos de fleurs de mardi, il faut la case où la ligne « fleurs » croise la colonne « mardi » : 42.",
+      "Le nombre 31 est bien dans la colonne « mardi », mais dans la ligne « animaux ».",
+      "Nina a gardé la bonne colonne et pris la ligne voisine : elle lit la ligne des animaux. La bonne réponse est a."
+    ],
+    "hint": "Où le nombre 31 est-il écrit dans le tableau ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »"
   },
   {
     "id": "EX-K037-M-01",
@@ -173,6 +309,65 @@
     ],
     "hint": "Cherche la ligne qui réunit toutes les classes.",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »"
+  },
+  {
+    "id": "EX-K037-M-03",
+    "skill_id": "K037",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "À la récré, quatre amis comparent leurs billes :\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{petites} & \\text{grosses} \\\\ \\hline \\text{Lou} & 32 & 19 \\\\ \\hline \\text{Max} & 28 & 46 \\\\ \\hline \\text{Inès} & 61 & 37 \\\\ \\hline \\text{Tim} & 13 & 39 \\\\ \\hline \\end{array}$$\n\nQui a le plus de grosses billes ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Inès",
+        "misconception": "L'élève cherche le plus grand nombre du tableau, 61. Mais il est dans la colonne « petites » : Inès n'a que 37 grosses billes."
+      },
+      {
+        "key": "b",
+        "text": "Tim",
+        "misconception": "L'élève compare les unités : 9 est plus grand que 6. Mais on compare d'abord les dizaines : Max a 4 dizaines, Tim 3. Max a 46 grosses billes, plus que 39."
+      },
+      {
+        "key": "c",
+        "text": "Max",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On ne regarde que la colonne « grosses ».",
+      "Dans cette colonne : Lou 19, Max 46, Inès 37, Tim 39.",
+      "On compare d'abord les dizaines : 4 dizaines pour Max, 3 au plus pour les autres. Le plus grand nombre est 46.",
+      "C'est **Max** qui a le plus de grosses billes. La bonne réponse est c."
+    ],
+    "hint": "Quelle colonne compte les grosses billes ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »"
+  },
+  {
+    "id": "EX-K037-M-04",
+    "skill_id": "K037",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Élèves inscrits au club de sport :\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{CE1} & \\text{CE2} \\\\ \\hline \\text{tennis} & 33 & 54 \\\\ \\hline \\text{basket} & 19 & 41 \\\\ \\hline \\text{escalade} & 47 & 32 \\\\ \\hline \\end{array}$$\n\nLéo dit : « Il y a plus d'élèves de CE1 au tennis que d'élèves de CE2 au basket. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Ligne « tennis », colonne « CE1 » : 33 élèves de CE1 font du tennis.",
+      "Ligne « basket », colonne « CE2 » : 41 élèves de CE2 font du basket.",
+      "33 est plus petit que 41 : $33 < 41$.",
+      "Léo a **tort**. Erreur à éviter : lire 54 (tennis, CE2) et 19 (basket, CE1), en croisant les mauvaises colonnes."
+    ],
+    "hint": "Cherche deux cases : une pour le tennis, une pour le basket. Regarde bien la colonne de chacune.",
+    "estimated_duration_s": 80,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »"
   }

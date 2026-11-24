@@ -65,6 +65,65 @@
     "methode": "image"
   },
   {
+    "id": "EX-K036-D-03",
+    "skill_id": "K036",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le diagramme montre la saison préférée des élèves.\n\nQuelle saison a autant d'élèves que l'hiver ?",
+    "image": "figures/EX-K036-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "l'automne",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "l'été",
+        "misconception": "L'élève choisit la barre la plus haute. Mais l'été a 10 élèves, plus que l'hiver."
+      },
+      {
+        "key": "c",
+        "text": "le printemps",
+        "misconception": "L'élève lit la graduation voisine : la barre du printemps s'arrête sur 8, juste au-dessus de celle de l'hiver, qui s'arrête sur 7."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On lit la barre de l'hiver : son haut arrive sur la graduation 7.",
+      "Autant d'élèves, c'est une barre de la même hauteur : on cherche une autre barre qui s'arrête sur 7.",
+      "La barre de l'automne s'arrête aussi sur 7. Celle du printemps s'arrête sur 8, celle de l'été sur 10.",
+      "**L'automne** a autant d'élèves que l'hiver. La bonne réponse est a."
+    ],
+    "hint": "Cherche une barre qui s'arrête à la même hauteur que celle de l'hiver.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K036-D-04",
+    "skill_id": "K036",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Le diagramme montre les buts marqués par quatre équipes.\n\nVrai ou faux : les Lions ont marqué plus de buts que les Ours.",
+    "image": "figures/EX-K036-D-04",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On lit la barre des Lions : son haut arrive sur la graduation 6.",
+      "On lit la barre des Ours : son haut arrive sur la graduation 5.",
+      "6 est plus grand que 5 : $6 > 5$. Les Lions ont marqué plus de buts que les Ours.",
+      "C'est **vrai**. Les deux barres sont proches : on suit le haut de chacune jusqu'à l'axe, sans sauter de graduation."
+    ],
+    "hint": "Suis le haut de chaque barre jusqu'à l'axe des nombres.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+  },
+  {
     "id": "EX-K036-E-01",
     "skill_id": "K036",
     "level": "entrainement",
@@ -114,6 +173,74 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »",
     "methode": "image"
+  },
+  {
+    "id": "EX-K036-E-03",
+    "skill_id": "K036",
+    "level": "entrainement",
+    "type": "ordre",
+    "statement": "Le diagramme montre comment les élèves viennent à l'école.\n\nRange les façons de venir, de la plus choisie à la moins choisie.",
+    "image": "figures/EX-K036-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "en bus"
+      },
+      {
+        "key": "b",
+        "text": "en voiture"
+      },
+      {
+        "key": "c",
+        "text": "à pied"
+      },
+      {
+        "key": "d",
+        "text": "à vélo"
+      }
+    ],
+    "answer": {
+      "value": "c,a,b,d"
+    },
+    "solution_steps": [
+      "On lit chaque barre : à pied 12, en bus 10, en voiture 6, en vélo 2.",
+      "La plus choisie a la barre la plus haute : à pied, avec 12 élèves.",
+      "Puis on range les autres : 10, puis 6, puis 2.",
+      "L'ordre est : **à pied, bus, voiture, à vélo**. Erreur à éviter : garder l'ordre des barres sur le diagramme."
+    ],
+    "hint": "Lis chaque barre, puis commence par la plus haute.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K036-E-04",
+    "skill_id": "K036",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le diagramme montre les quilles renversées par cinq enfants.\n\nCombien d'enfants ont renversé plus de 6 quilles ?",
+    "image": "figures/EX-K036-E-04",
+    "answer": {
+      "value": 2,
+      "unit": "enfants",
+      "accepted": [
+        "2",
+        "2 enfants",
+        "2 enfant",
+        "deux",
+        "deux enfants"
+      ]
+    },
+    "solution_steps": [
+      "On lit chaque barre : Sacha 10, Lou 6, Nils 11, Maé 5, Timéo 4.",
+      "Plus de 6, c'est 7, 8, 9 ou plus : 6 ne compte pas.",
+      "Sacha (10) et Nils (11) ont renversé plus de 6 quilles. Lou en a 6 tout juste, Maé 5 et Timéo 4.",
+      "**2** enfants ont renversé plus de 6 quilles. Erreur à éviter : compter Lou, qui a renversé 6 quilles, pas plus."
+    ],
+    "hint": "Lis la barre de chaque enfant, puis garde celles qui dépassent la graduation 6.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
   },
   {
     "id": "EX-K036-M-01",
@@ -182,5 +309,86 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »",
     "methode": "image"
+  },
+  {
+    "id": "EX-K036-M-03",
+    "skill_id": "K036",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "La classe ira à la sortie qui a le plus de voix. Deux élèves absents votent ensuite, tous les deux pour la ferme.\n\nOù ira la classe ?",
+    "image": "figures/EX-K036-M-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "au zoo",
+        "misconception": "L'élève lit le diagramme sans ajouter les deux voix des absents. Avec elles, la ferme a 12 voix, plus que le zoo (11)."
+      },
+      {
+        "key": "b",
+        "text": "à la ferme",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "au musée",
+        "misconception": "L'élève cherche la barre la plus basse. Mais la classe ira à la sortie qui a le plus de voix, pas le moins."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On lit chaque barre : zoo 11, ferme 10, cirque 6, musée 3. Pour l'instant, le zoo a le plus de voix.",
+      "Les deux absents votent pour la ferme : $10 + 2 = 12$. La ferme a maintenant 12 voix.",
+      "On compare : $12 > 11$. La ferme a plus de voix que le zoo.",
+      "La classe ira **à la ferme**. La bonne réponse est b."
+    ],
+    "hint": "Lis la barre de la ferme et celle du zoo. Que change le vote des deux absents ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
+  },
+  {
+    "id": "EX-K036-M-04",
+    "skill_id": "K036",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Le diagramme montre le fruit préféré des élèves.\n\nQuel fruit a plus d'élèves que la poire, mais moins que la cerise ?",
+    "image": "figures/EX-K036-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "la prune",
+        "misconception": "La prune a bien plus d'élèves que la poire, mais elle en a aussi plus que la cerise : 12 contre 11."
+      },
+      {
+        "key": "b",
+        "text": "le melon",
+        "misconception": "Le melon a moins d'élèves que la cerise, mais aussi moins que la poire : 2 contre 3."
+      },
+      {
+        "key": "c",
+        "text": "la figue",
+        "misconception": "La figue a autant d'élèves que la poire, 3 : elle n'en a pas plus."
+      },
+      {
+        "key": "d",
+        "text": "la pêche",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On lit les deux barres de l'énoncé : la poire 3, la cerise 11.",
+      "On cherche une barre qui s'arrête plus haut que 3 et plus bas que 11.",
+      "Prune 12 : plus que la cerise. Melon 2 : moins que la poire. Figue 3 : autant que la poire. Pêche 8 : entre 3 et 11.",
+      "C'est **la pêche**. La bonne réponse est d."
+    ],
+    "hint": "Lis d'abord la barre de la poire et celle de la cerise.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « Lire et interpréter les données d'un diagramme en barres. »"
   }
 ]
