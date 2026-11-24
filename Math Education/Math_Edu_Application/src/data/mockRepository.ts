@@ -65,6 +65,7 @@ import type {
   Devoir,
   NoteProf,
   ObjectifPeriode,
+  CompteRendu,
   ReponseSeance,
   SeanceDirect,
 } from '@/types/domain'
@@ -188,6 +189,8 @@ function profileFromSignUp(input: SignUpInput): Profile {
 }
 
 let devoirsMock: Devoir[] = []
+/** Comptes rendus de cours (0049), par creneau. */
+let comptesRendusMock: CompteRendu[] = []
 let objectifsMock: ObjectifPeriode[] = []
 const notesMock = new Map<string, NoteProf>()
 
@@ -1175,6 +1178,28 @@ export const mockRepository: DataRepository = {
 
   // Devoirs, objectif, note : en demonstration, aucun eleve n'est suivi, ces
   // ecrans restent vides ; les ecritures sont gardees en memoire.
+  async getComptesRendus() {
+    const session = exigerSession()
+    // Comme la RLS : le prof de ses creneaux, l'eleve de ses cours (le parent, en
+    // demonstration, n'a pas d'enfant inscrit).
+    const mesCreneaux = new Set(catalogueCourant().slots.filter((s) => s.prof_id === session.profile.id).map((s) => s.id))
+    const mesCours = new Set(session.bookings.map((b) => b.slot_id))
+    return wait(comptesRendusMock.filter((c) => mesCreneaux.has(c.slot_id) || mesCours.has(c.slot_id)))
+  },
+
+  async enregistrerCompteRendu(slotId, champs) {
+    const session = exigerSession()
+    const slot = catalogueCourant().slots.find((s) => s.id === slotId)
+    if (!slot || slot.prof_id !== session.profile.id) throw new RepositoryError('Seul le professeur du cours écrit son compte rendu.')
+    if (new Date(slot.start_at).getTime() > Date.now()) throw new RepositoryError('Le compte rendu s’écrit une fois le cours commencé.')
+    if (!champs.travaille.trim()) throw new RepositoryError('Écris au moins ce qui a été travaillé.')
+    const maintenant = new Date().toISOString()
+    const avant = comptesRendusMock.find((c) => c.slot_id === slotId)
+    const cr: CompteRendu = { slot_id: slotId, prof_id: session.profile.id, ...champs, cree_le: avant?.cree_le ?? maintenant, modifie_le: maintenant }
+    comptesRendusMock = [cr, ...comptesRendusMock.filter((c) => c.slot_id !== slotId)]
+    return wait(cr)
+  },
+
   async getDevoirsEleve(eleveId) {
     exigerSession()
     return wait(devoirsMock.filter((d) => d.eleve_id === eleveId))
@@ -1378,6 +1403,7 @@ export function resetMockRepository() {
   verdicts = []
   abonnes.clear()
   passagesSujetsMock = []
+  comptesRendusMock = []
   try {
     window.localStorage.removeItem(STORAGE_KEY)
   } catch {

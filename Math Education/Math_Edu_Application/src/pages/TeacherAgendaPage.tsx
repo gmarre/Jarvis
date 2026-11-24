@@ -69,7 +69,7 @@ export default function TeacherAgendaPage() {
           </Notice>
         )}
 
-        {profId && <AujourdhuiProf profId={profId} coursDuJour={coursDuJour} />}
+        {profId && <AujourdhuiProf profId={profId} coursDuJour={coursDuJour} creneaux={catalog.slots} />}
 
         <Segmented
           className="mb-5 max-w-[320px]"

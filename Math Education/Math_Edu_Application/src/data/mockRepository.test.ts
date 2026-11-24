@@ -672,3 +672,28 @@ describe('problemes des sujets (T0)', { timeout: 30_000 }, () => {
     expect(await mockRepository.getExercicesDesSujets([])).toEqual([])
   })
 })
+
+describe('compte rendu de cours (0049, R9 P3)', () => {
+  it('le professeur du creneau l’écrit une fois le cours commencé, le relit, le réécrit', async () => {
+    await mockRepository.signInWithPassword('marc.b@email.fr', 'demo')
+    const session = await mockRepository.getSession()
+    const creneau = (decalageMs: number) => ({
+      prof_id: session!.profile.id,
+      start_at: new Date(Date.now() + decalageMs).toISOString(),
+      duree_min: 90,
+      capacite: 3,
+      prix_eur: 20,
+      domaines: ['C'],
+    })
+    const [passe, futur] = await mockRepository.createSlots([creneau(-3_600_000), creneau(86_400_000)])
+
+    const cr = await mockRepository.enregistrerCompteRendu(passe.id, { travaille: 'Fractions égales.', a_revoir: null, devoir: 'C006' })
+    expect(cr).toMatchObject({ slot_id: passe.id, travaille: 'Fractions égales.', devoir: 'C006' })
+    await expect(mockRepository.enregistrerCompteRendu(futur.id, { travaille: 'Trop tôt', a_revoir: null, devoir: null })).rejects.toBeInstanceOf(RepositoryError)
+    await expect(mockRepository.enregistrerCompteRendu(passe.id, { travaille: '  ', a_revoir: null, devoir: null })).rejects.toBeInstanceOf(RepositoryError)
+
+    const relu = await mockRepository.enregistrerCompteRendu(passe.id, { travaille: 'Fractions égales, bande unité.', a_revoir: 'Simplifier', devoir: null })
+    expect(relu.cree_le).toBe(cr.cree_le)
+    expect(await mockRepository.getComptesRendus()).toEqual([relu])
+  })
+})

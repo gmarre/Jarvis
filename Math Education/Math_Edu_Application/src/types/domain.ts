@@ -400,6 +400,27 @@ export interface Recette {
   reviews: ContentReview[]
 }
 
+/**
+ * Compte rendu d'un cours (migration 0049, R9 P3) : ecrit par le professeur du
+ * creneau une fois le cours commence, lu par les inscrits et leurs parents.
+ */
+export interface CompteRendu {
+  slot_id: string
+  prof_id: string
+  travaille: string
+  a_revoir: string | null
+  devoir: string | null
+  cree_le: string
+  modifie_le: string
+}
+
+/** Ce que le professeur ecrit dans un compte rendu. */
+export interface ChampsCompteRendu {
+  travaille: string
+  a_revoir: string | null
+  devoir: string | null
+}
+
 /** Competence a travailler avant une date, donnee par le professeur d'un suivi actif (migration 0027). */
 export interface Devoir {
   id: string

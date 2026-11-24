@@ -8,6 +8,7 @@ import { seancesCetteSemaine } from '@/lib/serie'
 import { telechargerJson } from '@/lib/telecharger'
 import { classeEnClair } from '@/lib/format'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
+import { ComptesRendusDeMesCours } from '@/components/prof/CompteRendu'
 import { Button } from '@/components/ui/Button'
 import { Card, CardTitle, SectionLabel } from '@/components/ui/Card'
 import { TextInput, Toggle } from '@/components/ui/Field'
@@ -102,6 +103,8 @@ export default function ParentPage() {
             Se déconnecter
           </Button>
         </Card>
+        {/* R9, P3 : les comptes rendus des cours passes (0049) ; rien s'il n'y en a pas. */}
+        <ComptesRendusDeMesCours className="mt-6" />
       </PageBody>
     </AppShell>
   )

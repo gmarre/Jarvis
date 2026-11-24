@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { demandesEnAttente, elevesARelancer, joursEntre, raisonsDeRelancer, texteRaison, type EleveSuivi } from '@/lib/profAujourdhui'
+import { coursSansCompteRendu, demandesEnAttente, elevesARelancer, joursEntre, raisonsDeRelancer, texteRaison, type EleveSuivi } from '@/lib/profAujourdhui'
 import type { SuiviProf } from '@/types/domain'
 
 const PROF = 'prof-1'
@@ -80,5 +80,21 @@ describe('profAujourdhui', () => {
     expect(texteRaison({ type: 'controle_proche', date: 'x', dansJours: 1 }, nom)).toBe('a un contrôle demain')
     expect(texteRaison({ type: 'devoir_en_retard', skillId: 'B006', echeance: 'x' }, nom)).toBe('devoir en retard : Les tables de 6 à 9')
     expect(texteRaison({ type: 'inactif', jours: 9 }, nom)).toBe('aucun exercice depuis 9 jours')
+  })
+})
+
+describe('cours sans compte rendu (R9, P3)', () => {
+  const s = (id: string, start_at: string, places_prises = 2, prof_id = PROF) => ({ id, prof_id, start_at, places_prises })
+  it('commencés, avec un inscrit, depuis moins de 14 jours, sans compte rendu, le plus récent d’abord', () => {
+    const slots = [
+      s('hier', '2026-11-23T17:00:00Z'),
+      s('ce-matin', '2026-11-24T08:00:00Z'),
+      s('demain', '2026-11-25T17:00:00Z'),
+      s('vide', '2026-11-22T17:00:00Z', 0),
+      s('vieux', '2026-11-01T17:00:00Z'),
+      s('ecrit', '2026-11-21T17:00:00Z'),
+      s('autre-prof', '2026-11-23T17:00:00Z', 2, 'prof-2'),
+    ]
+    expect(coursSansCompteRendu(slots, PROF, [{ slot_id: 'ecrit' }], MAINTENANT).map((x) => x.id)).toEqual(['ce-matin', 'hier'])
   })
 })

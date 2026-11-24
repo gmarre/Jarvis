@@ -60,6 +60,8 @@ import type {
   Ressenti,
   NoteProf,
   ObjectifPeriode,
+  ChampsCompteRendu,
+  CompteRendu,
 } from '@/types/domain'
 import type { SchoolLevel } from '@/types/content'
 
@@ -399,6 +401,15 @@ export interface DataRepository {
   noterControle(id: string, ressenti: Ressenti, note: number | null, noteSur: number | null): Promise<void>
   /** Controles a venir d'un eleve, lus par son parent ou son professeur. */
   getControlesEleve(eleveId: string): Promise<ControlePrevu[]>
+
+  /**
+   * Comptes rendus de cours lisibles par l'utilisateur (migration 0049) : ceux de
+   * ses creneaux pour un professeur, de ses cours pour un eleve, des cours de ses
+   * enfants pour un parent. Vide avant 0049.
+   */
+  getComptesRendus(): Promise<CompteRendu[]>
+  /** Le professeur du creneau ecrit (ou reecrit) le compte rendu d'un cours commence. */
+  enregistrerCompteRendu(slotId: string, champs: ChampsCompteRendu): Promise<CompteRendu>
 
   /** Devoirs d'un eleve, lus par son professeur ou son parent. */
   getDevoirsEleve(eleveId: string): Promise<Devoir[]>

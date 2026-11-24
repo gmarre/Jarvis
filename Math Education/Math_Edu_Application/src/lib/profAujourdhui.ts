@@ -98,3 +98,28 @@ export function texteRaison(r: Raison, nomCompetence: (id: string) => string): s
       return r.jours === null ? 'n’a encore fait aucun exercice' : `aucun exercice depuis ${r.jours} jours`
   }
 }
+
+/** Au-dela, un cours sans compte rendu ne se rappelle plus (deux semaines). */
+export const JOURS_COMPTE_RENDU = 14
+
+/**
+ * Les cours du professeur qui attendent leur compte rendu (R9, P3) : commences,
+ * avec au moins un inscrit, depuis moins de deux semaines, sans compte rendu.
+ * Le plus recent d'abord.
+ */
+export function coursSansCompteRendu<S extends { id: string; prof_id: string; start_at: string; places_prises: number }>(
+  slots: S[],
+  profId: string,
+  comptes: { slot_id: string }[],
+  maintenant: Date = new Date(),
+): S[] {
+  const ecrits = new Set(comptes.map((c) => c.slot_id))
+  const depuis = maintenant.getTime() - JOURS_COMPTE_RENDU * JOUR_MS
+  return slots
+    .filter((s) => s.prof_id === profId && s.places_prises > 0 && !ecrits.has(s.id))
+    .filter((s) => {
+      const debut = Date.parse(s.start_at)
+      return debut <= maintenant.getTime() && debut >= depuis
+    })
+    .sort((a, b) => b.start_at.localeCompare(a.start_at))
+}

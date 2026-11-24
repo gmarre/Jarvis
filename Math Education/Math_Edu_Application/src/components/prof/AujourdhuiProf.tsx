@@ -5,15 +5,17 @@ import { getSkill } from '@/content'
 import { repository } from '@/data'
 import { jourLocal } from '@/lib/devoirs'
 import { formatHour } from '@/lib/format'
-import { demandesEnAttente, elevesARelancer, texteRaison, type ARelancer, type EleveSuivi } from '@/lib/profAujourdhui'
+import { coursSansCompteRendu, demandesEnAttente, elevesARelancer, texteRaison, type ARelancer, type EleveSuivi } from '@/lib/profAujourdhui'
+import { FormulaireCompteRendu } from '@/components/prof/CompteRendu'
 import { seanceOuverte } from '@/lib/seance'
 import { Notice } from '@/components/ui/Misc'
-import type { AvailabilitySlot, SuiviProf } from '@/types/domain'
+import type { AvailabilitySlot, CompteRendu, SuiviProf } from '@/types/domain'
 
 // « Aujourd'hui », en tete de l'agenda du professeur (R9, P1, propositions du
 // 23 novembre 2026, `_travail/R9_prof/propositions.md`) : ses cours du jour,
 // les demandes de suivi a traiter et les eleves suivis a relancer, avec la
-// raison en clair. Une lecture ratee est dite, jamais tue.
+// raison en clair, et les cours qui attendent leur compte rendu (P3). Une
+// lecture ratee est dite, jamais tue.
 
 interface Etat {
   demandes: SuiviProf[]
@@ -33,9 +35,32 @@ async function lireEleve(suivi: SuiviProf): Promise<EleveSuivi> {
   return { suivi, tentatives, devoirs, controles, messages, progression }
 }
 
-export function AujourdhuiProf({ profId, coursDuJour }: { profId: string; coursDuJour: AvailabilitySlot[] }) {
+export function AujourdhuiProf({
+  profId,
+  coursDuJour,
+  creneaux,
+}: {
+  profId: string
+  coursDuJour: AvailabilitySlot[]
+  /** Tous les creneaux du catalogue : ceux du professeur, passes compris, pour les comptes rendus. */
+  creneaux: AvailabilitySlot[]
+}) {
   const [etat, setEtat] = useState<Etat | null>(null)
   const [erreur, setErreur] = useState(false)
+  const [comptes, setComptes] = useState<CompteRendu[] | null>(null)
+  const [erreurComptes, setErreurComptes] = useState(false)
+
+  useEffect(() => {
+    let annule = false
+    repository
+      .getComptesRendus()
+      .then((c) => !annule && setComptes(c))
+      .catch(() => !annule && setErreurComptes(true))
+    return () => {
+      annule = true
+    }
+  }, [])
+  const aEcrire = comptes ? coursSansCompteRendu(creneaux, profId, comptes) : []
 
   useEffect(() => {
     let annule = false
@@ -117,7 +142,19 @@ export function AujourdhuiProf({ profId, coursDuJour }: { profId: string; coursD
         </div>
       )}
 
-      {etat && etat.demandes.length === 0 && etat.aRelancer.length === 0 && (
+      {erreurComptes && <Notice tone="progress">Impossible de lire tes comptes rendus pour l’instant.</Notice>}
+      {aEcrire.length > 0 && (
+        <div className="flex flex-col gap-2">
+          <h3 className="text-[15px] font-semibold text-ink">Comptes rendus à écrire</h3>
+          <ul aria-label="Comptes rendus à écrire" className="flex flex-col gap-2">
+            {aEcrire.map((s) => (
+              <FormulaireCompteRendu key={s.id} slot={s} onEcrit={(cr) => setComptes((c) => [cr, ...(c ?? [])])} />
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {etat && etat.demandes.length === 0 && etat.aRelancer.length === 0 && aEcrire.length === 0 && (
         <p className="text-[14px] text-ink-muted">
           {coursDuJour.length === 0 ? 'Aucun cours aujourd’hui, et rien ne presse : ' : 'Rien d’autre ne presse : '}
           tes élèves suivis avancent.

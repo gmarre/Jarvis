@@ -59,6 +59,7 @@ import type {
   Devoir,
   NoteProf,
   ObjectifPeriode,
+  CompteRendu,
   ReponseSeance,
   SeanceDirect,
 } from '@/types/domain'
@@ -1328,6 +1329,31 @@ export const supabaseRepository: DataRepository = {
   // --- Devoirs, objectif de periode, note privee (migration 0027) ----------
   // La RLS fait le tri : le prof d'un suivi actif ecrit, l'eleve et son parent
   // lisent, la note reste au seul prof.
+
+  async getComptesRendus() {
+    const db = requireSupabase()
+    // La RLS (0049) ne rend que ce que l'utilisateur peut lire.
+    const { data, error } = await db.from('comptes_rendus').select('*').order('cree_le', { ascending: false })
+    // Avant 0049, la table n'existe pas : aucun compte rendu, sans erreur.
+    if (error && ['42P01', 'PGRST205'].includes(error.code ?? '')) return []
+    if (error) throw erreur('Lecture des comptes rendus', error)
+    return (data ?? []) as CompteRendu[]
+  },
+
+  async enregistrerCompteRendu(slotId, champs) {
+    const db = requireSupabase()
+    const prof = await utilisateurConnecte(db)
+    const { data, error } = await db
+      .from('comptes_rendus')
+      .upsert({ slot_id: slotId, prof_id: prof, ...champs }, { onConflict: 'slot_id' })
+      .select('*')
+      .single()
+    if (error && ['42P01', 'PGRST205'].includes(error.code ?? '')) {
+      throw new RepositoryError('Le compte rendu de cours n’est pas encore ouvert sur le serveur.')
+    }
+    if (error) throw erreur('Le compte rendu', error)
+    return data as CompteRendu
+  },
 
   async getDevoirsEleve(eleveId) {
     const db = requireSupabase()

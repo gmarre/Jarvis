@@ -21,6 +21,7 @@ import {
 } from '@/lib/format'
 import { dayLabel } from '@/lib/schedule'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
+import { ComptesRendusDeMesCours } from '@/components/prof/CompteRendu'
 import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card, CardTitle } from '@/components/ui/Card'
@@ -535,6 +536,8 @@ export default function SchedulePage() {
               </Card>
             </div>
           </div>
+        {/* R9, P3 : les comptes rendus des cours passes (0049) ; rien s'il n'y en a pas. */}
+        <ComptesRendusDeMesCours className="mt-6" />
       </PageBody>
     </AppShell>
   )
