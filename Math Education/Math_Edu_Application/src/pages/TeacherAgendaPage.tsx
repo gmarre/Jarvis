@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
-import { getSkill } from '@/content'
+import { getExercisesForSkill, getSkill } from '@/content'
 import { repository, RepositoryError } from '@/data'
 import { addDays, formatDateShort, formatWeekday, isSameDay, startOfDay } from '@/lib/format'
 import { seanceOuverte } from '@/lib/seance'
+import { ecrirePreparation, lirePreparation, planDeCours } from '@/lib/planDeCours'
 import { dureeLisible, formatMinutes, minutesOf } from '@/lib/schedule'
 import { lacunesCommunes, type Suggestion } from '@/lib/suggestions'
 import type { ProgressMap } from '@/lib/dag'
@@ -16,6 +17,7 @@ import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Segmented } from '@/components/ui/Field'
 import { EmptyState, Notice } from '@/components/ui/Misc'
+import { RichText } from '@/components/ui/RichText'
 import { useSession } from '@/state/session'
 import type { AvailabilitySlot, CourseOffer, Inscrit } from '@/types/domain'
 
@@ -120,6 +122,12 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
   const [erreur, setErreur] = useState<string | null>(null)
   const [suggestions, setSuggestions] = useState<Suggestion[] | null>(null)
   const [calcul, setCalcul] = useState(false)
+  // Competence preparee pour ce cours (R9, P5), gardee sur l'appareil.
+  const [prepare, setPrepare] = useState<string | null>(() => lirePreparation(slot.id))
+  function preparer(skillId: string | null) {
+    setPrepare(skillId)
+    ecrirePreparation(slot.id, skillId)
+  }
 
   useEffect(() => {
     let annule = false
@@ -192,7 +200,7 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
 
       <div className="mt-3 flex flex-wrap gap-2">
         {seanceOuverte(slot.start_at, slot.duree_min) && (
-          <ButtonLink to={`/seance/${slot.id}`} size="sm">
+          <ButtonLink to={prepare ? `/seance/${slot.id}?competence=${encodeURIComponent(prepare)}` : `/seance/${slot.id}`} size="sm">
             Séance en direct
           </ButtonLink>
         )}
@@ -220,11 +228,22 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
           ) : (
             <ul className="flex flex-col gap-1.5 text-[14px] text-ink-soft">
               {suggestions.map((s) => (
-                <li key={s.skillId}>
-                  <span className="font-semibold">{getSkill(s.skillId)?.label ?? s.skillId}</span>{' '}
-                  <span className="text-ink-faint">
-                    ({getSkill(s.skillId)?.school_level}) · lacune de {s.eleves} élève{s.eleves > 1 ? 's' : ''}
+                <li key={s.skillId} className="flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    <span className="font-semibold">{getSkill(s.skillId)?.label ?? s.skillId}</span>{' '}
+                    <span className="text-ink-faint">
+                      ({getSkill(s.skillId)?.school_level}) · lacune de {s.eleves} élève{s.eleves > 1 ? 's' : ''}
+                    </span>
                   </span>
+                  {getExercisesForSkill(s.skillId).length > 0 && (
+                    <Button
+                      size="sm"
+                      variant={prepare === s.skillId ? 'primary' : 'secondary'}
+                      onClick={() => preparer(prepare === s.skillId ? null : s.skillId)}
+                    >
+                      {prepare === s.skillId ? 'Préparé' : 'Préparer'}
+                    </Button>
+                  )}
                 </li>
               ))}
             </ul>
@@ -232,11 +251,40 @@ function Seance({ slot, offre }: { slot: AvailabilitySlot; offre?: CourseOffer }
         </div>
       )}
 
+      {prepare && <PlanPrepare skillId={prepare} />}
+
       {erreur && (
         <Notice tone="progress" className="mt-3">
           {erreur}
         </Notice>
       )}
     </Card>
+  )
+}
+
+// Le deroule propose pour la competence preparee : la seance en direct s'ouvre
+// dessus, ces exercices en tete, pour les envoyer un par un.
+function PlanPrepare({ skillId }: { skillId: string }) {
+  const plan = planDeCours(getExercisesForSkill(skillId))
+  const NIVEAU = { decouverte: 'Découverte', entrainement: 'Entraînement', maitrise: 'Maîtrise' } as const
+  return (
+    <div className="mt-3 rounded-xl border border-accent bg-accent-50 p-3" role="region" aria-label="Cours préparé">
+      <p className="text-[14px] font-semibold text-ink">
+        Cours préparé : {getSkill(skillId)?.label ?? skillId}
+      </p>
+      <p className="text-[14px] text-ink-subtle">
+        La séance en direct s’ouvre sur cette compétence, ces {plan.length} exercices en tête, à envoyer un par un.
+      </p>
+      <ol className="mt-2 flex flex-col gap-1.5">
+        {plan.map((ex, i) => (
+          <li key={ex.id} className="text-[14px] text-ink-soft">
+            <span className="font-semibold">
+              {i + 1}. {NIVEAU[ex.level]}
+            </span>
+            <RichText className="line-clamp-2 text-[14px] text-ink">{ex.statement}</RichText>
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }

@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, useSearchParams } from 'react-router-dom'
 
 import { getExercise, getExercisesForSkill, getMindmap, getSkill, skills } from '@/content'
 import { repository, RepositoryError } from '@/data'
 import { formatHour, formatWeekday } from '@/lib/format'
 import { tableauDuTour } from '@/lib/seance'
+import { lirePreparation, planDeCours } from '@/lib/planDeCours'
 import { AppShell, BoutonRetour, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { LienVisio } from '@/components/cours/LienVisio'
 import { AnswerInput } from '@/components/exercise/AnswerInput'
@@ -135,14 +136,21 @@ function VueProf({
     () => [...new Set([...(offre?.skill_ids ?? []), ...inscrits.map((i) => i.skill_id).filter((x): x is string => !!x)])],
     [offre, inscrits],
   )
-  const [choix, setChoix] = useState<string>('')
+  // Cours prepare dans l'agenda (R9, P5) : la competence arrive par l'adresse,
+  // ou par l'appareil si le professeur ouvre la seance autrement.
+  const [params] = useSearchParams()
+  const prepare = params.get('competence') || lirePreparation(slotId)
+  const [choix, setChoix] = useState<string>(prepare && getSkill(prepare) ? prepare : '')
   // Carte ouverte en apercu chez le professeur seul, avant de la montrer
   // (retour n° 3 bis de Gauthier, sprint C10).
   const [apercu, setApercu] = useState<string | null>(null)
   const competence = choix || cibles[0] || ''
   const skill = getSkill(competence)
   const carte = getMindmap(skill?.mindmap_id)
-  const exercices = competence ? getExercisesForSkill(competence) : []
+  const tous = competence ? getExercisesForSkill(competence) : []
+  // Les exercices du cours prepare passent en tete, marques « Prévu ».
+  const prevus = new Set(competence && competence === prepare ? planDeCours(tous).map((e) => e.id) : [])
+  const exercices = [...tous.filter((e) => prevus.has(e.id)), ...tous.filter((e) => !prevus.has(e.id))]
 
   async function pousser(type: 'carte' | 'exercice' | null, id: string | null) {
     setEnvoi(true)
@@ -284,7 +292,10 @@ function VueProf({
             {exercices.map((ex) => (
               <div key={ex.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-divider px-3 py-2.5">
                 <div className="min-w-0 flex-1">
-                  <p className="text-[14px] font-semibold text-ink-faint">{NIVEAUX[ex.level]}</p>
+                  <p className="text-[14px] font-semibold text-ink-faint">
+                    {NIVEAUX[ex.level]}
+                    {prevus.has(ex.id) && <Badge tone="mastered" className="ml-2">Prévu</Badge>}
+                  </p>
                   <RichText className="line-clamp-2 text-[14px] text-ink">{ex.statement}</RichText>
                 </div>
                 <Button size="sm" disabled={envoi} onClick={() => void pousser('exercice', ex.id)}>
