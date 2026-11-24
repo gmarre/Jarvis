@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 
-import { getDependents, getExercisesForSkill, getSkill, getSuperForSkill } from '@/content'
+import { getDependents, getExercisesForSkill, getSkill, getSuperForSkill, mindmaps } from '@/content'
 import { cn } from '@/lib/cn'
+import { autrementApresErreurs } from '@/lib/leconEnCartes'
+import { BlocAutrement } from '@/components/lecon/FicheLecon'
 import { isCleared, type ProgressMap } from '@/lib/dag'
 import { formatDateLong } from '@/lib/format'
 import { controleDu, estSupposeeAVerifier, exerciceDeControle, type Niveau } from '@/lib/maitrise'
@@ -308,6 +310,7 @@ function ExerciseSession({ skillId, onReprendre }: { skillId: string; onReprendr
             solutionSteps={result.solutionSteps}
             redescente={result.isCorrect ? 'aucune' : etatRedescente(erreursDeSuite)}
             marche={marche}
+            autrement={result.isCorrect ? null : autrementApresErreurs(mindmaps, skillId, exercise.methode)}
             skillLabel={skill.label}
             onNext={next}
             isLast={index + 1 >= exercises.length || result.justMastered || versEpreuve}
@@ -332,6 +335,7 @@ function CorrectionPanel({
   solutionSteps,
   redescente,
   marche,
+  autrement,
   skillLabel,
   onNext,
   isLast,
@@ -340,6 +344,8 @@ function CorrectionPanel({
   solutionSteps: string[]
   redescente: EtatRedescente
   marche: Skill | null
+  /** L'explication « Voir autrement » de la lecon, proposee des deux erreurs de suite (R8). */
+  autrement: ReturnType<typeof autrementApresErreurs>
   skillLabel: string
   onNext: () => void
   isLast: boolean
@@ -422,6 +428,16 @@ function CorrectionPanel({
           Deux erreurs de suite : ce n’est pas grave. Regarde le corrigé ci-dessous comme un exemple résolu, étape par
           étape, puis on réessaie sur un autre exercice.
         </p>
+      )}
+      {redescente !== 'aucune' && autrement && (
+        // R8 : apres deux erreurs de suite, l'autre explication vient d'elle-meme.
+        <section aria-label="Et si tu le voyais autrement ?" className="mt-4 flex flex-col gap-2">
+          <p className="text-[16px] font-bold text-ink">Et si tu le voyais autrement ?</p>
+          <BlocAutrement a={autrement.autrement} />
+          <ButtonLink variant="secondary" size="sm" className="self-start" to={`/cartes/${autrement.mindmapId}`}>
+            Toute la leçon « {autrement.lecon} »
+          </ButtonLink>
+        </section>
       )}
       {redescente === 'marche' && marche && (
         <div className="mt-4 flex flex-col gap-2 rounded-card border border-progress-200 bg-surface p-4">

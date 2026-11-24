@@ -203,6 +203,27 @@ export function chercheDAbordDe(mindmap: Pick<Mindmap, 'autrement'> | null | und
   return mindmap?.autrement?.find((a) => a.methode === 'probleme_ouvert') ?? null
 }
 
+/**
+ * L'explication « Voir autrement » proposee apres deux erreurs de suite (R8,
+ * Gauthier le 23 novembre 2026) : prise dans la lecon qui contient la
+ * competence, de la methode de l'exercice quand elle existe, sinon la premiere ;
+ * jamais un « Cherche d'abord », qui n'explique pas. L'ecran nomme la lecon d'ou
+ * elle vient : une explication voisine de la meme lecon reste honnete.
+ */
+export function autrementApresErreurs(
+  mindmaps: Pick<Mindmap, 'id' | 'title' | 'skill_ids' | 'autrement'>[],
+  skillId: string,
+  methode?: Autrement['methode'] | null,
+): { autrement: Autrement; mindmapId: string; lecon: string } | null {
+  for (const m of mindmaps) {
+    if (!m.skill_ids.includes(skillId)) continue
+    const explications = (m.autrement ?? []).filter((a) => a.methode !== 'probleme_ouvert')
+    const choisie = (methode && explications.find((a) => a.methode === methode)) || explications[0]
+    if (choisie) return { autrement: choisie, mindmapId: m.id, lecon: m.title }
+  }
+  return null
+}
+
 /** Ce que l'eleve lit a cote de « Voir autrement » (charte A7, §2). */
 export const LIBELLE_METHODE: Record<Autrement['methode'], string> = {
   mots: 'Avec des mots',
