@@ -710,3 +710,12 @@ describe('devoirs d’entraînement (0049, R9 P4)', () => {
     expect(await mockRepository.getDevoirsSujetsEleve('eleve-x')).toEqual([])
   })
 })
+
+describe('mentorat (0050, M1)', () => {
+  it('rien à lire sans mentorat ; un mentor ne propose qu’à un élève qu’il suit activement', async () => {
+    await mockRepository.signInWithPassword('marc.b@email.fr', 'demo')
+    expect(await mockRepository.getMentorats()).toEqual([])
+    await expect(mockRepository.proposerMentorat('suivi-inconnu', ['Les fractions'])).rejects.toBeInstanceOf(RepositoryError)
+    await expect(mockRepository.ecrirePointMentorat('mentorat-inconnu', 'x')).rejects.toBeInstanceOf(RepositoryError)
+  })
+})

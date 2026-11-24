@@ -63,6 +63,7 @@ import type {
   ChampsCompteRendu,
   CompteRendu,
   DevoirSujet,
+  Mentorat,
 } from '@/types/domain'
 import type { SchoolLevel } from '@/types/content'
 
@@ -411,6 +412,19 @@ export interface DataRepository {
   getComptesRendus(): Promise<CompteRendu[]>
   /** Le professeur du creneau ecrit (ou reecrit) le compte rendu d'un cours commence. */
   enregistrerCompteRendu(slotId: string, champs: ChampsCompteRendu): Promise<CompteRendu>
+
+  /** Mentorats lisibles (0050) : les siens pour un mentor ou un eleve, ceux de ses enfants pour un parent. Vide avant 0050. */
+  getMentorats(): Promise<Mentorat[]>
+  /** Le mentor d'un suivi actif propose un mentorat, avec 1 a 3 objectifs ; rend son identifiant. */
+  proposerMentorat(suiviId: string, objectifs: string[]): Promise<string>
+  /** Le parent (avant 15 ans) ou l'eleve (15 ans et plus) accepte ou refuse. */
+  repondreMentorat(mentoratId: string, accepte: boolean): Promise<void>
+  /** L'eleve, son parent ou le mentor arrete le mentorat. */
+  terminerMentorat(mentoratId: string): Promise<void>
+  /** L'eleve ecrit (ou reecrit) son point de la semaine en cours ; rend le numero de la semaine. */
+  ecrirePointMentorat(mentoratId: string, texte: string): Promise<number>
+  repondrePointMentorat(mentoratId: string, semaine: number, texte: string): Promise<void>
+  ecrireBilanMentorat(mentoratId: string, semaine: 3 | 6 | 9, texte: string): Promise<void>
 
   /** Devoirs d'un eleve, lus par son professeur ou son parent. */
   getDevoirsEleve(eleveId: string): Promise<Devoir[]>

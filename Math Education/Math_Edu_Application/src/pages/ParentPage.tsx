@@ -17,6 +17,7 @@ import { ProgressBar } from '@/components/ui/Progress'
 import { useAuthenticatedSession } from '@/state/session'
 import type { Devoir, Enfant, ExerciseAttempt, ObjectifPeriode, Suivi } from '@/types/domain'
 import { DevoirsEntrainement } from '@/components/suivi/DevoirsEntrainement'
+import { MentoratDeLEnfant } from '@/components/mentorat/MentoratDeLEleve'
 import { DevoirsEtObjectif } from '@/components/suivi/DevoirsEtObjectif'
 import { BilanMoisCard } from '@/components/suivi/BilanMoisCard'
 import { ControlesDeLEleve } from '@/components/parcours/RevisionCiblee'
@@ -188,6 +189,7 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
         pour="parent"
       />
       <DevoirsEntrainement className="mb-4" eleveId={enfant.eleve_id} pour="parent" />
+      <MentoratDeLEnfant className="mb-4" eleveId={enfant.eleve_id} prenom={enfant.prenom} />
       <ControlesDeLEleve className="mb-4" eleveId={enfant.eleve_id} prenom={enfant.prenom} />
       {progress && (
         <BilanMoisCard

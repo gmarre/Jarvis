@@ -437,6 +437,26 @@ export interface DevoirSujet {
   cree_le: string
 }
 
+/**
+ * Mentorat, formule A (migration 0050, M1) : un mentor verifie suit un eleve
+ * 9 semaines, avec 1 a 3 objectifs, un point par semaine et trois bilans.
+ */
+export interface Mentorat {
+  id: string
+  suivi_id: string
+  prof_id: string
+  eleve_id: string
+  etat: 'propose' | 'actif' | 'refuse' | 'termine'
+  propose_le: string
+  /** « 2026-11-24 » : la semaine 1 commence ce jour-la. Null avant l'accord. */
+  debut: string | null
+  accepte_le: string | null
+  termine_le: string | null
+  objectifs: { rang: number; texte: string }[]
+  semaines: { semaine: number; point: string | null; point_le: string | null; reponse: string | null; reponse_le: string | null }[]
+  bilans: { semaine: 3 | 6 | 9; texte: string; ecrit_le: string }[]
+}
+
 /** Competence a travailler avant une date, donnee par le professeur d'un suivi actif (migration 0027). */
 export interface Devoir {
   id: string

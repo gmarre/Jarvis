@@ -61,6 +61,7 @@ import type {
   ObjectifPeriode,
   CompteRendu,
   DevoirSujet,
+  Mentorat,
   ReponseSeance,
   SeanceDirect,
 } from '@/types/domain'
@@ -450,6 +451,19 @@ async function menagePhotos(profId: string, aGarder: (string | null)[]) {
   const { data } = await db.storage.from(BUCKET_PHOTOS).list(profId)
   const inutiles = (data ?? []).map((f) => `${profId}/${f.name}`).filter((chemin) => !aGarder.includes(chemin))
   if (inutiles.length > 0) await db.storage.from(BUCKET_PHOTOS).remove(inutiles)
+}
+
+/**
+ * Les refus des fonctions du mentorat (0050) sont ecrits pour l'utilisateur
+ * (« Mentorat : deux eleves au plus par mentor ») : on les montre tels quels,
+ * sans le prefixe. Avant 0050, la fonction n'existe pas.
+ */
+function erreurMentorat(e: PostgrestError): RepositoryError {
+  if (['PGRST202', '42883'].includes(e.code ?? '')) return new RepositoryError('Le mentorat n’est pas encore ouvert sur le serveur.')
+  const m = e.message.match(/^Mentorat : (.+)$/)
+  if (m) return new RepositoryError(m[1].charAt(0).toUpperCase() + m[1].slice(1) + '.')
+  if (e.message === 'Mentorat introuvable') return new RepositoryError('Ce mentorat n’existe plus ou a déjà reçu une réponse.')
+  return erreur('Le mentorat', e)
 }
 
 export const supabaseRepository: DataRepository = {
@@ -1331,6 +1345,66 @@ export const supabaseRepository: DataRepository = {
   // --- Devoirs, objectif de periode, note privee (migration 0027) ----------
   // La RLS fait le tri : le prof d'un suivi actif ecrit, l'eleve et son parent
   // lisent, la note reste au seul prof.
+
+  async getMentorats() {
+    const db = requireSupabase()
+    const [m, o, s, b] = await Promise.all([
+      db.from('mentorats').select('*').order('propose_le', { ascending: false }),
+      db.from('mentorat_objectifs').select('*').order('rang'),
+      db.from('mentorat_semaines').select('*').order('semaine'),
+      db.from('mentorat_bilans').select('*').order('semaine'),
+    ])
+    // Avant 0050 : aucun mentorat, sans erreur.
+    if (m.error && ['42P01', 'PGRST205'].includes(m.error.code ?? '')) return []
+    for (const r of [m, o, s, b]) if (r.error) throw erreur('Lecture des mentorats', r.error)
+    type Ligne = { mentorat_id: string }
+    const de = <T extends Ligne>(lignes: T[] | null, id: string) =>
+      (lignes ?? []).filter((x) => x.mentorat_id === id)
+    return ((m.data ?? []) as Omit<Mentorat, 'objectifs' | 'semaines' | 'bilans'>[]).map((x) => ({
+      ...x,
+      objectifs: de(o.data as (Ligne & Mentorat['objectifs'][number])[] | null, x.id),
+      semaines: de(s.data as (Ligne & Mentorat['semaines'][number])[] | null, x.id),
+      bilans: de(b.data as (Ligne & Mentorat['bilans'][number])[] | null, x.id),
+    })) as Mentorat[]
+  },
+
+  async proposerMentorat(suiviId, objectifs) {
+    const db = requireSupabase()
+    const { data, error } = await db.rpc('proposer_mentorat', { suivi: suiviId, objectifs })
+    if (error) throw erreurMentorat(error)
+    return data as string
+  },
+
+  async repondreMentorat(mentoratId, accepte) {
+    const db = requireSupabase()
+    const { error } = await db.rpc('repondre_mentorat', { mentorat: mentoratId, accepte })
+    if (error) throw erreurMentorat(error)
+  },
+
+  async terminerMentorat(mentoratId) {
+    const db = requireSupabase()
+    const { error } = await db.rpc('terminer_mentorat', { mentorat: mentoratId })
+    if (error) throw erreurMentorat(error)
+  },
+
+  async ecrirePointMentorat(mentoratId, texte) {
+    const db = requireSupabase()
+    const { data, error } = await db.rpc('ecrire_point_mentorat', { mentorat: mentoratId, texte })
+    if (error) throw erreurMentorat(error)
+    return data as number
+  },
+
+  async repondrePointMentorat(mentoratId, semaine, texte) {
+    const db = requireSupabase()
+    const { error } = await db.rpc('repondre_point_mentorat', { mentorat: mentoratId, numero: semaine, texte })
+    if (error) throw erreurMentorat(error)
+  },
+
+  async ecrireBilanMentorat(mentoratId, semaine, texte) {
+    const db = requireSupabase()
+    const { error } = await db.rpc('ecrire_bilan_mentorat', { mentorat: mentoratId, numero: semaine, texte })
+    if (error) throw erreurMentorat(error)
+  },
 
   async getDevoirsSujetsEleve(eleveId) {
     const db = requireSupabase()

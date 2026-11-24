@@ -9,6 +9,7 @@
 // ne fasse pas perdre la demonstration en cours. Rien de sensible n'y transite :
 // aucun mot de passe n'est conserve.
 
+import { semaineEnCours } from '@/lib/mentorat'
 import { PARCOURS_VIDE } from '@/lib/parcoursLycee'
 import { deduireAcquises } from '@/lib/placement'
 import {
@@ -67,6 +68,7 @@ import type {
   ObjectifPeriode,
   CompteRendu,
   DevoirSujet,
+  Mentorat,
   ReponseSeance,
   SeanceDirect,
 } from '@/types/domain'
@@ -194,6 +196,8 @@ let devoirsMock: Devoir[] = []
 let comptesRendusMock: CompteRendu[] = []
 /** Devoirs d'entrainement (0049). */
 let devoirsSujetsMock: DevoirSujet[] = []
+/** Mentorats (0050), en demonstration. */
+let mentoratsMock: Mentorat[] = []
 let objectifsMock: ObjectifPeriode[] = []
 const notesMock = new Map<string, NoteProf>()
 
@@ -1181,6 +1185,97 @@ export const mockRepository: DataRepository = {
 
   // Devoirs, objectif, note : en demonstration, aucun eleve n'est suivi, ces
   // ecrans restent vides ; les ecritures sont gardees en memoire.
+  async getMentorats() {
+    const { profile } = exigerSession()
+    // Comme la RLS : le mentor, l'eleve (le parent de demonstration n'a pas d'enfant suivi).
+    return wait(mentoratsMock.filter((m) => m.prof_id === profile.id || m.eleve_id === profile.id))
+  },
+
+  async proposerMentorat(suiviId, objectifs) {
+    const { profile } = exigerSession()
+    const suivi = propositionsMock.find((s) => s.suivi_id === suiviId && s.etat === 'actif')
+    if (profile.role !== 'prof' || !suivi) throw new RepositoryError('Un suivi actif avec cet élève est nécessaire.')
+    const textes = objectifs.map((o) => o.trim()).filter(Boolean)
+    if (textes.length < 1 || textes.length > 3) throw new RepositoryError('De 1 à 3 objectifs.')
+    const ouverts = mentoratsMock.filter((m) => m.prof_id === profile.id && (m.etat === 'propose' || m.etat === 'actif'))
+    if (ouverts.some((m) => m.suivi_id === suiviId)) throw new RepositoryError('Déjà proposé ou en cours pour cet élève.')
+    if (ouverts.length >= 2) throw new RepositoryError('Deux élèves au plus par mentor.')
+    const m: Mentorat = {
+      id: newId(),
+      suivi_id: suiviId,
+      prof_id: profile.id,
+      eleve_id: suivi.eleve_id,
+      etat: 'propose',
+      propose_le: new Date().toISOString(),
+      debut: null,
+      accepte_le: null,
+      termine_le: null,
+      objectifs: textes.map((texte, i) => ({ rang: i + 1, texte })),
+      semaines: [],
+      bilans: [],
+    }
+    mentoratsMock = [m, ...mentoratsMock]
+    return wait(m.id)
+  },
+
+  async repondreMentorat(mentoratId, accepte) {
+    const { profile } = exigerSession()
+    const m = mentoratsMock.find((x) => x.id === mentoratId && x.etat === 'propose')
+    if (!m || m.eleve_id !== profile.id) throw new RepositoryError('Ce mentorat n’existe plus ou a déjà reçu une réponse.')
+    const jour = jourLocal()
+    mentoratsMock = mentoratsMock.map((x) =>
+      x.id === mentoratId
+        ? { ...x, etat: accepte ? 'actif' : 'refuse', debut: accepte ? jour : null, accepte_le: accepte ? new Date().toISOString() : null }
+        : x,
+    )
+    return wait(undefined)
+  },
+
+  async terminerMentorat(mentoratId) {
+    const { profile } = exigerSession()
+    const m = mentoratsMock.find((x) => x.id === mentoratId && (x.etat === 'propose' || x.etat === 'actif'))
+    if (!m || (m.eleve_id !== profile.id && m.prof_id !== profile.id)) {
+      throw new RepositoryError('Ce mentorat n’existe plus ou a déjà reçu une réponse.')
+    }
+    mentoratsMock = mentoratsMock.map((x) => (x.id === mentoratId ? { ...x, etat: 'termine', termine_le: new Date().toISOString() } : x))
+    return wait(undefined)
+  },
+
+  async ecrirePointMentorat(mentoratId, texte) {
+    const { profile } = exigerSession()
+    const m = mentoratsMock.find((x) => x.id === mentoratId && x.etat === 'actif' && x.eleve_id === profile.id)
+    if (!m) throw new RepositoryError('Seul l’élève écrit son point, pendant le mentorat.')
+    const semaine = semaineEnCours(m.debut, jourLocal())
+    if (semaine === null) throw new RepositoryError('En dehors des 9 semaines.')
+    const ligne = { semaine, point: texte.trim(), point_le: new Date().toISOString(), reponse: null, reponse_le: null }
+    mentoratsMock = mentoratsMock.map((x) =>
+      x.id === mentoratId ? { ...x, semaines: [...x.semaines.filter((s) => s.semaine !== semaine), ligne].sort((a, b) => a.semaine - b.semaine) } : x,
+    )
+    return wait(semaine)
+  },
+
+  async repondrePointMentorat(mentoratId, semaine, texte) {
+    const { profile } = exigerSession()
+    const m = mentoratsMock.find((x) => x.id === mentoratId && x.etat === 'actif' && x.prof_id === profile.id)
+    if (!m || !m.semaines.some((s) => s.semaine === semaine && s.point)) throw new RepositoryError('Aucun point à cette semaine.')
+    mentoratsMock = mentoratsMock.map((x) =>
+      x.id === mentoratId
+        ? { ...x, semaines: x.semaines.map((s) => (s.semaine === semaine ? { ...s, reponse: texte.trim(), reponse_le: new Date().toISOString() } : s)) }
+        : x,
+    )
+    return wait(undefined)
+  },
+
+  async ecrireBilanMentorat(mentoratId, semaine, texte) {
+    const { profile } = exigerSession()
+    const m = mentoratsMock.find((x) => x.id === mentoratId && x.etat === 'actif' && x.prof_id === profile.id)
+    const en = m ? semaineEnCours(m.debut, jourLocal()) : null
+    if (!m || en === null || en < semaine) throw new RepositoryError('Bilan des semaines 3, 6 ou 9, une fois la semaine atteinte.')
+    const bilan = { semaine, texte: texte.trim(), ecrit_le: new Date().toISOString() }
+    mentoratsMock = mentoratsMock.map((x) => (x.id === mentoratId ? { ...x, bilans: [...x.bilans.filter((b) => b.semaine !== semaine), bilan] } : x))
+    return wait(undefined)
+  },
+
   async getDevoirsSujetsEleve(eleveId) {
     exigerSession()
     return wait(devoirsSujetsMock.filter((d) => d.eleve_id === eleveId))
@@ -1424,6 +1519,7 @@ export function resetMockRepository() {
   passagesSujetsMock = []
   comptesRendusMock = []
   devoirsSujetsMock = []
+  mentoratsMock = []
   try {
     window.localStorage.removeItem(STORAGE_KEY)
   } catch {

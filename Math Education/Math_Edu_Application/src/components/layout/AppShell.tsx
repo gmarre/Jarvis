@@ -48,6 +48,8 @@ const STUDENT_NAV: NavItem[] = [
   // Retours de Gauthier du 9 novembre 2026 : un onglet en haut pour reserver
   // un cours (nom provisoire). Au primaire, c'est le parent qui reserve.
   { to: '/cours', label: MOTS.calendrier, shortLabel: MOTS.calendrier, icon: IconCalendar, college: true, ordinateurSeul: true },
+  // Mentorat (M1, decision 8 du 23 novembre 2026) : visible de tous ; au telephone, par le profil.
+  { to: '/mentorat', label: 'Mentorat', shortLabel: 'Mentorat', icon: IconCheck, ordinateurSeul: true },
   { to: '/profil', label: MOTS.monProfil, shortLabel: MOTS.profil, icon: IconUser },
 ]
 
@@ -57,6 +59,7 @@ const TEACHER_NAV: NavItem[] = [
   // Annuaire des eleves visibles (sprint C10).
   { to: '/prof/trouver', label: 'Trouver des élèves', shortLabel: 'Trouver', icon: IconSearch },
   { to: '/prof/cours', label: 'Mes créneaux', shortLabel: 'Créneaux', icon: IconCalendar },
+  { to: '/mentorat', label: 'Mentorat', shortLabel: 'Mentorat', icon: IconCheck, ordinateurSeul: true },
   { to: '/profil', label: 'Mon profil', shortLabel: 'Profil', icon: IconUser },
 ]
 

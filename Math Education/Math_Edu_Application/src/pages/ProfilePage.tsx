@@ -297,6 +297,10 @@ function MesReglages({ compact = false }: { compact?: boolean }) {
         <Ligne {...commun} titre="Mes profs" detail="Ceux qui te suivent, et vos messages" action="Voir" lien="/mes-profs" />
       )}
 
+      {(isStudent || session.profile.role === 'prof') && (
+        <Ligne {...commun} titre="Mentorat" detail="Un mentor pendant un trimestre, le parent dans la boucle" action="Voir" lien="/mentorat" />
+      )}
+
       {isStudent && (
         <Ligne
           {...commun}

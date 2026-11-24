@@ -51,6 +51,7 @@ const TeacherPublicPage = lazy(() => import('@/pages/TeacherPublicPage'))
 const ParentRevisionPage = lazy(() => import('@/pages/ParentRevisionPage'))
 const RapportPage = lazy(() => import('@/pages/RapportPage'))
 const SuiviPage = lazy(() => import('@/pages/SuiviPage'))
+const MentoratPage = lazy(() => import('@/pages/MentoratPage'))
 const MesProfsPage = lazy(() => import('@/pages/MesProfsPage'))
 const MesElevesPage = lazy(() => import('@/pages/MesElevesPage'))
 const TrouverElevesPage = lazy(() => import('@/pages/TrouverElevesPage'))
@@ -446,6 +447,14 @@ export default function App() {
           element={
             <RequireAuth roles={PROF}>
               <TrouverElevesPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/mentorat"
+          element={
+            <RequireAuth roles={ELEVE_OU_PROF}>
+              <MentoratPage />
             </RequireAuth>
           }
         />

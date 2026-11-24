@@ -16,6 +16,7 @@ import { Select } from '@/components/ui/Field'
 import { EmptyState, LoadingScreen, Notice } from '@/components/ui/Misc'
 import { NiveauMaitrise } from '@/components/ui/NiveauMaitrise'
 import { SuiviEleveCard } from '@/components/prof/SuiviEleveCard'
+import { MentoratDeLEleve } from '@/components/mentorat/MentoratDeLEleve'
 import type { SchoolLevel } from '@/types/content'
 import type { Devoir, ExerciseAttempt, SuiviProf } from '@/types/domain'
 import { BilanMoisCard } from '@/components/suivi/BilanMoisCard'
@@ -163,6 +164,7 @@ export default function StudentGraphPage() {
             progress={progress}
           />
         )}
+        {suivi && suivi.etat === 'actif' && <MentoratDeLEleve className="mt-5" suiviId={suivi.suivi_id} eleveId={eleveId} prenom={suivi.prenom || prenom} />}
       </PageBody>
     </AppShell>
   )
