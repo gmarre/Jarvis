@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 4024,
+    "total_exercises": 4063,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -8721,6 +8721,65 @@
       "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner tous les diviseurs d'un nombre entier inferieur ou egal a 30."
     },
     {
+      "id": "EX-A026-D-03",
+      "skill_id": "A026",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Valentine cherche tous les diviseurs de 9 par paires.\n\nQuelle liste est la bonne ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "$1 \\times 9 = 9$ donne deux diviseurs : 1 et 9.",
+        "2 ne convient pas, car 9 est impair. $3 \\times 3 = 9$ donne 3, que l'on écrit une seule fois.",
+        "Après 3, on retrouverait les paires déjà écrites : on s'arrête.",
+        "La bonne liste est **1, 3, 9**. Erreur à éviter : écrire 3 deux fois, ou l'oublier parce que la paire $3 \\times 3$ a deux nombres pareils."
+      ],
+      "hint": "Écris les paires de nombres dont le produit fait 9.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner tous les diviseurs d'un nombre entier inferieur ou egal a 30.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "1, 9",
+          "misconception": "L'élève oublie 3 : la paire $3 \\times 3 = 9$ donne aussi un diviseur, même si ses deux nombres sont pareils."
+        },
+        {
+          "key": "b",
+          "text": "1, 3, 3, 9",
+          "misconception": "L'élève écrit 3 deux fois, une fois pour chaque 3 de $3 \\times 3$. Dans la liste des diviseurs, chaque nombre ne figure qu'une fois."
+        },
+        {
+          "key": "c",
+          "text": "1, 3, 9",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "id": "EX-A026-D-04",
+      "skill_id": "A026",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Dorian affirme : « 15 n'a que deux diviseurs, 1 et 15, car c'est un nombre impair. »\n\nDorian a-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "15 est impair : 2 ne fait pas partie de ses diviseurs. Mais un nombre impair peut avoir d'autres diviseurs que 1 et 15.",
+        "$3 \\times 5 = 15$ : 3 et 5 sont des diviseurs de 15.",
+        "Les diviseurs de 15 sont 1, 3, 5 et 15. Dorian a **tort**.",
+        "Pour trouver tous les diviseurs, on essaie 1, 2, 3, et ainsi de suite, sans sauter les nombres impairs."
+      ],
+      "hint": "Teste les nombres un par un : lesquels partagent 15 sans reste ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner tous les diviseurs d'un nombre entier inferieur ou egal a 30."
+    },
+    {
       "id": "EX-A026-E-01",
       "skill_id": "A026",
       "level": "entrainement",
@@ -8817,6 +8876,31 @@
       "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner des diviseurs d'un nombre entier inferieur ou egal a 100."
     },
     {
+      "id": "EX-A026-E-04",
+      "skill_id": "A026",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Augustin écrit les diviseurs de 21 : 1 ; 3 ; 21. Il en a oublié un.\n\nQuel diviseur a-t-il oublié ?",
+      "image": null,
+      "answer": {
+        "value": 7,
+        "accepted": [
+          "7",
+          "sept"
+        ]
+      },
+      "solution_steps": [
+        "Chaque diviseur va avec un partenaire de multiplication : $1 \\times 21 = 21$ et $3 \\times 7 = 21$.",
+        "Augustin a écrit 3, mais pas son partenaire, 7.",
+        "On vérifie les autres nombres : 2 ne convient pas, car 21 est impair ; 4 non plus : 21 n'est pas dans la table de 4. Et 5 multiplié par lui-même dépasse 21 : on peut s'arrêter.",
+        "Le diviseur oublié est **7** : les diviseurs de 21 sont 1, 3, 7 et 21."
+      ],
+      "hint": "Chaque diviseur a un partenaire de multiplication. Lequel manque ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner tous les diviseurs d'un nombre entier inferieur ou egal a 30."
+    },
+    {
       "id": "EX-A026-M-01",
       "skill_id": "A026",
       "level": "maitrise",
@@ -8861,6 +8945,70 @@
       "estimated_duration_s": 150,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner tous les diviseurs d'un nombre entier inferieur ou egal a 30."
+    },
+    {
+      "id": "EX-A026-M-03",
+      "skill_id": "A026",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Un nombre a exactement quatre diviseurs : 1, 3, 9 et ce nombre.\n\nQuel est ce nombre ?",
+      "image": null,
+      "answer": {
+        "value": 27,
+        "accepted": [
+          "27",
+          "vingt-sept"
+        ]
+      },
+      "solution_steps": [
+        "Les diviseurs vont par paires, et le produit de chaque paire est le nombre cherché : 1 va avec le nombre lui-même.",
+        "Il reste 3 et 9 : ils forment une paire, donc le nombre est $3 \\times 9 = 27$.",
+        "On vérifie : $27 = 1 \\times 27 = 3 \\times 9$ ; 2 ne convient pas, car 27 est impair ; 4 et 5 non plus. Les diviseurs de 27 sont bien 1, 3, 9 et 27.",
+        "Le nombre est **27**. Erreur à éviter : répondre 9, le plus grand diviseur écrit, ou $3 + 9 = 12$ : un nombre se retrouve en multipliant les deux diviseurs d'une paire."
+      ],
+      "hint": "Les diviseurs vont par paires : que donne le produit de chaque paire ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner tous les diviseurs d'un nombre entier inferieur ou egal a 30."
+    },
+    {
+      "id": "EX-A026-M-04",
+      "skill_id": "A026",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Pour la kermesse, Maïwenn range ses 16 cartes en piles égales, sans carte en trop. Titouan fait pareil avec ses 21 cartes.\n\nQui a le plus de choix pour le nombre de cartes par pile ?",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Le nombre de cartes par pile doit être un diviseur du nombre de cartes, sinon une pile serait incomplète.",
+        "16 : $1 \\times 16$, $2 \\times 8$ et $4 \\times 4$ ; 3 ne convient pas : 16 n'est pas dans la table de 3. Les diviseurs de 16 sont 1, 2, 4, 8 et 16 : Maïwenn a 5 choix. Le 4 de la paire $4 \\times 4$ compte une fois.",
+        "21 : $1 \\times 21$ et $3 \\times 7$ ; 2, 4 et 6 ne conviennent pas (21 est impair), ni 5 (21 ne finit ni par 0 ni par 5). Après 6, on retrouverait 7 et 21 : on s'arrête. Titouan a 4 choix : 1, 3, 7 et 21.",
+        "C'est **Maïwenn** qui a le plus de choix : 5 contre 4. Un plus grand nombre n'a pas forcément plus de diviseurs.",
+        "Même sans une seule pile ni piles d'une carte, la réponse ne change pas : 3 choix pour Maïwenn (2, 4, 8), 2 pour Titouan (3, 7)."
+      ],
+      "hint": "Le nombre de cartes par pile doit partager les cartes sans reste : cherche les diviseurs de chaque nombre.",
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner tous les diviseurs d'un nombre entier inferieur ou egal a 30.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Titouan",
+          "misconception": "L'élève croit qu'un plus grand nombre a plus de diviseurs. Or 21 n'a que quatre diviseurs, 1, 3, 7 et 21, contre cinq pour 16."
+        },
+        {
+          "key": "b",
+          "text": "Maïwenn",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Ils ont autant de choix",
+          "misconception": "L'élève oublie 4, qui n'apparaît que dans la paire $4 \\times 4$ : il ne trouve que 1, 2, 8 et 16 pour Maïwenn, autant de diviseurs que pour 21."
+        }
+      ],
+      "estimated_duration_s": 120
     },
     {
       "id": "EX-A027-D-01",
@@ -8955,6 +9103,44 @@
       "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner les multiples communs a deux nombres entiers."
     },
     {
+      "id": "EX-A027-D-04",
+      "skill_id": "A027",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Lisandro cherche les diviseurs communs à 10 et à 30. Il écrit : 1, 2, 5.\n\nSa liste est-elle complète ?",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Un diviseur commun à 10 et à 30 doit d'abord diviser 10. Les diviseurs de 10 sont 1, 2, 5 et 10.",
+        "On teste chacun sur 30 : $30 = 1 \\times 30$, $30 = 2 \\times 15$, $30 = 5 \\times 6$ et $30 = 10 \\times 3$. Tous divisent 30.",
+        "Les diviseurs communs sont 1, 2, 5 et 10 : la liste de Lisandro n'est pas complète, **il manque 10**. Comme 30 est un multiple de 10, tout diviseur de 10 divise aussi 30, 10 compris.",
+        "3 divise 30, mais pas 10 : il n'est pas un diviseur commun."
+      ],
+      "hint": "Écris tous les diviseurs de 10, puis teste chacun d'eux sur 30.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner les diviseurs communs a deux nombres entiers inferieurs ou egaux a 30.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Oui, elle est complète.",
+          "misconception": "L'élève croit que l'un des deux nombres ne peut pas être leur diviseur commun. Or 10 divise 10, car $1 \\times 10 = 10$, et 30, car $3 \\times 10 = 30$."
+        },
+        {
+          "key": "b",
+          "text": "Non, il manque 10.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Non, il manque 3.",
+          "misconception": "L'élève vérifie seulement 30 : $3 \\times 10 = 30$. Mais 3 ne divise pas 10 : $3 \\times 3 = 9$ et $3 \\times 4 = 12$, on saute 10."
+        }
+      ]
+    },
+    {
       "id": "EX-A027-E-01",
       "skill_id": "A027",
       "level": "entrainement",
@@ -9030,6 +9216,49 @@
       "methode": "exemple_resolu"
     },
     {
+      "id": "EX-A027-E-04",
+      "skill_id": "A027",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Voici quatre phrases sur les nombres 6 et 14.\n\nLaquelle est juste ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Un diviseur commun divise les deux nombres ; un multiple commun est dans les deux tables.",
+        "$6 = 2 \\times 3$ et $14 = 2 \\times 7$ : 2 est un diviseur commun à 6 et à 14.",
+        "7 divise 14, mais pas 6. 42 est un multiple commun, pas un diviseur : $42 = 6 \\times 7 = 14 \\times 3$. Et 2 divise 6 et 14, il n'est pas un de leurs multiples.",
+        "La phrase juste : **2 est un diviseur commun à 6 et à 14**."
+      ],
+      "hint": "Un diviseur commun est-il plus petit ou plus grand que les deux nombres ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner les diviseurs communs a deux nombres entiers inferieurs ou egaux a 30.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "2 est un multiple commun à 6 et à 14.",
+          "misconception": "L'élève confond diviseur et multiple : 2 divise 6 et 14, mais les multiples de 6 sont 6, 12, 18… ; 2 n'en fait pas partie."
+        },
+        {
+          "key": "b",
+          "text": "42 est un diviseur commun à 6 et à 14.",
+          "misconception": "L'élève confond multiple et diviseur : 42 est un multiple commun, plus grand que 6 et que 14, il ne peut pas les diviser."
+        },
+        {
+          "key": "c",
+          "text": "2 est un diviseur commun à 6 et à 14.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "7 est un diviseur commun à 6 et à 14.",
+          "misconception": "L'élève vérifie seulement 14 : $14 = 7 \\times 2$. Mais 6 ne se partage pas en 7 parts égales."
+        }
+      ]
+    },
+    {
       "id": "EX-A027-M-01",
       "skill_id": "A027",
       "level": "maitrise",
@@ -9074,6 +9303,57 @@
       "estimated_duration_s": 180,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner les diviseurs communs a deux nombres entiers inferieurs ou egaux a 30."
+    },
+    {
+      "id": "EX-A027-M-03",
+      "skill_id": "A027",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Yaëlle affirme : « 1 est le seul diviseur commun à 16 et à 27. »\n\nYaëlle a-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Diviseurs de 16 : 1, 2, 4, 8, 16. Diviseurs de 27 : 1, 3, 9, 27.",
+        "On compare les deux listes : seul 1 est dans les deux.",
+        "Yaëlle a **raison** : 16 et 27 n'ont que 1 comme diviseur commun.",
+        "Erreur à éviter : croire que deux nombres ont toujours un autre diviseur commun que 1. Ici, 27 est impair : ni 2, ni 4, ni 8 ne le divisent ; et ni 3 ni 9 ne divisent 16."
+      ],
+      "hint": "Écris la liste des diviseurs de chaque nombre, puis compare.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner les diviseurs communs a deux nombres entiers inferieurs ou egaux a 30."
+    },
+    {
+      "id": "EX-A027-M-04",
+      "skill_id": "A027",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Jordane achète des images par pochettes de 9. Émeric achète des images de cette collection par pochettes de 12. À la fin, ils ont autant d'images l'un que l'autre, entre 50 et 80.\n\nCombien d'images a chacun ?",
+      "image": null,
+      "answer": {
+        "value": 72,
+        "unit": "images",
+        "accepted": [
+          "72",
+          "72 images",
+          "72 image",
+          "soixante-douze",
+          "soixante-douze images",
+          "soixante-douze image"
+        ]
+      },
+      "solution_steps": [
+        "Jordane a un multiple de 9, Émeric un multiple de 12 : leur nombre d'images est un multiple commun à 9 et à 12.",
+        "On écrit la table du plus grand, 12, entre 50 et 80 : 60, 72.",
+        "On cherche ceux qui sont dans la table de 9 : 60 non ($9 \\times 6 = 54$, $9 \\times 7 = 63$) ; $72 = 9 \\times 8$, oui.",
+        "Chacun a **72 images** : 8 pochettes pour Jordane, 6 pour Émeric. Erreur à éviter : répondre 36, le plus petit multiple commun, qui n'est pas entre 50 et 80."
+      ],
+      "hint": "Écris la table de 12 entre 50 et 80.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner des multiples communs a deux nombres entiers inferieurs a 15."
     },
     {
       "id": "EX-A028-D-01",
@@ -17867,6 +18147,65 @@
       "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8."
     },
     {
+      "id": "EX-B016-D-03",
+      "skill_id": "B016",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Sans poser d'opération, quel calcul donne le plus grand résultat ?",
+      "image": null,
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "$228 \\div 4$ : deux moitiés. 228 donne 114 (100 et 14), puis 114 donne 57 (50 et 7).",
+        "$448 \\div 8$ : trois moitiés. 448 donne 224 (200 et 24), 224 donne 112 (100 et 12), 112 donne 56 (50 et 6).",
+        "57 est plus grand que 56 : c'est **$228 \\div 4$** qui donne le plus grand résultat.",
+        "Erreur à éviter : choisir $448 \\div 8$ parce que 448 est le plus grand nombre, ou s'arrêter à 112 après deux moitiés."
+      ],
+      "hint": "Calcule chaque résultat en prenant des moitiés.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$228 \\div 4$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$448 \\div 8$",
+          "misconception": "L'élève choisit le plus grand nombre, ou s'arrête après deux moitiés (448, 224, 112) : il divise par 4 au lieu de 8. La troisième moitié donne 56, moins que 57."
+        },
+        {
+          "key": "c",
+          "text": "Les deux donnent le même résultat",
+          "misconception": "L'élève compare sans calculer : 8 est le double de 4, et 448 lui semble le double de 228. Or $228 \\div 4 = 57$ et $448 \\div 8 = 56$ : il faut calculer."
+        }
+      ]
+    },
+    {
+      "id": "EX-B016-D-04",
+      "skill_id": "B016",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Félicien sait que $144 \\div 8 = 18$.\n\nIl en déduit que $144 \\div 4 = 36$.\n\nFélicien a-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Diviser par 8, c'est prendre trois moitiés de suite ; diviser par 4, c'est en prendre deux.",
+        "Diviser par 4 : 144, puis 72, puis 36. Donc $144 \\div 4 = 36$.",
+        "Diviser par 8 prend une moitié de plus : la moitié de 36 est bien 18. Les deux résultats vont ensemble.",
+        "Félicien a **raison**. Erreur à éviter : croire que diviser par 4 donne moins que diviser par 8, et répondre 9 ; une part sur 4 réunit deux parts sur 8."
+      ],
+      "hint": "Combien de moitiés faut-il pour diviser par 4 ? Et pour diviser par 8 ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8."
+    },
+    {
       "id": "EX-B016-E-01",
       "skill_id": "B016",
       "level": "entrainement",
@@ -17907,6 +18246,88 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8.",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-B016-E-03",
+      "skill_id": "B016",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Quel calcul donne le même résultat que $176 \\div 8$ ?",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Diviser par 8, c'est prendre la moitié, puis la moitié du résultat, puis la moitié de ce résultat. La première moitié de 176 est 88.",
+        "Il reste deux moitiés à prendre sur 88 : c'est diviser 88 par 4.",
+        "On vérifie : 176, 88, 44, 22, et 88, 44, 22. Les deux calculs donnent 22 : $176 \\div 8 = 88 \\div 4 = 22$.",
+        "Le calcul qui donne le même résultat est **$88 \\div 4$**."
+      ],
+      "hint": "Prends la moitié de 176. Combien de moitiés reste-t-il à prendre ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$88 \\div 8$",
+          "misconception": "L'élève prend la moitié de 176 mais garde le diviseur 8 : cela fait une moitié de trop, $88 \\div 8 = 11$."
+        },
+        {
+          "key": "b",
+          "text": "$88 \\div 4$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$176 \\div 4$",
+          "misconception": "L'élève prend une moitié de moins : $176 \\div 4 = 44$, le double du bon résultat."
+        },
+        {
+          "key": "d",
+          "text": "$88 \\div 2$",
+          "misconception": "L'élève ne prend qu'une moitié après 88 : $88 \\div 2 = 44$. Or il reste deux moitiés à prendre, pas une."
+        }
+      ]
+    },
+    {
+      "id": "EX-B016-E-04",
+      "skill_id": "B016",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Sans poser d'opération, quel calcul donne le plus grand résultat ?",
+      "image": null,
+      "solution_steps": [
+        "$134 \\div 2$ : une seule moitié. La moitié de 120 est 60, celle de 14 est 7 : $60 + 7 = 67$.",
+        "$520 \\div 8$ : trois moitiés. 520 donne 260 (250 et 10), 260 donne 130, 130 donne 65 (60 et 5).",
+        "$272 \\div 4$ : deux moitiés. 272 donne 136 (100 et 36), 136 donne 68 (50 et 18).",
+        "68 est plus grand que 67, qui est plus grand que 65 : c'est **$272 \\div 4$** qui donne le plus grand résultat.",
+        "Erreur à éviter : choisir $520 \\div 8$ parce que 520 est le plus grand nombre, ou s'arrêter à 130 après deux moitiés."
+      ],
+      "hint": "Calcule chaque résultat en prenant des moitiés. Combien de moitiés pour diviser par 4 ? Et par 8 ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$134 \\div 2$",
+          "misconception": "L'élève croit qu'une seule moitié laisse toujours le plus grand résultat, ou se trompe dans la moitié de 272 (32 au lieu de 36 pour la moitié de 72). Or $134 \\div 2 = 67$ et $272 \\div 4 = 68$."
+        },
+        {
+          "key": "b",
+          "text": "$520 \\div 8$",
+          "misconception": "L'élève choisit le plus grand nombre, ou s'arrête après deux moitiés (520, 260, 130) : il divise par 4 au lieu de 8. La troisième moitié donne 65."
+        },
+        {
+          "key": "c",
+          "text": "$272 \\div 4$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      }
     },
     {
       "id": "EX-B016-M-01",
@@ -17971,6 +18392,82 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8.",
       "methode": "variation"
+    },
+    {
+      "id": "EX-B016-M-03",
+      "skill_id": "B016",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Pour calculer $312 \\div 4$, Mahault écrit : 312, puis 106, puis 53. Elle a fait une seule erreur.\n\nOù est son erreur ?",
+      "image": null,
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "La moitié de 312 : 300 donne 150, 12 donne 6. C'est 156, pas 106.",
+        "Mahault a pris 1 centaine pour la moitié de 3 centaines. Or 3 centaines, c'est 2 centaines et 10 dizaines : la moitié fait 1 centaine et 5 dizaines, 150.",
+        "La suite est juste : la moitié de 106 est bien 53. Mais elle part d'un nombre faux.",
+        "Le bon calcul : 312, puis 156, puis 78, donc $312 \\div 4 = 78$. L'erreur est **dans la moitié de 312**."
+      ],
+      "hint": "Refais chaque moitié en coupant le nombre en centaines, dizaines et unités.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Dans la moitié de 312",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Dans la moitié de 106",
+          "misconception": "L'élève refait la moitié de 106 : 100 donne 50, 6 donne 3, 53. Ce calcul est juste ; c'est 106 qui est faux."
+        },
+        {
+          "key": "c",
+          "text": "Elle devait prendre une moitié de plus",
+          "misconception": "L'élève croit qu'il faut trois moitiés pour diviser par 4. Deux suffisent, car $2 \\times 2 = 4$."
+        },
+        {
+          "key": "d",
+          "text": "Elle devait prendre une seule moitié",
+          "misconception": "L'élève confond diviser par 4 et diviser par 2 : une seule moitié divise seulement par 2."
+        }
+      ]
+    },
+    {
+      "id": "EX-B016-M-04",
+      "skill_id": "B016",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Lazare et sa sœur ont ramassé 274 marrons à eux deux. Ils en ont autant l'un que l'autre.\n\nCombien de marrons Lazare a-t-il ramassés ?",
+      "image": null,
+      "answer": {
+        "value": 137,
+        "unit": "marrons",
+        "accepted": [
+          "137",
+          "137 marrons",
+          "137 marron",
+          "cent trente-sept",
+          "cent trente-sept marrons",
+          "cent trente-sept marron",
+          "cent-trente-sept",
+          "cent-trente-sept marrons",
+          "cent-trente-sept marron"
+        ]
+      },
+      "solution_steps": [
+        "Les 274 marrons sont partagés en deux parts égales : on cherche la moitié de 274, $274 \\div 2$.",
+        "La moitié de 2 centaines est 1 centaine. 7 dizaines, c'est 6 dizaines et 10 unités : la moitié est 3 dizaines et 5 unités, soit 35. La moitié de 4 est 2.",
+        "1 centaine, 35 et 2 font 137. Lazare a ramassé **137 marrons**.",
+        "On vérifie : le double de 137 est 274. Erreur à éviter : prendre 3 dizaines pour la moitié de 7 dizaines, et trouver 132."
+      ],
+      "hint": "Ils en ont autant : en combien de parts égales partage-t-on les marrons ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8."
     },
     {
       "id": "EX-B017-D-01",
@@ -26622,6 +27119,69 @@
       "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »"
     },
     {
+      "id": "EX-B058-D-03",
+      "skill_id": "B058",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Programme : choisir un nombre ; ajouter 1 ; multiplier le résultat par 5 ; retirer 6.\n\nOn obtient 39. Quel nombre a-t-on choisi ?",
+      "image": null,
+      "answer": {
+        "value": 8,
+        "accepted": [
+          "8",
+          "huit"
+        ]
+      },
+      "solution_steps": [
+        "On remonte le programme depuis la fin. Avant de retirer 6, on avait $39 + 6 = 45$.",
+        "Avant de multiplier par 5, on avait $45 \\div 5 = 9$, car $5 \\times 9 = 45$.",
+        "Avant d'ajouter 1, on avait $9 - 1 = 8$ : on a choisi **8**.",
+        "Vérification : $8 + 1 = 9$, $9 \\times 5 = 45$, $45 - 6 = 39$. Erreur à éviter : diviser 39 par 5 avant d'avoir défait « retirer 6 » (le partage ne tombe pas juste), ou s'arrêter à 9."
+      ],
+      "hint": "Remonte le programme depuis la fin : que fallait-il avoir avant de retirer 6 ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »"
+    },
+    {
+      "id": "EX-B058-D-04",
+      "skill_id": "B058",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Oriane prépare 5 sachets pareils, chacun avec des bonbons et 2 sucettes, puis elle mange 1 bonbon.\n\nQuel programme donne le nombre de friandises restantes, à partir des bonbons d'un sachet ?",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Dans un sachet, il y a le nombre de bonbons choisi et 2 sucettes : on ajoute 2.",
+        "Il y a 5 sachets pareils : on multiplie ce résultat par 5.",
+        "Oriane ne mange qu'un bonbon en tout : on retire 1 à la fin.",
+        "Le programme est : ajouter 2 ; multiplier le résultat par 5 ; retirer 1. Exemple avec 4 bonbons par sachet : $4 + 2 = 6$, $6 \\times 5 = 30$, $30 - 1 = 29$ friandises."
+      ],
+      "hint": "Que contient un sachet ? Combien y a-t-il de sachets ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Multiplier par 5 ; ajouter 2 ; retirer 1.",
+          "misconception": "L'élève multiplie d'abord, comme pour un prix : il ne compte que les 2 sucettes d'un seul sachet, au lieu de 2 dans chacun des 5 sachets."
+        },
+        {
+          "key": "b",
+          "text": "Ajouter 2 ; multiplier le résultat par 5 ; retirer 1.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Ajouter 2 ; retirer 1 ; multiplier le résultat par 5.",
+          "misconception": "L'élève retire le bonbon mangé dans chaque sachet : il compterait 5 bonbons mangés au lieu d'un seul."
+        }
+      ]
+    },
+    {
       "id": "EX-B058-E-01",
       "skill_id": "B058",
       "level": "entrainement",
@@ -26694,6 +27254,74 @@
       "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »"
     },
     {
+      "id": "EX-B058-E-03",
+      "skill_id": "B058",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une fléchette dans la cible rapporte 3 points. Ombeline a aussi 6 points de bonus, mais 2 points de pénalité. Elle finit avec 34 points.\n\nCombien de fléchettes a-t-elle mises dans la cible ?",
+      "image": null,
+      "answer": {
+        "value": 10,
+        "unit": "fléchettes",
+        "accepted": [
+          "10",
+          "10 fléchettes",
+          "10 fléchette",
+          "dix",
+          "dix fléchettes",
+          "dix fléchette"
+        ]
+      },
+      "solution_steps": [
+        "Le programme des points : multiplier le nombre de fléchettes par 3 ; ajouter 6 ; retirer 2.",
+        "On remonte : avant la pénalité, Ombeline avait $34 + 2 = 36$ points ; avant le bonus, $36 - 6 = 30$ points.",
+        "$30 \\div 3 = 10$, car $3 \\times 10 = 30$ : elle a mis **10 fléchettes** dans la cible.",
+        "Vérification : $10 \\times 3 = 30$, $30 + 6 = 36$, $36 - 2 = 34$. Erreur à éviter : diviser 34 par 3 sans remonter le programme : le partage ne tombe pas juste."
+      ],
+      "hint": "Écris le programme des points à partir du nombre de fléchettes, puis remonte-le depuis la fin.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »"
+    },
+    {
+      "id": "EX-B058-E-04",
+      "skill_id": "B058",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Programme : choisir un nombre ; ajouter 3 ; multiplier le résultat par 4 ; retirer 5.\n\nSolveig choisit 6 et trouve 16. Quelle erreur a-t-elle faite ?",
+      "image": null,
+      "solution_steps": [
+        "Dans l'ordre : $6 + 3 = 9$, puis $9 \\times 4 = 36$, puis $36 - 5 = 31$. Solveig aurait dû trouver 31.",
+        "D'où vient 16 ? $16 = 4 \\times 4$, et $4 = 9 - 5$ : elle a retiré 5 avant de multiplier par 4.",
+        "Les autres erreurs ne donnent pas 16 : sans retirer 5, on trouve 36 ; en multipliant 6 avant d'ajouter 3, 22.",
+        "Son erreur : **elle a retiré 5 avant de multiplier par 4**. L'ordre des instructions compte."
+      ],
+      "hint": "Refais le programme dans l'ordre, puis cherche comment Solveig a pu obtenir 16.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle a retiré 5 avant de multiplier par 4.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Elle a multiplié 6 par 4 avant d'ajouter 3.",
+          "misconception": "L'élève choisit sans vérifier : $6 \\times 4 = 24$, $24 + 3 = 27$, puis $27 - 5 = 22$, pas 16."
+        },
+        {
+          "key": "c",
+          "text": "Elle a oublié de retirer 5.",
+          "misconception": "L'élève choisit sans vérifier : sans retirer 5, on trouve $9 \\times 4 = 36$, pas 16."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      }
+    },
+    {
       "id": "EX-B058-M-01",
       "skill_id": "B058",
       "level": "maitrise",
@@ -26760,6 +27388,66 @@
       ],
       "hint": "Écris le programme : que fait-on d'abord avec le nombre d'élèves ?",
       "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »"
+    },
+    {
+      "id": "EX-B058-M-03",
+      "skill_id": "B058",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Chaque table reçoit 8 chaises, et 5 chaises vont aux musiciens. Thibault écrit « ajouter 5, puis multiplier par 8 » à partir du nombre de tables.\n\nPour 4 tables, combien de chaises compte-t-il en trop ?",
+      "image": null,
+      "answer": {
+        "value": 35,
+        "unit": "chaises",
+        "accepted": [
+          "35",
+          "35 chaises",
+          "35 chaise",
+          "trente-cinq",
+          "trente-cinq chaises",
+          "trente-cinq chaise"
+        ]
+      },
+      "solution_steps": [
+        "Le bon programme : multiplier le nombre de tables par 8, puis ajouter 5. Les chaises des musiciens s'ajoutent au total, pas à chaque table.",
+        "Pour 4 tables : $4 \\times 8 = 32$, puis $32 + 5 = 37$ chaises.",
+        "Avec le programme de Thibault : $4 + 5 = 9$, puis $9 \\times 8 = 72$ chaises. Il donne 5 chaises de musiciens à chaque table.",
+        "$72 - 37 = 35$ : Thibault compte **35 chaises** en trop."
+      ],
+      "hint": "Calcule le nombre de chaises avec le bon programme, puis avec celui de Thibault.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »"
+    },
+    {
+      "id": "EX-B058-M-04",
+      "skill_id": "B058",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Tilio a 6 classeurs avec autant de cartes dans chacun. Il donne 3 cartes de chaque classeur à Margot, puis son cousin lui en offre 5. Il a alors 53 cartes.\n\nCombien de cartes avait chaque classeur au départ ?",
+      "image": null,
+      "answer": {
+        "value": 11,
+        "unit": "cartes",
+        "accepted": [
+          "11",
+          "11 cartes",
+          "11 carte",
+          "onze",
+          "onze cartes",
+          "onze carte"
+        ]
+      },
+      "solution_steps": [
+        "Programme du nombre de cartes, à partir des cartes d'un classeur : retirer 3 ; multiplier le résultat par 6 ; ajouter 5.",
+        "On remonte : avant le cadeau du cousin, Tilio avait $53 - 5 = 48$ cartes.",
+        "48 cartes dans 6 classeurs pareils : $48 \\div 6 = 8$ cartes par classeur, après le don à Margot.",
+        "Au départ, chaque classeur contenait $8 + 3 = 11$ cartes. Réponse : **11 cartes**. Vérification : $11 - 3 = 8$, $8 \\times 6 = 48$, $48 + 5 = 53$."
+      ],
+      "hint": "Écris d'abord le programme, puis remonte-le depuis la fin.",
+      "estimated_duration_s": 150,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »"
     },
@@ -109729,6 +110417,78 @@
       "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
     },
     {
+      "id": "EX-P018-D-03",
+      "skill_id": "P018",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Un marque-page rectangulaire a une aire de 70 cm². Il mesure 5 cm de large.\n\nQuelle est sa longueur, en cm ?",
+      "image": null,
+      "answer": {
+        "value": 14,
+        "unit": "cm",
+        "accepted": [
+          "14",
+          "quatorze",
+          "14 cm",
+          "14cm",
+          "14 centimètres"
+        ]
+      },
+      "solution_steps": [
+        "L'aire, c'est le nombre de carrés de 1 cm de côté qui recouvrent le marque-page : il y en a 70.",
+        "La largeur de 5 cm donne 5 rangées identiques, qui suivent la longueur. Les 70 carrés sont répartis dans ces 5 rangées.",
+        "On cherche le nombre qui, multiplié par 5, donne 70 : $5 \\times 14 = 70$. Chaque rangée compte 14 carrés : la longueur est **14 cm**.",
+        "Vérification : 5 rangées de 14 carrés, $5 \\times 14 = 70$. Erreur à éviter : calculer $70 - 5 = 65$ ; on ne retire pas une longueur d'une aire."
+      ],
+      "hint": "Combien de rangées de carrés de 1 cm la largeur donne-t-elle ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
+    },
+    {
+      "id": "EX-P018-D-04",
+      "skill_id": "P018",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Un rectangle de 5 cm sur 3 cm est recouvert de carrés de 1 cm de côté. Ulysse l'allonge de 2 cm : il mesure alors 7 cm sur 3 cm.\n\nDe combien son aire augmente-t-elle ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Avant : 3 rangées de 5 carrés, $3 \\times 5 = 15$. L'aire est 15 cm².",
+        "Après : 3 rangées de 7 carrés, $3 \\times 7 = 21$. L'aire est 21 cm².",
+        "L'aire augmente de $21 - 15 = 6$ : ce sont 2 colonnes de 3 carrés, $2 \\times 3 = 6$.",
+        "L'aire augmente de **6 cm²**. Le tour, lui, augmente de 4 cm : aire et périmètre ne changent pas de la même façon."
+      ],
+      "hint": "Combien de carrés compte une colonne de 1 cm de large, le long de la largeur ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "2 cm²",
+          "misconception": "L'élève croit que l'aire augmente d'autant que la longueur. Or chaque centimètre de plus ajoute une colonne de 3 carrés."
+        },
+        {
+          "key": "b",
+          "text": "10 cm²",
+          "misconception": "L'élève allonge le rectangle dans l'autre sens : 2 rangées de 5 carrés. Or le rectangle garde 3 cm de large, on ajoute 2 colonnes de 3 carrés."
+        },
+        {
+          "key": "c",
+          "text": "6 cm²",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "4 cm²",
+          "misconception": "L'élève calcule de combien le tour augmente : 2 cm en haut et 2 cm en bas, 2 + 2 = 4. C'est le périmètre qui augmente de 4 cm, pas l'aire."
+        }
+      ]
+    },
+    {
       "id": "EX-P018-E-01",
       "skill_id": "P018",
       "level": "entrainement",
@@ -109775,6 +110535,57 @@
       ],
       "hint": "Combien de rangées de carrés de 1 cm ? Combien de carrés dans chaque rangée ?",
       "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
+    },
+    {
+      "id": "EX-P018-E-03",
+      "skill_id": "P018",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Une frise rectangulaire de 6 cm de large a une aire de 438 cm².\n\nQuelle est la longueur de la frise, en cm ?",
+      "image": null,
+      "answer": {
+        "value": 73,
+        "unit": "cm",
+        "accepted": [
+          "73",
+          "soixante-treize",
+          "73 cm",
+          "73cm",
+          "73 centimètres"
+        ]
+      },
+      "solution_steps": [
+        "La frise est recouverte de 438 carrés de 1 cm de côté. Sa largeur de 6 cm donne 6 rangées identiques, qui suivent la longueur.",
+        "Le nombre de carrés d'une rangée est le nombre qui, multiplié par 6, donne 438 : on pose la division de 438 par 6.",
+        "43 dizaines en 6 : 7 dizaines, car $6 \\times 7 = 42$, il reste 1 dizaine. 1 dizaine et 8 unités font 18 : $6 \\times 3 = 18$, il reste 0. Le quotient est 73.",
+        "Chaque rangée compte 73 carrés : la frise mesure **73 cm** de long. Vérification : $6 \\times 73 = 438$.",
+        "Erreur à éviter : retirer les deux largeurs de 6 cm comme pour un tour, $438 - 12 = 426$ ; une aire n'est pas un tour."
+      ],
+      "hint": "Combien de rangées de carrés de 1 cm la largeur donne-t-elle ? Combien de carrés dans chacune ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
+    },
+    {
+      "id": "EX-P018-E-04",
+      "skill_id": "P018",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Un rectangle mesure 13 cm sur 3 cm. Joachim double sa longueur, sans changer sa largeur.\n\nIl affirme : « L'aire du nouveau rectangle est le double de l'ancienne. » Joachim a-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Avant : 3 rangées de 13 carrés de 1 cm de côté, $3 \\times 13 = 39$. L'aire est 39 cm².",
+        "Après : la longueur passe à 26 cm, car $13 + 13 = 26$. Il y a 3 rangées de 26 carrés : $3 \\times 26 = 78$. L'aire est 78 cm².",
+        "$39 + 39 = 78$ : la nouvelle aire est bien le double de l'ancienne. Chaque rangée a le double de carrés, et le nombre de rangées ne change pas.",
+        "Joachim a **raison**. Si l'on doublait la largeur en plus de la longueur, il y aurait le double de rangées, et l'aire serait multipliée par 4."
+      ],
+      "hint": "Compte les carrés avant et après : combien de rangées, et combien de carrés dans chaque rangée ?",
+      "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
     },
@@ -109838,6 +110649,80 @@
       ],
       "hint": "Combien de carrés dans une rangée ? Cherche dans la table de 7.",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
+    },
+    {
+      "id": "EX-P018-M-03",
+      "skill_id": "P018",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Amaury forme un rectangle plein avec 54 carrés de 1 cm de côté, en rangées identiques. Le tour de son rectangle mesure 30 cm.\n\nQuelles sont ses dimensions ?",
+      "image": null,
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Le rectangle doit remplir deux conditions : 54 carrés de 1 cm de côté, et un tour de 30 cm. On essaie chaque proposition.",
+        "18 cm sur 3 cm : 3 rangées de 18 carrés, $3 \\times 18 = 54$, mais le tour mesure $18 + 3 + 18 + 3 = 42$ cm. Le tour ne convient pas.",
+        "10 cm sur 5 cm et 12 cm sur 3 cm ont bien un tour de 30 cm, mais $5 \\times 10 = 50$ et $3 \\times 12 = 36$ : il manque des carrés.",
+        "9 cm sur 6 cm : 6 rangées de 9 carrés, $6 \\times 9 = 54$, et un tour de $9 + 6 + 9 + 6 = 30$ cm. Les deux conditions sont remplies.",
+        "Ses dimensions sont **9 cm sur 6 cm**. Un même nombre de carrés peut former des rectangles de tours différents : il faut vérifier les deux conditions."
+      ],
+      "hint": "Pour chaque proposition, compte les carrés et calcule le tour : les deux doivent convenir.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Les aires : « Comparer les aires de différentes figures planes »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "18 cm sur 3 cm",
+          "misconception": "L'élève vérifie seulement l'aire : 3 rangées de 18 carrés font bien 54 carrés, mais le tour mesure 18 + 3 + 18 + 3 = 42 cm, pas 30 cm."
+        },
+        {
+          "key": "b",
+          "text": "10 cm sur 5 cm",
+          "misconception": "L'élève vérifie seulement le tour : 10 + 5 + 10 + 5 = 30, mais 5 rangées de 10 carrés font 50 carrés, pas 54."
+        },
+        {
+          "key": "c",
+          "text": "12 cm sur 3 cm",
+          "misconception": "L'élève vérifie seulement le tour : 12 + 3 + 12 + 3 = 30, mais 3 rangées de 12 carrés font 36 carrés, pas 54."
+        },
+        {
+          "key": "d",
+          "text": "9 cm sur 6 cm",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "id": "EX-P018-M-04",
+      "skill_id": "P018",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour la fête, Aglaé recouvre une carte de 12 cm sur 6 cm de gommettes carrées de 1 cm de côté, sans trou ni chevauchement. Elle en a déjà collé 37.\n\nCombien lui en faut-il de plus ?",
+      "image": null,
+      "answer": {
+        "value": 35,
+        "unit": "gommettes",
+        "accepted": [
+          "35",
+          "35 gommettes",
+          "35 gommette",
+          "trente-cinq",
+          "trente-cinq gommettes",
+          "trente-cinq gommette"
+        ]
+      },
+      "solution_steps": [
+        "La carte est recouverte de carrés de 1 cm de côté : 6 rangées de 12 gommettes, $6 \\times 12 = 72$.",
+        "Il faut 72 gommettes en tout. Aglaé en a déjà collé 37 : $72 - 37 = 35$.",
+        "Il lui faut **35 gommettes** de plus.",
+        "Erreur à éviter : compter le tour de la carte, $12 + 6 + 12 + 6 = 36$. Les gommettes recouvrent toute la carte, pas seulement le bord."
+      ],
+      "hint": "Combien de gommettes faut-il pour recouvrir toute la carte ?",
+      "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
     },
@@ -109906,6 +110791,74 @@
       "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »"
     },
     {
+      "id": "EX-P019-D-03",
+      "skill_id": "P019",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Sur le mur de la classe, on colle une carte de 6 m² et une affiche de 38 dm².\n\nQuelle aire couvrent-elles en tout, en dm² ?",
+      "image": null,
+      "answer": {
+        "value": 638,
+        "unit": "dm²",
+        "accepted": [
+          "638",
+          "six cent trente-huit",
+          "six-cent-trente-huit",
+          "638 dm²",
+          "638 dm2",
+          "638dm²"
+        ]
+      },
+      "solution_steps": [
+        "Les deux aires ne sont pas dans la même unité : on écrit d'abord la carte en dm².",
+        "1 m² = 100 dm², donc 6 m², c'est $6 \\times 100 = 600$ dm².",
+        "En tout : $600 + 38 = 638$. La carte et l'affiche couvrent **638 dm²**.",
+        "Erreur à éviter : calculer $6 + 38 = 44$ sans convertir, ou écrire 6 m² = 60 dm² avec le rapport 10 des longueurs."
+      ],
+      "hint": "Écris d'abord l'aire de la carte en dm².",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »"
+    },
+    {
+      "id": "EX-P019-D-04",
+      "skill_id": "P019",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Un tapis a une aire de 9 m². Une nappe a une aire de 870 dm².\n\nLequel des deux prend le plus de place ?",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Pour comparer, on écrit les deux aires dans la même unité : 1 m² vaut 100 dm².",
+        "9 m², c'est $9 \\times 100 = 900$ dm².",
+        "900 dm² est plus grand que 870 dm² : **le tapis** prend le plus de place.",
+        "Avec le rapport 10 des longueurs, on trouverait 9 m² = 90 dm², et la nappe paraîtrait plus grande : c'est faux, le rapport est 100 pour les aires."
+      ],
+      "hint": "Écris les deux aires dans la même unité.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La nappe",
+          "misconception": "L'élève compare les nombres sans regarder les unités : 870 est plus grand que 9. Or 9 m², c'est 900 dm²."
+        },
+        {
+          "key": "b",
+          "text": "Le tapis",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "On ne peut pas les comparer : les unités sont différentes.",
+          "misconception": "L'élève croit que deux aires écrites dans deux unités ne se comparent pas. On peut les écrire dans la même unité : 9 m² = 900 dm²."
+        }
+      ]
+    },
+    {
       "id": "EX-P019-E-01",
       "skill_id": "P019",
       "level": "entrainement",
@@ -109952,6 +110905,87 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-P019-E-03",
+      "skill_id": "P019",
+      "level": "entrainement",
+      "type": "ordre",
+      "statement": "Range ces aires de la plus petite à la plus grande.",
+      "image": null,
+      "answer": {
+        "value": "d,b,a,c"
+      },
+      "solution_steps": [
+        "On écrit toutes les aires en dm². 1 m² = 100 dm², donc 5 m² = 500 dm².",
+        "1 dm² = 100 cm² : 52 000 cm², ce sont 520 paquets de 100 cm², soit 520 dm².",
+        "On range : 6 dm², puis 480 dm², puis 500 dm², puis 520 dm².",
+        "L'ordre est : 6 dm², 480 dm², 5 m², 52 000 cm². Ranger les nombres sans les unités donnerait 5, 6, 480, 52 000 : c'est faux."
+      ],
+      "hint": "Écris d'abord chaque aire en dm².",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "5 m²",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "480 dm²",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "52 000 cm²",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "6 dm²",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "id": "EX-P019-E-04",
+      "skill_id": "P019",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Ysée écrit : « 70 000 cm² = 700 m². » C'est faux.\n\nQuelle erreur a-t-elle faite ?",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "1 m² = 100 dm², et 1 dm² = 100 cm² : 1 m² contient 100 fois 100 cm², $100 \\times 100 = 10\\,000$ cm².",
+        "Ysée a trouvé 700 : elle a pris 70 000 cm² pour 700 paquets de 100 cm², comme s'il y avait 100 cm² dans 1 m² (il y a bien 100 cm dans 1 m, mais c'est une longueur).",
+        "Le bon calcul : 70 000 cm², ce sont 700 paquets de 100 cm², soit 700 dm² ; 700 dm², ce sont 7 paquets de 100 dm², soit **7 m²**.",
+        "Son erreur : elle a compté **100 cm² dans 1 m², au lieu de 10 000 cm²**. Diviser était juste."
+      ],
+      "hint": "Combien de cm² y a-t-il dans 1 dm² ? Et combien de dm² dans 1 m² ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle a divisé par 100 au lieu de multiplier par 100.",
+          "misconception": "L'élève croit qu'on multiplie toujours pour convertir. Or 1 m² est bien plus grand que 1 cm² : il faut diviser."
+        },
+        {
+          "key": "b",
+          "text": "Elle a compté 100 cm² dans 1 m², au lieu de 10 000 cm².",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Elle a compté 1 000 cm² dans 1 m², au lieu de 10 000 cm².",
+          "misconception": "L'élève choisit sans refaire le calcul : avec 1 000 cm² dans 1 m², Ysée aurait trouvé 70 m², pas 700 m²."
+        }
+      ]
     },
     {
       "id": "EX-P019-M-01",
@@ -110019,6 +111053,73 @@
       "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »"
     },
     {
+      "id": "EX-P019-M-03",
+      "skill_id": "P019",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Une bâche rectangulaire mesure 30 dm de long et 20 dm de large.\n\nQuelle est son aire, en m² ?",
+      "image": null,
+      "answer": {
+        "value": 6,
+        "unit": "m²",
+        "accepted": [
+          "6",
+          "six",
+          "6 m²",
+          "6 m2",
+          "6m²"
+        ]
+      },
+      "solution_steps": [
+        "On recouvre la bâche de carrés de 1 dm de côté : 20 rangées de 30 carrés, $20 \\times 30 = 600$. Son aire est 600 dm².",
+        "1 m² = 100 dm² : 600 dm², ce sont 6 paquets de 100 dm².",
+        "La bâche a une aire de **6 m²**.",
+        "Autre chemin : 30 dm = 3 m et 20 dm = 2 m ; 2 rangées de 3 carrés de 1 m de côté, $2 \\times 3 = 6$. Erreur à éviter : 60 m², avec le rapport 10 des longueurs."
+      ],
+      "hint": "Calcule d'abord l'aire en dm².",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »"
+    },
+    {
+      "id": "EX-P019-M-04",
+      "skill_id": "P019",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Pour la fête de l'école, Erwan peint une banderole de 2 m². Flore peint 5 affiches de 45 dm² chacune. Diane peint un décor de 21 000 cm².\n\nQui a peint la plus grande surface ?",
+      "image": null,
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On écrit les trois aires en dm². Erwan : 1 m² = 100 dm², donc 2 m² = 200 dm².",
+        "Flore : 5 affiches de 45 dm², $5 \\times 45 = 225$. Elle a peint 225 dm².",
+        "Diane : 21 000 cm², ce sont 210 paquets de 100 cm², donc 210 dm².",
+        "225 dm² est plus que 210 dm², qui est plus que 200 dm² : c'est **Flore** qui a peint la plus grande surface."
+      ],
+      "hint": "Écris les trois aires dans la même unité.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Flore",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Diane",
+          "misconception": "L'élève compare les nombres sans regarder les unités : 21 000 est le plus grand nombre. Or 21 000 cm², c'est 210 dm²."
+        },
+        {
+          "key": "c",
+          "text": "Erwan",
+          "misconception": "L'élève croit qu'une aire en m² est toujours la plus grande, car le m² est la plus grande des trois unités. Or 2 m² = 200 dm², moins que 225 dm²."
+        }
+      ]
+    },
+    {
       "id": "EX-P020-D-01",
       "skill_id": "P020",
       "level": "decouverte",
@@ -110083,6 +111184,66 @@
       "programme_ref": "Cycle 3, CM2 : comparer et mesurer des durées écoulées entre deux instants affichés sur une horloge (instants et durées sont exprimés en heure, minute et seconde)."
     },
     {
+      "id": "EX-P020-D-03",
+      "skill_id": "P020",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "Héléna enregistre deux messages pour sa grand-mère. Le premier dure 1 min 47 s, le second 1 min 36 s.\n\nCombien de temps durent les deux messages ensemble ? Réponds en minutes et secondes.",
+      "image": null,
+      "answer": {
+        "value": "3 min 23 s",
+        "accepted": [
+          "3 min 23",
+          "3 min 23 secondes",
+          "3 minutes 23 secondes",
+          "3 minutes et 23 secondes",
+          "3 min et 23 s",
+          "3min23s",
+          "3 min 23s"
+        ]
+      },
+      "solution_steps": [
+        "On ajoute les minutes : 1 min + 1 min = 2 min.",
+        "On ajoute les secondes : $47 + 36 = 83$ secondes.",
+        "83 s, c'est plus d'une minute : $83 = 60 + 23$, donc 83 s = 1 min 23 s.",
+        "En tout : 2 min + 1 min 23 s = **3 min 23 s**. Erreur à éviter : laisser 2 min 83 s ; il n'y a jamais 60 secondes ou plus dans la partie « secondes »."
+      ],
+      "hint": "Ajoute les minutes d'un côté, les secondes de l'autre. Les secondes font-elles plus d'une minute ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2 : résoudre des problèmes à une ou plusieurs étapes impliquant des durées."
+    },
+    {
+      "id": "EX-P020-D-04",
+      "skill_id": "P020",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "Un tour de manège dure 1 min 45 s. Ismaël fait 3 tours de suite, sans descendre.\n\nCombien de temps reste-t-il sur le manège ? Réponds en minutes et secondes.",
+      "image": null,
+      "answer": {
+        "value": "5 min 15 s",
+        "accepted": [
+          "5 min 15",
+          "5 min 15 secondes",
+          "5 minutes 15 secondes",
+          "5 minutes et 15 secondes",
+          "5 min et 15 s",
+          "5min15s",
+          "5 min 15s"
+        ]
+      },
+      "solution_steps": [
+        "3 tours de 1 min 45 s : on multiplie les minutes et les secondes par 3.",
+        "Minutes : $3 \\times 1 = 3$. Secondes : $3 \\times 45 = 135$.",
+        "135 s, c'est plus de 2 minutes : $2 \\times 60 = 120$ et $135 - 120 = 15$. Donc 135 s = 2 min 15 s.",
+        "En tout : 3 min + 2 min 15 s = **5 min 15 s**. Erreur à éviter : 4 min 35 s, en lisant 135 s comme 1 min 35 s."
+      ],
+      "hint": "Calcule d'abord les secondes des trois tours. Combien de minutes entières y a-t-il dedans ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2 : résoudre des problèmes à une ou plusieurs étapes impliquant des durées."
+    },
+    {
       "id": "EX-P020-E-01",
       "skill_id": "P020",
       "level": "entrainement",
@@ -110139,6 +111300,79 @@
       "programme_ref": "Cycle 3, CM2 : la compréhension du système sexagésimal (base soixante) utilisé pour les unités de durée s'étend avec l'introduction des secondes."
     },
     {
+      "id": "EX-P020-E-03",
+      "skill_id": "P020",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Un dessin animé de 7 min 20 s est formé de 4 épisodes qui ont tous la même durée.\n\nCombien dure un épisode ? Réponds en minutes et secondes.",
+      "image": null,
+      "answer": {
+        "value": "1 min 50 s",
+        "accepted": [
+          "1 min 50",
+          "1 min 50 secondes",
+          "1 minutes 50 secondes",
+          "1 minutes et 50 secondes",
+          "1 min et 50 s",
+          "1min50s",
+          "1 min 50s"
+        ]
+      },
+      "solution_steps": [
+        "On écrit la durée en secondes : 7 min, c'est $7 \\times 60 = 420$ s, et $420 + 20 = 440$ s.",
+        "On partage en 4 : $440 \\div 4 = 110$, car $4 \\times 110 = 440$. Un épisode dure 110 s.",
+        "110 s, c'est 60 s et 50 s : un épisode dure **1 min 50 s**.",
+        "Erreur à éviter : partager les minutes et les secondes à part. 7 min en 4 donne 1 min, et 20 s en 4 donne 5 s : on oublierait les 3 minutes qui restent."
+      ],
+      "hint": "Écris d'abord la durée du dessin animé en secondes.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2 : résoudre des problèmes à une ou plusieurs étapes impliquant des durées ; renforcer l'aptitude à effectuer des calculs avec les unités heure, minute et seconde."
+    },
+    {
+      "id": "EX-P020-E-04",
+      "skill_id": "P020",
+      "level": "entrainement",
+      "type": "ordre",
+      "statement": "Range ces durées de la plus courte à la plus longue.",
+      "image": null,
+      "answer": {
+        "value": "b,c,a,d"
+      },
+      "solution_steps": [
+        "On écrit tout en secondes. 2 min 5 s : $2 \\times 60 + 5 = 125$ s.",
+        "1 min 59 s : $60 + 59 = 119$ s.",
+        "On range : 118 s, puis 119 s, puis 125 s, puis 130 s.",
+        "L'ordre est : 118 s, 1 min 59 s, 2 min 5 s, 130 s. Erreur à éviter : coller les chiffres et lire 1 min 59 s comme 159 s : cette durée paraîtrait plus longue que 130 s."
+      ],
+      "hint": "Combien de secondes y a-t-il dans 2 min 5 s ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2 : comparer et mesurer des durées écoulées entre deux instants affichés sur une horloge (instants et durées sont exprimés en heure, minute et seconde).",
+      "choices": [
+        {
+          "key": "a",
+          "text": "2 min 5 s",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "118 s",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "1 min 59 s",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "130 s",
+          "misconception": null
+        }
+      ]
+    },
+    {
       "id": "EX-P020-M-01",
       "skill_id": "P020",
       "level": "maitrise",
@@ -110188,6 +111422,65 @@
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM2 : résoudre des problèmes à une ou plusieurs étapes impliquant des durées ; renforcer l'aptitude à effectuer des calculs avec les unités heure, minute et seconde."
+    },
+    {
+      "id": "EX-P020-M-03",
+      "skill_id": "P020",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Au concours de mots croisés de la classe, Pacôme commence à 14 h 52 min 40 s et finit à 15 h 08 min 15 s. Rosalie met 16 min 20 s.\n\nCombien de secondes Pacôme met-il de moins que Rosalie ?",
+      "image": null,
+      "answer": {
+        "value": 45,
+        "unit": "s",
+        "accepted": [
+          "45",
+          "quarante-cinq",
+          "45 s",
+          "45 secondes",
+          "45s"
+        ]
+      },
+      "solution_steps": [
+        "Durée de Pacôme : de 14 h 52 min 40 s à 14 h 53 min, 20 s ; de 14 h 53 min à 15 h, 7 min ; de 15 h à 15 h 08 min 15 s, 8 min 15 s.",
+        "En tout : 7 min + 8 min = 15 min, et 20 s + 15 s = 35 s. Pacôme met 15 min 35 s, soit $15 \\times 60 + 35 = 935$ s.",
+        "Rosalie met 16 min 20 s, soit $16 \\times 60 + 20 = 980$ s.",
+        "$980 - 935 = 45$ : Pacôme met **45 secondes** de moins que Rosalie."
+      ],
+      "hint": "Calcule d'abord la durée de Pacôme, en passant par 15 h.",
+      "estimated_duration_s": 180,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2 : résoudre des problèmes à une ou plusieurs étapes impliquant des durées ; renforcer l'aptitude à effectuer des calculs avec les unités heure, minute et seconde."
+    },
+    {
+      "id": "EX-P020-M-04",
+      "skill_id": "P020",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "À la récré, Gaëlle fait 5 séries de corde à sauter de même durée, avec 15 s de repos entre deux séries. Du début à la fin, il s'écoule 6 min 50 s.\n\nCombien dure une série ? Réponds en minutes et secondes.",
+      "image": null,
+      "answer": {
+        "value": "1 min 10 s",
+        "accepted": [
+          "1 min 10",
+          "1 min 10 secondes",
+          "1 minutes 10 secondes",
+          "1 minutes et 10 secondes",
+          "1 min et 10 s",
+          "1min10s",
+          "1 min 10s"
+        ]
+      },
+      "solution_steps": [
+        "Entre 5 séries, il y a 4 repos, pas 5 : $4 \\times 15 = 60$ s, soit 1 min.",
+        "Sans les repos, il reste 6 min 50 s − 1 min = 5 min 50 s pour les 5 séries, soit $5 \\times 60 + 50 = 350$ s.",
+        "On partage en 5 : $350 \\div 5 = 70$, car $5 \\times 70 = 350$. Une série dure 70 s.",
+        "70 s, c'est 60 s et 10 s : une série dure **1 min 10 s**. Erreur à éviter : compter 5 repos, on trouverait 67 s."
+      ],
+      "hint": "Combien de repos y a-t-il entre 5 séries ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM2 : résoudre des problèmes à une ou plusieurs étapes impliquant des durées."
     },
     {
       "id": "EX-P021-D-01",

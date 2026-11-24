@@ -58,6 +58,65 @@
     "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8."
   },
   {
+    "id": "EX-B016-D-03",
+    "skill_id": "B016",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sans poser d'opération, quel calcul donne le plus grand résultat ?",
+    "image": null,
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "$228 \\div 4$ : deux moitiés. 228 donne 114 (100 et 14), puis 114 donne 57 (50 et 7).",
+      "$448 \\div 8$ : trois moitiés. 448 donne 224 (200 et 24), 224 donne 112 (100 et 12), 112 donne 56 (50 et 6).",
+      "57 est plus grand que 56 : c'est **$228 \\div 4$** qui donne le plus grand résultat.",
+      "Erreur à éviter : choisir $448 \\div 8$ parce que 448 est le plus grand nombre, ou s'arrêter à 112 après deux moitiés."
+    ],
+    "hint": "Calcule chaque résultat en prenant des moitiés.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$228 \\div 4$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$448 \\div 8$",
+        "misconception": "L'élève choisit le plus grand nombre, ou s'arrête après deux moitiés (448, 224, 112) : il divise par 4 au lieu de 8. La troisième moitié donne 56, moins que 57."
+      },
+      {
+        "key": "c",
+        "text": "Les deux donnent le même résultat",
+        "misconception": "L'élève compare sans calculer : 8 est le double de 4, et 448 lui semble le double de 228. Or $228 \\div 4 = 57$ et $448 \\div 8 = 56$ : il faut calculer."
+      }
+    ]
+  },
+  {
+    "id": "EX-B016-D-04",
+    "skill_id": "B016",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Félicien sait que $144 \\div 8 = 18$.\n\nIl en déduit que $144 \\div 4 = 36$.\n\nFélicien a-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Diviser par 8, c'est prendre trois moitiés de suite ; diviser par 4, c'est en prendre deux.",
+      "Diviser par 4 : 144, puis 72, puis 36. Donc $144 \\div 4 = 36$.",
+      "Diviser par 8 prend une moitié de plus : la moitié de 36 est bien 18. Les deux résultats vont ensemble.",
+      "Félicien a **raison**. Erreur à éviter : croire que diviser par 4 donne moins que diviser par 8, et répondre 9 ; une part sur 4 réunit deux parts sur 8."
+    ],
+    "hint": "Combien de moitiés faut-il pour diviser par 4 ? Et pour diviser par 8 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8."
+  },
+  {
     "id": "EX-B016-E-01",
     "skill_id": "B016",
     "level": "entrainement",
@@ -98,6 +157,88 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8.",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-B016-E-03",
+    "skill_id": "B016",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quel calcul donne le même résultat que $176 \\div 8$ ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Diviser par 8, c'est prendre la moitié, puis la moitié du résultat, puis la moitié de ce résultat. La première moitié de 176 est 88.",
+      "Il reste deux moitiés à prendre sur 88 : c'est diviser 88 par 4.",
+      "On vérifie : 176, 88, 44, 22, et 88, 44, 22. Les deux calculs donnent 22 : $176 \\div 8 = 88 \\div 4 = 22$.",
+      "Le calcul qui donne le même résultat est **$88 \\div 4$**."
+    ],
+    "hint": "Prends la moitié de 176. Combien de moitiés reste-t-il à prendre ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$88 \\div 8$",
+        "misconception": "L'élève prend la moitié de 176 mais garde le diviseur 8 : cela fait une moitié de trop, $88 \\div 8 = 11$."
+      },
+      {
+        "key": "b",
+        "text": "$88 \\div 4$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$176 \\div 4$",
+        "misconception": "L'élève prend une moitié de moins : $176 \\div 4 = 44$, le double du bon résultat."
+      },
+      {
+        "key": "d",
+        "text": "$88 \\div 2$",
+        "misconception": "L'élève ne prend qu'une moitié après 88 : $88 \\div 2 = 44$. Or il reste deux moitiés à prendre, pas une."
+      }
+    ]
+  },
+  {
+    "id": "EX-B016-E-04",
+    "skill_id": "B016",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Sans poser d'opération, quel calcul donne le plus grand résultat ?",
+    "image": null,
+    "solution_steps": [
+      "$134 \\div 2$ : une seule moitié. La moitié de 120 est 60, celle de 14 est 7 : $60 + 7 = 67$.",
+      "$520 \\div 8$ : trois moitiés. 520 donne 260 (250 et 10), 260 donne 130, 130 donne 65 (60 et 5).",
+      "$272 \\div 4$ : deux moitiés. 272 donne 136 (100 et 36), 136 donne 68 (50 et 18).",
+      "68 est plus grand que 67, qui est plus grand que 65 : c'est **$272 \\div 4$** qui donne le plus grand résultat.",
+      "Erreur à éviter : choisir $520 \\div 8$ parce que 520 est le plus grand nombre, ou s'arrêter à 130 après deux moitiés."
+    ],
+    "hint": "Calcule chaque résultat en prenant des moitiés. Combien de moitiés pour diviser par 4 ? Et par 8 ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$134 \\div 2$",
+        "misconception": "L'élève croit qu'une seule moitié laisse toujours le plus grand résultat, ou se trompe dans la moitié de 272 (32 au lieu de 36 pour la moitié de 72). Or $134 \\div 2 = 67$ et $272 \\div 4 = 68$."
+      },
+      {
+        "key": "b",
+        "text": "$520 \\div 8$",
+        "misconception": "L'élève choisit le plus grand nombre, ou s'arrête après deux moitiés (520, 260, 130) : il divise par 4 au lieu de 8. La troisième moitié donne 65."
+      },
+      {
+        "key": "c",
+        "text": "$272 \\div 4$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    }
   },
   {
     "id": "EX-B016-M-01",
@@ -162,5 +303,81 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8.",
     "methode": "variation"
+  },
+  {
+    "id": "EX-B016-M-03",
+    "skill_id": "B016",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Pour calculer $312 \\div 4$, Mahault écrit : 312, puis 106, puis 53. Elle a fait une seule erreur.\n\nOù est son erreur ?",
+    "image": null,
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La moitié de 312 : 300 donne 150, 12 donne 6. C'est 156, pas 106.",
+      "Mahault a pris 1 centaine pour la moitié de 3 centaines. Or 3 centaines, c'est 2 centaines et 10 dizaines : la moitié fait 1 centaine et 5 dizaines, 150.",
+      "La suite est juste : la moitié de 106 est bien 53. Mais elle part d'un nombre faux.",
+      "Le bon calcul : 312, puis 156, puis 78, donc $312 \\div 4 = 78$. L'erreur est **dans la moitié de 312**."
+    ],
+    "hint": "Refais chaque moitié en coupant le nombre en centaines, dizaines et unités.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Dans la moitié de 312",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Dans la moitié de 106",
+        "misconception": "L'élève refait la moitié de 106 : 100 donne 50, 6 donne 3, 53. Ce calcul est juste ; c'est 106 qui est faux."
+      },
+      {
+        "key": "c",
+        "text": "Elle devait prendre une moitié de plus",
+        "misconception": "L'élève croit qu'il faut trois moitiés pour diviser par 4. Deux suffisent, car $2 \\times 2 = 4$."
+      },
+      {
+        "key": "d",
+        "text": "Elle devait prendre une seule moitié",
+        "misconception": "L'élève confond diviser par 4 et diviser par 2 : une seule moitié divise seulement par 2."
+      }
+    ]
+  },
+  {
+    "id": "EX-B016-M-04",
+    "skill_id": "B016",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Lazare et sa sœur ont ramassé 274 marrons à eux deux. Ils en ont autant l'un que l'autre.\n\nCombien de marrons Lazare a-t-il ramassés ?",
+    "image": null,
+    "answer": {
+      "value": 137,
+      "unit": "marrons",
+      "accepted": [
+        "137",
+        "137 marrons",
+        "137 marron",
+        "cent trente-sept",
+        "cent trente-sept marrons",
+        "cent trente-sept marron",
+        "cent-trente-sept",
+        "cent-trente-sept marrons",
+        "cent-trente-sept marron"
+      ]
+    },
+    "solution_steps": [
+      "Les 274 marrons sont partagés en deux parts égales : on cherche la moitié de 274, $274 \\div 2$.",
+      "La moitié de 2 centaines est 1 centaine. 7 dizaines, c'est 6 dizaines et 10 unités : la moitié est 3 dizaines et 5 unités, soit 35. La moitié de 4 est 2.",
+      "1 centaine, 35 et 2 font 137. Lazare a ramassé **137 marrons**.",
+      "On vérifie : le double de 137 est 274. Erreur à éviter : prendre 3 dizaines pour la moitié de 7 dizaines, et trouver 132."
+    ],
+    "hint": "Ils en ont autant : en combien de parts égales partage-t-on les marrons ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2 : diviser un nombre entier par 4 ou par 8."
   }
 ]

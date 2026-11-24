@@ -64,6 +64,74 @@
     "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »"
   },
   {
+    "id": "EX-P019-D-03",
+    "skill_id": "P019",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Sur le mur de la classe, on colle une carte de 6 m² et une affiche de 38 dm².\n\nQuelle aire couvrent-elles en tout, en dm² ?",
+    "image": null,
+    "answer": {
+      "value": 638,
+      "unit": "dm²",
+      "accepted": [
+        "638",
+        "six cent trente-huit",
+        "six-cent-trente-huit",
+        "638 dm²",
+        "638 dm2",
+        "638dm²"
+      ]
+    },
+    "solution_steps": [
+      "Les deux aires ne sont pas dans la même unité : on écrit d'abord la carte en dm².",
+      "1 m² = 100 dm², donc 6 m², c'est $6 \\times 100 = 600$ dm².",
+      "En tout : $600 + 38 = 638$. La carte et l'affiche couvrent **638 dm²**.",
+      "Erreur à éviter : calculer $6 + 38 = 44$ sans convertir, ou écrire 6 m² = 60 dm² avec le rapport 10 des longueurs."
+    ],
+    "hint": "Écris d'abord l'aire de la carte en dm².",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »"
+  },
+  {
+    "id": "EX-P019-D-04",
+    "skill_id": "P019",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Un tapis a une aire de 9 m². Une nappe a une aire de 870 dm².\n\nLequel des deux prend le plus de place ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Pour comparer, on écrit les deux aires dans la même unité : 1 m² vaut 100 dm².",
+      "9 m², c'est $9 \\times 100 = 900$ dm².",
+      "900 dm² est plus grand que 870 dm² : **le tapis** prend le plus de place.",
+      "Avec le rapport 10 des longueurs, on trouverait 9 m² = 90 dm², et la nappe paraîtrait plus grande : c'est faux, le rapport est 100 pour les aires."
+    ],
+    "hint": "Écris les deux aires dans la même unité.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "La nappe",
+        "misconception": "L'élève compare les nombres sans regarder les unités : 870 est plus grand que 9. Or 9 m², c'est 900 dm²."
+      },
+      {
+        "key": "b",
+        "text": "Le tapis",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "On ne peut pas les comparer : les unités sont différentes.",
+        "misconception": "L'élève croit que deux aires écrites dans deux unités ne se comparent pas. On peut les écrire dans la même unité : 9 m² = 900 dm²."
+      }
+    ]
+  },
+  {
     "id": "EX-P019-E-01",
     "skill_id": "P019",
     "level": "entrainement",
@@ -110,6 +178,87 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-P019-E-03",
+    "skill_id": "P019",
+    "level": "entrainement",
+    "type": "ordre",
+    "statement": "Range ces aires de la plus petite à la plus grande.",
+    "image": null,
+    "answer": {
+      "value": "d,b,a,c"
+    },
+    "solution_steps": [
+      "On écrit toutes les aires en dm². 1 m² = 100 dm², donc 5 m² = 500 dm².",
+      "1 dm² = 100 cm² : 52 000 cm², ce sont 520 paquets de 100 cm², soit 520 dm².",
+      "On range : 6 dm², puis 480 dm², puis 500 dm², puis 520 dm².",
+      "L'ordre est : 6 dm², 480 dm², 5 m², 52 000 cm². Ranger les nombres sans les unités donnerait 5, 6, 480, 52 000 : c'est faux."
+    ],
+    "hint": "Écris d'abord chaque aire en dm².",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "5 m²",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "480 dm²",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "52 000 cm²",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "6 dm²",
+        "misconception": null
+      }
+    ]
+  },
+  {
+    "id": "EX-P019-E-04",
+    "skill_id": "P019",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Ysée écrit : « 70 000 cm² = 700 m². » C'est faux.\n\nQuelle erreur a-t-elle faite ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "1 m² = 100 dm², et 1 dm² = 100 cm² : 1 m² contient 100 fois 100 cm², $100 \\times 100 = 10\\,000$ cm².",
+      "Ysée a trouvé 700 : elle a pris 70 000 cm² pour 700 paquets de 100 cm², comme s'il y avait 100 cm² dans 1 m² (il y a bien 100 cm dans 1 m, mais c'est une longueur).",
+      "Le bon calcul : 70 000 cm², ce sont 700 paquets de 100 cm², soit 700 dm² ; 700 dm², ce sont 7 paquets de 100 dm², soit **7 m²**.",
+      "Son erreur : elle a compté **100 cm² dans 1 m², au lieu de 10 000 cm²**. Diviser était juste."
+    ],
+    "hint": "Combien de cm² y a-t-il dans 1 dm² ? Et combien de dm² dans 1 m² ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle a divisé par 100 au lieu de multiplier par 100.",
+        "misconception": "L'élève croit qu'on multiplie toujours pour convertir. Or 1 m² est bien plus grand que 1 cm² : il faut diviser."
+      },
+      {
+        "key": "b",
+        "text": "Elle a compté 100 cm² dans 1 m², au lieu de 10 000 cm².",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Elle a compté 1 000 cm² dans 1 m², au lieu de 10 000 cm².",
+        "misconception": "L'élève choisit sans refaire le calcul : avec 1 000 cm² dans 1 m², Ysée aurait trouvé 70 m², pas 700 m²."
+      }
+    ]
   },
   {
     "id": "EX-P019-M-01",
@@ -175,5 +324,72 @@
     "estimated_duration_s": 100,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »"
+  },
+  {
+    "id": "EX-P019-M-03",
+    "skill_id": "P019",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une bâche rectangulaire mesure 30 dm de long et 20 dm de large.\n\nQuelle est son aire, en m² ?",
+    "image": null,
+    "answer": {
+      "value": 6,
+      "unit": "m²",
+      "accepted": [
+        "6",
+        "six",
+        "6 m²",
+        "6 m2",
+        "6m²"
+      ]
+    },
+    "solution_steps": [
+      "On recouvre la bâche de carrés de 1 dm de côté : 20 rangées de 30 carrés, $20 \\times 30 = 600$. Son aire est 600 dm².",
+      "1 m² = 100 dm² : 600 dm², ce sont 6 paquets de 100 dm².",
+      "La bâche a une aire de **6 m²**.",
+      "Autre chemin : 30 dm = 3 m et 20 dm = 2 m ; 2 rangées de 3 carrés de 1 m de côté, $2 \\times 3 = 6$. Erreur à éviter : 60 m², avec le rapport 10 des longueurs."
+    ],
+    "hint": "Calcule d'abord l'aire en dm².",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »"
+  },
+  {
+    "id": "EX-P019-M-04",
+    "skill_id": "P019",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Pour la fête de l'école, Erwan peint une banderole de 2 m². Flore peint 5 affiches de 45 dm² chacune. Diane peint un décor de 21 000 cm².\n\nQui a peint la plus grande surface ?",
+    "image": null,
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On écrit les trois aires en dm². Erwan : 1 m² = 100 dm², donc 2 m² = 200 dm².",
+      "Flore : 5 affiches de 45 dm², $5 \\times 45 = 225$. Elle a peint 225 dm².",
+      "Diane : 21 000 cm², ce sont 210 paquets de 100 cm², donc 210 dm².",
+      "225 dm² est plus que 210 dm², qui est plus que 200 dm² : c'est **Flore** qui a peint la plus grande surface."
+    ],
+    "hint": "Écris les trois aires dans la même unité.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les aires : « Convertir des aires entre différentes unités »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Flore",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Diane",
+        "misconception": "L'élève compare les nombres sans regarder les unités : 21 000 est le plus grand nombre. Or 21 000 cm², c'est 210 dm²."
+      },
+      {
+        "key": "c",
+        "text": "Erwan",
+        "misconception": "L'élève croit qu'une aire en m² est toujours la plus grande, car le m² est la plus grande des trois unités. Or 2 m² = 200 dm², moins que 225 dm²."
+      }
+    ]
   }
 ]

@@ -65,6 +65,78 @@
     "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
   },
   {
+    "id": "EX-P018-D-03",
+    "skill_id": "P018",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un marque-page rectangulaire a une aire de 70 cm². Il mesure 5 cm de large.\n\nQuelle est sa longueur, en cm ?",
+    "image": null,
+    "answer": {
+      "value": 14,
+      "unit": "cm",
+      "accepted": [
+        "14",
+        "quatorze",
+        "14 cm",
+        "14cm",
+        "14 centimètres"
+      ]
+    },
+    "solution_steps": [
+      "L'aire, c'est le nombre de carrés de 1 cm de côté qui recouvrent le marque-page : il y en a 70.",
+      "La largeur de 5 cm donne 5 rangées identiques, qui suivent la longueur. Les 70 carrés sont répartis dans ces 5 rangées.",
+      "On cherche le nombre qui, multiplié par 5, donne 70 : $5 \\times 14 = 70$. Chaque rangée compte 14 carrés : la longueur est **14 cm**.",
+      "Vérification : 5 rangées de 14 carrés, $5 \\times 14 = 70$. Erreur à éviter : calculer $70 - 5 = 65$ ; on ne retire pas une longueur d'une aire."
+    ],
+    "hint": "Combien de rangées de carrés de 1 cm la largeur donne-t-elle ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
+  },
+  {
+    "id": "EX-P018-D-04",
+    "skill_id": "P018",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Un rectangle de 5 cm sur 3 cm est recouvert de carrés de 1 cm de côté. Ulysse l'allonge de 2 cm : il mesure alors 7 cm sur 3 cm.\n\nDe combien son aire augmente-t-elle ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Avant : 3 rangées de 5 carrés, $3 \\times 5 = 15$. L'aire est 15 cm².",
+      "Après : 3 rangées de 7 carrés, $3 \\times 7 = 21$. L'aire est 21 cm².",
+      "L'aire augmente de $21 - 15 = 6$ : ce sont 2 colonnes de 3 carrés, $2 \\times 3 = 6$.",
+      "L'aire augmente de **6 cm²**. Le tour, lui, augmente de 4 cm : aire et périmètre ne changent pas de la même façon."
+    ],
+    "hint": "Combien de carrés compte une colonne de 1 cm de large, le long de la largeur ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "2 cm²",
+        "misconception": "L'élève croit que l'aire augmente d'autant que la longueur. Or chaque centimètre de plus ajoute une colonne de 3 carrés."
+      },
+      {
+        "key": "b",
+        "text": "10 cm²",
+        "misconception": "L'élève allonge le rectangle dans l'autre sens : 2 rangées de 5 carrés. Or le rectangle garde 3 cm de large, on ajoute 2 colonnes de 3 carrés."
+      },
+      {
+        "key": "c",
+        "text": "6 cm²",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "4 cm²",
+        "misconception": "L'élève calcule de combien le tour augmente : 2 cm en haut et 2 cm en bas, 2 + 2 = 4. C'est le périmètre qui augmente de 4 cm, pas l'aire."
+      }
+    ]
+  },
+  {
     "id": "EX-P018-E-01",
     "skill_id": "P018",
     "level": "entrainement",
@@ -111,6 +183,57 @@
     ],
     "hint": "Combien de rangées de carrés de 1 cm ? Combien de carrés dans chaque rangée ?",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
+  },
+  {
+    "id": "EX-P018-E-03",
+    "skill_id": "P018",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une frise rectangulaire de 6 cm de large a une aire de 438 cm².\n\nQuelle est la longueur de la frise, en cm ?",
+    "image": null,
+    "answer": {
+      "value": 73,
+      "unit": "cm",
+      "accepted": [
+        "73",
+        "soixante-treize",
+        "73 cm",
+        "73cm",
+        "73 centimètres"
+      ]
+    },
+    "solution_steps": [
+      "La frise est recouverte de 438 carrés de 1 cm de côté. Sa largeur de 6 cm donne 6 rangées identiques, qui suivent la longueur.",
+      "Le nombre de carrés d'une rangée est le nombre qui, multiplié par 6, donne 438 : on pose la division de 438 par 6.",
+      "43 dizaines en 6 : 7 dizaines, car $6 \\times 7 = 42$, il reste 1 dizaine. 1 dizaine et 8 unités font 18 : $6 \\times 3 = 18$, il reste 0. Le quotient est 73.",
+      "Chaque rangée compte 73 carrés : la frise mesure **73 cm** de long. Vérification : $6 \\times 73 = 438$.",
+      "Erreur à éviter : retirer les deux largeurs de 6 cm comme pour un tour, $438 - 12 = 426$ ; une aire n'est pas un tour."
+    ],
+    "hint": "Combien de rangées de carrés de 1 cm la largeur donne-t-elle ? Combien de carrés dans chacune ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
+  },
+  {
+    "id": "EX-P018-E-04",
+    "skill_id": "P018",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Un rectangle mesure 13 cm sur 3 cm. Joachim double sa longueur, sans changer sa largeur.\n\nIl affirme : « L'aire du nouveau rectangle est le double de l'ancienne. » Joachim a-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Avant : 3 rangées de 13 carrés de 1 cm de côté, $3 \\times 13 = 39$. L'aire est 39 cm².",
+      "Après : la longueur passe à 26 cm, car $13 + 13 = 26$. Il y a 3 rangées de 26 carrés : $3 \\times 26 = 78$. L'aire est 78 cm².",
+      "$39 + 39 = 78$ : la nouvelle aire est bien le double de l'ancienne. Chaque rangée a le double de carrés, et le nombre de rangées ne change pas.",
+      "Joachim a **raison**. Si l'on doublait la largeur en plus de la longueur, il y aurait le double de rangées, et l'aire serait multipliée par 4."
+    ],
+    "hint": "Compte les carrés avant et après : combien de rangées, et combien de carrés dans chaque rangée ?",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
   },
@@ -174,6 +297,80 @@
     ],
     "hint": "Combien de carrés dans une rangée ? Cherche dans la table de 7.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
+  },
+  {
+    "id": "EX-P018-M-03",
+    "skill_id": "P018",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Amaury forme un rectangle plein avec 54 carrés de 1 cm de côté, en rangées identiques. Le tour de son rectangle mesure 30 cm.\n\nQuelles sont ses dimensions ?",
+    "image": null,
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le rectangle doit remplir deux conditions : 54 carrés de 1 cm de côté, et un tour de 30 cm. On essaie chaque proposition.",
+      "18 cm sur 3 cm : 3 rangées de 18 carrés, $3 \\times 18 = 54$, mais le tour mesure $18 + 3 + 18 + 3 = 42$ cm. Le tour ne convient pas.",
+      "10 cm sur 5 cm et 12 cm sur 3 cm ont bien un tour de 30 cm, mais $5 \\times 10 = 50$ et $3 \\times 12 = 36$ : il manque des carrés.",
+      "9 cm sur 6 cm : 6 rangées de 9 carrés, $6 \\times 9 = 54$, et un tour de $9 + 6 + 9 + 6 = 30$ cm. Les deux conditions sont remplies.",
+      "Ses dimensions sont **9 cm sur 6 cm**. Un même nombre de carrés peut former des rectangles de tours différents : il faut vérifier les deux conditions."
+    ],
+    "hint": "Pour chaque proposition, compte les carrés et calcule le tour : les deux doivent convenir.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les aires : « Comparer les aires de différentes figures planes »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "18 cm sur 3 cm",
+        "misconception": "L'élève vérifie seulement l'aire : 3 rangées de 18 carrés font bien 54 carrés, mais le tour mesure 18 + 3 + 18 + 3 = 42 cm, pas 30 cm."
+      },
+      {
+        "key": "b",
+        "text": "10 cm sur 5 cm",
+        "misconception": "L'élève vérifie seulement le tour : 10 + 5 + 10 + 5 = 30, mais 5 rangées de 10 carrés font 50 carrés, pas 54."
+      },
+      {
+        "key": "c",
+        "text": "12 cm sur 3 cm",
+        "misconception": "L'élève vérifie seulement le tour : 12 + 3 + 12 + 3 = 30, mais 3 rangées de 12 carrés font 36 carrés, pas 54."
+      },
+      {
+        "key": "d",
+        "text": "9 cm sur 6 cm",
+        "misconception": null
+      }
+    ]
+  },
+  {
+    "id": "EX-P018-M-04",
+    "skill_id": "P018",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour la fête, Aglaé recouvre une carte de 12 cm sur 6 cm de gommettes carrées de 1 cm de côté, sans trou ni chevauchement. Elle en a déjà collé 37.\n\nCombien lui en faut-il de plus ?",
+    "image": null,
+    "answer": {
+      "value": 35,
+      "unit": "gommettes",
+      "accepted": [
+        "35",
+        "35 gommettes",
+        "35 gommette",
+        "trente-cinq",
+        "trente-cinq gommettes",
+        "trente-cinq gommette"
+      ]
+    },
+    "solution_steps": [
+      "La carte est recouverte de carrés de 1 cm de côté : 6 rangées de 12 gommettes, $6 \\times 12 = 72$.",
+      "Il faut 72 gommettes en tout. Aglaé en a déjà collé 37 : $72 - 37 = 35$.",
+      "Il lui faut **35 gommettes** de plus.",
+      "Erreur à éviter : compter le tour de la carte, $12 + 6 + 12 + 6 = 36$. Les gommettes recouvrent toute la carte, pas seulement le bord."
+    ],
+    "hint": "Combien de gommettes faut-il pour recouvrir toute la carte ?",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, Les aires : « Déterminer l'aire d'un carré ou d'un rectangle »"
   }

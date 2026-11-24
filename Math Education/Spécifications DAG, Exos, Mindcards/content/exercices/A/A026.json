@@ -65,6 +65,65 @@
     "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner tous les diviseurs d'un nombre entier inferieur ou egal a 30."
   },
   {
+    "id": "EX-A026-D-03",
+    "skill_id": "A026",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Valentine cherche tous les diviseurs de 9 par paires.\n\nQuelle liste est la bonne ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "$1 \\times 9 = 9$ donne deux diviseurs : 1 et 9.",
+      "2 ne convient pas, car 9 est impair. $3 \\times 3 = 9$ donne 3, que l'on écrit une seule fois.",
+      "Après 3, on retrouverait les paires déjà écrites : on s'arrête.",
+      "La bonne liste est **1, 3, 9**. Erreur à éviter : écrire 3 deux fois, ou l'oublier parce que la paire $3 \\times 3$ a deux nombres pareils."
+    ],
+    "hint": "Écris les paires de nombres dont le produit fait 9.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner tous les diviseurs d'un nombre entier inferieur ou egal a 30.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "1, 9",
+        "misconception": "L'élève oublie 3 : la paire $3 \\times 3 = 9$ donne aussi un diviseur, même si ses deux nombres sont pareils."
+      },
+      {
+        "key": "b",
+        "text": "1, 3, 3, 9",
+        "misconception": "L'élève écrit 3 deux fois, une fois pour chaque 3 de $3 \\times 3$. Dans la liste des diviseurs, chaque nombre ne figure qu'une fois."
+      },
+      {
+        "key": "c",
+        "text": "1, 3, 9",
+        "misconception": null
+      }
+    ]
+  },
+  {
+    "id": "EX-A026-D-04",
+    "skill_id": "A026",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Dorian affirme : « 15 n'a que deux diviseurs, 1 et 15, car c'est un nombre impair. »\n\nDorian a-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "15 est impair : 2 ne fait pas partie de ses diviseurs. Mais un nombre impair peut avoir d'autres diviseurs que 1 et 15.",
+      "$3 \\times 5 = 15$ : 3 et 5 sont des diviseurs de 15.",
+      "Les diviseurs de 15 sont 1, 3, 5 et 15. Dorian a **tort**.",
+      "Pour trouver tous les diviseurs, on essaie 1, 2, 3, et ainsi de suite, sans sauter les nombres impairs."
+    ],
+    "hint": "Teste les nombres un par un : lesquels partagent 15 sans reste ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner tous les diviseurs d'un nombre entier inferieur ou egal a 30."
+  },
+  {
     "id": "EX-A026-E-01",
     "skill_id": "A026",
     "level": "entrainement",
@@ -161,6 +220,31 @@
     "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner des diviseurs d'un nombre entier inferieur ou egal a 100."
   },
   {
+    "id": "EX-A026-E-04",
+    "skill_id": "A026",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Augustin écrit les diviseurs de 21 : 1 ; 3 ; 21. Il en a oublié un.\n\nQuel diviseur a-t-il oublié ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "7",
+        "sept"
+      ]
+    },
+    "solution_steps": [
+      "Chaque diviseur va avec un partenaire de multiplication : $1 \\times 21 = 21$ et $3 \\times 7 = 21$.",
+      "Augustin a écrit 3, mais pas son partenaire, 7.",
+      "On vérifie les autres nombres : 2 ne convient pas, car 21 est impair ; 4 non plus : 21 n'est pas dans la table de 4. Et 5 multiplié par lui-même dépasse 21 : on peut s'arrêter.",
+      "Le diviseur oublié est **7** : les diviseurs de 21 sont 1, 3, 7 et 21."
+    ],
+    "hint": "Chaque diviseur a un partenaire de multiplication. Lequel manque ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner tous les diviseurs d'un nombre entier inferieur ou egal a 30."
+  },
+  {
     "id": "EX-A026-M-01",
     "skill_id": "A026",
     "level": "maitrise",
@@ -205,5 +289,69 @@
     "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner tous les diviseurs d'un nombre entier inferieur ou egal a 30."
+  },
+  {
+    "id": "EX-A026-M-03",
+    "skill_id": "A026",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Un nombre a exactement quatre diviseurs : 1, 3, 9 et ce nombre.\n\nQuel est ce nombre ?",
+    "image": null,
+    "answer": {
+      "value": 27,
+      "accepted": [
+        "27",
+        "vingt-sept"
+      ]
+    },
+    "solution_steps": [
+      "Les diviseurs vont par paires, et le produit de chaque paire est le nombre cherché : 1 va avec le nombre lui-même.",
+      "Il reste 3 et 9 : ils forment une paire, donc le nombre est $3 \\times 9 = 27$.",
+      "On vérifie : $27 = 1 \\times 27 = 3 \\times 9$ ; 2 ne convient pas, car 27 est impair ; 4 et 5 non plus. Les diviseurs de 27 sont bien 1, 3, 9 et 27.",
+      "Le nombre est **27**. Erreur à éviter : répondre 9, le plus grand diviseur écrit, ou $3 + 9 = 12$ : un nombre se retrouve en multipliant les deux diviseurs d'une paire."
+    ],
+    "hint": "Les diviseurs vont par paires : que donne le produit de chaque paire ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner tous les diviseurs d'un nombre entier inferieur ou egal a 30."
+  },
+  {
+    "id": "EX-A026-M-04",
+    "skill_id": "A026",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Pour la kermesse, Maïwenn range ses 16 cartes en piles égales, sans carte en trop. Titouan fait pareil avec ses 21 cartes.\n\nQui a le plus de choix pour le nombre de cartes par pile ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Le nombre de cartes par pile doit être un diviseur du nombre de cartes, sinon une pile serait incomplète.",
+      "16 : $1 \\times 16$, $2 \\times 8$ et $4 \\times 4$ ; 3 ne convient pas : 16 n'est pas dans la table de 3. Les diviseurs de 16 sont 1, 2, 4, 8 et 16 : Maïwenn a 5 choix. Le 4 de la paire $4 \\times 4$ compte une fois.",
+      "21 : $1 \\times 21$ et $3 \\times 7$ ; 2, 4 et 6 ne conviennent pas (21 est impair), ni 5 (21 ne finit ni par 0 ni par 5). Après 6, on retrouverait 7 et 21 : on s'arrête. Titouan a 4 choix : 1, 3, 7 et 21.",
+      "C'est **Maïwenn** qui a le plus de choix : 5 contre 4. Un plus grand nombre n'a pas forcément plus de diviseurs.",
+      "Même sans une seule pile ni piles d'une carte, la réponse ne change pas : 3 choix pour Maïwenn (2, 4, 8), 2 pour Titouan (3, 7)."
+    ],
+    "hint": "Le nombre de cartes par pile doit partager les cartes sans reste : cherche les diviseurs de chaque nombre.",
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner tous les diviseurs d'un nombre entier inferieur ou egal a 30.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Titouan",
+        "misconception": "L'élève croit qu'un plus grand nombre a plus de diviseurs. Or 21 n'a que quatre diviseurs, 1, 3, 7 et 21, contre cinq pour 16."
+      },
+      {
+        "key": "b",
+        "text": "Maïwenn",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Ils ont autant de choix",
+        "misconception": "L'élève oublie 4, qui n'apparaît que dans la paire $4 \\times 4$ : il ne trouve que 1, 2, 8 et 16 pour Maïwenn, autant de diviseurs que pour 21."
+      }
+    ],
+    "estimated_duration_s": 120
   }
 ]

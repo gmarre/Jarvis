@@ -92,6 +92,44 @@
     "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner les multiples communs a deux nombres entiers."
   },
   {
+    "id": "EX-A027-D-04",
+    "skill_id": "A027",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Lisandro cherche les diviseurs communs à 10 et à 30. Il écrit : 1, 2, 5.\n\nSa liste est-elle complète ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Un diviseur commun à 10 et à 30 doit d'abord diviser 10. Les diviseurs de 10 sont 1, 2, 5 et 10.",
+      "On teste chacun sur 30 : $30 = 1 \\times 30$, $30 = 2 \\times 15$, $30 = 5 \\times 6$ et $30 = 10 \\times 3$. Tous divisent 30.",
+      "Les diviseurs communs sont 1, 2, 5 et 10 : la liste de Lisandro n'est pas complète, **il manque 10**. Comme 30 est un multiple de 10, tout diviseur de 10 divise aussi 30, 10 compris.",
+      "3 divise 30, mais pas 10 : il n'est pas un diviseur commun."
+    ],
+    "hint": "Écris tous les diviseurs de 10, puis teste chacun d'eux sur 30.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner les diviseurs communs a deux nombres entiers inferieurs ou egaux a 30.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Oui, elle est complète.",
+        "misconception": "L'élève croit que l'un des deux nombres ne peut pas être leur diviseur commun. Or 10 divise 10, car $1 \\times 10 = 10$, et 30, car $3 \\times 10 = 30$."
+      },
+      {
+        "key": "b",
+        "text": "Non, il manque 10.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Non, il manque 3.",
+        "misconception": "L'élève vérifie seulement 30 : $3 \\times 10 = 30$. Mais 3 ne divise pas 10 : $3 \\times 3 = 9$ et $3 \\times 4 = 12$, on saute 10."
+      }
+    ]
+  },
+  {
     "id": "EX-A027-E-01",
     "skill_id": "A027",
     "level": "entrainement",
@@ -167,6 +205,49 @@
     "methode": "exemple_resolu"
   },
   {
+    "id": "EX-A027-E-04",
+    "skill_id": "A027",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Voici quatre phrases sur les nombres 6 et 14.\n\nLaquelle est juste ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Un diviseur commun divise les deux nombres ; un multiple commun est dans les deux tables.",
+      "$6 = 2 \\times 3$ et $14 = 2 \\times 7$ : 2 est un diviseur commun à 6 et à 14.",
+      "7 divise 14, mais pas 6. 42 est un multiple commun, pas un diviseur : $42 = 6 \\times 7 = 14 \\times 3$. Et 2 divise 6 et 14, il n'est pas un de leurs multiples.",
+      "La phrase juste : **2 est un diviseur commun à 6 et à 14**."
+    ],
+    "hint": "Un diviseur commun est-il plus petit ou plus grand que les deux nombres ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner les diviseurs communs a deux nombres entiers inferieurs ou egaux a 30.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "2 est un multiple commun à 6 et à 14.",
+        "misconception": "L'élève confond diviseur et multiple : 2 divise 6 et 14, mais les multiples de 6 sont 6, 12, 18… ; 2 n'en fait pas partie."
+      },
+      {
+        "key": "b",
+        "text": "42 est un diviseur commun à 6 et à 14.",
+        "misconception": "L'élève confond multiple et diviseur : 42 est un multiple commun, plus grand que 6 et que 14, il ne peut pas les diviser."
+      },
+      {
+        "key": "c",
+        "text": "2 est un diviseur commun à 6 et à 14.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "7 est un diviseur commun à 6 et à 14.",
+        "misconception": "L'élève vérifie seulement 14 : $14 = 7 \\times 2$. Mais 6 ne se partage pas en 7 parts égales."
+      }
+    ]
+  },
+  {
     "id": "EX-A027-M-01",
     "skill_id": "A027",
     "level": "maitrise",
@@ -211,5 +292,56 @@
     "estimated_duration_s": 180,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner les diviseurs communs a deux nombres entiers inferieurs ou egaux a 30."
+  },
+  {
+    "id": "EX-A027-M-03",
+    "skill_id": "A027",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Yaëlle affirme : « 1 est le seul diviseur commun à 16 et à 27. »\n\nYaëlle a-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Diviseurs de 16 : 1, 2, 4, 8, 16. Diviseurs de 27 : 1, 3, 9, 27.",
+      "On compare les deux listes : seul 1 est dans les deux.",
+      "Yaëlle a **raison** : 16 et 27 n'ont que 1 comme diviseur commun.",
+      "Erreur à éviter : croire que deux nombres ont toujours un autre diviseur commun que 1. Ici, 27 est impair : ni 2, ni 4, ni 8 ne le divisent ; et ni 3 ni 9 ne divisent 16."
+    ],
+    "hint": "Écris la liste des diviseurs de chaque nombre, puis compare.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner les diviseurs communs a deux nombres entiers inferieurs ou egaux a 30."
+  },
+  {
+    "id": "EX-A027-M-04",
+    "skill_id": "A027",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Jordane achète des images par pochettes de 9. Émeric achète des images de cette collection par pochettes de 12. À la fin, ils ont autant d'images l'un que l'autre, entre 50 et 80.\n\nCombien d'images a chacun ?",
+    "image": null,
+    "answer": {
+      "value": 72,
+      "unit": "images",
+      "accepted": [
+        "72",
+        "72 images",
+        "72 image",
+        "soixante-douze",
+        "soixante-douze images",
+        "soixante-douze image"
+      ]
+    },
+    "solution_steps": [
+      "Jordane a un multiple de 9, Émeric un multiple de 12 : leur nombre d'images est un multiple commun à 9 et à 12.",
+      "On écrit la table du plus grand, 12, entre 50 et 80 : 60, 72.",
+      "On cherche ceux qui sont dans la table de 9 : 60 non ($9 \\times 6 = 54$, $9 \\times 7 = 63$) ; $72 = 9 \\times 8$, oui.",
+      "Chacun a **72 images** : 8 pochettes pour Jordane, 6 pour Émeric. Erreur à éviter : répondre 36, le plus petit multiple commun, qui n'est pas entre 50 et 80."
+    ],
+    "hint": "Écris la table de 12 entre 50 et 80.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les nombres entiers : determiner des multiples communs a deux nombres entiers inferieurs a 15."
   }
 ]

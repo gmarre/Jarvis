@@ -63,6 +63,69 @@
     "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »"
   },
   {
+    "id": "EX-B058-D-03",
+    "skill_id": "B058",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Programme : choisir un nombre ; ajouter 1 ; multiplier le résultat par 5 ; retirer 6.\n\nOn obtient 39. Quel nombre a-t-on choisi ?",
+    "image": null,
+    "answer": {
+      "value": 8,
+      "accepted": [
+        "8",
+        "huit"
+      ]
+    },
+    "solution_steps": [
+      "On remonte le programme depuis la fin. Avant de retirer 6, on avait $39 + 6 = 45$.",
+      "Avant de multiplier par 5, on avait $45 \\div 5 = 9$, car $5 \\times 9 = 45$.",
+      "Avant d'ajouter 1, on avait $9 - 1 = 8$ : on a choisi **8**.",
+      "Vérification : $8 + 1 = 9$, $9 \\times 5 = 45$, $45 - 6 = 39$. Erreur à éviter : diviser 39 par 5 avant d'avoir défait « retirer 6 » (le partage ne tombe pas juste), ou s'arrêter à 9."
+    ],
+    "hint": "Remonte le programme depuis la fin : que fallait-il avoir avant de retirer 6 ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »"
+  },
+  {
+    "id": "EX-B058-D-04",
+    "skill_id": "B058",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Oriane prépare 5 sachets pareils, chacun avec des bonbons et 2 sucettes, puis elle mange 1 bonbon.\n\nQuel programme donne le nombre de friandises restantes, à partir des bonbons d'un sachet ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Dans un sachet, il y a le nombre de bonbons choisi et 2 sucettes : on ajoute 2.",
+      "Il y a 5 sachets pareils : on multiplie ce résultat par 5.",
+      "Oriane ne mange qu'un bonbon en tout : on retire 1 à la fin.",
+      "Le programme est : ajouter 2 ; multiplier le résultat par 5 ; retirer 1. Exemple avec 4 bonbons par sachet : $4 + 2 = 6$, $6 \\times 5 = 30$, $30 - 1 = 29$ friandises."
+    ],
+    "hint": "Que contient un sachet ? Combien y a-t-il de sachets ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Multiplier par 5 ; ajouter 2 ; retirer 1.",
+        "misconception": "L'élève multiplie d'abord, comme pour un prix : il ne compte que les 2 sucettes d'un seul sachet, au lieu de 2 dans chacun des 5 sachets."
+      },
+      {
+        "key": "b",
+        "text": "Ajouter 2 ; multiplier le résultat par 5 ; retirer 1.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Ajouter 2 ; retirer 1 ; multiplier le résultat par 5.",
+        "misconception": "L'élève retire le bonbon mangé dans chaque sachet : il compterait 5 bonbons mangés au lieu d'un seul."
+      }
+    ]
+  },
+  {
     "id": "EX-B058-E-01",
     "skill_id": "B058",
     "level": "entrainement",
@@ -135,6 +198,74 @@
     "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »"
   },
   {
+    "id": "EX-B058-E-03",
+    "skill_id": "B058",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Une fléchette dans la cible rapporte 3 points. Ombeline a aussi 6 points de bonus, mais 2 points de pénalité. Elle finit avec 34 points.\n\nCombien de fléchettes a-t-elle mises dans la cible ?",
+    "image": null,
+    "answer": {
+      "value": 10,
+      "unit": "fléchettes",
+      "accepted": [
+        "10",
+        "10 fléchettes",
+        "10 fléchette",
+        "dix",
+        "dix fléchettes",
+        "dix fléchette"
+      ]
+    },
+    "solution_steps": [
+      "Le programme des points : multiplier le nombre de fléchettes par 3 ; ajouter 6 ; retirer 2.",
+      "On remonte : avant la pénalité, Ombeline avait $34 + 2 = 36$ points ; avant le bonus, $36 - 6 = 30$ points.",
+      "$30 \\div 3 = 10$, car $3 \\times 10 = 30$ : elle a mis **10 fléchettes** dans la cible.",
+      "Vérification : $10 \\times 3 = 30$, $30 + 6 = 36$, $36 - 2 = 34$. Erreur à éviter : diviser 34 par 3 sans remonter le programme : le partage ne tombe pas juste."
+    ],
+    "hint": "Écris le programme des points à partir du nombre de fléchettes, puis remonte-le depuis la fin.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »"
+  },
+  {
+    "id": "EX-B058-E-04",
+    "skill_id": "B058",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Programme : choisir un nombre ; ajouter 3 ; multiplier le résultat par 4 ; retirer 5.\n\nSolveig choisit 6 et trouve 16. Quelle erreur a-t-elle faite ?",
+    "image": null,
+    "solution_steps": [
+      "Dans l'ordre : $6 + 3 = 9$, puis $9 \\times 4 = 36$, puis $36 - 5 = 31$. Solveig aurait dû trouver 31.",
+      "D'où vient 16 ? $16 = 4 \\times 4$, et $4 = 9 - 5$ : elle a retiré 5 avant de multiplier par 4.",
+      "Les autres erreurs ne donnent pas 16 : sans retirer 5, on trouve 36 ; en multipliant 6 avant d'ajouter 3, 22.",
+      "Son erreur : **elle a retiré 5 avant de multiplier par 4**. L'ordre des instructions compte."
+    ],
+    "hint": "Refais le programme dans l'ordre, puis cherche comment Solveig a pu obtenir 16.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle a retiré 5 avant de multiplier par 4.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Elle a multiplié 6 par 4 avant d'ajouter 3.",
+        "misconception": "L'élève choisit sans vérifier : $6 \\times 4 = 24$, $24 + 3 = 27$, puis $27 - 5 = 22$, pas 16."
+      },
+      {
+        "key": "c",
+        "text": "Elle a oublié de retirer 5.",
+        "misconception": "L'élève choisit sans vérifier : sans retirer 5, on trouve $9 \\times 4 = 36$, pas 16."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    }
+  },
+  {
     "id": "EX-B058-M-01",
     "skill_id": "B058",
     "level": "maitrise",
@@ -201,6 +332,66 @@
     ],
     "hint": "Écris le programme : que fait-on d'abord avec le nombre d'élèves ?",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »"
+  },
+  {
+    "id": "EX-B058-M-03",
+    "skill_id": "B058",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Chaque table reçoit 8 chaises, et 5 chaises vont aux musiciens. Thibault écrit « ajouter 5, puis multiplier par 8 » à partir du nombre de tables.\n\nPour 4 tables, combien de chaises compte-t-il en trop ?",
+    "image": null,
+    "answer": {
+      "value": 35,
+      "unit": "chaises",
+      "accepted": [
+        "35",
+        "35 chaises",
+        "35 chaise",
+        "trente-cinq",
+        "trente-cinq chaises",
+        "trente-cinq chaise"
+      ]
+    },
+    "solution_steps": [
+      "Le bon programme : multiplier le nombre de tables par 8, puis ajouter 5. Les chaises des musiciens s'ajoutent au total, pas à chaque table.",
+      "Pour 4 tables : $4 \\times 8 = 32$, puis $32 + 5 = 37$ chaises.",
+      "Avec le programme de Thibault : $4 + 5 = 9$, puis $9 \\times 8 = 72$ chaises. Il donne 5 chaises de musiciens à chaque table.",
+      "$72 - 37 = 35$ : Thibault compte **35 chaises** en trop."
+    ],
+    "hint": "Calcule le nombre de chaises avec le bon programme, puis avec celui de Thibault.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »"
+  },
+  {
+    "id": "EX-B058-M-04",
+    "skill_id": "B058",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Tilio a 6 classeurs avec autant de cartes dans chacun. Il donne 3 cartes de chaque classeur à Margot, puis son cousin lui en offre 5. Il a alors 53 cartes.\n\nCombien de cartes avait chaque classeur au départ ?",
+    "image": null,
+    "answer": {
+      "value": 11,
+      "unit": "cartes",
+      "accepted": [
+        "11",
+        "11 cartes",
+        "11 carte",
+        "onze",
+        "onze cartes",
+        "onze carte"
+      ]
+    },
+    "solution_steps": [
+      "Programme du nombre de cartes, à partir des cartes d'un classeur : retirer 3 ; multiplier le résultat par 6 ; ajouter 5.",
+      "On remonte : avant le cadeau du cousin, Tilio avait $53 - 5 = 48$ cartes.",
+      "48 cartes dans 6 classeurs pareils : $48 \\div 6 = 8$ cartes par classeur, après le don à Margot.",
+      "Au départ, chaque classeur contenait $8 + 3 = 11$ cartes. Réponse : **11 cartes**. Vérification : $11 - 3 = 8$, $8 \\times 6 = 48$, $48 + 5 = 53$."
+    ],
+    "hint": "Écris d'abord le programme, puis remonte-le depuis la fin.",
+    "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, Algèbre : « Exécuter ou produire un programme de calcul »"
   }
