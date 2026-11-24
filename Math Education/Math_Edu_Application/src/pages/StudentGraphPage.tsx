@@ -1,3 +1,4 @@
+import { EleveDansLeTemps } from '@/components/prof/EleveDansLeTemps'
 import { useEffect, useState } from 'react'
 import { estSupposee } from '@/lib/placement'
 import { useParams, useSearchParams } from 'react-router-dom'
@@ -141,6 +142,8 @@ export default function StudentGraphPage() {
           </>
         )}
         <ControlesDeLEleve className="mt-5" eleveId={eleveId} prenom={suivi?.prenom || prenom} />
+        {/* R9, P2 : l'eleve dans le temps, avant le bilan du mois (meme condition : progression partagee). */}
+        {progress && <EleveDansLeTemps className="mt-5" tentatives={tentatives} prenom={suivi?.prenom || prenom} />}
         {progress && (
           <BilanMoisCard
             className="mt-5"
