@@ -456,7 +456,7 @@ class ModeleBarres(unittest.TestCase):
         cas = [
             {"barres": []},
             {"barres": [{"longueur": 0}]},
-            {"barres": [{"parts": 13}]},
+            {"barres": [{"parts": 21}]},
             {"barres": [{"parts": 2}], "accolades": [{"de": 1, "a": 1, "texte": "?"}]},
             {"barres": [{"parts": 2}], "accolades": [{"barre": 1, "texte": "?"}]},
             {"barres": [{"parts": 2}], "accolades": [{"texte": ""}]},

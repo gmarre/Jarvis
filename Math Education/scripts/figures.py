@@ -634,7 +634,12 @@ def _modele_barres(p: dict) -> tuple[str, str]:
       barres     liste de 1 a 4 barres : {
                    "longueur": nombre > 0 (defaut 1 ; relatif, la plus longue
                                occupe toute la largeur),
-                   "parts": morceaux egaux (1 a 12, defaut 1),
+                   "parts": morceaux egaux (1 a 20, defaut 1),
+                   "morceaux": a la place de "parts", la longueur relative de
+                               chaque morceau, pour des morceaux inegaux mis bout a
+                               bout (x + 14 = 39 : [25, 14]) ; 1 a 20 morceaux ; la
+                               longueur de la barre vaut alors leur somme par defaut
+                               (R8, 24 novembre 2026),
                    "coloriees": nombre de morceaux colories ou liste de rangs,
                    "nom": nom a gauche (8 caracteres au plus : « A », « Léa »),
                    "textes": liste d'un texte par morceau (null pour rien ;
@@ -657,10 +662,22 @@ def _modele_barres(p: dict) -> tuple[str, str]:
     for i, b in enumerate(barres):
         if not isinstance(b, dict):
             raise FigureInvalide(f"barre {i + 1} : objet attendu")
-        longueur = _nombre(b.get("longueur", 1), f"barre {i + 1} : longueur")
+        morceaux = b.get("morceaux")
+        if morceaux is not None:
+            if "parts" in b:
+                raise FigureInvalide(f"barre {i + 1} : parts ou morceaux, pas les deux")
+            if not isinstance(morceaux, list) or not 1 <= len(morceaux) <= 20:
+                raise FigureInvalide(f"barre {i + 1} : morceaux, liste de 1 a 20 longueurs")
+            morceaux = [_nombre(x, f"barre {i + 1} : morceau") for x in morceaux]
+            if any(x <= 0 for x in morceaux):
+                raise FigureInvalide(f"barre {i + 1} : longueur de morceau strictement positive attendue")
+        if "longueur" in b or not morceaux:
+            longueur = _nombre(b.get("longueur", 1), f"barre {i + 1} : longueur")
+        else:
+            longueur = sum(morceaux)
         if longueur <= 0:
             raise FigureInvalide(f"barre {i + 1} : longueur strictement positive attendue")
-        n = _entier(b, "parts", 1, 12, defaut=1)
+        n = len(morceaux) if morceaux else _entier(b, "parts", 1, 20, defaut=1)
         col = b.get("coloriees", 0)
         if isinstance(col, int) and not isinstance(col, bool):
             if not 0 <= col <= n:
@@ -680,7 +697,8 @@ def _modele_barres(p: dict) -> tuple[str, str]:
             for t in textes:
                 if t is not None and (not isinstance(t, str) or not 1 <= len(t) <= 6):
                     raise FigureInvalide(f"barre {i + 1} : texte de morceau de 1 a 6 caracteres, ou null")
-        lues.append({"longueur": longueur, "parts": n, "rangs": rangs, "nom": nom, "textes": textes or [None] * n})
+        lues.append({"longueur": longueur, "parts": n, "rangs": rangs, "nom": nom, "textes": textes or [None] * n,
+                     "poids": morceaux or [1.0] * n})
 
     acc_lues = []
     for j, a in enumerate(accolades):
@@ -708,8 +726,12 @@ def _modele_barres(p: dict) -> tuple[str, str]:
     plus_longue = max(b["longueur"] for b in lues)
     for b in lues:
         b["largeur"] = float(W * b["longueur"] / plus_longue)
-        b["pas"] = b["largeur"] / b["parts"]
-        if b["pas"] < 14:
+        total = sum(b["poids"])
+        bords = [0.0]
+        for w in b["poids"]:
+            bords.append(bords[-1] + b["largeur"] * w / total)
+        b["bords"] = bords
+        if min(bords[r + 1] - bords[r] for r in range(b["parts"])) < 14:
             raise FigureInvalide("morceaux de moins de 14 px : barre trop courte ou trop de parts")
 
     place_acc = haut_acc + 4 + taille + 2  # accolade, puis son texte
@@ -728,22 +750,23 @@ def _modele_barres(p: dict) -> tuple[str, str]:
     corps = []
     for k, b in enumerate(lues):
         for r in range(b["parts"]):
-            x = x0 + r * b["pas"]
-            corps.append(f'<rect x="{x:.1f}" y="{b["y"]:.1f}" width="{b["pas"]:.1f}" height="{H}" '
+            x = x0 + b["bords"][r]
+            pas = b["bords"][r + 1] - b["bords"][r]
+            corps.append(f'<rect x="{x:.1f}" y="{b["y"]:.1f}" width="{pas:.1f}" height="{H}" '
                          f'fill="{REMPLI_FORT if r in b["rangs"] else "#ffffff"}" stroke="{TRAIT}" stroke-width="1.6"/>')
             t = b["textes"][r]
             if t:
-                if _largeur_texte(t, taille) + 4 > b["pas"]:
+                if _largeur_texte(t, taille) + 4 > pas:
                     raise FigureInvalide(f"barre {k + 1} : texte « {t} » plus large que son morceau")
-                corps.append(_texte(x + b["pas"] / 2, b["y"] + H / 2 + 5, t, taille, gras=True))
+                corps.append(_texte(x + pas / 2, b["y"] + H / 2 + 5, t, taille, gras=True))
         if b["nom"]:
             corps.append(_texte(m, b["y"] + H / 2 + 5, b["nom"], 15, ancre="start", gras=True))
 
     boites: list[tuple] = []
     for j, a in enumerate(acc_lues):
         b = lues[a["barre"]]
-        x1 = x0 + a["de"] * b["pas"] + 2
-        x2 = x0 + a["a"] * b["pas"] - 2
+        x1 = x0 + b["bords"][a["de"]] + 2
+        x2 = x0 + b["bords"][a["a"]] - 2
         if a["cote"] == "haut":
             pied = b["y"] - 3
             corps.append(_accolade(x1, x2, pied, haut_acc))
@@ -768,7 +791,8 @@ def _modele_barres(p: dict) -> tuple[str, str]:
     morceaux = []
     for k, b in enumerate(lues):
         nom = b["nom"] or f"barre {k + 1}"
-        morceaux.append(f"{nom} en {b['parts']} morceau{'x' if b['parts'] > 1 else ''}")
+        inegaux = len(set(b["poids"])) > 1
+        morceaux.append(f"{nom} en {b['parts']} morceau{'x' if b['parts'] > 1 else ''}{' inégaux' if inegaux else ''}")
     alt = "Modèle en barres : " + " ; ".join(morceaux)
     if acc_lues:
         alt += " ; accolades : " + ", ".join(f"« {a['texte']} »" for a in acc_lues)
