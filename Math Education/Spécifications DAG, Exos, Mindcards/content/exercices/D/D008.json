@@ -63,6 +63,68 @@
     "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
   },
   {
+    "id": "EX-D008-D-03",
+    "skill_id": "D008",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Ilan dit : « L'arrondi à l'unité de 14,2 est 15. »\n\nQuelle erreur a-t-il faite ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il a pris l'entier qui suit, pas l'entier le plus proche.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Il a donné la partie entière de 14,2.",
+        "misconception": "L'élève ne vérifie pas : la partie entière de 14,2 est 14, pas 15. Ilan n'a pas coupé, il est monté."
+      },
+      {
+        "key": "c",
+        "text": "Il n'en a pas fait : on arrondit toujours à l'entier du dessus.",
+        "misconception": "L'élève croit qu'arrondir, c'est toujours monter. Or l'arrondi est l'entier le plus proche : ce peut être celui du dessous."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "14,2 est entre 14 et 15 : $14 < 14{,}2 < 15$.",
+      "Il a 2 dixièmes : c'est moins que la moitié d'une unité. 14,2 est donc plus près de 14 que de 15.",
+      "L'arrondi à l'unité de 14,2 est 14. Ilan a pris 15, l'entier qui suit, sans chercher le plus proche.",
+      "La bonne réponse est a. L'arrondi peut être l'entier du dessous ou celui du dessus : c'est le plus proche qui compte."
+    ],
+    "hint": "Encadre 14,2 entre deux entiers qui se suivent. Duquel est-il le plus près ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
+  },
+  {
+    "id": "EX-D008-D-04",
+    "skill_id": "D008",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Quel est le plus grand nombre à un chiffre après la virgule qui a 3 pour partie entière ?",
+    "image": null,
+    "answer": {
+      "value": 3.9,
+      "accepted": [
+        "3,9"
+      ]
+    },
+    "solution_steps": [
+      "Un nombre qui a 3 pour partie entière s'écrit 3, puis la virgule, puis ses dixièmes : il est entre 3 et 4, sans atteindre 4.",
+      "Avec un seul chiffre après la virgule, les nombres possibles sont 3,1 ; 3,2 ; … ; 3,9.",
+      "Le plus grand est celui qui a le plus de dixièmes : **3,9**.",
+      "Erreur à éviter : répondre 4. 4 est bien le nombre qui suit, mais sa partie entière est 4, pas 3."
+    ],
+    "hint": "Écris un nombre qui a 3 pour partie entière, puis cherche le plus grand.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
+  },
+  {
     "id": "EX-D008-E-01",
     "skill_id": "D008",
     "level": "entrainement",
@@ -117,6 +179,53 @@
       "L'arrondi à l'unité est donc 7, comme la partie entière. La bonne réponse est c."
     ],
     "hint": "Quel est le chiffre des dixièmes de 7,09 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
+  },
+  {
+    "id": "EX-D008-E-03",
+    "skill_id": "D008",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Anaïs dit : « Deux nombres qui ont le même arrondi à l'unité peuvent avoir des parties entières différentes. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Il suffit de trouver deux nombres qui ont le même arrondi et des parties entières différentes.",
+      "6,8 est entre 6 et 7 : 8 dixièmes, c'est plus que la moitié d'une unité. Son arrondi est 7, sa partie entière 6.",
+      "7,3 est entre 7 et 8 : 3 dixièmes, c'est moins que la moitié. Son arrondi est 7, sa partie entière 7.",
+      "6,8 et 7,3 ont le même arrondi, 7, mais des parties entières différentes, 6 et 7 : Anaïs a **raison**.",
+      "Erreur à éviter : croire que deux nombres de même arrondi ont la même partie entière. Couper n'est pas arrondir."
+    ],
+    "hint": "Écris plusieurs nombres qui ont le même arrondi à l'unité, puis regarde leurs parties entières.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
+  },
+  {
+    "id": "EX-D008-E-04",
+    "skill_id": "D008",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le point A repère un nombre sur cette demi-droite graduée.\n\nQuel est l'arrondi à l'unité de ce nombre ?",
+    "image": "figures/EX-D008-E-04",
+    "answer": {
+      "value": 3,
+      "accepted": [
+        "3",
+        "trois"
+      ]
+    },
+    "solution_steps": [
+      "Le point A est entre les graduations 2 et 3 : le nombre est plus grand que 2 et plus petit que 3.",
+      "Entre 2 et 3, l'unité est partagée en 10 petits intervalles. Le milieu est au 5e petit trait : c'est 2,5.",
+      "A est au 6e petit trait, juste après le milieu : il est plus près de 3 que de 2. Il repère 2,6.",
+      "L'arrondi à l'unité est **3**. Erreur à éviter : répondre 2, la partie entière, en prenant la graduation de gauche."
+    ],
+    "hint": "Le point A est-il avant ou après le milieu entre 2 et 3 ?",
     "estimated_duration_s": 60,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
@@ -181,6 +290,66 @@
     ],
     "hint": "Vérifie les deux conditions pour chaque nombre, l'une après l'autre.",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
+  },
+  {
+    "id": "EX-D008-M-03",
+    "skill_id": "D008",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Le chiffre des dixièmes de 3,□4 est effacé. L'arrondi à l'unité de ce nombre est 4.\n\nCombien de chiffres différents peuvent être cachés ?",
+    "image": null,
+    "answer": {
+      "value": 5,
+      "accepted": [
+        "5",
+        "5 chiffres",
+        "5 chiffre",
+        "cinq",
+        "cinq chiffres"
+      ],
+      "unit": "chiffres"
+    },
+    "solution_steps": [
+      "3,□4 est entre 3 et 4. Son arrondi est 4 s'il est plus près de 4 que de 3, c'est-à-dire s'il dépasse le milieu, 3,5.",
+      "Avec 5 dixièmes, on obtient 3,54 : $3{,}54 > 3{,}50$, il dépasse le milieu. L'arrondi est 4.",
+      "Avec 6, 7, 8 ou 9 dixièmes, le nombre dépasse encore plus le milieu : l'arrondi est 4.",
+      "Avec 0 à 4 dixièmes, par exemple 3,44, le nombre est avant le milieu : l'arrondi est 3.",
+      "Les chiffres possibles sont 5, 6, 7, 8 et 9 : **5** chiffres.",
+      "Erreur à éviter : écarter le 5. 3,54 n'est pas pile au milieu : ses 4 centièmes le placent après 3,5."
+    ],
+    "hint": "Où se trouve le milieu entre 3 et 4 ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
+  },
+  {
+    "id": "EX-D008-M-04",
+    "skill_id": "D008",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au jeu des petites voitures de la récré, chaque enfant marque autant de points que la partie entière de la distance parcourue par sa voiture, en mètres. La voiture de Lison roule 8,9 m, celle de Yaël 10,2 m.\n\nQuelle est la différence entre les points de Yaël et ceux de Lison ?",
+    "image": null,
+    "answer": {
+      "value": 2,
+      "accepted": [
+        "2",
+        "2 points",
+        "2 point",
+        "deux",
+        "deux points"
+      ],
+      "unit": "points"
+    },
+    "solution_steps": [
+      "8,9 est entre 8 et 9 : sa partie entière est 8. Lison marque 8 points.",
+      "10,2 est entre 10 et 11 : sa partie entière est 10. Yaël marque 10 points.",
+      "La différence est $10 - 8 = 2$ : **2** points.",
+      "Erreur à éviter : arrondir au lieu de couper. Les arrondis de 8,9 et de 10,2 sont 9 et 10, et on trouverait 1 point. La règle du jeu parle de partie entière."
+    ],
+    "hint": "Cherche d'abord les points de chaque enfant : la partie entière de chaque distance.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
   }

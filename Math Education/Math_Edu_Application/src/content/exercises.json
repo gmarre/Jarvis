@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 3745,
+    "total_exercises": 3787,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -34119,6 +34119,59 @@
       "programme_ref": "Cycle 3, CM1 : passer d'une écriture sous forme d'une fraction décimale ou d'une somme de fractions décimales à une écriture à virgule et réciproquement."
     },
     {
+      "id": "EX-D001-D-03",
+      "skill_id": "D001",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Place une virgule dans le nombre 374 pour que le chiffre 4 soit le chiffre des dixièmes.\n\nQuel nombre obtiens-tu ?",
+      "image": null,
+      "answer": {
+        "value": 37.4,
+        "accepted": [
+          "37,4",
+          "37,40"
+        ]
+      },
+      "solution_steps": [
+        "Le chiffre des dixièmes s'écrit juste après la virgule : le 4 doit être le premier chiffre à droite de la virgule.",
+        "La virgule se place donc juste avant le 4, c'est-à-dire juste après le 7, qui devient le chiffre des unités.",
+        "On obtient **37,4** : 3 dizaines, 7 unités et 4 dixièmes.",
+        "Erreur à éviter : écrire 3,74. Le 4 serait alors au deuxième rang après la virgule : il compterait des centièmes, pas des dixièmes."
+      ],
+      "hint": "Le chiffre des dixièmes est le premier chiffre après la virgule.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : interpréter, représenter, écrire et lire des nombres décimaux (écriture à virgule)."
+    },
+    {
+      "id": "EX-D001-D-04",
+      "skill_id": "D001",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "Écris $\\frac{61}{10}$ avec une virgule.",
+      "image": null,
+      "answer": {
+        "value": "6,1",
+        "accepted": [
+          "6.1",
+          "6,10",
+          "6.10",
+          "6 unités et 1 dixième"
+        ]
+      },
+      "solution_steps": [
+        "$\\frac{61}{10}$, ce sont 61 dixièmes.",
+        "10 dixièmes font une unité : 60 dixièmes font 6 unités. Il reste 1 dixième.",
+        "$\\frac{61}{10}$ $= 6 +$ $\\frac{1}{10}$.",
+        "On écrit la partie entière, 6, puis la virgule, puis le chiffre des dixièmes, 1 : **6,1**.",
+        "Erreur à éviter : écrire 0,61, qui vaut 61 centièmes. Le dénominateur 10 compte des dixièmes."
+      ],
+      "hint": "Combien d'unités entières font 60 dixièmes ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : passer d'une écriture sous forme d'une fraction décimale ou d'une somme de fractions décimales à une écriture à virgule et réciproquement."
+    },
+    {
       "id": "EX-D001-E-01",
       "skill_id": "D001",
       "level": "entrainement",
@@ -34183,6 +34236,88 @@
       "programme_ref": "Cycle 3, CM1 : interpréter, représenter, écrire et lire des nombres décimaux (écriture à virgule)."
     },
     {
+      "id": "EX-D001-E-03",
+      "skill_id": "D001",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Laquelle de ces écritures n'est pas égale à 7,8 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{78}{10}$",
+          "misconception": "L'élève ne reconnaît pas 7,8 dans 78 dixièmes. Or 7 unités font 70 dixièmes, et 70 + 8 = 78."
+        },
+        {
+          "key": "b",
+          "text": "$7 +$ $\\frac{8}{10}$",
+          "misconception": "L'élève croit que l'écriture à virgule et la somme ne parlent pas du même nombre. C'est pourtant le code de la virgule : 7 unités, puis 8 dixièmes."
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{780}{100}$",
+          "misconception": "L'élève pense qu'un zéro de plus change le nombre. Or 8 dixièmes font 80 centièmes : 7,8 = 7,80, soit 780 centièmes."
+        },
+        {
+          "key": "d",
+          "text": "$7 +$ $\\frac{8}{100}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "7,8, c'est 7 unités et 8 dixièmes : $7 +$ $\\frac{8}{10}$.",
+        "7 unités, ce sont 70 dixièmes ; avec les 8 dixièmes, 78 dixièmes : 7,8 $=$ $\\frac{78}{10}$.",
+        "Un dixième vaut 10 centièmes : 78 dixièmes, ce sont 780 centièmes, 7,8 $=$ $\\frac{780}{100}$.",
+        "$7 +$ $\\frac{8}{100}$, ce sont 7 unités et 8 centièmes : ce nombre s'écrit 7,08, pas 7,8.",
+        "La seule écriture qui n'est pas égale à 7,8 est la d."
+      ],
+      "hint": "Dans 7,8, le 8 compte-t-il des dixièmes ou des centièmes ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : passer d'une écriture sous forme d'une fraction décimale ou d'une somme de fractions décimales à une écriture à virgule et réciproquement."
+    },
+    {
+      "id": "EX-D001-E-04",
+      "skill_id": "D001",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Quel nombre à virgule est égal à $\\frac{409}{100}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "4,09",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "4,9",
+          "misconception": "L'élève écrit le 9 juste après la virgule, sans le 0 qui garde la place des dixièmes. Or 4,9, c'est 4 unités et 9 dixièmes, soit 490 centièmes."
+        },
+        {
+          "key": "c",
+          "text": "40,9",
+          "misconception": "L'élève place la virgule avant le dernier chiffre, comme pour des dixièmes. Or le dénominateur 100 compte des centièmes : 40,9, ce sont 409 dixièmes."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "$\\frac{409}{100}$, ce sont 409 centièmes.",
+        "100 centièmes font une unité : 400 centièmes font 4 unités. Il reste 9 centièmes, et aucun dixième.",
+        "$\\frac{409}{100}$ $= 4 +$ $\\frac{9}{100}$.",
+        "On écrit 4, puis la virgule. Il n'y a aucun dixième : on écrit 0 au rang des dixièmes, puis 9 au rang des centièmes : **4,09**. La bonne réponse est a."
+      ],
+      "hint": "Combien de dixièmes y a-t-il dans ce nombre ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : passer d'une écriture sous forme d'une fraction décimale ou d'une somme de fractions décimales à une écriture à virgule et réciproquement."
+    },
+    {
       "id": "EX-D001-M-01",
       "skill_id": "D001",
       "level": "maitrise",
@@ -34224,6 +34359,57 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : interpréter, représenter, écrire et lire des nombres décimaux (écriture à virgule).",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-D001-M-03",
+      "skill_id": "D001",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "À la fête de l'école, chaque pizza est coupée en 10 parts égales. À la fin, il reste 43 parts.\n\nÉcris avec une virgule le nombre de pizzas qui restent.",
+      "image": null,
+      "answer": {
+        "value": "4,3",
+        "accepted": [
+          "4.3",
+          "4,30",
+          "4.30",
+          "4,3 pizzas",
+          "4,3 pizza"
+        ]
+      },
+      "solution_steps": [
+        "Chaque pizza est coupée en 10 parts égales : une part est un dixième de pizza.",
+        "43 parts, ce sont 43 dixièmes de pizza.",
+        "10 parts font une pizza entière : 40 parts font 4 pizzas. Il reste 3 parts, 3 dixièmes de pizza.",
+        "4 pizzas et 3 dixièmes de pizza s'écrit **4,3** pizzas.",
+        "Erreur à éviter : écrire 0,43. Une part est un dixième de pizza, pas un centième : 0,43 pizza, ce serait moins d'une demi-pizza."
+      ],
+      "hint": "Combien de parts font une pizza entière ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : interpréter, représenter, écrire et lire des nombres décimaux (écriture à virgule)."
+    },
+    {
+      "id": "EX-D001-M-04",
+      "skill_id": "D001",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Elsa dit : « 3,6 ; $\\frac{36}{10}$ et $3 +$ $\\frac{60}{100}$ sont trois écritures du même nombre. »\n\nA-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "3,6, c'est 3 unités et 6 dixièmes.",
+        "$\\frac{36}{10}$, ce sont 36 dixièmes : 30 dixièmes font 3 unités, il reste 6 dixièmes. C'est 3,6.",
+        "$\\frac{60}{100}$, ce sont 60 centièmes. 10 centièmes font un dixième : 60 centièmes font 6 dixièmes. Donc $3 +$ $\\frac{60}{100}$, c'est 3 unités et 6 dixièmes, 3,6.",
+        "Les trois écritures désignent le même nombre : Elsa a **raison**.",
+        "On peut aussi écrire 3,60 : un zéro à la fin de la partie décimale ne change pas le nombre."
+      ],
+      "hint": "Écris chaque écriture en unités et en dixièmes.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : interpréter, représenter, écrire et lire des nombres décimaux (écriture à virgule)."
     },
     {
       "id": "EX-D003-D-01",
@@ -34282,6 +34468,66 @@
       ],
       "hint": "Écris 1,3 avec deux chiffres après la virgule, puis compare chiffre par chiffre.",
       "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
+    },
+    {
+      "id": "EX-D003-D-03",
+      "skill_id": "D003",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Ces nombres devaient être rangés du plus petit au plus grand : 9,05 ; 9,42 ; 9,1 ; 9,25 ; 9,7. Il suffit de déplacer un seul nombre pour qu'ils soient bien rangés.\n\nLequel ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "9,1",
+          "misconception": "L'élève compare 1 et 5 comme des nombres entiers : 9,1 lui paraît plus petit que 9,05. Or 9,1 = 9,10, et 10 centièmes, c'est plus que 5 centièmes."
+        },
+        {
+          "key": "b",
+          "text": "9,42",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "9,7",
+          "misconception": "L'élève compare 7 à 42 et à 25 comme des nombres entiers : 9,7 lui paraît trop petit pour être le dernier. Or 9,7 = 9,70 : c'est bien le plus grand."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On écrit les nombres avec deux chiffres après la virgule : 9,05 ; 9,42 ; 9,10 ; 9,25 ; 9,70. La partie entière vaut 9 partout.",
+        "On compare chaque nombre au suivant : 5 centièmes, c'est moins que 42 centièmes, mais 42 centièmes, c'est plus que 10 centièmes. Il y a une erreur autour de 9,42.",
+        "Sans 9,42, la liste est bien rangée : $9{,}05 < 9{,}1 < 9{,}25 < 9{,}7$.",
+        "Il suffit de déplacer 9,42 entre 9,25 et 9,7. Le nombre à déplacer est **9,42** : la bonne réponse est b."
+      ],
+      "hint": "Écris tous les nombres avec deux chiffres après la virgule, puis cherche celui qui gêne.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
+    },
+    {
+      "id": "EX-D003-D-04",
+      "skill_id": "D003",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Voici trois nombres : 6 unités et 9 centièmes ; 6 unités et 6 dixièmes ; 6 unités et 57 centièmes.\n\nVrai ou faux : le plus grand est 6 unités et 6 dixièmes.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On écrit chaque nombre avec une virgule : 6 unités et 9 centièmes, c'est 6,09 ; 6 unités et 6 dixièmes, c'est 6,6 ; 6 unités et 57 centièmes, c'est 6,57.",
+        "Avec deux chiffres après la virgule : 6,09 ; 6,60 ; 6,57. La partie entière vaut 6 partout.",
+        "On compare les chiffres des dixièmes : 0, 6 et 5. Le plus grand est 6 : $6{,}6 > 6{,}57 > 6{,}09$.",
+        "Le plus grand est bien 6 unités et 6 dixièmes : c'est **vrai**.",
+        "Erreurs à éviter : croire que 9 centièmes l'emportent parce que 9 est le plus grand chiffre, ou que 57 centièmes l'emportent parce que 57 est plus grand que 6. Les centièmes sont dix fois plus petits que les dixièmes."
+      ],
+      "hint": "Écris chaque nombre avec une virgule et deux chiffres après la virgule.",
+      "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
     },
@@ -34351,6 +34597,85 @@
       "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
     },
     {
+      "id": "EX-D003-E-03",
+      "skill_id": "D003",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Un chiffre est caché dans 4,□5.\n\nQuel chiffre peut-on écrire à la place du carré pour que 4,□5 soit plus grand que 4,6 ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "3",
+          "misconception": "L'élève compare les chiffres après la virgule comme des nombres entiers : 35 lui paraît plus grand que 6. Or 4,35 n'a que 3 dixièmes."
+        },
+        {
+          "key": "b",
+          "text": "5",
+          "misconception": "L'élève voit 55 et 6, et croit que 4,55 dépasse 4,6. Or 4,55 a 5 dixièmes, et 4,6 en a 6 : $4{,}55 < 4{,}60$."
+        },
+        {
+          "key": "c",
+          "text": "6",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "La partie entière vaut 4 dans les deux nombres : tout se joue au rang des dixièmes.",
+        "4,6 a 6 dixièmes. Avec 3 à la place du carré, 4,35 n'a que 3 dixièmes : $4{,}35 < 4{,}6$.",
+        "Avec 5, 4,55 a 5 dixièmes : $4{,}55 < 4{,}6$, car $4{,}55 < 4{,}60$.",
+        "Avec 6, 4,65 a 6 dixièmes, comme 4,6, et 5 centièmes de plus : $4{,}65 > 4{,}60$.",
+        "Le chiffre qui convient est **6** : la bonne réponse est c."
+      ],
+      "hint": "Compare d'abord le chiffre des dixièmes de chaque nombre.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
+    },
+    {
+      "id": "EX-D003-E-04",
+      "skill_id": "D003",
+      "level": "entrainement",
+      "type": "ordre",
+      "statement": "Range ces fractions dans l'ordre croissant, de la plus petite à la plus grande.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{2}{10}$"
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{15}{100}$"
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{4}{10}$"
+        },
+        {
+          "key": "d",
+          "text": "$\\frac{33}{100}$"
+        }
+      ],
+      "answer": {
+        "value": "b,a,d,c"
+      },
+      "solution_steps": [
+        "Les fractions n'ont pas toutes le même dénominateur : on les écrit toutes en centièmes.",
+        "Un dixième vaut 10 centièmes : $\\frac{2}{10}$ $=$ $\\frac{20}{100}$ et $\\frac{4}{10}$ $=$ $\\frac{40}{100}$.",
+        "On compare les centièmes : $15 < 20 < 33 < 40$.",
+        "L'ordre croissant est $\\frac{15}{100}$ ; $\\frac{2}{10}$ ; $\\frac{33}{100}$ ; $\\frac{4}{10}$ (b, a, d, c).",
+        "Erreur à éviter : ranger d'après les numérateurs seuls (2, 4, 15, 33). $\\frac{15}{100}$ a un grand numérateur, mais ce sont des centièmes, plus petits que des dixièmes."
+      ],
+      "hint": "Écris chaque fraction avec le dénominateur 100.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
+    },
+    {
       "id": "EX-D003-M-01",
       "skill_id": "D003",
       "level": "maitrise",
@@ -34409,6 +34734,74 @@
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
+    },
+    {
+      "id": "EX-D003-M-03",
+      "skill_id": "D003",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Au jeu des cartes, Lyna tire les cartes 9, 0 et 5, et une carte virgule. Elle forme un nombre avec un chiffre avant la virgule et deux chiffres après.\n\nQuel est le plus petit nombre qu'elle peut former ?",
+      "image": null,
+      "answer": {
+        "value": 0.59,
+        "accepted": [
+          "0,59"
+        ]
+      },
+      "solution_steps": [
+        "Le nombre a un chiffre avant la virgule : c'est sa partie entière. Pour avoir le plus petit nombre, on y met le plus petit chiffre, 0.",
+        "Juste après la virgule, au rang des dixièmes, on met le plus petit des chiffres qui restent, 5. Le 9 va au rang des centièmes.",
+        "Lyna forme **0,59**.",
+        "On vérifie avec les autres nombres qui commencent par 0 : $0{,}59 < 0{,}95$. Ceux qui commencent par 5 ou 9 ont une partie entière plus grande.",
+        "Erreur à éviter : refuser de commencer par 0 et former 5,09. Sa partie entière, 5, est bien plus grande que 0."
+      ],
+      "hint": "Quel chiffre faut-il mettre à la place de la partie entière ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
+    },
+    {
+      "id": "EX-D003-M-04",
+      "skill_id": "D003",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Jeanne devait ranger ces nombres du plus petit au plus grand. Elle a écrit : 5,03 ; 5,6 ; 5,35. Son rangement est faux.\n\nQuelle erreur a-t-elle faite ?",
+      "image": null,
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Le bon rangement est 5,03 ; 5,35 ; 5,6, car $5{,}03 < 5{,}35 < 5{,}60$ : on compare les dixièmes, 0, 3 et 6.",
+        "Jeanne a mis 5,6 avant 5,35. Si on lit les chiffres après la virgule comme des entiers, 3, 6 et 35, on obtient $3 < 6 < 35$ : c'est exactement son ordre.",
+        "Du plus grand au plus petit, on aurait 5,6 ; 5,35 ; 5,03. En lisant 5,3 au lieu de 5,03, ou en croyant plus petits les nombres à deux chiffres après la virgule, on mettrait 5,03 en premier et 5,6 en dernier : ce n'est pas son ordre non plus.",
+        "Jeanne a comparé 3, 6 et 35 comme des nombres entiers : la bonne réponse est d. Or 5,6 = 5,60, et 60 centièmes, c'est plus que 35 centièmes."
+      ],
+      "hint": "Essaie chaque explication : quel rangement aurait-elle donné ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle a rangé du plus grand au plus petit.",
+          "misconception": "L'élève ne vérifie pas : du plus grand au plus petit, l'ordre serait 5,6 ; 5,35 ; 5,03. Ce n'est pas celui de Jeanne."
+        },
+        {
+          "key": "b",
+          "text": "Elle a lu 5,03 comme 5,3, sans le 0.",
+          "misconception": "L'élève ne vérifie pas : en lisant 5,3, Jeanne aurait écrit 5,03 en premier, puis 5,35, puis 5,6. Ce n'est pas son ordre."
+        },
+        {
+          "key": "c",
+          "text": "Elle a cru que plus il y a de chiffres après la virgule, plus le nombre est petit.",
+          "misconception": "L'élève ne vérifie pas : avec cette idée, Jeanne aurait écrit 5,03 et 5,35 avant 5,6. Ce n'est pas son ordre."
+        },
+        {
+          "key": "d",
+          "text": "Elle a comparé 3, 6 et 35 comme des nombres entiers.",
+          "misconception": null
+        }
+      ]
     },
     {
       "id": "EX-D004-D-01",
@@ -34480,6 +34873,69 @@
       "programme_ref": "Cycle 3, CM1, les quatre opérations : poser en colonnes et effectuer des additions et des soustractions de nombres décimaux."
     },
     {
+      "id": "EX-D004-D-03",
+      "skill_id": "D004",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Romane pose l'addition $3{,}45 + 12{,}6$. Elle obtient les chiffres 1 6 0 5, mais elle a oublié la virgule.\n\nQuel est le résultat ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "160,5",
+          "misconception": "L'élève met un seul chiffre après la virgule, comme dans 12,6, sans le compléter par un zéro. Or 12,6 = 12,60 : la virgule du résultat se place sous les autres."
+        },
+        {
+          "key": "b",
+          "text": "16,05",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "1 605",
+          "misconception": "L'élève n'écrit pas de virgule, comme si l'addition de deux nombres à virgule donnait un entier. Or 1 605, c'est plus de mille : bien plus que $3 + 12 = 15$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On pose en alignant les virgules : 12,6 devient 12,60, et 3,45 se place virgule sous virgule.",
+        "La virgule du résultat s'écrit sous les autres virgules. Au-dessus, chaque nombre a deux chiffres après la virgule (3,45 et 12,60) : le résultat en a deux aussi.",
+        "Les chiffres 1 6 0 5 donnent donc **16,05** : la bonne réponse est b.",
+        "Vérification par l'ordre de grandeur : $3 + 12 = 15$, et 16,05 est proche de 15. 160,5 et 1 605 sont bien trop loin."
+      ],
+      "hint": "Où s'écrit la virgule du résultat quand on aligne les virgules ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les quatre opérations : poser en colonnes et effectuer des additions et des soustractions de nombres décimaux."
+    },
+    {
+      "id": "EX-D004-D-04",
+      "skill_id": "D004",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Complète : $5{,}7 + \\ldots = 8{,}96$",
+      "image": null,
+      "answer": {
+        "value": 3.26,
+        "accepted": [
+          "3,26"
+        ]
+      },
+      "solution_steps": [
+        "Le nombre qui manque est ce qu'il faut ajouter à 5,7 pour arriver à 8,96 : on calcule $8{,}96 - 5{,}7$.",
+        "On écrit $5{,}7 = 5{,}70$ et on pose 5,70 sous 8,96, virgule sous virgule.",
+        "Centièmes : $6 - 0 = 6$. Dixièmes : $9 - 7 = 2$. On écrit la virgule. Unités : $8 - 5 = 3$.",
+        "Le nombre qui manque est **3,26**. On vérifie : $5{,}70 + 3{,}26 = 8{,}96$.",
+        "Erreur à éviter : poser le 7 de 5,7 sous le 6 de 8,96. On calcule alors $896 - 57 = 839$ et on trouve 8,39."
+      ],
+      "hint": "Quelle soustraction donne le nombre qui manque ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les quatre opérations : poser en colonnes et effectuer des additions et des soustractions de nombres décimaux."
+    },
+    {
       "id": "EX-D004-E-01",
       "skill_id": "D004",
       "level": "entrainement",
@@ -34528,6 +34984,66 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, les quatre opérations : poser en colonnes et effectuer des additions et des soustractions de nombres décimaux.",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-D004-E-03",
+      "skill_id": "D004",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Naël coupe 1,3 m de ficelle. Il reste 0,95 m de ficelle sur la bobine.\n\nQuelle longueur de ficelle y avait-il au départ ?",
+      "image": null,
+      "answer": {
+        "value": 2.25,
+        "accepted": [
+          "2,25",
+          "2,25 m",
+          "2,25 mètres",
+          "2,25 mètre"
+        ],
+        "unit": "m"
+      },
+      "solution_steps": [
+        "Au départ, il y avait le morceau coupé et ce qui reste : on calcule $1{,}3 + 0{,}95$.",
+        "On écrit $1{,}3 = 1{,}30$ et on pose les deux nombres virgule sous virgule.",
+        "Centièmes : $0 + 5 = 5$. Dixièmes : $3 + 9 = 12$ : on écrit 2 et on retient 1 unité. On écrit la virgule.",
+        "Unités : $1 + 1 + 0 = 2$.",
+        "$1{,}30 + 0{,}95 = 2{,}25$ : il y avait **2,25 m** de ficelle au départ.",
+        "Erreur à éviter : soustraire parce que l'énoncé dit « il reste ». $1{,}30 - 0{,}95 = 0{,}35$ ne peut pas être la longueur du départ : elle serait plus courte que le morceau coupé."
+      ],
+      "hint": "Au départ, la ficelle était-elle plus longue ou plus courte que ce qui reste ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les quatre opérations : poser en colonnes et effectuer des additions et des soustractions de nombres décimaux."
+    },
+    {
+      "id": "EX-D004-E-04",
+      "skill_id": "D004",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Pour son déguisement, Iris a besoin de 7 m de tissu. Elle en a déjà 4,65 m.\n\nQuelle longueur de tissu lui manque-t-il ?",
+      "image": null,
+      "answer": {
+        "value": 2.35,
+        "accepted": [
+          "2,35",
+          "2,35 m",
+          "2,35 mètres",
+          "2,35 mètre"
+        ],
+        "unit": "m"
+      },
+      "solution_steps": [
+        "On cherche ce qu'il faut ajouter à 4,65 pour arriver à 7 : on calcule $7 - 4{,}65$.",
+        "7 est un entier : on écrit $7 = 7{,}00$, puis on pose 4,65 dessous, virgule sous virgule.",
+        "Centièmes : on ne peut pas enlever 5 à 0, et il n'y a aucun dixième. On casse une des 7 unités : il en reste 6, et on a 10 dixièmes. On casse un de ces dixièmes : il en reste 9, et on a 10 centièmes. $10 - 5 = 5$.",
+        "Dixièmes : $9 - 6 = 3$. On écrit la virgule. Unités : $6 - 4 = 2$.",
+        "Il lui manque **2,35 m**. On vérifie : $4{,}65 + 2{,}35 = 7$.",
+        "Erreur à éviter : enlever le plus petit chiffre du plus grand dans chaque colonne (5 − 0, 6 − 0, 7 − 4), et trouver 3,65."
+      ],
+      "hint": "Écris 7 avec une virgule et deux zéros.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les quatre opérations : poser en colonnes et effectuer des additions et des soustractions de nombres décimaux."
     },
     {
       "id": "EX-D004-M-01",
@@ -34594,6 +35110,75 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, les quatre opérations : poser en colonnes et effectuer des additions et des soustractions de nombres décimaux.",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-D004-M-03",
+      "skill_id": "D004",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour nourrir les oiseaux de l'école, la classe verse 0,35 kg de graines lundi, puis 0,4 kg mardi. Il reste 0,8 kg de graines dans le sac.\n\nCombien de graines y avait-il dans le sac au départ ?",
+      "image": null,
+      "answer": {
+        "value": 1.55,
+        "accepted": [
+          "1,55",
+          "1,55 kg",
+          "1,55 kilogrammes",
+          "1,55 kilogramme",
+          "1,55 kilos"
+        ],
+        "unit": "kg"
+      },
+      "solution_steps": [
+        "Au départ, le sac contenait les graines versées lundi, celles versées mardi et celles qui restent : on les ajoute.",
+        "Première étape, les graines versées : $0{,}35 + 0{,}4$. On écrit $0{,}4 = 0{,}40$ et on pose virgule sous virgule. Centièmes : $5 + 0 = 5$. Dixièmes : $3 + 4 = 7$. Unités : $0 + 0 = 0$. On trouve 0,75 kg.",
+        "Deuxième étape, avec ce qui reste : $0{,}75 + 0{,}8$. On écrit $0{,}8 = 0{,}80$. Centièmes : $5 + 0 = 5$. Dixièmes : $7 + 8 = 15$, on écrit 5 et on retient 1 unité. Unités : $0 + 0 + 1 = 1$.",
+        "Il y avait **1,55 kg** de graines au départ. On vérifie : $1{,}55 - 0{,}75 = 0{,}8$.",
+        "Erreur à éviter : soustraire parce que l'énoncé dit « il reste ». Le sac du départ pèse plus que ce qui reste, et plus que ce qu'on a versé."
+      ],
+      "hint": "Le sac pesait-il plus ou moins au départ qu'à la fin ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les quatre opérations : poser en colonnes et effectuer des additions et des soustractions de nombres décimaux."
+    },
+    {
+      "id": "EX-D004-M-04",
+      "skill_id": "D004",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Pour le jeu de la balance, Hector a trois sacs de sable : 0,44 kg ; 0,7 kg et 1,7 kg. Il veut en poser deux qui pèsent ensemble 1,14 kg.\n\nLesquels doit-il choisir ?",
+      "image": null,
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On écrit tous les nombres avec deux chiffres après la virgule : 0,44 ; 0,70 ; 1,70. Puis on pose chaque addition, virgule sous virgule.",
+        "$0{,}44 + 1{,}70 = 2{,}14$ : c'est trop lourd.",
+        "$0{,}70 + 1{,}70 = 2{,}40$ : c'est trop lourd aussi.",
+        "$0{,}44 + 0{,}70$ : centièmes, $4 + 0 = 4$ ; dixièmes, $4 + 7 = 11$, on écrit 1 et on retient 1 unité ; unités, $0 + 0 + 1 = 1$. On trouve 1,14.",
+        "Hector doit choisir **le sac de 0,44 kg et celui de 0,7 kg** : la bonne réponse est a."
+      ],
+      "hint": "Pose chaque addition en alignant les virgules, sans oublier les zéros ni les retenues.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les quatre opérations : poser en colonnes et effectuer des additions et des soustractions de nombres décimaux.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le sac de 0,44 kg et celui de 0,7 kg",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Le sac de 0,44 kg et celui de 1,7 kg",
+          "misconception": "L'élève oublie la retenue : 4 dixièmes et 7 dixièmes font 11 dixièmes, il écrit 1 sans ajouter l'unité retenue et lit 1,14. Or $0{,}44 + 1{,}70 = 2{,}14$."
+        },
+        {
+          "key": "c",
+          "text": "Le sac de 0,7 kg et celui de 1,7 kg",
+          "misconception": "L'élève ajoute les parties entières, 0 et 1, puis les chiffres après la virgule comme des entiers, 7 et 7 : il lit 1,14. Or $0{,}7 + 1{,}7 = 2{,}4$."
+        }
+      ]
     },
     {
       "id": "EX-D006-D-01",
@@ -35187,6 +35772,68 @@
       "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
     },
     {
+      "id": "EX-D008-D-03",
+      "skill_id": "D008",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Ilan dit : « L'arrondi à l'unité de 14,2 est 15. »\n\nQuelle erreur a-t-il faite ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il a pris l'entier qui suit, pas l'entier le plus proche.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Il a donné la partie entière de 14,2.",
+          "misconception": "L'élève ne vérifie pas : la partie entière de 14,2 est 14, pas 15. Ilan n'a pas coupé, il est monté."
+        },
+        {
+          "key": "c",
+          "text": "Il n'en a pas fait : on arrondit toujours à l'entier du dessus.",
+          "misconception": "L'élève croit qu'arrondir, c'est toujours monter. Or l'arrondi est l'entier le plus proche : ce peut être celui du dessous."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "14,2 est entre 14 et 15 : $14 < 14{,}2 < 15$.",
+        "Il a 2 dixièmes : c'est moins que la moitié d'une unité. 14,2 est donc plus près de 14 que de 15.",
+        "L'arrondi à l'unité de 14,2 est 14. Ilan a pris 15, l'entier qui suit, sans chercher le plus proche.",
+        "La bonne réponse est a. L'arrondi peut être l'entier du dessous ou celui du dessus : c'est le plus proche qui compte."
+      ],
+      "hint": "Encadre 14,2 entre deux entiers qui se suivent. Duquel est-il le plus près ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
+    },
+    {
+      "id": "EX-D008-D-04",
+      "skill_id": "D008",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Quel est le plus grand nombre à un chiffre après la virgule qui a 3 pour partie entière ?",
+      "image": null,
+      "answer": {
+        "value": 3.9,
+        "accepted": [
+          "3,9"
+        ]
+      },
+      "solution_steps": [
+        "Un nombre qui a 3 pour partie entière s'écrit 3, puis la virgule, puis ses dixièmes : il est entre 3 et 4, sans atteindre 4.",
+        "Avec un seul chiffre après la virgule, les nombres possibles sont 3,1 ; 3,2 ; … ; 3,9.",
+        "Le plus grand est celui qui a le plus de dixièmes : **3,9**.",
+        "Erreur à éviter : répondre 4. 4 est bien le nombre qui suit, mais sa partie entière est 4, pas 3."
+      ],
+      "hint": "Écris un nombre qui a 3 pour partie entière, puis cherche le plus grand.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
+    },
+    {
       "id": "EX-D008-E-01",
       "skill_id": "D008",
       "level": "entrainement",
@@ -35241,6 +35888,53 @@
         "L'arrondi à l'unité est donc 7, comme la partie entière. La bonne réponse est c."
       ],
       "hint": "Quel est le chiffre des dixièmes de 7,09 ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
+    },
+    {
+      "id": "EX-D008-E-03",
+      "skill_id": "D008",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Anaïs dit : « Deux nombres qui ont le même arrondi à l'unité peuvent avoir des parties entières différentes. »\n\nA-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Il suffit de trouver deux nombres qui ont le même arrondi et des parties entières différentes.",
+        "6,8 est entre 6 et 7 : 8 dixièmes, c'est plus que la moitié d'une unité. Son arrondi est 7, sa partie entière 6.",
+        "7,3 est entre 7 et 8 : 3 dixièmes, c'est moins que la moitié. Son arrondi est 7, sa partie entière 7.",
+        "6,8 et 7,3 ont le même arrondi, 7, mais des parties entières différentes, 6 et 7 : Anaïs a **raison**.",
+        "Erreur à éviter : croire que deux nombres de même arrondi ont la même partie entière. Couper n'est pas arrondir."
+      ],
+      "hint": "Écris plusieurs nombres qui ont le même arrondi à l'unité, puis regarde leurs parties entières.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
+    },
+    {
+      "id": "EX-D008-E-04",
+      "skill_id": "D008",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le point A repère un nombre sur cette demi-droite graduée.\n\nQuel est l'arrondi à l'unité de ce nombre ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 96\" width=\"380\" height=\"96\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Demi-droite graduée de 2 à 4, chaque unité partagée en 10, avec le point A</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"50.0\" y1=\"54.0\" x2=\"352.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M352.0,54.0 l-9,-5 v10 z\" fill=\"#334155\"/><line x1=\"20\" y1=\"54\" x2=\"50\" y2=\"54\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><line x1=\"50.0\" y1=\"45.0\" x2=\"50.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"64.4\" y1=\"49.0\" x2=\"64.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"78.8\" y1=\"49.0\" x2=\"78.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"93.2\" y1=\"49.0\" x2=\"93.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"107.6\" y1=\"49.0\" x2=\"107.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"122.0\" y1=\"49.0\" x2=\"122.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"136.4\" y1=\"49.0\" x2=\"136.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"150.8\" y1=\"49.0\" x2=\"150.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"165.2\" y1=\"49.0\" x2=\"165.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"179.6\" y1=\"49.0\" x2=\"179.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"194.0\" y1=\"45.0\" x2=\"194.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"208.4\" y1=\"49.0\" x2=\"208.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"222.8\" y1=\"49.0\" x2=\"222.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"237.2\" y1=\"49.0\" x2=\"237.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"251.6\" y1=\"49.0\" x2=\"251.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"266.0\" y1=\"49.0\" x2=\"266.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"280.4\" y1=\"49.0\" x2=\"280.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"294.8\" y1=\"49.0\" x2=\"294.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"309.2\" y1=\"49.0\" x2=\"309.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"323.6\" y1=\"49.0\" x2=\"323.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"338.0\" y1=\"45.0\" x2=\"338.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"50.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">2</text><text x=\"194.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">3</text><text x=\"338.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">4</text><circle cx=\"136.4\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"136.4\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">A</text></svg>",
+      "answer": {
+        "value": 3,
+        "accepted": [
+          "3",
+          "trois"
+        ]
+      },
+      "solution_steps": [
+        "Le point A est entre les graduations 2 et 3 : le nombre est plus grand que 2 et plus petit que 3.",
+        "Entre 2 et 3, l'unité est partagée en 10 petits intervalles. Le milieu est au 5e petit trait : c'est 2,5.",
+        "A est au 6e petit trait, juste après le milieu : il est plus près de 3 que de 2. Il repère 2,6.",
+        "L'arrondi à l'unité est **3**. Erreur à éviter : répondre 2, la partie entière, en prenant la graduation de gauche."
+      ],
+      "hint": "Le point A est-il avant ou après le milieu entre 2 et 3 ?",
       "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
@@ -35305,6 +35999,66 @@
       ],
       "hint": "Vérifie les deux conditions pour chaque nombre, l'une après l'autre.",
       "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
+    },
+    {
+      "id": "EX-D008-M-03",
+      "skill_id": "D008",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Le chiffre des dixièmes de 3,□4 est effacé. L'arrondi à l'unité de ce nombre est 4.\n\nCombien de chiffres différents peuvent être cachés ?",
+      "image": null,
+      "answer": {
+        "value": 5,
+        "accepted": [
+          "5",
+          "5 chiffres",
+          "5 chiffre",
+          "cinq",
+          "cinq chiffres"
+        ],
+        "unit": "chiffres"
+      },
+      "solution_steps": [
+        "3,□4 est entre 3 et 4. Son arrondi est 4 s'il est plus près de 4 que de 3, c'est-à-dire s'il dépasse le milieu, 3,5.",
+        "Avec 5 dixièmes, on obtient 3,54 : $3{,}54 > 3{,}50$, il dépasse le milieu. L'arrondi est 4.",
+        "Avec 6, 7, 8 ou 9 dixièmes, le nombre dépasse encore plus le milieu : l'arrondi est 4.",
+        "Avec 0 à 4 dixièmes, par exemple 3,44, le nombre est avant le milieu : l'arrondi est 3.",
+        "Les chiffres possibles sont 5, 6, 7, 8 et 9 : **5** chiffres.",
+        "Erreur à éviter : écarter le 5. 3,54 n'est pas pile au milieu : ses 4 centièmes le placent après 3,5."
+      ],
+      "hint": "Où se trouve le milieu entre 3 et 4 ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
+    },
+    {
+      "id": "EX-D008-M-04",
+      "skill_id": "D008",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Au jeu des petites voitures de la récré, chaque enfant marque autant de points que la partie entière de la distance parcourue par sa voiture, en mètres. La voiture de Lison roule 8,9 m, celle de Yaël 10,2 m.\n\nQuelle est la différence entre les points de Yaël et ceux de Lison ?",
+      "image": null,
+      "answer": {
+        "value": 2,
+        "accepted": [
+          "2",
+          "2 points",
+          "2 point",
+          "deux",
+          "deux points"
+        ],
+        "unit": "points"
+      },
+      "solution_steps": [
+        "8,9 est entre 8 et 9 : sa partie entière est 8. Lison marque 8 points.",
+        "10,2 est entre 10 et 11 : sa partie entière est 10. Yaël marque 10 points.",
+        "La différence est $10 - 8 = 2$ : **2** points.",
+        "Erreur à éviter : arrondir au lieu de couper. Les arrondis de 8,9 et de 10,2 sont 9 et 10, et on trouverait 1 point. La règle du jeu parle de partie entière."
+      ],
+      "hint": "Cherche d'abord les points de chaque enfant : la partie entière de chaque distance.",
+      "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : savoir donner la partie entière et l'arrondi à l'entier d'un nombre décimal."
     },
@@ -35697,6 +36451,70 @@
       "methode": "exemple_resolu"
     },
     {
+      "id": "EX-D012-D-03",
+      "skill_id": "D012",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Entre quelles fractions de dénominateur 10 qui se suivent se trouve $\\frac{58}{100}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{5}{10}$ et $\\frac{6}{10}$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{57}{100}$ et $\\frac{59}{100}$",
+          "misconception": "L'élève encadre au centième. L'encadrement est juste, mais ces fractions ont pour dénominateur 100, pas 10."
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{58}{10}$ et $\\frac{59}{10}$",
+          "misconception": "L'élève garde le numérateur 58 et change seulement le dénominateur. Or 58 dixièmes, c'est plus de 5 unités, alors que 58 centièmes, c'est moins que 1."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On écrit les dixièmes en centièmes : $\\frac{5}{10}$ $=$ $\\frac{50}{100}$ et $\\frac{6}{10}$ $=$ $\\frac{60}{100}$.",
+        "58 centièmes, c'est plus que 50 centièmes et moins que 60 centièmes.",
+        "Donc $\\frac{5}{10}$ $<$ $\\frac{58}{100}$ $<$ $\\frac{6}{10}$, et 5 dixièmes et 6 dixièmes se suivent.",
+        "La bonne réponse est a."
+      ],
+      "hint": "Combien de centièmes valent 5 dixièmes ? Et 6 dixièmes ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
+    },
+    {
+      "id": "EX-D012-D-04",
+      "skill_id": "D012",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Complète avec un nombre à un seul chiffre après la virgule : $2{,}17 < \\ldots < 2{,}23$",
+      "image": null,
+      "answer": {
+        "value": 2.2,
+        "accepted": [
+          "2,2",
+          "2,20"
+        ]
+      },
+      "solution_steps": [
+        "Un nombre à un seul chiffre après la virgule compte des dixièmes : près de 2,17, ce sont 2,1 ; 2,2 ; 2,3.",
+        "On les écrit avec deux chiffres après la virgule : 2,10 ; 2,20 ; 2,30.",
+        "2,10 est plus petit que 2,17, et 2,30 est plus grand que 2,23. Seul 2,20 est entre les deux : $2{,}17 < 2{,}20 < 2{,}23$.",
+        "Le nombre cherché est **2,2**.",
+        "Erreur à éviter : écrire 2,18 ou 2,22. Ces nombres sont bien entre 2,17 et 2,23, mais ils ont deux chiffres après la virgule."
+      ],
+      "hint": "Écris chaque nombre à un chiffre après la virgule avec deux chiffres, puis compare-le aux deux bornes.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
+    },
+    {
       "id": "EX-D012-E-01",
       "skill_id": "D012",
       "level": "entrainement",
@@ -35765,6 +36583,68 @@
       "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
     },
     {
+      "id": "EX-D012-E-03",
+      "skill_id": "D012",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Écris le plus grand nombre à deux chiffres après la virgule qui est plus petit que 4,2.",
+      "image": null,
+      "answer": {
+        "value": 4.19,
+        "accepted": [
+          "4,19"
+        ]
+      },
+      "solution_steps": [
+        "On écrit 4,2 avec deux chiffres après la virgule : 4,2 = 4,20.",
+        "Les nombres à deux chiffres après la virgule plus petits que 4,20, en descendant, sont 4,19 ; 4,18 ; 4,17 ; …",
+        "Le plus grand d'entre eux est celui qui vient juste avant 4,20 quand on compte de centième en centième : **4,19**.",
+        "Erreur à éviter : répondre 4,1. Il est bien plus petit que 4,2, mais 4,19 aussi, et 4,19 est plus grand que 4,1 ($4{,}19 > 4{,}10$)."
+      ],
+      "hint": "Écris 4,2 avec deux chiffres après la virgule.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
+    },
+    {
+      "id": "EX-D012-E-04",
+      "skill_id": "D012",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Quelle fraction est comprise entre $\\frac{7}{10}$ et $\\frac{8}{10}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{75}{10}$",
+          "misconception": "L'élève cherche un nombre entre 7 et 8 pour le numérateur et garde le dénominateur 10. Or 75 dixièmes valent plus de 7 unités."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{72}{100}$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{7}{100}$",
+          "misconception": "L'élève confond dixièmes et centièmes : il croit que 7 centièmes, c'est presque 7 dixièmes. Or 7 centièmes, c'est 10 fois moins."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On écrit les dixièmes en centièmes : $\\frac{7}{10}$ $=$ $\\frac{70}{100}$ et $\\frac{8}{10}$ $=$ $\\frac{80}{100}$.",
+        "Entre 70 centièmes et 80 centièmes, il y a 71, 72 et jusqu'à 79 centièmes.",
+        "$\\frac{72}{100}$ convient : $\\frac{7}{10}$ $<$ $\\frac{72}{100}$ $<$ $\\frac{8}{10}$. La bonne réponse est b.",
+        "$\\frac{7}{100}$, ce ne sont que 7 centièmes, moins que 70 centièmes ; $\\frac{75}{10}$, ce sont 75 dixièmes, plus de 7 unités."
+      ],
+      "hint": "Écris les deux fractions avec le dénominateur 100.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
+    },
+    {
       "id": "EX-D012-M-01",
       "skill_id": "D012",
       "level": "maitrise",
@@ -35821,6 +36701,58 @@
       ],
       "hint": "Quel est le chiffre des dixièmes de tous les nombres compris entre 5,8 et 5,9 ?",
       "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
+    },
+    {
+      "id": "EX-D012-M-03",
+      "skill_id": "D012",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "L'album de la classe a 100 pages. Gabin en a lu $\\frac{54}{100}$. Rose en a lu plus que lui, mais moins de $\\frac{6}{10}$ de l'album.\n\nQuel est le plus grand nombre de pages que Rose a pu lire ?",
+      "image": null,
+      "answer": {
+        "value": 59,
+        "accepted": [
+          "59",
+          "59 pages",
+          "59 page",
+          "cinquante-neuf",
+          "cinquante-neuf pages"
+        ],
+        "unit": "pages"
+      },
+      "solution_steps": [
+        "L'album a 100 pages : une page est un centième de l'album.",
+        "Gabin a lu $\\frac{54}{100}$ de l'album : 54 pages.",
+        "Un dixième vaut 10 centièmes, donc $\\frac{6}{10}$ $=$ $\\frac{60}{100}$ : $\\frac{6}{10}$ de l'album, ce sont 60 pages.",
+        "Rose a lu plus de 54 pages et moins de 60 pages : 55, 56, 57, 58 ou 59 pages. Au plus, elle en a lu **59**.",
+        "Erreurs à éviter : répondre 60, qui n'est pas moins que $\\frac{6}{10}$ de l'album ; ou croire que 6 dixièmes, c'est 6 pages."
+      ],
+      "hint": "Combien de pages font $\\frac{6}{10}$ de l'album ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
+    },
+    {
+      "id": "EX-D012-M-04",
+      "skill_id": "D012",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Élie dit : « 7,05 est compris entre 6,9 et 7,1. »\n\nA-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On écrit les trois nombres avec deux chiffres après la virgule : 6,90 ; 7,05 ; 7,10.",
+        "6,90 a pour partie entière 6, et 7,05 a pour partie entière 7 : $6{,}9 < 7{,}05$, même si 90 est plus grand que 5.",
+        "7,05 et 7,10 ont la même partie entière. On compare les dixièmes : 0 contre 1. Donc $7{,}05 < 7{,}1$.",
+        "$6{,}9 < 7{,}05 < 7{,}1$ : Élie a **raison**.",
+        "Erreur à éviter : lire 05 comme 5 et croire que 7,05 dépasse 7,1, ou comparer seulement les chiffres après la virgule (0 contre 9) en oubliant que 7 unités, c'est plus que 6."
+      ],
+      "hint": "Écris les trois nombres avec deux chiffres après la virgule, en commençant par les parties entières.",
+      "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : comparer, encadrer, intercaler, ordonner, par ordre croissant ou décroissant, des nombres décimaux donnés par leur écriture à virgule en utilisant les symboles =, < et >."
     },
@@ -35894,6 +36826,66 @@
       "programme_ref": "Cycle 3, CM1, les contenances : connaître les relations entre les unités de contenance."
     },
     {
+      "id": "EX-D014-D-03",
+      "skill_id": "D014",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Une banderole mesure 5,7 m.\n\nQuelle unité rend juste l'égalité 5,7 m = 570 … ?",
+      "image": null,
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "5,7 m, c'est 5 m et 7 dixièmes de mètre.",
+        "1 m = 100 cm, donc 5 m = 500 cm ; un dixième de mètre vaut 10 cm, donc 7 dixièmes de mètre font 70 cm. En tout, 570 cm.",
+        "Avec les autres unités : 1 m = 10 dm donne 57 dm, et 1 m = 1 000 mm donne 5 700 mm.",
+        "5,7 m = 570 **cm** : la bonne réponse est a."
+      ],
+      "hint": "Combien de centimètres, de décimètres et de millimètres font 1 m ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les longueurs : connaître les relations entre les unités de longueur.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "cm",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "dm",
+          "misconception": "L'élève croit que 1 m = 100 dm. Or 1 m = 10 dm : 5,7 m = 57 dm."
+        },
+        {
+          "key": "c",
+          "text": "mm",
+          "misconception": "L'élève confond milli et centi. Or 1 m = 1 000 mm : 5,7 m = 5 700 mm."
+        }
+      ]
+    },
+    {
+      "id": "EX-D014-D-04",
+      "skill_id": "D014",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Un camion transporte 7,4 t de sable. Axel dit : « Cela fait 7 400 kg. »\n\nA-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "7,4 t, c'est 7 tonnes et 4 dixièmes de tonne.",
+        "1 t = 1 000 kg, donc 7 t = 7 000 kg.",
+        "Un dixième de tonne vaut 100 kg, car 10 dixièmes de tonne font 1 000 kg. 4 dixièmes de tonne font 400 kg.",
+        "$7\\,000 + 400 = 7\\,400$ : le camion transporte 7 400 kg. Axel a **raison**.",
+        "Erreur à éviter : croire que 1 t = 100 kg, et trouver 740 kg."
+      ],
+      "hint": "Combien de kilogrammes font une tonne ? Et un dixième de tonne ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les masses : connaître les relations entre les unités de masse."
+    },
+    {
       "id": "EX-D014-E-01",
       "skill_id": "D014",
       "level": "entrainement",
@@ -35943,6 +36935,66 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, les longueurs : connaître les relations entre les unités de longueur.",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-D014-E-03",
+      "skill_id": "D014",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Côme écrit : 2,9 L = 290 mL.\n\nQuelle erreur a-t-il faite ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il a lu le 9 comme un chiffre des centièmes de litre.",
+          "misconception": "L'élève ne vérifie pas : en prenant le 9 pour des centièmes de litre, Côme aurait trouvé 2 L et 90 mL, soit 2 090 mL, pas 290 mL."
+        },
+        {
+          "key": "b",
+          "text": "Il n'en a pas fait : 2,9 L = 290 mL.",
+          "misconception": "L'élève confond centilitres et millilitres : 2,9 L, c'est bien 290 cL, mais c'est 2 900 mL."
+        },
+        {
+          "key": "c",
+          "text": "Il a utilisé 1 L = 100 mL au lieu de 1 L = 1 000 mL.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "2,9 L, c'est 2 L et 9 dixièmes de litre.",
+        "1 L = 1 000 mL, donc 2 L = 2 000 mL. Un dixième de litre vaut 100 mL : 9 dixièmes de litre font 900 mL.",
+        "Donc 2,9 L = 2 900 mL. Côme a trouvé 10 fois moins : il a compté 100 mL dans 1 L, comme pour des centilitres (2,9 L = 290 cL).",
+        "La bonne réponse est c : 1 L = 1 000 mL."
+      ],
+      "hint": "Combien de millilitres font 1 L ? Et un dixième de litre ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les contenances : connaître les relations entre les unités de contenance."
+    },
+    {
+      "id": "EX-D014-E-04",
+      "skill_id": "D014",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Pour la tombola, un panier pèse 2,15 kg et un autre 2 100 g. Romy dit : « Le deuxième panier est plus lourd que le premier. »\n\nA-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Les masses ne sont pas dans la même unité : on les écrit toutes les deux en grammes.",
+        "1 kg = 1 000 g. Un dixième de kilogramme vaut 100 g, un centième de kilogramme vaut 10 g.",
+        "2,15 kg, c'est 2 kg, 1 dixième et 5 centièmes de kilogramme : $2\\,000 + 100 + 50 = 2\\,150$ g.",
+        "$2\\,150 > 2\\,100$ : le premier panier est plus lourd. Romy a **tort**.",
+        "Erreur à éviter : comparer 2 100 et 2,15 sans convertir. Le nombre 2 100 est plus grand, mais il compte des grammes, beaucoup plus légers que des kilogrammes."
+      ],
+      "hint": "Écris 2,15 kg en grammes.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les masses : connaître les relations entre les unités de masse."
     },
     {
       "id": "EX-D014-M-01",
@@ -36005,6 +37057,77 @@
       ],
       "hint": "Convertis les trois contenances dans la même unité avant de comparer.",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les contenances : connaître les relations entre les unités de contenance."
+    },
+    {
+      "id": "EX-D014-M-03",
+      "skill_id": "D014",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour le goûter, Maé a un bidon de 2,1 L de jus. Elle remplit des verres de 30 cL.\n\nCombien de verres peut-elle remplir ?",
+      "image": null,
+      "answer": {
+        "value": 7,
+        "accepted": [
+          "7",
+          "7 verres",
+          "7 verre",
+          "sept",
+          "sept verres"
+        ],
+        "unit": "verres"
+      },
+      "solution_steps": [
+        "Le bidon et les verres ne sont pas dans la même unité : on écrit d'abord 2,1 L en centilitres.",
+        "2,1 L, c'est 2 L et 1 dixième de litre. 2 L = 200 cL, et un dixième de litre vaut 10 cL. Donc 2,1 L = 210 cL.",
+        "Combien de fois 30 cL dans 210 cL ? $7 \\times 30 = 210$.",
+        "Maé peut remplir **7** verres.",
+        "Erreur à éviter : lire 2,1 L comme 2 L et 1 cL, soit 201 cL. On ne trouverait que 6 verres."
+      ],
+      "hint": "Écris d'abord la contenance du bidon en centilitres.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les contenances : connaître les relations entre les unités de contenance."
+    },
+    {
+      "id": "EX-D014-M-04",
+      "skill_id": "D014",
+      "level": "maitrise",
+      "type": "ordre",
+      "statement": "Range ces contenances de la plus petite à la plus grande.",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "0,6 L"
+        },
+        {
+          "key": "b",
+          "text": "45 cL"
+        },
+        {
+          "key": "c",
+          "text": "0,47 L"
+        },
+        {
+          "key": "d",
+          "text": "500 mL"
+        }
+      ],
+      "answer": {
+        "value": "b,c,d,a"
+      },
+      "solution_steps": [
+        "On écrit toutes les contenances dans la plus petite unité, le millilitre. 1 L = 1 000 mL et 1 cL = 10 mL.",
+        "0,6 L, ce sont 6 dixièmes de litre. Un dixième de litre vaut 100 mL : 0,6 L = 600 mL.",
+        "0,47 L, ce sont 4 dixièmes et 7 centièmes de litre : $400 + 70 = 470$ mL.",
+        "45 cL = 450 mL.",
+        "On compare : $450 < 470 < 500 < 600$. L'ordre est 45 cL ; 0,47 L ; 500 mL ; 0,6 L (b, c, d, a).",
+        "Erreur à éviter : ranger les nombres sans regarder les unités, en mettant 0,47 et 0,6 en premier."
+      ],
+      "hint": "Écris toutes les contenances en millilitres.",
+      "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, les contenances : connaître les relations entre les unités de contenance."
     },
@@ -36865,6 +37988,72 @@
       "methode": "image"
     },
     {
+      "id": "EX-D018-D-03",
+      "skill_id": "D018",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Le grand carré est l'unité. Il est partagé en 100 carreaux égaux.\n\nComment se lit la fraction coloriée, $\\frac{6}{100}$ ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 248 248\" width=\"248\" height=\"248\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Grand carré partagé en carreaux égaux, dont quelques carreaux sont coloriés</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"14\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"58\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"102\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"124\" y=\"14\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"234.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"234.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"234.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"234.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"234.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"234.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"14.0\" x2=\"146.0\" y2=\"234.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"14.0\" x2=\"168.0\" y2=\"234.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"14.0\" x2=\"190.0\" y2=\"234.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"212.0\" y1=\"14.0\" x2=\"212.0\" y2=\"234.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"14.0\" x2=\"234.0\" y2=\"234.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"234.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"234.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"234.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"80.0\" x2=\"234.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"102.0\" x2=\"234.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"124.0\" x2=\"234.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"146.0\" x2=\"234.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"168.0\" x2=\"234.0\" y2=\"168.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"190.0\" x2=\"234.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"212.0\" x2=\"234.0\" y2=\"212.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"234.0\" x2=\"234.0\" y2=\"234.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "six dixièmes",
+          "misconception": "L'élève lit « dixièmes » pour toute fraction décimale. Un dixième, c'est une rangée entière de 10 carreaux : 6 dixièmes rempliraient 6 rangées."
+        },
+        {
+          "key": "b",
+          "text": "six cents",
+          "misconception": "L'élève lit le dénominateur 100 comme le nombre cent, et confond centième et centaine. Six cents, c'est bien plus que l'unité."
+        },
+        {
+          "key": "c",
+          "text": "six centièmes",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Le grand carré a 10 rangées de 10 carreaux : 100 carreaux égaux. Chaque carreau est un centième du carré.",
+        "Le dénominateur 100 dit en combien de parts égales on a partagé l'unité : on lit « centièmes ».",
+        "Le numérateur 6 compte les parts coloriées : 6 carreaux.",
+        "$\\frac{6}{100}$ se lit **six centièmes** : la bonne réponse est c.",
+        "Une centaine, c'est 100 unités, beaucoup plus que le carré. Un centième, c'est une part de l'unité partagée en 100 : beaucoup moins que le carré."
+      ],
+      "hint": "Le dénominateur dit en combien de parts égales l'unité est partagée.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : interpréter, représenter, écrire et lire des fractions décimales."
+    },
+    {
+      "id": "EX-D018-D-04",
+      "skill_id": "D018",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "Écris la fraction « vingt-trois dixièmes » sous la forme numérateur/dénominateur.",
+      "image": null,
+      "answer": {
+        "value": "23/10",
+        "accepted": [
+          "23 / 10",
+          "23/ 10",
+          "23 /10"
+        ]
+      },
+      "solution_steps": [
+        "« Dixièmes » donne le dénominateur : l'unité est partagée en 10 parts égales. Le dénominateur est 10.",
+        "« Vingt-trois » donne le numérateur : on prend 23 de ces parts. Le numérateur est 23.",
+        "On écrit **$\\frac{23}{10}$**.",
+        "23 dixièmes, c'est plus que 10 dixièmes, donc plus qu'une unité : 20 dixièmes font 2 unités, et il reste 3 dixièmes.",
+        "Erreur à éviter : écrire $\\frac{23}{100}$. Le dénominateur 100 compte des centièmes, pas des dixièmes."
+      ],
+      "hint": "Lequel des deux mots donne le dénominateur ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : interpréter, représenter, écrire et lire des fractions décimales."
+    },
+    {
       "id": "EX-D018-E-01",
       "skill_id": "D018",
       "level": "entrainement",
@@ -36921,6 +38110,77 @@
       "programme_ref": "Cycle 3, CM1 : écrire une fraction décimale supérieure à 1 comme la somme d'un nombre entier et de fractions décimales ayant un numérateur inférieur à 10."
     },
     {
+      "id": "EX-D018-E-03",
+      "skill_id": "D018",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Quelle fraction est égale à $\\frac{9}{10}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\frac{9}{100}$",
+          "misconception": "L'élève garde le numérateur et change seulement le dénominateur. Or un centième est 10 fois plus petit qu'un dixième : 9 centièmes, c'est moins que 9 dixièmes."
+        },
+        {
+          "key": "b",
+          "text": "$\\frac{90}{100}$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$\\frac{90}{10}$",
+          "misconception": "L'élève compte 90 centièmes, puis garde le dénominateur 10 : il écrit 90 dixièmes, soit 9 unités entières."
+        },
+        {
+          "key": "d",
+          "text": "$\\frac{900}{100}$",
+          "misconception": "L'élève écrit deux zéros au numérateur pour aller avec le dénominateur 100. Or 900 centièmes font 9 unités, pas 9 dixièmes."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Un dixième vaut 10 centièmes : si on partage un dixième en 10 parts égales, on obtient 10 centièmes.",
+        "9 dixièmes, ce sont donc 9 paquets de 10 centièmes, soit 90 centièmes.",
+        "$\\frac{9}{10}$ $=$ $\\frac{90}{100}$ : la bonne réponse est b.",
+        "$\\frac{90}{10}$ vaut 90 dixièmes, c'est-à-dire 9 unités : bien plus que $\\frac{9}{10}$, qui est plus petit que 1."
+      ],
+      "hint": "Combien de centièmes y a-t-il dans un dixième ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : connaître et utiliser les relations entre unités simples, dixièmes et centièmes."
+    },
+    {
+      "id": "EX-D018-E-04",
+      "skill_id": "D018",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Chaque bande est une unité, partagée en 10 parts égales.\n\nQuelle fraction d'une bande est coloriée en tout ? Écris-la avec le dénominateur 10.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 354 122\" width=\"354\" height=\"122\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Deux bandes pareilles, 1 et 2, partagées en parts égales, avec des parts coloriées</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"40.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"70.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"100.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"130.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"160.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"190.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"220.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"250.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"280.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"310.0\" y=\"14\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"22.0\" y=\"39.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><rect x=\"40.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"70.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"100.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"130.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"160.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"190.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"220.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"250.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"280.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><rect x=\"310.0\" y=\"68\" width=\"30.0\" height=\"40\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/><text x=\"22.0\" y=\"93.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text></svg>",
+      "answer": {
+        "value": "16/10",
+        "accepted": [
+          "16 / 10",
+          "16/ 10",
+          "16 /10",
+          "seize dixièmes"
+        ]
+      },
+      "solution_steps": [
+        "Chaque bande est partagée en 10 parts égales : chaque part est un dixième de la bande.",
+        "La bande 1 est toute coloriée : 10 dixièmes, c'est une unité entière.",
+        "La bande 2 a 6 parts coloriées : 6 dixièmes.",
+        "En tout : 10 dixièmes et 6 dixièmes font 16 dixièmes, **$\\frac{16}{10}$**. C'est plus qu'une unité : 1 unité et 6 dixièmes.",
+        "Erreur à éviter : écrire $\\frac{16}{20}$ en comptant les parts des deux bandes. L'unité est une seule bande, partagée en 10 parts : le dénominateur reste 10."
+      ],
+      "hint": "Quelle est l'unité : une bande ou les deux bandes ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : interpréter, représenter, écrire et lire des fractions décimales."
+    },
+    {
       "id": "EX-D018-M-01",
       "skill_id": "D018",
       "level": "maitrise",
@@ -36964,6 +38224,69 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : connaître et utiliser les relations entre unités simples, dixièmes et centièmes.",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-D018-M-03",
+      "skill_id": "D018",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Pour le pique-nique de la sortie scolaire, la classe emporte 100 gobelets. Les élèves en utilisent 46 à midi et 34 au goûter.\n\nQuelle fraction des gobelets ont-ils utilisée ? Écris-la avec le dénominateur 10.",
+      "image": null,
+      "answer": {
+        "value": "8/10",
+        "accepted": [
+          "8 / 10",
+          "8/ 10",
+          "8 /10",
+          "huit dixièmes",
+          "huit dixième",
+          "8 dixièmes",
+          "8 dixième"
+        ]
+      },
+      "solution_steps": [
+        "En tout, les élèves utilisent $46 + 34 = 80$ gobelets.",
+        "Un gobelet est un centième des 100 gobelets : 80 gobelets, ce sont $\\frac{80}{100}$ des gobelets.",
+        "10 centièmes font un dixième : 80 centièmes font 8 dixièmes. Donc $\\frac{80}{100}$ $=$ $\\frac{8}{10}$.",
+        "Les élèves ont utilisé **$\\frac{8}{10}$** des gobelets.",
+        "Erreur à éviter : écrire $\\frac{80}{10}$, en gardant 80 et en changeant seulement le dénominateur. 80 dixièmes, ce serait 8 fois tous les gobelets."
+      ],
+      "hint": "Combien de gobelets ont-ils utilisés en tout ? Puis, combien de centièmes font un dixième ?",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : connaître et utiliser les relations entre unités simples, dixièmes et centièmes."
+    },
+    {
+      "id": "EX-D018-M-04",
+      "skill_id": "D018",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Combien de centièmes faut-il ajouter à $\\frac{7}{10}$ pour obtenir 1 ?",
+      "image": null,
+      "answer": {
+        "value": 30,
+        "accepted": [
+          "30",
+          "30 centièmes",
+          "30 centième",
+          "trente",
+          "trente centièmes",
+          "30/100",
+          "30 / 100"
+        ],
+        "unit": "centièmes"
+      },
+      "solution_steps": [
+        "On écrit tout en centièmes. L'unité vaut 100 centièmes.",
+        "Un dixième vaut 10 centièmes, donc $\\frac{7}{10}$, c'est 70 centièmes.",
+        "De 70 centièmes à 100 centièmes, il manque $100 - 70 = 30$ centièmes.",
+        "Il faut ajouter **30** centièmes : $\\frac{70}{100}$ et $\\frac{30}{100}$ font $\\frac{100}{100}$, c'est-à-dire 1.",
+        "Erreur à éviter : répondre 3. C'est le nombre de dixièmes qui manquent, et la question demande des centièmes."
+      ],
+      "hint": "Écris d'abord 1 et 7 dixièmes en centièmes.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : connaître et utiliser les relations entre unités simples, dixièmes et centièmes."
     },
     {
       "id": "EX-D019-D-01",
