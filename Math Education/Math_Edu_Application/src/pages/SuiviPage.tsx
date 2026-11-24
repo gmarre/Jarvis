@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom'
 import { repository, RepositoryError } from '@/data'
 import { formatDateShort } from '@/lib/format'
 import { cn } from '@/lib/cn'
+import { messagesTypes, trousRestants } from '@/lib/messagesTypes'
 import { AppShell, BoutonRetour, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -63,11 +64,14 @@ export default function SuiviPage() {
     return 'Parent'
   }
   const actif = suivi?.etat === 'actif'
+  // Messages types (R9, P7) : seulement pour le professeur, a completer avant l'envoi.
+  const modeles = moi.role === 'prof' && suivi && 'prenom' in suivi ? messagesTypes(suivi.prenom) : []
+  const trous = modeles.length > 0 ? trousRestants(texte) : []
 
   async function envoyer(event: FormEvent) {
     event.preventDefault()
     const propre = texte.trim()
-    if (!propre || envoi) return
+    if (!propre || envoi || trous.length > 0) return
     setEnvoi(true)
     setErreur(null)
     try {
@@ -154,6 +158,20 @@ export default function SuiviPage() {
                   <label htmlFor="message" className="text-[14px] font-semibold text-ink-soft">
                     Ton message
                   </label>
+                  {modeles.length > 0 && (
+                    <div role="group" aria-label="Messages types" className="flex flex-wrap gap-2">
+                      {modeles.map((m) => (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => setTexte(m.texte)}
+                          className="min-h-[44px] rounded-xl border border-line bg-surface px-3 text-[14px] font-semibold text-ink-soft hover:border-accent hover:text-accent"
+                        >
+                          {m.titre}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   <textarea
                     id="message"
                     rows={3}
@@ -162,8 +180,13 @@ export default function SuiviPage() {
                     onChange={(e) => setTexte(e.target.value)}
                     className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[14px] text-ink"
                   />
+                  {trous.length > 0 && (
+                    <p className="text-[14px] text-ink-subtle">
+                      Complète les passages entre crochets avant d’envoyer : {trous.join(', ')}.
+                    </p>
+                  )}
                   <div>
-                    <Button type="submit" size="sm" disabled={envoi || texte.trim() === ''}>
+                    <Button type="submit" size="sm" disabled={envoi || texte.trim() === '' || trous.length > 0}>
                       {envoi ? 'Envoi…' : 'Envoyer'}
                     </Button>
                   </div>

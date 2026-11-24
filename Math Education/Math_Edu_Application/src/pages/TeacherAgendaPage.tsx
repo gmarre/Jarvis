@@ -10,6 +10,7 @@ import { lacunesCommunes, type Suggestion } from '@/lib/suggestions'
 import type { ProgressMap } from '@/lib/dag'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { AujourdhuiProf } from '@/components/prof/AujourdhuiProf'
+import { MonActivite } from '@/components/prof/MonActivite'
 import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -106,6 +107,8 @@ export default function TeacherAgendaPage() {
             ))}
           </div>
         )}
+
+        {profId && <MonActivite profId={profId} creneaux={catalog.slots} />}
       </PageBody>
     </AppShell>
   )

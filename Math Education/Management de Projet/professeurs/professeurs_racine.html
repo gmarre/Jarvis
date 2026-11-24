@@ -1,0 +1,307 @@
+<title>Enseigner avec Racine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* Meme identite que la page du mentorat (Racine) : une colonne de lecture, un calculateur de revenus en tete, des tableaux sobres. */
+  :root {
+    --fond: #f6f8fc;
+    --surface: #ffffff;
+    --encre: #16203a;
+    --encre-douce: #4a5575;
+    --trait: #dde3ef;
+    --accent: #2b50d6;
+    --accent-pale: #e8eeff;
+    --gain: #1f8a5b;
+    --gain-pale: #e3f4ec;
+    --bilan: #e0901f;
+    --bilan-pale: #fdf1df;
+    --titre: "Fraunces", Georgia, "Times New Roman", serif;
+    --texte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --fond: #0f1424; --surface: #171e33; --encre: #e8ecf7; --encre-douce: #aab3cc; --trait: #2a3350;
+      --accent: #8fa8ff; --accent-pale: #1f2a4d; --gain: #5fd39d; --gain-pale: #143326; --bilan: #f2b25a; --bilan-pale: #3a2a12; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --fond: #0f1424; --surface: #171e33; --encre: #e8ecf7; --encre-douce: #aab3cc; --trait: #2a3350;
+    --accent: #8fa8ff; --accent-pale: #1f2a4d; --gain: #5fd39d; --gain-pale: #143326; --bilan: #f2b25a; --bilan-pale: #3a2a12; color-scheme: dark;
+  }
+  body {
+    background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 16px; line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 760px; margin: 0 auto; padding-block: 40px 64px; display: flex; flex-direction: column; gap: 44px; }
+  h1, h2 { font-family: var(--titre); text-wrap: balance; margin: 0; line-height: 1.2; }
+  h1 { font-size: clamp(30px, 6vw, 44px); }
+  h2 { font-size: 25px; }
+  h3 { font-size: 17px; margin: 0; }
+  p { margin: 0; max-width: 66ch; }
+  section { display: flex; flex-direction: column; gap: 14px; }
+  .etiquette { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .chapo { font-size: 18px; color: var(--encre-douce); }
+  .beta { display: inline-block; background: var(--accent-pale); color: var(--accent); font-weight: 600; font-size: 14px; padding: 4px 12px; border-radius: 999px; align-self: flex-start; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  ul.liste { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 66ch; }
+  .legende { font-size: 14px; color: var(--encre-douce); }
+  .encadre { background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+
+  /* Les trois facons de gagner : trois cartes de meme gabarit, le montant au meme endroit. */
+  .voies { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .voie { background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .voie .montant { font-family: var(--titre); font-size: 28px; line-height: 1.1; color: var(--gain); font-variant-numeric: tabular-nums; }
+  .voie .unite { font-size: 14px; color: var(--encre-douce); }
+  .voie .quand { font-size: 13px; font-weight: 700; color: var(--accent); }
+
+  /* Calculateur : les reglages a gauche, le resultat a droite ; une colonne au telephone. */
+  .calcul { background: var(--surface); border: 2px solid var(--accent); border-radius: 14px; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  @media (max-width: 620px) { .calcul { grid-template-columns: minmax(0, 1fr); } }
+  .reglage { display: flex; flex-direction: column; gap: 4px; }
+  .reglage label { font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+  .reglage output { font-variant-numeric: tabular-nums; color: var(--accent); }
+  .reglage input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+  .reglages { display: flex; flex-direction: column; gap: 14px; }
+  .resultat { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .total { font-family: var(--titre); font-size: clamp(34px, 7vw, 46px); line-height: 1; color: var(--gain); font-variant-numeric: tabular-nums; }
+  .detail { width: 100%; font-size: 15px; border-collapse: collapse; }
+  .detail td { padding: 5px 0; border-bottom: 1px solid var(--trait); }
+  .detail td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; padding-left: 8px; }
+  .horaire { background: var(--gain-pale); border-radius: 10px; padding: 10px 12px; font-size: 15px; }
+  .horaire b { font-variant-numeric: tabular-nums; }
+  .alerte { font-size: 14px; color: var(--encre); background: var(--bilan-pale); border-radius: 8px; padding: 6px 10px; }
+
+  /* Echelle des taux horaires : une seule echelle de 0 a 40 €, barres a l'echelle. */
+  .echelle { display: flex; flex-direction: column; gap: 10px; }
+  .ligne-ech { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 10px; align-items: center; font-size: 14px; }
+  .piste { position: relative; height: 22px; background: var(--fond); border-radius: 6px; }
+  .barre { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: var(--accent); }
+  .barre.racine { background: var(--gain); }
+  .barre.plage { background: var(--encre-douce); opacity: .45; }
+  .val { position: absolute; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--encre); }
+  @media (max-width: 520px) { .ligne-ech { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+  .tableau { overflow-x: auto; }
+  table.outils { border-collapse: collapse; width: 100%; font-size: 15px; }
+  table.outils th, table.outils td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--trait); vertical-align: top; }
+  table.outils th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--encre-douce); }
+  .etat { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+  .etat.fait { background: var(--gain-pale); color: var(--gain); }
+  .etat.bientot { background: var(--bilan-pale); color: var(--encre); }
+
+  details { background: var(--surface); border: 1px solid var(--trait); border-radius: 10px; padding: 12px 16px; }
+  summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+  details p { margin-top: 8px; color: var(--encre-douce); }
+  .faq { display: flex; flex-direction: column; gap: 8px; }
+  ol.sources { margin: 0; padding-left: 22px; font-size: 14px; color: var(--encre-douce); display: flex; flex-direction: column; gap: 6px; }
+  ol.sources a { word-break: break-word; }
+  footer { font-size: 14px; color: var(--encre-douce); border-top: 1px solid var(--trait); padding-top: 18px; }
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <span class="etiquette">Racine, pour les professeurs de mathématiques</span>
+    <h1>Enseigner avec Racine</h1>
+    <p class="chapo">Racine trouve d’où vient la difficulté de l’élève, même deux classes en arrière. Vous enseignez exactement ce qui manque, en petit groupe ou en mentorat, en visio, sans déplacement et sans chercher vos élèves.</p>
+    <span class="beta">Bêta fermée : rien n’est encaissé, les montants ci-dessous valent après la bêta</span>
+  </header>
+
+  <section aria-labelledby="gagner">
+    <span class="etiquette">Ce que ça vous rapporte</span>
+    <h2 id="gagner">Trois façons d’enseigner, une part fixe et connue</h2>
+    <div class="voies">
+      <article class="voie">
+        <span class="quand">Dès la bêta</span>
+        <h3>Le cours en petit groupe</h3>
+        <span class="montant">16 €</span>
+        <span class="unite">par élève et par séance d’1 h 30, soit 80 % des 20 € payés par la famille</span>
+        <p class="legende">Trois élèves au plus : 48 € la séance pleine, 32 € de l’heure.</p>
+      </article>
+      <article class="voie">
+        <span class="quand">Dès la bêta</span>
+        <h3>Le mentorat du trimestre</h3>
+        <span class="montant">18 €</span>
+        <span class="unite">par élève et par mois, pour environ 1 h de travail</span>
+        <p class="legende">Neuf semaines, trois objectifs, un point par semaine, un rendez-vous en visio de 30 minutes par mois, trois bilans.</p>
+      </article>
+      <article class="voie">
+        <span class="quand">Pour le brevet de juin 2027</span>
+        <h3>Objectif brevet</h3>
+        <span class="montant">32 €</span>
+        <span class="unite">de l’heure, sur la base du cours en groupe complet</span>
+        <p class="legende">Trois élèves, le même professeur, dix semaines avant l’épreuve, un sujet blanc toutes les deux semaines.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="calculer">
+    <span class="etiquette">Faites le calcul</span>
+    <h2 id="calculer">Combien vous rapporterait un mois avec Racine</h2>
+    <div class="calcul">
+      <div class="reglages">
+        <div class="reglage">
+          <label for="cours">Cours par semaine <output id="cours-val" for="cours">3</output></label>
+          <input id="cours" type="range" min="0" max="10" step="1" value="3">
+        </div>
+        <div class="reglage">
+          <label for="eleves">Élèves par cours, en moyenne <output id="eleves-val" for="eleves">2,5</output></label>
+          <input id="eleves" type="range" min="1" max="3" step="0.5" value="2.5">
+        </div>
+        <div class="reglage">
+          <label for="mentores">Élèves en mentorat <output id="mentores-val" for="mentores">2</output></label>
+          <input id="mentores" type="range" min="0" max="8" step="1" value="2">
+        </div>
+        <p class="legende">Un mois compte 4,3 semaines. Les montants sont versés avant vos cotisations sociales et vos impôts.</p>
+      </div>
+      <div class="resultat" aria-live="polite">
+        <span class="legende">Par mois, en théorie</span>
+        <span class="total" id="total">—</span>
+        <table class="detail">
+          <tr><td>Cours (<span id="nb-seances">—</span> séances)</td><td class="n" id="m-cours">—</td></tr>
+          <tr><td>Mentorat</td><td class="n" id="m-mentorat">—</td></tr>
+          <tr><td>Temps passé</td><td class="n" id="heures">—</td></tr>
+        </table>
+        <div class="horaire">Soit <b id="taux">—</b> de l’heure, sans trajet ni temps de recherche d’élèves.</div>
+        <p class="alerte" id="alerte" hidden>Pendant la bêta, un mentor suit deux élèves au plus. Le plafond sera revu après la bêta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparer">
+    <span class="etiquette">Pour comparer</span>
+    <h2 id="comparer">Ce que paient les agences de soutien scolaire</h2>
+    <p>Les offres d’emploi des grandes agences publiées en 2026 annoncent de 15 à 33 € brut de l’heure selon la ville et le profil, pour des cours à domicile, trajets non payés. Racine verse un montant avant cotisations, pour des cours en visio.</p>
+    <div class="echelle" role="img" aria-label="Taux horaires sur une échelle de 0 à 40 euros : agences de 15 à 33 euros brut, Racine 10,67 euros avec un élève, 21,33 avec deux, 32 avec trois, mentorat environ 18 euros">
+      <div class="ligne-ech"><span>Agences (offres 2026, brut)</span><div class="piste"><div class="barre plage" style="left:37.5%;width:45%"></div><span class="val" style="left:calc(82.5% + 6px)">15 à 33 €</span></div></div>
+      <div class="ligne-ech"><span>Racine, cours à 3 élèves</span><div class="piste"><div class="barre racine" style="left:0;width:80%"></div><span class="val" style="left:calc(80% + 6px)">32 €</span></div></div>
+      <div class="ligne-ech"><span>Racine, cours à 2 élèves</span><div class="piste"><div class="barre racine" style="left:0;width:53.3%"></div><span class="val" style="left:calc(53.3% + 6px)">21,33 €</span></div></div>
+      <div class="ligne-ech"><span>Racine, cours à 1 élève</span><div class="piste"><div class="barre racine" style="left:0;width:26.7%"></div><span class="val" style="left:calc(26.7% + 6px)">10,67 €</span></div></div>
+      <div class="ligne-ech"><span>Racine, mentorat</span><div class="piste"><div class="barre racine" style="left:0;width:45%"></div><span class="val" style="left:calc(45% + 6px)">≈ 18 €</span></div></div>
+    </div>
+    <p class="legende">Échelle de 0 à 40 € de l’heure. Un cours rapporte surtout quand il est plein. Une offre de cours porte sur des compétences précises : les élèves qui ont cette lacune la trouvent, et le groupe travaille la même chose.</p>
+  </section>
+
+  <section aria-labelledby="outils">
+    <span class="etiquette">Ce que vous y gagnez en plus</span>
+    <h2 id="outils">Moins de préparation, des élèves qui arrivent avec leur diagnostic</h2>
+    <p>Le temps qui ne se voit pas dans un tarif horaire, c’est la préparation, la recherche d’élèves, les relances. Racine en fait une grande partie.</p>
+    <div class="tableau">
+      <table class="outils">
+        <thead><tr><th>Ce que fait Racine pour vous</th><th>État</th></tr></thead>
+        <tbody>
+          <tr><td><b>Le graphe de l’élève</b> : ce qui est acquis, ce qui manque, et la lacune d’où vient la difficulté, du CP à la 3e.</td><td><span class="etat fait">Dans l’application</span></td></tr>
+          <tr><td><b>« Que travailler ensemble ? »</b> : avant un cours, les lacunes communes des inscrits, calculées pour vous.</td><td><span class="etat fait">Dans l’application</span></td></tr>
+          <tr><td><b>Aujourd’hui</b> : qui attend une réponse, qui décroche, quel contrôle approche, quel cours n’a pas son compte rendu.</td><td><span class="etat fait">Dans l’application</span></td></tr>
+          <tr><td><b>Les devoirs en un geste</b> : une compétence, un devoir blanc ou un sujet de brevet, corrigés par Racine.</td><td><span class="etat fait">Dans l’application</span></td></tr>
+          <tr><td><b>Le compte rendu de cours</b> en trois lignes (travaillé, à revoir, devoir), lu par l’élève et le parent.</td><td><span class="etat fait">Dans l’application</span></td></tr>
+          <tr><td><b>La fiche de l’élève sur quatre semaines</b>, si l’élève partage sa progression.</td><td><span class="etat fait">Dans l’application</span></td></tr>
+          <tr><td><b>Messages types</b> (rappel de devoir, encouragement, bilan) à compléter, et <b>Mon activité</b> : cours donnés, heures, montant théorique.</td><td><span class="etat fait">Dans l’application</span></td></tr>
+          <tr><td><b>Un annuaire et une page publique</b> : vos offres, vos créneaux, vos filtres de classe et de ville ; les élèves vous trouvent.</td><td><span class="etat fait">Dans l’application</span></td></tr>
+          <tr><td><b>La visio dans l’application</b>, hébergée dans l’Union européenne et conforme au RGPD (Digital Samba), choisie pour protéger les données des élèves.</td><td><span class="etat bientot">En préparation</span></td></tr>
+          <tr><td><b>L’encaissement par Racine</b> : la famille paie Racine, vous n’avez ni facture à envoyer ni impayé à relancer.</td><td><span class="etat bientot">Après la bêta</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="cadre">
+    <span class="etiquette">Ce que Racine vous demande</span>
+    <h2 id="cadre">Un cadre strict, le même pour tous</h2>
+    <p>Les élèves sont mineurs pour la plupart. Racine vérifie chaque professeur et impose une charte. C’est aussi ce qui rassure les familles et remplit vos cours.</p>
+    <div class="encadre">
+      <h3>Avant le premier élève</h3>
+      <ul class="liste">
+        <li>Pièce d’identité, diplôme ou inscription (licence ou master de mathématiques, master d’enseignement, professeur en poste).</li>
+        <li>Extrait de casier judiciaire (bulletin n° 3) de moins de trois mois, date notée par Racine.</li>
+        <li>Entretien vidéo de 15 minutes et formation de 20 minutes : le graphe, la lacune racine, les neuf semaines du mentorat.</li>
+      </ul>
+      <h3>Pendant</h3>
+      <ul class="liste">
+        <li>Tout passe par l’application : messages, devoirs, comptes rendus, visio. Aucun numéro, aucun réseau social, aucun rendez-vous en personne.</li>
+        <li>Les messages sont lus par le parent. Les cours ont lieu sur un créneau Racine, entre 8 h et 20 h.</li>
+        <li>Une réponse au point de la semaine sous 48 heures, un compte rendu le jour du cours.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="beta">
+    <span class="etiquette">La bêta fermée</span>
+    <h2 id="beta">Ce que vous apporte la bêta, sans être payée</h2>
+    <p>Pendant la bêta, rien n’est encaissé : la famille ne paie pas, le professeur et le mentor ne sont pas rémunérés. Dix mentorats au plus, deux élèves par mentor.</p>
+    <ul class="liste">
+      <li>Votre profil est vérifié et vos premiers élèves vous connaissent déjà quand Racine ouvre au public.</li>
+      <li>Vos remarques changent l’outil : l’espace professeur est construit avec ceux qui s’en servent.</li>
+      <li>Vous essayez la manière de faire de Racine avant de vous engager.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="questions">
+    <span class="etiquette">Questions</span>
+    <h2 id="questions">Ce que demandent les professeurs</h2>
+    <div class="faq">
+      <details>
+        <summary>Sous quel statut suis-je payé ?</summary>
+        <p>Le statut et le contrat seront écrits avant la fin de la bêta. Les montants de cette page sont la part du professeur avant cotisations.</p>
+      </details>
+      <details>
+        <summary>Que se passe-t-il si un seul élève s’inscrit à mon cours ?</summary>
+        <p>Vous touchez 16 € pour ce cours. La règle d’un cours maintenu ou annulé sera fixée avant l’ouverture au public ; en attendant, une offre ciblée sur une compétence précise se remplit plus facilement qu’un cours libre.</p>
+      </details>
+      <details>
+        <summary>Combien d’élèves puis-je suivre en mentorat ?</summary>
+        <p>Deux pendant la bêta. Le plafond sera revu ensuite, selon le temps que demande vraiment un mentorat.</p>
+      </details>
+      <details>
+        <summary>Puis-je être étudiant ?</summary>
+        <p>Oui, en licence ou master de mathématiques ou en master d’enseignement, avec les mêmes vérifications et la même formation qu’un professeur en poste.</p>
+      </details>
+      <details>
+        <summary>Qui voit les données de mes élèves ?</summary>
+        <p>Vous voyez le graphe d’un élève seulement s’il partage sa progression. Tout ce que vous lisez sert au cours ou au mentorat et ne sort pas de l’application.</p>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="sources">
+    <span class="etiquette">Sources et pages liées</span>
+    <h2 id="sources">Pour aller plus loin</h2>
+    <ol class="sources">
+      <li>Le mentorat Racine, déroulé et formules : <a href="https://claude.ai/artifact/L8jBPSZZGua2uzfqL784gm">page du mentorat</a>.</li>
+      <li>Offres d’emploi de professeur à domicile publiées sur France Travail (Complétude, Acadomia), 2026, par exemple : <a href="https://candidat.francetravail.fr/offres/recherche/detail/6088185">Neuilly-Plaisance</a>, <a href="https://candidat.francetravail.fr/offres/recherche/detail/190TWFZ">Salon-de-Provence</a>.</li>
+    </ol>
+  </section>
+
+  <footer>
+    Page établie le 24 novembre 2026 pour la bêta fermée de Racine. Les fourchettes des agences viennent d’offres d’emploi publiques, qui varient selon la ville ; ce ne sont pas des grilles officielles.
+  </footer>
+</main>
+
+<script>
+  // Calculateur : 80 % de 20 € par eleve et par seance d'1 h 30 ; 18 € par mentore et par mois pour environ 1 h.
+  (function () {
+    var SEMAINES = 4.3, PART_COURS = 16, DUREE_COURS = 1.5, PART_MENTOR = 18, HEURE_MENTOR = 1;
+    var euros = function (x) { return x.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }); };
+    var nombre = function (x) { return x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }); };
+    var $ = function (id) { return document.getElementById(id); };
+    function maj() {
+      var c = +$('cours').value, e = +$('eleves').value, m = +$('mentores').value;
+      $('cours-val').textContent = c;
+      $('eleves-val').textContent = nombre(e);
+      $('mentores-val').textContent = m;
+      var seances = c * SEMAINES;
+      var mCours = seances * e * PART_COURS, mMentorat = m * PART_MENTOR;
+      var heures = seances * DUREE_COURS + m * HEURE_MENTOR;
+      $('nb-seances').textContent = nombre(seances);
+      $('m-cours').textContent = euros(mCours);
+      $('m-mentorat').textContent = euros(mMentorat);
+      $('heures').textContent = nombre(heures) + ' h';
+      $('total').textContent = euros(mCours + mMentorat);
+      $('taux').textContent = heures > 0 ? (Math.round((mCours + mMentorat) / heures * 100) / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' }) : '—';
+      $('alerte').hidden = m <= 2;
+    }
+    ['cours', 'eleves', 'mentores'].forEach(function (id) { $(id).addEventListener('input', maj); });
+    maj();
+  })();
+</script>

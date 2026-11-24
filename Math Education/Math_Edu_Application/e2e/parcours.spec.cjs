@@ -180,8 +180,12 @@ test('professeur : agenda, creneaux et eleves', async ({ page }) => {
   await page.goto('/prof/agenda')
   const aujourdhui = page.getByRole('region', { name: 'Aujourd’hui' })
   await expect(aujourdhui).toBeVisible()
-  await expect(aujourdhui.getByText(/ne presse|À relancer|demande/).first()).toBeVisible({ timeout: 20_000 })
+  await expect(aujourdhui.getByText(/ne presse|À relancer|demande|Comptes rendus à écrire/).first()).toBeVisible({ timeout: 20_000 })
   await expect(aujourdhui.getByText('Impossible de lire tes élèves')).toHaveCount(0)
+  // R9, P6 : « Mon activité » en bas de l'agenda, montant dit théorique.
+  const activite = page.getByRole('region', { name: 'Mon activité' })
+  await expect(activite.getByText('Ce mois-ci')).toBeVisible()
+  await expect(activite.getByText(/Rien n’est encaissé pendant la bêta/)).toBeVisible()
 })
 
 test('parent : inscription, puis espace parent', async ({ page }) => {

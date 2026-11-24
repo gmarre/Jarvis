@@ -40,7 +40,7 @@ const FORMULES: { nom: string; prix: string; pour: string; etat?: string }[] = [
   {
     nom: 'Mentorat',
     prix: `${formatEuros(PRIX_MENTORAT)} / mois`,
-    pour: 'Tout l’abonnement Élève, plus un mentor pendant un trimestre de 9 semaines : trois objectifs, un point par semaine, trois bilans, un cours en visio par mois. Le parent suit tout.',
+    pour: 'Tout l’abonnement Élève, plus un mentor pendant un trimestre de 9 semaines : trois objectifs, un point par semaine, trois bilans, un rendez-vous en visio de 30 minutes par mois. Le parent suit tout.',
     etat: 'En préparation',
   },
   {
