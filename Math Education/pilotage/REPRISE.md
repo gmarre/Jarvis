@@ -7,14 +7,14 @@
 - **Collège complet** (12 exercices par compétence), « Voir autrement » sur les 79 leçons (A8), domaine Q « Programmation » complet, 29 devoirs blancs (A11), 9 examens blancs 2027 de 4 versions (D5), banque de 98 problèmes d'annales : tout est relu, fusionné et **en ligne**. Migrations jusqu'à 0048 collées ; `corriger` v30, `rendre-super` v13, `rendre-sujet` v3.
 - **A10 primaire en cours** (consigne `_travail/A10_primaire/consigne_primaire.md`, 18 lots) :
   - pilote CP_B et vague 1 (CP_PA, CP_GP, CE1_AC, CE1_BG, CE1_CB) relus et **en ligne** (dernier commit `bdda9d6`) ; leçons dans `_travail/A10_primaire/lecons_vague1.md` ;
-  - vague 2 : CE2_BG (9,5 %, copie relue), CE2_GACDK (2,1 %), CE2_PB (0 %) relus et **en ligne le 24/11** (3 703 exercices en base, commit `62ba4f1`) ; CE1_PKD en relecture ;
+  - vague 2 terminée et **en ligne le 24/11** : CE2_BG (9,5 %, copie relue), CE2_GACDK (2,1 %), CE2_PB (0 %), CE1_PKD (7,1 %, copie relue) ; 3 745 exercices en base (commit `94e6f70`) ;
   - vague 3 : CM1_D, CM1_DG, CM1_GB en rédaction (relancés le 24/11) ; CM1_BAC, CM1_CPE, CM1_FKL et les 3 lots de CM2 pas lancés.
-- **Application (24/11)** : R7 fait (`3d615d9`) ; R8 partie 1 faite (`ec896cf` : bouton « Voir autrement » plein avec pictogramme, figure en tête, bandeau « Tout voir autrement ») ; reste de R8 : proposé après deux erreurs, figure en barres étendue, lot Singapour.
+- **Application (24/11)** : R7 fait (`3d615d9`) ; R8 partie 1 faite (`ec896cf` : bouton « Voir autrement » plein avec pictogramme, figure en tête, bandeau « Tout voir autrement ») ; reste de R8 : proposé après deux erreurs, figure en barres étendue, lot Singapour. R9 P1 fait (`ad9cc1b`, « Aujourd'hui » du professeur) ; ensuite P2 (fiche élève dans le temps). Essais n° 56 à 58 ajoutés.
 - **Arrêt du 15 novembre** : limite hebdomadaire atteinte, 7 agents coupés. État exact et gabarits de relance : `_travail/A10_primaire/lancement_agents.md`.
 
 ## 2. À faire par Claude ensuite (dans l'ordre)
 
-1. Fusionner CE1_PKD dès que sa relecture rend ; relire CM1_D, CM1_DG, CM1_GB dès qu'ils rendent. Si une discussion neuve trouve des agents coupés, relancer des agents neufs avec `lancement_agents.md` (ils repartent de leur dossier), 4 au plus à la fois.
+1. Relire CM1_D, CM1_DG, CM1_GB dès qu'ils rendent. Si une discussion neuve trouve des agents coupés, relancer des agents neufs avec `lancement_agents.md` (ils repartent de leur dossier), 4 au plus à la fois.
 2. À chaque relecture rendue : fusion de la copie relue (simulation puis `--apply`), export, **tests dans un appel séparé et lus avant le commit**, commit, publication, leçons ajoutées à `lecons_vague1.md`.
 3. Puis les rédacteurs CM1 (vague 3), relus de même, puis CM2 (vague 4). Fin du primaire : cocher A10 dans `PLAN_CONTENU.md`, ligne dans DECISIONS, tirage n° 49.
 4. **En parallèle, côté application (retours du 23 novembre, `FEUILLE_DE_ROUTE.md` §« Retours de Gauthier du 23 novembre »)** : R7 fait (accueil, lien du dessin complet) ; ensuite R8 « Voir autrement » visible et graphique, R9 espace professeur v2 (propositions puis code), R10 visio sans Jitsi (Digital Samba retenu le 23/11 pour la protection des données ; compte à ouvrir par Gauthier, DPA à vérifier), puis M1 mentorat (les 12 réponses de Gauthier sont dans DECISIONS, 23/11), M2 et M3. Avant Google Play : la liste « mentorat et mineurs » de la feuille de route.
