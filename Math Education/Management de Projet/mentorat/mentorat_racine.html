@@ -1,0 +1,235 @@
+<title>Le mentorat Racine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* Mise en page : une colonne de lecture (66 caracteres), un frise de 9 semaines en tete, des tableaux sobres. */
+  :root {
+    --fond: #f6f8fc;
+    --surface: #ffffff;
+    --encre: #16203a;
+    --encre-douce: #4a5575;
+    --trait: #dde3ef;
+    --accent: #2b50d6;
+    --accent-pale: #e8eeff;
+    --bilan: #e0901f;
+    --bilan-pale: #fdf1df;
+    --titre: "Fraunces", Georgia, "Times New Roman", serif;
+    --texte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --fond: #0f1424; --surface: #171e33; --encre: #e8ecf7; --encre-douce: #aab3cc; --trait: #2a3350;
+      --accent: #8fa8ff; --accent-pale: #1f2a4d; --bilan: #f2b25a; --bilan-pale: #3a2a12; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --fond: #0f1424; --surface: #171e33; --encre: #e8ecf7; --encre-douce: #aab3cc; --trait: #2a3350;
+    --accent: #8fa8ff; --accent-pale: #1f2a4d; --bilan: #f2b25a; --bilan-pale: #3a2a12; color-scheme: dark;
+  }
+  body {
+    background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 16px; line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 760px; margin: 0 auto; padding-block: 40px 64px; display: flex; flex-direction: column; gap: 44px; }
+  h1, h2 { font-family: var(--titre); text-wrap: balance; margin: 0; line-height: 1.2; }
+  h1 { font-size: clamp(30px, 6vw, 44px); }
+  h2 { font-size: 25px; }
+  h3 { font-size: 17px; margin: 0; }
+  p { margin: 0; max-width: 66ch; }
+  section { display: flex; flex-direction: column; gap: 14px; }
+  .etiquette { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .chapo { font-size: 18px; color: var(--encre-douce); }
+  .beta { display: inline-block; background: var(--accent-pale); color: var(--accent); font-weight: 600; font-size: 14px; padding: 4px 12px; border-radius: 999px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Frise des 9 semaines : le detail propre au sujet, un trimestre et ses trois bilans. */
+  .frise { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
+  .semaine { background: var(--surface); border: 1px solid var(--trait); border-radius: 8px; padding: 8px 2px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .semaine b { display: block; font-size: 15px; }
+  .semaine.bilan { background: var(--bilan-pale); border-color: var(--bilan); }
+  .semaine.bilan span { color: var(--encre); font-weight: 600; }
+  .legende { font-size: 14px; color: var(--encre-douce); }
+
+  ul.liste { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 66ch; }
+  .encadre { background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+
+  .formules { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .formule { background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .formule.maintenant { border: 2px solid var(--accent); }
+  .quand { font-size: 13px; font-weight: 700; color: var(--accent); }
+
+  .tableau { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--trait); vertical-align: top; }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--encre-douce); }
+  td.prix { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+
+  ol.sources { margin: 0; padding-left: 22px; font-size: 14px; color: var(--encre-douce); display: flex; flex-direction: column; gap: 6px; }
+  ol.sources a { word-break: break-word; }
+  footer { font-size: 14px; color: var(--encre-douce); border-top: 1px solid var(--trait); padding-top: 18px; }
+  @media (max-width: 520px) { .semaine { font-size: 11px; } .semaine b { font-size: 13px; } }
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <span class="etiquette">Racine, mathématiques du CP à la terminale</span>
+    <h1>Le mentorat Racine</h1>
+    <p class="chapo">Un professeur, ou un étudiant formé par Racine, suit votre enfant pendant un trimestre : trois objectifs fixés ensemble, un point chaque semaine, trois bilans, et le parent dans la boucle du début à la fin.</p>
+    <span class="beta">Gratuit pendant la bêta, rien n’est encaissé</span>
+  </header>
+
+  <section aria-labelledby="deroule">
+    <span class="etiquette">Comment ça se passe</span>
+    <h2 id="deroule">Neuf semaines, trois bilans</h2>
+    <div class="frise" role="img" aria-label="Neuf semaines ; bilans à la fin des semaines 3, 6 et 9">
+      <div class="semaine"><b>S1</b><span>départ</span></div>
+      <div class="semaine"><b>S2</b><span>point</span></div>
+      <div class="semaine bilan"><b>S3</b><span>bilan</span></div>
+      <div class="semaine"><b>S4</b><span>point</span></div>
+      <div class="semaine"><b>S5</b><span>point</span></div>
+      <div class="semaine bilan"><b>S6</b><span>bilan</span></div>
+      <div class="semaine"><b>S7</b><span>point</span></div>
+      <div class="semaine"><b>S8</b><span>point</span></div>
+      <div class="semaine bilan"><b>S9</b><span>bilan</span></div>
+    </div>
+    <p class="legende">Un trimestre de 9 semaines, au primaire, au collège et au lycée. Il se renouvelle si l’élève et sa famille le souhaitent.</p>
+    <ul class="liste">
+      <li><b>Au départ</b> : le mentor lit le graphe de l’élève dans Racine (ce qui est acquis, ce qui manque, d’où vient la lacune) et propose trois objectifs. L’élève et le parent les acceptent.</li>
+      <li><b>Chaque semaine</b> : l’élève écrit son point dans l’application (ce qu’il a fait, ce qui bloque), le mentor répond, donne au besoin un devoir ciblé ou un devoir blanc.</li>
+      <li><b>Après chaque cours en visio</b> : le mentor écrit un compte rendu de trois lignes (travaillé, à revoir, devoir), que l’élève et le parent lisent.</li>
+      <li><b>Aux semaines 3, 6 et 9</b> : un bilan écrit sur les trois objectifs. Le dernier propose toujours une suite : renouveler, ou continuer seul avec les devoirs du mentor, parce que les progrès s’effacent quand l’accompagnement s’arrête net.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="mentors">
+    <span class="etiquette">Les mentors</span>
+    <h2 id="mentors">Des professeurs et des étudiants vérifiés, une charte imposée</h2>
+    <p>Un mentor est un professeur, ou un étudiant en mathématiques ou en master d’enseignement, formé par Racine. Racine fixe la manière de faire, et il n’y a pas de marge : c’est ce qui garde la relation sérieuse et régulière.</p>
+    <div class="encadre">
+      <h3>Avant le premier élève</h3>
+      <ul class="liste">
+        <li>Identité et diplôme vérifiés, entretien vidéo avec Racine.</li>
+        <li>Extrait de casier judiciaire (bulletin n° 3) présenté à Racine, date notée.</li>
+        <li>Formation courte et charte acceptée, datée.</li>
+      </ul>
+      <h3>La charte, en pratique</h3>
+      <ul class="liste">
+        <li>Tout passe par l’application : aucun numéro, aucun réseau social, aucun rendez-vous en personne.</li>
+        <li>Un point par semaine et une réponse dans le délai fixé par Racine, sans exception.</li>
+        <li>Les cours en visio ont lieu sur un créneau Racine, entre 8 h et 20 h, et le parent les accepte à l’avance.</li>
+        <li>Deux élèves au plus par mentor au début ; dix mentorats au total pendant la bêta.</li>
+        <li>Un mentor signalé est suspendu le temps de l’examen du signalement.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="parent">
+    <span class="etiquette">Le parent</span>
+    <h2 id="parent">Rien ne se passe hors de votre vue</h2>
+    <ul class="liste">
+      <li>Avant 15 ans, le parent accepte le mentorat dans son espace ; à partir de 15 ans, l’élève l’accepte et le parent est prévenu.</li>
+      <li>Les messages sont à trois : le parent lit tout et peut écrire. Il n’existe aucun échange privé entre un adulte et un mineur.</li>
+      <li>Chaque dimanche, un rapport de la semaine arrive par email.</li>
+      <li>L’élève, le parent ou le mentor peut arrêter à tout moment, sans avoir à se justifier.</li>
+    </ul>
+    <div class="encadre">
+      <h3>Vos données</h3>
+      <p>Les points de la semaine, les bilans et les comptes rendus sont lus par les seuls participants et supprimés avec le compte. Pour la visio, Racine a choisi Digital Samba, un service hébergé dans l’Union européenne et conforme au RGPD, pour protéger les données des utilisateurs, mineurs pour la plupart. La salle s’ouvre dans l’application, sans compte à créer ailleurs.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="formules">
+    <span class="etiquette">Les formules</span>
+    <h2 id="formules">Une formule d’abord, trois ensuite</h2>
+    <div class="formules">
+      <article class="formule maintenant">
+        <span class="quand">Pendant la bêta</span>
+        <h3>Le mentor du trimestre</h3>
+        <p>Un mentor, un élève, neuf semaines, trois objectifs. La formule décrite sur cette page.</p>
+      </article>
+      <article class="formule">
+        <span class="quand">Bientôt</span>
+        <h3>Apprendre à apprendre</h3>
+        <p>Six semaines, une méthode par semaine (planifier, se tester, faire le bilan), avec une mission dans l’application.</p>
+      </article>
+      <article class="formule">
+        <span class="quand">Pour le brevet de juin 2027</span>
+        <h3>Objectif brevet</h3>
+        <p>Un petit groupe de trois élèves, le même professeur, dix semaines avant l’épreuve, un sujet blanc toutes les deux semaines.</p>
+      </article>
+      <article class="formule">
+        <span class="quand">Plus tard</span>
+        <h3>Entre élèves</h3>
+        <p>Un lycéen accompagne un collégien, par écrit et en groupe animé par un adulte, avec l’accord des deux parents.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="abonnements">
+    <span class="etiquette">Les abonnements prévus</span>
+    <h2 id="abonnements">Ce que comprend chaque abonnement</h2>
+    <p>Rien n’est encaissé pendant la bêta. Les prix ci-dessous sont ceux prévus après la bêta.</p>
+    <div class="tableau">
+      <table>
+        <thead><tr><th>Formule</th><th>Ce qu’elle comprend</th><th>Prix prévu</th></tr></thead>
+        <tbody>
+          <tr><td><b>Élève</b></td><td>Le test d’entrée, le graphe des compétences, les exercices, les leçons et leurs explications « Voir autrement », les révisions, les devoirs blancs et les sujets du brevet.</td><td class="prix">9,99 € par mois</td></tr>
+          <tr><td><b>Mentorat</b></td><td>Tout l’abonnement Élève, plus un mentor pendant le trimestre : points de la semaine, réponses, bilans, devoirs ciblés, un cours en visio par mois.</td><td class="prix">29,99 € par mois</td></tr>
+          <tr><td><b>Cours</b></td><td>Un cours d’une heure et demie avec un professeur, trois élèves au plus, réservé à l’unité.</td><td class="prix">20 € le cours</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="pourquoi">
+    <span class="etiquette">Pourquoi ce format</span>
+    <h2 id="pourquoi">Ce que dit la recherche</h2>
+    <p>Le format suit ce qui marche le mieux dans les études : un accompagnement scolaire structuré, régulier, sur une durée fixée, avec des mentors formés et encadrés, et les parents informés chaque semaine.</p>
+    <div class="tableau">
+      <table>
+        <thead><tr><th>Ce qui a été mesuré</th><th>Effet</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Tutorat par des adultes, 89 essais randomisés</td><td>+0,29 écart type en moyenne, plus fort avec des tuteurs formés et des séances fréquentes</td><td>[1]</td></tr>
+          <tr><td>Tutorat en ligne par des étudiants formés (Italie)</td><td>+0,26 à +0,30 écart type ; l’individuel fait mieux que le groupe</td><td>[2]</td></tr>
+          <tr><td>Mentorat relationnel, sans contenu scolaire</td><td>+2 mois de progrès, très variable, s’efface à l’arrêt</td><td>[3]</td></tr>
+          <tr><td>Mentorat en France (« 1 jeune, 1 mentor »)</td><td>Effets faibles ; la durée, la formation et l’encadrement décident</td><td>[4]</td></tr>
+          <tr><td>Un coach qui relance l’étudiant de lui-même</td><td>+5 points de moyenne ; la même aide par SMS seul n’a aucun effet</td><td>[5]</td></tr>
+          <tr><td>Apprendre à apprendre (métacognition)</td><td>+8 mois, le levier le mieux classé</td><td>[6]</td></tr>
+          <tr><td>Relances hebdomadaires aux parents</td><td>27 % d’échecs en moins</td><td>[7]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legende">D’où les choix de Racine : du contenu scolaire plutôt qu’une relation seule, un rythme hebdomadaire fixé, un mentor qui relance, la méthode comme deuxième formule, le parent dans la boucle.</p>
+  </section>
+
+  <section aria-labelledby="deja">
+    <span class="etiquette">Ce qui existe déjà</span>
+    <h2 id="deja">Le mentorat s’appuie sur Racine tel qu’il est</h2>
+    <ul class="liste">
+      <li>Un graphe de compétences du CP à la 3e, qui retrouve la lacune d’où vient une difficulté, même deux classes en arrière.</li>
+      <li>Douze exercices par compétence au collège, des leçons avec des explications « Voir autrement », des devoirs blancs par chapitre et des sujets d’entraînement au brevet.</li>
+      <li>Pour le professeur : un tableau « Aujourd’hui » (qui attend une réponse, qui décroche, quel contrôle approche), la fiche de l’élève sur ses quatre dernières semaines, les devoirs, les comptes rendus de cours.</li>
+      <li>Pour la famille : les messages à trois, l’accord du parent, le rapport du dimanche.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="sources">
+    <span class="etiquette">Sources</span>
+    <h2 id="sources">Pour aller plus loin</h2>
+    <ol class="sources">
+      <li>Nickow, Oreopoulos et Quan, <i>The Promise of Tutoring for PreK-12 Learning</i>, American Educational Research Journal, 2023. <a href="https://journals.sagepub.com/doi/10.3102/00028312231208687">journals.sagepub.com</a></li>
+      <li>Carlana et La Ferrara, <i>Apart but Connected: Online Tutoring, Cognitive Outcomes, and Soft Skills</i>, American Economic Review, 2025. <a href="https://nber.org/system/files/working_papers/w32272/w32272.pdf">nber.org</a></li>
+      <li>Education Endowment Foundation, Teaching and Learning Toolkit, <i>Mentoring</i>. <a href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/mentoring">educationendowmentfoundation.org.uk</a></li>
+      <li>L’Étudiant (Educpros), <i>Le mentorat, un outil de politique jeunesse aux effets modérés</i>, 28 mai 2024, d’après le rapport d’étape de l’INJEP. <a href="https://www.letudiant.fr/educpros/actualite/le-mentorat-un-outil-de-politique-jeunesse-aux-effets-moderes.html">letudiant.fr</a></li>
+      <li>Oreopoulos et Petronijevic, <i>Student Coaching: How Far Can Technology Go?</i>, Journal of Human Resources, 2018. <a href="https://www.nber.org/papers/w22630">nber.org</a></li>
+      <li>Education Endowment Foundation, mise à jour du Toolkit, mai 2025 (métacognition). <a href="https://educationendowmentfoundation.org.uk/news/updates-ten-strands-toolkit">educationendowmentfoundation.org.uk</a></li>
+      <li>Bergman et Chan, <i>Leveraging Parents through Low-Cost Technology</i>, Journal of Human Resources, 2021. <a href="https://jhr.uwpress.org/content/56/1/125">jhr.uwpress.org</a></li>
+    </ol>
+  </section>
+
+  <footer>
+    Page établie le 24 novembre 2026 pour la bêta fermée de Racine. Les chiffres de l’Education Endowment Foundation viennent de synthèses concordantes, ses pages refusant la lecture automatique ; les résultats annoncés par les associations françaises ne sont pas repris ici, faute d’évaluation indépendante.
+  </footer>
+</main>
