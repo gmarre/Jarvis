@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 3871,
+    "total_exercises": 3907,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -3934,6 +3934,47 @@
       "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10."
     },
     {
+      "id": "EX-A012-D-03",
+      "skill_id": "A012",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Augustine dit : « Dans la table de 8, après 64 vient 70. Donc 72 n'est pas un multiple de 8. »\n\nA-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Dans la table de 8, on avance de 8 en 8 : après 64 vient $64 + 8 = 72$, et non 70.",
+        "$72 = 8 \\times 9$ : 72 est dans la table de 8.",
+        "72 est donc un multiple de 8. Augustine a **tort** : sa table contient une erreur de calcul."
+      ],
+      "hint": "Cherche si 72 s'écrit 8 multiplié par un nombre entier.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10."
+    },
+    {
+      "id": "EX-A012-D-04",
+      "skill_id": "A012",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Léopold dit : « Un multiple de 6 est toujours plus grand que 6. »\n\nA-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Un multiple de 6 est un nombre qui s'écrit 6 multiplié par un nombre entier.",
+        "$6 \\times 1 = 6$ : 6 est donc lui-même un multiple de 6.",
+        "Or 6 n'est pas plus grand que 6. Il suffit de ce seul exemple pour montrer que la phrase est fausse.",
+        "Léopold a **tort**. (0 aussi est un multiple de 6, car $6 \\times 0 = 0$.)"
+      ],
+      "hint": "Un multiple de 6 s'écrit 6 multiplié par un nombre entier : essaie plusieurs nombres entiers.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10."
+    },
+    {
       "id": "EX-A012-E-01",
       "skill_id": "A012",
       "level": "entrainement",
@@ -4019,6 +4060,49 @@
       "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10."
     },
     {
+      "id": "EX-A012-E-04",
+      "skill_id": "A012",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Pour savoir si 38 est un multiple de 4, Léandre compte de 4 en 4 à partir de 2 : 2, 6, 10, …, 34, 38. Il conclut que oui.\n\nQuelle est son erreur ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il n'a pas fait d'erreur",
+          "misconception": "L'élève voit 38 dans la liste de Léandre et ne regarde pas par quel nombre elle commence."
+        },
+        {
+          "key": "b",
+          "text": "Il aurait dû compter de 2 en 2",
+          "misconception": "L'élève voit que 38 est pair et pense à la table de 2 ; mais la question porte sur les multiples de 4."
+        },
+        {
+          "key": "c",
+          "text": "Il aurait dû partir de 0",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Il s'est trompé en calculant 34 + 4",
+          "misconception": "L'élève cherche une erreur de calcul ; or $34 + 4 = 38$ est juste."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "La table de 4 commence à 0 : 0, 4, 8, 12, et ainsi de suite. Les multiples de 4 sont les nombres de cette liste.",
+        "Léandre est parti de 2 : sa liste, 2, 6, 10, …, passe entre les multiples de 4 sans jamais en toucher un.",
+        "Dans la vraie table de 4 : $4 \\times 9 = 36$, puis $4 \\times 10 = 40$. 38 est entre les deux : ce n'est pas un multiple de 4.",
+        "Son erreur : il aurait dû partir de 0."
+      ],
+      "hint": "Compare la liste de Léandre avec la vraie table de 4.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10."
+    },
+    {
       "id": "EX-A012-M-01",
       "skill_id": "A012",
       "level": "maitrise",
@@ -4062,6 +4146,48 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10.",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-A012-M-03",
+      "skill_id": "A012",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Pour la fête de l'école, Noémie pose ses gâteaux sur 9 plateaux de 7 gâteaux. Elle veut ensuite les ranger tous dans des boîtes de 9, toutes pleines. Elle dit : « C'est possible. »\n\nA-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Noémie a $9 \\times 7 = 63$ gâteaux.",
+        "63 est dans la table de 9 : $63 = 9 \\times 7$. C'est un multiple de 9.",
+        "Elle peut donc remplir 7 boîtes de 9 gâteaux, sans gâteau en trop.",
+        "Noémie a **raison** : le résultat d'une multiplication est un multiple de chacun des deux nombres multipliés."
+      ],
+      "hint": "Combien Noémie a-t-elle de gâteaux ? Ce nombre est-il dans la table de 9 ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10."
+    },
+    {
+      "id": "EX-A012-M-04",
+      "skill_id": "A012",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Octave écrit 3, 9, 15, 21 et 27. Il dit : « Les multiples de 3 sont tous impairs. »\n\nA-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Octave a écrit des multiples de 3, mais pas tous : il a sauté des nombres de la table de 3.",
+        "La table de 3 commence ainsi : 3, 6, 9, 12.",
+        "6 est un multiple de 3, car $6 = 3 \\times 2$, et 6 est pair.",
+        "Octave a **tort** : un seul multiple de 3 pair suffit à le montrer."
+      ],
+      "hint": "Vérifie chaque nombre de la table de 3, dans l'ordre.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10."
     },
     {
       "id": "EX-A013-D-01",
@@ -4122,6 +4248,69 @@
       ],
       "hint": "Essaie chaque nombre proposé : la division tombe-t-elle juste ?",
       "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
+    },
+    {
+      "id": "EX-A013-D-03",
+      "skill_id": "A013",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Une grenouille part de 0 sur une demi-droite graduée et fait des sauts égaux de 4. Firmin dit : « Elle tombera juste sur 21, donc 4 est un diviseur de 21. »\n\nA-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "La grenouille se pose sur 4, 8, 12, 16, 20, puis 24 : elle passe de 20 à 24 sans se poser sur 21.",
+        "$4 \\times 5 = 20$ et $4 \\times 6 = 24$ : 21 n'est pas dans la table de 4, la division de 21 par 4 ne tombe pas juste.",
+        "4 n'est pas un diviseur de 21 : Firmin a **tort**."
+      ],
+      "hint": "Écris les nombres où la grenouille se pose.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
+    },
+    {
+      "id": "EX-A013-D-04",
+      "skill_id": "A013",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Philémon dit : « 6 est un diviseur de 34, car 34 = 28 + 6. »\n\nQuelle est son erreur ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il n'a pas fait d'erreur",
+          "misconception": "L'élève voit 6 dans le calcul de Philémon et croit que cela suffit."
+        },
+        {
+          "key": "b",
+          "text": "Il s'est trompé : 28 + 6 ne fait pas 34",
+          "misconception": "L'élève cherche une erreur de calcul ; or $28 + 6 = 34$ est juste."
+        },
+        {
+          "key": "c",
+          "text": "Il aurait dû écrire 34 = 30 + 4",
+          "misconception": "L'élève pense à la décomposition en dizaines et en unités ; elle ne dit rien sur 6."
+        },
+        {
+          "key": "d",
+          "text": "Il faut une multiplication par 6",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "6 est un diviseur de 34 si 34 se partage en 6 parts égales, sans reste : il faut que 34 soit 6 multiplié par un nombre entier.",
+        "Une addition où 6 apparaît ne le montre pas : $28 + 6 = 34$ est juste, mais ce n'est pas une multiplication par 6.",
+        "Dans la table de 6, on passe de $6 \\times 5 = 30$ à $6 \\times 6 = 36$ : 34 n'y est pas. 6 n'est pas un diviseur de 34.",
+        "L'erreur de Philémon : il faut une multiplication par 6, pas une addition."
+      ],
+      "hint": "Que faut-il montrer pour que 6 soit un diviseur de 34 ?",
+      "estimated_duration_s": 45,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
     },
@@ -4218,6 +4407,49 @@
       "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
     },
     {
+      "id": "EX-A013-E-04",
+      "skill_id": "A013",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Pénélope veut savoir si 4 est un diviseur de 26. Elle partage 26 jetons en 4 tas de 7, 7, 6 et 6 jetons. Elle dit : « Il ne reste rien, donc oui. »\n\nQuelle est son erreur ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle n'a pas fait d'erreur",
+          "misconception": "L'élève voit qu'il ne reste aucun jeton et oublie que les tas doivent être égaux."
+        },
+        {
+          "key": "b",
+          "text": "Ses tas ne font pas 26 jetons en tout",
+          "misconception": "L'élève cherche une erreur de comptage ; or $7 + 7 + 6 + 6 = 26$ est juste."
+        },
+        {
+          "key": "c",
+          "text": "Ses tas ne sont pas égaux",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Elle aurait dû partager 4 jetons en 26 tas",
+          "misconception": "L'élève retourne les rôles : c'est 26 qu'on partage en 4 tas égaux, pas 4 en 26."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "4 est un diviseur de 26 si l'on peut partager 26 en 4 tas **égaux**, sans reste.",
+        "Les tas de Pénélope ont 7, 7, 6 et 6 jetons : ils ne sont pas égaux.",
+        "Avec 4 tas égaux : $4 \\times 6 = 24$ et $4 \\times 7 = 28$. 26 est entre les deux : il resterait 2 jetons.",
+        "4 n'est pas un diviseur de 26. L'erreur de Pénélope : ses tas ne sont pas égaux."
+      ],
+      "hint": "Relis comment on partage un nombre quand on cherche un diviseur.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
+    },
+    {
       "id": "EX-A013-M-01",
       "skill_id": "A013",
       "level": "maitrise",
@@ -4262,6 +4494,69 @@
       "estimated_duration_s": 150,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
+    },
+    {
+      "id": "EX-A013-M-03",
+      "skill_id": "A013",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Sixtine a 52 autocollants. À la récré, elle en donne 5 à chacun de ses 9 amis. Elle dit : « 9 est un diviseur de 52, puisque chacun en a autant. »\n\nA-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "9 est un diviseur de 52 si 52 se partage en 9 parts égales **sans reste**.",
+        "Sixtine donne 5 autocollants à chacun de ses 9 amis : $9 \\times 5 = 45$ ; il lui en reste 7.",
+        "Avec 6 chacun, il en faudrait $9 \\times 6 = 54$, plus que 52 : aucun partage en 9 parts égales ne tombe juste.",
+        "9 n'est **pas** un diviseur de 52. Sixtine a **tort** : des parts égales ne suffisent pas, il ne doit rien rester."
+      ],
+      "hint": "Combien d'autocollants Sixtine a-t-elle donnés en tout ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
+    },
+    {
+      "id": "EX-A013-M-04",
+      "skill_id": "A013",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Barnabé a 58 billes et sa sœur en a 23. Ils veulent faire 9 tas égaux avec toutes leurs billes, sans bille en trop.\n\nPeuvent-ils le faire ?",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Ensemble, ils ont $58 + 23 = 81$ billes.",
+        "$9 \\times 9 = 81$ : 81 est dans la table de 9, donc $81 \\div 9 = 9$. Ils font 9 tas de 9 billes, sans bille en trop.",
+        "9 est un diviseur de 81 : oui, ils peuvent le faire, même si 81 est impair et même si ni 58 ni 23 n'est dans la table de 9."
+      ],
+      "hint": "Combien de billes ont-ils en tout ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Oui, car on peut toujours faire des tas égaux",
+          "misconception": "L'élève croit que tout partage tombe juste ; 80 billes, par exemple, laisseraient 8 billes en trop."
+        },
+        {
+          "key": "b",
+          "text": "Oui, car leur nombre de billes est dans la table de 9",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Non, car leur nombre de billes est impair",
+          "misconception": "L'élève croit qu'un nombre impair ne se partage jamais en tas égaux ; impair dit seulement que 2 ne le divise pas."
+        },
+        {
+          "key": "d",
+          "text": "Non, car ni 58 ni 23 n'est dans la table de 9",
+          "misconception": "L'élève teste chaque nombre de billes à part ; on fait les tas avec toutes les billes, $58 + 23 = 81$."
+        }
+      ]
     },
     {
       "id": "EX-A014-D-01",
@@ -4338,6 +4633,54 @@
       ],
       "hint": "Pour les multiples de 5, deux chiffres des unités sont possibles.",
       "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
+    },
+    {
+      "id": "EX-A014-D-03",
+      "skill_id": "A014",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Mahé a écrit un multiple de 5, puis il a effacé son dernier chiffre : 43□. Son nombre est pair.\n\nQuel nombre avait-il écrit ?",
+      "image": null,
+      "answer": {
+        "value": 430,
+        "accepted": [
+          "430"
+        ]
+      },
+      "solution_steps": [
+        "Un multiple de 5 se termine par 0 ou par 5 : Mahé avait écrit 430 ou 435.",
+        "435 se termine par 5 : il est impair. 430 se termine par 0 : il est pair.",
+        "Mahé avait écrit **430**.",
+        "Erreur à éviter : répondre 435, en oubliant que le nombre est pair."
+      ],
+      "hint": "Écris les nombres possibles pour un multiple de 5, puis garde celui qui est pair.",
+      "estimated_duration_s": 30,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
+    },
+    {
+      "id": "EX-A014-D-04",
+      "skill_id": "A014",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Albane a trois cartes : 5, 8 et 2. Elle les pose côte à côte pour former un nombre de trois chiffres.\n\nQuel est le plus grand multiple de 5 qu'elle peut former ?",
+      "image": null,
+      "answer": {
+        "value": 825,
+        "accepted": [
+          "825"
+        ]
+      },
+      "solution_steps": [
+        "Un multiple de 5 se termine par 0 ou par 5. Albane n'a pas de carte 0 : la carte 5 doit être à droite.",
+        "Les cartes 8 et 2 prennent les deux autres places : 825 ou 285.",
+        "Le plus grand est **825**.",
+        "Erreur à éviter : former le plus grand nombre possible, 852 ; il se termine par 2, ce n'est pas un multiple de 5."
+      ],
+      "hint": "Quelle carte doit être à la place des unités ?",
+      "estimated_duration_s": 50,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
     },
@@ -4421,6 +4764,39 @@
       "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
     },
     {
+      "id": "EX-A014-E-04",
+      "skill_id": "A014",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le chiffre des unités du nombre 3 47□ est caché. Ce nombre est un multiple de 2, mais pas un multiple de 5.\n\nCombien de nombres différents sont possibles ?",
+      "image": null,
+      "answer": {
+        "value": 4,
+        "accepted": [
+          "4",
+          "4 nombres",
+          "4 nombre",
+          "quatre",
+          "quatre nombres",
+          "4 possibilités",
+          "4 chiffres",
+          "4 chiffres possibles",
+          "4 nombres possibles"
+        ],
+        "unit": "nombres"
+      },
+      "solution_steps": [
+        "Un multiple de 2 a pour chiffre des unités 0, 2, 4, 6 ou 8.",
+        "Un multiple de 5 a pour chiffre des unités 0 ou 5 : comme le nombre n'est pas un multiple de 5, on retire 0.",
+        "Il reste 3 472, 3 474, 3 476 et 3 478 : **4** nombres possibles.",
+        "Erreur à éviter : répondre 5 en gardant 3 470 ; il se termine par 0, c'est un multiple de 5."
+      ],
+      "hint": "Liste les chiffres des unités possibles pour un multiple de 2, puis retire ceux que la seconde condition interdit.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
+    },
+    {
       "id": "EX-A014-M-01",
       "skill_id": "A014",
       "level": "maitrise",
@@ -4479,6 +4855,55 @@
       ],
       "hint": "Par quel chiffre se termine un nombre d'objets rangés par paquets de 10 ?",
       "estimated_duration_s": 105,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
+    },
+    {
+      "id": "EX-A014-M-03",
+      "skill_id": "A014",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Tristan colle ses 238 images dans un album, 10 images par page.\n\nCombien d'images, au plus, peut-il coller sur des pages complètes ?",
+      "image": null,
+      "answer": {
+        "value": 230,
+        "accepted": [
+          "230",
+          "230 images",
+          "230 image"
+        ],
+        "unit": "images"
+      },
+      "solution_steps": [
+        "Des pages complètes de 10 images contiennent en tout un multiple de 10 images : un nombre qui se termine par 0.",
+        "On cherche le plus grand multiple de 10 qui ne dépasse pas 238.",
+        "En reculant depuis 238 : 237, 236, …, 231, puis 230, qui se termine par 0.",
+        "Tristan peut coller **230** images sur des pages complètes.",
+        "Erreur à éviter : répondre 240 ; il faudrait 2 images de plus que ses 238."
+      ],
+      "hint": "Les images des pages complètes forment un multiple de 10. Par quel chiffre se termine-t-il ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
+    },
+    {
+      "id": "EX-A014-M-04",
+      "skill_id": "A014",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Violette dit : « Je peux choisir le chiffre caché de 5 □38 pour que ce nombre soit un multiple de 5. »\n\nA-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Pour savoir si un nombre est un multiple de 5, on regarde seulement son chiffre des unités : il doit être 0 ou 5.",
+        "Le chiffre caché est celui des centaines : il ne change pas le chiffre des unités.",
+        "Quel que soit le chiffre caché, le nombre se termine par 8 : il n'est jamais un multiple de 5.",
+        "Violette a **tort**."
+      ],
+      "hint": "Quel chiffre décide si un nombre est un multiple de 5 ?",
+      "estimated_duration_s": 50,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
     },
@@ -8716,6 +9141,57 @@
       "methode": "image"
     },
     {
+      "id": "EX-A028-D-03",
+      "skill_id": "A028",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Sur cette demi-droite, les nombres sont écrits sous les grandes graduations. Entre deux grandes graduations, il y a de petites graduations.\n\nQue vaut un petit intervalle ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 96\" width=\"380\" height=\"96\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Demi-droite graduée avec de grandes et de petites graduations</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"28.0\" y1=\"54.0\" x2=\"352.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M352.0,54.0 l-9,-5 v10 z\" fill=\"#334155\"/><line x1=\"28.0\" y1=\"45.0\" x2=\"28.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"40.4\" y1=\"49.0\" x2=\"40.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"52.8\" y1=\"49.0\" x2=\"52.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"65.2\" y1=\"49.0\" x2=\"65.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"77.6\" y1=\"49.0\" x2=\"77.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"90.0\" y1=\"45.0\" x2=\"90.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"102.4\" y1=\"49.0\" x2=\"102.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"114.8\" y1=\"49.0\" x2=\"114.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"127.2\" y1=\"49.0\" x2=\"127.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"139.6\" y1=\"49.0\" x2=\"139.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"152.0\" y1=\"45.0\" x2=\"152.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"164.4\" y1=\"49.0\" x2=\"164.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"176.8\" y1=\"49.0\" x2=\"176.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"189.2\" y1=\"49.0\" x2=\"189.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"201.6\" y1=\"49.0\" x2=\"201.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"214.0\" y1=\"45.0\" x2=\"214.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"226.4\" y1=\"49.0\" x2=\"226.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"238.8\" y1=\"49.0\" x2=\"238.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"251.2\" y1=\"49.0\" x2=\"251.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"263.6\" y1=\"49.0\" x2=\"263.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"276.0\" y1=\"45.0\" x2=\"276.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"288.4\" y1=\"49.0\" x2=\"288.4\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"300.8\" y1=\"49.0\" x2=\"300.8\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"313.2\" y1=\"49.0\" x2=\"313.2\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"325.6\" y1=\"49.0\" x2=\"325.6\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"338.0\" y1=\"45.0\" x2=\"338.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0</text><text x=\"90.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">400</text><text x=\"152.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">800</text><text x=\"214.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">1 200</text><text x=\"276.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">1 600</text><text x=\"338.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">2 000</text></svg>",
+      "answer": {
+        "value": 80,
+        "accepted": [
+          "80"
+        ]
+      },
+      "solution_steps": [
+        "D'une grande graduation à la suivante, on avance de 400 : 0, 400, 800, et ainsi de suite.",
+        "Entre 0 et 400, on compte les petits intervalles, pas les traits : il y en a 5.",
+        "Ces 5 petits intervalles égaux font ensemble 400 : un petit intervalle vaut $400 \\div 5 = 80$, car $5 \\times 8 = 40$.",
+        "Un petit intervalle vaut **80**.",
+        "Erreur à éviter : compter les 4 petits traits entre 0 et 400 et partager en 4 ; on trouverait 100."
+      ],
+      "hint": "Combien de petits intervalles y a-t-il entre deux grandes graduations ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir placer des nombres et reperer des points sur une demi-droite graduee."
+    },
+    {
+      "id": "EX-A028-D-04",
+      "skill_id": "A028",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Du point G au point H, de combien augmente le nombre repéré ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 96\" width=\"380\" height=\"96\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Demi-droite graduée avec deux points G et H</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"28.0\" y1=\"54.0\" x2=\"352.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M352.0,54.0 l-9,-5 v10 z\" fill=\"#334155\"/><line x1=\"28.0\" y1=\"45.0\" x2=\"28.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"62.4\" y1=\"45.0\" x2=\"62.4\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"96.9\" y1=\"45.0\" x2=\"96.9\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"131.3\" y1=\"45.0\" x2=\"131.3\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"165.8\" y1=\"45.0\" x2=\"165.8\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"200.2\" y1=\"45.0\" x2=\"200.2\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"234.7\" y1=\"45.0\" x2=\"234.7\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"269.1\" y1=\"45.0\" x2=\"269.1\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"303.6\" y1=\"45.0\" x2=\"303.6\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"338.0\" y1=\"45.0\" x2=\"338.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0</text><text x=\"62.4\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">5 000</text><circle cx=\"131.3\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"131.3\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">G</text><circle cx=\"303.6\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"303.6\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">H</text></svg>",
+      "answer": {
+        "value": 25000,
+        "accepted": [
+          "25000",
+          "25 000"
+        ]
+      },
+      "solution_steps": [
+        "Sous les deux premières graduations, on lit 0 et 5 000 : un intervalle vaut 5 000.",
+        "Du point G au point H, on compte 5 intervalles.",
+        "On avance 5 fois de 5 000 : $5 \\times 5\\,000 = 25\\,000$.",
+        "Le nombre augmente de **25 000**.",
+        "Erreur à éviter : compter les 6 traits de G à H ; on trouverait 30 000."
+      ],
+      "hint": "Que vaut un intervalle ? Combien d'intervalles y a-t-il de G à H ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir placer des nombres et reperer des points sur une demi-droite graduee."
+    },
+    {
       "id": "EX-A028-E-01",
       "skill_id": "A028",
       "level": "entrainement",
@@ -8803,6 +9279,44 @@
       "methode": "image"
     },
     {
+      "id": "EX-A028-E-04",
+      "skill_id": "A028",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Isaure lit le nombre 900 pour le point K.\n\nQuelle erreur a-t-elle faite ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 96\" width=\"380\" height=\"96\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Demi-droite graduée avec un point K</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"28.0\" y1=\"54.0\" x2=\"352.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M352.0,54.0 l-9,-5 v10 z\" fill=\"#334155\"/><line x1=\"28.0\" y1=\"45.0\" x2=\"28.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"59.0\" y1=\"45.0\" x2=\"59.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"90.0\" y1=\"45.0\" x2=\"90.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"121.0\" y1=\"45.0\" x2=\"121.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"152.0\" y1=\"45.0\" x2=\"152.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"183.0\" y1=\"45.0\" x2=\"183.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"214.0\" y1=\"45.0\" x2=\"214.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"245.0\" y1=\"45.0\" x2=\"245.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"276.0\" y1=\"45.0\" x2=\"276.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"307.0\" y1=\"45.0\" x2=\"307.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"338.0\" y1=\"45.0\" x2=\"338.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0</text><text x=\"183.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">1 500</text><circle cx=\"307.0\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"307.0\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">K</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle a pris 100 pour la valeur d'un intervalle",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Elle a compté les traits au lieu des intervalles",
+          "misconception": "L'élève choisit l'erreur la plus connue sans la vérifier : en comptant 10 traits de 300, Isaure aurait lu 3 000, pas 900."
+        },
+        {
+          "key": "c",
+          "text": "Elle n'a pas fait d'erreur",
+          "misconception": "L'élève compte, comme Isaure, 9 graduations après 0 et lit 900, sans chercher ce que vaut un intervalle."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Entre 0 et 1 500, on compte 5 intervalles : un intervalle vaut $1\\,500 \\div 5 = 300$.",
+        "Le point K est 9 intervalles après 0 : de 300 en 300, on arrive à $9 \\times 300 = 2\\,700$. K repère 2 700.",
+        "Isaure a trouvé 900, c'est-à-dire 9 intervalles de 100.",
+        "Elle a pris 100 pour la valeur d'un intervalle, sans utiliser les nombres écrits."
+      ],
+      "hint": "Que vaut un intervalle sur cette demi-droite ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir placer des nombres et reperer des points sur une demi-droite graduee."
+    },
+    {
       "id": "EX-A028-M-01",
       "skill_id": "A028",
       "level": "maitrise",
@@ -8849,6 +9363,60 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir placer des nombres et reperer des points sur une demi-droite graduee.",
       "methode": "image"
+    },
+    {
+      "id": "EX-A028-M-03",
+      "skill_id": "A028",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Dans la cour, une ligne graduée sert au jeu du lancer ; les nombres sont des centimètres. Le sac de Valentin tombe au point V, celui de Wendy au point W. Celui de Gaël tombe juste au milieu.\n\nQuel nombre repère le sac de Gaël ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 96\" width=\"380\" height=\"96\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Ligne graduée en centimètres avec deux points V et W</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"28.0\" y1=\"54.0\" x2=\"352.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M352.0,54.0 l-9,-5 v10 z\" fill=\"#334155\"/><line x1=\"28.0\" y1=\"45.0\" x2=\"28.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"59.0\" y1=\"45.0\" x2=\"59.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"90.0\" y1=\"45.0\" x2=\"90.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"121.0\" y1=\"45.0\" x2=\"121.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"152.0\" y1=\"45.0\" x2=\"152.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"183.0\" y1=\"45.0\" x2=\"183.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"214.0\" y1=\"45.0\" x2=\"214.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"245.0\" y1=\"45.0\" x2=\"245.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"276.0\" y1=\"45.0\" x2=\"276.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"307.0\" y1=\"45.0\" x2=\"307.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"338.0\" y1=\"45.0\" x2=\"338.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">0</text><text x=\"152.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">160</text><circle cx=\"121.0\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"121.0\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">V</text><circle cx=\"307.0\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"307.0\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">W</text></svg>",
+      "answer": {
+        "value": 240,
+        "accepted": [
+          "240",
+          "240 cm",
+          "240cm",
+          "240 centimètres"
+        ]
+      },
+      "solution_steps": [
+        "Entre 0 et 160, on compte 4 intervalles : un intervalle vaut $160 \\div 4 = 40$.",
+        "Du point V au point W, on compte 6 intervalles : le milieu est 3 intervalles après V.",
+        "V est 3 intervalles après 0 : le milieu est donc 6 intervalles après 0, et $6 \\times 40 = 240$.",
+        "Le sac de Gaël est au nombre **240**.",
+        "Erreur à éviter : prendre le milieu des deux nombres écrits, 0 et 160 ; Gaël est entre V et W."
+      ],
+      "hint": "Combien d'intervalles séparent V et W ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir placer des nombres et reperer des points sur une demi-droite graduee."
+    },
+    {
+      "id": "EX-A028-M-04",
+      "skill_id": "A028",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Combien faut-il ajouter au nombre repéré par le point T pour obtenir 50 000 ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 96\" width=\"380\" height=\"96\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Portion de demi-droite graduée avec un point T</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"50.0\" y1=\"54.0\" x2=\"352.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M352.0,54.0 l-9,-5 v10 z\" fill=\"#334155\"/><line x1=\"20\" y1=\"54\" x2=\"50\" y2=\"54\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><line x1=\"50.0\" y1=\"45.0\" x2=\"50.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"78.8\" y1=\"45.0\" x2=\"78.8\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"107.6\" y1=\"45.0\" x2=\"107.6\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"136.4\" y1=\"45.0\" x2=\"136.4\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"165.2\" y1=\"45.0\" x2=\"165.2\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"194.0\" y1=\"45.0\" x2=\"194.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"222.8\" y1=\"45.0\" x2=\"222.8\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"251.6\" y1=\"45.0\" x2=\"251.6\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"280.4\" y1=\"45.0\" x2=\"280.4\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"309.2\" y1=\"45.0\" x2=\"309.2\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"338.0\" y1=\"45.0\" x2=\"338.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"50.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">40 000</text><text x=\"194.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">50 000</text><text x=\"338.0\" y=\"82.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">60 000</text><circle cx=\"107.6\" cy=\"54.0\" r=\"4.5\" fill=\"#2563eb\"/><text x=\"107.6\" y=\"38.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"600\">T</text></svg>",
+      "answer": {
+        "value": 6000,
+        "accepted": [
+          "6000",
+          "6 000"
+        ]
+      },
+      "solution_steps": [
+        "De 40 000 à 50 000, on avance de 10 000 en 5 intervalles : un intervalle vaut $10\\,000 \\div 5 = 2\\,000$.",
+        "Du point T à 50 000, on compte 3 intervalles.",
+        "$3 \\times 2\\,000 = 6\\,000$.",
+        "Il faut ajouter **6 000**.",
+        "Erreur à éviter : compter les 4 traits de T à 50 000 ; on trouverait 8 000."
+      ],
+      "hint": "Que vaut un intervalle ? Compte ensuite les intervalles de T à 50 000.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir placer des nombres et reperer des points sur une demi-droite graduee."
     },
     {
       "id": "EX-A029-D-01",
@@ -25705,6 +26273,71 @@
       "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
     },
     {
+      "id": "EX-B057-D-03",
+      "skill_id": "B057",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Programme : choisir un nombre ; multiplier par 9 ; ajouter 4.\n\nPhilippine choisit 5 et trouve 45. Quelle erreur a-t-elle faite ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle a oublié d'ajouter 4",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Elle a fait les instructions dans l'autre ordre",
+          "misconception": "L'élève choisit l'erreur la plus connue sans la vérifier : dans l'autre ordre, $5 + 4 = 9$, puis $9 \\times 9 = 81$, pas 45."
+        },
+        {
+          "key": "c",
+          "text": "Elle a ajouté 4 au nombre choisi",
+          "misconception": "L'élève pense que la seconde instruction part du nombre choisi ; mais $5 + 4 = 9$, pas 45."
+        },
+        {
+          "key": "d",
+          "text": "Elle n'a pas fait d'erreur",
+          "misconception": "L'élève s'arrête après la première instruction, comme Philippine : $5 \\times 9 = 45$, puis il reste à ajouter 4."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On suit le programme dans l'ordre : multiplier par 9, $5 \\times 9 = 45$.",
+        "Puis ajouter 4 au résultat : $45 + 4 = 49$. Philippine aurait dû trouver 49.",
+        "Son nombre, 45, est le résultat de la première instruction : elle s'est arrêtée là.",
+        "Son erreur : elle a oublié d'ajouter 4."
+      ],
+      "hint": "Calcule ce que Philippine aurait dû trouver, puis cherche d'où vient son nombre.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
+    },
+    {
+      "id": "EX-B057-D-04",
+      "skill_id": "B057",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Programme : choisir un nombre ; multiplier par 4 ; ajouter 7.\n\nAgathe choisit 6. Elle annonce : « J'obtiens 31. » A-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On fait les instructions dans l'ordre, chacune sur le résultat de la précédente.",
+        "Multiplier par 4 : $6 \\times 4 = 24$.",
+        "Ajouter 7 au résultat : $24 + 7 = 31$.",
+        "Agathe obtient bien 31 : elle a **raison**.",
+        "Dans l'autre ordre, on trouverait $6 + 7 = 13$, puis $13 + 13 + 13 + 13 = 52$ : l'ordre des instructions compte."
+      ],
+      "hint": "Fais les deux instructions dans l'ordre, puis compare avec le nombre d'Agathe.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
+    },
+    {
       "id": "EX-B057-E-01",
       "skill_id": "B057",
       "level": "entrainement",
@@ -25746,6 +26379,52 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »",
       "methode": "variation"
+    },
+    {
+      "id": "EX-B057-E-03",
+      "skill_id": "B057",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Clovis pense à un nombre secret. Il lui retire 4, puis il multiplie le résultat par 3. Il obtient 27.\n\nQuel était son nombre secret ?",
+      "image": null,
+      "answer": {
+        "value": 13,
+        "accepted": [
+          "13"
+        ]
+      },
+      "solution_steps": [
+        "On remonte le programme, en partant de la fin.",
+        "Juste avant de multiplier par 3, Clovis avait un nombre qui, multiplié par 3, donne 27 : $3 \\times 9 = 27$, c'était 9.",
+        "Juste avant de retirer 4, il avait 4 de plus que 9 : $9 + 4 = 13$.",
+        "On vérifie : $13 - 4 = 9$, puis $9 \\times 3 = 27$. Son nombre secret était **13**.",
+        "Erreur à éviter : s'arrêter à 9 ; il faut aussi défaire « retirer 4 »."
+      ],
+      "hint": "Pars de 27 et remonte les instructions, de la dernière à la première.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
+    },
+    {
+      "id": "EX-B057-E-04",
+      "skill_id": "B057",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Programme : choisir un nombre ; ajouter 3 ; multiplier le résultat par 7.\n\nTimothée choisit 6 et écrit ses calculs : $6 + 3 = 9$, puis $6 \\times 7 = 42$.\n\nA-t-il bien suivi le programme ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "La première instruction est juste : $6 + 3 = 9$.",
+        "La deuxième instruction part du résultat de la première, 9, et pas du nombre choisi.",
+        "Il fallait calculer $9 \\times 7 = 63$. Timothée a multiplié 6, le nombre choisi : $6 \\times 7 = 42$.",
+        "Timothée n'a **pas** bien suivi le programme : il obtient 42 au lieu de 63."
+      ],
+      "hint": "Regarde sur quel nombre Timothée fait sa multiplication.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
     },
     {
       "id": "EX-B057-M-01",
@@ -25808,6 +26487,74 @@
       ],
       "hint": "Essaie chaque nombre proposé avec le programme.",
       "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
+    },
+    {
+      "id": "EX-B057-M-03",
+      "skill_id": "B057",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Programme : choisir un nombre ; ajouter 6 ; multiplier le résultat par 4.\n\nDaphné remplit son tableau : 2 donne 8 ; 5 donne 44 ; 9 donne 60. Quelle case est fausse ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "5 donne 44",
+          "misconception": "L'élève multiplie d'abord : $5 \\times 4 = 20$, puis $20 + 6 = 26$, et croit cette case fausse ; dans l'ordre, $5 + 6 = 11$, puis $11 + 11 + 11 + 11 = 44$."
+        },
+        {
+          "key": "b",
+          "text": "2 donne 8",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "9 donne 60",
+          "misconception": "L'élève multiplie d'abord : $9 \\times 4 = 36$, puis $36 + 6 = 42$ ; dans l'ordre, $9 + 6 = 15$, puis $15 + 15 + 15 + 15 = 60$."
+        },
+        {
+          "key": "d",
+          "text": "Aucune case n'est fausse",
+          "misconception": "L'élève ne vérifie qu'une case, ou multiplie le nombre choisi : $2 \\times 4 = 8$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Avec 2 : $2 + 6 = 8$, puis $8 \\times 4 = 32$. Daphné a écrit 8 : la case est fausse.",
+        "Avec 5 : $5 + 6 = 11$, puis $11 + 11 + 11 + 11 = 44$. La case est juste.",
+        "Avec 9 : $9 + 6 = 15$, puis $15 + 15 + 15 + 15 = 60$. La case est juste.",
+        "La case fausse est « 2 donne 8 » : Daphné a multiplié le nombre choisi, $2 \\times 4 = 8$, sans ajouter 6 d'abord."
+      ],
+      "hint": "Refais le programme pour chacun des trois nombres de départ.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
+    },
+    {
+      "id": "EX-B057-M-04",
+      "skill_id": "B057",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "À la récré, Elouan et Faustine jouent aux programmes. Tous deux choisissent 9.\n\nElouan : retirer 4 ; multiplier le résultat par 8.\n\nFaustine : multiplier par 6 ; ajouter 5.\n\nDe combien le nombre de Faustine dépasse-t-il celui d'Elouan ?",
+      "image": null,
+      "answer": {
+        "value": 19,
+        "accepted": [
+          "19"
+        ]
+      },
+      "solution_steps": [
+        "Programme d'Elouan : $9 - 4 = 5$, puis $5 \\times 8 = 40$.",
+        "Programme de Faustine : $9 \\times 6 = 54$, puis $54 + 5 = 59$.",
+        "On compare les deux résultats : $59 - 40 = 19$.",
+        "Le nombre de Faustine dépasse de **19** celui d'Elouan.",
+        "Erreur à éviter : dans le programme d'Elouan, multiplier 9 par 8. La multiplication part du résultat de la première instruction, 5."
+      ],
+      "hint": "Calcule le nombre de chaque enfant avec 9, puis compare les deux nombres.",
+      "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
     },
@@ -27111,6 +27858,64 @@
       "programme_ref": "Cycle 3, CM1 : déterminer une fraction d'une quantité ou d'une grandeur."
     },
     {
+      "id": "EX-C004-D-03",
+      "skill_id": "C004",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Dans le jardin de la classe, Éloi compte 54 fleurs, dont 6 rouges.\n\nQuelle part des fleurs est rouge ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "le sixième",
+          "misconception": "L'élève prend le nombre de fleurs rouges, 6, pour le dénominateur ; or le sixième de 54, c'est 9 fleurs."
+        },
+        {
+          "key": "b",
+          "text": "le neuvième",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "le septième",
+          "misconception": "L'élève croit que 54 est dans la table de 7 ; pourtant, en comptant de 7 en 7, on saute 54 : le septième de 54 n'est pas un nombre entier de fleurs."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On cherche en combien de parts égales il faut partager les 54 fleurs pour qu'une part fasse 6 fleurs.",
+        "$9 \\times 6 = 54$ : les 54 fleurs font 9 groupes de 6 fleurs.",
+        "Les 6 fleurs rouges sont un de ces 9 groupes : c'est le **neuvième** des fleurs, $\\frac{1}{9}$.",
+        "On vérifie : $\\frac{1}{9}$ de 54, c'est $54 \\div 9 = 6$."
+      ],
+      "hint": "Combien de groupes de 6 fleurs peut-on faire avec 54 fleurs ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : les élèves apprennent à calculer des fractions de quantités comme un tiers de 12 billes."
+    },
+    {
+      "id": "EX-C004-D-04",
+      "skill_id": "C004",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : le tiers de 27 €, c'est 9 €.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Le tiers, c'est $\\frac{1}{3}$ : on partage 27 € en 3 parts égales.",
+        "$3 \\times 9 = 27$, donc $27 \\div 3 = 9$.",
+        "Le tiers de 27 € vaut bien 9 € : l'affirmation est **vraie**."
+      ],
+      "hint": "Partage 27 € en 3 parts égales.",
+      "estimated_duration_s": 30,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : déterminer une fraction d'une quantité ou d'une grandeur."
+    },
+    {
       "id": "EX-C004-E-01",
       "skill_id": "C004",
       "level": "entrainement",
@@ -27152,6 +27957,77 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : les fractions acquièrent le statut d'opérateur multiplicatif pour le cas particulier des fractions unitaires.",
       "methode": "mots"
+    },
+    {
+      "id": "EX-C004-E-03",
+      "skill_id": "C004",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Tiago a 24 feutres. Le **quart** de ses feutres sont rouges, et le **huitième** sont bleus.\n\nCombien de ses feutres sont rouges ou bleus ?",
+      "image": null,
+      "answer": {
+        "value": 9,
+        "accepted": [
+          "9",
+          "9 feutres",
+          "9 feutre",
+          "neuf",
+          "neuf feutres"
+        ],
+        "unit": "feutres"
+      },
+      "solution_steps": [
+        "Le quart de 24 : $24 \\div 4 = 6$, car $4 \\times 6 = 24$. Tiago a 6 feutres rouges.",
+        "Le huitième de 24 : $24 \\div 8 = 3$, car $8 \\times 3 = 24$. Il a 3 feutres bleus.",
+        "En tout : $6 + 3 = 9$ feutres rouges ou bleus.",
+        "Erreur à éviter : prendre le quart et le huitième d'un coup en ajoutant les dénominateurs, $4 + 8 = 12$ ; chaque fraction se calcule sur les 24 feutres."
+      ],
+      "hint": "Calcule d'abord le nombre de feutres rouges, puis le nombre de feutres bleus.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : les fractions acquièrent le statut d'opérateur multiplicatif pour le cas particulier des fractions unitaires, comme un quart de 100 mètres."
+    },
+    {
+      "id": "EX-C004-E-04",
+      "skill_id": "C004",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Ugo dit : « Le quart de 28 élèves, c'est 14 élèves. »\n\nQuelle erreur a-t-il faite ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il a pris la moitié, pas le quart",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Il a donné le nombre de parts",
+          "misconception": "L'élève pense à l'erreur du dénominateur ; mais le nombre de parts est 4, pas 14."
+        },
+        {
+          "key": "c",
+          "text": "Il a multiplié 28 par 4",
+          "misconception": "L'élève pense à l'erreur « multiplier au lieu de partager » ; mais en multipliant, on trouverait bien plus que 28, pas 14."
+        },
+        {
+          "key": "d",
+          "text": "Il n'a pas fait d'erreur",
+          "misconception": "L'élève confond le quart et la moitié : 14, c'est la moitié de 28."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Le quart, c'est $\\frac{1}{4}$ : on partage 28 en 4 parts égales. $4 \\times 7 = 28$, donc le quart de 28 est 7.",
+        "Ugo a trouvé 14 : $14 + 14 = 28$, 14 est la moitié de 28.",
+        "Il a partagé en 2 parts au lieu de 4 : il a pris la moitié au lieu du quart."
+      ],
+      "hint": "Calcule le quart de 28, puis compare avec le nombre d'Ugo.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : les fractions acquièrent le statut d'opérateur multiplicatif pour le cas particulier des fractions unitaires."
     },
     {
       "id": "EX-C004-M-01",
@@ -27196,6 +28072,67 @@
       ],
       "hint": "Trouve d'abord combien d'élèves compte la classe.",
       "estimated_duration_s": 160,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : déterminer une fraction d'une quantité ou d'une grandeur."
+    },
+    {
+      "id": "EX-C004-M-03",
+      "skill_id": "C004",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "À la récréation, 60 enfants sont dans la cour. Le **sixième** d'entre eux joue au ballon. Parmi les joueurs de ballon, le **cinquième** sont des élèves de CP.\n\nCombien d'élèves de CP jouent au ballon ?",
+      "image": null,
+      "answer": {
+        "value": 2,
+        "accepted": [
+          "2",
+          "2 élèves",
+          "2 élève",
+          "deux",
+          "deux élèves",
+          "2 enfants",
+          "2 enfant"
+        ],
+        "unit": "élèves"
+      },
+      "solution_steps": [
+        "Le sixième de 60 : $60 \\div 6 = 10$, car $6 \\times 10 = 60$. 10 enfants jouent au ballon.",
+        "Le cinquième de ces 10 joueurs : $10 \\div 5 = 2$.",
+        "**2** élèves de CP jouent au ballon.",
+        "Erreur à éviter : prendre le cinquième de 60 (12) ; le cinquième porte sur les joueurs de ballon, pas sur toute la cour."
+      ],
+      "hint": "Combien d'enfants jouent au ballon ? Prends ensuite le cinquième de ce nombre.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : déterminer une fraction d'une quantité ou d'une grandeur (fractions unitaires)."
+    },
+    {
+      "id": "EX-C004-M-04",
+      "skill_id": "C004",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour aller au zoo, le car de la classe roule 45 km. Il a déjà fait 6 km jusqu'à la gare, puis 3 km jusqu'au pont.\n\nIl a fait $\\frac{1}{\\ldots}$ du trajet. Quel nombre manque ?",
+      "image": null,
+      "answer": {
+        "value": 5,
+        "accepted": [
+          "5",
+          "cinq",
+          "5 parts",
+          "cinq parts",
+          "en 5 parts",
+          "en cinq parts"
+        ]
+      },
+      "solution_steps": [
+        "Le car a déjà fait $6 + 3 = 9$, soit 9 km.",
+        "$5 \\times 9 = 45$ : le trajet de 45 km se partage en 5 parts égales de 9 km.",
+        "Les 9 km déjà faits sont une de ces 5 parts : c'est le cinquième du trajet, $\\frac{1}{5}$.",
+        "Le nombre qui manque est **5**.",
+        "Erreur à éviter : écrire 9, la distance déjà faite ; 9 km est la valeur d'une part, pas le nombre de parts."
+      ],
+      "hint": "Calcule d'abord la distance déjà faite, puis cherche combien de fois elle tient dans 45 km.",
+      "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : déterminer une fraction d'une quantité ou d'une grandeur."
     },
@@ -32020,6 +32957,27 @@
       "programme_ref": "Cycle 3, CM1 : savoir ecrire une fraction superieure a 1 comme somme d'un entier et d'une fraction inferieure a 1, et reciproquement."
     },
     {
+      "id": "EX-C027-D-04",
+      "skill_id": "C027",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Vrai ou faux : $\\frac{28}{9} = 3 + \\frac{1}{9}$.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Un tout entier vaut 9 neuvièmes ; 3 touts entiers valent $3 \\times 9 = 27$ neuvièmes.",
+        "$28 = 27 + 1$ : dans $\\frac{28}{9}$, il y a 3 touts entiers et encore 1 neuvième.",
+        "Donc $\\frac{28}{9} = 3 + \\frac{1}{9}$ : l'égalité est **vraie**.",
+        "Erreur à éviter : retirer un seul tout ($28 - 9 = 19$) et s'arrêter à $1 + \\frac{19}{9}$ ; $\\frac{19}{9}$ contient encore des touts."
+      ],
+      "hint": "Combien de neuvièmes font 3 touts entiers ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir ecrire une fraction superieure a 1 comme somme d'un entier et d'une fraction inferieure a 1, et reciproquement."
+    },
+    {
       "id": "EX-C027-E-01",
       "skill_id": "C027",
       "level": "entrainement",
@@ -32089,6 +33047,49 @@
       "programme_ref": "Cycle 3, CM1 : savoir écrire la somme d'un entier et d'une fraction inférieure à 1 comme une unique fraction."
     },
     {
+      "id": "EX-C027-E-04",
+      "skill_id": "C027",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Solal écrit : $\\frac{23}{6} = 4 + \\frac{1}{6}$.\n\nQuelle erreur a-t-il faite ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il n'a pas fait d'erreur",
+          "misconception": "L'élève vérifie seulement que $\\frac{1}{6}$ est inférieure à 1, sans recompter : $4 + \\frac{1}{6}$ vaut $\\frac{25}{6}$, pas $\\frac{23}{6}$."
+        },
+        {
+          "key": "b",
+          "text": "Il a pris un tout de trop",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Il a oublié de retirer les touts de la fraction",
+          "misconception": "L'élève croit que Solal a gardé tous les sixièmes ; mais il n'en garde qu'un, et $4 + \\frac{1}{6}$ dépasse $\\frac{23}{6}$."
+        },
+        {
+          "key": "d",
+          "text": "Il a pris un tout de moins",
+          "misconception": "L'élève croit que Solal n'a pas pris assez de touts ; mais 4 touts font déjà 24 sixièmes, plus que 23 : il en a pris trop."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Un tout vaut 6 sixièmes. 4 touts font $4 \\times 6 = 24$ sixièmes : c'est plus que 23.",
+        "On ne peut prendre que 3 touts : $3 \\times 6 = 18$ sixièmes, et il reste $23 - 18 = 5$ sixièmes.",
+        "Donc $\\frac{23}{6} = 3 + \\frac{5}{6}$.",
+        "Solal a pris un tout de trop : $4 + \\frac{1}{6} = \\frac{25}{6}$, plus que $\\frac{23}{6}$."
+      ],
+      "hint": "Écris $4 + \\frac{1}{6}$ avec des sixièmes, puis compare avec $\\frac{23}{6}$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir écrire une fraction supérieure à 1 comme la somme d'un entier et d'une fraction inférieure à 1."
+    },
+    {
       "id": "EX-C027-M-01",
       "skill_id": "C027",
       "level": "maitrise",
@@ -32151,6 +33152,52 @@
       ],
       "hint": "Combien de tiers de litre font un litre entier ? Et deux, et trois ?",
       "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir écrire une fraction supérieure à 1 comme la somme d'un entier et d'une fraction inférieure à 1."
+    },
+    {
+      "id": "EX-C027-M-03",
+      "skill_id": "C027",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "En sport, Zacharie court 2 tours de piste et $\\frac{4}{5}$ de tour. Il écrit sur son carnet : « J'ai couru $\\frac{6}{5}$ de tour. »\n\nA-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Un tour entier, c'est 5 cinquièmes de tour. 2 tours entiers, c'est $2 \\times 5 = 10$ cinquièmes.",
+        "Avec les $\\frac{4}{5}$ de tour en plus : $10 + 4 = 14$ cinquièmes. Donc $2 + \\frac{4}{5} = \\frac{14}{5}$.",
+        "$\\frac{6}{5}$, c'est seulement $1 + \\frac{1}{5}$ : à peine plus d'un tour, alors que Zacharie a couru plus de 2 tours.",
+        "Zacharie a **tort** : il a ajouté 2 au numérateur au lieu de compter les cinquièmes des 2 tours."
+      ],
+      "hint": "Combien de cinquièmes de tour y a-t-il dans 2 tours entiers ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir écrire une fraction supérieure à 1 comme la somme d'un entier et d'une fraction inférieure à 1."
+    },
+    {
+      "id": "EX-C027-M-04",
+      "skill_id": "C027",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Complète : $\\ldots + \\frac{4}{9} = \\frac{67}{9}$\n\nQuel nombre entier manque ?",
+      "image": null,
+      "answer": {
+        "value": 7,
+        "accepted": [
+          "7",
+          "sept"
+        ]
+      },
+      "solution_steps": [
+        "$\\frac{67}{9}$, c'est 67 neuvièmes. On en enlève les 4 neuvièmes de la fraction : $67 - 4 = 63$ neuvièmes.",
+        "Un tout entier vaut 9 neuvièmes, et $7 \\times 9 = 63$ : 63 neuvièmes font 7 touts entiers.",
+        "Donc $7 + \\frac{4}{9} = \\frac{67}{9}$. Le nombre qui manque est **7**.",
+        "Erreur à éviter : répondre 63 ; 63 neuvièmes, ce n'est pas 63 touts, mais 7."
+      ],
+      "hint": "Combien de neuvièmes restent quand on enlève les 4 neuvièmes ? Combien de touts entiers font-ils ?",
+      "estimated_duration_s": 50,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : savoir écrire une fraction supérieure à 1 comme la somme d'un entier et d'une fraction inférieure à 1."
     },

@@ -59,6 +59,47 @@
     "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10."
   },
   {
+    "id": "EX-A012-D-03",
+    "skill_id": "A012",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Augustine dit : « Dans la table de 8, après 64 vient 70. Donc 72 n'est pas un multiple de 8. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Dans la table de 8, on avance de 8 en 8 : après 64 vient $64 + 8 = 72$, et non 70.",
+      "$72 = 8 \\times 9$ : 72 est dans la table de 8.",
+      "72 est donc un multiple de 8. Augustine a **tort** : sa table contient une erreur de calcul."
+    ],
+    "hint": "Cherche si 72 s'écrit 8 multiplié par un nombre entier.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10."
+  },
+  {
+    "id": "EX-A012-D-04",
+    "skill_id": "A012",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Léopold dit : « Un multiple de 6 est toujours plus grand que 6. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Un multiple de 6 est un nombre qui s'écrit 6 multiplié par un nombre entier.",
+      "$6 \\times 1 = 6$ : 6 est donc lui-même un multiple de 6.",
+      "Or 6 n'est pas plus grand que 6. Il suffit de ce seul exemple pour montrer que la phrase est fausse.",
+      "Léopold a **tort**. (0 aussi est un multiple de 6, car $6 \\times 0 = 0$.)"
+    ],
+    "hint": "Un multiple de 6 s'écrit 6 multiplié par un nombre entier : essaie plusieurs nombres entiers.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10."
+  },
+  {
     "id": "EX-A012-E-01",
     "skill_id": "A012",
     "level": "entrainement",
@@ -144,6 +185,49 @@
     "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10."
   },
   {
+    "id": "EX-A012-E-04",
+    "skill_id": "A012",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Pour savoir si 38 est un multiple de 4, Léandre compte de 4 en 4 à partir de 2 : 2, 6, 10, …, 34, 38. Il conclut que oui.\n\nQuelle est son erreur ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il n'a pas fait d'erreur",
+        "misconception": "L'élève voit 38 dans la liste de Léandre et ne regarde pas par quel nombre elle commence."
+      },
+      {
+        "key": "b",
+        "text": "Il aurait dû compter de 2 en 2",
+        "misconception": "L'élève voit que 38 est pair et pense à la table de 2 ; mais la question porte sur les multiples de 4."
+      },
+      {
+        "key": "c",
+        "text": "Il aurait dû partir de 0",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Il s'est trompé en calculant 34 + 4",
+        "misconception": "L'élève cherche une erreur de calcul ; or $34 + 4 = 38$ est juste."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "La table de 4 commence à 0 : 0, 4, 8, 12, et ainsi de suite. Les multiples de 4 sont les nombres de cette liste.",
+      "Léandre est parti de 2 : sa liste, 2, 6, 10, …, passe entre les multiples de 4 sans jamais en toucher un.",
+      "Dans la vraie table de 4 : $4 \\times 9 = 36$, puis $4 \\times 10 = 40$. 38 est entre les deux : ce n'est pas un multiple de 4.",
+      "Son erreur : il aurait dû partir de 0."
+    ],
+    "hint": "Compare la liste de Léandre avec la vraie table de 4.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10."
+  },
+  {
     "id": "EX-A012-M-01",
     "skill_id": "A012",
     "level": "maitrise",
@@ -187,5 +271,47 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10.",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-A012-M-03",
+    "skill_id": "A012",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Pour la fête de l'école, Noémie pose ses gâteaux sur 9 plateaux de 7 gâteaux. Elle veut ensuite les ranger tous dans des boîtes de 9, toutes pleines. Elle dit : « C'est possible. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Noémie a $9 \\times 7 = 63$ gâteaux.",
+      "63 est dans la table de 9 : $63 = 9 \\times 7$. C'est un multiple de 9.",
+      "Elle peut donc remplir 7 boîtes de 9 gâteaux, sans gâteau en trop.",
+      "Noémie a **raison** : le résultat d'une multiplication est un multiple de chacun des deux nombres multipliés."
+    ],
+    "hint": "Combien Noémie a-t-elle de gâteaux ? Ce nombre est-il dans la table de 9 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10."
+  },
+  {
+    "id": "EX-A012-M-04",
+    "skill_id": "A012",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Octave écrit 3, 9, 15, 21 et 27. Il dit : « Les multiples de 3 sont tous impairs. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Octave a écrit des multiples de 3, mais pas tous : il a sauté des nombres de la table de 3.",
+      "La table de 3 commence ainsi : 3, 6, 9, 12.",
+      "6 est un multiple de 3, car $6 = 3 \\times 2$, et 6 est pair.",
+      "Octave a **tort** : un seul multiple de 3 pair suffit à le montrer."
+    ],
+    "hint": "Vérifie chaque nombre de la table de 3, dans l'ordre.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier donne est un multiple d'un nombre entier inferieur ou egal a 10."
   }
 ]

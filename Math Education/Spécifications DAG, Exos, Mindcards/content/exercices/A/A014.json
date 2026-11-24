@@ -78,6 +78,54 @@
     "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
   },
   {
+    "id": "EX-A014-D-03",
+    "skill_id": "A014",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Mahé a écrit un multiple de 5, puis il a effacé son dernier chiffre : 43□. Son nombre est pair.\n\nQuel nombre avait-il écrit ?",
+    "image": null,
+    "answer": {
+      "value": 430,
+      "accepted": [
+        "430"
+      ]
+    },
+    "solution_steps": [
+      "Un multiple de 5 se termine par 0 ou par 5 : Mahé avait écrit 430 ou 435.",
+      "435 se termine par 5 : il est impair. 430 se termine par 0 : il est pair.",
+      "Mahé avait écrit **430**.",
+      "Erreur à éviter : répondre 435, en oubliant que le nombre est pair."
+    ],
+    "hint": "Écris les nombres possibles pour un multiple de 5, puis garde celui qui est pair.",
+    "estimated_duration_s": 30,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
+  },
+  {
+    "id": "EX-A014-D-04",
+    "skill_id": "A014",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Albane a trois cartes : 5, 8 et 2. Elle les pose côte à côte pour former un nombre de trois chiffres.\n\nQuel est le plus grand multiple de 5 qu'elle peut former ?",
+    "image": null,
+    "answer": {
+      "value": 825,
+      "accepted": [
+        "825"
+      ]
+    },
+    "solution_steps": [
+      "Un multiple de 5 se termine par 0 ou par 5. Albane n'a pas de carte 0 : la carte 5 doit être à droite.",
+      "Les cartes 8 et 2 prennent les deux autres places : 825 ou 285.",
+      "Le plus grand est **825**.",
+      "Erreur à éviter : former le plus grand nombre possible, 852 ; il se termine par 2, ce n'est pas un multiple de 5."
+    ],
+    "hint": "Quelle carte doit être à la place des unités ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
+  },
+  {
     "id": "EX-A014-E-01",
     "skill_id": "A014",
     "level": "entrainement",
@@ -157,6 +205,39 @@
     "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
   },
   {
+    "id": "EX-A014-E-04",
+    "skill_id": "A014",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le chiffre des unités du nombre 3 47□ est caché. Ce nombre est un multiple de 2, mais pas un multiple de 5.\n\nCombien de nombres différents sont possibles ?",
+    "image": null,
+    "answer": {
+      "value": 4,
+      "accepted": [
+        "4",
+        "4 nombres",
+        "4 nombre",
+        "quatre",
+        "quatre nombres",
+        "4 possibilités",
+        "4 chiffres",
+        "4 chiffres possibles",
+        "4 nombres possibles"
+      ],
+      "unit": "nombres"
+    },
+    "solution_steps": [
+      "Un multiple de 2 a pour chiffre des unités 0, 2, 4, 6 ou 8.",
+      "Un multiple de 5 a pour chiffre des unités 0 ou 5 : comme le nombre n'est pas un multiple de 5, on retire 0.",
+      "Il reste 3 472, 3 474, 3 476 et 3 478 : **4** nombres possibles.",
+      "Erreur à éviter : répondre 5 en gardant 3 470 ; il se termine par 0, c'est un multiple de 5."
+    ],
+    "hint": "Liste les chiffres des unités possibles pour un multiple de 2, puis retire ceux que la seconde condition interdit.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
+  },
+  {
     "id": "EX-A014-M-01",
     "skill_id": "A014",
     "level": "maitrise",
@@ -215,6 +296,55 @@
     ],
     "hint": "Par quel chiffre se termine un nombre d'objets rangés par paquets de 10 ?",
     "estimated_duration_s": 105,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
+  },
+  {
+    "id": "EX-A014-M-03",
+    "skill_id": "A014",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Tristan colle ses 238 images dans un album, 10 images par page.\n\nCombien d'images, au plus, peut-il coller sur des pages complètes ?",
+    "image": null,
+    "answer": {
+      "value": 230,
+      "accepted": [
+        "230",
+        "230 images",
+        "230 image"
+      ],
+      "unit": "images"
+    },
+    "solution_steps": [
+      "Des pages complètes de 10 images contiennent en tout un multiple de 10 images : un nombre qui se termine par 0.",
+      "On cherche le plus grand multiple de 10 qui ne dépasse pas 238.",
+      "En reculant depuis 238 : 237, 236, …, 231, puis 230, qui se termine par 0.",
+      "Tristan peut coller **230** images sur des pages complètes.",
+      "Erreur à éviter : répondre 240 ; il faudrait 2 images de plus que ses 238."
+    ],
+    "hint": "Les images des pages complètes forment un multiple de 10. Par quel chiffre se termine-t-il ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
+  },
+  {
+    "id": "EX-A014-M-04",
+    "skill_id": "A014",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Violette dit : « Je peux choisir le chiffre caché de 5 □38 pour que ce nombre soit un multiple de 5. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Pour savoir si un nombre est un multiple de 5, on regarde seulement son chiffre des unités : il doit être 0 ou 5.",
+      "Le chiffre caché est celui des centaines : il ne change pas le chiffre des unités.",
+      "Quel que soit le chiffre caché, le nombre se termine par 8 : il n'est jamais un multiple de 5.",
+      "Violette a **tort**."
+    ],
+    "hint": "Quel chiffre décide si un nombre est un multiple de 5 ?",
+    "estimated_duration_s": 50,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir reconnaitre les multiples de 2, de 5 et de 10 a partir de leur ecriture chiffree."
   }

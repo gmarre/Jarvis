@@ -66,6 +66,27 @@
     "programme_ref": "Cycle 3, CM1 : savoir ecrire une fraction superieure a 1 comme somme d'un entier et d'une fraction inferieure a 1, et reciproquement."
   },
   {
+    "id": "EX-C027-D-04",
+    "skill_id": "C027",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : $\\frac{28}{9} = 3 + \\frac{1}{9}$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Un tout entier vaut 9 neuvièmes ; 3 touts entiers valent $3 \\times 9 = 27$ neuvièmes.",
+      "$28 = 27 + 1$ : dans $\\frac{28}{9}$, il y a 3 touts entiers et encore 1 neuvième.",
+      "Donc $\\frac{28}{9} = 3 + \\frac{1}{9}$ : l'égalité est **vraie**.",
+      "Erreur à éviter : retirer un seul tout ($28 - 9 = 19$) et s'arrêter à $1 + \\frac{19}{9}$ ; $\\frac{19}{9}$ contient encore des touts."
+    ],
+    "hint": "Combien de neuvièmes font 3 touts entiers ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir ecrire une fraction superieure a 1 comme somme d'un entier et d'une fraction inferieure a 1, et reciproquement."
+  },
+  {
     "id": "EX-C027-E-01",
     "skill_id": "C027",
     "level": "entrainement",
@@ -135,6 +156,49 @@
     "programme_ref": "Cycle 3, CM1 : savoir écrire la somme d'un entier et d'une fraction inférieure à 1 comme une unique fraction."
   },
   {
+    "id": "EX-C027-E-04",
+    "skill_id": "C027",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Solal écrit : $\\frac{23}{6} = 4 + \\frac{1}{6}$.\n\nQuelle erreur a-t-il faite ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il n'a pas fait d'erreur",
+        "misconception": "L'élève vérifie seulement que $\\frac{1}{6}$ est inférieure à 1, sans recompter : $4 + \\frac{1}{6}$ vaut $\\frac{25}{6}$, pas $\\frac{23}{6}$."
+      },
+      {
+        "key": "b",
+        "text": "Il a pris un tout de trop",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Il a oublié de retirer les touts de la fraction",
+        "misconception": "L'élève croit que Solal a gardé tous les sixièmes ; mais il n'en garde qu'un, et $4 + \\frac{1}{6}$ dépasse $\\frac{23}{6}$."
+      },
+      {
+        "key": "d",
+        "text": "Il a pris un tout de moins",
+        "misconception": "L'élève croit que Solal n'a pas pris assez de touts ; mais 4 touts font déjà 24 sixièmes, plus que 23 : il en a pris trop."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Un tout vaut 6 sixièmes. 4 touts font $4 \\times 6 = 24$ sixièmes : c'est plus que 23.",
+      "On ne peut prendre que 3 touts : $3 \\times 6 = 18$ sixièmes, et il reste $23 - 18 = 5$ sixièmes.",
+      "Donc $\\frac{23}{6} = 3 + \\frac{5}{6}$.",
+      "Solal a pris un tout de trop : $4 + \\frac{1}{6} = \\frac{25}{6}$, plus que $\\frac{23}{6}$."
+    ],
+    "hint": "Écris $4 + \\frac{1}{6}$ avec des sixièmes, puis compare avec $\\frac{23}{6}$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir écrire une fraction supérieure à 1 comme la somme d'un entier et d'une fraction inférieure à 1."
+  },
+  {
     "id": "EX-C027-M-01",
     "skill_id": "C027",
     "level": "maitrise",
@@ -197,6 +261,52 @@
     ],
     "hint": "Combien de tiers de litre font un litre entier ? Et deux, et trois ?",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir écrire une fraction supérieure à 1 comme la somme d'un entier et d'une fraction inférieure à 1."
+  },
+  {
+    "id": "EX-C027-M-03",
+    "skill_id": "C027",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "En sport, Zacharie court 2 tours de piste et $\\frac{4}{5}$ de tour. Il écrit sur son carnet : « J'ai couru $\\frac{6}{5}$ de tour. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Un tour entier, c'est 5 cinquièmes de tour. 2 tours entiers, c'est $2 \\times 5 = 10$ cinquièmes.",
+      "Avec les $\\frac{4}{5}$ de tour en plus : $10 + 4 = 14$ cinquièmes. Donc $2 + \\frac{4}{5} = \\frac{14}{5}$.",
+      "$\\frac{6}{5}$, c'est seulement $1 + \\frac{1}{5}$ : à peine plus d'un tour, alors que Zacharie a couru plus de 2 tours.",
+      "Zacharie a **tort** : il a ajouté 2 au numérateur au lieu de compter les cinquièmes des 2 tours."
+    ],
+    "hint": "Combien de cinquièmes de tour y a-t-il dans 2 tours entiers ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir écrire une fraction supérieure à 1 comme la somme d'un entier et d'une fraction inférieure à 1."
+  },
+  {
+    "id": "EX-C027-M-04",
+    "skill_id": "C027",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Complète : $\\ldots + \\frac{4}{9} = \\frac{67}{9}$\n\nQuel nombre entier manque ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "7",
+        "sept"
+      ]
+    },
+    "solution_steps": [
+      "$\\frac{67}{9}$, c'est 67 neuvièmes. On en enlève les 4 neuvièmes de la fraction : $67 - 4 = 63$ neuvièmes.",
+      "Un tout entier vaut 9 neuvièmes, et $7 \\times 9 = 63$ : 63 neuvièmes font 7 touts entiers.",
+      "Donc $7 + \\frac{4}{9} = \\frac{67}{9}$. Le nombre qui manque est **7**.",
+      "Erreur à éviter : répondre 63 ; 63 neuvièmes, ce n'est pas 63 touts, mais 7."
+    ],
+    "hint": "Combien de neuvièmes restent quand on enlève les 4 neuvièmes ? Combien de touts entiers font-ils ?",
+    "estimated_duration_s": 50,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1 : savoir écrire une fraction supérieure à 1 comme la somme d'un entier et d'une fraction inférieure à 1."
   }

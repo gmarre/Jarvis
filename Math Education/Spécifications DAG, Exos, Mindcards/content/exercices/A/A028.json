@@ -65,6 +65,57 @@
     "methode": "image"
   },
   {
+    "id": "EX-A028-D-03",
+    "skill_id": "A028",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Sur cette demi-droite, les nombres sont écrits sous les grandes graduations. Entre deux grandes graduations, il y a de petites graduations.\n\nQue vaut un petit intervalle ?",
+    "image": "figures/EX-A028-D-03",
+    "answer": {
+      "value": 80,
+      "accepted": [
+        "80"
+      ]
+    },
+    "solution_steps": [
+      "D'une grande graduation à la suivante, on avance de 400 : 0, 400, 800, et ainsi de suite.",
+      "Entre 0 et 400, on compte les petits intervalles, pas les traits : il y en a 5.",
+      "Ces 5 petits intervalles égaux font ensemble 400 : un petit intervalle vaut $400 \\div 5 = 80$, car $5 \\times 8 = 40$.",
+      "Un petit intervalle vaut **80**.",
+      "Erreur à éviter : compter les 4 petits traits entre 0 et 400 et partager en 4 ; on trouverait 100."
+    ],
+    "hint": "Combien de petits intervalles y a-t-il entre deux grandes graduations ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir placer des nombres et reperer des points sur une demi-droite graduee."
+  },
+  {
+    "id": "EX-A028-D-04",
+    "skill_id": "A028",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Du point G au point H, de combien augmente le nombre repéré ?",
+    "image": "figures/EX-A028-D-04",
+    "answer": {
+      "value": 25000,
+      "accepted": [
+        "25000",
+        "25 000"
+      ]
+    },
+    "solution_steps": [
+      "Sous les deux premières graduations, on lit 0 et 5 000 : un intervalle vaut 5 000.",
+      "Du point G au point H, on compte 5 intervalles.",
+      "On avance 5 fois de 5 000 : $5 \\times 5\\,000 = 25\\,000$.",
+      "Le nombre augmente de **25 000**.",
+      "Erreur à éviter : compter les 6 traits de G à H ; on trouverait 30 000."
+    ],
+    "hint": "Que vaut un intervalle ? Combien d'intervalles y a-t-il de G à H ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir placer des nombres et reperer des points sur une demi-droite graduee."
+  },
+  {
     "id": "EX-A028-E-01",
     "skill_id": "A028",
     "level": "entrainement",
@@ -152,6 +203,44 @@
     "methode": "image"
   },
   {
+    "id": "EX-A028-E-04",
+    "skill_id": "A028",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Isaure lit le nombre 900 pour le point K.\n\nQuelle erreur a-t-elle faite ?",
+    "image": "figures/EX-A028-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle a pris 100 pour la valeur d'un intervalle",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Elle a compté les traits au lieu des intervalles",
+        "misconception": "L'élève choisit l'erreur la plus connue sans la vérifier : en comptant 10 traits de 300, Isaure aurait lu 3 000, pas 900."
+      },
+      {
+        "key": "c",
+        "text": "Elle n'a pas fait d'erreur",
+        "misconception": "L'élève compte, comme Isaure, 9 graduations après 0 et lit 900, sans chercher ce que vaut un intervalle."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Entre 0 et 1 500, on compte 5 intervalles : un intervalle vaut $1\\,500 \\div 5 = 300$.",
+      "Le point K est 9 intervalles après 0 : de 300 en 300, on arrive à $9 \\times 300 = 2\\,700$. K repère 2 700.",
+      "Isaure a trouvé 900, c'est-à-dire 9 intervalles de 100.",
+      "Elle a pris 100 pour la valeur d'un intervalle, sans utiliser les nombres écrits."
+    ],
+    "hint": "Que vaut un intervalle sur cette demi-droite ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir placer des nombres et reperer des points sur une demi-droite graduee."
+  },
+  {
     "id": "EX-A028-M-01",
     "skill_id": "A028",
     "level": "maitrise",
@@ -198,5 +287,59 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir placer des nombres et reperer des points sur une demi-droite graduee.",
     "methode": "image"
+  },
+  {
+    "id": "EX-A028-M-03",
+    "skill_id": "A028",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans la cour, une ligne graduée sert au jeu du lancer ; les nombres sont des centimètres. Le sac de Valentin tombe au point V, celui de Wendy au point W. Celui de Gaël tombe juste au milieu.\n\nQuel nombre repère le sac de Gaël ?",
+    "image": "figures/EX-A028-M-03",
+    "answer": {
+      "value": 240,
+      "accepted": [
+        "240",
+        "240 cm",
+        "240cm",
+        "240 centimètres"
+      ]
+    },
+    "solution_steps": [
+      "Entre 0 et 160, on compte 4 intervalles : un intervalle vaut $160 \\div 4 = 40$.",
+      "Du point V au point W, on compte 6 intervalles : le milieu est 3 intervalles après V.",
+      "V est 3 intervalles après 0 : le milieu est donc 6 intervalles après 0, et $6 \\times 40 = 240$.",
+      "Le sac de Gaël est au nombre **240**.",
+      "Erreur à éviter : prendre le milieu des deux nombres écrits, 0 et 160 ; Gaël est entre V et W."
+    ],
+    "hint": "Combien d'intervalles séparent V et W ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir placer des nombres et reperer des points sur une demi-droite graduee."
+  },
+  {
+    "id": "EX-A028-M-04",
+    "skill_id": "A028",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Combien faut-il ajouter au nombre repéré par le point T pour obtenir 50 000 ?",
+    "image": "figures/EX-A028-M-04",
+    "answer": {
+      "value": 6000,
+      "accepted": [
+        "6000",
+        "6 000"
+      ]
+    },
+    "solution_steps": [
+      "De 40 000 à 50 000, on avance de 10 000 en 5 intervalles : un intervalle vaut $10\\,000 \\div 5 = 2\\,000$.",
+      "Du point T à 50 000, on compte 3 intervalles.",
+      "$3 \\times 2\\,000 = 6\\,000$.",
+      "Il faut ajouter **6 000**.",
+      "Erreur à éviter : compter les 4 traits de T à 50 000 ; on trouverait 8 000."
+    ],
+    "hint": "Que vaut un intervalle ? Compte ensuite les intervalles de T à 50 000.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir placer des nombres et reperer des points sur une demi-droite graduee."
   }
 ]

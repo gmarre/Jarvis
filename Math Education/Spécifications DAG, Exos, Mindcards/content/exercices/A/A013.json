@@ -62,6 +62,69 @@
     "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
   },
   {
+    "id": "EX-A013-D-03",
+    "skill_id": "A013",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Une grenouille part de 0 sur une demi-droite graduée et fait des sauts égaux de 4. Firmin dit : « Elle tombera juste sur 21, donc 4 est un diviseur de 21. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La grenouille se pose sur 4, 8, 12, 16, 20, puis 24 : elle passe de 20 à 24 sans se poser sur 21.",
+      "$4 \\times 5 = 20$ et $4 \\times 6 = 24$ : 21 n'est pas dans la table de 4, la division de 21 par 4 ne tombe pas juste.",
+      "4 n'est pas un diviseur de 21 : Firmin a **tort**."
+    ],
+    "hint": "Écris les nombres où la grenouille se pose.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
+  },
+  {
+    "id": "EX-A013-D-04",
+    "skill_id": "A013",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Philémon dit : « 6 est un diviseur de 34, car 34 = 28 + 6. »\n\nQuelle est son erreur ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il n'a pas fait d'erreur",
+        "misconception": "L'élève voit 6 dans le calcul de Philémon et croit que cela suffit."
+      },
+      {
+        "key": "b",
+        "text": "Il s'est trompé : 28 + 6 ne fait pas 34",
+        "misconception": "L'élève cherche une erreur de calcul ; or $28 + 6 = 34$ est juste."
+      },
+      {
+        "key": "c",
+        "text": "Il aurait dû écrire 34 = 30 + 4",
+        "misconception": "L'élève pense à la décomposition en dizaines et en unités ; elle ne dit rien sur 6."
+      },
+      {
+        "key": "d",
+        "text": "Il faut une multiplication par 6",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "6 est un diviseur de 34 si 34 se partage en 6 parts égales, sans reste : il faut que 34 soit 6 multiplié par un nombre entier.",
+      "Une addition où 6 apparaît ne le montre pas : $28 + 6 = 34$ est juste, mais ce n'est pas une multiplication par 6.",
+      "Dans la table de 6, on passe de $6 \\times 5 = 30$ à $6 \\times 6 = 36$ : 34 n'y est pas. 6 n'est pas un diviseur de 34.",
+      "L'erreur de Philémon : il faut une multiplication par 6, pas une addition."
+    ],
+    "hint": "Que faut-il montrer pour que 6 soit un diviseur de 34 ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
+  },
+  {
     "id": "EX-A013-E-01",
     "skill_id": "A013",
     "level": "entrainement",
@@ -154,6 +217,49 @@
     "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
   },
   {
+    "id": "EX-A013-E-04",
+    "skill_id": "A013",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Pénélope veut savoir si 4 est un diviseur de 26. Elle partage 26 jetons en 4 tas de 7, 7, 6 et 6 jetons. Elle dit : « Il ne reste rien, donc oui. »\n\nQuelle est son erreur ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle n'a pas fait d'erreur",
+        "misconception": "L'élève voit qu'il ne reste aucun jeton et oublie que les tas doivent être égaux."
+      },
+      {
+        "key": "b",
+        "text": "Ses tas ne font pas 26 jetons en tout",
+        "misconception": "L'élève cherche une erreur de comptage ; or $7 + 7 + 6 + 6 = 26$ est juste."
+      },
+      {
+        "key": "c",
+        "text": "Ses tas ne sont pas égaux",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Elle aurait dû partager 4 jetons en 26 tas",
+        "misconception": "L'élève retourne les rôles : c'est 26 qu'on partage en 4 tas égaux, pas 4 en 26."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "4 est un diviseur de 26 si l'on peut partager 26 en 4 tas **égaux**, sans reste.",
+      "Les tas de Pénélope ont 7, 7, 6 et 6 jetons : ils ne sont pas égaux.",
+      "Avec 4 tas égaux : $4 \\times 6 = 24$ et $4 \\times 7 = 28$. 26 est entre les deux : il resterait 2 jetons.",
+      "4 n'est pas un diviseur de 26. L'erreur de Pénélope : ses tas ne sont pas égaux."
+    ],
+    "hint": "Relis comment on partage un nombre quand on cherche un diviseur.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
+  },
+  {
     "id": "EX-A013-M-01",
     "skill_id": "A013",
     "level": "maitrise",
@@ -198,5 +304,68 @@
     "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
+  },
+  {
+    "id": "EX-A013-M-03",
+    "skill_id": "A013",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Sixtine a 52 autocollants. À la récré, elle en donne 5 à chacun de ses 9 amis. Elle dit : « 9 est un diviseur de 52, puisque chacun en a autant. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "9 est un diviseur de 52 si 52 se partage en 9 parts égales **sans reste**.",
+      "Sixtine donne 5 autocollants à chacun de ses 9 amis : $9 \\times 5 = 45$ ; il lui en reste 7.",
+      "Avec 6 chacun, il en faudrait $9 \\times 6 = 54$, plus que 52 : aucun partage en 9 parts égales ne tombe juste.",
+      "9 n'est **pas** un diviseur de 52. Sixtine a **tort** : des parts égales ne suffisent pas, il ne doit rien rester."
+    ],
+    "hint": "Combien d'autocollants Sixtine a-t-elle donnés en tout ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
+  },
+  {
+    "id": "EX-A013-M-04",
+    "skill_id": "A013",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Barnabé a 58 billes et sa sœur en a 23. Ils veulent faire 9 tas égaux avec toutes leurs billes, sans bille en trop.\n\nPeuvent-ils le faire ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Ensemble, ils ont $58 + 23 = 81$ billes.",
+      "$9 \\times 9 = 81$ : 81 est dans la table de 9, donc $81 \\div 9 = 9$. Ils font 9 tas de 9 billes, sans bille en trop.",
+      "9 est un diviseur de 81 : oui, ils peuvent le faire, même si 81 est impair et même si ni 58 ni 23 n'est dans la table de 9."
+    ],
+    "hint": "Combien de billes ont-ils en tout ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Oui, car on peut toujours faire des tas égaux",
+        "misconception": "L'élève croit que tout partage tombe juste ; 80 billes, par exemple, laisseraient 8 billes en trop."
+      },
+      {
+        "key": "b",
+        "text": "Oui, car leur nombre de billes est dans la table de 9",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Non, car leur nombre de billes est impair",
+        "misconception": "L'élève croit qu'un nombre impair ne se partage jamais en tas égaux ; impair dit seulement que 2 ne le divise pas."
+      },
+      {
+        "key": "d",
+        "text": "Non, car ni 58 ni 23 n'est dans la table de 9",
+        "misconception": "L'élève teste chaque nombre de billes à part ; on fait les tas avec toutes les billes, $58 + 23 = 81$."
+      }
+    ]
   }
 ]

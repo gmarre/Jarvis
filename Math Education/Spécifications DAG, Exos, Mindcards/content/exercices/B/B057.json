@@ -63,6 +63,71 @@
     "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
   },
   {
+    "id": "EX-B057-D-03",
+    "skill_id": "B057",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Programme : choisir un nombre ; multiplier par 9 ; ajouter 4.\n\nPhilippine choisit 5 et trouve 45. Quelle erreur a-t-elle faite ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle a oublié d'ajouter 4",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Elle a fait les instructions dans l'autre ordre",
+        "misconception": "L'élève choisit l'erreur la plus connue sans la vérifier : dans l'autre ordre, $5 + 4 = 9$, puis $9 \\times 9 = 81$, pas 45."
+      },
+      {
+        "key": "c",
+        "text": "Elle a ajouté 4 au nombre choisi",
+        "misconception": "L'élève pense que la seconde instruction part du nombre choisi ; mais $5 + 4 = 9$, pas 45."
+      },
+      {
+        "key": "d",
+        "text": "Elle n'a pas fait d'erreur",
+        "misconception": "L'élève s'arrête après la première instruction, comme Philippine : $5 \\times 9 = 45$, puis il reste à ajouter 4."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On suit le programme dans l'ordre : multiplier par 9, $5 \\times 9 = 45$.",
+      "Puis ajouter 4 au résultat : $45 + 4 = 49$. Philippine aurait dû trouver 49.",
+      "Son nombre, 45, est le résultat de la première instruction : elle s'est arrêtée là.",
+      "Son erreur : elle a oublié d'ajouter 4."
+    ],
+    "hint": "Calcule ce que Philippine aurait dû trouver, puis cherche d'où vient son nombre.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
+  },
+  {
+    "id": "EX-B057-D-04",
+    "skill_id": "B057",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Programme : choisir un nombre ; multiplier par 4 ; ajouter 7.\n\nAgathe choisit 6. Elle annonce : « J'obtiens 31. » A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On fait les instructions dans l'ordre, chacune sur le résultat de la précédente.",
+      "Multiplier par 4 : $6 \\times 4 = 24$.",
+      "Ajouter 7 au résultat : $24 + 7 = 31$.",
+      "Agathe obtient bien 31 : elle a **raison**.",
+      "Dans l'autre ordre, on trouverait $6 + 7 = 13$, puis $13 + 13 + 13 + 13 = 52$ : l'ordre des instructions compte."
+    ],
+    "hint": "Fais les deux instructions dans l'ordre, puis compare avec le nombre d'Agathe.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
+  },
+  {
     "id": "EX-B057-E-01",
     "skill_id": "B057",
     "level": "entrainement",
@@ -104,6 +169,52 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »",
     "methode": "variation"
+  },
+  {
+    "id": "EX-B057-E-03",
+    "skill_id": "B057",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Clovis pense à un nombre secret. Il lui retire 4, puis il multiplie le résultat par 3. Il obtient 27.\n\nQuel était son nombre secret ?",
+    "image": null,
+    "answer": {
+      "value": 13,
+      "accepted": [
+        "13"
+      ]
+    },
+    "solution_steps": [
+      "On remonte le programme, en partant de la fin.",
+      "Juste avant de multiplier par 3, Clovis avait un nombre qui, multiplié par 3, donne 27 : $3 \\times 9 = 27$, c'était 9.",
+      "Juste avant de retirer 4, il avait 4 de plus que 9 : $9 + 4 = 13$.",
+      "On vérifie : $13 - 4 = 9$, puis $9 \\times 3 = 27$. Son nombre secret était **13**.",
+      "Erreur à éviter : s'arrêter à 9 ; il faut aussi défaire « retirer 4 »."
+    ],
+    "hint": "Pars de 27 et remonte les instructions, de la dernière à la première.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
+  },
+  {
+    "id": "EX-B057-E-04",
+    "skill_id": "B057",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Programme : choisir un nombre ; ajouter 3 ; multiplier le résultat par 7.\n\nTimothée choisit 6 et écrit ses calculs : $6 + 3 = 9$, puis $6 \\times 7 = 42$.\n\nA-t-il bien suivi le programme ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La première instruction est juste : $6 + 3 = 9$.",
+      "La deuxième instruction part du résultat de la première, 9, et pas du nombre choisi.",
+      "Il fallait calculer $9 \\times 7 = 63$. Timothée a multiplié 6, le nombre choisi : $6 \\times 7 = 42$.",
+      "Timothée n'a **pas** bien suivi le programme : il obtient 42 au lieu de 63."
+    ],
+    "hint": "Regarde sur quel nombre Timothée fait sa multiplication.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
   },
   {
     "id": "EX-B057-M-01",
@@ -166,6 +277,74 @@
     ],
     "hint": "Essaie chaque nombre proposé avec le programme.",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
+  },
+  {
+    "id": "EX-B057-M-03",
+    "skill_id": "B057",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Programme : choisir un nombre ; ajouter 6 ; multiplier le résultat par 4.\n\nDaphné remplit son tableau : 2 donne 8 ; 5 donne 44 ; 9 donne 60. Quelle case est fausse ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "5 donne 44",
+        "misconception": "L'élève multiplie d'abord : $5 \\times 4 = 20$, puis $20 + 6 = 26$, et croit cette case fausse ; dans l'ordre, $5 + 6 = 11$, puis $11 + 11 + 11 + 11 = 44$."
+      },
+      {
+        "key": "b",
+        "text": "2 donne 8",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "9 donne 60",
+        "misconception": "L'élève multiplie d'abord : $9 \\times 4 = 36$, puis $36 + 6 = 42$ ; dans l'ordre, $9 + 6 = 15$, puis $15 + 15 + 15 + 15 = 60$."
+      },
+      {
+        "key": "d",
+        "text": "Aucune case n'est fausse",
+        "misconception": "L'élève ne vérifie qu'une case, ou multiplie le nombre choisi : $2 \\times 4 = 8$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Avec 2 : $2 + 6 = 8$, puis $8 \\times 4 = 32$. Daphné a écrit 8 : la case est fausse.",
+      "Avec 5 : $5 + 6 = 11$, puis $11 + 11 + 11 + 11 = 44$. La case est juste.",
+      "Avec 9 : $9 + 6 = 15$, puis $15 + 15 + 15 + 15 = 60$. La case est juste.",
+      "La case fausse est « 2 donne 8 » : Daphné a multiplié le nombre choisi, $2 \\times 4 = 8$, sans ajouter 6 d'abord."
+    ],
+    "hint": "Refais le programme pour chacun des trois nombres de départ.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
+  },
+  {
+    "id": "EX-B057-M-04",
+    "skill_id": "B057",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "À la récré, Elouan et Faustine jouent aux programmes. Tous deux choisissent 9.\n\nElouan : retirer 4 ; multiplier le résultat par 8.\n\nFaustine : multiplier par 6 ; ajouter 5.\n\nDe combien le nombre de Faustine dépasse-t-il celui d'Elouan ?",
+    "image": null,
+    "answer": {
+      "value": 19,
+      "accepted": [
+        "19"
+      ]
+    },
+    "solution_steps": [
+      "Programme d'Elouan : $9 - 4 = 5$, puis $5 \\times 8 = 40$.",
+      "Programme de Faustine : $9 \\times 6 = 54$, puis $54 + 5 = 59$.",
+      "On compare les deux résultats : $59 - 40 = 19$.",
+      "Le nombre de Faustine dépasse de **19** celui d'Elouan.",
+      "Erreur à éviter : dans le programme d'Elouan, multiplier 9 par 8. La multiplication part du résultat de la première instruction, 5."
+    ],
+    "hint": "Calcule le nombre de chaque enfant avec 9, puis compare les deux nombres.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, Algèbre : « Exécuter un programme de calcul »"
   }
