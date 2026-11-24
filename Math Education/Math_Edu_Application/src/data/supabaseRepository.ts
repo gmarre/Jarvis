@@ -60,6 +60,7 @@ import type {
   NoteProf,
   ObjectifPeriode,
   CompteRendu,
+  DevoirSujet,
   ReponseSeance,
   SeanceDirect,
 } from '@/types/domain'
@@ -355,7 +356,8 @@ async function chargerSession(userId: string): Promise<Session | null> {
       .eq('user_id', userId)
       .order('created_at', { ascending: false })
       .limit(100),
-    db.from('devoirs').select('*').eq('eleve_id', userId).order('echeance'),
+    // Les devoirs de competence seuls : un devoir d'entrainement (0049) se lit a part.
+    db.from('devoirs').select('*').eq('eleve_id', userId).not('skill_id', 'is', null).order('echeance'),
     db.from('objectifs_periode').select('*').eq('eleve_id', userId),
     db
       .from('controles_prevus')
@@ -1330,6 +1332,43 @@ export const supabaseRepository: DataRepository = {
   // La RLS fait le tri : le prof d'un suivi actif ecrit, l'eleve et son parent
   // lisent, la note reste au seul prof.
 
+  async getDevoirsSujetsEleve(eleveId) {
+    const db = requireSupabase()
+    const { data, error } = await db
+      .from('devoirs')
+      .select('id, prof_id, eleve_id, sujet_id, exercice, echeance, cree_le')
+      .eq('eleve_id', eleveId)
+      .not('sujet_id', 'is', null)
+      .order('echeance')
+    // Avant 0049, la colonne n'existe pas : aucun devoir d'entrainement.
+    if (error && ['42703', 'PGRST204'].includes(error.code ?? '')) return []
+    if (error) throw erreur('Lecture des devoirs d’entraînement', error)
+    return (data ?? []) as DevoirSujet[]
+  },
+
+  async donnerDevoirSujet(eleveId, sujetId, echeance) {
+    const db = requireSupabase()
+    const prof = await utilisateurConnecte(db)
+    // Redonner le meme sujet change l'echeance (index devoirs_sujet_unique, 0049).
+    const existant = await db
+      .from('devoirs')
+      .select('id')
+      .eq('prof_id', prof)
+      .eq('eleve_id', eleveId)
+      .eq('sujet_id', sujetId)
+      .is('exercice', null)
+      .maybeSingle()
+    if (existant.error && ['42703', 'PGRST204'].includes(existant.error.code ?? '')) {
+      throw new RepositoryError('Les devoirs d’entraînement ne sont pas encore ouverts sur le serveur.')
+    }
+    const requete = existant.data
+      ? db.from('devoirs').update({ echeance }).eq('id', (existant.data as { id: string }).id)
+      : db.from('devoirs').insert({ prof_id: prof, eleve_id: eleveId, sujet_id: sujetId, echeance })
+    const { data, error } = await requete.select('id, prof_id, eleve_id, sujet_id, exercice, echeance, cree_le').single()
+    if (error) throw erreurSuivi('Le devoir', error)
+    return data as DevoirSujet
+  },
+
   async getComptesRendus() {
     const db = requireSupabase()
     // La RLS (0049) ne rend que ce que l'utilisateur peut lire.
@@ -1357,7 +1396,7 @@ export const supabaseRepository: DataRepository = {
 
   async getDevoirsEleve(eleveId) {
     const db = requireSupabase()
-    const { data, error } = await db.from('devoirs').select('*').eq('eleve_id', eleveId).order('echeance')
+    const { data, error } = await db.from('devoirs').select('*').eq('eleve_id', eleveId).not('skill_id', 'is', null).order('echeance')
     if (error) throw erreur('Lecture des devoirs', error)
     return (data ?? []) as Devoir[]
   },

@@ -697,3 +697,16 @@ describe('compte rendu de cours (0049, R9 P3)', () => {
     expect(await mockRepository.getComptesRendus()).toEqual([relu])
   })
 })
+
+describe('devoirs d’entraînement (0049, R9 P4)', () => {
+  it('le professeur donne un sujet, le redonne (nouvelle échéance), le retire', async () => {
+    await mockRepository.signInWithPassword('marc.b@email.fr', 'demo')
+    const d = await mockRepository.donnerDevoirSujet('eleve-x', 'DB-5E-C', '2030-01-10')
+    expect(d).toMatchObject({ eleve_id: 'eleve-x', sujet_id: 'DB-5E-C', exercice: null, echeance: '2030-01-10' })
+    const redonne = await mockRepository.donnerDevoirSujet('eleve-x', 'DB-5E-C', '2030-01-20')
+    expect(redonne.id).toBe(d.id)
+    expect(await mockRepository.getDevoirsSujetsEleve('eleve-x')).toEqual([redonne])
+    await mockRepository.retirerDevoir(d.id)
+    expect(await mockRepository.getDevoirsSujetsEleve('eleve-x')).toEqual([])
+  })
+})

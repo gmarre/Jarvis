@@ -62,6 +62,7 @@ import type {
   ObjectifPeriode,
   ChampsCompteRendu,
   CompteRendu,
+  DevoirSujet,
 } from '@/types/domain'
 import type { SchoolLevel } from '@/types/content'
 
@@ -416,6 +417,10 @@ export interface DataRepository {
   /** Le prof d'un suivi actif donne (ou redonne, nouvelle echeance) une competence a travailler. */
   donnerDevoir(eleveId: string, skillId: string, echeance: string): Promise<Devoir>
   retirerDevoir(devoirId: string): Promise<void>
+  /** Devoirs d'entrainement d'un eleve (0049) : lus par lui, son parent, son professeur. Vide avant 0049. */
+  getDevoirsSujetsEleve(eleveId: string): Promise<DevoirSujet[]>
+  /** Le prof d'un suivi actif donne (ou redonne, nouvelle echeance) un sujet a faire. */
+  donnerDevoirSujet(eleveId: string, sujetId: string, echeance: string): Promise<DevoirSujet>
   getObjectifsEleve(eleveId: string): Promise<ObjectifPeriode[]>
   /** Remplace l'objectif en cours de ce prof pour cet eleve. */
   fixerObjectif(eleveId: string, texte: string, echeance: string): Promise<ObjectifPeriode>

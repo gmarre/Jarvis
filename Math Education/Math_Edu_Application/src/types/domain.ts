@@ -421,6 +421,22 @@ export interface ChampsCompteRendu {
   devoir: string | null
 }
 
+/**
+ * Devoir d'entrainement (migration 0049, R9 P4) : un sujet entier (devoir blanc,
+ * sujet d'examen) a faire avant une date, donne par le professeur d'un suivi
+ * actif. A part des devoirs de competence, qui pilotent le plan du jour.
+ */
+export interface DevoirSujet {
+  id: string
+  prof_id: string
+  eleve_id: string
+  sujet_id: string
+  exercice: string | null
+  /** « 2026-12-02 ». */
+  echeance: string
+  cree_le: string
+}
+
 /** Competence a travailler avant une date, donnee par le professeur d'un suivi actif (migration 0027). */
 export interface Devoir {
   id: string

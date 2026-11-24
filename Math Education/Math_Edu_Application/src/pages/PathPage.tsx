@@ -12,6 +12,7 @@ import { MaClasse } from '@/components/parcours/MaClasse'
 import { JaiUnControle } from '@/components/parcours/RevisionCiblee'
 import { DagPath, GraphHint } from '@/components/dag/DagPath'
 import { BilanMoisCard } from '@/components/suivi/BilanMoisCard'
+import { DevoirsEntrainement } from '@/components/suivi/DevoirsEntrainement'
 import { DevoirsEtObjectif } from '@/components/suivi/DevoirsEtObjectif'
 import { ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -142,6 +143,7 @@ export default function PathPage() {
                 estAcquise={(id) => isCleared(session.progress, id)}
                 pour="eleve"
               />
+              <DevoirsEntrainement eleveId={session.profile.id} pour="eleve" />
               <BilanMoisCard
                 titre="Mon mois"
                 tentatives={session.attempts}

@@ -5,6 +5,7 @@ import { repository, RepositoryError } from '@/data'
 import { Button } from '@/components/ui/Button'
 import { Card, CardTitle } from '@/components/ui/Card'
 import { Field, Select, TextInput } from '@/components/ui/Field'
+import { DevoirsEntrainementProf } from '@/components/suivi/DevoirsEntrainement'
 import { Notice } from '@/components/ui/Misc'
 import { isCleared, isExercisable, type ProgressMap } from '@/lib/dag'
 import { etatDevoir, jourLocal } from '@/lib/devoirs'
@@ -173,6 +174,8 @@ export function SuiviEleveCard({ eleveId, prenom, niveau, actif, progress }: Pro
           </div>
         )}
       </section>
+
+      <DevoirsEntrainementProf eleveId={eleveId} prenom={prenom} niveau={niveau ?? null} actif={actif} />
 
       <section className="mb-5 border-t border-divider pt-4">
         <p className="mb-2 text-[14px] font-semibold text-ink-soft">Objectif de la période</p>

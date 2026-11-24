@@ -66,6 +66,7 @@ import type {
   NoteProf,
   ObjectifPeriode,
   CompteRendu,
+  DevoirSujet,
   ReponseSeance,
   SeanceDirect,
 } from '@/types/domain'
@@ -191,6 +192,8 @@ function profileFromSignUp(input: SignUpInput): Profile {
 let devoirsMock: Devoir[] = []
 /** Comptes rendus de cours (0049), par creneau. */
 let comptesRendusMock: CompteRendu[] = []
+/** Devoirs d'entrainement (0049). */
+let devoirsSujetsMock: DevoirSujet[] = []
 let objectifsMock: ObjectifPeriode[] = []
 const notesMock = new Map<string, NoteProf>()
 
@@ -1178,6 +1181,21 @@ export const mockRepository: DataRepository = {
 
   // Devoirs, objectif, note : en demonstration, aucun eleve n'est suivi, ces
   // ecrans restent vides ; les ecritures sont gardees en memoire.
+  async getDevoirsSujetsEleve(eleveId) {
+    exigerSession()
+    return wait(devoirsSujetsMock.filter((d) => d.eleve_id === eleveId))
+  },
+
+  async donnerDevoirSujet(eleveId, sujetId, echeance) {
+    const session = exigerSession()
+    const avant = devoirsSujetsMock.find((d) => d.eleve_id === eleveId && d.sujet_id === sujetId && d.prof_id === session.profile.id)
+    const devoir: DevoirSujet = avant
+      ? { ...avant, echeance }
+      : { id: newId(), prof_id: session.profile.id, eleve_id: eleveId, sujet_id: sujetId, exercice: null, echeance, cree_le: new Date().toISOString() }
+    devoirsSujetsMock = [...devoirsSujetsMock.filter((d) => d.id !== devoir.id), devoir]
+    return wait(devoir)
+  },
+
   async getComptesRendus() {
     const session = exigerSession()
     // Comme la RLS : le prof de ses creneaux, l'eleve de ses cours (le parent, en
@@ -1222,6 +1240,7 @@ export const mockRepository: DataRepository = {
   async retirerDevoir(devoirId) {
     exigerSession()
     devoirsMock = devoirsMock.filter((d) => d.id !== devoirId)
+    devoirsSujetsMock = devoirsSujetsMock.filter((d) => d.id !== devoirId)
     await wait(undefined)
   },
 
@@ -1404,6 +1423,7 @@ export function resetMockRepository() {
   abonnes.clear()
   passagesSujetsMock = []
   comptesRendusMock = []
+  devoirsSujetsMock = []
   try {
     window.localStorage.removeItem(STORAGE_KEY)
   } catch {
