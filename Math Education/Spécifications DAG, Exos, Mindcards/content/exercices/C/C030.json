@@ -70,6 +70,87 @@
     "methode": "image"
   },
   {
+    "id": "EX-C030-D-03",
+    "skill_id": "C030",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quel point repère $1 + \\frac{4}{5}$ ?",
+    "image": "figures/EX-C030-D-03",
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Chaque unité est partagée en 5 intervalles égaux : un intervalle vaut $\\frac{1}{5}$.",
+      "$1 + \\frac{4}{5}$ : on va d'abord jusqu'à 1, puis on avance de 4 intervalles.",
+      "Après 1, le 4e intervalle mène au point S, juste avant 2.",
+      "La bonne réponse est **le point S**. P repère $\\frac{4}{5}$ (le 1 est oublié) et T repère $2 + \\frac{4}{5}$."
+    ],
+    "hint": "Où est le nombre 1 ? Que vaut un intervalle ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir placer une fraction sur une demi-droite graduée.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le point P",
+        "misconception": "L'élève oublie la partie entière : il place 4/5 au lieu de 1 + 4/5."
+      },
+      {
+        "key": "b",
+        "text": "Le point R",
+        "misconception": "L'élève compte les traits après 1, celui de 1 compris : il arrive un intervalle trop tôt, sur 1 + 3/5."
+      },
+      {
+        "key": "c",
+        "text": "Le point S",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Le point T",
+        "misconception": "L'élève colle le 1 et le 4 et lit 14 cinquièmes, c'est-à-dire 2 + 4/5."
+      }
+    ]
+  },
+  {
+    "id": "EX-C030-D-04",
+    "skill_id": "C030",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Chaque unité est partagée en 9 intervalles égaux.\n\nQuel nombre repère le point A ?",
+    "image": "figures/EX-C030-D-04",
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Chaque unité est partagée en 9 intervalles égaux : un intervalle vaut $\\frac{1}{9}$.",
+      "Le nombre entier juste avant le point A est 1 : la partie entière est 1.",
+      "De 1 jusqu'à A, on compte 7 intervalles : cela fait $\\frac{7}{9}$, une fraction inférieure à 1.",
+      "A repère $1 + \\frac{7}{9}$ : c'est la réponse a. Erreur à éviter : compter les traits après 1, celui de 1 compris ; on en trouve 8 et on répond $1 + \\frac{8}{9}$."
+    ],
+    "hint": "Pars du nombre entier juste avant A, puis compte les intervalles, pas les traits.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir repérer un point d'une demi-droite graduée par une fraction ou par la somme d'un nombre entier et d'une fraction.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$1 + \\frac{7}{9}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{7}{9}$",
+        "misconception": "L'élève compte les 7 intervalles après 1, mais oublie la partie entière : l'unité déjà parcourue entre 0 et 1."
+      },
+      {
+        "key": "c",
+        "text": "$1 + \\frac{8}{9}$",
+        "misconception": "L'élève compte les traits après 1, celui de 1 compris : il en trouve 8, un de trop. On compte les intervalles, pas les traits."
+      }
+    ]
+  },
+  {
     "id": "EX-C030-E-01",
     "skill_id": "C030",
     "level": "entrainement",
@@ -175,6 +256,49 @@
     "methode": "image"
   },
   {
+    "id": "EX-C030-E-04",
+    "skill_id": "C030",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Sur cette demi-droite, l'unité est partagée en huitièmes.\n\nQuel point repère $1 + \\frac{3}{4}$ ?",
+    "image": "figures/EX-C030-E-04",
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Un intervalle vaut $\\frac{1}{8}$. Un quart, ce sont 2 huitièmes : $\\frac{3}{4} = \\frac{6}{8}$.",
+      "Donc $1 + \\frac{3}{4} = 1 + \\frac{6}{8}$ : on va jusqu'à 1, puis on avance de 6 intervalles.",
+      "On arrive au point H, entre 1 et 2.",
+      "La bonne réponse est **le point H**. F repère $\\frac{7}{8}$ (7 intervalles d'un huitième, pas d'un quart), G repère $1 + \\frac{5}{8}$ et E repère $\\frac{6}{8}$, sans la partie entière."
+    ],
+    "hint": "Combien de huitièmes font un quart ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir placer une fraction ou la somme d'un nombre entier et d'une fraction inférieure à un sur une demi-droite graduée.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le point E",
+        "misconception": "L'élève oublie la partie entière : il place $\\frac{3}{4}$, c'est-à-dire $\\frac{6}{8}$."
+      },
+      {
+        "key": "b",
+        "text": "Le point F",
+        "misconception": "L'élève écrit bien $1 + \\frac{3}{4} = \\frac{7}{4}$, puis compte 7 intervalles depuis 0. Mais ici un intervalle vaut un huitième, pas un quart : il arrive sur $\\frac{7}{8}$."
+      },
+      {
+        "key": "c",
+        "text": "Le point G",
+        "misconception": "L'élève trouve bien 6 huitièmes, mais compte 6 traits après 1, celui de 1 compris : il s'arrête un intervalle trop tôt, sur $1 + \\frac{5}{8}$."
+      },
+      {
+        "key": "d",
+        "text": "Le point H",
+        "misconception": null
+      }
+    ]
+  },
+  {
     "id": "EX-C030-M-01",
     "skill_id": "C030",
     "level": "maitrise",
@@ -238,5 +362,81 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1 : savoir repérer un point d'une demi-droite graduée par une fraction.",
     "methode": "image"
+  },
+  {
+    "id": "EX-C030-M-03",
+    "skill_id": "C030",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Au cross de l'école, le parcours est gradué en kilomètres. Le stand d'eau est à $1 + \\frac{1}{6}$ km du départ, 0. L'arrivée est 1 km plus loin.\n\nQuel point marque l'arrivée ?",
+    "image": "figures/EX-C030-M-03",
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Chaque kilomètre est partagé en 6 intervalles égaux : un intervalle vaut $\\frac{1}{6}$ de km.",
+      "L'arrivée est 1 km entier après le stand : $1 + \\frac{1}{6} + 1 = 2 + \\frac{1}{6}$ km.",
+      "On va jusqu'à 2, puis on avance d'un intervalle : c'est le point S.",
+      "L'arrivée est **le point S**. Erreur à éviter : ajouter le kilomètre aux sixièmes, $1 + \\frac{2}{6}$ (point R) : 1 km, ce sont 6 sixièmes, pas 1."
+    ],
+    "hint": "Ajoute d'abord 1 km entier à la place du stand.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir repérer un point d'une demi-droite graduée par une fraction ou par la somme d'un nombre entier et d'une fraction.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le point P",
+        "misconception": "L'élève place le stand d'eau et oublie le kilomètre de plus."
+      },
+      {
+        "key": "b",
+        "text": "Le point R",
+        "misconception": "L'élève ajoute le kilomètre au numérateur : 1 + 2/6. Or 1 km vaut 6 sixièmes."
+      },
+      {
+        "key": "c",
+        "text": "Le point S",
+        "misconception": null
+      }
+    ]
+  },
+  {
+    "id": "EX-C030-M-04",
+    "skill_id": "C030",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Sur cette demi-droite, seuls 0 et $\\frac{5}{7}$ sont écrits.\n\nQuel point repère $\\frac{10}{7}$ ?",
+    "image": "figures/EX-C030-M-04",
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "De 0 à $\\frac{5}{7}$, on compte 5 intervalles égaux : chacun vaut $\\frac{1}{7}$.",
+      "$\\frac{10}{7}$, ce sont 10 intervalles d'un septième, comptés depuis 0.",
+      "7 intervalles mènent à 1, qui n'est pas écrit ; 3 de plus mènent au point R.",
+      "La bonne réponse est **le point R**. Erreur à éviter : compter les 10 intervalles à partir de $\\frac{5}{7}$, ce qui mène au point S."
+    ],
+    "hint": "Que vaut un intervalle ? D'où part-on pour compter ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : savoir repérer un point d'une demi-droite graduée par une fraction.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le point P",
+        "misconception": "L'élève compte les traits depuis 0, celui de 0 compris : il arrive un intervalle trop tôt, sur 9/7."
+      },
+      {
+        "key": "b",
+        "text": "Le point R",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Le point S",
+        "misconception": "L'élève compte les 10 intervalles à partir de 5/7, le nombre écrit, au lieu de partir de 0 : il arrive sur 15/7."
+      }
+    ]
   }
 ]
