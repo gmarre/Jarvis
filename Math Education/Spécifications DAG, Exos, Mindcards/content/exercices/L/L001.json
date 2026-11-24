@@ -71,6 +71,81 @@
     "methode": "image"
   },
   {
+    "id": "EX-L001-D-03",
+    "skill_id": "L001",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Toutes les faces d'un dé portent 5. On note le nombre obtenu.\n\nQuel changement rend ce lancer aléatoire ?",
+    "image": null,
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Une expérience est aléatoire quand on ne peut pas prévoir son résultat avant de la faire.",
+      "Avec ce dé, toutes les faces portent 5 : lancé plus haut, lancé deux fois, ou avec une face peinte en rouge, il montre toujours 5, et on note 5.",
+      "Si une face porte un autre nombre, on ne peut plus dire d'avance ce qu'on notera : le lancer devient aléatoire.",
+      "Il faut changer ce qu'on lit sur le dé, pas la façon de le lancer ni sa couleur : il faut écrire un autre nombre sur une face."
+    ],
+    "hint": "Avec chaque changement, cherche si l'on connaît le résultat avant le lancer.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Les probabilités : « Identifier des expériences aléatoires »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Lancer le dé plus haut.",
+        "misconception": "L'élève pense qu'un lancer plus fort laisse plus de place au hasard ; le dé montre toujours 5."
+      },
+      {
+        "key": "b",
+        "text": "Peindre une face en rouge.",
+        "misconception": "L'élève croit que changer l'aspect du dé suffit ; mais on note le nombre, et la face rouge porte encore 5."
+      },
+      {
+        "key": "c",
+        "text": "Lancer ce dé deux fois.",
+        "misconception": "L'élève pense que plusieurs lancers changent le résultat ; chaque lancer donne encore 5."
+      },
+      {
+        "key": "d",
+        "text": "Écrire 2 sur une des faces.",
+        "misconception": null
+      }
+    ]
+  },
+  {
+    "id": "EX-L001-D-04",
+    "skill_id": "L001",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Dans un sac, il y a 2 jetons rouges et 5 jetons bleus, tous de la même taille. Nell veut que rouge et bleu aient la même chance d'être tirés.\n\nCombien de jetons rouges doit-elle ajouter ?",
+    "image": null,
+    "answer": {
+      "value": 3,
+      "unit": "jetons",
+      "accepted": [
+        "3",
+        "3 jetons",
+        "3 jeton",
+        "trois",
+        "trois jetons",
+        "trois jeton",
+        "3 jetons rouges",
+        "trois jetons rouges"
+      ]
+    },
+    "solution_steps": [
+      "Les jetons ont la même taille : chaque jeton a la même chance d'être tiré.",
+      "Pour que rouge et bleu aient la même chance, il faut autant de jetons rouges que de jetons bleus : 5.",
+      "Il y a 2 jetons rouges. On compte ceux qu'il faut ajouter pour arriver à 5 : le 3e, le 4e, le 5e. Il faut **3 jetons rouges**.",
+      "Ajouter 5 jetons rouges donnerait 7 rouges pour 5 bleus : le rouge aurait alors plus de chance."
+    ],
+    "hint": "Combien de jetons rouges faut-il dans le sac pour qu'il y en ait autant que de bleus ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Les probabilités : « Reconnaître des situations d'équiprobabilité »"
+  },
+  {
     "id": "EX-L001-E-01",
     "skill_id": "L001",
     "level": "entrainement",
@@ -113,6 +188,70 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, Les probabilités : « Reconnaître des situations d'équiprobabilité »",
     "methode": "image"
+  },
+  {
+    "id": "EX-L001-E-03",
+    "skill_id": "L001",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "On lance un dé dont les faces portent les nombres de 1 à 6. On note si le nombre obtenu s'écrit avec un seul chiffre.\n\nVrai ou faux : cette expérience est aléatoire.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Une expérience est aléatoire quand on ne peut pas prévoir son résultat avant de la faire.",
+      "Le nombre lu sur le dé, on ne le connaît pas d'avance. Mais ici, on ne note pas ce nombre.",
+      "On note s'il s'écrit avec un seul chiffre : 1, 2, 3, 4, 5 et 6 s'écrivent tous avec un seul chiffre. On note toujours « oui ».",
+      "Le résultat noté est connu d'avance : cette expérience n'est pas aléatoire. L'affirmation est **fausse**, même si l'on lance un dé."
+    ],
+    "hint": "Avant de lancer, peux-tu dire ce que tu vas noter ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Les probabilités : « Identifier des expériences aléatoires »"
+  },
+  {
+    "id": "EX-L001-E-04",
+    "skill_id": "L001",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Une boîte contient 3 cartes « chat », 2 « chien » et 1 « lapin ».\n\nApolline change le mot d'une carte pour que le tirage n'ait plus que 2 issues. Quel changement convient ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Une issue est un mot que l'on peut lire sur la carte tirée. Pour l'instant, il y en a 3 : chat, chien et lapin.",
+      "Pour n'avoir plus que 2 issues, un mot doit disparaître de la boîte. En changeant une seule carte, seul « lapin » peut disparaître : il n'est écrit que sur une carte.",
+      "Il faut écrire à sa place un mot déjà présent : avec « chat » sur la carte « lapin », il reste 4 cartes « chat » et 2 cartes « chien », donc 2 issues. Réponse **c**.",
+      "Écrire « chien » sur la carte « lapin » marcherait aussi. Écrire « poule » remplace un mot par un autre : il reste 3 issues."
+    ],
+    "hint": "Pour chaque changement, fais la liste des mots qu'on pourrait lire sur la carte tirée.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Les probabilités : « Identifier toutes les issues possibles lors d'une expérience aléatoire simple »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Écrire « lapin » sur une carte « chien ».",
+        "misconception": "L'élève change une carte sans recompter les mots : il reste une carte « chien », et les issues sont encore chat, chien et lapin."
+      },
+      {
+        "key": "b",
+        "text": "Écrire « chien » sur une carte « chat ».",
+        "misconception": "L'élève oublie qu'il reste deux cartes « chat » : chat, chien et lapin peuvent encore sortir."
+      },
+      {
+        "key": "c",
+        "text": "Écrire « chat » sur la carte « lapin ».",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Écrire « poule » sur la carte « lapin ».",
+        "misconception": "L'élève fait disparaître le lapin mais ajoute un nouveau mot : les issues sont chat, chien et poule, encore 3."
+      }
+    ]
   },
   {
     "id": "EX-L001-M-01",
@@ -173,5 +312,78 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, Les probabilités : « Reconnaître des situations d'équiprobabilité »",
     "methode": "image"
+  },
+  {
+    "id": "EX-L001-M-03",
+    "skill_id": "L001",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Le sac d'Héloïse contient 6 billes rouges, 3 vertes et 3 jaunes, de même taille. Elle veut retirer des billes pour que les trois couleurs aient la même chance.\n\nQue doit-elle retirer ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Les billes ont la même taille : chaque couleur a d'autant plus de chance qu'elle a de billes.",
+      "Pour que les trois couleurs aient la même chance, il faut autant de billes de chaque couleur.",
+      "Il y a 3 vertes et 3 jaunes : il faut garder 3 rouges. On retire des rouges en comptant à rebours, 6, 5, 4, 3 : on en retire 3.",
+      "Héloïse doit retirer 3 billes rouges. Retirer une bille de chaque couleur laisserait plus de rouges que de vertes."
+    ],
+    "hint": "Quelle couleur a plus de billes que les autres ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Les probabilités : « Reconnaître des situations d'équiprobabilité »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "3 billes vertes",
+        "misconception": "L'élève retire des billes sans regarder la couleur qui en a le plus : il resterait 6 rouges et aucune verte."
+      },
+      {
+        "key": "b",
+        "text": "3 billes rouges",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "1 bille de chaque couleur",
+        "misconception": "L'élève croit qu'il faut traiter toutes les couleurs pareil : il resterait 5 rouges, 2 vertes et 2 jaunes."
+      },
+      {
+        "key": "d",
+        "text": "Rien : il y a trois couleurs",
+        "misconception": "L'élève croit que des issues peu nombreuses ont forcément la même chance ; les rouges sont plus nombreuses."
+      }
+    ]
+  },
+  {
+    "id": "EX-L001-M-04",
+    "skill_id": "L001",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Swann a un sac de billes toutes bleues. Elle en ajoute pour que la bille tirée au hasard puisse être de six couleurs.\n\nCombien de billes doit-elle ajouter, au moins ?",
+    "image": null,
+    "answer": {
+      "value": 5,
+      "unit": "billes",
+      "accepted": [
+        "5",
+        "5 billes",
+        "5 bille",
+        "cinq",
+        "cinq billes",
+        "cinq bille"
+      ]
+    },
+    "solution_steps": [
+      "Avec le sac de Swann, on sait d'avance que la bille tirée sera bleue : il n'y a qu'une issue.",
+      "Pour obtenir six issues, il faut le bleu et cinq autres couleurs : au moins une bille de chacune de ces cinq couleurs.",
+      "Par exemple une rouge, une verte, une jaune, une noire et une blanche : Swann doit ajouter **5 billes**, au moins.",
+      "Ajouter 6 billes compterait aussi le bleu, qui est déjà dans le sac."
+    ],
+    "hint": "Avant l'ajout, combien d'issues a le tirage ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Les probabilités : « Identifier toutes les issues possibles lors d'une expérience aléatoire simple »"
   }
 ]

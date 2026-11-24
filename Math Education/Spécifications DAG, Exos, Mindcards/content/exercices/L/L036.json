@@ -75,6 +75,91 @@
     "methode": "image"
   },
   {
+    "id": "EX-L036-D-03",
+    "skill_id": "L036",
+    "level": "decouverte",
+    "type": "ordre",
+    "statement": "Un sac contient 4 billes rouges et 1 bille verte. On tire une bille au hasard.\n\nRange ces évènements du moins probable au plus probable.",
+    "image": null,
+    "answer": {
+      "value": "b,c,a,d"
+    },
+    "solution_steps": [
+      "Il n'y a aucune bille jaune : tirer une jaune est impossible, c'est le moins probable.",
+      "Il y a 1 verte et 4 rouges : tirer la verte est peu probable, tirer une rouge est probable, car 4 > 1.",
+      "Toutes les billes sont rouges ou vertes : tirer une rouge ou une verte est certain, c'est le plus probable.",
+      "L'ordre est : une jaune, une verte, une rouge, une rouge ou une verte."
+    ],
+    "hint": "Pour chaque évènement, compte les billes qui le réalisent.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Les probabilités : « Comprendre et utiliser le vocabulaire approprié : « impossible », « possible », « certain », « probable », « peu probable », « une chance sur deux » »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Tirer une bille rouge",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Tirer une bille jaune",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Tirer une bille verte",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Tirer une bille rouge ou verte",
+        "misconception": null
+      }
+    ]
+  },
+  {
+    "id": "EX-L036-D-04",
+    "skill_id": "L036",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le sac de Corentin contient 3 billes rouges et 2 billes noires. Il veut que tirer une bille noire soit impossible.\n\nQue doit-il faire ?",
+    "image": null,
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Un évènement est impossible quand aucune bille du sac ne le réalise : il ne doit plus rester de bille noire.",
+      "Corentin doit donc retirer les 2 billes noires : le sac ne contient plus que les 3 billes rouges.",
+      "Avec 1 bille noire, ou avec des rouges en plus, tirer une noire reste possible, même si c'est peu probable. Réponse **d**."
+    ],
+    "hint": "Quand dit-on qu'un tirage est impossible ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Les probabilités : « Comprendre et utiliser le vocabulaire approprié : « impossible », « possible », « certain », « probable », « peu probable », « une chance sur deux » »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Retirer 1 bille noire.",
+        "misconception": "L'élève confond « impossible » et « peu probable » : avec une bille noire dans le sac, on peut encore la tirer."
+      },
+      {
+        "key": "b",
+        "text": "Ajouter 3 billes rouges.",
+        "misconception": "L'élève pense qu'avec beaucoup de rouges, la noire ne sort plus ; elle devient peu probable, mais reste possible."
+      },
+      {
+        "key": "c",
+        "text": "Retirer les 3 billes rouges.",
+        "misconception": "L'élève retire la mauvaise couleur : il ne resterait que des noires, et tirer une noire deviendrait certain."
+      },
+      {
+        "key": "d",
+        "text": "Retirer les 2 billes noires.",
+        "misconception": null
+      }
+    ]
+  },
+  {
     "id": "EX-L036-E-01",
     "skill_id": "L036",
     "level": "entrainement",
@@ -139,6 +224,91 @@
     "programme_ref": "Cycle 3, CM1, Les probabilités : « Comprendre et utiliser le vocabulaire approprié : « impossible », « possible », « certain », « probable », « peu probable », « une chance sur deux » »"
   },
   {
+    "id": "EX-L036-E-03",
+    "skill_id": "L036",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Un sac contient 4 billes rouges et 4 billes bleues. Aloïs retire une bille bleue et la garde.\n\nPour le joueur suivant, tirer une bille rouge est :",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Avant, il y avait autant de rouges que de bleues : tirer une rouge avait une chance sur deux.",
+      "Aloïs a retiré une bleue : il reste 4 rouges et 3 bleues.",
+      "Il y a plus de rouges que de bleues, car 4 > 3 : tirer une rouge est **probable**, sans être certain."
+    ],
+    "hint": "Combien de billes de chaque couleur reste-t-il dans le sac ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Les probabilités : « Comprendre et utiliser le vocabulaire approprié : « impossible », « possible », « certain », « probable », « peu probable », « une chance sur deux » »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "une chance sur deux",
+        "misconception": "L'élève ne tient pas compte de la bille retirée : il n'y a plus autant de bleues que de rouges."
+      },
+      {
+        "key": "b",
+        "text": "probable",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "certain",
+        "misconception": "L'élève pense qu'il ne reste que des rouges ; il reste encore 3 billes bleues."
+      },
+      {
+        "key": "d",
+        "text": "peu probable",
+        "misconception": "L'élève croit que retirer une bille rend tout tirage moins sûr ; c'est une bleue qui est partie."
+      }
+    ]
+  },
+  {
+    "id": "EX-L036-E-04",
+    "skill_id": "L036",
+    "level": "entrainement",
+    "type": "ordre",
+    "statement": "On lance un dé dont les faces portent les nombres de 1 à 6.\n\nRange ces évènements du moins probable au plus probable.",
+    "image": null,
+    "answer": {
+      "value": "b,d,a,c"
+    },
+    "solution_steps": [
+      "Obtenir 8 est impossible : aucune face ne porte 8.",
+      "Obtenir 5 est peu probable : une seule face le donne, et cinq ne le donnent pas.",
+      "Obtenir un nombre impair, c'est 1, 3 ou 5 : trois faces sur six, autant que les faces paires. C'est une chance sur deux.",
+      "Obtenir un nombre différent de 4 est probable : seule la face 4 ne le donne pas. L'ordre est : 8, 5, un impair, différent de 4."
+    ],
+    "hint": "Pour chaque évènement, compte les faces qui le réalisent et celles qui ne le réalisent pas.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Les probabilités : « Comparer des issues d'expériences aléatoires ou des évènements selon leur probabilité de réalisation »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Obtenir un nombre impair",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Obtenir 8",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Obtenir un nombre différent de 4",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Obtenir 5",
+        "misconception": null
+      }
+    ]
+  },
+  {
     "id": "EX-L036-M-01",
     "skill_id": "L036",
     "level": "maitrise",
@@ -201,5 +371,90 @@
     "estimated_duration_s": 50,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, Les probabilités : « Comparer des issues d'expériences aléatoires ou des évènements selon leur probabilité de réalisation »"
+  },
+  {
+    "id": "EX-L036-M-03",
+    "skill_id": "L036",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Ilyès a 8 cartes blanches. Il veut en colorier en rouge, puis tirer une carte au hasard, pour qu'obtenir une carte rouge soit probable, mais pas certain.\n\nCombien de cartes peut-il colorier en rouge ?",
+    "image": null,
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Probable : obtenir une carte rouge doit avoir plus d'une chance sur deux, donc il faut plus de cartes rouges que de cartes blanches.",
+      "Avec 5 rouges et 3 blanches, 6 et 2, ou 7 et 1, il y a plus de rouges que de blanches : c'est probable.",
+      "Avec 8 rouges, c'est certain ; avec 4 rouges et 4 blanches, c'est une chance sur deux ; avec 1, 2 ou 3 rouges, peu probable.",
+      "Ilyès peut colorier 5, 6 ou 7 cartes : réponse **a**."
+    ],
+    "hint": "Faut-il plus de cartes rouges que de cartes blanches, autant, ou moins ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Les probabilités : « Comparer des issues d'expériences aléatoires ou des évènements selon leur probabilité de réalisation »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "5, 6 ou 7",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "4, 5, 6 ou 7",
+        "misconception": "L'élève confond « probable » et « une chance sur deux » : avec 4 cartes rouges sur 8, il y a autant de rouges que de blanches."
+      },
+      {
+        "key": "c",
+        "text": "8",
+        "misconception": "L'élève oublie « pas certain » : avec 8 cartes rouges, obtenir une carte rouge est certain."
+      },
+      {
+        "key": "d",
+        "text": "1, 2 ou 3",
+        "misconception": "L'élève confond « possible » et « probable » : avec 1, 2 ou 3 cartes rouges, il reste plus de blanches, c'est peu probable."
+      }
+    ]
+  },
+  {
+    "id": "EX-L036-M-04",
+    "skill_id": "L036",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "À la récré, Naïa joue avec un sac de 1 bille verte et 6 billes jaunes : tirer une verte est peu probable. Elle ajoute dans le sac les 6 billes vertes de son frère.\n\nAprès cet ajout, tirer une bille verte est :",
+    "image": null,
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Les billes vertes : celle du sac, puis les 6 du frère. On compte : 2, 3, 4, 5, 6, 7. Il y a 7 vertes.",
+      "Les jaunes ne changent pas : 6.",
+      "Il y a plus de vertes que de jaunes, car 7 > 6 : tirer une verte est **probable**. Ce n'est pas certain, les jaunes sont toujours là."
+    ],
+    "hint": "Compte les billes vertes après l'ajout, puis compare-les aux jaunes.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Les probabilités : « Comparer des issues d'expériences aléatoires ou des évènements selon leur probabilité de réalisation »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "peu probable",
+        "misconception": "L'élève garde le jugement d'avant l'ajout, comme s'il n'y avait qu'une verte ; il y a maintenant 7 vertes pour 6 jaunes."
+      },
+      {
+        "key": "b",
+        "text": "certain",
+        "misconception": "L'élève pense qu'en ajoutant des vertes on est sûr d'en tirer une ; les 6 jaunes peuvent encore sortir."
+      },
+      {
+        "key": "c",
+        "text": "une chance sur deux",
+        "misconception": "L'élève ne compte que les 6 billes ajoutées, autant que les jaunes ; avec la verte du départ, il y a 7 vertes pour 6 jaunes."
+      },
+      {
+        "key": "d",
+        "text": "probable",
+        "misconception": null
+      }
+    ]
   }
 ]

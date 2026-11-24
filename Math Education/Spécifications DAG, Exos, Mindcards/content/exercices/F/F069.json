@@ -42,6 +42,79 @@
     "programme_ref": "Cycle 3, CM1, Algèbre : le signe = « peut être placé entre deux expressions qui sont égales »"
   },
   {
+    "id": "EX-F069-D-03",
+    "skill_id": "F069",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Soline et Ruben ont 22 billes à eux deux. Soline en a 12 de plus que Ruben.\n\nCombien de billes Ruben a-t-il ?",
+    "image": null,
+    "answer": {
+      "value": 5,
+      "unit": "billes",
+      "accepted": [
+        "5",
+        "5 billes",
+        "5 bille",
+        "cinq",
+        "cinq billes",
+        "cinq bille"
+      ]
+    },
+    "solution_steps": [
+      "On imagine deux barres : celle de Ruben, et celle de Soline, aussi longue plus un morceau de 12 billes.",
+      "Sans les 12 billes de plus de Soline, il reste $22 - 12 = 10$ billes, partagées en deux parts égales.",
+      "Une part : $10 \\div 2 = 5$, car $2 \\times 5 = 10$. Ruben a **5 billes**, et Soline $5 + 12 = 17$.",
+      "Vérification : $5 + 17 = 22$ et $17 - 5 = 12$. Partager 22 en deux tout de suite donnerait 11 : on oublierait que Soline en a 12 de plus."
+    ],
+    "hint": "Enlève d'abord les billes que Soline a en plus. Que reste-t-il à partager en deux ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Résoudre des problèmes algébriques »"
+  },
+  {
+    "id": "EX-F069-D-04",
+    "skill_id": "F069",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Pour compléter … − 17 = 4 × 7, Oscar écrit 11 dans le trou.\n\nQuelle erreur a-t-il faite ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Côté droit : $4 \\times 7 = 28$. Le côté gauche doit valoir 28 lui aussi.",
+      "On cherche le nombre auquel on retire 17 pour obtenir 28 : on défait la soustraction en ajoutant, $28 + 17 = 45$.",
+      "Oscar a fait $28 - 17 = 11$ : il a retiré 17 au lieu de l'ajouter. Il a refait l'opération de l'égalité au lieu de la défaire.",
+      "Vérification : $45 - 17 = 28$ et $4 \\times 7 = 28$. Le bon nombre est 45."
+    ],
+    "hint": "Calcule le côté droit, puis cherche quel calcul donne le nombre d'Oscar.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Trouver le nombre manquant dans une égalité à trous »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il a écrit le résultat de 4 × 7.",
+        "misconception": "L'élève pense qu'Oscar a lu = comme « ça donne » ; il aurait alors écrit 28, pas 11."
+      },
+      {
+        "key": "b",
+        "text": "Il a retiré 17 au lieu de l'ajouter.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Il s'est trompé dans la table de 4.",
+        "misconception": "L'élève ne refait pas le calcul d'Oscar : 4 × 7 = 28 est juste, et 11 vient de 28 − 17."
+      },
+      {
+        "key": "d",
+        "text": "Il n'a pas fait d'erreur.",
+        "misconception": "L'élève ne vérifie pas l'égalité : 11 − 17 ne peut pas valoir 28."
+      }
+    ]
+  },
+  {
     "id": "EX-F069-E-01",
     "skill_id": "F069",
     "level": "entrainement",
@@ -111,6 +184,79 @@
     "methode": "concret"
   },
   {
+    "id": "EX-F069-E-03",
+    "skill_id": "F069",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Pour compléter … × 7 = 90 − 27, Mélina calcule 63 ÷ 7. Quentin calcule 63 × 7.\n\nQui a raison ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Côté droit : $90 - 27 = 63$. Le côté gauche doit valoir 63 lui aussi : le nombre manquant, multiplié par 7, donne 63.",
+      "Pour défaire « multiplier par 7 », on divise par 7 : $63 \\div 7 = 9$, car $9 \\times 7 = 63$. Mélina a raison.",
+      "Quentin multiplie encore par 7 : il refait l'opération de l'égalité au lieu de la défaire, et trouve un nombre bien trop grand.",
+      "Vérification : $9 \\times 7 = 63$ et $90 - 27 = 63$. Réponse **c** : Mélina a raison."
+    ],
+    "hint": "Calcule le côté droit. Quel nombre, multiplié par 7, donne ce résultat ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Trouver le nombre manquant dans une égalité à trous »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Quentin",
+        "misconception": "L'élève refait la multiplication de l'égalité au lieu de la défaire : le nombre de Quentin, multiplié par 7, ne donnerait pas 63."
+      },
+      {
+        "key": "b",
+        "text": "Les deux",
+        "misconception": "L'élève pense que multiplier ou diviser par 7 revient au même ; un seul des deux calculs donne un nombre qui, fois 7, fait 63."
+      },
+      {
+        "key": "c",
+        "text": "Mélina",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Aucun des deux : il faut écrire 63.",
+        "misconception": "L'élève lit = comme « ça donne » et écrit dans le trou la valeur du côté droit ; or 63 × 7 ne vaut pas 63."
+      }
+    ]
+  },
+  {
+    "id": "EX-F069-E-04",
+    "skill_id": "F069",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Au jeu de fléchettes de la récréation, Félix et Margaux ont 19 points à eux deux. Félix a 5 points de moins que Margaux.\n\nCombien de points Margaux a-t-elle ?",
+    "image": null,
+    "answer": {
+      "value": 12,
+      "unit": "points",
+      "accepted": [
+        "12",
+        "12 points",
+        "12 point",
+        "douze",
+        "douze points",
+        "douze point"
+      ]
+    },
+    "solution_steps": [
+      "Margaux a les points de Félix, plus 5. On retire ces 5 points : $19 - 5 = 14$.",
+      "Il reste deux parts égales, celle de Félix et la même pour Margaux : $14 \\div 2 = 7$, car $2 \\times 7 = 14$. Félix a 7 points.",
+      "Margaux a 5 points de plus : $7 + 5 = 12$. Margaux a **12 points**.",
+      "Vérification : $7 + 12 = 19$ et $12 - 7 = 5$. Répondre 7, ce serait donner les points de Félix."
+    ],
+    "hint": "Si Margaux n'avait pas ses points en plus, que resterait-il à partager en deux ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Résoudre des problèmes algébriques »"
+  },
+  {
     "id": "EX-F069-M-01",
     "skill_id": "F069",
     "level": "maitrise",
@@ -178,5 +324,56 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, Algèbre : « Trouver le nombre manquant dans une égalité à trous »"
+  },
+  {
+    "id": "EX-F069-M-03",
+    "skill_id": "F069",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Célia calcule 8 × 3 + 5. Elle écrit sur une seule ligne :\n\n8 × 3 = 24 + 5 = 29\n\nSon résultat est juste.\n\nVrai ou faux : chaque signe = de sa ligne relie deux écritures qui valent le même nombre.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le premier signe = relie 8 × 3 et 24 + 5.",
+      "À gauche : $8 \\times 3 = 24$. À droite : $24 + 5 = 29$. Les deux côtés ne valent pas le même nombre.",
+      "La ligne dit donc que 24 vaut 29 : c'est **faux**, même si le résultat final, 29, est juste.",
+      "Il faut écrire deux égalités : $8 \\times 3 = 24$, puis $24 + 5 = 29$. Lire = comme « ça donne » fait croire que la ligne est juste."
+    ],
+    "hint": "Pour le premier signe =, calcule ce qui est à sa gauche et ce qui est à sa droite.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : le signe = « peut être placé entre deux expressions qui sont égales »"
+  },
+  {
+    "id": "EX-F069-M-04",
+    "skill_id": "F069",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pauline et son frère ont 18 autocollants à eux deux. Si Pauline donnait 4 autocollants à son frère, ils en auraient autant l'un que l'autre.\n\nQuel est le nombre d'autocollants de Pauline ?",
+    "image": null,
+    "answer": {
+      "value": 13,
+      "unit": "autocollants",
+      "accepted": [
+        "13",
+        "13 autocollants",
+        "13 autocollant",
+        "treize",
+        "treize autocollants",
+        "treize autocollant"
+      ]
+    },
+    "solution_steps": [
+      "Quand Pauline donne des autocollants à son frère, le total ne change pas : il reste 18 autocollants.",
+      "Après le don, ils en auraient autant : chacun aurait $18 \\div 2 = 9$ autocollants.",
+      "Pauline en aurait 9 après en avoir donné 4 : avant, elle en a $9 + 4 = 13$. Pauline a **13 autocollants**, son frère $18 - 13 = 5$.",
+      "Vérification : $13 - 4 = 9$ et $5 + 4 = 9$. Répondre 9, c'est oublier que Pauline n'a pas encore donné ses autocollants."
+    ],
+    "hint": "Après le don, combien d'autocollants chacun aurait-il ?",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Résoudre des problèmes algébriques »"
   }
 ]

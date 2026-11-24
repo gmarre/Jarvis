@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 3907,
+    "total_exercises": 3943,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -58353,6 +58353,79 @@
       "programme_ref": "Cycle 3, CM1, Algèbre : le signe = « peut être placé entre deux expressions qui sont égales »"
     },
     {
+      "id": "EX-F069-D-03",
+      "skill_id": "F069",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Soline et Ruben ont 22 billes à eux deux. Soline en a 12 de plus que Ruben.\n\nCombien de billes Ruben a-t-il ?",
+      "image": null,
+      "answer": {
+        "value": 5,
+        "unit": "billes",
+        "accepted": [
+          "5",
+          "5 billes",
+          "5 bille",
+          "cinq",
+          "cinq billes",
+          "cinq bille"
+        ]
+      },
+      "solution_steps": [
+        "On imagine deux barres : celle de Ruben, et celle de Soline, aussi longue plus un morceau de 12 billes.",
+        "Sans les 12 billes de plus de Soline, il reste $22 - 12 = 10$ billes, partagées en deux parts égales.",
+        "Une part : $10 \\div 2 = 5$, car $2 \\times 5 = 10$. Ruben a **5 billes**, et Soline $5 + 12 = 17$.",
+        "Vérification : $5 + 17 = 22$ et $17 - 5 = 12$. Partager 22 en deux tout de suite donnerait 11 : on oublierait que Soline en a 12 de plus."
+      ],
+      "hint": "Enlève d'abord les billes que Soline a en plus. Que reste-t-il à partager en deux ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Résoudre des problèmes algébriques »"
+    },
+    {
+      "id": "EX-F069-D-04",
+      "skill_id": "F069",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Pour compléter … − 17 = 4 × 7, Oscar écrit 11 dans le trou.\n\nQuelle erreur a-t-il faite ?",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Côté droit : $4 \\times 7 = 28$. Le côté gauche doit valoir 28 lui aussi.",
+        "On cherche le nombre auquel on retire 17 pour obtenir 28 : on défait la soustraction en ajoutant, $28 + 17 = 45$.",
+        "Oscar a fait $28 - 17 = 11$ : il a retiré 17 au lieu de l'ajouter. Il a refait l'opération de l'égalité au lieu de la défaire.",
+        "Vérification : $45 - 17 = 28$ et $4 \\times 7 = 28$. Le bon nombre est 45."
+      ],
+      "hint": "Calcule le côté droit, puis cherche quel calcul donne le nombre d'Oscar.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Trouver le nombre manquant dans une égalité à trous »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il a écrit le résultat de 4 × 7.",
+          "misconception": "L'élève pense qu'Oscar a lu = comme « ça donne » ; il aurait alors écrit 28, pas 11."
+        },
+        {
+          "key": "b",
+          "text": "Il a retiré 17 au lieu de l'ajouter.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Il s'est trompé dans la table de 4.",
+          "misconception": "L'élève ne refait pas le calcul d'Oscar : 4 × 7 = 28 est juste, et 11 vient de 28 − 17."
+        },
+        {
+          "key": "d",
+          "text": "Il n'a pas fait d'erreur.",
+          "misconception": "L'élève ne vérifie pas l'égalité : 11 − 17 ne peut pas valoir 28."
+        }
+      ]
+    },
+    {
       "id": "EX-F069-E-01",
       "skill_id": "F069",
       "level": "entrainement",
@@ -58420,6 +58493,79 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Algèbre : « Résoudre des problèmes algébriques »",
       "methode": "concret"
+    },
+    {
+      "id": "EX-F069-E-03",
+      "skill_id": "F069",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Pour compléter … × 7 = 90 − 27, Mélina calcule 63 ÷ 7. Quentin calcule 63 × 7.\n\nQui a raison ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Côté droit : $90 - 27 = 63$. Le côté gauche doit valoir 63 lui aussi : le nombre manquant, multiplié par 7, donne 63.",
+        "Pour défaire « multiplier par 7 », on divise par 7 : $63 \\div 7 = 9$, car $9 \\times 7 = 63$. Mélina a raison.",
+        "Quentin multiplie encore par 7 : il refait l'opération de l'égalité au lieu de la défaire, et trouve un nombre bien trop grand.",
+        "Vérification : $9 \\times 7 = 63$ et $90 - 27 = 63$. Réponse **c** : Mélina a raison."
+      ],
+      "hint": "Calcule le côté droit. Quel nombre, multiplié par 7, donne ce résultat ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Trouver le nombre manquant dans une égalité à trous »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Quentin",
+          "misconception": "L'élève refait la multiplication de l'égalité au lieu de la défaire : le nombre de Quentin, multiplié par 7, ne donnerait pas 63."
+        },
+        {
+          "key": "b",
+          "text": "Les deux",
+          "misconception": "L'élève pense que multiplier ou diviser par 7 revient au même ; un seul des deux calculs donne un nombre qui, fois 7, fait 63."
+        },
+        {
+          "key": "c",
+          "text": "Mélina",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Aucun des deux : il faut écrire 63.",
+          "misconception": "L'élève lit = comme « ça donne » et écrit dans le trou la valeur du côté droit ; or 63 × 7 ne vaut pas 63."
+        }
+      ]
+    },
+    {
+      "id": "EX-F069-E-04",
+      "skill_id": "F069",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Au jeu de fléchettes de la récréation, Félix et Margaux ont 19 points à eux deux. Félix a 5 points de moins que Margaux.\n\nCombien de points Margaux a-t-elle ?",
+      "image": null,
+      "answer": {
+        "value": 12,
+        "unit": "points",
+        "accepted": [
+          "12",
+          "12 points",
+          "12 point",
+          "douze",
+          "douze points",
+          "douze point"
+        ]
+      },
+      "solution_steps": [
+        "Margaux a les points de Félix, plus 5. On retire ces 5 points : $19 - 5 = 14$.",
+        "Il reste deux parts égales, celle de Félix et la même pour Margaux : $14 \\div 2 = 7$, car $2 \\times 7 = 14$. Félix a 7 points.",
+        "Margaux a 5 points de plus : $7 + 5 = 12$. Margaux a **12 points**.",
+        "Vérification : $7 + 12 = 19$ et $12 - 7 = 5$. Répondre 7, ce serait donner les points de Félix."
+      ],
+      "hint": "Si Margaux n'avait pas ses points en plus, que resterait-il à partager en deux ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Résoudre des problèmes algébriques »"
     },
     {
       "id": "EX-F069-M-01",
@@ -58491,6 +58637,57 @@
       "programme_ref": "Cycle 3, CM1, Algèbre : « Trouver le nombre manquant dans une égalité à trous »"
     },
     {
+      "id": "EX-F069-M-03",
+      "skill_id": "F069",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Célia calcule 8 × 3 + 5. Elle écrit sur une seule ligne :\n\n8 × 3 = 24 + 5 = 29\n\nSon résultat est juste.\n\nVrai ou faux : chaque signe = de sa ligne relie deux écritures qui valent le même nombre.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Le premier signe = relie 8 × 3 et 24 + 5.",
+        "À gauche : $8 \\times 3 = 24$. À droite : $24 + 5 = 29$. Les deux côtés ne valent pas le même nombre.",
+        "La ligne dit donc que 24 vaut 29 : c'est **faux**, même si le résultat final, 29, est juste.",
+        "Il faut écrire deux égalités : $8 \\times 3 = 24$, puis $24 + 5 = 29$. Lire = comme « ça donne » fait croire que la ligne est juste."
+      ],
+      "hint": "Pour le premier signe =, calcule ce qui est à sa gauche et ce qui est à sa droite.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : le signe = « peut être placé entre deux expressions qui sont égales »"
+    },
+    {
+      "id": "EX-F069-M-04",
+      "skill_id": "F069",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pauline et son frère ont 18 autocollants à eux deux. Si Pauline donnait 4 autocollants à son frère, ils en auraient autant l'un que l'autre.\n\nQuel est le nombre d'autocollants de Pauline ?",
+      "image": null,
+      "answer": {
+        "value": 13,
+        "unit": "autocollants",
+        "accepted": [
+          "13",
+          "13 autocollants",
+          "13 autocollant",
+          "treize",
+          "treize autocollants",
+          "treize autocollant"
+        ]
+      },
+      "solution_steps": [
+        "Quand Pauline donne des autocollants à son frère, le total ne change pas : il reste 18 autocollants.",
+        "Après le don, ils en auraient autant : chacun aurait $18 \\div 2 = 9$ autocollants.",
+        "Pauline en aurait 9 après en avoir donné 4 : avant, elle en a $9 + 4 = 13$. Pauline a **13 autocollants**, son frère $18 - 13 = 5$.",
+        "Vérification : $13 - 4 = 9$ et $5 + 4 = 9$. Répondre 9, c'est oublier que Pauline n'a pas encore donné ses autocollants."
+      ],
+      "hint": "Après le don, combien d'autocollants chacun aurait-il ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Résoudre des problèmes algébriques »"
+    },
+    {
       "id": "EX-F070-D-01",
       "skill_id": "F070",
       "level": "decouverte",
@@ -58537,6 +58734,60 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier des régularités et poursuivre une suite de motifs évolutive »",
       "methode": "image"
+    },
+    {
+      "id": "EX-F070-D-03",
+      "skill_id": "F070",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Un nombre manque dans cette suite :\n\n14 ; 23 ; … ; 41 ; 50\n\nQuel est le nombre qui manque ?",
+      "image": null,
+      "answer": {
+        "value": 32,
+        "accepted": [
+          "32",
+          "trente-deux"
+        ]
+      },
+      "solution_steps": [
+        "On regarde les passages connus : $14 + 9 = 23$ et $41 + 9 = 50$. La règle est « on ajoute 9 ».",
+        "Le nombre qui manque vient après 23 : $23 + 9 = 32$.",
+        "On vérifie avec le nombre suivant : $32 + 9 = 41$. Le nombre qui manque est **32**."
+      ],
+      "hint": "Regarde le passage du premier nombre au deuxième, puis celui de l'avant-dernier au dernier.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »"
+    },
+    {
+      "id": "EX-F070-D-04",
+      "skill_id": "F070",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Une tour de carreaux grandit d'une étape à la suivante. La figure montre ses trois premières étapes.\n\nCombien de carreaux s'ajoutent d'une étape à la suivante ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 204 294\" width=\"204\" height=\"294\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Quadrillage : trois tours de carreaux coloriés, numérotées 1, 2 et 3</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><rect x=\"14\" y=\"190\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"14\" y=\"212\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"190\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"36\" y=\"212\" width=\"22\" height=\"22\" fill=\"#93c5fd\"/><rect x=\"80\" y=\"102\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"80\" y=\"124\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"80\" y=\"146\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"80\" y=\"168\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"80\" y=\"190\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"80\" y=\"212\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"102\" y=\"102\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"102\" y=\"124\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"102\" y=\"146\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"102\" y=\"168\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"102\" y=\"190\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"102\" y=\"212\" width=\"22\" height=\"22\" fill=\"#fde68a\"/><rect x=\"146\" y=\"14\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"146\" y=\"36\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"146\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"146\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"146\" y=\"102\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"146\" y=\"124\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"146\" y=\"146\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"146\" y=\"168\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"146\" y=\"190\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"146\" y=\"212\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"168\" y=\"14\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"168\" y=\"36\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"168\" y=\"58\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"168\" y=\"80\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"168\" y=\"102\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"168\" y=\"124\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"168\" y=\"146\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"168\" y=\"168\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"168\" y=\"190\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><rect x=\"168\" y=\"212\" width=\"22\" height=\"22\" fill=\"#bbf7d0\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"14.0\" y2=\"256.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"14.0\" x2=\"36.0\" y2=\"256.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"256.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"14.0\" x2=\"80.0\" y2=\"256.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"14.0\" x2=\"102.0\" y2=\"256.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"124.0\" y1=\"14.0\" x2=\"124.0\" y2=\"256.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"14.0\" x2=\"146.0\" y2=\"256.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"14.0\" x2=\"168.0\" y2=\"256.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"14.0\" x2=\"190.0\" y2=\"256.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"14.0\" x2=\"190.0\" y2=\"14.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"36.0\" x2=\"190.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"58.0\" x2=\"190.0\" y2=\"58.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"80.0\" x2=\"190.0\" y2=\"80.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"102.0\" x2=\"190.0\" y2=\"102.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"124.0\" x2=\"190.0\" y2=\"124.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"146.0\" x2=\"190.0\" y2=\"146.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"168.0\" x2=\"190.0\" y2=\"168.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"190.0\" x2=\"190.0\" y2=\"190.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"212.0\" x2=\"190.0\" y2=\"212.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"234.0\" x2=\"190.0\" y2=\"234.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"256.0\" x2=\"190.0\" y2=\"256.0\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"25.0\" y=\"250.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">1</text><text x=\"91.0\" y=\"250.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">2</text><text x=\"157.0\" y=\"250.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">3</text><text x=\"102.0\" y=\"284.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">Sous chaque motif, son étape</text></svg>",
+      "answer": {
+        "value": 8,
+        "unit": "carreaux",
+        "accepted": [
+          "8",
+          "8 carreaux",
+          "8 carreau",
+          "huit",
+          "huit carreaux",
+          "huit carreau"
+        ]
+      },
+      "solution_steps": [
+        "On compte les carreaux : 4 à l'étape 1, 12 à l'étape 2, 20 à l'étape 3.",
+        "De l'étape 1 à l'étape 2 : $4 + 8 = 12$. De l'étape 2 à l'étape 3 : $12 + 8 = 20$.",
+        "À chaque étape, la tour gagne quatre rangées de 2 carreaux : on ajoute **8 carreaux**.",
+        "Compter les rangées seules donnerait 4 : chaque rangée a 2 carreaux."
+      ],
+      "hint": "Compte les carreaux de chaque étape, puis regarde de combien on passe d'une étape à la suivante.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier des régularités et poursuivre une suite de motifs évolutive »"
     },
     {
       "id": "EX-F070-E-01",
@@ -58601,6 +58852,74 @@
       "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »"
+    },
+    {
+      "id": "EX-F070-E-03",
+      "skill_id": "F070",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Cette suite continue avec la même règle :\n\n61 ; 52 ; 44 ; 37 ; 31 ; …\n\nQuel nombre viendra deux rangs après 31 ?",
+      "image": null,
+      "answer": {
+        "value": 22,
+        "accepted": [
+          "22",
+          "vingt-deux"
+        ]
+      },
+      "solution_steps": [
+        "Les passages : $61 - 9 = 52$ ; $52 - 8 = 44$ ; $44 - 7 = 37$ ; $37 - 6 = 31$.",
+        "On retire 9, puis 8, puis 7, puis 6 : ce qu'on retire diminue de 1 à chaque passage.",
+        "Juste après 31 : $31 - 5 = 26$. Deux rangs après 31 : $26 - 4 = 22$. Le nombre est **22**.",
+        "Retirer 6 à chaque fois donnerait 25, puis 19 : la règle doit marcher pour tous les passages."
+      ],
+      "hint": "Écris ce qu'on retire à chaque passage. Que remarques-tu ?",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »"
+    },
+    {
+      "id": "EX-F070-E-04",
+      "skill_id": "F070",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Un nombre manque au début de cette suite :\n\n… ; 47 ; 44 ; 50 ; 47 ; 53\n\nQuel est ce nombre ?",
+      "image": null,
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Les passages : $47 - 3 = 44$ ; $44 + 6 = 50$ ; $50 - 3 = 47$ ; $47 + 6 = 53$. On retire 3, puis on ajoute 6, et on recommence.",
+        "Le passage du nombre manquant à 47 vient juste avant un « retirer 3 » : c'est donc un « ajouter 6 ».",
+        "Le nombre manquant plus 6 donne 47 : pour reculer, on retire 6, $47 - 6 = 41$. Le nombre est **41**.",
+        "Vérification : $41 + 6 = 47$, puis $47 - 3 = 44$ : la règle marche pour tous les passages."
+      ],
+      "hint": "Écris ce qui se passe à chaque passage. Quel passage vient juste avant le premier ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "50",
+          "misconception": "L'élève recule avec le passage qui suit 47 : il défait « retirer 3 » en ajoutant 3, mais avant 47 vient un « ajouter 6 »."
+        },
+        {
+          "key": "b",
+          "text": "44",
+          "misconception": "L'élève recopie le nombre qui suit 47, comme si la suite se répétait à l'envers."
+        },
+        {
+          "key": "c",
+          "text": "53",
+          "misconception": "L'élève ajoute 6 au lieu de reculer : il poursuit la suite au lieu de remonter."
+        },
+        {
+          "key": "d",
+          "text": "41",
+          "misconception": null
+        }
+      ]
     },
     {
       "id": "EX-F070-M-01",
@@ -58668,6 +58987,61 @@
       ],
       "hint": "Écris ce qu'on ajoute à chaque passage. Que remarques-tu ?",
       "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »"
+    },
+    {
+      "id": "EX-F070-M-03",
+      "skill_id": "F070",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Esteban a écrit une suite qui suit une règle, mais il s'est trompé sur un seul nombre :\n\n20 ; 25 ; 23 ; 28 ; 27 ; 31 ; 29\n\nPar quel nombre faut-il remplacer le nombre faux ?",
+      "image": null,
+      "answer": {
+        "value": 26,
+        "accepted": [
+          "26",
+          "vingt-six"
+        ]
+      },
+      "solution_steps": [
+        "Les passages : $20 + 5 = 25$ ; $25 - 2 = 23$ ; $23 + 5 = 28$ ; de 28 à 27, on retire 1 ; de 27 à 31, on ajoute 4 ; $31 - 2 = 29$.",
+        "La règle est « on ajoute 5, puis on retire 2 » : seuls les deux passages autour de 27 ne la suivent pas.",
+        "Après 28 vient $28 - 2 = 26$, puis $26 + 5 = 31$ et $31 - 2 = 29$ : tout redevient juste. Il faut écrire **26** à la place de 27.",
+        "Croire que 31 est faux ne marche pas : après 27, il faudrait 32, puis 30, et non 29."
+      ],
+      "hint": "Écris ce qui se passe à chaque passage. Quels passages ne suivent pas les autres ?",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »"
+    },
+    {
+      "id": "EX-F070-M-04",
+      "skill_id": "F070",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Avant la classe de mer, Marin a déjà des coquillages. Chaque jour, il en ramasse le même nombre. Le 3e soir, il en a 32 ; le 4e soir, 39 ; le 5e soir, 46.\n\nCombien en a-t-il le 1er soir ?",
+      "image": null,
+      "answer": {
+        "value": 18,
+        "unit": "coquillages",
+        "accepted": [
+          "18",
+          "18 coquillages",
+          "18 coquillage",
+          "dix-huit",
+          "dix-huit coquillages",
+          "dix-huit coquillage"
+        ]
+      },
+      "solution_steps": [
+        "Chaque jour, il en ramasse autant : $32 + 7 = 39$ et $39 + 7 = 46$. Il ramasse 7 coquillages par jour.",
+        "Pour revenir d'un soir au soir d'avant, on retire 7. Le 2e soir : $32 - 7 = 25$.",
+        "Le 1er soir : $25 - 7 = 18$. Marin a **18 coquillages** le 1er soir.",
+        "Retirer 7 une seule fois donnerait le 2e soir. Répondre 7, c'est donner ce qu'il ramasse en un jour : il en avait déjà $18 - 7 = 11$ avant le 1er jour."
+      ],
+      "hint": "Combien de coquillages Marin ramasse-t-il en un jour ? Pour reculer d'un soir, que fait-on ?",
+      "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »"
     },
@@ -92769,6 +93143,66 @@
       "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
     },
     {
+      "id": "EX-K039-D-03",
+      "skill_id": "K039",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Chaque élève de la classe a lancé 5 fois un ballon vers un panier. Le diagramme donne le nombre d'élèves selon le nombre de paniers réussis.\n\nCombien d'élèves ont réussi moins de 2 paniers ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres du nombre d'élèves selon le nombre de paniers réussis, de 0 à 5</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"234.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"26.6\" y1=\"205.4\" x2=\"346.0\" y2=\"205.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"205.4\" x2=\"26.6\" y2=\"205.4\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"209.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"26.6\" y1=\"176.9\" x2=\"346.0\" y2=\"176.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"176.9\" x2=\"26.6\" y2=\"176.9\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"180.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"26.6\" y1=\"148.3\" x2=\"346.0\" y2=\"148.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"148.3\" x2=\"26.6\" y2=\"148.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"152.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"26.6\" y1=\"119.7\" x2=\"346.0\" y2=\"119.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"119.7\" x2=\"26.6\" y2=\"119.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"123.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"26.6\" y1=\"91.1\" x2=\"346.0\" y2=\"91.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"91.1\" x2=\"26.6\" y2=\"91.1\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"95.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"26.6\" y1=\"62.6\" x2=\"346.0\" y2=\"62.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"62.6\" x2=\"26.6\" y2=\"62.6\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"66.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"26.6\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"22.6\" y1=\"34.0\" x2=\"26.6\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"19.6\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">7</text><text x=\"53.3\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">0</text><rect x=\"37.3\" y=\"148.3\" width=\"31.9\" height=\"85.7\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"106.5\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">1</text><rect x=\"90.5\" y=\"91.1\" width=\"31.9\" height=\"142.9\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"159.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">2</text><rect x=\"143.7\" y=\"34.0\" width=\"31.9\" height=\"200.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"212.9\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">3</text><rect x=\"197.0\" y=\"62.6\" width=\"31.9\" height=\"171.4\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"266.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">4</text><rect x=\"250.2\" y=\"119.7\" width=\"31.9\" height=\"114.3\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"319.4\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">5</text><rect x=\"303.4\" y=\"176.9\" width=\"31.9\" height=\"57.1\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"26.6\" y1=\"28.0\" x2=\"26.6\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"22.6\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">nombre d'élèves</text><text x=\"346.0\" y=\"268.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">paniers réussis</text></svg>",
+      "answer": {
+        "value": 8,
+        "unit": "élèves",
+        "accepted": [
+          "8",
+          "8 élèves",
+          "8 élève",
+          "huit",
+          "huit élèves",
+          "huit élève"
+        ]
+      },
+      "solution_steps": [
+        "« Moins de 2 paniers », c'est 0 panier ou 1 panier : il faut deux barres.",
+        "On lit : 0 panier, 3 élèves ; 1 panier, 5 élèves.",
+        "$3 + 5 = 8$ : **8 élèves** ont réussi moins de 2 paniers.",
+        "La barre « 2 » ne compte pas : 2 paniers, ce n'est pas moins de 2."
+      ],
+      "hint": "« Moins de 2 » : quelles barres faut-il prendre ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+    },
+    {
+      "id": "EX-K039-D-04",
+      "skill_id": "K039",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "La classe a acheté des sachets de billes. Le tableau donne le nombre de sachets de chaque couleur. Chaque sachet contient 6 billes.\n\n$$\\begin{array}{|l|c|} \\hline \\text{couleur} & \\text{sachets} \\\\ \\hline \\text{rouge} & 7 \\\\ \\hline \\text{bleu} & 4 \\\\ \\hline \\text{vert} & 9 \\\\ \\hline \\end{array}$$\n\nCombien de billes rouges la classe a-t-elle ?",
+      "image": null,
+      "answer": {
+        "value": 42,
+        "unit": "billes",
+        "accepted": [
+          "42",
+          "42 billes",
+          "42 bille",
+          "quarante-deux",
+          "quarante-deux billes",
+          "quarante-deux bille",
+          "42 billes rouges"
+        ]
+      },
+      "solution_steps": [
+        "Dans le tableau, la ligne « rouge » donne 7 sachets.",
+        "Chaque sachet contient 6 billes : $7 \\times 6 = 42$.",
+        "La classe a **42 billes rouges**. Répondre 7, c'est donner le nombre de sachets, pas celui des billes."
+      ],
+      "hint": "Lis d'abord le nombre de sachets rouges. Combien de billes y a-t-il dans un sachet ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Résoudre des problèmes en une ou plusieurs étapes en utilisant les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+    },
+    {
       "id": "EX-K039-E-01",
       "skill_id": "K039",
       "level": "entrainement",
@@ -92814,6 +93248,63 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »",
       "methode": "image"
+    },
+    {
+      "id": "EX-K039-E-03",
+      "skill_id": "K039",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Quatre équipes ramassent du papier pour le recyclage. Le diagramme donne la masse ramassée par chaque équipe. Il faut 20 kg de papier pour remplir le bac de l'école.\n\nCombien de kilogrammes manque-t-il pour remplir le bac ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 266\" width=\"360\" height=\"266\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Diagramme en barres de la masse de papier ramassée par quatre équipes : Hiboux, Renards, Loups, Ours</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"39.9\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"234.0\" x2=\"39.9\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"238.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0</text><line x1=\"39.9\" y1=\"211.8\" x2=\"346.0\" y2=\"211.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"211.8\" x2=\"39.9\" y2=\"211.8\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"215.8\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">0,5</text><line x1=\"39.9\" y1=\"189.6\" x2=\"346.0\" y2=\"189.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"189.6\" x2=\"39.9\" y2=\"189.6\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"193.6\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"39.9\" y1=\"167.3\" x2=\"346.0\" y2=\"167.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"167.3\" x2=\"39.9\" y2=\"167.3\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"171.3\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">1,5</text><line x1=\"39.9\" y1=\"145.1\" x2=\"346.0\" y2=\"145.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"145.1\" x2=\"39.9\" y2=\"145.1\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"149.1\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"39.9\" y1=\"122.9\" x2=\"346.0\" y2=\"122.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"122.9\" x2=\"39.9\" y2=\"122.9\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"126.9\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">2,5</text><line x1=\"39.9\" y1=\"100.7\" x2=\"346.0\" y2=\"100.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"100.7\" x2=\"39.9\" y2=\"100.7\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"104.7\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"39.9\" y1=\"78.4\" x2=\"346.0\" y2=\"78.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"78.4\" x2=\"39.9\" y2=\"78.4\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"82.4\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">3,5</text><line x1=\"39.9\" y1=\"56.2\" x2=\"346.0\" y2=\"56.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"56.2\" x2=\"39.9\" y2=\"56.2\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"60.2\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"39.9\" y1=\"34.0\" x2=\"346.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"35.9\" y1=\"34.0\" x2=\"39.9\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"32.9\" y=\"38.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">4,5</text><text x=\"78.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Hiboux</text><rect x=\"55.2\" y=\"78.4\" width=\"45.9\" height=\"155.6\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"154.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Renards</text><rect x=\"131.8\" y=\"56.2\" width=\"45.9\" height=\"177.8\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"231.2\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Loups</text><rect x=\"208.3\" y=\"122.9\" width=\"45.9\" height=\"111.1\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"307.7\" y=\"251.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"#334155\">Ours</text><rect x=\"284.8\" y=\"34.0\" width=\"45.9\" height=\"200.0\" fill=\"#93c5fd\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"39.9\" y1=\"28.0\" x2=\"39.9\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"39.9\" y1=\"234.0\" x2=\"346.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"35.9\" y=\"14.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">masse (kg)</text></svg>",
+      "answer": {
+        "value": 5.5,
+        "unit": "kg",
+        "accepted": [
+          "5,5",
+          "5,5 kg",
+          "5,50 kg",
+          "5,50"
+        ]
+      },
+      "solution_steps": [
+        "On lit les barres, sur un axe gradué de 0,5 en 0,5 : Hiboux 3,5 kg ; Renards 4 kg ; Loups 2,5 kg ; Ours 4,5 kg.",
+        "Masse ramassée : $3{,}5 + 4 + 2{,}5 + 4{,}5 = 14{,}5$ kg.",
+        "Il manque $20 - 14{,}5 = 5{,}5$ kg : il manque **5,5 kg**.",
+        "Répondre 14,5 kg, c'est donner la masse ramassée, pas ce qui manque."
+      ],
+      "hint": "Calcule d'abord la masse ramassée par les quatre équipes.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Résoudre des problèmes en une ou plusieurs étapes en utilisant les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+    },
+    {
+      "id": "EX-K039-E-04",
+      "skill_id": "K039",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Le tableau donne le matériel de deux classes. Les CM1 rangent leurs crayons par pots de 8.\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{CM1} & \\text{CM2} \\\\ \\hline \\text{crayons} & 56 & 72 \\\\ \\hline \\text{feutres} & 45 & 48 \\\\ \\hline \\text{craies} & 38 & 36 \\\\ \\hline \\end{array}$$\n\nQuel est le nombre de pots remplis ?",
+      "image": null,
+      "answer": {
+        "value": 7,
+        "unit": "pots",
+        "accepted": [
+          "7",
+          "7 pots",
+          "7 pot",
+          "sept",
+          "sept pots",
+          "sept pot"
+        ]
+      },
+      "solution_steps": [
+        "On croise la ligne « crayons » et la colonne « CM1 » : les CM1 ont 56 crayons.",
+        "On cherche combien de fois 8 crayons il y a dans 56 : $8 \\times 7 = 56$, donc $56 \\div 8 = 7$.",
+        "Les CM1 remplissent **7 pots**. Prendre la colonne des CM2 (72 crayons) ou une autre ligne, ce serait lire une autre case."
+      ],
+      "hint": "Cherche la case des crayons des CM1, puis combien de fois elle contient 8.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Résoudre des problèmes en une ou plusieurs étapes en utilisant les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
     },
     {
       "id": "EX-K039-M-01",
@@ -92870,6 +93361,79 @@
       "methode": "image"
     },
     {
+      "id": "EX-K039-M-03",
+      "skill_id": "K039",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Le tableau donne les temps de quatre élèves au 50 m, en secondes, en septembre et en juin.\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{septembre} & \\text{juin} \\\\ \\hline \\text{Lilou} & 9{,}8 & 9{,}15 \\\\ \\hline \\text{Ewen} & 8{,}6 & 8{,}4 \\\\ \\hline \\text{Alba} & 8{,}6 & 9{,}5 \\\\ \\hline \\text{Joan} & 9{,}6 & 8{,}8 \\\\ \\hline \\end{array}$$\n\nQui a le plus amélioré son temps ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "À la course, s'améliorer, c'est mettre moins de temps : le temps de juin doit être plus petit que celui de septembre.",
+        "Alba : $9{,}5 > 8{,}6$, elle a ralenti. Les trois autres ont mis moins de temps en juin.",
+        "Ce qu'ils ont gagné : Lilou $9{,}80 - 9{,}15 = 0{,}65$ s ; Ewen $8{,}6 - 8{,}4 = 0{,}2$ s ; Joan $9{,}6 - 8{,}8 = 0{,}8$ s.",
+        "Le plus grand gain est 0,8 s : c'est Joan qui a le plus amélioré son temps. Alba a le plus grand écart, 0,9 s, mais dans le mauvais sens."
+      ],
+      "hint": "Pour chaque élève, le temps de juin est-il plus petit ? De combien ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Alba",
+          "misconception": "L'élève prend le plus grand écart sans regarder le sens : Alba a mis 0,9 s de plus, elle a ralenti."
+        },
+        {
+          "key": "b",
+          "text": "Ewen",
+          "misconception": "L'élève choisit le plus rapide en juin : Ewen n'a gagné que 0,2 s."
+        },
+        {
+          "key": "c",
+          "text": "Joan",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Lilou",
+          "misconception": "L'élève pense que la plus lente de septembre a forcément le plus progressé : Lilou a gagné 0,65 s, moins que 0,8 s."
+        }
+      ]
+    },
+    {
+      "id": "EX-K039-M-04",
+      "skill_id": "K039",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Pour le goûter de la classe, chaque groupe apporte des paquets de biscuits. Le tableau donne le nombre de paquets. Un paquet de sablés contient 12 sablés.\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{sablés} & \\text{galettes} \\\\ \\hline \\text{Lions} & 2 & 4 \\\\ \\hline \\text{Tigres} & 4 & 2 \\\\ \\hline \\text{Ours} & 1 & 6 \\\\ \\hline \\end{array}$$\n\nCombien de sablés la classe aura-t-elle ?",
+      "image": null,
+      "answer": {
+        "value": 84,
+        "unit": "sablés",
+        "accepted": [
+          "84",
+          "84 sablés",
+          "84 sablé",
+          "quatre-vingt-quatre",
+          "quatre-vingt-quatre sablés",
+          "quatre-vingt-quatre sablé"
+        ]
+      },
+      "solution_steps": [
+        "Seule la colonne « sablés » compte : 2 paquets, 4 paquets et 1 paquet.",
+        "Nombre de paquets de sablés : $2 + 4 + 1 = 7$.",
+        "Chaque paquet contient 12 sablés : $7 \\times 12 = 84$. La classe aura **84 sablés**.",
+        "Compter aussi les galettes donnerait 19 paquets : la question ne porte que sur les sablés."
+      ],
+      "hint": "Combien de paquets de sablés en tout ? Combien de sablés dans un paquet ?",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Résoudre des problèmes en une ou plusieurs étapes en utilisant les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+    },
+    {
       "id": "EX-K040-D-01",
       "skill_id": "K040",
       "level": "decouverte",
@@ -92912,6 +93476,64 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »",
       "methode": "image"
+    },
+    {
+      "id": "EX-K040-D-03",
+      "skill_id": "K040",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "La courbe donne le nombre d'enfants sur la patinoire au cours d'un après-midi.\n\nCombien d'enfants y a-t-il eu au plus sur la patinoire ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 328\" width=\"328\" height=\"328\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Courbe du nombre d'enfants sur une patinoire au cours d'un après-midi, heure en abscisse</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"294.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"294.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"294.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"294.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"294.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"294.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"294.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"294.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"268.0\" y1=\"294.0\" x2=\"268.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"294.0\" y1=\"294.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"294.0\" x2=\"294.0\" y2=\"294.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"294.0\" y2=\"268.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"294.0\" y2=\"242.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"294.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"294.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"294.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"294.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"294.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"294.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"294.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"294.0\" x2=\"307.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M313.0,294.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"307.0\" x2=\"34.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"290.0\" x2=\"34.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"290.0\" x2=\"60.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"60.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"86.0\" y1=\"290.0\" x2=\"86.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"86.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"112.0\" y1=\"290.0\" x2=\"112.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"112.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"138.0\" y1=\"290.0\" x2=\"138.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"138.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">8</text><line x1=\"164.0\" y1=\"290.0\" x2=\"164.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"164.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">10</text><line x1=\"190.0\" y1=\"290.0\" x2=\"190.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"190.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">12</text><line x1=\"216.0\" y1=\"290.0\" x2=\"216.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"216.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">14</text><line x1=\"242.0\" y1=\"290.0\" x2=\"242.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"242.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">16</text><line x1=\"268.0\" y1=\"290.0\" x2=\"268.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"268.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">18</text><line x1=\"294.0\" y1=\"290.0\" x2=\"294.0\" y2=\"298.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"294.0\" y=\"311.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">20</text><line x1=\"30.0\" y1=\"294.0\" x2=\"38.0\" y2=\"294.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"268.0\" x2=\"38.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"272.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"30.0\" y1=\"242.0\" x2=\"38.0\" y2=\"242.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"246.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"30.0\" y1=\"216.0\" x2=\"38.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"220.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">15</text><line x1=\"30.0\" y1=\"190.0\" x2=\"38.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"194.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">20</text><line x1=\"30.0\" y1=\"164.0\" x2=\"38.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"168.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">25</text><line x1=\"30.0\" y1=\"138.0\" x2=\"38.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"142.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">30</text><line x1=\"30.0\" y1=\"112.0\" x2=\"38.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"116.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">35</text><line x1=\"30.0\" y1=\"86.0\" x2=\"38.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"90.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">40</text><line x1=\"30.0\" y1=\"60.0\" x2=\"38.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"64.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">45</text><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">50</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"313.0\" y=\"325.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">heure (h)</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"19.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">nombre d'enfants</text><path d=\"M190.0,242.0 L203.0,164.0 L216.0,112.0 L229.0,60.0 L242.0,86.0 L255.0,138.0 L268.0,190.0 L281.0,242.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"186.0\" y1=\"238.0\" x2=\"194.0\" y2=\"246.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"186.0\" y1=\"246.0\" x2=\"194.0\" y2=\"238.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"199.0\" y1=\"160.0\" x2=\"207.0\" y2=\"168.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"199.0\" y1=\"168.0\" x2=\"207.0\" y2=\"160.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"212.0\" y1=\"108.0\" x2=\"220.0\" y2=\"116.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"212.0\" y1=\"116.0\" x2=\"220.0\" y2=\"108.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"225.0\" y1=\"56.0\" x2=\"233.0\" y2=\"64.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"225.0\" y1=\"64.0\" x2=\"233.0\" y2=\"56.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"238.0\" y1=\"82.0\" x2=\"246.0\" y2=\"90.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"238.0\" y1=\"90.0\" x2=\"246.0\" y2=\"82.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"251.0\" y1=\"134.0\" x2=\"259.0\" y2=\"142.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"251.0\" y1=\"142.0\" x2=\"259.0\" y2=\"134.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"264.0\" y1=\"186.0\" x2=\"272.0\" y2=\"194.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"264.0\" y1=\"194.0\" x2=\"272.0\" y2=\"186.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"277.0\" y1=\"238.0\" x2=\"285.0\" y2=\"246.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"277.0\" y1=\"246.0\" x2=\"285.0\" y2=\"238.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"288.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": 45,
+        "unit": "enfants",
+        "accepted": [
+          "45",
+          "45 enfants",
+          "45 enfant",
+          "quarante-cinq",
+          "quarante-cinq enfants",
+          "quarante-cinq enfant"
+        ]
+      },
+      "solution_steps": [
+        "Le plus grand nombre d'enfants se lit au point le plus haut de la courbe.",
+        "Le point le plus haut est à 15 h. De ce point, on va à l'horizontale jusqu'à l'axe vertical : on lit 45.",
+        "Il y a eu au plus **45 enfants** sur la patinoire.",
+        "Répondre 15, c'est lire l'heure du point le plus haut au lieu du nombre d'enfants."
+      ],
+      "hint": "Cherche le point le plus haut de la courbe, puis lis sa hauteur sur l'axe vertical.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+    },
+    {
+      "id": "EX-K040-D-04",
+      "skill_id": "K040",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Une bougie brûle. La courbe donne sa hauteur au cours du temps.\n\nAprès combien de minutes la bougie ne mesure plus que 10 cm ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 368 268\" width=\"368\" height=\"268\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Courbe de la hauteur d'une bougie au cours du temps, temps en abscisse</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"234.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"54.0\" y1=\"234.0\" x2=\"54.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"74.0\" y1=\"234.0\" x2=\"74.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"234.0\" x2=\"94.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"114.0\" y1=\"234.0\" x2=\"114.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"234.0\" x2=\"134.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"154.0\" y1=\"234.0\" x2=\"154.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"174.0\" y1=\"234.0\" x2=\"174.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"194.0\" y1=\"234.0\" x2=\"194.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"214.0\" y1=\"234.0\" x2=\"214.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"234.0\" x2=\"234.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"254.0\" y1=\"234.0\" x2=\"254.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"274.0\" y1=\"234.0\" x2=\"274.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"294.0\" y1=\"234.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"314.0\" y1=\"234.0\" x2=\"314.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"334.0\" y1=\"234.0\" x2=\"334.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"234.0\" x2=\"334.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"214.0\" x2=\"334.0\" y2=\"214.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"194.0\" x2=\"334.0\" y2=\"194.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"174.0\" x2=\"334.0\" y2=\"174.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"154.0\" x2=\"334.0\" y2=\"154.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"134.0\" x2=\"334.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"114.0\" x2=\"334.0\" y2=\"114.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"94.0\" x2=\"334.0\" y2=\"94.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"74.0\" x2=\"334.0\" y2=\"74.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"54.0\" x2=\"334.0\" y2=\"54.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"334.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.0\" y1=\"234.0\" x2=\"344.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M350.0,234.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"244.0\" x2=\"34.0\" y2=\"24.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,18.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"230.0\" x2=\"34.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"54.0\" y1=\"230.0\" x2=\"54.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"54.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"74.0\" y1=\"230.0\" x2=\"74.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"74.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"94.0\" y1=\"230.0\" x2=\"94.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"94.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"114.0\" y1=\"230.0\" x2=\"114.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"114.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">8</text><line x1=\"134.0\" y1=\"230.0\" x2=\"134.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"134.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">10</text><line x1=\"154.0\" y1=\"230.0\" x2=\"154.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"154.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">12</text><line x1=\"174.0\" y1=\"230.0\" x2=\"174.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"174.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">14</text><line x1=\"194.0\" y1=\"230.0\" x2=\"194.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"194.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">16</text><line x1=\"214.0\" y1=\"230.0\" x2=\"214.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"214.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">18</text><line x1=\"234.0\" y1=\"230.0\" x2=\"234.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"234.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">20</text><line x1=\"254.0\" y1=\"230.0\" x2=\"254.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"254.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">22</text><line x1=\"274.0\" y1=\"230.0\" x2=\"274.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"274.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">24</text><line x1=\"294.0\" y1=\"230.0\" x2=\"294.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"294.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">26</text><line x1=\"314.0\" y1=\"230.0\" x2=\"314.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"314.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">28</text><line x1=\"334.0\" y1=\"230.0\" x2=\"334.0\" y2=\"238.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"334.0\" y=\"251.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">30</text><line x1=\"30.0\" y1=\"234.0\" x2=\"38.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"214.0\" x2=\"38.0\" y2=\"214.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"218.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"30.0\" y1=\"194.0\" x2=\"38.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"198.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"30.0\" y1=\"174.0\" x2=\"38.0\" y2=\"174.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"178.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"30.0\" y1=\"154.0\" x2=\"38.0\" y2=\"154.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"158.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"30.0\" y1=\"134.0\" x2=\"38.0\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"138.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"30.0\" y1=\"114.0\" x2=\"38.0\" y2=\"114.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"118.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">12</text><line x1=\"30.0\" y1=\"94.0\" x2=\"38.0\" y2=\"94.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"98.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">14</text><line x1=\"30.0\" y1=\"74.0\" x2=\"38.0\" y2=\"74.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"78.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">16</text><line x1=\"30.0\" y1=\"54.0\" x2=\"38.0\" y2=\"54.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"58.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">18</text><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">20</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"350.0\" y=\"265.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">temps (min)</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"22.0\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">hauteur (cm)</text><path d=\"M34.0,54.0 L84.0,74.0 L134.0,94.0 L184.0,114.0 L234.0,134.0 L284.0,154.0 L334.0,174.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"50.0\" x2=\"38.0\" y2=\"58.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"58.0\" x2=\"38.0\" y2=\"50.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"70.0\" x2=\"88.0\" y2=\"78.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"78.0\" x2=\"88.0\" y2=\"70.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"130.0\" y1=\"90.0\" x2=\"138.0\" y2=\"98.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"130.0\" y1=\"98.0\" x2=\"138.0\" y2=\"90.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"110.0\" x2=\"188.0\" y2=\"118.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"118.0\" x2=\"188.0\" y2=\"110.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"230.0\" y1=\"130.0\" x2=\"238.0\" y2=\"138.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"230.0\" y1=\"138.0\" x2=\"238.0\" y2=\"130.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"280.0\" y1=\"150.0\" x2=\"288.0\" y2=\"158.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"280.0\" y1=\"158.0\" x2=\"288.0\" y2=\"150.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"330.0\" y1=\"170.0\" x2=\"338.0\" y2=\"178.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"330.0\" y1=\"178.0\" x2=\"338.0\" y2=\"170.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"228.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": 20,
+        "unit": "min",
+        "accepted": [
+          "20",
+          "20 min",
+          "20 minutes",
+          "20min"
+        ]
+      },
+      "solution_steps": [
+        "On cherche une durée : on part de l'axe vertical, à 10 cm.",
+        "On va à l'horizontale jusqu'à la courbe, puis on descend vers l'axe du temps : on lit 20.",
+        "La bougie mesure 10 cm au bout de **20 minutes**.",
+        "Répondre 10, c'est recopier la hauteur : la question demande un temps."
+      ],
+      "hint": "Pars de 10 cm sur l'axe vertical, va jusqu'à la courbe, puis descends vers l'axe du temps.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
     },
     {
       "id": "EX-K040-E-01",
@@ -92973,6 +93595,78 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »",
       "methode": "image"
+    },
+    {
+      "id": "EX-K040-E-03",
+      "skill_id": "K040",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "La courbe donne la température de l'eau d'une piscine en plein air au cours d'une journée.\n\nÀ quelle heure l'eau a-t-elle été la plus froide ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 325.143 368\" width=\"325.143\" height=\"368\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Courbe de la température de l'eau d'une piscine au cours d'une journée, heure en abscisse</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"55.4\" y1=\"334.0\" x2=\"55.4\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"76.9\" y1=\"334.0\" x2=\"76.9\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"98.3\" y1=\"334.0\" x2=\"98.3\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"119.7\" y1=\"334.0\" x2=\"119.7\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"141.1\" y1=\"334.0\" x2=\"141.1\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"162.6\" y1=\"334.0\" x2=\"162.6\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"184.0\" y1=\"334.0\" x2=\"184.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"205.4\" y1=\"334.0\" x2=\"205.4\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"226.9\" y1=\"334.0\" x2=\"226.9\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"248.3\" y1=\"334.0\" x2=\"248.3\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"269.7\" y1=\"334.0\" x2=\"269.7\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"291.1\" y1=\"334.0\" x2=\"291.1\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"291.1\" y2=\"334.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"312.6\" x2=\"291.1\" y2=\"312.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"291.1\" x2=\"291.1\" y2=\"291.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"269.7\" x2=\"291.1\" y2=\"269.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"248.3\" x2=\"291.1\" y2=\"248.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"226.9\" x2=\"291.1\" y2=\"226.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"205.4\" x2=\"291.1\" y2=\"205.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"184.0\" x2=\"291.1\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"162.6\" x2=\"291.1\" y2=\"162.6\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"141.1\" x2=\"291.1\" y2=\"141.1\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"119.7\" x2=\"291.1\" y2=\"119.7\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"98.3\" x2=\"291.1\" y2=\"98.3\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"76.9\" x2=\"291.1\" y2=\"76.9\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"55.4\" x2=\"291.1\" y2=\"55.4\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"291.1\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"23.3\" y1=\"334.0\" x2=\"301.9\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M307.9,334.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"344.7\" x2=\"34.0\" y2=\"23.3\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,17.3 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"330.0\" x2=\"34.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"55.4\" y1=\"330.0\" x2=\"55.4\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"55.4\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"76.9\" y1=\"330.0\" x2=\"76.9\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"76.9\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"98.3\" y1=\"330.0\" x2=\"98.3\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"98.3\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"119.7\" y1=\"330.0\" x2=\"119.7\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"119.7\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">8</text><line x1=\"141.1\" y1=\"330.0\" x2=\"141.1\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"141.1\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">10</text><line x1=\"162.6\" y1=\"330.0\" x2=\"162.6\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"162.6\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">12</text><line x1=\"184.0\" y1=\"330.0\" x2=\"184.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"184.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">14</text><line x1=\"205.4\" y1=\"330.0\" x2=\"205.4\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"205.4\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">16</text><line x1=\"226.9\" y1=\"330.0\" x2=\"226.9\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"226.9\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">18</text><line x1=\"248.3\" y1=\"330.0\" x2=\"248.3\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"248.3\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">20</text><line x1=\"269.7\" y1=\"330.0\" x2=\"269.7\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"269.7\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">22</text><line x1=\"291.1\" y1=\"330.0\" x2=\"291.1\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"291.1\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">24</text><line x1=\"30.0\" y1=\"334.0\" x2=\"38.0\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"312.6\" x2=\"38.0\" y2=\"312.6\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"316.6\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"30.0\" y1=\"291.1\" x2=\"38.0\" y2=\"291.1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"295.1\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"30.0\" y1=\"269.7\" x2=\"38.0\" y2=\"269.7\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"273.7\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">6</text><line x1=\"30.0\" y1=\"248.3\" x2=\"38.0\" y2=\"248.3\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"252.3\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">8</text><line x1=\"30.0\" y1=\"226.9\" x2=\"38.0\" y2=\"226.9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"230.9\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"30.0\" y1=\"205.4\" x2=\"38.0\" y2=\"205.4\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"209.4\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">12</text><line x1=\"30.0\" y1=\"184.0\" x2=\"38.0\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"188.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">14</text><line x1=\"30.0\" y1=\"162.6\" x2=\"38.0\" y2=\"162.6\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"166.6\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">16</text><line x1=\"30.0\" y1=\"141.1\" x2=\"38.0\" y2=\"141.1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"145.1\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">18</text><line x1=\"30.0\" y1=\"119.7\" x2=\"38.0\" y2=\"119.7\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"123.7\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">20</text><line x1=\"30.0\" y1=\"98.3\" x2=\"38.0\" y2=\"98.3\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"102.3\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">22</text><line x1=\"30.0\" y1=\"76.9\" x2=\"38.0\" y2=\"76.9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"80.9\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">24</text><line x1=\"30.0\" y1=\"55.4\" x2=\"38.0\" y2=\"55.4\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"59.4\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">26</text><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">28</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"307.9\" y=\"365.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">heure (h)</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"21.3\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">température (°C)</text><path d=\"M55.4,119.7 L76.9,130.4 L98.3,141.1 L119.7,130.4 L141.1,98.3 L162.6,66.1 L184.0,44.7 L205.4,55.4 L226.9,76.9 L248.3,98.3 L269.7,109.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"51.4\" y1=\"115.7\" x2=\"59.4\" y2=\"123.7\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"51.4\" y1=\"123.7\" x2=\"59.4\" y2=\"115.7\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"72.9\" y1=\"126.4\" x2=\"80.9\" y2=\"134.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"72.9\" y1=\"134.4\" x2=\"80.9\" y2=\"126.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"94.3\" y1=\"137.1\" x2=\"102.3\" y2=\"145.1\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"94.3\" y1=\"145.1\" x2=\"102.3\" y2=\"137.1\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"115.7\" y1=\"126.4\" x2=\"123.7\" y2=\"134.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"115.7\" y1=\"134.4\" x2=\"123.7\" y2=\"126.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"137.1\" y1=\"94.3\" x2=\"145.1\" y2=\"102.3\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"137.1\" y1=\"102.3\" x2=\"145.1\" y2=\"94.3\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"158.6\" y1=\"62.1\" x2=\"166.6\" y2=\"70.1\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"158.6\" y1=\"70.1\" x2=\"166.6\" y2=\"62.1\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"40.7\" x2=\"188.0\" y2=\"48.7\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"48.7\" x2=\"188.0\" y2=\"40.7\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"201.4\" y1=\"51.4\" x2=\"209.4\" y2=\"59.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"201.4\" y1=\"59.4\" x2=\"209.4\" y2=\"51.4\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"222.9\" y1=\"72.9\" x2=\"230.9\" y2=\"80.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"222.9\" y1=\"80.9\" x2=\"230.9\" y2=\"72.9\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"244.3\" y1=\"94.3\" x2=\"252.3\" y2=\"102.3\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"244.3\" y1=\"102.3\" x2=\"252.3\" y2=\"94.3\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"265.7\" y1=\"105.0\" x2=\"273.7\" y2=\"113.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"265.7\" y1=\"113.0\" x2=\"273.7\" y2=\"105.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"328.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "L'eau la plus froide se lit au point le plus bas de la courbe.",
+        "Le point le plus bas est à la hauteur 18 °C. De ce point, on descend vers l'axe des heures : on lit 6.",
+        "L'eau a été la plus froide à 6 h.",
+        "18 est une température, lue sur l'axe vertical : ce n'est pas une heure."
+      ],
+      "hint": "Cherche le point le plus bas de la courbe. Sur quel axe se lit une heure ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "à 6 h",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "à 18 h",
+          "misconception": "L'élève inverse les axes : 18 est la température la plus basse, lue sur l'axe vertical ; à 18 h, l'eau est à 24 °C."
+        },
+        {
+          "key": "c",
+          "text": "à 2 h",
+          "misconception": "L'élève prend le premier point de la courbe pour le plus bas : à 2 h, l'eau est à 20 °C, et elle refroidit encore."
+        },
+        {
+          "key": "d",
+          "text": "à 14 h",
+          "misconception": "L'élève cherche le point le plus haut : à 14 h, l'eau est la plus chaude, pas la plus froide."
+        }
+      ]
+    },
+    {
+      "id": "EX-K040-E-04",
+      "skill_id": "K040",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Pendant l'été, il ne pleut pas. La courbe donne la hauteur d'eau d'une mare, semaine après semaine.\n\nDe combien de centimètres la hauteur d'eau a-t-elle baissé entre la semaine 2 et la semaine 5 ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 318 368\" width=\"318\" height=\"368\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Courbe de la hauteur d'eau d'une mare semaine après semaine, numéro de semaine en abscisse</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"59.0\" y1=\"334.0\" x2=\"59.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"84.0\" y1=\"334.0\" x2=\"84.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"109.0\" y1=\"334.0\" x2=\"109.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"334.0\" x2=\"134.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"159.0\" y1=\"334.0\" x2=\"159.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"184.0\" y1=\"334.0\" x2=\"184.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"209.0\" y1=\"334.0\" x2=\"209.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"334.0\" x2=\"234.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"259.0\" y1=\"334.0\" x2=\"259.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"284.0\" y1=\"334.0\" x2=\"284.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"284.0\" y2=\"334.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"309.0\" x2=\"284.0\" y2=\"309.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"284.0\" x2=\"284.0\" y2=\"284.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"259.0\" x2=\"284.0\" y2=\"259.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"234.0\" x2=\"284.0\" y2=\"234.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"209.0\" x2=\"284.0\" y2=\"209.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"184.0\" x2=\"284.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"159.0\" x2=\"284.0\" y2=\"159.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"134.0\" x2=\"284.0\" y2=\"134.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"109.0\" x2=\"284.0\" y2=\"109.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"84.0\" x2=\"284.0\" y2=\"84.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"59.0\" x2=\"284.0\" y2=\"59.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"284.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.5\" y1=\"334.0\" x2=\"296.5\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M302.5,334.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"346.5\" x2=\"34.0\" y2=\"21.5\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,15.5 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"330.0\" x2=\"34.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"59.0\" y1=\"330.0\" x2=\"59.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"59.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"84.0\" y1=\"330.0\" x2=\"84.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"84.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"109.0\" y1=\"330.0\" x2=\"109.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"109.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"134.0\" y1=\"330.0\" x2=\"134.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"134.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"159.0\" y1=\"330.0\" x2=\"159.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"159.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"184.0\" y1=\"330.0\" x2=\"184.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"184.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"209.0\" y1=\"330.0\" x2=\"209.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"209.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">7</text><line x1=\"234.0\" y1=\"330.0\" x2=\"234.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"234.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">8</text><line x1=\"259.0\" y1=\"330.0\" x2=\"259.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"259.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">9</text><line x1=\"284.0\" y1=\"330.0\" x2=\"284.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"284.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">10</text><line x1=\"30.0\" y1=\"334.0\" x2=\"38.0\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"309.0\" x2=\"38.0\" y2=\"309.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"313.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"30.0\" y1=\"284.0\" x2=\"38.0\" y2=\"284.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"288.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"30.0\" y1=\"259.0\" x2=\"38.0\" y2=\"259.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"263.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">15</text><line x1=\"30.0\" y1=\"234.0\" x2=\"38.0\" y2=\"234.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"238.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">20</text><line x1=\"30.0\" y1=\"209.0\" x2=\"38.0\" y2=\"209.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"213.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">25</text><line x1=\"30.0\" y1=\"184.0\" x2=\"38.0\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"188.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">30</text><line x1=\"30.0\" y1=\"159.0\" x2=\"38.0\" y2=\"159.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"163.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">35</text><line x1=\"30.0\" y1=\"134.0\" x2=\"38.0\" y2=\"134.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"138.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">40</text><line x1=\"30.0\" y1=\"109.0\" x2=\"38.0\" y2=\"109.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"113.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">45</text><line x1=\"30.0\" y1=\"84.0\" x2=\"38.0\" y2=\"84.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"88.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">50</text><line x1=\"30.0\" y1=\"59.0\" x2=\"38.0\" y2=\"59.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"63.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">55</text><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">60</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"302.5\" y=\"365.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">semaine</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"19.5\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">hauteur d'eau (cm)</text><path d=\"M59.0,34.0 L84.0,59.0 L109.0,109.0 L134.0,109.0 L159.0,134.0 L184.0,184.0 L209.0,209.0 L234.0,209.0 L259.0,234.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"55.0\" y1=\"30.0\" x2=\"63.0\" y2=\"38.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"55.0\" y1=\"38.0\" x2=\"63.0\" y2=\"30.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"55.0\" x2=\"88.0\" y2=\"63.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"63.0\" x2=\"88.0\" y2=\"55.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"105.0\" x2=\"113.0\" y2=\"113.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"113.0\" x2=\"113.0\" y2=\"105.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"130.0\" y1=\"105.0\" x2=\"138.0\" y2=\"113.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"130.0\" y1=\"113.0\" x2=\"138.0\" y2=\"105.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"155.0\" y1=\"130.0\" x2=\"163.0\" y2=\"138.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"155.0\" y1=\"138.0\" x2=\"163.0\" y2=\"130.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"180.0\" x2=\"188.0\" y2=\"188.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"188.0\" x2=\"188.0\" y2=\"180.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"205.0\" y1=\"205.0\" x2=\"213.0\" y2=\"213.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"205.0\" y1=\"213.0\" x2=\"213.0\" y2=\"205.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"230.0\" y1=\"205.0\" x2=\"238.0\" y2=\"213.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"230.0\" y1=\"213.0\" x2=\"238.0\" y2=\"205.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"255.0\" y1=\"230.0\" x2=\"263.0\" y2=\"238.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"255.0\" y1=\"238.0\" x2=\"263.0\" y2=\"230.0\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"328.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": 15,
+        "unit": "cm",
+        "accepted": [
+          "15",
+          "quinze",
+          "15 cm",
+          "15 centimètres",
+          "15cm"
+        ]
+      },
+      "solution_steps": [
+        "On lit la hauteur à la semaine 2 : 55 cm. À la semaine 5 : 40 cm.",
+        "L'écart entre les deux lectures : $55 - 40 = 15$.",
+        "La hauteur d'eau a baissé de **15 cm**.",
+        "Répondre 3, c'est compter les semaines au lieu des centimètres."
+      ],
+      "hint": "Lis la hauteur d'eau à chacune des deux semaines, puis calcule l'écart.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Les élèves résolvent des problèmes dont les données peuvent être prélevées dans des tableaux, dans des diagrammes en barres ou sur des courbes. »"
     },
     {
       "id": "EX-K040-M-01",
@@ -93038,6 +93732,64 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Les élèves résolvent des problèmes dont les données peuvent être prélevées dans des tableaux, dans des diagrammes en barres ou sur des courbes. »",
       "methode": "image"
+    },
+    {
+      "id": "EX-K040-M-03",
+      "skill_id": "K040",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "La courbe donne la hauteur de neige au pied des pistes pendant une semaine de vacances.\n\nDe combien de centimètres la hauteur la plus grande dépasse-t-elle la plus petite ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 218 368\" width=\"218\" height=\"368\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Courbe de la hauteur de neige au pied des pistes pendant une semaine, jour en abscisse</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"52.8\" y1=\"334.0\" x2=\"52.8\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"71.5\" y1=\"334.0\" x2=\"71.5\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"90.2\" y1=\"334.0\" x2=\"90.2\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"109.0\" y1=\"334.0\" x2=\"109.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"127.8\" y1=\"334.0\" x2=\"127.8\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.5\" y1=\"334.0\" x2=\"146.5\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"165.2\" y1=\"334.0\" x2=\"165.2\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"184.0\" y1=\"334.0\" x2=\"184.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"334.0\" x2=\"184.0\" y2=\"334.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"315.2\" x2=\"184.0\" y2=\"315.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"296.5\" x2=\"184.0\" y2=\"296.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"277.8\" x2=\"184.0\" y2=\"277.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"259.0\" x2=\"184.0\" y2=\"259.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"240.2\" x2=\"184.0\" y2=\"240.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"221.5\" x2=\"184.0\" y2=\"221.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"202.8\" x2=\"184.0\" y2=\"202.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"184.0\" x2=\"184.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"165.2\" x2=\"184.0\" y2=\"165.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"146.5\" x2=\"184.0\" y2=\"146.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"127.8\" x2=\"184.0\" y2=\"127.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"109.0\" x2=\"184.0\" y2=\"109.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"90.2\" x2=\"184.0\" y2=\"90.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"71.5\" x2=\"184.0\" y2=\"71.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"52.8\" x2=\"184.0\" y2=\"52.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"184.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.6\" y1=\"334.0\" x2=\"193.4\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M199.4,334.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"343.4\" x2=\"34.0\" y2=\"24.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,18.6 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"330.0\" x2=\"34.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"52.8\" y1=\"330.0\" x2=\"52.8\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"52.8\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"71.5\" y1=\"330.0\" x2=\"71.5\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"71.5\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"90.2\" y1=\"330.0\" x2=\"90.2\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"90.2\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"109.0\" y1=\"330.0\" x2=\"109.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"109.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"127.8\" y1=\"330.0\" x2=\"127.8\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"127.8\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"146.5\" y1=\"330.0\" x2=\"146.5\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"146.5\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"165.2\" y1=\"330.0\" x2=\"165.2\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"165.2\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">7</text><line x1=\"184.0\" y1=\"330.0\" x2=\"184.0\" y2=\"338.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"184.0\" y=\"351.0\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">8</text><line x1=\"30.0\" y1=\"334.0\" x2=\"38.0\" y2=\"334.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"315.2\" x2=\"38.0\" y2=\"315.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"319.2\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"30.0\" y1=\"296.5\" x2=\"38.0\" y2=\"296.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"300.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"30.0\" y1=\"277.8\" x2=\"38.0\" y2=\"277.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"281.8\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">15</text><line x1=\"30.0\" y1=\"259.0\" x2=\"38.0\" y2=\"259.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"263.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">20</text><line x1=\"30.0\" y1=\"240.2\" x2=\"38.0\" y2=\"240.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"244.2\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">25</text><line x1=\"30.0\" y1=\"221.5\" x2=\"38.0\" y2=\"221.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"225.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">30</text><line x1=\"30.0\" y1=\"202.8\" x2=\"38.0\" y2=\"202.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"206.8\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">35</text><line x1=\"30.0\" y1=\"184.0\" x2=\"38.0\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"188.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">40</text><line x1=\"30.0\" y1=\"165.2\" x2=\"38.0\" y2=\"165.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"169.2\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">45</text><line x1=\"30.0\" y1=\"146.5\" x2=\"38.0\" y2=\"146.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"150.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">50</text><line x1=\"30.0\" y1=\"127.8\" x2=\"38.0\" y2=\"127.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"131.8\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">55</text><line x1=\"30.0\" y1=\"109.0\" x2=\"38.0\" y2=\"109.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"113.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">60</text><line x1=\"30.0\" y1=\"90.2\" x2=\"38.0\" y2=\"90.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"94.2\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">65</text><line x1=\"30.0\" y1=\"71.5\" x2=\"38.0\" y2=\"71.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"75.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">70</text><line x1=\"30.0\" y1=\"52.8\" x2=\"38.0\" y2=\"52.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"56.8\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">75</text><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">80</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"199.4\" y=\"365.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">jour</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"22.6\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">hauteur de neige (cm)</text><path d=\"M52.8,146.5 L71.5,90.2 L90.2,52.8 L109.0,71.5 L127.8,202.8 L146.5,277.8 L165.2,202.8\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"48.8\" y1=\"142.5\" x2=\"56.8\" y2=\"150.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"48.8\" y1=\"150.5\" x2=\"56.8\" y2=\"142.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"67.5\" y1=\"86.2\" x2=\"75.5\" y2=\"94.2\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"67.5\" y1=\"94.2\" x2=\"75.5\" y2=\"86.2\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"86.2\" y1=\"48.8\" x2=\"94.2\" y2=\"56.8\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"86.2\" y1=\"56.8\" x2=\"94.2\" y2=\"48.8\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"67.5\" x2=\"113.0\" y2=\"75.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"75.5\" x2=\"113.0\" y2=\"67.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"123.8\" y1=\"198.8\" x2=\"131.8\" y2=\"206.8\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"123.8\" y1=\"206.8\" x2=\"131.8\" y2=\"198.8\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"142.5\" y1=\"273.8\" x2=\"150.5\" y2=\"281.8\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"142.5\" y1=\"281.8\" x2=\"150.5\" y2=\"273.8\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"161.2\" y1=\"198.8\" x2=\"169.2\" y2=\"206.8\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"161.2\" y1=\"206.8\" x2=\"169.2\" y2=\"198.8\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"328.0\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": 60,
+        "unit": "cm",
+        "accepted": [
+          "60",
+          "60 cm",
+          "60 cm",
+          "60cm",
+          "60 centimètres",
+          "soixante"
+        ]
+      },
+      "solution_steps": [
+        "La hauteur la plus grande se lit au point le plus haut de la courbe : on va à l'horizontale vers l'axe vertical, on lit 75 cm (jour 3).",
+        "La plus petite se lit au point le plus bas : 15 cm (jour 6).",
+        "Écart : $75 - 15 = 60$. La hauteur la plus grande dépasse la plus petite de **60 cm**.",
+        "Répondre 25, c'est partir du premier jour (50 cm) au lieu du point le plus bas ; répondre 3, c'est faire l'écart entre les jours."
+      ],
+      "hint": "Cherche le point le plus haut et le point le plus bas de la courbe, puis lis leurs hauteurs.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Les élèves résolvent des problèmes dont les données peuvent être prélevées dans des tableaux, dans des diagrammes en barres ou sur des courbes. »"
+    },
+    {
+      "id": "EX-K040-M-04",
+      "skill_id": "K040",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Maxence chauffe du lait pour son chocolat du goûter. La courbe donne la température du lait. Il arrête de chauffer à 60 °C, puis il attend que le lait redescende à 40 °C pour le boire.\n\nCombien de minutes attend-il ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 368 330.5\" width=\"368\" height=\"330.5\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Courbe de la température d'un lait qu'on chauffe puis qui refroidit, temps en abscisse</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"296.5\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"52.8\" y1=\"296.5\" x2=\"52.8\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"71.5\" y1=\"296.5\" x2=\"71.5\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"90.2\" y1=\"296.5\" x2=\"90.2\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"109.0\" y1=\"296.5\" x2=\"109.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"127.8\" y1=\"296.5\" x2=\"127.8\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.5\" y1=\"296.5\" x2=\"146.5\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"165.2\" y1=\"296.5\" x2=\"165.2\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"184.0\" y1=\"296.5\" x2=\"184.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"202.8\" y1=\"296.5\" x2=\"202.8\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"221.5\" y1=\"296.5\" x2=\"221.5\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"240.2\" y1=\"296.5\" x2=\"240.2\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"259.0\" y1=\"296.5\" x2=\"259.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"277.8\" y1=\"296.5\" x2=\"277.8\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"296.5\" y1=\"296.5\" x2=\"296.5\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"315.2\" y1=\"296.5\" x2=\"315.2\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"334.0\" y1=\"296.5\" x2=\"334.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"296.5\" x2=\"334.0\" y2=\"296.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"277.8\" x2=\"334.0\" y2=\"277.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"259.0\" x2=\"334.0\" y2=\"259.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"240.2\" x2=\"334.0\" y2=\"240.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"221.5\" x2=\"334.0\" y2=\"221.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"202.8\" x2=\"334.0\" y2=\"202.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"184.0\" x2=\"334.0\" y2=\"184.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"165.2\" x2=\"334.0\" y2=\"165.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"146.5\" x2=\"334.0\" y2=\"146.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"127.8\" x2=\"334.0\" y2=\"127.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"109.0\" x2=\"334.0\" y2=\"109.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"90.2\" x2=\"334.0\" y2=\"90.2\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"71.5\" x2=\"334.0\" y2=\"71.5\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"52.8\" x2=\"334.0\" y2=\"52.8\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"334.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"24.6\" y1=\"296.5\" x2=\"343.4\" y2=\"296.5\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M349.4,296.5 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"305.9\" x2=\"34.0\" y2=\"24.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M34.0,18.6 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"292.5\" x2=\"34.0\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"52.8\" y1=\"292.5\" x2=\"52.8\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"52.8\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"71.5\" y1=\"292.5\" x2=\"71.5\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"71.5\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"90.2\" y1=\"292.5\" x2=\"90.2\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"90.2\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"109.0\" y1=\"292.5\" x2=\"109.0\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"109.0\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"127.8\" y1=\"292.5\" x2=\"127.8\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"127.8\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"146.5\" y1=\"292.5\" x2=\"146.5\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"146.5\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"165.2\" y1=\"292.5\" x2=\"165.2\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"165.2\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">7</text><line x1=\"184.0\" y1=\"292.5\" x2=\"184.0\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"184.0\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">8</text><line x1=\"202.8\" y1=\"292.5\" x2=\"202.8\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"202.8\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">9</text><line x1=\"221.5\" y1=\"292.5\" x2=\"221.5\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"221.5\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">10</text><line x1=\"240.2\" y1=\"292.5\" x2=\"240.2\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"240.2\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">11</text><line x1=\"259.0\" y1=\"292.5\" x2=\"259.0\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"259.0\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">12</text><line x1=\"277.8\" y1=\"292.5\" x2=\"277.8\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"277.8\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">13</text><line x1=\"296.5\" y1=\"292.5\" x2=\"296.5\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"296.5\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">14</text><line x1=\"315.2\" y1=\"292.5\" x2=\"315.2\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"315.2\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">15</text><line x1=\"334.0\" y1=\"292.5\" x2=\"334.0\" y2=\"300.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"334.0\" y=\"313.5\" font-size=\"11\" text-anchor=\"middle\" fill=\"#334155\">16</text><line x1=\"30.0\" y1=\"296.5\" x2=\"38.0\" y2=\"296.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"277.8\" x2=\"38.0\" y2=\"277.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"281.8\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"30.0\" y1=\"259.0\" x2=\"38.0\" y2=\"259.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"263.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">10</text><line x1=\"30.0\" y1=\"240.2\" x2=\"38.0\" y2=\"240.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"244.2\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">15</text><line x1=\"30.0\" y1=\"221.5\" x2=\"38.0\" y2=\"221.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"225.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">20</text><line x1=\"30.0\" y1=\"202.8\" x2=\"38.0\" y2=\"202.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"206.8\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">25</text><line x1=\"30.0\" y1=\"184.0\" x2=\"38.0\" y2=\"184.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"188.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">30</text><line x1=\"30.0\" y1=\"165.2\" x2=\"38.0\" y2=\"165.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"169.2\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">35</text><line x1=\"30.0\" y1=\"146.5\" x2=\"38.0\" y2=\"146.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"150.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">40</text><line x1=\"30.0\" y1=\"127.8\" x2=\"38.0\" y2=\"127.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"131.8\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">45</text><line x1=\"30.0\" y1=\"109.0\" x2=\"38.0\" y2=\"109.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"113.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">50</text><line x1=\"30.0\" y1=\"90.2\" x2=\"38.0\" y2=\"90.2\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"94.2\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">55</text><line x1=\"30.0\" y1=\"71.5\" x2=\"38.0\" y2=\"71.5\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"75.5\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">60</text><line x1=\"30.0\" y1=\"52.8\" x2=\"38.0\" y2=\"52.8\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"56.8\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">65</text><line x1=\"30.0\" y1=\"34.0\" x2=\"38.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"27.0\" y=\"38.0\" font-size=\"11\" text-anchor=\"end\" fill=\"#334155\">70</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"349.4\" y=\"327.5\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\">temps (min)</text><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"43.0\" y=\"22.6\" font-size=\"12\" text-anchor=\"start\" fill=\"#334155\">température (°C)</text><path d=\"M34.0,221.5 L71.5,146.5 L109.0,71.5 L165.2,90.2 L221.5,127.8 L277.8,146.5 L315.2,165.2\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"217.5\" x2=\"38.0\" y2=\"225.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"30.0\" y1=\"225.5\" x2=\"38.0\" y2=\"217.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"67.5\" y1=\"142.5\" x2=\"75.5\" y2=\"150.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"67.5\" y1=\"150.5\" x2=\"75.5\" y2=\"142.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"67.5\" x2=\"113.0\" y2=\"75.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"75.5\" x2=\"113.0\" y2=\"67.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"161.2\" y1=\"86.2\" x2=\"169.2\" y2=\"94.2\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"161.2\" y1=\"94.2\" x2=\"169.2\" y2=\"86.2\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"217.5\" y1=\"123.8\" x2=\"225.5\" y2=\"131.8\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"217.5\" y1=\"131.8\" x2=\"225.5\" y2=\"123.8\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"273.8\" y1=\"142.5\" x2=\"281.8\" y2=\"150.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"273.8\" y1=\"150.5\" x2=\"281.8\" y2=\"142.5\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"311.2\" y1=\"161.2\" x2=\"319.2\" y2=\"169.2\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"311.2\" y1=\"169.2\" x2=\"319.2\" y2=\"161.2\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"28.0\" y=\"290.5\" font-size=\"12\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": 9,
+        "unit": "min",
+        "accepted": [
+          "9",
+          "9 min",
+          "9 minutes",
+          "9min"
+        ]
+      },
+      "solution_steps": [
+        "Il arrête de chauffer au point le plus haut, à 60 °C : on descend vers l'axe du temps et on lit 4 minutes.",
+        "Ensuite, le lait refroidit : sur la partie qui descend, la courbe est à 40 °C à 13 minutes.",
+        "Il attend de la minute 4 à la minute 13 : $13 - 4 = 9$. Maxence attend **9 minutes**.",
+        "La courbe passe aussi à 40 °C à 2 minutes, pendant que le lait chauffe : ce moment ne compte pas."
+      ],
+      "hint": "Lis le moment où le lait est à 60 °C, puis celui où il redescend à 40 °C.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Les élèves résolvent des problèmes dont les données peuvent être prélevées dans des tableaux, dans des diagrammes en barres ou sur des courbes. »"
     },
     {
       "id": "EX-K041-D-01",
@@ -95541,6 +96293,81 @@
       "methode": "image"
     },
     {
+      "id": "EX-L001-D-03",
+      "skill_id": "L001",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Toutes les faces d'un dé portent 5. On note le nombre obtenu.\n\nQuel changement rend ce lancer aléatoire ?",
+      "image": null,
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Une expérience est aléatoire quand on ne peut pas prévoir son résultat avant de la faire.",
+        "Avec ce dé, toutes les faces portent 5 : lancé plus haut, lancé deux fois, ou avec une face peinte en rouge, il montre toujours 5, et on note 5.",
+        "Si une face porte un autre nombre, on ne peut plus dire d'avance ce qu'on notera : le lancer devient aléatoire.",
+        "Il faut changer ce qu'on lit sur le dé, pas la façon de le lancer ni sa couleur : il faut écrire un autre nombre sur une face."
+      ],
+      "hint": "Avec chaque changement, cherche si l'on connaît le résultat avant le lancer.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les probabilités : « Identifier des expériences aléatoires »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Lancer le dé plus haut.",
+          "misconception": "L'élève pense qu'un lancer plus fort laisse plus de place au hasard ; le dé montre toujours 5."
+        },
+        {
+          "key": "b",
+          "text": "Peindre une face en rouge.",
+          "misconception": "L'élève croit que changer l'aspect du dé suffit ; mais on note le nombre, et la face rouge porte encore 5."
+        },
+        {
+          "key": "c",
+          "text": "Lancer ce dé deux fois.",
+          "misconception": "L'élève pense que plusieurs lancers changent le résultat ; chaque lancer donne encore 5."
+        },
+        {
+          "key": "d",
+          "text": "Écrire 2 sur une des faces.",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "id": "EX-L001-D-04",
+      "skill_id": "L001",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Dans un sac, il y a 2 jetons rouges et 5 jetons bleus, tous de la même taille. Nell veut que rouge et bleu aient la même chance d'être tirés.\n\nCombien de jetons rouges doit-elle ajouter ?",
+      "image": null,
+      "answer": {
+        "value": 3,
+        "unit": "jetons",
+        "accepted": [
+          "3",
+          "3 jetons",
+          "3 jeton",
+          "trois",
+          "trois jetons",
+          "trois jeton",
+          "3 jetons rouges",
+          "trois jetons rouges"
+        ]
+      },
+      "solution_steps": [
+        "Les jetons ont la même taille : chaque jeton a la même chance d'être tiré.",
+        "Pour que rouge et bleu aient la même chance, il faut autant de jetons rouges que de jetons bleus : 5.",
+        "Il y a 2 jetons rouges. On compte ceux qu'il faut ajouter pour arriver à 5 : le 3e, le 4e, le 5e. Il faut **3 jetons rouges**.",
+        "Ajouter 5 jetons rouges donnerait 7 rouges pour 5 bleus : le rouge aurait alors plus de chance."
+      ],
+      "hint": "Combien de jetons rouges faut-il dans le sac pour qu'il y en ait autant que de bleus ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les probabilités : « Reconnaître des situations d'équiprobabilité »"
+    },
+    {
       "id": "EX-L001-E-01",
       "skill_id": "L001",
       "level": "entrainement",
@@ -95583,6 +96410,70 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Les probabilités : « Reconnaître des situations d'équiprobabilité »",
       "methode": "image"
+    },
+    {
+      "id": "EX-L001-E-03",
+      "skill_id": "L001",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "On lance un dé dont les faces portent les nombres de 1 à 6. On note si le nombre obtenu s'écrit avec un seul chiffre.\n\nVrai ou faux : cette expérience est aléatoire.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Une expérience est aléatoire quand on ne peut pas prévoir son résultat avant de la faire.",
+        "Le nombre lu sur le dé, on ne le connaît pas d'avance. Mais ici, on ne note pas ce nombre.",
+        "On note s'il s'écrit avec un seul chiffre : 1, 2, 3, 4, 5 et 6 s'écrivent tous avec un seul chiffre. On note toujours « oui ».",
+        "Le résultat noté est connu d'avance : cette expérience n'est pas aléatoire. L'affirmation est **fausse**, même si l'on lance un dé."
+      ],
+      "hint": "Avant de lancer, peux-tu dire ce que tu vas noter ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les probabilités : « Identifier des expériences aléatoires »"
+    },
+    {
+      "id": "EX-L001-E-04",
+      "skill_id": "L001",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Une boîte contient 3 cartes « chat », 2 « chien » et 1 « lapin ».\n\nApolline change le mot d'une carte pour que le tirage n'ait plus que 2 issues. Quel changement convient ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Une issue est un mot que l'on peut lire sur la carte tirée. Pour l'instant, il y en a 3 : chat, chien et lapin.",
+        "Pour n'avoir plus que 2 issues, un mot doit disparaître de la boîte. En changeant une seule carte, seul « lapin » peut disparaître : il n'est écrit que sur une carte.",
+        "Il faut écrire à sa place un mot déjà présent : avec « chat » sur la carte « lapin », il reste 4 cartes « chat » et 2 cartes « chien », donc 2 issues. Réponse **c**.",
+        "Écrire « chien » sur la carte « lapin » marcherait aussi. Écrire « poule » remplace un mot par un autre : il reste 3 issues."
+      ],
+      "hint": "Pour chaque changement, fais la liste des mots qu'on pourrait lire sur la carte tirée.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les probabilités : « Identifier toutes les issues possibles lors d'une expérience aléatoire simple »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Écrire « lapin » sur une carte « chien ».",
+          "misconception": "L'élève change une carte sans recompter les mots : il reste une carte « chien », et les issues sont encore chat, chien et lapin."
+        },
+        {
+          "key": "b",
+          "text": "Écrire « chien » sur une carte « chat ».",
+          "misconception": "L'élève oublie qu'il reste deux cartes « chat » : chat, chien et lapin peuvent encore sortir."
+        },
+        {
+          "key": "c",
+          "text": "Écrire « chat » sur la carte « lapin ».",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Écrire « poule » sur la carte « lapin ».",
+          "misconception": "L'élève fait disparaître le lapin mais ajoute un nouveau mot : les issues sont chat, chien et poule, encore 3."
+        }
+      ]
     },
     {
       "id": "EX-L001-M-01",
@@ -95643,6 +96534,79 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Les probabilités : « Reconnaître des situations d'équiprobabilité »",
       "methode": "image"
+    },
+    {
+      "id": "EX-L001-M-03",
+      "skill_id": "L001",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Le sac d'Héloïse contient 6 billes rouges, 3 vertes et 3 jaunes, de même taille. Elle veut retirer des billes pour que les trois couleurs aient la même chance.\n\nQue doit-elle retirer ?",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Les billes ont la même taille : chaque couleur a d'autant plus de chance qu'elle a de billes.",
+        "Pour que les trois couleurs aient la même chance, il faut autant de billes de chaque couleur.",
+        "Il y a 3 vertes et 3 jaunes : il faut garder 3 rouges. On retire des rouges en comptant à rebours, 6, 5, 4, 3 : on en retire 3.",
+        "Héloïse doit retirer 3 billes rouges. Retirer une bille de chaque couleur laisserait plus de rouges que de vertes."
+      ],
+      "hint": "Quelle couleur a plus de billes que les autres ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les probabilités : « Reconnaître des situations d'équiprobabilité »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "3 billes vertes",
+          "misconception": "L'élève retire des billes sans regarder la couleur qui en a le plus : il resterait 6 rouges et aucune verte."
+        },
+        {
+          "key": "b",
+          "text": "3 billes rouges",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "1 bille de chaque couleur",
+          "misconception": "L'élève croit qu'il faut traiter toutes les couleurs pareil : il resterait 5 rouges, 2 vertes et 2 jaunes."
+        },
+        {
+          "key": "d",
+          "text": "Rien : il y a trois couleurs",
+          "misconception": "L'élève croit que des issues peu nombreuses ont forcément la même chance ; les rouges sont plus nombreuses."
+        }
+      ]
+    },
+    {
+      "id": "EX-L001-M-04",
+      "skill_id": "L001",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Swann a un sac de billes toutes bleues. Elle en ajoute pour que la bille tirée au hasard puisse être de six couleurs.\n\nCombien de billes doit-elle ajouter, au moins ?",
+      "image": null,
+      "answer": {
+        "value": 5,
+        "unit": "billes",
+        "accepted": [
+          "5",
+          "5 billes",
+          "5 bille",
+          "cinq",
+          "cinq billes",
+          "cinq bille"
+        ]
+      },
+      "solution_steps": [
+        "Avec le sac de Swann, on sait d'avance que la bille tirée sera bleue : il n'y a qu'une issue.",
+        "Pour obtenir six issues, il faut le bleu et cinq autres couleurs : au moins une bille de chacune de ces cinq couleurs.",
+        "Par exemple une rouge, une verte, une jaune, une noire et une blanche : Swann doit ajouter **5 billes**, au moins.",
+        "Ajouter 6 billes compterait aussi le bleu, qui est déjà dans le sac."
+      ],
+      "hint": "Avant l'ajout, combien d'issues a le tirage ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les probabilités : « Identifier toutes les issues possibles lors d'une expérience aléatoire simple »"
     },
     {
       "id": "EX-L002-D-01",
@@ -98126,6 +99090,91 @@
       "methode": "image"
     },
     {
+      "id": "EX-L036-D-03",
+      "skill_id": "L036",
+      "level": "decouverte",
+      "type": "ordre",
+      "statement": "Un sac contient 4 billes rouges et 1 bille verte. On tire une bille au hasard.\n\nRange ces évènements du moins probable au plus probable.",
+      "image": null,
+      "answer": {
+        "value": "b,c,a,d"
+      },
+      "solution_steps": [
+        "Il n'y a aucune bille jaune : tirer une jaune est impossible, c'est le moins probable.",
+        "Il y a 1 verte et 4 rouges : tirer la verte est peu probable, tirer une rouge est probable, car 4 > 1.",
+        "Toutes les billes sont rouges ou vertes : tirer une rouge ou une verte est certain, c'est le plus probable.",
+        "L'ordre est : une jaune, une verte, une rouge, une rouge ou une verte."
+      ],
+      "hint": "Pour chaque évènement, compte les billes qui le réalisent.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les probabilités : « Comprendre et utiliser le vocabulaire approprié : « impossible », « possible », « certain », « probable », « peu probable », « une chance sur deux » »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Tirer une bille rouge",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Tirer une bille jaune",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Tirer une bille verte",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Tirer une bille rouge ou verte",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "id": "EX-L036-D-04",
+      "skill_id": "L036",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Le sac de Corentin contient 3 billes rouges et 2 billes noires. Il veut que tirer une bille noire soit impossible.\n\nQue doit-il faire ?",
+      "image": null,
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Un évènement est impossible quand aucune bille du sac ne le réalise : il ne doit plus rester de bille noire.",
+        "Corentin doit donc retirer les 2 billes noires : le sac ne contient plus que les 3 billes rouges.",
+        "Avec 1 bille noire, ou avec des rouges en plus, tirer une noire reste possible, même si c'est peu probable. Réponse **d**."
+      ],
+      "hint": "Quand dit-on qu'un tirage est impossible ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les probabilités : « Comprendre et utiliser le vocabulaire approprié : « impossible », « possible », « certain », « probable », « peu probable », « une chance sur deux » »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Retirer 1 bille noire.",
+          "misconception": "L'élève confond « impossible » et « peu probable » : avec une bille noire dans le sac, on peut encore la tirer."
+        },
+        {
+          "key": "b",
+          "text": "Ajouter 3 billes rouges.",
+          "misconception": "L'élève pense qu'avec beaucoup de rouges, la noire ne sort plus ; elle devient peu probable, mais reste possible."
+        },
+        {
+          "key": "c",
+          "text": "Retirer les 3 billes rouges.",
+          "misconception": "L'élève retire la mauvaise couleur : il ne resterait que des noires, et tirer une noire deviendrait certain."
+        },
+        {
+          "key": "d",
+          "text": "Retirer les 2 billes noires.",
+          "misconception": null
+        }
+      ]
+    },
+    {
       "id": "EX-L036-E-01",
       "skill_id": "L036",
       "level": "entrainement",
@@ -98190,6 +99239,91 @@
       "programme_ref": "Cycle 3, CM1, Les probabilités : « Comprendre et utiliser le vocabulaire approprié : « impossible », « possible », « certain », « probable », « peu probable », « une chance sur deux » »"
     },
     {
+      "id": "EX-L036-E-03",
+      "skill_id": "L036",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Un sac contient 4 billes rouges et 4 billes bleues. Aloïs retire une bille bleue et la garde.\n\nPour le joueur suivant, tirer une bille rouge est :",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Avant, il y avait autant de rouges que de bleues : tirer une rouge avait une chance sur deux.",
+        "Aloïs a retiré une bleue : il reste 4 rouges et 3 bleues.",
+        "Il y a plus de rouges que de bleues, car 4 > 3 : tirer une rouge est **probable**, sans être certain."
+      ],
+      "hint": "Combien de billes de chaque couleur reste-t-il dans le sac ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les probabilités : « Comprendre et utiliser le vocabulaire approprié : « impossible », « possible », « certain », « probable », « peu probable », « une chance sur deux » »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "une chance sur deux",
+          "misconception": "L'élève ne tient pas compte de la bille retirée : il n'y a plus autant de bleues que de rouges."
+        },
+        {
+          "key": "b",
+          "text": "probable",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "certain",
+          "misconception": "L'élève pense qu'il ne reste que des rouges ; il reste encore 3 billes bleues."
+        },
+        {
+          "key": "d",
+          "text": "peu probable",
+          "misconception": "L'élève croit que retirer une bille rend tout tirage moins sûr ; c'est une bleue qui est partie."
+        }
+      ]
+    },
+    {
+      "id": "EX-L036-E-04",
+      "skill_id": "L036",
+      "level": "entrainement",
+      "type": "ordre",
+      "statement": "On lance un dé dont les faces portent les nombres de 1 à 6.\n\nRange ces évènements du moins probable au plus probable.",
+      "image": null,
+      "answer": {
+        "value": "b,d,a,c"
+      },
+      "solution_steps": [
+        "Obtenir 8 est impossible : aucune face ne porte 8.",
+        "Obtenir 5 est peu probable : une seule face le donne, et cinq ne le donnent pas.",
+        "Obtenir un nombre impair, c'est 1, 3 ou 5 : trois faces sur six, autant que les faces paires. C'est une chance sur deux.",
+        "Obtenir un nombre différent de 4 est probable : seule la face 4 ne le donne pas. L'ordre est : 8, 5, un impair, différent de 4."
+      ],
+      "hint": "Pour chaque évènement, compte les faces qui le réalisent et celles qui ne le réalisent pas.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les probabilités : « Comparer des issues d'expériences aléatoires ou des évènements selon leur probabilité de réalisation »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Obtenir un nombre impair",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Obtenir 8",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Obtenir un nombre différent de 4",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Obtenir 5",
+          "misconception": null
+        }
+      ]
+    },
+    {
       "id": "EX-L036-M-01",
       "skill_id": "L036",
       "level": "maitrise",
@@ -98252,6 +99386,91 @@
       "estimated_duration_s": 50,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Les probabilités : « Comparer des issues d'expériences aléatoires ou des évènements selon leur probabilité de réalisation »"
+    },
+    {
+      "id": "EX-L036-M-03",
+      "skill_id": "L036",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Ilyès a 8 cartes blanches. Il veut en colorier en rouge, puis tirer une carte au hasard, pour qu'obtenir une carte rouge soit probable, mais pas certain.\n\nCombien de cartes peut-il colorier en rouge ?",
+      "image": null,
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Probable : obtenir une carte rouge doit avoir plus d'une chance sur deux, donc il faut plus de cartes rouges que de cartes blanches.",
+        "Avec 5 rouges et 3 blanches, 6 et 2, ou 7 et 1, il y a plus de rouges que de blanches : c'est probable.",
+        "Avec 8 rouges, c'est certain ; avec 4 rouges et 4 blanches, c'est une chance sur deux ; avec 1, 2 ou 3 rouges, peu probable.",
+        "Ilyès peut colorier 5, 6 ou 7 cartes : réponse **a**."
+      ],
+      "hint": "Faut-il plus de cartes rouges que de cartes blanches, autant, ou moins ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les probabilités : « Comparer des issues d'expériences aléatoires ou des évènements selon leur probabilité de réalisation »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "5, 6 ou 7",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "4, 5, 6 ou 7",
+          "misconception": "L'élève confond « probable » et « une chance sur deux » : avec 4 cartes rouges sur 8, il y a autant de rouges que de blanches."
+        },
+        {
+          "key": "c",
+          "text": "8",
+          "misconception": "L'élève oublie « pas certain » : avec 8 cartes rouges, obtenir une carte rouge est certain."
+        },
+        {
+          "key": "d",
+          "text": "1, 2 ou 3",
+          "misconception": "L'élève confond « possible » et « probable » : avec 1, 2 ou 3 cartes rouges, il reste plus de blanches, c'est peu probable."
+        }
+      ]
+    },
+    {
+      "id": "EX-L036-M-04",
+      "skill_id": "L036",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "À la récré, Naïa joue avec un sac de 1 bille verte et 6 billes jaunes : tirer une verte est peu probable. Elle ajoute dans le sac les 6 billes vertes de son frère.\n\nAprès cet ajout, tirer une bille verte est :",
+      "image": null,
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Les billes vertes : celle du sac, puis les 6 du frère. On compte : 2, 3, 4, 5, 6, 7. Il y a 7 vertes.",
+        "Les jaunes ne changent pas : 6.",
+        "Il y a plus de vertes que de jaunes, car 7 > 6 : tirer une verte est **probable**. Ce n'est pas certain, les jaunes sont toujours là."
+      ],
+      "hint": "Compte les billes vertes après l'ajout, puis compare-les aux jaunes.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les probabilités : « Comparer des issues d'expériences aléatoires ou des évènements selon leur probabilité de réalisation »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "peu probable",
+          "misconception": "L'élève garde le jugement d'avant l'ajout, comme s'il n'y avait qu'une verte ; il y a maintenant 7 vertes pour 6 jaunes."
+        },
+        {
+          "key": "b",
+          "text": "certain",
+          "misconception": "L'élève pense qu'en ajoutant des vertes on est sûr d'en tirer une ; les 6 jaunes peuvent encore sortir."
+        },
+        {
+          "key": "c",
+          "text": "une chance sur deux",
+          "misconception": "L'élève ne compte que les 6 billes ajoutées, autant que les jaunes ; avec la verte du départ, il y a 7 vertes pour 6 jaunes."
+        },
+        {
+          "key": "d",
+          "text": "probable",
+          "misconception": null
+        }
+      ]
     },
     {
       "id": "EX-L037-D-01",

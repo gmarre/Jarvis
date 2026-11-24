@@ -44,6 +44,64 @@
     "methode": "image"
   },
   {
+    "id": "EX-K040-D-03",
+    "skill_id": "K040",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "La courbe donne le nombre d'enfants sur la patinoire au cours d'un après-midi.\n\nCombien d'enfants y a-t-il eu au plus sur la patinoire ?",
+    "image": "figures/EX-K040-D-03",
+    "answer": {
+      "value": 45,
+      "unit": "enfants",
+      "accepted": [
+        "45",
+        "45 enfants",
+        "45 enfant",
+        "quarante-cinq",
+        "quarante-cinq enfants",
+        "quarante-cinq enfant"
+      ]
+    },
+    "solution_steps": [
+      "Le plus grand nombre d'enfants se lit au point le plus haut de la courbe.",
+      "Le point le plus haut est à 15 h. De ce point, on va à l'horizontale jusqu'à l'axe vertical : on lit 45.",
+      "Il y a eu au plus **45 enfants** sur la patinoire.",
+      "Répondre 15, c'est lire l'heure du point le plus haut au lieu du nombre d'enfants."
+    ],
+    "hint": "Cherche le point le plus haut de la courbe, puis lis sa hauteur sur l'axe vertical.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+  },
+  {
+    "id": "EX-K040-D-04",
+    "skill_id": "K040",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Une bougie brûle. La courbe donne sa hauteur au cours du temps.\n\nAprès combien de minutes la bougie ne mesure plus que 10 cm ?",
+    "image": "figures/EX-K040-D-04",
+    "answer": {
+      "value": 20,
+      "unit": "min",
+      "accepted": [
+        "20",
+        "20 min",
+        "20 minutes",
+        "20min"
+      ]
+    },
+    "solution_steps": [
+      "On cherche une durée : on part de l'axe vertical, à 10 cm.",
+      "On va à l'horizontale jusqu'à la courbe, puis on descend vers l'axe du temps : on lit 20.",
+      "La bougie mesure 10 cm au bout de **20 minutes**.",
+      "Répondre 10, c'est recopier la hauteur : la question demande un temps."
+    ],
+    "hint": "Pars de 10 cm sur l'axe vertical, va jusqu'à la courbe, puis descends vers l'axe du temps.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »"
+  },
+  {
     "id": "EX-K040-E-01",
     "skill_id": "K040",
     "level": "entrainement",
@@ -103,6 +161,78 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »",
     "methode": "image"
+  },
+  {
+    "id": "EX-K040-E-03",
+    "skill_id": "K040",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "La courbe donne la température de l'eau d'une piscine en plein air au cours d'une journée.\n\nÀ quelle heure l'eau a-t-elle été la plus froide ?",
+    "image": "figures/EX-K040-E-03",
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "L'eau la plus froide se lit au point le plus bas de la courbe.",
+      "Le point le plus bas est à la hauteur 18 °C. De ce point, on descend vers l'axe des heures : on lit 6.",
+      "L'eau a été la plus froide à 6 h.",
+      "18 est une température, lue sur l'axe vertical : ce n'est pas une heure."
+    ],
+    "hint": "Cherche le point le plus bas de la courbe. Sur quel axe se lit une heure ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Lire et interpréter les données d'un tableau à simple ou double entrée, d'un diagramme en barres ou d'une courbe »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "à 6 h",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "à 18 h",
+        "misconception": "L'élève inverse les axes : 18 est la température la plus basse, lue sur l'axe vertical ; à 18 h, l'eau est à 24 °C."
+      },
+      {
+        "key": "c",
+        "text": "à 2 h",
+        "misconception": "L'élève prend le premier point de la courbe pour le plus bas : à 2 h, l'eau est à 20 °C, et elle refroidit encore."
+      },
+      {
+        "key": "d",
+        "text": "à 14 h",
+        "misconception": "L'élève cherche le point le plus haut : à 14 h, l'eau est la plus chaude, pas la plus froide."
+      }
+    ]
+  },
+  {
+    "id": "EX-K040-E-04",
+    "skill_id": "K040",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Pendant l'été, il ne pleut pas. La courbe donne la hauteur d'eau d'une mare, semaine après semaine.\n\nDe combien de centimètres la hauteur d'eau a-t-elle baissé entre la semaine 2 et la semaine 5 ?",
+    "image": "figures/EX-K040-E-04",
+    "answer": {
+      "value": 15,
+      "unit": "cm",
+      "accepted": [
+        "15",
+        "quinze",
+        "15 cm",
+        "15 centimètres",
+        "15cm"
+      ]
+    },
+    "solution_steps": [
+      "On lit la hauteur à la semaine 2 : 55 cm. À la semaine 5 : 40 cm.",
+      "L'écart entre les deux lectures : $55 - 40 = 15$.",
+      "La hauteur d'eau a baissé de **15 cm**.",
+      "Répondre 3, c'est compter les semaines au lieu des centimètres."
+    ],
+    "hint": "Lis la hauteur d'eau à chacune des deux semaines, puis calcule l'écart.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Les élèves résolvent des problèmes dont les données peuvent être prélevées dans des tableaux, dans des diagrammes en barres ou sur des courbes. »"
   },
   {
     "id": "EX-K040-M-01",
@@ -168,5 +298,63 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Les élèves résolvent des problèmes dont les données peuvent être prélevées dans des tableaux, dans des diagrammes en barres ou sur des courbes. »",
     "methode": "image"
+  },
+  {
+    "id": "EX-K040-M-03",
+    "skill_id": "K040",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "La courbe donne la hauteur de neige au pied des pistes pendant une semaine de vacances.\n\nDe combien de centimètres la hauteur la plus grande dépasse-t-elle la plus petite ?",
+    "image": "figures/EX-K040-M-03",
+    "answer": {
+      "value": 60,
+      "unit": "cm",
+      "accepted": [
+        "60",
+        "60 cm",
+        "60 cm",
+        "60cm",
+        "60 centimètres",
+        "soixante"
+      ]
+    },
+    "solution_steps": [
+      "La hauteur la plus grande se lit au point le plus haut de la courbe : on va à l'horizontale vers l'axe vertical, on lit 75 cm (jour 3).",
+      "La plus petite se lit au point le plus bas : 15 cm (jour 6).",
+      "Écart : $75 - 15 = 60$. La hauteur la plus grande dépasse la plus petite de **60 cm**.",
+      "Répondre 25, c'est partir du premier jour (50 cm) au lieu du point le plus bas ; répondre 3, c'est faire l'écart entre les jours."
+    ],
+    "hint": "Cherche le point le plus haut et le point le plus bas de la courbe, puis lis leurs hauteurs.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Les élèves résolvent des problèmes dont les données peuvent être prélevées dans des tableaux, dans des diagrammes en barres ou sur des courbes. »"
+  },
+  {
+    "id": "EX-K040-M-04",
+    "skill_id": "K040",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Maxence chauffe du lait pour son chocolat du goûter. La courbe donne la température du lait. Il arrête de chauffer à 60 °C, puis il attend que le lait redescende à 40 °C pour le boire.\n\nCombien de minutes attend-il ?",
+    "image": "figures/EX-K040-M-04",
+    "answer": {
+      "value": 9,
+      "unit": "min",
+      "accepted": [
+        "9",
+        "9 min",
+        "9 minutes",
+        "9min"
+      ]
+    },
+    "solution_steps": [
+      "Il arrête de chauffer au point le plus haut, à 60 °C : on descend vers l'axe du temps et on lit 4 minutes.",
+      "Ensuite, le lait refroidit : sur la partie qui descend, la courbe est à 40 °C à 13 minutes.",
+      "Il attend de la minute 4 à la minute 13 : $13 - 4 = 9$. Maxence attend **9 minutes**.",
+      "La courbe passe aussi à 40 °C à 2 minutes, pendant que le lait chauffe : ce moment ne compte pas."
+    ],
+    "hint": "Lis le moment où le lait est à 60 °C, puis celui où il redescend à 40 °C.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Organisation et gestion de données : « Les élèves résolvent des problèmes dont les données peuvent être prélevées dans des tableaux, dans des diagrammes en barres ou sur des courbes. »"
   }
 ]

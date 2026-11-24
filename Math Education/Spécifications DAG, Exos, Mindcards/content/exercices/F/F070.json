@@ -48,6 +48,60 @@
     "methode": "image"
   },
   {
+    "id": "EX-F070-D-03",
+    "skill_id": "F070",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un nombre manque dans cette suite :\n\n14 ; 23 ; … ; 41 ; 50\n\nQuel est le nombre qui manque ?",
+    "image": null,
+    "answer": {
+      "value": 32,
+      "accepted": [
+        "32",
+        "trente-deux"
+      ]
+    },
+    "solution_steps": [
+      "On regarde les passages connus : $14 + 9 = 23$ et $41 + 9 = 50$. La règle est « on ajoute 9 ».",
+      "Le nombre qui manque vient après 23 : $23 + 9 = 32$.",
+      "On vérifie avec le nombre suivant : $32 + 9 = 41$. Le nombre qui manque est **32**."
+    ],
+    "hint": "Regarde le passage du premier nombre au deuxième, puis celui de l'avant-dernier au dernier.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »"
+  },
+  {
+    "id": "EX-F070-D-04",
+    "skill_id": "F070",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Une tour de carreaux grandit d'une étape à la suivante. La figure montre ses trois premières étapes.\n\nCombien de carreaux s'ajoutent d'une étape à la suivante ?",
+    "image": "figures/EX-F070-D-04",
+    "answer": {
+      "value": 8,
+      "unit": "carreaux",
+      "accepted": [
+        "8",
+        "8 carreaux",
+        "8 carreau",
+        "huit",
+        "huit carreaux",
+        "huit carreau"
+      ]
+    },
+    "solution_steps": [
+      "On compte les carreaux : 4 à l'étape 1, 12 à l'étape 2, 20 à l'étape 3.",
+      "De l'étape 1 à l'étape 2 : $4 + 8 = 12$. De l'étape 2 à l'étape 3 : $12 + 8 = 20$.",
+      "À chaque étape, la tour gagne quatre rangées de 2 carreaux : on ajoute **8 carreaux**.",
+      "Compter les rangées seules donnerait 4 : chaque rangée a 2 carreaux."
+    ],
+    "hint": "Compte les carreaux de chaque étape, puis regarde de combien on passe d'une étape à la suivante.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier des régularités et poursuivre une suite de motifs évolutive »"
+  },
+  {
     "id": "EX-F070-E-01",
     "skill_id": "F070",
     "level": "entrainement",
@@ -110,6 +164,74 @@
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »"
+  },
+  {
+    "id": "EX-F070-E-03",
+    "skill_id": "F070",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Cette suite continue avec la même règle :\n\n61 ; 52 ; 44 ; 37 ; 31 ; …\n\nQuel nombre viendra deux rangs après 31 ?",
+    "image": null,
+    "answer": {
+      "value": 22,
+      "accepted": [
+        "22",
+        "vingt-deux"
+      ]
+    },
+    "solution_steps": [
+      "Les passages : $61 - 9 = 52$ ; $52 - 8 = 44$ ; $44 - 7 = 37$ ; $37 - 6 = 31$.",
+      "On retire 9, puis 8, puis 7, puis 6 : ce qu'on retire diminue de 1 à chaque passage.",
+      "Juste après 31 : $31 - 5 = 26$. Deux rangs après 31 : $26 - 4 = 22$. Le nombre est **22**.",
+      "Retirer 6 à chaque fois donnerait 25, puis 19 : la règle doit marcher pour tous les passages."
+    ],
+    "hint": "Écris ce qu'on retire à chaque passage. Que remarques-tu ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »"
+  },
+  {
+    "id": "EX-F070-E-04",
+    "skill_id": "F070",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Un nombre manque au début de cette suite :\n\n… ; 47 ; 44 ; 50 ; 47 ; 53\n\nQuel est ce nombre ?",
+    "image": null,
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Les passages : $47 - 3 = 44$ ; $44 + 6 = 50$ ; $50 - 3 = 47$ ; $47 + 6 = 53$. On retire 3, puis on ajoute 6, et on recommence.",
+      "Le passage du nombre manquant à 47 vient juste avant un « retirer 3 » : c'est donc un « ajouter 6 ».",
+      "Le nombre manquant plus 6 donne 47 : pour reculer, on retire 6, $47 - 6 = 41$. Le nombre est **41**.",
+      "Vérification : $41 + 6 = 47$, puis $47 - 3 = 44$ : la règle marche pour tous les passages."
+    ],
+    "hint": "Écris ce qui se passe à chaque passage. Quel passage vient juste avant le premier ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "50",
+        "misconception": "L'élève recule avec le passage qui suit 47 : il défait « retirer 3 » en ajoutant 3, mais avant 47 vient un « ajouter 6 »."
+      },
+      {
+        "key": "b",
+        "text": "44",
+        "misconception": "L'élève recopie le nombre qui suit 47, comme si la suite se répétait à l'envers."
+      },
+      {
+        "key": "c",
+        "text": "53",
+        "misconception": "L'élève ajoute 6 au lieu de reculer : il poursuit la suite au lieu de remonter."
+      },
+      {
+        "key": "d",
+        "text": "41",
+        "misconception": null
+      }
+    ]
   },
   {
     "id": "EX-F070-M-01",
@@ -177,6 +299,61 @@
     ],
     "hint": "Écris ce qu'on ajoute à chaque passage. Que remarques-tu ?",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »"
+  },
+  {
+    "id": "EX-F070-M-03",
+    "skill_id": "F070",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Esteban a écrit une suite qui suit une règle, mais il s'est trompé sur un seul nombre :\n\n20 ; 25 ; 23 ; 28 ; 27 ; 31 ; 29\n\nPar quel nombre faut-il remplacer le nombre faux ?",
+    "image": null,
+    "answer": {
+      "value": 26,
+      "accepted": [
+        "26",
+        "vingt-six"
+      ]
+    },
+    "solution_steps": [
+      "Les passages : $20 + 5 = 25$ ; $25 - 2 = 23$ ; $23 + 5 = 28$ ; de 28 à 27, on retire 1 ; de 27 à 31, on ajoute 4 ; $31 - 2 = 29$.",
+      "La règle est « on ajoute 5, puis on retire 2 » : seuls les deux passages autour de 27 ne la suivent pas.",
+      "Après 28 vient $28 - 2 = 26$, puis $26 + 5 = 31$ et $31 - 2 = 29$ : tout redevient juste. Il faut écrire **26** à la place de 27.",
+      "Croire que 31 est faux ne marche pas : après 27, il faudrait 32, puis 30, et non 29."
+    ],
+    "hint": "Écris ce qui se passe à chaque passage. Quels passages ne suivent pas les autres ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »"
+  },
+  {
+    "id": "EX-F070-M-04",
+    "skill_id": "F070",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Avant la classe de mer, Marin a déjà des coquillages. Chaque jour, il en ramasse le même nombre. Le 3e soir, il en a 32 ; le 4e soir, 39 ; le 5e soir, 46.\n\nCombien en a-t-il le 1er soir ?",
+    "image": null,
+    "answer": {
+      "value": 18,
+      "unit": "coquillages",
+      "accepted": [
+        "18",
+        "18 coquillages",
+        "18 coquillage",
+        "dix-huit",
+        "dix-huit coquillages",
+        "dix-huit coquillage"
+      ]
+    },
+    "solution_steps": [
+      "Chaque jour, il en ramasse autant : $32 + 7 = 39$ et $39 + 7 = 46$. Il ramasse 7 coquillages par jour.",
+      "Pour revenir d'un soir au soir d'avant, on retire 7. Le 2e soir : $32 - 7 = 25$.",
+      "Le 1er soir : $25 - 7 = 18$. Marin a **18 coquillages** le 1er soir.",
+      "Retirer 7 une seule fois donnerait le 2e soir. Répondre 7, c'est donner ce qu'il ramasse en un jour : il en avait déjà $18 - 7 = 11$ avant le 1er jour."
+    ],
+    "hint": "Combien de coquillages Marin ramasse-t-il en un jour ? Pour reculer d'un soir, que fait-on ?",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, Algèbre : « Identifier et formuler une règle de calcul pour poursuivre une suite de nombres »"
   }
