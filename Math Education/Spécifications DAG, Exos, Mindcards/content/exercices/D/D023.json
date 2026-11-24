@@ -69,6 +69,72 @@
     "programme_ref": "Cycle 3, CM2, calcul mental : diviser un nombre décimal par 10, 100 ou 1 000."
   },
   {
+    "id": "EX-D023-D-03",
+    "skill_id": "D023",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Par quel nombre faut-il diviser 38 pour obtenir 0,038 ?",
+    "image": null,
+    "answer": {
+      "value": 1000,
+      "accepted": [
+        "1000",
+        "1 000",
+        "mille",
+        "par 1000",
+        "par 1 000",
+        "par mille"
+      ]
+    },
+    "solution_steps": [
+      "On suit le chiffre 3. Dans 38, c'est le chiffre des **dizaines**. Dans 0,038, c'est le chiffre des **centièmes**.",
+      "Des dizaines aux centièmes, il recule de trois rangs : dizaines, unités, dixièmes, centièmes.",
+      "Reculer de trois rangs, c'est diviser par 1 000. Vérification : $38 \\div 1\\,000 = 0{,}038$.",
+      "Erreur à éviter : compter les deux 0 de 0,038 et répondre 100. $38 \\div 100 = 0{,}38$."
+    ],
+    "hint": "Suis le chiffre 3 : à quel rang est-il avant, et après ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, calcul mental : diviser un nombre décimal par 10, 100 ou 1 000."
+  },
+  {
+    "id": "EX-D023-D-04",
+    "skill_id": "D023",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "100 dominos identiques, posés bout à bout, forment une ligne de 4,8 m.\n\nQuel calcul donne la longueur d'un domino, en mètres ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$4{,}8 \\times 100$",
+        "misconception": "L'élève voit 100 et multiplie. Mais un domino est plus court que la ligne : le résultat doit être plus petit que 4,8."
+      },
+      {
+        "key": "b",
+        "text": "$4{,}8 \\div 10$",
+        "misconception": "L'élève partage en 10 au lieu de 100 : $4{,}8 \\div 10$ serait la longueur de 10 dominos."
+      },
+      {
+        "key": "c",
+        "text": "$4{,}8 \\div 100$"
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "La ligne entière est faite de 100 dominos de même longueur : pour la longueur d'un seul, on partage 4,8 m en 100.",
+      "Partager en 100, c'est diviser par 100 : $4{,}8 \\div 100$.",
+      "Ce calcul donne 0,048 m, une longueur bien plus petite que la ligne : c'est cohérent.",
+      "La bonne réponse est **c**."
+    ],
+    "hint": "Un domino est-il plus long ou plus court que la ligne ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, calcul mental : diviser un nombre décimal par 10, 100 ou 1 000."
+  },
+  {
     "id": "EX-D023-E-01",
     "skill_id": "D023",
     "level": "entrainement",
@@ -113,6 +179,64 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, calcul mental : diviser un nombre décimal par 10, 100 ou 1 000.",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-D023-E-03",
+    "skill_id": "D023",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Ninon dit : « Quand on divise un nombre par 1 000, on trouve un nombre plus petit que 1, quel que soit le nombre. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Diviser par 1 000 fait reculer chaque chiffre de trois rangs.",
+      "Pour un petit nombre, c'est vrai : $56 \\div 1\\,000 = 0{,}056$, plus petit que 1.",
+      "Pour un grand nombre, non : $4\\,500 \\div 1\\,000 = 4{,}5$. Les 4 milliers deviennent 4 unités, et 4,5 est plus grand que 1.",
+      "Un seul exemple suffit à montrer que la phrase est fausse : Ninon a **tort**."
+    ],
+    "hint": "Essaie sa phrase sur plusieurs nombres, petits et grands.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, calcul mental : diviser un nombre décimal par 10, 100 ou 1 000."
+  },
+  {
+    "id": "EX-D023-E-04",
+    "skill_id": "D023",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quel calcul donne le plus grand résultat ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$9 \\div 100$"
+      },
+      {
+        "key": "b",
+        "text": "$0{,}7 \\div 10$",
+        "misconception": "L'élève pense qu'en divisant par 10, le plus petit diviseur, on garde le plus grand résultat. Mais $0{,}7 \\div 10 = 0{,}07$, moins que $0{,}09$."
+      },
+      {
+        "key": "c",
+        "text": "$85 \\div 1\\,000$",
+        "misconception": "L'élève regarde le nombre de départ, 85, ou le nombre de chiffres de 0,085. Mais 85 millièmes, c'est moins que 90 millièmes : $0{,}085 < 0{,}09$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "$9 \\div 100$ : le 9 des unités recule de deux rangs, il devient 9 centièmes : $0{,}09$.",
+      "$0{,}7 \\div 10$ : les 7 dixièmes reculent d'un rang, ils deviennent 7 centièmes : $0{,}07$.",
+      "$85 \\div 1\\,000$ : chaque chiffre recule de trois rangs ; les 8 dizaines deviennent 8 centièmes, les 5 unités 5 millièmes : $0{,}085$.",
+      "Avec trois chiffres après la virgule : 0,090 ; 0,070 ; 0,085. Le plus grand est 0,090 : c'est **$9 \\div 100$**."
+    ],
+    "hint": "Calcule chaque résultat, puis écris-les avec trois chiffres après la virgule pour les comparer.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, calcul mental : diviser un nombre décimal par 10, 100 ou 1 000."
   },
   {
     "id": "EX-D023-M-01",
@@ -175,6 +299,51 @@
     ],
     "hint": "Suis le chiffre 2 : dans 2 750, à quel rang est-il ?",
     "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, calcul mental : multiplier un nombre décimal par 10, 100 ou 1 000."
+  },
+  {
+    "id": "EX-D023-M-03",
+    "skill_id": "D023",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Pour la fête de l'école, la classe fabrique une guirlande de 100 fanions. Chaque fanion demande 0,46 m de ficelle.\n\nWassim dit : « Il faut 46 m de ficelle. » A-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Il faut 100 fois 0,46 m : on calcule $0{,}46 \\times 100$.",
+      "Multiplier par 100 fait avancer chaque chiffre de deux rangs : les 4 dixièmes deviennent 4 dizaines, les 6 centièmes deviennent 6 unités.",
+      "$0{,}46 \\times 100 = 46$ : il faut 46 m de ficelle. Wassim a **raison**.",
+      "Avancer d'un seul rang donnerait 4,6 m ; écrire des 0 au bout de 0,46 ne change pas le nombre."
+    ],
+    "hint": "Quel calcul donne la longueur pour 100 fanions ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, calcul mental : multiplier un nombre décimal par 10, 100 ou 1 000."
+  },
+  {
+    "id": "EX-D023-M-04",
+    "skill_id": "D023",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Alma part du nombre 7,2. Elle le divise par 100, puis elle multiplie le résultat par 1 000.\n\nQuel nombre obtient-elle ?",
+    "image": null,
+    "answer": {
+      "value": 72,
+      "accepted": [
+        "72"
+      ]
+    },
+    "solution_steps": [
+      "Première étape : $7{,}2 \\div 100$. Chaque chiffre recule de deux rangs : le 7 des unités devient 7 centièmes, le 2 des dixièmes devient 2 millièmes. On obtient 0,072.",
+      "Deuxième étape : $0{,}072 \\times 1\\,000$. Chaque chiffre avance de trois rangs : les 7 centièmes deviennent 7 dizaines, les 2 millièmes deviennent 2 unités.",
+      "Alma obtient **72**.",
+      "Erreurs à éviter : s'arrêter après la première étape (0,072) ; ne faire que la multiplication par 1 000 (7 200)."
+    ],
+    "hint": "Fais les deux calculs l'un après l'autre, en suivant le chiffre 7.",
+    "estimated_duration_s": 80,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, calcul mental : multiplier un nombre décimal par 10, 100 ou 1 000."
   }

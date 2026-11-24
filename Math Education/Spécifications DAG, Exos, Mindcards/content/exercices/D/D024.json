@@ -63,6 +63,80 @@
     "programme_ref": "Cycle 3, CM2 : poser et effectuer la multiplication d'un nombre décimal par un nombre entier."
   },
   {
+    "id": "EX-D024-D-03",
+    "skill_id": "D024",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Soren a posé $3{,}06 \\times 15$ et a trouvé 5,4.\n\nQu'a-t-il fait ?",
+    "image": null,
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Le bon calcul : $306 \\times 15 = 4\\,590$ (lignes 1 530 et 3 060), avec deux chiffres après la virgule : 45,90, soit 45,9. Soren n'a pas ces chiffres.",
+      "$36 \\times 15 = 540$ (lignes 180 et 360). Avec deux chiffres après la virgule, comme dans 3,06 : 5,40, soit 5,4. C'est le résultat de Soren.",
+      "$3{,}6 \\times 15$ donnerait 540 dixièmes, soit 54 : un seul chiffre après la virgule.",
+      "Soren a **effacé le 0 de 3,06**, puis a compté deux chiffres après la virgule. Ce 0 ne s'efface pas : il tient le rang des dixièmes."
+    ],
+    "hint": "Refais le calcul d'entiers de chaque proposition, puis place la virgule.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2 : poser et effectuer la multiplication d'un nombre décimal par un nombre entier.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il a calculé $36 \\times 15$, puis a mis deux chiffres après la virgule"
+      },
+      {
+        "key": "b",
+        "text": "Il a calculé $3{,}6 \\times 15$",
+        "misconception": "$3{,}6 \\times 15$, ce sont $36 \\times 15 = 540$ dixièmes, soit 54, pas 5,4. Soren a gardé deux chiffres après la virgule, comme dans 3,06."
+      },
+      {
+        "key": "c",
+        "text": "Il a calculé $306 \\times 5$, sans la ligne du 1 de 15",
+        "misconception": "$306 \\times 5 = 1\\,530$ donnerait 15,3, pas 5,4."
+      }
+    ]
+  },
+  {
+    "id": "EX-D024-D-04",
+    "skill_id": "D024",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On compare $1{,}25 \\times 12$ et $0{,}6 \\times 25$.\n\nQue peut-on dire ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "$1{,}25 \\times 12$ : on pose $125 \\times 12$. Lignes 250 et 1 250 : $125 \\times 12 = 1\\,500$. 1,25 a deux chiffres après la virgule : 15,00, soit 15.",
+      "$0{,}6 \\times 25$ : on pose $6 \\times 25 = 150$. 0,6 a un chiffre après la virgule : 15,0, soit 15.",
+      "Les deux produits valent 15 : **ils sont égaux**.",
+      "On place la virgule d'abord, puis on efface les 0 de la fin : effacer avant donnerait 0,15 et 1,5."
+    ],
+    "hint": "Pose chaque multiplication sans la virgule, place la virgule, puis compare.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2 : poser et effectuer la multiplication d'un nombre décimal par un nombre entier.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$1{,}25 \\times 12$ est le plus grand",
+        "misconception": "L'élève compare les premiers facteurs : 1,25 est plus grand que 0,6. Mais les multiplicateurs, 12 et 25, ne sont pas les mêmes : il faut calculer les deux produits."
+      },
+      {
+        "key": "b",
+        "text": "$0{,}6 \\times 25$ est le plus grand",
+        "misconception": "L'élève efface les 0 de la fin avant de placer la virgule : 1 500 devient 0,15 et 150 devient 1,5. Il faut d'abord placer la virgule, puis effacer les 0 de la fin."
+      },
+      {
+        "key": "c",
+        "text": "Ils sont égaux"
+      }
+    ]
+  },
+  {
     "id": "EX-D024-E-01",
     "skill_id": "D024",
     "level": "entrainement",
@@ -110,6 +184,78 @@
     "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2 : poser et effectuer la multiplication d'un nombre décimal par un nombre entier."
+  },
+  {
+    "id": "EX-D024-E-03",
+    "skill_id": "D024",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Noam a posé $3{,}4 \\times 106$ et a trouvé 54,4.\n\nQuelle erreur a-t-il faite ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il a oublié une retenue",
+        "misconception": "Sans la retenue de $6 \\times 4 = 24$, la ligne du 6 serait 184, et Noam trouverait 358,4, pas 54,4."
+      },
+      {
+        "key": "b",
+        "text": "Il a compté le 1 de 106 comme 1 dizaine"
+      },
+      {
+        "key": "c",
+        "text": "Il a mal placé la virgule",
+        "misconception": "Avec les bonnes lignes, on trouve 3 604 sans la virgule : une virgule mal placée donnerait 36,04 ou 3,604. Les chiffres de Noam sont 5, 4, 4."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On refait le calcul sans la virgule : $34 \\times 106$. Comme $106 = 6 + 100$, il y a deux lignes. Ligne du 6 : $34 \\times 6 = 204$.",
+      "Ligne du 1 de 106 : ce 1 vaut 1 **centaine**. On écrit deux 0, puis 34 : 3 400.",
+      "$204 + 3\\,400 = 3\\,604$, et 3,4 a un chiffre après la virgule : $3{,}4 \\times 106 = 360{,}4$.",
+      "Noam a écrit 340 au lieu de 3 400 : $204 + 340 = 544$, soit 54,4. Il a **compté le 1 de 106 comme 1 dizaine**, avec un seul 0."
+    ],
+    "hint": "Refais la ligne du 1 de 106 : que vaut ce 1 ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2 : poser et effectuer la multiplication d'un nombre décimal par un nombre entier."
+  },
+  {
+    "id": "EX-D024-E-04",
+    "skill_id": "D024",
+    "level": "entrainement",
+    "type": "ordre",
+    "statement": "Range ces produits du plus petit au plus grand.",
+    "image": null,
+    "answer": {
+      "value": "b,a,c"
+    },
+    "solution_steps": [
+      "$3{,}5 \\times 16$ : $35 \\times 16 = 560$ (lignes 210 et 350). 3,5 a un chiffre après la virgule : 56,0, soit 56.",
+      "$0{,}72 \\times 74$ : $72 \\times 74 = 5\\,328$ (lignes 288 et 5 040). 0,72 a deux chiffres après la virgule : 53,28.",
+      "$2{,}6 \\times 25$ : $26 \\times 25 = 650$ (lignes 130 et 520). 2,6 a un chiffre après la virgule : 65,0, soit 65.",
+      "On range : 53,28 < 56 < 65. L'ordre est **b, a, c**. Ranger les produits d'entiers sans placer la virgule (560 ; 650 ; 5 328) donnerait a, c, b : il faut placer la virgule avant de comparer."
+    ],
+    "hint": "Calcule chaque produit, puis compare les résultats.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2 : poser et effectuer la multiplication d'un nombre décimal par un nombre entier.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$3{,}5 \\times 16$"
+      },
+      {
+        "key": "b",
+        "text": "$0{,}72 \\times 74$"
+      },
+      {
+        "key": "c",
+        "text": "$2{,}6 \\times 25$"
+      }
+    ]
   },
   {
     "id": "EX-D024-M-01",
@@ -172,6 +318,64 @@
     ],
     "hint": "Cherche d'abord le nombre de coureurs.",
     "estimated_duration_s": 180,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2 : poser et effectuer la multiplication d'un nombre décimal par un nombre entier."
+  },
+  {
+    "id": "EX-D024-M-03",
+    "skill_id": "D024",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Pour décorer la classe, Ilyana peut coller bout à bout 14 bandes de papier de 0,65 m, ou 12 bandes de 0,8 m.\n\nQuelle frise est la plus longue ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Celle de 14 bandes de 0,65 m",
+        "misconception": "L'élève compare le nombre de bandes : 14 est plus que 12. Mais elles sont plus courtes : 14 bandes font 9,1 m, et 12 bandes font 9,6 m."
+      },
+      {
+        "key": "b",
+        "text": "Celle de 12 bandes de 0,8 m"
+      },
+      {
+        "key": "c",
+        "text": "Elles ont la même longueur",
+        "misconception": "L'élève ne compare que les parties entières : 9 m dans les deux cas. Mais 9,6 m, c'est plus que 9,1 m."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "14 bandes de 0,65 m : $65 \\times 14 = 910$ (lignes 260 et 650), soit 910 centièmes, 9,1 m.",
+      "12 bandes de 0,8 m : $8 \\times 12 = 96$, soit 96 dixièmes, 9,6 m.",
+      "On compare 9,1 et 9,6 : mêmes unités, et 1 dixième contre 6. 9,6 m, c'est plus que 9,1 m.",
+      "La frise de **12 bandes de 0,8 m** est la plus longue, alors qu'elle a moins de bandes."
+    ],
+    "hint": "Calcule la longueur de chaque frise, puis compare.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2 : poser et effectuer la multiplication d'un nombre décimal par un nombre entier."
+  },
+  {
+    "id": "EX-D024-M-04",
+    "skill_id": "D024",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Romy pose la multiplication $1{,}24 \\times 107$ et trouve 132,68.\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On calcule sans la virgule $124 \\times 107$. Comme $107 = 7 + 100$, il y a deux lignes.",
+      "Ligne du 7 : $124 \\times 7 = 868$. Ligne du 1 de 107, qui vaut 1 centaine : deux 0, puis 124, soit 12 400.",
+      "On additionne : $868 + 12\\,400 = 13\\,268$. 1,24 a deux chiffres après la virgule : 13 268 centièmes, c'est 132,68.",
+      "Romy a **raison**. Contrôle : 107 fois un nombre un peu plus grand que 1 donne un peu plus que 107."
+    ],
+    "hint": "Pose la multiplication sans la virgule. Que vaut le 1 de 107 ?",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2 : poser et effectuer la multiplication d'un nombre décimal par un nombre entier."
   }

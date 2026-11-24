@@ -70,6 +70,70 @@
     "programme_ref": "Cycle 3, CM2, les quatre opérations : poser et effectuer des divisions décimales avec un dividende entier et un diviseur à un chiffre."
   },
   {
+    "id": "EX-D007-D-03",
+    "skill_id": "D007",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On pose la division $31{,}2 \\div 4$. Les unités sont partagées : 7 unités par part.\n\nCombien de dixièmes restent alors à partager ?",
+    "image": null,
+    "answer": {
+      "value": 32,
+      "accepted": [
+        "32",
+        "trente-deux",
+        "32 dixièmes",
+        "trente-deux dixièmes",
+        "32 dixième"
+      ]
+    },
+    "solution_steps": [
+      "On partage d'abord les 31 unités en 4 : $4 \\times 7 = 28$. Il reste $31 - 28 = 3$ unités.",
+      "Ce reste ne se jette pas : 3 unités, ce sont **30 dixièmes**.",
+      "On abaisse le 2 des dixièmes de 31,2 : 30 dixièmes et 2 dixièmes font **32 dixièmes** à partager. On écrit la virgule au quotient.",
+      "La suite : $4 \\times 8 = 32$, on écrit 8, et $31{,}2 \\div 4 = 7{,}8$.",
+      "Erreur à éviter : partager seulement les 2 dixièmes de 31,2, en oubliant les unités qui restaient."
+    ],
+    "hint": "Combien d'unités reste-t-il après le partage ? Combien de dixièmes valent-elles ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les quatre opérations : poser et effectuer des divisions décimales avec un dividende décimal et un diviseur à un chiffre."
+  },
+  {
+    "id": "EX-D007-D-04",
+    "skill_id": "D007",
+    "level": "decouverte",
+    "type": "ordre",
+    "statement": "Voici les étapes de la division posée $9{,}5 \\div 5$, dans le désordre.\n\nRemets-les dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "On abaisse le 5 des dixièmes et on écrit la virgule au quotient."
+      },
+      {
+        "key": "b",
+        "text": "9 unités divisées par 5 : on écrit 1, il reste 4 unités."
+      },
+      {
+        "key": "c",
+        "text": "45 dixièmes divisés par 5 : on écrit 9, il reste 0."
+      }
+    ],
+    "answer": {
+      "value": "b,a,c"
+    },
+    "solution_steps": [
+      "Une division posée commence par le rang le plus à gauche du dividende, ici les **unités** : 9 unités divisées par 5. $5 \\times 1 = 5$ : on écrit 1, il reste 4 unités (étape b).",
+      "On abaisse ensuite le 5 des dixièmes ; à ce moment, on écrit la virgule au quotient (étape a).",
+      "4 unités et 5 dixièmes font 45 dixièmes : $5 \\times 9 = 45$, on écrit 9, il reste 0 (étape c).",
+      "L'ordre est **b, a, c**, et $9{,}5 \\div 5 = 1{,}9$. Vérification : $1{,}9 \\times 5 = 9{,}5$."
+    ],
+    "hint": "Par quel rang du dividende commence-t-on une division posée ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les quatre opérations : poser et effectuer des divisions décimales avec un dividende décimal et un diviseur à un chiffre."
+  },
+  {
     "id": "EX-D007-E-01",
     "skill_id": "D007",
     "level": "entrainement",
@@ -112,6 +176,80 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, les quatre opérations : poser et effectuer des divisions décimales avec un dividende décimal et un diviseur à un chiffre.",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-D007-E-03",
+    "skill_id": "D007",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Kenza a posé la division $2{,}58 \\div 3$. Elle a écrit 86 au quotient.\n\nQuelle erreur a-t-elle faite ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle a écrit le reste après la virgule",
+        "misconception": "L'élève pense à une autre erreur fréquente. Mais la division de Kenza se termine avec un reste nul : aucun reste n'est écrit au quotient."
+      },
+      {
+        "key": "b",
+        "text": "Elle a oublié le 0 et la virgule"
+      },
+      {
+        "key": "c",
+        "text": "Elle s'est arrêtée trop tôt",
+        "misconception": "L'élève croit qu'il manque des chiffres. Or, après le 6, le reste est nul : la division est finie. Les chiffres 8 et 6 sont justes, c'est leur rang qui est faux."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "2 unités, c'est moins que 3 : on ne peut pas donner une unité à chaque part. On écrit **0** au quotient, au rang des unités, puis la virgule.",
+      "On abaisse le 5 : 2 unités et 5 dixièmes font 25 dixièmes. $3 \\times 8 = 24$ : on écrit 8, il reste 1 dixième.",
+      "On abaisse le 8 : 1 dixième et 8 centièmes font 18 centièmes. $3 \\times 6 = 18$ : on écrit 6, il reste 0.",
+      "$2{,}58 \\div 3 = 0{,}86$. Kenza a trouvé les bons chiffres, 8 et 6, mais elle a **oublié le 0 des unités et la virgule** : $86 \\times 3 = 258$, pas 2,58."
+    ],
+    "hint": "Combien d'unités chaque part reçoit-elle ? Où se place alors la virgule ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les quatre opérations : poser et effectuer des divisions décimales avec un dividende décimal et un diviseur à un chiffre."
+  },
+  {
+    "id": "EX-D007-E-04",
+    "skill_id": "D007",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On coupe un ruban de 9 m en 4 morceaux de même longueur, et un ruban de 6,6 m en 3 morceaux de même longueur.\n\nQuels morceaux sont les plus longs ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Ceux du ruban de 9 m"
+      },
+      {
+        "key": "b",
+        "text": "Ceux du ruban de 6,6 m",
+        "misconception": "L'élève écrit le reste après la virgule : $9 \\div 4$ donne 2 et il reste 1, il écrit 2,1. Or ce reste est une unité à partager encore : $9 \\div 4 = 2{,}25$."
+      },
+      {
+        "key": "c",
+        "text": "Ils ont la même longueur",
+        "misconception": "L'élève s'arrête aux dixièmes : il trouve 2,2 pour les deux. Mais la division de 9 par 4 n'est pas finie, il reste 2 dixièmes à partager."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Ruban de 9 m : on pose $9 \\div 4$. $4 \\times 2 = 8$, il reste 1 unité, soit 10 dixièmes : $4 \\times 2 = 8$, il reste 2 dixièmes, soit 20 centièmes : $4 \\times 5 = 20$. Chaque morceau mesure 2,25 m.",
+      "Ruban de 6,6 m : on pose $6{,}6 \\div 3$. 6 unités, $3 \\times 2 = 6$ ; 6 dixièmes, $3 \\times 2 = 6$. Chaque morceau mesure 2,2 m.",
+      "On compare 2,25 et 2,2 = 2,20 : mêmes unités, mêmes dixièmes, et 5 centièmes contre 0. Donc 2,25 > 2,2.",
+      "Les morceaux du **ruban de 9 m** sont les plus longs. S'arrêter aux dixièmes donnerait 2,2 pour les deux : il faut finir la division."
+    ],
+    "hint": "Pose chaque division jusqu'à un reste nul, puis compare les quotients.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les quatre opérations : poser et effectuer des divisions décimales avec un dividende entier et un diviseur à un chiffre."
   },
   {
     "id": "EX-D007-M-01",
@@ -182,5 +320,73 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, les quatre opérations : poser et effectuer des divisions décimales avec un dividende décimal et un diviseur à un chiffre."
+  },
+  {
+    "id": "EX-D007-M-03",
+    "skill_id": "D007",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour le potager de l'école, Ilan verse 4 L d'eau dans 3 arrosoirs, autant dans chacun.\n\nPose $4 \\div 3$ et arrête-toi aux centièmes. Combien de litres met-il dans un arrosoir ?",
+    "image": null,
+    "answer": {
+      "value": 1.33,
+      "unit": "L",
+      "accepted": [
+        "1,33",
+        "1,33 L",
+        "1,33 litre",
+        "1,33 litres",
+        "1,33 l"
+      ]
+    },
+    "solution_steps": [
+      "Unités : 4 divisées par 3. $3 \\times 1 = 3$ : on écrit 1 au quotient. Il reste 1 unité.",
+      "On écrit la virgule au quotient et un 0 au dividende : 1 unité, c'est 10 dixièmes. $3 \\times 3 = 9$ : on écrit 3. Il reste 1 dixième.",
+      "1 dixième, c'est 10 centièmes. $3 \\times 3 = 9$ : on écrit 3. Il reste encore 1 : le reste ne devient jamais nul, la division ne s'arrête pas d'elle-même.",
+      "On s'arrête au rang demandé, les centièmes : Ilan met **1,33 L** dans chaque arrosoir. Vérification : $1{,}33 \\times 3 = 3{,}99$, un peu moins que 4 L : il reste un fond d'eau.",
+      "Erreurs à éviter : écrire le premier reste après la virgule (1,1) ; s'arrêter aux dixièmes (1,3)."
+    ],
+    "hint": "Après les unités, le reste se partage en dixièmes, puis en centièmes. Où dois-tu t'arrêter ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les quatre opérations : poser et effectuer des divisions décimales avec un dividende entier et un diviseur à un chiffre."
+  },
+  {
+    "id": "EX-D007-M-04",
+    "skill_id": "D007",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Quatre dictionnaires identiques pèsent ensemble 4,24 kg. Trois atlas identiques pèsent ensemble 3,3 kg.\n\nQuel livre est le plus lourd : un dictionnaire ou un atlas ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Un dictionnaire : on pose $4{,}24 \\div 4$. 4 unités divisées par 4 : on écrit 1, il reste 0.",
+      "On abaisse le 2 des dixièmes et on écrit la virgule au quotient. 2 dixièmes, c'est moins que 4 : on écrit **0** au rang des dixièmes. On abaisse le 4 : 24 centièmes, $4 \\times 6 = 24$, on écrit 6. Un dictionnaire pèse 1,06 kg.",
+      "Un atlas : on pose $3{,}3 \\div 3$. 3 unités, on écrit 1 ; 3 dixièmes, on écrit 1. Un atlas pèse 1,1 kg.",
+      "On compare 1,06 et 1,1 = 1,10 : même unité, puis 0 dixième contre 1 dixième. Donc 1,1 > 1,06 : **un atlas** est plus lourd.",
+      "Vérification : $1{,}06 \\times 4 = 4{,}24$. Oublier le 0 donnerait 1,6 kg, et on choisirait le dictionnaire."
+    ],
+    "hint": "Calcule la masse d'un livre de chaque sorte. Quand le diviseur ne « rentre » pas, qu'écris-tu au quotient ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, les quatre opérations : poser et effectuer des divisions décimales avec un dividende décimal et un diviseur à un chiffre.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Un dictionnaire",
+        "misconception": "L'élève oublie le 0 au quotient : il trouve 1,6 kg pour un dictionnaire. Or, quand on abaisse le 2, 2 dixièmes, c'est moins que 4 : on écrit 0 au rang des dixièmes, et un dictionnaire pèse 1,06 kg."
+      },
+      {
+        "key": "b",
+        "text": "Un atlas"
+      },
+      {
+        "key": "c",
+        "text": "Ils pèsent autant",
+        "misconception": "L'élève ne partage que les unités : 4 divisé par 4 et 3 divisé par 3 donnent 1 kg chacun. Mais il faut partager aussi les dixièmes et les centièmes."
+      }
+    ]
   }
 ]
