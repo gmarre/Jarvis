@@ -29,6 +29,27 @@ const INCLUS = [
   'Partage de la progression avec le professeur, si vous l’autorisez',
 ]
 
+const PRIX_MENTORAT = 29.99
+
+const FORMULES: { nom: string; prix: string; pour: string; etat?: string }[] = [
+  {
+    nom: 'Élève',
+    prix: `${formatEuros(PRIX_MENSUEL)} / mois`,
+    pour: 'Pour travailler seul : test de départ, graphe, exercices, leçons, révisions, devoirs blancs et sujets du brevet.',
+  },
+  {
+    nom: 'Mentorat',
+    prix: `${formatEuros(PRIX_MENTORAT)} / mois`,
+    pour: 'Tout l’abonnement Élève, plus un mentor pendant un trimestre de 9 semaines : trois objectifs, un point par semaine, trois bilans, un cours en visio par mois. Le parent suit tout.',
+    etat: 'En préparation',
+  },
+  {
+    nom: 'Cours',
+    prix: `${formatEuros(PRIX_COURS)} le cours`,
+    pour: 'Un cours d’1h30 avec un professeur, 3 élèves au plus, réservé à l’unité, avec ou sans abonnement.',
+  },
+]
+
 const NON_INCLUS = [
   {
     titre: 'Cours particuliers',
@@ -67,6 +88,26 @@ export default function SubscriptionPage() {
               Continuer gratuitement
             </ButtonLink>
           </div>
+        </Card>
+
+        {/* Les formules cote a cote (Gauthier, 23 novembre 2026 : « expliquer facilement les
+            differences entre les abonnements »). Le mentorat est en preparation : annonce comme
+            tel, sans bouton, jusqu'a son ouverture (jamais de texte qui promet ce que le code ne fait pas). */}
+        <Card className="mb-5">
+          <CardTitle>Les formules en un coup d’œil</CardTitle>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {FORMULES.map((f) => (
+              <div key={f.nom} className="flex min-w-0 flex-col gap-1.5 rounded-xl border border-divider px-3.5 py-3">
+                <p className="text-[15px] font-semibold text-ink">{f.nom}</p>
+                <p className="font-display text-[20px] leading-tight text-ink">{f.prix}</p>
+                <p className="text-[14px] leading-relaxed text-ink-muted">{f.pour}</p>
+                {f.etat && <Badge tone="neutral" className="self-start">{f.etat}</Badge>}
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-[14px] leading-relaxed text-ink-subtle">
+            Prix prévus après la phase de test. Pendant la phase de test, tout est gratuit.
+          </p>
         </Card>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
