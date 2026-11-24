@@ -176,6 +176,12 @@ test('professeur : agenda, creneaux et eleves', async ({ page }) => {
     await expect(page).toHaveURL(new RegExp(chemin))
     await expect(page.getByRole('heading').first()).toBeVisible()
   }
+  // R9 : « Aujourd'hui » en tete de l'agenda, lu sans erreur (rien d'autre en demonstration).
+  await page.goto('/prof/agenda')
+  const aujourdhui = page.getByRole('region', { name: 'Aujourd’hui' })
+  await expect(aujourdhui).toBeVisible()
+  await expect(aujourdhui.getByText(/ne presse|À relancer|demande/).first()).toBeVisible({ timeout: 20_000 })
+  await expect(aujourdhui.getByText('Impossible de lire tes élèves')).toHaveCount(0)
 })
 
 test('parent : inscription, puis espace parent', async ({ page }) => {

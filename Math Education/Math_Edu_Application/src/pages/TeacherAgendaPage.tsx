@@ -9,6 +9,7 @@ import { dureeLisible, formatMinutes, minutesOf } from '@/lib/schedule'
 import { lacunesCommunes, type Suggestion } from '@/lib/suggestions'
 import type { ProgressMap } from '@/lib/dag'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
+import { AujourdhuiProf } from '@/components/prof/AujourdhuiProf'
 import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -53,6 +54,8 @@ export default function TeacherAgendaPage() {
   }, [aVenir])
 
   const verifie = catalog.teachers.find((t) => t.id === profId)?.verifie ?? false
+  // Les cours du jour, pour « Aujourd'hui » (R9) : ceux qui ne sont pas encore finis.
+  const coursDuJour = useMemo(() => aVenir.filter((s) => isSameDay(new Date(s.start_at), new Date())), [aVenir])
 
   return (
     <AppShell>
@@ -65,6 +68,8 @@ export default function TeacherAgendaPage() {
             offres ni tes créneaux.
           </Notice>
         )}
+
+        {profId && <AujourdhuiProf profId={profId} coursDuJour={coursDuJour} />}
 
         <Segmented
           className="mb-5 max-w-[320px]"
