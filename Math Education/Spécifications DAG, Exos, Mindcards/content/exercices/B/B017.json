@@ -59,6 +59,76 @@
     "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération."
   },
   {
+    "id": "EX-B017-D-03",
+    "skill_id": "B017",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Pour estimer une somme, Zoé arrondit 3 640 au millier le plus proche.\n\nQuel nombre écrit-elle ?",
+    "image": null,
+    "answer": {
+      "value": 4000,
+      "accepted": [
+        "4000",
+        "4 000",
+        "quatre mille",
+        "quatre-mille"
+      ]
+    },
+    "solution_steps": [
+      "3 640 est entre deux milliers : 3 000 et 4 000.",
+      "Il a 6 centaines. Un millier, c'est 10 centaines : 6 centaines, c'est plus que la moitié, 5 centaines.",
+      "3 640 est donc plus près de 4 000 que de 3 000 : Zoé écrit **4 000**.",
+      "Erreur à éviter : garder seulement le chiffre des milliers et écrire 3 000. On prend le millier le plus proche."
+    ],
+    "hint": "Entre quels milliers est 3 640 ? Duquel est-il le plus près ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération."
+  },
+  {
+    "id": "EX-B017-D-04",
+    "skill_id": "B017",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sans poser les additions, quelle somme est la plus grande ?",
+    "image": null,
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On arrondit chaque nombre à la centaine la plus proche, puis on ajoute les centaines.",
+      "a : 681 est proche de 700, et 34 ne fait pas une centaine : environ 700. b : $400 + 200 = 600$. c : $600 + 100 = 700$.",
+      "d : 297 est proche de 300 et 498 de 500 : $300 + 500 = 800$.",
+      "d est proche de 800, les autres de 700 ou de 600 : **d** est la plus grande somme."
+    ],
+    "hint": "Remplace chaque nombre par la centaine la plus proche.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$681 + 34$",
+        "misconception": "L'élève choisit la somme qui a le plus grand premier nombre. Mais 34 est petit : la somme est proche de 700."
+      },
+      {
+        "key": "b",
+        "text": "$398 + 189$",
+        "misconception": "L'élève prend les 9 pour de grands nombres. Mais 398 est proche de 400 et 189 de 200 : la somme est proche de 600."
+      },
+      {
+        "key": "c",
+        "text": "$621 + 108$",
+        "misconception": "L'élève garde seulement le chiffre des centaines : 6 + 1 = 7 centaines ici, contre 2 + 4 pour d. Mais 297 est presque 300, et 498 presque 500."
+      },
+      {
+        "key": "d",
+        "text": "$297 + 498$",
+        "misconception": null
+      }
+    ]
+  },
+  {
     "id": "EX-B017-E-01",
     "skill_id": "B017",
     "level": "entrainement",
@@ -135,6 +205,70 @@
     "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération."
   },
   {
+    "id": "EX-B017-E-03",
+    "skill_id": "B017",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Sans calculer exactement, entre quels nombres se trouve le résultat de $7 \\times 46$ ?",
+    "image": null,
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "46 est entre 40 et 50.",
+      "Donc $7 \\times 46$ est entre $7 \\times 40$ et $7 \\times 50$.",
+      "$7 \\times 40 = 280$ : 7 fois 4 dizaines, 28 dizaines. $7 \\times 50 = 350$ : 35 dizaines.",
+      "Le résultat est **entre 280 et 350**."
+    ],
+    "hint": "46 est entre deux dizaines. Multiplie chacune par 7.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Entre 280 et 350",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Entre 2 800 et 3 500",
+        "misconception": "L'élève calcule bien 7 fois 4 et 7 fois 5, puis met deux zéros au lieu d'un : 40 et 50 ne sont que des dizaines."
+      },
+      {
+        "key": "c",
+        "text": "Entre 40 et 50",
+        "misconception": "L'élève encadre 46, mais oublie de multiplier par 7."
+      },
+      {
+        "key": "d",
+        "text": "Entre 350 et 420",
+        "misconception": "L'élève encadre 46 entre 50 et 60. Mais 46 est plus petit que 50 : il est entre 40 et 50."
+      }
+    ]
+  },
+  {
+    "id": "EX-B017-E-04",
+    "skill_id": "B017",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Pour une sortie au cinéma, trois classes de 18, 21 et 19 élèves vont dans une salle de 52 places. Sans calcul exact, Mia dit : « Tout le monde aura une place. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On arrondit chaque classe à la dizaine la plus proche : 18, 21 et 19 sont tous proches de 20.",
+      "$20 + 20 + 20 = 60$ : il y a environ 60 élèves.",
+      "Chaque classe a au moins 18 élèves, à 2 de 20 au plus : le vrai total est au moins $60 - 6 = 54$, plus que 52 places.",
+      "Mia a **tort** : il manque des places. Le calcul exact donne 58 élèves."
+    ],
+    "hint": "Arrondis chaque classe à la dizaine la plus proche, puis compare avec 52.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération."
+  },
+  {
     "id": "EX-B017-M-01",
     "skill_id": "B017",
     "level": "maitrise",
@@ -190,6 +324,70 @@
       "Il reste environ 2 000 € : la bonne réponse est b. Le calcul exact donne 2 070 €."
     ],
     "hint": "Estime d'abord la dépense totale, puis retire-la du budget.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération."
+  },
+  {
+    "id": "EX-B017-M-03",
+    "skill_id": "B017",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Pour un projet d'école, les 7 classes apportent chacune 186 bouchons. Il en faut 1 600.\n\nSans calcul exact, en ont-elles assez ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Chaque classe apporte 186 bouchons : on cherche 7 fois 186, une multiplication.",
+      "186 est proche de 200. $7 \\times 200 = 1\\,400$, car 7 fois 2 centaines font 14 centaines.",
+      "Chaque classe apporte moins de 200 bouchons : les 7 classes en apportent moins de $1\\,400$, donc moins que $1\\,600$.",
+      "Elles n'en ont pas assez, environ $1\\,400$ : **c**. Le calcul exact donne $1\\,302$."
+    ],
+    "hint": "Remplace 186 par la centaine la plus proche, puis multiplie par 7.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Oui : elles en ont environ 14 000.",
+        "misconception": "L'élève met trop de zéros : 7 fois 2 centaines font 14 centaines, 1 400, pas 14 000."
+      },
+      {
+        "key": "b",
+        "text": "Non : elles en ont environ 193.",
+        "misconception": "L'élève additionne 7 et 186 au lieu de multiplier : chacune des 7 classes apporte 186 bouchons."
+      },
+      {
+        "key": "c",
+        "text": "Non : elles en ont environ 1 400.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Non : elles en ont environ 700.",
+        "misconception": "L'élève garde seulement le chiffre des centaines de 186, 100, au lieu de la centaine la plus proche, 200."
+      }
+    ]
+  },
+  {
+    "id": "EX-B017-M-04",
+    "skill_id": "B017",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Sans calculer exactement, Adam dit : « $32 \\times 59$ est plus grand que $69 \\times 22$. »\n\nA-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "32 est proche de 30 et 59 de 60 : $30 \\times 60 = 1\\,800$, car 3 dizaines fois 6 dizaines font 18 centaines.",
+      "69 est proche de 70 et 22 de 20 : $70 \\times 20 = 1\\,400$, 14 centaines.",
+      "1 800 est bien plus grand que 1 400, et les arrondis sont petits : Adam a **raison**.",
+      "Erreur à éviter : comparer seulement les premiers nombres, 32 et 69. C'est le produit qui compte."
+    ],
+    "hint": "Arrondis les quatre nombres à la dizaine la plus proche.",
     "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération."

@@ -66,6 +66,65 @@
     "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre."
   },
   {
+    "id": "EX-B008-D-03",
+    "skill_id": "B008",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Malik pose la division euclidienne de $3\\,724$ par 7. Il n'a pas fini.\n\nQuel est le rang du premier chiffre du quotient ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On commence par la gauche. 3 milliers ne suffisent pas pour faire un groupe de 7 : on ne commence pas par les milliers.",
+      "On prend les 37 centaines : $7 \\times 5 = 35$, et 35 ne dépasse pas 37. Le premier chiffre du quotient est au rang des centaines.",
+      "Le premier chiffre du quotient est au **rang des centaines** : le quotient aura un chiffre des centaines, un des dizaines et un des unités.",
+      "En finissant la division, on trouve $3\\,724 = 7 \\times 532$ : le quotient 532 commence bien aux centaines."
+    ],
+    "hint": "Par quel rang commence-t-on : les milliers ou les centaines ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le rang des unités",
+        "misconception": "L'élève croit que le quotient n'a qu'un chiffre, comme dans les divisions de la table de 7. C'est le cas quand le nombre divisé est plus petit que 70, pas ici."
+      },
+      {
+        "key": "b",
+        "text": "Le rang des centaines",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Le rang des milliers",
+        "misconception": "L'élève commence par les milliers : 3 milliers ne font pas un groupe de 7. On ne commence pas un quotient par un 0 ; on prend les 37 centaines."
+      }
+    ]
+  },
+  {
+    "id": "EX-B008-D-04",
+    "skill_id": "B008",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Léa a posé la division euclidienne de 422 par 9. Elle trouve un quotient de 46 et un reste de 8.\n\nA-t-elle juste ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On vérifie l'égalité de la division : $9 \\times 46 = 414$, puis $414 + 8 = 422$. On retrouve le nombre divisé.",
+      "On vérifie le reste : 8 est plus petit que le diviseur 9. On ne peut pas faire un groupe de 9 de plus.",
+      "Les deux vérifications marchent : Léa a **juste**, $422 = 9 \\times 46 + 8$.",
+      "Un reste de 8 pour un diviseur 9 est grand, mais il est permis : il est plus petit que 9."
+    ],
+    "hint": "Multiplie le diviseur par le quotient, ajoute le reste. Puis compare le reste au diviseur.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre."
+  },
+  {
     "id": "EX-B008-E-01",
     "skill_id": "B008",
     "level": "entrainement",
@@ -107,6 +166,82 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre.",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-B008-E-03",
+    "skill_id": "B008",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Sami range ses 132 photos dans un album, 9 photos par page. Il écrit $132 = 9 \\times 14 + 6$.\n\nQuelle phrase est juste ?",
+    "image": null,
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Dans $132 = 9 \\times 14 + 6$, 9 est le nombre de photos d'une page pleine, 14 le quotient, 6 le reste.",
+      "Le quotient 14 compte les pages pleines : 14 pages de 9 photos.",
+      "Le reste 6 compte les photos qui restent : elles ne remplissent pas une page, il leur faut une page de plus.",
+      "La phrase juste est : **14 pages pleines, et 6 photos sur une autre page**."
+    ],
+    "hint": "Que compte le quotient ? Et le reste ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "6 pages pleines, et il lui reste 14 photos à ranger.",
+        "misconception": "L'élève échange le quotient et le reste : avec 14 photos de reste, il remplirait une page de plus."
+      },
+      {
+        "key": "b",
+        "text": "Il lui faut 14 pages en tout pour ses photos.",
+        "misconception": "L'élève oublie les 6 photos du reste : elles ont besoin d'une page de plus."
+      },
+      {
+        "key": "c",
+        "text": "15 pages pleines avec toutes ses photos.",
+        "misconception": "La 15e page ne reçoit que les 6 photos du reste : elle n'est pas pleine."
+      },
+      {
+        "key": "d",
+        "text": "14 pages pleines, et 6 photos sur une autre page.",
+        "misconception": null
+      }
+    ]
+  },
+  {
+    "id": "EX-B008-E-04",
+    "skill_id": "B008",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Hana partage 96 cartes entre ses 7 amis, autant pour chacun et le plus possible.\n\nCombien de cartes restent à Hana ?",
+    "image": null,
+    "answer": {
+      "value": 5,
+      "unit": "cartes",
+      "accepted": [
+        "5",
+        "5 cartes",
+        "5 carte",
+        "cinq",
+        "cinq cartes",
+        "cinq carte",
+        "il reste 5 cartes",
+        "5 cartes restent",
+        "il en reste 5"
+      ]
+    },
+    "solution_steps": [
+      "On partage 96 cartes en 7 parts égales : on pose la division euclidienne de 96 par 7. La question porte sur les cartes qui restent : c'est le reste.",
+      "9 dizaines divisées par 7 : $7 \\times 1 = 7$, on écrit 1 au quotient, au rang des dizaines. Il reste $9 - 7 = 2$ dizaines.",
+      "On abaisse le 6 : 2 dizaines et 6 unités font 26. $7 \\times 3 = 21$, on écrit 3 au rang des unités. Il reste $26 - 21 = 5$.",
+      "$96 = 7 \\times 13 + 5$ : chaque ami reçoit 13 cartes, et **5 cartes** restent à Hana. Le reste 5 est plus petit que 7 : impossible de donner une carte de plus à chacun. Erreur à éviter : répondre 13, la part de chaque ami."
+    ],
+    "hint": "Après la division, que compte le quotient ? Et le reste ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre."
   },
   {
     "id": "EX-B008-M-01",
@@ -167,5 +302,82 @@
     "estimated_duration_s": 100,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre."
+  },
+  {
+    "id": "EX-B008-M-03",
+    "skill_id": "B008",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Mia a 125 perles. Elle fait des colliers de 9 perles, le plus possible.\n\nCombien de perles lui manque-t-il pour faire un collier de plus ?",
+    "image": null,
+    "answer": {
+      "value": 1,
+      "unit": "perle",
+      "accepted": [
+        "1",
+        "1 perles",
+        "1 perle",
+        "un",
+        "un perles",
+        "un perle",
+        "une seule",
+        "une seule perle",
+        "une",
+        "une perle"
+      ]
+    },
+    "solution_steps": [
+      "On fait des groupes de 9 perles avec 125 perles : on pose la division euclidienne de 125 par 9.",
+      "12 dizaines : $9 \\times 1 = 9$, on écrit 1, il reste $12 - 9 = 3$ dizaines. On abaisse le 5 : 35. $9 \\times 3 = 27$, on écrit 3, il reste $35 - 27 = 8$.",
+      "$125 = 9 \\times 13 + 8$ : Mia fait 13 colliers, et il lui reste 8 perles.",
+      "Un collier de plus demande 9 perles : il en manque $9 - 8 = 1$. Il lui manque **1 perle**. Erreur à éviter : répondre 8, le reste, qui compte les perles qu'elle a, pas celles qui manquent."
+    ],
+    "hint": "Pose la division : que représente le reste ? Combien en faut-il pour un collier ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre."
+  },
+  {
+    "id": "EX-B008-M-04",
+    "skill_id": "B008",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Les 159 élèves de l'école mangent à des tables de 7. Le cuisinier écrit $159 = 7 \\times 22 + 5$.\n\nPour quelle question la réponse est-elle 5 ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Dans $159 = 7 \\times 22 + 5$ : 7 est le nombre d'élèves d'une table pleine, 22 le quotient, 5 le reste.",
+      "Le quotient 22 compte les tables pleines ; il faut une table de plus pour les autres élèves, 23 tables en tout.",
+      "Le reste 5 compte les élèves qui ne remplissent pas une table : ils sont assis à la table qui n'est pas pleine.",
+      "La réponse 5 va avec **la question c**."
+    ],
+    "hint": "Que compte le reste dans cette situation ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre.",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Combien de tables sont pleines ?",
+        "misconception": "Les tables pleines sont comptées par le quotient, 22, pas par le reste."
+      },
+      {
+        "key": "b",
+        "text": "Combien de tables faut-il en tout pour asseoir les élèves ?",
+        "misconception": "Il faut les 22 tables pleines et une de plus : 23 tables. Le reste ne compte pas des tables."
+      },
+      {
+        "key": "c",
+        "text": "Combien d'élèves sont à la table qui n'est pas pleine ?",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Combien d'élèves sont assis à une table pleine ?",
+        "misconception": "Une table pleine reçoit 7 élèves : c'est le diviseur, pas le reste."
+      }
+    ]
   }
 ]

@@ -70,6 +70,84 @@
     "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »"
   },
   {
+    "id": "EX-B056-D-03",
+    "skill_id": "B056",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un mur a 7 rangées de 36 carreaux. Sur le dessin, on l'a partagé en deux parties : 30 carreaux et 6 carreaux dans chaque rangée.\n\nCombien de carreaux le mur a-t-il en tout ?",
+    "image": "figures/EX-B056-D-03",
+    "answer": {
+      "value": 252,
+      "unit": "carreaux",
+      "accepted": [
+        "252",
+        "252 carreaux",
+        "252 carreau",
+        "deux cent cinquante deux",
+        "deux cent cinquante deux carreaux",
+        "deux cent cinquante deux carreau",
+        "deux cent cinquante-deux",
+        "deux cent cinquante-deux carreaux",
+        "deux cent cinquante-deux carreau",
+        "deux-cent-cinquante-deux",
+        "deux-cent-cinquante-deux carreaux",
+        "deux-cent-cinquante-deux carreau"
+      ]
+    },
+    "solution_steps": [
+      "Le mur a 7 rangées de 36 carreaux : il compte $7 \\times 36$ carreaux.",
+      "Chaque rangée est coupée en deux, car $36 = 30 + 6$. Partie de gauche : $7 \\times 30 = 210$ carreaux. Partie de droite : $7 \\times 6 = 42$ carreaux.",
+      "On ajoute les deux parties : $210 + 42 = 252$.",
+      "Le mur a **252 carreaux**. Erreur à éviter : $7 \\times 30 + 6 = 216$, qui oublie 6 rangées de la partie de droite."
+    ],
+    "hint": "Compte les carreaux de chaque partie, puis ajoute.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »"
+  },
+  {
+    "id": "EX-B056-D-04",
+    "skill_id": "B056",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Nathan calcule 5 × 38. Il écrit :\n\n5 × 30 + 8 = 158\n\nQuelle erreur a-t-il faite ?",
+    "image": null,
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "38, c'est 30 + 8 : cinq fois 38, c'est cinq fois 30 et cinq fois 8.",
+      "$5 \\times 30 = 150$ et $5 \\times 8 = 40$, donc $5 \\times 38 = 150 + 40 = 190$.",
+      "Nathan a écrit 150 + 8 : il a ajouté le 8 sans le multiplier par 5. C'est l'erreur **a**."
+    ],
+    "hint": "Chaque morceau de 38 a-t-il été multiplié par 5 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il n'a pas multiplié le 8 par 5.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Il a mal décomposé 38.",
+        "misconception": "38, c'est bien 30 + 8 : la décomposition est juste."
+      },
+      {
+        "key": "c",
+        "text": "Il s'est trompé dans 5 × 30.",
+        "misconception": "5 × 30 = 150 est juste : 5 fois 3 dizaines, 15 dizaines."
+      },
+      {
+        "key": "d",
+        "text": "Il aurait dû multiplier 30 par 8.",
+        "misconception": "Multiplier les deux morceaux de 38 entre eux n'a pas de sens : c'est chaque morceau qu'on multiplie par 5."
+      }
+    ]
+  },
+  {
     "id": "EX-B056-E-01",
     "skill_id": "B056",
     "level": "entrainement",
@@ -111,6 +189,91 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-B056-E-03",
+    "skill_id": "B056",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Pour calculer 5 × 181, quel calcul donne le bon résultat ?",
+    "image": null,
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "181, c'est 100 + 80 + 1 : on multiplie chaque morceau par 5.",
+      "$5 \\times 100 = 500$, $5 \\times 80 = 400$ et $5 \\times 1 = 5$.",
+      "$500 + 400 + 5 = 905$ : $5 \\times 181 = 905$. C'est le calcul **d**."
+    ],
+    "hint": "Écris 181 avec ses centaines, ses dizaines et ses unités. Chaque morceau est multiplié par 5.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "5 × 100 + 80 + 1",
+        "misconception": "L'élève ne multiplie que la centaine : 80 et 1 ne sont pas multipliés par 5. Ce calcul donne 581."
+      },
+      {
+        "key": "b",
+        "text": "5 × 1 + 5 × 8 + 5 × 1",
+        "misconception": "L'élève prend les chiffres de 181 pour des unités : le premier 1 vaut 100, le 8 vaut 80. Ce calcul donne 50."
+      },
+      {
+        "key": "c",
+        "text": "5 × 18 + 5 × 1",
+        "misconception": "L'élève lit 18 au lieu de 180 : 181, c'est 180 + 1. Ce calcul donne 95."
+      },
+      {
+        "key": "d",
+        "text": "5 × 100 + 5 × 80 + 5 × 1",
+        "misconception": null
+      }
+    ]
+  },
+  {
+    "id": "EX-B056-E-04",
+    "skill_id": "B056",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Ce rectangle représente 6 rangées de 29 cases ; il est partagé en deux parties. Pour compter les cases, Léo écrit :\n\n6 × 2 + 6 × 9 = 66\n\nQuelle erreur a-t-il faite ?",
+    "image": "figures/EX-B056-E-04",
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le dessin partage chaque rangée en 20 cases et 9 cases : 29, c'est 20 + 9.",
+      "Il faut multiplier chaque partie par 6 : $6 \\times 20 + 6 \\times 9 = 120 + 54 = 174$.",
+      "Léo a écrit $6 \\times 2$ au lieu de $6 \\times 20$ : le chiffre 2 de 29 vaut 2 dizaines, 20. Son résultat, 66, est bien trop petit : la partie de gauche compte à elle seule 120 cases.",
+      "Son erreur : **il a écrit 2 au lieu de 20**."
+    ],
+    "hint": "Vérifie chaque morceau de l'écriture de Léo.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il n'a pas multiplié le 9 par 6.",
+        "misconception": "Le 9 est bien multiplié : Léo a écrit 6 × 9."
+      },
+      {
+        "key": "b",
+        "text": "Il a multiplié les deux parties entre elles.",
+        "misconception": "Léo a ajouté 6 × 2 et 6 × 9, il ne les a pas multipliés entre eux."
+      },
+      {
+        "key": "c",
+        "text": "Il a écrit 2 au lieu de 20.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Il s'est trompé dans 6 × 9.",
+        "misconception": "6 × 9 = 54 est juste, et 12 + 54 = 66 aussi : le calcul est bien fait, c'est l'écriture qui est fausse."
+      }
+    ]
   },
   {
     "id": "EX-B056-M-01",
@@ -179,5 +342,80 @@
     "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »"
+  },
+  {
+    "id": "EX-B056-M-03",
+    "skill_id": "B056",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Au potager de l'école, les élèves ont planté 9 rangées de 37 poireaux. Le dessin partage chaque rangée en 30 et 7.\n\nCombien de poireaux ont-ils plantés ?",
+    "image": "figures/EX-B056-M-03",
+    "answer": {
+      "value": 333,
+      "unit": "poireaux",
+      "accepted": [
+        "333",
+        "333 poireaux",
+        "333 poireau",
+        "trois cent trente trois",
+        "trois cent trente trois poireaux",
+        "trois cent trente trois poireau",
+        "trois cent trente-trois",
+        "trois cent trente-trois poireaux",
+        "trois cent trente-trois poireau",
+        "trois-cent-trente-trois",
+        "trois-cent-trente-trois poireaux",
+        "trois-cent-trente-trois poireau",
+        "333 poireaux plantés"
+      ]
+    },
+    "solution_steps": [
+      "9 rangées de 37 poireaux : il y en a $9 \\times 37$. Le dessin coupe 37 en $30 + 7$.",
+      "Partie de gauche : $9 \\times 30 = 270$, car 9 fois 3 dizaines font 27 dizaines. Partie de droite : $9 \\times 7 = 63$.",
+      "On ajoute les deux parties : $270 + 63 = 333$.",
+      "Les élèves ont planté **333 poireaux**. Erreur à éviter : $9 \\times 30 + 7 = 277$, qui ne compte que 7 poireaux pour toute la partie de droite."
+    ],
+    "hint": "Calcule chaque partie du rectangle, puis ajoute.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »"
+  },
+  {
+    "id": "EX-B056-M-04",
+    "skill_id": "B056",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Pour calculer 11 × 43, Timéo écrit : 10 × 43 + 43. Lina lui dit : « C'est faux, tu as oublié de multiplier le dernier 43. »\n\nQui a raison ?",
+    "image": null,
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "11, c'est 10 + 1 : onze fois 43, c'est dix fois 43 plus une fois 43.",
+      "Une fois 43, c'est 43 : Timéo l'a écrit sans « 1 × », mais il l'a bien compté.",
+      "$10 \\times 43 = 430$, puis $430 + 43 = 473$ : $11 \\times 43 = 473$.",
+      "C'est **Timéo** qui a raison. Ici, le 43 tout seul n'est pas un morceau oublié : c'est $1 \\times 43$."
+    ],
+    "hint": "Décompose 11. Que vaut une fois 43 ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Lina : le dernier 43 n'est pas multiplié.",
+        "misconception": "L'élève applique la règle « chaque morceau est multiplié » sans voir que le morceau 1, multiplié par 43, donne 43."
+      },
+      {
+        "key": "b",
+        "text": "Timéo : ce 43, c'est une fois 43.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Lina : il fallait écrire 10 × 43 + 1.",
+        "misconception": "C'est l'erreur à éviter : le 1 de 11 doit être multiplié par 43. Ce calcul donnerait 431."
+      }
+    ]
   }
 ]

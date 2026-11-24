@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 3829,
+    "total_exercises": 3871,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -15217,6 +15217,65 @@
       "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre."
     },
     {
+      "id": "EX-B008-D-03",
+      "skill_id": "B008",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Malik pose la division euclidienne de $3\\,724$ par 7. Il n'a pas fini.\n\nQuel est le rang du premier chiffre du quotient ?",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On commence par la gauche. 3 milliers ne suffisent pas pour faire un groupe de 7 : on ne commence pas par les milliers.",
+        "On prend les 37 centaines : $7 \\times 5 = 35$, et 35 ne dépasse pas 37. Le premier chiffre du quotient est au rang des centaines.",
+        "Le premier chiffre du quotient est au **rang des centaines** : le quotient aura un chiffre des centaines, un des dizaines et un des unités.",
+        "En finissant la division, on trouve $3\\,724 = 7 \\times 532$ : le quotient 532 commence bien aux centaines."
+      ],
+      "hint": "Par quel rang commence-t-on : les milliers ou les centaines ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le rang des unités",
+          "misconception": "L'élève croit que le quotient n'a qu'un chiffre, comme dans les divisions de la table de 7. C'est le cas quand le nombre divisé est plus petit que 70, pas ici."
+        },
+        {
+          "key": "b",
+          "text": "Le rang des centaines",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Le rang des milliers",
+          "misconception": "L'élève commence par les milliers : 3 milliers ne font pas un groupe de 7. On ne commence pas un quotient par un 0 ; on prend les 37 centaines."
+        }
+      ]
+    },
+    {
+      "id": "EX-B008-D-04",
+      "skill_id": "B008",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Léa a posé la division euclidienne de 422 par 9. Elle trouve un quotient de 46 et un reste de 8.\n\nA-t-elle juste ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On vérifie l'égalité de la division : $9 \\times 46 = 414$, puis $414 + 8 = 422$. On retrouve le nombre divisé.",
+        "On vérifie le reste : 8 est plus petit que le diviseur 9. On ne peut pas faire un groupe de 9 de plus.",
+        "Les deux vérifications marchent : Léa a **juste**, $422 = 9 \\times 46 + 8$.",
+        "Un reste de 8 pour un diviseur 9 est grand, mais il est permis : il est plus petit que 9."
+      ],
+      "hint": "Multiplie le diviseur par le quotient, ajoute le reste. Puis compare le reste au diviseur.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre."
+    },
+    {
       "id": "EX-B008-E-01",
       "skill_id": "B008",
       "level": "entrainement",
@@ -15258,6 +15317,82 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre.",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-B008-E-03",
+      "skill_id": "B008",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Sami range ses 132 photos dans un album, 9 photos par page. Il écrit $132 = 9 \\times 14 + 6$.\n\nQuelle phrase est juste ?",
+      "image": null,
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Dans $132 = 9 \\times 14 + 6$, 9 est le nombre de photos d'une page pleine, 14 le quotient, 6 le reste.",
+        "Le quotient 14 compte les pages pleines : 14 pages de 9 photos.",
+        "Le reste 6 compte les photos qui restent : elles ne remplissent pas une page, il leur faut une page de plus.",
+        "La phrase juste est : **14 pages pleines, et 6 photos sur une autre page**."
+      ],
+      "hint": "Que compte le quotient ? Et le reste ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "6 pages pleines, et il lui reste 14 photos à ranger.",
+          "misconception": "L'élève échange le quotient et le reste : avec 14 photos de reste, il remplirait une page de plus."
+        },
+        {
+          "key": "b",
+          "text": "Il lui faut 14 pages en tout pour ses photos.",
+          "misconception": "L'élève oublie les 6 photos du reste : elles ont besoin d'une page de plus."
+        },
+        {
+          "key": "c",
+          "text": "15 pages pleines avec toutes ses photos.",
+          "misconception": "La 15e page ne reçoit que les 6 photos du reste : elle n'est pas pleine."
+        },
+        {
+          "key": "d",
+          "text": "14 pages pleines, et 6 photos sur une autre page.",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "id": "EX-B008-E-04",
+      "skill_id": "B008",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Hana partage 96 cartes entre ses 7 amis, autant pour chacun et le plus possible.\n\nCombien de cartes restent à Hana ?",
+      "image": null,
+      "answer": {
+        "value": 5,
+        "unit": "cartes",
+        "accepted": [
+          "5",
+          "5 cartes",
+          "5 carte",
+          "cinq",
+          "cinq cartes",
+          "cinq carte",
+          "il reste 5 cartes",
+          "5 cartes restent",
+          "il en reste 5"
+        ]
+      },
+      "solution_steps": [
+        "On partage 96 cartes en 7 parts égales : on pose la division euclidienne de 96 par 7. La question porte sur les cartes qui restent : c'est le reste.",
+        "9 dizaines divisées par 7 : $7 \\times 1 = 7$, on écrit 1 au quotient, au rang des dizaines. Il reste $9 - 7 = 2$ dizaines.",
+        "On abaisse le 6 : 2 dizaines et 6 unités font 26. $7 \\times 3 = 21$, on écrit 3 au rang des unités. Il reste $26 - 21 = 5$.",
+        "$96 = 7 \\times 13 + 5$ : chaque ami reçoit 13 cartes, et **5 cartes** restent à Hana. Le reste 5 est plus petit que 7 : impossible de donner une carte de plus à chacun. Erreur à éviter : répondre 13, la part de chaque ami."
+      ],
+      "hint": "Après la division, que compte le quotient ? Et le reste ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre."
     },
     {
       "id": "EX-B008-M-01",
@@ -15318,6 +15453,83 @@
       "estimated_duration_s": 100,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre."
+    },
+    {
+      "id": "EX-B008-M-03",
+      "skill_id": "B008",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Mia a 125 perles. Elle fait des colliers de 9 perles, le plus possible.\n\nCombien de perles lui manque-t-il pour faire un collier de plus ?",
+      "image": null,
+      "answer": {
+        "value": 1,
+        "unit": "perle",
+        "accepted": [
+          "1",
+          "1 perles",
+          "1 perle",
+          "un",
+          "un perles",
+          "un perle",
+          "une seule",
+          "une seule perle",
+          "une",
+          "une perle"
+        ]
+      },
+      "solution_steps": [
+        "On fait des groupes de 9 perles avec 125 perles : on pose la division euclidienne de 125 par 9.",
+        "12 dizaines : $9 \\times 1 = 9$, on écrit 1, il reste $12 - 9 = 3$ dizaines. On abaisse le 5 : 35. $9 \\times 3 = 27$, on écrit 3, il reste $35 - 27 = 8$.",
+        "$125 = 9 \\times 13 + 8$ : Mia fait 13 colliers, et il lui reste 8 perles.",
+        "Un collier de plus demande 9 perles : il en manque $9 - 8 = 1$. Il lui manque **1 perle**. Erreur à éviter : répondre 8, le reste, qui compte les perles qu'elle a, pas celles qui manquent."
+      ],
+      "hint": "Pose la division : que représente le reste ? Combien en faut-il pour un collier ?",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre."
+    },
+    {
+      "id": "EX-B008-M-04",
+      "skill_id": "B008",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Les 159 élèves de l'école mangent à des tables de 7. Le cuisinier écrit $159 = 7 \\times 22 + 5$.\n\nPour quelle question la réponse est-elle 5 ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Dans $159 = 7 \\times 22 + 5$ : 7 est le nombre d'élèves d'une table pleine, 22 le quotient, 5 le reste.",
+        "Le quotient 22 compte les tables pleines ; il faut une table de plus pour les autres élèves, 23 tables en tout.",
+        "Le reste 5 compte les élèves qui ne remplissent pas une table : ils sont assis à la table qui n'est pas pleine.",
+        "La réponse 5 va avec **la question c**."
+      ],
+      "hint": "Que compte le reste dans cette situation ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : poser et effectuer des divisions euclidiennes avec un diviseur à un chiffre.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Combien de tables sont pleines ?",
+          "misconception": "Les tables pleines sont comptées par le quotient, 22, pas par le reste."
+        },
+        {
+          "key": "b",
+          "text": "Combien de tables faut-il en tout pour asseoir les élèves ?",
+          "misconception": "Il faut les 22 tables pleines et une de plus : 23 tables. Le reste ne compte pas des tables."
+        },
+        {
+          "key": "c",
+          "text": "Combien d'élèves sont à la table qui n'est pas pleine ?",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Combien d'élèves sont assis à une table pleine ?",
+          "misconception": "Une table pleine reçoit 7 élèves : c'est le diviseur, pas le reste."
+        }
+      ]
     },
     {
       "id": "EX-B011-D-01",
@@ -15721,6 +15933,65 @@
       "methode": "concret"
     },
     {
+      "id": "EX-B012-D-03",
+      "skill_id": "B012",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Quel problème se résout avec le calcul $33 - (12 + 9)$ ?",
+      "image": null,
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Dans $33 - (12 + 9)$, on calcule d'abord la parenthèse : $12 + 9 = 21$, deux nombres que l'on réunit.",
+        "Puis on retire ce total de 33 : $33 - 21 = 12$.",
+        "Dans le problème a, Léo donne 12 billes et 9 billes, 21 en tout, qu'il retire de ses 33 : c'est **le problème a**.",
+        "Le problème b retire 12 puis ajoute 9 ; le problème c n'utilise pas 33."
+      ],
+      "hint": "Que fait-on d'abord avec 12 et 9 ? Que fait-on ensuite avec 33 ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir effectuer un calcul contenant des parenthèses.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Léo a 33 billes. Il en donne 12 à Lou et 9 à Sam. Combien lui en reste-t-il ?",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Léo a 33 billes. Il en donne 12, puis il en gagne 9. Combien en a-t-il ?",
+          "misconception": "L'élève lit les nombres dans l'ordre sans voir la parenthèse. Ce problème se calcule $(33 - 12) + 9$ : on retire 12, puis on ajoute 9."
+        },
+        {
+          "key": "c",
+          "text": "Lou a 12 billes et Sam en a 9. Combien en ont-ils ensemble ?",
+          "misconception": "L'élève ne regarde que la parenthèse : ce problème se calcule $12 + 9$, sans le 33."
+        }
+      ]
+    },
+    {
+      "id": "EX-B012-D-04",
+      "skill_id": "B012",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Avec les nombres 6, 3 et 8, dans cet ordre, Lina veut un calcul qui donne 72. Elle écrit $6 + (3 \\times 8)$.\n\nA-t-elle réussi ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "On calcule d'abord la parenthèse : $3 \\times 8 = 24$.",
+        "Puis $6 + 24 = 30$ : le calcul de Lina donne 30, pas 72.",
+        "Pour obtenir 72, il faut d'abord ajouter 6 et 3 : $(6 + 3) \\times 8 = 9 \\times 8 = 72$.",
+        "Lina n'a **pas réussi**. Erreur à éviter : calculer dans l'ordre de lecture, 6 plus 3, puis fois 8, sans regarder où est la parenthèse."
+      ],
+      "hint": "Calcule d'abord ce qui est entre parenthèses.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir effectuer un calcul contenant des parenthèses."
+    },
+    {
       "id": "EX-B012-E-01",
       "skill_id": "B012",
       "level": "entrainement",
@@ -15760,6 +16031,70 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : savoir effectuer un calcul contenant des parenthèses.",
       "methode": "variation"
+    },
+    {
+      "id": "EX-B012-E-03",
+      "skill_id": "B012",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Tom calcule $80 - (30 + 5)$. Il trouve 55.\n\nQuelle erreur a-t-il faite ?",
+      "image": null,
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Avec la parenthèse d'abord : $30 + 5 = 35$, puis $80 - 35 = 45$. Le bon résultat est 45.",
+        "On refait le chemin de Tom : $80 - 30 = 50$, puis $50 + 5 = 55$.",
+        "Il a retiré 30, puis ajouté 5 : il a lu le calcul de gauche à droite, comme s'il n'y avait pas de parenthèse.",
+        "La parenthèse dit qu'on retire les 35 d'un coup : le 5 se retire, il ne s'ajoute pas. La bonne réponse est **d**."
+      ],
+      "hint": "Refais le calcul de Tom en lisant de gauche à droite.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir effectuer un calcul contenant des parenthèses.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il s'est trompé dans $30 + 5$.",
+          "misconception": "$30 + 5 = 35$ est juste : avec 35, il aurait trouvé $80 - 35 = 45$."
+        },
+        {
+          "key": "b",
+          "text": "Il a fait d'abord la parenthèse.",
+          "misconception": "C'est ce qu'il fallait faire : $30 + 5 = 35$, puis $80 - 35 = 45$, pas 55."
+        },
+        {
+          "key": "c",
+          "text": "Il a ajouté 80 et 30.",
+          "misconception": "$80 + 30 = 110$, pas 55 : ce n'est pas le calcul de Tom."
+        },
+        {
+          "key": "d",
+          "text": "Il a retiré 30 puis ajouté 5.",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "id": "EX-B012-E-04",
+      "skill_id": "B012",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Dans chacune de ses 5 boîtes de 9 feutres, Sacha a perdu 2 feutres. Pour compter les feutres qui restent, il écrit $(9 - 2) \\times 5$.\n\nA-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Dans chaque boîte, il reste $9 - 2 = 7$ feutres : c'est la parenthèse.",
+        "Il y a 5 boîtes pareilles : on prend 5 fois ce reste, $7 \\times 5 = 35$.",
+        "Le calcul $(9 - 2) \\times 5$ donne bien les feutres qui restent : Sacha a **raison**.",
+        "Erreur à éviter : retirer 2 feutres une seule fois, $(9 \\times 5) - 2$. Sacha en a perdu 2 dans chaque boîte."
+      ],
+      "hint": "Combien de feutres reste-t-il dans une seule boîte ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir effectuer un calcul contenant des parenthèses."
     },
     {
       "id": "EX-B012-M-01",
@@ -15816,6 +16151,74 @@
       ],
       "hint": "Que dépense Théo en tout ? C'est cette dépense qu'on retire de ses 200 €.",
       "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir effectuer un calcul contenant des parenthèses."
+    },
+    {
+      "id": "EX-B012-M-03",
+      "skill_id": "B012",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Inès avait 10 images. Elle en a donné 2 à chacun de ses 4 amis. Pour savoir combien il lui en reste, elle calcule $10 - (2 \\times 4)$ et trouve 32.\n\nQuelle erreur a-t-elle faite ?",
+      "image": null,
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "32, c'est plus que ses 10 images : après avoir donné des images, Inès ne peut pas en avoir plus. Son résultat est faux.",
+        "Parenthèse d'abord : $2 \\times 4 = 8$, les images données. Puis $10 - 8 = 2$ : il lui reste 2 images.",
+        "On refait son chemin : $10 - 2 = 8$, puis $8 \\times 4 = 32$. Elle a retiré 2, puis multiplié par 4, sans faire d'abord la parenthèse.",
+        "La bonne réponse est **a**."
+      ],
+      "hint": "Refais son calcul en lisant de gauche à droite. Peut-elle avoir 32 images ?",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : savoir effectuer un calcul contenant des parenthèses.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle a retiré 2, puis multiplié par 4.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Elle s'est trompée dans $2 \\times 4$.",
+          "misconception": "$2 \\times 4 = 8$ est juste : avec 8, elle aurait trouvé $10 - 8 = 2$, pas 32."
+        },
+        {
+          "key": "c",
+          "text": "Elle a retiré 4, puis multiplié par 2.",
+          "misconception": "$10 - 4 = 6$, puis $6 \\times 2 = 12$, pas 32 : ce n'est pas son calcul."
+        },
+        {
+          "key": "d",
+          "text": "Elle a ajouté les images données au lieu de les retirer.",
+          "misconception": "$10 + 8 = 18$, pas 32 : ce n'est pas son calcul."
+        }
+      ]
+    },
+    {
+      "id": "EX-B012-M-04",
+      "skill_id": "B012",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Avec les nombres 9, 4 et 2, dans cet ordre, et les signes moins puis fois, on écrit un calcul avec une paire de parenthèses. On peut la placer de deux façons.\n\nQuel est le plus grand résultat possible ?",
+      "image": null,
+      "answer": {
+        "value": 10,
+        "accepted": [
+          "10",
+          "dix"
+        ]
+      },
+      "solution_steps": [
+        "Première façon : $(9 - 4) \\times 2$. Parenthèse d'abord : $9 - 4 = 5$, puis $5 \\times 2 = 10$.",
+        "Seconde façon : $9 - (4 \\times 2)$. Parenthèse d'abord : $4 \\times 2 = 8$, puis $9 - 8 = 1$.",
+        "Les nombres et les signes sont les mêmes, mais la place de la parenthèse change le résultat : 10 ou 1.",
+        "Le plus grand résultat possible est **10**."
+      ],
+      "hint": "Écris les deux calculs, avec la parenthèse à chaque place, et calcule-les.",
+      "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : savoir effectuer un calcul contenant des parenthèses."
     },
@@ -17061,6 +17464,76 @@
       "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération."
     },
     {
+      "id": "EX-B017-D-03",
+      "skill_id": "B017",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Pour estimer une somme, Zoé arrondit 3 640 au millier le plus proche.\n\nQuel nombre écrit-elle ?",
+      "image": null,
+      "answer": {
+        "value": 4000,
+        "accepted": [
+          "4000",
+          "4 000",
+          "quatre mille",
+          "quatre-mille"
+        ]
+      },
+      "solution_steps": [
+        "3 640 est entre deux milliers : 3 000 et 4 000.",
+        "Il a 6 centaines. Un millier, c'est 10 centaines : 6 centaines, c'est plus que la moitié, 5 centaines.",
+        "3 640 est donc plus près de 4 000 que de 3 000 : Zoé écrit **4 000**.",
+        "Erreur à éviter : garder seulement le chiffre des milliers et écrire 3 000. On prend le millier le plus proche."
+      ],
+      "hint": "Entre quels milliers est 3 640 ? Duquel est-il le plus près ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération."
+    },
+    {
+      "id": "EX-B017-D-04",
+      "skill_id": "B017",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Sans poser les additions, quelle somme est la plus grande ?",
+      "image": null,
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "On arrondit chaque nombre à la centaine la plus proche, puis on ajoute les centaines.",
+        "a : 681 est proche de 700, et 34 ne fait pas une centaine : environ 700. b : $400 + 200 = 600$. c : $600 + 100 = 700$.",
+        "d : 297 est proche de 300 et 498 de 500 : $300 + 500 = 800$.",
+        "d est proche de 800, les autres de 700 ou de 600 : **d** est la plus grande somme."
+      ],
+      "hint": "Remplace chaque nombre par la centaine la plus proche.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$681 + 34$",
+          "misconception": "L'élève choisit la somme qui a le plus grand premier nombre. Mais 34 est petit : la somme est proche de 700."
+        },
+        {
+          "key": "b",
+          "text": "$398 + 189$",
+          "misconception": "L'élève prend les 9 pour de grands nombres. Mais 398 est proche de 400 et 189 de 200 : la somme est proche de 600."
+        },
+        {
+          "key": "c",
+          "text": "$621 + 108$",
+          "misconception": "L'élève garde seulement le chiffre des centaines : 6 + 1 = 7 centaines ici, contre 2 + 4 pour d. Mais 297 est presque 300, et 498 presque 500."
+        },
+        {
+          "key": "d",
+          "text": "$297 + 498$",
+          "misconception": null
+        }
+      ]
+    },
+    {
       "id": "EX-B017-E-01",
       "skill_id": "B017",
       "level": "entrainement",
@@ -17137,6 +17610,70 @@
       "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération."
     },
     {
+      "id": "EX-B017-E-03",
+      "skill_id": "B017",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Sans calculer exactement, entre quels nombres se trouve le résultat de $7 \\times 46$ ?",
+      "image": null,
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "46 est entre 40 et 50.",
+        "Donc $7 \\times 46$ est entre $7 \\times 40$ et $7 \\times 50$.",
+        "$7 \\times 40 = 280$ : 7 fois 4 dizaines, 28 dizaines. $7 \\times 50 = 350$ : 35 dizaines.",
+        "Le résultat est **entre 280 et 350**."
+      ],
+      "hint": "46 est entre deux dizaines. Multiplie chacune par 7.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Entre 280 et 350",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Entre 2 800 et 3 500",
+          "misconception": "L'élève calcule bien 7 fois 4 et 7 fois 5, puis met deux zéros au lieu d'un : 40 et 50 ne sont que des dizaines."
+        },
+        {
+          "key": "c",
+          "text": "Entre 40 et 50",
+          "misconception": "L'élève encadre 46, mais oublie de multiplier par 7."
+        },
+        {
+          "key": "d",
+          "text": "Entre 350 et 420",
+          "misconception": "L'élève encadre 46 entre 50 et 60. Mais 46 est plus petit que 50 : il est entre 40 et 50."
+        }
+      ]
+    },
+    {
+      "id": "EX-B017-E-04",
+      "skill_id": "B017",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Pour une sortie au cinéma, trois classes de 18, 21 et 19 élèves vont dans une salle de 52 places. Sans calcul exact, Mia dit : « Tout le monde aura une place. »\n\nA-t-elle raison ?",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "On arrondit chaque classe à la dizaine la plus proche : 18, 21 et 19 sont tous proches de 20.",
+        "$20 + 20 + 20 = 60$ : il y a environ 60 élèves.",
+        "Chaque classe a au moins 18 élèves, à 2 de 20 au plus : le vrai total est au moins $60 - 6 = 54$, plus que 52 places.",
+        "Mia a **tort** : il manque des places. Le calcul exact donne 58 élèves."
+      ],
+      "hint": "Arrondis chaque classe à la dizaine la plus proche, puis compare avec 52.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération."
+    },
+    {
       "id": "EX-B017-M-01",
       "skill_id": "B017",
       "level": "maitrise",
@@ -17192,6 +17729,70 @@
         "Il reste environ 2 000 € : la bonne réponse est b. Le calcul exact donne 2 070 €."
       ],
       "hint": "Estime d'abord la dépense totale, puis retire-la du budget.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération."
+    },
+    {
+      "id": "EX-B017-M-03",
+      "skill_id": "B017",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Pour un projet d'école, les 7 classes apportent chacune 186 bouchons. Il en faut 1 600.\n\nSans calcul exact, en ont-elles assez ?",
+      "image": null,
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Chaque classe apporte 186 bouchons : on cherche 7 fois 186, une multiplication.",
+        "186 est proche de 200. $7 \\times 200 = 1\\,400$, car 7 fois 2 centaines font 14 centaines.",
+        "Chaque classe apporte moins de 200 bouchons : les 7 classes en apportent moins de $1\\,400$, donc moins que $1\\,600$.",
+        "Elles n'en ont pas assez, environ $1\\,400$ : **c**. Le calcul exact donne $1\\,302$."
+      ],
+      "hint": "Remplace 186 par la centaine la plus proche, puis multiplie par 7.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Oui : elles en ont environ 14 000.",
+          "misconception": "L'élève met trop de zéros : 7 fois 2 centaines font 14 centaines, 1 400, pas 14 000."
+        },
+        {
+          "key": "b",
+          "text": "Non : elles en ont environ 193.",
+          "misconception": "L'élève additionne 7 et 186 au lieu de multiplier : chacune des 7 classes apporte 186 bouchons."
+        },
+        {
+          "key": "c",
+          "text": "Non : elles en ont environ 1 400.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Non : elles en ont environ 700.",
+          "misconception": "L'élève garde seulement le chiffre des centaines de 186, 100, au lieu de la centaine la plus proche, 200."
+        }
+      ]
+    },
+    {
+      "id": "EX-B017-M-04",
+      "skill_id": "B017",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Sans calculer exactement, Adam dit : « $32 \\times 59$ est plus grand que $69 \\times 22$. »\n\nA-t-il raison ?",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "32 est proche de 30 et 59 de 60 : $30 \\times 60 = 1\\,800$, car 3 dizaines fois 6 dizaines font 18 centaines.",
+        "69 est proche de 70 et 22 de 20 : $70 \\times 20 = 1\\,400$, 14 centaines.",
+        "1 800 est bien plus grand que 1 400, et les arrondis sont petits : Adam a **raison**.",
+        "Erreur à éviter : comparer seulement les premiers nombres, 32 et 69. C'est le produit qui compte."
+      ],
+      "hint": "Arrondis les quatre nombres à la dizaine la plus proche.",
       "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1 : estimer le résultat d'une opération."
@@ -24692,6 +25293,84 @@
       "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »"
     },
     {
+      "id": "EX-B056-D-03",
+      "skill_id": "B056",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Un mur a 7 rangées de 36 carreaux. Sur le dessin, on l'a partagé en deux parties : 30 carreaux et 6 carreaux dans chaque rangée.\n\nCombien de carreaux le mur a-t-il en tout ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 136\" width=\"344\" height=\"136\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Un rectangle partagé en deux parties, longueurs écrites</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"31.6,36.8 312.4,36.8 312.4,91.4 31.6,91.4\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"265.6\" y1=\"36.8\" x2=\"265.6\" y2=\"91.4\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><text x=\"148.6\" y=\"28.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">30</text><text x=\"289.0\" y=\"28.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">6</text><text x=\"23.6\" y=\"69.1\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\">7</text></svg>",
+      "answer": {
+        "value": 252,
+        "unit": "carreaux",
+        "accepted": [
+          "252",
+          "252 carreaux",
+          "252 carreau",
+          "deux cent cinquante deux",
+          "deux cent cinquante deux carreaux",
+          "deux cent cinquante deux carreau",
+          "deux cent cinquante-deux",
+          "deux cent cinquante-deux carreaux",
+          "deux cent cinquante-deux carreau",
+          "deux-cent-cinquante-deux",
+          "deux-cent-cinquante-deux carreaux",
+          "deux-cent-cinquante-deux carreau"
+        ]
+      },
+      "solution_steps": [
+        "Le mur a 7 rangées de 36 carreaux : il compte $7 \\times 36$ carreaux.",
+        "Chaque rangée est coupée en deux, car $36 = 30 + 6$. Partie de gauche : $7 \\times 30 = 210$ carreaux. Partie de droite : $7 \\times 6 = 42$ carreaux.",
+        "On ajoute les deux parties : $210 + 42 = 252$.",
+        "Le mur a **252 carreaux**. Erreur à éviter : $7 \\times 30 + 6 = 216$, qui oublie 6 rangées de la partie de droite."
+      ],
+      "hint": "Compte les carreaux de chaque partie, puis ajoute.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »"
+    },
+    {
+      "id": "EX-B056-D-04",
+      "skill_id": "B056",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Nathan calcule 5 × 38. Il écrit :\n\n5 × 30 + 8 = 158\n\nQuelle erreur a-t-il faite ?",
+      "image": null,
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "38, c'est 30 + 8 : cinq fois 38, c'est cinq fois 30 et cinq fois 8.",
+        "$5 \\times 30 = 150$ et $5 \\times 8 = 40$, donc $5 \\times 38 = 150 + 40 = 190$.",
+        "Nathan a écrit 150 + 8 : il a ajouté le 8 sans le multiplier par 5. C'est l'erreur **a**."
+      ],
+      "hint": "Chaque morceau de 38 a-t-il été multiplié par 5 ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il n'a pas multiplié le 8 par 5.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Il a mal décomposé 38.",
+          "misconception": "38, c'est bien 30 + 8 : la décomposition est juste."
+        },
+        {
+          "key": "c",
+          "text": "Il s'est trompé dans 5 × 30.",
+          "misconception": "5 × 30 = 150 est juste : 5 fois 3 dizaines, 15 dizaines."
+        },
+        {
+          "key": "d",
+          "text": "Il aurait dû multiplier 30 par 8.",
+          "misconception": "Multiplier les deux morceaux de 38 entre eux n'a pas de sens : c'est chaque morceau qu'on multiplie par 5."
+        }
+      ]
+    },
+    {
       "id": "EX-B056-E-01",
       "skill_id": "B056",
       "level": "entrainement",
@@ -24733,6 +25412,91 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »",
       "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-B056-E-03",
+      "skill_id": "B056",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Pour calculer 5 × 181, quel calcul donne le bon résultat ?",
+      "image": null,
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "181, c'est 100 + 80 + 1 : on multiplie chaque morceau par 5.",
+        "$5 \\times 100 = 500$, $5 \\times 80 = 400$ et $5 \\times 1 = 5$.",
+        "$500 + 400 + 5 = 905$ : $5 \\times 181 = 905$. C'est le calcul **d**."
+      ],
+      "hint": "Écris 181 avec ses centaines, ses dizaines et ses unités. Chaque morceau est multiplié par 5.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "5 × 100 + 80 + 1",
+          "misconception": "L'élève ne multiplie que la centaine : 80 et 1 ne sont pas multipliés par 5. Ce calcul donne 581."
+        },
+        {
+          "key": "b",
+          "text": "5 × 1 + 5 × 8 + 5 × 1",
+          "misconception": "L'élève prend les chiffres de 181 pour des unités : le premier 1 vaut 100, le 8 vaut 80. Ce calcul donne 50."
+        },
+        {
+          "key": "c",
+          "text": "5 × 18 + 5 × 1",
+          "misconception": "L'élève lit 18 au lieu de 180 : 181, c'est 180 + 1. Ce calcul donne 95."
+        },
+        {
+          "key": "d",
+          "text": "5 × 100 + 5 × 80 + 5 × 1",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "id": "EX-B056-E-04",
+      "skill_id": "B056",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Ce rectangle représente 6 rangées de 29 cases ; il est partagé en deux parties. Pour compter les cases, Léo écrit :\n\n6 × 2 + 6 × 9 = 66\n\nQuelle erreur a-t-il faite ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 292 136\" width=\"292\" height=\"136\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Un rectangle partagé en deux parties, longueurs écrites</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"31.6,36.8 257.8,36.8 257.8,83.6 31.6,83.6\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"187.6\" y1=\"36.8\" x2=\"187.6\" y2=\"83.6\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><text x=\"109.6\" y=\"28.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">20</text><text x=\"222.7\" y=\"28.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">9</text><text x=\"23.6\" y=\"65.2\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\">6</text></svg>",
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Le dessin partage chaque rangée en 20 cases et 9 cases : 29, c'est 20 + 9.",
+        "Il faut multiplier chaque partie par 6 : $6 \\times 20 + 6 \\times 9 = 120 + 54 = 174$.",
+        "Léo a écrit $6 \\times 2$ au lieu de $6 \\times 20$ : le chiffre 2 de 29 vaut 2 dizaines, 20. Son résultat, 66, est bien trop petit : la partie de gauche compte à elle seule 120 cases.",
+        "Son erreur : **il a écrit 2 au lieu de 20**."
+      ],
+      "hint": "Vérifie chaque morceau de l'écriture de Léo.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il n'a pas multiplié le 9 par 6.",
+          "misconception": "Le 9 est bien multiplié : Léo a écrit 6 × 9."
+        },
+        {
+          "key": "b",
+          "text": "Il a multiplié les deux parties entre elles.",
+          "misconception": "Léo a ajouté 6 × 2 et 6 × 9, il ne les a pas multipliés entre eux."
+        },
+        {
+          "key": "c",
+          "text": "Il a écrit 2 au lieu de 20.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Il s'est trompé dans 6 × 9.",
+          "misconception": "6 × 9 = 54 est juste, et 12 + 54 = 66 aussi : le calcul est bien fait, c'est l'écriture qui est fausse."
+        }
+      ]
     },
     {
       "id": "EX-B056-M-01",
@@ -24801,6 +25565,81 @@
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »"
+    },
+    {
+      "id": "EX-B056-M-03",
+      "skill_id": "B056",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Au potager de l'école, les élèves ont planté 9 rangées de 37 poireaux. Le dessin partage chaque rangée en 30 et 7.\n\nCombien de poireaux ont-ils plantés ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 344 136\" width=\"344\" height=\"136\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Un rectangle partagé en deux parties, longueurs écrites</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"31.6,36.8 320.2,36.8 320.2,107.0 31.6,107.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"265.6\" y1=\"36.8\" x2=\"265.6\" y2=\"107.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><text x=\"148.6\" y=\"28.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">30</text><text x=\"292.9\" y=\"28.8\" font-size=\"13\" text-anchor=\"middle\" fill=\"#334155\">7</text><text x=\"23.6\" y=\"76.9\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\">9</text></svg>",
+      "answer": {
+        "value": 333,
+        "unit": "poireaux",
+        "accepted": [
+          "333",
+          "333 poireaux",
+          "333 poireau",
+          "trois cent trente trois",
+          "trois cent trente trois poireaux",
+          "trois cent trente trois poireau",
+          "trois cent trente-trois",
+          "trois cent trente-trois poireaux",
+          "trois cent trente-trois poireau",
+          "trois-cent-trente-trois",
+          "trois-cent-trente-trois poireaux",
+          "trois-cent-trente-trois poireau",
+          "333 poireaux plantés"
+        ]
+      },
+      "solution_steps": [
+        "9 rangées de 37 poireaux : il y en a $9 \\times 37$. Le dessin coupe 37 en $30 + 7$.",
+        "Partie de gauche : $9 \\times 30 = 270$, car 9 fois 3 dizaines font 27 dizaines. Partie de droite : $9 \\times 7 = 63$.",
+        "On ajoute les deux parties : $270 + 63 = 333$.",
+        "Les élèves ont planté **333 poireaux**. Erreur à éviter : $9 \\times 30 + 7 = 277$, qui ne compte que 7 poireaux pour toute la partie de droite."
+      ],
+      "hint": "Calcule chaque partie du rectangle, puis ajoute.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »"
+    },
+    {
+      "id": "EX-B056-M-04",
+      "skill_id": "B056",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Pour calculer 11 × 43, Timéo écrit : 10 × 43 + 43. Lina lui dit : « C'est faux, tu as oublié de multiplier le dernier 43. »\n\nQui a raison ?",
+      "image": null,
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "11, c'est 10 + 1 : onze fois 43, c'est dix fois 43 plus une fois 43.",
+        "Une fois 43, c'est 43 : Timéo l'a écrit sans « 1 × », mais il l'a bien compté.",
+        "$10 \\times 43 = 430$, puis $430 + 43 = 473$ : $11 \\times 43 = 473$.",
+        "C'est **Timéo** qui a raison. Ici, le 43 tout seul n'est pas un morceau oublié : c'est $1 \\times 43$."
+      ],
+      "hint": "Décompose 11. Que vaut une fois 43 ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Le calcul mental : « Utiliser la distributivité de la multiplication par rapport à l'addition dans des cas simples »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Lina : le dernier 43 n'est pas multiplié.",
+          "misconception": "L'élève applique la règle « chaque morceau est multiplié » sans voir que le morceau 1, multiplié par 43, donne 43."
+        },
+        {
+          "key": "b",
+          "text": "Timéo : ce 43, c'est une fois 43.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Lina : il fallait écrire 10 × 43 + 1.",
+          "misconception": "C'est l'erreur à éviter : le 1 de 11 doit être multiplié par 43. Ce calcul donnerait 431."
+        }
+      ]
     },
     {
       "id": "EX-B057-D-01",
@@ -63807,6 +64646,65 @@
       "methode": "image"
     },
     {
+      "id": "EX-G019-D-03",
+      "skill_id": "G019",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Ce solide est une pyramide. Ses arêtes cachées sont en pointillés.\n\nQue peut-on dire de ses faces ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 230\" width=\"270\" height=\"230\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Solide en perspective</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"56.0,204.0 200.5,204.0 121.0,51.0\" fill=\"#ffffff\" stroke=\"none\"/><line x1=\"56.0\" y1=\"204.0\" x2=\"200.5\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"121.0\" y1=\"51.0\" x2=\"56.0\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"121.0\" y1=\"51.0\" x2=\"200.5\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"142.7\" y1=\"166.6\" x2=\"56.0\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"142.7\" y1=\"166.6\" x2=\"200.5\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"142.7\" y1=\"166.6\" x2=\"121.0\" y2=\"51.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/></svg>",
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Une pyramide a une base, et des faces en triangle qui se rejoignent toutes en un même sommet, la pointe.",
+        "Ici, la base est en bas. Elle a 3 côtés : deux sont en pointillés, cachés derrière. La base est donc un triangle.",
+        "Les autres faces partent chacune d'un côté de la base et montent jusqu'à la pointe : ce sont des triangles.",
+        "La base aussi est un triangle : **toutes ses faces sont des triangles**. La base d'une pyramide n'est pas forcément un carré."
+      ],
+      "hint": "Regarde la base, en bas : combien a-t-elle de côtés ?",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les solides : « Décrire un cube, un pavé, une pyramide et un prisme droit en faisant référence à des propriétés et en utilisant le vocabulaire approprié »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Toutes ses faces sont des triangles.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Une face est un carré, les autres sont des triangles.",
+          "misconception": "L'élève récite la pyramide à base carrée, la plus connue, sans regarder la base : ici, elle a 3 côtés, c'est un triangle."
+        },
+        {
+          "key": "c",
+          "text": "Deux faces sont des triangles, les autres sont des rectangles.",
+          "misconception": "L'élève décrit un prisme droit à base triangulaire. Mais ici, les faces se rejoignent toutes en un même sommet, en haut : aucune n'est un rectangle."
+        }
+      ]
+    },
+    {
+      "id": "EX-G019-D-04",
+      "skill_id": "G019",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Zoé dit : « Ce solide a deux faces qui ne sont pas des rectangles. Toutes les autres sont des rectangles. »\n\nA-t-elle raison ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 230\" width=\"270\" height=\"230\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Solide en perspective</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"201.5,56.4 151.0,75.6 82.0,68.6 63.5,42.3 114.0,23.2 183.0,30.2\" fill=\"#f1f5f9\" stroke=\"none\"/><line x1=\"201.5\" y1=\"56.4\" x2=\"151.0\" y2=\"75.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"201.5\" y1=\"183.9\" x2=\"151.0\" y2=\"203.1\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"201.5\" y1=\"183.9\" x2=\"201.5\" y2=\"56.4\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"151.0\" y1=\"75.6\" x2=\"82.0\" y2=\"68.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"151.0\" y1=\"203.1\" x2=\"82.0\" y2=\"196.1\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"151.0\" y1=\"203.1\" x2=\"151.0\" y2=\"75.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"68.6\" x2=\"63.5\" y2=\"42.3\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"196.1\" x2=\"63.5\" y2=\"169.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"196.1\" x2=\"82.0\" y2=\"68.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"63.5\" y1=\"42.3\" x2=\"114.0\" y2=\"23.2\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"63.5\" y1=\"169.8\" x2=\"114.0\" y2=\"150.7\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"63.5\" y1=\"169.8\" x2=\"63.5\" y2=\"42.3\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"114.0\" y1=\"23.2\" x2=\"183.0\" y2=\"30.2\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"114.0\" y1=\"150.7\" x2=\"183.0\" y2=\"157.7\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"114.0\" y1=\"150.7\" x2=\"114.0\" y2=\"23.2\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"183.0\" y1=\"30.2\" x2=\"201.5\" y2=\"56.4\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"183.0\" y1=\"157.7\" x2=\"201.5\" y2=\"183.9\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"183.0\" y1=\"157.7\" x2=\"183.0\" y2=\"30.2\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Ce solide est un prisme droit : deux bases identiques, en haut et en bas, reliées par des faces de côté.",
+        "Les deux bases ont 6 côtés : ce sont des hexagones, pas des rectangles. La base du dessous est en partie cachée : trois de ses côtés sont en pointillés.",
+        "Chaque face de côté relie un côté de la base du dessus au côté de la base du dessous : ce sont des rectangles.",
+        "Les deux bases ne sont pas des rectangles, toutes les autres faces en sont : Zoé a **raison**."
+      ],
+      "hint": "Regarde la face du dessus, puis les faces de côté.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les solides : « Connaître la nature des faces d'un prisme droit »"
+    },
+    {
       "id": "EX-G019-E-01",
       "skill_id": "G019",
       "level": "entrainement",
@@ -63863,6 +64761,72 @@
       "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Les solides : « Décrire un cube, un pavé, une pyramide et un prisme droit en faisant référence à des propriétés et en utilisant le vocabulaire approprié »"
+    },
+    {
+      "id": "EX-G019-E-03",
+      "skill_id": "G019",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Rayan fabrique ce prisme droit avec des bâtonnets, un bâtonnet pour chaque arête. Il a déjà collé les bâtonnets des deux bases, en haut et en bas.\n\nCombien lui reste-t-il de bâtonnets à coller ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 230\" width=\"270\" height=\"230\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Solide en perspective</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"78.9,63.8 191.1,63.8 108.7,34.0\" fill=\"#f1f5f9\" stroke=\"none\"/><polygon points=\"78.9,204.0 191.1,204.0 191.1,63.8 78.9,63.8\" fill=\"#ffffff\" stroke=\"none\"/><line x1=\"191.1\" y1=\"204.0\" x2=\"108.7\" y2=\"174.2\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"108.7\" y1=\"174.2\" x2=\"78.9\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"108.7\" y1=\"174.2\" x2=\"108.7\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"78.9\" y1=\"204.0\" x2=\"191.1\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"78.9\" y1=\"63.8\" x2=\"191.1\" y2=\"63.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"191.1\" y1=\"63.8\" x2=\"108.7\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"108.7\" y1=\"34.0\" x2=\"78.9\" y2=\"63.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"191.1\" y1=\"204.0\" x2=\"191.1\" y2=\"63.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"78.9\" y1=\"63.8\" x2=\"78.9\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>",
+      "answer": {
+        "value": 3,
+        "unit": "bâtonnets",
+        "accepted": [
+          "3",
+          "3 bâtonnets",
+          "3 bâtonnet",
+          "trois",
+          "trois bâtonnets",
+          "trois bâtonnet",
+          "3 batonnets",
+          "3 batonnet",
+          "trois batonnets"
+        ]
+      },
+      "solution_steps": [
+        "Les bases de ce prisme sont les triangles du dessus et du dessous : leurs arêtes sont déjà en bâtonnets.",
+        "Il reste les arêtes debout : chacune va d'un sommet de la base du dessous au sommet de la base du dessus.",
+        "Il y a une arête debout pour chaque sommet de la base. La base est un triangle : 3 sommets, donc 3 arêtes debout. L'une est en pointillés, derrière : elle compte aussi.",
+        "Il reste **3 bâtonnets** à coller. Erreur à éviter : ne compter que les arêtes debout en traits pleins, ou compter toutes les arêtes du prisme."
+      ],
+      "hint": "Les pailles qui manquent relient la base du dessous à celle du dessus.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les solides : « Décrire un cube, un pavé, une pyramide et un prisme droit en faisant référence à des propriétés et en utilisant le vocabulaire approprié »"
+    },
+    {
+      "id": "EX-G019-E-04",
+      "skill_id": "G019",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Cette pyramide est dessinée en perspective, ses arêtes cachées en pointillés.\n\nCombien de ses sommets sont cachés sur le dessin ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 230\" width=\"270\" height=\"230\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Solide en perspective</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"56.0,204.0 200.5,204.0 121.0,51.0\" fill=\"#ffffff\" stroke=\"none\"/><line x1=\"56.0\" y1=\"204.0\" x2=\"200.5\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"121.0\" y1=\"51.0\" x2=\"56.0\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"121.0\" y1=\"51.0\" x2=\"200.5\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"142.7\" y1=\"166.6\" x2=\"56.0\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"142.7\" y1=\"166.6\" x2=\"200.5\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"142.7\" y1=\"166.6\" x2=\"121.0\" y2=\"51.0\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/></svg>",
+      "answer": {
+        "value": 1,
+        "unit": "sommet",
+        "accepted": [
+          "1",
+          "1 sommets",
+          "1 sommet",
+          "un",
+          "un sommets",
+          "un sommet",
+          "un seul",
+          "un seul sommet",
+          "1 seul"
+        ]
+      },
+      "solution_steps": [
+        "Un sommet est un coin où des arêtes se rejoignent. On le voit si une arête en trait plein y arrive.",
+        "La pointe, en haut, et les deux sommets de devant, en bas, sont au bout d'arêtes en traits pleins : on les voit.",
+        "Le sommet de derrière, en bas, ne reçoit que des pointillés : les trois arêtes qui y arrivent sont cachées.",
+        "On ne voit pas **1 sommet**, celui de derrière. Il existe quand même : la base est un triangle, avec 3 sommets."
+      ],
+      "hint": "Cherche un coin où n'arrivent que des pointillés.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les solides : « S'ils ne construisent pas eux-mêmes de telles représentations, ils savent néanmoins identifier un solide à partir d'une représentation en perspective. »"
     },
     {
       "id": "EX-G019-M-01",
@@ -63937,6 +64901,57 @@
       "methode": "image"
     },
     {
+      "id": "EX-G019-M-03",
+      "skill_id": "G019",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Nina a posé sa boîte à crayons sur la table et l'a dessinée en perspective : les arêtes cachées sont en pointillés.\n\nCombien de faces de sa boîte ne voit-on pas sur le dessin ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 230\" width=\"270\" height=\"230\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Solide en perspective</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"201.5,56.4 151.0,75.6 82.0,68.6 63.5,42.3 114.0,23.2 183.0,30.2\" fill=\"#f1f5f9\" stroke=\"none\"/><line x1=\"201.5\" y1=\"56.4\" x2=\"151.0\" y2=\"75.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"201.5\" y1=\"183.9\" x2=\"151.0\" y2=\"203.1\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"201.5\" y1=\"183.9\" x2=\"201.5\" y2=\"56.4\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"151.0\" y1=\"75.6\" x2=\"82.0\" y2=\"68.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"151.0\" y1=\"203.1\" x2=\"82.0\" y2=\"196.1\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"151.0\" y1=\"203.1\" x2=\"151.0\" y2=\"75.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"68.6\" x2=\"63.5\" y2=\"42.3\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"196.1\" x2=\"63.5\" y2=\"169.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"196.1\" x2=\"82.0\" y2=\"68.6\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"63.5\" y1=\"42.3\" x2=\"114.0\" y2=\"23.2\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"63.5\" y1=\"169.8\" x2=\"114.0\" y2=\"150.7\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"63.5\" y1=\"169.8\" x2=\"63.5\" y2=\"42.3\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"114.0\" y1=\"23.2\" x2=\"183.0\" y2=\"30.2\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"114.0\" y1=\"150.7\" x2=\"183.0\" y2=\"157.7\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"114.0\" y1=\"150.7\" x2=\"114.0\" y2=\"23.2\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"183.0\" y1=\"30.2\" x2=\"201.5\" y2=\"56.4\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"183.0\" y1=\"157.7\" x2=\"201.5\" y2=\"183.9\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"183.0\" y1=\"157.7\" x2=\"183.0\" y2=\"30.2\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/></svg>",
+      "answer": {
+        "value": 4,
+        "unit": "faces",
+        "accepted": [
+          "4",
+          "4 faces",
+          "4 face",
+          "quatre",
+          "quatre faces",
+          "quatre face"
+        ]
+      },
+      "solution_steps": [
+        "Une face qu'on voit a tous ses bords en traits pleins. Une face cachée a au moins un bord en pointillés.",
+        "On voit la base du dessus et les 3 faces de côté de devant.",
+        "On ne voit pas les 3 faces de côté de derrière : chacune a un bord en pointillés. On ne voit pas non plus la base du dessous, posée sur la table.",
+        "On compte les faces cachées : 1, 2, 3 derrière, puis 4 avec la base du dessous. On ne voit pas **4 faces**. Erreur à éviter : répondre 3, en oubliant la base du dessous."
+      ],
+      "hint": "Une face cachée a au moins un bord en pointillés. Passe en revue toutes les faces du prisme.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les solides : « S'ils ne construisent pas eux-mêmes de telles représentations, ils savent néanmoins identifier un solide à partir d'une représentation en perspective. »"
+    },
+    {
+      "id": "EX-G019-M-04",
+      "skill_id": "G019",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Sur ce dessin de prisme droit, une arête est en pointillés. Léo dit : « On voit quand même tous les sommets du prisme. »\n\nA-t-il raison ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 230\" width=\"270\" height=\"230\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Solide en perspective</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"132.5,76.5 70.7,35.8 194.3,35.8\" fill=\"#f1f5f9\" stroke=\"none\"/><line x1=\"132.5\" y1=\"76.5\" x2=\"70.7\" y2=\"35.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"132.5\" y1=\"204.0\" x2=\"70.7\" y2=\"163.3\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"132.5\" y1=\"204.0\" x2=\"132.5\" y2=\"76.5\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"70.7\" y1=\"35.8\" x2=\"194.3\" y2=\"35.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"70.7\" y1=\"163.3\" x2=\"194.3\" y2=\"163.3\" stroke=\"#334155\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-dasharray=\"4 3\"/><line x1=\"70.7\" y1=\"163.3\" x2=\"70.7\" y2=\"35.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"194.3\" y1=\"35.8\" x2=\"132.5\" y2=\"76.5\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"194.3\" y1=\"163.3\" x2=\"132.5\" y2=\"204.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"194.3\" y1=\"163.3\" x2=\"194.3\" y2=\"35.8\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "On voit un sommet si au moins une arête en trait plein y arrive.",
+        "En haut, les 3 sommets sont au bord de la base du dessus, dessinée en traits pleins : on les voit.",
+        "En bas, l'arête de derrière est en pointillés. Mais à chacun de ses deux bouts arrive une arête debout en trait plein, et le sommet de devant, en bas, reçoit lui aussi des traits pleins : on voit les 3 sommets du bas.",
+        "Aucun sommet n'est caché : Léo a **raison**. Une arête cachée peut avoir ses deux bouts visibles."
+      ],
+      "hint": "Pour chaque sommet du bas, cherche une arête en trait plein qui y arrive.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Les solides : « Décrire un cube, un pavé, une pyramide et un prisme droit en faisant référence à des propriétés et en utilisant le vocabulaire approprié »"
+    },
+    {
       "id": "EX-G020-D-01",
       "skill_id": "G020",
       "level": "decouverte",
@@ -64003,6 +65018,76 @@
       "methode": "image"
     },
     {
+      "id": "EX-G020-D-03",
+      "skill_id": "G020",
+      "level": "decouverte",
+      "type": "numerique",
+      "statement": "Cet assemblage de cubes est posé sur une table. Aucun cube ne manque à l'intérieur.\n\nCombien de cubes ne voit-on pas du tout sur le dessin ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 150.042\" width=\"120\" height=\"150.042\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Assemblage de cubes en perspective</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"24.0,126.0 58.0,126.0 58.0,92.0 24.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,92.0 58.0,92.0 70.0,80.0 36.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,126.0 70.0,114.0 70.0,80.0 58.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,92.0 58.0,92.0 58.0,58.0 24.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,58.0 58.0,58.0 70.0,46.0 36.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,92.0 70.0,80.0 70.0,46.0 58.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,126.0 92.0,126.0 92.0,92.0 58.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,92.0 92.0,92.0 104.0,80.0 70.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,126.0 104.0,114.0 104.0,80.0 92.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,92.0 92.0,92.0 92.0,58.0 58.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,58.0 92.0,58.0 104.0,46.0 70.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,92.0 104.0,80.0 104.0,46.0 92.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,58.0 92.0,58.0 92.0,24.0 58.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,24.0 92.0,24.0 104.0,12.0 70.0,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,58.0 104.0,46.0 104.0,12.0 92.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,138.0 46.0,138.0 46.0,104.0 12.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,104.0 46.0,104.0 58.0,92.0 24.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,138.0 58.0,126.0 58.0,92.0 46.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,104.0 46.0,104.0 46.0,70.0 12.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,70.0 46.0,70.0 58.0,58.0 24.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,104.0 58.0,92.0 58.0,58.0 46.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,138.0 80.0,138.0 80.0,104.0 46.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,104.0 80.0,104.0 92.0,92.0 58.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,138.0 92.0,126.0 92.0,92.0 80.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,104.0 80.0,104.0 80.0,70.0 46.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,70.0 80.0,70.0 92.0,58.0 58.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,104.0 92.0,92.0 92.0,58.0 80.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,70.0 80.0,70.0 80.0,36.0 46.0,36.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,36.0 80.0,36.0 92.0,24.0 58.0,24.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,70.0 92.0,58.0 92.0,24.0 80.0,36.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg>",
+      "answer": {
+        "value": 1,
+        "unit": "cube",
+        "accepted": [
+          "1",
+          "1 cubes",
+          "1 cube",
+          "un",
+          "un cubes",
+          "un cube",
+          "un seul",
+          "un seul cube"
+        ]
+      },
+      "solution_steps": [
+        "On voit un cube dès qu'on voit une de ses faces : devant, dessus ou sur le côté droit.",
+        "La colonne de droite a 3 cubes, celle de gauche 2, sur 2 rangées : devant et derrière.",
+        "Derrière, à gauche, le cube du haut se voit par-dessus. Le cube du bas, lui, est caché : devant lui, il y a un cube ; au-dessus, un cube ; à sa droite, la colonne de droite.",
+        "On ne voit pas **1 cube**. Il est là quand même : il porte le cube du dessus."
+      ],
+      "hint": "Cherche un cube qui a un voisin devant lui, un au-dessus et un à sa droite.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »"
+    },
+    {
+      "id": "EX-G020-D-04",
+      "skill_id": "G020",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Jade a construit l'assemblage de gauche, Noam celui de droite. Aucun cube ne manque à l'intérieur.\n\nQui a utilisé le plus de cubes ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 218.042 150.042\" width=\"218.042\" height=\"150.042\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Deux assemblages de cubes en perspective, à gauche et à droite</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"24.0,126.0 58.0,126.0 58.0,92.0 24.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,92.0 58.0,92.0 70.0,80.0 36.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,126.0 70.0,114.0 70.0,80.0 58.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,126.0 92.0,126.0 92.0,92.0 58.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,92.0 92.0,92.0 104.0,80.0 70.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,126.0 104.0,114.0 104.0,80.0 92.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,92.0 92.0,92.0 92.0,58.0 58.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,58.0 92.0,58.0 104.0,46.0 70.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,92.0 104.0,80.0 104.0,46.0 92.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,58.0 92.0,58.0 92.0,24.0 58.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,24.0 92.0,24.0 104.0,12.0 70.0,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,58.0 104.0,46.0 104.0,12.0 92.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,126.0 160.0,126.0 160.0,92.0 126.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,92.0 160.0,92.0 172.0,80.0 138.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,126.0 172.0,114.0 172.0,80.0 160.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,92.0 160.0,92.0 160.0,58.0 126.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,58.0 160.0,58.0 172.0,46.0 138.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,92.0 172.0,80.0 172.0,46.0 160.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,126.0 194.0,126.0 194.0,92.0 160.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,92.0 194.0,92.0 206.0,80.0 172.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,126.0 206.0,114.0 206.0,80.0 194.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,92.0 194.0,92.0 194.0,58.0 160.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,58.0 194.0,58.0 206.0,46.0 172.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,92.0 206.0,80.0 206.0,46.0 194.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,138.0 46.0,138.0 46.0,104.0 12.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,104.0 46.0,104.0 58.0,92.0 24.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,138.0 58.0,126.0 58.0,92.0 46.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,138.0 80.0,138.0 80.0,104.0 46.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,104.0 80.0,104.0 92.0,92.0 58.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,138.0 92.0,126.0 92.0,92.0 80.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,104.0 80.0,104.0 80.0,70.0 46.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,70.0 80.0,70.0 92.0,58.0 58.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,104.0 92.0,92.0 92.0,58.0 80.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,70.0 80.0,70.0 80.0,36.0 46.0,36.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,36.0 80.0,36.0 92.0,24.0 58.0,24.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,70.0 92.0,58.0 92.0,24.0 80.0,36.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"114.0,138.0 148.0,138.0 148.0,104.0 114.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"114.0,104.0 148.0,104.0 160.0,92.0 126.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,138.0 160.0,126.0 160.0,92.0 148.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"114.0,104.0 148.0,104.0 148.0,70.0 114.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"114.0,70.0 148.0,70.0 160.0,58.0 126.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,104.0 160.0,92.0 160.0,58.0 148.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,138.0 182.0,138.0 182.0,104.0 148.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,104.0 182.0,104.0 194.0,92.0 160.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"182.0,138.0 194.0,126.0 194.0,92.0 182.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,104.0 182.0,104.0 182.0,70.0 148.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,70.0 182.0,70.0 194.0,58.0 160.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"182.0,104.0 194.0,92.0 194.0,58.0 182.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,70.0 182.0,70.0 182.0,36.0 148.0,36.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,36.0 182.0,36.0 194.0,24.0 160.0,24.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"182.0,70.0 194.0,58.0 194.0,24.0 182.0,36.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg>",
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "On voit 8 cubes à gauche et 8 à droite : il faut aussi compter les cubes cachés.",
+        "À gauche, chaque cube se voit : Jade a utilisé 8 cubes.",
+        "À droite, derrière, le cube du bas de la colonne de gauche est caché : il porte le cube du dessus. Noam a utilisé 9 cubes.",
+        "**Noam** a utilisé le plus de cubes. Erreur à éviter : comparer seulement les cubes que l'on voit."
+      ],
+      "hint": "Dans chaque assemblage, cherche les cubes cachés sous d'autres.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Jade",
+          "misconception": "L'élève regarde la colonne de 3 cubes de devant, chez Jade, sans comparer le reste : Noam a aussi une colonne de 3 cubes, et plus de cubes en tout."
+        },
+        {
+          "key": "b",
+          "text": "Noam",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Ils en ont utilisé autant.",
+          "misconception": "L'élève compte seulement les cubes qu'il voit : 8 de chaque côté. Il oublie le cube caché de Noam."
+        }
+      ]
+    },
+    {
       "id": "EX-G020-E-01",
       "skill_id": "G020",
       "level": "entrainement",
@@ -64050,6 +65135,59 @@
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »",
       "methode": "image"
+    },
+    {
+      "id": "EX-G020-E-03",
+      "skill_id": "G020",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Voici deux assemblages de cubes. Aucun cube ne manque à l'intérieur. Nina dit : « Les deux assemblages ont autant de cubes. »\n\nA-t-elle raison ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 218.042 150.042\" width=\"218.042\" height=\"150.042\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Deux assemblages de cubes en perspective, à gauche et à droite</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"24.0,126.0 58.0,126.0 58.0,92.0 24.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,92.0 58.0,92.0 70.0,80.0 36.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,126.0 70.0,114.0 70.0,80.0 58.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,92.0 58.0,92.0 58.0,58.0 24.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,58.0 58.0,58.0 70.0,46.0 36.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,92.0 70.0,80.0 70.0,46.0 58.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,126.0 92.0,126.0 92.0,92.0 58.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,92.0 92.0,92.0 104.0,80.0 70.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,126.0 104.0,114.0 104.0,80.0 92.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,92.0 92.0,92.0 92.0,58.0 58.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,58.0 92.0,58.0 104.0,46.0 70.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,92.0 104.0,80.0 104.0,46.0 92.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,126.0 160.0,126.0 160.0,92.0 126.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,92.0 160.0,92.0 172.0,80.0 138.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,126.0 172.0,114.0 172.0,80.0 160.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,126.0 194.0,126.0 194.0,92.0 160.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,92.0 194.0,92.0 206.0,80.0 172.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,126.0 206.0,114.0 206.0,80.0 194.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,92.0 194.0,92.0 194.0,58.0 160.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,58.0 194.0,58.0 206.0,46.0 172.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,92.0 206.0,80.0 206.0,46.0 194.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,138.0 46.0,138.0 46.0,104.0 12.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,104.0 46.0,104.0 58.0,92.0 24.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,138.0 58.0,126.0 58.0,92.0 46.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,138.0 80.0,138.0 80.0,104.0 46.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,104.0 80.0,104.0 92.0,92.0 58.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,138.0 92.0,126.0 92.0,92.0 80.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,104.0 80.0,104.0 80.0,70.0 46.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,70.0 80.0,70.0 92.0,58.0 58.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,104.0 92.0,92.0 92.0,58.0 80.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"114.0,138.0 148.0,138.0 148.0,104.0 114.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"114.0,104.0 148.0,104.0 160.0,92.0 126.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,138.0 160.0,126.0 160.0,92.0 148.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,138.0 182.0,138.0 182.0,104.0 148.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,104.0 182.0,104.0 194.0,92.0 160.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"182.0,138.0 194.0,126.0 194.0,92.0 182.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,104.0 182.0,104.0 182.0,70.0 148.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,70.0 182.0,70.0 194.0,58.0 160.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"182.0,104.0 194.0,92.0 194.0,58.0 182.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,70.0 182.0,70.0 182.0,36.0 148.0,36.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"148.0,36.0 182.0,36.0 194.0,24.0 160.0,24.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"182.0,70.0 194.0,58.0 194.0,24.0 182.0,36.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Sur le dessin, on voit 6 cubes à gauche et 7 à droite.",
+        "À gauche, derrière, le cube du bas de la colonne de gauche est caché : devant lui, au-dessus et à sa droite, il y a un cube. Il compte, puisqu'il porte le cube du dessus : 6 + 1, cela fait 7 cubes.",
+        "À droite, aucun cube n'est caché : 7 cubes.",
+        "Les deux assemblages ont 7 cubes : Nina a **raison**. Erreur à éviter : comparer les cubes vus, 6 et 7."
+      ],
+      "hint": "Compte les cubes cachés de chaque assemblage.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »"
+    },
+    {
+      "id": "EX-G020-E-04",
+      "skill_id": "G020",
+      "level": "entrainement",
+      "type": "numerique",
+      "statement": "Dans cet assemblage, aucun cube ne manque à l'intérieur.\n\nCombien de ses cubes sont entièrement cachés sur le dessin ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128.062 128.062\" width=\"128.062\" height=\"128.062\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Assemblage de cubes en perspective</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"36.0,92.0 70.0,92.0 70.0,58.0 36.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"36.0,58.0 70.0,58.0 82.1,46.0 48.1,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,92.0 82.1,80.0 82.1,46.0 70.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"36.0,58.0 70.0,58.0 70.0,24.0 36.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"36.0,24.0 70.0,24.0 82.1,12.0 48.1,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,58.0 82.1,46.0 82.1,12.0 70.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,92.0 104.0,92.0 104.0,58.0 70.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,58.0 104.0,58.0 116.1,46.0 82.1,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"104.0,92.0 116.1,80.0 116.1,46.0 104.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,58.0 104.0,58.0 104.0,24.0 70.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"70.0,24.0 104.0,24.0 116.1,12.0 82.1,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"104.0,58.0 116.1,46.0 116.1,12.0 104.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,104.0 58.0,104.0 58.0,70.0 24.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,70.0 58.0,70.0 70.0,58.0 36.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,104.0 70.0,92.0 70.0,58.0 58.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,70.0 58.0,70.0 58.0,36.0 24.0,36.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,36.0 58.0,36.0 70.0,24.0 36.0,24.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,70.0 70.0,58.0 70.0,24.0 58.0,36.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,104.0 92.0,104.0 92.0,70.0 58.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,70.0 92.0,70.0 104.0,58.0 70.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,104.0 104.0,92.0 104.0,58.0 92.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,70.0 92.0,70.0 92.0,36.0 58.0,36.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,36.0 92.0,36.0 104.0,24.0 70.0,24.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,70.0 104.0,58.0 104.0,24.0 92.0,36.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,116.1 46.0,116.1 46.0,82.1 12.0,82.1\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,82.1 46.0,82.1 58.0,70.0 24.0,70.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,116.1 58.0,104.0 58.0,70.0 46.0,82.1\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,116.1 80.0,116.1 80.0,82.1 46.0,82.1\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,82.1 80.0,82.1 92.0,70.0 58.0,70.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,116.1 92.0,104.0 92.0,70.0 80.0,82.1\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg>",
+      "answer": {
+        "value": 2,
+        "unit": "cubes",
+        "accepted": [
+          "2",
+          "2 cubes",
+          "2 cube",
+          "deux",
+          "deux cubes",
+          "deux cube",
+          "2 petits cubes",
+          "2 cubes cachés"
+        ]
+      },
+      "solution_steps": [
+        "Un cube se voit si on voit sa face de devant, sa face du dessus ou sa face de droite.",
+        "L'assemblage a 3 rangées de 2 colonnes : celle de derrière et celle du milieu ont 2 étages, celle de devant 1 étage.",
+        "Dans la rangée de derrière, le cube du bas, à gauche, a un cube devant lui, un au-dessus et un à sa droite : il est caché. Dans la rangée du milieu, le cube du bas, à gauche, aussi : devant lui, il y a la rangée de devant.",
+        "On ne voit pas **2 cubes**. Les autres se voient par le dessus, par le côté droit ou par devant. Erreur à éviter : ne chercher les cubes cachés que dans la rangée de derrière."
+      ],
+      "hint": "Pour chaque cube, regarde s'il a un voisin devant, au-dessus et à droite.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »"
     },
     {
       "id": "EX-G020-M-01",
@@ -64118,6 +65256,72 @@
       "methode": "image"
     },
     {
+      "id": "EX-G020-M-03",
+      "skill_id": "G020",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Emma et Bilal font un concours de constructions : Emma a fait celle de gauche, Bilal celle de droite. Aucun cube ne manque à l'intérieur.\n\nCombien de cubes a utilisés celui qui en a le plus ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 252.042 184.042\" width=\"252.042\" height=\"184.042\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Deux assemblages de cubes en perspective, à gauche et à droite</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"24.0,160.0 58.0,160.0 58.0,126.0 24.0,126.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,126.0 58.0,126.0 70.0,114.0 36.0,114.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,160.0 70.0,148.0 70.0,114.0 58.0,126.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,126.0 58.0,126.0 58.0,92.0 24.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,92.0 58.0,92.0 70.0,80.0 36.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,126.0 70.0,114.0 70.0,80.0 58.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,92.0 58.0,92.0 58.0,58.0 24.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,58.0 58.0,58.0 70.0,46.0 36.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,92.0 70.0,80.0 70.0,46.0 58.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,58.0 58.0,58.0 58.0,24.0 24.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,24.0 58.0,24.0 70.0,12.0 36.0,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,58.0 70.0,46.0 70.0,12.0 58.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,160.0 92.0,160.0 92.0,126.0 58.0,126.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,126.0 92.0,126.0 104.0,114.0 70.0,114.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,160.0 104.0,148.0 104.0,114.0 92.0,126.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,126.0 92.0,126.0 92.0,92.0 58.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,92.0 92.0,92.0 104.0,80.0 70.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,126.0 104.0,114.0 104.0,80.0 92.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,92.0 92.0,92.0 92.0,58.0 58.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,58.0 92.0,58.0 104.0,46.0 70.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,92.0 104.0,80.0 104.0,46.0 92.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,58.0 92.0,58.0 92.0,24.0 58.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,24.0 92.0,24.0 104.0,12.0 70.0,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,58.0 104.0,46.0 104.0,12.0 92.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,160.0 160.0,160.0 160.0,126.0 126.0,126.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,126.0 160.0,126.0 172.0,114.0 138.0,114.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,160.0 172.0,148.0 172.0,114.0 160.0,126.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,126.0 160.0,126.0 160.0,92.0 126.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,92.0 160.0,92.0 172.0,80.0 138.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,126.0 172.0,114.0 172.0,80.0 160.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,92.0 160.0,92.0 160.0,58.0 126.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,58.0 160.0,58.0 172.0,46.0 138.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,92.0 172.0,80.0 172.0,46.0 160.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,58.0 160.0,58.0 160.0,24.0 126.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,24.0 160.0,24.0 172.0,12.0 138.0,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,58.0 172.0,46.0 172.0,12.0 160.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,160.0 194.0,160.0 194.0,126.0 160.0,126.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,126.0 194.0,126.0 206.0,114.0 172.0,114.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,160.0 206.0,148.0 206.0,114.0 194.0,126.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,126.0 194.0,126.0 194.0,92.0 160.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,92.0 194.0,92.0 206.0,80.0 172.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,126.0 206.0,114.0 206.0,80.0 194.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,92.0 194.0,92.0 194.0,58.0 160.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,58.0 194.0,58.0 206.0,46.0 172.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,92.0 206.0,80.0 206.0,46.0 194.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,58.0 194.0,58.0 194.0,24.0 160.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"160.0,24.0 194.0,24.0 206.0,12.0 172.0,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,58.0 206.0,46.0 206.0,12.0 194.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,160.0 228.0,160.0 228.0,126.0 194.0,126.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,126.0 228.0,126.0 240.0,114.0 206.0,114.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"228.0,160.0 240.0,148.0 240.0,114.0 228.0,126.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,126.0 228.0,126.0 228.0,92.0 194.0,92.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,92.0 228.0,92.0 240.0,80.0 206.0,80.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"228.0,126.0 240.0,114.0 240.0,80.0 228.0,92.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,92.0 228.0,92.0 228.0,58.0 194.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,58.0 228.0,58.0 240.0,46.0 206.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"228.0,92.0 240.0,80.0 240.0,46.0 228.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,58.0 228.0,58.0 228.0,24.0 194.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"194.0,24.0 228.0,24.0 240.0,12.0 206.0,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"228.0,58.0 240.0,46.0 240.0,12.0 228.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,172.0 46.0,172.0 46.0,138.0 12.0,138.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,138.0 46.0,138.0 58.0,126.0 24.0,126.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,172.0 58.0,160.0 58.0,126.0 46.0,138.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,138.0 46.0,138.0 46.0,104.0 12.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,104.0 46.0,104.0 58.0,92.0 24.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,138.0 58.0,126.0 58.0,92.0 46.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,104.0 46.0,104.0 46.0,70.0 12.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,70.0 46.0,70.0 58.0,58.0 24.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,104.0 58.0,92.0 58.0,58.0 46.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,172.0 80.0,172.0 80.0,138.0 46.0,138.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,138.0 80.0,138.0 92.0,126.0 58.0,126.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,172.0 92.0,160.0 92.0,126.0 80.0,138.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,138.0 80.0,138.0 80.0,104.0 46.0,104.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,104.0 80.0,104.0 92.0,92.0 58.0,92.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,138.0 92.0,126.0 92.0,92.0 80.0,104.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,104.0 80.0,104.0 80.0,70.0 46.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,70.0 80.0,70.0 92.0,58.0 58.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80.0,104.0 92.0,92.0 92.0,58.0 80.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"182.0,172.0 216.0,172.0 216.0,138.0 182.0,138.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"182.0,138.0 216.0,138.0 228.0,126.0 194.0,126.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"216.0,172.0 228.0,160.0 228.0,126.0 216.0,138.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg>",
+      "answer": {
+        "value": 14,
+        "unit": "cubes",
+        "accepted": [
+          "14",
+          "14 cubes",
+          "14 cube",
+          "quatorze",
+          "quatorze cubes",
+          "quatorze cube",
+          "14 cubes utilisés",
+          "Emma, 14 cubes",
+          "Emma 14"
+        ]
+      },
+      "solution_steps": [
+        "Sur le dessin, on voit 11 cubes à gauche et 13 à droite : Bilal semble en avoir plus.",
+        "À gauche, on compte étage par étage : 2 rangées de 2 colonnes. Les 3 étages du bas ont 4 cubes chacun, $3 \\times 4 = 12$ ; l'étage du haut a 2 cubes, derrière : $12 + 2 = 14$. Derrière, à gauche, 3 cubes sont cachés, mais ils portent le cube du dessus.",
+        "À droite, la rangée de derrière a 3 colonnes de 4 cubes, $3 \\times 4 = 12$ ; devant, un seul cube : $12 + 1 = 13$. Ici, aucun cube n'est caché.",
+        "Emma a utilisé 14 cubes, Bilal 13 : celle qui en a le plus en a utilisé **14**. Erreur à éviter : répondre 13, en comparant seulement les cubes que l'on voit."
+      ],
+      "hint": "Les cubes cachés comptent : compte chaque construction étage par étage.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »"
+    },
+    {
+      "id": "EX-G020-M-04",
+      "skill_id": "G020",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Aucun cube ne manque à l'intérieur de cet assemblage. Lou veut le compléter en pavé, en ajoutant le moins de cubes possible et sans en déplacer.\n\nCombien de cubes doit-elle ajouter ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150.042 116.042\" width=\"150.042\" height=\"116.042\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Assemblage de cubes en perspective</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"24.0,92.0 58.0,92.0 58.0,58.0 24.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,58.0 58.0,58.0 70.0,46.0 36.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,92.0 70.0,80.0 70.0,46.0 58.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,58.0 58.0,58.0 58.0,24.0 24.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24.0,24.0 58.0,24.0 70.0,12.0 36.0,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,58.0 70.0,46.0 70.0,12.0 58.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,92.0 92.0,92.0 92.0,58.0 58.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,58.0 92.0,58.0 104.0,46.0 70.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,92.0 104.0,80.0 104.0,46.0 92.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,58.0 92.0,58.0 92.0,24.0 58.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"58.0,24.0 92.0,24.0 104.0,12.0 70.0,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,58.0 104.0,46.0 104.0,12.0 92.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,92.0 126.0,92.0 126.0,58.0 92.0,58.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,58.0 126.0,58.0 138.0,46.0 104.0,46.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,92.0 138.0,80.0 138.0,46.0 126.0,58.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,58.0 126.0,58.0 126.0,24.0 92.0,24.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"92.0,24.0 126.0,24.0 138.0,12.0 104.0,12.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"126.0,58.0 138.0,46.0 138.0,12.0 126.0,24.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,104.0 46.0,104.0 46.0,70.0 12.0,70.0\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"12.0,70.0 46.0,70.0 58.0,58.0 24.0,58.0\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"46.0,104.0 58.0,92.0 58.0,58.0 46.0,70.0\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg>",
+      "answer": {
+        "value": 5,
+        "unit": "cubes",
+        "accepted": [
+          "5",
+          "5 cubes",
+          "5 cube",
+          "cinq",
+          "cinq cubes",
+          "cinq cube",
+          "il en faut 5",
+          "5 cubes à ajouter",
+          "il faut 5 cubes"
+        ]
+      },
+      "solution_steps": [
+        "La rangée de derrière a 3 colonnes de 2 cubes : le plus petit pavé a 2 rangées de 3 colonnes, et 2 étages.",
+        "Devant, il n'y a qu'une colonne d'un cube, à gauche. Les deux autres places de devant sont vides, jusqu'au sol.",
+        "On compte les cubes à ajouter devant, colonne par colonne : 1 sur le cube de gauche, puis 2 au milieu, puis 2 à droite. $1 + 2 + 2 = 5$.",
+        "Il faut ajouter **5 cubes**. Erreur à éviter : répondre 1, en ajoutant un seul cube, sur la colonne de devant, sans remplir les places vides au sol."
+      ],
+      "hint": "Le pavé doit avoir autant de colonnes devant que derrière. Compte les places vides, colonne par colonne.",
+      "estimated_duration_s": 120,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »"
+    },
+    {
       "id": "EX-G021-D-01",
       "skill_id": "G021",
       "level": "decouverte",
@@ -64175,6 +65379,70 @@
       "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, La géométrie plane : « Construire une figure géométrique composée de segments, de droites, de polygones usuels et de cercles. »"
+    },
+    {
+      "id": "EX-G021-D-03",
+      "skill_id": "G021",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Nina a commencé ce programme : « Trace un rectangle ABCD. Place I, milieu du segment [AB]. Trace le cercle de centre B qui passe par C. »\n\nSon cercle passera-t-il par I ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 292 188\" width=\"292\" height=\"188\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Un rectangle ABCD et le milieu I du segment [AB], sur un quadrillage</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"16.0\" y1=\"16.0\" x2=\"16.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.0\" y1=\"16.0\" x2=\"42.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"16.0\" x2=\"68.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"16.0\" x2=\"94.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"16.0\" x2=\"120.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"16.0\" x2=\"146.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"172.0\" y1=\"16.0\" x2=\"172.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"198.0\" y1=\"16.0\" x2=\"198.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"16.0\" x2=\"224.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"250.0\" y1=\"16.0\" x2=\"250.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"276.0\" y1=\"16.0\" x2=\"276.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"16.0\" x2=\"276.0\" y2=\"16.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"42.0\" x2=\"276.0\" y2=\"42.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"68.0\" x2=\"276.0\" y2=\"68.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"94.0\" x2=\"276.0\" y2=\"94.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"120.0\" x2=\"276.0\" y2=\"120.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"146.0\" x2=\"276.0\" y2=\"146.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"172.0\" x2=\"276.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><polygon points=\"68.0,42.0 224.0,42.0 224.0,120.0 68.0,120.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"109.0\" y1=\"36.0\" x2=\"105.0\" y2=\"48.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"187.0\" y1=\"36.0\" x2=\"183.0\" y2=\"48.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"38.0\" x2=\"72.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"46.0\" x2=\"72.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"58.2\" y=\"37.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">A</text><line x1=\"220.0\" y1=\"38.0\" x2=\"228.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"220.0\" y1=\"46.0\" x2=\"228.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"233.8\" y=\"37.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">B</text><line x1=\"220.0\" y1=\"116.0\" x2=\"228.0\" y2=\"124.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"220.0\" y1=\"124.0\" x2=\"228.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"233.8\" y=\"134.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">C</text><line x1=\"64.0\" y1=\"116.0\" x2=\"72.0\" y2=\"124.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"124.0\" x2=\"72.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"58.2\" y=\"134.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">D</text><line x1=\"142.0\" y1=\"38.0\" x2=\"150.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"46.0\" x2=\"150.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"146.0\" y=\"33.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">I</text></svg>",
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Sur le quadrillage de Nina, le cercle aura pour centre B et passera par C : son rayon est la longueur BC, 3 carreaux.",
+        "Le cercle passe par tous les points qui sont à 3 carreaux de B.",
+        "Le segment [AB] a 6 carreaux et I est son milieu : I est à 3 carreaux de B.",
+        "C'est **vrai** : le cercle de Nina passera par I. Il ne passera pas par A, à 6 carreaux de B : son rectangle n'est pas un carré."
+      ],
+      "hint": "Combien de carreaux y a-t-il de B à C ? Et de B à I ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, La géométrie plane : « Construire une figure géométrique composée de segments, de droites, de polygones usuels et de cercles. »"
+    },
+    {
+      "id": "EX-G021-D-04",
+      "skill_id": "G021",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Une étape du programme de cette figure est effacée.\n\n1. Trace un carré EFGH.\n2. …\n3. Trace le segment [EI].\n\nQuelle est l'étape 2 ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 266 214\" width=\"266\" height=\"214\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Un carré EFGH, un point I et un segment, sur un quadrillage</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"16.0\" y1=\"16.0\" x2=\"16.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.0\" y1=\"16.0\" x2=\"42.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"16.0\" x2=\"68.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"16.0\" x2=\"94.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"16.0\" x2=\"120.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"16.0\" x2=\"146.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"172.0\" y1=\"16.0\" x2=\"172.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"198.0\" y1=\"16.0\" x2=\"198.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"16.0\" x2=\"224.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"250.0\" y1=\"16.0\" x2=\"250.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"16.0\" x2=\"250.0\" y2=\"16.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"42.0\" x2=\"250.0\" y2=\"42.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"68.0\" x2=\"250.0\" y2=\"68.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"94.0\" x2=\"250.0\" y2=\"94.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"120.0\" x2=\"250.0\" y2=\"120.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"146.0\" x2=\"250.0\" y2=\"146.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"172.0\" x2=\"250.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"198.0\" x2=\"250.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><polygon points=\"68.0,42.0 172.0,42.0 172.0,146.0 68.0,146.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"68.0\" y1=\"42.0\" x2=\"172.0\" y2=\"94.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"178.0\" y1=\"70.0\" x2=\"166.0\" y2=\"66.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"178.0\" y1=\"122.0\" x2=\"166.0\" y2=\"118.0\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"38.0\" x2=\"72.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"46.0\" x2=\"72.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"58.2\" y=\"37.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><line x1=\"168.0\" y1=\"38.0\" x2=\"176.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"46.0\" x2=\"176.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"181.8\" y=\"37.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">F</text><line x1=\"168.0\" y1=\"142.0\" x2=\"176.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"150.0\" x2=\"176.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"181.8\" y=\"160.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">G</text><line x1=\"64.0\" y1=\"142.0\" x2=\"72.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"150.0\" x2=\"72.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"58.2\" y=\"160.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">H</text><line x1=\"168.0\" y1=\"90.0\" x2=\"176.0\" y2=\"98.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"98.0\" x2=\"176.0\" y2=\"90.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"186.0\" y=\"99.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">I</text></svg>",
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "L'étape 3 trace le segment [EI] : le point I doit donc être placé avant, à l'étape 2.",
+        "Sur la figure, I est sur le segment [FG], qui va de F à G.",
+        "I est à 2 carreaux de F et à 2 carreaux de G, et le codage le montre : c'est le milieu du segment [FG].",
+        "L'étape 2 est : **« Place le point I, milieu du segment [FG]. »**"
+      ],
+      "hint": "Quel point l'étape 3 utilise-t-elle ? Où est-il sur la figure ?",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Initiation à la pensée informatique : « La réalisation de figures géométriques s'appuyant sur des programmes de construction comme « Trace un rectangle ABCD tel que AB = 5 cm et BC = 3 cm. Trace le cercle de centre A qui passe par le milieu du côté [AB]. » contribue également au développement de la pensée informatique. »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Place le point I, milieu du segment [GH].",
+          "misconception": "Sur la figure, I n'est pas sur le segment [GH], en bas : il est sur le segment [FG], à droite."
+        },
+        {
+          "key": "b",
+          "text": "Trace le cercle de centre I qui passe par F.",
+          "misconception": "La figure n'a aucun cercle, et le point I doit être placé avant d'être utilisé à l'étape 3."
+        },
+        {
+          "key": "c",
+          "text": "Place un point I sur le segment [EF].",
+          "misconception": "Le segment [EF] est en haut, de E à F : I n'y est pas, il est sur le segment [FG]."
+        },
+        {
+          "key": "d",
+          "text": "Place le point I, milieu du segment [FG].",
+          "misconception": null
+        }
+      ]
     },
     {
       "id": "EX-G021-E-01",
@@ -64245,6 +65513,64 @@
       "programme_ref": "Cycle 3, CM1, La géométrie plane : « Construire une figure géométrique composée de segments, de droites, de polygones usuels et de cercles. »"
     },
     {
+      "id": "EX-G021-E-03",
+      "skill_id": "G021",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "1 carreau = 1 cm. Programme : « Trace un rectangle KLMN, KL = 5 cm et LM = 4 cm, puis le cercle de centre K qui passe par N. »\n\nSami a tracé cette figure. L'a-t-il suivi ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 292 266\" width=\"292\" height=\"266\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Un rectangle KLMN et un cercle, sur un quadrillage</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"16.0\" y1=\"16.0\" x2=\"16.0\" y2=\"250.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.0\" y1=\"16.0\" x2=\"42.0\" y2=\"250.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"16.0\" x2=\"68.0\" y2=\"250.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"16.0\" x2=\"94.0\" y2=\"250.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"16.0\" x2=\"120.0\" y2=\"250.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"16.0\" x2=\"146.0\" y2=\"250.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"172.0\" y1=\"16.0\" x2=\"172.0\" y2=\"250.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"198.0\" y1=\"16.0\" x2=\"198.0\" y2=\"250.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"16.0\" x2=\"224.0\" y2=\"250.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"250.0\" y1=\"16.0\" x2=\"250.0\" y2=\"250.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"276.0\" y1=\"16.0\" x2=\"276.0\" y2=\"250.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"16.0\" x2=\"276.0\" y2=\"16.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"42.0\" x2=\"276.0\" y2=\"42.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"68.0\" x2=\"276.0\" y2=\"68.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"94.0\" x2=\"276.0\" y2=\"94.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"120.0\" x2=\"276.0\" y2=\"120.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"146.0\" x2=\"276.0\" y2=\"146.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"172.0\" x2=\"276.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"198.0\" x2=\"276.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"224.0\" x2=\"276.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"250.0\" x2=\"276.0\" y2=\"250.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><polygon points=\"94.0,120.0 224.0,120.0 224.0,198.0 94.0,198.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"94.0\" cy=\"120.0\" r=\"78.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"90.0\" y1=\"116.0\" x2=\"98.0\" y2=\"124.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"90.0\" y1=\"124.0\" x2=\"98.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"84.2\" y=\"115.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">K</text><line x1=\"220.0\" y1=\"116.0\" x2=\"228.0\" y2=\"124.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"220.0\" y1=\"124.0\" x2=\"228.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"233.8\" y=\"115.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">L</text><line x1=\"220.0\" y1=\"194.0\" x2=\"228.0\" y2=\"202.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"220.0\" y1=\"202.0\" x2=\"228.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"233.8\" y=\"212.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">M</text><line x1=\"90.0\" y1=\"194.0\" x2=\"98.0\" y2=\"202.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"90.0\" y1=\"202.0\" x2=\"98.0\" y2=\"194.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"84.2\" y=\"212.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">N</text></svg>",
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "On reprend le programme étape par étape.",
+        "Étape 1 : KLMN a quatre angles droits, c'est un rectangle ; KL mesure 5 carreaux, soit 5 cm. Mais LM mesure 3 carreaux, soit 3 cm, et non 4 cm.",
+        "Étape 2 : le cercle a pour centre K et passe par N. Cette étape est respectée.",
+        "Une étape n'est pas respectée : Sami n'a **pas suivi** le programme. Erreur à éviter : ne vérifier que le cercle."
+      ],
+      "hint": "Vérifie chaque longueur écrite dans le programme, en comptant les carreaux.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, La géométrie plane : « Construire une figure géométrique composée de segments, de droites, de polygones usuels et de cercles. »"
+    },
+    {
+      "id": "EX-G021-E-04",
+      "skill_id": "G021",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Lou a suivi un programme de construction et a obtenu cette figure.\n\nQuel était son programme ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 266 240\" width=\"266\" height=\"240\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Un segment KL et une droite, sur un quadrillage</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"16.0\" y1=\"16.0\" x2=\"16.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.0\" y1=\"16.0\" x2=\"42.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"16.0\" x2=\"68.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"16.0\" x2=\"94.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"16.0\" x2=\"120.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"16.0\" x2=\"146.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"172.0\" y1=\"16.0\" x2=\"172.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"198.0\" y1=\"16.0\" x2=\"198.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"16.0\" x2=\"224.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"250.0\" y1=\"16.0\" x2=\"250.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"16.0\" x2=\"250.0\" y2=\"16.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"42.0\" x2=\"250.0\" y2=\"42.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"68.0\" x2=\"250.0\" y2=\"68.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"94.0\" x2=\"250.0\" y2=\"94.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"120.0\" x2=\"250.0\" y2=\"120.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"146.0\" x2=\"250.0\" y2=\"146.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"172.0\" x2=\"250.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"198.0\" x2=\"250.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"224.0\" x2=\"250.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.0\" y1=\"172.0\" x2=\"198.0\" y2=\"172.0\" stroke=\"#334155\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"198.0\" y1=\"236.0\" x2=\"198.0\" y2=\"4.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M187.0,172.0 L187.0,161.0 L198.0,161.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/><line x1=\"38.0\" y1=\"168.0\" x2=\"46.0\" y2=\"176.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"38.0\" y1=\"176.0\" x2=\"46.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"42.0\" y=\"191.0\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">K</text><line x1=\"194.0\" y1=\"168.0\" x2=\"202.0\" y2=\"176.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"194.0\" y1=\"176.0\" x2=\"202.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"207.8\" y=\"186.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">L</text></svg>",
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On lit la figure : un segment [KL], et une droite qui coupe ce segment en L.",
+        "Cette droite forme un angle droit avec le segment [KL] : elle lui est perpendiculaire.",
+        "Elle passe par L, pas par K. Le programme est donc : « Trace le segment [KL]. Trace la droite perpendiculaire au segment [KL] qui passe par L. » C'est le **premier**."
+      ],
+      "hint": "Par quel point passe la droite ? Quel angle fait-elle avec le segment ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Initiation à la pensée informatique : « La réalisation de figures géométriques s'appuyant sur des programmes de construction comme « Trace un rectangle ABCD tel que AB = 5 cm et BC = 3 cm. Trace le cercle de centre A qui passe par le milieu du côté [AB]. » contribue également au développement de la pensée informatique. »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Trace le segment [KL]. Trace la droite perpendiculaire au segment [KL] qui passe par L.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Trace le segment [KL]. Trace la droite perpendiculaire au segment [KL] qui passe par K.",
+          "misconception": "L'élève lit bien l'angle droit, mais pas le point : sur la figure, la droite passe par L, à droite, et non par K."
+        },
+        {
+          "key": "c",
+          "text": "Trace le segment [KL]. Trace la droite qui passe par K et par L.",
+          "misconception": "Cette droite prolongerait le segment [KL], couchée sur lui : sur la figure, la droite est debout en L."
+        }
+      ]
+    },
+    {
       "id": "EX-G021-M-01",
       "skill_id": "G021",
       "level": "maitrise",
@@ -64310,6 +65636,87 @@
       "estimated_duration_s": 75,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, La géométrie plane : « Construire une figure géométrique composée de segments, de droites, de polygones usuels et de cercles. »"
+    },
+    {
+      "id": "EX-G021-M-03",
+      "skill_id": "G021",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Tom décore son cahier : « Trace un carré EFGH, puis les cercles de centres E et G qui passent par F. »\n\nPar quels sommets passeront ces cercles ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 266 214\" width=\"266\" height=\"214\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Un carré EFGH sur un quadrillage</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"16.0\" y1=\"16.0\" x2=\"16.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.0\" y1=\"16.0\" x2=\"42.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"16.0\" x2=\"68.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"16.0\" x2=\"94.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"16.0\" x2=\"120.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"16.0\" x2=\"146.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"172.0\" y1=\"16.0\" x2=\"172.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"198.0\" y1=\"16.0\" x2=\"198.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"16.0\" x2=\"224.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"250.0\" y1=\"16.0\" x2=\"250.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"16.0\" x2=\"250.0\" y2=\"16.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"42.0\" x2=\"250.0\" y2=\"42.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"68.0\" x2=\"250.0\" y2=\"68.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"94.0\" x2=\"250.0\" y2=\"94.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"120.0\" x2=\"250.0\" y2=\"120.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"146.0\" x2=\"250.0\" y2=\"146.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"172.0\" x2=\"250.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"198.0\" x2=\"250.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><polygon points=\"68.0,42.0 172.0,42.0 172.0,146.0 68.0,146.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"64.0\" y1=\"38.0\" x2=\"72.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"46.0\" x2=\"72.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"58.2\" y=\"37.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">E</text><line x1=\"168.0\" y1=\"38.0\" x2=\"176.0\" y2=\"46.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"46.0\" x2=\"176.0\" y2=\"38.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"181.8\" y=\"37.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">F</text><line x1=\"168.0\" y1=\"142.0\" x2=\"176.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"168.0\" y1=\"150.0\" x2=\"176.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"181.8\" y=\"160.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">G</text><line x1=\"64.0\" y1=\"142.0\" x2=\"72.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"150.0\" x2=\"72.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"58.2\" y=\"160.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">H</text></svg>",
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Le premier cercle a pour centre E et passe par F : son rayon est le côté EF du carré.",
+        "Les côtés d'un carré ont tous la même longueur : EH = EF. Ce cercle passe aussi par H.",
+        "Le second cercle a pour centre G et passe par F : son rayon est GF, un côté. Il passe aussi par H, car GH = GF.",
+        "Les deux cercles passent par **F et H**. Ils ne passent pas par E ni par G : ce sont leurs centres."
+      ],
+      "hint": "Les côtés d'un carré ont la même longueur : quels sommets sont à un côté de E ? Et de G ?",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, Initiation à la pensée informatique : « La réalisation de figures géométriques s'appuyant sur des programmes de construction comme « Trace un rectangle ABCD tel que AB = 5 cm et BC = 3 cm. Trace le cercle de centre A qui passe par le milieu du côté [AB]. » contribue également au développement de la pensée informatique. »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Par F seulement.",
+          "misconception": "L'élève ne regarde que le point écrit dans le programme. Mais H est aussi à un côté de E et à un côté de G."
+        },
+        {
+          "key": "b",
+          "text": "Par F et par H.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Par E et par G.",
+          "misconception": "E et G sont les centres : un cercle ne passe pas par son centre."
+        },
+        {
+          "key": "d",
+          "text": "Par les quatre sommets.",
+          "misconception": "Le cercle de centre E ne passe ni par E, son centre, ni par G, au bout de la diagonale, plus loin que F."
+        }
+      ]
+    },
+    {
+      "id": "EX-G021-M-04",
+      "skill_id": "G021",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Programme de Lina : « Trace un rectangle RSTU, puis le cercle de centre R qui passe par le sommet opposé à R. » Hugo : « Ton cercle devait passer par S. »\n\nQui a raison ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 318 292\" width=\"318\" height=\"292\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Un rectangle RSTU et un cercle, sur un quadrillage</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"16.0\" y1=\"16.0\" x2=\"16.0\" y2=\"276.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"42.0\" y1=\"16.0\" x2=\"42.0\" y2=\"276.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"68.0\" y1=\"16.0\" x2=\"68.0\" y2=\"276.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"16.0\" x2=\"94.0\" y2=\"276.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"120.0\" y1=\"16.0\" x2=\"120.0\" y2=\"276.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"16.0\" x2=\"146.0\" y2=\"276.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"172.0\" y1=\"16.0\" x2=\"172.0\" y2=\"276.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"198.0\" y1=\"16.0\" x2=\"198.0\" y2=\"276.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"16.0\" x2=\"224.0\" y2=\"276.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"250.0\" y1=\"16.0\" x2=\"250.0\" y2=\"276.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"276.0\" y1=\"16.0\" x2=\"276.0\" y2=\"276.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"302.0\" y1=\"16.0\" x2=\"302.0\" y2=\"276.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"16.0\" x2=\"302.0\" y2=\"16.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"42.0\" x2=\"302.0\" y2=\"42.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"68.0\" x2=\"302.0\" y2=\"68.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"94.0\" x2=\"302.0\" y2=\"94.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"120.0\" x2=\"302.0\" y2=\"120.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"146.0\" x2=\"302.0\" y2=\"146.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"172.0\" x2=\"302.0\" y2=\"172.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"198.0\" x2=\"302.0\" y2=\"198.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"224.0\" x2=\"302.0\" y2=\"224.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"250.0\" x2=\"302.0\" y2=\"250.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16.0\" y1=\"276.0\" x2=\"302.0\" y2=\"276.0\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\"/><polygon points=\"146.0,146.0 250.0,146.0 250.0,224.0 146.0,224.0\" fill=\"none\" fill-opacity=\"0.6\" stroke=\"#334155\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"146.0\" cy=\"146.0\" r=\"130.0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"142.0\" y1=\"142.0\" x2=\"150.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"150.0\" x2=\"150.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"136.2\" y=\"141.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">R</text><line x1=\"246.0\" y1=\"142.0\" x2=\"254.0\" y2=\"150.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"246.0\" y1=\"150.0\" x2=\"254.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"259.8\" y=\"141.2\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">S</text><line x1=\"246.0\" y1=\"220.0\" x2=\"254.0\" y2=\"228.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"246.0\" y1=\"228.0\" x2=\"254.0\" y2=\"220.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"259.8\" y=\"238.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">T</text><line x1=\"142.0\" y1=\"220.0\" x2=\"150.0\" y2=\"228.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"228.0\" x2=\"150.0\" y2=\"220.0\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"136.2\" y=\"238.8\" font-size=\"15\" text-anchor=\"middle\" fill=\"#334155\" font-weight=\"600\">U</text></svg>",
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Étape 1 : RSTU a quatre angles droits : c'est bien un rectangle.",
+        "Le sommet opposé à R n'est pas relié à R par un côté : c'est T, au bout de la diagonale. S et U sont les voisins de R.",
+        "Étape 2 : sur la figure, le cercle a pour centre R et passe par T. C'est ce que demande le programme. Il ne passe ni par S ni par U : RS et RU sont plus courts que RT.",
+        "C'est **Lina** qui a raison. Hugo pense au cercle de centre un sommet qui passe par un sommet voisin."
+      ],
+      "hint": "Sur la figure, quel sommet est opposé à R ? Le cercle y passe-t-il ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Cycle 3, CM1, La géométrie plane : « Construire une figure géométrique composée de segments, de droites, de polygones usuels et de cercles. »",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Hugo : le sommet opposé à R est S.",
+          "misconception": "S est un sommet voisin de R : le segment [RS] est un côté du rectangle. Le sommet opposé à R est T, au bout de la diagonale."
+        },
+        {
+          "key": "b",
+          "text": "Hugo : le cercle de Lina n'a pas le bon centre.",
+          "misconception": "Le cercle de Lina a bien pour centre R, comme le demande le programme."
+        },
+        {
+          "key": "c",
+          "text": "Lina : son cercle passe par T, le sommet opposé à R.",
+          "misconception": null
+        }
+      ]
     },
     {
       "id": "EX-G022-D-01",

@@ -59,6 +59,70 @@
     "programme_ref": "Cycle 3, CM1, La géométrie plane : « Construire une figure géométrique composée de segments, de droites, de polygones usuels et de cercles. »"
   },
   {
+    "id": "EX-G021-D-03",
+    "skill_id": "G021",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Nina a commencé ce programme : « Trace un rectangle ABCD. Place I, milieu du segment [AB]. Trace le cercle de centre B qui passe par C. »\n\nSon cercle passera-t-il par I ?",
+    "image": "figures/EX-G021-D-03",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Sur le quadrillage de Nina, le cercle aura pour centre B et passera par C : son rayon est la longueur BC, 3 carreaux.",
+      "Le cercle passe par tous les points qui sont à 3 carreaux de B.",
+      "Le segment [AB] a 6 carreaux et I est son milieu : I est à 3 carreaux de B.",
+      "C'est **vrai** : le cercle de Nina passera par I. Il ne passera pas par A, à 6 carreaux de B : son rectangle n'est pas un carré."
+    ],
+    "hint": "Combien de carreaux y a-t-il de B à C ? Et de B à I ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, La géométrie plane : « Construire une figure géométrique composée de segments, de droites, de polygones usuels et de cercles. »"
+  },
+  {
+    "id": "EX-G021-D-04",
+    "skill_id": "G021",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Une étape du programme de cette figure est effacée.\n\n1. Trace un carré EFGH.\n2. …\n3. Trace le segment [EI].\n\nQuelle est l'étape 2 ?",
+    "image": "figures/EX-G021-D-04",
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "L'étape 3 trace le segment [EI] : le point I doit donc être placé avant, à l'étape 2.",
+      "Sur la figure, I est sur le segment [FG], qui va de F à G.",
+      "I est à 2 carreaux de F et à 2 carreaux de G, et le codage le montre : c'est le milieu du segment [FG].",
+      "L'étape 2 est : **« Place le point I, milieu du segment [FG]. »**"
+    ],
+    "hint": "Quel point l'étape 3 utilise-t-elle ? Où est-il sur la figure ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Initiation à la pensée informatique : « La réalisation de figures géométriques s'appuyant sur des programmes de construction comme « Trace un rectangle ABCD tel que AB = 5 cm et BC = 3 cm. Trace le cercle de centre A qui passe par le milieu du côté [AB]. » contribue également au développement de la pensée informatique. »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Place le point I, milieu du segment [GH].",
+        "misconception": "Sur la figure, I n'est pas sur le segment [GH], en bas : il est sur le segment [FG], à droite."
+      },
+      {
+        "key": "b",
+        "text": "Trace le cercle de centre I qui passe par F.",
+        "misconception": "La figure n'a aucun cercle, et le point I doit être placé avant d'être utilisé à l'étape 3."
+      },
+      {
+        "key": "c",
+        "text": "Place un point I sur le segment [EF].",
+        "misconception": "Le segment [EF] est en haut, de E à F : I n'y est pas, il est sur le segment [FG]."
+      },
+      {
+        "key": "d",
+        "text": "Place le point I, milieu du segment [FG].",
+        "misconception": null
+      }
+    ]
+  },
+  {
     "id": "EX-G021-E-01",
     "skill_id": "G021",
     "level": "entrainement",
@@ -127,6 +191,64 @@
     "programme_ref": "Cycle 3, CM1, La géométrie plane : « Construire une figure géométrique composée de segments, de droites, de polygones usuels et de cercles. »"
   },
   {
+    "id": "EX-G021-E-03",
+    "skill_id": "G021",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "1 carreau = 1 cm. Programme : « Trace un rectangle KLMN, KL = 5 cm et LM = 4 cm, puis le cercle de centre K qui passe par N. »\n\nSami a tracé cette figure. L'a-t-il suivi ?",
+    "image": "figures/EX-G021-E-03",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On reprend le programme étape par étape.",
+      "Étape 1 : KLMN a quatre angles droits, c'est un rectangle ; KL mesure 5 carreaux, soit 5 cm. Mais LM mesure 3 carreaux, soit 3 cm, et non 4 cm.",
+      "Étape 2 : le cercle a pour centre K et passe par N. Cette étape est respectée.",
+      "Une étape n'est pas respectée : Sami n'a **pas suivi** le programme. Erreur à éviter : ne vérifier que le cercle."
+    ],
+    "hint": "Vérifie chaque longueur écrite dans le programme, en comptant les carreaux.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, La géométrie plane : « Construire une figure géométrique composée de segments, de droites, de polygones usuels et de cercles. »"
+  },
+  {
+    "id": "EX-G021-E-04",
+    "skill_id": "G021",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Lou a suivi un programme de construction et a obtenu cette figure.\n\nQuel était son programme ?",
+    "image": "figures/EX-G021-E-04",
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On lit la figure : un segment [KL], et une droite qui coupe ce segment en L.",
+      "Cette droite forme un angle droit avec le segment [KL] : elle lui est perpendiculaire.",
+      "Elle passe par L, pas par K. Le programme est donc : « Trace le segment [KL]. Trace la droite perpendiculaire au segment [KL] qui passe par L. » C'est le **premier**."
+    ],
+    "hint": "Par quel point passe la droite ? Quel angle fait-elle avec le segment ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Initiation à la pensée informatique : « La réalisation de figures géométriques s'appuyant sur des programmes de construction comme « Trace un rectangle ABCD tel que AB = 5 cm et BC = 3 cm. Trace le cercle de centre A qui passe par le milieu du côté [AB]. » contribue également au développement de la pensée informatique. »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Trace le segment [KL]. Trace la droite perpendiculaire au segment [KL] qui passe par L.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Trace le segment [KL]. Trace la droite perpendiculaire au segment [KL] qui passe par K.",
+        "misconception": "L'élève lit bien l'angle droit, mais pas le point : sur la figure, la droite passe par L, à droite, et non par K."
+      },
+      {
+        "key": "c",
+        "text": "Trace le segment [KL]. Trace la droite qui passe par K et par L.",
+        "misconception": "Cette droite prolongerait le segment [KL], couchée sur lui : sur la figure, la droite est debout en L."
+      }
+    ]
+  },
+  {
     "id": "EX-G021-M-01",
     "skill_id": "G021",
     "level": "maitrise",
@@ -192,5 +314,86 @@
     "estimated_duration_s": 75,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, La géométrie plane : « Construire une figure géométrique composée de segments, de droites, de polygones usuels et de cercles. »"
+  },
+  {
+    "id": "EX-G021-M-03",
+    "skill_id": "G021",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Tom décore son cahier : « Trace un carré EFGH, puis les cercles de centres E et G qui passent par F. »\n\nPar quels sommets passeront ces cercles ?",
+    "image": "figures/EX-G021-M-03",
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Le premier cercle a pour centre E et passe par F : son rayon est le côté EF du carré.",
+      "Les côtés d'un carré ont tous la même longueur : EH = EF. Ce cercle passe aussi par H.",
+      "Le second cercle a pour centre G et passe par F : son rayon est GF, un côté. Il passe aussi par H, car GH = GF.",
+      "Les deux cercles passent par **F et H**. Ils ne passent pas par E ni par G : ce sont leurs centres."
+    ],
+    "hint": "Les côtés d'un carré ont la même longueur : quels sommets sont à un côté de E ? Et de G ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Initiation à la pensée informatique : « La réalisation de figures géométriques s'appuyant sur des programmes de construction comme « Trace un rectangle ABCD tel que AB = 5 cm et BC = 3 cm. Trace le cercle de centre A qui passe par le milieu du côté [AB]. » contribue également au développement de la pensée informatique. »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Par F seulement.",
+        "misconception": "L'élève ne regarde que le point écrit dans le programme. Mais H est aussi à un côté de E et à un côté de G."
+      },
+      {
+        "key": "b",
+        "text": "Par F et par H.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Par E et par G.",
+        "misconception": "E et G sont les centres : un cercle ne passe pas par son centre."
+      },
+      {
+        "key": "d",
+        "text": "Par les quatre sommets.",
+        "misconception": "Le cercle de centre E ne passe ni par E, son centre, ni par G, au bout de la diagonale, plus loin que F."
+      }
+    ]
+  },
+  {
+    "id": "EX-G021-M-04",
+    "skill_id": "G021",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Programme de Lina : « Trace un rectangle RSTU, puis le cercle de centre R qui passe par le sommet opposé à R. » Hugo : « Ton cercle devait passer par S. »\n\nQui a raison ?",
+    "image": "figures/EX-G021-M-04",
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Étape 1 : RSTU a quatre angles droits : c'est bien un rectangle.",
+      "Le sommet opposé à R n'est pas relié à R par un côté : c'est T, au bout de la diagonale. S et U sont les voisins de R.",
+      "Étape 2 : sur la figure, le cercle a pour centre R et passe par T. C'est ce que demande le programme. Il ne passe ni par S ni par U : RS et RU sont plus courts que RT.",
+      "C'est **Lina** qui a raison. Hugo pense au cercle de centre un sommet qui passe par un sommet voisin."
+    ],
+    "hint": "Sur la figure, quel sommet est opposé à R ? Le cercle y passe-t-il ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, La géométrie plane : « Construire une figure géométrique composée de segments, de droites, de polygones usuels et de cercles. »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Hugo : le sommet opposé à R est S.",
+        "misconception": "S est un sommet voisin de R : le segment [RS] est un côté du rectangle. Le sommet opposé à R est T, au bout de la diagonale."
+      },
+      {
+        "key": "b",
+        "text": "Hugo : le cercle de Lina n'a pas le bon centre.",
+        "misconception": "Le cercle de Lina a bien pour centre R, comme le demande le programme."
+      },
+      {
+        "key": "c",
+        "text": "Lina : son cercle passe par T, le sommet opposé à R.",
+        "misconception": null
+      }
+    ]
   }
 ]

@@ -66,6 +66,76 @@
     "methode": "image"
   },
   {
+    "id": "EX-G020-D-03",
+    "skill_id": "G020",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Cet assemblage de cubes est posé sur une table. Aucun cube ne manque à l'intérieur.\n\nCombien de cubes ne voit-on pas du tout sur le dessin ?",
+    "image": "figures/EX-G020-D-03",
+    "answer": {
+      "value": 1,
+      "unit": "cube",
+      "accepted": [
+        "1",
+        "1 cubes",
+        "1 cube",
+        "un",
+        "un cubes",
+        "un cube",
+        "un seul",
+        "un seul cube"
+      ]
+    },
+    "solution_steps": [
+      "On voit un cube dès qu'on voit une de ses faces : devant, dessus ou sur le côté droit.",
+      "La colonne de droite a 3 cubes, celle de gauche 2, sur 2 rangées : devant et derrière.",
+      "Derrière, à gauche, le cube du haut se voit par-dessus. Le cube du bas, lui, est caché : devant lui, il y a un cube ; au-dessus, un cube ; à sa droite, la colonne de droite.",
+      "On ne voit pas **1 cube**. Il est là quand même : il porte le cube du dessus."
+    ],
+    "hint": "Cherche un cube qui a un voisin devant lui, un au-dessus et un à sa droite.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »"
+  },
+  {
+    "id": "EX-G020-D-04",
+    "skill_id": "G020",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Jade a construit l'assemblage de gauche, Noam celui de droite. Aucun cube ne manque à l'intérieur.\n\nQui a utilisé le plus de cubes ?",
+    "image": "figures/EX-G020-D-04",
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On voit 8 cubes à gauche et 8 à droite : il faut aussi compter les cubes cachés.",
+      "À gauche, chaque cube se voit : Jade a utilisé 8 cubes.",
+      "À droite, derrière, le cube du bas de la colonne de gauche est caché : il porte le cube du dessus. Noam a utilisé 9 cubes.",
+      "**Noam** a utilisé le plus de cubes. Erreur à éviter : comparer seulement les cubes que l'on voit."
+    ],
+    "hint": "Dans chaque assemblage, cherche les cubes cachés sous d'autres.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Jade",
+        "misconception": "L'élève regarde la colonne de 3 cubes de devant, chez Jade, sans comparer le reste : Noam a aussi une colonne de 3 cubes, et plus de cubes en tout."
+      },
+      {
+        "key": "b",
+        "text": "Noam",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Ils en ont utilisé autant.",
+        "misconception": "L'élève compte seulement les cubes qu'il voit : 8 de chaque côté. Il oublie le cube caché de Noam."
+      }
+    ]
+  },
+  {
     "id": "EX-G020-E-01",
     "skill_id": "G020",
     "level": "entrainement",
@@ -113,6 +183,59 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »",
     "methode": "image"
+  },
+  {
+    "id": "EX-G020-E-03",
+    "skill_id": "G020",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Voici deux assemblages de cubes. Aucun cube ne manque à l'intérieur. Nina dit : « Les deux assemblages ont autant de cubes. »\n\nA-t-elle raison ?",
+    "image": "figures/EX-G020-E-03",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Sur le dessin, on voit 6 cubes à gauche et 7 à droite.",
+      "À gauche, derrière, le cube du bas de la colonne de gauche est caché : devant lui, au-dessus et à sa droite, il y a un cube. Il compte, puisqu'il porte le cube du dessus : 6 + 1, cela fait 7 cubes.",
+      "À droite, aucun cube n'est caché : 7 cubes.",
+      "Les deux assemblages ont 7 cubes : Nina a **raison**. Erreur à éviter : comparer les cubes vus, 6 et 7."
+    ],
+    "hint": "Compte les cubes cachés de chaque assemblage.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »"
+  },
+  {
+    "id": "EX-G020-E-04",
+    "skill_id": "G020",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Dans cet assemblage, aucun cube ne manque à l'intérieur.\n\nCombien de ses cubes sont entièrement cachés sur le dessin ?",
+    "image": "figures/EX-G020-E-04",
+    "answer": {
+      "value": 2,
+      "unit": "cubes",
+      "accepted": [
+        "2",
+        "2 cubes",
+        "2 cube",
+        "deux",
+        "deux cubes",
+        "deux cube",
+        "2 petits cubes",
+        "2 cubes cachés"
+      ]
+    },
+    "solution_steps": [
+      "Un cube se voit si on voit sa face de devant, sa face du dessus ou sa face de droite.",
+      "L'assemblage a 3 rangées de 2 colonnes : celle de derrière et celle du milieu ont 2 étages, celle de devant 1 étage.",
+      "Dans la rangée de derrière, le cube du bas, à gauche, a un cube devant lui, un au-dessus et un à sa droite : il est caché. Dans la rangée du milieu, le cube du bas, à gauche, aussi : devant lui, il y a la rangée de devant.",
+      "On ne voit pas **2 cubes**. Les autres se voient par le dessus, par le côté droit ou par devant. Erreur à éviter : ne chercher les cubes cachés que dans la rangée de derrière."
+    ],
+    "hint": "Pour chaque cube, regarde s'il a un voisin devant, au-dessus et à droite.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »"
   },
   {
     "id": "EX-G020-M-01",
@@ -179,5 +302,71 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »",
     "methode": "image"
+  },
+  {
+    "id": "EX-G020-M-03",
+    "skill_id": "G020",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Emma et Bilal font un concours de constructions : Emma a fait celle de gauche, Bilal celle de droite. Aucun cube ne manque à l'intérieur.\n\nCombien de cubes a utilisés celui qui en a le plus ?",
+    "image": "figures/EX-G020-M-03",
+    "answer": {
+      "value": 14,
+      "unit": "cubes",
+      "accepted": [
+        "14",
+        "14 cubes",
+        "14 cube",
+        "quatorze",
+        "quatorze cubes",
+        "quatorze cube",
+        "14 cubes utilisés",
+        "Emma, 14 cubes",
+        "Emma 14"
+      ]
+    },
+    "solution_steps": [
+      "Sur le dessin, on voit 11 cubes à gauche et 13 à droite : Bilal semble en avoir plus.",
+      "À gauche, on compte étage par étage : 2 rangées de 2 colonnes. Les 3 étages du bas ont 4 cubes chacun, $3 \\times 4 = 12$ ; l'étage du haut a 2 cubes, derrière : $12 + 2 = 14$. Derrière, à gauche, 3 cubes sont cachés, mais ils portent le cube du dessus.",
+      "À droite, la rangée de derrière a 3 colonnes de 4 cubes, $3 \\times 4 = 12$ ; devant, un seul cube : $12 + 1 = 13$. Ici, aucun cube n'est caché.",
+      "Emma a utilisé 14 cubes, Bilal 13 : celle qui en a le plus en a utilisé **14**. Erreur à éviter : répondre 13, en comparant seulement les cubes que l'on voit."
+    ],
+    "hint": "Les cubes cachés comptent : compte chaque construction étage par étage.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »"
+  },
+  {
+    "id": "EX-G020-M-04",
+    "skill_id": "G020",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Aucun cube ne manque à l'intérieur de cet assemblage. Lou veut le compléter en pavé, en ajoutant le moins de cubes possible et sans en déplacer.\n\nCombien de cubes doit-elle ajouter ?",
+    "image": "figures/EX-G020-M-04",
+    "answer": {
+      "value": 5,
+      "unit": "cubes",
+      "accepted": [
+        "5",
+        "5 cubes",
+        "5 cube",
+        "cinq",
+        "cinq cubes",
+        "cinq cube",
+        "il en faut 5",
+        "5 cubes à ajouter",
+        "il faut 5 cubes"
+      ]
+    },
+    "solution_steps": [
+      "La rangée de derrière a 3 colonnes de 2 cubes : le plus petit pavé a 2 rangées de 3 colonnes, et 2 étages.",
+      "Devant, il n'y a qu'une colonne d'un cube, à gauche. Les deux autres places de devant sont vides, jusqu'au sol.",
+      "On compte les cubes à ajouter devant, colonne par colonne : 1 sur le cube de gauche, puis 2 au milieu, puis 2 à droite. $1 + 2 + 2 = 5$.",
+      "Il faut ajouter **5 cubes**. Erreur à éviter : répondre 1, en ajoutant un seul cube, sur la colonne de devant, sans remplir les places vides au sol."
+    ],
+    "hint": "Le pavé doit avoir autant de colonnes devant que derrière. Compte les places vides, colonne par colonne.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1, Le repérage dans l'espace : « Résoudre des problèmes portant sur des assemblages de cubes »"
   }
 ]
