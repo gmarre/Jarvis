@@ -63,6 +63,67 @@
     "programme_ref": "Cycle 3, CM1 : poser et effectuer des multiplications d'un nombre décimal par un nombre entier inférieur à 10."
   },
   {
+    "id": "EX-D021-D-03",
+    "skill_id": "D021",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Pose la multiplication $4{,}26 \\times 8$.\n\nQuel est le résultat ?",
+    "image": null,
+    "answer": {
+      "value": 34.08,
+      "accepted": [
+        "34,08"
+      ]
+    },
+    "solution_steps": [
+      "On pose 4,26 en haut et 8 en dessous, sous le dernier chiffre, et on calcule comme $426 \\times 8$.",
+      "$8 \\times 6 = 48$ : on écrit 8 et on retient 4. $8 \\times 2 = 16$, plus 4 de retenue, cela fait 20 : on écrit 0 et on retient 2. $8 \\times 4 = 32$, plus 2, cela fait 34. On obtient 3 408.",
+      "4,26 a deux chiffres après la virgule : 3 408 centièmes, c'est 34,08. Le 0 des dixièmes reste écrit.",
+      "Le résultat est **34,08**. Erreurs à éviter : 34,8, en effaçant le 0 des dixièmes ; 32,68, en oubliant les retenues."
+    ],
+    "hint": "Calcule d'abord sans la virgule, sans oublier les retenues. Combien de chiffres après la virgule a 4,26 ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : poser et effectuer des multiplications d'un nombre décimal par un nombre entier inférieur à 10."
+  },
+  {
+    "id": "EX-D021-D-04",
+    "skill_id": "D021",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Un seul de ces nombres est le résultat de $3{,}8 \\times 6$.\n\nLequel ? Trouve-le en estimant, sans poser l'opération.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "2,28",
+        "misconception": "L'élève place la virgule après le premier chiffre, comme dans 3,8. Mais 2,28 est plus petit que 3,8 : 6 fois 3,8 ne peut pas être si petit."
+      },
+      {
+        "key": "b",
+        "text": "22,8"
+      },
+      {
+        "key": "c",
+        "text": "228",
+        "misconception": "L'élève calcule $38 \\times 6 = 228$ et oublie la virgule. Or 6 fois un nombre plus petit que 4 donne moins que 24."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "3,8 est très proche de 4. Donc $3{,}8 \\times 6$ est proche de $4 \\times 6 = 24$, un peu moins.",
+      "22,8 est proche de 24 : il convient. 2,28 est bien trop petit, 228 bien trop grand.",
+      "On peut le vérifier en posant : $38 \\times 6 = 228$, et 3,8 a un chiffre après la virgule, donc le produit aussi : 22,8.",
+      "Le résultat est **22,8**. L'estimation sert à contrôler la place de la virgule."
+    ],
+    "hint": "3,8 est proche de quel nombre entier ? Calcule le produit avec cet entier.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : poser et effectuer des multiplications d'un nombre décimal par un nombre entier inférieur à 10."
+  },
+  {
     "id": "EX-D021-E-01",
     "skill_id": "D021",
     "level": "entrainement",
@@ -127,6 +188,82 @@
     "programme_ref": "Cycle 3, CM1 : poser et effectuer des multiplications d'un nombre décimal par un nombre entier inférieur à 10."
   },
   {
+    "id": "EX-D021-E-03",
+    "skill_id": "D021",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Sami a posé $2{,}38 \\times 4$ et il a trouvé 8,22.\n\nQuelle erreur a-t-il faite ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il a mal placé la virgule.",
+        "misconception": "Avec ses chiffres 822, la virgule est bien placée : deux chiffres après la virgule, comme dans 2,38. Ce sont les chiffres qui sont faux."
+      },
+      {
+        "key": "b",
+        "text": "Il a multiplié 2 et 38 à part.",
+        "misconception": "Multiplier à part donnerait $2 \\times 4 = 8$ et $38 \\times 4 = 152$, on ne trouverait pas 22 après la virgule."
+      },
+      {
+        "key": "c",
+        "text": "Il a oublié d'ajouter les retenues."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On pose comme $238 \\times 4$. Unités : $4 \\times 8 = 32$, on écrit 2 et on retient 3. Dizaines : $4 \\times 3 = 12$, plus 3 de retenue, cela fait 15 : on écrit 5 et on retient 1.",
+      "Centaines : $4 \\times 2 = 8$, plus 1 de retenue, cela fait 9. On obtient 952 : 2,38 a deux chiffres après la virgule, donc $2{,}38 \\times 4 = 9{,}52$.",
+      "Sami a écrit 2, puis 2, puis 8 : il a écrit $4 \\times 8 = 32$ sans garder 3, $4 \\times 3 = 12$ sans garder 1, puis $4 \\times 2 = 8$ sans rien ajouter.",
+      "**Il a oublié d'ajouter les retenues.** Sa virgule, elle, est bien placée : deux chiffres après la virgule, comme dans 2,38."
+    ],
+    "hint": "Pose toi-même la multiplication et compare chaque chiffre avec celui de Sami.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : poser et effectuer des multiplications d'un nombre décimal par un nombre entier inférieur à 10."
+  },
+  {
+    "id": "EX-D021-E-04",
+    "skill_id": "D021",
+    "level": "entrainement",
+    "type": "ordre",
+    "statement": "Nora pose $5{,}23 \\times 4$.\n\nRemets ses étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$4 \\times 5 = 20$ : elle écrit 20."
+      },
+      {
+        "key": "b",
+        "text": "Elle place la virgule : 20,92."
+      },
+      {
+        "key": "c",
+        "text": "$4 \\times 3 = 12$ : elle écrit 2, retient 1."
+      },
+      {
+        "key": "d",
+        "text": "$4 \\times 2 = 8$, plus 1 : elle écrit 9."
+      }
+    ],
+    "answer": {
+      "value": "c,d,a,b"
+    },
+    "solution_steps": [
+      "On pose 5,23 en haut et 4 en dessous, et on commence par le chiffre de droite, celui des centièmes : $4 \\times 3 = 12$, on écrit 2 et on retient 1 (c).",
+      "Chiffre suivant : $4 \\times 2 = 8$, plus 1 de retenue, cela fait 9 (d).",
+      "Dernier chiffre : $4 \\times 5 = 20$, on écrit 20 (a). On obtient 2 092.",
+      "On place la virgule à la fin, deux chiffres à partir de la droite, comme dans 5,23 : 20,92 (b). L'ordre est **c, d, a, b**."
+    ],
+    "hint": "Par quel chiffre de 5,23 commence-t-on une multiplication posée ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : poser et effectuer des multiplications d'un nombre décimal par un nombre entier inférieur à 10."
+  },
+  {
     "id": "EX-D021-M-01",
     "skill_id": "D021",
     "level": "maitrise",
@@ -170,6 +307,68 @@
     ],
     "hint": "Pose la multiplication, place la virgule, puis regarde les chiffres après la virgule.",
     "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : poser et effectuer des multiplications d'un nombre décimal par un nombre entier inférieur à 10."
+  },
+  {
+    "id": "EX-D021-M-03",
+    "skill_id": "D021",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Pour la kermesse, la classe a 20 € dans sa cagnotte. Elle veut acheter 7 ballons à 2,96 € l'un.\n\nQue peut-on dire ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "La cagnotte suffit.",
+        "misconception": "L'élève oublie les retenues : il trouve 14,32 €, moins que 20 €. Avec les retenues, les ballons coûtent 20,72 €."
+      },
+      {
+        "key": "b",
+        "text": "Il manque moins de 1 €."
+      },
+      {
+        "key": "c",
+        "text": "Il manque 1 € ou plus.",
+        "misconception": "L'élève oublie la virgule (2 072 €) ou arrondit 2,96 € à 3 € (21 €). Le prix exact est 20,72 €, moins que 21 €."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Prix des 7 ballons : on pose $2{,}96 \\times 7$, comme $296 \\times 7$.",
+      "$7 \\times 6 = 42$, on écrit 2 et on retient 4. $7 \\times 9 = 63$, plus 4, cela fait 67 : on écrit 7 et on retient 6. $7 \\times 2 = 14$, plus 6, cela fait 20. On obtient 2 072, soit 20,72 € avec deux chiffres après la virgule.",
+      "20,72 €, c'est plus que 20 € : la cagnotte ne suffit pas. Mais c'est moins que 21 €, c'est-à-dire 20 € et 1 € de plus.",
+      "Donc **il manque moins de 1 €**. Arrondir 2,96 € à 3 € donnerait 21 € et ferait croire qu'il manque 1 €."
+    ],
+    "hint": "Calcule le prix exact des 7 ballons, puis compare-le à 20 €, puis à 20 € et 1 € de plus.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM1 : poser et effectuer des multiplications d'un nombre décimal par un nombre entier inférieur à 10."
+  },
+  {
+    "id": "EX-D021-M-04",
+    "skill_id": "D021",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans cette multiplication, un chiffre est caché par la case :\n\n$1{,}\\square 4 \\times 3 = 4{,}62$\n\nQuel est le chiffre caché ?",
+    "image": null,
+    "answer": {
+      "value": 5,
+      "accepted": [
+        "5",
+        "cinq"
+      ]
+    },
+    "solution_steps": [
+      "On pose comme avec des entiers : $1\\square 4 \\times 3 = 462$. Chiffre de droite : $3 \\times 4 = 12$, on écrit 2 et on retient 1. Le 2 de 462 est bien là.",
+      "Chiffre suivant : 3 fois le chiffre caché, plus 1 de retenue, doit finir par 6. Donc 3 fois le chiffre caché finit par 5 : dans la table de 3, c'est $3 \\times 5 = 15$.",
+      "$15 + 1 = 16$ : on écrit 6 et on retient 1. Dernier chiffre : $3 \\times 1 = 3$, plus 1, cela fait 4. On retrouve 462.",
+      "Le chiffre caché est **5** : $1{,}54 \\times 3 = 4{,}62$. Oublier la retenue ferait chercher 3 fois le chiffre égal à 6, donc 2 ; mais $1{,}24 \\times 3 = 3{,}72$."
+    ],
+    "hint": "Pose la multiplication sans la virgule, de droite à gauche, sans oublier les retenues.",
+    "estimated_duration_s": 120,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM1 : poser et effectuer des multiplications d'un nombre décimal par un nombre entier inférieur à 10."
   }
