@@ -94,9 +94,19 @@ class MotifsLycee(unittest.TestCase):
     """Chaque motif reconnait la notation et laisse passer ses sosies du college."""
 
     CAS = {
-        "ensembles": ([r"$x \in \mathbb{R}$", "ℝ", r"$\mathbb R$", r"$\N$", "ℤ"],
-                      ["R est un point", r"$\Rightarrow$", "la droite (RS)"]),
+        "reels": ([r"$x \in \mathbb{R}$", "ℝ", r"$\mathbb R$", r"$\R$", r"$\reals$"],
+                  ["R est un point", r"$\Rightarrow$", "la droite (RS)", "ℤ", r"$\mathbb{Q}$"]),
+        "entiers_decimaux": ([r"$\N$", "ℤ", "𝔻", r"$\mathbb{N}$", r"$\mathbb Z$"],
+                             ["ℝ", "N est un point", r"$\Nu$", "la droite (NZ)"]),
+        "rationnels": (["ℚ", r"$\mathbb{Q}$", r"$\Q$"], ["ℝ", "Q est un point", r"$\Qquad$"]),
         "infini": ([r"$]2 ; +\infty[$", "+∞"], [r"$\int_0^1$", "infiniment"]),
+        "intervalle_numerique": (["[2 ; 5[", r"$]-\infty ; 1]$", "]−3,5 ; 4]", r"$\left[ \frac{1}{2} ; 3 \right]$",
+                                  "[−√5 ; √5]", r"$[0 ; \pi]$", "]1;+∞["],
+                                 ["le segment [AB]", "[2, 3]", "(2 ; 3)", "A(1 ; 2)", "[AB] ; [CD]",
+                                  "S = {2 ; 5}"]),
+        "valeur_absolue": (["|−6,5|", "$|x - 3|$", "|a − b|", r"$\lvert x \rvert$", r"$\left| x \right|$",
+                            "$|x|$", r"$|\sqrt{2} - 2|$"],
+                           [r"$\|\vec u\|$", "‖u‖", r"$\begin{array}{c|c|c}$", "u|v", "x | y"]),
         "appartenance": ([r"$x \in I$", "x ∈ ℝ", r"$A \subset B$", r"$3 \notin E$"],
                          [r"$\infty$", r"$\int$", r"$\sin x$", "dans"]),
         "norme": ([r"$\|\vec u\|$", "‖u‖", r"$\lVert u \rVert$"], ["|x|", r"$\vert$"]),
@@ -128,6 +138,60 @@ class MotifsLycee(unittest.TestCase):
         for cle, (_, _, premiere, sources) in v.NOTATIONS_LYCEE.items():
             self.assertIn(premiere, ("2nde", "1ere", "Terminale"), cle)
             self.assertIsInstance(sources, tuple, cle)
+
+    def test_competences_de_l_etape_12(self):
+        # Arbitrage 17 du cartographe de l'etape 12 (26 novembre 2026).
+        attendu = {"reels": ("A041",), "entiers_decimaux": ("A042",), "rationnels": ("A043",),
+                   "appartenance": ("A042",), "infini": ("F034",), "intervalle_numerique": ("F034",),
+                   "valeur_absolue": ("A046",)}
+        for cle, sources in attendu.items():
+            self.assertEqual(v.NOTATIONS_LYCEE[cle][3], sources, cle)
+
+
+class VocabulaireEtape12(unittest.TestCase):
+    """Vocabulaire de la seconde reserve par noeud (NOTATIONS, rapport du cartographe §8)."""
+
+    CAS = {
+        "J046": (["l'ensemble de définition de f", "la valeur interdite"], ["l'ensemble des solutions"]),
+        "J012": (["f est croissante sur [0 ; 2]", "décroissante sur", "une fonction croissante", "monotone"],
+                 ["dans l'ordre croissant", "range par ordre décroissant", "le sens de variation"]),
+        "J018": (["le tableau de variations", "Tableaux de variation"], ["le tableau de valeurs"]),
+        "J013": (["un extremum", "les extrémums"], ["la valeur extrême", "le maximum"]),
+        ("J049", "J051"): (["dresse le tableau de signes"], ["la règle des signes"]),
+        "J050": (["le taux d'accroissement", "taux d’accroissement"], ["le taux d'évolution"]),
+        "J054": (["la fonction inverse", "une hyperbole"], ["l'inverse de 5"]),
+        "J011": (["la fonction racine carrée"], ["la racine carrée de 9"]),
+        "J055": (["la fonction cube"], ["le cube de 2", "un cube de 3 cm"]),
+        "J031": (["la fonction valeur absolue"], ["la valeur absolue de −3"]),
+        "A043": (["√2 est irrationnel", "les irrationnels"], ["un nombre rationnel"]),
+        "A045": (["trois chiffres significatifs"], ["le chiffre des unités"]),
+    }
+
+    def test_motifs(self):
+        for cle, (oui, non) in self.CAS.items():
+            motif = v.NOTATIONS[cle][0]
+            for t in oui:
+                self.assertTrue(motif.search(t), f"{cle} devrait reconnaitre {t!r}")
+            for t in non:
+                self.assertFalse(motif.search(t), f"{cle} ne devrait pas reconnaitre {t!r}")
+
+    def test_controle_par_le_dag(self):
+        # Une fois J018 au DAG, un exercice hors de sa descendance est refuse.
+        dag = {"skills": [
+            {"id": "J012", "school_level": "2nde", "prerequisites": []},
+            {"id": "J018", "school_level": "2nde", "prerequisites": ["J012"]},
+            {"id": "J019", "school_level": "2nde", "prerequisites": ["J018"]},
+            {"id": "J046", "school_level": "2nde", "prerequisites": []},
+        ]}
+        exos = {"exercises": [
+            exercice("EX-J019-D-01", "J019", "Lis le tableau de variations."),
+            exercice("EX-J046-D-01", "J046", "Complète le tableau de variations."),
+        ]}
+        v.errors.clear()
+        v.check_notations(dag, exos)
+        self.assertEqual(len(v.errors), 1)
+        self.assertIn("EX-J046-D-01", v.errors[0])
+        v.errors.clear()
 
 
 def exercice(id_: str, skill: str, enonce: str, **autres) -> dict:
@@ -197,6 +261,33 @@ class NotationsLycee(unittest.TestCase):
         self.assertEqual(len(v.errors), 1)
         self.assertIn("EX-N003-D-01", v.errors[0])
         self.assertIn("introduits par N001", v.errors[0])
+
+    def test_ensembles_scindes_etape_12(self):
+        # ℝ est permis des A041, ℚ seulement des A043 ; ∞ et [a ; b[ des F034 ;
+        # |x| des A046. Un noeud de seconde hors de la descendance est refuse.
+        dag = {"skills": [
+            {"id": "A041", "school_level": "2nde", "prerequisites": []},
+            {"id": "A042", "school_level": "2nde", "prerequisites": ["A041"]},
+            {"id": "A043", "school_level": "2nde", "prerequisites": ["A042"]},
+            {"id": "A046", "school_level": "2nde", "prerequisites": ["A041"]},
+            {"id": "F034", "school_level": "2nde", "prerequisites": ["A042"]},
+        ]}
+        exos = {"exercises": [
+            exercice("EX-A042-D-01", "A042", r"Vrai ou faux : $-4 \in \mathbb{Z}$ et $\mathbb{Z} \subset \mathbb{R}$."),
+            exercice("EX-A042-D-02", "A042", "Vrai ou faux : 1/3 ∈ ℚ."),
+            exercice("EX-A043-D-01", "A043", "Vrai ou faux : √2 ∈ ℚ."),
+            exercice("EX-A046-D-01", "A046", "Calcule |−7| pour x ∈ ℝ."),
+            exercice("EX-A046-D-02", "A046", "Écris l'intervalle [2 ; 5[."),
+            exercice("EX-F034-D-01", "F034", "Écris ]−∞ ; 3] ; calcule |x − 1|."),
+        ]}
+        v.check_notations(dag, exos)
+        fautes = sorted((e.split()[2], e.split(" emploie ")[1].split(" dans ")[0]) for e in v.errors)
+        self.assertEqual(fautes, [
+            ("EX-A042-D-02", "l'ensemble ℚ des rationnels"),
+            ("EX-A046-D-01", "les symboles ∈ et ⊂"),
+            ("EX-A046-D-02", "la notation d'un intervalle ([a ; b[)"),
+            ("EX-F034-D-01", "la notation |x| de la valeur absolue"),
+        ])
 
 
 # ---------------------------------------------------------------------------

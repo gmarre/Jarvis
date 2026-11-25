@@ -626,6 +626,29 @@ NOTATIONS = {
                         r"|∪|∩|∅|\\cup|\\cap|\\emptyset|\\varnothing"
                         r"|(?<![A-Za-z\\])P\s?\(\s*(?:non\s|\\overline|Ā|[A-Z]\s*(?:\)|∪|∩|\\c[au]p))"),
              "les notations des évènements (contraire, non A, ∪, ∩, ∅, P(A))"),
+    # Etape 12 (seconde, nombres reels et fonctions ; rapport du cartographe,
+    # _travail/L1/rapport_cartographe.md §8, arbitrage 17). Chaque mot arrive
+    # avec le noeud qui l'enseigne. Le controle s'arme a la fusion du DAG de
+    # l'etape (une cle absente du DAG est ignoree). Restent libres : « maximum »,
+    # « minimum » (statistiques), « rationnel » (C034, 4e), « sens de variation »
+    # (MM-J-01, 5e), « ordre croissant », et « amplitude » (amplitude thermique,
+    # SX-B045-01).
+    "J046": (re.compile(r"ensembles?\s+de\s+définition|valeurs?\s+interdites?", re.I),
+             "« ensemble de définition », « valeur interdite »"),
+    "J012": (re.compile(r"\b(?:dé)?croissantes?\s+sur\b|fonctions?\s+(?:strictement\s+)?(?:dé)?croissantes?"
+                        r"|\bmonotones?\b", re.I), "« fonction croissante, décroissante », « monotone »"),
+    "J018": (re.compile(r"tableaux?\s+de\s+variations?", re.I), "« tableau de variations »"),
+    "J013": (re.compile(r"extr[ée]mums?", re.I), "« extremum »"),
+    # Le tableau de signes arrive deux fois : lu sur une courbe (J049) et
+    # dresse pour mx + p (J051), sans que l'un descende de l'autre.
+    ("J049", "J051"): (re.compile(r"tableaux?\s+de\s+signes?", re.I), "« tableau de signes »"),
+    "J050": (re.compile(r"taux\s+d.accroissement", re.I), "« taux d'accroissement »"),
+    "J054": (re.compile(r"fonctions?\s+inverses?|hyperboles?", re.I), "« fonction inverse », « hyperbole »"),
+    "J011": (re.compile(r"fonctions?\s+racines?\s+carrées?", re.I), "« fonction racine carrée »"),
+    "J055": (re.compile(r"fonctions?\s+cubes?", re.I), "« fonction cube »"),
+    "J031": (re.compile(r"fonctions?\s+valeurs?\s+absolues?", re.I), "« fonction valeur absolue »"),
+    "A043": (re.compile(r"irrationnel", re.I), "« irrationnel »"),
+    "A045": (re.compile(r"chiffres?\s+significatifs?", re.I), "« chiffres significatifs »"),
 }
 
 
@@ -647,19 +670,45 @@ NOTATIONS = {
 # vient de la competence, une fois nommee.
 # (motif, libelle, premiere classe, competences introductrices)
 
+# Borne d'un intervalle : nombre (virgule ou point), ±∞, fraction, racine, π.
+_BORNE = (r"[+−-]?\s*(?:\d+(?:[.,]\d+)?|\\infty(?![a-zA-Z])|∞|\\[dt]?frac\{[^{}]*\}\{[^{}]*\}"
+          r"|\\sqrt\{[^{}]*\}|√\s*\d+|\\pi(?![a-zA-Z])|π)")
+
 NOTATIONS_LYCEE = {
-    # 2nde : « Notations ℕ et ℤ. » ; « Ensemble 𝔻 des nombres décimaux. » ;
-    # « Ensemble ℚ des nombres rationnels. » ; « Ensemble ℝ des nombres réels,
-    # droite numérique. » KaTeX accepte aussi \R, \N, \Z, \Q et \reals.
-    "ensembles": (re.compile(r"[ℕℤℚℝ𝔻]|\\mathbb\s*\{?[NZQRD]\}?|\\(?:R|N|Z|Q|reals|Reals|natnums)(?![a-zA-Z])"),
-                  "les ensembles de nombres (ℕ, ℤ, 𝔻, ℚ, ℝ)", "2nde", ()),
+    # Ensembles de nombres, scindes a l'etape 12 (arbitrage 17 du cartographe,
+    # 26 novembre 2026) : chaque ensemble a sa competence introductrice.
+    # 2nde : « Ensemble ℝ des nombres réels, droite numérique. » (A041).
+    # KaTeX accepte aussi \R et \reals.
+    "reels": (re.compile(r"ℝ|\\mathbb\s*\{?R\}?|\\(?:R|reals|Reals)(?![a-zA-Z])"),
+              "l'ensemble ℝ des réels", "2nde", ("A041",)),
+    # 2nde : « Notations ℕ et ℤ. » ; « Ensemble 𝔻 des nombres décimaux. » (A042).
+    "entiers_decimaux": (re.compile(r"[ℕℤ𝔻]|\\mathbb\s*\{?[NZD]\}?|\\(?:N|Z|natnums)(?![a-zA-Z])"),
+                         "les ensembles ℕ, ℤ, 𝔻", "2nde", ("A042",)),
+    # 2nde : « Ensemble ℚ des nombres rationnels. » (A043).
+    "rationnels": (re.compile(r"ℚ|\\mathbb\s*\{?Q\}?|\\Q(?![a-zA-Z])"), "l'ensemble ℚ des rationnels", "2nde",
+                   ("A043",)),
     # 2nde : « Intervalles de ℝ. Représentation graphique, notations du type
-    # [a, +∞[, ] –∞, a], [a, b], etc. »
-    "infini": (re.compile(r"∞|\\infty(?![a-zA-Z])"), "le symbole ∞", "2nde", ()),
+    # [a, +∞[, ] –∞, a], [a, b], etc. » (F034).
+    "infini": (re.compile(r"∞|\\infty(?![a-zA-Z])"), "le symbole ∞", "2nde", ("F034",)),
+    # Meme citation : un intervalle a bornes numeriques ([2 ; 5[, ]−∞ ; 1],
+    # \left[ \frac{1}{2} ; 3 \right]). Le point-virgule seul separe les bornes
+    # (convention de l'etape 12) : [AB] (segment) et [2, 3] (liste Python) ne
+    # comptent pas. Une coordonnee s'ecrit entre parentheses.
+    "intervalle_numerique": (re.compile(
+        r"(?:\\(?:left|right)\s*)?[\[\]]\s*" + _BORNE + r"\s*;\s*" + _BORNE + r"\s*(?:\\(?:left|right)\s*)?[\[\]]"),
+        "la notation d'un intervalle ([a ; b[)", "2nde", ("F034",)),
+    # 2nde : « Notation en valeur absolue |a| pour la distance de a à 0.
+    # Distance entre deux nombres réels. » (A046). Au college, la notation est
+    # refusee par VOCABULAIRE_PROPORTIONNALITE (decision du 19 octobre 2026) ;
+    # ici, |x − 3| et |a − b| comptent aussi. Pas apres une lettre, un \, un |
+    # ou une accolade : {c|c|c} (tableau KaTeX) et ‖u‖ (norme) ne comptent pas.
+    "valeur_absolue": (re.compile(r"(?<![a-zA-Z\\|{])\|\s*[-+−]?\s*(?:\d|[a-z]\b|\\sqrt|√)[^|$\n]{0,24}\|"
+                                  r"|\\[lr]?vert(?![a-zA-Z])|\\left\s*\|"),
+                       "la notation |x| de la valeur absolue", "2nde", ("A046",)),
     # 2nde : « savoir utiliser les symboles de base correspondants : Ø, ∈, ⊂,
-    # ∩, ∪ » (∩, ∪ et Ø sont deja au college, L004).
+    # ∩, ∪ » (∩, ∪ et Ø sont deja au college, L004). Introduits par A042.
     "appartenance": (re.compile(r"[∈∉⊂⊄⊆]|\\(?:in|notin|subset|subseteq|not\s*\\in)(?![a-zA-Z])"),
-                     "les symboles ∈ et ⊂", "2nde", ()),
+                     "les symboles ∈ et ⊂", "2nde", ("A042",)),
     # 2nde : « Base orthonormée. Coordonnées d'un vecteur. Expression de la
     # norme d'un vecteur. » En KaTeX : \| ou \lVert ... \rVert.
     "norme": (re.compile(r"‖|\\\||\\[lr]?Vert(?![a-zA-Z])"), "la norme ‖u‖ d'un vecteur", "2nde", ()),

@@ -31,6 +31,7 @@ Usage :
 
 from __future__ import annotations
 
+import ast
 import json
 import math
 import re
@@ -3093,6 +3094,338 @@ def _sur_la_grille(v: Fraction, origine: Fraction, grain: Fraction, quoi: str) -
         raise FigureInvalide(f"{quoi} : {_relatif(v)} ne tombe pas sur une graduation (grain {grain})")
 
 
+def _eval_reel(noeud, quoi: str):
+    """Valeur d'une expression deja analysee : Fraction si elle est rationnelle
+    (calcul exact), flottant sinon. Seuls nombres, + - * /, pi et sqrt passent."""
+    if isinstance(noeud, ast.Constant) and isinstance(noeud.value, (int, float)) and not isinstance(noeud.value, bool):
+        return Fraction(str(noeud.value))
+    if isinstance(noeud, ast.Name) and noeud.id == "pi":
+        return math.pi
+    if (isinstance(noeud, ast.Call) and isinstance(noeud.func, ast.Name) and noeud.func.id == "sqrt"
+            and len(noeud.args) == 1 and not noeud.keywords):
+        a = _eval_reel(noeud.args[0], quoi)
+        if a < 0:
+            raise FigureInvalide(f"{quoi} : racine carrée d'un nombre négatif")
+        return _racine(a) if isinstance(a, Fraction) else math.sqrt(a)
+    if isinstance(noeud, ast.UnaryOp) and isinstance(noeud.op, (ast.USub, ast.UAdd)):
+        a = _eval_reel(noeud.operand, quoi)
+        return -a if isinstance(noeud.op, ast.USub) else a
+    if isinstance(noeud, ast.BinOp) and isinstance(noeud.op, (ast.Add, ast.Sub, ast.Mult, ast.Div)):
+        a, b = _eval_reel(noeud.left, quoi), _eval_reel(noeud.right, quoi)
+        if not (isinstance(a, Fraction) and isinstance(b, Fraction)):
+            a, b = float(a), float(b)
+        if isinstance(noeud.op, ast.Div):
+            if b == 0:
+                raise FigureInvalide(f"{quoi} : division par zéro")
+            return a / b
+        return a + b if isinstance(noeud.op, ast.Add) else a - b if isinstance(noeud.op, ast.Sub) else a * b
+    raise FigureInvalide(f"{quoi} : écriture non comprise")
+
+
+def _reel(v, quoi: str):
+    """Reel ecrit exactement (« √2 », « −7/3 », « π/2 », « 1 + √3 », « 2,5 ») :
+    (valeur flottante, Fraction ou None si irrationnel, texte a ecrire).
+
+    Le texte ecrit est celui de l'auteur (signe moins typographique) : jamais
+    une valeur decimale approchee."""
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        x = _nombre(v, quoi)
+        return float(x), x, _relatif(x)
+    if not isinstance(v, str) or not v.strip():
+        raise FigureInvalide(f"{quoi} : nombre ou texte comme « √2 », « −7/3 », « π »")
+    brut = " ".join(v.split())
+    t = brut.replace(MOINS, "-").replace(" ", "").replace(",", ".")
+    if any(ch not in "0123456789./+-√π()" for ch in t):
+        raise FigureInvalide(f"{quoi} : « {v} » : chiffres, + − /, √, π et parenthèses seulement")
+    t = re.sub("√([0-9.]+)", lambda m: "sqrt(" + m.group(1) + ")", t).replace("√(", "sqrt(")
+    if "√" in t:
+        raise FigureInvalide(f"{quoi} : « {v} » : √ suivi d'un nombre ou d'une parenthèse")
+    t = t.replace("π", "(pi)")
+    # Multiplication sous-entendue : « 2√3 », « 3π », « (1 + √2)(2) ».
+    t = re.sub("([0-9)])(?=[sp(])", lambda m: m.group(1) + "*", t)
+    try:
+        arbre = ast.parse(t, mode="eval")
+    except SyntaxError as exc:
+        raise FigureInvalide(f"{quoi} : « {v} » n'est pas une écriture comprise") from exc
+    val = _eval_reel(arbre.body, quoi)
+    if isinstance(val, Fraction):
+        simple = all(ch in "0123456789./+-" for ch in t) and t.count("/") <= 1 and t.lstrip("+-").replace(".", "").replace("/", "").isdigit()
+        texte = _relatif(val, "fraction" if "/" in t else "auto") if simple else brut.replace("-", MOINS)
+        return float(val), val, texte
+    return float(val), None, brut.replace("-", MOINS)
+
+
+def _intervalle_lu(t, quoi: str) -> dict:
+    """« [−2 ; 3[ », « ]−∞ ; √2] » : bornes (reels ou None pour l'infini) et crochets."""
+    if not isinstance(t, str):
+        raise FigureInvalide(f"{quoi} : texte comme « [−2 ; 3[ » ou « ]−∞ ; 1] »")
+    s = t.strip()
+    if len(s) < 5 or s[0] not in "[]" or s[-1] not in "[]" or s.count(";") != 1:
+        raise FigureInvalide(f"{quoi} : « {t} » s'écrit comme « [−2 ; 3[ » ou « ]−∞ ; 1] »")
+    g, d = (x.strip() for x in s[1:-1].split(";"))
+    ferme_g, ferme_d = s[0] == "[", s[-1] == "]"
+    res = {"texte": s.replace("-", MOINS), "ferme_g": ferme_g, "ferme_d": ferme_d}
+    for cote, b in (("g", g), ("d", d)):
+        b_ = b.replace(MOINS, "-").replace(" ", "")
+        if b_ in ("-∞", "+∞", "∞", "-inf", "+inf"):
+            if (cote == "g") != b_.startswith("-"):
+                raise FigureInvalide(f"{quoi} : « {t} » : −∞ à gauche, +∞ à droite")
+            if (ferme_g if cote == "g" else ferme_d):
+                raise FigureInvalide(f"{quoi} : « {t} » : le crochet est toujours ouvert du côté de l'infini")
+            res[cote] = None
+        else:
+            res[cote] = _reel(b, f"{quoi}, borne")
+    if res["g"] and res["d"] and not res["g"][0] < res["d"][0]:
+        raise FigureInvalide(f"{quoi} : « {t} » : la borne de gauche doit être plus petite que celle de droite")
+    return res
+
+
+def _droite_graduee_lycee(p: dict) -> tuple[str, str]:
+    """`droite_graduee` du lycee : texte de 14 px, 328 px de large, horizontale.
+
+    Appelee par `_droite_graduee` des qu'un parametre du lycee est present ;
+    les droites du college gardent leur dessin, a l'octet pres.
+
+    params en plus de ceux du college (fleches et orientation verticale exclues) :
+      intervalles   1 ou 2 : {"intervalle": "]−∞ ; √2]", "nom": "I"} ; trait
+                    epais, crochets dans le sens francais (« [ » ferme a gauche
+                    tourne vers l'intervalle, « ] » ouvert a gauche tourne vers
+                    l'exterieur), fleche du cote de l'infini ; un intervalle se
+                    pose sur la droite, deux se posent sur deux rangees
+                    au-dessus (intersection, reunion), chacun de sa couleur ;
+                    une borne hors graduation est ecrite sous la droite
+      reels         points hors graduation : {"valeur": "√2", "nom": "A",
+                    "etiquette": true} ; position exacte, etiquette ecrite sous
+                    la droite (la valeur telle qu'ecrite, ou un texte sans
+                    valeur decimale approchee), false pour ne rien ecrire
+      sans_zero     true : la droite peut ne pas contenir 0 (zoom autour de √2)
+      grand_texte   true d'office avec ce qui precede ; seul, il agrandit une
+                    droite du college
+    """
+    if p.get("orientation", "horizontale") != "horizontale":
+        raise FigureInvalide("orientation : intervalles, réels et grand texte seulement sur une droite horizontale")
+    if p.get("fleches"):
+        raise FigureInvalide("fleches : pas avec les intervalles, les réels ou le grand texte")
+    sans_zero = p.get("sans_zero", False)
+    if not isinstance(sans_zero, bool):
+        raise FigureInvalide("sans_zero : true ou false")
+    mini = _nombre(p.get("min"), "min")
+    maxi = _nombre(p.get("max"), "max")
+    pas = _nombre(p.get("pas", 1), "pas")
+    if pas <= 0:
+        raise FigureInvalide("pas : doit etre strictement positif")
+    if mini >= maxi:
+        raise FigureInvalide("min et max : min < max")
+    if not sans_zero and not (mini <= 0 <= maxi):
+        raise FigureInvalide("min et max : la droite doit contenir 0 (min <= 0 <= max), ou \"sans_zero\": true")
+    if (maxi - mini) % pas != 0:
+        raise FigureInvalide("min, max, pas : (max - min) doit etre un multiple du pas")
+    n = int((maxi - mini) / pas)
+    if not 2 <= n <= 24:
+        raise FigureInvalide(f"(max - min) / pas = {n} : entre 2 et 24 graduations attendues")
+    if mini % pas != 0:
+        raise FigureInvalide("min : doit etre un multiple du pas (les graduations tombent sur des valeurs rondes)")
+    sous = _entier(p, "sous_graduations", 1, 10, 1)
+    fmt = p.get("format", "auto")
+    unite = str(p.get("unite", ""))[:6]
+    grain = pas / sous
+
+    def verifier(v: Fraction, quoi: str) -> Fraction:
+        if not (mini <= v <= maxi):
+            raise FigureInvalide(f"{quoi} : {_relatif(v)} hors de la droite ({_relatif(mini)} à {_relatif(maxi)})")
+        _sur_la_grille(v, mini, grain, quoi)
+        return v
+
+    etiq = p.get("etiquettes", "toutes")
+    if etiq == "toutes":
+        etiquettes = [mini + pas * k for k in range(n + 1)]
+    elif etiq == "aucune":
+        etiquettes = []
+    elif etiq == "zero":
+        if not mini <= 0 <= maxi:
+            raise FigureInvalide("etiquettes : \"zero\" alors que 0 n'est pas sur la droite")
+        etiquettes = [Fraction(0)]
+    elif isinstance(etiq, list):
+        etiquettes = [verifier(_nombre(v, "etiquettes"), "etiquette") for v in etiq]
+    else:
+        raise FigureInvalide("etiquettes : \"toutes\", \"aucune\", \"zero\" ou liste de valeurs")
+
+    def dans(val: float, quoi: str, texte: str) -> None:
+        if not float(mini) <= val <= float(maxi):
+            raise FigureInvalide(f"{quoi} : {texte} hors de la droite ({_relatif(mini)} à {_relatif(maxi)})")
+
+    points = []
+    for pt in p.get("points", []):
+        nom = str(pt.get("nom", ""))[:3]
+        points.append((float(verifier(_nombre(pt.get("valeur"), "points.valeur"), f"point {nom}")), nom))
+    reels = []
+    for k, r in enumerate(p.get("reels", [])):
+        if not isinstance(r, dict):
+            raise FigureInvalide(f"réel {k + 1} : objet {{\"valeur\": \"√2\", \"nom\": \"A\"}}")
+        nom = str(r.get("nom", ""))[:3]
+        quoi = f"réel {nom or k + 1}"
+        val, exact, texte = _reel(r.get("valeur"), quoi)
+        dans(val, quoi, texte)
+        e = r.get("etiquette", True)
+        if isinstance(e, str):
+            decimal_exact = exact is not None and _texte_nombre(abs(exact)).replace(",", "").isdigit()
+            if re.search("[0-9][,.][0-9]", e) and not decimal_exact:
+                raise FigureInvalide(f"{quoi} : l'étiquette « {e} » donne une valeur décimale approchée")
+            texte = e[:12]
+        elif e is not True:
+            if e is not False:
+                raise FigureInvalide(f"{quoi} : etiquette true, false ou texte")
+            texte = ""
+        reels.append((val, nom, texte))
+    intervalles = []
+    brutes = p.get("intervalles", [])
+    if not isinstance(brutes, list) or len(brutes) > 2:
+        raise FigureInvalide("intervalles : 1 ou 2")
+    for k, it in enumerate(brutes):
+        if not isinstance(it, dict):
+            raise FigureInvalide(f"intervalle {k + 1} : objet {{\"intervalle\": \"[−2 ; 3[\", \"nom\": \"I\"}}")
+        lu = _intervalle_lu(it.get("intervalle"), f"intervalle {k + 1}")
+        for cote in ("g", "d"):
+            if lu[cote]:
+                dans(lu[cote][0], f"intervalle {k + 1}", lu[cote][2])
+        lu["nom"] = str(it.get("nom", ""))[:3]
+        intervalles.append(lu)
+    ecarts = []
+    for f in p.get("ecarts", []):
+        de = verifier(_nombre(f.get("de"), "ecarts.de"), "ecart (de)")
+        a = verifier(_nombre(f.get("a"), "ecarts.a"), "ecart (a)")
+        if de == a:
+            raise FigureInvalide("ecart : extremites confondues")
+        e = f.get("etiquette", True)
+        ecarts.append((min(de, a), max(de, a), _texte_nombre(abs(a - de), fmt) if e is True else (str(e) if e else "")))
+
+    # Geometrie : 328 px de large, texte de 14 px au moins.
+    L, m = LARGEUR_UTILE, 22
+    deux = len(intervalles) == 2
+    noms_dessus = any(nom for _, nom in points + [(0, nom) for _, nom, _ in reels]) or any(i["nom"] for i in intervalles)
+    y = 30 + (24 if noms_dessus else 0) + (44 if deux else 0)
+    rangees = [y] if not deux else [y - 18, y - 40]
+    y_noms = y - 16 - (44 if deux else 0)
+    gauche_inf, droite_inf = m - 8, L - m + 2
+
+    def x(v: float) -> float:
+        return m + 16 + (v - float(mini)) / float(maxi - mini) * (L - 2 * m - 32)
+
+    # Textes sous la droite : graduations (y + 30), puis valeurs hors graduation.
+    sous_droite = []                                   # (x, texte, couleur)
+    for v, nom, texte in reels:
+        if texte:
+            sous_droite.append((x(v), texte, ACCENT))
+    couleurs = (ACCENT, COULEURS_COURBES[1])
+    for k, it in enumerate(intervalles):
+        for cote in ("g", "d"):
+            b = it[cote]
+            if b and not (b[1] is not None and (b[1] - mini) % grain == 0 and b[1] in etiquettes):
+                if not any(abs(xx - x(b[0])) < 0.5 and t == b[2] for xx, t, _ in sous_droite):
+                    sous_droite.append((x(b[0]), b[2], couleurs[k]))
+    y_val = y + 54
+    y_ecart = (y_val + 14) if sous_droite else (y + 42)
+    H = (y_ecart + 30) if ecarts else ((y_val + 12) if sous_droite else (y + 44))
+
+    def boite(xc, yb, t, taille, ancre="middle"):
+        w = _largeur_texte(t, taille)
+        x0 = xc - w / 2 if ancre == "middle" else (xc if ancre == "start" else xc - w)
+        return (x0, yb - taille, x0 + w, yb + 3)
+
+    def sans_chevauchement(boites, ou):
+        for i in range(len(boites)):
+            for j in range(i + 1, len(boites)):
+                if _se_touchent(boites[i][0], boites[j][0]):
+                    raise FigureInvalide(f"{ou} : « {boites[i][1]} » et « {boites[j][1]} » se chevauchent ; "
+                                         "écarter les valeurs, retirer une étiquette ou un nom")
+
+    sans_chevauchement([(boite(xx, y + 30, _relatif(v, fmt), 14), _relatif(v, fmt)) for v in etiquettes
+                        for xx in [x(float(v))]]
+                       + ([(boite(L - 2, y + 30, unite, 14, "end"), unite)] if unite else []), "graduations")
+    sans_chevauchement([(boite(xx, y_val, t, 14), t) for xx, t, _ in sous_droite], "valeurs sous la droite")
+
+    corps: list[str] = []
+    corps.append(f'<line x1="{m - 10}" y1="{y}" x2="{m + 6}" y2="{y}" stroke="{TRAIT}" '
+                 f'stroke-width="2" stroke-dasharray="4 4"/>')
+    corps.append(_ligne(m + 6, y, L - m, y, epaisseur=2))
+    corps.append(f'<path d="M{L - m + 6:.1f},{y:.1f} l-10,-5 v10 z" fill="{TRAIT}"/>')
+    for i in range(n * sous + 1):
+        v = mini + grain * i
+        principal = i % sous == 0
+        t = 12 if v == 0 else 9 if principal else 5
+        corps.append(_ligne(x(float(v)), y - t, x(float(v)), y + t,
+                            epaisseur=2.4 if v == 0 else 1.8 if principal else 1.2))
+    for v in etiquettes:
+        corps.append(_texte(x(float(v)), y + 30, _relatif(v, fmt), 14, gras=v == 0))
+    if unite:
+        corps.append(_texte(L - 2, y + 30, unite, 14, couleur=DOUX, ancre="end"))
+
+    dessus = []                                        # textes au-dessus, pour le chevauchement
+    for k, (it, yr) in enumerate(zip(intervalles, rangees)):
+        coul = couleurs[k]
+        xg = x(it["g"][0]) if it["g"] else gauche_inf
+        xd = x(it["d"][0]) if it["d"] else droite_inf
+        corps.append(f'<line x1="{xg:.1f}" y1="{yr}" x2="{xd:.1f}" y2="{yr}" stroke="{coul}" '
+                     f'stroke-width="5" stroke-opacity="0.85"/>')
+        for cote, xb, ferme in (("g", xg, it["ferme_g"]), ("d", xd, it["ferme_d"])):
+            if it[cote] is None:
+                sens = -1 if cote == "g" else 1         # fleche vers l'infini
+                corps.append(f'<path d="M{xb + 6 * sens:.1f},{yr} l{-11 * sens},-6 v12 z" fill="{coul}"/>')
+                continue
+            # Crochet : ses becs vont vers l'interieur s'il est ferme, vers
+            # l'exterieur s'il est ouvert (sens francais).
+            dedans = 1 if cote == "g" else -1
+            bec = 6 * (dedans if ferme else -dedans)
+            corps.append(f'<path d="M{xb + bec:.1f},{yr - 10} H{xb:.1f} V{yr + 10} H{xb + bec:.1f}" '
+                         f'fill="none" stroke="{coul}" stroke-width="2.6"/>')
+            if deux:
+                corps.append(f'<line x1="{xb:.1f}" y1="{yr + 10}" x2="{xb:.1f}" y2="{y - 2}" stroke="{coul}" '
+                             f'stroke-width="1.2" stroke-dasharray="3 3"/>')
+        if it["nom"]:
+            # Seul : au-dessus du milieu. Sur deux rangees, la rangee du dessus
+            # le cacherait : a cote d'un crochet, sur sa propre rangee.
+            milieu = ((max(xg, x(float(mini))) + min(xd, x(float(maxi)))) / 2, yr - 14, "middle")
+            essais = [milieu] if not deux else (
+                ([(xg - 12, yr + 5, "end")] if it["g"] else []) + ([(xd + 12, yr + 5, "start")] if it["d"] else [])
+                + ([milieu] if k == 1 else []))
+            for xn, yn, ancre in essais:
+                b_ = boite(xn, yn, it["nom"], 15, ancre)
+                if b_[0] >= 0 and b_[2] <= L:
+                    break
+            else:
+                raise FigureInvalide(f"intervalle {it['nom']} : pas de place pour son nom sur deux rangées ; l'ôter")
+            corps.append(_texte_detoure(xn, yn, it["nom"], 15, ancre=ancre, couleur=coul, gras=True))
+            dessus.append((boite(xn, yn, it["nom"], 15, ancre), it["nom"]))
+    for v, nom in points + [(v, nom) for v, nom, _ in reels]:
+        corps.append(f'<circle cx="{x(v):.1f}" cy="{y:.1f}" r="4.5" fill="{ACCENT}" stroke="#ffffff" stroke-width="1.5"/>')
+        if nom:
+            corps.append(_texte_detoure(x(v), y_noms, nom, 15, couleur=ACCENT, gras=True))
+            dessus.append((boite(x(v), y_noms, nom, 15), nom))
+    sans_chevauchement(dessus, "noms au-dessus de la droite")
+    for xx, t, coul in sous_droite:
+        corps.append(f'<line x1="{xx:.1f}" y1="{y + 13}" x2="{xx:.1f}" y2="{y_val - 15}" stroke="{coul}" '
+                     f'stroke-width="1" stroke-dasharray="2 3"/>')
+        corps.append(_texte(xx, y_val, t, 14, couleur=coul, gras=True))
+    for de, a, t in ecarts:
+        corps.append(f'<path d="M{x(float(de)):.1f},{y_ecart - 5:.1f} v5 H{x(float(a)):.1f} v-5" fill="none" '
+                     f'stroke="{TRAIT}" stroke-width="1.4"/>')
+        if t:
+            corps.append(_texte((x(float(de)) + x(float(a))) / 2, y_ecart + 18, t, 14))
+
+    alt = f"Droite graduée de {_relatif(mini, fmt)} à {_relatif(maxi, fmt)}" + (f" ({unite})" if unite else "")
+    if intervalles:
+        noms = [i["nom"] for i in intervalles if i["nom"]]
+        alt += (", avec l'intervalle " if len(intervalles) == 1 else ", avec deux intervalles ") + " et ".join(noms)
+        alt = alt.rstrip()
+    tous = [nom for _, nom in points] + [nom for _, nom, _ in reels]
+    if any(tous):
+        alt += ", avec les points " + ", ".join(t for t in tous if t)
+    return _svg(L, round(H), corps, alt), alt
+
+
+PARAMS_DROITE_LYCEE = ("intervalles", "reels", "sans_zero")
+
+
 def _droite_graduee(p: dict) -> tuple[str, str]:
     """Droite graduee des relatifs, horizontale ou verticale (thermometre, altitude).
 
@@ -3116,7 +3449,17 @@ def _droite_graduee(p: dict) -> tuple[str, str]:
                         deplacement de a vers b ; true ecrit l'ecart signe (+7)
       ecarts            [{"de": a, "a": b, "etiquette": true | false | "texte"}] :
                         accolade entre deux valeurs ; true ecrit la distance (7)
+      intervalles, reels, sans_zero, grand_texte
+                        lycee : voir `_droite_graduee_lycee`
     """
+    lycee = any(k in p for k in PARAMS_DROITE_LYCEE)
+    grand = p.get("grand_texte", lycee)
+    if not isinstance(grand, bool):
+        raise FigureInvalide("grand_texte : true ou false")
+    if grand:
+        return _droite_graduee_lycee(p)
+    if lycee:
+        raise FigureInvalide("intervalles, reels, sans_zero : seulement en grand texte (ôter \"grand_texte\": false)")
     mini = _nombre(p.get("min"), "min")
     maxi = _nombre(p.get("max"), "max")
     pas = _nombre(p.get("pas", 1), "pas")
@@ -3318,6 +3661,31 @@ def _repere(p: dict) -> tuple[str, str]:
                               « 𝒞f »), "tirets", "position_nom" (0 a 1, le long
                               de la partie visible, defaut 0,85), "cote_nom"
                               ("dessus" ou "dessous")
+                              Courbes de reference du lycee (L0a) :
+                              {"sorte": "inverse", "a": 1, "b": 0, "c": 0}
+                              (y = a/(x - c) + b : deux branches, rien sur la
+                              droite x = c ; "asymptotes": true les trace en
+                              pointilles), {"sorte": "racine", "a": 1, "b": 0}
+                              (y = a√x + b, pour x >= 0) et {"sorte": "cube",
+                              "a": 1, "b": 0} (y = a x³ + b). Les asymptotes
+                              (inverse), l'origine de la courbe (racine), le
+                              centre (cube) sont des noeuds du cadre, et la
+                              courbe passe par deux noeuds au moins.
+                              {"sorte": "lisse", "points": [[-4, -2], [-1, 3],
+                              [2, -1], [4, 2]], "bornes": "fermees"} : courbe
+                              lisse par ces points (2 a 15, sur la
+                              demi-graduation), monotone entre deux points
+                              consecutifs, tangente horizontale aux extremums,
+                              domaine [premier x ; dernier x] aux bornes
+                              marquees ("fermees", "ouvertes" ou ["fermee",
+                              "ouverte"]) ; "marques": true dessine les points
+                              interieurs. Toute lecture et toute intersection
+                              tombent sur un point donne.
+      grand_texte             true : graduations et titres en 14 px, repere
+                              d'au plus 328 px de large (affiche sans reduction
+                              sur un telephone de 360 px). Vrai par defaut si
+                              une courbe du lycee est tracee ; a mettre pour
+                              toute figure du lycee
       lectures                pointilles de lecture graphique (decouverte et
                               corrige seulement) : {"courbe": "d", "x": 3}
                               (image) ou {"courbe": "d", "y": 4} (antecedents) ;
@@ -3355,16 +3723,33 @@ def _repere(p: dict) -> tuple[str, str]:
     if etiq not in ("toutes", "une_sur_deux", "unite", "aucune"):
         raise FigureInvalide("etiquettes : \"toutes\", \"une_sur_deux\", \"unite\" ou \"aucune\"")
 
+    brutes = p.get("courbes", [])
+    lycee = isinstance(brutes, list) and any(isinstance(cb, dict) and cb.get("sorte") in SORTES_LYCEE for cb in brutes)
+    grand = p.get("grand_texte", lycee)
+    if not isinstance(grand, bool):
+        raise FigureInvalide("grand_texte : true ou false")
+
     nx, ny = bornes["xmax"] - bornes["xmin"], bornes["ymax"] - bornes["ymin"]
-    c = min(26.0, 300 / nx, 300 / ny)
     m = 34
-    L, H = nx * c + 2 * m, ny * c + 2 * m
+    if grand:
+        # Texte de 14 px a l'ecran : la figure tient dans les 328 px utiles
+        # d'un telephone de 360 px, sans reduction ; 6 px de plus en bas pour
+        # le titre de l'axe des abscisses, plus haut d'une ligne.
+        c = min(26.0, (LARGEUR_UTILE - 2 * m) / nx, 300 / ny)
+        mb = m + 6
+        L, H = nx * c + 2 * m, ny * c + 2 * m + 6
+    else:
+        c = min(26.0, 300 / nx, 300 / ny)
+        mb = m
+        L, H = nx * c + 2 * m, ny * c + 2 * m
+    t_grad, t_titre, t_o = (14, 14, 14) if grand else (11, 12, 12)
+    dy_grad, dy_titre = (19, 36) if grand else (17, 31)
 
     def X(gx: float) -> float:
         return m + (gx - bornes["xmin"]) * c
 
     def Y(gy: float) -> float:
-        return H - m - (gy - bornes["ymin"]) * c
+        return H - mb - (gy - bornes["ymin"]) * c
 
     corps: list[str] = []
     if p.get("quadrillage", True):
@@ -3387,14 +3772,28 @@ def _repere(p: dict) -> tuple[str, str]:
             return k % 2 == 0
         return True
 
+    # En grand texte, un contour blanc garde lisible une graduation coupee par
+    # une asymptote ou une courbe.
+    ecrire_grad = _texte_detoure if grand else _texte
+    if grand:
+        # A 14 px, deux graduations voisines ecrites ne doivent pas se toucher.
+        ecrites = [i for i in range(bornes["xmin"], bornes["xmax"] + 1) if ecrire(i)]
+        for i, j in zip(ecrites, ecrites[1:]):
+            place = (j - i) * c
+            besoin = (_largeur_texte(_relatif(pas_x * i), 14) + _largeur_texte(_relatif(pas_x * j), 14)) / 2 + 4
+            if besoin > place:
+                raise FigureInvalide(
+                    f"graduations de l'axe des abscisses trop serrées pour un texte de 14 px "
+                    f"({_relatif(pas_x * i)} et {_relatif(pas_x * j)}) : etiquettes \"une_sur_deux\" "
+                    "ou moins de graduations")
     for i in range(bornes["xmin"], bornes["xmax"] + 1):
         corps.append(_ligne(X(i), Y(0) - 4, X(i), Y(0) + 4, epaisseur=1.4))
         if ecrire(i):
-            corps.append(_texte(X(i), Y(0) + 17, _relatif(pas_x * i), 11))
+            corps.append(ecrire_grad(X(i), Y(0) + dy_grad, _relatif(pas_x * i), t_grad))
     for j in range(bornes["ymin"], bornes["ymax"] + 1):
         corps.append(_ligne(X(0) - 4, Y(j), X(0) + 4, Y(j), epaisseur=1.4))
         if ecrire(j):
-            corps.append(_texte(X(0) - 7, Y(j) + 4, _relatif(pas_y * j), 11, ancre="end"))
+            corps.append(ecrire_grad(X(0) - 7, Y(j) + (5 if grand else 4), _relatif(pas_y * j), t_grad, ancre="end"))
     titres = []
     for cle in ("nom_x", "nom_y"):
         t = p.get(cle)
@@ -3403,9 +3802,9 @@ def _repere(p: dict) -> tuple[str, str]:
         titres.append(t)
     if titres[0]:
         # Sous l'axe, au bout de la fleche : la ligne des graduations est a +17.
-        corps.append(_texte_detoure(X(bornes["xmax"]) + c / 2 + 6, Y(0) + 31, titres[0], 12, ancre="end"))
+        corps.append(_texte_detoure(X(bornes["xmax"]) + c / 2 + 6, Y(0) + dy_titre, titres[0], t_titre, ancre="end"))
     if titres[1]:
-        corps.append(_texte_detoure(X(0) + 9, Y(bornes["ymax"]) - c / 2 - 2, titres[1], 12, ancre="start"))
+        corps.append(_texte_detoure(X(0) + 9, Y(bornes["ymax"]) - c / 2 - 2, titres[1], t_titre, ancre="start"))
 
     courbes = _courbes_repere(p, bornes, pas_x, pas_y)
     # Points nommes et leur etiquette (au nord-est par defaut) : le nom d'une
@@ -3422,10 +3821,24 @@ def _repere(p: dict) -> tuple[str, str]:
     for k, cb in enumerate(courbes):
         couleur = COULEURS_COURBES[k]
         tirets = ' stroke-dasharray="7 4"' if cb["tirets"] else ""
+        for sens, g in cb.get("asymptotes", []):
+            # Sous la courbe, fines ; une asymptote confondue avec un axe n'est
+            # pas redessinee (l'axe la montre deja).
+            if sens == "v" and g != 0:
+                corps.append(f'<line x1="{X(g):.1f}" y1="{Y(bornes["ymin"]):.1f}" x2="{X(g):.1f}" '
+                             f'y2="{Y(bornes["ymax"]):.1f}" stroke="{couleur}" stroke-width="1.3" '
+                             f'stroke-dasharray="5 4"/>')
+            elif sens == "h" and g != 0:
+                corps.append(f'<line x1="{X(bornes["xmin"]):.1f}" y1="{Y(g):.1f}" x2="{X(bornes["xmax"]):.1f}" '
+                             f'y2="{Y(g):.1f}" stroke="{couleur}" stroke-width="1.3" stroke-dasharray="5 4"/>')
         for morceau in cb["morceaux"]:
             d = " ".join(f"{'M' if i == 0 else 'L'}{X(gx):.1f},{Y(gy):.1f}" for i, (gx, gy) in enumerate(morceau))
             corps.append(f'<path d="{d}" fill="none" stroke="{couleur}" stroke-width="2.2" '
                          f'stroke-linejoin="round" stroke-linecap="round"{tirets}/>')
+        for gx, gy, fermee in cb.get("bornes", []):
+            # Borne du domaine : point plein si elle en fait partie, rond vide sinon.
+            corps.append(f'<circle cx="{X(gx):.1f}" cy="{Y(gy):.1f}" r="4.5" '
+                         f'fill="{couleur if fermee else "#ffffff"}" stroke="{couleur}" stroke-width="2"/>')
         for gx, gy in cb["marques"]:
             px, py = X(gx), Y(gy)
             corps.append(_ligne(px - 4, py - 4, px + 4, py + 4, couleur=couleur, epaisseur=1.8))
@@ -3488,7 +3901,15 @@ def _repere(p: dict) -> tuple[str, str]:
         centre = (X(0) + (dx - 4 if dx < 0 else dx + 4), Y(0) + dy - 4)
         if not any(math.dist(q, centre) < 12 for q in trace):
             break
-    corps.append(_texte(X(0) + dx, Y(0) + dy, "O", 12, ancre=ancre, gras=True))
+    else:
+        if grand and trace:
+            # Aucun coin libre (cube et droite par l'origine) : le moins encombre.
+            def marge(coin):
+                ddx, ddy, _ = coin
+                ce = (X(0) + (ddx - 4 if ddx < 0 else ddx + 4), Y(0) + ddy - 4)
+                return min(math.dist(q, ce) for q in trace)
+            dx, dy, ancre = max(coins, key=marge)
+    corps.append(_texte(X(0) + dx, Y(0) + dy, "O", t_o, ancre=ancre, gras=True))
 
     noms = []
     for pt in p.get("points", []):
@@ -3630,21 +4051,52 @@ def _courbes_repere(p: dict, bornes: dict, pas_x: Fraction, pas_y: Fraction) -> 
             if cb.get("marques"):
                 marques = [(float(gx), float(gy)) for gx, gy in sommets]
             fonction = ("ligne", sommets)
+        elif sorte == "lisse":
+            if cb.get("asymptotes") is not None:
+                raise FigureInvalide(f"{quoi} : \"asymptotes\" seulement pour la fonction inverse")
+            fl = _CourbeLisse.depuis(cb, quoi, bornes, pas_x, pas_y)
+            morceaux = fl.trace()
+            fonction = ("lisse", fl)
+            if cb.get("marques"):
+                marques = [(float(gx), float(gy)) for gx, gy in fl.pts[1:-1]]
+        elif sorte in SORTES_LYCEE:
+            fl = _FonctionLycee.depuis(cb, quoi, bornes, pas_x, pas_y)
+            morceaux = fl.trace(bornes)
+            if not morceaux:
+                raise FigureInvalide(f"{quoi} : la courbe n'est pas visible dans le cadre")
+            fonction = (sorte, fl)
+            if cb.get("asymptotes") is not None and sorte != "inverse":
+                raise FigureInvalide(f"{quoi} : \"asymptotes\" seulement pour la fonction inverse")
+            if cb.get("asymptotes"):
+                asymptotes = [("v", float(fl.c)), ("h", float(fl.b))]
         else:
-            raise FigureInvalide(f"{quoi} : sorte \"affine\", \"carre\", \"second_degre\" ou \"ligne\"")
-        res.append({"sorte": sorte, "nom": nom, "tirets": bool(cb.get("tirets")), "cote_nom": cote,
-                    "morceaux": morceaux, "marques": marques, "fonction": fonction,
-                    "position_nom": pos})
+            raise FigureInvalide(f"{quoi} : sorte \"affine\", \"carre\", \"second_degre\", \"ligne\", "
+                                 "\"inverse\", \"racine\", \"cube\" ou \"lisse\"")
+        entree = {"sorte": sorte, "nom": nom, "tirets": bool(cb.get("tirets")), "cote_nom": cote,
+                  "morceaux": morceaux, "marques": marques, "fonction": fonction,
+                  "position_nom": pos}
+        if sorte in SORTES_LYCEE and cb.get("asymptotes"):
+            entree["asymptotes"] = asymptotes
+        if sorte == "lisse":
+            (ga, ya), (gb, yb) = fl.pts[0], fl.pts[-1]
+            entree["bornes"] = [(float(ga), float(ya), fl.fermees[0]), (float(gb), float(yb), fl.fermees[1])]
+        res.append(entree)
     if not p.get("intersection_libre"):
         for i in range(len(res)):
             for j in range(i + 1, len(res)):
                 for gx in _intersections(res[i]["fonction"], res[j]["fonction"], bornes):
-                    gy = _valeur(res[i]["fonction"], gx)
+                    # Valeur prise sur la courbe du lycee s'il y en a une : une
+                    # racine approchee peut tomber juste hors d'une ligne brisee.
+                    fv = res[j]["fonction"] if (res[j]["fonction"][0] in SORTES_LYCEE
+                                                and res[i]["fonction"][0] not in SORTES_LYCEE) else res[i]["fonction"]
+                    gy = _valeur(fv, gx)
                     if y0 <= gy <= y1 and ((2 * gx).denominator != 1 or (2 * gy).denominator != 1):
+                        lisse = "lisse" in (res[i]["sorte"], res[j]["sorte"])
                         raise FigureInvalide(
                             f"courbes {res[i]['nom'] or i + 1} et {res[j]['nom'] or j + 1} : elles se coupent en "
-                            f"({_coord(gx * pas_x)} ; {_coord(gy * pas_y)}), hors de la demi-graduation "
-                            "(intersection_libre pour l'accepter)")
+                            f"({_coord(gx * pas_x)} ; {_coord(gy * pas_y)}), "
+                            + ("hors des points donnés de la courbe lisse " if lisse else "hors de la demi-graduation ")
+                            + "(intersection_libre pour l'accepter)")
     return res
 
 
@@ -3708,6 +4160,8 @@ def _le_long(morceaux, t: float) -> tuple[float, float, float, float]:
 
 def _valeur(fonction, gx: Fraction) -> Fraction:
     sorte, f = fonction
+    if sorte in SORTES_LYCEE:
+        return f.valeur(gx)
     if sorte != "ligne":
         return f(gx)
     for (xa, ya), (xb, yb) in zip(f, f[1:]):
@@ -3731,6 +4185,8 @@ def _morceaux_lineaires(fonction, bornes: dict) -> list[tuple[Fraction, Fraction
 
 def _intersections(f1, f2, bornes: dict) -> list[Fraction]:
     """Abscisses (en graduations) ou deux courbes se coupent dans le cadre."""
+    if f1[0] in SORTES_LYCEE or f2[0] in SORTES_LYCEE:
+        return _intersections_numeriques(f1, f2, bornes)
     if f1[0] == "carre" and f2[0] == "carre":
         a1, b1, c1 = _trinome(f1[1])
         a2, b2, c2 = _trinome(f2[1])
@@ -3791,6 +4247,450 @@ def _racine(d: Fraction):
     return math.sqrt(d)
 
 
+# ---------------------------------------------------------------------------
+#  Courbes de reference du lycee dans `repere` (inverse, racine carree, cube)
+# ---------------------------------------------------------------------------
+
+SORTES_LYCEE = ("inverse", "racine", "cube", "lisse")
+# Largeur utile d'une figure sur un telephone de 360 px (marges de l'ecran
+# d'exercice ôtees, mesure de A10 5e lot G1) : en dessous, elle s'affiche sans
+# reduction, et un texte de 14 px reste a 14 px.
+LARGEUR_UTILE = 328
+
+
+def _racine_cubique(t: Fraction):
+    """Racine cubique exacte d'une fraction si elle existe, sinon flottant."""
+    signe = -1 if t < 0 else 1
+
+    def entiere(k: int):
+        r = round(k ** (1 / 3))
+        for q in (r - 1, r, r + 1):
+            if q >= 0 and q ** 3 == k:
+                return q
+        return None
+    n, d = entiere(abs(t.numerator)), entiere(t.denominator)
+    if n is not None and d is not None:
+        return signe * Fraction(n, d)
+    return signe * (abs(float(t)) ** (1 / 3))
+
+
+def _approche(x: float) -> Fraction:
+    """Valeur irrationnelle, rendue legerement hors de la grille (comme dans
+    _racines_trinome) : refusee si elle doit se lire."""
+    return Fraction(x).limit_denominator(10 ** 6) + Fraction(1, 10 ** 7)
+
+
+class _FonctionLycee:
+    """y = a/(x - c) + b, y = a√x + b ou y = a x³ + b.
+
+    Les methodes prennent et rendent des graduations (u en abscisse, v en
+    ordonnee) ; X = u pas_x et Y = v pas_y sont les valeurs ecrites. Tout ce
+    qui decide d'un refus est exact (fractions) ; seul le trace est en flottants.
+    """
+
+    def __init__(self, sorte: str, a: Fraction, b: Fraction, c: Fraction, px: Fraction, py: Fraction):
+        self.sorte, self.a, self.b, self.c, self.px, self.py = sorte, a, b, c, px, py
+
+    @classmethod
+    def depuis(cls, cb: dict, quoi: str, bornes: dict, px: Fraction, py: Fraction) -> "_FonctionLycee":
+        sorte = cb["sorte"]
+        a = _nombre(cb.get("a", 1), f"{quoi}.a")
+        b = _nombre(cb.get("b", 0), f"{quoi}.b")
+        if sorte != "inverse" and "c" in cb:
+            raise FigureInvalide(f"{quoi} : \"c\" seulement pour la fonction inverse (a/(x − c) + b)")
+        c = _nombre(cb.get("c", 0), f"{quoi}.c") if sorte == "inverse" else Fraction(0)
+        if a == 0:
+            raise FigureInvalide(f"{quoi} : a non nul")
+        x0, x1, y0, y1 = bornes["xmin"], bornes["xmax"], bornes["ymin"], bornes["ymax"]
+        if (b / py).denominator != 1 or not y0 <= b / py <= y1:
+            quoi_b = {"inverse": f"l'asymptote y = {_relatif(b)}",
+                      "racine": f"l'origine (0 ; {_relatif(b)}) de la courbe",
+                      "cube": f"le centre (0 ; {_relatif(b)}) de la courbe"}[sorte]
+            raise FigureInvalide(f"{quoi} : {quoi_b} doit être une ligne ou un nœud du quadrillage, dans le cadre")
+        if sorte == "inverse" and ((c / px).denominator != 1 or not x0 <= c / px <= x1):
+            raise FigureInvalide(f"{quoi} : l'asymptote x = {_coord(c)} doit être une ligne du quadrillage, dans le cadre")
+        if sorte == "racine" and x1 <= 0:
+            raise FigureInvalide(f"{quoi} : la fonction racine carrée n'existe que pour x ⩾ 0 ; xmax doit être positif")
+        f = cls(sorte, a, b, c, px, py)
+        noeuds = []
+        for u in range(x0, x1 + 1):
+            if f.definie(Fraction(u)):
+                v = f.exacte(Fraction(u))
+                if v is not None and v.denominator == 1 and y0 <= v <= y1:
+                    noeuds.append(u)
+        if len(noeuds) < 2:
+            raise FigureInvalide(f"{quoi} : la courbe passe par moins de deux nœuds du quadrillage dans le cadre ; "
+                                 "ni a ni une image ne se lisent sûrement")
+        return f
+
+    def definie(self, u) -> bool:
+        if self.sorte == "inverse":
+            return u * self.px != self.c
+        if self.sorte == "racine":
+            return u >= 0
+        return True
+
+    def domaine_texte(self) -> str:
+        return {"inverse": f"x ≠ {_coord(self.c)}", "racine": "x ⩾ 0", "cube": "tous les réels"}[self.sorte]
+
+    def exacte(self, u: Fraction):
+        """Ordonnee exacte en graduations, ou None si elle est irrationnelle."""
+        X = u * self.px
+        if self.sorte == "inverse":
+            return (self.a / (X - self.c) + self.b) / self.py
+        if self.sorte == "racine":
+            r = _racine(X)
+            return (self.a * r + self.b) / self.py if isinstance(r, Fraction) else None
+        return (self.a * X ** 3 + self.b) / self.py
+
+    def valeur(self, u: Fraction) -> Fraction:
+        if not self.definie(u):
+            raise FigureInvalide(f"abscisse {_coord(u * self.px)} hors de l'ensemble de définition ({self.domaine_texte()})")
+        v = self.exacte(u)
+        return v if v is not None else _approche(self.flottant(float(u)))
+
+    def flottant(self, u: float):
+        X = u * float(self.px)
+        a, b, c, py = float(self.a), float(self.b), float(self.c), float(self.py)
+        if self.sorte == "inverse":
+            return None if X == c else (a / (X - c) + b) / py
+        if self.sorte == "racine":
+            return None if X < 0 else (a * math.sqrt(X) + b) / py
+        return (a * X ** 3 + b) / py
+
+    def reciproque(self, v: float):
+        """Abscisse (graduations) d'ordonnee v sur la courbe, ou None."""
+        Y = v * float(self.py)
+        a, b, c = float(self.a), float(self.b), float(self.c)
+        if self.sorte == "inverse":
+            return None if Y == b else (c + a / (Y - b)) / float(self.px)
+        t = (Y - b) / a
+        if self.sorte == "racine":
+            return None if t < 0 else t * t / float(self.px)
+        return math.copysign(abs(t) ** (1 / 3), t) / float(self.px)
+
+    def antecedents(self, v: Fraction, bornes: dict) -> list:
+        """Antecedents exacts (graduations) d'une ordonnee, dans le cadre ; un
+        antecedent irrationnel est rendu hors de la grille (_approche)."""
+        Y = v * self.py
+        if self.sorte == "inverse":
+            if Y == self.b:
+                return []
+            X = self.c + self.a / (Y - self.b)
+        else:
+            t = (Y - self.b) / self.a
+            if self.sorte == "racine":
+                if t < 0:
+                    return []
+                X = t * t
+            else:
+                r = _racine_cubique(t)
+                X = r if isinstance(r, Fraction) else _approche(r)
+        u = X / self.px
+        if bornes["xmin"] <= u <= bornes["xmax"] and self.definie(u):
+            return [u]
+        return []
+
+    def poles(self) -> list[float]:
+        return [float(self.c / self.px)] if self.sorte == "inverse" else []
+
+    def intervalles(self, bornes: dict) -> list[tuple[float, float]]:
+        x0, x1 = float(bornes["xmin"]), float(bornes["xmax"])
+        if self.sorte == "inverse":
+            uc = float(self.c / self.px)
+            res = [(x0, uc), (uc, x1)]
+        elif self.sorte == "racine":
+            res = [(max(x0, 0.0), x1)]
+        else:
+            res = [(x0, x1)]
+        return [(lo, hi) for lo, hi in res if hi > lo]
+
+    def trace(self, bornes: dict) -> list[list[tuple[float, float]]]:
+        """Morceaux visibles. Chaque fonction est monotone sur chaque intervalle
+        de son domaine : la partie visible est un intervalle, borne par les
+        abscisses ou la courbe sort du cadre, calculees par la reciproque. On
+        echantillonne a la fois en x et en y, pour que les parties presque
+        verticales (pres de l'asymptote, depart de la racine) restent lisses."""
+        y0, y1 = float(bornes["ymin"]), float(bornes["ymax"])
+        morceaux = []
+        for lo, hi in self.intervalles(bornes):
+            cand = {lo, hi}
+            for yb in (y0, y1):
+                u = self.reciproque(yb)
+                if u is not None and lo < u < hi:
+                    cand.add(u)
+            cand = sorted(cand)
+            for s, t in zip(cand, cand[1:]):
+                vm = self.flottant((s + t) / 2)
+                if vm is None or not y0 <= vm <= y1 or t - s < 1e-9:
+                    continue
+                pts = []
+                n = 160
+                for k in range(n + 1):
+                    u = s + (t - s) * k / n
+                    v = self.flottant(u)
+                    if v is not None:
+                        pts.append((u, min(max(v, y0), y1)))
+                fs = [v for v in (self.flottant(s), self.flottant(t)) if v is not None]
+                if fs:
+                    va, vb = min(max(min(fs), y0), y1), max(min(max(fs), y1), y0)
+                    if len(fs) == 1:      # une extremite sur l'asymptote : jusqu'au bord du cadre
+                        va, vb = (y0, vb) if self.flottant((s + t) / 2) < fs[0] else (va, y1)
+                    for k in range(n + 1):
+                        v = va + (vb - va) * k / n
+                        u = self.reciproque(v)
+                        if u is not None and s <= u <= t:
+                            pts.append((u, v))
+                pts.sort()
+                propres = [pts[0]]
+                for q in pts[1:]:
+                    if abs(q[0] - propres[-1][0]) > 1e-9 or abs(q[1] - propres[-1][1]) > 1e-9:
+                        propres.append(q)
+                if len(propres) > 1:
+                    morceaux.append(propres)
+        return morceaux
+
+
+class _CourbeLisse:
+    """Courbe lisse quelconque par des points donnes (sorte "lisse").
+
+    Interpolation d'Hermite cubique monotone (Fritsch et Carlson, pentes de
+    PCHIP) : entre deux points consecutifs la courbe va de l'un a l'autre sans
+    depasser ni revenir, et la pente est nulle en un point ou la variation
+    change de sens (tangente horizontale aux extremums). Le trace ne sort donc
+    jamais du cadre si les points y sont. Domaine : [x du premier point ; x du
+    dernier], bornes marquees (fermees ou ouvertes).
+
+    Seuls les points donnes sont des valeurs connues : toute lecture (image,
+    antecedent, intersection) doit tomber sur l'un d'eux. Entre deux points, le
+    trace est une invention du dessin, pas une donnee.
+    """
+
+    sorte = "lisse"
+
+    def __init__(self, pts: list, fermees: tuple, px: Fraction, py: Fraction):
+        self.pts, self.fermees, self.px, self.py = pts, fermees, px, py
+        xs = [float(u) for u, _ in pts]
+        ys = [float(v) for _, v in pts]
+        h = [b - a for a, b in zip(xs, xs[1:])]
+        d = [(ys[k + 1] - ys[k]) / h[k] for k in range(len(h))]
+        n = len(pts)
+        m = [0.0] * n
+        if n == 2:
+            m = [d[0], d[0]]
+        else:
+            for k in range(1, n - 1):
+                if d[k - 1] * d[k] <= 0:
+                    m[k] = 0.0                  # extremum ou palier : tangente horizontale
+                else:
+                    w1, w2 = 2 * h[k] + h[k - 1], h[k] + 2 * h[k - 1]
+                    m[k] = (w1 + w2) / (w1 / d[k - 1] + w2 / d[k])
+
+            def bout(h0, h1, d0, d1):
+                # Formule a trois points, ramenee pour garder la monotonie.
+                v = ((2 * h0 + h1) * d0 - h0 * d1) / (h0 + h1)
+                if v * d0 <= 0:
+                    return 0.0
+                if d0 * d1 < 0 and abs(v) > 3 * abs(d0):
+                    return 3 * d0
+                return v
+            m[0] = bout(h[0], h[1], d[0], d[1])
+            m[-1] = bout(h[-1], h[-2], d[-1], d[-2])
+        self._xs, self._ys, self._m = xs, ys, m
+
+    @classmethod
+    def depuis(cls, cb: dict, quoi: str, bornes: dict, px: Fraction, py: Fraction) -> "_CourbeLisse":
+        brut = cb.get("points")
+        if not isinstance(brut, list) or not 2 <= len(brut) <= 15:
+            raise FigureInvalide(f"{quoi} : de 2 à 15 points [x, y]")
+        pts = []
+        for q in brut:
+            if not isinstance(q, list) or len(q) != 2:
+                raise FigureInvalide(f"{quoi} : chaque point s'écrit [x, y]")
+            gx, gy = _nombre(q[0], f"{quoi}.x") / px, _nombre(q[1], f"{quoi}.y") / py
+            if (2 * gx).denominator != 1 or (2 * gy).denominator != 1:
+                raise FigureInvalide(f"{quoi} : ({_coord(gx * px)} ; {_coord(gy * py)}) hors de la demi-graduation")
+            if not (bornes["xmin"] <= gx <= bornes["xmax"] and bornes["ymin"] <= gy <= bornes["ymax"]):
+                raise FigureInvalide(f"{quoi} : ({_coord(gx * px)} ; {_coord(gy * py)}) hors du repère")
+            if pts and gx <= pts[-1][0]:
+                raise FigureInvalide(f"{quoi} : abscisses strictement croissantes (une courbe de fonction)")
+            pts.append((gx, gy))
+        b = cb.get("bornes", "fermees")
+        sens = {"fermees": (True, True), "ouvertes": (False, False)}.get(b) if isinstance(b, str) else None
+        if isinstance(b, list) and len(b) == 2 and all(s in ("fermee", "ouverte") for s in b):
+            sens = (b[0] == "fermee", b[1] == "fermee")
+        if sens is None:
+            raise FigureInvalide(f"{quoi} : bornes \"fermees\", \"ouvertes\" ou [\"fermee\", \"ouverte\"]")
+        return cls(pts, sens, px, py)
+
+    def definie(self, u) -> bool:
+        a, b = self.pts[0][0], self.pts[-1][0]
+        return (a < u or (self.fermees[0] and u == a)) and (u < b or (self.fermees[1] and u == b))
+
+    def domaine_texte(self) -> str:
+        a, b = _relatif(self.pts[0][0] * self.px), _relatif(self.pts[-1][0] * self.px)
+        return f"{'[' if self.fermees[0] else ']'}{a} ; {b}{']' if self.fermees[1] else '['}"
+
+    def exacte(self, u: Fraction):
+        """Ordonnee d'un point donne ; None ailleurs (valeur non connue)."""
+        for x, y in self.pts:
+            if x == u:
+                return y
+        return None
+
+    def valeur(self, u: Fraction) -> Fraction:
+        if not self.definie(u):
+            raise FigureInvalide(f"abscisse {_coord(u * self.px)} hors de l'ensemble de définition ({self.domaine_texte()})")
+        v = self.exacte(u)
+        return v if v is not None else _approche(self.flottant(float(u)))
+
+    def flottant(self, u: float):
+        xs, ys, m = self._xs, self._ys, self._m
+        if not xs[0] <= u <= xs[-1]:
+            return None
+        for k in range(len(xs) - 1):
+            if u <= xs[k + 1]:
+                break
+        h = xs[k + 1] - xs[k]
+        t = (u - xs[k]) / h
+        h00, h10 = 2 * t ** 3 - 3 * t ** 2 + 1, t ** 3 - 2 * t ** 2 + t
+        h01, h11 = -2 * t ** 3 + 3 * t ** 2, t ** 3 - t ** 2
+        return h00 * ys[k] + h10 * h * m[k] + h01 * ys[k + 1] + h11 * h * m[k + 1]
+
+    def antecedents(self, v: Fraction, bornes: dict) -> list:
+        for (xa, ya), (xb, yb) in zip(self.pts, self.pts[1:]):
+            if ya == yb == v:
+                raise FigureInvalide(f"lecture : y = {_coord(v * self.py)} a une infinité d'antécédents (palier)")
+            if min(ya, yb) < v < max(ya, yb):
+                raise FigureInvalide(
+                    f"lecture : y = {_coord(v * self.py)} est atteint entre ({_coord(xa * self.px)} ; "
+                    f"{_coord(ya * self.py)}) et ({_coord(xb * self.px)} ; {_coord(yb * self.py)}), hors des "
+                    "points donnés : la valeur lue serait une invention du tracé")
+        return [x for x, y in self.pts if y == v and self.definie(x)]
+
+    def poles(self) -> list[float]:
+        return []
+
+    def trace(self) -> list[list[tuple[float, float]]]:
+        xs = self._xs
+        pts = []
+        for k in range(len(xs) - 1):
+            n = 40
+            for i in range(n):
+                u = xs[k] + (xs[k + 1] - xs[k]) * i / n
+                pts.append((u, self.flottant(u)))
+        pts.append((xs[-1], self._ys[-1]))
+        return [pts]
+
+
+def _flottante(fonction):
+    """Evaluation flottante (graduations) d'une courbe du repere ; None hors domaine."""
+    sorte, f = fonction
+    if sorte == "lisse":
+        # Une borne ouverte n'appartient pas a la courbe : pas d'intersection la.
+        return lambda u: f.flottant(u) if f.definie(u) else None
+    if sorte in SORTES_LYCEE:
+        return f.flottant
+    if sorte == "affine":
+        q = float(f(Fraction(0)))
+        pe = float(f(Fraction(1))) - q
+        return lambda u: pe * u + q
+    if sorte == "carre":
+        A, B, C = (float(k) for k in _trinome(f))
+        return lambda u: (A * u + B) * u + C
+    som = [(float(x), float(y)) for x, y in f]
+
+    def g(u):
+        for (xa, ya), (xb, yb) in zip(som, som[1:]):
+            if xa <= u <= xb:
+                return ya + (yb - ya) * (u - xa) / (xb - xa)
+        return None
+    return g
+
+
+def _valeur_exacte(fonction, h: Fraction):
+    """Ordonnee exacte en h, ou None (hors domaine, ou irrationnelle)."""
+    sorte, f = fonction
+    if sorte in SORTES_LYCEE:
+        return f.exacte(h) if f.definie(h) else None
+    try:
+        return _valeur(fonction, h)
+    except FigureInvalide:
+        return None
+
+
+def _intersections_numeriques(f1, f2, bornes: dict) -> list[Fraction]:
+    """Abscisses ou deux courbes se coupent, quand l'une est une courbe du lycee.
+
+    Recherche numerique (changements de signe, puis contacts sans changement
+    de signe), puis decision exacte : une racine n'est rendue sur la
+    demi-graduation que si les deux courbes y prennent exactement la meme
+    valeur en fractions. Sinon elle est rendue hors de la grille, donc refusee
+    si elle tombe dans le cadre."""
+    e1, e2 = _flottante(f1), _flottante(f2)
+    x0, x1 = bornes["xmin"], bornes["xmax"]
+    poles = [p for f in (f1, f2) if f[0] in SORTES_LYCEE for p in f[1].poles()]
+    n = 3000
+    us = [x0 + (x1 - x0) * i / n for i in range(n + 1)]
+
+    def d(u):
+        a, b = e1(u), e2(u)
+        return None if a is None or b is None else a - b
+    ds = [d(u) for u in us]
+    definies = [v for v in ds if v is not None]
+    if definies and all(abs(v) < 1e-12 for v in definies):
+        return []                         # courbes confondues : pas de point isole
+    racines = []
+    for i in range(n):
+        da, db = ds[i], ds[i + 1]
+        if da is None or db is None or any(us[i] <= p <= us[i + 1] for p in poles):
+            continue
+        if da == 0:
+            racines.append(us[i])
+        elif da * db < 0:
+            lo, hi = us[i], us[i + 1]
+            for _ in range(80):
+                mi = (lo + hi) / 2
+                dm = d(mi)
+                if dm is None:
+                    break
+                if (dm < 0) == (da < 0):
+                    lo = mi
+                else:
+                    hi = mi
+            racines.append((lo + hi) / 2)
+    if ds[n] == 0:
+        racines.append(us[n])
+    for i in range(1, n):
+        a_, b_, c_ = ds[i - 1], ds[i], ds[i + 1]
+        if None in (a_, b_, c_) or a_ * c_ <= 0 or abs(b_) > abs(a_) or abs(b_) > abs(c_):
+            continue
+        lo, hi = us[i - 1], us[i + 1]
+        for _ in range(100):
+            m1, m2 = lo + (hi - lo) / 3, hi - (hi - lo) / 3
+            v1, v2 = d(m1), d(m2)
+            if v1 is None or v2 is None:
+                break
+            if abs(v1) < abs(v2):
+                hi = m2
+            else:
+                lo = m1
+        mi = (lo + hi) / 2
+        dm = d(mi)
+        if dm is not None and abs(dm) < 1e-9:
+            racines.append(mi)
+    res = set()
+    for r in racines:
+        h = Fraction(round(2 * r), 2)
+        if abs(r - float(h)) < 1e-6:
+            v1, v2 = _valeur_exacte(f1, h), _valeur_exacte(f2, h)
+            if v1 is not None and v1 == v2:
+                res.add(h)
+                continue
+        res.add(_approche(r))
+    return sorted(res)
+
+
 def _lectures_repere(p: dict, courbes: list[dict], bornes: dict, pas_x: Fraction, pas_y: Fraction):
     """Points lus (en graduations) ; refuse une lecture hors de la demi-graduation."""
     lectures = p.get("lectures", [])
@@ -3808,13 +4708,24 @@ def _lectures_repere(p: dict, courbes: list[dict], bornes: dict, pas_x: Fraction
             gx = _nombre(le["x"], "lectures.x") / pas_x
             if not bornes["xmin"] <= gx <= bornes["xmax"]:
                 raise FigureInvalide(f"lecture : x = {_relatif(gx * pas_x)} hors du repère")
+            if cb["sorte"] in SORTES_LYCEE and not cb["fonction"][1].definie(gx):
+                raise FigureInvalide(f"lecture sur {cb['nom']} : x = {_relatif(gx * pas_x)} hors de l'ensemble "
+                                     f"de définition ({cb['fonction'][1].domaine_texte()})")
+            if cb["sorte"] == "lisse" and cb["fonction"][1].exacte(gx) is None:
+                raise FigureInvalide(f"lecture sur {cb['nom']} : x = {_relatif(gx * pas_x)} n'est l'abscisse d'aucun "
+                                     "point donné ; la valeur lue serait une invention du tracé")
             trouves = [(gx, _valeur(cb["fonction"], gx))]
         else:
             gy = _nombre(le["y"], "lectures.y") / pas_y
+            # Test sur la sorte de la fonction (et non de la courbe) : une
+            # courbe "second_degre" passait sinon dans _morceaux_lineaires.
             if any(a == 0 and b == gy for _, _, a, b in (
-                    _morceaux_lineaires(cb["fonction"], bornes) if cb["sorte"] != "carre" else [])):
+                    _morceaux_lineaires(cb["fonction"], bornes) if cb["fonction"][0] in ("affine", "ligne") else [])):
                 raise FigureInvalide(f"lecture : y = {_relatif(gy * pas_y)} a une infinité d'antécédents sur cette courbe")
-            xs = _intersections(cb["fonction"], ("affine", lambda g, gy=gy: gy), bornes)
+            if cb["sorte"] in SORTES_LYCEE:
+                xs = cb["fonction"][1].antecedents(gy, bornes)
+            else:
+                xs = _intersections(cb["fonction"], ("affine", lambda g, gy=gy: gy), bornes)
             if not xs:
                 raise FigureInvalide(f"lecture : y = {_relatif(gy * pas_y)} n'a pas d'antécédent visible")
             trouves = [(gx, gy) for gx in sorted(set(xs))]
@@ -3826,6 +4737,523 @@ def _lectures_repere(p: dict, courbes: list[dict], bornes: dict, pas_x: Fraction
                 raise FigureInvalide(f"lecture sur {cb['nom']} : hors du repère")
             pts.append((float(gx), float(gy)))
     return pts
+
+
+# ---------------------------------------------------------------------------
+#  Tableaux de variations et de signes (lycee, L0a)
+# ---------------------------------------------------------------------------
+
+# Texte des tableaux : 15 px dans une figure d'au plus LARGEUR_UTILE px, donc
+# au moins 14 px a l'ecran d'un telephone de 360 px.
+TAB_TAILLE = 15
+TAB_X_MAX = 7
+FOND_ENTETE = "#f1f5f9"
+
+
+def _case_tableau(v, quoi: str, permis=("nombre", "infini", "vide", "inconnu")):
+    """Une case de tableau : (genre, valeur, texte).
+
+    genre "nombre" (Fraction ; « 3/4 » reste une fraction a l'ecran, « 2,5 »
+    un decimal), "infini" (+1 ou -1, ecrit « +∞ », « −∞ »), "vide" (null) ou
+    "inconnu" (« ? », case a completer)."""
+    brut = v.strip().replace(" ", "").replace(MOINS, "-") if isinstance(v, str) else v
+    if v is None:
+        g = ("vide", None, "")
+    elif brut in ("+∞", "∞", "+inf"):
+        g = ("infini", 1, "+∞")
+    elif brut in ("-∞", "-inf"):
+        g = ("infini", -1, MOINS + "∞")
+    elif brut == "?":
+        g = ("inconnu", None, "?")
+    else:
+        x = _nombre(brut, quoi)
+        g = ("nombre", x, _relatif(x, "fraction" if isinstance(v, str) and "/" in v else "auto"))
+    if g[0] not in permis:
+        noms = {"vide": "une case vide (null)", "inconnu": "« ? »", "infini": "l'infini", "nombre": "un nombre"}
+        raise FigureInvalide(f"{quoi} : {noms[g[0]]} n'est pas permis ici")
+    return g
+
+
+def _abscisses_tableau(p: dict) -> list:
+    """Ligne des x : 2 a 7 valeurs strictement croissantes, −∞ en tete et +∞
+    en fin seulement."""
+    xs = p.get("x")
+    if not isinstance(xs, list) or not 2 <= len(xs) <= TAB_X_MAX:
+        raise FigureInvalide(f"x : liste de 2 à {TAB_X_MAX} valeurs")
+    lus = []
+    for i, v in enumerate(xs):
+        g = _case_tableau(v, f"x n° {i + 1}", ("nombre", "infini"))
+        if g[0] == "infini" and not ((i == 0 and g[1] == -1) or (i == len(xs) - 1 and g[1] == 1)):
+            raise FigureInvalide("x : −∞ ne peut être que la première valeur, et +∞ la dernière")
+        lus.append(g)
+    for a, b in zip(lus, lus[1:]):
+        if a[0] == b[0] == "nombre" and not a[1] < b[1]:
+            raise FigureInvalide(f"x : valeurs strictement croissantes ({a[2]} puis {b[2]})")
+    return lus
+
+
+def _indice_x(v, xs: list, quoi: str) -> int:
+    """Indice, dans la ligne des x, d'une valeur citee (zero, valeur interdite)."""
+    g = _case_tableau(v, quoi, ("nombre",))
+    for i, x in enumerate(xs):
+        if x[0] == "nombre" and x[1] == g[1]:
+            return i
+    raise FigureInvalide(f"{quoi} : {g[2]} n'est pas dans la ligne des x")
+
+
+def _nom_tableau(p: dict, cle: str, defaut: str, maxi: int) -> str:
+    t = p.get(cle, defaut)
+    if not isinstance(t, str) or not 0 < len(t) <= maxi:
+        raise FigureInvalide(f"{cle} : texte de 1 à {maxi} caractères")
+    return t
+
+
+def _grille_tableau(n: int, w0: float, demi: list[float]):
+    """Abscisses ecran des colonnes : la figure tient dans LARGEUR_UTILE."""
+    pad_g, pad_d = max(18.0, demi[0] + 8), max(18.0, demi[-1] + 8)
+    ecart = min(96.0, (LARGEUR_UTILE - 2 - w0 - pad_g - pad_d) / (n - 1))
+    pos = [w0 + pad_g + ecart * i for i in range(n)]
+    return pos[-1] + pad_d + 1, pos, ecart
+
+
+def _trop_serre(quoi: str):
+    return FigureInvalide(f"tableau trop serré pour {LARGEUR_UTILE} px ({quoi}) : moins de valeurs de x, "
+                          "des valeurs plus courtes ou un nom de ligne plus court")
+
+
+def _cadre_tableau(L: float, H: float, w0: float, lignes_y: list[float]) -> list[str]:
+    """Fond de la colonne des noms, bord, separations horizontales."""
+    corps = [f'<rect x="1" y="1" width="{w0 - 1:.1f}" height="{H - 2:.1f}" fill="{FOND_ENTETE}"/>',
+             f'<rect x="1" y="1" width="{L - 2:.1f}" height="{H - 2:.1f}" fill="none" stroke="{TRAIT}" stroke-width="1.5"/>',
+             _ligne(w0, 1, w0, H - 1, epaisseur=1.5)]
+    for y, ep in lignes_y:
+        corps.append(_ligne(1, y, L - 1, y, epaisseur=ep))
+    return corps
+
+
+def _intervalle_texte(xs: list, k: int) -> str:
+    return f"]{xs[k][2]} ; {xs[k + 1][2]}["
+
+
+def _tableau_variations(p: dict) -> tuple[str, str]:
+    """Tableau de variations d'une fonction (lycee).
+
+    params :
+      x            2 a 7 valeurs strictement croissantes : nombres (2, "−3/2",
+                   "2,5"), "-∞" en premier, "+∞" en dernier
+      fleches      une par intervalle : "monte" ou "descend"
+      f            une case par valeur de x : nombre, "-∞", "+∞", null (rien
+                   d'ecrit, par exemple en ±∞ en 2nde) ou "?" (a completer) ;
+                   a une valeur interdite, une paire [a gauche, a droite]
+                   (null : rien des deux cotes ; defaut : toutes vides)
+      interdites   valeurs de x ou f n'est pas definie : double barre
+      nom_x, nom_f titres des lignes (defaut « x » et « f(x) »)
+      distracteur  true : tableau faux voulu (proposition d'un QCM) ; seuls les
+                   controles de forme restent
+
+    Placement calcule (jamais donne) : une valeur qui termine une montee ou
+    commence une descente est en haut, l'inverse en bas, une valeur entre deux
+    fleches de meme sens au milieu. Refus : nombre de cases incoherent, x non
+    croissants, fleche qui monte vers une valeur plus petite (ou descend vers
+    une plus grande), fleche qui part de +∞ en montant, valeur infinie a une
+    valeur de x finie et non interdite.
+    """
+    xs = _abscisses_tableau(p)
+    n = len(xs)
+    distracteur = p.get("distracteur", False)
+    if not isinstance(distracteur, bool):
+        raise FigureInvalide("distracteur : true ou false")
+    fl = p.get("fleches")
+    if not isinstance(fl, list) or len(fl) != n - 1:
+        raise FigureInvalide(f"fleches : une flèche par intervalle, soit {n - 1} pour {n} valeurs de x")
+    for k, s in enumerate(fl):
+        if s not in ("monte", "descend"):
+            raise FigureInvalide(f"flèche n° {k + 1} : \"monte\" ou \"descend\"")
+    interdites = p.get("interdites", [])
+    if not isinstance(interdites, list):
+        raise FigureInvalide("interdites : liste de valeurs de x")
+    I = {_indice_x(v, xs, "valeur interdite") for v in interdites}
+    brutes = p.get("f", [None] * n)
+    if not isinstance(brutes, list) or len(brutes) != n:
+        raise FigureInvalide(f"f : une case par valeur de x, soit {n}")
+    # cases[i] = (gauche, droite) ; une seule case hors des valeurs interdites.
+    cases = []
+    for i, v in enumerate(brutes):
+        quoi = f"f en x = {xs[i][2]}"
+        if i in I:
+            if isinstance(v, list):
+                if len(v) != 2:
+                    raise FigureInvalide(f"{quoi} : valeur interdite, paire [à gauche, à droite]")
+                g, d = (_case_tableau(w, quoi) for w in v)
+            elif i in (0, n - 1) or v is None:
+                g = d = _case_tableau(v, quoi)
+            else:
+                raise FigureInvalide(f"{quoi} : valeur interdite, paire [à gauche, à droite]")
+            if i == 0:
+                g = ("vide", None, "")
+            if i == n - 1:
+                d = ("vide", None, "")
+            cases.append((g, d))
+        else:
+            if isinstance(v, list):
+                raise FigureInvalide(f"{quoi} : une paire [gauche, droite] seulement à une valeur interdite")
+            g = _case_tableau(v, quoi)
+            if g[0] == "infini" and xs[i][0] != "infini":
+                raise FigureInvalide(f"{quoi} : valeur infinie seulement en −∞, en +∞ ou à une valeur interdite")
+            cases.append((g, g))
+    if not distracteur:
+        for k, sens in enumerate(fl):
+            a, b = cases[k][1], cases[k + 1][0]
+            entre = f"entre x = {xs[k][2]} et x = {xs[k + 1][2]}"
+            if sens == "monte":
+                if (a[0] == "infini" and a[1] > 0) or (b[0] == "infini" and b[1] < 0):
+                    raise FigureInvalide(f"flèche montante {entre} : de {a[2]} à {b[2]}, impossible")
+                if a[0] == b[0] == "nombre" and not a[1] < b[1]:
+                    raise FigureInvalide(f"flèche montante {entre} : f irait de {a[2]} à {b[2]}")
+            else:
+                if (a[0] == "infini" and a[1] < 0) or (b[0] == "infini" and b[1] > 0):
+                    raise FigureInvalide(f"flèche descendante {entre} : de {a[2]} à {b[2]}, impossible")
+                if a[0] == b[0] == "nombre" and not a[1] > b[1]:
+                    raise FigureInvalide(f"flèche descendante {entre} : f irait de {a[2]} à {b[2]}")
+
+    # Niveaux : 0 en haut, 1 au milieu, 2 en bas.
+    def niveau_fin(sens):           # valeur ou finit une fleche
+        return 0 if sens == "monte" else 2
+
+    def niveau_debut(sens):         # valeur d'ou part une fleche
+        return 2 if sens == "monte" else 0
+    niveaux = []
+    for i in range(n):
+        avant, apres = (fl[i - 1] if i > 0 else None), (fl[i] if i < n - 1 else None)
+        if i in I:
+            niveaux.append((niveau_fin(avant) if avant else 1, niveau_debut(apres) if apres else 1))
+        elif avant and apres:
+            nv = 1 if avant == apres else niveau_fin(avant)
+            niveaux.append((nv, nv))
+        else:
+            nv = niveau_fin(avant) if avant else niveau_debut(apres)
+            niveaux.append((nv, nv))
+
+    T = TAB_TAILLE
+    lt = _largeur_texte
+    nom_x, nom_f = _nom_tableau(p, "nom_x", "x", 6), _nom_tableau(p, "nom_f", "f(x)", 10)
+    w0 = max(46.0, max(lt(nom_x, T), lt(nom_f, T)) + 18)
+
+    # Encombrement de chaque colonne a gauche et a droite de son axe.
+    def ext(i):
+        g, d = cases[i]
+        if i in I:
+            return (lt(g[2], T) + 6 if g[2] else 4), (lt(d[2], T) + 6 if d[2] else 4)
+        h = lt(g[2], T) / 2 if g[2] else 2
+        return h, h
+    demi = [max(lt(xs[i][2], T) / 2, *ext(i)) for i in range(n)]
+    L, pos, ecart = _grille_tableau(n, w0, demi)
+    for i in range(n - 1):
+        if lt(xs[i][2], T) / 2 + lt(xs[i + 1][2], T) / 2 + 8 > ecart:
+            raise _trop_serre(f"{xs[i][2]} et {xs[i + 1][2]} se touchent")
+        if pos[i + 1] - ext(i + 1)[0] - (pos[i] + ext(i)[1]) - 10 < 16:
+            raise _trop_serre(f"flèche trop courte entre x = {xs[i][2]} et x = {xs[i + 1][2]}")
+
+    hx, hf = 36, 104
+    yf = 1 + hx
+    H = yf + hf + 1
+    base = (yf + 24, yf + hf / 2 + 5, yf + hf - 12)       # lignes de base des trois niveaux
+    accroche = (yf + 28, yf + hf / 2, yf + hf - 30)       # ou une fleche touche une valeur
+    corps = _cadre_tableau(L, H, w0, [(yf, 1.5)])
+    corps.append(_texte(w0 / 2, 1 + hx / 2 + 5, nom_x, T))
+    corps.append(_texte(w0 / 2, yf + hf / 2 + 5, nom_f, T))
+    for i, x in enumerate(xs):
+        corps.append(_texte(pos[i], 1 + hx / 2 + 5, x[2], T))
+    for i in range(n):
+        g, d = cases[i]
+        if i in I:
+            corps.append(_ligne(pos[i] - 2, yf, pos[i] - 2, H - 1, epaisseur=1.4))
+            corps.append(_ligne(pos[i] + 2, yf, pos[i] + 2, H - 1, epaisseur=1.4))
+            if g[2]:
+                corps.append(_texte(pos[i] - 6, base[niveaux[i][0]], g[2], T, ancre="end"))
+            if d[2]:
+                corps.append(_texte(pos[i] + 6, base[niveaux[i][1]], d[2], T, ancre="start"))
+        elif g[2]:
+            corps.append(_texte(pos[i], base[niveaux[i][0]], g[2], T))
+    for k in range(n - 1):
+        x1, y1 = pos[k] + ext(k)[1] + 5, accroche[niveaux[k][1]]
+        x2, y2 = pos[k + 1] - ext(k + 1)[0] - 5, accroche[niveaux[k + 1][0]]
+        lg = math.hypot(x2 - x1, y2 - y1)
+        ux, uy = (x2 - x1) / lg, (y2 - y1) / lg
+        corps.append(_ligne(x1, y1, x2 - 6 * ux, y2 - 6 * uy, couleur=ACCENT, epaisseur=1.8))
+        bx, by = x2 - 10 * ux, y2 - 10 * uy
+        corps.append(f'<path d="M{x2:.1f},{y2:.1f} L{bx - 4.5 * uy:.1f},{by + 4.5 * ux:.1f} '
+                     f'L{bx + 4.5 * uy:.1f},{by - 4.5 * ux:.1f} z" fill="{ACCENT}"/>')
+
+    morceaux = []
+    for k, sens in enumerate(fl):
+        a, b = cases[k][1], cases[k + 1][0]
+        t = f"de {xs[k][2]} à {xs[k + 1][2]}, {nom_f} {'croissante' if sens == 'monte' else 'décroissante'}"
+        if a[2] or b[2]:
+            t += f" de {a[2] or 'sans valeur'} à {b[2] or 'sans valeur'}"
+        morceaux.append(t)
+    alt = "Tableau de variations : " + " ; ".join(morceaux)
+    if I:
+        alt += " ; double barre en " + ", ".join(xs[i][2] for i in sorted(I))
+    return _svg(round(L), round(H), corps, alt), alt
+
+
+def _affine_du_nom(nom: str, var: str):
+    """(a, b) si le nom s'ecrit comme une expression affine en var (« 2x − 4 »,
+    « 3 − x », « (x + 1) », « −x/2 » non), sinon None : le facteur n'est alors
+    pas controle par son expression."""
+    t = "".join(nom.split()).replace(MOINS, "-").replace(chr(0x202F), "")
+    while t.startswith("(") and t.endswith(")") and "(" not in t[1:-1] and ")" not in t[1:-1]:
+        t = t[1:-1]
+    if not t or any(ch not in "0123456789.,/+-" + var for ch in t):
+        return None
+    motif = re.compile("([+-]?)([0-9]+(?:[.,][0-9]+)?(?:/[0-9]+)?)?(" + re.escape(var) + ")?")
+    a = b = Fraction(0)
+    i = 0
+    while i < len(t):
+        m = motif.match(t, i)
+        signe, nb, v = m.groups()
+        if m.end() == i or (not nb and not v) or (i > 0 and not signe):
+            return None
+        try:
+            k = Fraction(nb.replace(",", ".")) if nb else Fraction(1)
+        except (ValueError, ZeroDivisionError):
+            return None
+        if signe == "-":
+            k = -k
+        if v:
+            a += k
+        else:
+            b += k
+        i = m.end()
+    if a == 0 and b == 0:
+        return None
+    return a, b
+
+
+def _point_dans(xs: list, k: int) -> Fraction:
+    """Un nombre de l'intervalle ouvert numero k de la ligne des x."""
+    g, d = xs[k], xs[k + 1]
+    if g[0] == "infini" and d[0] == "infini":
+        return Fraction(0)
+    if g[0] == "infini":
+        return d[1] - 1
+    if d[0] == "infini":
+        return g[1] + 1
+    return (g[1] + d[1]) / 2
+
+
+def _ligne_signes(brut, xs: list, quoi: str, var: str, resultat: bool, distracteur: bool) -> dict:
+    """Une ligne du tableau de signes, lue et controlee."""
+    n = len(xs)
+    if not isinstance(brut, dict):
+        raise FigureInvalide(f"{quoi} : objet attendu")
+    nom = brut.get("nom")
+    if not isinstance(nom, str) or not 0 < len(nom) <= 24:
+        raise FigureInvalide(f"{quoi} : nom de 1 à 24 caractères")
+    quoi = f"{quoi} « {nom} »"
+    signes = brut.get("signes")
+    if signes is not None:
+        if not isinstance(signes, list) or len(signes) != n - 1:
+            raise FigureInvalide(f"{quoi} : un signe par intervalle, soit {n - 1}")
+        lus = []
+        for s in signes:
+            s = s.replace(MOINS, "-") if isinstance(s, str) else s
+            if s not in ("+", "-", "?", ""):
+                raise FigureInvalide(f"{quoi} : signe \"+\", \"-\", \"?\" ou \"\" (case vide)")
+            lus.append(s)
+        signes = lus
+    zeros = brut.get("zeros")
+    if zeros is not None:
+        if not isinstance(zeros, list):
+            raise FigureInvalide(f"{quoi} : zeros, liste de valeurs de x")
+        zeros = {_indice_x(v, xs, f"{quoi}, zéro") for v in zeros}
+    interdites = brut.get("interdites")
+    if interdites is not None and not resultat:
+        raise FigureInvalide(f"{quoi} : les valeurs interdites (double barre) vont dans la ligne du résultat")
+    if interdites is not None:
+        if not isinstance(interdites, list):
+            raise FigureInvalide(f"{quoi} : interdites, liste de valeurs de x")
+        interdites = {_indice_x(v, xs, f"{quoi}, valeur interdite") for v in interdites}
+    denom = brut.get("denominateur", False)
+    if not isinstance(denom, bool) or (denom and resultat):
+        raise FigureInvalide(f"{quoi} : denominateur, true ou false, pour un facteur seulement")
+
+    aff = None if resultat else _affine_du_nom(nom, var)
+    if aff is not None:
+        a, b = aff
+        attendus_z = set()
+        if a != 0:
+            z = -b / a
+            avant = xs[0][0] == "infini" or xs[0][1] <= z
+            apres = xs[-1][0] == "infini" or z <= xs[-1][1]
+            if avant and apres:
+                trouve = [i for i, x in enumerate(xs) if x[0] == "nombre" and x[1] == z]
+                if not trouve:
+                    raise FigureInvalide(f"{quoi} s'annule en x = {_relatif(z, 'fraction')}, "
+                                         "valeur absente de la ligne des x")
+                attendus_z = {trouve[0]}
+        attendus_s = []
+        for k in range(n - 1):
+            m = _point_dans(xs, k)
+            attendus_s.append("+" if a * m + b > 0 else "-")
+        if signes is None:
+            signes = attendus_s
+        elif not distracteur:
+            for k, (s, e) in enumerate(zip(signes, attendus_s)):
+                if s in ("+", "-") and s != e:
+                    raise FigureInvalide(f"{quoi} : signe {e.replace('-', MOINS)} attendu sur "
+                                         f"{_intervalle_texte(xs, k)} (lu {s.replace('-', MOINS)})")
+        if zeros is None:
+            zeros = attendus_z
+        elif not distracteur and zeros != attendus_z:
+            raise FigureInvalide(f"{quoi} : s'annule en " + (", ".join(xs[i][2] for i in sorted(attendus_z)) or "aucune valeur du tableau")
+                                 + " et pas en " + (", ".join(xs[i][2] for i in sorted(zeros)) or "aucune valeur"))
+    if signes is None and not resultat:
+        raise FigureInvalide(f"{quoi} : signes manquants (calculés seulement pour un facteur affine "
+                             "écrit comme « 2x − 4 » ou « 3 − x »)")
+    return {"nom": nom, "signes": signes, "zeros": zeros, "interdites": interdites, "denominateur": denom}
+
+
+def _tableau_signes(p: dict) -> tuple[str, str]:
+    """Tableau de signes d'un produit ou d'un quotient (lycee).
+
+    params :
+      x            2 a 7 valeurs strictement croissantes (comme tableau_variations)
+      facteurs     1 a 4 lignes {"nom": "x + 2", "signes": ["-", "+"],
+                   "zeros": [-2], "denominateur": false} ; un facteur affine
+                   ecrit en x (« 2x − 4 », « 3 − x ») est controle sur son
+                   expression, et ses signes et son zero se calculent s'ils
+                   manquent ; un autre facteur (« x² + 1 ») doit tout donner
+      resultat     ligne du produit ou du quotient {"nom": "f(x)", "signes":
+                   [...], "zeros": [...], "interdites": [...]} (facultative) ;
+                   ce qui manque se calcule a partir des facteurs
+      nom_x        titre de la ligne des x (defaut « x »)
+      distracteur  true : tableau faux voulu (proposition d'un QCM) ; seuls les
+                   controles de forme restent
+
+    Signes : "+", "-" (ecrit −), "?" (a completer) ou "" (case vide).
+    Refus : nombre de signes incoherent, x non croissants, zero hors de la
+    ligne des x, facteur affine dont le signe ou le zero est faux, signe qui
+    change sans zero, valeur de x ou rien ne s'annule, ligne du resultat qui
+    n'est pas le produit des signes, 0 du resultat sans facteur nul, double
+    barre absente la ou un denominateur s'annule (ou mise ailleurs).
+    """
+    xs = _abscisses_tableau(p)
+    n = len(xs)
+    distracteur = p.get("distracteur", False)
+    if not isinstance(distracteur, bool):
+        raise FigureInvalide("distracteur : true ou false")
+    nom_x = _nom_tableau(p, "nom_x", "x", 6)
+    fb = p.get("facteurs")
+    if not isinstance(fb, list) or not 1 <= len(fb) <= 4:
+        raise FigureInvalide("facteurs : 1 à 4 lignes")
+    facteurs = [_ligne_signes(b, xs, f"facteur {k + 1}", nom_x, False, distracteur) for k, b in enumerate(fb)]
+    for f in facteurs:
+        if f["zeros"] is None:
+            f["zeros"] = set()
+    res = None
+    if p.get("resultat") is not None:
+        res = _ligne_signes(p["resultat"], xs, "résultat", nom_x, True, distracteur)
+        nul = {i for f in facteurs if not f["denominateur"] for i in f["zeros"]}
+        barre = {i for f in facteurs if f["denominateur"] for i in f["zeros"]}
+        attendus_s = []
+        for k in range(n - 1):
+            ss = [f["signes"][k] for f in facteurs]
+            attendus_s.append(None if any(s not in ("+", "-") for s in ss)
+                              else ("-" if sum(s == "-" for s in ss) % 2 else "+"))
+        if res["signes"] is None:
+            if None in attendus_s:
+                raise FigureInvalide("résultat : signes à donner (un facteur a une case « ? » ou vide)")
+            res["signes"] = attendus_s
+        if res["interdites"] is None:
+            res["interdites"] = barre
+        if res["zeros"] is None:
+            res["zeros"] = nul - barre
+        if not distracteur:
+            for k, (s, e) in enumerate(zip(res["signes"], attendus_s)):
+                if s in ("+", "-") and e is not None and s != e:
+                    raise FigureInvalide(f"résultat : sur {_intervalle_texte(xs, k)}, le produit des signes donne "
+                                         f"{e.replace('-', MOINS)} (lu {s.replace('-', MOINS)})")
+            for i in range(n):
+                nomme = ", ".join(f"« {f['nom']} »" for f in facteurs if i in f["zeros"])
+                if i in barre and i not in res["interdites"]:
+                    raise FigureInvalide(f"résultat : double barre attendue en x = {xs[i][2]} "
+                                         f"(le dénominateur {nomme} s'y annule)")
+                if i in res["interdites"] and i not in barre:
+                    raise FigureInvalide(f"résultat : double barre en x = {xs[i][2]}, où aucun dénominateur ne s'annule")
+                if i in nul - barre and i not in res["zeros"]:
+                    raise FigureInvalide(f"résultat : 0 attendu en x = {xs[i][2]} ({nomme} s'y annule)")
+                if i in res["zeros"] and i not in nul - barre:
+                    raise FigureInvalide(f"résultat : 0 en x = {xs[i][2]}" + (
+                        ", où le dénominateur s'annule : double barre" if i in barre else ", où aucun facteur ne s'annule"))
+        if res["zeros"] & res["interdites"]:
+            raise FigureInvalide("résultat : une valeur à la fois 0 et double barre")
+    elif any(f["denominateur"] for f in facteurs):
+        raise FigureInvalide("facteur au dénominateur : la ligne du résultat (quotient) est à donner")
+    lignes = facteurs + ([res] if res else [])
+    for ln in lignes:
+        ln["zeros"] = ln["zeros"] or set()
+        ln["interdites"] = ln["interdites"] or set()
+        if not distracteur:
+            for k in range(n - 2):
+                a, b = ln["signes"][k], ln["signes"][k + 1]
+                if a in ("+", "-") and b in ("+", "-") and a != b and k + 1 not in ln["zeros"] | ln["interdites"]:
+                    raise FigureInvalide(f"« {ln['nom']} » change de signe en x = {xs[k + 1][2]} sans s'y annuler")
+    for i in range(1, n - 1):
+        if not any(i in ln["zeros"] or i in ln["interdites"] for ln in lignes):
+            raise FigureInvalide(f"x = {xs[i][2]} : aucune ligne ne s'y annule, valeur inutile dans le tableau")
+
+    T = TAB_TAILLE
+    lt = _largeur_texte
+    w0 = max(46.0, max(lt(t, T) for t in [nom_x] + [ln["nom"] for ln in lignes]) + 18)
+    if w0 > 170:
+        raise _trop_serre("nom de ligne trop long, 14 caractères environ au plus")
+    demi = [lt(x[2], T) / 2 for x in xs]
+    L, pos, ecart = _grille_tableau(n, w0, demi)
+    for i in range(n - 1):
+        if demi[i] + demi[i + 1] + 8 > ecart or ecart < 34:
+            raise _trop_serre(f"{xs[i][2]} et {xs[i + 1][2]}")
+    hx, hl = 36, 36
+    H = 1 + hx + hl * len(lignes) + 1
+    separations = [(1 + hx, 1.5)] + [(1 + hx + hl * r, 2.4 if res and r == len(lignes) - 1 else 1)
+                                     for r in range(1, len(lignes))]
+    corps = _cadre_tableau(L, H, w0, separations)
+    corps.append(_texte(w0 / 2, 1 + hx / 2 + 5, nom_x, T))
+    for i, x in enumerate(xs):
+        corps.append(_texte(pos[i], 1 + hx / 2 + 5, x[2], T))
+    for r, ln in enumerate(lignes):
+        haut = 1 + hx + hl * r
+        bas = haut + hl
+        corps.append(_texte(w0 / 2, haut + hl / 2 + 5, ln["nom"], T))
+        for i in range(n):
+            if i in ln["interdites"]:
+                corps.append(_ligne(pos[i] - 2, haut, pos[i] - 2, bas, epaisseur=1.4))
+                corps.append(_ligne(pos[i] + 2, haut, pos[i] + 2, bas, epaisseur=1.4))
+            elif 0 < i < n - 1:
+                corps.append(_ligne(pos[i], haut, pos[i], bas, couleur=DOUX, epaisseur=1))
+            if i in ln["zeros"]:
+                corps.append(_texte_detoure(pos[i], haut + hl / 2 + 5, "0", T, gras=True))
+        for k, s in enumerate(ln["signes"]):
+            if s:
+                corps.append(_texte((pos[k] + pos[k + 1]) / 2, haut + hl / 2 + 6,
+                                    MOINS if s == "-" else s, T + 2, gras=True))
+
+    morceaux = []
+    for ln in lignes:
+        def repere_en(i):
+            if i in ln["zeros"]:
+                return [f"0 en {xs[i][2]}"]
+            if i in ln["interdites"]:
+                return [f"double barre en {xs[i][2]}"]
+            return []
+        seq = repere_en(0)
+        for k in range(n - 1):
+            seq.append({"+": "+", "-": MOINS, "?": "?", "": "vide"}[ln["signes"][k]])
+            seq += repere_en(k + 1)
+        morceaux.append(f"{ln['nom']} : " + ", ".join(seq))
+    alt = f"Tableau de signes, {nom_x} de {xs[0][2]} à {xs[-1][2]} ; " + " ; ".join(morceaux)
+    return _svg(round(L), round(H), corps, alt), alt
 
 
 # ---------------------------------------------------------------------------
@@ -5162,6 +6590,8 @@ GENERATEURS = {
     "demi_droite": _demi_droite,
     "droite_graduee": _droite_graduee,
     "repere": _repere,
+    "tableau_variations": _tableau_variations,
+    "tableau_signes": _tableau_signes,
     "regle": _regle,
     "horloge": _horloge,
     "quadrillage": _quadrillage,
