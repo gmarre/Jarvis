@@ -25,8 +25,10 @@ const STYLE_ROND: Record<DonneesSeance['etapes'][number]['etat'], string> = {
 
 function phraseEtape(quoi: string, etat: DonneesSeance['etapes'][number]['etat']): string {
   if (etat === 'faite') return `${quoi} : fait.`
-  if (etat === 'prochaine') return `${quoi} : c’est la prochaine étape.`
-  return `${quoi} : ensuite.`
+  if (etat === 'prochaine') return `${quoi} : c’est maintenant.`
+  // Pas de « ensuite » a chaque ligne (retours du 25 novembre 2026, S2) : le
+  // numero du rond dit deja l'ordre.
+  return `${quoi}.`
 }
 
 /** « 5 étapes, 20 min environ ». */
@@ -83,9 +85,12 @@ export function BandeauSeance({
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className={cn('text-[14px] font-semibold', e.etat === 'faite' ? 'text-ink-muted' : 'text-ink')}>{e.quoi}</span>
-                  <span className="text-[14px] text-ink-subtle">
-                    {e.etat === 'faite' ? 'Fait' : e.etat === 'prochaine' ? 'Prochaine étape' : 'Ensuite'}
-                  </span>
+                  {/* Rien sous une etape a venir : le numero dit l'ordre (S2). */}
+                  {e.etat !== 'a_faire' && (
+                    <span className={cn('text-[14px]', e.etat === 'prochaine' ? 'font-semibold text-accent-700' : 'text-ink-subtle')}>
+                      {e.etat === 'faite' ? 'Fait' : 'C’est maintenant'}
+                    </span>
+                  )}
                 </span>
               </li>
             ))}

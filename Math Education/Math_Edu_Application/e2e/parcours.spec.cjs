@@ -189,8 +189,9 @@ test('professeur : agenda, creneaux et eleves', async ({ page }) => {
 })
 
 test('parent : inscription, puis espace parent', async ({ page }) => {
-  await page.goto('/connexion')
-  await page.getByRole('radio', { name: 'Parent' }).click()
+  // Un parent n'arrive que par l'invitation de l'email d'accord (25 novembre, A2).
+  await page.goto('/connexion?espace=parent')
+  await expect(page.getByRole('heading', { name: 'Créer mon espace parent' })).toBeVisible()
   await page.getByLabel('Prénom').fill('Claire')
   await page.getByLabel('Nom', { exact: true }).fill('Durand')
   await page.getByLabel('Email').fill('claire.parent@example.com')
@@ -249,7 +250,7 @@ test('eleve de CM1 neuf : aucun onglet ne deborde de l ecran', async ({ page }) 
   test.slow()
   // Releve par Gauthier sur son telephone (26 octobre 2026) : sur /parcours,
   // la carte de l'objectif depassait l'ecran et toute la page glissait a droite.
-  await page.goto('/connexion')
+  await page.goto('/connexion?inscription')
   await page.getByLabel('Prénom').fill('Jules')
   await page.getByLabel('Nom', { exact: true }).fill('Martin')
   await page.getByLabel('Email').fill('jules.cm1@example.com')
@@ -513,7 +514,7 @@ test('professeur : trouver des eleves et proposer un suivi', async ({ page }) =>
 test('eleve de terminale : specialite annoncee, test d entree, clavier de maths', async ({ page }) => {
   // Sprint L0b (lycee) : un eleve de terminale s'inscrit, lit ce que Racine
   // suit, passe le test d'entree, puis tape une racine avec le clavier de maths.
-  await page.goto('/connexion')
+  await page.goto('/connexion?inscription')
   await page.getByLabel('Prénom').fill('Inès')
   await page.getByLabel('Nom', { exact: true }).fill('Durand')
   await page.getByLabel('Email').fill('ines.tle@example.com')

@@ -1,3 +1,4 @@
+import { PastilleClasse } from '@/components/cartable/PastilleClasse'
 import { useCallback, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -234,8 +235,11 @@ function Exercices({ mindmap }: { mindmap: Mindmap }) {
             <>
               <span className="flex w-full items-start justify-between gap-2">
                 <span className="text-[14px] font-semibold leading-[18px] text-ink">{n.skill.label}</span>
-                {/* Le niveau sur 5 de la notion (P6), en ronds ; le texte accessible le dit en mots. */}
-                <NiveauMaitrise niveau={(session.progress[n.skill.id]?.niveau ?? 0) as Niveau} className="mt-1 shrink-0" />
+                {/* La classe de la notion (K2), puis son niveau sur 5 (P6) en ronds ; le texte accessible le dit en mots. */}
+                <span className="flex shrink-0 items-center gap-2">
+                  <PastilleClasse niveaux={[n.skill.school_level]} classe={session.profile.niveau_scolaire} />
+                  <NiveauMaitrise niveau={(session.progress[n.skill.id]?.niveau ?? 0) as Niveau} className="mt-1 shrink-0" />
+                </span>
               </span>
               {n.manquants.length > 0 && (
                 <span className="text-[14px] leading-[18px] text-ink-muted">{texteIlFautDabord(n.manquants)}</span>

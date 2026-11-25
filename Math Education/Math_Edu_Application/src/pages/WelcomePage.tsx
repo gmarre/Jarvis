@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router-dom'
 
 import { isProfileComplete } from '@/data'
+import { estInvitationParent } from '@/lib/invitationParent'
 import { ageFrom, needsParentalConsent as consentementRequis } from '@/lib/age'
 import { classeEnClair } from '@/lib/format'
 import { erreurDeParcours, PARCOURS_VIDE, parcoursPourLaClasse, type ParcoursLycee } from '@/lib/parcoursLycee'
@@ -161,10 +162,11 @@ function WelcomeForm({ profile, onEnvoi }: { profile: Profile; onEnvoi: (envoye:
                   value={role}
                   onChange={setRole}
                   className="mb-1.5"
+                  // « Parent » seulement sur invitation (retours du 25 novembre, A2).
                   options={[
                     { value: 'eleve', label: 'Élève' },
                     { value: 'prof', label: 'Professeur' },
-                    { value: 'parent', label: 'Parent' },
+                    ...(estInvitationParent() || role === 'parent' ? [{ value: 'parent' as const, label: 'Parent' }] : []),
                   ]}
                 />
                 <p className="mb-5 text-[14px] leading-relaxed text-ink-subtle">

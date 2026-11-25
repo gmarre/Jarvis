@@ -195,7 +195,7 @@ function Demande({
             Créez votre espace parent avec l’adresse qui a reçu ce message : vous y verrez sa progression, ses
             exercices et leurs corrigés.
           </p>
-          <ButtonLink to="/connexion" variant="secondary" className="mt-3">
+          <ButtonLink to="/connexion?espace=parent" variant="secondary" className="mt-3">
             Créer mon espace parent
           </ButtonLink>
         </div>

@@ -254,8 +254,7 @@ async function lea(page) {
 
 /** Inscription par email puis profil (meme chemin que les parcours e2e). */
 async function inscription(page, { prenom, email, role }) {
-  await page.goto('/connexion')
-  if (role === 'parent') await page.getByRole('radio', { name: 'Parent' }).click()
+  await page.goto(role === 'parent' ? '/connexion?espace=parent' : '/connexion?inscription')
   await page.getByLabel('Prénom').fill(prenom)
   await page.getByLabel('Nom', { exact: true }).fill('Martin')
   await page.getByLabel('Email').fill(email)
@@ -340,14 +339,14 @@ async function passerQuestion(page) {
 test.beforeAll(async ({ browser }) => {
   const page = await browser.newPage()
   await page.goto('/connexion', { timeout: 180_000 })
-  await page.getByRole('button', { name: 'Créer mon compte' }).waitFor({ timeout: 180_000 })
+  await page.getByRole('button', { name: 'Me connecter' }).waitFor({ timeout: 180_000 })
   await page.close()
 })
 
 test('public : connexion et inscription', async ({ page }, ti) => {
-  await ecran(page, ti, 'P01_inscription', 'Accueil public : créer un compte (/connexion)', () => page.goto('/connexion'))
-  await ecran(page, ti, 'P02_connexion', 'Se connecter (/connexion)', () =>
-    page.getByRole('button', { name: 'Se connecter', exact: true }).click(),
+  await ecran(page, ti, 'P01_connexion', 'Accueil public : se connecter (/connexion)', () => page.goto('/connexion'))
+  await ecran(page, ti, 'P02_inscription', 'Créer un compte (/connexion)', () =>
+    page.getByRole('button', { name: 'Créer un compte', exact: true }).click(),
   )
   await ecran(page, ti, 'P03_rapport_jeton', 'Rapport du dimanche ouvert par lien (/rapport/:jeton)', () =>
     page.goto('/rapport/jeton-de-planche'),

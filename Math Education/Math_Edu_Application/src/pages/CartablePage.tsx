@@ -9,6 +9,7 @@ import {
   chapitresDuDomaine,
   domainesDuCartable,
   etatDesDefis,
+  classesDuChapitre,
   etatDuGrand,
   exercicesDeLaNotion,
   etatDeLaNotion,
@@ -31,6 +32,7 @@ import { AppShell, PageBody } from '@/components/layout/AppShell'
 import { ContenuDuChapitre, OngletsDuChapitre } from '@/components/cartable/Chapitre'
 import { ButtonLink } from '@/components/ui/Button'
 import { Level } from '@/components/ui/Misc'
+import { PastilleClasse } from '@/components/cartable/PastilleClasse'
 import { IconChevronLeft, IconChevronRight, IconSearch } from '@/components/ui/icons'
 import { useAuthenticatedSession } from '@/state/session'
 import { useEcranLarge, useLargeur } from '@/state/useEcran'
@@ -223,9 +225,12 @@ function CarteChapitre({
     >
       <span className="flex w-full items-start justify-between gap-2">
         <span className="text-[14px] font-semibold leading-[19px]">{titre}</span>
-        {controle && (
-          <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[14px] font-bold text-on-accent">contrôle</span>
-        )}
+        <span className="flex shrink-0 items-center gap-1.5">
+          {controle && (
+            <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[14px] font-bold text-on-accent">contrôle</span>
+          )}
+          <PastilleClasse niveaux={classesDuChapitre(mindmap)} classe={session.profile.niveau_scolaire} />
+        </span>
       </span>
       {avecContenu && <span className="text-[14px] text-ink-subtle">{texteDuContenu(r)}</span>}
       <span className="flex w-full items-center gap-2">

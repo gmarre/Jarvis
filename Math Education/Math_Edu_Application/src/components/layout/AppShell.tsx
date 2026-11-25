@@ -2,6 +2,7 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import type { ComponentType, ReactNode, SVGProps } from 'react'
 
 import { cn } from '@/lib/cn'
+import { avecHistorique } from '@/lib/historique'
 import { MOTS } from '@/lib/mots'
 import { palierDe, type Palier } from '@/lib/palier'
 import type { UserRole } from '@/types/domain'
@@ -263,11 +264,10 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
  */
 export function BoutonRetour({ secours, className }: { secours: string; className?: string }) {
   const navigate = useNavigate()
-  const avecHistorique = typeof window !== 'undefined' && (window.history.state?.idx ?? 0) > 0
   return (
     <button
       type="button"
-      onClick={() => (avecHistorique ? navigate(-1) : navigate(secours))}
+      onClick={() => (avecHistorique() ? navigate(-1) : navigate(secours))}
       className={cn(
         '-ml-2 mb-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] px-2 text-[14px] font-semibold text-ink-muted hover:bg-muted hover:text-ink',
         className,

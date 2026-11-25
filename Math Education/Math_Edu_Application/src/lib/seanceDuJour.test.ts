@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { getMindmap, getSkill } from '@/content'
-import { entreeDe, etapesDe, maSeance, motCourt } from './seanceDuJour'
+import { entreeDe, etapesDe, maSeance, motCourt, quoiDuRappel } from './seanceDuJour'
 import type { SeanceEnCours } from './seanceEnCours'
 import type { Session } from '@/data/repository'
 import type { DailyPlan } from '@/state/usePlan'
@@ -21,6 +21,14 @@ describe('ma seance d aujourd hui (R6)', () => {
     expect(motCourt('Exercices : Fractions égales')).toBe('Exercices')
     expect(motCourt('Le grand problème')).toBe('Problème')
     expect(motCourt('Cherche d’abord')).toBe('Cherche')
+    expect(motCourt('Rappel : Fractions égales')).toBe('Rappel')
+  })
+
+  it('un rappel dit sa notion (retours du 25 novembre, S1)', () => {
+    const skill = getSkill('A001') as Skill
+    expect(quoiDuRappel({ kind: 'controle', skill })).toBe(`Rappel : ${skill.label}`)
+    const carte = getMindmap('MM-C-05')
+    if (carte) expect(quoiDuRappel({ kind: 'carte', skill, mindmap: carte })).toBe(`Rappel : ${carte.title}`)
   })
 
   it('sans seance lancee : la liste que Go lancerait, rien de coche', () => {

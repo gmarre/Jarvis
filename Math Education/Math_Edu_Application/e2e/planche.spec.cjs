@@ -116,7 +116,7 @@ test('E10 devoir du professeur', async ({ page }) => {
 })
 
 test('E0 et E6 : CM1 neuf, avant puis après le test', async ({ page }) => {
-  await page.goto('/connexion')
+  await page.goto('/connexion?inscription')
   await page.getByLabel('Prénom').fill('Jules')
   await page.getByLabel('Nom', { exact: true }).fill('Martin')
   await page.getByLabel('Email').fill('jules.planche@example.com')

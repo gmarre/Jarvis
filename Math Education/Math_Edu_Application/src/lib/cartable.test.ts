@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { flashcards, getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSkill, getSuper, mindmaps, skills, superExercises } from '@/content'
 import {
   chapitreDeSaClasse,
+  classesDuChapitre,
+  placeDeLaClasse,
   chapitresDuControle,
   chapitresDuDomaine,
   domainesDuCartable,
@@ -236,5 +238,21 @@ describe('recherche des grands problemes', () => {
     const avec = construireIndex({ skills, mindmaps, flashcards, superExercises })
     expect(rechercher('mémo des inverses', avec).grands[0].objet.id).toBe('SX-C018-01')
     expect(rechercher('inverse', construireIndex({ skills, mindmaps, flashcards })).grands).toEqual([])
+  })
+})
+
+describe('classe d un chapitre, d un coup d oeil (retours du 25 novembre, K2)', () => {
+  it('classes triees, sans doublon', () => {
+    for (const m of mindmaps) {
+      const c = classesDuChapitre(m)
+      expect(c.length).toBeGreaterThan(0)
+      expect(new Set(c).size).toBe(c.length)
+    }
+  })
+  it('place par rapport a la classe de l eleve', () => {
+    expect(placeDeLaClasse('5e', '4e')).toBe('avant')
+    expect(placeDeLaClasse('4e', '4e')).toBe('sienne')
+    expect(placeDeLaClasse('3e', '4e')).toBe('apres')
+    expect(placeDeLaClasse('3e', null)).toBe('sienne')
   })
 })

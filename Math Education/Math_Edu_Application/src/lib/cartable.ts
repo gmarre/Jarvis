@@ -50,6 +50,24 @@ export function titreSansClasse(titre: string): string {
   return titre.replace(/\s*\([^()]*\)\s*$/, '').trim()
 }
 
+/**
+ * Les classes d'un chapitre, de la plus petite a la plus grande, pour la
+ * pastille du Cartable. Retours du 25 novembre 2026 (K2) : Gauthier veut voir
+ * d'un coup d'oeil a quel niveau appartient chaque notion. Le titre reste sans
+ * parentheses (ci-dessus) ; la classe vit dans une pastille neutre, la meme
+ * pour une classe passee et pour la sienne, sans jugement.
+ */
+export function classesDuChapitre(mindmap: Mindmap): SchoolLevel[] {
+  return [...new Set(mindmap.school_levels)].sort((a, b) => levelRank(a) - levelRank(b))
+}
+
+/** Ou se place une classe par rapport a celle de l'eleve (sans classe : la sienne). */
+export function placeDeLaClasse(niveau: SchoolLevel, classe: SchoolLevel | null): 'avant' | 'sienne' | 'apres' {
+  if (!classe) return 'sienne'
+  const d = levelRank(niveau) - levelRank(classe)
+  return d < 0 ? 'avant' : d === 0 ? 'sienne' : 'apres'
+}
+
 /** Premiere classe que couvre un chapitre. */
 export function premiereClasse(mindmap: Mindmap): number {
   return Math.min(...mindmap.school_levels.map(levelRank))

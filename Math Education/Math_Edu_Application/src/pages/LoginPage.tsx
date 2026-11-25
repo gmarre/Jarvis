@@ -1,6 +1,6 @@
 import { Capacitor } from '@capacitor/core'
 import { useState, type FormEvent } from 'react'
-import { Navigate, useLocation } from 'react-router-dom'
+import { Navigate, useLocation, useSearchParams } from 'react-router-dom'
 
 import { Button } from '@/components/ui/Button'
 import { Field, Segmented, TextInput } from '@/components/ui/Field'
@@ -10,6 +10,7 @@ import { LONGUEUR_MIN_MOT_DE_PASSE, verifierMotDePasse } from '@/lib/authErreurs
 import { Wordmark } from '@/components/layout/AppShell'
 import { GoogleMark } from '@/components/ui/icons'
 import { MOTS } from '@/lib/mots'
+import { marquerInvitationParent } from '@/lib/invitationParent'
 import { useSession } from '@/state/session'
 import type { UserRole } from '@/types/domain'
 
@@ -25,6 +26,12 @@ import type { UserRole } from '@/types/domain'
 // simplement sur /bienvenue, ou il ne peut plus etre contourne.
 
 type Mode = 'inscription' | 'connexion'
+
+// Retours du 25 novembre 2026 (A1, A2) : la page s'ouvre sur « Se connecter »,
+// et l'on ne cree plus un compte parent de soi-meme. Un parent arrive par le
+// lien de l'email d'accord (/connexion?espace=parent) : c'est l'inscription
+// d'un eleve qui fait naitre le compte de son parent. « ?inscription » ouvre
+// directement la creation d'un compte eleve ou professeur.
 
 interface FormState {
   role: UserRole
@@ -52,8 +59,10 @@ export default function LoginPage() {
   const { status, signUp, signInWithGoogle, signInWithPassword, resendConfirmation, isDemo } =
     useSession()
   const location = useLocation()
-  const [mode, setMode] = useState<Mode>('inscription')
-  const [form, setForm] = useState<FormState>(INITIAL)
+  const [params] = useSearchParams()
+  const espaceParent = params.get('espace') === 'parent'
+  const [mode, setMode] = useState<Mode>(espaceParent || params.has('inscription') ? 'inscription' : 'connexion')
+  const [form, setForm] = useState<FormState>(espaceParent ? { ...INITIAL, role: 'parent' } : INITIAL)
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
   /** Erreur renvoyee par le serveur (mot de passe faux, email deja pris...). */
   const [authError, setAuthError] = useState<string | null>(null)
@@ -114,6 +123,8 @@ export default function LoginPage() {
     }
 
     if (!validate()) return
+    // Retenu pour /bienvenue : seul un parent invite y voit le choix « Parent ».
+    if (espaceParent) marquerInvitationParent()
 
     void tenter(async () => {
       const issue = await signUp({
@@ -178,7 +189,7 @@ export default function LoginPage() {
         <div className="w-full max-w-[400px]">
 
           <h1 className="font-display text-[26px] font-medium leading-tight tracking-[-0.015em] text-ink sm:text-[30px]">
-            {mode === 'inscription' ? 'Créer un compte' : 'Se connecter'}
+            {mode === 'inscription' ? (espaceParent ? 'Créer mon espace parent' : 'Créer un compte') : 'Se connecter'}
           </h1>
           <p className="mb-6 mt-2 text-[14px] leading-relaxed text-ink-subtle">
             {mode === 'inscription' ? 'Déjà inscrit ? ' : 'Pas encore de compte ? '}
@@ -212,7 +223,10 @@ export default function LoginPage() {
                 size="lg"
                 fullWidth
                 disabled={pending}
-                onClick={() => void tenter(signInWithGoogle)}
+                onClick={() => {
+                if (espaceParent && mode === 'inscription') marquerInvitationParent()
+                void tenter(signInWithGoogle)
+              }}
                 className="mb-5"
               >
                 <GoogleMark size={17} />
@@ -264,20 +278,28 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} noValidate>
             {mode === 'inscription' && (
               <>
-                <p className="mb-2.5 text-[14px] font-semibold uppercase leading-none tracking-[0.06em] text-ink-faint">
-                  Je suis
-                </p>
-                <Segmented<UserRole>
-                  ariaLabel="Je suis"
-                  value={form.role}
-                  onChange={(role) => set('role', role)}
-                  className="mb-5"
-                  options={[
-                    { value: 'eleve', label: 'Élève' },
-                    { value: 'prof', label: 'Professeur' },
-                    { value: 'parent', label: 'Parent' },
-                  ]}
-                />
+                {espaceParent ? (
+                  <p className="mb-5 text-[14px] leading-relaxed text-ink-subtle">
+                    Utilisez l’adresse qui a reçu l’email de Racine : votre enfant y sera rattaché
+                    automatiquement.
+                  </p>
+                ) : (
+                  <>
+                    <p className="mb-2.5 text-[14px] font-semibold uppercase leading-none tracking-[0.06em] text-ink-faint">
+                      Je suis
+                    </p>
+                    <Segmented<UserRole>
+                      ariaLabel="Je suis"
+                      value={form.role}
+                      onChange={(role) => set('role', role)}
+                      className="mb-5"
+                      options={[
+                        { value: 'eleve', label: 'Élève' },
+                        { value: 'prof', label: 'Professeur' },
+                      ]}
+                    />
+                  </>
+                )}
 
                 <div className="grid gap-3">
                   <Field label="Prénom" htmlFor="prenom" error={errors.prenom}>

@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 
 import { getDomain, getFlashcardsForSkill, getMindmap, getSkill } from '@/content'
 import { cn } from '@/lib/cn'
+import { avecHistorique } from '@/lib/historique'
 import { REVIEW_INTERVALS_DAYS, reviewLabel, statusOf } from '@/lib/dag'
 import { relativeDays } from '@/lib/format'
 import { cartesAVerifier, leconEnCartes } from '@/lib/leconEnCartes'
@@ -113,7 +114,8 @@ export default function MindmapPage() {
         <div className="flex items-center gap-2 px-2 py-1.5 sm:px-4">
           <button
             type="button"
-            onClick={() => navigate(-1)}
+            // Sans historique (lien ouvert seul), le Cartable plutot que de quitter l'application.
+            onClick={() => (avecHistorique() ? navigate(-1) : navigate('/cartable', { replace: true }))}
             aria-label="Fermer la leçon"
             className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] text-ink-muted transition hover:bg-muted"
           >

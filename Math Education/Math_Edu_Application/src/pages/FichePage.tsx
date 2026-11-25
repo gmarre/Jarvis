@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import type { IPureNode } from 'markmap-common'
 
 import { getFlashcardsForSkill, getMindmap, getSkill } from '@/content'
 import { cn } from '@/lib/cn'
+import { avecHistorique } from '@/lib/historique'
 import { impressionPossible, imprimer } from '@/lib/impression'
 import { parseMindmap } from '@/lib/mindmapTree'
 import { Button } from '@/components/ui/Button'
@@ -21,6 +22,7 @@ const DATE = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', y
 
 export default function FichePage() {
   const { mindmapId = '' } = useParams()
+  const navigate = useNavigate()
   const carte = getMindmap(mindmapId)
   const arbre = useMemo(() => (carte ? parseMindmap(carte.markdown, carte.title) : null), [carte])
   const [erreur, setErreur] = useState<string | null>(null)
@@ -43,13 +45,18 @@ export default function FichePage() {
     // Toujours en clair, quelle que soit l'ambiance : la fiche est faite pour le papier.
     <div data-theme="clair" className="min-h-full bg-canvas text-ink print:bg-white">
       <div className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-divider bg-surface px-4 py-3 print:hidden sm:px-6">
-        <Link
-          to={`/cartes/${carte.id}`}
+        {/* Retour en arriere, pas un lien vers la lecon : le lien empilait
+            fiche, lecon, fiche, lecon... et la fleche de la lecon ramenait a la
+            fiche sans fin, sans jamais revenir au Cartable (retours du
+            25 novembre 2026, K1). Sans historique (lien ouvert seul) : la lecon. */}
+        <button
+          type="button"
+          onClick={() => (avecHistorique() ? navigate(-1) : navigate(`/cartes/${carte.id}`, { replace: true }))}
           className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] px-2 text-[14px] font-semibold text-ink-muted hover:bg-muted"
         >
           <IconArrowLeft size={16} />
-          Retour à la carte
-        </Link>
+          Retour
+        </button>
         <div className="flex-1" />
         {impressionPossible() && <Button onClick={() => void lancer()}>Imprimer ou enregistrer en PDF</Button>}
         {erreur && (

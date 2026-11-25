@@ -68,7 +68,7 @@ export default function ChercheDAbordPage() {
         )}
       </main>
 
-      {/* Seance Go : « Ensuite : La leçon ». */}
+      {/* Seance Go : « À suivre : La leçon ». */}
       <BarreSeance ici={ici} />
     </div>
   )

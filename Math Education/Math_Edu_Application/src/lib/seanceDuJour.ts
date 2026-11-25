@@ -11,7 +11,7 @@
 
 import { getDomain, getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSuperForSkill, levelRank } from '@/content'
 import { chercheDAbordDe } from './leconEnCartes'
-import { adresseEtapeControle, adresseRappel, REPONSES_D_UN_JEU } from './prochainPas'
+import { adresseEtapeControle, adresseRappel, REPONSES_D_UN_JEU, type RappelDuJour } from './prochainPas'
 import { jourDuControle } from './revision'
 import type { EntreeSeanceGo } from './seanceGo'
 import type { EtapeSeance, SeanceEnCours } from './seanceEnCours'
@@ -19,6 +19,12 @@ import type { Session } from '@/data/repository'
 import type { DailyPlan } from '@/state/usePlan'
 
 const minuscule = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
+
+/** « Rappel : Fractions égales » ; une carte mentale donne son titre. */
+export function quoiDuRappel(r: RappelDuJour): string {
+  const notion = r.kind === 'carte' && r.mindmap ? r.mindmap.title : r.skill.label
+  return `Rappel : ${notion}`
+}
 
 /**
  * Les etapes concretes de la seance, dans l'ordre annonce : rappels, « Cherche
@@ -34,7 +40,9 @@ export function etapesDe(plan: DailyPlan, e: EntreeSeanceGo): EtapeSeance[] {
     }))
   }
   const p = plan.priority
-  const etapes: EtapeSeance[] = plan.pas.rappels.map((r) => ({ quoi: 'Un rappel', adresse: adresseRappel(r) }))
+  // Le rappel dit sa notion (retours du 25 novembre 2026, S1) : « Un rappel »
+  // seul ne disait pas, d'un coup d'oeil, ce qu'on allait revoir.
+  const etapes: EtapeSeance[] = plan.pas.rappels.map((r) => ({ quoi: quoiDuRappel(r), adresse: adresseRappel(r) }))
   // Une adresse a part : sur /cartes/:id, marquerFaite confondrait les deux etapes.
   // La competence voyage dans l'adresse : la page sert le probleme de sa partie.
   // Les etapes se comparent sans le « ?… » (chemin), le compte reste juste.
@@ -116,7 +124,7 @@ export type EtatEtapeSeance = 'faite' | 'prochaine' | 'a_faire'
 export interface EtapeAffichee {
   /** « Rappel », « Cherche », « Leçon », « Défis », « Exercices » : sous le rond, au telephone. */
   court: string
-  /** « Un rappel », « Cartes défi : Fractions égales » : la ligne complete. */
+  /** « Rappel : Fractions égales », « Cartes défi : Fractions égales » : la ligne complete. */
   quoi: string
   adresse: string
   etat: EtatEtapeSeance
@@ -132,7 +140,7 @@ export interface MaSeance {
 
 /** Le mot sous le rond : le debut de l'etape, sans article. */
 export function motCourt(quoi: string): string {
-  if (/^Un rappel/.test(quoi)) return 'Rappel'
+  if (/^(Un rappel|Rappel)/.test(quoi)) return 'Rappel'
   if (/^Cherche/.test(quoi)) return 'Cherche'
   if (/^La leçon/.test(quoi)) return 'Leçon'
   if (/cartes défi/i.test(quoi)) return 'Défis'

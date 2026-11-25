@@ -51,7 +51,7 @@ test('eleve : « Cherche d’abord » ouvert directement, la réponse au toucher
   await page.getByRole('button', { name: 'Voir la réponse' }).click()
   await expect(page.getByText(/6 septièmes/)).toBeVisible()
   // Hors seance, pas de barre de seance : la page mene elle-meme a la lecon.
-  await expect(page.getByText(/^Ensuite :/)).toHaveCount(0)
+  await expect(page.getByText(/^À suivre :/)).toHaveCount(0)
   await page.getByRole('link', { name: 'Lire la leçon' }).click()
   await expect(page).toHaveURL(/\/cartes\/MM-C-04$/)
 })
@@ -76,7 +76,7 @@ test('eleve : dans la séance Go, « Cherche d’abord » enchaîne vers la leç
     window.sessionStorage.setItem('racine.seance.v1', JSON.stringify({ jour, etapes, faites: 0 }))
   })
   await page.goto('/cartes/MM-C-04/cherche')
-  await expect(page.getByText('Ensuite : La leçon')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByText('À suivre : La leçon')).toBeVisible({ timeout: 30_000 })
   await expect(page.getByRole('link', { name: 'Lire la leçon' })).toHaveCount(0)
   // Rien n'est corrige : la page compte comme faite des qu'elle est ouverte.
   const faites = await page.evaluate(() => JSON.parse(window.sessionStorage.getItem('racine.seance.v1')).faites)
