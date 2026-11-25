@@ -68,6 +68,71 @@
     "programme_ref": "Cycle 3, CM2, Les probabilités : « Identifier toutes les issues réalisant un évènement dans une expérience aléatoire simple »"
   },
   {
+    "id": "EX-L010-D-03",
+    "skill_id": "L010",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On tire une perle au hasard dans un sac de 5 perles bleues, 4 roses et 3 vertes.\n\nQuel tirage a le plus de chances ?",
+    "image": null,
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Chaque perle a la même chance d'être tirée, et les deux tirages se font dans le même sac : on compare le nombre de perles qui conviennent.",
+      "« Une perle bleue » : 5 perles conviennent.",
+      "« Une perle rose ou verte » : $4 + 3 = 7$ perles conviennent.",
+      "7 chances contre 5, sur le même total : **une perle rose ou verte** a le plus de chances."
+    ],
+    "hint": "Pour chaque tirage, compte les perles qui conviennent.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans une situation d'équiprobabilité, lors d'une expérience aléatoire simple, exprimer la probabilité d'un évènement sous la forme « a chances sur b » »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Une perle bleue",
+        "misconception": "L'élève choisit la couleur la plus nombreuse. Mais « rose ou verte » est réalisé par $4 + 3 = 7$ perles, plus que les 5 perles bleues."
+      },
+      {
+        "key": "b",
+        "text": "Autant l'un que l'autre",
+        "misconception": "L'élève pense qu'une perle reste une perle. Chaque perle a la même chance, mais « rose ou verte » est réalisé par 7 perles, et « bleue » par 5."
+      },
+      {
+        "key": "c",
+        "text": "Une perle rose ou verte"
+      }
+    ]
+  },
+  {
+    "id": "EX-L010-D-04",
+    "skill_id": "L010",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Une boîte contient 1 jeton jaune et 1 jeton violet.\n\nCombien de jetons blancs ajouter pour avoir 1 chance sur 8 de tirer le jaune ?",
+    "image": null,
+    "answer": {
+      "value": 6,
+      "accepted": [
+        "6",
+        "6 jetons",
+        "6 jeton",
+        "6 jetons blancs",
+        "six"
+      ]
+    },
+    "solution_steps": [
+      "Dans « 1 chance sur 8 », 1 compte le jeton jaune et 8 compte **tous** les jetons de la boîte.",
+      "La boîte a déjà $1 + 1 = 2$ jetons. Pour aller de 2 à 8 jetons, il en manque 6 : $2 + 6 = 8$.",
+      "On ajoute **6 jetons blancs**. Vérification : 1 jaune, 1 violet et 6 blancs font 8 jetons, dont 1 jaune : 1 chance sur 8.",
+      "Piège : 8 n'est pas le nombre de jetons blancs à ajouter, c'est le nombre de jetons en tout ; et le jeton violet compte aussi."
+    ],
+    "hint": "Combien de jetons la boîte contient-elle déjà ? Combien en faut-il en tout ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans une situation d'équiprobabilité, lors d'une expérience aléatoire simple, exprimer la probabilité d'un évènement sous la forme « a chances sur b » »"
+  },
+  {
     "id": "EX-L010-E-01",
     "skill_id": "L010",
     "level": "entrainement",
@@ -137,6 +202,80 @@
     "programme_ref": "Cycle 3, CM2, Les probabilités : « Comparer des probabilités dans des cas simples »"
   },
   {
+    "id": "EX-L010-E-03",
+    "skill_id": "L010",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Un sac contient 4 billes jaunes et 5 vertes. Clémence dit : « En tirant au hasard, j'ai 4 chances sur 4 d'avoir une jaune. »\n\nQuelle erreur a-t-elle faite ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle a compté seulement les billes jaunes pour le total."
+      },
+      {
+        "key": "b",
+        "text": "Elle a compté les billes vertes au lieu des jaunes.",
+        "misconception": "Clémence a bien compté les 4 billes jaunes : c'est le second nombre qui est faux."
+      },
+      {
+        "key": "c",
+        "text": "Elle aurait dû dire 5 chances sur 9.",
+        "misconception": "5 compte les billes vertes : l'élève compte les issues qui ne conviennent pas."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Les 9 billes ont toutes la même chance d'être tirées : il y a $4 + 5 = 9$ issues.",
+      "Les issues qui conviennent sont les 4 billes jaunes : il y a 4 chances sur 9.",
+      "« 4 chances sur 4 » voudrait dire qu'on tire une jaune à coup sûr, alors que le sac contient aussi des vertes.",
+      "Son erreur : **elle a compté seulement les billes jaunes pour le total**."
+    ],
+    "hint": "Combien de billes peut-on tirer en tout ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans une situation d'équiprobabilité, lors d'une expérience aléatoire simple, exprimer la probabilité d'un évènement sous la forme « a chances sur b » »"
+  },
+  {
+    "id": "EX-L010-E-04",
+    "skill_id": "L010",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On tire au hasard une bille dans un sac.\n\nQuel sac donne 2 chances sur 6 de tirer une bille rouge ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "2 billes rouges et 6 billes bleues",
+        "misconception": "Ce sac a 8 billes : 2 chances sur 8. L'élève prend pour 6 les billes qui ne conviennent pas, au lieu de toutes les billes."
+      },
+      {
+        "key": "b",
+        "text": "2 billes rouges et 4 billes bleues"
+      },
+      {
+        "key": "c",
+        "text": "6 billes rouges et 2 billes bleues",
+        "misconception": "Ce sac donne 6 chances sur 8 : l'élève a échangé les rôles des deux nombres."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Dans « 2 chances sur 6 », 6 est le nombre total de billes et 2 le nombre de billes rouges.",
+      "Sac de 2 rouges et 6 bleues : 8 billes en tout, 2 chances sur 8.",
+      "Sac de 6 rouges et 2 bleues : 8 billes en tout, 6 chances sur 8.",
+      "Sac de 2 rouges et 4 bleues : $2 + 4 = 6$ billes, dont 2 rouges : **2 chances sur 6**."
+    ],
+    "hint": "Dans chaque sac, compte toutes les billes, puis les rouges.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans une situation d'équiprobabilité, lors d'une expérience aléatoire simple, exprimer la probabilité d'un évènement sous la forme « a chances sur b » »"
+  },
+  {
     "id": "EX-L010-M-01",
     "skill_id": "L010",
     "level": "maitrise",
@@ -199,5 +338,89 @@
     "estimated_duration_s": 80,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, Les probabilités : « Comparer des probabilités dans des cas simples »"
+  },
+  {
+    "id": "EX-L010-M-03",
+    "skill_id": "L010",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "À la récré, Mahaut tire au hasard une carte parmi 22, numérotées de 1 à 22. Jeu 1 : un multiple de 4 gagne. Jeu 2 : un nombre plus grand que 16 gagne.\n\nQuel jeu donne le plus de chances ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le jeu 1",
+        "misconception": "L'élève pense que la table de 4 donne beaucoup de nombres ; sur les cartes, seuls 4, 8, 12, 16 et 20 conviennent : 5 chances sur 22, contre 6."
+      },
+      {
+        "key": "b",
+        "text": "Les deux jeux donnent autant de chances.",
+        "misconception": "L'élève récite la table de 4 jusqu'à 24 (4, 8, 12, 16, 20 et 24) : 24 n'est sur aucune carte."
+      },
+      {
+        "key": "c",
+        "text": "On ne peut pas savoir avant de tirer la carte.",
+        "misconception": "On ne peut pas prévoir la carte tirée, mais on peut comparer les chances : 5 sur 22 contre 6 sur 22."
+      },
+      {
+        "key": "d",
+        "text": "Le jeu 2"
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Les 22 cartes ont toutes la même chance : 22 issues pour les deux jeux.",
+      "Jeu 1 : les multiples de 4 sur les cartes sont 4, 8, 12, 16 et 20, soit 5 chances sur 22 ; 24 n'est sur aucune carte.",
+      "Jeu 2 : les nombres plus grands que 16 sont 17, 18, 19, 20, 21 et 22, soit 6 chances sur 22.",
+      "Sur le même total, 6 chances, c'est plus que 5 : **le jeu 2** donne le plus de chances."
+    ],
+    "hint": "Pour chaque jeu, écris les cartes gagnantes, puis compare.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans une situation d'équiprobabilité, lors d'une expérience aléatoire simple, exprimer la probabilité d'un évènement sous la forme « a chances sur b » »"
+  },
+  {
+    "id": "EX-L010-M-04",
+    "skill_id": "L010",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Nolwenn tire au hasard un jeton parmi 12, numérotés de 21 à 32 : « J'ai 7 chances sur 12 d'avoir un nombre plus grand que 26. »\n\nA-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Les 12 jetons ont tous la même chance d'être tirés : 12 issues.",
+      "Les nombres plus grands que 26 sur les jetons sont 27, 28, 29, 30, 31 et 32 : 6 issues.",
+      "Nolwenn a compté aussi le jeton 26, qui n'est pas plus grand que 26.",
+      "Elle a tort : il y a **6 chances sur 12**, pas 7. La bonne réponse est la d."
+    ],
+    "hint": "Écris les jetons qui portent un nombre plus grand que 26.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans une situation d'équiprobabilité, lors d'une expérience aléatoire simple, exprimer la probabilité d'un évènement sous la forme « a chances sur b » »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Oui : de 26 à 32, il y a 7 jetons.",
+        "misconception": "L'élève compte le jeton 26. Mais 26 n'est pas plus grand que 26 : seuls 27, 28, 29, 30, 31 et 32 conviennent."
+      },
+      {
+        "key": "b",
+        "text": "Non : elle aurait dû compter les jetons plus petits que 26.",
+        "misconception": "L'élève compte les issues qui ne conviennent pas : les jetons plus petits que 26 ne font pas gagner."
+      },
+      {
+        "key": "c",
+        "text": "Non : elle aurait dû dire 7 chances sur 32.",
+        "misconception": "L'élève prend pour total le plus grand numéro ; le total est le nombre de jetons, 12."
+      },
+      {
+        "key": "d",
+        "text": "Non : il y a 6 chances sur 12."
+      }
+    ]
   }
 ]

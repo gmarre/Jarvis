@@ -72,6 +72,75 @@
     "methode": "image"
   },
   {
+    "id": "EX-F071-D-03",
+    "skill_id": "F071",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Voici les étapes 1, 2 et 3 d'un motif de carreaux.\n\nQuel calcul donne le nombre de carreaux à l'étape 60 ?",
+    "image": "figures/EX-F071-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$7 \\times 60$",
+        "misconception": "L'élève croit le motif proportionnel : l'étape 60 n'a pas 60 fois les carreaux de l'étape 1, car le socle ne se multiplie pas."
+      },
+      {
+        "key": "b",
+        "text": "$3 \\times 60$",
+        "misconception": "L'élève compte les rangées de 3 carreaux et oublie le socle de 4 carreaux."
+      },
+      {
+        "key": "c",
+        "text": "$3 \\times 60 + 4$"
+      },
+      {
+        "key": "d",
+        "text": "$3 \\times 60 + 7$",
+        "misconception": "L'élève ajoute les 7 carreaux de l'étape 1 au lieu des 4 du socle : la première rangée de 3 est comptée deux fois."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On compte : 7, 10 et 13 carreaux.",
+      "Le socle de 4 carreaux ne change pas. Au-dessus, il y a autant de rangées de 3 carreaux que le numéro de l'étape.",
+      "À l'étape 60 : 60 rangées de 3 carreaux, $3 \\times 60$, plus les 4 carreaux du socle.",
+      "Le bon calcul est **$3 \\times 60 + 4$**, soit 184 carreaux."
+    ],
+    "hint": "Qu'est-ce qui ne change pas d'une étape à l'autre ? Qu'est-ce qui s'ajoute ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Algèbre : « Trouver le nombre d'éléments pour une étape donnée dans une suite de motifs évolutive »"
+  },
+  {
+    "id": "EX-F071-D-04",
+    "skill_id": "F071",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Voici les étapes 1, 2 et 3 d'un motif de carreaux.\n\nCombien de carreaux faut-il ajouter au motif de l'étape 11 pour obtenir celui de l'étape 19 ?",
+    "image": "figures/EX-F071-D-04",
+    "answer": {
+      "value": 48,
+      "accepted": [
+        "48",
+        "48 carreaux",
+        "48 carreau",
+        "quarante-huit"
+      ]
+    },
+    "solution_steps": [
+      "On compte : 7, 13 et 19 carreaux. D'une étape à la suivante, on ajoute 6 carreaux : une rangée de 2 carreaux, trois fois.",
+      "Le pied de 1 carreau ne change pas : il ne compte pas dans ce qu'on ajoute.",
+      "De l'étape 11 à l'étape 19, il y a $19 - 11 = 8$ étapes de plus.",
+      "On ajoute $6 \\times 8 = 48$ carreaux : **48 carreaux**."
+    ],
+    "hint": "Combien de carreaux s'ajoutent à chaque étape ? Combien d'étapes y a-t-il entre les deux ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Algèbre : « Trouver le nombre d'éléments pour une étape donnée dans une suite de motifs évolutive »"
+  },
+  {
     "id": "EX-F071-E-01",
     "skill_id": "F071",
     "level": "entrainement",
@@ -118,6 +187,80 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, Algèbre : « Trouver le nombre d'éléments pour une étape donnée dans une suite de motifs évolutive »",
     "methode": "image"
+  },
+  {
+    "id": "EX-F071-E-03",
+    "skill_id": "F071",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Voici les étapes 1, 2 et 3 d'une arche de carreaux.\n\nJasmine dit : « À l'étape 40, il y aura 360 carreaux, car l'étape 1 en a 9. »\n\nQuelle erreur a-t-elle faite ?",
+    "image": "figures/EX-F071-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle a multiplié par 40 tout le motif de l'étape 1."
+      },
+      {
+        "key": "b",
+        "text": "Elle a mal compté les carreaux de l'étape 1.",
+        "misconception": "L'étape 1 a bien 9 carreaux : 4 qui s'ajoutent à chaque étape et 5 qui ne changent pas."
+      },
+      {
+        "key": "c",
+        "text": "Elle aurait dû ajouter 9 carreaux à chaque étape.",
+        "misconception": "D'une étape à la suivante, on ajoute 4 carreaux, pas 9."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On compte : 9, 13 et 17 carreaux. À chaque étape, on ajoute 4 carreaux, 2 sur chaque pilier.",
+      "Le linteau de 3 carreaux et les 2 pieds ne changent pas : 5 carreaux fixes. Il y a 4 carreaux par numéro d'étape.",
+      "À l'étape 40 : $4 \\times 40 + 5 = 165$ carreaux, pas 360.",
+      "Jasmine **a multiplié par 40 tout le motif de l'étape 1**, carreaux fixes compris : seuls les carreaux qui s'ajoutent se multiplient."
+    ],
+    "hint": "Quels carreaux de l'arche ne changent pas d'une étape à l'autre ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Algèbre : « Trouver le nombre d'éléments pour une étape donnée dans une suite de motifs évolutive »"
+  },
+  {
+    "id": "EX-F071-E-04",
+    "skill_id": "F071",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Voici les étapes 1, 2 et 3 d'un motif de carreaux. Esther a 125 carreaux.\n\nPeut-elle construire le motif de l'étape 40 ?",
+    "image": "figures/EX-F071-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Oui, et il lui en restera.",
+        "misconception": "L'élève compte les colonnes de 3 carreaux, $3 \\times 40 = 120$, et oublie les 5 carreaux du mât."
+      },
+      {
+        "key": "b",
+        "text": "Oui, tout juste."
+      },
+      {
+        "key": "c",
+        "text": "Non, il lui en manquera.",
+        "misconception": "L'élève croit le motif proportionnel : $8 \\times 40$, comme si l'étape 40 avait 40 fois les carreaux de l'étape 1. Le mât ne se multiplie pas."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On compte : 8, 11 et 14 carreaux.",
+      "Le mât de 5 carreaux ne change pas. Le drapeau a autant de colonnes de 3 carreaux que le numéro de l'étape.",
+      "À l'étape 40 : $3 \\times 40 + 5 = 120 + 5 = 125$ carreaux.",
+      "Esther a 125 carreaux : **oui, tout juste**."
+    ],
+    "hint": "Combien de carreaux faut-il pour l'étape 40 ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Algèbre : « Trouver le nombre d'éléments pour une étape donnée dans une suite de motifs évolutive »"
   },
   {
     "id": "EX-F071-M-01",
@@ -197,5 +340,71 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, Algèbre : « Trouver le nombre d'éléments pour une étape donnée dans une suite de motifs évolutive »",
     "methode": "image"
+  },
+  {
+    "id": "EX-F071-M-03",
+    "skill_id": "F071",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Célestin construit ce motif à plat avec des petits cubes. Il a 100 cubes.\n\nIl construit le motif de l'étape 32. Combien de cubes lui restera-t-il ?",
+    "image": "figures/EX-F071-M-03",
+    "answer": {
+      "value": 27,
+      "accepted": [
+        "27",
+        "27 cubes",
+        "27 cube",
+        "27 petits cubes",
+        "vingt-sept"
+      ]
+    },
+    "solution_steps": [
+      "On compte : 11, 13 et 15 cubes.",
+      "Le carré de 9 cubes ne change pas. Le bâton a 2 cubes par numéro d'étape : autant de cubes que le numéro, deux fois.",
+      "À l'étape 32, le bâton a $32 + 32 = 64$ cubes ; avec les 9 cubes du carré : $64 + 9 = 73$ cubes.",
+      "Il lui reste $100 - 70 = 30$, puis $30 - 3 = 27$ cubes : **27 cubes**.",
+      "Piège : l'étape 32 n'a pas 32 fois les 11 cubes de l'étape 1, ce qui dépasserait de loin 100."
+    ],
+    "hint": "Combien de cubes faut-il pour l'étape 32 ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Algèbre : « Trouver le nombre d'éléments pour une étape donnée dans une suite de motifs évolutive »"
+  },
+  {
+    "id": "EX-F071-M-04",
+    "skill_id": "F071",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Voici les étapes 1, 2 et 3 du motif de Lucien. Le motif d'Amandine a 5 carreaux par numéro d'étape, plus 1.\n\nÀ l'étape 80, quel motif a le plus de carreaux ?",
+    "image": "figures/EX-F071-M-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Celui d'Amandine"
+      },
+      {
+        "key": "b",
+        "text": "Celui de Lucien",
+        "misconception": "L'élève regarde les étapes dessinées, où Lucien a plus de carreaux (11 contre 6, 19 contre 16). Mais Amandine gagne 5 carreaux par étape, Lucien 4 : à une étape éloignée, Amandine est devant."
+      },
+      {
+        "key": "c",
+        "text": "Autant l'un que l'autre",
+        "misconception": "Les deux motifs ont autant de carreaux à l'étape 6 seulement (31 chacun) ; ensuite, celui d'Amandine gagne un carreau de plus à chaque étape."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On compte : 11, 15 et 19 carreaux. Le chapiteau de 3 carreaux et le socle de 4 ne changent pas : 7 carreaux fixes. La colonne de Lucien a 4 carreaux par numéro d'étape.",
+      "Lucien, à l'étape 80 : $4 \\times 80 = 320$, et $320 + 7 = 327$ carreaux.",
+      "Amandine, à l'étape 80 : $5 \\times 80 = 400$, et $400 + 1 = 401$ carreaux.",
+      "401 est plus grand que 327 : **le motif d'Amandine** a le plus de carreaux."
+    ],
+    "hint": "Combien de carreaux a chaque motif à l'étape 80 ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Algèbre : « Trouver le nombre d'éléments pour une étape donnée dans une suite de motifs évolutive »"
   }
 ]

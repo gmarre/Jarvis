@@ -88,7 +88,7 @@
 - [x] A11 : un devoir blanc par chapitre (barème, corrigé) (13/11 : 29 devoirs, 6e à 3e, petits chapitres regroupés ; bloquants avant relecture de 0 à 4,1 %, sauf 5e_a 10,2 % ; page « Devoirs blancs » et raccourci du Cartable ; en ligne après le collage de 0046)
 - [x] A12 : banque d'exercices tirés des annales 2018 à 2026 (14/11 : 13 annales 2023 à 2026, 51 problèmes relus ; avec les sujets, 98 problèmes distincts rangés par thème ; cible de Gauthier : environ 100)
 - [x] Go : « Cherche d'abord » avant la leçon (14/11 : explication de la carte, non notée, compétences nouvelles de 6e et au-delà) ; séances mélangées reportées après la bêta (décision du CP)
-- [ ] A10 : primaire
+- [x] A10 : primaire (25/11 : 19 lots du CP au CM2, 769 exercices ; bloquants avant relecture de 0 % à 9,5 %, CP_B 7,1 %, CE1_PKD 7,1 % et CE2_BG 9,5 % au-dessus du seuil, leurs leçons passées à la consigne ; toutes les copies relues fusionnées ; en ligne, 4 104 exercices en base ; leçons dans `_travail/A10_primaire/lecons_vague1.md` ; relecture humaine : tirage n° 65)
 - [ ] M1, mentorat (12 questions dans `_travail/M1_mentorat/propositions.md`, tranchées par Gauthier le 23/11, `DECISIONS.md` ; sprints M1 à M4 dans `FEUILLE_DE_ROUTE.md`)
 
 En parallèle, à son rythme : le lycée (`PLAN_LYCEE.md`), puis l'épreuve anticipée de 1re et le bac (A12b, A12c).

@@ -65,6 +65,84 @@
     "methode": "image"
   },
   {
+    "id": "EX-K041-D-03",
+    "skill_id": "K041",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Ce diagramme circulaire, partagé en 8 parts égales, montre la boisson préférée des élèves d'une classe.\n\nQuelle phrase est juste ?",
+    "image": "figures/EX-K041-D-03",
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Le disque est partagé en 8 parts égales : la moitié du disque, c'est 4 parts.",
+      "Le secteur de l'eau couvre 4 parts sur 8 : exactement la moitié du disque.",
+      "Le disque représente tous les élèves : **exactement la moitié des élèves ont choisi l'eau**."
+    ],
+    "hint": "Combien de parts sur 8 le secteur de l'eau couvre-t-il ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Organisation et gestion de données : « Lire et interpréter les données d'un tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe »",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Plus de la moitié des élèves ont choisi l'eau.",
+        "misconception": "L'élève pense que le plus grand secteur dépasse forcément la moitié. L'eau couvre 4 parts sur 8 : c'est la moitié, pas plus."
+      },
+      {
+        "key": "b",
+        "text": "Exactement la moitié des élèves ont choisi l'eau."
+      },
+      {
+        "key": "c",
+        "text": "Moins de la moitié des élèves ont choisi l'eau.",
+        "misconception": "L'élève compte les secteurs : l'eau est un secteur sur trois. Mais on compare les parts du disque : 4 parts sur 8."
+      },
+      {
+        "key": "d",
+        "text": "On ne peut pas savoir sans le nombre d'élèves.",
+        "misconception": "La part du disque suffit : 4 parts sur 8, c'est la moitié des élèves, quel que soit leur nombre."
+      }
+    ]
+  },
+  {
+    "id": "EX-K041-D-04",
+    "skill_id": "K041",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Ce diagramme circulaire montre le sport préféré des 96 élèves de l'école.\n\nQuel sport a été choisi par 32 élèves ?",
+    "image": "figures/EX-K041-D-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le judo"
+      },
+      {
+        "key": "b",
+        "text": "Le tennis",
+        "misconception": "L'élève trouve bien que 32 élèves, c'est le tiers des 96 élèves, mais il confond « le tiers » et « le troisième secteur » : le tennis est le troisième secteur en tournant depuis le haut."
+      },
+      {
+        "key": "c",
+        "text": "La danse",
+        "misconception": "L'élève croit que 32 élèves sont le quart des 96 élèves ; le quart de 96, c'est $96 \\div 4 = 24$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "32 élèves sur 96 : $96 \\div 3 = 32$, c'est le tiers des élèves.",
+      "Le secteur qui représente 32 élèves occupe donc le tiers du disque : trois secteurs comme lui rempliraient le disque.",
+      "La danse et le tennis occupent chacun le quart du disque, l'escalade le sixième : aucun n'est le tiers.",
+      "Le judo occupe le tiers du disque : **le judo**."
+    ],
+    "hint": "32 élèves, quelle part des 96 élèves est-ce ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Organisation et gestion de données : « Lire et interpréter les données d'un tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe »"
+  },
+  {
     "id": "EX-K041-E-01",
     "skill_id": "K041",
     "level": "entrainement",
@@ -133,6 +211,65 @@
     "methode": "image"
   },
   {
+    "id": "EX-K041-E-03",
+    "skill_id": "K041",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Le tableau donne le moyen de transport des 132 élèves de l'école.\n\n$$\\begin{array}{|c|c|} \\hline \\text{transport} & \\text{élèves} \\\\ \\hline \\text{à pied} & 66 \\\\ \\hline \\text{vélo} & 33 \\\\ \\hline \\text{bus} & 22 \\\\ \\hline \\text{voiture} & 11 \\\\ \\hline \\end{array}$$\n\nLéonie a construit ce diagramme circulaire avec le tableau. Vrai ou faux : son diagramme est juste.",
+    "image": "figures/EX-K041-E-03",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "À pied : 66 élèves, la moitié des 132 élèves, car $66 + 66 = 132$. Le secteur occupe bien la moitié du disque.",
+      "Vélo : 33 élèves, le quart des 132 élèves, car $132 \\div 4 = 33$. Le secteur du vélo devrait occuper le quart du disque.",
+      "Bus : 22 élèves, le sixième, car $132 \\div 6 = 22$. Voiture : 11 élèves, le douzième.",
+      "Sur le diagramme de Léonie, c'est le bus qui occupe le quart du disque, et le vélo occupe un secteur plus petit qu'un quart : elle a échangé ces deux secteurs.",
+      "L'affirmation est **fausse**."
+    ],
+    "hint": "Pour chaque ligne du tableau, cherche quelle part des 132 élèves elle représente.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Organisation et gestion de données : « Lire et interpréter les données d'un tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe »"
+  },
+  {
+    "id": "EX-K041-E-04",
+    "skill_id": "K041",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Ce diagramme circulaire, partagé en 6 parts égales, montre le sport préféré des 210 élèves de l'école des Lilas. À l'école des Saules, 32 élèves préfèrent le hand.\n\nQuelle école compte le plus d'élèves qui préfèrent le hand ?",
+    "image": "figures/EX-K041-E-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "L'école des Lilas"
+      },
+      {
+        "key": "b",
+        "text": "L'école des Saules",
+        "misconception": "L'élève voit un petit secteur et croit qu'il compte peu d'élèves ; le sixième de 210, c'est 35 élèves, plus que 32."
+      },
+      {
+        "key": "c",
+        "text": "On ne peut pas comparer un secteur et un nombre d'élèves.",
+        "misconception": "On peut : le secteur donne une part des 210 élèves, qu'on calcule avant de comparer."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Aux Lilas, le hand couvre 1 part sur les 6 : c'est le sixième du disque.",
+      "Le sixième des 210 élèves : $210 \\div 6 = 35$ élèves.",
+      "35 est plus grand que 32 : **l'école des Lilas** compte le plus d'élèves qui préfèrent le hand.",
+      "Le secteur du hand est petit, mais il représente une part d'une grande école."
+    ],
+    "hint": "Combien d'élèves des Lilas préfèrent le hand ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Organisation et gestion de données : « Lire et interpréter les données d'un tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe »"
+  },
+  {
     "id": "EX-K041-M-01",
     "skill_id": "K041",
     "level": "maitrise",
@@ -178,5 +315,60 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, Organisation et gestion de données : « Résoudre des problèmes en une ou deux étapes en utilisant les données d'un tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe »",
     "methode": "image"
+  },
+  {
+    "id": "EX-K041-M-03",
+    "skill_id": "K041",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Ce diagramme circulaire, partagé en 8 parts égales, montre le jeu de chaque enfant de la cour de récré. 75 enfants jouent au ballon.\n\nCombien d'enfants jouent au loup ?",
+    "image": "figures/EX-K041-M-03",
+    "answer": {
+      "value": 50,
+      "accepted": [
+        "50",
+        "50 enfants",
+        "50 enfant",
+        "cinquante"
+      ]
+    },
+    "solution_steps": [
+      "Le ballon couvre 3 parts sur 8, et 75 enfants jouent au ballon : une part, c'est $75 \\div 3 = 25$ enfants.",
+      "Le loup couvre 2 parts : $25 \\times 2 = 50$ enfants.",
+      "**50 enfants** jouent au loup.",
+      "Piège : le loup n'a pas 2 fois les 75 enfants du ballon ; on passe d'abord par une part."
+    ],
+    "hint": "Combien d'enfants représente une part du disque ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Organisation et gestion de données : « Lire et interpréter les données d'un tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe »"
+  },
+  {
+    "id": "EX-K041-M-04",
+    "skill_id": "K041",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Ce diagramme circulaire montre le fruit préféré des 130 élèves de l'école. Les secteurs du kiwi et de la poire ont la même taille.\n\nCombien d'élèves préfèrent la poire ?",
+    "image": "figures/EX-K041-M-04",
+    "answer": {
+      "value": 23,
+      "unit": "élèves",
+      "accepted": [
+        "23",
+        "23 élèves",
+        "23 élève",
+        "vingt-trois"
+      ]
+    },
+    "solution_steps": [
+      "Pomme et banane : $48 + 36 = 84$ élèves.",
+      "Kiwi et poire ensemble : $130 - 84 = 46$ élèves.",
+      "Les deux secteurs ont la même taille : chacun a la moitié de 46 élèves, $46 \\div 2 = 23$.",
+      "**23 élèves** préfèrent la poire."
+    ],
+    "hint": "Combien d'élèves représentent le kiwi et la poire ensemble ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Organisation et gestion de données : « Lire et interpréter les données d'un tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe »"
   }
 ]

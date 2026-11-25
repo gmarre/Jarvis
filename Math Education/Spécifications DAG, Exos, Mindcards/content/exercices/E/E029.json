@@ -64,6 +64,70 @@
     "programme_ref": "Cycle 3, CM2, la proportionnalité : les savoir-faire se consolident et s'enrichissent à travers la résolution de problèmes nécessitant plusieurs étapes."
   },
   {
+    "id": "EX-E029-D-03",
+    "skill_id": "E029",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "20 cahiers coûtent 40 €.\n\nQuel calcul donne le prix de 82 cahiers ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$40 \\times 4 + 4$"
+      },
+      {
+        "key": "b",
+        "text": "$40 \\times 4 + 2$",
+        "misconception": "L'élève trouve bien le prix de 80 cahiers, puis ajoute 2 € pour les 2 cahiers qui restent : ils ne coûtent pas 2 €, mais $40 \\div 10 = 4$ €."
+      },
+      {
+        "key": "c",
+        "text": "$40 \\times 4$",
+        "misconception": "L'élève s'arrête à 80 cahiers, 4 fois plus que 20, et oublie les 2 cahiers qui restent."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "82 cahiers, ce n'est pas un nombre entier de fois 20 cahiers : on l'écrit $82 = 80 + 2$.",
+      "80 cahiers, c'est 4 fois plus que 20 cahiers : ils coûtent $40 \\times 4 = 160$ €.",
+      "2 cahiers, c'est 10 fois moins que 20 cahiers : ils coûtent $40 \\div 10 = 4$ €.",
+      "82 cahiers coûtent $160 + 4 = 164$ € : le bon calcul est $40 \\times 4 + 4$."
+    ],
+    "hint": "Quelle partie de 82 cahiers est un nombre entier de fois 20 cahiers ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, la proportionnalité : les savoir-faire se consolident et s'enrichissent à travers la résolution de problèmes nécessitant plusieurs étapes."
+  },
+  {
+    "id": "EX-E029-D-04",
+    "skill_id": "E029",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un sachet de 12 billes pèse 30 g. Josselin pèse un tas de ces billes : 95 g. Cherche d'abord combien de billes pèsent 5 g.\n\nCombien de billes y a-t-il dans le tas ?",
+    "image": null,
+    "answer": {
+      "value": 38,
+      "accepted": [
+        "38",
+        "38 billes",
+        "38 bille",
+        "trente-huit"
+      ]
+    },
+    "solution_steps": [
+      "On cherche un nombre de billes à partir d'une masse. De 30 g à 95 g, on ne passe pas par un nombre entier de fois : $30 \\times 3 = 90$ et $30 \\times 4 = 120$. On passe par 5 g.",
+      "5 g, c'est 6 fois moins que 30 g : il y a 6 fois moins de billes, $12 \\div 6 = 2$ billes.",
+      "95 g, c'est 19 fois plus que 5 g : il y a 19 fois plus de billes, $2 \\times 19 = 38$ billes.",
+      "Il y a **38 billes** dans le tas. Contrôle : 95 g, c'est plus que 3 fois 30 g, donc plus que 36 billes."
+    ],
+    "hint": "5 g, c'est combien de fois moins que 30 g ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, la proportionnalité : les savoir-faire se consolident et s'enrichissent à travers la résolution de problèmes nécessitant plusieurs étapes."
+  },
+  {
     "id": "EX-E029-E-01",
     "skill_id": "E029",
     "level": "entrainement",
@@ -110,6 +174,80 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, la proportionnalité : les savoir-faire se consolident et s'enrichissent à travers la résolution de problèmes nécessitant plusieurs étapes.",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-E029-E-03",
+    "skill_id": "E029",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "25 crayons coûtent 20 €. Pour le prix de 35 crayons, Eliott trouve 4 €.\n\nQuelle erreur a-t-il faite ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il a donné le prix de 5 crayons."
+      },
+      {
+        "key": "b",
+        "text": "Il a divisé 20 par 5 au lieu de multiplier.",
+        "misconception": "Diviser par 5 est juste : 5 crayons, c'est 5 fois moins que 25 crayons. L'erreur vient après."
+      },
+      {
+        "key": "c",
+        "text": "Il aurait dû ajouter au prix autant d'euros que de crayons en plus.",
+        "misconception": "L'élève ajoute au prix le nombre de crayons en plus : c'est le modèle additif, faux ici."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "De 25 à 35 crayons, on passe par 5 crayons.",
+      "5 crayons, c'est 5 fois moins que 25 crayons : ils coûtent $20 \\div 5 = 4$ €. C'est le nombre trouvé par Eliott.",
+      "35 crayons, c'est 7 fois plus que 5 crayons : ils coûtent $4 \\times 7 = 28$ €.",
+      "Eliott **a donné le prix de 5 crayons** et s'est arrêté avant la dernière étape. Contrôle : 35 crayons coûtent plus que 25 crayons, donc plus que 20 €."
+    ],
+    "hint": "4 €, c'est le prix de combien de crayons ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, la proportionnalité : les savoir-faire se consolident et s'enrichissent à travers la résolution de problèmes nécessitant plusieurs étapes."
+  },
+  {
+    "id": "EX-E029-E-04",
+    "skill_id": "E029",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "48 pots de pâte à modeler coûtent 28 €.\n\nQuel calcul donne le prix de 36 de ces pots ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "On enlève 12 € à 28 €, car il y a 12 pots de moins.",
+        "misconception": "L'élève enlève au prix autant d'euros que de pots en moins : c'est le modèle additif, faux ici. 12 pots, c'est 4 fois moins que 48 pots : ils coûtent 7 €, pas 12 €."
+      },
+      {
+        "key": "b",
+        "text": "On divise 28 € par 4, puis on multiplie par 3."
+      },
+      {
+        "key": "c",
+        "text": "On divise 28 € par 3, puis on multiplie par 4.",
+        "misconception": "L'élève échange les deux nombres : ce calcul donne plus que 28 €, alors que 36 pots coûtent moins que 48 pots."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "36 pots, ce n'est pas 48 pots divisés par un nombre entier : 48 divisé par 2 donne 24 pots.",
+      "On passe par 12 pots : 12 pots, c'est 4 fois moins que 48 pots, donc ils coûtent 4 fois moins, $28 \\div 4 = 7$ €.",
+      "36 pots, c'est 3 fois plus que 12 pots : ils coûtent 3 fois plus, $7 \\times 3 = 21$ €.",
+      "Le bon calcul est **on divise 28 € par 4, puis on multiplie par 3**."
+    ],
+    "hint": "Cherche un nombre de pots qui va un nombre entier de fois dans 48 et dans 36.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, la proportionnalité : les savoir-faire se consolident et s'enrichissent à travers la résolution de problèmes nécessitant plusieurs étapes."
   },
   {
     "id": "EX-E029-M-01",
@@ -171,6 +309,68 @@
     ],
     "hint": "Cherche d'abord le prix de 4 roses.",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, la proportionnalité : les savoir-faire se consolident et s'enrichissent à travers la résolution de problèmes nécessitant plusieurs étapes."
+  },
+  {
+    "id": "EX-E029-M-03",
+    "skill_id": "E029",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Ottilie achète des cookies pour le pique-nique de la classe : 6 cookies coûtent 8 €.\n\nCombien paie-t-elle 39 cookies ?",
+    "image": null,
+    "answer": {
+      "value": 52,
+      "unit": "€",
+      "accepted": [
+        "52",
+        "52 €",
+        "52 euros",
+        "52,00",
+        "52,00 €"
+      ]
+    },
+    "solution_steps": [
+      "39 cookies, ce n'est pas un nombre entier de fois 6 cookies : on l'écrit $39 = 36 + 3$.",
+      "36 cookies, c'est 6 fois plus que 6 cookies : ils coûtent 6 fois plus, $8 \\times 6 = 48$ €.",
+      "3 cookies, c'est 2 fois moins que 6 cookies : ils coûtent 2 fois moins, la moitié de 8 €, soit 4 €.",
+      "En tout : $48 + 4 = 52$. Ottilie paie **52 €**.",
+      "Contrôle : 42 cookies, c'est 7 fois 6 cookies, soit $8 \\times 7 = 56$ € ; 39 cookies, c'est 3 cookies de moins, soit 4 € de moins : $56 - 4 = 52$."
+    ],
+    "hint": "Écris 39 cookies avec un nombre entier de fois 6 cookies, plus une partie de 6 cookies.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, la proportionnalité : les savoir-faire se consolident et s'enrichissent à travers la résolution de problèmes nécessitant plusieurs étapes."
+  },
+  {
+    "id": "EX-E029-M-04",
+    "skill_id": "E029",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Pour le potager de l'école, il faut 9 g de graines pour semer 6 rangées de radis. Coline a 50 g de graines. Elle sème 26 rangées.\n\nQuelle masse de graines lui reste ensuite ?",
+    "image": null,
+    "answer": {
+      "value": 11,
+      "unit": "g",
+      "accepted": [
+        "11",
+        "11 g",
+        "11 grammes",
+        "11 gramme",
+        "11 g de graines",
+        "11 grammes de graines",
+        "onze"
+      ]
+    },
+    "solution_steps": [
+      "De 6 à 26 rangées, on ne passe pas par un nombre entier de fois : on passe par 2 rangées.",
+      "2 rangées, c'est 3 fois moins que 6 rangées : il faut 3 fois moins de graines, $9 \\div 3 = 3$ g.",
+      "26 rangées, c'est 13 fois plus que 2 rangées : il faut 13 fois plus de graines, $3 \\times 13 = 39$ g.",
+      "Il lui reste $50 - 39 = 11$, soit **11 g** de graines.",
+      "Piège : 26 rangées, c'est 20 rangées de plus que 6, mais 20 rangées ne demandent pas 20 g de plus."
+    ],
+    "hint": "Cherche d'abord combien de graines il faut pour 2 rangées.",
+    "estimated_duration_s": 100,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, la proportionnalité : les savoir-faire se consolident et s'enrichissent à travers la résolution de problèmes nécessitant plusieurs étapes."
   }

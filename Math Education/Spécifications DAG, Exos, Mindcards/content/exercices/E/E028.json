@@ -65,6 +65,81 @@
     "programme_ref": "Cycle 3, CM2, la proportionnalité : savoir résoudre un problème de proportionnalité ; seuls des raisonnements fondés sur les propriétés de linéarité pour la multiplication et pour l'addition sont attendus."
   },
   {
+    "id": "EX-E028-D-03",
+    "skill_id": "E028",
+    "level": "decouverte",
+    "type": "ordre",
+    "statement": "2 beignets coûtent 1,40 € et 9 beignets coûtent 6,30 €. Gwendal cherche le prix de 11 beignets. Voici son raisonnement, dans le désordre.\n\nRemets-le dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Donc 11 beignets coûtent le prix de 2 beignets plus celui de 9 beignets."
+      },
+      {
+        "key": "b",
+        "text": "11 beignets coûtent 7,70 €."
+      },
+      {
+        "key": "c",
+        "text": "11 beignets, c'est 2 beignets et 9 beignets."
+      },
+      {
+        "key": "d",
+        "text": "Je calcule ce prix : $1{,}40 + 6{,}30 = 7{,}70$."
+      }
+    ],
+    "answer": {
+      "value": "c,a,d,b"
+    },
+    "solution_steps": [
+      "Un raisonnement part de ce qu'on sait. D'abord, on écrit 11 beignets avec les quantités de l'énoncé : $2 + 9 = 11$ (phrase c).",
+      "Donc le prix de 11 beignets, c'est le prix de 2 beignets plus celui de 9 beignets (phrase a, qui commence par « Donc »).",
+      "On calcule ce prix : $1{,}40 + 6{,}30 = 7{,}70$ (phrase d, « ce prix » est celui de la phrase a), puis on conclut : 11 beignets coûtent 7,70 € (phrase b).",
+      "L'ordre est **c, a, d, b**."
+    ],
+    "hint": "Commence par écrire 11 beignets avec les quantités de l'énoncé.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, la proportionnalité : savoir résoudre un problème de proportionnalité ; seuls des raisonnements fondés sur les propriétés de linéarité pour la multiplication et pour l'addition sont attendus."
+  },
+  {
+    "id": "EX-E028-D-04",
+    "skill_id": "E028",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "5 stylos coûtent 4,50 € et 9 stylos coûtent 8,10 €.\n\nQuel prix ne peut-on pas trouver par une seule addition ou une seule soustraction de ces deux prix ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le prix de 12 stylos"
+      },
+      {
+        "key": "b",
+        "text": "Le prix de 4 stylos",
+        "misconception": "L'élève pense qu'on ne peut qu'ajouter. Mais 9 stylos moins 5 stylos font 4 stylos : 8,10 € moins 4,50 €, soit 3,60 € pour 4 stylos."
+      },
+      {
+        "key": "c",
+        "text": "Le prix de 14 stylos",
+        "misconception": "L'élève pense qu'on ne dépasse pas les quantités de l'énoncé. Mais 5 stylos et 9 stylos font 14 stylos : 4,50 € plus 8,10 €, soit 12,60 € pour 14 stylos."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "En ajoutant les deux prix, on trouve le prix de $5 + 9 = 14$ stylos.",
+      "En soustrayant les deux prix, on trouve le prix de $9 - 5 = 4$ stylos.",
+      "12 stylos, ce n'est ni 14 ni 4 stylos : on ne peut pas trouver **le prix de 12 stylos** par une seule addition ou une seule soustraction de ces deux prix."
+    ],
+    "hint": "Quand on ajoute deux prix, on ajoute aussi les quantités ; quand on les soustrait, on soustrait les quantités.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, la proportionnalité : savoir résoudre un problème de proportionnalité ; seuls des raisonnements fondés sur les propriétés de linéarité pour la multiplication et pour l'addition sont attendus."
+  },
+  {
     "id": "EX-E028-E-01",
     "skill_id": "E028",
     "level": "entrainement",
@@ -113,6 +188,71 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, la proportionnalité : savoir résoudre un problème de proportionnalité ; seuls des raisonnements fondés sur les propriétés de linéarité pour la multiplication et pour l'addition sont attendus.",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-E028-E-03",
+    "skill_id": "E028",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "13 parties de mini-golf coûtent 24,70 € et 5 parties coûtent 9,50 €. Isidore paie 15,20 € pour plusieurs parties.\n\nCombien de parties a-t-il payées ?",
+    "image": null,
+    "answer": {
+      "value": 8,
+      "accepted": [
+        "8",
+        "8 parties",
+        "8 partie",
+        "huit",
+        "8 parties de mini-golf"
+      ]
+    },
+    "solution_steps": [
+      "On cherche un nombre de parties à partir d'un prix : quels prix de l'énoncé donnent 15,20 € ?",
+      "On pose la soustraction : $24{,}70 - 9{,}50 = 15{,}20$. 15,20 €, c'est le prix de 13 parties moins le prix de 5 parties.",
+      "Isidore a donc payé $13 - 5 = 8$ parties.",
+      "Il a payé **8 parties**. Piège : 15,20 € ne veut pas dire 15 parties ; on prend la quantité qui va avec ce prix."
+    ],
+    "hint": "Quelle soustraction de deux prix de l'énoncé donne 15,20 € ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, la proportionnalité : savoir résoudre un problème de proportionnalité ; seuls des raisonnements fondés sur les propriétés de linéarité pour la multiplication et pour l'addition sont attendus."
+  },
+  {
+    "id": "EX-E028-E-04",
+    "skill_id": "E028",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "À la boulangerie, 4 baguettes coûtent 4,40 €, 6 baguettes coûtent 6,60 € et 9 baguettes coûtent 9,90 €.\n\nPour trouver le prix de 13 baguettes en ajoutant des prix de l'énoncé, quel prix ne sert pas ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le prix de 4 baguettes",
+        "misconception": "L'élève cherche à faire 13 avec 6 et 9 baguettes seulement ; mais $6 + 6 = 12$ et $6 + 9 = 15$ : sans le prix de 4 baguettes, on ne tombe jamais sur 13."
+      },
+      {
+        "key": "b",
+        "text": "Le prix de 9 baguettes",
+        "misconception": "L'élève pense que 4 et 6 baguettes suffisent ; mais $6 + 6 = 12$, $4 + 4 + 4 = 12$ et $4 + 4 + 6 = 14$ : on ne tombe jamais sur 13."
+      },
+      {
+        "key": "c",
+        "text": "Le prix de 6 baguettes"
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On cherche à écrire 13 baguettes avec des quantités de l'énoncé : $13 = 4 + 9$.",
+      "Le prix de 13 baguettes est donc le prix de 4 baguettes plus le prix de 9 baguettes : $4{,}40 + 9{,}90 = 14{,}30$, soit 14,30 €.",
+      "Avec 6 baguettes, on ne fait pas 13 : $6 + 6 = 12$, $6 + 9 = 15$, $4 + 6 = 10$, $4 + 4 + 6 = 14$.",
+      "Le prix qui ne sert pas est **le prix de 6 baguettes**."
+    ],
+    "hint": "Écris 13 comme une somme de quantités de l'énoncé.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, la proportionnalité : savoir résoudre un problème de proportionnalité ; seuls des raisonnements fondés sur les propriétés de linéarité pour la multiplication et pour l'addition sont attendus."
   },
   {
     "id": "EX-E028-M-01",
@@ -176,6 +316,85 @@
     ],
     "hint": "Quels prix de l'énoncé, ajoutés, donnent 31,50 € ?",
     "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, la proportionnalité : savoir résoudre un problème de proportionnalité ; seuls des raisonnements fondés sur les propriétés de linéarité pour la multiplication et pour l'addition sont attendus."
+  },
+  {
+    "id": "EX-E028-M-03",
+    "skill_id": "E028",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "6 rouleaux de scotch coûtent 3,90 € et 4 rouleaux coûtent 2,60 €.\n\nFélicie dit : « 2 rouleaux coûtent 6,50 €. »\n\nQuelle erreur a-t-elle faite ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Elle s'est trompée en posant l'addition.",
+        "misconception": "L'addition est juste : $3{,}90 + 2{,}60 = 6{,}50$. C'est le choix de l'addition qui est faux."
+      },
+      {
+        "key": "b",
+        "text": "Elle aurait dû ajouter 2 € au prix de 4 rouleaux.",
+        "misconception": "L'élève ajoute au prix le nombre de rouleaux : c'est le modèle additif. Et 2 rouleaux, c'est moins que 4 rouleaux : ils coûtent moins cher."
+      },
+      {
+        "key": "c",
+        "text": "Elle a ajouté les prix au lieu de les soustraire."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "2 rouleaux, c'est 6 rouleaux moins 4 rouleaux : $6 - 4 = 2$.",
+      "Le prix de 2 rouleaux est donc le prix de 6 rouleaux moins le prix de 4 rouleaux : $3{,}90 - 2{,}60 = 1{,}30$, soit 1,30 €.",
+      "Félicie a ajouté les deux prix : $3{,}90 + 2{,}60 = 6{,}50$. 6,50 €, c'est le prix de $6 + 4 = 10$ rouleaux.",
+      "Son erreur : **elle a ajouté les prix au lieu de les soustraire**. Contrôle : 2 rouleaux coûtent moins que 4 rouleaux, donc moins que 2,60 €."
+    ],
+    "hint": "2 rouleaux, est-ce 6 rouleaux plus 4 rouleaux, ou 6 rouleaux moins 4 rouleaux ?",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, la proportionnalité : savoir résoudre un problème de proportionnalité ; seuls des raisonnements fondés sur les propriétés de linéarité pour la multiplication et pour l'addition sont attendus."
+  },
+  {
+    "id": "EX-E028-M-04",
+    "skill_id": "E028",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Victoire fait des sablés pour le goûter de sa classe. Pour 5 sablés, il faut 75 g de beurre ; pour 8 sablés, 120 g. Elle a 190 g de beurre.\n\nPeut-elle faire 13 sablés ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Oui, et il lui reste du beurre.",
+        "misconception": "L'élève raisonne par ajout : 13 sablés, c'est 5 sablés de plus que 8, donc 5 g de plus que 120 g, soit 125 g. C'est le modèle additif, faux ici."
+      },
+      {
+        "key": "b",
+        "text": "Oui, elle a tout juste assez de beurre.",
+        "misconception": "L'élève double le beurre de 5 sablés pour 10 sablés, 150 g, puis compte 40 g pour les 3 derniers. Mais 3 sablés, c'est 8 sablés moins 5 sablés : 120 g moins 75 g, soit 45 g."
+      },
+      {
+        "key": "c",
+        "text": "On ne peut pas savoir sans le beurre d'un seul sablé.",
+        "misconception": "L'élève croit qu'il faut passer par un seul sablé ; ici, on ajoute deux situations connues."
+      },
+      {
+        "key": "d",
+        "text": "Non, il lui manque du beurre."
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "13 sablés, c'est 5 sablés et 8 sablés : $5 + 8 = 13$.",
+      "Il faut donc le beurre de 5 sablés plus celui de 8 sablés : $75 + 120 = 195$, soit 195 g.",
+      "Victoire n'a que 190 g, moins que 195 g.",
+      "**Non, il lui manque du beurre.**"
+    ],
+    "hint": "Combien de beurre faut-il pour 13 sablés ?",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, la proportionnalité : savoir résoudre un problème de proportionnalité ; seuls des raisonnements fondés sur les propriétés de linéarité pour la multiplication et pour l'addition sont attendus."
   }

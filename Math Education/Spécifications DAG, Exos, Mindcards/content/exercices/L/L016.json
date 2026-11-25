@@ -55,6 +55,80 @@
     "methode": "image"
   },
   {
+    "id": "EX-L016-D-03",
+    "skill_id": "L016",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On lance une pièce, puis on tourne une roue à secteurs égaux rouge (R), vert (V) et jaune (J). Yanaëlle a oublié une issue dans l'arbre.\n\nLaquelle ?",
+    "image": "figures/EX-L016-D-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "PV",
+        "misconception": "PV est déjà dans l'arbre, sous P. C'est sous F qu'il manque une branche."
+      },
+      {
+        "key": "b",
+        "text": "FV"
+      },
+      {
+        "key": "c",
+        "text": "VF",
+        "misconception": "L'élève écrit les résultats dans le désordre : la pièce vient d'abord, l'issue s'écrit FV."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Après P, la roue donne R, V ou J : PR, PV et PJ sont dans l'arbre.",
+      "Après F, la roue donne aussi R, V ou J : FR, FV et FJ. L'arbre n'a que FR et FJ.",
+      "L'issue oubliée est **FV** : face, puis le secteur vert.",
+      "L'arbre complet a $2 \\times 3 = 6$ issues."
+    ],
+    "hint": "Sous F, la roue donne-t-elle tous ses secteurs ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+  },
+  {
+    "id": "EX-L016-D-04",
+    "skill_id": "L016",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On lance une pièce, puis un dé à 6 faces.\n\nQuel pari a le plus de chances : « face et un nombre pair », ou « un 6 » ?",
+    "image": "figures/EX-L016-D-04",
+    "choices": [
+      {
+        "key": "a",
+        "text": "« Face et un nombre pair »"
+      },
+      {
+        "key": "b",
+        "text": "« Un 6 »",
+        "misconception": "L'élève croit qu'un pari à deux conditions a toujours moins de chances qu'un pari à une seule. Sur l'arbre, « un 6 » ne gagne qu'avec P6 et F6 : 2 issues, contre 3."
+      },
+      {
+        "key": "c",
+        "text": "Autant l'un que l'autre",
+        "misconception": "L'élève pense que deux paris d'un même jeu ont autant de chances ; il faut compter leurs issues sur l'arbre : 3 contre 2."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Les 12 issues de l'arbre ont toutes la même chance.",
+      "« Face et un nombre pair » : F2, F4 et F6, soit 3 issues.",
+      "« Un 6 » : P6 et F6, soit 2 issues.",
+      "3 chances sur 12 contre 2 : le pari **« face et un nombre pair »** a le plus de chances."
+    ],
+    "hint": "Pour chaque pari, compte les issues de l'arbre qui le font gagner.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+  },
+  {
     "id": "EX-L016-E-01",
     "skill_id": "L016",
     "level": "entrainement",
@@ -123,6 +197,79 @@
     "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
   },
   {
+    "id": "EX-L016-E-03",
+    "skill_id": "L016",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Cet arbre recense toutes les issues d'une expérience en deux étapes.\n\nQuelle est cette expérience ?",
+    "image": "figures/EX-L016-E-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "On tire un jeton 1, 2 ou 3, puis on tourne une roue rouge, verte et jaune."
+      },
+      {
+        "key": "b",
+        "text": "On tourne une roue rouge, verte et jaune, puis on tire un jeton 1, 2 ou 3.",
+        "misconception": "L'élève ne regarde pas l'ordre des étapes : l'arbre commence par les nombres des jetons, la roue vient ensuite."
+      },
+      {
+        "key": "c",
+        "text": "On tire deux fois un jeton parmi des jetons 1, 2 et 3.",
+        "misconception": "La deuxième étape donne R, V ou J : ce n'est pas un jeton numéroté."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "La première étape a 3 branches, 1, 2 et 3 : ce sont les jetons numérotés.",
+      "La deuxième étape a 3 branches, R, V et J : c'est la roue rouge, verte et jaune.",
+      "L'expérience est : **on tire un jeton, puis on tourne la roue**. Elle a $3 \\times 3 = 9$ issues."
+    ],
+    "hint": "Lis la première étape de l'arbre, puis la deuxième.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+  },
+  {
+    "id": "EX-L016-E-04",
+    "skill_id": "L016",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On tourne une roue à 5 secteurs égaux (1 à 5), puis on tire un jeton R, V ou J.\n\n$$\\begin{array}{|c|c|c|c|} \\hline {} & \\text{R} & \\text{V} & \\text{J} \\\\ \\hline \\text{1} & \\text{1R} & \\text{1V} & \\text{1J} \\\\ \\hline \\text{2} & \\text{2R} & \\text{2V} & \\text{2J} \\\\ \\hline \\text{3} & \\text{3R} & \\text{3V} & \\text{3J} \\\\ \\hline \\text{4} & \\text{4R} & \\text{4V} & \\text{4J} \\\\ \\hline \\text{5} & \\text{5R} & \\text{5V} & \\text{5J} \\\\ \\hline \\end{array}$$\n\nQuel pari a le plus de chances : « V », ou « un 5 » ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "« Un 5 »",
+        "misconception": "L'élève voit le nombre 5 et croit qu'il donne plus de chances ; la ligne du 5 n'a que 3 cases : 5R, 5V et 5J."
+      },
+      {
+        "key": "b",
+        "text": "Autant l'un que l'autre",
+        "misconception": "L'élève compte un résultat de chaque côté, V sur le jeton et 5 sur la roue. Mais dans le tableau, V occupe une colonne de 5 cases, et le 5 une ligne de 3 cases."
+      },
+      {
+        "key": "c",
+        "text": "« V »"
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Chaque case est une issue : $5 \\times 3 = 15$ issues, qui ont toutes la même chance.",
+      "« V » : la colonne V, soit 1V, 2V, 3V, 4V et 5V : 5 issues.",
+      "« Un 5 » : la ligne du 5, soit 5R, 5V et 5J : 3 issues.",
+      "5 chances sur 15 contre 3 : le pari **« V »** a le plus de chances."
+    ],
+    "hint": "Dans le tableau, compte les cases de la colonne V, puis celles de la ligne du 5.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+  },
+  {
     "id": "EX-L016-M-01",
     "skill_id": "L016",
     "level": "maitrise",
@@ -171,5 +318,84 @@
     "review_status": "relu_agent",
     "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »",
     "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-L016-M-03",
+    "skill_id": "L016",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "À la récré, Kilian tourne une roue à secteurs égaux 1, 2, 3 et 4, puis lance une pièce. Pari A : un 1, ou face. Pari B : un nombre plus grand que 1.\n\nQuel pari a le plus de chances ?",
+    "image": "figures/EX-L016-M-03",
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le pari A",
+        "misconception": "L'élève voit deux façons de gagner, le 1 et face, et croit le pari A meilleur ; il n'a que 5 issues : 1P, 1F, 2F, 3F et 4F."
+      },
+      {
+        "key": "b",
+        "text": "Le pari B"
+      },
+      {
+        "key": "c",
+        "text": "Autant l'un que l'autre",
+        "misconception": "L'élève compte 2 issues pour le 1 et 4 pour face : $2 + 4 = 6$. Mais 1F est comptée deux fois : le pari A n'a que 5 issues."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "L'arbre a 8 issues qui ont toutes la même chance.",
+      "Pari A : 1P et 1F pour le 1, puis 2F, 3F et 4F pour face ; 1F est déjà comptée : 5 issues.",
+      "Pari B : 2P, 2F, 3P, 3F, 4P et 4F : 6 issues.",
+      "6 chances sur 8 contre 5 : **le pari B** a le plus de chances."
+    ],
+    "hint": "Compte les issues de chaque pari sur l'arbre, sans compter deux fois la même.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
+  },
+  {
+    "id": "EX-L016-M-04",
+    "skill_id": "L016",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Ondine tire une bille parmi 4 (rouge, verte, bleue, jaune), la remet, puis en tire une. Voici son tableau.\n\n$$\\begin{array}{|c|c|c|c|c|} \\hline {} & \\text{R} & \\text{V} & \\text{B} & \\text{J} \\\\ \\hline \\text{R} & {} & \\text{RV} & \\text{RB} & \\text{RJ} \\\\ \\hline \\text{V} & \\text{VR} & {} & \\text{VB} & \\text{VJ} \\\\ \\hline \\text{B} & \\text{BR} & \\text{BV} & {} & \\text{BJ} \\\\ \\hline \\text{J} & \\text{JR} & \\text{JV} & \\text{JB} & {} \\\\ \\hline \\end{array}$$\n\nQuelle phrase est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "On ne peut pas tirer deux fois la même bille : les cases vides ne sont pas des issues.",
+        "misconception": "L'élève oublie que la bille est remise dans le sac : au second tirage, les 4 billes sont là, et on peut retirer la même."
+      },
+      {
+        "key": "b",
+        "text": "Les cases vides sont des issues, mais RR a moins de chances que RV.",
+        "misconception": "L'élève croit qu'un résultat a moins de chances de revenir. La bille est remise : chaque case du tableau a la même chance."
+      },
+      {
+        "key": "c",
+        "text": "Il y a trop de cases : RV et VR sont la même issue.",
+        "misconception": "L'élève mélange l'ordre des tirages : RV (rouge, puis vert) et VR (vert, puis rouge) sont deux issues différentes."
+      },
+      {
+        "key": "d",
+        "text": "Les cases vides sont des issues : RR, VV, BB et JJ."
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Ondine remet la bille dans le sac : au second tirage, les 4 billes sont là, et elle peut retirer la même couleur.",
+      "Les cases vides sont donc des issues : RR, VV, BB et JJ. Le tableau complet a $4 \\times 4 = 16$ issues.",
+      "Ces 16 issues ont toutes la même chance, et RV (rouge, puis vert) n'est pas VR (vert, puis rouge).",
+      "La phrase juste est **les cases vides sont des issues : RR, VV, BB et JJ**."
+    ],
+    "hint": "La bille tirée en premier est-elle encore dans le sac au second tirage ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Cycle 3, CM2, Les probabilités : « Dans des situations d'équiprobabilité, recenser toutes les issues possibles d'une expérience aléatoire en deux étapes dans un tableau ou dans un arbre afin de déterminer des probabilités »"
   }
 ]
