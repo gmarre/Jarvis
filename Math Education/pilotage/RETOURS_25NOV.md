@@ -1,0 +1,164 @@
+# Retours de Gauthier du 25 novembre 2026 : liste de référence
+
+> **Liste permanente.** Elle ne se supprime pas, ne se fusionne pas dans un autre « reste à faire » et ne s'archive pas, même quand d'autres listes viendront après. Elle sert à se demander : *ai-je rempli toutes les conditions du 25/11/26, et où en est-on depuis ce point ?*
+>
+> Règles : une case cochée = livré **et** vérifié (tests, ou essai de Gauthier noté dans `TESTS_MANUELS.md`). On coche `[x]` en ajoutant la date et le commit en fin de ligne. Une case commencée reste vide, avec « en cours » en fin de ligne. Le texte d'origine est recopié mot pour mot au §16.
+
+**Avancement : 8 / 70** (à recompter à chaque case cochée)
+
+## 0. Ordre de passage (chef de projet, 25/11/2026)
+
+Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par le code, étoiles, messages réservés au mentorat).
+
+| Sprint | Cases | Base | État |
+|---|---|---|---|
+| **R11 rapides** | A1, A2 (écran), K1, K2, S1, S2 | non | **fait** le 25/11 (essai n° 66) |
+| R12 comptes et parent | A2 (invitation), A3, A4, A5, D1 à D7 | 0051 | |
+| R13 mentorat et cours ponctuels | E5, C1 à C5, M1 à M7, P3 | 0052 | |
+| R14 messages et notifications | E1 à E4 | peut-être | |
+| R15 Mon chemin et graphe | H1 à H5, G1, G2 | non | attend la capture (H6) |
+| R16 synthèse des devoirs blancs | B1 à B5, P4, D6 | 0053 | |
+| R17 paramètres | R1 à R3 | non | |
+| R18 professeur | P1, P2, P5 | peut-être | |
+| **Visuels** (contenu, en parallèle) | V1 à V5 | non | |
+| **Lycée** (contenu, en parallèle) | L1 à L9 | non | L2 fait ; L1 pilote lancé (cartographe, figures) |
+
+---
+
+## 1. Élève : messages et notifications
+
+- [ ] **E1** Accueil : les messages du professeur mentor ressortent beaucoup plus (carte en tête, couleur forte, icône message).
+- [ ] **E2** Une icône « Messages » dans l'application, avec une belle pastille de notification (nombre de non lus).
+- [ ] **E3** Notifications Racine beaucoup plus visuelles et marquantes dans l'application (bannière, animation, son ou vibration au choix).
+- [ ] **E4** Notifications sur le téléphone (Android) pour un message du mentor, un devoir, un rappel.
+- [ ] **E5** Messages seulement entre un mentor et son mentoré, dans les deux sens (l'élève peut poser une question).
+
+## 2. Mentorat : un vrai espace partagé
+
+- [ ] **M1** À l'acceptation du mentorat, une **fiche synthèse** qui dit ce qu'on va faire les prochaines semaines : premier contact avec le professeur, parcours du graphe, détail des objectifs, points hebdomadaires réguliers, moyens de communication, bilans à 3, 6 et 9 semaines.
+- [ ] **M2** Phrase portée par la fiche : « Ce n'est pas de la chance, c'est de l'organisation et du travail. »
+- [ ] **M3** Espace partagé professeur et élève : objectifs, jalons, ce qu'on doit travailler, exercices donnés, où on en est.
+- [ ] **M4** Le mentor peut envoyer des messages, des devoirs, des objectifs ; l'élève peut poser des questions.
+- [ ] **M5** Suivi statistique du mentoré (progression du graphe, exercices, régularité, objectifs atteints).
+- [ ] **M6** Tableau de bord du professeur : fiche synthèse de chaque élève mentoré, pour voir d'un coup d'œil où il en est et comment ça se passe.
+- [ ] **M7** Bilans 3, 6, 9 semaines datés, visibles par l'élève, le mentor (et le parent).
+
+## 3. Cours ponctuels, hors mentorat
+
+- [ ] **C1** Chercher les professeurs qu'on a eus en cours (élève) et les élèves qu'on a eus en cours (professeur), et voir qui est mentor ou mentoré.
+- [ ] **C2** Hors mentorat : **aucun** message, devoir, objectif ni fiche personnelle. Le cours reste un « one-shot ».
+- [ ] **C3** Après chaque cours, un compte rendu donné par le professeur à **chaque** élève.
+- [ ] **C4** Juste après le cours, l'élève note le professeur sur 5 étoiles, en un geste, avec un commentaire facultatif.
+- [ ] **C5** Le professeur ouvre ses créneaux au choix : à ses mentorés, à ses anciens élèves, ou à tous.
+
+## 4. « Ma séance d'aujourd'hui » (problème bêta)
+
+- [x] **S1** Voir d'un coup d'œil quel rappel on va faire (nom de la notion, pas seulement « rappel »). (fait le 25/11, R11, essai n° 66)
+- [x] **S2** Retirer le mot « ensuite », répété et rébarbatif. (fait le 25/11, R11, essai n° 66)
+
+## 5. « Mon chemin » (problème alpha)
+
+- [ ] **H1** Ordre lisible : en haut la racine, puis les étapes intermédiaires, puis le but.
+- [ ] **H2** Dire clairement ce qu'est chaque point (racine, étape, but) et pourquoi il est « à faire ».
+- [ ] **H3** Vue en grand : montrer le vrai but et les étapes intermédiaires (aujourd'hui on ne voit que « Résoudre x² = a »).
+- [ ] **H4** Soit le graphe directement (le point non fait et l'objectif), soit une explication étape par étape de pourquoi chaque point bloque le but.
+- [ ] **H5** Corriger la logique : « x² = a » est donné comme bloquant alors que tous ses prérequis sont débloqués.
+- [ ] **H6** (Gauthier) Envoyer la capture d'écran de « Mon chemin ».
+
+## 6. Graphe
+
+- [ ] **G1** Les notions non sues de sa classe ou des classes antérieures ressortent nettement (rouge ou autre design) : ce sont elles qui bloquent, l'élève devrait les savoir.
+- [ ] **G2** Graphe d'un élève vu par le professeur : les bulles rondes de l'élève (la référence), plus l'ancien graphe.
+
+## 7. Visuels : gros chantier, partout
+
+- [ ] **V1** Leçons : plus de schémas, dessins, photos.
+- [ ] **V2** « Voir autrement » : plus visuel encore (schémas, dessins, photos).
+- [ ] **V3** Petites vidéos ou animations d'une dizaine de secondes.
+- [ ] **V4** Plus de visuel dans toute l'application (accueil, cartable, graphe, exercices, corrigés).
+- [ ] **V5** Mesure : nombre de visuels par leçon et par « Voir autrement », suivi jusqu'à couvrir tout le CP à la 3e.
+
+## 8. Cartable et fiches
+
+- [x] **K1** Supprimer la boucle infinie : « Fiche à imprimer », puis « Leçons », puis « Retour » doit ramener au Cartable. (fait le 25/11, R11, essai n° 66)
+- [x] **K2** Voir d'un coup d'œil à quel niveau (classe) appartient chaque notion. (fait le 25/11, R11, essai n° 66)
+
+## 9. Devoirs blancs, brevet blanc, annales, bac
+
+- [ ] **B1** Après un devoir blanc, un brevet blanc ou des annales (puis le bac), une **fiche synthèse du niveau** ajoutée au profil ou au graphe.
+- [ ] **B2** Des recommandations tirées des réussites et des échecs : « commence par ça, puis ça, puis ça ».
+- [ ] **B3** Un plan pour les prochaines semaines, proposé à l'élève (« Es-tu d'accord ? »).
+- [ ] **B4** Accepté, il entre directement dans les activités et le planning.
+- [ ] **B5** La synthèse est visible par le mentor et par le parent.
+
+## 10. Connexion et comptes
+
+- [x] **A1** La première page est « Se connecter », pas « Créer un compte ». (fait le 25/11, R11, essai n° 66)
+- [x] **A2** Plus de « Créer un compte parent » sur la page de connexion. (fait le 25/11, R11, essai n° 66)
+- [ ] **A3** Élève de moins de 15 ans : à la création de son compte, un email part au parent ; le parent accepte, crée son compte avec son propre mot de passe et arrive sur son tableau de bord.
+- [ ] **A4** Élève de 15 ans ou plus (ou qui a contourné) : il ajoute un parent par son email ; un lien part ; le parent crée son compte.
+- [ ] **A5** L'élève ne peut pas modifier l'email de son parent.
+
+## 11. Tableau de bord parent
+
+- [ ] **D1** Toutes les statistiques de l'enfant.
+- [ ] **D2** Son graphe (bulles rondes).
+- [ ] **D3** Les exercices faits.
+- [ ] **D4** Une synthèse de ce sur quoi il doit progresser.
+- [ ] **D5** Avant le brevet ou le bac : est-il sur la bonne voie ou en retard ?
+- [ ] **D6** Les synthèses de ses devoirs blancs (§9).
+- [ ] **D7** (Gauthier) Voir enfin le tableau de bord parent en vrai, une fois A3 et A4 faits.
+
+## 12. Paramètres (élève et professeur)
+
+- [ ] **R1** Refonte : chaque modification dans une fenêtre (pop-up ou feuille du bas), plus dans la colonne étroite des paramètres.
+- [ ] **R2** Rien ne dépasse de la case (email ou nom longs), sur téléphone comme sur ordinateur.
+- [ ] **R3** Présentation plus visuelle et plus large, inspirée des bons réglages existants.
+
+## 13. Espace professeur
+
+- [ ] **P1** Statistiques enrichies.
+- [ ] **P2** Compte rendu du dernier cours enrichi ; chaque élève a le sien.
+- [ ] **P3** Distinction nette dans l'écran : élèves mentorés et élèves eus en cours.
+- [ ] **P4** Accès aux synthèses des brevets blancs et devoirs blancs de ses élèves mentorés.
+- [ ] **P5** Plus de convivialité et de chaleur ; voir plus facilement ce qu'on peut faire (pas prioritaire).
+
+## 14. Lycée : lancer le chantier maintenant, en parallèle
+
+- [x] **L1** Lancer le chantier lycée maintenant, en parallèle des points ci-dessus (la génération du contenu est longue). (lancé le 25/11 : recherche des voies, cartographe de la seconde, figures du lycée)
+- [x] **L2** Vérifier les voies et leurs évolutions récentes (réformes), et fixer ce qu'on couvre. (fait le 25/11 : `_travail/lycee/L2_voies.md`, vague 2 fixée dans `DECISIONS.md`)
+- [ ] **L3** DAG du lycée (seconde, première, terminale, selon L2).
+- [ ] **L4** Leçons et exercices de chaque notion.
+- [ ] **L5** Visuels du lycée (courbes, figures, schémas).
+- [ ] **L6** Les gros problèmes de chaque notion.
+- [ ] **L7** Les devoirs blancs de chaque notion.
+- [ ] **L8** Les bacs blancs de tous les domaines (et l'épreuve anticipée de première).
+- [ ] **L9** Synthèse et recommandations après un bac blanc (§9 appliqué au lycée).
+
+## 15. Hygiène de la liste
+
+- [ ] **Z1** Chaque livraison de cette liste a sa ligne d'essai dans `TESTS_MANUELS.md`.
+- [ ] **Z2** Point d'avancement de cette liste à chaque fin de session (compteur en tête).
+
+---
+
+## 16. Texte d'origine (25 novembre 2026, mot pour mot)
+
+Je vais dans ce message faire une synthèse de tout le travail qui a été fait sur l'application Racine jusqu'ici. Donc je commence avec la partie concernant les élèves sur l'accueil il faut que les messages de ton prof mentoré popent beaucoup plus avec en plus un logo message. Et sur l'application il faudra bien avoir un logo message avec une belle notification. Il faut que les notifications Racine soient beaucoup plus visuelles et marquantes. Le mentorat est pour l'instant une coquille vide alors que quand tu acceptes le mentorat, alors il faut avoir une fiche synthétique qui doit te permettre de savoir ce que tu vas faire avec ce mentorat dans les prochaines semaines. Le premier contact avec le professeur, le parcours de ton graphe, détail de tes objectifs, mise en place des points réguliers hebdomadaires, moyens de communication, les points trimestriels à trois, six, neuf semaines pour évaluation des progrès. C'est pas de la chance, c'est que de l'organisation et du travail. Message uniquement avec les profs mentors ou avec les élèves mentorés. En gros, tu peux chercher si tu n'es pas mentor ou mentoré des élèves ou des professeurs que tu as eus en cours. Par contre, pas d'échange de messages et pas de devoir, pas de fiche personnelle à la limite simplement un rapport, un compte-rendu si un cours a été effectué qui est donné par le professeur et l'élève lui peut noter le professeur sur cinq étoiles rapidement après le cours. Il peut mettre un commentaire. Mais par contre pour la partie mentoré, là on a vraiment une fiche synthèse des objectifs, des jalons, de ce qu'on doit travailler, des exercices donnés. Donc vraiment un espace partagé entre le professeur et l'élève pour savoir où on en est du mentorat. Aussi c'est la partie bêta. Ma séance d'aujourd'hui, je trouve qu'il y a un problème. On a besoin de savoir en un coup d'œil quel est le rappel qu'on va faire. Et surtout il faut enlever le mot ensuite à chaque fois qui est très rébarbatif. Un autre problème que j'appelle alpha, c'est mon chemin. Voir le screen que je vais mettre. Pour moi là c'est pas clair. Les premiers points sont pas remplis. Ils sont dits à faire. Mais cela veut dire quoi si c'est pas le but ou si c'est pas la racine ? Moi je partirais en haut de la racine, puis les étapes intermédiaires et les buts. Et en plus quand je clique sur le chemin en grand, j'ai juste résoudre par exemple x carré égale a alors que le but n'est pas ça. Et on voit pas du tout les étapes intermédiaires. Alors soit on met le graphe direct pour montrer le point qui n'est pas fait et l'objectif, soit on explique pourquoi étape par étape ces points sont bloquants pour arriver à un but. Mais là en plus je pense que la logique est fausse parce que x carré égale a, on peut tout à fait le faire parce que tous les points sont débloqués. Voir le screen
+Ensuite, dans le graphe, il faut que les points qui sont non su de ma classe ou des classes antérieures ressortent beaucoup plus en rouge ou je ne sais comment, mais avec un design que tu peux trouver pour bien montrer que ce sont ces points qui sont bloquants parce que pour ma classe ou pour mes classes antérieures, je devrais le savoir. Il y a un gros travail aussi qui a été fait sur les leçons et sur les voir autrement. Mais je pense qu'on peut aller encore plus loin avec encore plus de visuel, de schémas, de photos, de dessins. C'est eux qui sont beaucoup plus parlants. Et en général, je trouve que ça manque beaucoup dans toute l'application. Il faut que ce soit un gros chantier qui me permette d'avoir plus de visuel, plus de vidéos, de schémas. Il faut que ça soit parlant
+
+Aussi, petite remarque, mais quand je clique sur fiche à imprimer, puis leçons, si je fais ensuite retour, je ne retrouve plus du tout dans leçons. En fait, je rentre dans une boucle infinie sans pouvoir revenir à cartable et à tous mes cours. Donc il faut supprimer cette boucle infinie
+
+Dans Cartable j'ai bien aimé ce que tu as fait pour déplier ou non les exercices leçons et cartes mentales qui ne sont pas de ton niveau. Par contre il serait bien quand même de savoir rapidement en un coup d'œil à quel niveau à peu près chaque notion appartient
+
+Quand on fait un devoir blanc ou des annales du brevet et plus tard quand on aura fait le lycée, le bac, il faut vraiment que cela entraîne une synthèse du niveau avec une fiche synthèse qui vient s'ajouter à son profil ou à son graphe, à voir comment on le met, et qui nous sorte des recommandations en fonction des réussites ou des échecs dans le test, avec recommandations. Là je pense qu'il faudrait que tu commences par ça, par ci, par ça. Et voilà comment on l'inclure dans les prochaines semaines. Es-tu ok ? Et après on peut directement l'inclure dans les activités, le planning prochain
+
+Aussi, il faut que la première page de connexion ne soit pas créer un compte, mais bien se connecter. Ça doit être par défaut.
+
+Côté professeur, bon c'est cool j'ai pu regarder. On a amélioré des choses, rajouté des fonctionnalités. C'est vraiment sympa. Cette partie statistique, il faut continuer à l'enrichir. Pareil pour la compte-rendu de la dernier cours réalisé. Je pense que c'est important que chaque élève ait son petit compte-rendu après son cours. Par contre, il faut vraiment maintenant distinguer le mentorat et tout simplement trouver des élèves qu'on a déjà eus en cours. Il y a, comme je l'ai dit au début, aucun moyen d'envoyer un message ou de donner un devoir ou de donner des objectifs à un élève tant qu'il n'est pas mentoré. Donc les cours restent du one-shot avec simplement une remarque sur le cours donné. Et après l'élève est seul. L'avantage du mentorat justement, c'est qu'il y a des objectifs sur les trimestres, trois, six, neuf semaines, les jalons, les messages, des devoirs qui peuvent être envoyés, peut-être des questions qui peuvent être demandées par l'élève, un vrai suivi statistique, un vrai suivi avec une fiche synthèse de l'élève des élèves mentorés dans le dashboard du professeur pour voir où en sont les élèves suivis et comment ça se passe. Et après de la même façon le professeur peut ouvrir des créneaux à des élèves mentorés ou à des élèves qu'il a déjà eus en cours ou à tout le monde. Aussi je m'aperçois que lorsque je clique sur le graphe d'un élève suivi, on n'aperçoit pas les ronds, les bulles rondes que l'on a côté élève, mais le graphe moche initialement. Ça il faut que ça change et qu'on mette les bulles rondes. Maintenant c'est notre référence. Et il faut aussi qu'il ait accès aux synthèses des brevets blancs ou exercices blancs s'il en a fait. Je voudrais quand même un peu plus de convivialité et de chaleur dans cette partie professeur. Je la trouve un peu dure à voir ce qu'on peut faire. C'est pas très important.
+
+Alors par contre une remarque générale sur l'application. Les paramètres, que ce soit des élèves ou des professeurs et leurs changements, je trouve que là il y a vraiment un boulot à faire car déjà quand on modifie une adresse mail ou un nom, ça peut dépasser de la case. C'est pas en dynamique et c'est pas une pop-up qui apparaît. C'est vraiment directement dans les paramètres. Je trouve ça vraiment moche. Des fois ça dépasse. On sent qu'on est contraint par la taille du module paramètres. C'est longiligne. Là je trouve qu'il y a vraiment à faire parce que c'est, bon je sais pas de quoi on peut s'inspirer. Essayer de trouver des choses. Mais que ça soit sur portable ou que ça soit sur web, il faut trouver une solution pour que ça soit plus facile de modifier et plus facile surtout du visuel. Et pareil, là j'ai vu que les élèves peuvent modifier l'adresse mail de leurs parents. Évidemment que non parce que sinon ils vont changer l'adresse mail de leurs parents et puis les parents n'auront plus accès à ce qu'ils font.
+
+Aussi, j'ai vraiment un problème avec la création d'un compte parent. J'ai pas un problème pour le réaliser, mais j'ai un problème de compréhension. Je m'explique. Normalement dès qu'un élève est mineur, à la création de son compte, un email doit être envoyé à son parent pour qu'il accepte que son élève participe à Racine. Mais lui doit à ce moment-là créer son compte avec son mot de passe propre et atterrir sur un dashboard qui permet de voir toutes les statistiques de son enfant. Or pour l'instant la création d'un compte parent est faite de manière indépendante. Or on doit pas pouvoir le voir au départ dans la page de connexion créer un compte parent. car ce n'est que en créant un compte élève qu'automatiquement si celui-ci a moins de 15 ans, alors le parent va devoir se connecter. Donc là pour moi il n'y a pas de sens. Et si un élève qui a plus de 15 ans ou qui a réussi à verner le système veut rajouter un parent par la suite, ça doit être possible en rajoutant son email. Et à ce moment-là un lien lui est envoyé et ça crée automatiquement un lien pour créer son compte parent. Et là le parent crée son compte. J'espère que c'est clair. Du coup, à cause de ça, j'arrive même pas à voir le visuel du dashboard parent. Mais voilà, moi ce que je veux c'est avoir toutes les statistiques de mon fils ou fille, de voir son graphe, de voir les exercices qu'il a faits, d'avoir un peu une synthèse de ce sur quoi il doit progresser. Et s'il est proche d'un brevet ou d'un bac, savoir comment il est sur le chemin, s'il est sur la bonne voie ou s'il est en retard, voilà quelque chose comme ça.
+
+Enfin j'ai l'impression que donc le graphe est cartable vont jusqu'à la troisième maintenant. Donc c'est génial qu'on a tous les exercices, on a les leçons. Bon, comme je l'ai dit, il faut qu'il y ait plus de visuels, plus de graphes si on est capable de générer des petites vidéos, c'est encore génial, une dizaine de secondes. Bon, il faut enrichir tout cela avec vraiment beaucoup de visuels. Mais surtout maintenant il nous faut faire le lycée avec sa complexité, ses différentes voies, les voies qui ont beaucoup évolué depuis la dernière fois. Donc ça il faut s'en occuper maintenant et j'aimerais qu'on lance le chantier. Et je pense que c'est un gros chantier parce que lui aussi va avoir besoin de visuels et puis il va avoir besoin aussi des bacs blancs de tous les domaines, les gros problèmes de chaque notion, les devoirs blancs de chaque notion. Donc là il y a un gros sujet et je pense que maintenant on est prêt pour réussir à passer à cette voie-là une fois qu'on aura réglé les problèmes que je t'ai énoncés juste avant. Mais on peut le faire en parallèle parce que c'est la génération qui va être longue de tous ces cours, de tous ces graphes, de toute cette matière.

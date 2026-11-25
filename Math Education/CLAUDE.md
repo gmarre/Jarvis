@@ -61,6 +61,7 @@ Application web d'apprentissage adaptatif des mathématiques, CP à Terminale à
 | Besoin | Fichier | Quand le lire |
 |---|---|---|
 | Sprint en cours | `pilotage/SPRINT.md` | toujours (importé ci-dessous) |
+| **Liste permanente des retours du 25 novembre 2026 (70 cases, jamais supprimée)** | `pilotage/RETOURS_25NOV.md` | à chaque session : compter l'avancement, cocher ce qui est livré |
 | Reste à faire jusqu'à la fin, étape par étape | `pilotage/FEUILLE_DE_ROUTE.md` | pour planifier, ouvrir ou clore un sprint |
 | État détaillé (compteurs, écrans, migrations, fonctions en ligne, limites) | `pilotage/ETAT.md` | pour un bilan ou avant de toucher la base |
 | Décisions prises et questions ouvertes | `pilotage/DECISIONS.md` | avant de trancher ou de reposer une question |

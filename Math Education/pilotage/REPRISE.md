@@ -2,6 +2,8 @@
 
 > À lire en premier à l'ouverture d'une nouvelle discussion. Détail : `PLAN_CONTENU.md` (cible **brevet de juin 2027**), `FEUILLE_DE_ROUTE.md`, `DECISIONS.md`, `git log`. Rien n’est poussé. Dernier commit : voir `git log`.
 
+> **Liste permanente du 25/11/26 : `RETOURS_25NOV.md`** (70 cases, retours de Gauthier sur toute l'application et le lycée). Elle reste la référence même quand d'autres « reste à faire » viendront : compter son avancement à chaque session.
+
 ## 1. Où on en est
 
 ### Contenu : tout est en ligne, du CP à la 3e
