@@ -50,6 +50,10 @@ Questions encore ouvertes, écrites « sera précisé » sur les pages : statut 
 
 ## 3. À faire par Claude ensuite (dans l'ordre)
 
+0. **Retours du 25/11 (`RETOURS_25NOV.md`, ordre au §0), en tête de tout le reste :**
+   - R11 fait (`066937a`) ; **R12 fait** (`7f43cfb`) : 0051 (email du parent figé une fois confirmé) **à coller par Gauthier, puis vérifier en ligne** ; `accord-parental` v8 en ligne (invitation à tout âge, adresse pré-remplie) ; synthèse et graphe en bulles dans l'espace parent, parent de démonstration (Claire) ; bulles côté professeur (G2). Essai n° 67.
+   - **R13 mentorat et cours ponctuels, à concevoir d'abord** : aujourd'hui le mentorat se pose sur un « suivi » qui porte déjà messages, devoirs et objectifs. Cible : hors mentorat, un professeur et un ancien élève n'ont que le compte rendu de cours et la note sur 5 étoiles (moyenne publique, commentaire au seul professeur) ; messages, devoirs, objectifs et questions de l'élève passent sous le mentorat (migration : écritures de `messages_suivi`, `devoirs`, `objectifs_periode` réservées à un mentorat actif, anciens messages lisibles) ; « mes anciens profs » et « mes anciens élèves » d'après les cours passés ; fiche synthèse du mentorat à l'acceptation (premier contact, graphe, objectifs, point hebdomadaire, moyens de communication, bilans 3, 6, 9 semaines) ; créneaux ouverts aux mentorés, aux anciens élèves ou à tous.
+   - **Lycée L1 (pilote 2nde)** : DAG de 34 compétences prêt (`_travail/L1/`, simulation réussie, arbitrages au 26/11 dans `DECISIONS.md`) ; figures du lycée et notations de la seconde faites (`2073c7e`) ; consignes écrites (`_travail/L1/brief_*_etape12.md`, 4 lots R1 à R4). **Suite** : fusion du DAG (`merge_dag.py --apply`, puis export et tests de l'app), puis les 4 lots de rédaction, deux agents à la fois, relecteurs neufs.
 1. **Dettes de code : faites le 25/11** : Go sert le « Cherche d'abord » de la partie de la compétence (`27582da`) ; `formatExpected` (`fe1a995`, non déployé, voir §1) ; `figures.py` option `meme_echelle` (`7326647` ; d'office, elle rendait minuscules les solides voisins, et P034-D-04 était déjà juste) ; `check_lot.py` figure du lot d'abord (`b3d91c6`) ; `recette.py` explication citée par son identifiant (`85fb5c6`) ; contrôle KaTeX des caractères de contrôle (`c12b9b7`, 24 251 formules passent). Décidé (CP) : les « Erreurs classiques » restent contrôlées à la plus petite classe de la carte (plus strict, jamais plus large) ; `verif_exemples_C.py` (outil de l'A7, close) abandonné. **Reste** : `validate_content.py` (mots réservés et données décimales dans « Voir autrement »), `figures.py` (face de solide aplatie), puis les problèmes de la banque dans l'écran des devoirs (fin de R9 P4).
 2. **R8 partie 4** : lot d'explications « Voir autrement » méthode de Singapour, avec la figure en barres.
 3. **M1 avant Google Play** : charte acceptée et datée dans l'application, vérification du mentor datée en base, signalement envoyé par email, détection des coordonnées dans les messages, politique de confidentialité, règles Familles de Google Play, classification, comptes de test.
@@ -71,6 +75,7 @@ Rappels techniques : tests `npx vitest run --maxWorkers=1 --minWorkers=1`, `npm 
 
 ## 5. À faire par Gauthier
 
+0. **Coller `0051_lien_parent_verrouille.sql`** (SQL Editor) ; envoyer la capture de « Mon chemin » (H6) ; ranger les PDF de `_travail/lycee/a_ranger/` dans `Programme mathématiques/Lycée/`.
 1. **Valider la charte du mentor v1** (`Management de Projet/mentorat/charte_mentor.md`).
 2. **Ouvrir le compte Digital Samba** et transmettre la clé API sans la coller dans un fichier commité ; **trouver 2 ou 3 mentors** (kit de recrutement).
 3. **Essais de `TESTS_MANUELS.md`** :

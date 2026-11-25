@@ -4,7 +4,7 @@
 >
 > Règles : une case cochée = livré **et** vérifié (tests, ou essai de Gauthier noté dans `TESTS_MANUELS.md`). On coche `[x]` en ajoutant la date et le commit en fin de ligne. Une case commencée reste vide, avec « en cours » en fin de ligne. Le texte d'origine est recopié mot pour mot au §16.
 
-**Avancement : 8 / 70** (à recompter à chaque case cochée)
+**Avancement : 16 / 70** (à recompter à chaque case cochée)
 
 ## 0. Ordre de passage (chef de projet, 25/11/2026)
 
@@ -13,15 +13,15 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 | Sprint | Cases | Base | État |
 |---|---|---|---|
 | **R11 rapides** | A1, A2 (écran), K1, K2, S1, S2 | non | **fait** le 25/11 (essai n° 66) |
-| R12 comptes et parent | A2 (invitation), A3, A4, A5, D1 à D7 | 0051 | |
+| R12 comptes et parent | A2 (invitation), A3, A4, A5, D1 à D7, G2 | 0051 | **fait** le 26/11 (`7f43cfb`), 0051 à coller, essai n° 67 ; D6 avec R16 |
 | R13 mentorat et cours ponctuels | E5, C1 à C5, M1 à M7, P3 | 0052 | |
 | R14 messages et notifications | E1 à E4 | peut-être | |
-| R15 Mon chemin et graphe | H1 à H5, G1, G2 | non | attend la capture (H6) |
+| R15 Mon chemin et graphe | H1 à H5, G1 | non | attend la capture (H6) ; G2 fait en R12 |
 | R16 synthèse des devoirs blancs | B1 à B5, P4, D6 | 0053 | |
 | R17 paramètres | R1 à R3 | non | |
 | R18 professeur | P1, P2, P5 | peut-être | |
 | **Visuels** (contenu, en parallèle) | V1 à V5 | non | |
-| **Lycée** (contenu, en parallèle) | L1 à L9 | non | L2 fait ; L1 pilote lancé (cartographe, figures) |
+| **Lycée** (contenu, en parallèle) | L1 à L9 | non | L2 fait ; pilote 2nde : DAG de 34 compétences, figures et consignes prêts (`2073c7e`), fusion et rédaction ensuite |
 
 ---
 
@@ -68,7 +68,7 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 ## 6. Graphe
 
 - [ ] **G1** Les notions non sues de sa classe ou des classes antérieures ressortent nettement (rouge ou autre design) : ce sont elles qui bloquent, l'élève devrait les savoir.
-- [ ] **G2** Graphe d'un élève vu par le professeur : les bulles rondes de l'élève (la référence), plus l'ancien graphe.
+- [x] **G2** Graphe d'un élève vu par le professeur : les bulles rondes de l'élève (la référence), plus l'ancien graphe. (fait le 26/11, R12, essai n° 67)
 
 ## 7. Visuels : gros chantier, partout
 
@@ -95,19 +95,19 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 
 - [x] **A1** La première page est « Se connecter », pas « Créer un compte ». (fait le 25/11, R11, essai n° 66)
 - [x] **A2** Plus de « Créer un compte parent » sur la page de connexion. (fait le 25/11, R11, essai n° 66)
-- [ ] **A3** Élève de moins de 15 ans : à la création de son compte, un email part au parent ; le parent accepte, crée son compte avec son propre mot de passe et arrive sur son tableau de bord.
-- [ ] **A4** Élève de 15 ans ou plus (ou qui a contourné) : il ajoute un parent par son email ; un lien part ; le parent crée son compte.
-- [ ] **A5** L'élève ne peut pas modifier l'email de son parent.
+- [x] **A3** Élève de moins de 15 ans : à la création de son compte, un email part au parent ; le parent accepte, crée son compte avec son propre mot de passe et arrive sur son tableau de bord. (fait le 26/11, R12, essai n° 67)
+- [x] **A4** Élève de 15 ans ou plus (ou qui a contourné) : il ajoute un parent par son email ; un lien part ; le parent crée son compte. (fait le 26/11, R12, essai n° 67)
+- [ ] **A5** L'élève ne peut pas modifier l'email de son parent. (en cours : 0051 écrite et testée, à coller par Gauthier)
 
 ## 11. Tableau de bord parent
 
-- [ ] **D1** Toutes les statistiques de l'enfant.
-- [ ] **D2** Son graphe (bulles rondes).
-- [ ] **D3** Les exercices faits.
-- [ ] **D4** Une synthèse de ce sur quoi il doit progresser.
-- [ ] **D5** Avant le brevet ou le bac : est-il sur la bonne voie ou en retard ?
+- [x] **D1** Toutes les statistiques de l'enfant. (fait le 26/11, R12, essai n° 67)
+- [x] **D2** Son graphe (bulles rondes). (fait le 26/11, R12, essai n° 67)
+- [x] **D3** Les exercices faits. (fait le 26/11, R12, essai n° 67)
+- [x] **D4** Une synthèse de ce sur quoi il doit progresser. (fait le 26/11, R12, essai n° 67)
+- [x] **D5** Avant le brevet ou le bac : est-il sur la bonne voie ou en retard ? (fait le 26/11, R12, essai n° 67)
 - [ ] **D6** Les synthèses de ses devoirs blancs (§9).
-- [ ] **D7** (Gauthier) Voir enfin le tableau de bord parent en vrai, une fois A3 et A4 faits.
+- [ ] **D7** (Gauthier) Voir enfin le tableau de bord parent en vrai, une fois A3 et A4 faits. (possible dès maintenant : mode démonstration, « Espace parent (Claire) », ou essai n° 67)
 
 ## 12. Paramètres (élève et professeur)
 
