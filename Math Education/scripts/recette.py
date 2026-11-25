@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -88,6 +89,18 @@ def dernier_par_element(verdicts: list[dict]) -> tuple[dict[tuple[str, str], dic
     return retenus, desaccords
 
 
+def explications_citees(carte: dict, commentaire: str | None) -> list[dict]:
+    """Les explications « Voir autrement » de la carte que le commentaire nomme.
+
+    La base ne juge que des exercices et des cartes (0008) : une explication se
+    juge avec sa carte. Le relecteur la vise en citant son identifiant
+    (« MM-C-01-A02 ») ; elle suit alors le verdict de la carte et la reprise
+    la nomme.
+    """
+    cites = set(re.findall(r"MM-[A-Z]-\d{2}-A\d{2}", commentaire or ""))
+    return [a for a in carte.get("autrement") or [] if a.get("id") in cites]
+
+
 def section_reprise(invalides: list[tuple[dict, dict]], date: str) -> str:
     lignes = [f"\n## Report du {date}\n", f"{len(invalides)} element(s) a reprendre.\n"]
     for element, v in invalides:
@@ -99,6 +112,8 @@ def section_reprise(invalides: list[tuple[dict, dict]], date: str) -> str:
             lignes.append(f"- Reponse attendue : {json.dumps(element['answer'], ensure_ascii=False)}")
         else:
             lignes.append(f"\n### {element['id']} (carte : {element['title']})\n")
+            for a in explications_citees(element, v["commentaire"]):
+                lignes.append(f"- Explication visée : {a['id']} ({a.get('methode')}, « {a.get('titre', '')} »)")
         commentaire = " / ".join(l.strip() for l in v["commentaire"].splitlines() if l.strip())
         lignes.append(f"- **Commentaire du relecteur** : {commentaire}")
     return "\n".join(lignes) + "\n"
@@ -143,6 +158,12 @@ def main() -> int:
         if element["review_status"] != nouveau:
             changements.append((id_, element["review_status"], nouveau))
             element["review_status"] = nouveau
+        if type_ == "mindmap":
+            # Une explication citee dans le commentaire suit le verdict de sa carte.
+            for a in explications_citees(element, v["commentaire"]):
+                if a.get("review_status") != nouveau:
+                    changements.append((a["id"], a.get("review_status"), nouveau))
+                    a["review_status"] = nouveau
         if v["verdict"] == "invalide":
             invalides.append((element, v))
 
