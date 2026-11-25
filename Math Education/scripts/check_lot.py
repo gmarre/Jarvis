@@ -142,7 +142,9 @@ def main() -> int:
         # Le contenu temporaire n'a pas de dossier figures : le validateur lit
         # celles de la banque, plus celles du lot (dossiers --figures, et
         # descriptions d'un lot « Voir autrement », ecrites ici en premier).
-        extra = [str(contenu.CONTENT / "figures")] + [str(d) for d in fichiers("--figures")]
+        # Le lot passe avant la banque : une figure reprise sous le meme nom est
+        # controlee dans sa nouvelle version, pas dans l'ancienne (dette A10).
+        extra = [str(d) for d in fichiers("--figures")] + [str(contenu.CONTENT / "figures")]
         if figs_in:
             dossier_lot = tmp / "figures_lot"
             dossier_lot.mkdir()
