@@ -1,6 +1,6 @@
 # Reprise : où en est le chef de projet (25 novembre 2026)
 
-> À lire en premier à l'ouverture d'une nouvelle discussion. Détail : `PLAN_CONTENU.md` (cible **brevet de juin 2027**), `FEUILLE_DE_ROUTE.md`, `DECISIONS.md`, `git log`. Rien n'est poussé. Dernier commit : `feb1c3c`.
+> À lire en premier à l'ouverture d'une nouvelle discussion. Détail : `PLAN_CONTENU.md` (cible **brevet de juin 2027**), `FEUILLE_DE_ROUTE.md`, `DECISIONS.md`, `git log`. Rien n’est poussé. Dernier commit : voir `git log`.
 
 ## 1. Où on en est
 
@@ -18,7 +18,7 @@
 ### Base et fonctions
 
 - Migrations **jusqu'à 0050 collées et vérifiées** (25/11) : 0049 comptes rendus et devoirs d'entraînement, 0050 mentorat.
-- Fonctions : `corriger` v30, `rendre-super` v13, `rendre-sujet` v3 (aucun redéploiement nécessaire depuis : la correction n'a pas changé).
+- Fonctions : `corriger` v30, `rendre-super` v13, `rendre-sujet` v3. Le dépôt a un changement non déployé de `_shared/correction.ts` (`fe1a995`, `formatExpected`) sans effet sur le contenu actuel (0 prix concerné sur 8 876 réponses) : à embarquer au prochain déploiement des trois fonctions (ETAT §3).
 
 ### Application (retours de Gauthier du 23 novembre)
 
@@ -48,7 +48,7 @@ Questions encore ouvertes, écrites « sera précisé » sur les pages : statut 
 
 ## 3. À faire par Claude ensuite (dans l'ordre)
 
-1. **Dettes de code** (une session « application et scripts ») : Go sert le « Cherche d'abord » de la partie de la compétence ; `formatExpected` (3 décimales) ; `validate_content.py` (mots réservés et données décimales dans « Voir autrement », plus petite classe pour les « Erreurs classiques », `modele_barres` dans `verif_exemples_C.py`) ; `figures.py` (échelle commune des solides, face aplatie) ; `check_lot.py` (figure de même nom) ; `recette.py` (identifiant d'explication) ; `verif_katex.mjs` (tabulation). Puis les problèmes de la banque dans l'écran des devoirs (fin de R9 P4).
+1. **Dettes de code : faites le 25/11** : Go sert le « Cherche d'abord » de la partie de la compétence (`27582da`) ; `formatExpected` (`fe1a995`, non déployé, voir §1) ; `figures.py` option `meme_echelle` (`7326647` ; d'office, elle rendait minuscules les solides voisins, et P034-D-04 était déjà juste) ; `check_lot.py` figure du lot d'abord (`b3d91c6`) ; `recette.py` explication citée par son identifiant (`85fb5c6`) ; contrôle KaTeX des caractères de contrôle (`c12b9b7`, 24 251 formules passent). Décidé (CP) : les « Erreurs classiques » restent contrôlées à la plus petite classe de la carte (plus strict, jamais plus large) ; `verif_exemples_C.py` (outil de l'A7, close) abandonné. **Reste** : `validate_content.py` (mots réservés et données décimales dans « Voir autrement »), `figures.py` (face de solide aplatie), puis les problèmes de la banque dans l'écran des devoirs (fin de R9 P4).
 2. **R8 partie 4** : lot d'explications « Voir autrement » méthode de Singapour, avec la figure en barres.
 3. **M1 avant Google Play** : charte acceptée et datée dans l'application, vérification du mentor datée en base, signalement envoyé par email, détection des coordonnées dans les messages, politique de confidentialité, règles Familles de Google Play, classification, comptes de test.
 4. **R10** dès que Gauthier a la clé Digital Samba (Edge Function, salle dans l'application).
@@ -56,7 +56,7 @@ Questions encore ouvertes, écrites « sera précisé » sur les pages : statut 
 6. Lycée : le pilote L1 attend la clôture de L0b (essai n° 40) et le test avec cinq enfants.
 7. Bloc D (déploiement, `GUIDE_DEPLOIEMENT.md`) en dernier, puis la bêta fermée (5 à 10 élèves). Séances mélangées de Go : après la bêta.
 
-Rappels techniques : tests `npx vitest run --maxWorkers=1 --minWorkers=1`, `npm run lint`, `npm run build`, e2e `npx playwright test --config playwright.config.cjs --workers=1` (relancer `--last-failed` si la machine est chargée ; deux parcours dépendent de l'heure) ; Python `.venv/Scripts/python.exe -m unittest discover -s scripts -p "test_*.py"`. Agents : deux à la fois au plus, gabarits dans `_travail/A10_primaire/lancement_agents.md` ; une coupure de session les arrête, on les reprend par message. Écrire un antislash dans un fichier par `chr(92)`, jamais par heredoc. APK : `npm run build`, `npx cap sync android`, `android/gradlew.bat assembleDebug -q` avec `JAVA_HOME="C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot"`, puis `adb install -r`.
+Rappels techniques : tests `npx vitest run --maxWorkers=1 --minWorkers=1`, `npm run lint`, `npm run build`, e2e `npx playwright test --config playwright.config.cjs --workers=1` (relancer `--last-failed` si la machine est chargée ; deux parcours dépendent de l'heure) ; Python `.venv/Scripts/python.exe -m unittest discover -s scripts -p "test_*.py"`. Agents : deux à la fois au plus, gabarits dans `_travail/A10_primaire/lancement_agents.md` ; une coupure de session les arrête, on les reprend par message. Écrire un antislash dans un fichier par `chr(92)`, jamais par heredoc. APK : `npm run build`, `npx cap sync android`, `android/gradlew.bat assembleDebug -q` avec `JAVA_HOME="C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot"` **et `ANDROID_HOME="$LOCALAPPDATA/Android/Sdk"`** (sinon « SDK location not found »), puis `adb install -r`. Le 25/11, le HONOR branché n'exposait plus d'interface ADB (débogage USB coupé) : l'APK a été copié dans « Téléchargements » par le transfert de fichiers (Shell.Application, PowerShell) et installé à la main par Gauthier.
 
 ## 4. Dettes du contenu et du DAG
 
@@ -65,7 +65,7 @@ Rappels techniques : tests `npx vitest run --maxWorkers=1 --minWorkers=1`, `npm 
 - Compétences au plafond des familles de tâches (on ne leur ajoute plus d'exercice) : E028, E029, L010, G023, D024, A026, B058.
 - À la recette : G002 suit un code 4 fois sur 12 (accepté), A013-E-03 lit un quotient de table.
 - Stock d'identités (x ± b)² et de décompositions entre 100 et 500 presque épuisé entre les sujets.
-- Le validateur applique aux « Erreurs classiques » la plus petite classe de la carte ; il ne contrôle ni les mots réservés ni les données décimales reprises dans « Voir autrement » ; leçon A8 : chercher les données reprises dans tout le domaine.
+- Le validateur ne contrôle ni les mots réservés ni les données décimales reprises dans « Voir autrement » ; leçon A8 : chercher les données reprises dans tout le domaine.
 
 ## 5. À faire par Gauthier
 
