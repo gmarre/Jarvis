@@ -228,6 +228,9 @@ describe('formatExpected', () => {
     expect(formatExpected({ ...base, answer: { value: 3.9, unit: '€' } })).toBe('3,90 €')
     expect(formatExpected({ ...base, answer: { value: 42, unit: '€' } })).toBe('42 €')
     expect(formatExpected({ ...base, answer: { value: 3.9, unit: 'kg' } })).toBe('3,9 kg')
+    // Prix exact a trois decimales : jamais arrondi au centime dans le corrige.
+    expect(formatExpected({ ...base, answer: { value: 3.125, unit: '€' } })).toBe('3,125 €')
+    expect(formatExpected({ ...base, answer: { value: 0.29, unit: '€' } })).toBe('0,29 €')
   })
 
   it('accepte la virgule a la saisie d une reponse decimale', () => {

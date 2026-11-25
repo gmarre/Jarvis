@@ -1314,8 +1314,12 @@ export function formatExpected(exercise: ExerciceACorriger): string {
   // Sans cela, le corrige montrait « 3.5 » a un eleve a qui l'on apprend la
   // virgule (domaine D, nombres decimaux).
   // Un prix s'ecrit avec ses centimes : 3,90 €, pas 3,9 € (releve en relecture,
-  // etape 3). Un prix entier reste sans decimales : 42 €.
-  const prix = unit === '€' && typeof value === 'number' && !Number.isInteger(value)
+  // etape 3). Un prix entier reste sans decimales : 42 €. Un prix exact a plus
+  // de deux decimales (3,125 €, prix unitaire) s'affiche entier : arrondi au
+  // centime, le corrige montrait une autre valeur que la reponse juste
+  // (releve par le relecteur 6e d'A11).
+  const auCentime = typeof value === 'number' && Math.abs(value * 100 - Math.round(value * 100)) < 1e-9
+  const prix = unit === '€' && typeof value === 'number' && !Number.isInteger(value) && auCentime
   const nombre = typeof value === 'number' ? (prix ? value.toFixed(2) : String(value)) : String(value)
   // Un negatif s'affiche avec le signe moins typographique, comme dans les
   // enonces : le trait d'union est trop court pour un eleve qui decouvre les
