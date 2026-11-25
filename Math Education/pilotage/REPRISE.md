@@ -1,39 +1,81 @@
 # Reprise : où en est le chef de projet (25 novembre 2026)
 
-> À lire en premier à l'ouverture d'une nouvelle discussion. Suivi détaillé : `PLAN_CONTENU.md` (cible **brevet de juin 2027**). Historique des livraisons : `DECISIONS.md` et `git log`. Rien n'est poussé.
+> À lire en premier à l'ouverture d'une nouvelle discussion. Détail : `PLAN_CONTENU.md` (cible **brevet de juin 2027**), `FEUILLE_DE_ROUTE.md`, `DECISIONS.md`, `git log`. Rien n'est poussé. Dernier commit : `feb1c3c`.
 
 ## 1. Où on en est
 
-- **Collège complet** (12 exercices par compétence), « Voir autrement » sur les 79 leçons (A8), domaine Q « Programmation » complet, 29 devoirs blancs (A11), 9 examens blancs 2027 de 4 versions (D5), banque de 98 problèmes d'annales : tout est relu, fusionné et **en ligne**. Migrations jusqu'à 0048 collées ; `corriger` v30, `rendre-super` v13, `rendre-sujet` v3.
-- **A10 primaire en cours** (consigne `_travail/A10_primaire/consigne_primaire.md`, 18 lots) :
-  - pilote CP_B et vague 1 (CP_PA, CP_GP, CE1_AC, CE1_BG, CE1_CB) relus et **en ligne** (dernier commit `bdda9d6`) ; leçons dans `_travail/A10_primaire/lecons_vague1.md` ;
-  - vague 2 terminée et **en ligne le 24/11** : CE2_BG (9,5 %, copie relue), CE2_GACDK (2,1 %), CE2_PB (0 %), CE1_PKD (7,1 %, copie relue) ; 3 745 exercices en base (commit `94e6f70`) ;
-  - vague 3 : CM1_D, CM1_DG, CM1_GB, CM1_BAC relus et **en ligne le 24/11** (3 907 exercices en base, commit `6f4b57c`) ; CM1_FKL (2,8 %) et CM1_CPE (0 %) relus et en ligne le 24/11 ; CM2_DG relu (4,8 %) et en ligne le 24/11 ; CM2_PAB (2,6 %) et CM2_ELCFK (2,4 %) relus et en ligne le 25/11 : **A10 primaire terminé** (19 lots, 4 104 exercices en base) ; A10 coché dans `PLAN_CONTENU.md`, relecture humaine au tirage n° 65 de `TESTS_MANUELS.md`. Décidé le 24/11 avec Gauthier : aller au bout, deux agents à la fois.
-- **Application (24/11)** : R7 fait (`3d615d9`) ; R8 partie 1 faite (`ec896cf` : bouton « Voir autrement » plein avec pictogramme, figure en tête, bandeau « Tout voir autrement ») ; reste de R8 : proposé après deux erreurs, figure en barres étendue, lot Singapour. R8 partie 2 faite (`d7c7d2f`, « Voir autrement » proposé après deux erreurs). R9 P1, P2 et P3 faits (« Aujourd'hui » du professeur, fiche élève dans le temps, compte rendu de cours `d1f9308`) ; migration 0049 collée et vérifiée en base le 25/11 (compte rendu, devoirs d'entraînement) ; P4 fait aussi (devoirs d'entraînement, sujets entiers ; les problèmes de la banque restent à brancher dans l'écran, le schéma les accepte déjà) ; ensuite P5 à P7. Essais n° 56 à 61 ajoutés.
-- **Arrêt du 15 novembre** : limite hebdomadaire atteinte, 7 agents coupés. État exact et gabarits de relance : `_travail/A10_primaire/lancement_agents.md`.
+### Contenu : tout est en ligne, du CP à la 3e
 
-## 2. À faire par Claude ensuite (dans l'ordre)
+| | État |
+|---|---|
+| Collège (6e à 3e) | 12 exercices par compétence, relus, en ligne |
+| **Primaire (A10, CP à CM2)** | **terminé le 25/11** : 19 lots, 769 exercices neufs, toutes les copies relues fusionnées ; bloquants avant relecture de 0 % à 9,5 % (CP_B 7,1 %, CE1_PKD 7,1 %, CE2_BG 9,5 % au-dessus du seuil, leçons passées à la consigne) ; leçons dans `_travail/A10_primaire/lecons_vague1.md` |
+| Lot « dettes de la banque » (autre discussion du 25/11) | relu (5,3 %, A013-M-02), fusionné et publié (`2c3a024`, `feb1c3c`) : 12 exercices, 4 super exercices, 2 cartes repris (A013 ramené dans les tables, P008-E-02, K037-M-03, B005-M-02, E036 tolérance, B052-M-02, courbes de L024, SX-E006-01 et SX-E010-01, recoupements SX-D018-01, EX-J038-E-02, MM-G-13, MM-C-01-A02) ; B004 prérequis de B043 et d'A013 (leurs descriptions demandent addition et soustraction avec retenue) ; dossier `_travail/dettes_banque/` |
+| Réponses en liste | A027 (4 exercices) accepte la liste dans n'importe quel ordre (`f7224f0`) |
+| En base | 342 compétences, **4 104 exercices**, 82 cartes mentales (749 « Voir autrement »), 1 862 cartes défi, 489 super exercices, 80 sujets ; publication vérifiée |
+| Autres | « Voir autrement » sur les 79 leçons (A8), domaine Q complet, 29 devoirs blancs (A11), 9 examens blancs 2027 de 4 versions (D5), 98 problèmes d'annales |
 
-1. (Fait le 25/11 : lot « dettes de la banque » relu, 5,3 % de bloquants avant relecture, fusionné, commit `2c3a024`, publié et vérifié en base ; B004 prérequis de B043 et d'A013. Dossier `_travail/dettes_banque/`.)
-2. **Prochaine session (bloc application et scripts)** : les dettes de code du §3, dans cet ordre : Go sert le « Cherche d'abord » de la partie de la compétence ; `formatExpected` (3 décimales) ; `validate_content.py` (mots réservés et données décimales dans « Voir autrement », plus petite classe pour les « Erreurs classiques », `modele_barres` dans `verif_exemples_C.py`) ; `figures.py` (échelle commune des solides, face aplatie) ; `check_lot.py` (figure de même nom) ; `recette.py` (identifiant d'explication) ; `verif_katex.mjs` (tabulation). Puis brancher les problèmes de la banque dans l'écran des devoirs d'entraînement (fin de R9 P4). Petites dettes du DAG à trancher : description de G023, « choisir une unité adaptée » au CM1.
-3. Ensuite, côté contenu : rien de bloquant avant le lycée. Le pilote L1 attend la clôture de L0b (essai n° 40 de Gauthier) et le test avec cinq enfants (décision du 07/11).
-4. **En parallèle, côté application (retours du 23 novembre, `FEUILLE_DE_ROUTE.md` §« Retours de Gauthier du 23 novembre »)** : R7 fait (accueil, lien du dessin complet) ; ensuite R8 « Voir autrement » visible et graphique, R9 espace professeur v2 (propositions puis code), R10 visio sans Jitsi (Digital Samba retenu le 23/11 pour la protection des données ; compte à ouvrir par Gauthier, DPA à vérifier), puis M1 mentorat (**codé le 24/11** : migration 0050 testée, TEST 329 à 339, écrans élève, mentor et parent, essai n° 62 ; reste la charte du mentor à rédiger et la vérification des mentors datée en base ; les 12 réponses de Gauthier sont dans DECISIONS, 23/11 ; **page de présentation faite le 24/11** : `Management de Projet/mentorat/mentorat_racine.html`, publiée en page privée https://claude.ai/artifact/L8jBPSZZGua2uzfqL784gm, à republier depuis ce fichier ; page Abonnement : formules côte à côte, mentorat « En préparation »), M2 et M3. Avant Google Play : la liste « mentorat et mineurs » de la feuille de route.
-4 ter. **Présentation commerciale (P0, demandé le 24/11)** : partie professeur d'abord, chiffres identiques partout (cours 16 € par élève et par séance, mentorat 18 € par élève et par mois pour environ 1 h, rendez-vous visio de 30 min). Pages privées : « Enseigner avec Racine » `Management de Projet/professeurs/professeurs_racine.html` (https://claude.ai/artifact/FK3ADpLM1Ar9CExjjLJb4k) et le mentorat (lien ci-dessus), à republier depuis leur fichier. Ensuite : kit de recrutement des mentors ; la partie parent à la fin.
-4 bis. Le bloc D (déploiement) en dernier (`GUIDE_DEPLOIEMENT.md`), puis la bêta fermée (5 à 10 élèves, à planifier avec Gauthier). Séances mélangées de Go : reportées après la bêta.
-5. Réinstaller l'APK si le code web change : `npm run build`, `npx cap sync android`, `android/gradlew.bat assembleDebug -q` avec `JAVA_HOME="C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot"`, `gradlew --stop`, puis `"$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe" install -r Math_Edu_Application/android/app/build/outputs/apk/debug/app-debug.apk`.
-6. Tests : `npx vitest run --maxWorkers=1 --minWorkers=1`, `npm run lint`, `npm run build`, e2e si un écran change ; Python `.venv/Scripts/python.exe -m unittest discover -s scripts -p "test_*.py"`. `comparer-correction.mjs` : `--max 12000`, deux appels si plusieurs gros domaines.
+### Base et fonctions
 
-## 3. Dettes
+- Migrations **jusqu'à 0050 collées et vérifiées** (25/11) : 0049 comptes rendus et devoirs d'entraînement, 0050 mentorat.
+- Fonctions : `corriger` v30, `rendre-super` v13, `rendre-sujet` v3 (aucun redéploiement nécessaire depuis : la correction n'a pas changé).
 
-Petites dettes : la description de G023 cite la propriété d'angles du trapèze rectangle, sans exercice possible sur une figure juste (relecteur CM2_DG, 24/11) ; l'objectif du CM1 « choisir une unité adaptée » n'est porté par aucune compétence du DAG (relecteur CM1_CPE, 24/11) ; à la recette, G002 suit un code 4 fois sur 12 (accepté le 25/11, famille « choisir le code » déjà à trois) et A013-E-03 lit un quotient de table (A013 saturée) ; Go sert le premier « Cherche d'abord » d'une carte, même s'il appartient à la partie d'une autre compétence (MM-Q-03 : celui de Q007 avant Q008 et Q010, hors de leur chaîne) : servir celui de la partie de la compétence quand il existe ; stock d'identités (x ± b)² et de décompositions entre 100 et 500 presque épuisé entre les sujets (règle commune à prévoir pour la banque d'annales) ; `formatExpected` affiche un prix exact à 3 décimales arrondi à 2 au corrigé (relecteur 6e d'A11) ; le validateur applique aux « Erreurs classiques » la plus petite classe de la carte ; `figures.py` met chaque solide d'une figure à sa propre échelle (deux cylindres « de même rayon » dessinés différents, P034-D-04 de 5e) ; `verif_exemples_C.py` ne connaît pas `modele_barres` ; `recette.py` ne vise pas une explication par son identifiant ; `check_lot.py` vérifie la figure de la banque quand une figure du lot porte le même nom ; `figures.py` pourrait refuser une face de solide aplatie (leçon 14) ; leçon A8 : chercher les données reprises dans tout le domaine, énoncés en mots compris ; le validateur ne contrôle pas les mots réservés à une compétence dans les explications « Voir autrement », ni les données décimales reprises ; le contrôle KaTeX ne voit pas une tabulation née d'un `\t` mal échappé (`validate_content.py` le voit pour la banque, pas `verif_katex.mjs`).
+### Application (retours de Gauthier du 23 novembre)
 
-## 4. À faire par Gauthier
+| Sprint | État |
+|---|---|
+| R7 accueil (révision et Go en tête, planning dessous ; lien « dessin complet » retiré) | fait (`3d615d9`) |
+| R8 « Voir autrement » visible et graphique | parties 1 et 2 faites (bouton plein avec pictogramme, bandeau « Tout voir autrement », proposé après deux erreurs) ; partie 3 : figure `modele_barres` à morceaux inégaux (`751809c`) ; **reste : le lot d'explications Singapour (barres)** |
+| R9 espace professeur v2 | **P1 à P8 faits** (24/11) : « Aujourd'hui », fiche élève sur 4 semaines, compte rendu de cours, devoirs d'entraînement, préparer un cours (`b405881`), messages types et « Mon activité » (`d2fd3fb`), entrée du mentorat ; à juger par Gauthier (essais n° 56 à 64). Reste : brancher les problèmes de la banque dans l'écran des devoirs (le schéma les accepte) |
+| R10 visio sans Jitsi | Digital Samba retenu (protection des données) ; **attend le compte et la clé API de Gauthier** |
+| M1 mentorat, formule A | codé (onglet, page élève et mentor, objectifs, point de la semaine, bilans 3, 6, 9, accord du parent) ; 0050 collée ; essai n° 62 ; **reste : charte acceptée et datée dans l'application, vérification du mentor datée en base** |
+| M2, M3 (méthode, Objectif brevet) ; M4 (entre pairs) | après M1 ; M4 plus tard |
 
-1. (Fait : application installée.)
-2. (Fait le 25/11 : migrations 0049 et 0050 collées, vérifiées en base.) Valider la charte du mentor v1 (`Management de Projet/mentorat/charte_mentor.md`).
-3. Créer le mot de passe de son compte Google dans Profil (ordinateur), pour se connecter au téléphone.
-4. Essais de `TESTS_MANUELS.md` : n° 41 à 55 (téléphone à réinstaller d'abord ; fractions KaTeX à regarder sur le portable).
-5 bis. Essai n° 40 sur téléphone, puis clôture du sprint L0b (skill `cloture-sprint`, avec Claude).
-6. (Fait le 23/11 : réponses au mentorat M1.) Ouvrir le compte Digital Samba (visio, R10, retenu le 23/11) et transmettre la clé API au CP sans la coller dans un fichier commité ; trouver 2 ou 3 mentors dans son entourage.
-7. Ouvrir tôt le compte Google Play (25 $), décisions de `GUIDE_DEPLOIEMENT.md`.
-5. (Tranché le 14/11 : longueurs à l'échelle, seuls les angles calculés hors mesure, voir DECISIONS.)
+## 2. Présentation commerciale (P0, demandée le 24/11)
+
+Règle : **chiffres identiques partout**. Cours en petit groupe 20 € par élève les 1 h 30, dont 16 € au professeur (80 %), soit 48 € la séance à 3 élèves (32 €/h). Mentorat 29,99 €/mois, dont 18 € au mentor par élève et par mois pour environ 1 h (4 réponses, un rendez-vous visio de **30 minutes** par mois, bilan). Rien n'est encaissé pendant la bêta. Comparaison : agences de soutien scolaire, 15 à 33 € brut de l'heure (offres France Travail 2026).
+
+| Artefact | Fichier | Lien (privé, à partager depuis la page) | Contenu |
+|---|---|---|---|
+| Le mentorat Racine (v2) | `Management de Projet/mentorat/mentorat_racine.html` | https://claude.ai/artifact/L8jBPSZZGua2uzfqL784gm | 9 semaines et 3 bilans, mentors vérifiés, le parent, formules, abonnements, recherche et sources ; **partie « Pour le mentor »** ajoutée le 24/11 (temps, gain, lien vers la page professeur) |
+| Enseigner avec Racine (v2) | `Management de Projet/professeurs/professeurs_racine.html` | https://claude.ai/artifact/FK3ADpLM1Ar9CExjjLJb4k | trois façons de gagner, **calculateur** (cours, élèves, mentorés), échelle des taux horaires, outils avec leur état, cadre, bêta, questions |
+| Kit de recrutement des mentors | `Management de Projet/professeurs/kit_recrutement_mentors.md` | (fichier) | message à envoyer, profil, entretien de 15 min, étapes jusqu'au premier élève, ce qu'on ne promet pas encore |
+| Charte du mentor v1 | `Management de Projet/mentorat/charte_mentor.md` | (fichier) | **à valider par Gauthier** |
+
+Les pages se republient depuis leur fichier (même chemin, même lien). **Suite : la partie parent, à la fin**, avec les mêmes chiffres.
+
+Questions encore ouvertes, écrites « sera précisé » sur les pages : statut de paiement des professeurs (auto-entrepreneur ou autre) et contrat ; règle d'un cours à un seul inscrit (10,67 €/h) ; nombre d'élèves par mentor après la bêta (2 pendant).
+
+## 3. À faire par Claude ensuite (dans l'ordre)
+
+1. **Dettes de code** (une session « application et scripts ») : Go sert le « Cherche d'abord » de la partie de la compétence ; `formatExpected` (3 décimales) ; `validate_content.py` (mots réservés et données décimales dans « Voir autrement », plus petite classe pour les « Erreurs classiques », `modele_barres` dans `verif_exemples_C.py`) ; `figures.py` (échelle commune des solides, face aplatie) ; `check_lot.py` (figure de même nom) ; `recette.py` (identifiant d'explication) ; `verif_katex.mjs` (tabulation). Puis les problèmes de la banque dans l'écran des devoirs (fin de R9 P4).
+2. **R8 partie 4** : lot d'explications « Voir autrement » méthode de Singapour, avec la figure en barres.
+3. **M1 avant Google Play** : charte acceptée et datée dans l'application, vérification du mentor datée en base, signalement envoyé par email, détection des coordonnées dans les messages, politique de confidentialité, règles Familles de Google Play, classification, comptes de test.
+4. **R10** dès que Gauthier a la clé Digital Samba (Edge Function, salle dans l'application).
+5. **Présentation** : partie parent.
+6. Lycée : le pilote L1 attend la clôture de L0b (essai n° 40) et le test avec cinq enfants.
+7. Bloc D (déploiement, `GUIDE_DEPLOIEMENT.md`) en dernier, puis la bêta fermée (5 à 10 élèves). Séances mélangées de Go : après la bêta.
+
+Rappels techniques : tests `npx vitest run --maxWorkers=1 --minWorkers=1`, `npm run lint`, `npm run build`, e2e `npx playwright test --config playwright.config.cjs --workers=1` (relancer `--last-failed` si la machine est chargée ; deux parcours dépendent de l'heure) ; Python `.venv/Scripts/python.exe -m unittest discover -s scripts -p "test_*.py"`. Agents : deux à la fois au plus, gabarits dans `_travail/A10_primaire/lancement_agents.md` ; une coupure de session les arrête, on les reprend par message. Écrire un antislash dans un fichier par `chr(92)`, jamais par heredoc. APK : `npm run build`, `npx cap sync android`, `android/gradlew.bat assembleDebug -q` avec `JAVA_HOME="C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot"`, puis `adb install -r`.
+
+## 4. Dettes du contenu et du DAG
+
+- Description de G023 : la propriété d'angles du trapèze rectangle n'a pas d'exercice possible sur une figure juste.
+- « Choisir une unité adaptée » (programme du CM1) : portée par aucune compétence.
+- Compétences au plafond des familles de tâches (on ne leur ajoute plus d'exercice) : E028, E029, L010, G023, D024, A026, B058.
+- À la recette : G002 suit un code 4 fois sur 12 (accepté), A013-E-03 lit un quotient de table.
+- Stock d'identités (x ± b)² et de décompositions entre 100 et 500 presque épuisé entre les sujets.
+- Le validateur applique aux « Erreurs classiques » la plus petite classe de la carte ; il ne contrôle ni les mots réservés ni les données décimales reprises dans « Voir autrement » ; leçon A8 : chercher les données reprises dans tout le domaine.
+
+## 5. À faire par Gauthier
+
+1. **Valider la charte du mentor v1** (`Management de Projet/mentorat/charte_mentor.md`).
+2. **Ouvrir le compte Digital Samba** et transmettre la clé API sans la coller dans un fichier commité ; **trouver 2 ou 3 mentors** (kit de recrutement).
+3. **Essais de `TESTS_MANUELS.md`** :
+   - n° 40 sur téléphone, puis clôture du sprint L0b avec Claude ;
+   - n° 41 à 55 (réinstaller l'application d'abord) ;
+   - n° 56 à 64 : espace professeur et mentorat (compte rendu, devoirs, mentorat, messages types, « Mon activité », préparer un cours) ;
+   - **n° 65 : relecture humaine du primaire**, 10 exercices tirés par lot (190 en tout).
+4. Créer le mot de passe du compte Google dans Profil (ordinateur), pour se connecter au téléphone.
+5. Trancher, quand il le voudra : statut de paiement des professeurs, cours à un seul inscrit, élèves par mentor après la bêta.
+6. Ouvrir tôt le compte Google Play (25 $), décisions de `GUIDE_DEPLOIEMENT.md`.
