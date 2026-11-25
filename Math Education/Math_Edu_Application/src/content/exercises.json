@@ -4319,7 +4319,7 @@
       "skill_id": "A013",
       "level": "entrainement",
       "type": "texte",
-      "statement": "Parmi 3, 5, 6 et 8, lesquels sont des diviseurs de 84 ?\n\nSépare-les par des virgules.",
+      "statement": "Parmi 3, 5, 6 et 8, lesquels sont des diviseurs de 12 ?\n\nSépare-les par des virgules.",
       "image": null,
       "answer": {
         "value": "3, 6",
@@ -4330,18 +4330,21 @@
           "6,3",
           "3 6",
           "3;6",
-          "6 et 3"
-        ]
+          "6 et 3",
+          "6 ; 3",
+          "3 ; 6"
+        ],
+        "forme": "solutions"
       },
       "solution_steps": [
-        "Un nombre est un diviseur de 84 si la division de 84 par ce nombre tombe juste.",
-        "$84 \\div 3 = 28$ : 3 est un diviseur de 84.",
-        "$84 \\div 5$ : $5 \\times 16 = 80$, il reste 4. 5 n'est pas un diviseur de 84.",
-        "$84 \\div 6 = 14$ : 6 est un diviseur de 84.",
-        "$84 \\div 8$ : $8 \\times 10 = 80$, il reste 4 également. 8 n'est pas un diviseur de 84.",
+        "Un nombre est un diviseur de 12 si la division de 12 par ce nombre tombe juste.",
+        "$12 \\div 3 = 4$, car $3 \\times 4 = 12$ : 3 est un diviseur de 12.",
+        "$12 \\div 5$ : $5 \\times 2 = 10$ et $5 \\times 3 = 15$, il reste 2. 5 n'est pas un diviseur de 12.",
+        "$12 \\div 6 = 2$, car $6 \\times 2 = 12$ : 6 est un diviseur de 12.",
+        "$12 \\div 8$ : $8 \\times 1 = 8$ et $8 \\times 2 = 16$ : 12 n'est pas dans la table de 8. 8 n'est pas un diviseur de 12.",
         "Réponse : 3, 6."
       ],
-      "hint": "Pose chaque division et regarde le reste.",
+      "hint": "Cherche 12 dans la table de chaque nombre proposé.",
       "estimated_duration_s": 120,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
@@ -4351,7 +4354,7 @@
       "skill_id": "A013",
       "level": "entrainement",
       "type": "qcm",
-      "statement": "Un libraire range 630 livres en piles égales.\n\nParmi 4, 7 et 8, quel nombre de piles est possible ?",
+      "statement": "Un libraire range 14 livres en piles égales.\n\nParmi 4, 7 et 8, quel nombre de piles est possible ?",
       "image": null,
       "choices": [
         {
@@ -4362,22 +4365,22 @@
         {
           "key": "b",
           "text": "4 piles",
-          "misconception": "L'élève pense que tout nombre pair se partage en 4 ; or $630 = 4 \\times 157 + 2$, il resterait 2 livres."
+          "misconception": "L'élève pense que tout nombre pair se partage en 4 ; or $4 \\times 3 = 12$ et $4 \\times 4 = 16$ : 14 n'est pas dans la table de 4, il resterait 2 livres."
         },
         {
           "key": "c",
           "text": "8 piles",
-          "misconception": "L'élève applique deux fois la règle du double : 630 est pair, donc il le croit divisible par 4 puis par 8 ; or $630 = 8 \\times 78 + 6$, il resterait 6 livres."
+          "misconception": "L'élève applique deux fois la règle du double : 14 est pair, il le croit divisible par 4 puis par 8 ; or $8 \\times 1 = 8$ et $8 \\times 2 = 16$ : 14 n'est pas dans la table de 8."
         }
       ],
       "answer": {
         "value": "a"
       },
       "solution_steps": [
-        "Pour que les piles soient égales et qu'il ne reste rien, le nombre de piles doit être un diviseur de 630.",
-        "$630 \\div 7 = 90$ : 7 piles de 90 livres, rien ne reste.",
-        "$630 \\div 4$ : $4 \\times 157 = 628$, il resterait 2 livres.",
-        "$630 \\div 8$ : $8 \\times 78 = 624$, il resterait 6 livres.",
+        "Pour que les piles soient égales et qu'il ne reste rien, le nombre de piles doit être un diviseur de 14.",
+        "$14 \\div 7 = 2$, car $7 \\times 2 = 14$ : 7 piles de 2 livres, rien ne reste.",
+        "$14 \\div 4$ ne tombe pas juste : $4 \\times 3 = 12$ et $4 \\times 4 = 16$, il resterait 2 livres.",
+        "$14 \\div 8$ ne tombe pas juste : $8 \\times 1 = 8$ et $8 \\times 2 = 16$ : 14 n'est pas dans la table de 8.",
         "Réponse : 7 piles."
       ],
       "hint": "Cherche la division qui tombe juste, sans aucun reste.",
@@ -4390,18 +4393,23 @@
       "skill_id": "A013",
       "level": "entrainement",
       "type": "numerique",
-      "statement": "Un maraîcher a 258 pommes. Il veut faire des sacs de 6 pommes, tous pleins.\n\nPeut-il utiliser toutes ses pommes ? Complète : $258 = 6 \\times \\ldots$",
+      "statement": "Un maraîcher a 63 pommes. Il veut faire des sacs de 7 pommes, tous pleins.\n\nPeut-il utiliser toutes ses pommes ? Complète : $63 = 7 \\times \\ldots$",
       "image": null,
       "answer": {
-        "value": 43
+        "value": 9,
+        "accepted": [
+          "9 sacs",
+          "9 sac",
+          "neuf",
+          "neuf sacs"
+        ]
       },
       "solution_steps": [
-        "Si la multiplication tombe juste, 6 est un diviseur de 258 : aucune pomme ne reste.",
-        "On cherche par quel nombre multiplier 6 pour obtenir 258.",
-        "$6 \\times 40 = 240$, puis il manque 18, et $6 \\times 3 = 18$ : au total $6 \\times 43 = 258$.",
-        "Il ne reste rien : le maraîcher remplit 43 sacs pleins, et 6 est bien un diviseur de 258."
+        "Si 63 est dans la table de 7, alors 7 est un diviseur de 63 : aucune pomme ne reste.",
+        "On cherche par quel nombre multiplier 7 pour obtenir 63 : dans la table de 7, $7 \\times 9 = 63$.",
+        "Il ne reste rien : le maraîcher remplit 9 sacs pleins, et 7 est bien un diviseur de 63."
       ],
-      "hint": "Cherche par combien multiplier 6 pour approcher 258, en commençant par les dizaines.",
+      "hint": "Cherche 63 dans la table de 7.",
       "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
@@ -4477,20 +4485,28 @@
       "skill_id": "A013",
       "level": "maitrise",
       "type": "numerique",
-      "statement": "Une école range 96 cahiers en paquets égaux. Un paquet contient moins de 10 cahiers.\n\nQuel est le plus grand nombre de cahiers par paquet ?",
+      "statement": "Une école range 42 cahiers en paquets égaux. Un paquet contient moins de 10 cahiers.\n\nQuel est le plus grand nombre de cahiers par paquet ?",
       "image": null,
       "answer": {
-        "value": 8,
-        "unit": "cahiers"
+        "value": 7,
+        "unit": "cahiers",
+        "accepted": [
+          "7",
+          "7 cahiers",
+          "7 cahier",
+          "sept",
+          "sept cahiers",
+          "7 cahiers par paquet"
+        ]
       },
       "solution_steps": [
-        "Le nombre de cahiers par paquet doit être un diviseur de 96, sinon un paquet serait incomplet.",
-        "On part du plus grand candidat : $96 \\div 9$ ne tombe pas juste, car $9 \\times 10 = 90$ et il resterait 6 cahiers.",
-        "$96 \\div 8 = 12$ : cette division tombe juste.",
-        "Les diviseurs de 96 inférieurs à 10 sont 1, 2, 3, 4, 6 et 8 : le plus grand est 8.",
-        "Réponse : **8** cahiers par paquet, soit 12 paquets."
+        "Le nombre de cahiers par paquet doit être un diviseur de 42, sinon un paquet serait incomplet.",
+        "On part du plus grand candidat : $42 \\div 9$ ne tombe pas juste, car $9 \\times 4 = 36$ et $9 \\times 5 = 45$ : 42 n'est pas dans la table de 9.",
+        "$42 \\div 8$ ne tombe pas juste non plus : $8 \\times 5 = 40$ et $8 \\times 6 = 48$. 42 est pair, mais cela ne suffit pas.",
+        "$42 \\div 7 = 6$, car $7 \\times 6 = 42$ : cette division tombe juste.",
+        "Réponse : **7** cahiers par paquet, soit 6 paquets."
       ],
-      "hint": "Teste 9, puis 8 : quelle est la première division qui tombe juste ?",
+      "hint": "Pars de 9 et descends un par un : quelle est la première division qui tombe juste ?",
       "estimated_duration_s": 150,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 3, CM1, les nombres entiers : savoir determiner si un nombre entier inferieur ou egal a 10 est un diviseur d'un nombre entier donne."
@@ -15219,20 +15235,33 @@
       "skill_id": "B005",
       "level": "maitrise",
       "type": "numerique",
-      "statement": "Au cinéma : 5 rangées de 9 sièges, et 3 strapontins en plus.\n\nCombien de places en tout ?",
+      "statement": "Au cinéma, les grandes rangées ont 9 places et les petites 4 places. Les CE1 de l'école remplissent 5 grandes rangées.\n\nCombien d'élèves de CE1 sont assis ?",
       "image": null,
       "answer": {
-        "value": 48
+        "value": 45,
+        "unit": "élèves",
+        "accepted": [
+          "45",
+          "45 élèves",
+          "45 élève",
+          "45 enfants",
+          "45 enfant",
+          "45 places",
+          "45 place",
+          "quarante-cinq",
+          "quarante-cinq élèves"
+        ]
       },
       "solution_steps": [
-        "D'abord, les sièges : 5 rangées de 9 sièges, soit $5 \\times 9 = 45$ sièges.",
-        "Ensuite, on ajoute les 3 strapontins : $45 + 3 = 48$.",
-        "Il y a **48** places en tout."
+        "Les CE1 remplissent des grandes rangées : chacune a 9 places. Les petites rangées ne servent pas ici.",
+        "5 grandes rangées de 9 places, c'est 5 fois 9 : $5 \\times 9$. C'est aussi 9 fois 5, dans la table de 5.",
+        "$5 \\times 9 = 45$ : **45** élèves de CE1 sont assis.",
+        "Erreur à éviter : compter les petites rangées, de 4 places ; les CE1 sont assis dans les grandes."
       ],
-      "hint": "Commence par trouver le nombre de sièges dans les rangées.",
+      "hint": "Combien de places a une grande rangée ?",
       "estimated_duration_s": 90,
       "review_status": "relu_agent",
-      "programme_ref": "Cycle 2, CE1 : résoudre des problèmes mixtes en deux étapes (une étape additive et une étape multiplicative)."
+      "programme_ref": "Cycle 2, CE1, La résolution de problèmes : résoudre des problèmes multiplicatifs en une étape ; l'élève sait résoudre des problèmes multiplicatifs consistant à rechercher la valeur du tout."
     },
     {
       "id": "EX-B005-M-03",
@@ -25184,7 +25213,7 @@
       "skill_id": "B052",
       "level": "maitrise",
       "type": "numerique",
-      "statement": "Une boîte cubique de 6 cm d'arête se remplit de cubes de 1 cm d'arête. On a déjà rangé 4 couches complètes.\n\nCombien de cubes faut-il pour finir ?",
+      "statement": "Une boîte cubique de 6 cm d'arête se remplit de cubes de 1 cm d'arête. On a déjà rangé 4 couches complètes.\n\nÉcris d'abord, avec des puissances de 6, une seule expression du nombre de cubes qui manquent, puis calcule-la. Combien de cubes faut-il pour finir ?",
       "image": null,
       "answer": {
         "value": 72,
@@ -25194,12 +25223,13 @@
         ]
       },
       "solution_steps": [
-        "Une couche complète est un carré de 6 cubes sur 6 : 6² = 36 cubes.",
-        "La boîte pleine contient 6 couches : 6³ = 6 × 6 × 6 = 216 cubes.",
-        "Déjà rangés : 4 × 6² = 4 × 36 = 144 cubes. Il en manque 6³ − 4 × 6² = 216 − 144 = 72.",
-        "Autre façon : il reste 6 − 4 = 2 couches, soit 2 × 36 = 72 cubes. Pièges : 144 est le nombre de cubes déjà rangés, pas ceux qui manquent ; 216 − 4 × 6 = 192 compte une couche comme une seule rangée de 6."
+        "Une couche complète est un carré de 6 cubes sur 6 : 6² cubes. La boîte pleine contient 6 couches : 6³ cubes.",
+        "On a rangé 4 couches, soit 4 × 6² cubes. Il en manque 6³ − 4 × 6² : c'est l'expression demandée.",
+        "Les puissances d'abord : 6³ = 6 × 6 × 6 = 216 et 6² = 36. Le produit ensuite : 4 × 36 = 144. La différence enfin : 216 − 144 = 72.",
+        "Il faut **72** cubes pour finir. Vérification : il reste 2 couches de 36 cubes, et 2 × 36 = 72.",
+        "Erreurs à éviter : calculer de gauche à droite, (216 − 4) × 36 = 7 632 ; ou appliquer le carré au produit, (4 × 6)² = 576, plus que les 216 cubes de la boîte pleine."
       ],
-      "hint": "Combien de cubes dans une couche ? Combien de couches dans la boîte pleine ?",
+      "hint": "Une couche, c'est combien de cubes ? Et la boîte pleine ? Écris-les avec des puissances de 6.",
       "estimated_duration_s": 150,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, 5e : calculer la valeur numérique d'expressions contenant des puissances simples, additions, soustractions et produits."
@@ -51839,8 +51869,10 @@
         "value": 78,
         "unit": "%",
         "accepted": [
-          "78 %"
-        ]
+          "78 %",
+          "78 pour cent"
+        ],
+        "tolerance": 0.5
       },
       "solution_steps": [
         "Proportion de matchs gagnés : $\\frac{21}{27}$. $21 = 7 \\times 3$ et $27 = 9 \\times 3$, donc $\\frac{21}{27} = \\frac{7 \\times 3}{9 \\times 3} = \\frac{7}{9}$.",
@@ -51955,8 +51987,10 @@
         "value": 43,
         "unit": "%",
         "accepted": [
-          "43 %"
-        ]
+          "43 %",
+          "43 pour cent"
+        ],
+        "tolerance": 0.5
       },
       "solution_steps": [
         "Le tout, c'est le nombre total de voix : $7 + 9 + 5 = 21$.",
@@ -89922,18 +89956,18 @@
       "skill_id": "J038",
       "level": "entrainement",
       "type": "vrai_faux",
-      "statement": "Un photographe demande 12 € de déplacement, puis 2 € par photo : 32 € pour 10 photos.\n\nPour $n$ photos, Inès écrit le prix $p = 12 \\times n + 2$. A-t-elle raison ?",
+      "statement": "Un photographe demande 16 € de déplacement, puis 2 € par photo : 36 € pour 10 photos.\n\nPour $n$ photos, Inès écrit le prix $p = 16 \\times n + 2$. A-t-elle raison ?",
       "image": null,
       "answer": {
         "value": false
       },
       "solution_steps": [
-        "On teste la formule d'Inès avec 10 photos : $12 \\times 10 + 2 = 122$. Elle donne 122 €, alors qu'on paie 32 €.",
-        "Inès a échangé les rôles des deux nombres : les 12 € de déplacement se paient une seule fois, et ce sont les 2 € qu'on paie pour chaque photo.",
-        "La bonne formule est $p = 12 + 2 \\times n$. Contrôle : $12 + 2 \\times 10 = 32$ €.",
+        "On teste la formule d'Inès avec 10 photos : $16 \\times 10 + 2 = 162$. Elle donne 162 €, alors qu'on paie 36 €.",
+        "Inès a échangé les rôles des deux nombres : les 16 € de déplacement se paient une seule fois, et ce sont les 2 € qu'on paie pour chaque photo.",
+        "La bonne formule est $p = 16 + 2 \\times n$. Contrôle : $16 + 2 \\times 10 = 36$ €.",
         "La formule d'Inès est fausse : la réponse est **faux**."
       ],
-      "hint": "Remplace $n$ par 10 dans la formule d'Inès : trouves-tu 32 € ?",
+      "hint": "Remplace $n$ par 10 dans la formule d'Inès : trouves-tu 36 € ?",
       "estimated_duration_s": 90,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 4, classe de 5e, Proportionnalité, fonctions, Fonctions, Objectifs d'apprentissage : « Produire une formule simple représentant la dépendance de deux grandeurs. »",
@@ -96300,22 +96334,22 @@
       "skill_id": "K037",
       "level": "maitrise",
       "type": "qcm",
-      "statement": "À la récré, quatre amis comparent leurs billes :\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{petites} & \\text{grosses} \\\\ \\hline \\text{Lou} & 32 & 19 \\\\ \\hline \\text{Max} & 28 & 46 \\\\ \\hline \\text{Inès} & 61 & 37 \\\\ \\hline \\text{Tim} & 13 & 39 \\\\ \\hline \\end{array}$$\n\nQui a le plus de grosses billes ?",
+      "statement": "À la récré, quatre amis comparent leurs billes :\n\n$$\\begin{array}{|l|c|c|} \\hline  & \\text{petites} & \\text{grosses} \\\\ \\hline \\text{Lou} & 32 & 19 \\\\ \\hline \\text{Max} & 28 & 46 \\\\ \\hline \\text{Inès} & 61 & 37 \\\\ \\hline \\text{Tim} & 13 & 39 \\\\ \\hline \\end{array}$$\n\nQuelle phrase est juste ?",
       "image": null,
       "choices": [
         {
           "key": "a",
-          "text": "Inès",
-          "misconception": "L'élève cherche le plus grand nombre du tableau, 61. Mais il est dans la colonne « petites » : Inès n'a que 37 grosses billes."
+          "text": "Lou a 19 petites billes.",
+          "misconception": "L'élève a trouvé la bonne ligne, mais pas la bonne colonne : 19, ce sont les grosses billes de Lou. Lou a 32 petites billes."
         },
         {
           "key": "b",
-          "text": "Tim",
-          "misconception": "L'élève compare les unités : 9 est plus grand que 6. Mais on compare d'abord les dizaines : Max a 4 dizaines, Tim 3. Max a 46 grosses billes, plus que 39."
+          "text": "Max a 37 grosses billes.",
+          "misconception": "L'élève a trouvé la bonne colonne, mais il lit la ligne voisine : 37, ce sont les grosses billes d'Inès. Max a 46 grosses billes."
         },
         {
           "key": "c",
-          "text": "Max",
+          "text": "Tim a 39 grosses billes.",
           "misconception": null
         }
       ],
@@ -96323,12 +96357,12 @@
         "value": "c"
       },
       "solution_steps": [
-        "On ne regarde que la colonne « grosses ».",
-        "Dans cette colonne : Lou 19, Max 46, Inès 37, Tim 39.",
-        "On compare d'abord les dizaines : 4 dizaines pour Max, 3 au plus pour les autres. Le plus grand nombre est 46.",
-        "C'est **Max** qui a le plus de grosses billes. La bonne réponse est c."
+        "Pour chaque phrase, on cherche la case où la ligne de l'enfant croise la colonne des billes citées.",
+        "Lou, petites billes : la case contient 32, pas 19. Max, grosses billes : la case contient 46, pas 37.",
+        "Tim, grosses billes : la case contient 39. La phrase « Tim a 39 grosses billes » est juste.",
+        "La bonne réponse est c. Les deux autres phrases prennent un nombre du tableau dans une autre case."
       ],
-      "hint": "Quelle colonne compte les grosses billes ?",
+      "hint": "Pour chaque phrase, pose un doigt sur la ligne de l'enfant et un autre sur la bonne colonne.",
       "estimated_duration_s": 60,
       "review_status": "relu_agent",
       "programme_ref": "Cycle 2, CE1, Organisation et gestion de données : « L'élève sait répondre à des questions dont les réponses figurent dans un tableau à double entrée. »"
@@ -103075,9 +103109,9 @@
       },
       "solution_steps": [
         "Sur l'axe horizontal, une graduation vaut 200 lancers ; sur l'axe vertical, une graduation vaut 0,05.",
-        "Au cours des 500 premiers lancers, la fréquence monte et descend entre 0,45 et 0,7 : elle varie de 0,25.",
-        "Entre 1 000 et 2 000 lancers, elle reste entre 0,55 et 0,575 : elle ne varie que de 0,025.",
-        "L'affirmation est **vraie**. Quand le nombre de lancers augmente, la fréquence varie de moins en moins : elle se stabilise, ici autour d'une valeur proche de 0,55."
+        "Au cours des 500 premiers lancers, la fréquence descend de 0,6 à 0,525, puis remonte à 0,55 : elle varie de 0,075.",
+        "Entre 1 000 et 2 000 lancers, les deux points sont à 0,525 : sur le graphique, on ne voit presque plus de variation.",
+        "L'affirmation est **vraie**. Quand le nombre de lancers augmente, la fréquence varie de moins en moins : elle se stabilise, ici autour de 0,525."
       ],
       "hint": "Regarde de combien la courbe monte et descend au début, puis à la fin.",
       "estimated_duration_s": 60,
@@ -108127,16 +108161,16 @@
       "skill_id": "P008",
       "level": "entrainement",
       "type": "vrai_faux",
-      "statement": "Tom dit : « 1 h 10 min, c'est plus long que 80 min. »\n\nA-t-il raison ?",
+      "statement": "Tom dit : « 3 h, c'est plus long que 200 min. »\n\nA-t-il raison ?",
       "image": null,
       "answer": {
         "value": false
       },
       "solution_steps": [
         "Pour comparer deux durées, on les écrit dans la même unité : ici, en minutes.",
-        "1 h, c'est 60 minutes, et non 100 minutes. Donc 1 h 10 min, c'est $60 + 10 = 70$ minutes.",
-        "70 minutes, c'est moins long que 80 minutes : Tom a **tort**.",
-        "Erreur à éviter : croire qu'une heure fait 100 minutes. On trouverait 110 minutes et on donnerait raison à Tom."
+        "1 h, c'est 60 minutes, et non 100 minutes. Donc 3 h, c'est $60 + 60 + 60 = 180$ minutes.",
+        "180 minutes, c'est moins long que 200 minutes : Tom a **tort**.",
+        "Erreur à éviter : croire qu'une heure fait 100 minutes. On trouverait 300 minutes et on donnerait raison à Tom."
       ],
       "hint": "Combien de minutes y a-t-il dans 1 h ?",
       "estimated_duration_s": 45,

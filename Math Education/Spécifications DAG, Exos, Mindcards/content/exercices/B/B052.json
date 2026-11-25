@@ -253,7 +253,7 @@
     "skill_id": "B052",
     "level": "maitrise",
     "type": "numerique",
-    "statement": "Une boîte cubique de 6 cm d'arête se remplit de cubes de 1 cm d'arête. On a déjà rangé 4 couches complètes.\n\nCombien de cubes faut-il pour finir ?",
+    "statement": "Une boîte cubique de 6 cm d'arête se remplit de cubes de 1 cm d'arête. On a déjà rangé 4 couches complètes.\n\nÉcris d'abord, avec des puissances de 6, une seule expression du nombre de cubes qui manquent, puis calcule-la. Combien de cubes faut-il pour finir ?",
     "image": null,
     "answer": {
       "value": 72,
@@ -263,12 +263,13 @@
       ]
     },
     "solution_steps": [
-      "Une couche complète est un carré de 6 cubes sur 6 : 6² = 36 cubes.",
-      "La boîte pleine contient 6 couches : 6³ = 6 × 6 × 6 = 216 cubes.",
-      "Déjà rangés : 4 × 6² = 4 × 36 = 144 cubes. Il en manque 6³ − 4 × 6² = 216 − 144 = 72.",
-      "Autre façon : il reste 6 − 4 = 2 couches, soit 2 × 36 = 72 cubes. Pièges : 144 est le nombre de cubes déjà rangés, pas ceux qui manquent ; 216 − 4 × 6 = 192 compte une couche comme une seule rangée de 6."
+      "Une couche complète est un carré de 6 cubes sur 6 : 6² cubes. La boîte pleine contient 6 couches : 6³ cubes.",
+      "On a rangé 4 couches, soit 4 × 6² cubes. Il en manque 6³ − 4 × 6² : c'est l'expression demandée.",
+      "Les puissances d'abord : 6³ = 6 × 6 × 6 = 216 et 6² = 36. Le produit ensuite : 4 × 36 = 144. La différence enfin : 216 − 144 = 72.",
+      "Il faut **72** cubes pour finir. Vérification : il reste 2 couches de 36 cubes, et 2 × 36 = 72.",
+      "Erreurs à éviter : calculer de gauche à droite, (216 − 4) × 36 = 7 632 ; ou appliquer le carré au produit, (4 × 6)² = 576, plus que les 216 cubes de la boîte pleine."
     ],
-    "hint": "Combien de cubes dans une couche ? Combien de couches dans la boîte pleine ?",
+    "hint": "Une couche, c'est combien de cubes ? Et la boîte pleine ? Écris-les avec des puissances de 6.",
     "estimated_duration_s": 150,
     "review_status": "relu_agent",
     "programme_ref": "Cycle 4, 5e : calculer la valeur numérique d'expressions contenant des puissances simples, additions, soustractions et produits."
