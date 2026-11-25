@@ -89,7 +89,7 @@ describe('cherche d’abord avant la leçon (décision 10)', () => {
     expect(e.lecon).toBe(true)
     expect(e.chercheDAbord).toBe(true)
     const etapes = etapesDe(plan, e)
-    const i = etapes.findIndex((x) => x.adresse === '/cartes/MM-C-04/cherche')
+    const i = etapes.findIndex((x) => x.adresse === '/cartes/MM-C-04/cherche?competence=C032')
     expect(i).toBeGreaterThanOrEqual(0)
     expect(etapes[i].quoi).toBe('Cherche d’abord')
     expect(etapes[i + 1]).toEqual({ quoi: 'La leçon', adresse: '/cartes/MM-C-04' })

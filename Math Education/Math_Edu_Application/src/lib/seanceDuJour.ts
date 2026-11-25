@@ -36,7 +36,9 @@ export function etapesDe(plan: DailyPlan, e: EntreeSeanceGo): EtapeSeance[] {
   const p = plan.priority
   const etapes: EtapeSeance[] = plan.pas.rappels.map((r) => ({ quoi: 'Un rappel', adresse: adresseRappel(r) }))
   // Une adresse a part : sur /cartes/:id, marquerFaite confondrait les deux etapes.
-  if (p && e.lecon && e.chercheDAbord && p.mindmap_id) etapes.push({ quoi: 'Cherche d’abord', adresse: `/cartes/${p.mindmap_id}/cherche` })
+  // La competence voyage dans l'adresse : la page sert le probleme de sa partie.
+  // Les etapes se comparent sans le « ?… » (chemin), le compte reste juste.
+  if (p && e.lecon && e.chercheDAbord && p.mindmap_id) etapes.push({ quoi: 'Cherche d’abord', adresse: `/cartes/${p.mindmap_id}/cherche?competence=${p.id}` })
   if (p && e.lecon && p.mindmap_id) etapes.push({ quoi: 'La leçon', adresse: `/cartes/${p.mindmap_id}` })
   if (p && e.cartesDefi > 0) etapes.push({ quoi: 'Les cartes défi', adresse: `/defi/${p.id}` })
   if (p && e.grandProbleme && plan.pas.etat === 'super') etapes.push({ quoi: 'Le grand problème', adresse: plan.pas.adresse })
@@ -99,7 +101,7 @@ export function entreeDe(plan: DailyPlan, session: Session): EntreeSeanceGo {
     lecon,
     // La charte A7 reserve « Cherche d'abord » a la 6e et au-dela : en primaire,
     // la lecon vient seule.
-    chercheDAbord: Boolean(lecon && p && levelRank(p.school_level) >= levelRank('6e') && chercheDAbordDe(carte)),
+    chercheDAbord: Boolean(lecon && p && levelRank(p.school_level) >= levelRank('6e') && chercheDAbordDe(carte, p.id)),
     cartesDefi: p && plan.pas.travailAFaire ? Math.min(3, getFlashcardsForSkill(p.id).length) : 0,
     exercices: plan.pas.travailAFaire && !super_ ? exos.length : 0,
     dureeExercices_s: plan.pas.travailAFaire && !super_ ? exos.reduce((t, x) => t + x.estimated_duration_s, 0) : 0,

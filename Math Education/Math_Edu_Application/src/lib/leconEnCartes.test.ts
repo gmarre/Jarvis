@@ -128,6 +128,35 @@ describe('« Cherche d’abord » d’une carte (décision 10)', () => {
     expect(chercheDAbordDe(undefined)).toBeNull()
   })
 
+  it('avec une compétence : celui de sa partie (i-ème ligne ##, i-ème compétence), sinon rien', () => {
+    const carte = {
+      markdown: '# Titre\n## Partie un (6e)\n### Idée\n## Partie deux (6e)\n### Idée\n## Erreurs à éviter\n### Piège',
+      skill_ids: ['S1', 'S2'],
+      autrement: [image, { ...ouvert('X-A02', 'Du deux'), idee: 'Partie deux' }],
+    }
+    expect(chercheDAbordDe(carte, 'S2')?.titre).toBe('Du deux')
+    expect(chercheDAbordDe(carte, 'S1')).toBeNull()
+    expect(chercheDAbordDe(carte, 'S3')).toBeNull()
+    // Hors de Go, sans compétence : le premier de la carte.
+    expect(chercheDAbordDe(carte)?.titre).toBe('Du deux')
+  })
+
+  it('sur le contenu : MM-Q-03 sert le sien à Q007 seulement, plus à Q008 ni Q010', () => {
+    const q03 = mindmaps.find((m) => m.id === 'MM-Q-03')
+    expect(chercheDAbordDe(q03, 'Q007')?.id).toBe('MM-Q-03-A01')
+    expect(chercheDAbordDe(q03, 'Q008')).toBeNull()
+    expect(chercheDAbordDe(q03, 'Q010')).toBeNull()
+  })
+
+  it('sur le contenu : chaque « Cherche d’abord » est servi à une compétence de sa carte, jamais à deux', () => {
+    for (const m of mindmaps) {
+      const ouverts = (m.autrement ?? []).filter((a) => a.methode === 'probleme_ouvert')
+      const servis = m.skill_ids.map((s) => chercheDAbordDe(m, s)).filter((a): a is Autrement => a !== null)
+      // Un probleme ancre sur une partie sans competence (« Erreurs à éviter ») ne serait jamais servi.
+      expect(new Set(servis.map((a) => a.id)), m.id).toEqual(new Set(ouverts.map((a) => a.id)))
+    }
+  })
+
   it('sur le contenu : 46 cartes en ont un (les 43 d’A8 et les 3 du domaine Q), et chacun a sa réponse', () => {
     const avec = mindmaps.map((m) => chercheDAbordDe(m)).filter((a): a is Autrement => a !== null)
     expect(avec).toHaveLength(46)

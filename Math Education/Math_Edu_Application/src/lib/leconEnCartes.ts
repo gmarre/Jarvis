@@ -193,14 +193,37 @@ function rattacherAutrement(parties: Partie[], autrement: Autrement[]): number {
   return n
 }
 
+/** Les lignes `##` de la carte, dans l'ordre, parties vides comprises. */
+function lignesDeParties(markdown: string): string[] {
+  return markdown
+    .split(/\r?\n/)
+    .map((l) => l.trim().match(/^##\s+(.*)$/)?.[1]?.trim())
+    .filter((t): t is string => Boolean(t))
+}
+
 /**
- * Le « Cherche d'abord » d'une carte (decision 10 du plan du contenu) : sa
- * premiere explication `probleme_ouvert`, ou null. Go le sert avant la lecon ;
- * on ne demande pas que son ancre touche une partie, la page a part n'en a
- * pas besoin.
+ * Le « Cherche d'abord » d'une carte (decision 10 du plan du contenu), ou null.
+ *
+ * Avec une competence, celui de SA partie seulement : Go le sert avant la lecon
+ * de cette competence, et un probleme pose pour une autre partie de la carte
+ * sortirait de sa chaine (MM-Q-03 : celui de Q007 servait avant Q008 et Q010).
+ * Convention du contenu, verifiee sur les 46 cartes qui en ont un : la i-eme
+ * ligne `##` porte la i-eme competence de `skill_ids` ; les parties en plus
+ * (« Erreurs à éviter ») viennent apres et ne portent aucune competence.
+ *
+ * Sans competence (page ouverte hors de Go), la premiere explication
+ * `probleme_ouvert` de la carte.
  */
-export function chercheDAbordDe(mindmap: Pick<Mindmap, 'autrement'> | null | undefined): Autrement | null {
-  return mindmap?.autrement?.find((a) => a.methode === 'probleme_ouvert') ?? null
+export function chercheDAbordDe(
+  mindmap: Pick<Mindmap, 'autrement'> & Partial<Pick<Mindmap, 'markdown' | 'skill_ids'>> | null | undefined,
+  skillId?: string | null,
+): Autrement | null {
+  const ouverts = mindmap?.autrement?.filter((a) => a.methode === 'probleme_ouvert') ?? []
+  if (!skillId) return ouverts[0] ?? null
+  const rang = mindmap?.skill_ids?.indexOf(skillId) ?? -1
+  const sa = rang >= 0 ? lignesDeParties(mindmap?.markdown ?? '')[rang] : undefined
+  if (!sa) return null
+  return ouverts.find((a) => a.idee.trim() !== '' && sa.startsWith(a.idee.trim())) ?? null
 }
 
 /**

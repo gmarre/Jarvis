@@ -1,4 +1,4 @@
-import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 
 import { BarreSeance } from '@/components/accueil/BarreSeance'
 import { BlocAutrement } from '@/components/lecon/FicheLecon'
@@ -27,8 +27,10 @@ export default function ChercheDAbordPage() {
   // Null hors seance Go : la page propose alors la lecon elle-meme.
   const seance = useSeanceEnCours(ici)
 
+  // Go passe la competence : le probleme de sa partie, jamais celui d'une autre.
+  const [params] = useSearchParams()
   const carte = getMindmap(mindmapId)
-  const probleme = chercheDAbordDe(carte)
+  const probleme = chercheDAbordDe(carte, params.get('competence'))
   if (!carte) return <Navigate to="/cartes" replace />
   // Une carte sans « Cherche d'abord » : la lecon, jamais une page vide.
   if (!probleme) return <Navigate to={`/cartes/${carte.id}`} replace />
