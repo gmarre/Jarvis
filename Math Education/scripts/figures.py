@@ -2148,12 +2148,27 @@ def _candidats_cote(a, b, centre, cote=None):
     return res
 
 
+# Echelle commune des solides cotes d'une meme figure, sur demande
+# ("meme_echelle", dette relevee sur P034-D-04 : deux solides chacun a
+# l'echelle de sa case). `_solide` dessine une premiere fois pour connaitre
+# l'echelle propre de chaque solide, puis redessine en imposant la plus petite :
+# deux longueurs egales sont alors dessinees egales d'un solide a l'autre.
+_ECHELLE = {"imposee": None, "vues": []}
+
+
+def _echelle_commune(s: float) -> float:
+    """L'echelle propre d'un solide, ou l'echelle imposee si elle est plus petite."""
+    _ECHELLE["vues"].append(s)
+    imposee = _ECHELLE["imposee"]
+    return s if imposee is None else min(s, imposee)
+
+
 def _cadrage(uv: list, gauche: float, droite: float, y0: float, t: float):
     """Echelle et placement : la boite des points (u, v) tient dans la largeur
     [gauche, droite] et la hauteur t, posee sur y0, centree en largeur."""
     us, vs = [q[0] for q in uv], [q[1] for q in uv]
     bw, bh = max(max(us) - min(us), 1e-9), max(max(vs) - min(vs), 1e-9)
-    s = min((droite - gauche) / bw, t / bh)
+    s = _echelle_commune(min((droite - gauche) / bw, t / bh))
     ox = gauche + ((droite - gauche) - bw * s) / 2
     umin, vmin = min(us), min(vs)
 
@@ -2603,7 +2618,7 @@ def _dessin_rond_cote(sorte, d, dims_donnees, unite, couche, gauche, droite, y0,
             ang = float(_nombre(q.get("angle", [35, 150, 250, 320, 100, 200][i % 6]), f"points {i + 1}.angle"))
             lus.append((q["nom"], float(dist), ang))
         ext = max([r] + [dd for _, dd, _ in lus]) * 1.02
-        s = min(W / (2 * ext), t / (2 * ext))
+        s = _echelle_commune(min(W / (2 * ext), t / (2 * ext)))
         R = r * s
         cx, cy = xm, y0 - ext * s
         corps.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R:.1f}" fill="#f8fafc" {trait_}/>')
@@ -2651,7 +2666,7 @@ def _dessin_rond_cote(sorte, d, dims_donnees, unite, couche, gauche, droite, y0,
     elif couche:                                   # cylindre couche, axe horizontal
         if coupe is not None:
             raise FigureInvalide("coupe : cylindre debout seulement")
-        s = min(W / (h + 0.76 * r), t / (2 * r))
+        s = _echelle_commune(min(W / (h + 0.76 * r), t / (2 * r)))
         R, rx = r * s, 0.38 * r * s
         xl = xm - h * s / 2
         xr = xm + h * s / 2
@@ -2672,7 +2687,7 @@ def _dessin_rond_cote(sorte, d, dims_donnees, unite, couche, gauche, droite, y0,
         centre = (xm, cy)
     else:                                          # cylindre debout, cone
         haut_total = h + (0.76 if sorte == "cylindre" else 0.38) * r
-        s = min(W / (2 * r), t / haut_total)
+        s = _echelle_commune(min(W / (2 * r), t / haut_total))
         R, ry = r * s, 0.38 * r * s
         cx, cyb = xm, y0 - ry
         corps.append(f'<path d="M{cx - R:.1f},{cyb:.1f} A{R:.1f},{ry:.1f} 0 0 0 {cx + R:.1f},{cyb:.1f}" fill="none" {trait_}/>')
@@ -2900,6 +2915,11 @@ def _solide(p: dict) -> tuple[str, str]:
                   contenant en traits fins gris
       grand_cercle  boule : "equateur" ou "meridien", colorie
       face        aussi une liste de sommets : ["A", "B", "F", "E"]
+    Au niveau de la figure (a cote de "solides") :
+      meme_echelle  true : tous les solides, cotes et de meme unite, sont dessines
+                  a la plus petite de leurs echelles propres (deux longueurs
+                  egales dessinees egales d'un solide a l'autre ; comparer des
+                  volumes ou des hauteurs). Defaut : chacun a l'echelle de sa case.
     Le texte alternatif reste « Solide en perspective » : ne jamais y ecrire la
     nature d'une section, la longueur cherchee ou la position d'un point.
     """
@@ -2913,6 +2933,36 @@ def _solide(p: dict) -> tuple[str, str]:
     case = t + (100 if seul else 14)
     L = max(case * len(liste), 160)
     H = t + (60 if seul else 44)
+    cotes = [k for k, sol in enumerate(liste) if isinstance(sol, dict) and sol.get("type") in SOLIDES
+             and _solide_cote_demande(sol)]
+    imposee = None
+    meme = p.get("meme_echelle", False)
+    if meme not in (True, False):
+        raise FigureInvalide("meme_echelle : true ou false")
+    if meme:
+        # Sur demande seulement : d'office, une boule ou un cone voisin d'un grand
+        # solide devenait minuscule dans les figures ou l'on nomme les solides.
+        unites = {liste[k].get("unite", "cm") for k in cotes}
+        if len(cotes) < 2 or len(unites) != 1 or len(cotes) != len(liste):
+            raise FigureInvalide("meme_echelle : au moins deux solides, tous cotes (dimensions), de meme unite")
+        propres = []
+        for k in cotes:
+            _ECHELLE["imposee"], _ECHELLE["vues"] = None, []
+            _dessin_solide_cote(liste[k]["type"], case * k + 2, case * (k + 1) - 2, H - 34, t, liste[k],
+                                (case * k, case * (k + 1), H))
+            propres.append(_ECHELLE["vues"][-1])
+        imposee = min(propres)
+    _ECHELLE["imposee"], _ECHELLE["vues"] = imposee, []
+    try:
+        corps = _corps_solides(liste, seul, t, case, H)
+    finally:
+        _ECHELLE["imposee"], _ECHELLE["vues"] = None, []
+    alt = "Solide en perspective" if seul else f"{len(liste)} solides en perspective"
+    return _svg(L, H, corps, alt), alt
+
+
+def _corps_solides(liste: list, seul: bool, t: float, case: float, H: float) -> list[str]:
+    """Le dessin de chaque solide dans sa case (echelle commune deja posee)."""
     corps: list[str] = []
     for k, sol in enumerate(liste):
         if not isinstance(sol, dict) or sol.get("type") not in SOLIDES:
@@ -2927,8 +2977,7 @@ def _solide(p: dict) -> tuple[str, str]:
             corps += _dessin_solide(sol["type"], x0, y0, t, sol)
         if sol.get("nom"):
             corps.append(_texte(case * k + case / 2, H - 8, str(sol["nom"])[:3], 15, gras=True))
-    alt = "Solide en perspective" if seul else f"{len(liste)} solides en perspective"
-    return _svg(L, H, corps, alt), alt
+    return corps
 
 
 def _cubes(p: dict) -> tuple[str, str]:
