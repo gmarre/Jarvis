@@ -120,6 +120,17 @@ for (const { lieu, texte, rendu } of entrees) {
       continue
     }
     total += 1
+    // Un antislash non double dans le JSON fait un caractere de controle :
+    // « \t » de \times devient une tabulation, que KaTeX lit comme une espace
+    // (« imes » s'affiche sans erreur) ; de meme \f de \frac, \b de \beta,
+    // \r de \rho, \v de \vec. Seul le saut de ligne est permis.
+    // eslint-disable-next-line no-control-regex
+    const controle = tex.match(/[\u0000-\u0009\u000b-\u001f]/)
+    if (controle) {
+      const code = controle[0].charCodeAt(0).toString(16).padStart(2, '0')
+      erreurs.push({ lieu, formule: tex, message: `caractere de controle 0x${code} : antislash non double dans le JSON ?` })
+      continue
+    }
     try {
       katex.renderToString(tex, { ...(rendu === 'carte' ? OPTIONS_CARTE : OPTIONS_TEXTE), displayMode: display })
     } catch (e) {
