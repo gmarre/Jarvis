@@ -21,6 +21,9 @@ import { MentoratDeLEnfant } from '@/components/mentorat/MentoratDeLEleve'
 import { DevoirsEtObjectif } from '@/components/suivi/DevoirsEtObjectif'
 import { BilanMoisCard } from '@/components/suivi/BilanMoisCard'
 import { ControlesDeLEleve } from '@/components/parcours/RevisionCiblee'
+import { GrapheEnBulles } from '@/components/graphe/GrapheEnBulles'
+import { SyntheseParentCard } from '@/components/suivi/SyntheseParentCard'
+import type { SchoolLevel } from '@/types/content'
 
 // Espace parent (sprint 4, migration 0019).
 //
@@ -124,6 +127,7 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
   const [suppression, setSuppression] = useState(false)
   const [mot, setMot] = useState('')
   const [enCours, setEnCours] = useState(false)
+  const [voirGraphe, setVoirGraphe] = useState(false)
 
   useEffect(() => {
     let annule = false
@@ -180,6 +184,28 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
           ? 'Pas encore de séance cette semaine.'
           : `${semaine} jour${semaine > 1 ? 's' : ''} de travail depuis lundi.`}
       </p>
+
+      {/* Retours du 25 novembre 2026 (D4, D5) : la synthese d'abord, puis le graphe en bulles (D2). */}
+      {progress && (
+        <SyntheseParentCard
+          className="mb-4"
+          progress={progress}
+          classe={enfant.niveau_scolaire as SchoolLevel | null}
+          prenom={enfant.prenom}
+        />
+      )}
+      {progress && Object.keys(progress).length > 0 && (
+        <div className="mb-4">
+          <Button variant="secondary" size="sm" aria-expanded={voirGraphe} onClick={() => setVoirGraphe((v) => !v)}>
+            {voirGraphe ? 'Cacher son graphe' : `Voir le graphe de ${enfant.prenom}`}
+          </Button>
+          {voirGraphe && (
+            <div className="mt-3">
+              <GrapheEnBulles progress={progress} classe={enfant.niveau_scolaire} prenom={enfant.prenom} />
+            </div>
+          )}
+        </div>
+      )}
 
       <DevoirsEtObjectif
         className="mb-4"

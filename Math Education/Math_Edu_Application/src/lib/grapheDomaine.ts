@@ -374,3 +374,20 @@ export const SENS_DU_NIVEAU: Record<number, string> = {
   4: 'Acquise : elle ouvre la suite. Des rappels espacés vérifient qu’elle tient.',
   5: 'Solide : acquise pour de bon.',
 }
+
+/**
+ * Grille a la largeur reelle. Telephone : 4 points par ligne, cellules
+ * etirees. Ordinateur : 9 par ligne quand la place le permet ; a cote du rail
+ * et de la fiche (1366 px), il en tient moins, et on prefere des noms lisibles
+ * (cellules de 96 px au moins) a un defilement de cote. Partagee par le graphe
+ * de l'eleve et celui que voient son professeur et son parent.
+ */
+export function grillePour(large: boolean, largeur: number | null): Grille {
+  if (!large) {
+    if (!largeur) return GRILLE_TELEPHONE
+    return { ...GRILLE_TELEPHONE, cellule: Math.max(76, Math.min(100, Math.floor(largeur / GRILLE_TELEPHONE.parLigne))) }
+  }
+  if (!largeur) return GRILLE_ORDINATEUR
+  const parLigne = Math.max(5, Math.min(GRILLE_ORDINATEUR.parLigne, Math.floor(largeur / 96)))
+  return { ...GRILLE_ORDINATEUR, parLigne, cellule: Math.min(120, Math.floor(largeur / parLigne)) }
+}

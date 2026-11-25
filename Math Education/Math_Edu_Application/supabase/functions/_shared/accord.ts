@@ -120,6 +120,25 @@ export function emailConsentement(prenom: string, lien: string): Email {
   }
 }
 
+/**
+ * Invitation d'un parent par un eleve de 15 ans ou plus (retours du
+ * 25 novembre 2026, A4) : aucun accord n'est exige par la loi, le lien sert a
+ * rattacher le parent, qui cree ensuite son espace pour suivre la progression.
+ */
+export function emailInvitation(prenom: string, lien: string): Email {
+  const paragraphes = [
+    'Bonjour,',
+    `${prenom} s'entraîne en mathématiques sur Racine et vous invite à suivre sa progression.`,
+    "En ouvrant le lien ci-dessous, vous confirmez être son parent. Vous pourrez ensuite créer votre espace parent avec cette adresse : vous y verrez son graphe de compétences, ses exercices et ce qu'il lui reste à travailler.",
+    `Le lien est valable ${VALIDITE_JOURS} jours. Si vous ne connaissez pas cette demande, ignorez simplement ce message.`,
+  ]
+  return {
+    sujet: `${prenom} vous invite à suivre sa progression sur Racine`,
+    texte: `${paragraphes.join('\n\n')}\n\n${lien}`,
+    html: enHtml(paragraphes, lien, 'Confirmer et suivre sa progression'),
+  }
+}
+
 /** Email de demande de modification : un mineur veut changer son email ou sa date de naissance. */
 export function emailModification(
   prenom: string,

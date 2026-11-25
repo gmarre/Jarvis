@@ -62,7 +62,10 @@ export default function LoginPage() {
   const [params] = useSearchParams()
   const espaceParent = params.get('espace') === 'parent'
   const [mode, setMode] = useState<Mode>(espaceParent || params.has('inscription') ? 'inscription' : 'connexion')
-  const [form, setForm] = useState<FormState>(espaceParent ? { ...INITIAL, role: 'parent' } : INITIAL)
+  // Depuis l'email d'accord, l'adresse qui l'a recu (A3) : c'est elle qui rattache l'enfant.
+  const [form, setForm] = useState<FormState>(
+    espaceParent ? { ...INITIAL, role: 'parent', email: params.get('email') ?? '' } : INITIAL,
+  )
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
   /** Erreur renvoyee par le serveur (mot de passe faux, email deja pris...). */
   const [authError, setAuthError] = useState<string | null>(null)
@@ -417,7 +420,7 @@ export default function LoginPage() {
                 Mode démonstration
               </p>
               <p className="mb-3 text-[14px] leading-relaxed text-ink-subtle">
-                Le backend n'est pas configuré. Ces deux comptes ouvrent des données factices.
+                Le backend n'est pas configuré. Ces comptes ouvrent des données factices.
               </p>
               <div className="flex flex-col gap-2">
                 <Button
@@ -437,6 +440,15 @@ export default function LoginPage() {
                   onClick={() => void tenter(() => signInWithPassword('marc.b@email.fr', 'demo'))}
                 >
                   Espace professeur
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  fullWidth
+                  disabled={pending}
+                  onClick={() => void tenter(() => signInWithPassword('claire.d@email.fr', 'demo'))}
+                >
+                  Espace parent (Claire, mère de Léa)
                 </Button>
               </div>
             </div>

@@ -208,6 +208,15 @@ test('parent : inscription, puis espace parent', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Se déconnecter' })).toBeVisible()
 })
 
+test('parent de demonstration : synthese de Lea, puis son graphe en bulles (retours du 25 novembre, D2 a D7)', async ({ page }) => {
+  await connexionDemo(page, 'Espace parent (Claire, mère de Léa)')
+  await expect(page).toHaveURL(/\/parent/)
+  await expect(page.getByRole('region', { name: 'Synthèse de Léa' })).toBeVisible({ timeout: 30_000 })
+  await page.getByRole('button', { name: 'Voir le graphe de Léa' }).click()
+  await expect(page.getByRole('navigation', { name: 'Domaines' })).toBeVisible()
+  await expect(page.getByText(/Touchez un point du graphe de Léa/)).toBeVisible()
+})
+
 test('eleve : test d entree par domaine, pause puis reprise', async ({ page }) => {
   await connexionDemo(page, 'Élève de démonstration (Léa, 4e)')
   await expect(page).toHaveURL(/\/travail/)

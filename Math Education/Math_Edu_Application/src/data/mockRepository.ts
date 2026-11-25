@@ -14,8 +14,10 @@ import { PARCOURS_VIDE } from '@/lib/parcoursLycee'
 import { deduireAcquises } from '@/lib/placement'
 import {
   buildCatalog,
+  buildLeaProfile,
   buildLeaSnapshot,
   buildNewAccountSnapshot,
+  parentDemoProfile,
   profMarcProfile,
 } from '@/mocks/mockData'
 import { applyAttempt, applySuper, emptyProgress } from '@/lib/dag'
@@ -132,7 +134,7 @@ function contenu(): Promise<void> {
  * pas verifie : c'est une maquette, pas un systeme d'authentification, et il ne
  * faut surtout pas laisser croire le contraire.
  */
-const COMPTES_DEMO = ['lea.d@email.fr', 'marc.b@email.fr'] as const
+const COMPTES_DEMO = ['lea.d@email.fr', 'marc.b@email.fr', 'claire.d@email.fr'] as const
 
 /** Rappel simule du mode demonstration (aucun email ne part). */
 let rappelMock: Rappel | null = null
@@ -357,7 +359,9 @@ export const mockRepository: DataRepository = {
     const snapshot =
       adresse === 'marc.b@email.fr'
         ? buildNewAccountSnapshot(profMarcProfile)
-        : buildLeaSnapshot()
+        : adresse === 'claire.d@email.fr'
+          ? buildNewAccountSnapshot(parentDemoProfile)
+          : buildLeaSnapshot()
 
     courante = { ...snapshot, attempts: [], defis: {}, superAttempts: [], devoirs: [], objectifs: [], controles: [] }
     persister()
@@ -777,14 +781,14 @@ export const mockRepository: DataRepository = {
   async demanderConsentement() {
     const { profile } = exigerSession()
     if (profile.consentement_parental_at) {
-      throw new RepositoryError('Ton parent a déjà donné son accord.', undefined, true)
+      throw new RepositoryError('Ton parent a déjà confirmé.', undefined, true)
     }
     if (!profile.email_parent) {
       throw new RepositoryError("Indique d'abord l'email d'un parent.", undefined, true)
     }
-    const age = profile.date_naissance ? ageFrom(profile.date_naissance) : null
-    if (age === null || age >= MINIMUM_AGE_WITHOUT_CONSENT) {
-      throw new RepositoryError("L'accord d'un parent n'est demandé qu'avant 15 ans.", undefined, true)
+    // A 15 ans et plus, le meme envoi invite le parent (retours du 25 novembre, A4).
+    if (!profile.date_naissance || ageFrom(profile.date_naissance) === null) {
+      throw new RepositoryError("Indique d'abord ta date de naissance.", undefined, true)
     }
     return wait({ envoye_a: profile.email_parent })
   },
@@ -1008,8 +1012,10 @@ export const mockRepository: DataRepository = {
     }
   },
 
-  async getProgressionEleve() {
-    exigerSession()
+  async getProgressionEleve(eleveId) {
+    const session = exigerSession()
+    // Le parent de demonstration voit Lea, son enfant rattache (D7).
+    if (session.profile.id === parentDemoProfile.id && eleveId === buildLeaProfile().id) return wait(buildLeaSnapshot().progress)
     return wait(null)
   },
 
@@ -1412,8 +1418,10 @@ export const mockRepository: DataRepository = {
   },
 
   async getEnfants() {
-    exigerSession()
-    return wait([])
+    const session = exigerSession()
+    if (session.profile.id !== parentDemoProfile.id) return wait([])
+    const lea = buildLeaProfile()
+    return wait([{ lien_id: 'lien-demo-lea', eleve_id: lea.id, prenom: lea.prenom, niveau_scolaire: lea.niveau_scolaire, rapport_hebdo: false }])
   },
 
   async reglerRapport() {

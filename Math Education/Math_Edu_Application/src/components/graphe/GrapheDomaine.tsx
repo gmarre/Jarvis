@@ -223,6 +223,12 @@ interface FicheProps {
   onChoisir: (skillId: string) => void
   onFermer?: () => void
   large: boolean
+  /**
+   * Graphe d'un eleve vu par son professeur ou son parent (retours du
+   * 25 novembre 2026, G2 et D2) : pas de Leçon ni d'Exercices (ils ouvriraient
+   * le travail de celui qui regarde), et un autre domaine s'ouvre sur place.
+   */
+  lectureSeule?: { onAllerA: (domaine: string, skillId: string) => void }
 }
 
 /** Les actions reelles du point : seulement ce qui existe et s'ouvre (jamais de bouton inerte). */
@@ -240,14 +246,16 @@ function actionsDe(skillId: string, mindmapId: string | null, progress: Progress
 const plusHauteClasse = () => Math.max(...skills.map((s) => levelRank(s.school_level)))
 
 /** La fiche du point touche : feuille en bas au telephone, colonne de gauche a l'ordinateur. */
-export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer, large }: FicheProps) {
+export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer, large, lectureSeule }: FicheProps) {
   const navigate = useNavigate()
   const { skill, racine } = fiche
-  const actions = actionsDe(skill.id, skill.mindmap_id, progress)
+  const actions = lectureSeule ? [] : actionsDe(skill.id, skill.mindmap_id, progress)
   const racineAilleurs = racine !== null && racine.domain !== skill.domain
+  const allerA = (domaine: string, id: string) =>
+    lectureSeule ? lectureSeule.onAllerA(domaine, id) : navigate(`/graphe/${domaine}?point=${id}`)
   const allerALaRacine = () => {
     if (!racine) return
-    if (racineAilleurs) navigate(`/graphe/${racine.domain}?point=${racine.id}`)
+    if (racineAilleurs) allerA(racine.domain, racine.id)
     else onChoisir(racine.id)
   }
   const ouvre = fiche.ouvre.map((d) => {
@@ -337,12 +345,22 @@ export function FicheDuPoint({ fiche, progress, rangClasse, onChoisir, onFermer,
                   {o.skill.domain_name} ({classeEnClair(o.skill.school_level)}), {LIBELLE_ETAT[o.etat].toLowerCase()}
                 </span>
               </span>
-              <Link
-                to={`/graphe/${o.skill.domain}?point=${o.skill.id}`}
-                className="flex h-11 shrink-0 items-center rounded-[10px] bg-lien-50 px-2.5 text-[14px] font-bold text-lien"
-              >
-                Voir en {nomCourtDomaine(o.skill.domain)}
-              </Link>
+              {lectureSeule ? (
+                <button
+                  type="button"
+                  onClick={() => allerA(o.skill.domain, o.skill.id)}
+                  className="flex h-11 shrink-0 items-center rounded-[10px] bg-lien-50 px-2.5 text-[14px] font-bold text-lien"
+                >
+                  Voir en {nomCourtDomaine(o.skill.domain)}
+                </button>
+              ) : (
+                <Link
+                  to={`/graphe/${o.skill.domain}?point=${o.skill.id}`}
+                  className="flex h-11 shrink-0 items-center rounded-[10px] bg-lien-50 px-2.5 text-[14px] font-bold text-lien"
+                >
+                  Voir en {nomCourtDomaine(o.skill.domain)}
+                </Link>
+              )}
             </div>
           ))}
         </div>

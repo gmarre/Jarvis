@@ -12,13 +12,13 @@ import {
   ficheDe,
   GRILLE_ORDINATEUR,
   GRILLE_TELEPHONE,
+  grillePour,
   lacunesRacines,
   nomDeClasse,
   placerDomaine,
   rangDeClasse,
   resumeDesDomaines,
   surbrillanceDe,
-  type Grille,
   type ResumeDomaine,
 } from '@/lib/grapheDomaine'
 import { MOTS } from '@/lib/mots'
@@ -136,21 +136,6 @@ function ChoixDuDomaine() {
   )
 }
 
-/**
- * Grille a la largeur reelle. Telephone : 4 points par ligne, cellules
- * etirees. Ordinateur : 9 par ligne quand la place le permet ; a cote du rail
- * et de la fiche (1366 px), il en tient moins, et on prefere des noms lisibles
- * (cellules de 96 px au moins) a un defilement de cote.
- */
-function grillePour(large: boolean, largeur: number | null): Grille {
-  if (!large) {
-    if (!largeur) return GRILLE_TELEPHONE
-    return { ...GRILLE_TELEPHONE, cellule: Math.max(76, Math.min(100, Math.floor(largeur / GRILLE_TELEPHONE.parLigne))) }
-  }
-  if (!largeur) return GRILLE_ORDINATEUR
-  const parLigne = Math.max(5, Math.min(GRILLE_ORDINATEUR.parLigne, Math.floor(largeur / 96)))
-  return { ...GRILLE_ORDINATEUR, parLigne, cellule: Math.min(120, Math.floor(largeur / parLigne)) }
-}
 
 function GrapheDuDomaine({ domaineId }: { domaineId: string }) {
   const { progress, rangClasse, lacunes, plan } = useContexteGraphe()

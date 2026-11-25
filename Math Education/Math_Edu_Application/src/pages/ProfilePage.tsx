@@ -1,3 +1,4 @@
+import { MonParent } from '@/components/compte/MonParent'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
@@ -10,7 +11,7 @@ import { ConsentementNotice } from '@/components/compte/ConsentementNotice'
 import { RythmeCard } from '@/components/compte/RythmeCard'
 import { LigneDeLEleve, MesProgres } from '@/components/profil/MesProgres'
 import { cn } from '@/lib/cn'
-import { travailBloque } from '@/lib/consentement'
+import { parentRattache, travailBloque } from '@/lib/consentement'
 import { palierDe } from '@/lib/palier'
 import { THEMES, themeDe } from '@/lib/themes'
 import { ProfilPublicCard } from '@/components/prof/ProfilPublicCard'
@@ -208,12 +209,12 @@ function texteDuRythme(rythme: number, jours: number[]): string {
 }
 
 function texteDuParent(profile: ReturnType<typeof useAuthenticatedSession>['session']['profile']): string {
-  if (profile.consentement_parental_at) return `Accord donné le ${formatDateLong(profile.consentement_parental_at)}`
+  if (parentRattache(profile)) return `Rattaché : ${profile.email_parent}`
+  const avantQuinze = needsParentalConsent('eleve', profile.date_naissance ?? '')
   if (!profile.email_parent) {
-    return needsParentalConsent('eleve', profile.date_naissance ?? '') ? 'Aucun email de parent : il en faut un avant 15 ans' : 'Aucun email de parent'
+    return avantQuinze ? 'Aucun email de parent : il en faut un avant 15 ans' : 'Aucun pour l’instant : tu peux en inviter un'
   }
-  if (needsParentalConsent('eleve', profile.date_naissance ?? '')) return `Accord attendu de ${profile.email_parent}`
-  return profile.email_parent
+  return avantQuinze ? `Accord attendu de ${profile.email_parent}` : `Invitation envoyée à ${profile.email_parent}`
 }
 
 type Panneau = 'compte' | 'rythme' | 'parent' | 'connexion' | 'abonnement' | 'donnees' | 'fiche'
@@ -310,15 +311,7 @@ function MesReglages({ compact = false }: { compact?: boolean }) {
           ouvert={ouvert === 'parent'}
           onBasculer={basculer('parent')}
         >
-          <div className="flex flex-col gap-2.5">
-            <ConsentementNotice afficherConfirme />
-            <p className="text-[14px] leading-relaxed text-ink-subtle">
-              Son adresse : {profile.email_parent ?? 'aucune pour l’instant'}. Elle se change dans « Mon compte ».
-            </p>
-            <Button variant="secondary" size="sm" className="self-start" onClick={() => setOuvert('compte')}>
-              Changer son adresse
-            </Button>
-          </div>
+          <MonParent onCorriger={() => setOuvert('compte')} />
         </Ligne>
       )}
 
@@ -646,16 +639,18 @@ function MonCompte({ onDemandeEnvoyee }: { onDemandeEnvoyee: () => void }) {
               label="Email du parent"
               htmlFor="p-parent"
               hint={
-                travailBloque(profile)
-                  ? 'Ton parent a refusé : son adresse ne peut plus changer.'
-                  : 'Obligatoire avant 15 ans. Le changer redemande son accord.'
+                parentRattache(profile)
+                  ? 'Ton parent a confirmé : son adresse ne se change pas depuis ton compte.'
+                  : travailBloque(profile)
+                    ? 'Ton parent a refusé : son adresse ne peut plus changer.'
+                    : 'Obligatoire avant 15 ans. La changer renvoie un lien à la nouvelle adresse.'
               }
               error={erreurs.emailParent}
             >
               <TextInput
                 id="p-parent"
                 type="email"
-                readOnly={travailBloque(profile)}
+                readOnly={travailBloque(profile) || parentRattache(profile)}
                 value={draft.emailParent}
                 onChange={(e) => setDraft({ ...draft, emailParent: e.target.value })}
               />

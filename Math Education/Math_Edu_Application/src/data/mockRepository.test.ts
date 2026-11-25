@@ -555,9 +555,15 @@ describe('accord parental', () => {
     })
   })
 
-  it('ne demande pas de consentement a partir de 15 ans', async () => {
+  it('a partir de 15 ans, le meme envoi invite le parent (retours du 25 novembre, A4)', async () => {
     await inscrire()
     await mockRepository.completeProfile({ ...COMPLETION, date_naissance: '2008-01-01' })
+    await expect(mockRepository.demanderConsentement()).resolves.toEqual({ envoye_a: 'parent@test.fr' })
+  })
+
+  it('rien ne part sans adresse de parent', async () => {
+    await inscrire()
+    await mockRepository.completeProfile({ ...COMPLETION, date_naissance: '2008-01-01', email_parent: null })
     await expect(mockRepository.demanderConsentement()).rejects.toThrow(RepositoryError)
   })
 

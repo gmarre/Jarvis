@@ -103,10 +103,13 @@ function Demande({
 }) {
   const { prenom } = accord
   const consentement = accord.type === 'consentement'
+  const invitation = consentement && accord.invitation === true
 
-  const titre = consentement
-    ? `Accord pour le compte de ${prenom}`
-    : `${prenom} demande une modification`
+  const titre = invitation
+    ? `Suivre la progression de ${prenom}`
+    : consentement
+      ? `Accord pour le compte de ${prenom}`
+      : `${prenom} demande une modification`
 
   return (
     <Card>
@@ -114,7 +117,16 @@ function Demande({
         {titre}
       </h1>
 
-      {consentement ? (
+      {invitation ? (
+        <div className="flex flex-col gap-3 text-[14px] leading-relaxed text-ink-soft">
+          <p>
+            {prenom} s’entraîne en mathématiques sur Racine et vous invite à suivre sa progression. En
+            confirmant, vous dites être son parent ; vous créerez ensuite votre espace avec l’adresse qui a reçu
+            ce message.
+          </p>
+          <p>Si vous ne connaissez pas cette demande, refusez-la : rien ne change pour {prenom}.</p>
+        </div>
+      ) : consentement ? (
         <div className="flex flex-col gap-3 text-[14px] leading-relaxed text-ink-soft">
           <p>
             {prenom} a créé un compte sur Racine, une application d'entraînement en
@@ -164,7 +176,7 @@ function Demande({
       {accord.etat === 'en_attente' && (
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
           <Button size="lg" fullWidth disabled={pending} onClick={() => onRepondre('confirmer')}>
-            {consentement ? "Je donne mon accord" : 'J’accepte la modification'}
+            {invitation ? 'Je suis son parent' : consentement ? 'Je donne mon accord' : 'J’accepte la modification'}
           </Button>
           <Button
             variant="secondary"
@@ -180,7 +192,9 @@ function Demande({
 
       {accord.etat === 'confirme' && (
         <Notice tone="mastered" className="mt-5">
-          {consentement
+          {invitation
+            ? `C’est noté : vous êtes le parent de ${prenom} sur Racine.`
+            : consentement
             ? `C'est noté : ${prenom} peut utiliser son compte. Merci.`
             : 'C’est noté : la modification est faite.'}
         </Notice>
@@ -195,14 +209,20 @@ function Demande({
             Créez votre espace parent avec l’adresse qui a reçu ce message : vous y verrez sa progression, ses
             exercices et leurs corrigés.
           </p>
-          <ButtonLink to="/connexion?espace=parent" variant="secondary" className="mt-3">
+          <ButtonLink
+            to={`/connexion?espace=parent${accord.email_parent ? `&email=${encodeURIComponent(accord.email_parent)}` : ''}`}
+            variant="secondary"
+            className="mt-3"
+          >
             Créer mon espace parent
           </ButtonLink>
         </div>
       )}
       {accord.etat === 'annule' && (
         <Notice tone="progress" icon="!" className="mt-5">
-          {consentement
+          {invitation
+            ? 'Refus enregistré : rien ne change sur son compte.'
+            : consentement
             ? `Refus enregistré. Le compte de ${prenom} est bloqué, et il sera supprimé avec toutes ses données au bout de 30 jours, sauf si vous donnez votre accord d’ici là : ${prenom} peut vous renvoyer la demande.`
             : 'Refus enregistré : rien ne change sur le compte.'}
         </Notice>

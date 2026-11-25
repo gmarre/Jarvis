@@ -26,3 +26,12 @@ export function dateSuppression(profile: ProfilConsentement): Date | null {
   date.setDate(date.getDate() + JOURS_AVANT_SUPPRESSION)
   return date
 }
+
+/**
+ * Le parent a confirme l'adresse en cours (retours du 25 novembre 2026, A5) :
+ * consentement_parental_at n'est pose que par sa confirmation, y compris
+ * l'invitation a 15 ans et plus, et retombe quand l'adresse change.
+ */
+export function parentRattache(p: { consentement_parental_at?: string | null; email_parent?: string | null }): boolean {
+  return Boolean(p.consentement_parental_at && p.email_parent)
+}

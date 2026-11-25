@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { dateSuppression, travailBloque } from './consentement'
+import { dateSuppression, parentRattache, travailBloque } from './consentement'
 
 const eleve = { role: 'eleve' as const, consentement_refuse_le: null, consentement_parental_at: null, date_naissance: '2015-03-01' }
 
@@ -30,5 +30,13 @@ describe('refus du consentement', () => {
     quinze.setDate(quinze.getDate() - 1)
     const naissance = quinze.toISOString().slice(0, 10)
     expect(travailBloque({ ...eleve, consentement_refuse_le: '2026-10-20T10:00:00Z', date_naissance: naissance })).toBe(false)
+  })
+})
+
+describe('parent rattache (retours du 25 novembre, A5)', () => {
+  it('seulement avec une adresse confirmee', () => {
+    expect(parentRattache({ consentement_parental_at: '2026-11-25T10:00:00Z', email_parent: 'p@test.fr' })).toBe(true)
+    expect(parentRattache({ consentement_parental_at: null, email_parent: 'p@test.fr' })).toBe(false)
+    expect(parentRattache({ consentement_parental_at: '2026-11-25T10:00:00Z', email_parent: null })).toBe(false)
   })
 })

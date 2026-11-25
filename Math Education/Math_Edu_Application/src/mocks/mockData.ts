@@ -240,7 +240,7 @@ function buildBookings(now: Date): Booking[] {
   ]
 }
 
-function buildLeaProfile(now: Date): Profile {
+export function buildLeaProfile(now: Date = new Date()): Profile {
   const inscription = new Date(now)
   inscription.setMonth(inscription.getMonth() - 5)
 
@@ -306,6 +306,19 @@ export const profMarcProfile: Profile = {
   theme: null,
   tableau: null,
   visible_profs: false,
+}
+
+/**
+ * Parent de demonstration, rattache a Lea (retours du 25 novembre 2026, D7) :
+ * sans lui, l'espace parent ne se voyait qu'en creant de vrais comptes.
+ */
+export const parentDemoProfile: Profile = {
+  ...profMarcProfile,
+  id: 'parent-claire',
+  role: 'parent',
+  prenom: 'Claire',
+  nom: 'Durand',
+  email: 'claire.d@email.fr',
 }
 
 export interface MockSnapshot {

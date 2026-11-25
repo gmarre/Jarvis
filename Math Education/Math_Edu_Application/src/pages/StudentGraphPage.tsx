@@ -1,20 +1,14 @@
 import { EleveDansLeTemps } from '@/components/prof/EleveDansLeTemps'
 import { useEffect, useState } from 'react'
-import { estSupposee } from '@/lib/placement'
 import { useParams, useSearchParams } from 'react-router-dom'
 
-import { domains, getSkill } from '@/content'
 import { repository, RepositoryError } from '@/data'
-import { domainProgress, statusOf, type ProgressMap } from '@/lib/dag'
-import { libelleNiveau, type Niveau } from '@/lib/maitrise'
-import { classeEnClair } from '@/lib/format'
-import { DagGraph } from '@/components/dag/DagGraph'
+import { type ProgressMap } from '@/lib/dag'
+import { GrapheEnBulles } from '@/components/graphe/GrapheEnBulles'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
-import { Select } from '@/components/ui/Field'
 import { EmptyState, LoadingScreen, Notice } from '@/components/ui/Misc'
-import { NiveauMaitrise } from '@/components/ui/NiveauMaitrise'
 import { SuiviEleveCard } from '@/components/prof/SuiviEleveCard'
 import { MentoratDeLEleve } from '@/components/mentorat/MentoratDeLEleve'
 import type { SchoolLevel } from '@/types/content'
@@ -33,8 +27,6 @@ export default function StudentGraphPage() {
   const prenom = params.get('prenom') ?? 'l’élève'
   const [progress, setProgress] = useState<ProgressMap | null | undefined>(undefined)
   const [erreur, setErreur] = useState<string | null>(null)
-  const [domaine, setDomaine] = useState(domains[0]?.id ?? 'A')
-  const [choisie, setChoisie] = useState<string | null>(null)
   const [suivi, setSuivi] = useState<SuiviProf | null>(null)
   const [tentatives, setTentatives] = useState<ExerciseAttempt[]>([])
   const [devoirs, setDevoirs] = useState<Devoir[]>([])
@@ -65,9 +57,6 @@ export default function StudentGraphPage() {
 
   if (progress === undefined) return <LoadingScreen label="Lecture de la progression…" />
 
-  const domain = domains.find((d) => d.id === domaine)
-  const skill = choisie ? getSkill(choisie) : null
-  const entree = choisie && progress ? progress[choisie] : undefined
 
   return (
     <AppShell>
@@ -94,53 +83,10 @@ export default function StudentGraphPage() {
             />
           </Card>
         ) : (
-          <>
-            <div className="mb-4 max-w-[320px]">
-              <Select aria-label="Domaine" value={domaine} onChange={(e) => setDomaine(e.target.value)}>
-                {domains.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.name} · {domainProgress(progress, d.id).mastered} / {d.skills.length} acquises
-                    {domainProgress(progress, d.id).supposees > 0 &&
-                      `, dont ${domainProgress(progress, d.id).supposees} supposées au test`}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
-              <div className="h-[440px] sm:h-[560px]">
-                {domain && (
-                  <DagGraph
-                    skills={domain.skills}
-                    progress={progress}
-                    rootGapIds={[]}
-                    targetId={null}
-                    selectedId={choisie}
-                    onSelect={setChoisie}
-                  />
-                )}
-              </div>
-              <Card>
-                {skill ? (
-                  <>
-                    <p className="text-[14px] font-semibold text-ink">{skill.label}</p>
-                    <p className="mt-1 text-[14px] text-ink-faint">{classeEnClair(skill.school_level)}</p>
-                    <div className="mt-3 flex items-center gap-2 text-[14px] text-ink-soft">
-                      <NiveauMaitrise niveau={(entree?.niveau ?? 0) as Niveau} />
-                      {libelleNiveau((entree?.niveau ?? 0) as Niveau)}
-                      {estSupposee(entree) && ' (supposée au test de départ, pas encore vérifiée)'}
-                    </div>
-                    <p className="mt-2 text-[14px] text-ink-subtle">
-                      {statusOf(progress, skill.id) === 'locked'
-                        ? 'Ses prérequis ne sont pas encore acquis.'
-                        : `${entree?.attempts ?? 0} réponse${(entree?.attempts ?? 0) > 1 ? 's' : ''} récente${(entree?.attempts ?? 0) > 1 ? 's' : ''}.`}
-                    </p>
-                  </>
-                ) : (
-                  <p className="text-[14px] text-ink-subtle">Choisis une compétence pour voir son niveau.</p>
-                )}
-              </Card>
-            </div>
-          </>
+          // Les bulles rondes de l'eleve, plus l'ancien dessin (retours du 25 novembre 2026, G2).
+          <Card>
+            <GrapheEnBulles progress={progress} classe={suivi?.niveau_scolaire ?? null} prenom={suivi?.prenom || prenom} />
+          </Card>
         )}
         <ControlesDeLEleve className="mt-5" eleveId={eleveId} prenom={suivi?.prenom || prenom} />
         {/* R9, P2 : l'eleve dans le temps, avant le bilan du mois (meme condition : progression partagee). */}

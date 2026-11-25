@@ -31,6 +31,7 @@ import {
   VALIDITE_JOURS,
   ageAu,
   emailConsentement,
+  emailInvitation,
   emailModification,
   refusFrequence,
   verifierValeur,
@@ -145,12 +146,13 @@ async function envoisRecents(eleveId: string): Promise<Date[]> {
 // --- Actions de l'eleve --------------------------------------------------------
 
 async function demanderConsentement(eleve: Eleve): Promise<Response> {
-  if (eleve.consentement_parental_at) return repondre(409, { erreur: 'Ton parent a déjà donné son accord.' })
+  if (eleve.consentement_parental_at) return repondre(409, { erreur: 'Ton parent a déjà confirmé.' })
   if (!eleve.email_parent) return repondre(400, { erreur: "Indique d'abord l'email d'un parent." })
   const age = eleve.date_naissance ? ageAu(eleve.date_naissance) : null
-  if (age === null || age >= 15) {
-    return repondre(400, { erreur: "L'accord d'un parent n'est demandé qu'avant 15 ans." })
-  }
+  if (age === null) return repondre(400, { erreur: "Indique d'abord ta date de naissance." })
+  // A 15 ans et plus, le meme lien sert d'invitation (retours du 25 novembre
+  // 2026, A4) : le parent confirme, puis cree son espace avec cette adresse.
+  const invitation = age >= 15
 
   const refus = refusFrequence(await envoisRecents(eleve.id))
   if (refus) return repondre(429, { erreur: refus })
@@ -178,7 +180,7 @@ async function demanderConsentement(eleve: Eleve): Promise<Response> {
 
   const echec = await envoyer(
     eleve.email_parent,
-    emailConsentement(eleve.prenom || 'Votre enfant', `${APP_URL}/accord/${jeton}`),
+    (invitation ? emailInvitation : emailConsentement)(eleve.prenom || 'Votre enfant', `${APP_URL}/accord/${jeton}`),
   )
   if (echec) {
     // Un lien jamais envoye ne doit pas compter dans la limite de frequence.
@@ -251,6 +253,8 @@ type Etat = 'en_attente' | 'confirme' | 'expire' | 'annule'
 
 interface Demande {
   type: 'consentement' | 'modification'
+  /** Adresse qui a recu le lien : le parent la retrouve pour creer son espace (A3). */
+  email_parent?: string
   id: string
   eleve_id: string
   champ: ChampModifiable | null
@@ -269,11 +273,11 @@ async function trouver(jeton: string): Promise<Demande | null> {
   const hash = await empreinte(jeton)
   const { data: lien } = await admin
     .from('parent_links')
-    .select('id, eleve_id, expire_le, confirme_le')
+    .select('id, eleve_id, email_parent, expire_le, confirme_le')
     .eq('token_hash', hash)
     .maybeSingle()
   if (lien) {
-    return { type: 'consentement', id: lien.id, eleve_id: lien.eleve_id, champ: null, nouvelle_valeur: null, etat: etatDe(lien) }
+    return { type: 'consentement', email_parent: lien.email_parent, id: lien.id, eleve_id: lien.eleve_id, champ: null, nouvelle_valeur: null, etat: etatDe(lien) }
   }
   const { data: modif } = await admin
     .from('modifications_profil')
@@ -293,10 +297,20 @@ async function trouver(jeton: string): Promise<Demande | null> {
   return null
 }
 
+/** A 15 ans et plus, le lien de « consentement » n'est qu'une invitation (A4). */
+async function estInvitation(eleveId: string): Promise<boolean> {
+  const { data } = await admin.from('profiles').select('date_naissance').eq('id', eleveId).maybeSingle()
+  const age = data?.date_naissance ? ageAu(data.date_naissance) : null
+  return age !== null && age >= 15
+}
+
 async function lire(demande: Demande): Promise<Response> {
   const { data: profil } = await admin.from('profiles').select('prenom').eq('id', demande.eleve_id).maybeSingle()
   return repondre(200, {
     type: demande.type,
+    invitation: demande.type === 'consentement' && (await estInvitation(demande.eleve_id)),
+    // Celui qui tient le jeton a recu l'email a cette adresse : il la relit seulement.
+    email_parent: demande.type === 'consentement' ? demande.email_parent : undefined,
     prenom: profil?.prenom || 'Votre enfant',
     champ: demande.champ,
     nouvelle_valeur: demande.nouvelle_valeur,
@@ -356,6 +370,11 @@ async function refuser(demande: Demande): Promise<Response> {
   // Deja tranchee ou expiree : on rend l'etat, la page l'affiche.
   if (demande.etat !== 'en_attente') return repondre(200, { etat: demande.etat })
   const maintenant = new Date().toISOString()
+  if (demande.type === 'consentement' && (await estInvitation(demande.eleve_id))) {
+    // Invitation refusee (15 ans et plus) : le lien se ferme, rien ne bloque.
+    await admin.from('parent_links').update({ expire_le: maintenant }).eq('id', demande.id)
+    return repondre(200, { etat: 'annule' })
+  }
   if (demande.type === 'consentement') {
     // Le lien est clos et le compte bloque ; il sera supprime au bout de
     // 30 jours sauf accord donne d'ici la (migration 0026, decision du

@@ -157,6 +157,10 @@ export interface ModificationEnAttente {
 /** Ce que la page publique /accord/:jeton montre au parent. */
 export interface AccordPublic {
   type: 'consentement' | 'modification'
+  /** Eleve de 15 ans ou plus : le lien invite le parent, sans accord exige (A4). */
+  invitation?: boolean
+  /** Adresse qui a recu le lien (consentement ou invitation) : pre-remplie pour creer l'espace parent. */
+  email_parent?: string
   prenom: string
   champ: ChampModifiable | null
   nouvelle_valeur: string | null
