@@ -1,0 +1,138 @@
+{
+  "id": "SX-J056-01",
+  "skill_id": "J056",
+  "skill_ids": [
+    "J056",
+    "G040",
+    "P037"
+  ],
+  "school_level": "2nde",
+  "title": "Caisses à savon",
+  "contexte": "Lors d'une course de caisses à savon, chaque caisse descend une rampe, puis parcourt une ligne droite de 60 m. On admet qu'en bas d'une rampe de hauteur $h$ mètres, la vitesse d'une caisse vaut $v = \\sqrt{20h}$ m/s, et qu'elle parcourt ensuite la ligne droite en $\\dfrac{60}{v}$ secondes.\n\nLa rampe A a une hauteur de 2,45 m. Le long de la ligne droite, une zone rectangulaire de 60 m sur 11 m est réservée au public. Les rampes C et D ont des hauteurs de 2,2 m et 2,4 m.\n\nPour le prix de la régularité, on note $e$ l'écart, en secondes, entre le temps d'une équipe et le temps visé, et l'équipe reçoit $e^2$ points de pénalité. 16 équipes sont inscrites. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G040",
+      "statement": "Un spectateur traverse la zone réservée au public en ligne droite, d'un coin au coin opposé. Quelle distance, en mètres, parcourt-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 61,
+        "unit": "m",
+        "accepted": [
+          "61 m",
+          "61m",
+          "61 mètres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La diagonale d'un rectangle est l'hypoténuse d'un triangle rectangle dont les côtés de l'angle droit mesurent 60 m et 11 m.",
+        "D'après le théorème de Pythagore : $60^2 + 11^2 = 3\\,600 + 121 = 3\\,721$.",
+        "$61^2 = 3\\,721$, donc le spectateur parcourt **61 m**."
+      ],
+      "hint": "Trace la diagonale du rectangle : quel triangle rectangle apparaît ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "P037",
+      "statement": "Quelle est la vitesse, en km/h, d'une caisse en bas de la rampe A ?",
+      "type": "numerique",
+      "answer": {
+        "value": 25.2,
+        "unit": "km/h",
+        "accepted": [
+          "25,2 km/h",
+          "25.2 km/h",
+          "25,2km/h"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "$v = \\sqrt{20 × 2{,}45} = \\sqrt{49} = 7$ m/s.",
+        "7 m/s, c'est 7 m par seconde, soit 7 × 3 600 = 25 200 m = 25,2 km en 3 600 s.",
+        "La vitesse vaut **25,2 km/h**."
+      ],
+      "hint": "Calcule la vitesse en m/s, puis convertis."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J056",
+      "statement": "Trois équipes ont des écarts de $-2{,}3$ s, $-2{,}25$ s et $2{,}28$ s. Sans calculer, range leurs pénalités dans l'ordre croissant.",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "écarts −2,25 ; 2,28 ; −2,3",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "écarts −2,3 ; −2,25 ; 2,28",
+          "misconception": "C'est l'ordre des écarts : la fonction carré ne conserve pas l'ordre sur les négatifs."
+        },
+        {
+          "key": "c",
+          "text": "écarts 2,28 ; −2,25 ; −2,3",
+          "misconception": "Un écart positif n'est pas toujours le moins pénalisé : 2,28² > 2,25²."
+        },
+        {
+          "key": "d",
+          "text": "écarts −2,25 ; −2,3 ; 2,28",
+          "misconception": "Un écart positif n'est pas toujours le plus pénalisé : 2,28² < 2,3² = (−2,3)²."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 3,
+      "solution_steps": [
+        "$(-2{,}3)^2 = 2{,}3^2$ et $(-2{,}25)^2 = 2{,}25^2$ : on compare les carrés de 2,25, de 2,28 et de 2,3.",
+        "Ces nombres sont dans $[0 ; +\\infty[$, où la fonction carré est strictement croissante : $2{,}25 < 2{,}28 < 2{,}3$ donne $2{,}25^2 < 2{,}28^2 < 2{,}3^2$.",
+        "Ordre croissant des pénalités : écarts **−2,25 ; 2,28 ; −2,3**, la proposition a."
+      ],
+      "hint": "Un nombre et son opposé ont le même carré : ramène les trois écarts à des nombres positifs."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J056",
+      "statement": "Léo écrit : « 2,2 < 2,4, donc la caisse de la rampe C va moins vite en bas que celle de la rampe D, donc elle met moins de temps sur la ligne droite. » Que penser de son raisonnement ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Il est juste.",
+          "misconception": "La seconde déduction est fausse : un temps de 60/v diminue quand v augmente."
+        },
+        {
+          "key": "b",
+          "text": "La première déduction est fausse, car la fonction racine carrée est décroissante.",
+          "misconception": "La fonction racine carrée est croissante : la caisse C va bien moins vite."
+        },
+        {
+          "key": "c",
+          "text": "La seconde déduction est fausse, car la fonction inverse est strictement décroissante sur $]0 ; +\\infty[$.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "Les deux déductions sont fausses.",
+          "misconception": "La première est juste : la fonction racine carrée est strictement croissante."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Première déduction : $20 × 2{,}2 < 20 × 2{,}4$, et la fonction racine carrée est strictement croissante sur $[0 ; +\\infty[$ : $v_C < v_D$. Elle est juste.",
+        "Seconde déduction : la fonction inverse est strictement décroissante sur $]0 ; +\\infty[$, donc $\\dfrac{60}{v_C} > \\dfrac{60}{v_D}$ : la caisse C met **plus** de temps.",
+        "Seule la seconde déduction est fausse : la proposition **c**."
+      ],
+      "hint": "Contrôle chaque « donc » séparément, avec la fonction de référence qui convient."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Variations et extrémums d'une fonction, Capacités attendues : « Pour deux nombres a et b donnés et une fonction de référence ƒ, comparer ƒ (a) et ƒ (b) numériquement ou graphiquement. »"
+}

@@ -1,0 +1,104 @@
+{
+  "id": "SX-F032-01",
+  "skill_id": "F032",
+  "skill_ids": [
+    "F032",
+    "J002",
+    "G040"
+  ],
+  "school_level": "2nde",
+  "title": "La fusée à eau",
+  "contexte": "Au club de sciences, Léna lance une fusée à eau depuis un balcon situé à 7,5 m au-dessus du sol. La bouteille de 1,5 L est remplie au tiers. On modélise la hauteur de la fusée au-dessus du sol, en m, t secondes après le lancement, par $h(t) = -5t^2 + 12{,}5t + 7{,}5$, jusqu'à ce qu'elle touche le sol.\n\nCette expression s'écrit aussi $h(t) = (t + 0{,}5)(15 - 5t)$, et l'on a $h(t) - 7{,}5 = t(12{,}5 - 5t)$.\n\nLa fusée retombe sur la pelouse, à 18 m du pied du balcon. Le sol est horizontal et le point de lancement est à la verticale du pied du balcon.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "J002",
+      "statement": "Quelle est la hauteur de la fusée 1,2 seconde après le lancement ?",
+      "type": "numerique",
+      "answer": {
+        "value": 15.3,
+        "unit": "m",
+        "accepted": [
+          "15,3 m"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "$h(1{,}2) = -5 \\times 1{,}2^2 + 12{,}5 \\times 1{,}2 + 7{,}5$.",
+        "$1{,}2^2 = 1{,}44$, donc $-5 \\times 1{,}44 = -7{,}2$ ; et $12{,}5 \\times 1{,}2 = 15$.",
+        "$h(1{,}2) = -7{,}2 + 15 + 7{,}5 =$ **15,3 m**."
+      ],
+      "hint": "Remplace t par 1,2 dans l'une des écritures de h(t)."
+    },
+    {
+      "key": "q2",
+      "skill_id": "G040",
+      "statement": "Quelle est, en m, la distance en ligne droite entre le point de lancement et le point où la fusée touche la pelouse ?",
+      "type": "numerique",
+      "answer": {
+        "value": 19.5,
+        "unit": "m",
+        "accepted": [
+          "19,5 m"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le pied du balcon, le point de lancement et le point d'impact forment un triangle rectangle au pied du balcon, de côtés 7,5 m et 18 m.",
+        "d² = 7,5² + 18² = 56,25 + 324 = 380,25.",
+        "d = 19,5, car 19,5² = 380,25 : la distance est de **19,5 m**."
+      ],
+      "hint": "Cherche le triangle rectangle formé par le balcon, le sol et la ligne droite demandée."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F032",
+      "statement": "Pendant quelle période la fusée est-elle à la hauteur du balcon ou plus haut ? Résous $h(t) \\geqslant 7{,}5$ et donne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+      "type": "texte",
+      "answer": {
+        "value": "[0 ; 2,5]",
+        "forme": "intervalle",
+        "variables": [
+          "x",
+          "t"
+        ],
+        "accepted": [
+          "[0 ; 5/2]"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "$h(t) \\geqslant 7{,}5$ équivaut à $h(t) - 7{,}5 \\geqslant 0$, soit $t(12{,}5 - 5t) \\geqslant 0$.",
+        "Tableau de signes : t s'annule en 0, négatif avant, positif après ; 12,5 − 5t s'annule en 2,5, positif avant, négatif après. Le produit est positif entre 0 et 2,5, négatif ailleurs.",
+        "Le produit est nul en 0 et en 2,5, qui sont solutions, car l'inégalité est large : **[0 ; 2,5]**. La fusée est au niveau du balcon ou au-dessus pendant les 2,5 premières secondes."
+      ],
+      "hint": "Utilise l'écriture de h(t) − 7,5 sous forme de produit."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F032",
+      "statement": "Résous dans $\\mathbb{R}$ l'inéquation $(t + 0{,}5)(15 - 5t) < 0$. Donne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+      "type": "texte",
+      "answer": {
+        "value": "]-∞ ; -0,5[ ∪ ]3 ; +∞[",
+        "forme": "intervalle",
+        "variables": [
+          "x",
+          "t"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "t + 0,5 s'annule en −0,5, négatif avant, positif après ; 15 − 5t s'annule en 3, car 5t = 15, positif avant, négatif après.",
+        "Tableau de signes du produit : négatif sur ]−∞ ; −0,5[, positif sur ]−0,5 ; 3[, négatif sur ]3 ; +∞[.",
+        "L'inégalité est stricte : −0,5 et 3 sont exclus. S = **]−∞ ; −0,5[ ∪ ]3 ; +∞[**.",
+        "Dans la situation, le modèle ne vaut que de 0 à 3 s, jusqu'à ce que la fusée touche le sol : sur [0 ; 3], h(t) n'est jamais strictement négatif, ce qui est cohérent, puisque la fusée ne passe pas sous le sol."
+      ],
+      "hint": "Étudie le signe de chaque facteur, puis celui du produit."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Tableau de signes pour une fonction produit ou quotient. »"
+}

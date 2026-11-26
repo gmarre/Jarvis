@@ -1,0 +1,137 @@
+{
+  "id": "SX-J047-01",
+  "skill_id": "J047",
+  "skill_ids": [
+    "J047",
+    "E013",
+    "F014"
+  ],
+  "school_level": "2nde",
+  "title": "L'atelier de lampes",
+  "contexte": "Un atelier fabrique des lampes. Pour $x$ lampes fabriquées dans le mois, avec $x$ entre 0 et 40, le coût de production, en euros, est $C(x) = x^2 + 12x + 140$. Chaque lampe est vendue 45 €, et la recette du mois, en euros, est $R(x) = 45x$.\n\nDans un repère, on trace la courbe $\\mathcal{C}$ de la fonction $C$ et la droite $D$ de la fonction $R$. Le bénéfice du mois est la différence entre la recette et le coût.\n\nL'atelier emploie 3 salariés et paie un loyer de 800 € par mois. Pendant les soldes, une lampe est vendue 31,50 €. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "J047",
+      "statement": "Vrai ou faux : le point $A(10 ; 360)$ est sur la courbe $\\mathcal{C}$.",
+      "type": "vrai_faux",
+      "answer": {
+        "value": true
+      },
+      "points": 2,
+      "solution_steps": [
+        "$A$ est sur $\\mathcal{C}$ si et seulement si son ordonnée vaut $C(10)$.",
+        "$C(10) = 10^2 + 12 × 10 + 140 = 100 + 120 + 140 = 360$.",
+        "L'ordonnée de $A$ est bien 360 : l'affirmation est **vraie**."
+      ],
+      "hint": "Calcule l'image de l'abscisse de $A$ par $C$."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E013",
+      "statement": "De quel pourcentage le prix d'une lampe baisse-t-il pendant les soldes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 30,
+        "unit": "%",
+        "accepted": [
+          "30 %",
+          "30%",
+          "30 pour cent",
+          "-30 %",
+          "−30 %",
+          "-30%",
+          "−30%",
+          "-30",
+          "−30"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La baisse vaut 45 − 31,50 = 13,50 €.",
+        "Rapportée au prix de départ : $\\dfrac{13{,}5}{45} = 0{,}3$.",
+        "Le prix baisse de **30 %**."
+      ],
+      "hint": "Compare la baisse au prix d'avant les soldes."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F014",
+      "statement": "Le bénéfice du mois est $B(x) = R(x) - C(x)$, hors soldes. Donne $B(x)$ sous forme réduite.",
+      "type": "texte",
+      "answer": {
+        "value": "-x^2 + 33x - 140",
+        "forme": "reduite"
+      },
+      "points": 2,
+      "solution_steps": [
+        "$B(x) = 45x - (x^2 + 12x + 140)$.",
+        "Le signe « − » devant la parenthèse change tous les signes : $B(x) = 45x - x^2 - 12x - 140$.",
+        "On réduit : **$B(x) = -x^2 + 33x - 140$**."
+      ],
+      "hint": "Mets le coût entre parenthèses avant de soustraire."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J047",
+      "statement": "Quelle est l'abscisse du point de la droite $D$ d'ordonnée 1 710 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 38,
+        "accepted": [
+          "x = 38",
+          "38 lampes"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le point d'abscisse $x$ de $D$ a pour ordonnée $R(x) = 45x$.",
+        "On résout $45x = 1\\,710$ : $x = 1\\,710 ÷ 45 = 38$ (car 45 × 38 = 1 710).",
+        "L'abscisse cherchée est **38**."
+      ],
+      "hint": "Écris l'équation qui traduit « l'ordonnée vaut 1 710 » sur la droite $D$."
+    },
+    {
+      "key": "q5",
+      "skill_id": "J047",
+      "statement": "Le point $M(28 ; 1\\,260)$ appartient :",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "à la courbe $\\mathcal{C}$ seulement",
+          "misconception": "$R(28) = 45 × 28 = 1 260$ aussi : il fallait tester la droite après la courbe."
+        },
+        {
+          "key": "b",
+          "text": "à la courbe $\\mathcal{C}$ et à la droite $D$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "à la droite $D$ seulement",
+          "misconception": "$C(28) = 28^2 + 12 × 28 + 140 = 1 260$ aussi : il fallait tester la courbe après la droite."
+        },
+        {
+          "key": "d",
+          "text": "ni à la courbe $\\mathcal{C}$ ni à la droite $D$",
+          "misconception": "Une erreur de calcul, par exemple 28² lu 2 × 28 : C(28) vaudrait 532. Or 28² = 784, et C(28) = R(28) = 1 260."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Sur $\\mathcal{C}$ : $C(28) = 784 + 336 + 140 = 1\\,260$, l'ordonnée de $M$. Donc $M$ est sur $\\mathcal{C}$.",
+        "Sur $D$ : $R(28) = 45 × 28 = 1\\,260$. Donc $M$ est aussi sur $D$.",
+        "$M$ appartient **aux deux** : la proposition b. Ce mois-là, recette et coût sont égaux."
+      ],
+      "hint": "Fais les deux vérifications, une pour chaque fonction."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Courbe représentative : la courbe d’équation 𝑦 = ƒ (𝑥) est l’ensemble des points du plan dont les coordonnées (𝑥, 𝑦) vérifient 𝑦 = ƒ (𝑥). »"
+}

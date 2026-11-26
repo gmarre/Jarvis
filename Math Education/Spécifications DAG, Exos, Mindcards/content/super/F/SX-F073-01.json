@@ -1,0 +1,123 @@
+{
+  "id": "SX-F073-01",
+  "skill_id": "F073",
+  "skill_ids": [
+    "F073",
+    "C013",
+    "P022"
+  ],
+  "school_level": "2nde",
+  "title": "Les parcelles du jardin partagé",
+  "contexte": "Un jardin partagé propose deux sortes de parcelles, selon la forme du terrain :\n- les parcelles carrées, de côté x mètres ;\n- les parcelles allongées, rectangulaires, de x + 3 mètres de long sur x − 3 mètres de large.\nLe nombre x est strictement supérieur à 3 ; il change d'un terrain à l'autre, mais les deux parcelles d'un même terrain ont le même x. Une parcelle se loue 15 € par an.\n\nCette année, dans les parcelles carrées, les jardiniers ont planté des tomates sur les 3/8 de la surface et des courgettes sur 1/6 de la surface. Dans les parcelles allongées, les tomates occupent les 2/5 de la surface.\n\nChaque parcelle est entourée d'une bordure de bois.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "C013",
+      "statement": "Dans une parcelle carrée, quelle fraction de la surface n'est plantée ni en tomates ni en courgettes ?",
+      "type": "texte",
+      "answer": {
+        "value": "11/24",
+        "accepted": [
+          "22/48",
+          "11 / 24",
+          "33/72"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Au dénominateur 24 : 3/8 = 9/24 et 1/6 = 4/24.",
+        "Partie plantée : 9/24 + 4/24 = 13/24.",
+        "Partie libre : 1 − 13/24 = 24/24 − 13/24 = **11/24**."
+      ],
+      "hint": "Mets les deux fractions au même dénominateur."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P022",
+      "statement": "Pour x = 7, quelle longueur de bordure faut-il pour entourer une parcelle allongée ?",
+      "type": "numerique",
+      "answer": {
+        "value": 28,
+        "unit": "m",
+        "accepted": [
+          "28 m"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Pour x = 7 : longueur 7 + 3 = 10 m, largeur 7 − 3 = 4 m.",
+        "Périmètre : 2 × (10 + 4) = 28.",
+        "Il faut **28 m** de bordure."
+      ],
+      "hint": "Calcule d'abord la longueur et la largeur de la parcelle pour x = 7."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F073",
+      "statement": "Quelle sorte de parcelle consacre la plus grande part de sa surface aux tomates ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La parcelle carrée, car 3 > 2.",
+          "misconception": "Deux fractions ne se comparent pas par leurs numérateurs quand les dénominateurs, 8 et 5, sont différents."
+        },
+        {
+          "key": "b",
+          "text": "La parcelle carrée, car $\\dfrac{3}{8} - \\dfrac{2}{5} = \\dfrac{1}{40} > 0$.",
+          "misconception": "Erreur de signe : 3/8 = 15/40 et 2/5 = 16/40, donc la différence vaut −1/40."
+        },
+        {
+          "key": "c",
+          "text": "La parcelle allongée, car $\\dfrac{3}{8} - \\dfrac{2}{5} = -\\dfrac{1}{40} < 0$.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "La parcelle allongée, car 5 < 8.",
+          "misconception": "Un plus petit dénominateur ne suffit pas à conclure : 1/5 est plus petit que 2/8, par exemple. Il faut calculer la différence."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Au dénominateur 40 : 3/8 = 15/40 et 2/5 = 16/40.",
+        "3/8 − 2/5 = 15/40 − 16/40 = −1/40, qui est négatif : 3/8 < 2/5.",
+        "Les tomates occupent une plus grande part de la parcelle allongée : la proposition **c**."
+      ],
+      "hint": "Calcule la différence des deux fractions, puis regarde son signe."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F073",
+      "statement": "On note C l'aire d'une parcelle carrée et A celle de la parcelle allongée du même terrain, en m². Pour comparer C et A quel que soit x > 3, on calcule C − A. Que vaut C − A ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9,
+        "unit": "m²",
+        "accepted": [
+          "9 m²",
+          "9 m2",
+          "C - A = 9",
+          "C-A=9",
+          "C − A = 9",
+          "C − A = 9 m²",
+          "C - A = 9 m2"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "C = x² et A = (x + 3)(x − 3) = x² − 9, par l'identité (a + b)(a − b) = a² − b².",
+        "C − A = x² − (x² − 9) = x² − x² + 9 = 9.",
+        "C − A = **9**, positif pour tout x > 3 : la parcelle carrée est toujours plus grande, de 9 m², que la parcelle allongée du même terrain."
+      ],
+      "hint": "Développe l'aire de la parcelle allongée, puis soustrais-la en gardant des parenthèses."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Automatismes, Calcul numérique et algébrique : « Comparer deux nombres directement ou par calcul : »"
+}

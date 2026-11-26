@@ -1,0 +1,96 @@
+{
+  "id": "SX-J046-01",
+  "skill_id": "J046",
+  "skill_ids": [
+    "J046",
+    "P036",
+    "F066"
+  ],
+  "school_level": "2nde",
+  "title": "La navette fluviale",
+  "contexte": "Une navette fluviale relie deux pontons distants de 24 km, sur une rivière dont le courant avance à 3 km/h. On note $v$ la vitesse de la navette par rapport à l'eau, en km/h.\n\nÀ l'aller, la navette remonte le courant : par rapport à la rive, elle avance à $v - 3$ km/h. Au retour, elle descend le courant et avance à $v + 3$ km/h par rapport à la rive.\n\nLa durée de l'aller, en heures, est donc $a(v) = \\dfrac{24}{v - 3}$.\n\nLe moteur ne permet pas de dépasser 15 km/h par rapport à l'eau. La navette emporte au plus 40 passagers, et le billet coûte 6 €. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P036",
+      "statement": "Au retour, la navette avance à $v = 13$ km/h par rapport à l'eau. Combien de minutes dure le retour ?",
+      "type": "numerique",
+      "answer": {
+        "value": 90,
+        "unit": "min",
+        "accepted": [
+          "90 min",
+          "90 minutes",
+          "90min"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Au retour, la navette avance par rapport à la rive à 13 + 3 = 16 km/h.",
+        "Durée = distance ÷ vitesse = 24 ÷ 16 = 1,5 h.",
+        "1,5 h = 1 h 30 min = **90 min**."
+      ],
+      "hint": "Cherche d'abord la vitesse de la navette par rapport à la rive au retour."
+    },
+    {
+      "key": "q2",
+      "skill_id": "F066",
+      "statement": "Pour quelle vitesse $v$, en km/h, l'aller dure-t-il exactement 3 heures ?",
+      "type": "numerique",
+      "answer": {
+        "value": 11,
+        "unit": "km/h",
+        "accepted": [
+          "11 km/h",
+          "v = 11",
+          "11km/h"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On cherche $v$ tel que $\\dfrac{24}{v - 3} = 3$.",
+        "Alors $v - 3 = 24 ÷ 3 = 8$, donc $v = 8 + 3 = 11$.",
+        "Vérification : $\\dfrac{24}{11 - 3} = \\dfrac{24}{8} = 3$. La vitesse est **11 km/h**."
+      ],
+      "hint": "Écris l'équation qui traduit « l'aller dure 3 heures », puis isole $v - 3$."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J046",
+      "statement": "Sans tenir compte de la situation, donne l'ensemble des réels $v$ pour lesquels $a(v)$ existe, sous la forme d'une réunion d'intervalles disjoints.",
+      "type": "texte",
+      "answer": {
+        "value": "]-∞ ; 3[ ∪ ]3 ; +∞[",
+        "forme": "intervalle"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Un quotient existe quand son dénominateur n'est pas nul : il faut $v - 3 \\neq 0$, soit $v \\neq 3$.",
+        "3 est la seule valeur interdite ; le numérateur 24 n'impose rien.",
+        "L'ensemble de définition est **$]-\\infty ; 3[ \\cup ]3 ; +\\infty[$** : 3 est exclu des deux côtés."
+      ],
+      "hint": "Cherche la valeur de $v$ qui annule le dénominateur."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J046",
+      "statement": "Dans la situation, quelles sont les vitesses $v$ possibles pour la navette ? Donne-les sous la forme d'un intervalle.",
+      "type": "texte",
+      "answer": {
+        "value": "]3 ; 15]",
+        "forme": "intervalle"
+      },
+      "points": 4,
+      "solution_steps": [
+        "À l'aller, la navette doit avancer vers l'amont : $v - 3 > 0$, soit $v > 3$. Pour $v = 3$, elle reste sur place, et $a(3)$ n'existe pas.",
+        "Le moteur limite la vitesse : $v \\leqslant 15$, et 15 km/h est atteignable.",
+        "Les vitesses possibles forment l'intervalle **$]3 ; 15]$** : crochet ouvert en 3 (inégalité stricte), fermé en 15."
+      ],
+      "hint": "Écris les deux conditions que la situation impose à $v$ : l'une vient du courant, l'autre du moteur."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Fonction à valeurs réelles définie sur un intervalle ou une réunion finie d’intervalles de ℝ. »"
+}

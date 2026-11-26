@@ -1,0 +1,155 @@
+{
+  "id": "SX-A041-01",
+  "skill_id": "A041",
+  "skill_ids": [
+    "A041",
+    "E034",
+    "P033"
+  ],
+  "school_level": "2nde",
+  "title": "Les allées du jardin",
+  "contexte": "Le jardin municipal comprend une pelouse rectangulaire ABCD, avec AB = 7 m et BC = 4 m, et un bassin rond de 4,6 m de diamètre, profond de 40 cm. Le jardinier sème la pelouse avec 35 g de graines par mètre carré.\n\nLe jardin compte aussi quatre allées, que le jardinier veut ranger de la plus courte à la plus longue pour commander leurs bordures :\n- l'allée 1 suit en ligne droite la diagonale [AC] de la pelouse ;\n- l'allée 2 longe le bord du bassin sur un demi-cercle ;\n- l'allée 3 est une ligne droite de 7,1 m ;\n- l'allée 4 est une ligne droite de 8,1 m.\n\nLes longueurs des allées 1 et 2 n'ont pas été mesurées : on les calcule. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E034",
+      "statement": "Quelle masse de graines, en grammes, faut-il pour semer toute la pelouse ?",
+      "type": "numerique",
+      "answer": {
+        "value": 980,
+        "unit": "g",
+        "accepted": [
+          "980 g",
+          "980 grammes",
+          "0,98 kg"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'aire de la pelouse vaut AB × BC = 7 × 4 = 28 m².",
+        "La masse de graines est proportionnelle à l'aire, avec 35 g par mètre carré : 28 × 35 = 980.",
+        "Il faut **980 g** de graines."
+      ],
+      "hint": "Calcule d'abord l'aire de la pelouse, puis utilise la masse de graines semée sur un mètre carré."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P033",
+      "statement": "L'hiver, une bâche ronde recouvre exactement le bassin. Quelle est l'aire exacte de cette bâche ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$21{,}16\\pi$ m²",
+          "misconception": "Le diamètre, 4,6 m, a été pris pour le rayon : l'aire vaut π × 2,3², et non π × 4,6²."
+        },
+        {
+          "key": "b",
+          "text": "$5{,}29\\pi$ m²",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$9{,}2\\pi$ m²",
+          "misconception": "C'est 2 × π × 4,6, une formule de longueur de cercle écrite avec le diamètre ; l'aire d'un disque est π × r²."
+        },
+        {
+          "key": "d",
+          "text": "$10{,}58\\pi$ m²",
+          "misconception": "Le rayon a été multiplié par le diamètre (2,3 × 4,6 × π) ; l'aire est π × r × r, avec deux fois le rayon."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le rayon du bassin est la moitié de son diamètre : 4,6 ÷ 2 = 2,3 m.",
+        "L'aire d'un disque de rayon r vaut π × r² : π × 2,3² = 5,29π.",
+        "La bâche a une aire de **5,29π m²** : la proposition b."
+      ],
+      "hint": "Cherche d'abord le rayon du bassin."
+    },
+    {
+      "key": "q3",
+      "skill_id": "A041",
+      "statement": "Sur une droite graduée de 0,5 en 0,5, on place le point dont l'abscisse est la longueur de l'allée 2, en mètres. Entre quelles graduations consécutives se trouve ce point ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Entre 5 et 5,5",
+          "misconception": "π a été ajouté à 2,3 au lieu de le multiplier : 2,3 + π ≈ 5,44, alors que 2,3π = 2,3 × π."
+        },
+        {
+          "key": "b",
+          "text": "Entre 7 et 7,5",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "Entre 14 et 14,5",
+          "misconception": "4,6π ≈ 14,45 est la longueur du cercle entier ; l'allée 2 n'en suit que la moitié, 2,3π."
+        },
+        {
+          "key": "d",
+          "text": "Entre 2 et 2,5",
+          "misconception": "Le facteur π a été oublié : 2,3π est plus de trois fois plus grand que 2,3."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "L'allée 2 suit la moitié du bord du bassin, un cercle de 4,6 m de diamètre : sa longueur vaut π × 4,6 ÷ 2, soit $2{,}3\\pi$ m.",
+        "3,14 < π < 3,15, donc 2,3 × 3,14 < $2{,}3\\pi$ < 2,3 × 3,15, soit 7,222 < $2{,}3\\pi$ < 7,245.",
+        "Le point se place entre les graduations **7 et 7,5** : la proposition b."
+      ],
+      "hint": "Écris la longueur exacte de l'allée 2 avec π, puis remplace π par un encadrement simple."
+    },
+    {
+      "key": "q4",
+      "skill_id": "A041",
+      "statement": "Range les quatre allées de la plus courte à la plus longue.",
+      "type": "ordre",
+      "choices": [
+        {
+          "key": "a",
+          "text": "l'allée 4",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "l'allée 1",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "l'allée 3",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "l'allée 2",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c,d,b,a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Allée 1 : le triangle ABC est rectangle en B, donc AC² = AB² + BC² = 49 + 16 = 65 et AC = √65 m.",
+        "8² = 64 et 8,1² = 65,61 encadrent 65, donc 8 < √65 < 8,1 : l'allée 1 mesure plus de 8 m et moins que l'allée 4.",
+        "Allée 2 : la moitié d'un cercle de 4,6 m de diamètre, soit 2,3π m, entre 7,222 et 7,245 m : plus que l'allée 3, moins que 8 m.",
+        "Ordre : allée 3 (7,1 m), allée 2 (environ 7,23 m), allée 1 (√65 m), allée 4 (8,1 m). La suite est **c, d, b, a**."
+      ],
+      "hint": "Calcule la longueur de l'allée 1 dans le triangle ABC, puis compare chaque longueur à 8."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Contenus : « Ensemble ℝ des nombres réels, droite numérique. »"
+}

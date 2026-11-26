@@ -1,0 +1,135 @@
+{
+  "id": "SX-J031-01",
+  "skill_id": "J031",
+  "skill_ids": [
+    "J031",
+    "A046",
+    "P036",
+    "F058"
+  ],
+  "school_level": "2nde",
+  "title": "La draisine du tunnel",
+  "contexte": "Un tunnel ferroviaire rectiligne est muni d'un repère : chaque point de la voie est repéré par son abscisse $x$, en kilomètres. Une issue de secours s'ouvre à l'abscisse 0, et un relais radio est fixé à l'abscisse 2. La distance d'un point d'abscisse $x$ à l'issue de secours est $d(x) = |x|$.\n\nUne draisine d'entretien part de l'abscisse $-4{,}5$ et roule jusqu'à l'abscisse $2{,}5$, à la vitesse constante de 14 km/h.\n\nLe relais radio capte les points de la voie situés à 1,6 km ou moins de lui. La radio de bord de la draisine perd la balise de l'issue de secours quand elle en est à strictement plus de 1,2 km. Le tunnel a été percé en 1998. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A046",
+      "statement": "Quelle distance, en km, sépare le point de départ de la draisine du relais radio ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6.5,
+        "unit": "km",
+        "accepted": [
+          "6,5 km",
+          "6.5 km",
+          "6,5km"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La distance de deux points d'abscisses $a$ et $b$ est $|b - a|$.",
+        "$|2 - (-4{,}5)| = |6{,}5| = 6{,}5$.",
+        "Le départ est à **6,5 km** du relais."
+      ],
+      "hint": "Calcule la différence des abscisses, puis prends sa valeur absolue."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P036",
+      "statement": "Combien de minutes dure le trajet de la draisine ?",
+      "type": "numerique",
+      "answer": {
+        "value": 30,
+        "unit": "min",
+        "accepted": [
+          "30 min",
+          "30 minutes",
+          "30min"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La draisine parcourt $2{,}5 - (-4{,}5) = 7$ km.",
+        "Durée = 7 ÷ 14 = 0,5 h.",
+        "0,5 h = **30 min**."
+      ],
+      "hint": "Calcule d'abord la longueur du trajet."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F058",
+      "statement": "Donne, sous la forme d'un intervalle, l'ensemble des abscisses des points de la voie captés par le relais radio.",
+      "type": "texte",
+      "answer": {
+        "value": "[0,4 ; 3,6]",
+        "forme": "intervalle"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Ce sont les points à 1,6 km ou moins du point d'abscisse 2 : l'intervalle de centre 2 et de rayon 1,6.",
+        "2 − 1,6 = 0,4 et 2 + 1,6 = 3,6.",
+        "Les points captés forment **$[0{,}4 ; 3{,}6]$**, bornes comprises (« ou moins »)."
+      ],
+      "hint": "Le relais est le centre de l'intervalle : quel est son rayon ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "J031",
+      "statement": "Pendant le trajet de la draisine, comment varie sa distance $d(x) = |x|$ à l'issue de secours ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Elle diminue de 4,5 km à 0, puis augmente jusqu'à 2,5 km.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Elle augmente tout le long du trajet, de −4,5 km à 2,5 km.",
+          "misconception": "|x| a été lu comme x : une distance n'est jamais négative, et |−4,5| = 4,5."
+        },
+        {
+          "key": "c",
+          "text": "Elle diminue tout le long du trajet, de 4,5 km à 2,5 km.",
+          "misconception": "Après l'issue de secours, la draisine s'en éloigne : |x| croît sur [0 ; 2,5]."
+        },
+        {
+          "key": "d",
+          "text": "Elle augmente de 2,5 km à 4,5 km, puis diminue jusqu'à 0.",
+          "misconception": "Les variations de |x| ont été inversées : |x| diminue jusqu'à 0, puis augmente. Ici, la distance diminue d'abord de 4,5 km à 0."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 3,
+      "solution_steps": [
+        "La fonction valeur absolue est strictement décroissante sur $]-\\infty ; 0]$ et strictement croissante sur $[0 ; +\\infty[$.",
+        "La draisine va de $x = -4{,}5$ à $x = 2{,}5$ : elle passe par 0.",
+        "$d$ diminue de 4,5 à 0, puis augmente de 0 à 2,5 : la proposition **a**."
+      ],
+      "hint": "La draisine passe-t-elle devant l'issue de secours ?"
+    },
+    {
+      "key": "q5",
+      "skill_id": "J031",
+      "statement": "Résous dans $\\mathbb{R}$ l'inéquation $|x| > 1{,}2$. Donne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+      "type": "texte",
+      "answer": {
+        "value": "]-∞ ; -1,2[ ∪ ]1,2 ; +∞[",
+        "forme": "intervalle"
+      },
+      "points": 4,
+      "solution_steps": [
+        "$|x|$ est la distance de $x$ à 0 : on cherche les points à strictement plus de 1,2 de 0, d'un côté ou de l'autre de l'issue.",
+        "Sur la courbe de la fonction valeur absolue, $|x| > 1{,}2$ pour $x < -1{,}2$ (branche de gauche) ou pour $x > 1{,}2$ (branche de droite) ; entre les deux, $|x| \\leqslant 1{,}2$.",
+        "Ensemble des solutions : **$]-\\infty ; -1{,}2[ \\cup ]1{,}2 ; +\\infty[$**, crochets ouverts en $-1{,}2$ et $1{,}2$ car l'inégalité est stricte."
+      ],
+      "hint": "Pense aux points situés loin de l'issue de secours, de chaque côté."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Fonctions valeur absolue, carré, inverse : définitions et courbes représentatives. »"
+}

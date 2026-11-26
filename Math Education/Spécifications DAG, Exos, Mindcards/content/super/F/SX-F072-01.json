@@ -1,0 +1,101 @@
+{
+  "id": "SX-F072-01",
+  "skill_id": "F072",
+  "skill_ids": [
+    "F072",
+    "E013",
+    "C035"
+  ],
+  "school_level": "2nde",
+  "title": "Le concert du lycée",
+  "contexte": "Le foyer du lycée organise un concert dans une salle de 350 places. Le billet coûte 12 € ; l'an dernier, il coûtait 10 €.\n\nLes organisateurs prévoient :\n- un nombre n de spectateurs compris entre 180 et 220, ces deux nombres compris ;\n- une recette b de la buvette, en €, comprise entre 300 et 450, bornes comprises ;\n- des dépenses D, en €, comprises entre 1 700 et 1 950, bornes comprises (sono, affiches, assurance).\n\nD'habitude, les élèves du lycée forment les 3/5 du public.\n\nLa recette totale, en €, est R = 12n + b, et le bénéfice est B = R − D.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E013",
+      "statement": "De quel pourcentage le prix du billet a-t-il augmenté depuis l'an dernier ?",
+      "type": "numerique",
+      "answer": {
+        "value": 20,
+        "unit": "%",
+        "accepted": [
+          "20 %",
+          "20%"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "L'augmentation est de 12 − 10 = 2 €.",
+        "On la compare au prix de départ : 2 ÷ 10 = 0,2 = 20/100.",
+        "Le prix a augmenté de **20 %**."
+      ],
+      "hint": "Compare l'augmentation au prix de l'an dernier."
+    },
+    {
+      "key": "q2",
+      "skill_id": "C035",
+      "statement": "Si 220 spectateurs viennent, combien d'élèves du lycée peut-on prévoir dans le public ?",
+      "type": "numerique",
+      "answer": {
+        "value": 132,
+        "accepted": [
+          "132 élèves"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On calcule les 3/5 de 220 : 220 ÷ 5 × 3.",
+        "220 ÷ 5 = 44, et 44 × 3 = 132.",
+        "On peut prévoir **132** élèves du lycée."
+      ],
+      "hint": "Prends le cinquième du public, puis trois fois ce nombre."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F072",
+      "statement": "Quelle est la plus grande valeur possible de la recette totale R, en € ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3090,
+        "unit": "€",
+        "accepted": [
+          "3 090 €",
+          "3090 €",
+          "3 090"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "180 ⩽ n ⩽ 220, et 12 est positif, donc le sens est gardé : 2 160 ⩽ 12n ⩽ 2 640.",
+        "300 ⩽ b ⩽ 450 : deux inégalités de même sens s'additionnent membre à membre, 2 460 ⩽ 12n + b ⩽ 3 090.",
+        "La plus grande valeur possible de R est **3 090 €**."
+      ],
+      "hint": "Encadre d'abord 12n, puis ajoute l'encadrement de b."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F072",
+      "statement": "Quelle est la plus petite valeur possible du bénéfice B, en € ?",
+      "type": "numerique",
+      "answer": {
+        "value": 510,
+        "unit": "€",
+        "accepted": [
+          "510 €"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "2 160 ⩽ 12n ⩽ 2 640 et 300 ⩽ b ⩽ 450, donc 2 460 ⩽ R ⩽ 3 090.",
+        "On multiplie l'encadrement de D par −1, nombre négatif, ce qui change le sens : −1 950 ⩽ −D ⩽ −1 700.",
+        "On additionne membre à membre : 2 460 − 1 950 ⩽ R − D ⩽ 3 090 − 1 700, soit 510 ⩽ B ⩽ 1 390.",
+        "La plus petite valeur possible du bénéfice est **510 €**. Soustraire les bornes membre à membre (2 460 − 1 700 = 760) serait faux."
+      ],
+      "hint": "Pour retrancher D, encadre d'abord −D."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Contenus : « Somme d’inégalités. Produit d’une inégalité par un réel positif, négatif, en liaison avec le sens de variation d’une fonction affine. »"
+}

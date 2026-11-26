@@ -1,0 +1,133 @@
+{
+  "id": "SX-J054-01",
+  "skill_id": "J054",
+  "skill_ids": [
+    "J054",
+    "C036",
+    "F073"
+  ],
+  "school_level": "2nde",
+  "title": "Résistances en dérivation",
+  "contexte": "En électricité, la conductance d'un dipôle de résistance $R$ ohms ($R > 0$) est $G = \\dfrac{1}{R}$, en siemens (S). Quand on branche deux résistances $R_1$ et $R_2$ en dérivation, leurs conductances s'ajoutent : la résistance équivalente $R$ vérifie $\\dfrac{1}{R} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2}$.\n\nUn technicien dispose de résistances de 4 Ω et de 12 Ω. Le lot qu'il vient de recevoir contient des résistances comprises entre 15 Ω et 30 Ω, au prix de 0,20 € pièce. Un appareil ne fonctionne que si la conductance de son circuit vaut au moins 0,08 S.\n\nPour l'étude mathématique, on note $f$ la fonction inverse, $f(x) = \\dfrac{1}{x}$ pour tout réel $x$ non nul. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "C036",
+      "statement": "Quelle est la résistance équivalente, en ohms, d'une résistance de 4 Ω et d'une résistance de 12 Ω branchées en dérivation ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "unit": "Ω",
+        "accepted": [
+          "3 Ω",
+          "3 ohms",
+          "R = 3"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "$\\dfrac{1}{R} = \\dfrac{1}{4} + \\dfrac{1}{12} = \\dfrac{3}{12} + \\dfrac{1}{12} = \\dfrac{4}{12} = \\dfrac{1}{3}$.",
+        "$R$ est l'inverse de $\\dfrac{1}{3}$.",
+        "La résistance équivalente vaut **3 Ω**."
+      ],
+      "hint": "Calcule d'abord $\\dfrac{1}{R}$, puis prends son inverse."
+    },
+    {
+      "key": "q2",
+      "skill_id": "F073",
+      "statement": "Pour $R > 0$, on compare la conductance d'une résistance $R$ et celle de la résistance $R + 2$, obtenue en ajoutant 2 Ω en série. Quelle écriture de la différence est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\dfrac{1}{R} - \\dfrac{1}{R + 2} = \\dfrac{-2}{R(R + 2)}$",
+          "misconception": "Les numérateurs ont été soustraits dans le mauvais ordre : R + 2 − R = 2, et non R − (R + 2)."
+        },
+        {
+          "key": "b",
+          "text": "$\\dfrac{1}{R} - \\dfrac{1}{R + 2} = -\\dfrac{1}{2}$",
+          "misconception": "On a calculé 1 ÷ (R − (R + 2)) : on ne soustrait pas les dénominateurs."
+        },
+        {
+          "key": "c",
+          "text": "$\\dfrac{1}{R} - \\dfrac{1}{R + 2} = \\dfrac{2}{R(R + 2)}$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$\\dfrac{1}{R} - \\dfrac{1}{R + 2} = \\dfrac{2}{R + 2}$",
+          "misconception": "Le dénominateur commun est R(R + 2) : la première fraction a été réduite sans multiplier son dénominateur."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 2,
+      "solution_steps": [
+        "On réduit au même dénominateur $R(R + 2)$ : $\\dfrac{1}{R} - \\dfrac{1}{R + 2} = \\dfrac{R + 2}{R(R + 2)} - \\dfrac{R}{R(R + 2)}$.",
+        "Le numérateur vaut $R + 2 - R = 2$.",
+        "Donc $\\dfrac{1}{R} - \\dfrac{1}{R + 2} = \\dfrac{2}{R(R + 2)}$ : la proposition **c**. Cette différence est strictement positive, la conductance diminue quand on ajoute 2 Ω."
+      ],
+      "hint": "Réduis les deux fractions au même dénominateur."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J054",
+      "statement": "Quel encadrement de la conductance $G$, en siemens, d'une résistance du lot est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\dfrac{1}{15} \\leqslant G \\leqslant \\dfrac{1}{30}$",
+          "misconception": "L'ordre a été gardé : la fonction inverse est décroissante sur ]0 ; +∞[, elle renverse l'ordre (et 1/15 > 1/30)."
+        },
+        {
+          "key": "b",
+          "text": "$15 \\leqslant G \\leqslant 30$",
+          "misconception": "C'est l'encadrement de R, pas celui de son inverse G."
+        },
+        {
+          "key": "c",
+          "text": "$-\\dfrac{1}{15} \\leqslant G \\leqslant -\\dfrac{1}{30}$",
+          "misconception": "L'inverse d'un nombre positif est positif : G n'est pas négative."
+        },
+        {
+          "key": "d",
+          "text": "$\\dfrac{1}{30} \\leqslant G \\leqslant \\dfrac{1}{15}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les résistances du lot vérifient $15 \\leqslant R \\leqslant 30$.",
+        "La fonction inverse est strictement décroissante sur $]0 ; +\\infty[$ : elle renverse l'ordre.",
+        "Donc $\\dfrac{1}{30} \\leqslant G \\leqslant \\dfrac{1}{15}$ : la proposition **d**."
+      ],
+      "hint": "Quel est le sens de variation de la fonction inverse sur les nombres strictement positifs ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "J054",
+      "statement": "Résous l'inéquation $\\dfrac{1}{x} \\geqslant 0{,}08$ pour $x$ réel non nul. Donne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+      "type": "texte",
+      "answer": {
+        "value": "]0 ; 12,5]",
+        "forme": "intervalle"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Pour $x < 0$, $\\dfrac{1}{x} < 0 < 0{,}08$ : aucun négatif ne convient.",
+        "Pour $x > 0$ : $\\dfrac{1}{x} = 0{,}08$ pour $x = 12{,}5$, et la fonction inverse est strictement décroissante sur $]0 ; +\\infty[$, donc $\\dfrac{1}{x} \\geqslant \\dfrac{1}{12{,}5}$ équivaut à $x \\leqslant 12{,}5$.",
+        "Ensemble des solutions : **$]0 ; 12{,}5]$** (0 exclu, valeur interdite ; 12,5 inclus, inégalité large)."
+      ],
+      "hint": "Traite séparément les $x$ négatifs et les $x$ positifs."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Fonctions valeur absolue, carré, inverse : définitions et courbes représentatives. »"
+}

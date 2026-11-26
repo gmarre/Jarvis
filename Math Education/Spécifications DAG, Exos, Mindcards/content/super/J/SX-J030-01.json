@@ -1,0 +1,95 @@
+{
+  "id": "SX-J030-01",
+  "skill_id": "J030",
+  "skill_ids": [
+    "J030",
+    "P037",
+    "E016"
+  ],
+  "school_level": "2nde",
+  "title": "Au feu vert",
+  "contexte": "Au feu vert, une voiture démarre. Au même instant, un cycliste qui roule à vitesse constante passe à sa hauteur, et un piéton marche dans le même sens, 12 m devant eux.\n\n$t$ secondes après le feu vert, pour $t$ dans $[0 ; 10]$, la distance au feu, en mètres, vaut $f(t) = 0{,}5t^2$ pour la voiture, $g(t) = 4t$ pour le cycliste et $h(t) = t + 12$ pour le piéton. Le graphique donne les courbes $\\mathcal{C}_f$, $\\mathcal{C}_g$ et $\\mathcal{C}_h$ de ces trois fonctions.\n\nLa rue est limitée à 50 km/h. Sans calculatrice.",
+  "image": "figures/SX-J030-01",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P037",
+      "statement": "Quelle est la vitesse du cycliste, en km/h ?",
+      "type": "numerique",
+      "answer": {
+        "value": 14.4,
+        "unit": "km/h",
+        "accepted": [
+          "14,4 km/h",
+          "14.4 km/h",
+          "14,4km/h"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "$g(t) = 4t$ : le cycliste parcourt 4 m chaque seconde.",
+        "En 1 h = 3 600 s, il parcourt 4 × 3 600 = 14 400 m = 14,4 km.",
+        "Sa vitesse est **14,4 km/h**."
+      ],
+      "hint": "Lis la distance parcourue en une seconde, puis passe à une heure."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E016",
+      "statement": "Le cycliste accélère pour rouler 25 % plus vite. Quelle est sa nouvelle vitesse, en m/s ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5,
+        "unit": "m/s",
+        "accepted": [
+          "5 m/s",
+          "5m/s"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Augmenter de 25 %, c'est multiplier par 1,25.",
+        "4 × 1,25 = 5.",
+        "Sa nouvelle vitesse est **5 m/s**."
+      ],
+      "hint": "Quel coefficient multiplicateur traduit une hausse de 25 % ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "J030",
+      "statement": "À quel instant la voiture rattrape-t-elle le piéton ? Résous graphiquement $f(t) = h(t)$ sur $[0 ; 10]$ ; écris la ou les solutions séparées par « ; ».",
+      "type": "texte",
+      "answer": {
+        "value": "6",
+        "forme": "solutions"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les solutions sont les abscisses des points communs à $\\mathcal{C}_f$ et $\\mathcal{C}_h$.",
+        "Sur $[0 ; 10]$, les deux courbes se coupent en un seul point, $(6 ; 18)$ : $f(6) = 0{,}5 × 36 = 18$ et $h(6) = 6 + 12 = 18$.",
+        "La solution est **6** : la voiture rattrape le piéton 6 s après le feu vert."
+      ],
+      "hint": "On demande une abscisse (un instant), pas une distance."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J030",
+      "statement": "Pendant quelle période le cycliste est-il strictement devant la voiture ? Résous graphiquement $f(t) < g(t)$ sur $[0 ; 10]$. Donne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+      "type": "texte",
+      "answer": {
+        "value": "]0 ; 8[",
+        "forme": "intervalle"
+      },
+      "points": 4,
+      "solution_steps": [
+        "$\\mathcal{C}_f$ et $\\mathcal{C}_g$ se coupent en $(0 ; 0)$ et $(8 ; 32)$ : $f(8) = 0{,}5 × 64 = 32 = g(8)$.",
+        "Entre ces deux points, $\\mathcal{C}_f$ est strictement au-dessous de $\\mathcal{C}_g$ ; après 8, elle passe au-dessus.",
+        "L'inégalité est stricte : 0 et 8 sont exclus. Ensemble des solutions : **$]0 ; 8[$**."
+      ],
+      "hint": "Repère où la courbe de la voiture est au-dessous de la droite du cycliste, et décide pour les points d'intersection."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre, graphiquement ou à l’aide d’un outil numérique, une équation ou inéquation du type ƒ (𝑥) = g (𝑥), ƒ (𝑥) < g (𝑥). »"
+}

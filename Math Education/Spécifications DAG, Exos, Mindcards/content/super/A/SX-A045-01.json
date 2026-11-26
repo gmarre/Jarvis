@@ -1,0 +1,114 @@
+{
+  "id": "SX-A045-01",
+  "skill_id": "A045",
+  "skill_ids": [
+    "A045",
+    "P037",
+    "E038"
+  ],
+  "school_level": "2nde",
+  "title": "La piscine hors-sol",
+  "contexte": "La famille Martin installe dans son jardin une piscine hors-sol cylindrique, achetée 649 €. Les mesures ont été prises au centimètre près : le diamètre intérieur est de 3,66 m et la hauteur d'eau sera de 0,72 m. Le liner, la toile étanche qui retient l'eau, a une épaisseur de $0{,}000\\,40$ m.\n\nOn remplit la piscine avec un tuyau d'arrosage dont le débit est de 1,2 m³ par heure.\n\nSur le plan du jardin, dessiné à l'échelle 1/50, la piscine est représentée par un cercle.\n\nCalculatrice permise.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P037",
+      "statement": "Quel est le débit du tuyau, en litres par minute ?",
+      "type": "numerique",
+      "answer": {
+        "value": 20,
+        "unit": "L/min",
+        "accepted": [
+          "20 L/min",
+          "20 litres par minute",
+          "20 L par minute"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1 m³ = 1 000 L, donc 1,2 m³ = 1 200 L.",
+        "Le tuyau débite 1 200 L en une heure, c'est-à-dire en 60 minutes.",
+        "1 200 ÷ 60 = 20 : le débit est de **20 L/min**."
+      ],
+      "hint": "Convertis d'abord les mètres cubes en litres, puis l'heure en minutes."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E038",
+      "statement": "Quel est le diamètre, en cm, du cercle qui représente la piscine sur le plan ?",
+      "type": "numerique",
+      "answer": {
+        "value": 7.32,
+        "unit": "cm",
+        "accepted": [
+          "7,32 cm"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le diamètre réel est 3,66 m = 366 cm.",
+        "À l'échelle 1/50, les longueurs du plan sont 50 fois plus petites : 366 ÷ 50 = 7,32.",
+        "Le cercle a un diamètre de **7,32 cm**."
+      ],
+      "hint": "Exprime le diamètre réel en centimètres, puis applique l'échelle."
+    },
+    {
+      "key": "q3",
+      "skill_id": "A045",
+      "statement": "Combien de chiffres significatifs a l'épaisseur du liner, $0{,}000\\,40$ m ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2,
+        "accepted": [
+          "2 chiffres",
+          "2 chiffres significatifs",
+          "deux"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les chiffres significatifs se comptent à partir du premier chiffre non nul, ici 4 : les zéros placés avant lui ne comptent pas.",
+        "Le 0 écrit après le 4 compte : il dit que l'épaisseur est connue au cent-millième de mètre.",
+        "$0{,}000\\,40$ a **2** chiffres significatifs, 4 et 0."
+      ],
+      "hint": "Cherche le premier chiffre non nul, puis compte les chiffres écrits à partir de lui."
+    },
+    {
+      "key": "q4",
+      "skill_id": "A045",
+      "statement": "Quel volume d'eau, en m³, la piscine contiendra-t-elle ? Écris-le arrondi avec exactement le nombre de chiffres significatifs adapté aux mesures de la piscine.",
+      "type": "texte",
+      "answer": {
+        "value": "7,6",
+        "unit": "m³",
+        "accepted": [
+          "7,6 m³",
+          "7,6 m3",
+          "7,6 mètres cubes",
+          "V = 7,6",
+          "V = 7,6 m³",
+          "environ 7,6",
+          "environ 7,6 m³",
+          "≈ 7,6",
+          "≈ 7,6 m³",
+          "V ≈ 7,6",
+          "V ≈ 7,6 m³",
+          "7,6 m^3",
+          "7,6 mètres cube"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le rayon vaut 3,66 ÷ 2 = 1,83 m, et le volume d'un cylindre est π × r² × h : V = π × 1,83² × 0,72.",
+        "La calculatrice affiche V ≈ 7,575 03…",
+        "Le diamètre a 3 chiffres significatifs et la hauteur 2 : on donne le résultat avec 2 chiffres significatifs, ceux de la mesure la moins précise.",
+        "Le chiffre qui suit 7,5 est 7, au moins 5 : V ≈ **7,6 m³**. L'écriture 7,60 annoncerait trois chiffres significatifs, une précision que les mesures n'ont pas."
+      ],
+      "hint": "Calcule le volume du cylindre, puis regarde la précision de chacune des deux mesures."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Dans le cadre de la résolution de problèmes, arrondir en donnant le nombre de chiffres significatifs adapté à la situation étudiée. »"
+}

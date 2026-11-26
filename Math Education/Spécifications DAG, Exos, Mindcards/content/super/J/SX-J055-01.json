@@ -1,0 +1,102 @@
+{
+  "id": "SX-J055-01",
+  "skill_id": "J055",
+  "skill_ids": [
+    "J055",
+    "P024",
+    "E039"
+  ],
+  "school_level": "2nde",
+  "title": "Les boîtes cubiques",
+  "contexte": "Une entreprise fabrique des boîtes en carton cubiques. Une boîte d'arête $x$ dm a un volume de $x^3$ dm³, c'est-à-dire $x^3$ litres ; sa surface extérieure est formée de 6 faces carrées.\n\nLe petit modèle a une arête de 2,5 dm. Le grand modèle a un volume de 729 L. Les boîtes sont vendues par paquets de 25.\n\nPour contrôler les grands modèles, la machine de découpe calcule, pour chaque nombre $x$ saisi, le nombre $x^3 - 1\\,331$ : elle affiche « trop grande » quand ce nombre est strictement positif. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P024",
+      "statement": "Quelle aire de carton, en dm², forme la surface extérieure du petit modèle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 37.5,
+        "unit": "dm²",
+        "accepted": [
+          "37,5 dm²",
+          "37,5 dm2",
+          "37.5 dm²"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Une face est un carré de côté 2,5 dm : son aire vaut 2,5 × 2,5 = 6,25 dm².",
+        "Il y a 6 faces : 6 × 6,25 = 37,5.",
+        "La surface extérieure mesure **37,5 dm²**."
+      ],
+      "hint": "Calcule l'aire d'une face, puis compte les faces."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E039",
+      "statement": "Un grand modèle est rempli à 40 % de son volume. Quel volume, en litres, contient-il ?",
+      "type": "numerique",
+      "answer": {
+        "value": 291.6,
+        "unit": "L",
+        "accepted": [
+          "291,6 L",
+          "291,6 litres",
+          "291,60 L",
+          "291.6 L"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "40 % de 729 : 0,4 × 729.",
+        "729 × 4 = 2 916, donc 0,4 × 729 = 291,6.",
+        "Il contient **291,6 L**."
+      ],
+      "hint": "Prendre 40 % d'un nombre, c'est le multiplier par 0,4."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J055",
+      "statement": "Quelle est l'arête du grand modèle, en dm ?",
+      "type": "numerique",
+      "answer": {
+        "value": 9,
+        "unit": "dm",
+        "accepted": [
+          "9 dm",
+          "x = 9",
+          "9dm"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On résout $x^3 = 729$.",
+        "$9^3 = 9 × 9 × 9 = 81 × 9 = 729$, et la fonction cube est strictement croissante : c'est la seule solution.",
+        "L'arête du grand modèle mesure **9 dm**."
+      ],
+      "hint": "Cherche un entier dont le cube vaut 729."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J055",
+      "statement": "Pour quels nombres $x$ la machine affiche-t-elle « trop grande » ? Résous dans $\\mathbb{R}$ l'inéquation $x^3 - 1\\,331 > 0$. Donne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+      "type": "texte",
+      "answer": {
+        "value": "]11 ; +∞[",
+        "forme": "intervalle"
+      },
+      "points": 4,
+      "solution_steps": [
+        "$x^3 - 1\\,331 > 0$ équivaut à $x^3 > 1\\,331$, et $11^3 = 11 × 11 × 11 = 121 × 11 = 1\\,331$.",
+        "La fonction cube est strictement croissante sur $\\mathbb{R}$ : $x^3 > 11^3$ équivaut à $x > 11$. Aucun négatif ne convient : son cube est négatif.",
+        "Ensemble des solutions : **$]11 ; +\\infty[$** (une seule borne, contrairement au carré)."
+      ],
+      "hint": "Écris 1 331 comme un cube, puis pense au sens de variation de la fonction cube sur $\\mathbb{R}$."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »"
+}

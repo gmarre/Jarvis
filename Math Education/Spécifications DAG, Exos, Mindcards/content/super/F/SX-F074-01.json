@@ -1,0 +1,99 @@
+{
+  "id": "SX-F074-01",
+  "skill_id": "F074",
+  "skill_ids": [
+    "F074",
+    "B051",
+    "J002"
+  ],
+  "school_level": "2nde",
+  "title": "Les deux programmes de calcul",
+  "contexte": "Pour un jeu de la fête de la science, Inès et Yanis ont écrit chacun un programme de calcul. On choisit un nombre au départ ; il peut être négatif ou à virgule.\n\n**Programme A** (Inès) : multiplier le nombre choisi par $-3$, puis ajouter 7 au résultat.\n\n**Programme B** (Yanis) : multiplier le nombre choisi par 2, puis retrancher 7 au résultat.\n\nChaque partie du jeu dure 3 minutes. Avant de calculer, le joueur choisit un nombre et annonce lequel des deux programmes donnera le plus grand résultat ; il gagne s'il a vu juste.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "B051",
+      "statement": "Quel résultat donne le programme B si l'on choisit $-6$ au départ ?",
+      "type": "numerique",
+      "answer": {
+        "value": -19,
+        "accepted": [
+          "−19"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On multiplie $-6$ par 2 : $2 \\times (-6) = -12$.",
+        "On retranche 7 : $-12 - 7 = -19$.",
+        "Le programme B donne **$-19$**."
+      ],
+      "hint": "Effectue les deux instructions dans l'ordre, en respectant les signes."
+    },
+    {
+      "key": "q2",
+      "skill_id": "J002",
+      "statement": "On note f la fonction qui, au nombre choisi, associe le résultat du programme A. Quel est l'antécédent de 22 par f ?",
+      "type": "numerique",
+      "answer": {
+        "value": -5,
+        "accepted": [
+          "−5",
+          "x = -5",
+          "x = −5"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le programme A donne $f(x) = -3x + 7$. On cherche x tel que $-3x + 7 = 22$.",
+        "$-3x = 15$, donc $x = 15 \\div (-3) = -5$.",
+        "L'antécédent de 22 par f est **$-5$** ; contrôle : $-3 \\times (-5) + 7 = 22$."
+      ],
+      "hint": "Écris le résultat du programme A en fonction du nombre choisi, puis résous une équation."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F074",
+      "statement": "Pour quels nombres x choisis au départ le programme B donne-t-il un résultat strictement positif ? Écris l'inégalité finale vérifiée par x ($>$ se tape >).",
+      "type": "texte",
+      "answer": {
+        "value": "x > 3,5",
+        "forme": "inegalite",
+        "accepted": [
+          "x > 7/2"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le programme B donne 2x − 7. On résout 2x − 7 > 0.",
+        "2x > 7, puis on divise par 2, positif : le sens est gardé, x > 3,5.",
+        "Le résultat est strictement positif pour **x > 3,5**."
+      ],
+      "hint": "Écris le résultat du programme B en fonction de x."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F074",
+      "statement": "Pour quels nombres x le résultat du programme A est-il supérieur ou égal à celui du programme B ? Donne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+      "type": "texte",
+      "answer": {
+        "value": "]-∞ ; 2,8]",
+        "forme": "intervalle",
+        "accepted": [
+          "]-∞ ; 14/5]"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Le programme A donne −3x + 7 et le programme B donne 2x − 7 : on résout −3x + 7 ⩾ 2x − 7.",
+        "−3x − 2x ⩾ −7 − 7, soit −5x ⩾ −14.",
+        "On divise par −5, négatif : le sens change, x ⩽ 14/5 = 2,8.",
+        "2,8 est compris, car l'inégalité est large : S = **]−∞ ; 2,8]**."
+      ],
+      "hint": "Écris le résultat de chaque programme en fonction de x, puis regroupe les termes en x du même côté."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Contenus : « Ensemble des solutions des équations du type a𝑥 + b = 0, et des inéquations de la forme a𝑥 + b > 0. »"
+}

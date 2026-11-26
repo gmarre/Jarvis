@@ -1,0 +1,97 @@
+{
+  "id": "SX-F075-01",
+  "skill_id": "F075",
+  "skill_ids": [
+    "F075",
+    "C035",
+    "E005"
+  ],
+  "school_level": "2nde",
+  "title": "La camionnette du déménagement",
+  "contexte": "Sacha déménage et loue une camionnette pour une journée. Deux loueurs proposent :\n- le loueur A : 59 € la journée, plus 0,25 € par kilomètre parcouru ;\n- le loueur B : 35 € la journée, plus 0,40 € par kilomètre parcouru.\nLe carburant n'est pas compris : il est à la charge de Sacha. La camionnette consomme 9 L de carburant aux 100 km et offre un volume utile de 12 m³.\n\nLe trajet prévu, aller et retour, fait 170 km, dont les 7/10 sur autoroute.\n\nOn note x le nombre de kilomètres parcourus pendant la journée ; x est un réel positif ou nul.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "C035",
+      "statement": "Combien de kilomètres du trajet prévu se font sur autoroute ?",
+      "type": "numerique",
+      "answer": {
+        "value": 119,
+        "unit": "km",
+        "accepted": [
+          "119 km"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On calcule les 7/10 de 170 : 170 ÷ 10 × 7.",
+        "170 ÷ 10 = 17, et 17 × 7 = 119.",
+        "**119 km** se font sur autoroute."
+      ],
+      "hint": "Divise la longueur du trajet par 10, puis multiplie le résultat par 7."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E005",
+      "statement": "Quel volume de carburant, en litres, faut-il pour le trajet prévu ?",
+      "type": "numerique",
+      "answer": {
+        "value": 15.3,
+        "unit": "L",
+        "accepted": [
+          "15,3 L",
+          "15,3 litres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La consommation est proportionnelle à la distance : 9 L pour 100 km.",
+        "Pour 170 km : 9 × 170 ÷ 100 = 1 530 ÷ 100 = 15,3.",
+        "Il faut **15,3 L** de carburant."
+      ],
+      "hint": "Utilise la consommation pour 100 km et la longueur du trajet."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F075",
+      "statement": "Sacha veut payer au plus 120 € de location chez le loueur B, carburant non compris. Donne l'ensemble des distances x possibles sous la forme d'un intervalle.",
+      "type": "texte",
+      "answer": {
+        "value": "[0 ; 212,5]",
+        "forme": "intervalle",
+        "accepted": [
+          "[0 ; 425/2]"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Chez le loueur B, la location coûte 35 + 0,4x, et « au plus 120 » se traduit par 35 + 0,4x ⩽ 120.",
+        "0,4x ⩽ 85, puis x ⩽ 85 ÷ 0,4 = 212,5 : 0,4 est positif, le sens est gardé.",
+        "Une distance est positive ou nulle : l'ensemble cherché est **[0 ; 212,5]**."
+      ],
+      "hint": "Écris le prix de la location chez le loueur B en fonction de x."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F075",
+      "statement": "Pour quelles distances x la location chez le loueur A est-elle strictement moins chère que chez le loueur B ? Donne l'ensemble des solutions sous la forme d'un intervalle.",
+      "type": "texte",
+      "answer": {
+        "value": "]160 ; +∞[",
+        "forme": "intervalle"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Il faut 59 + 0,25x < 35 + 0,4x.",
+        "59 − 35 < 0,4x − 0,25x, soit 24 < 0,15x.",
+        "0,15 est positif : x > 24 ÷ 0,15 = 160. 160 est exclu, l'inégalité est stricte (à 160 km, les deux prix sont égaux, 99 €).",
+        "Le loueur A est strictement moins cher pour **]160 ; +∞[**, c'est-à-dire au-delà de 160 km."
+      ],
+      "hint": "Écris le prix chez chaque loueur en fonction de x, puis compare-les."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Capacités attendues : « Modéliser un problème par une inéquation. »"
+}

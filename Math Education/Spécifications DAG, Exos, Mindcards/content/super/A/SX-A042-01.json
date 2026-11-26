@@ -1,0 +1,118 @@
+{
+  "id": "SX-A042-01",
+  "skill_id": "A042",
+  "skill_ids": [
+    "A042",
+    "D006",
+    "B044"
+  ],
+  "school_level": "2nde",
+  "title": "Les colis de l'épicerie solidaire",
+  "contexte": "L'épicerie solidaire du quartier, ouverte en 2014, prépare **12 colis identiques** avec les dons de la semaine : 27 kg de riz et 60 briques de lait, partagés également entre les colis. Le donateur a payé le riz 1,60 € le kilogramme. Les surgelés attendent dans une chambre froide réglée à $-19$ °C. Huit bénévoles distribueront les colis samedi.\n\nAvant ces dons, le compte bancaire de l'épicerie affichait un solde de $-45$ € : elle était à découvert. Une entreprise vient d'y verser 120 €.",
+  "image": null,
+  "duree_estimee_min": 10,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "D006",
+      "statement": "Combien le donateur a-t-il payé le riz ?",
+      "type": "numerique",
+      "answer": {
+        "value": 43.2,
+        "unit": "€",
+        "accepted": [
+          "43,20 €",
+          "43,20",
+          "43,2 euros",
+          "43,20 euros"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le prix est proportionnel à la masse : 27 × 1,60.",
+        "27 × 1,6 = 27 × 16 ÷ 10 = 432 ÷ 10 = 43,2.",
+        "Le riz a coûté **43,20 €**."
+      ],
+      "hint": "Multiplie la masse de riz par le prix d'un kilogramme."
+    },
+    {
+      "key": "q2",
+      "skill_id": "B044",
+      "statement": "Quel est le solde du compte après le versement de l'entreprise ?",
+      "type": "numerique",
+      "answer": {
+        "value": 75,
+        "unit": "€",
+        "accepted": [
+          "75 €",
+          "75 euros",
+          "+75",
+          "+75 €"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le versement s'ajoute au solde de départ : $-45 + 120$.",
+        "$-45 + 120 = 120 - 45 = 75$.",
+        "Le solde est de **75 €**."
+      ],
+      "hint": "Ajoute le versement au solde de départ, en tenant compte de son signe."
+    },
+    {
+      "key": "q3",
+      "skill_id": "A042",
+      "statement": "Vrai ou faux : le nombre de briques de lait d'un colis appartient à $\\mathbb{Z}$.",
+      "type": "vrai_faux",
+      "answer": {
+        "value": true
+      },
+      "points": 2,
+      "solution_steps": [
+        "Chaque colis reçoit 60 ÷ 12 = 5 briques.",
+        "5 est un entier naturel : $5 \\in \\mathbb{N}$, et comme $\\mathbb{N} \\subset \\mathbb{Z}$, on a aussi $5 \\in \\mathbb{Z}$.",
+        "L'affirmation est **vraie** : un nombre appartient à plusieurs ensembles à la fois."
+      ],
+      "hint": "Calcule le nombre de briques d'un colis, puis rappelle-toi comment les ensembles de nombres sont emboîtés."
+    },
+    {
+      "key": "q4",
+      "skill_id": "A042",
+      "statement": "On note $E$ l'ensemble formé de trois nombres : la masse de riz d'un colis (en kg), la température de la chambre froide (en °C) et le solde du compte avant les dons (en €). Quelle affirmation est juste ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$E \\subset \\mathbb{N}$",
+          "misconception": "$-19$ et $-45$ sont négatifs : ce ne sont pas des entiers naturels. Et la masse de riz d'un colis n'est pas entière."
+        },
+        {
+          "key": "b",
+          "text": "$E \\subset \\mathbb{D}$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$E \\subset \\mathbb{Z}$",
+          "misconception": "La masse de riz d'un colis vaut 27/12 = 2,25 kg : elle n'est pas entière, même si 27 et 12 le sont. On juge le nombre, pas son écriture."
+        },
+        {
+          "key": "d",
+          "text": "$E \\subset \\mathbb{R}$, mais $E$ n'est pas inclus dans $\\mathbb{D}$",
+          "misconception": "Les trois nombres sont décimaux : 2,25 a une écriture décimale finie, et les entiers $-19$ et $-45$ sont aussi des décimaux, car $\\mathbb{Z} \\subset \\mathbb{D}$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Masse de riz d'un colis : 27 ÷ 12 = 2,25 kg. C'est un décimal qui n'est pas entier : $2{,}25 \\in \\mathbb{D}$ et $2{,}25 \\notin \\mathbb{Z}$.",
+        "Température et solde : $-19 \\in \\mathbb{Z}$ et $-45 \\in \\mathbb{Z}$, mais ce ne sont pas des entiers naturels.",
+        "Comme $\\mathbb{Z} \\subset \\mathbb{D}$, les trois nombres sont dans $\\mathbb{D}$, alors que $\\mathbb{Z}$ ne les contient pas tous. La bonne affirmation est **$E \\subset \\mathbb{D}$** : la proposition b."
+      ],
+      "hint": "Calcule la masse de riz d'un colis, puis vérifie, pour chaque ensemble, s'il contient les trois nombres."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Contenus : « Notations ℕ et ℤ. »"
+}

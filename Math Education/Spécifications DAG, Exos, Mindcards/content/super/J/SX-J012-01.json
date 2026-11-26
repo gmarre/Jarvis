@@ -1,0 +1,118 @@
+{
+  "id": "SX-J012-01",
+  "skill_id": "J012",
+  "skill_ids": [
+    "J012",
+    "E013",
+    "K005"
+  ],
+  "school_level": "2nde",
+  "title": "Le cours d'une action",
+  "contexte": "Le graphique donne le cours $f(x)$ d'une action, en euros, $x$ mois après le 1er janvier, pour $x$ dans $[0 ; 12]$. Les cinq points marqués sur la courbe sont des relevés exacts du cours.\n\nClara possède 30 actions de cette entreprise. À chaque achat ou vente, sa banque lui prend 2 € de frais. Elle cherche les périodes où le cours a monté et celles où il a baissé. Son conseiller lui rappelle que les cours passés ne disent rien des cours à venir.\n\nSans calculatrice.",
+  "image": "figures/SX-J012-01",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E013",
+      "statement": "De quel pourcentage le cours a-t-il augmenté entre le début ($x = 0$) et la fin ($x = 12$) de la période ?",
+      "type": "numerique",
+      "answer": {
+        "value": 75,
+        "unit": "%",
+        "accepted": [
+          "75 %",
+          "75%",
+          "+75 %",
+          "75 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Sur la courbe, $f(0) = 40$ et $f(12) = 70$.",
+        "L'augmentation vaut 70 − 40 = 30 €, rapportée au cours de départ : $\\dfrac{30}{40} = 0{,}75$.",
+        "Le cours a augmenté de **75 %**."
+      ],
+      "hint": "Rapporte l'augmentation au cours de départ, pas au cours d'arrivée."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K005",
+      "statement": "Calcule la moyenne des cinq relevés marqués sur la courbe, en euros.",
+      "type": "numerique",
+      "answer": {
+        "value": 59,
+        "unit": "€",
+        "accepted": [
+          "59 €",
+          "59 euros",
+          "59€"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les relevés valent 40, 60, 45, 80 et 70 €.",
+        "Leur somme vaut 40 + 60 + 45 + 80 + 70 = 295.",
+        "Moyenne : 295 ÷ 5 = **59 €**."
+      ],
+      "hint": "Lis l'ordonnée de chaque point marqué."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J012",
+      "statement": "Donne le plus grand intervalle sur lequel $f$ est décroissante et qui contient le nombre 10.",
+      "type": "texte",
+      "answer": {
+        "value": "[9 ; 12]",
+        "forme": "intervalle"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Sur la courbe, le cours monte jusqu'au point $(9 ; 80)$, puis descend jusqu'au point $(12 ; 70)$, à la fin de la période.",
+        "$f$ est donc décroissante sur $[9 ; 12]$, et sur aucun intervalle plus grand contenant 10 : avant 9, elle croît.",
+        "L'intervalle cherché est **$[9 ; 12]$**, en abscisses (des mois), pas en euros."
+      ],
+      "hint": "Suis la courbe de gauche à droite à partir de $x = 10$, dans les deux sens."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J012",
+      "statement": "Sur lequel de ces intervalles la fonction $f$ est-elle monotone ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$[2 ; 4]$",
+          "misconception": "$f$ croît jusqu'en 3 puis décroît : sur $[2 ; 4]$, elle change de sens de variation."
+        },
+        {
+          "key": "b",
+          "text": "$[4 ; 6]$",
+          "misconception": "$f$ décroît jusqu'en 5 puis croît : sur $[4 ; 6]$, elle change de sens de variation."
+        },
+        {
+          "key": "c",
+          "text": "$[6 ; 9]$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$[8 ; 10]$",
+          "misconception": "$f$ croît jusqu'en 9 puis décroît : sur $[8 ; 10]$, elle change de sens de variation."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "$f$ est croissante sur $[0 ; 3]$, décroissante sur $[3 ; 5]$, croissante sur $[5 ; 9]$ et décroissante sur $[9 ; 12]$.",
+        "$[2 ; 4]$ contient 3, $[4 ; 6]$ contient 5 et $[8 ; 10]$ contient 9 : sur chacun, $f$ change de sens de variation.",
+        "$[6 ; 9]$ est inclus dans $[5 ; 9]$, où $f$ est croissante : $f$ est monotone sur **$[6 ; 9]$**, la proposition c."
+      ],
+      "hint": "Repère les abscisses où le cours change de sens, puis regarde si chaque intervalle en contient une."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Variations et extrémums d'une fonction, Contenus : « Croissance, décroissance, monotonie d’une fonction définie sur un intervalle. »"
+}

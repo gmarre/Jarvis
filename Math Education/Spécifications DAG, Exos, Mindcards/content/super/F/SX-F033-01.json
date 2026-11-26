@@ -1,0 +1,95 @@
+{
+  "id": "SX-F033-01",
+  "skill_id": "F033",
+  "skill_ids": [
+    "F033",
+    "B045",
+    "E007"
+  ],
+  "school_level": "2nde",
+  "title": "Le robot sur le rail",
+  "contexte": "Un robot de laboratoire se déplace sur un rail rectiligne, modélisé par une droite graduée en mètres. Deux plots sont fixés sur le rail : le plot A à l'abscisse $-9$ et le plot B à l'abscisse 6. Le robot, qui pèse 11 kg, se place au point M d'abscisse x.\n\nDeux capteurs calculent un nombre à partir de x :\n- le capteur 1 affiche $q(x) = \\dfrac{x + 9}{x - 6}$ ;\n- le capteur 2 affiche $r(x) = \\dfrac{5 - x}{2x + 7}$.\nQuand le quotient n'existe pas, le capteur affiche « ERR ».\n\nLors d'un essai, le robot a mis 24 s pour aller, à vitesse constante, du point d'abscisse $-12$ jusqu'au plot B.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "B045",
+      "statement": "Quelle distance, en m, sépare les plots A et B ?",
+      "type": "numerique",
+      "answer": {
+        "value": 15,
+        "unit": "m",
+        "accepted": [
+          "15 m"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La distance entre les plots est la différence de leurs abscisses, la plus grande moins la plus petite : $6 - (-9)$.",
+        "$6 - (-9) = 6 + 9 = 15$.",
+        "Les plots sont à **15 m** l'un de l'autre."
+      ],
+      "hint": "Soustrais l'abscisse du plot A de celle du plot B, en respectant les signes."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E007",
+      "statement": "Quelle a été la vitesse du robot pendant cet essai, en m/s ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.75,
+        "unit": "m/s",
+        "accepted": [
+          "0,75 m/s"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Distance parcourue : du point d'abscisse $-12$ au point d'abscisse 6, soit $6 - (-12) = 18$ m.",
+        "Vitesse : 18 ÷ 24 = 0,75.",
+        "Le robot roulait à **0,75 m/s**."
+      ],
+      "hint": "Calcule d'abord la distance parcourue pendant l'essai."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F033",
+      "statement": "Pour quelles positions x le capteur 1 affiche-t-il un nombre strictement négatif ? Donne l'ensemble sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+      "type": "texte",
+      "answer": {
+        "value": "]-9 ; 6[",
+        "forme": "intervalle"
+      },
+      "points": 3,
+      "solution_steps": [
+        "x + 9 s'annule en −9 ; x − 6 s'annule en 6, valeur interdite (le capteur affiche « ERR »).",
+        "Tableau de signes du quotient : positif sur ]−∞ ; −9[, nul en −9, négatif sur ]−9 ; 6[, double barre en 6, positif sur ]6 ; +∞[.",
+        "q(x) < 0 pour **]−9 ; 6[** : −9 est exclu, car q(−9) = 0 n'est pas strictement négatif, et 6 est la valeur interdite. Ce sont les positions strictement entre les deux plots."
+      ],
+      "hint": "Cherche la valeur qui annule le numérateur et celle qui annule le dénominateur."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F033",
+      "statement": "Le robot doit s'arrêter dès que le capteur 2 affiche un nombre négatif ou nul. Pour quelles positions x doit-il s'arrêter ? Donne l'ensemble sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+      "type": "texte",
+      "answer": {
+        "value": "]-∞ ; -3,5[ ∪ [5 ; +∞[",
+        "forme": "intervalle",
+        "accepted": [
+          "]-∞ ; -7/2[ ∪ [5 ; +∞["
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "5 − x s'annule en 5, positif avant, négatif après ; 2x + 7 s'annule en −3,5, valeur interdite, négatif avant, positif après.",
+        "Tableau de signes du quotient : négatif sur ]−∞ ; −3,5[, double barre en −3,5, positif sur ]−3,5 ; 5[, nul en 5, négatif sur ]5 ; +∞[.",
+        "r(x) ⩽ 0 pour **]−∞ ; −3,5[ ∪ [5 ; +∞[** : 5 est compris, car r(5) = 0 ; −3,5 est exclu, c'est la valeur interdite (« ERR »), même pour ⩽."
+      ],
+      "hint": "Étudie le signe du numérateur et celui du dénominateur, sans oublier la valeur interdite."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Tableau de signes pour une fonction produit ou quotient. »"
+}

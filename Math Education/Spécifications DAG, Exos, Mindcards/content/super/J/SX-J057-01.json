@@ -1,0 +1,125 @@
+{
+  "id": "SX-J057-01",
+  "skill_id": "J057",
+  "skill_ids": [
+    "J057",
+    "J048",
+    "P032",
+    "E031"
+  ],
+  "school_level": "2nde",
+  "title": "La gouttière",
+  "contexte": "Pour fabriquer une gouttière, on plie une bande de zinc de 24 cm de large et de 3 m de long : on relève à angle droit deux bords de même hauteur $x$ cm. La section de la gouttière est alors un rectangle de hauteur $x$ cm et de largeur $24 - 2x$ cm ; on note $A(x)$ son aire, en cm². Le graphique donne la courbe de la fonction $A$.\n\nPlus la section est grande, mieux la gouttière évacue l'eau. Le support de fixation impose des bords d'au plus 5 cm de hauteur.\n\nLe zinc coûte 20 € le mètre carré. Sans calculatrice.",
+  "image": "figures/SX-J057-01",
+  "duree_estimee_min": 15,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "J048",
+      "statement": "Sans tenir compte du support, pour quelles valeurs de $x$ la gouttière existe-t-elle ? Donne-les sous la forme d'un intervalle.",
+      "type": "texte",
+      "answer": {
+        "value": "]0 ; 12[",
+        "forme": "intervalle"
+      },
+      "points": 2,
+      "solution_steps": [
+        "Il faut une hauteur $x > 0$ et une largeur $24 - 2x > 0$, soit $x < 12$.",
+        "Pour $x = 0$ ou $x = 12$, la section est plate.",
+        "La gouttière existe pour **$x \\in ]0 ; 12[$**."
+      ],
+      "hint": "Écris que la hauteur et la largeur de la section sont strictement positives."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P032",
+      "statement": "Avec des bords de 3 cm, quel volume d'eau, en litres, la gouttière pleine contient-elle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 16.2,
+        "unit": "L",
+        "accepted": [
+          "16,2 L",
+          "16,2 litres",
+          "16.2 L"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La section mesure 3 cm sur 24 − 6 = 18 cm : son aire vaut 3 × 18 = 54 cm².",
+        "La gouttière est un prisme droit de 3 m = 300 cm de long : 54 × 300 = 16 200 cm³.",
+        "1 L = 1 000 cm³, donc le volume vaut **16,2 L**."
+      ],
+      "hint": "Calcule l'aire de la section, puis multiplie par la longueur, dans la même unité."
+    },
+    {
+      "key": "q3",
+      "skill_id": "E031",
+      "statement": "Quel est le prix de la bande de zinc, en euros ?",
+      "type": "numerique",
+      "answer": {
+        "value": 14.4,
+        "unit": "€",
+        "accepted": [
+          "14,40 €",
+          "14,4 €",
+          "14,40 euros",
+          "14.4 €"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La bande mesure 24 cm = 0,24 m sur 3 m : son aire vaut 0,24 × 3 = 0,72 m².",
+        "Le prix est proportionnel à l'aire : 0,72 × 20 = 14,4.",
+        "La bande coûte **14,40 €**."
+      ],
+      "hint": "Calcule l'aire de la bande en mètres carrés."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J057",
+      "statement": "Sans tenir compte du support, quelle hauteur $x$ des bords, en cm, donne la plus grande section ?",
+      "type": "numerique",
+      "answer": {
+        "value": 6,
+        "unit": "cm",
+        "accepted": [
+          "6 cm",
+          "x = 6",
+          "6cm"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le point le plus haut de la courbe est $(6 ; 72)$.",
+        "L'aire de la section est maximale, 72 cm², pour $x = 6$.",
+        "Il faut des bords de **6 cm** (la largeur vaut alors 12 cm)."
+      ],
+      "hint": "On demande la hauteur des bords, pas l'aire."
+    },
+    {
+      "key": "q5",
+      "skill_id": "J057",
+      "statement": "Avec le support, quelle est la plus grande aire de section possible, en cm² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 70,
+        "unit": "cm²",
+        "accepted": [
+          "70 cm²",
+          "70 cm2",
+          "70cm²"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Avec le support, $x$ est dans $]0 ; 5]$.",
+        "Sur la courbe, $A$ est strictement croissante sur $[0 ; 6]$ : sur $]0 ; 5]$, elle est la plus grande en $x = 5$.",
+        "$A(5) = 5 × (24 - 10) = 5 × 14 = 70$. La plus grande section possible est **70 cm²** ; 72 cm² demanderait $x = 6$, interdit par le support."
+      ],
+      "hint": "Le sommet de la courbe est-il dans l'intervalle permis par le support ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Variations et extrémums d'une fonction, Capacités attendues : « Traiter de problèmes d’optimisation. »"
+}

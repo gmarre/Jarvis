@@ -1,0 +1,115 @@
+{
+  "id": "SX-J050-01",
+  "skill_id": "J050",
+  "skill_ids": [
+    "J050",
+    "K005",
+    "E013"
+  ],
+  "school_level": "2nde",
+  "title": "Les factures d'électricité",
+  "contexte": "La famille Diallo a choisi l'offre Base de son fournisseur d'électricité. Le montant d'une facture mensuelle, en €, est une fonction affine F de la consommation x du mois, en kWh : F(x) = mx + p, où p est le prix de l'abonnement mensuel. Le compteur a été posé en 2019.\n\nConsommations des quatre derniers mois, en kWh : 250 ; 400 ; 310 ; 360.\nLe mois où elle a consommé 250 kWh, la famille a payé 71,50 € ; le mois où elle a consommé 400 kWh, 104,50 €. Un an plus tôt, avec les tarifs de l'époque, une facture de 400 kWh lui coûtait 95 €.\n\nLe même fournisseur propose une offre Verte, dont le montant est aussi une fonction affine de la consommation : V(x) = kx + q, où q est le prix de l'abonnement. Une facture de 200 kWh y coûte 66 €, une facture de 450 kWh y coûte 126 €.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K005",
+      "statement": "Quelle est la consommation mensuelle moyenne des quatre derniers mois ?",
+      "type": "numerique",
+      "answer": {
+        "value": 330,
+        "unit": "kWh",
+        "accepted": [
+          "330 kWh",
+          "330 kWh par mois",
+          "330 kWh/mois"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Somme des consommations : 250 + 400 + 310 + 360 = 1 320.",
+        "1 320 ÷ 4 = 330.",
+        "La consommation moyenne est de **330 kWh** par mois."
+      ],
+      "hint": "Additionne les quatre consommations, puis divise par leur nombre."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E013",
+      "statement": "Par quel nombre le montant d'une facture de 400 kWh a-t-il été multiplié en un an ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1.1,
+        "accepted": [
+          "1,10",
+          "× 1,1",
+          "×1,1",
+          "x 1,1",
+          "x1,1"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le coefficient multiplicateur est le quotient du nouveau montant par l'ancien : 104,50 ÷ 95.",
+        "95 × 1,1 = 104,5, donc 104,50 ÷ 95 = 1,1.",
+        "Le montant a été multiplié par **1,1** : c'est une hausse de 10 %."
+      ],
+      "hint": "Divise le nouveau montant par l'ancien."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J050",
+      "statement": "Quel est le taux d'accroissement m de la fonction F de l'offre Base ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.22,
+        "accepted": [
+          "0,22 €/kWh",
+          "0,22 € par kWh",
+          "11/50",
+          "m = 0,22",
+          "m = 0,22 €/kWh",
+          "0,22 €",
+          "0,22 euro par kWh",
+          "0,22 euros par kWh"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "$m = \\dfrac{F(400) - F(250)}{400 - 250}$.",
+        "$m = \\dfrac{104{,}50 - 71{,}50}{150} = \\dfrac{33}{150} = 0{,}22$.",
+        "m = **0,22** : chaque kilowattheure de plus coûte 0,22 €."
+      ],
+      "hint": "Divise la variation du montant par la variation de la consommation, dans le même ordre."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J050",
+      "statement": "Quel est le prix de l'abonnement mensuel de l'offre Verte ?",
+      "type": "numerique",
+      "answer": {
+        "value": 18,
+        "unit": "€",
+        "accepted": [
+          "18 €",
+          "18 euros",
+          "q = 18",
+          "18 € par mois",
+          "18 €/mois",
+          "q = 18 €",
+          "18 euros par mois"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Taux d'accroissement de V : $k = \\dfrac{126 - 66}{450 - 200} = \\dfrac{60}{250} = 0{,}24$.",
+        "V(200) = 0,24 × 200 + q = 48 + q, et V(200) = 66, donc q = 66 − 48 = 18.",
+        "Contrôle : V(450) = 0,24 × 450 + 18 = 108 + 18 = 126. L'abonnement de l'offre Verte coûte **18 €** par mois."
+      ],
+      "hint": "Calcule d'abord le taux d'accroissement de l'offre Verte, puis utilise l'une de ses deux factures."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Variations et extrémums d'une fonction, Contenus : « Pour une fonction affine donnée par ƒ (𝑥) = m𝑥 + p, interprétation de m comme taux d’accroissement et de p comme ordonnée à l’origine. »"
+}

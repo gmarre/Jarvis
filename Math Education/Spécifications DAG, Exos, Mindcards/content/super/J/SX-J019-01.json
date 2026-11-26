@@ -1,0 +1,122 @@
+{
+  "id": "SX-J019-01",
+  "skill_id": "J019",
+  "skill_ids": [
+    "J019",
+    "P027",
+    "E036"
+  ],
+  "school_level": "2nde",
+  "title": "La piscine municipale",
+  "contexte": "Le tableau donne les variations du nombre $N(h)$ de baigneurs présents dans une piscine municipale, en fonction de l'heure $h$, un samedi entre 10 h et 20 h.\n\nUn agent compte les baigneurs toutes les 20 minutes, de l'ouverture à 10 h jusqu'à la fermeture à 20 h, ces deux comptages compris. La piscine est autorisée à accueillir 160 baigneurs au plus. La gérante veut savoir à quels moments renforcer l'équipe des maîtres-nageurs.\n\nL'entrée coûte 4,50 €, et le grand bassin mesure 25 m sur 12,5 m. Sans calculatrice.",
+  "image": "figures/SX-J019-01",
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P027",
+      "statement": "Combien de comptages l'agent fait-il dans la journée ?",
+      "type": "numerique",
+      "answer": {
+        "value": 31,
+        "accepted": [
+          "31 comptages"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "De 10 h à 20 h, il s'écoule 10 h, soit 600 minutes.",
+        "600 ÷ 20 = 30 : il y a 30 intervalles de 20 minutes.",
+        "Avec le comptage de 10 h, on compte 30 + 1 = **31 comptages**."
+      ],
+      "hint": "Compte les intervalles de 20 minutes, puis pense au tout premier comptage."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E036",
+      "statement": "À 12 h, quelle part de la capacité autorisée est occupée ? Donne-la en pourcentage.",
+      "type": "numerique",
+      "answer": {
+        "value": 75,
+        "unit": "%",
+        "accepted": [
+          "75 %",
+          "75%",
+          "75 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le tableau donne $N(12) = 120$ baigneurs.",
+        "$\\dfrac{120}{160} = \\dfrac{3}{4} = 0{,}75$.",
+        "La piscine est occupée à **75 %** de sa capacité autorisée."
+      ],
+      "hint": "Compare le nombre de baigneurs à 12 h à la capacité autorisée."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J019",
+      "statement": "À quelle heure le nombre de baigneurs est-il maximal sur la journée ?",
+      "type": "numerique",
+      "answer": {
+        "value": 17,
+        "unit": "h",
+        "accepted": [
+          "17 h",
+          "17h",
+          "h = 17",
+          "à 17 h",
+          "17h00",
+          "17 h 00"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les valeurs en haut des flèches sont 120 (à 12 h) et 150 (à 17 h) ; les bornes donnent 40 et 30.",
+        "La plus grande valeur de $N$ sur $[10 ; 20]$ est 150.",
+        "Le maximum est atteint à **17 h**."
+      ],
+      "hint": "On demande une heure, pas un nombre de baigneurs."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J019",
+      "statement": "Sur l'intervalle $[12 ; 20]$, quel est le minimum de $N$, et à quelle heure est-il atteint ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "60, atteint à 14 h",
+          "misconception": "60 est un minimum entre deux flèches, mais la valeur à la borne 20 est plus petite."
+        },
+        {
+          "key": "b",
+          "text": "40, atteint à 10 h",
+          "misconception": "10 h n'est pas dans l'intervalle [12 ; 20]."
+        },
+        {
+          "key": "c",
+          "text": "120, atteint à 12 h",
+          "misconception": "La valeur à la borne de gauche n'est pas forcément le minimum : N descend ensuite sous 120."
+        },
+        {
+          "key": "d",
+          "text": "30, atteint à 20 h",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Sur $[12 ; 20]$, $N$ décroît de 120 à 60, croît jusqu'à 150, puis décroît jusqu'à 30.",
+        "Les candidats au minimum sont 60 (à 14 h) et 30 (à 20 h, la borne de droite) : le plus petit est 30.",
+        "Le minimum de $N$ sur $[12 ; 20]$ est **30, atteint à 20 h** : la proposition d."
+      ],
+      "hint": "Compare toutes les valeurs du bas du tableau qui sont dans l'intervalle, bornes comprises."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Variations et extrémums d'une fonction, Contenus : « Maximum, minimum d’une fonction sur un intervalle. »"
+}

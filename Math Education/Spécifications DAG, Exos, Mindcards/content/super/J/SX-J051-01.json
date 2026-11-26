@@ -1,0 +1,105 @@
+{
+  "id": "SX-J051-01",
+  "skill_id": "J051",
+  "skill_ids": [
+    "J051",
+    "E031",
+    "G040"
+  ],
+  "school_level": "2nde",
+  "title": "La montagne au printemps",
+  "contexte": "Un jour de printemps, dans un massif des Alpes, la température baisse de 6,5 °C chaque fois que l'on monte de 1 km. On modélise la température, en °C, à l'altitude h, en km, par T(h) = −6,5h + 13, pour h compris entre 0 et 5.\n\nUn téléphérique relie la station, à 1 400 m d'altitude, au refuge, à 2 600 m d'altitude. Son câble, supposé rectiligne, mesure 1,5 km. Le refuge compte 48 couchettes.\n\nCe jour-là, l'épaisseur de la neige au sol, en cm, est modélisée par S(h) = 40h − 70, pour h compris entre 0 et 5 : là où S(h) est négatif ou nul, il n'y a pas de neige.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E031",
+      "statement": "De combien de degrés la température baisse-t-elle entre la station et le refuge ?",
+      "type": "numerique",
+      "answer": {
+        "value": 7.8,
+        "unit": "°C",
+        "accepted": [
+          "7,8 °C",
+          "7,8 degrés"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le refuge est 2 600 − 1 400 = 1 200 m plus haut que la station, soit 1,2 km.",
+        "La baisse est proportionnelle à la montée, 6,5 °C par kilomètre : 6,5 × 1,2 = 7,8.",
+        "La température baisse de **7,8 °C**."
+      ],
+      "hint": "Calcule la différence d'altitude en kilomètres."
+    },
+    {
+      "key": "q2",
+      "skill_id": "G040",
+      "statement": "Quelle est, en m, la distance horizontale entre la station et le refuge ?",
+      "type": "numerique",
+      "answer": {
+        "value": 900,
+        "unit": "m",
+        "accepted": [
+          "900 m",
+          "0,9 km"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le câble, la verticale du refuge et l'horizontale de la station forment un triangle rectangle : l'hypoténuse est le câble, 1 500 m, et un côté de l'angle droit est la différence d'altitude, 1 200 m.",
+        "d² = 1 500² − 1 200² = 2 250 000 − 1 440 000 = 810 000.",
+        "d = 900, car 900² = 810 000 : la distance horizontale est de **900 m**."
+      ],
+      "hint": "Le câble est l'hypoténuse d'un triangle rectangle."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J051",
+      "statement": "À quelle altitude, en km, la température est-elle nulle ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2,
+        "unit": "km",
+        "accepted": [
+          "2 km",
+          "h = 2"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On résout −6,5h + 13 = 0 : −6,5h = −13.",
+        "h = −13 ÷ (−6,5) = 2.",
+        "La température s'annule à **2 km** d'altitude : c'est $-\\dfrac{p}{m}$ pour T(h) = mh + p, avec m = −6,5 et p = 13."
+      ],
+      "hint": "Cherche la valeur de h qui annule T(h)."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J051",
+      "statement": "Pour quelles altitudes h, comprises entre 0 et 5 km, y a-t-il de la neige au sol ? Donne l'ensemble sous la forme d'un intervalle.",
+      "type": "texte",
+      "answer": {
+        "value": "]1,75 ; 5]",
+        "forme": "intervalle",
+        "variables": [
+          "x",
+          "h"
+        ],
+        "accepted": [
+          "]7/4 ; 5]"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Il y a de la neige là où S(h) > 0, c'est-à-dire 40h − 70 > 0.",
+        "S est affine de coefficient 40, positif : S(h) s'annule en 70 ÷ 40 = 1,75, est négatif avant et positif après (tableau de signes).",
+        "Avec h compris entre 0 et 5 : **]1,75 ; 5]**. 1,75 est exclu, car l'épaisseur de neige y est nulle."
+      ],
+      "hint": "Cherche la valeur qui annule S(h), puis le signe de S(h) de part et d'autre."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Signe d’une fonction affine et des fonctions de référence. »"
+}

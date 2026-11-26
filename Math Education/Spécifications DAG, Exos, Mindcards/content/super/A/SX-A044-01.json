@@ -1,0 +1,103 @@
+{
+  "id": "SX-A044-01",
+  "skill_id": "A044",
+  "skill_ids": [
+    "A044",
+    "P022",
+    "E005"
+  ],
+  "school_level": "2nde",
+  "title": "Le portail en bois",
+  "contexte": "Mathis fabrique un portail de jardin rectangulaire et plein, de 1,2 m de haut et 1,5 m de large. Le cadre est fait de quatre planches qui suivent les bords du rectangle. Une planche en diagonale, l'écharpe, relie deux coins opposés pour que le portail ne se déforme pas ; on note L sa longueur, en m. Mathis vernit les deux faces du portail : un litre de vernis couvre 8 m². Le portail fini pèse 23 kg.\n\nSur le pilier, une plaque ronde de 40 cm de diamètre porte le numéro de la maison. Mathis la cercle d'une baguette de laiton qui en fait exactement le tour ; on note b sa longueur, en m.\n\nPour couper l'écharpe et la baguette, Mathis encadre L et b par des décimaux. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P022",
+      "statement": "Quelle longueur totale de planches, en m, faut-il pour le cadre ?",
+      "type": "numerique",
+      "answer": {
+        "value": 5.4,
+        "unit": "m",
+        "accepted": [
+          "5,4 m",
+          "5,40 m",
+          "540 cm"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le cadre suit le périmètre du rectangle : 2 × (1,2 + 1,5).",
+        "2 × 2,7 = 5,4.",
+        "Il faut **5,4 m** de planches."
+      ],
+      "hint": "Le cadre suit les quatre côtés du rectangle."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E005",
+      "statement": "Quel volume de vernis, en litres, faut-il pour vernir les deux faces du portail ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.45,
+        "unit": "L",
+        "accepted": [
+          "0,45 L",
+          "0,45 litre",
+          "0,45 litres",
+          "45 cL"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Aire d'une face : 1,2 × 1,5 = 1,8 m² ; deux faces : 3,6 m².",
+        "Le volume est proportionnel à l'aire : 1 L pour 8 m², donc 3,6 ÷ 8 L pour 3,6 m².",
+        "3,6 ÷ 8 = 0,45 : il faut **0,45 L** de vernis."
+      ],
+      "hint": "Calcule l'aire à vernir, puis utilise la surface couverte par un litre."
+    },
+    {
+      "key": "q3",
+      "skill_id": "A044",
+      "statement": "On encadre b par deux décimaux à deux chiffres après la virgule, d'amplitude 0,01. Quelle est la borne inférieure de cet encadrement ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1.25,
+        "unit": "m",
+        "accepted": [
+          "1,25 m"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La baguette fait le tour d'un disque de 40 cm = 0,4 m de diamètre : b = π × 0,4 = 0,4π.",
+        "3,14 < π < 3,15 donne 0,4 × 3,14 < 0,4π < 0,4 × 3,15, soit 1,256 < b < 1,26.",
+        "Donc 1,25 < b < 1,26, un encadrement d'amplitude 0,01 : la borne inférieure est **1,25**. L'arrondi au centième, 1,26, est la borne supérieure."
+      ],
+      "hint": "Écris la longueur exacte de la baguette avec π, puis encadre π."
+    },
+    {
+      "key": "q4",
+      "skill_id": "A044",
+      "statement": "On encadre L par deux décimaux à deux chiffres après la virgule, d'amplitude 0,01. Quelle est la borne supérieure de cet encadrement ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1.93,
+        "unit": "m",
+        "accepted": [
+          "1,93 m"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "L'écharpe est l'hypoténuse d'un triangle rectangle de côtés 1,2 m et 1,5 m : L² = 1,44 + 2,25 = 3,69, donc L = √3,69.",
+        "1,92² = 3,686 4 et 1,93² = 3,724 9 encadrent 3,69, donc 1,92 < L < 1,93 (deux nombres positifs sont rangés comme leurs carrés).",
+        "La borne supérieure est **1,93**. L ≈ 1,921 s'arrondit à 1,92, qui est la borne inférieure, pas la supérieure."
+      ],
+      "hint": "Calcule L², puis cherche deux décimaux consécutifs au centième dont les carrés encadrent L²."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Contenus : « Encadrement décimal d’un nombre réel à 10–𝑛 près. »"
+}

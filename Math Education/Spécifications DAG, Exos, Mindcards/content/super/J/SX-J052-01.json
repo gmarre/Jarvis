@@ -1,0 +1,137 @@
+{
+  "id": "SX-J052-01",
+  "skill_id": "J052",
+  "skill_ids": [
+    "J052",
+    "P021",
+    "K009"
+  ],
+  "school_level": "2nde",
+  "title": "L'atelier de découpe",
+  "contexte": "Une machine découpe des barres d'acier qui doivent mesurer 2 m. Pour chaque barre, on note $e$ l'écart, en millimètres, entre sa longueur réelle et 2 m : $e = -3$ signifie que la barre est trop courte de 3 mm.\n\nSur un échantillon de cinq barres, on a relevé les écarts suivants, en mm :\n$-2{,}4$ ; $3{,}5$ ; $-7$ ; $4$ ; $-2{,}7$.\n\nLe fabricant garantit que, pour toutes les barres produites, $-7 \\leqslant e \\leqslant 4$. Le coût de la non-qualité d'une barre, en centimes, est $C = 2 + 0{,}5e^2$. Une barre pèse environ 6 kg. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P021",
+      "statement": "Quelle est la longueur réelle, en mètres, de la barre dont l'écart est $-7$ mm ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1.993,
+        "unit": "m",
+        "accepted": [
+          "1,993 m",
+          "1.993 m",
+          "1,993m"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "7 mm = 0,007 m.",
+        "La barre est trop courte : 2 − 0,007 = 1,993.",
+        "Elle mesure **1,993 m**."
+      ],
+      "hint": "Convertis l'écart en mètres avant de calculer."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K009",
+      "statement": "Calcule l'étendue de l'échantillon, en mm.",
+      "type": "numerique",
+      "answer": {
+        "value": 11,
+        "unit": "mm",
+        "accepted": [
+          "11 mm",
+          "11mm"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le plus grand écart relevé est 4, le plus petit est −7.",
+        "Étendue = 4 − (−7) = 4 + 7 = 11.",
+        "L'étendue vaut **11 mm**."
+      ],
+      "hint": "L'étendue est la différence entre la plus grande et la plus petite valeur."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J052",
+      "statement": "Sans calculer les carrés, laquelle des barres d'écarts $-2{,}4$ mm et $-2{,}7$ mm a le coût le plus élevé, et pourquoi ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "La barre d'écart −2,4 mm, car −2,7 < −2,4 et la fonction carré est croissante.",
+          "misconception": "La fonction carré n'est croissante que sur [0 ; +∞[ : sur les négatifs, elle renverse l'ordre."
+        },
+        {
+          "key": "b",
+          "text": "La barre d'écart −2,7 mm, car la fonction carré est strictement décroissante sur $]-\\infty ; 0]$.",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "La barre d'écart −2,4 mm, car la fonction carré est strictement décroissante sur $]-\\infty ; 0]$.",
+          "misconception": "La raison est juste, mais la conclusion est inversée : −2,7 < −2,4 donne (−2,7)² > (−2,4)²."
+        },
+        {
+          "key": "d",
+          "text": "La barre d'écart −2,7 mm, car la fonction carré est strictement croissante sur $\\mathbb{R}$.",
+          "misconception": "La conclusion est juste, mais la raison est fausse : la fonction carré n'est pas croissante sur ℝ."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Le coût augmente avec $e^2$ : il suffit de comparer $(-2{,}4)^2$ et $(-2{,}7)^2$.",
+        "$-2{,}7 < -2{,}4 \\leqslant 0$, et la fonction carré est strictement décroissante sur $]-\\infty ; 0]$ : donc $(-2{,}7)^2 > (-2{,}4)^2$.",
+        "La barre d'écart −2,7 mm a le coût le plus élevé : la proposition **b**."
+      ],
+      "hint": "Les deux écarts sont négatifs : quel est le sens de variation de la fonction carré sur les négatifs ?"
+    },
+    {
+      "key": "q4",
+      "skill_id": "J052",
+      "statement": "Quel encadrement du coût $C$ d'une barre produite, en centimes, est le plus précis ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$2 \\leqslant C \\leqslant 26{,}5$",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$10 \\leqslant C \\leqslant 26{,}5$",
+          "misconception": "Les bornes −7 et 4 ont été élevées au carré et rangées : mais e peut valoir 0, et e² descend jusqu'à 0."
+        },
+        {
+          "key": "c",
+          "text": "$2 \\leqslant C \\leqslant 10$",
+          "misconception": "Le maximum de e² a été pris en 4 : (−7)² = 49 est plus grand que 4² = 16."
+        },
+        {
+          "key": "d",
+          "text": "$-22{,}5 \\leqslant C \\leqslant 10$",
+          "misconception": "(−7)² a été lu −49 : un carré est toujours positif."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "Sur $[-7 ; 0]$, la fonction carré décroît de 49 à 0 ; sur $[0 ; 4]$, elle croît de 0 à 16.",
+        "Donc, pour $-7 \\leqslant e \\leqslant 4$ : $0 \\leqslant e^2 \\leqslant 49$ (le minimum 0 est atteint en $e = 0$).",
+        "On multiplie par 0,5 > 0 puis on ajoute 2 : $2 \\leqslant C \\leqslant 26{,}5$, la proposition **a**."
+      ],
+      "hint": "Le minimum de $e^2$ n'est pas forcément atteint à une borne de l'intervalle."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Fonctions valeur absolue, carré, inverse : définitions et courbes représentatives. »"
+}

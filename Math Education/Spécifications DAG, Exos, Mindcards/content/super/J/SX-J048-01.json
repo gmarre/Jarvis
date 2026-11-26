@@ -1,0 +1,103 @@
+{
+  "id": "SX-J048-01",
+  "skill_id": "J048",
+  "skill_ids": [
+    "J048",
+    "P030",
+    "G040"
+  ],
+  "school_level": "2nde",
+  "title": "L'étagère d'angle",
+  "contexte": "Un menuisier dispose d'une planche en forme de triangle $ABC$ rectangle en $A$, avec $AB = 20$ cm et $AC = 60$ cm. Il y découpe une étagère rectangulaire $AMNP$ : $M$ est sur le segment $[AB]$, $N$ sur le segment $[BC]$ et $P$ sur le segment $[AC]$. Les droites $(MN)$ et $(AC)$ sont donc parallèles.\n\nOn note $x$ la longueur $AM$, en centimètres. Pour que l'étagère existe, ses côtés doivent avoir une longueur non nulle. Le menuisier cherche à exprimer l'aire de l'étagère en fonction de $x$.\n\nLa planche a une épaisseur de 18 mm et coûte 12 €. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 14,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P030",
+      "statement": "Quelle est l'aire de la planche triangulaire, en m² ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.06,
+        "unit": "m²",
+        "accepted": [
+          "0,06 m²",
+          "0,06 m2",
+          "0,06m²"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le triangle est rectangle en $A$ : son aire vaut $\\dfrac{AB × AC}{2} = \\dfrac{20 × 60}{2} = 600$ cm².",
+        "1 m² = 10 000 cm², donc 600 cm² = 0,06 m².",
+        "L'aire de la planche est **0,06 m²**."
+      ],
+      "hint": "Calcule l'aire en cm², puis convertis : combien de cm² dans 1 m² ?"
+    },
+    {
+      "key": "q2",
+      "skill_id": "G040",
+      "statement": "Le menuisier doit coller une bande de chant sur le côté $[BC]$ de la planche. Calcule la longueur $BC$, en cm, en valeur exacte.",
+      "type": "texte",
+      "answer": {
+        "value": "√4000",
+        "forme": "expression",
+        "unit": "cm",
+        "accepted": [
+          "20√10",
+          "√4000 cm",
+          "20√10 cm"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le triangle $ABC$ est rectangle en $A$ : son hypoténuse est $[BC]$.",
+        "D'après le théorème de Pythagore : $BC^2 = AB^2 + AC^2 = 20^2 + 60^2 = 400 + 3\\,600 = 4\\,000$.",
+        "$BC = \\sqrt{4\\,000} = 20\\sqrt{10}$ cm (environ 63 cm)."
+      ],
+      "hint": "Repère l'angle droit, puis l'hypoténuse du triangle $ABC$."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J048",
+      "statement": "Donne l'ensemble des valeurs de $x$ pour lesquelles l'étagère existe, sous la forme d'un intervalle.",
+      "type": "texte",
+      "answer": {
+        "value": "]0 ; 20[",
+        "forme": "intervalle"
+      },
+      "points": 3,
+      "solution_steps": [
+        "$M$ est sur $[AB]$, donc $0 \\leqslant x \\leqslant 20$.",
+        "Pour $x = 0$, $M$ est en $A$ et le côté $AM$ est nul ; pour $x = 20$, $M$ est en $B$ et le côté $MN$ est nul.",
+        "L'étagère existe pour **$x \\in ]0 ; 20[$** : crochets ouverts aux deux bornes."
+      ],
+      "hint": "Regarde ce que devient l'étagère quand $M$ arrive en $A$, puis en $B$."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J048",
+      "statement": "Exprime l'aire de l'étagère, en cm², en fonction de $x$.",
+      "type": "texte",
+      "answer": {
+        "value": "x(60 - 3x)",
+        "forme": "expression",
+        "unit": "cm²",
+        "accepted": [
+          "x(60 - 3x) cm²",
+          "60x - 3x² cm²",
+          "3x(20 - x) cm²"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "$BM = 20 - x$. Le théorème de Thalès dans le triangle $BAC$ donne $\\dfrac{MN}{60} = \\dfrac{20 - x}{20}$.",
+        "Donc $MN = 3(20 - x) = 60 - 3x$.",
+        "L'aire du rectangle $AMNP$ vaut $AM × MN$ : **$x(60 - 3x)$ cm²**, soit $60x - 3x^2$."
+      ],
+      "hint": "L'aire du rectangle $AMNP$ est $AM × MN$ : exprime $MN$ en fonction de $x$."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Modéliser par des fonctions des situations issues des mathématiques, des autres disciplines ou de la vie courante ou citoyenne. »"
+}

@@ -1,0 +1,127 @@
+{
+  "id": "SX-F058-01",
+  "skill_id": "F058",
+  "skill_ids": [
+    "F058",
+    "E036",
+    "K005"
+  ],
+  "school_level": "2nde",
+  "title": "Le contrôle des baguettes",
+  "contexte": "Une boulangerie vend la baguette de tradition 1,30 €. Le règlement de la maison impose que la masse m d'une baguette de tradition, en grammes, vérifie $|m - 280| \\leqslant 8{,}4$.\n\nUn matin, le boulanger pèse cinq baguettes prises au hasard dans une fournée de 140. Il trouve, en grammes :\n274 ; 287 ; 279 ; 283 ; 285.\nLes baguettes que le règlement refuse sont vendues le soir, à moitié prix.\n\nIl réfléchit ensuite à une règle plus exigeante, de la même forme $|m - c| \\leqslant r$, qui accepterait encore les cinq baguettes pesées.",
+  "image": null,
+  "duree_estimee_min": 11,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E036",
+      "statement": "Quel pourcentage de 280 représente 8,4 ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3,
+        "unit": "%",
+        "accepted": [
+          "3 %",
+          "3%",
+          "3 pour cent",
+          "3 pourcents",
+          "3 pourcent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "On divise 8,4 par 280 : 8,4 ÷ 280 = 0,03.",
+        "0,03 = 3/100.",
+        "8,4 représente **3 %** de 280."
+      ],
+      "hint": "Divise la partie par le total, puis écris le résultat sur 100."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K005",
+      "statement": "Quelle est la masse moyenne des cinq baguettes pesées ?",
+      "type": "numerique",
+      "answer": {
+        "value": 281.6,
+        "unit": "g",
+        "accepted": [
+          "281,6 g",
+          "281,6 grammes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Somme des masses : 274 + 287 + 279 + 283 + 285 = 1 408.",
+        "1 408 ÷ 5 = 281,6.",
+        "La masse moyenne est **281,6 g**."
+      ],
+      "hint": "Additionne les cinq masses, puis divise par leur nombre."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F058",
+      "statement": "Écris sous la forme d'un intervalle l'ensemble des masses m autorisées par le règlement.",
+      "type": "texte",
+      "answer": {
+        "value": "[271,6 ; 288,4]",
+        "forme": "intervalle",
+        "variables": [
+          "x",
+          "m"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "$|m - 280| \\leqslant 8{,}4$ : la distance de m à 280 est au plus 8,4.",
+        "m va de 280 − 8,4 = 271,6 à 280 + 8,4 = 288,4, bornes comprises, car l'inégalité est large.",
+        "Les masses autorisées forment **[271,6 ; 288,4]**."
+      ],
+      "hint": "Lis $|m - 280|$ comme une distance à 280."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F058",
+      "statement": "Parmi les règles de la forme $|m - c| \\leqslant r$ qui acceptent les cinq baguettes pesées, quelle est la plus exigeante, c'est-à-dire celle dont le rayon r est le plus petit ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$|m - 280{,}5| \\leqslant 13$",
+          "misconception": "13 est la longueur de l'intervalle [274 ; 287] ; le rayon en est la moitié."
+        },
+        {
+          "key": "b",
+          "text": "$|m - 280| \\leqslant 7$",
+          "misconception": "Cette règle accepte bien les cinq baguettes, mais en gardant le centre 280 il faut un rayon de 7 ; avec le centre 280,5, milieu de 274 et 287, un rayon de 6,5 suffit."
+        },
+        {
+          "key": "c",
+          "text": "$|m - 280{,}5| \\leqslant 6{,}5$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$|m - 283| \\leqslant 5$",
+          "misconception": "283 est la médiane des masses, pas le milieu des bornes : cette règle refuse la baguette de 274 g, à 9 g de 283."
+        },
+        {
+          "key": "e",
+          "text": "$|m + 280{,}5| \\leqslant 6{,}5$",
+          "misconception": "$|m + 280{,}5|$ est la distance de m à $-280{,}5$, et non à 280,5 : aucune baguette ne vérifie cette inégalité."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 4,
+      "solution_steps": [
+        "La règle la plus exigeante correspond au plus petit intervalle qui contient les cinq masses : [274 ; 287], de la plus petite masse à la plus grande.",
+        "Son centre est le milieu des bornes : (274 + 287) ÷ 2 = 280,5 ; son rayon est la moitié de sa longueur : (287 − 274) ÷ 2 = 6,5.",
+        "La règle cherchée est **$|m - 280{,}5| \\leqslant 6{,}5$** : la proposition c. Une règle qui accepte 274 et 287 décrit un intervalle d'au moins 287 − 274 = 13 de long : son rayon vaut au moins 6,5, et seul le centre 280,5 permet ce rayon."
+      ],
+      "hint": "Cherche le plus petit intervalle qui contient les cinq masses."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Contenus : « Inéquation du type |𝑥 – a| ⩽ r. Représentation graphique des solutions, intervalle [a – r, a + r]. »"
+}

@@ -1,0 +1,97 @@
+{
+  "id": "SX-J049-01",
+  "skill_id": "J049",
+  "skill_ids": [
+    "J049",
+    "E039",
+    "P036"
+  ],
+  "school_level": "2nde",
+  "title": "Le pic d'ozone",
+  "contexte": "Le graphique donne la concentration d'ozone $f(h)$ dans l'air d'une ville, en microgrammes par mètre cube (µg/m³), $h$ heures après minuit, pour $h$ dans $[0 ; 24]$, un jour de canicule. Les droites $d$ et $d'$ ont pour équations $y = 60$ et $y = 180$.\n\nLe seuil d'information du public est fixé à 180 µg/m³ : il représente 75 % du seuil d'alerte. Au-delà du seuil d'information, c'est-à-dire pour une concentration strictement supérieure à 180 µg/m³, les sports en plein air sont déconseillés.\n\nCe jour-là, il fait 36 °C à 16 h. On rappelle que 1 mg = 1 000 µg. Sans calculatrice.",
+  "image": "figures/SX-J049-01",
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "E039",
+      "statement": "Quel est le seuil d'alerte, en µg/m³ ?",
+      "type": "numerique",
+      "answer": {
+        "value": 240,
+        "unit": "µg/m³",
+        "accepted": [
+          "240 µg/m³",
+          "240 µg/m3",
+          "240",
+          "240 μg/m³",
+          "240 μg/m3"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "180 µg/m³ représentent 75 % du seuil d'alerte : 180 = 0,75 × seuil.",
+        "Seuil = 180 ÷ 0,75 = 180 × 4 ÷ 3 = 240.",
+        "Le seuil d'alerte est **240 µg/m³**."
+      ],
+      "hint": "Le seuil d'alerte est le total dont 180 est la part."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P036",
+      "statement": "À 15 h, quelle masse d'ozone, en mg, contient une salle de 50 m³ dont l'air est celui de la ville ?",
+      "type": "numerique",
+      "answer": {
+        "value": 11,
+        "unit": "mg",
+        "accepted": [
+          "11 mg",
+          "11mg"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Sur la courbe, à 15 h, la concentration vaut 220 µg/m³.",
+        "Dans 50 m³ : 220 × 50 = 11 000 µg.",
+        "11 000 µg = **11 mg**."
+      ],
+      "hint": "Lis la concentration à 15 h, puis multiplie par le volume de la salle."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J049",
+      "statement": "Résous graphiquement l'équation $f(h) = 60$ sur $[0 ; 24]$. Écris les solutions séparées par « ; ».",
+      "type": "texte",
+      "answer": {
+        "value": "0 ; 8 ; 22",
+        "forme": "solutions"
+      },
+      "points": 3,
+      "solution_steps": [
+        "Les solutions sont les abscisses des points de la courbe situés sur la droite $d$ d'équation $y = 60$.",
+        "La courbe part de $(0 ; 60)$, repasse par $d$ en $(8 ; 60)$, et la touche en $(22 ; 60)$ sans la traverser.",
+        "Les solutions sont **0, 8 et 22**."
+      ],
+      "hint": "Cherche tous les points communs à la courbe et à $d$, y compris aux bornes et là où la courbe touche $d$."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J049",
+      "statement": "Pendant quelle période les sports en plein air sont-ils déconseillés ? Résous graphiquement $f(h) > 180$. Donne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+      "type": "texte",
+      "answer": {
+        "value": "]12 ; 18[",
+        "forme": "intervalle"
+      },
+      "points": 4,
+      "solution_steps": [
+        "On cherche les abscisses des points de la courbe strictement au-dessus de la droite $d'$ d'équation $y = 180$.",
+        "La courbe coupe $d'$ en $(12 ; 180)$ et $(18 ; 180)$, et elle est au-dessus entre les deux.",
+        "L'inégalité est stricte : 12 et 18 sont exclus. Ensemble des solutions : **$]12 ; 18[$**."
+      ],
+      "hint": "Repère la partie de la courbe au-dessus de $d'$, et décide si les bornes en font partie."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k, en choisissant une méthode adaptée : graphique, algébrique, logicielle. »"
+}

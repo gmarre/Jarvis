@@ -1,0 +1,120 @@
+{
+  "id": "SX-J053-01",
+  "skill_id": "J053",
+  "skill_ids": [
+    "J053",
+    "G040",
+    "P033"
+  ],
+  "school_level": "2nde",
+  "title": "L'antenne relais",
+  "contexte": "Dans un repère orthonormé d'unité 1 km, une route rectiligne suit l'axe des abscisses. Une antenne relais est placée au point $A(0 ; 4)$. Elle couvre tous les points du plan situés à 6 km ou moins de $A$. Une zone renforcée, où le débit est le meilleur, regroupe les points situés à 3 km ou moins de $A$.\n\nUn village occupe un disque de centre $V(6 ; 6)$ et de rayon 1,5 km. Pour un point $M(x ; 0)$ de la route, avec $x \\neq 0$, le triangle $AOM$ est rectangle en $O$.\n\nL'antenne mesure 30 m de haut et a coûté 120 000 €. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "G040",
+      "statement": "Le point $H(6 ; 4)$ forme avec $A$ et $V$ un triangle $AHV$ rectangle en $H$. Calcule la distance $AV$, en km, en valeur exacte.",
+      "type": "texte",
+      "answer": {
+        "value": "√40",
+        "forme": "expression",
+        "unit": "km",
+        "accepted": [
+          "2√10",
+          "√40 km",
+          "2√10 km"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "$AH = 6 - 0 = 6$ km et $HV = 6 - 4 = 2$ km.",
+        "D'après le théorème de Pythagore dans le triangle $AHV$ rectangle en $H$ : $AV^2 = 6^2 + 2^2 = 36 + 4 = 40$.",
+        "$AV = \\sqrt{40} = 2\\sqrt{10}$ km (environ 6,3 km)."
+      ],
+      "hint": "Calcule d'abord les longueurs $AH$ et $HV$ à partir des coordonnées."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P033",
+      "statement": "Quelle est l'aire du village, en km² ? Donne la valeur exacte.",
+      "type": "texte",
+      "answer": {
+        "value": "2,25π",
+        "forme": "expression",
+        "unit": "km²",
+        "accepted": [
+          "2,25π km²",
+          "2,25 π",
+          "2,25π km2",
+          "2.25π"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Le village est un disque de rayon 1,5 km.",
+        "Son aire vaut $\\pi × 1{,}5^2 = \\pi × 2{,}25 = 2{,}25\\pi$.",
+        "L'aire du village est **$2{,}25\\pi$ km²** (environ 7 km²)."
+      ],
+      "hint": "Le village est un disque : quel est son rayon ?"
+    },
+    {
+      "key": "q3",
+      "skill_id": "J053",
+      "statement": "Les points $M(x ; 0)$ de la route situés dans la zone renforcée vérifient $x^2 + 16 \\leqslant 9$. Quel est l'ensemble des solutions de cette inéquation ?",
+      "type": "qcm",
+      "answer": {
+        "value": "d"
+      },
+      "points": 3,
+      "solution_steps": [
+        "$x^2 + 16 \\leqslant 9$ équivaut à $x^2 \\leqslant -7$.",
+        "Un carré est toujours positif ou nul : aucun réel ne vérifie $x^2 \\leqslant -7$.",
+        "L'ensemble des solutions est **$\\emptyset$**, la proposition d : aucun point de la route n'est dans la zone renforcée."
+      ],
+      "hint": "Isole $x^2$, puis regarde le signe du nombre obtenu.",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$[-3 ; 3]$",
+          "misconception": "Le 16 a été oublié : on a résolu $x^2 \\leqslant 9$. Or $x^2 + 16 \\leqslant 9$ équivaut à $x^2 \\leqslant -7$."
+        },
+        {
+          "key": "b",
+          "text": "$[-\\sqrt{7} ; \\sqrt{7}]$",
+          "misconception": "Le signe de $-7$ a été perdu : on a résolu $x^2 \\leqslant 7$ au lieu de $x^2 \\leqslant -7$."
+        },
+        {
+          "key": "c",
+          "text": "$\\mathbb{R}$",
+          "misconception": "$x^2 + 16$ vaut au moins 16, plus que 9 : aucun réel ne convient."
+        },
+        {
+          "key": "d",
+          "text": "$\\emptyset$",
+          "misconception": null
+        }
+      ]
+    },
+    {
+      "key": "q4",
+      "skill_id": "J053",
+      "statement": "Les points $M(x ; 0)$ de la route couverts par l'antenne vérifient $x^2 + 16 \\leqslant 36$. Donne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+      "type": "texte",
+      "answer": {
+        "value": "[-√20 ; √20]",
+        "forme": "intervalle"
+      },
+      "points": 4,
+      "solution_steps": [
+        "$x^2 + 16 \\leqslant 36$ équivaut à $x^2 \\leqslant 20$.",
+        "Sur la courbe de la fonction carré, les points d'ordonnée inférieure ou égale à 20 ont une abscisse entre $-\\sqrt{20}$ et $\\sqrt{20}$, bornes comprises.",
+        "Ensemble des solutions : **$[-\\sqrt{20} ; \\sqrt{20}]$**, soit $[-2\\sqrt{5} ; 2\\sqrt{5}]$."
+      ],
+      "hint": "Isole $x^2$ ; pense aux abscisses négatives comme aux positives."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »"
+}

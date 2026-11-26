@@ -1,0 +1,100 @@
+{
+  "id": "SX-F034-01",
+  "skill_id": "F034",
+  "skill_ids": [
+    "F034",
+    "P032",
+    "K005"
+  ],
+  "school_level": "2nde",
+  "title": "L'aquarium des néons",
+  "contexte": "Noé a acheté 7 néons, de petits poissons d'eau douce, et un aquarium en forme de pavé droit de 75 cm de long, 32 cm de large et 40 cm de haut, payé 89 €. Il le remplit d'eau jusqu'à 5 cm sous le bord.\n\nLes néons vivent bien dans une eau dont la température est d'au moins 23 °C et strictement inférieure à 27 °C.\n\nDu lundi au vendredi, Noé relève chaque soir la température de l'eau, en °C : 24,5 ; 27 ; 22,5 ; 26,5 ; 23.\nLe samedi, il utilise un vieux thermomètre gradué en degrés Fahrenheit, qui indique 78,8 °F. Pour convertir, on calcule C = (F − 32) ÷ 1,8.",
+  "image": null,
+  "duree_estimee_min": 11,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P032",
+      "statement": "Quel volume d'eau, en litres, contient l'aquarium ?",
+      "type": "numerique",
+      "answer": {
+        "value": 84,
+        "unit": "L",
+        "accepted": [
+          "84 L",
+          "84 litres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La hauteur de l'eau est 40 − 5 = 35 cm.",
+        "Volume d'eau : 75 × 32 × 35 = 84 000 cm³.",
+        "1 L = 1 000 cm³ : l'aquarium contient **84 L** d'eau."
+      ],
+      "hint": "Cherche d'abord la hauteur de l'eau, qui n'est pas celle de l'aquarium."
+    },
+    {
+      "key": "q2",
+      "skill_id": "K005",
+      "statement": "Quelle est la moyenne des cinq températures relevées du lundi au vendredi ?",
+      "type": "numerique",
+      "answer": {
+        "value": 24.7,
+        "unit": "°C",
+        "accepted": [
+          "24,7 °C"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Somme des cinq relevés : 24,5 + 27 + 22,5 + 26,5 + 23 = 123,5.",
+        "123,5 ÷ 5 = 24,7.",
+        "La moyenne est **24,7 °C**."
+      ],
+      "hint": "Additionne les cinq relevés, puis divise par leur nombre."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F034",
+      "statement": "Écris sous la forme d'un intervalle l'ensemble des températures, en °C, qui conviennent aux néons.",
+      "type": "texte",
+      "answer": {
+        "value": "[23 ; 27[",
+        "forme": "intervalle",
+        "variables": [
+          "x",
+          "t"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "« Au moins 23 » : la température est supérieure ou égale à 23 ; 23 est compris, le crochet est fermé.",
+        "« Strictement inférieure à 27 » : 27 est exclu, le crochet est ouvert.",
+        "Les températures qui conviennent forment l'intervalle **[23 ; 27[**."
+      ],
+      "hint": "Traduis chaque condition par une inégalité, puis décide pour chaque borne si elle est comprise."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F034",
+      "statement": "Parmi les six relevés de la semaine, du lundi au samedi, combien correspondent à une température qui convient aux néons ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4,
+        "accepted": [
+          "4 relevés",
+          "4 jours"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Samedi : C = (78,8 − 32) ÷ 1,8 = 46,8 ÷ 1,8 = 26 °C.",
+        "Une température convient si elle appartient à [23 ; 27[ : 24,5 oui ; 27 non, car 27 est exclu ; 22,5 non ; 26,5 oui ; 23 oui, car 23 est compris ; 26 oui.",
+        "**4** relevés conviennent."
+      ],
+      "hint": "Convertis d'abord le relevé du samedi en degrés Celsius."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Contenus : « Intervalles de ℝ. Représentation graphique, notations du type [a, +∞[, ] –∞, a], [a, b], etc. »"
+}

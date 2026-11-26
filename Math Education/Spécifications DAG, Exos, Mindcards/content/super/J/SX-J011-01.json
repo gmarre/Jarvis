@@ -1,0 +1,101 @@
+{
+  "id": "SX-J011-01",
+  "skill_id": "J011",
+  "skill_ids": [
+    "J011",
+    "A034",
+    "P027"
+  ],
+  "school_level": "2nde",
+  "title": "Le balancier de l'horloge",
+  "contexte": "La période d'un pendule est la durée d'un aller-retour de son balancier. Pour un pendule de longueur $L$ mètres, on admet que la période vaut $T = 2\\sqrt{L}$ secondes.\n\nUne horloge comtoise a un balancier de période 2,5 s ; son boîtier en chêne mesure 2,20 m de haut. Au musée des sciences, un pendule de démonstration a une longueur de 0,81 m.\n\nLe balancier d'une horloge oscille sans s'arrêter, entretenu par un poids qui descend lentement. Un horloger fabrique aussi de petits pendules, dont la période doit rester strictement inférieure à 1,2 s. Sans calculatrice.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "A034",
+      "statement": "Quelle est la période du pendule de démonstration, en secondes ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1.8,
+        "unit": "s",
+        "accepted": [
+          "1,8 s",
+          "1.8 s",
+          "1,8 seconde",
+          "1,8 secondes"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "$\\sqrt{0{,}81} = 0{,}9$, car $0{,}9^2 = 0{,}81$ et $0{,}9 > 0$.",
+        "$T = 2 × 0{,}9 = 1{,}8$.",
+        "La période vaut **1,8 s**."
+      ],
+      "hint": "Cherche le nombre positif dont le carré vaut 0,81."
+    },
+    {
+      "key": "q2",
+      "skill_id": "P027",
+      "statement": "Combien d'allers-retours le balancier de l'horloge comtoise fait-il en 1 h 15 min ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1800,
+        "accepted": [
+          "1 800",
+          "1800 allers-retours",
+          "1 800 allers-retours"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "1 h 15 min = 75 min = 75 × 60 s = 4 500 s.",
+        "Chaque aller-retour dure 2,5 s : 4 500 ÷ 2,5 = 1 800.",
+        "Le balancier fait **1 800 allers-retours**."
+      ],
+      "hint": "Convertis la durée en secondes."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J011",
+      "statement": "Quelle est la longueur, en mètres, du balancier de l'horloge comtoise ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1.5625,
+        "unit": "m",
+        "accepted": [
+          "1,5625 m",
+          "1.5625 m",
+          "1,5625m"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "On résout $2\\sqrt{L} = 2{,}5$, soit $\\sqrt{L} = 1{,}25$.",
+        "$\\sqrt{L} = 1{,}25$ a une seule solution : $L = 1{,}25^2 = 1{,}5625$.",
+        "Le balancier mesure **1,5625 m** (environ 1,56 m)."
+      ],
+      "hint": "Isole $\\sqrt{L}$ avant de chercher $L$."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J011",
+      "statement": "Pour l'étude des petits pendules, résous l'inéquation $2\\sqrt{x} < 1{,}2$, pour $x$ réel. Donne l'ensemble des solutions sous la forme d'un intervalle.",
+      "type": "texte",
+      "answer": {
+        "value": "[0 ; 0,36[",
+        "forme": "intervalle"
+      },
+      "points": 4,
+      "solution_steps": [
+        "$\\sqrt{x}$ n'existe que pour $x \\geqslant 0$.",
+        "$2\\sqrt{x} < 1{,}2$ équivaut à $\\sqrt{x} < 0{,}6$ ; la fonction racine carrée est strictement croissante sur $[0 ; +\\infty[$ et $\\sqrt{0{,}36} = 0{,}6$, donc $\\sqrt{x} < 0{,}6$ équivaut à $0 \\leqslant x < 0{,}36$.",
+        "Ensemble des solutions : **$[0 ; 0{,}36[$** (0 inclus, 0,36 exclu)."
+      ],
+      "hint": "Pour quels réels $\\sqrt{x}$ existe-t-il ?"
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »"
+}

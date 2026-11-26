@@ -1,0 +1,137 @@
+{
+  "id": "SX-A043-01",
+  "skill_id": "A043",
+  "skill_ids": [
+    "A043",
+    "P030",
+    "G040"
+  ],
+  "school_level": "2nde",
+  "title": "La terrasse carrelée",
+  "contexte": "Hugo carrelle une terrasse rectangulaire de 2,1 m sur 7,2 m avec des carreaux carrés C de 30 cm de côté, posés bord à bord, sans joint et sans découpe. Un carton de carreaux C coûte 29 €.\n\nPour une frise, il a aussi deux modèles de carreaux rectangulaires :\n- le carreau A, de 10 cm sur 30 cm ;\n- le carreau B, de 16 cm sur 30 cm.\n\nPour couper ses carreaux en biais, il s'intéresse à deux quotients de longueurs exactes :\n- $r_A$ = diagonale d'un carreau A ÷ petit côté du carreau A ;\n- $r_B$ = diagonale d'un carreau B ÷ grand côté du carreau B.",
+  "image": null,
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P030",
+      "statement": "Combien de carreaux C faut-il pour couvrir toute la terrasse ?",
+      "type": "numerique",
+      "answer": {
+        "value": 168,
+        "accepted": [
+          "168 carreaux",
+          "168 carreaux C"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "En centimètres : 2,1 m = 210 cm et 7,2 m = 720 cm.",
+        "Sur la largeur : 210 ÷ 30 = 7 carreaux ; sur la longueur : 720 ÷ 30 = 24 carreaux.",
+        "Il faut 7 × 24 = **168 carreaux C**."
+      ],
+      "hint": "Convertis les dimensions de la terrasse dans l'unité du carreau."
+    },
+    {
+      "key": "q2",
+      "skill_id": "G040",
+      "statement": "Pour vérifier que les coins de la terrasse sont droits, Hugo mesure la distance entre deux coins opposés. Quelle longueur, en m, doit-il trouver ?",
+      "type": "numerique",
+      "answer": {
+        "value": 7.5,
+        "unit": "m",
+        "accepted": [
+          "7,5 m",
+          "7,50 m",
+          "7,50"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Si le coin est droit, la diagonale est l'hypoténuse d'un triangle rectangle de côtés 2,1 m et 7,2 m.",
+        "d² = 2,1² + 7,2² = 4,41 + 51,84 = 56,25.",
+        "d = 7,5, car 7,5² = 56,25 : Hugo doit trouver **7,5 m**."
+      ],
+      "hint": "Deux côtés de la terrasse et la diagonale forment un triangle rectangle."
+    },
+    {
+      "key": "q3",
+      "skill_id": "A043",
+      "statement": "Que peut-on dire du nombre $r_A$ ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$r_A \\in \\mathbb{D}$, car $r_A = 3{,}16$.",
+          "misconception": "3,16 n'est qu'une valeur approchée : 3,16² = 9,985 6, et non 10. Le nombre exact est √10."
+        },
+        {
+          "key": "b",
+          "text": "$r_A \\in \\mathbb{Q}$, car c'est le quotient de deux longueurs, et les côtés du carreau mesurent un nombre entier de centimètres.",
+          "misconception": "La diagonale ne mesure pas un nombre entier de centimètres : r_A = √10 n'est pas un quotient de deux entiers."
+        },
+        {
+          "key": "c",
+          "text": "$r_A = \\sqrt{10}$, et $r_A \\notin \\mathbb{Q}$.",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$r_A = \\sqrt{10}$, et $r_A \\in \\mathbb{Q}$, car $r_A^2 = 10$ est un entier.",
+          "misconception": "Avoir un carré entier ne suffit pas : √9 = 3 est rationnel, mais √10 ne l'est pas. Si √10 = p/q, alors p² = 10q², ce qui rend p et q pairs, impossible pour une fraction irréductible."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "points": 3,
+      "solution_steps": [
+        "La diagonale d d'un carreau A vérifie d² = 10² + 30² = 100 + 900 = 1 000. Donc $r_A^2 = \\dfrac{d^2}{10^2} = \\dfrac{1\\,000}{100} = 10$, et $r_A = \\sqrt{10}$.",
+        "10 n'est pas un carré parfait (3² = 9 et 4² = 16) : on admet que sa racine carrée est irrationnelle, et la parité le démontre comme pour √2 : si $\\sqrt{10} = \\dfrac{p}{q}$ avec $\\dfrac{p}{q}$ irréductible, alors p² = 10q² est pair, donc p est pair : p = 2k. Alors 4k² = 10q², soit 2k² = 5q² : 5q² est pair, donc q² et q sont pairs.",
+        "p et q seraient tous les deux pairs, ce qui contredit l'irréductibilité : $r_A \\notin \\mathbb{Q}$. La proposition **c** est juste."
+      ],
+      "hint": "Calcule le carré de la diagonale d'un carreau A, puis raisonne comme pour √2."
+    },
+    {
+      "key": "q4",
+      "skill_id": "A043",
+      "statement": "Que peut-on dire du nombre $r_B$ ?",
+      "type": "qcm",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$r_B \\in \\mathbb{Q}$ et $r_B \\notin \\mathbb{D}$.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "$r_B \\in \\mathbb{Z}$, car c'est le quotient de deux nombres entiers de centimètres.",
+          "misconception": "Un quotient d'entiers n'est pas toujours un entier : r_B = 34/30 = 17/15 est compris entre 1 et 2."
+        },
+        {
+          "key": "c",
+          "text": "$r_B \\notin \\mathbb{Q}$, car la diagonale d'un rectangle se calcule avec une racine carrée.",
+          "misconception": "Une racine carrée n'est pas toujours irrationnelle : √1 156 = 34 est entier, donc r_B = 34/30 est rationnel."
+        },
+        {
+          "key": "d",
+          "text": "$r_B \\in \\mathbb{D}$, car il vaut 1,13.",
+          "misconception": "1,13 n'est qu'une valeur approchée : r_B = 17/15 = 1,133…, et le dénominateur 15 = 3 × 5 contient le facteur 3, la division ne s'arrête jamais."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "points": 4,
+      "solution_steps": [
+        "La diagonale d d'un carreau B vérifie d² = 16² + 30² = 256 + 900 = 1 156, et 34² = 1 156, donc d = 34 cm.",
+        "$r_B = \\dfrac{34}{30} = \\dfrac{17}{15}$, fraction irréductible : c'est un quotient d'entiers, donc $r_B \\in \\mathbb{Q}$.",
+        "Si $\\dfrac{17}{15}$ était décimal, il s'écrirait $\\dfrac{a}{10^n}$ avec a entier, et 17 × 10ⁿ = 15a serait un multiple de 3 ; or 17 × 10ⁿ s'écrit 17 suivi de n zéros : la somme de ses chiffres vaut 1 + 7 = 8, ce n'est pas un multiple de 3.",
+        "Donc $r_B \\notin \\mathbb{D}$ : la proposition **a**."
+      ],
+      "hint": "Calcule la diagonale d'un carreau B, puis simplifie le quotient au maximum."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Contenus : « Ensemble ℚ des nombres rationnels. Nombres irrationnels ; exemples fournis par la géométrie, par exemple √2 et π. »"
+}

@@ -1,0 +1,103 @@
+{
+  "id": "SX-F035-01",
+  "skill_id": "F035",
+  "skill_ids": [
+    "F035",
+    "K006",
+    "L003"
+  ],
+  "school_level": "2nde",
+  "title": "La serre partagée",
+  "contexte": "Une serre de 12 m de long, construite en 2016, accueille deux sortes de plantes.\n- Les orchidées supportent une température, en °C, d'au moins 15 et d'au plus 29.\n- Les cactus supportent une température strictement supérieure à 18 et d'au plus 35.\n\nÀ midi, pendant huit jours, la jardinière a relevé la température de la serre, en °C, et l'a notée dans son carnet, dans l'ordre croissant :\n11,5 ; 14,5 ; 17,5 ; 22,5 ; 26,5 ; 30,5 ; 33,5 ; 37,5.\n\nUne alarme sonne chaque fois que la température ne convient ni aux orchidées ni aux cactus.",
+  "image": null,
+  "duree_estimee_min": 11,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K006",
+      "statement": "Quelle est la médiane des huit températures relevées ?",
+      "type": "numerique",
+      "answer": {
+        "value": 24.5,
+        "unit": "°C",
+        "accepted": [
+          "24,5 °C"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les huit relevés sont rangés dans l'ordre croissant.",
+        "Avec 8 valeurs, la médiane est la moyenne des 4e et 5e valeurs : (22,5 + 26,5) ÷ 2 = 24,5.",
+        "La médiane est **24,5 °C**."
+      ],
+      "hint": "Repère les deux valeurs du milieu de la série rangée."
+    },
+    {
+      "key": "q2",
+      "skill_id": "L003",
+      "statement": "On choisit au hasard l'un des huit relevés. Quelle est la probabilité que la température relevée ne convienne pas aux orchidées ?",
+      "type": "numerique",
+      "answer": {
+        "value": 0.625,
+        "accepted": [
+          "5/8",
+          "0,625",
+          "10/16",
+          "62,5 %",
+          "62,5 pour cent"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Les relevés qui conviennent aux orchidées sont compris entre 15 et 29, bornes comprises : 17,5 ; 22,5 ; 26,5, soit 3 relevés.",
+        "L'évènement contraire, « la température ne convient pas aux orchidées », compte 8 − 3 = 5 relevés : 11,5 ; 14,5 ; 30,5 ; 33,5 ; 37,5.",
+        "Les 8 relevés ont la même chance d'être choisis : la probabilité vaut **5/8 = 0,625**."
+      ],
+      "hint": "Compte les relevés qui conviennent aux orchidées, puis pense à l'évènement contraire."
+    },
+    {
+      "key": "q3",
+      "skill_id": "F035",
+      "statement": "Écris sous la forme d'un seul intervalle l'ensemble des températures qui conviennent à la fois aux orchidées et aux cactus.",
+      "type": "texte",
+      "answer": {
+        "value": "]18 ; 29]",
+        "forme": "intervalle",
+        "variables": [
+          "x",
+          "t"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Orchidées : [15 ; 29]. Cactus : ]18 ; 35].",
+        "« À la fois » : on cherche l'intersection [15 ; 29] ∩ ]18 ; 35], les réels qui sont dans les deux intervalles.",
+        "Elle va de 18, exclu par les cactus, à 29, compris dans les deux : **]18 ; 29]**."
+      ],
+      "hint": "Écris l'intervalle de chaque plante, puis garde leur partie commune."
+    },
+    {
+      "key": "q4",
+      "skill_id": "F035",
+      "statement": "Écris l'ensemble des températures pour lesquelles l'alarme sonne, sous la forme d'une réunion d'intervalles disjoints.",
+      "type": "texte",
+      "answer": {
+        "value": "]-∞ ; 15[ ∪ ]35 ; +∞[",
+        "forme": "intervalle",
+        "variables": [
+          "x",
+          "t"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "Une température convient à au moins une des deux plantes si elle est dans [15 ; 29] ∪ ]18 ; 35] = [15 ; 35], car les deux intervalles se chevauchent.",
+        "L'alarme sonne pour les températures qui ne sont pas dans [15 ; 35] : celles strictement inférieures à 15 ou strictement supérieures à 35.",
+        "15 et 35 conviennent, ils sont donc exclus de l'ensemble cherché : **]−∞ ; 15[ ∪ ]35 ; +∞[**."
+      ],
+      "hint": "Cherche d'abord l'ensemble des températures qui conviennent à au moins une des deux plantes."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « d’inclusion, de réunion, d’intersection et de complémentaire »"
+}

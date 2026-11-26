@@ -1,0 +1,109 @@
+{
+  "id": "SX-J013-01",
+  "skill_id": "J013",
+  "skill_ids": [
+    "J013",
+    "P036",
+    "E005"
+  ],
+  "school_level": "2nde",
+  "title": "La plongée d'Inès",
+  "contexte": "Inès fait une plongée en mer. Le graphique donne son altitude $z(t)$, en mètres, par rapport à la surface de l'eau, $t$ minutes après le début de la plongée, pour $t$ dans $[0 ; 25]$. Une altitude négative signifie qu'Inès est sous la surface : $z(t) = -5$ signifie qu'elle est à 5 m de profondeur.\n\nÀ la 10e minute, Inès observe une épave posée sur un rocher, à 8 m de profondeur.\n\nSa bouteille contient au départ 2 400 litres d'air (volume mesuré à la pression de la surface), et Inès en consomme en moyenne 48 litres par minute. La pression vaut 1 bar à la surface, et elle augmente de 1 bar tous les 10 m de profondeur. L'eau est à 17 °C. Sans calculatrice.",
+  "image": "figures/SX-J013-01",
+  "duree_estimee_min": 13,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "P036",
+      "statement": "Quel volume d'air, en litres, reste-t-il dans la bouteille à la fin de la plongée ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1200,
+        "unit": "L",
+        "accepted": [
+          "1200 L",
+          "1 200 L",
+          "1200 litres",
+          "1 200 litres"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La plongée dure 25 minutes (de $t = 0$ à $t = 25$).",
+        "Inès consomme 48 × 25 = 1 200 L d'air.",
+        "Il reste 2 400 − 1 200 = **1 200 L**."
+      ],
+      "hint": "Cherche la durée de la plongée sur le graphique."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E005",
+      "statement": "Quelle est la pression, en bars, au niveau de l'épave ?",
+      "type": "numerique",
+      "answer": {
+        "value": 1.8,
+        "unit": "bar",
+        "accepted": [
+          "1,8 bar",
+          "1,8 bars",
+          "1.8 bar"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "La pression due à l'eau est proportionnelle à la profondeur : 1 bar pour 10 m, donc 0,8 bar pour 8 m.",
+        "On ajoute le 1 bar de la surface.",
+        "La pression vaut 1 + 0,8 = **1,8 bar**."
+      ],
+      "hint": "N'oublie pas la pression qui règne déjà à la surface."
+    },
+    {
+      "key": "q3",
+      "skill_id": "J013",
+      "statement": "À quelle minute Inès est-elle au plus profond ?",
+      "type": "numerique",
+      "answer": {
+        "value": 4,
+        "unit": "min",
+        "accepted": [
+          "4 min",
+          "t = 4",
+          "4 minutes",
+          "4e minute"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "Être au plus profond, c'est avoir la plus petite altitude : on cherche le minimum de $z$ sur $[0 ; 25]$.",
+        "Le point le plus bas de la courbe est $(4 ; -18)$ : le minimum de $z$ vaut −18.",
+        "Il est atteint à la **4e minute** ($t = 4$)."
+      ],
+      "hint": "La profondeur la plus grande correspond au point le plus bas de la courbe."
+    },
+    {
+      "key": "q4",
+      "skill_id": "J013",
+      "statement": "Quel est le minimum de $z$ sur l'intervalle $[10 ; 25]$ ?",
+      "type": "numerique",
+      "answer": {
+        "value": -14,
+        "unit": "m",
+        "accepted": [
+          "-14 m",
+          "−14",
+          "−14 m",
+          "z = -14"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "On ne regarde que la partie de la courbe d'abscisses comprises entre 10 et 25.",
+        "Elle descend de $(10 ; -8)$ jusqu'à $(16 ; -14)$, puis remonte jusqu'à $(25 ; 0)$.",
+        "Sur $[10 ; 25]$, le minimum de $z$ est **−14** (atteint en $t = 16$) ; −18 est atteint hors de cet intervalle."
+      ],
+      "hint": "Cache la partie de la courbe avant la 10e minute."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Variations et extrémums d'une fonction, Contenus : « Maximum, minimum d’une fonction sur un intervalle. »"
+}

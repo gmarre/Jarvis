@@ -1,0 +1,100 @@
+{
+  "id": "SX-A046-01",
+  "skill_id": "A046",
+  "skill_ids": [
+    "A046",
+    "K005",
+    "E007"
+  ],
+  "school_level": "2nde",
+  "title": "La voie verte du canal",
+  "contexte": "Une voie verte rectiligne, inaugurée en 2018, longe un canal. On repère chaque lieu par son abscisse, en km, sur une droite graduée dont l'origine est le pont du village et qui est orientée vers l'est : un lieu situé à l'ouest du pont a une abscisse négative.\n\nLes cinq points d'eau de la voie sont à l'écluse (abscisse $-6{,}5$), au moulin ($-2$), à la gare (4), à la fontaine (7) et au camping ($11{,}5$).\n\nSamedi, Lina est partie du pont à 9 h 20 et a roulé sans s'arrêter jusqu'au camping, où elle est arrivée à 10 h 06. Son vélo pèse 14 kg.\n\nLa distance entre deux lieux est la distance entre leurs abscisses sur la droite graduée.",
+  "image": null,
+  "duree_estimee_min": 12,
+  "questions": [
+    {
+      "key": "q1",
+      "skill_id": "K005",
+      "statement": "L'association de la voie verte installe un poste de secours à l'abscisse égale à la moyenne des abscisses des cinq points d'eau. Quelle est cette abscisse ?",
+      "type": "numerique",
+      "answer": {
+        "value": 2.8,
+        "accepted": [
+          "2,8 km",
+          "x = 2,8"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Somme des cinq abscisses : $-6{,}5 - 2 + 4 + 7 + 11{,}5 = 14$.",
+        "On divise par 5 : $14 \\div 5 = 2{,}8$.",
+        "Le poste de secours est à l'abscisse **2,8**, à 2,8 km à l'est du pont."
+      ],
+      "hint": "Additionne les cinq abscisses en tenant compte des signes, puis divise par leur nombre."
+    },
+    {
+      "key": "q2",
+      "skill_id": "E007",
+      "statement": "Quelle a été la vitesse moyenne de Lina, en km/h, entre le pont et le camping ?",
+      "type": "numerique",
+      "answer": {
+        "value": 15,
+        "unit": "km/h",
+        "accepted": [
+          "15 km/h",
+          "15 km par heure"
+        ]
+      },
+      "points": 2,
+      "solution_steps": [
+        "Lina a roulé de 9 h 20 à 10 h 06, soit 46 min, et parcouru 11,5 km, du pont (abscisse 0) au camping.",
+        "En 46 min elle parcourt 11,5 km, donc en 1 min 11,5 ÷ 46 = 0,25 km, et en 60 min 0,25 × 60 = 15 km.",
+        "Sa vitesse moyenne est de **15 km/h**."
+      ],
+      "hint": "Calcule d'abord la durée du trajet en minutes."
+    },
+    {
+      "key": "q3",
+      "skill_id": "A046",
+      "statement": "Quelle distance, en km, sépare l'écluse de la gare ?",
+      "type": "numerique",
+      "answer": {
+        "value": 10.5,
+        "unit": "km",
+        "accepted": [
+          "10,5 km"
+        ]
+      },
+      "points": 3,
+      "solution_steps": [
+        "La distance entre l'écluse et la gare est la distance entre $-6{,}5$ et 4 : $|4 - (-6{,}5)|$.",
+        "$4 - (-6{,}5) = 4 + 6{,}5 = 10{,}5$.",
+        "L'écluse et la gare sont à **10,5 km** l'une de l'autre. Ce n'est pas 6,5 − 4 = 2,5 : $|a - b|$ n'est pas $|a| - |b|$."
+      ],
+      "hint": "Écris la distance comme la valeur absolue d'une différence d'abscisses."
+    },
+    {
+      "key": "q4",
+      "skill_id": "A046",
+      "statement": "Un panneau doit être posé à 5,2 km du moulin, et à l'est du pont. Quelle est l'abscisse de ce panneau ?",
+      "type": "numerique",
+      "answer": {
+        "value": 3.2,
+        "accepted": [
+          "3,2 km",
+          "x = 3,2",
+          "x = 3,2 km"
+        ]
+      },
+      "points": 4,
+      "solution_steps": [
+        "L'abscisse x du panneau vérifie $|x - (-2)| = 5{,}2$, soit $|x + 2| = 5{,}2$ : x est à 5,2 de $-2$ sur la droite graduée.",
+        "Deux nombres conviennent : $-2 - 5{,}2 = -7{,}2$ et $-2 + 5{,}2 = 3{,}2$.",
+        "À l'est du pont, l'abscisse est strictement positive : seul 3,2 convient. Le panneau est à l'abscisse **3,2**."
+      ],
+      "hint": "Cherche les nombres situés à 5,2 de l'abscisse du moulin, puis garde celui qui respecte l'autre condition."
+    }
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Contenus : « Notation en valeur absolue |a| pour la distance de a à 0. Distance entre deux nombres réels. »"
+}
