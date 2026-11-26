@@ -28,6 +28,21 @@ export function FormulaireCompteRendu({ slot, onEcrit }: { slot: AvailabilitySlo
   const [devoir, setDevoir] = useState('')
   const [enCours, setEnCours] = useState(false)
   const [erreur, setErreur] = useState<string | null>(null)
+  // Retours du 25 novembre 2026 (C3, P2) : un mot pour chaque inscrit, que lui
+  // et son parent seuls liront (0053).
+  const [inscrits, setInscrits] = useState<{ eleve_id: string; prenom: string }[]>([])
+  const [mots, setMots] = useState<Record<string, string>>({})
+  useEffect(() => {
+    if (!ouvert) return
+    let actif = true
+    repository
+      .getInscrits(slot.id)
+      .then((l) => actif && setInscrits(l.map((i) => ({ eleve_id: i.eleve_id, prenom: i.prenom }))))
+      .catch(() => undefined)
+    return () => {
+      actif = false
+    }
+  }, [ouvert, slot.id])
 
   if (!ouvert) {
     return (
@@ -49,6 +64,10 @@ export function FormulaireCompteRendu({ slot, onEcrit }: { slot: AvailabilitySlo
         a_revoir: aRevoir.trim() || null,
         devoir: devoir.trim() || null,
       })
+      for (const i of inscrits) {
+        const mot = (mots[i.eleve_id] ?? '').trim()
+        if (mot) await repository.ecrireMotEleve(slot.id, i.eleve_id, mot)
+      }
       onEcrit(cr)
     } catch (cause) {
       // Jamais d'echec silencieux : le texte reste dans le formulaire.
@@ -74,6 +93,17 @@ export function FormulaireCompteRendu({ slot, onEcrit }: { slot: AvailabilitySlo
         <textarea className={CHAMP} maxLength={LIMITE} value={devoir} onChange={(e) => setDevoir(e.target.value)} />
       </label>
       <p className="text-[14px] text-ink-muted">Les élèves inscrits et leurs parents le liront.</p>
+      {inscrits.map((i) => (
+        <label key={i.eleve_id} className="flex flex-col gap-1 text-[14px] font-semibold text-ink-soft">
+          Un mot pour {i.prenom || 'cet élève'} (facultatif : lui et son parent seuls le liront)
+          <textarea
+            className={CHAMP}
+            maxLength={400}
+            value={mots[i.eleve_id] ?? ''}
+            onChange={(e) => setMots((m) => ({ ...m, [i.eleve_id]: e.target.value }))}
+          />
+        </label>
+      ))}
       {erreur && (
         <p role="alert" className="text-[14px] font-medium text-wrong">
           {erreur}
@@ -96,11 +126,14 @@ export function ComptesRendusRecus({
   comptes,
   slots,
   nomDuProf,
+  mots = [],
   className,
 }: {
   comptes: CompteRendu[]
   slots: AvailabilitySlot[]
   nomDuProf: (profId: string) => string
+  /** Les mots personnels lisibles (0053) : celui de l'eleve, ou de ses enfants pour un parent. */
+  mots?: { slot_id: string; eleve_id: string; mot: string }[]
   className?: string
 }) {
   const lignes = comptes
@@ -134,6 +167,14 @@ export function ComptesRendusRecus({
                 {c.devoir}
               </p>
             )}
+            {mots
+              .filter((m) => m.slot_id === c.slot_id)
+              .map((m) => (
+                <p key={m.eleve_id} className="rounded-[10px] bg-accent-50 px-3 py-2 text-[15px] text-ink">
+                  <span className="font-semibold text-accent-700">Le mot du professeur : </span>
+                  {m.mot}
+                </p>
+              ))}
           </li>
         ))}
       </ul>
@@ -145,6 +186,7 @@ export function ComptesRendusRecus({
 export function ComptesRendusDeMesCours({ className }: { className?: string }) {
   const { catalog } = useAuthenticatedSession()
   const [comptes, setComptes] = useState<CompteRendu[]>([])
+  const [mots, setMots] = useState<{ slot_id: string; eleve_id: string; mot: string }[]>([])
   const [erreur, setErreur] = useState(false)
   useEffect(() => {
     let annule = false
@@ -152,6 +194,10 @@ export function ComptesRendusDeMesCours({ className }: { className?: string }) {
       .getComptesRendus()
       .then((c) => !annule && setComptes(c))
       .catch(() => !annule && setErreur(true))
+    repository
+      .getMotsEleves()
+      .then((m) => !annule && setMots(m))
+      .catch(() => undefined)
     return () => {
       annule = true
     }
@@ -163,6 +209,7 @@ export function ComptesRendusDeMesCours({ className }: { className?: string }) {
       comptes={comptes}
       slots={catalog.slots}
       nomDuProf={(id) => catalog.teachers.find((t) => t.id === id)?.nom_court ?? 'Ton professeur'}
+      mots={mots}
     />
   )
 }

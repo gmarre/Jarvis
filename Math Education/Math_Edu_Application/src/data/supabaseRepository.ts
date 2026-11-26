@@ -1653,6 +1653,24 @@ export const supabaseRepository: DataRepository = {
     return data as string
   },
 
+  async ecrireMotEleve(slotId, eleveId, mot) {
+    const db = requireSupabase()
+    const { error } = await db.rpc('ecrire_mot_eleve', { creneau: slotId, eleve: eleveId, mot })
+    if (error) {
+      if (['42883', 'PGRST202'].includes(error.code ?? '')) {
+        throw new RepositoryError('Le mot pour chaque élève n’est pas encore ouvert sur le serveur.', error, true)
+      }
+      throw erreur('Mot pour l’élève', error)
+    }
+  },
+
+  async getMotsEleves() {
+    const db = requireSupabase()
+    const { data, error } = await db.from('comptes_rendus_eleves').select('slot_id, eleve_id, mot')
+    if (error) return []
+    return (data ?? []) as { slot_id: string; eleve_id: string; mot: string }[]
+  },
+
   async getAvisCours() {
     const db = requireSupabase()
     const { data, error } = await db.from('avis_cours').select('*').order('cree_le', { ascending: false })

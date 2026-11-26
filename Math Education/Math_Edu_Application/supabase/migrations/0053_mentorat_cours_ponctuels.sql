@@ -355,6 +355,64 @@ $$;
 revoke execute on function note_moyenne_prof(uuid) from public, anon;
 grant execute on function note_moyenne_prof(uuid) to authenticated;
 
+-- --- 6 bis. Un mot du professeur pour chaque eleve du cours (C3, P2) -------------------------
+-- « Chaque eleve a son petit compte rendu apres son cours » : en plus du compte
+-- rendu commun du creneau (0049), un mot personnel par inscrit, lu par cet
+-- eleve et son parent seulement (jamais par les autres inscrits).
+
+create table if not exists comptes_rendus_eleves (
+  slot_id     uuid        not null references availability_slots (id) on delete cascade,
+  eleve_id    uuid        not null references profiles (id) on delete cascade,
+  prof_id     uuid        not null references profiles (id) on delete cascade,
+  mot         text        not null check (char_length(btrim(mot)) between 1 and 400),
+  cree_le     timestamptz not null default now(),
+  modifie_le  timestamptz not null default now(),
+  primary key (slot_id, eleve_id)
+);
+
+create or replace function voit_le_mot(eleve uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select auth.uid() = eleve or est_parent_de(eleve);
+$$;
+
+revoke execute on function voit_le_mot(uuid) from public, anon;
+grant execute on function voit_le_mot(uuid) to authenticated;
+
+alter table comptes_rendus_eleves enable row level security;
+drop policy if exists comptes_rendus_eleves_lecture on comptes_rendus_eleves;
+create policy comptes_rendus_eleves_lecture on comptes_rendus_eleves
+  for select to authenticated
+  using (prof_id = auth.uid() or voit_le_mot(eleve_id));
+revoke insert, update, delete on comptes_rendus_eleves from authenticated, anon;
+grant select on comptes_rendus_eleves to authenticated;
+
+create or replace function ecrire_mot_eleve(creneau uuid, eleve uuid, mot text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not peut_ecrire_compte_rendu(creneau) then
+    raise exception 'Compte rendu : seul le professeur du cours, une fois commence' using errcode = 'insufficient_privilege';
+  end if;
+  if not exists (select 1 from bookings b where b.slot_id = creneau and b.eleve_id = eleve) then
+    raise exception 'Compte rendu : cet eleve n''etait pas inscrit' using errcode = 'insufficient_privilege';
+  end if;
+  insert into comptes_rendus_eleves (slot_id, eleve_id, prof_id, mot)
+  values (creneau, eleve, auth.uid(), btrim(mot))
+  on conflict (slot_id, eleve_id) do update set mot = btrim(excluded.mot), modifie_le = now();
+end;
+$$;
+
+revoke execute on function ecrire_mot_eleve(uuid, uuid, text) from public, anon;
+grant execute on function ecrire_mot_eleve(uuid, uuid, text) to authenticated;
+
 -- --- 7. Messages non lus (R14) --------------------------------------------------------------
 
 create table if not exists lectures_fil (

@@ -146,6 +146,7 @@ let messagesMock: MessageSuivi[] = []
 /** Derniere lecture de chaque fil, par compte (« compte:fil »), et avis des cours (0053). */
 const luesMock = new Map<string, string>()
 let avisMock: AvisCours[] = []
+let motsMock: { slot_id: string; eleve_id: string; mot: string }[] = []
 /** Propositions envoyees par le professeur de demonstration (0038). */
 let propositionsMock: SuiviProf[] = []
 
@@ -1462,6 +1463,17 @@ export const mockRepository: DataRepository = {
   async proposerMentoratAncien() {
     exigerSession()
     throw new RepositoryError('En démonstration, aucun ancien élève : propose un mentorat depuis un suivi.', undefined, true)
+  },
+
+  async ecrireMotEleve(slotId, eleveId, mot) {
+    exigerSession()
+    motsMock = [...motsMock.filter((m) => !(m.slot_id === slotId && m.eleve_id === eleveId)), { slot_id: slotId, eleve_id: eleveId, mot: mot.trim() }]
+    await wait(undefined)
+  },
+
+  async getMotsEleves() {
+    const session = exigerSession()
+    return wait(session.profile.role === 'prof' ? motsMock : motsMock.filter((m) => m.eleve_id === session.profile.id))
   },
 
   async getAvisCours() {

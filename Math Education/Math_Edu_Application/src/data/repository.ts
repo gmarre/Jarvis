@@ -428,6 +428,10 @@ export interface DataRepository {
   getComptesRendus(): Promise<CompteRendu[]>
   /** Le professeur du creneau ecrit (ou reecrit) le compte rendu d'un cours commence. */
   enregistrerCompteRendu(slotId: string, champs: ChampsCompteRendu): Promise<CompteRendu>
+  /** Un mot personnel pour un eleve du cours (0053, C3) : lu par lui et son parent seulement. */
+  ecrireMotEleve(slotId: string, eleveId: string, mot: string): Promise<void>
+  /** Les mots lisibles : les siens (eleve), ceux de ses enfants (parent), ceux qu'il a ecrits (professeur). */
+  getMotsEleves(): Promise<{ slot_id: string; eleve_id: string; mot: string }[]>
 
   /** Mentorats lisibles (0050) : les siens pour un mentor ou un eleve, ceux de ses enfants pour un parent. Vide avant 0050. */
   getMentorats(): Promise<Mentorat[]>

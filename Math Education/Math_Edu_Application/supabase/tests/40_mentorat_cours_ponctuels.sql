@@ -153,6 +153,24 @@ set request.jwt.claim.sub = 'b1000000-0000-0000-0000-000000000040';
 select 'TEST 358 le professeur lit ses avis et leurs commentaires' as test,
        ((select count(*) from avis_cours) = 2 and (select commentaire from avis_cours where note = 5) = 'Tres clair') as ok;
 
+-- --- Un mot pour chaque eleve du cours ------------------------------------------------------------
+
+set request.jwt.claim.sub = 'b1000000-0000-0000-0000-000000000040';
+select ecrire_mot_eleve('ba000000-0000-0000-0000-000000000040', 'b3000000-0000-0000-0000-000000000040', 'Ines, tres bon travail sur les intervalles.');
+select ecrire_mot_eleve('ba000000-0000-0000-0000-000000000040', 'b2000000-0000-0000-0000-000000000040', 'Hugo, revois les inequations.');
+\set ON_ERROR_STOP off
+-- Kim n'etait pas inscrite ; un cours a venir n'a pas encore de compte rendu.
+select ecrire_mot_eleve('ba000000-0000-0000-0000-000000000040', 'b5000000-0000-0000-0000-000000000040', 'Kim');
+select ecrire_mot_eleve('bb000000-0000-0000-0000-000000000040', 'b4000000-0000-0000-0000-000000000040', 'Trop tot');
+\set ON_ERROR_STOP on
+set request.jwt.claim.sub = 'b3000000-0000-0000-0000-000000000040';
+select 'TEST 368 Ines lit son mot, pas celui de Hugo, inscrit au meme cours' as test,
+       ((select count(*) from comptes_rendus_eleves) = 1
+        and (select mot from comptes_rendus_eleves) = 'Ines, tres bon travail sur les intervalles.') as ok;
+set request.jwt.claim.sub = 'b1000000-0000-0000-0000-000000000040';
+select 'TEST 369 le professeur relit ses deux mots, ni pour Kim ni pour un cours a venir' as test,
+       ((select count(*) from comptes_rendus_eleves) = 2) as ok;
+
 -- --- Messages non lus --------------------------------------------------------------------------
 
 set request.jwt.claim.sub = 'b2000000-0000-0000-0000-000000000040';
