@@ -4,7 +4,7 @@
 >
 > Règles : une case cochée = livré **et** vérifié (tests, ou essai de Gauthier noté dans `TESTS_MANUELS.md`). On coche `[x]` en ajoutant la date et le commit en fin de ligne. Une case commencée reste vide, avec « en cours » en fin de ligne. Le texte d'origine est recopié mot pour mot au §16.
 
-**Avancement : 33 / 70** (à recompter à chaque case cochée)
+**Avancement : 39 / 70** (à recompter à chaque case cochée)
 
 ## 0. Ordre de passage (chef de projet, 25/11/2026)
 
@@ -14,8 +14,8 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 |---|---|---|---|
 | **R11 rapides** | A1, A2 (écran), K1, K2, S1, S2 | non | **fait** le 25/11 (essai n° 66) |
 | R12 comptes et parent | A2 (invitation), A3, A4, A5, D1 à D7, G2 | 0051 | **fait** le 26/11 (`7f43cfb`), 0051 en base, essai n° 67 ; D6 avec R16 |
-| R13 mentorat et cours ponctuels | E5, C1 à C5, M1 à M7, P3 | 0052 | |
-| R14 messages et notifications | E1 à E4 | peut-être | |
+| R13 mentorat et cours ponctuels | E5, C1 à C5, M1 à M7, P3 | 0053 | base et premiers écrans faits le 26/11 (`fb90352`) ; restent C1 (listes), C3, M1 à M7, P3 |
+| R14 messages et notifications | E1 à E4 | 0053 | E1, E2 faits le 26/11 ; E3 bannière et E4 notifications poussées (Firebase) à faire |
 | R15 Mon chemin et graphe | H1 à H5, G1 | non | **fait** le 26/11, essai n° 70 ; G2 fait en R12 |
 | R16 synthèse des devoirs blancs | B1 à B5, P4, D6 | 0052 | **fait** le 26/11 (`22e7e4c`), 0052 en base, essai n° 68 |
 | R17 paramètres | R1 à R3 | non | R1, R2 faits le 26/11 ; R3 en cours |
@@ -27,11 +27,11 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 
 ## 1. Élève : messages et notifications
 
-- [ ] **E1** Accueil : les messages du professeur mentor ressortent beaucoup plus (carte en tête, couleur forte, icône message).
-- [ ] **E2** Une icône « Messages » dans l'application, avec une belle pastille de notification (nombre de non lus).
+- [x] **E1** Accueil : les messages du professeur mentor ressortent beaucoup plus (carte en tête, couleur forte, icône message). (fait le 26/11, R13 et R14 `fb90352`, 0053 à coller, essai n° 71)
+- [x] **E2** Une icône « Messages » dans l'application, avec une belle pastille de notification (nombre de non lus). (fait le 26/11, R13 et R14 `fb90352`, 0053 à coller, essai n° 71)
 - [ ] **E3** Notifications Racine beaucoup plus visuelles et marquantes dans l'application (bannière, animation, son ou vibration au choix).
 - [ ] **E4** Notifications sur le téléphone (Android) pour un message du mentor, un devoir, un rappel.
-- [ ] **E5** Messages seulement entre un mentor et son mentoré, dans les deux sens (l'élève peut poser une question).
+- [x] **E5** Messages seulement entre un mentor et son mentoré, dans les deux sens (l'élève peut poser une question). (fait le 26/11, R13 et R14 `fb90352`, 0053 à coller, essai n° 71)
 
 ## 2. Mentorat : un vrai espace partagé
 
@@ -46,10 +46,10 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 ## 3. Cours ponctuels, hors mentorat
 
 - [ ] **C1** Chercher les professeurs qu'on a eus en cours (élève) et les élèves qu'on a eus en cours (professeur), et voir qui est mentor ou mentoré.
-- [ ] **C2** Hors mentorat : **aucun** message, devoir, objectif ni fiche personnelle. Le cours reste un « one-shot ».
+- [x] **C2** Hors mentorat : **aucun** message, devoir, objectif ni fiche personnelle. Le cours reste un « one-shot ». (fait le 26/11, R13 et R14 `fb90352`, 0053 à coller, essai n° 71)
 - [ ] **C3** Après chaque cours, un compte rendu donné par le professeur à **chaque** élève.
-- [ ] **C4** Juste après le cours, l'élève note le professeur sur 5 étoiles, en un geste, avec un commentaire facultatif.
-- [ ] **C5** Le professeur ouvre ses créneaux au choix : à ses mentorés, à ses anciens élèves, ou à tous.
+- [x] **C4** Juste après le cours, l'élève note le professeur sur 5 étoiles, en un geste, avec un commentaire facultatif. (fait le 26/11, R13 et R14 `fb90352`, 0053 à coller, essai n° 71)
+- [x] **C5** Le professeur ouvre ses créneaux au choix : à ses mentorés, à ses anciens élèves, ou à tous. (fait le 26/11, R13 et R14 `fb90352`, 0053 à coller, essai n° 71)
 
 ## 4. « Ma séance d'aujourd'hui » (problème bêta)
 
