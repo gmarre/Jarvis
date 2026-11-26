@@ -64,6 +64,7 @@ import type {
   CompteRendu,
   DevoirSujet,
   Mentorat,
+  PlanRevision,
 } from '@/types/domain'
 import type { SchoolLevel } from '@/types/content'
 
@@ -86,6 +87,8 @@ export interface Session {
   objectifs: ObjectifPeriode[]
   /** Controles de classe annonces par l'eleve, le plus proche d'abord (migration 0036). */
   controles: ControlePrevu[]
+  /** Plan de revision en cours apres un sujet (0052) ; absent avant la migration. */
+  planRevision?: PlanRevision | null
 }
 
 /**
@@ -255,6 +258,14 @@ export interface DataRepository {
   ): Promise<SujetRendu>
   /** Auto-evaluation face au corrige, une seule fois par passage. */
   autoEvaluerSujet(passageId: string, coches: Record<string, boolean>): Promise<SujetAttempt>
+
+  // --- Plan de revision apres un sujet (0052, B3 a B5) ---------------------------
+  /** L'eleve accepte le plan tire d'un de ses passages ; l'ancien plan se clot. */
+  accepterPlanRevision(passageId: string, etapes: string[], notionsParSemaine: number): Promise<PlanRevision>
+  terminerPlanRevision(): Promise<void>
+  /** Passages et plan d'un eleve, pour son parent ou le professeur qui le suit. */
+  getPassagesSujetsEleve(eleveId: string): Promise<SujetAttempt[]>
+  getPlanRevisionEleve(eleveId: string): Promise<PlanRevision | null>
 
   // --- Mutations, une par intention --------------------------------------
 

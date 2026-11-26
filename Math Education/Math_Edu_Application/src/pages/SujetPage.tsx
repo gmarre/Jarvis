@@ -1,3 +1,4 @@
+import { SyntheseDuSujet } from '@/components/annales/SyntheseDuSujet'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 
@@ -576,6 +577,9 @@ function Corrige({
           <p className="mt-5 text-[15px] text-mastered-700">Toutes les compétences du programme sont justes ici.</p>
         )}
       </Card>
+
+      {/* Retours du 25 novembre 2026 (B1 a B4) : synthese et plan, a accepter. */}
+      <SyntheseDuSujet passage={passage} />
 
       {exercices.map((ex) => (
         <section key={ex.key} aria-label={ex.titre} className="flex flex-col gap-4">

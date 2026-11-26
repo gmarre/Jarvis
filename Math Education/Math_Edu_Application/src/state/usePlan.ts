@@ -1,3 +1,5 @@
+import { avanceeDuPlan, type AvanceeDuPlan } from '@/lib/syntheseSujet'
+import type { PlanRevision } from '@/types/domain'
 import { useMemo } from 'react'
 
 import { domains, getExercisesForSkill, getMindmap, getSkill, getSuperForSkill, requireSkill } from '@/content'
@@ -104,6 +106,8 @@ export interface DailyPlan {
    * Il passe avant tout le reste (decision de Gauthier du 2 novembre 2026).
    */
   controle: PlanControle | null
+  /** Plan de revision accepte apres un sujet (0052, B4), et ou il en est ; null sans plan. */
+  planRevision: (AvanceeDuPlan & { plan: PlanRevision }) | null
 }
 
 const PAS_VIDE: EntreePas = {
@@ -223,6 +227,7 @@ export function useDailyPlan(): DailyPlan {
       cheminActif: null,
       devoirs: [],
       controle: null,
+      planRevision: null,
     }
 
     if (!session) return empty
@@ -273,7 +278,11 @@ export function useDailyPlan(): DailyPlan {
     // Un devoir passe avant tout : on commence par ce qui lui manque.
     const devoirs = devoirsOuverts(session.devoirs ?? [], (id) => isCleared(progress, id))
     const prioriteDevoir = devoirs.length > 0 ? findPrimaryRootGap(progress, devoirs[0].skill_id) : null
-    const priorityId = prioriteDevoir ?? prioriteChemin ?? findPrimaryRootGap(progress, objectifId)
+    // Puis le plan accepte apres un devoir blanc ou un brevet blanc (B4) : il
+    // passe avant le chemin choisi, que l'eleve retrouve une fois le plan fini.
+    const plan = session.planRevision ? { ...avanceeDuPlan(session.planRevision, progress), plan: session.planRevision } : null
+    const prioritePlan = plan?.priorite ?? null
+    const priorityId = prioriteDevoir ?? prioritePlan ?? prioriteChemin ?? findPrimaryRootGap(progress, objectifId)
     const priority = priorityId ? requireSkill(priorityId) : null
     const allRootGaps = findRootGaps(progress, objectifId)
     const priorityExercises = priorityId ? getExercisesForSkill(priorityId) : []
@@ -360,6 +369,7 @@ export function useDailyPlan(): DailyPlan {
       cheminActif,
       devoirs,
       controle,
+      planRevision: plan,
     }
   }, [session])
 }

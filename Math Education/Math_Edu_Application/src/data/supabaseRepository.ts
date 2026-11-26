@@ -64,6 +64,7 @@ import type {
   Mentorat,
   ReponseSeance,
   SeanceDirect,
+  PlanRevision,
 } from '@/types/domain'
 
 // =============================================================================
@@ -330,7 +331,7 @@ async function chargerSession(userId: string): Promise<Session | null> {
   // fois connecte, et toute session rendue doit le trouver installe (le moteur
   // et versProgression le lisent). Il ne se charge qu'une fois par appareil et
   // par publication, voir content/chargement.ts.
-  const [, profil, progression, tentatives, positionnement, reservations, defis, passages, devoirs, objectifs, controles] = await Promise.all([
+  const [, profil, progression, tentatives, positionnement, reservations, defis, passages, devoirs, objectifs, controles, plan] = await Promise.all([
     assurerContenu(() => chargerContenuSupabase(db)).catch((cause: unknown) => {
       throw erreur('Lecture du contenu', cause instanceof Error ? cause : null)
     }),
@@ -368,6 +369,8 @@ async function chargerSession(userId: string): Promise<Session | null> {
       // et « Mes contrôles » du profil (0039).
       .gte('date_controle', jourLocal(new Date(Date.now() - 30 * 86_400_000)))
       .order('date_controle'),
+    // Plan de revision en cours (0052, B4) : absent avant la migration.
+    db.from('plans_revision').select('*').eq('eleve_id', userId).is('termine_le', null).maybeSingle(),
   ])
 
   if (profil.error) throw erreur('Lecture du profil', profil.error)
@@ -415,6 +418,7 @@ async function chargerSession(userId: string): Promise<Session | null> {
     devoirs: devoirs.error ? [] : ((devoirs.data ?? []) as Devoir[]),
     objectifs: objectifs.error ? [] : ((objectifs.data ?? []) as ObjectifPeriode[]),
     controles: controles.error ? [] : ((controles.data ?? []) as ControlePrevu[]),
+    planRevision: plan.error ? null : ((plan.data as PlanRevision | null) ?? null),
   }
 }
 
@@ -755,6 +759,51 @@ export const supabaseRepository: DataRepository = {
       coches,
     })
     return r.passage
+  },
+
+  async accepterPlanRevision(passageId, etapes, notionsParSemaine) {
+    const db = requireSupabase()
+    const { data: id, error } = await db.rpc('accepter_plan_revision', {
+      passage: passageId,
+      competences: etapes,
+      par_semaine: notionsParSemaine,
+    })
+    if (error) {
+      if (['42883', 'PGRST202'].includes(error.code ?? '')) {
+        throw new RepositoryError('Le plan de révision n’est pas encore ouvert sur le serveur.', error, true)
+      }
+      throw erreur('Enregistrement du plan', error)
+    }
+    const { data, error: lecture } = await db.from('plans_revision').select('*').eq('id', id as string).single()
+    if (lecture) throw erreur('Lecture du plan', lecture)
+    return data as PlanRevision
+  },
+
+  async terminerPlanRevision() {
+    const db = requireSupabase()
+    const { error } = await db.rpc('terminer_plan_revision')
+    if (error) throw erreur('Arrêt du plan', error)
+  },
+
+  async getPassagesSujetsEleve(eleveId) {
+    const db = requireSupabase()
+    const { data, error } = await db
+      .from('sujet_attempts')
+      .select('*')
+      .eq('user_id', eleveId)
+      .order('created_at', { ascending: false })
+      .limit(20)
+    if (error) throw erreur('Lecture des sujets passés', error)
+    return (data ?? []) as SujetAttempt[]
+  },
+
+  async getPlanRevisionEleve(eleveId) {
+    const db = requireSupabase()
+    const { data, error } = await db.from('plans_revision').select('*').eq('eleve_id', eleveId).is('termine_le', null).maybeSingle()
+    // Avant 0052 : pas de plan, rien a montrer.
+    if (error && ['42P01', 'PGRST205'].includes(error.code ?? '')) return null
+    if (error) throw erreur('Lecture du plan', error)
+    return (data as PlanRevision | null) ?? null
   },
 
   async rendreSuper(sx, reponses, dureeS) {

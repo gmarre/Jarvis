@@ -10,6 +10,7 @@ import type {
   ChampModifiable,
   ControlePrevu,
   NouveauControle,
+  PlanRevision,
   ResultatTestControle,
   Ressenti,
   ModificationEnAttente,
@@ -143,6 +144,9 @@ export interface SessionValue {
    * le serveur : rejette en cas d'echec, pour que le formulaire l'affiche.
    */
   prevoirControle: (controle: NouveauControle, id?: string) => Promise<ControlePrevu>
+  /** Plan de revision apres un sujet (0052, B3 et B4) : Go le suit ensuite. */
+  accepterPlanRevision: (passageId: string, etapes: string[], notionsParSemaine: number) => Promise<PlanRevision>
+  terminerPlanRevision: () => Promise<void>
   retirerControle: (id: string) => Promise<void>
   /** Garde le resultat du test du controle (0039). */
   enregistrerTestControle: (id: string, resultat: ResultatTestControle) => Promise<ControlePrevu>

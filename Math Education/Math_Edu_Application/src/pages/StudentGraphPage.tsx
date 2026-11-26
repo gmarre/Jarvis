@@ -1,3 +1,4 @@
+import { SujetsEtPlanDeLEleve } from '@/components/annales/PlanDeRevision'
 import { EleveDansLeTemps } from '@/components/prof/EleveDansLeTemps'
 import { useEffect, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
@@ -89,6 +90,8 @@ export default function StudentGraphPage() {
           </Card>
         )}
         <ControlesDeLEleve className="mt-5" eleveId={eleveId} prenom={suivi?.prenom || prenom} />
+        {/* Retours du 25 novembre 2026 (P4) : ses brevets et devoirs blancs, et son plan. */}
+        {progress && <SujetsEtPlanDeLEleve className="mt-5" eleveId={eleveId} prenom={suivi?.prenom || prenom} progress={progress} />}
         {/* R9, P2 : l'eleve dans le temps, avant le bilan du mois (meme condition : progression partagee). */}
         {progress && <EleveDansLeTemps className="mt-5" tentatives={tentatives} prenom={suivi?.prenom || prenom} />}
         {progress && (

@@ -526,3 +526,19 @@ export interface NoteProf {
   texte: string
   modifie_le: string
 }
+
+/**
+ * Plan de revision accepte apres un sujet (devoir blanc, brevet blanc,
+ * annales ; migration 0052, retours du 25 novembre 2026, B3 et B4).
+ */
+export interface PlanRevision {
+  id: string
+  eleve_id: string
+  passage_id: string | null
+  sujet_id: string
+  /** Competences dans l'ordre ou les travailler. */
+  etapes: string[]
+  notions_par_semaine: number
+  accepte_le: string
+  termine_le: string | null
+}

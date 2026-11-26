@@ -1,3 +1,4 @@
+import { SujetsEtPlanDeLEleve } from '@/components/annales/PlanDeRevision'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -215,6 +216,7 @@ function EnfantCard({ enfant, onSupprime }: { enfant: Enfant; onSupprime: () => 
         pour="parent"
       />
       <DevoirsEntrainement className="mb-4" eleveId={enfant.eleve_id} pour="parent" />
+      {progress && <SujetsEtPlanDeLEleve className="mb-4" eleveId={enfant.eleve_id} prenom={enfant.prenom} progress={progress} />}
       <MentoratDeLEnfant className="mb-4" eleveId={enfant.eleve_id} prenom={enfant.prenom} />
       <ControlesDeLEleve className="mb-4" eleveId={enfant.eleve_id} prenom={enfant.prenom} />
       {progress && (

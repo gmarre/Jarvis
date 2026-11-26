@@ -1,3 +1,4 @@
+import { MonPlanDeRevision } from '@/components/annales/PlanDeRevision'
 import { MonParent } from '@/components/compte/MonParent'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -91,6 +92,7 @@ export default function ProfilePage() {
                 </div>
               </div>
               <ConsentementNotice />
+              <MonPlanDeRevision />
               <MesProgres ordinateur />
             </div>
             <aside aria-label="Mes réglages" className="flex min-w-0 max-w-[340px] flex-[1_1_280px] flex-col gap-3 rounded-panel border border-line bg-surface px-[18px] py-4">
@@ -138,7 +140,16 @@ export default function ProfilePage() {
             </button>
           ))}
         </div>
-        <div role="tabpanel">{onglet === 'progres' ? <MesProgres ordinateur={false} /> : <MesReglages />}</div>
+        <div role="tabpanel">
+          {onglet === 'progres' ? (
+            <div className="flex flex-col gap-4">
+              <MonPlanDeRevision />
+              <MesProgres ordinateur={false} />
+            </div>
+          ) : (
+            <MesReglages />
+          )}
+        </div>
       </PageBody>
     </AppShell>
   )

@@ -185,3 +185,24 @@ test('eleve de 3e : un exercice inconnu dans l adresse est ignore', async ({ pag
   await expect(page.getByRole('button', { name: /Comme le jour de l’examen/ })).toBeVisible({ timeout: 30_000 })
   await expect(page.getByRole('button', { name: /Exercice par exercice/ })).toBeVisible()
 })
+
+test('eleve de 3e : apres le sujet, sa synthese et un plan a accepter, retrouve dans Mes progres (retours du 25 novembre, B1 a B4)', async ({ page }) => {
+  test.setTimeout(120_000)
+  await connexionEnTroisieme(page)
+  await page.goto('/annales')
+  await page.getByRole('link', { name: 'Ouvrir' }).first().click()
+  await page.getByRole('button', { name: /Comme le jour de l’examen/ }).click()
+  await page.getByRole('button', { name: 'J’ai fini, je saisis mes résultats' }).click()
+  await page.getByRole('button', { name: 'Rendre ma copie' }).click()
+  await expect(page.getByText('Ta copie est corrigée')).toBeVisible({ timeout: 30_000 })
+
+  // Copie blanche : tout est a reprendre, le plan commence par une notion.
+  await expect(page.getByRole('heading', { name: 'Ta synthèse' })).toBeVisible()
+  await expect(page.getByText(/^Commence par /)).toBeVisible()
+  await expect(page.getByText(/^Semaine 1/)).toBeVisible()
+  await page.getByRole('button', { name: 'D’accord, je le mets dans mon planning' }).click()
+  await expect(page.getByText(/C’est dans ton planning/)).toBeVisible()
+
+  await page.goto('/profil')
+  await expect(page.getByText('Mon plan de révision').first()).toBeVisible({ timeout: 30_000 })
+})

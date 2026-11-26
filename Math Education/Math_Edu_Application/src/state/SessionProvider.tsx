@@ -435,6 +435,17 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return enregistre
   }, [])
 
+  const accepterPlanRevision = useCallback<SessionValue['accepterPlanRevision']>(async (passageId, etapes, parSemaine) => {
+    const plan = await repository.accepterPlanRevision(passageId, etapes, parSemaine)
+    setSession((current) => (current ? { ...current, planRevision: plan } : current))
+    return plan
+  }, [])
+
+  const terminerPlanRevision = useCallback<SessionValue['terminerPlanRevision']>(async () => {
+    await repository.terminerPlanRevision()
+    setSession((current) => (current ? { ...current, planRevision: null } : current))
+  }, [])
+
   const retirerControle = useCallback<SessionValue['retirerControle']>(async (id) => {
     await repository.retirerControle(id)
     setSession((current) => (current ? { ...current, controles: current.controles.filter((c) => c.id !== id) } : current))
@@ -555,6 +566,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       updateProfile,
       modifierProfil,
       prevoirControle,
+      accepterPlanRevision,
+      terminerPlanRevision,
       retirerControle,
       enregistrerTestControle,
       noterControle,
@@ -593,6 +606,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       updateProfile,
       modifierProfil,
       prevoirControle,
+      accepterPlanRevision,
+      terminerPlanRevision,
       retirerControle,
       enregistrerTestControle,
       noterControle,

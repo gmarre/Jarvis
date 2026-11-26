@@ -25,7 +25,7 @@ import { epreuveDe, prochainPassage, resultatSuper, sansFauteDuPassage } from '@
 import { jourLocal } from '@/lib/devoirs'
 import { resumerExercices } from '@/lib/annales'
 import { newId } from '@/lib/id'
-import { getSuperForSkill, skills } from '@/content'
+import { getSkill, getSuperForSkill, skills } from '@/content'
 import { assurerContenu, chargerContenuLocal, versContenuPublic } from '@/content/chargement'
 import { checkAnswer, type Correction } from '@/lib/exercise'
 import {
@@ -73,6 +73,7 @@ import type {
   Mentorat,
   ReponseSeance,
   SeanceDirect,
+  PlanRevision,
 } from '@/types/domain'
 
 const STORAGE_KEY = 'racine.session.v2'
@@ -567,6 +568,49 @@ export const mockRepository: DataRepository = {
     }
     passagesSujetsMock = passagesSujetsMock.map((x) => (x.id === passageId ? maj : x))
     return wait(maj)
+  },
+
+  // Demonstration : la regle de accepter_plan_revision (0052).
+  async accepterPlanRevision(passageId, etapes, notionsParSemaine) {
+    const session = exigerSession()
+    if (session.profile.role !== 'eleve') throw new RepositoryError('Plan de révision réservé aux élèves.', undefined, true)
+    const p = passagesSujetsMock.find((x) => x.id === passageId)
+    if (!p) throw new RepositoryError('Passage introuvable', undefined, true)
+    if (etapes.length < 1 || etapes.length > 6 || etapes.some((id) => !getSkill(id))) {
+      throw new RepositoryError('Plan de révision : compétence inconnue.', undefined, true)
+    }
+    const plan: PlanRevision = {
+      id: newId(),
+      eleve_id: session.profile.id,
+      passage_id: p.id,
+      sujet_id: p.sujet_id,
+      etapes: [...etapes],
+      notions_par_semaine: Math.min(3, Math.max(1, notionsParSemaine)),
+      accepte_le: new Date().toISOString(),
+      termine_le: null,
+    }
+    courante = { ...session, planRevision: plan }
+    persister()
+    notifier()
+    return wait(plan)
+  },
+
+  async terminerPlanRevision() {
+    const session = exigerSession()
+    courante = { ...session, planRevision: null }
+    persister()
+    notifier()
+    await wait(undefined)
+  },
+
+  async getPassagesSujetsEleve(eleveId) {
+    const session = exigerSession()
+    return wait(eleveId === session.profile.id ? passagesSujetsMock : [])
+  },
+
+  async getPlanRevisionEleve(eleveId) {
+    const session = exigerSession()
+    return wait(eleveId === session.profile.id ? (session.planRevision ?? null) : null)
   },
 
   // Demonstration : le calcul de `rendre-super`.
