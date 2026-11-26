@@ -227,6 +227,38 @@ $$;
 revoke execute on function mes_anciens_profs() from public, anon;
 grant execute on function mes_anciens_profs() to authenticated;
 
+-- Proposer un mentorat a un ancien eleve (C1, P3) : le suivi est le support
+-- technique du mentorat (0050) ; il s'ouvre ou se rouvre ici. Il ne donne rien
+-- par lui-meme depuis 0053 : messages, devoirs et progression attendent que le
+-- mentorat soit accepte (le parent avant 15 ans, l'eleve ensuite, 0050).
+create or replace function proposer_mentorat_ancien(eleve uuid, objectifs text[])
+returns uuid
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  le_suivi uuid;
+begin
+  if not est_ancien_eleve_de(auth.uid(), eleve) then
+    raise exception 'Mentorat : seulement pour un eleve qui a deja eu un cours avec toi' using errcode = 'insufficient_privilege';
+  end if;
+  select id into le_suivi from suivis where prof_id = auth.uid() and eleve_id = eleve;
+  if le_suivi is null then
+    insert into suivis (prof_id, eleve_id, etat, accepte_le, demande_par)
+    values (auth.uid(), eleve, 'actif', now(), 'prof')
+    returning id into le_suivi;
+  else
+    update suivis set etat = 'actif', accepte_le = coalesce(accepte_le, now()), termine_le = null
+     where id = le_suivi and etat <> 'actif';
+  end if;
+  return proposer_mentorat(le_suivi, objectifs);
+end;
+$$;
+
+revoke execute on function proposer_mentorat_ancien(uuid, text[]) from public, anon;
+grant execute on function proposer_mentorat_ancien(uuid, text[]) to authenticated;
+
 -- --- 6. Note du cours sur 5 etoiles ------------------------------------------------------
 
 create table if not exists avis_cours (

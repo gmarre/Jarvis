@@ -1,3 +1,4 @@
+import { MesAnciensEleves } from '@/components/relation/AnciensCours'
 import { useEffect, useState } from 'react'
 
 import { repository, RepositoryError } from '@/data'
@@ -166,6 +167,8 @@ export default function MesElevesPage() {
             ))}
           </div>
         )}
+
+        <MesAnciensEleves className="mt-5" />
 
         {anciens.length > 0 && (
           <p className="mt-5 text-[14px] text-ink-faint">

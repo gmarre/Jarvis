@@ -467,6 +467,8 @@ export interface DataRepository {
   getNonLus(): Promise<{ suivi_id: string; non_lus: number }[]>
   getAnciensEleves(): Promise<AncienEleve[]>
   getAnciensProfs(): Promise<AncienProf[]>
+  /** Proposer un mentorat a un ancien eleve (0053) : ouvre ou rouvre le suivi qui le porte. */
+  proposerMentoratAncien(eleveId: string, objectifs: string[]): Promise<string>
   /** Les avis lisibles : les siens pour un eleve, ceux qu'il a recus pour un professeur. */
   getAvisCours(): Promise<AvisCours[]>
   noterCours(creneauId: string, note: number, commentaire: string | null): Promise<void>

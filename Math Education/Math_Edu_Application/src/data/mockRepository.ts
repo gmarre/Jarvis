@@ -1459,6 +1459,11 @@ export const mockRepository: DataRepository = {
     return wait([])
   },
 
+  async proposerMentoratAncien() {
+    exigerSession()
+    throw new RepositoryError('En démonstration, aucun ancien élève : propose un mentorat depuis un suivi.', undefined, true)
+  },
+
   async getAvisCours() {
     const session = exigerSession()
     return wait(avisMock.filter((a) => a.eleve_id === session.profile.id || a.prof_id === session.profile.id))

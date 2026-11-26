@@ -1640,6 +1640,19 @@ export const supabaseRepository: DataRepository = {
     return ((data ?? []) as AncienProf[]).map((x) => ({ ...x, nb_cours: Number(x.nb_cours) }))
   },
 
+  async proposerMentoratAncien(eleveId, objectifs) {
+    const db = requireSupabase()
+    const { data, error } = await db.rpc('proposer_mentorat_ancien', { eleve: eleveId, objectifs })
+    if (error) {
+      if (['42883', 'PGRST202'].includes(error.code ?? '')) {
+        throw new RepositoryError('Le mentorat d’un ancien élève n’est pas encore ouvert sur le serveur.', error, true)
+      }
+      if (/Mentorat : /.test(error.message)) throw new RepositoryError(error.message.replace(/^.*Mentorat : /, ''), error, true)
+      throw erreur('Proposition de mentorat', error)
+    }
+    return data as string
+  },
+
   async getAvisCours() {
     const db = requireSupabase()
     const { data, error } = await db.from('avis_cours').select('*').order('cree_le', { ascending: false })

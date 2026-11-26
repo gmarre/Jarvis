@@ -1,3 +1,4 @@
+import { MesAnciensProfs } from '@/components/relation/AnciensCours'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -159,6 +160,7 @@ export default function MesProfsPage() {
             })}
           </div>
         )}
+        <MesAnciensProfs className="mt-5" />
       </PageBody>
     </AppShell>
   )

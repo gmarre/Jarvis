@@ -81,6 +81,25 @@ set request.jwt.claim.sub = 'b3000000-0000-0000-0000-000000000040';
 select 'TEST 352 mes anciens profs : Ines retrouve Mme Lina' as test,
        ((select nom_court from mes_anciens_profs()) = 'Mme Lina' and (select nb_cours from mes_anciens_profs()) = 1) as ok;
 
+-- --- Proposer un mentorat a une ancienne eleve ---------------------------------------------------
+
+set request.jwt.claim.sub = 'b1000000-0000-0000-0000-000000000040';
+\set ON_ERROR_STOP off
+-- Kim n'a jamais eu de cours avec Mme Lina.
+select proposer_mentorat_ancien('b5000000-0000-0000-0000-000000000040', array['Les fractions']);
+\set ON_ERROR_STOP on
+select proposer_mentorat_ancien('b3000000-0000-0000-0000-000000000040', array['Les intervalles', 'Les inequations']);
+reset role;
+select 'TEST 366 Mme Lina propose un mentorat a Ines (ancienne eleve), pas a Kim' as test,
+       ((select etat from mentorats where prof_id = 'b1000000-0000-0000-0000-000000000040' and eleve_id = 'b3000000-0000-0000-0000-000000000040') = 'propose'
+        and not exists (select 1 from mentorats where eleve_id = 'b5000000-0000-0000-0000-000000000040')
+        and not exists (select 1 from suivis where eleve_id = 'b5000000-0000-0000-0000-000000000040')) as ok;
+set role authenticated;
+set request.jwt.claim.role = 'authenticated';
+set request.jwt.claim.sub = 'b1000000-0000-0000-0000-000000000040';
+select 'TEST 367 mentorat seulement propose : toujours ni message ni progression d Ines' as test,
+       ((select count(*) from skill_progress where user_id = 'b3000000-0000-0000-0000-000000000040') = 0) as ok;
+
 -- --- Creneaux ouverts a tous, aux anciens, aux mentores ----------------------------------------
 
 set request.jwt.claim.sub = 'b1000000-0000-0000-0000-000000000040';

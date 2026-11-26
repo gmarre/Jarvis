@@ -238,7 +238,19 @@ export function CarteMentorat({
 }
 
 /** Cote mentor, sur la fiche d'un eleve suivi : proposer un mentorat avec 1 a 3 objectifs. */
-export function ProposerMentorat({ suiviId, prenom, onPropose }: { suiviId: string; prenom: string; onPropose: () => void }) {
+export function ProposerMentorat({
+  suiviId,
+  eleveId,
+  prenom,
+  onPropose,
+}: {
+  /** Depuis la fiche d'un eleve suivi. */
+  suiviId?: string
+  /** Ou depuis la liste des anciens eleves (0053, C1) : le suivi s'ouvre avec la proposition. */
+  eleveId?: string
+  prenom: string
+  onPropose: () => void
+}) {
   const [ouvert, setOuvert] = useState(false)
   const [objectifs, setObjectifs] = useState(['', '', ''])
   const action = useAction(() => {
@@ -276,7 +288,11 @@ export function ProposerMentorat({ suiviId, prenom, onPropose }: { suiviId: stri
         <Button variant="secondary" onClick={() => setOuvert(false)} disabled={action.enCours}>
           Annuler
         </Button>
-        <Button disabled={action.enCours || remplis.length === 0} onClick={() => void action.agir(() => repository.proposerMentorat(suiviId, remplis))}>
+        <Button disabled={action.enCours || remplis.length === 0} onClick={() =>
+            void action.agir(() =>
+              suiviId ? repository.proposerMentorat(suiviId, remplis) : repository.proposerMentoratAncien(eleveId ?? '', remplis),
+            )
+          }>
           Proposer
         </Button>
       </div>
