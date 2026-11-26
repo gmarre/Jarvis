@@ -72,15 +72,21 @@ test('eleve : mes progres, chiffres cles et semaines ; mes reglages en lignes', 
   for (const titre of ['Mon compte', 'Mon rythme et mes rappels', 'Mes profs', 'Mon parent', 'Visible des professeurs', 'Connexion', 'Abonnement', 'Mes données', 'Ambiance']) {
     await expect(reglages.getByRole('region', { name: titre })).toBeVisible()
   }
+  // Retours du 25 novembre (R1) : chaque reglage s'ouvre dans une fenetre, que Echap ou « Fermer » referme.
   await reglages.getByRole('region', { name: 'Mon rythme et mes rappels' }).getByRole('button', { name: 'Changer' }).click()
-  await expect(page.getByRole('radiogroup', { name: 'Séances visées par semaine' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Mon rythme et mes rappels' }).getByRole('radiogroup', { name: 'Séances visées par semaine' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   await reglages.getByRole('region', { name: 'Abonnement' }).getByRole('button', { name: 'Voir' }).click()
-  await expect(page.getByText('Abonnement, pour mon parent')).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Abonnement' }).getByText('Abonnement, pour mon parent')).toBeVisible()
+  await page.getByRole('button', { name: 'Fermer : Abonnement' }).click()
   await reglages.getByRole('region', { name: 'Mes données' }).getByRole('button', { name: 'Gérer' }).click()
   await expect(page.getByRole('button', { name: 'Exporter mes données' })).toBeVisible()
+  await page.keyboard.press('Escape')
   await reglages.getByRole('region', { name: 'Mon compte' }).getByRole('button', { name: 'Modifier' }).click()
-  await page.getByRole('region', { name: 'Mon compte' }).getByRole('button', { name: 'Modifier' }).click()
+  await page.getByRole('dialog', { name: 'Mon compte' }).getByRole('button', { name: 'Modifier' }).click()
   await expect(page.getByLabel('Prénom')).toHaveValue('Léa')
+  await page.keyboard.press('Escape')
   await expect(page.getByRole('button', { name: 'Se déconnecter' })).toBeVisible()
 })
 

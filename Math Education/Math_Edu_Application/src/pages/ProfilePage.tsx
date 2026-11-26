@@ -1,3 +1,4 @@
+import { Fenetre } from '@/components/ui/Fenetre'
 import { MonPlanDeRevision } from '@/components/annales/PlanDeRevision'
 import { MonParent } from '@/components/compte/MonParent'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
@@ -193,7 +194,8 @@ function Ligne({
       <div className="flex items-center gap-2.5">
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="text-[14px] font-semibold text-ink">{titre}</span>
-          {detail && <span className="text-[14px] leading-[18px] text-ink-subtle">{detail}</span>}
+          {/* Un email long passe a la ligne au lieu de depasser (R2). */}
+          {detail && <span className="text-[14px] leading-[18px] text-ink-subtle [overflow-wrap:anywhere]">{detail}</span>}
         </div>
         {lien && action && (
           <Link to={lien} className={cn(bouton, 'inline-flex items-center')}>
@@ -201,12 +203,19 @@ function Ligne({
           </Link>
         )}
         {onBasculer && action && (
-          <button type="button" aria-expanded={ouvert} onClick={onBasculer} className={bouton}>
-            {ouvert ? 'Fermer' : action}
+          <button type="button" aria-haspopup="dialog" aria-expanded={ouvert} onClick={onBasculer} className={bouton}>
+            {action}
           </button>
         )}
       </div>
-      {(ouvert || (!onBasculer && !lien)) && children}
+      {/* Retours du 25 novembre 2026 (R1) : un reglage a modifier s'ouvre en
+          fenetre ; un reglage sans bouton (interrupteur) reste sur la ligne. */}
+      {!onBasculer && !lien && children}
+      {onBasculer && ouvert && (
+        <Fenetre titre={titre} onFermer={onBasculer} large={titre === 'Mon compte'}>
+          {children}
+        </Fenetre>
+      )}
     </section>
   )
 }
