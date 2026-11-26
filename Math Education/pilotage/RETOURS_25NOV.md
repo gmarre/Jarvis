@@ -21,7 +21,7 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 | R17 paramètres | R1 à R3 | non | R1, R2 faits le 26/11 ; R3 en cours |
 | R18 professeur | P1, P2, P5 | peut-être | |
 | **Visuels** (contenu, en parallèle) | V1 à V5 | non | |
-| **Lycée** (contenu, en parallèle) | L1 à L9 | non | L2 fait ; pilote 2nde : DAG fusionné, lots R1 et R2 relus et fusionnés (102 exercices, `7a8e75c`), R3 et R4 en rédaction |
+| **Lycée** (contenu, en parallèle) | L1 à L9 | non | L2 fait ; pilote 2nde : DAG fusionné, 204 exercices relus et fusionnés (4 lots), cartes en cours |
 
 ---
 
