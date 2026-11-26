@@ -4,7 +4,7 @@
 >
 > Règles : une case cochée = livré **et** vérifié (tests, ou essai de Gauthier noté dans `TESTS_MANUELS.md`). On coche `[x]` en ajoutant la date et le commit en fin de ligne. Une case commencée reste vide, avec « en cours » en fin de ligne. Le texte d'origine est recopié mot pour mot au §16.
 
-**Avancement : 51 / 70** (à recompter à chaque case cochée)
+**Avancement : 53 / 70** (à recompter à chaque case cochée)
 
 ## 0. Ordre de passage (chef de projet, 25/11/2026)
 
@@ -19,7 +19,7 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 | R15 Mon chemin et graphe | H1 à H5, G1 | non | **fait** le 26/11, essai n° 70 ; G2 fait en R12 |
 | R16 synthèse des devoirs blancs | B1 à B5, P4, D6 | 0052 | **fait** le 26/11 (`22e7e4c`), 0052 en base, essai n° 68 |
 | R17 paramètres | R1 à R3 | non | R1, R2 faits le 26/11 ; R3 en cours |
-| R18 professeur | P1, P2, P5 | peut-être | |
+| R18 professeur | P1, P2, P5 | non | **fait** le 26/11 (P2 avec R13) |
 | **Visuels** (contenu, en parallèle) | V1 à V5 | non | |
 | **Lycée** (contenu, en parallèle) | L1 à L9 | non | L2 fait ; **pilote de seconde publié le 26/11** (34 compétences, 204 exercices, 7 cartes, 163 défis, 34 super exercices) ; bilan du pilote ensuite |
 
@@ -117,11 +117,11 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 
 ## 13. Espace professeur
 
-- [ ] **P1** Statistiques enrichies.
+- [x] **P1** Statistiques enrichies. (fait le 26/11, accueil professeur, essai n° 76)
 - [x] **P2** Compte rendu du dernier cours enrichi ; chaque élève a le sien. (fait le 26/11, R13, 0053 en base, essai n° 74)
 - [x] **P3** Distinction nette dans l'écran : élèves mentorés et élèves eus en cours. (fait le 26/11, R13, 0053 en base, essai n° 72)
 - [x] **P4** Accès aux synthèses des brevets blancs et devoirs blancs de ses élèves mentorés. (fait le 26/11, R16 `22e7e4c`, 0052 en base, essai n° 68)
-- [ ] **P5** Plus de convivialité et de chaleur ; voir plus facilement ce qu'on peut faire (pas prioritaire).
+- [x] **P5** Plus de convivialité et de chaleur ; voir plus facilement ce qu'on peut faire (pas prioritaire). (fait le 26/11, accueil professeur, essai n° 76)
 
 ## 14. Lycée : lancer le chantier maintenant, en parallèle
 
