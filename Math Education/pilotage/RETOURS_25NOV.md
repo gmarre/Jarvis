@@ -4,7 +4,7 @@
 >
 > Règles : une case cochée = livré **et** vérifié (tests, ou essai de Gauthier noté dans `TESTS_MANUELS.md`). On coche `[x]` en ajoutant la date et le commit en fin de ligne. Une case commencée reste vide, avec « en cours » en fin de ligne. Le texte d'origine est recopié mot pour mot au §16.
 
-**Avancement : 16 / 70** (à recompter à chaque case cochée)
+**Avancement : 23 / 70** (à recompter à chaque case cochée)
 
 ## 0. Ordre de passage (chef de projet, 25/11/2026)
 
@@ -17,11 +17,11 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 | R13 mentorat et cours ponctuels | E5, C1 à C5, M1 à M7, P3 | 0052 | |
 | R14 messages et notifications | E1 à E4 | peut-être | |
 | R15 Mon chemin et graphe | H1 à H5, G1 | non | attend la capture (H6) ; G2 fait en R12 |
-| R16 synthèse des devoirs blancs | B1 à B5, P4, D6 | 0053 | |
+| R16 synthèse des devoirs blancs | B1 à B5, P4, D6 | 0052 | **fait** le 26/11 (`22e7e4c`), 0052 à coller, essai n° 68 |
 | R17 paramètres | R1 à R3 | non | |
 | R18 professeur | P1, P2, P5 | peut-être | |
 | **Visuels** (contenu, en parallèle) | V1 à V5 | non | |
-| **Lycée** (contenu, en parallèle) | L1 à L9 | non | L2 fait ; pilote 2nde : DAG de 34 compétences, figures et consignes prêts (`2073c7e`), fusion et rédaction ensuite |
+| **Lycée** (contenu, en parallèle) | L1 à L9 | non | L2 fait ; pilote 2nde : DAG fusionné, lots R1 et R2 relus et fusionnés (102 exercices, `7a8e75c`), R3 et R4 en rédaction |
 
 ---
 
@@ -85,11 +85,11 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 
 ## 9. Devoirs blancs, brevet blanc, annales, bac
 
-- [ ] **B1** Après un devoir blanc, un brevet blanc ou des annales (puis le bac), une **fiche synthèse du niveau** ajoutée au profil ou au graphe.
-- [ ] **B2** Des recommandations tirées des réussites et des échecs : « commence par ça, puis ça, puis ça ».
-- [ ] **B3** Un plan pour les prochaines semaines, proposé à l'élève (« Es-tu d'accord ? »).
-- [ ] **B4** Accepté, il entre directement dans les activités et le planning.
-- [ ] **B5** La synthèse est visible par le mentor et par le parent.
+- [x] **B1** Après un devoir blanc, un brevet blanc ou des annales (puis le bac), une **fiche synthèse du niveau** ajoutée au profil ou au graphe. (fait le 26/11, R16 `22e7e4c`, 0052 à coller, essai n° 68)
+- [x] **B2** Des recommandations tirées des réussites et des échecs : « commence par ça, puis ça, puis ça ». (fait le 26/11, R16 `22e7e4c`, 0052 à coller, essai n° 68)
+- [x] **B3** Un plan pour les prochaines semaines, proposé à l'élève (« Es-tu d'accord ? »). (fait le 26/11, R16 `22e7e4c`, 0052 à coller, essai n° 68)
+- [x] **B4** Accepté, il entre directement dans les activités et le planning. (fait le 26/11, R16 `22e7e4c`, 0052 à coller, essai n° 68)
+- [x] **B5** La synthèse est visible par le mentor et par le parent. (fait le 26/11, R16 `22e7e4c`, 0052 à coller, essai n° 68)
 
 ## 10. Connexion et comptes
 
@@ -106,7 +106,7 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 - [x] **D3** Les exercices faits. (fait le 26/11, R12, essai n° 67)
 - [x] **D4** Une synthèse de ce sur quoi il doit progresser. (fait le 26/11, R12, essai n° 67)
 - [x] **D5** Avant le brevet ou le bac : est-il sur la bonne voie ou en retard ? (fait le 26/11, R12, essai n° 67)
-- [ ] **D6** Les synthèses de ses devoirs blancs (§9).
+- [x] **D6** Les synthèses de ses devoirs blancs (§9). (fait le 26/11, R16 `22e7e4c`, 0052 à coller, essai n° 68)
 - [ ] **D7** (Gauthier) Voir enfin le tableau de bord parent en vrai, une fois A3 et A4 faits. (possible dès maintenant : mode démonstration, « Espace parent (Claire) », ou essai n° 67)
 
 ## 12. Paramètres (élève et professeur)
@@ -120,7 +120,7 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 - [ ] **P1** Statistiques enrichies.
 - [ ] **P2** Compte rendu du dernier cours enrichi ; chaque élève a le sien.
 - [ ] **P3** Distinction nette dans l'écran : élèves mentorés et élèves eus en cours.
-- [ ] **P4** Accès aux synthèses des brevets blancs et devoirs blancs de ses élèves mentorés.
+- [x] **P4** Accès aux synthèses des brevets blancs et devoirs blancs de ses élèves mentorés. (fait le 26/11, R16 `22e7e4c`, 0052 à coller, essai n° 68)
 - [ ] **P5** Plus de convivialité et de chaleur ; voir plus facilement ce qu'on peut faire (pas prioritaire).
 
 ## 14. Lycée : lancer le chantier maintenant, en parallèle
