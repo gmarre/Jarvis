@@ -14,7 +14,7 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 |---|---|---|---|
 | **R11 rapides** | A1, A2 (écran), K1, K2, S1, S2 | non | **fait** le 25/11 (essai n° 66) |
 | R12 comptes et parent | A2 (invitation), A3, A4, A5, D1 à D7, G2 | 0051 | **fait** le 26/11 (`7f43cfb`), 0051 en base, essai n° 67 ; D6 avec R16 |
-| R13 mentorat et cours ponctuels | E5, C1 à C5, M1 à M7, P3 | 0053 | base et premiers écrans faits le 26/11 (`fb90352`) ; **R13 fait** ; 0053 à coller |
+| R13 mentorat et cours ponctuels | E5, C1 à C5, M1 à M7, P3 | 0053 | base et premiers écrans faits le 26/11 (`fb90352`) ; **R13 fait**, 0053 en base le 26/11 |
 | R14 messages et notifications | E1 à E4 | 0053 | E1 à E3 faits le 26/11 ; reste E4, notifications poussées (Firebase) |
 | R15 Mon chemin et graphe | H1 à H5, G1 | non | **fait** le 26/11, essai n° 70 ; G2 fait en R12 |
 | R16 synthèse des devoirs blancs | B1 à B5, P4, D6 | 0052 | **fait** le 26/11 (`22e7e4c`), 0052 en base, essai n° 68 |
@@ -27,29 +27,29 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 
 ## 1. Élève : messages et notifications
 
-- [x] **E1** Accueil : les messages du professeur mentor ressortent beaucoup plus (carte en tête, couleur forte, icône message). (fait le 26/11, R13 et R14 `fb90352`, 0053 à coller, essai n° 71)
-- [x] **E2** Une icône « Messages » dans l'application, avec une belle pastille de notification (nombre de non lus). (fait le 26/11, R13 et R14 `fb90352`, 0053 à coller, essai n° 71)
-- [x] **E3** Notifications Racine beaucoup plus visuelles et marquantes dans l'application (bannière, animation, son ou vibration au choix). (fait le 26/11, R14, 0053 à coller, essai n° 75)
+- [x] **E1** Accueil : les messages du professeur mentor ressortent beaucoup plus (carte en tête, couleur forte, icône message). (fait le 26/11, R13 et R14 `fb90352`, 0053 en base, essai n° 71)
+- [x] **E2** Une icône « Messages » dans l'application, avec une belle pastille de notification (nombre de non lus). (fait le 26/11, R13 et R14 `fb90352`, 0053 en base, essai n° 71)
+- [x] **E3** Notifications Racine beaucoup plus visuelles et marquantes dans l'application (bannière, animation, son ou vibration au choix). (fait le 26/11, R14, 0053 en base, essai n° 75)
 - [ ] **E4** Notifications sur le téléphone (Android) pour un message du mentor, un devoir, un rappel.
-- [x] **E5** Messages seulement entre un mentor et son mentoré, dans les deux sens (l'élève peut poser une question). (fait le 26/11, R13 et R14 `fb90352`, 0053 à coller, essai n° 71)
+- [x] **E5** Messages seulement entre un mentor et son mentoré, dans les deux sens (l'élève peut poser une question). (fait le 26/11, R13 et R14 `fb90352`, 0053 en base, essai n° 71)
 
 ## 2. Mentorat : un vrai espace partagé
 
-- [x] **M1** À l'acceptation du mentorat, une **fiche synthèse** qui dit ce qu'on va faire les prochaines semaines : premier contact avec le professeur, parcours du graphe, détail des objectifs, points hebdomadaires réguliers, moyens de communication, bilans à 3, 6 et 9 semaines. (fait le 26/11, R13, 0053 à coller, essai n° 73)
-- [x] **M2** Phrase portée par la fiche : « Ce n'est pas de la chance, c'est de l'organisation et du travail. » (fait le 26/11, R13, 0053 à coller, essai n° 73)
-- [x] **M3** Espace partagé professeur et élève : objectifs, jalons, ce qu'on doit travailler, exercices donnés, où on en est. (fait le 26/11, R13, 0053 à coller, essai n° 73)
-- [x] **M4** Le mentor peut envoyer des messages, des devoirs, des objectifs ; l'élève peut poser des questions. (fait le 26/11, R13, 0053 à coller, essai n° 73)
-- [x] **M5** Suivi statistique du mentoré (progression du graphe, exercices, régularité, objectifs atteints). (fait le 26/11, R13, 0053 à coller, essai n° 73)
-- [x] **M6** Tableau de bord du professeur : fiche synthèse de chaque élève mentoré, pour voir d'un coup d'œil où il en est et comment ça se passe. (fait le 26/11, R13, 0053 à coller, essai n° 73)
-- [x] **M7** Bilans 3, 6, 9 semaines datés, visibles par l'élève, le mentor (et le parent). (fait le 26/11, R13, 0053 à coller, essai n° 73)
+- [x] **M1** À l'acceptation du mentorat, une **fiche synthèse** qui dit ce qu'on va faire les prochaines semaines : premier contact avec le professeur, parcours du graphe, détail des objectifs, points hebdomadaires réguliers, moyens de communication, bilans à 3, 6 et 9 semaines. (fait le 26/11, R13, 0053 en base, essai n° 73)
+- [x] **M2** Phrase portée par la fiche : « Ce n'est pas de la chance, c'est de l'organisation et du travail. » (fait le 26/11, R13, 0053 en base, essai n° 73)
+- [x] **M3** Espace partagé professeur et élève : objectifs, jalons, ce qu'on doit travailler, exercices donnés, où on en est. (fait le 26/11, R13, 0053 en base, essai n° 73)
+- [x] **M4** Le mentor peut envoyer des messages, des devoirs, des objectifs ; l'élève peut poser des questions. (fait le 26/11, R13, 0053 en base, essai n° 73)
+- [x] **M5** Suivi statistique du mentoré (progression du graphe, exercices, régularité, objectifs atteints). (fait le 26/11, R13, 0053 en base, essai n° 73)
+- [x] **M6** Tableau de bord du professeur : fiche synthèse de chaque élève mentoré, pour voir d'un coup d'œil où il en est et comment ça se passe. (fait le 26/11, R13, 0053 en base, essai n° 73)
+- [x] **M7** Bilans 3, 6, 9 semaines datés, visibles par l'élève, le mentor (et le parent). (fait le 26/11, R13, 0053 en base, essai n° 73)
 
 ## 3. Cours ponctuels, hors mentorat
 
-- [x] **C1** Chercher les professeurs qu'on a eus en cours (élève) et les élèves qu'on a eus en cours (professeur), et voir qui est mentor ou mentoré. (fait le 26/11, R13, 0053 à coller, essai n° 72)
-- [x] **C2** Hors mentorat : **aucun** message, devoir, objectif ni fiche personnelle. Le cours reste un « one-shot ». (fait le 26/11, R13 et R14 `fb90352`, 0053 à coller, essai n° 71)
-- [x] **C3** Après chaque cours, un compte rendu donné par le professeur à **chaque** élève. (fait le 26/11, R13, 0053 à coller, essai n° 74)
-- [x] **C4** Juste après le cours, l'élève note le professeur sur 5 étoiles, en un geste, avec un commentaire facultatif. (fait le 26/11, R13 et R14 `fb90352`, 0053 à coller, essai n° 71)
-- [x] **C5** Le professeur ouvre ses créneaux au choix : à ses mentorés, à ses anciens élèves, ou à tous. (fait le 26/11, R13 et R14 `fb90352`, 0053 à coller, essai n° 71)
+- [x] **C1** Chercher les professeurs qu'on a eus en cours (élève) et les élèves qu'on a eus en cours (professeur), et voir qui est mentor ou mentoré. (fait le 26/11, R13, 0053 en base, essai n° 72)
+- [x] **C2** Hors mentorat : **aucun** message, devoir, objectif ni fiche personnelle. Le cours reste un « one-shot ». (fait le 26/11, R13 et R14 `fb90352`, 0053 en base, essai n° 71)
+- [x] **C3** Après chaque cours, un compte rendu donné par le professeur à **chaque** élève. (fait le 26/11, R13, 0053 en base, essai n° 74)
+- [x] **C4** Juste après le cours, l'élève note le professeur sur 5 étoiles, en un geste, avec un commentaire facultatif. (fait le 26/11, R13 et R14 `fb90352`, 0053 en base, essai n° 71)
+- [x] **C5** Le professeur ouvre ses créneaux au choix : à ses mentorés, à ses anciens élèves, ou à tous. (fait le 26/11, R13 et R14 `fb90352`, 0053 en base, essai n° 71)
 
 ## 4. « Ma séance d'aujourd'hui » (problème bêta)
 
@@ -118,8 +118,8 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 ## 13. Espace professeur
 
 - [ ] **P1** Statistiques enrichies.
-- [x] **P2** Compte rendu du dernier cours enrichi ; chaque élève a le sien. (fait le 26/11, R13, 0053 à coller, essai n° 74)
-- [x] **P3** Distinction nette dans l'écran : élèves mentorés et élèves eus en cours. (fait le 26/11, R13, 0053 à coller, essai n° 72)
+- [x] **P2** Compte rendu du dernier cours enrichi ; chaque élève a le sien. (fait le 26/11, R13, 0053 en base, essai n° 74)
+- [x] **P3** Distinction nette dans l'écran : élèves mentorés et élèves eus en cours. (fait le 26/11, R13, 0053 en base, essai n° 72)
 - [x] **P4** Accès aux synthèses des brevets blancs et devoirs blancs de ses élèves mentorés. (fait le 26/11, R16 `22e7e4c`, 0052 en base, essai n° 68)
 - [ ] **P5** Plus de convivialité et de chaleur ; voir plus facilement ce qu'on peut faire (pas prioritaire).
 
