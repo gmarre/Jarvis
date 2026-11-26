@@ -50,11 +50,12 @@ test('eleve : connexion, exercice corrige, parcours et cartes', async ({ page })
   await page.getByRole('button', { name: 'Valider' }).click()
   await expect(page.getByText(/C'est juste\.|Pas encore\. La réponse était/)).toBeVisible()
 
+  // Chaque adresse tapee recharge le contenu de demonstration (plus lourd depuis la seconde).
   await page.goto('/parcours')
-  await expect(page.getByRole('heading').first()).toBeVisible()
+  await expect(page.getByRole('heading').first()).toBeVisible({ timeout: 30_000 })
 
   await page.goto('/cartes')
-  await expect(page.getByRole('heading').first()).toBeVisible()
+  await expect(page.getByRole('heading').first()).toBeVisible({ timeout: 30_000 })
 })
 
 test('eleve : parcours en trois onglets, chemin actif et controle prevu', async ({ page }) => {

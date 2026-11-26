@@ -1,4 +1,5 @@
 import { BoutonMessages } from '@/components/layout/BoutonMessages'
+import { BanniereMessage } from '@/components/layout/BanniereMessage'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import type { ComponentType, ReactNode, SVGProps } from 'react'
 
@@ -228,6 +229,8 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
         )}
 
         <main className={cn('flex-1 md:pb-0', !pleinEcranMobile && 'pb-[86px] md:pb-0')}>{children}</main>
+        {/* Une seule banniere d'arrivee de message (E3), quel que soit l'ecran. */}
+        {aDesMessages && <BanniereMessage />}
 
         {/* Barre du bas, mobile uniquement */}
         <nav
