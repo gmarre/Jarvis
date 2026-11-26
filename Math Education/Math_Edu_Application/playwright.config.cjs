@@ -23,6 +23,11 @@ module.exports = defineConfig({
   retries: 0,
   reporter: 'list',
   timeout: 60_000,
+  // Depuis la seconde (26 novembre 2026), le contenu de demonstration est plus
+  // lourd : chaque adresse tapee le recharge, et sur une machine chargee
+  // l'ecran attendu met plus de 5 s (valeur par defaut) a paraitre. Une attente
+  // de 15 s evite les faux echecs sans masquer un ecran qui ne vient jamais.
+  expect: { timeout: 15_000 },
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',

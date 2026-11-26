@@ -11,6 +11,7 @@ import { lacunesCommunes, type Suggestion } from '@/lib/suggestions'
 import type { ProgressMap } from '@/lib/dag'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { AujourdhuiProf } from '@/components/prof/AujourdhuiProf'
+import { AccueilProf } from '@/components/prof/AccueilProf'
 import { MonActivite } from '@/components/prof/MonActivite'
 import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonLink } from '@/components/ui/Button'
@@ -63,6 +64,8 @@ export default function TeacherAgendaPage() {
   return (
     <AppShell>
       <PageBody className="max-w-[900px]">
+        {/* Retours du 25 novembre 2026 (P1, P5) : un accueil chaleureux, chiffres et actions d'abord. */}
+        {profId && <AccueilProf profId={profId} prenom={session?.profile.prenom ?? ''} creneaux={catalog.slots} />}
         <PageHeader title="Mon agenda" subtitle="Tes cours à venir, avec les inscrits et le lien de la visio." />
 
         {!verifie && (
