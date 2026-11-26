@@ -1,0 +1,176 @@
+[
+  {
+    "id": "EX-F080-D-01",
+    "skill_id": "F080",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Résous l'équation $4x^{2} = 32x$ : passe tout dans un membre, puis factorise.",
+    "image": null,
+    "answer": {
+      "value": "0 ; 8",
+      "forme": "solutions"
+    },
+    "solution_steps": [
+      "Tout dans un membre : $4x^{2} - 32x = 0$.",
+      "Facteur commun $4x$ : $4x(x - 8) = 0$.",
+      "Un produit est nul si et seulement si l'un de ses facteurs est nul : $4x = 0$ ou $x - 8 = 0$, soit $x = 0$ ou $x = 8$.",
+      "Diviser par $x$ dès le début aurait fait perdre la solution 0."
+    ],
+    "hint": "Quel facteur commun vois-tu dans $4x^{2} - 32x$ ?",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Équation de la forme A(𝑥)B(𝑥) = 0 (équation produit nul). »"
+  },
+  {
+    "id": "EX-F080-D-02",
+    "skill_id": "F080",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quelles sont les solutions de l'équation $(x + 1)(2x - 5) = 3(x + 1)$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$4$ seulement",
+        "misconception": "L'élève divise les deux membres par $x + 1$ : $2x - 5 = 3$. Il perd la solution $-1$, pour laquelle $x + 1$ est nul."
+      },
+      {
+        "key": "b",
+        "text": "$-1$ et $4$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$-1$ et $2{,}5$",
+        "misconception": "L'élève applique la règle du produit nul au membre de gauche seul, alors que le membre de droite ne vaut pas 0."
+      },
+      {
+        "key": "d",
+        "text": "$1$ et $-4$",
+        "misconception": "L'élève trouve le bon produit $(x + 1)(2x - 8)$ mais se trompe de signe sur chaque solution : $x + 1 = 0$ donne $x = -1$, et $2x - 8 = 0$ donne $x = 4$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Tout dans un membre : $(x + 1)(2x - 5) - 3(x + 1) = 0$.",
+      "Facteur commun $x + 1$ : $(x + 1)[(2x - 5) - 3] = (x + 1)(2x - 8) = 0$.",
+      "$x + 1 = 0$ ou $2x - 8 = 0$ : $x = -1$ ou $x = 4$. La bonne réponse est b."
+    ],
+    "hint": "Passe tout dans le membre de gauche et cherche un facteur commun.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Équation de la forme A(𝑥)B(𝑥) = 0 (équation produit nul). »"
+  },
+  {
+    "id": "EX-F080-E-01",
+    "skill_id": "F080",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "L'équation $(x + 4)^{2} = 9$ a deux solutions. Quelle est la plus petite ?",
+    "image": null,
+    "answer": {
+      "value": -7,
+      "accepted": [
+        "x = -7"
+      ]
+    },
+    "solution_steps": [
+      "Tout dans un membre : $(x + 4)^{2} - 9 = 0$, et $9 = 3^{2}$.",
+      "Identité $u^{2} - v^{2} = (u - v)(u + v)$ : $(x + 4 - 3)(x + 4 + 3) = (x + 1)(x + 7) = 0$.",
+      "$x = -1$ ou $x = -7$ : la plus petite solution est $-7$.",
+      "Écrire seulement $x + 4 = 3$ ferait perdre la solution $-7$."
+    ],
+    "hint": "Écris 9 comme un carré, puis factorise $(x + 4)^{2} - 9$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Équation de la forme A(𝑥)B(𝑥) = 0 (équation produit nul). »"
+  },
+  {
+    "id": "EX-F080-E-02",
+    "skill_id": "F080",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Résous l'équation $(3x - 2)(x + 5) - (3x - 2)(2x - 1) = 0$.",
+    "image": null,
+    "answer": {
+      "value": "2/3 ; 6",
+      "forme": "solutions"
+    },
+    "solution_steps": [
+      "Facteur commun $3x - 2$ : $(3x - 2)[(x + 5) - (2x - 1)] = 0$.",
+      "$(x + 5) - (2x - 1) = x + 5 - 2x + 1 = -x + 6$ : le signe moins change aussi le signe de $-1$.",
+      "$3x - 2 = 0$ ou $-x + 6 = 0$ : $x = \\frac{2}{3}$ ou $x = 6$."
+    ],
+    "hint": "Mets $3x - 2$ en facteur, puis réduis le crochet avec soin.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Équation de la forme A(𝑥)B(𝑥) = 0 (équation produit nul). »"
+  },
+  {
+    "id": "EX-F080-M-01",
+    "skill_id": "F080",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Pour quelles valeurs de $x$ a-t-on $(x - 7)^{2} = (2x + 1)^{2}$ ?",
+    "image": null,
+    "answer": {
+      "value": "-8 ; 2",
+      "forme": "solutions"
+    },
+    "solution_steps": [
+      "Tout dans un membre : $(x - 7)^{2} - (2x + 1)^{2} = 0$.",
+      "Identité $u^{2} - v^{2} = (u - v)(u + v)$ : $[(x - 7) - (2x + 1)][(x - 7) + (2x + 1)] = (-x - 8)(3x - 6) = 0$.",
+      "$-x - 8 = 0$ ou $3x - 6 = 0$ : $x = -8$ ou $x = 2$.",
+      "Écrire seulement $x - 7 = 2x + 1$ ne donne que $-8$ : on perd la solution 2, pour laquelle $x - 7 = -(2x + 1)$."
+    ],
+    "hint": "Deux carrés égaux : passe tout dans un membre et reconnais une identité.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Capacités attendues : « Choisir la forme la plus adaptée (factorisée, développée réduite) d’une expression en vue de la résolution d’un problème. »"
+  },
+  {
+    "id": "EX-F080-M-02",
+    "skill_id": "F080",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Nina résout $x(x - 4) = 7x$ : « Je divise les deux membres par $x$ : $x - 4 = 7$, donc $x = 11$. » Quel raisonnement est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Nina a raison : 11 est la seule solution de l'équation.",
+        "misconception": "L'élève croit qu'on peut diviser par $x$ ; or 0 est solution : $0 \\times (0 - 4) = 0 = 7 \\times 0$."
+      },
+      {
+        "key": "b",
+        "text": "On ne peut pas diviser par $x$, car $x - 4$ pourrait être nul : les solutions sont 4 et 11.",
+        "misconception": "L'élève se trompe de facteur : diviser par $x$ suppose $x$ non nul. Et 4 n'est pas solution : $4 \\times 0 = 0$ alors que $7 \\times 4 = 28$."
+      },
+      {
+        "key": "c",
+        "text": "Diviser par $x$ suppose $x$ non nul : on perd la solution 0, les solutions sont 0 et 11.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Le produit $x(x - 4)$ est nul pour 0 et pour 4 : ce sont les solutions.",
+        "misconception": "L'élève applique la règle du produit nul au membre de gauche seul, alors que le membre de droite vaut $7x$, pas 0."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Diviser les deux membres par $x$ n'est permis que si $x$ n'est pas nul : Nina oublie le cas $x = 0$.",
+      "On passe tout dans un membre : $x(x - 4) - 7x = 0$, soit $x(x - 4 - 7) = x(x - 11) = 0$.",
+      "$x = 0$ ou $x = 11$ : 0 est bien solution, les deux membres valent alors 0. La bonne réponse est c."
+    ],
+    "hint": "Passe tout dans un membre et factorise, sans rien diviser.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Équation de la forme A(𝑥)B(𝑥) = 0 (équation produit nul). »",
+    "methode": "exemple_resolu"
+  }
+]

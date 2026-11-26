@@ -1,0 +1,171 @@
+[
+  {
+    "id": "EX-F078-D-01",
+    "skill_id": "F078",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Calcule $\\frac{5}{8} + \\frac{1}{12}$. Donne le résultat sous forme irréductible.",
+    "image": null,
+    "answer": {
+      "value": "17/24"
+    },
+    "solution_steps": [
+      "Un multiple commun de 8 et de 12 : 24 ($8 \\times 3$ et $12 \\times 2$).",
+      "$\\frac{5}{8} = \\frac{15}{24}$ et $\\frac{1}{12} = \\frac{2}{24}$, donc la somme vaut $\\frac{17}{24}$.",
+      "Les seuls diviseurs de 17 sont 1 et 17, et 17 ne divise pas 24 : $\\frac{17}{24}$ est irréductible."
+    ],
+    "hint": "Cherche un dénominateur commun plus petit que $8 \\times 12$.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Capacités attendues : « Présenter les fractions sous forme irréductible. »"
+  },
+  {
+    "id": "EX-F078-D-02",
+    "skill_id": "F078",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Pour $x$ non nul, à quoi est égal $\\frac{2}{x} + \\frac{3}{5}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{5}{x + 5}$",
+        "misconception": "L'élève additionne les numérateurs entre eux et les dénominateurs entre eux ; on additionne deux fractions après les avoir mises au même dénominateur."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{3x + 2}{5x}$",
+        "misconception": "L'élève prend le bon dénominateur $5x$, mais oublie de multiplier le numérateur 2 par 5 : $\\frac{2}{x} = \\frac{10}{5x}$."
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{3x + 10}{5x}$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$\\frac{13}{5x}$",
+        "misconception": "L'élève écrit $\\frac{3}{5} = \\frac{3}{5x}$ sans multiplier le numérateur par $x$ : il trouve $10 + 3 = 13$."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Dénominateur commun $5x$ : $\\frac{2}{x} = \\frac{2 \\times 5}{x \\times 5} = \\frac{10}{5x}$ et $\\frac{3}{5} = \\frac{3 \\times x}{5 \\times x} = \\frac{3x}{5x}$.",
+      "$\\frac{10}{5x} + \\frac{3x}{5x} = \\frac{3x + 10}{5x}$ : la bonne réponse est c.",
+      "Contrôle pour $x = 2$ : $1 + \\frac{3}{5} = \\frac{8}{5}$, et $\\frac{6 + 10}{10} = \\frac{8}{5}$."
+    ],
+    "hint": "Mets les deux fractions au même dénominateur avant d'additionner.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Exemples simples de calcul sur des expressions algébriques, en particulier sur des expressions fractionnaires. »"
+  },
+  {
+    "id": "EX-F078-E-01",
+    "skill_id": "F078",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Pour $x$ différent de 4, on écrit $\\frac{x}{x - 4} - 2$ sous la forme $\\frac{ax + b}{x - 4}$. Que vaut $b$ ?",
+    "image": null,
+    "answer": {
+      "value": 8,
+      "accepted": [
+        "b = 8"
+      ]
+    },
+    "solution_steps": [
+      "$2 = \\frac{2(x - 4)}{x - 4} = \\frac{2x - 8}{x - 4}$.",
+      "$\\frac{x}{x - 4} - \\frac{2x - 8}{x - 4} = \\frac{x - (2x - 8)}{x - 4} = \\frac{x - 2x + 8}{x - 4}$.",
+      "On obtient $\\frac{-x + 8}{x - 4}$ : $a = -1$ et $b = 8$. Le signe moins porte sur tout le numérateur $2x - 8$."
+    ],
+    "hint": "Écris 2 comme une fraction de dénominateur $x - 4$, puis attention au signe moins.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Exemples simples de calcul sur des expressions algébriques, en particulier sur des expressions fractionnaires. »"
+  },
+  {
+    "id": "EX-F078-E-02",
+    "skill_id": "F078",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Quelles sont les valeurs interdites de l'expression $\\frac{x + 6}{x - 3} - \\frac{4}{2x - 13}$ ?",
+    "image": null,
+    "answer": {
+      "value": "3 ; 6,5",
+      "forme": "solutions"
+    },
+    "solution_steps": [
+      "Une valeur est interdite quand un dénominateur est nul.",
+      "$x - 3 = 0$ donne $x = 3$ ; $2x - 13 = 0$ donne $2x = 13$, soit $x = 6{,}5$.",
+      "Les valeurs interdites sont 3 et $6{,}5$. En $-6$, c'est un numérateur qui s'annule : l'expression existe, ce n'est pas une valeur interdite."
+    ],
+    "hint": "Regarde chaque dénominateur, et seulement les dénominateurs.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Exemples simples de calcul sur des expressions algébriques, en particulier sur des expressions fractionnaires. »"
+  },
+  {
+    "id": "EX-F078-M-01",
+    "skill_id": "F078",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Quelle égalité est juste pour toutes les valeurs de $x$ où ses deux membres sont définis ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{x + 7}{x + 9} = \\frac{7}{9}$",
+        "misconception": "L'élève simplifie par le terme $x$ ; on ne simplifie un quotient que par un facteur commun. Pour $x = 1$, le membre de gauche vaut $\\frac{8}{10} = \\frac{4}{5}$."
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{x^{2} + 5x}{2x + 10} = \\frac{x}{2}$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$\\frac{3x + 5}{3} = x + 5$",
+        "misconception": "L'élève ne divise que le terme $3x$ par 3 ; il faut diviser les deux termes : $x + \\frac{5}{3}$."
+      },
+      {
+        "key": "d",
+        "text": "$\\frac{x^{2} + 5x}{x + 8} = \\frac{x + 5}{8}$",
+        "misconception": "L'élève factorise bien le numérateur, $x(x + 5)$, puis barre le $x$ de $x + 8$ comme si c'était un facteur ; or $x + 8$ est une somme. Pour $x = 2$, le membre de gauche vaut $\\frac{14}{10}$, pas $\\frac{7}{8}$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$x^{2} + 5x = x(x + 5)$ et $2x + 10 = 2(x + 5)$ : le facteur $x + 5$ est commun.",
+      "Pour $x$ différent de $-5$, on simplifie par ce facteur : $\\frac{x(x + 5)}{2(x + 5)} = \\frac{x}{2}$. La bonne réponse est b.",
+      "Les autres simplifient par un terme. Contrôle pour $x = 2$ : a donne $\\frac{9}{11}$ et non $\\frac{7}{9}$ ; c donne $\\frac{11}{3}$ et non 7 ; d donne $\\frac{14}{10}$ et non $\\frac{7}{8}$."
+    ],
+    "hint": "Teste chaque égalité pour une valeur simple de $x$.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Exemples simples de calcul sur des expressions algébriques, en particulier sur des expressions fractionnaires. »",
+    "methode": "autocontrole"
+  },
+  {
+    "id": "EX-F078-M-02",
+    "skill_id": "F078",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Écris $\\dfrac{1}{\\frac{1}{4} + \\frac{1}{6}}$ sous la forme d'une fraction irréductible.",
+    "image": null,
+    "answer": {
+      "value": "12/5"
+    },
+    "solution_steps": [
+      "On calcule d'abord le dénominateur : $\\frac{1}{4} + \\frac{1}{6} = \\frac{3}{12} + \\frac{2}{12} = \\frac{5}{12}$.",
+      "Puis $\\dfrac{1}{\\frac{5}{12}} = \\frac{12}{5}$ : diviser 1 par une fraction, c'est multiplier 1 par son inverse.",
+      "Le résultat n'est pas $4 + 6$ : l'inverse d'une somme n'est pas la somme des inverses. $\\frac{12}{5}$ est irréductible."
+    ],
+    "hint": "Calcule d'abord la somme du bas.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Capacités attendues : « Effectuer des calculs numériques ou littéraux mettant en jeu des puissances, des racines carrées, des écritures fractionnaires. »"
+  }
+]

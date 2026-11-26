@@ -1,0 +1,171 @@
+[
+  {
+    "id": "EX-A048-D-01",
+    "skill_id": "A048",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Complète : $34n + 51 = 17(2n + \\ldots)$, ce qui prouve que $34n + 51$ est un multiple de 17 pour tout entier $n$.\n\nQuel est le nombre manquant ?",
+    "image": null,
+    "answer": {
+      "value": 3
+    },
+    "solution_steps": [
+      "$34 = 17 \\times 2$ et $51 = 17 \\times 3$ : on peut mettre 17 en facteur.",
+      "$34n + 51 = 17 \\times 2n + 17 \\times 3 = 17(2n + 3)$.",
+      "Pour tout entier $n$, $2n + 3$ est un entier : $34n + 51$ est un multiple de 17. Le nombre manquant est 3."
+    ],
+    "hint": "Développe $17(2n + \\ldots)$ et compare avec $34n + 51$.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Démonstrations : « Pour une valeur numérique de a, la somme de deux multiples de a est multiple de a. »"
+  },
+  {
+    "id": "EX-A048-D-02",
+    "skill_id": "A048",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Mia écrit : $12n + 28 = 4(3n + 7)$, et $3n + 7$ est un entier.\n\nVrai ou faux : cela prouve que $12n + 28$ est un multiple de 4 pour tout entier $n$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On contrôle la factorisation de Mia en développant : $4(3n + 7) = 12n + 28$. Elle est juste.",
+      "Pour tout entier $n$, $3n$ est un entier, donc $3n + 7$ aussi.",
+      "$12n + 28$ s'écrit $4 \\times$ (un entier), pour tout entier $n$ : c'est un multiple de 4. Vrai."
+    ],
+    "hint": "Développe l'écriture de Mia pour la contrôler.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Démonstrations : « Pour une valeur numérique de a, la somme de deux multiples de a est multiple de a. »",
+    "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-A048-E-01",
+    "skill_id": "A048",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Théo calcule $9n + 6$ pour $n = 0$ et pour $n = 2$ : il trouve 6 et 24, deux multiples de 6. Il conclut que $9n + 6$ est un multiple de 6 pour tout entier $n$.\n\nThéo a-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Deux exemples ne prouvent rien pour tous les entiers : il faut une preuve, ou bien un contre-exemple pour réfuter.",
+      "Pour $n = 1$ : $9 \\times 1 + 6 = 15$, et 15 n'est pas un multiple de 6 ($15 = 6 \\times 2 + 3$).",
+      "Ce contre-exemple suffit : l'affirmation est fausse, Théo a tort. On sait seulement que $9n + 6 = 3(3n + 2)$ est un multiple de 3."
+    ],
+    "hint": "Essaie d'autres valeurs de $n$ que celles de Théo.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Vocabulaire ensembliste et logique : « mobiliser un contre-exemple pour montrer qu'une proposition est fausse ; »",
+    "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-A048-E-02",
+    "skill_id": "A048",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quelle égalité prouve que $30n + 66$ est un multiple de 6 pour tout entier $n$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$30n + 66 = 6(30n + 66)$",
+        "misconception": "L'élève met 6 en facteur sans diviser les deux termes par 6 : en développant, $6(30n + 66) = 180n + 396$."
+      },
+      {
+        "key": "b",
+        "text": "$30n + 66 = 6n(5 + 11)$",
+        "misconception": "L'élève met aussi $n$ en facteur dans 66, qui ne contient pas $n$ : $6n(5 + 11) = 96n$."
+      },
+      {
+        "key": "c",
+        "text": "$30n + 66 = 6(24n + 60)$",
+        "misconception": "L'élève retranche 6 aux deux nombres au lieu de les diviser par 6 : $6(24n + 60) = 144n + 360$."
+      },
+      {
+        "key": "d",
+        "text": "$30n + 66 = 6(5n + 11)$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On cherche à écrire $30n + 66 = 6 \\times (\\ldots)$, avec un entier entre les parenthèses.",
+      "$30 = 6 \\times 5$ et $66 = 6 \\times 11$, donc $30n + 66 = 6(5n + 11)$. Contrôle : $6(5n + 11) = 30n + 66$.",
+      "Pour tout entier $n$, $5n + 11$ est un entier : $30n + 66$ est un multiple de 6. Les trois autres égalités sont fausses : développe-les."
+    ],
+    "hint": "Développe chaque écriture et compare-la à $30n + 66$.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Démonstrations : « Pour une valeur numérique de a, la somme de deux multiples de a est multiple de a. »"
+  },
+  {
+    "id": "EX-A048-M-01",
+    "skill_id": "A048",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "On veut démontrer : si $m$ et $p$ sont deux multiples de 11, alors $m - p$ est un multiple de 11.\n\nRemets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Donc $m - p$ est un multiple de 11.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Il existe deux entiers $k$ et $q$ tels que $m = 11k$ et $p = 11q$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Le facteur $k - q$ de ce produit est un entier, comme différence de deux entiers.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "On soustrait : $m - p = 11k - 11q = 11(k - q)$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "b,d,c,a"
+    },
+    "solution_steps": [
+      "On traduit l'hypothèse avec deux lettres différentes : $m = 11k$ et $p = 11q$ (étape b). Avec la même lettre, on supposerait $m = p$.",
+      "On soustrait et on met 11 en facteur : $m - p = 11(k - q)$ (étape d).",
+      "On vérifie que le facteur $k - q$ est un entier (étape c), puis on conclut (étape a). L'ordre est b, d, c, a. La même méthode prouve que la somme de deux multiples de 11 en est un."
+    ],
+    "hint": "Une démonstration commence par traduire l'hypothèse en égalités.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Démonstrations : « Pour une valeur numérique de a, la somme de deux multiples de a est multiple de a. »"
+  },
+  {
+    "id": "EX-A048-M-02",
+    "skill_id": "A048",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Quel est le plus grand entier $a$ tel que, pour tout entier $n$, $60n + 36$ soit un multiple de $a$ ?",
+    "image": null,
+    "answer": {
+      "value": 12,
+      "accepted": [
+        "a = 12"
+      ]
+    },
+    "solution_steps": [
+      "Pour $n = 0$, $60n + 36$ vaut 36 ; pour $n = 1$, il vaut 96. L'entier $a$ doit donc diviser 36 et 96.",
+      "Les diviseurs positifs de 36 sont 1, 2, 3, 4, 6, 9, 12, 18 et 36 ; 9, 18 et 36 ne divisent pas 96. Donc $a$ vaut au plus 12.",
+      "Et $60n + 36 = 12(5n + 3)$, avec $5n + 3$ entier : $60n + 36$ est un multiple de 12 pour tout entier $n$. Le plus grand entier cherché est 12."
+    ],
+    "hint": "Remplace $n$ par deux valeurs simples : $a$ doit diviser les deux résultats.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Démonstrations : « Pour une valeur numérique de a, la somme de deux multiples de a est multiple de a. »"
+  }
+]

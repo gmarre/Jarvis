@@ -1,0 +1,175 @@
+[
+  {
+    "id": "EX-F081-D-01",
+    "skill_id": "F081",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Soit $f(x) = (x - 6)^{2} - 9$. On admet que $f(x) = x^{2} - 12x + 27 = (x - 3)(x - 9)$. Résous $f(x) = 0$ en choisissant la forme adaptée.",
+    "image": null,
+    "answer": {
+      "value": "3 ; 9",
+      "forme": "solutions"
+    },
+    "solution_steps": [
+      "Pour $f(x) = 0$, la forme factorisée est la plus commode : un produit est nul si et seulement si l'un de ses facteurs est nul.",
+      "$(x - 3)(x - 9) = 0$ donne $x - 3 = 0$ ou $x - 9 = 0$.",
+      "Les solutions sont 3 et 9."
+    ],
+    "hint": "Quelle forme permet d'utiliser la règle du produit nul ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Capacités attendues : « Choisir la forme la plus adaptée (factorisée, développée réduite) d’une expression en vue de la résolution d’un problème. »"
+  },
+  {
+    "id": "EX-F081-D-02",
+    "skill_id": "F081",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Soit $g(x) = (x + 4)^{2} - 1$. On admet que $g(x) = x^{2} + 8x + 15 = (x + 3)(x + 5)$. Quelles sont les solutions de $g(x) = -1$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$-6$ et $-4$",
+        "misconception": "L'élève applique le produit nul à $(x + 3)(x + 5) = -1$ en écrivant $x + 3 = -1$ ou $x + 5 = -1$ ; la règle ne vaut que pour un produit égal à 0."
+      },
+      {
+        "key": "b",
+        "text": "$-5$ et $-3$",
+        "misconception": "L'élève résout $g(x) = 0$ au lieu de $g(x) = -1$."
+      },
+      {
+        "key": "c",
+        "text": "$-4$ et $4$",
+        "misconception": "L'élève croit qu'un carré nul donne deux solutions opposées ; or $(x + 4)^{2} = 0$ seulement si $x + 4 = 0$."
+      },
+      {
+        "key": "d",
+        "text": "$-4$ seulement",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Avec la première forme, le $-1$ disparaît : $(x + 4)^{2} - 1 = -1$ donne $(x + 4)^{2} = 0$.",
+      "Un carré est nul si et seulement si le nombre est nul : $x + 4 = 0$, soit $x = -4$.",
+      "Contrôle : $g(-4) = (-1) \\times 1 = -1$. La bonne réponse est d."
+    ],
+    "hint": "Quelle forme de $g(x)$ contient déjà le nombre $-1$ ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Capacités attendues : « Choisir la forme la plus adaptée (factorisée, développée réduite) d’une expression en vue de la résolution d’un problème. »"
+  },
+  {
+    "id": "EX-F081-E-01",
+    "skill_id": "F081",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Soit $h(x) = (x - 2)^{2} - 25$. On admet que $h(x) = x^{2} - 4x - 21 = (x - 7)(x + 3)$. Résous $h(x) < 0$.\n\nDonne l'ensemble des solutions sous la forme d'un intervalle.",
+    "image": null,
+    "answer": {
+      "value": "]-3 ; 7[",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "Pour un signe, on choisit la forme factorisée $(x - 7)(x + 3)$.",
+      "Tableau de signes : $x + 3$ s'annule en $-3$, $x - 7$ en 7. Le produit est positif avant $-3$, négatif entre $-3$ et 7, positif après 7.",
+      "$h(x) < 0$ est strict : $-3$ et 7 sont exclus. $S = ]-3 ; 7[$."
+    ],
+    "hint": "Quelle forme permet de dresser un tableau de signes ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient. »"
+  },
+  {
+    "id": "EX-F081-E-02",
+    "skill_id": "F081",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Lina affirme que, pour tout réel $x$, $(x + 7)^{2} - 4 = x^{2} + 14x + 45$. A-t-elle raison ?",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On développe : $(x + 7)^{2} = x^{2} + 2 \\times 7 \\times x + 7^{2} = x^{2} + 14x + 49$.",
+      "$x^{2} + 14x + 49 - 4 = x^{2} + 14x + 45$ : les deux formes sont égales pour tout $x$.",
+      "Lina a raison : Vrai. Contrôle pour $x = 0$ : $49 - 4 = 45$."
+    ],
+    "hint": "Développe $(x + 7)^{2}$ sans oublier le double produit.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Capacités attendues : « Choisir la forme la plus adaptée (factorisée, développée réduite) d’une expression en vue de la résolution d’un problème. »"
+  },
+  {
+    "id": "EX-F081-M-01",
+    "skill_id": "F081",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Lancée du haut d'un immeuble, une balle est à $h(t) = 49 - (t - 5)^{2}$ mètres du sol au bout de $t$ secondes, et $h(t) = (12 - t)(t + 2)$. À quel instant $t$, strictement positif, repasse-t-elle à sa hauteur de départ ?",
+    "image": null,
+    "answer": {
+      "value": 10,
+      "accepted": [
+        "10 s",
+        "t = 10",
+        "10 secondes"
+      ],
+      "unit": "s"
+    },
+    "solution_steps": [
+      "Hauteur de départ : $h(0) = 12 \\times 2 = 24$ mètres.",
+      "Forme développée : $h(t) = 49 - (t^{2} - 10t + 25) = -t^{2} + 10t + 24$.",
+      "$h(t) = 24$ donne $-t^{2} + 10t = 0$, soit $t(10 - t) = 0$ : $t = 0$ ou $t = 10$.",
+      "L'instant strictement positif est $t = 10$ secondes."
+    ],
+    "hint": "Calcule la hauteur de départ, puis cherche la forme où ce nombre se simplifie.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Capacités attendues : « Choisir la forme la plus adaptée (factorisée, développée réduite) d’une expression en vue de la résolution d’un problème. »"
+  },
+  {
+    "id": "EX-F081-M-02",
+    "skill_id": "F081",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Soit $p(x) = (x - 3)^{2} - 64$. On admet que $p(x) = x^{2} - 6x - 55 = (x - 11)(x + 5)$. Quel est l'ensemble des solutions de $p(x) \\leqslant -55$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$[0 ; 6]$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$]-\\infty ; 6]$",
+        "misconception": "L'élève divise $x^{2} - 6x \\leqslant 0$ par $x$ sans regarder son signe. Pour $x = -1$, $p(-1) = -48$, qui n'est pas inférieur ou égal à $-55$."
+      },
+      {
+        "key": "c",
+        "text": "$[-5 ; 11]$",
+        "misconception": "L'élève résout $p(x) \\leqslant 0$ avec la forme factorisée, en oubliant le $-55$ du second membre."
+      },
+      {
+        "key": "d",
+        "text": "$[-11 ; 5]$",
+        "misconception": "L'élève oublie le $-55$ du second membre et résout $(x - 11)(x + 5) \\leqslant 0$ en se trompant de signe sur chaque valeur qui annule un facteur : $x - 11$ s'annule en 11, et $x + 5$ en $-5$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Avec la forme développée, $p(x) \\leqslant -55$ devient $x^{2} - 6x \\leqslant 0$, soit $x(x - 6) \\leqslant 0$.",
+      "Tableau de signes : $x$ s'annule en 0, $x - 6$ en 6 ; le produit est négatif entre 0 et 6, positif ailleurs.",
+      "L'inégalité est large : 0 et 6 sont solutions. $S = [0 ; 6]$, la bonne réponse est a."
+    ],
+    "hint": "Choisis la forme où le nombre $-55$ se simplifie.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient. »"
+  }
+]

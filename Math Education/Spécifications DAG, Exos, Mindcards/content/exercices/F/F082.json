@@ -1,0 +1,172 @@
+[
+  {
+    "id": "EX-F082-D-01",
+    "skill_id": "F082",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Pour $x$ différent de 3, on écrit $\\frac{2x + 5}{x - 3} - 2$ sous la forme $\\frac{a}{x - 3}$. Que vaut $a$ ?",
+    "image": null,
+    "answer": {
+      "value": 11,
+      "accepted": [
+        "a = 11"
+      ]
+    },
+    "solution_steps": [
+      "$2 = \\frac{2(x - 3)}{x - 3} = \\frac{2x - 6}{x - 3}$.",
+      "$\\frac{2x + 5 - (2x - 6)}{x - 3} = \\frac{2x + 5 - 2x + 6}{x - 3} = \\frac{11}{x - 3}$.",
+      "Donc $a = 11$ : c'est la première étape pour résoudre une inéquation comme $\\frac{2x + 5}{x - 3} > 2$."
+    ],
+    "hint": "Réduis au même dénominateur $x - 3$, attention au signe moins.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Capacités attendues : « Choisir la forme la plus adaptée (factorisée, développée réduite) d’une expression en vue de la résolution d’un problème. »"
+  },
+  {
+    "id": "EX-F082-D-02",
+    "skill_id": "F082",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On veut résoudre $\\frac{x + 8}{x + 2} > 2$. On a $\\frac{x + 8}{x + 2} - 2 = \\frac{4 - x}{x + 2}$, quotient noté $q(x)$ dans le tableau de signes ci-dessous.\n\nQuel signe y a-t-il dans la case « ? » ?",
+    "image": "figures/EX-F082-D-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$-$",
+        "misconception": "L'élève recopie le signe des deux autres cases de la ligne, sans lire les facteurs de cette colonne."
+      },
+      {
+        "key": "b",
+        "text": "$+$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$0$",
+        "misconception": "L'élève confond une case d'intervalle avec une valeur qui annule : 0 ne s'écrit que sous 4, et $-2$ est une valeur interdite."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Entre $-2$ et 4, $4 - x$ est positif et $x + 2$ est positif (lignes des facteurs).",
+      "Le quotient de deux nombres positifs est positif : on écrit $+$.",
+      "Contrôle : pour $x = 0$, $\\frac{4}{2} = 2$, positif. La bonne réponse est b."
+    ],
+    "hint": "Lis les signes des deux facteurs dans la même colonne.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-F082-E-01",
+    "skill_id": "F082",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Résous l'inéquation $\\frac{2x - 1}{x + 3} \\leqslant 1$.\n\nDonne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+    "image": null,
+    "answer": {
+      "value": "]-3 ; 4]",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "On ne multiplie pas par $x + 3$, dont le signe change en $-3$. On retranche 1 : $\\frac{2x - 1}{x + 3} - 1 = \\frac{2x - 1 - (x + 3)}{x + 3} = \\frac{x - 4}{x + 3}$.",
+      "On résout $\\frac{x - 4}{x + 3} \\leqslant 0$ : $x - 4$ s'annule en 4, $x + 3$ en $-3$ (valeur interdite).",
+      "Tableau de signes : le quotient est positif avant $-3$, négatif entre $-3$ et 4, positif après 4.",
+      "4 est solution (le quotient y est nul), $-3$ est interdite : $S = ]-3 ; 4]$."
+    ],
+    "hint": "Ramène-toi à un quotient comparé à 0 avant de dresser un tableau de signes.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient. »"
+  },
+  {
+    "id": "EX-F082-E-02",
+    "skill_id": "F082",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Pour résoudre $\\frac{x + 3}{x - 5} < 2$, Tom multiplie les deux membres par $x - 5$ : il obtient $x + 3 < 2x - 10$, puis $x > 13$.\n\nVrai ou faux : 0 est une solution de l'inéquation de départ.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On remplace $x$ par 0 dans l'inéquation de départ : $\\frac{0 + 3}{0 - 5} = -\\frac{3}{5}$.",
+      "$-\\frac{3}{5} < 2$ : 0 est bien solution. Vrai.",
+      "Tom a perdu des solutions : pour $x < 5$, $x - 5$ est négatif, et multiplier par un nombre négatif change le sens de l'inégalité.",
+      "En retranchant 2, on obtient $\\frac{13 - x}{x - 5} < 0$, et le tableau de signes donne $]-\\infty ; 5[ \\cup ]13 ; +\\infty[$."
+    ],
+    "hint": "N'utilise pas le résultat de Tom : remplace directement $x$ par 0.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient. »",
+    "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-F082-M-01",
+    "skill_id": "F082",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Pour quels réels $x$ a-t-on $\\frac{3}{x - 7} < 1$ ?\n\nDonne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+    "image": null,
+    "answer": {
+      "value": "]-∞ ; 7[ ∪ ]10 ; +∞[",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "Multiplier par $x - 7$ serait faux : son signe change en 7. On retranche 1 : $\\frac{3}{x - 7} - 1 = \\frac{3 - (x - 7)}{x - 7} = \\frac{10 - x}{x - 7}$.",
+      "On résout $\\frac{10 - x}{x - 7} < 0$ : $10 - x$ s'annule en 10, $x - 7$ en 7 (valeur interdite).",
+      "Tableau de signes : le quotient est négatif avant 7, positif entre 7 et 10, négatif après 10.",
+      "L'inégalité est stricte : 10 est exclu, 7 est interdite. $S = ]-\\infty ; 7[ \\cup ]10 ; +\\infty[$."
+    ],
+    "hint": "Compare d'abord un quotient à 0, puis dresse un tableau de signes.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient. »"
+  },
+  {
+    "id": "EX-F082-M-02",
+    "skill_id": "F082",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Quel est l'ensemble des solutions de l'inéquation $\\frac{x - 3}{x + 7} \\geqslant 3$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$]-\\infty ; -12]$",
+        "misconception": "L'élève multiplie par $x + 7$ comme dans une équation : $x - 3 \\geqslant 3x + 21$, d'où $x \\leqslant -12$. Pour $x = -17$, le quotient vaut 2, qui n'est pas supérieur ou égal à 3."
+      },
+      {
+        "key": "b",
+        "text": "$[-12 ; -7]$",
+        "misconception": "L'élève ferme le crochet en $-7$, valeur interdite : le quotient n'y existe pas."
+      },
+      {
+        "key": "c",
+        "text": "$[-12 ; -7[$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$]-\\infty ; -12] \\cup ]-7 ; +\\infty[$",
+        "misconception": "L'élève lit les intervalles où $\\frac{-2x - 24}{x + 7}$ est négatif ou nul, au lieu de positif ou nul."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On retranche 3 : $\\frac{x - 3}{x + 7} - 3 = \\frac{x - 3 - 3x - 21}{x + 7} = \\frac{-2x - 24}{x + 7}$.",
+      "$-2x - 24$ s'annule en $-12$ ; $x + 7$ en $-7$, valeur interdite.",
+      "Tableau de signes : le quotient est négatif avant $-12$, positif entre $-12$ et $-7$, négatif après $-7$.",
+      "On veut un quotient positif ou nul : $-12$ est solution, $-7$ est interdite. $S = [-12 ; -7[$, la bonne réponse est c."
+    ],
+    "hint": "Ramène-toi à un quotient comparé à 0.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient. »"
+  }
+]

@@ -1,0 +1,183 @@
+[
+  {
+    "id": "EX-F079-D-01",
+    "skill_id": "F079",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Le périmètre d'un cercle de rayon $r$ est $P = 2\\pi r$. Exprime $r$ en fonction de $P$. Mets entre parenthèses un dénominateur qui est un produit : $1/(2x)$, pas $1/2x$.",
+    "image": null,
+    "answer": {
+      "value": "P/(2π)",
+      "forme": "expression",
+      "variables": [
+        "p"
+      ]
+    },
+    "solution_steps": [
+      "$2\\pi$ est un nombre non nul : on divise les deux membres de $P = 2\\pi r$ par $2\\pi$.",
+      "$\\frac{P}{2\\pi} = r$, donc $r = \\frac{P}{2\\pi}$.",
+      "Contrôle : pour $r = 3$, $P = 6\\pi$, et $\\frac{6\\pi}{2\\pi} = 3$."
+    ],
+    "hint": "Par quoi $r$ est-il multiplié ? Fais l'opération inverse sur les deux membres.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Capacités attendues : « Sur des cas simples de relations entre variables (par exemple U = RI, d =vt, S = πr², V = abc, V = πr²h, exprimer une variable en fonction des autres. Cas d’une relation du premier degré a𝑥 + b𝑦 = c. »"
+  },
+  {
+    "id": "EX-F079-D-02",
+    "skill_id": "F079",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Le débit d'un robinet est $D = \\frac{V}{t}$, où $V$ est le volume écoulé pendant la durée $t$. Quelle formule donne $t$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$t = \\frac{V}{D}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$t = D \\times V$",
+        "misconception": "L'élève multiplie au lieu de diviser : de $D = \\frac{V}{t}$, on tire $Dt = V$, puis on divise par $D$."
+      },
+      {
+        "key": "c",
+        "text": "$t = \\frac{D}{V}$",
+        "misconception": "L'élève renverse le quotient : $\\frac{D}{V}$ est l'inverse de $t$, pas $t$."
+      },
+      {
+        "key": "d",
+        "text": "$t = V - D$",
+        "misconception": "L'élève remplace la division par une soustraction : $V$ est divisé par $t$, on ne lui retranche rien."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On multiplie les deux membres par $t$, non nul : $Dt = V$.",
+      "On divise les deux membres par $D$, non nul : $t = \\frac{V}{D}$. La bonne réponse est a.",
+      "Contrôle : 12 litres en 4 minutes donnent $D = 3$ litres par minute, et $\\frac{12}{3} = 4$ minutes."
+    ],
+    "hint": "Commence par faire sortir $t$ du dénominateur.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Automatismes, Calcul numérique et algébrique : « Isoler une variable dans une égalité qui en comporte plusieurs, sur des exemples internes aux mathématiques ou issus des autres disciplines. »"
+  },
+  {
+    "id": "EX-F079-E-01",
+    "skill_id": "F079",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "On a $2x - 5y = 10$. Exprime $y$ en fonction de $x$.",
+    "image": null,
+    "answer": {
+      "value": "0,4x - 2",
+      "forme": "expression",
+      "variables": [
+        "x"
+      ]
+    },
+    "solution_steps": [
+      "On isole le terme en $y$ : $-5y = 10 - 2x$.",
+      "On divise les deux membres par $-5$, chaque terme compris : $y = \\frac{10}{-5} - \\frac{2x}{-5} = -2 + 0{,}4x$.",
+      "Donc $y = 0{,}4x - 2$. Contrôle : pour $x = 5$, $y = 0$, et $2 \\times 5 - 5 \\times 0 = 10$."
+    ],
+    "hint": "Isole d'abord $-5y$, puis divise tout le membre de droite.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Capacités attendues : « Sur des cas simples de relations entre variables (par exemple U = RI, d =vt, S = πr², V = abc, V = πr²h, exprimer une variable en fonction des autres. Cas d’une relation du premier degré a𝑥 + b𝑦 = c. »"
+  },
+  {
+    "id": "EX-F079-E-02",
+    "skill_id": "F079",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Le volume d'un pavé droit est $V = abc$. Un pavé a un volume de 168 cm³, une longueur $a = 7$ cm et une largeur $b = 4$ cm. Quelle est sa hauteur $c$, en cm ?",
+    "image": null,
+    "answer": {
+      "value": 6,
+      "accepted": [
+        "6 cm",
+        "c = 6"
+      ],
+      "unit": "cm"
+    },
+    "solution_steps": [
+      "On isole $c$ : $V = (ab)c$, donc $c = \\frac{V}{ab}$, car $ab$ n'est pas nul.",
+      "$ab = 7 \\times 4 = 28$.",
+      "$c = \\frac{168}{28} = 6$ : la hauteur est 6 cm. Contrôle : $7 \\times 4 \\times 6 = 168$."
+    ],
+    "hint": "Exprime d'abord $c$ en fonction de $V$, $a$ et $b$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Automatismes, Calcul numérique et algébrique : « Isoler une variable dans une égalité qui en comporte plusieurs, sur des exemples internes aux mathématiques ou issus des autres disciplines. »"
+  },
+  {
+    "id": "EX-F079-M-01",
+    "skill_id": "F079",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "L'aire d'une sphère de rayon $r$ est $S = 4\\pi r^{2}$, avec $r$ positif. Exprime $r$ en fonction de $S$. Mets entre parenthèses un dénominateur qui est un produit : $1/(2x)$, pas $1/2x$.",
+    "image": null,
+    "answer": {
+      "value": "√(S/(4π))",
+      "forme": "expression",
+      "variables": [
+        "s"
+      ]
+    },
+    "solution_steps": [
+      "On divise les deux membres par $4\\pi$, non nul : $r^{2} = \\frac{S}{4\\pi}$.",
+      "$r$ est positif et son carré vaut $\\frac{S}{4\\pi}$ : $r = \\sqrt{\\frac{S}{4\\pi}}$.",
+      "Contrôle : pour $r = 1$, $S = 4\\pi$, et $\\sqrt{\\frac{4\\pi}{4\\pi}} = 1$. Sans la racine, on donnerait $r^{2}$ au lieu de $r$."
+    ],
+    "hint": "Isole d'abord $r^{2}$.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Capacités attendues : « Sur des cas simples de relations entre variables (par exemple U = RI, d =vt, S = πr², V = abc, V = πr²h, exprimer une variable en fonction des autres. Cas d’une relation du premier degré a𝑥 + b𝑦 = c. »"
+  },
+  {
+    "id": "EX-F079-M-02",
+    "skill_id": "F079",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Un taxi fait payer $p = 3 + 2{,}5k$ euros pour $k$ kilomètres. Quelle formule donne $k$ en fonction de $p$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$k = \\frac{p}{2{,}5} - 3$",
+        "misconception": "L'élève ne divise que $p$ par 2,5 : de $2{,}5k = p - 3$, c'est toute la différence $p - 3$ qu'on divise, le 3 compris."
+      },
+      {
+        "key": "b",
+        "text": "$k = 2{,}5(p - 3)$",
+        "misconception": "L'élève multiplie par 2,5 au lieu de diviser : $k$ est multiplié par 2,5 dans la formule, on fait l'opération inverse."
+      },
+      {
+        "key": "c",
+        "text": "$k = \\frac{p + 3}{2{,}5}$",
+        "misconception": "L'élève ajoute 3 au lieu de le retrancher : pour défaire « $+ 3$ », on retranche 3 aux deux membres."
+      },
+      {
+        "key": "d",
+        "text": "$k = \\frac{p - 3}{2{,}5}$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On retranche 3 aux deux membres : $p - 3 = 2{,}5k$.",
+      "On divise les deux membres par 2,5, non nul, toute la différence $p - 3$ comprise : $k = \\frac{p - 3}{2{,}5}$. La bonne réponse est d.",
+      "Contrôle : pour 10 km, $p = 3 + 25 = 28$, et $\\frac{28 - 3}{2{,}5} = 10$."
+    ],
+    "hint": "Défais les opérations dans l'ordre inverse : d'abord l'addition, puis la multiplication.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Automatismes, Calcul numérique et algébrique : « Isoler une variable dans une égalité qui en comporte plusieurs, sur des exemples internes aux mathématiques ou issus des autres disciplines. »"
+  }
+]

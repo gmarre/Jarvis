@@ -1,0 +1,150 @@
+[
+  {
+    "id": "EX-A050-D-01",
+    "skill_id": "A050",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "La division euclidienne de 650 par 27 s'écrit $650 = 27 \\times 24 + 2$.\n\nQuel est le plus grand multiple de 27 inférieur ou égal à 650 ?",
+    "image": null,
+    "answer": {
+      "value": 648
+    },
+    "solution_steps": [
+      "Le reste 2 est plus petit que 27 : on ne peut pas ajouter un 27 de plus sans dépasser 650.",
+      "Le plus grand multiple de 27 inférieur ou égal à 650 est donc $27 \\times 24 = 648$.",
+      "Contrôle : $648 + 2 = 650$, et le multiple suivant, $648 + 27 = 675$, dépasse 650."
+    ],
+    "hint": "Dans l'égalité, quelle partie est un multiple de 27 ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Exemples d'algorithme : « Pour des entiers a et b donnés, déterminer le plus grand multiple de a inférieur ou égal à b. »"
+  },
+  {
+    "id": "EX-A050-D-02",
+    "skill_id": "A050",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : on peut ranger 252 chaises en rangées de 18 chaises, sans qu'il en reste.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Ranger sans reste, c'est faire de 252 un multiple de 18 : on pose la division de 252 par 18.",
+      "$18 \\times 14 = 252$ : le reste est nul.",
+      "252 est un multiple de 18 : on fait 14 rangées de 18 chaises. Vrai."
+    ],
+    "hint": "Ranger sans reste : quel reste doit-on trouver, et dans quelle division ?",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Capacités attendues : « Modéliser et résoudre des problèmes mobilisant les notions de multiple, de diviseur, de nombre pair, de nombre impair. »"
+  },
+  {
+    "id": "EX-A050-E-01",
+    "skill_id": "A050",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Un imprimeur vend des affiches par paquets de 45. Une campagne demande au moins 800 affiches.\n\nCombien d'affiches, au minimum, faut-il commander ?",
+    "image": null,
+    "answer": {
+      "value": 810,
+      "accepted": [
+        "810 affiches"
+      ]
+    },
+    "solution_steps": [
+      "On commande des paquets entiers : le nombre d'affiches est un multiple de 45, et il doit valoir au moins 800.",
+      "$800 = 45 \\times 17 + 35$ : 17 paquets donnent $45 \\times 17 = 765$ affiches, c'est trop peu.",
+      "Il faut 18 paquets, soit $45 \\times 18 = 810$ affiches : c'est le plus petit multiple de 45 supérieur ou égal à 800."
+    ],
+    "hint": "Le nombre commandé est un multiple de 45 : pose la division de 800 par 45.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Capacités attendues : « Modéliser et résoudre des problèmes mobilisant les notions de multiple, de diviseur, de nombre pair, de nombre impair. »"
+  },
+  {
+    "id": "EX-A050-E-02",
+    "skill_id": "A050",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Les élèves inscrits à une sortie se répartissent en groupes de 9, sans reste. Ils sont plus de 100 et moins de 130, et leur nombre est impair.\n\nCombien sont-ils ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "108",
+        "misconception": "L'élève trouve un multiple de 9 entre 100 et 130, mais oublie que le nombre est impair : 108 est pair."
+      },
+      {
+        "key": "b",
+        "text": "99",
+        "misconception": "L'élève prend un multiple de 9 impair, mais 99 n'est pas plus grand que 100."
+      },
+      {
+        "key": "c",
+        "text": "121",
+        "misconception": "L'élève prend un nombre impair entre 100 et 130 sans vérifier la division : $121 = 9 \\times 13 + 4$, il resterait 4 élèves."
+      },
+      {
+        "key": "d",
+        "text": "117",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le nombre d'élèves est un multiple de 9. Entre 100 et 130, il y a $9 \\times 12 = 108$, $9 \\times 13 = 117$ et $9 \\times 14 = 126$.",
+      "108 et 126 sont pairs ; seul 117 est impair.",
+      "Ils sont 117 : $117 = 9 \\times 13$, soit 13 groupes de 9."
+    ],
+    "hint": "Liste d'abord les multiples de 9 compris entre 100 et 130.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Capacités attendues : « Modéliser et résoudre des problèmes mobilisant les notions de multiple, de diviseur, de nombre pair, de nombre impair. »"
+  },
+  {
+    "id": "EX-A050-M-01",
+    "skill_id": "A050",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Une confiserie a entre 160 et 190 bonbons. En sachets de 12, il en reste 5 ; en sachets de 10, il en reste 3.\n\nCombien a-t-elle de bonbons ?",
+    "image": null,
+    "answer": {
+      "value": 173,
+      "accepted": [
+        "173 bonbons"
+      ]
+    },
+    "solution_steps": [
+      "En sachets de 12, il reste 5 bonbons : le nombre de bonbons moins 5 est un multiple de 12. Entre 155 et 185, ces multiples sont 156, 168 et 180 : le nombre est 161, 173 ou 185.",
+      "En sachets de 10, il reste 3 : le nombre moins 3 est un multiple de 10, donc le nombre se termine par 3.",
+      "Parmi 161, 173 et 185, seul 173 se termine par 3. Contrôle : $173 = 12 \\times 14 + 5 = 10 \\times 17 + 3$."
+    ],
+    "hint": "Si en sachets de 12 il en reste 5, que peut-on dire du nombre de bonbons moins 5 ?",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Capacités attendues : « Modéliser et résoudre des problèmes mobilisant les notions de multiple, de diviseur, de nombre pair, de nombre impair. »"
+  },
+  {
+    "id": "EX-A050-M-02",
+    "skill_id": "A050",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Dans un club de 15 membres, des poignées de main ont été échangées, chacune entre deux membres.\n\nVrai ou faux : il est possible que chaque membre ait serré exactement 3 mains.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Si chacun avait serré 3 mains, en additionnant les nombres annoncés par les 15 membres, on obtiendrait $15 \\times 3 = 45$.",
+      "Or chaque poignée de main est comptée deux fois dans ce total, une fois pour chacun des deux membres : le total vaut 2 fois le nombre de poignées de main, c'est un nombre pair.",
+      "45 est impair : la situation est impossible. Faux."
+    ],
+    "hint": "Additionne les mains serrées par tous les membres : combien de fois chaque poignée de main est-elle comptée ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Capacités attendues : « Modéliser et résoudre des problèmes mobilisant les notions de multiple, de diviseur, de nombre pair, de nombre impair. »"
+  }
+]

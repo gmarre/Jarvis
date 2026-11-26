@@ -1,0 +1,194 @@
+[
+  {
+    "id": "EX-H007-D-01",
+    "skill_id": "H007",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Sur la figure, on a tracé $\\vec{u}$ et $\\vec{v}$.\n\nVrai ou faux : $\\vec{u}$ et $\\vec{v}$ sont colinéaires.",
+    "image": "figures/EX-H007-D-01",
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$\\vec{u}$ fait aller de 3 carreaux vers la droite et de 1 vers le haut ; $\\vec{v}$, de 6 carreaux vers la gauche et de 2 vers le bas.",
+      "Chaque déplacement de $\\vec{v}$ est celui de $\\vec{u}$ multiplié par 2, en sens contraire : $\\vec{v} = -2\\vec{u}$.",
+      "$\\vec{v}$ est le produit de $\\vec{u}$ par un réel : ils sont colinéaires. Vrai (sans être égaux)."
+    ],
+    "hint": "Cherche un réel $k$ tel que $\\vec{v} = k\\vec{u}$.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Produit d’un vecteur par un nombre réel. Colinéarité de deux vecteurs. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-H007-D-02",
+    "skill_id": "H007",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quelle égalité prouve que les points E, F et G sont alignés ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\overrightarrow{FG} = 5\\overrightarrow{FE}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$\\overrightarrow{EF} = 3\\overrightarrow{GH}$",
+        "misconception": "L'élève voit deux vecteurs colinéaires, mais sans point commun : cela prouve que (EF) et (GH) sont parallèles ou confondues, pas que G est sur (EF)."
+      },
+      {
+        "key": "c",
+        "text": "$EG = 2EF$",
+        "misconception": "L'élève compare des longueurs : G peut être n'importe où sur le cercle de centre E de rayon 2EF ; il faut une égalité de vecteurs."
+      },
+      {
+        "key": "d",
+        "text": "$\\overrightarrow{EF} + \\overrightarrow{FG} = \\overrightarrow{EG}$",
+        "misconception": "L'élève cite la relation de Chasles, vraie pour trois points quelconques : elle ne dit rien de leur alignement."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Trois points sont alignés quand deux vecteurs formés avec eux, et de même origine, sont colinéaires.",
+      "$\\overrightarrow{FG} = 5\\overrightarrow{FE}$ : $\\overrightarrow{FG}$ et $\\overrightarrow{FE}$ sont colinéaires et ont l'origine F en commun. Les droites (FG) et (FE) sont parallèles et passent par F : elles sont confondues.",
+      "Donc E, F et G sont alignés."
+    ],
+    "hint": "Pour chaque égalité, demande-toi si elle peut être vraie avec trois points qui ne sont pas alignés.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Caractériser alignement et parallélisme par la colinéarité de vecteurs. »"
+  },
+  {
+    "id": "EX-H007-E-01",
+    "skill_id": "H007",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "P, R, S et T sont quatre points distincts, et $\\overrightarrow{PR} = 3\\overrightarrow{ST}$.\n\nQuelle conclusion est sûre ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Les droites (PR) et (ST) sont sécantes.",
+        "misconception": "L'élève croit que deux vecteurs de longueurs différentes n'ont pas la même direction : PR est 3 fois plus long que ST, mais les deux vecteurs ont la même direction."
+      },
+      {
+        "key": "b",
+        "text": "Les droites (PR) et (ST) sont parallèles et distinctes.",
+        "misconception": "L'élève oublie que des droites confondues sont aussi parallèles : si S est sur (PR), les deux droites sont la même."
+      },
+      {
+        "key": "c",
+        "text": "Les longueurs PR et ST sont égales.",
+        "misconception": "L'élève confond colinéaires et égaux : PR est 3 fois plus long que ST."
+      },
+      {
+        "key": "d",
+        "text": "Les droites (PR) et (ST) sont parallèles.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "$\\overrightarrow{PR} = 3\\overrightarrow{ST}$ : les vecteurs sont colinéaires, donc les droites (PR) et (ST) sont parallèles.",
+      "« Parallèles » comprend « confondues » : si S est sur (PR), les deux droites n'en font qu'une ; sinon, elles sont distinctes. L'égalité ne permet pas de choisir entre ces deux cas.",
+      "La seule conclusion sûre : (PR) et (ST) sont parallèles. Elles ne sont pas sécantes, et PR = 3 ST : les longueurs ne sont pas égales."
+    ],
+    "hint": "Que dit l'égalité sur la direction des deux vecteurs ? Et que ne dit-elle pas ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Caractériser alignement et parallélisme par la colinéarité de vecteurs. »"
+  },
+  {
+    "id": "EX-H007-E-02",
+    "skill_id": "H007",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "$\\vec{u}$ est un vecteur non nul, $\\vec{v} = 8\\vec{u}$ et $\\vec{w} = -6\\vec{u}$.\n\nDonne le réel $k$ tel que $\\vec{w} = k\\vec{v}$.",
+    "image": null,
+    "answer": {
+      "value": -0.75,
+      "accepted": [
+        "-3/4",
+        "-6/8",
+        "k = -0,75"
+      ]
+    },
+    "solution_steps": [
+      "$\\vec{v} = 8\\vec{u}$ donne $\\vec{u} = \\frac{1}{8}\\vec{v}$.",
+      "Donc $\\vec{w} = -6 \\times \\frac{1}{8}\\vec{v} = -\\frac{6}{8}\\vec{v} = -\\frac{3}{4}\\vec{v}$.",
+      "$k = -\\frac{3}{4} = -0{,}75$ : $\\vec{w}$ et $\\vec{v}$ sont colinéaires."
+    ],
+    "hint": "Exprime d'abord $\\vec{u}$ à l'aide de $\\vec{v}$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Produit d’un vecteur par un nombre réel. Colinéarité de deux vecteurs. »"
+  },
+  {
+    "id": "EX-H007-M-01",
+    "skill_id": "H007",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : si $\\vec{u}$ et $\\vec{v}$ sont colinéaires, et si $\\vec{v}$ et $\\vec{w}$ sont colinéaires, alors $\\vec{u}$ et $\\vec{w}$ sont colinéaires.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le vecteur nul est colinéaire à tout vecteur : $\\vec{0} = 0 \\times \\vec{u}$.",
+      "Contre-exemple : $\\vec{u}$ et $\\vec{w}$ portés par deux droites sécantes, et $\\vec{v} = \\vec{0}$. Alors $\\vec{u}$ et $\\vec{v}$ sont colinéaires, $\\vec{v}$ et $\\vec{w}$ aussi, mais $\\vec{u}$ et $\\vec{w}$ ne le sont pas.",
+      "Un contre-exemple suffit : Faux. L'affirmation devient vraie quand $\\vec{v}$ n'est pas nul."
+    ],
+    "hint": "Pour réfuter, un seul contre-exemple suffit : pense aux cas particuliers de la définition.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Produit d’un vecteur par un nombre réel. Colinéarité de deux vecteurs. »"
+  },
+  {
+    "id": "EX-H007-M-02",
+    "skill_id": "H007",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "EFGH est un quadrilatère, et $\\overrightarrow{EF} = 2\\overrightarrow{HG}$.\n\nQuel raisonnement est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Les vecteurs sont colinéaires, donc égaux : EFGH est un parallélogramme.",
+        "misconception": "L'élève confond colinéaires et égaux : EF est deux fois plus long que HG, EFGH n'est pas un parallélogramme."
+      },
+      {
+        "key": "b",
+        "text": "Les vecteurs sont colinéaires, donc (EF) et (HG) sont parallèles : EFGH est un trapèze.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Les vecteurs sont colinéaires, donc les points E, F, G et H sont alignés.",
+        "misconception": "L'élève prend le parallélisme pour un alignement : (EF) et (HG) n'ont pas de point commun, ce sont deux côtés d'un quadrilatère."
+      },
+      {
+        "key": "d",
+        "text": "EF et HG n'ont pas la même longueur, donc les droites (EF) et (HG) sont sécantes.",
+        "misconception": "L'élève croit que deux segments parallèles ont la même longueur : la longueur ne dit rien de la direction."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$\\overrightarrow{EF} = 2\\overrightarrow{HG}$ : les vecteurs sont colinéaires, donc (EF) et (HG) sont parallèles.",
+      "Ce sont deux côtés opposés d'un quadrilatère : elles ne sont pas confondues. EFGH a deux côtés parallèles, c'est un trapèze.",
+      "Ce n'est pas un parallélogramme : il faudrait $\\overrightarrow{EF} = \\overrightarrow{HG}$, or EF est deux fois plus long que HG."
+    ],
+    "hint": "Relis ce qu'il faut pour un parallélogramme, et ce qu'il faut pour un trapèze.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Caractériser alignement et parallélisme par la colinéarité de vecteurs. »"
+  }
+]

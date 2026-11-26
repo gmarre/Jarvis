@@ -1,0 +1,205 @@
+[
+  {
+    "id": "EX-A049-D-01",
+    "skill_id": "A049",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "$k$ est un entier, et $n = 2(3k + 4) + 1$.\n\nQuelle phrase est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$n$ est impair, car $3k + 4$ est un entier.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$n$ est pair, car il s'écrit avec le facteur 2.",
+        "misconception": "L'élève voit le facteur 2 et oublie le « + 1 » : $n$ s'écrit $2 \\times$ (un entier) $+ 1$, il est impair."
+      },
+      {
+        "key": "c",
+        "text": "$n$ est impair seulement quand $k$ est impair.",
+        "misconception": "L'élève croit que la parité de $n$ suit celle de $k$ : pour tout entier $k$, $3k + 4$ est un entier et $n$ est impair ($k = 0$ donne 9)."
+      },
+      {
+        "key": "d",
+        "text": "On ne peut pas savoir sans connaître $k$.",
+        "misconception": "L'élève croit qu'il faut une valeur de $k$ : l'écriture $2 \\times$ (un entier) $+ 1$ suffit, quel que soit $k$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Un entier est impair s'il s'écrit $2m + 1$, avec $m$ entier.",
+      "Ici, $m = 3k + 4$ : c'est un entier, car $k$ est un entier.",
+      "Donc $n = 2m + 1$ est impair, quel que soit l'entier $k$ (par exemple, $k = 0$ donne $n = 9$)."
+    ],
+    "hint": "Rappelle-toi comment s'écrit un nombre impair.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Contenus : « Définition des notions de multiple, de diviseur, de nombre pair, de nombre impair : a est multiple de b s’il existe un entier k tel que a = kb. »"
+  },
+  {
+    "id": "EX-A049-D-02",
+    "skill_id": "A049",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : le nombre $2 \\times 3{,}5 + 1$ est impair.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$2 \\times 3{,}5 + 1 = 7 + 1 = 8$, et 8 est pair.",
+      "L'écriture $2k + 1$ ne donne un nombre impair que si $k$ est un **entier** ; ici, $3{,}5$ n'est pas un entier.",
+      "Faux."
+    ],
+    "hint": "Dans l'écriture $2k + 1$ d'un nombre impair, quel genre de nombre est $k$ ?",
+    "estimated_duration_s": 30,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Contenus : « Définition des notions de multiple, de diviseur, de nombre pair, de nombre impair : a est multiple de b s’il existe un entier k tel que a = kb. »"
+  },
+  {
+    "id": "EX-A049-E-01",
+    "skill_id": "A049",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "$n$ est un entier. Le produit $n(n + 1)$ est-il pair, impair, ou cela dépend-il de $n$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Il est toujours impair.",
+        "misconception": "L'élève croit qu'un produit qui a un facteur impair est impair : pour $n = 2$, $n(n + 1) = 2 \\times 3 = 6$ est pair."
+      },
+      {
+        "key": "b",
+        "text": "Il est toujours pair.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Cela dépend de $n$.",
+        "misconception": "L'élève croit que la parité du produit suit celle de $n$ : si $n$ est impair, c'est $n + 1$ qui est pair, et le produit est pair dans les deux cas."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On distingue deux cas. Si $n$ est pair, $n = 2k$ avec $k$ entier, et $n(n + 1) = 2 \\times k(n + 1)$ : c'est un multiple de 2.",
+      "Si $n$ est impair, $n = 2k + 1$, donc $n + 1 = 2k + 2 = 2(k + 1)$, et $n(n + 1) = 2 \\times n(k + 1)$ : c'est aussi un multiple de 2.",
+      "Dans les deux cas, $n(n + 1)$ est pair : il est toujours pair."
+    ],
+    "hint": "Distingue deux cas : $n$ pair, puis $n$ impair.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Vocabulaire ensembliste et logique : « Par ailleurs, les élèves produisent des raisonnements par disjonction des cas et par l'absurde. »"
+  },
+  {
+    "id": "EX-A049-E-02",
+    "skill_id": "A049",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "$p$ et $q$ sont deux entiers impairs.\n\nVrai ou faux : $(p + 1)(q + 1)$ est un multiple de 4.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On écrit $p = 2a + 1$ et $q = 2b + 1$, avec deux lettres différentes : $p$ et $q$ ne sont pas forcément égaux.",
+      "Alors $p + 1 = 2a + 2 = 2(a + 1)$ et $q + 1 = 2(b + 1)$.",
+      "Donc $(p + 1)(q + 1) = 4(a + 1)(b + 1)$, avec $(a + 1)(b + 1)$ entier : c'est un multiple de 4. Vrai."
+    ],
+    "hint": "Écris chaque impair sous la forme $2 \\times$ (un entier) $+ 1$, avec deux lettres différentes.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Contenus : « Définition des notions de multiple, de diviseur, de nombre pair, de nombre impair : a est multiple de b s’il existe un entier k tel que a = kb. »"
+  },
+  {
+    "id": "EX-A049-M-01",
+    "skill_id": "A049",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "On veut démontrer : le produit de deux nombres impairs est impair.\n\nRemets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le nombre $2pq + p + q$ de cette écriture est un entier : $mn$ est impair.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "On développe : $mn = (2p + 1)(2q + 1) = 4pq + 2p + 2q + 1$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Soit $m$ et $n$ deux entiers impairs : il existe deux entiers $p$ et $q$ tels que $m = 2p + 1$ et $n = 2q + 1$.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "On met 2 en facteur dans les trois premiers termes de ce développement : $mn = 2(2pq + p + q) + 1$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c,b,d,a"
+    },
+    "solution_steps": [
+      "On traduit l'hypothèse avec deux lettres différentes : $m = 2p + 1$ et $n = 2q + 1$ (étape c). Avec la même lettre, on supposerait $m = n$.",
+      "On développe le produit (étape b), puis on met 2 en facteur dans les trois premiers termes (étape d).",
+      "L'écriture $2 \\times$ (un entier) $+ 1$ montre que $mn$ est impair (étape a). L'ordre est c, b, d, a."
+    ],
+    "hint": "Une démonstration commence par traduire l'hypothèse « $m$ et $n$ sont impairs ».",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Arithmétique, Démonstrations : « Le carré d’un nombre impair est impair. »"
+  },
+  {
+    "id": "EX-A049-M-02",
+    "skill_id": "A049",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "On veut prouver que, pour tout entier $n$, $n^2 - n$ est pair.\n\nQuel raisonnement est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Pour $n = 1$, 2, 3 et 4, on trouve 0, 2, 6 et 12, tous pairs. Donc $n^2 - n$ est toujours pair.",
+        "misconception": "L'élève prend des exemples pour une preuve : quatre essais ne disent rien des autres entiers."
+      },
+      {
+        "key": "b",
+        "text": "On écrit $n = 2k + 1$ : $n^2 - n = 4k^2 + 2k = 2(2k^2 + k)$, qui est pair. Donc $n^2 - n$ est toujours pair.",
+        "misconception": "L'élève ne traite que le cas où $n$ est impair : le cas où $n$ est pair n'est pas étudié."
+      },
+      {
+        "key": "c",
+        "text": "Si $n$ est pair, $n^2$ et $n$ sont pairs ; sinon, tous deux sont impairs : leur différence est paire.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$n^2 - n = n(n - 1)$ est un produit de deux entiers, et un tel produit est toujours pair.",
+        "misconception": "L'élève invente une règle fausse : $3 \\times 5 = 15$ est un produit de deux entiers, et il est impair."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Un raisonnement par disjonction des cas couvre tous les entiers : $n$ est soit pair, soit impair.",
+      "Si $n$ est pair, $n^2$ l'est aussi ; si $n$ est impair, $n^2$ l'est aussi, car le carré d'un impair est impair.",
+      "Dans le premier cas, $n^2 - n$ est une différence de deux pairs ; dans le second, de deux impairs : elle est paire dans les deux cas. Quatre essais ne prouvent rien, et le seul cas impair ne suffit pas."
+    ],
+    "hint": "Une preuve doit valoir pour tous les entiers $n$.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Vocabulaire ensembliste et logique : « Par ailleurs, les élèves produisent des raisonnements par disjonction des cas et par l'absurde. »"
+  }
+]

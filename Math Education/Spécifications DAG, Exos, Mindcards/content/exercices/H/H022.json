@@ -1,0 +1,177 @@
+[
+  {
+    "id": "EX-H022-D-01",
+    "skill_id": "H022",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Sur le quadrillage, on a tracé $\\vec{u}$, $\\vec{v}$ et $\\vec{w}$. On écrit $\\vec{w} = a\\vec{u} + b\\vec{v}$.\n\nQue vaut $a$ ?",
+    "image": "figures/EX-H022-D-01",
+    "answer": {
+      "value": 3,
+      "accepted": [
+        "a = 3"
+      ]
+    },
+    "solution_steps": [
+      "$\\vec{u}$ est horizontal : seul $\\vec{v}$ fait monter ou descendre. $\\vec{w}$ descend de 2 carreaux, $\\vec{v}$ monte de 2 : il faut $-\\vec{v}$, donc $b = -1$.",
+      "$-\\vec{v}$ fait aller de 1 carreau vers la gauche ; $\\vec{w}$ va de 5 carreaux vers la droite : il reste 6 carreaux vers la droite, soit 3 fois $\\vec{u}$.",
+      "Donc $\\vec{w} = 3\\vec{u} - \\vec{v}$, et $a = 3$. Contrôle : à partir de K, trois fois $\\vec{u}$ puis $-\\vec{v}$ mènent en L."
+    ],
+    "hint": "Commence par le déplacement vertical : lequel des deux vecteurs le produit ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Représentation d’un vecteur comme combinaison de deux vecteurs non colinéaires. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-H022-D-02",
+    "skill_id": "H022",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "E, F et G sont trois points distincts.\n\nVrai ou faux : $\\overrightarrow{EF} + \\overrightarrow{GF} = \\overrightarrow{EG}$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La relation de Chasles enchaîne deux vecteurs quand l'extrémité du premier est l'origine du second : $\\overrightarrow{EF} + \\overrightarrow{FG} = \\overrightarrow{EG}$.",
+      "Ici, le second vecteur part de G et non de F : on ne peut pas « simplifier » la lettre F.",
+      "L'égalité demanderait $\\overrightarrow{GF} = \\overrightarrow{FG}$, c'est-à-dire F et G confondus. Les points sont distincts : Faux."
+    ],
+    "hint": "Dans la relation de Chasles, où doit commencer le second vecteur ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Représentation d’un vecteur comme combinaison de deux vecteurs non colinéaires. »"
+  },
+  {
+    "id": "EX-H022-E-01",
+    "skill_id": "H022",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "$\\vec{u}$ et $\\vec{v}$ sont deux vecteurs non colinéaires.\n\nRéduis $3(\\vec{u} + \\vec{v}) - 2(\\vec{u} - 2\\vec{v})$.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\vec{u} - \\vec{v}$",
+        "misconception": "L'élève écrit $-2 \\times (-2\\vec{v}) = -4\\vec{v}$ : le produit de deux négatifs est positif."
+      },
+      {
+        "key": "b",
+        "text": "$5\\vec{u} - \\vec{v}$",
+        "misconception": "L'élève fait deux erreurs de signe : il ajoute $2\\vec{u}$ au lieu de le retrancher, et écrit $-2 \\times (-2\\vec{v}) = -4\\vec{v}$."
+      },
+      {
+        "key": "c",
+        "text": "$\\vec{u} + 7\\vec{v}$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$8\\vec{u}$",
+        "misconception": "L'élève réduit $\\vec{u} + 7\\vec{v}$ en un seul vecteur : $\\vec{u}$ et $\\vec{v}$ ne sont pas colinéaires, leur somme ne s'écrit pas $k\\vec{u}$."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On développe : $3(\\vec{u} + \\vec{v}) = 3\\vec{u} + 3\\vec{v}$ et $-2(\\vec{u} - 2\\vec{v}) = -2\\vec{u} + 4\\vec{v}$.",
+      "On regroupe : $(3 - 2)\\vec{u} + (3 + 4)\\vec{v} = \\vec{u} + 7\\vec{v}$.",
+      "$\\vec{u}$ et $\\vec{v}$ ne sont pas colinéaires : on ne peut pas réduire davantage."
+    ],
+    "hint": "Développe chaque parenthèse, signe compris, puis regroupe les $\\vec{u}$ et les $\\vec{v}$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Représentation d’un vecteur comme combinaison de deux vecteurs non colinéaires. »"
+  },
+  {
+    "id": "EX-H022-E-02",
+    "skill_id": "H022",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "I est le milieu de [EF].\n\nDonne le réel $k$ tel que $\\overrightarrow{IE} = k\\,\\overrightarrow{EF}$.",
+    "image": null,
+    "answer": {
+      "value": -0.5,
+      "accepted": [
+        "-1/2",
+        "k = -0,5"
+      ]
+    },
+    "solution_steps": [
+      "I est le milieu de [EF] : $\\overrightarrow{EI} = \\overrightarrow{IF}$, donc $\\overrightarrow{EF} = \\overrightarrow{EI} + \\overrightarrow{IF} = 2\\overrightarrow{EI}$.",
+      "$\\overrightarrow{IE}$ a le sens contraire de $\\overrightarrow{EI}$ et la même longueur : $\\overrightarrow{IE} = -\\overrightarrow{EI} = -\\frac{1}{2}\\overrightarrow{EF}$.",
+      "Donc $k = -\\frac{1}{2} = -0{,}5$."
+    ],
+    "hint": "Exprime d'abord $\\overrightarrow{EF}$ à l'aide de $\\overrightarrow{EI}$.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Caractérisation vectorielle du milieu d’un segment »"
+  },
+  {
+    "id": "EX-H022-M-01",
+    "skill_id": "H022",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "$\\vec{u}$ et $\\vec{v}$ sont deux vecteurs non colinéaires, $\\overrightarrow{PR} = 2\\vec{u} - 3\\vec{v}$ et $\\overrightarrow{PS} = -6\\vec{u} + a\\vec{v}$.\n\nPour quelle valeur de $a$ les points P, R et S sont-ils alignés ?",
+    "image": null,
+    "answer": {
+      "value": 9,
+      "accepted": [
+        "a = 9"
+      ]
+    },
+    "solution_steps": [
+      "P, R et S sont alignés quand $\\overrightarrow{PS}$ et $\\overrightarrow{PR}$ sont colinéaires : comme $\\overrightarrow{PR}$ n'est pas nul, il faut un réel $k$ tel que $\\overrightarrow{PS} = k\\overrightarrow{PR} = 2k\\vec{u} - 3k\\vec{v}$.",
+      "$\\vec{u}$ et $\\vec{v}$ n'étant pas colinéaires, les coefficients de $\\vec{u}$ sont égaux : $2k = -6$, donc $k = -3$.",
+      "Ceux de $\\vec{v}$ aussi : $a = -3k = -3 \\times (-3) = 9$."
+    ],
+    "hint": "Cherche le réel $k$ tel que $\\overrightarrow{PS} = k\\overrightarrow{PR}$.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes en utilisant la représentation la plus adaptée des vecteurs. »"
+  },
+  {
+    "id": "EX-H022-M-02",
+    "skill_id": "H022",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "EFG est un triangle, $\\vec{u} = \\overrightarrow{EF}$ et $\\vec{v} = \\overrightarrow{EG}$. K est le point de [FG] tel que $\\overrightarrow{FK} = \\frac{1}{3}\\overrightarrow{FG}$.\n\nÀ quoi est égal $\\overrightarrow{EK}$ ?",
+    "image": "figures/EX-H022-M-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\frac{2}{3}\\vec{u} + \\frac{1}{3}\\vec{v}$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$\\frac{1}{3}\\vec{u} + \\frac{2}{3}\\vec{v}$",
+        "misconception": "L'élève échange les coefficients : K est plus près de F que de G, c'est $\\vec{u}$ qui compte le plus."
+      },
+      {
+        "key": "c",
+        "text": "$\\vec{u} + \\frac{1}{3}\\vec{v}$",
+        "misconception": "L'élève prend $\\overrightarrow{FG}$ pour $\\vec{v}$ : or $\\overrightarrow{FG} = -\\vec{u} + \\vec{v}$."
+      },
+      {
+        "key": "d",
+        "text": "$\\frac{4}{3}\\vec{u} - \\frac{1}{3}\\vec{v}$",
+        "misconception": "L'élève écrit $\\overrightarrow{FG} = \\vec{u} - \\vec{v}$ en enchaînant les points à l'envers : $\\vec{u} - \\vec{v}$ est $\\overrightarrow{GF}$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Relation de Chasles en passant par F : $\\overrightarrow{EK} = \\overrightarrow{EF} + \\overrightarrow{FK} = \\vec{u} + \\frac{1}{3}\\overrightarrow{FG}$.",
+      "De même, $\\overrightarrow{FG} = \\overrightarrow{FE} + \\overrightarrow{EG} = -\\vec{u} + \\vec{v}$.",
+      "$\\overrightarrow{EK} = \\vec{u} + \\frac{1}{3}(-\\vec{u} + \\vec{v}) = \\frac{2}{3}\\vec{u} + \\frac{1}{3}\\vec{v}$."
+    ],
+    "hint": "Passe par F avec la relation de Chasles, puis écris $\\overrightarrow{FG}$ à l'aide de $\\vec{u}$ et $\\vec{v}$.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes en utilisant la représentation la plus adaptée des vecteurs. »"
+  }
+]
