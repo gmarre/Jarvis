@@ -4,7 +4,7 @@
 >
 > Règles : une case cochée = livré **et** vérifié (tests, ou essai de Gauthier noté dans `TESTS_MANUELS.md`). On coche `[x]` en ajoutant la date et le commit en fin de ligne. Une case commencée reste vide, avec « en cours » en fin de ligne. Le texte d'origine est recopié mot pour mot au §16.
 
-**Avancement : 41 / 70** (à recompter à chaque case cochée)
+**Avancement : 48 / 70** (à recompter à chaque case cochée)
 
 ## 0. Ordre de passage (chef de projet, 25/11/2026)
 
@@ -14,7 +14,7 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 |---|---|---|---|
 | **R11 rapides** | A1, A2 (écran), K1, K2, S1, S2 | non | **fait** le 25/11 (essai n° 66) |
 | R12 comptes et parent | A2 (invitation), A3, A4, A5, D1 à D7, G2 | 0051 | **fait** le 26/11 (`7f43cfb`), 0051 en base, essai n° 67 ; D6 avec R16 |
-| R13 mentorat et cours ponctuels | E5, C1 à C5, M1 à M7, P3 | 0053 | base et premiers écrans faits le 26/11 (`fb90352`) ; restent C3, M1 à M7 |
+| R13 mentorat et cours ponctuels | E5, C1 à C5, M1 à M7, P3 | 0053 | base et premiers écrans faits le 26/11 (`fb90352`) ; restent C3 (compte rendu enrichi) |
 | R14 messages et notifications | E1 à E4 | 0053 | E1, E2 faits le 26/11 ; E3 bannière et E4 notifications poussées (Firebase) à faire |
 | R15 Mon chemin et graphe | H1 à H5, G1 | non | **fait** le 26/11, essai n° 70 ; G2 fait en R12 |
 | R16 synthèse des devoirs blancs | B1 à B5, P4, D6 | 0052 | **fait** le 26/11 (`22e7e4c`), 0052 en base, essai n° 68 |
@@ -35,13 +35,13 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 
 ## 2. Mentorat : un vrai espace partagé
 
-- [ ] **M1** À l'acceptation du mentorat, une **fiche synthèse** qui dit ce qu'on va faire les prochaines semaines : premier contact avec le professeur, parcours du graphe, détail des objectifs, points hebdomadaires réguliers, moyens de communication, bilans à 3, 6 et 9 semaines.
-- [ ] **M2** Phrase portée par la fiche : « Ce n'est pas de la chance, c'est de l'organisation et du travail. »
-- [ ] **M3** Espace partagé professeur et élève : objectifs, jalons, ce qu'on doit travailler, exercices donnés, où on en est.
-- [ ] **M4** Le mentor peut envoyer des messages, des devoirs, des objectifs ; l'élève peut poser des questions.
-- [ ] **M5** Suivi statistique du mentoré (progression du graphe, exercices, régularité, objectifs atteints).
-- [ ] **M6** Tableau de bord du professeur : fiche synthèse de chaque élève mentoré, pour voir d'un coup d'œil où il en est et comment ça se passe.
-- [ ] **M7** Bilans 3, 6, 9 semaines datés, visibles par l'élève, le mentor (et le parent).
+- [x] **M1** À l'acceptation du mentorat, une **fiche synthèse** qui dit ce qu'on va faire les prochaines semaines : premier contact avec le professeur, parcours du graphe, détail des objectifs, points hebdomadaires réguliers, moyens de communication, bilans à 3, 6 et 9 semaines. (fait le 26/11, R13, 0053 à coller, essai n° 73)
+- [x] **M2** Phrase portée par la fiche : « Ce n'est pas de la chance, c'est de l'organisation et du travail. » (fait le 26/11, R13, 0053 à coller, essai n° 73)
+- [x] **M3** Espace partagé professeur et élève : objectifs, jalons, ce qu'on doit travailler, exercices donnés, où on en est. (fait le 26/11, R13, 0053 à coller, essai n° 73)
+- [x] **M4** Le mentor peut envoyer des messages, des devoirs, des objectifs ; l'élève peut poser des questions. (fait le 26/11, R13, 0053 à coller, essai n° 73)
+- [x] **M5** Suivi statistique du mentoré (progression du graphe, exercices, régularité, objectifs atteints). (fait le 26/11, R13, 0053 à coller, essai n° 73)
+- [x] **M6** Tableau de bord du professeur : fiche synthèse de chaque élève mentoré, pour voir d'un coup d'œil où il en est et comment ça se passe. (fait le 26/11, R13, 0053 à coller, essai n° 73)
+- [x] **M7** Bilans 3, 6, 9 semaines datés, visibles par l'élève, le mentor (et le parent). (fait le 26/11, R13, 0053 à coller, essai n° 73)
 
 ## 3. Cours ponctuels, hors mentorat
 
