@@ -5,6 +5,8 @@ import { jourLocal } from '@/lib/devoirs'
 import { formatDateLong } from '@/lib/format'
 import { SEMAINES_MENTORAT, bilanAttendu, pointDeLaSemaine, semaineEnCours } from '@/lib/mentorat'
 import { Button } from '@/components/ui/Button'
+import { FicheSynthese } from '@/components/mentorat/FicheSynthese'
+import { TravailDuMentorat } from '@/components/mentorat/TravailDuMentorat'
 import type { Mentorat } from '@/types/domain'
 
 // Les briques du mentorat, formule A (M1, migration 0050) : la carte d'un
@@ -88,6 +90,10 @@ export function CarteMentorat({
                 : 'Refusé'}
         </span>
       </header>
+
+      {/* Retours du 25 novembre 2026 (M1) : la fiche synthese, des la proposition. */}
+      {(m.etat === 'propose' || m.etat === 'actif') && <FicheSynthese m={m} vue={vue} />}
+      {m.etat === 'actif' && <TravailDuMentorat m={m} vue={vue} />}
 
       <div className="flex flex-col gap-1.5">
         <h3 className="text-[15px] font-semibold text-ink">Les objectifs</h3>
