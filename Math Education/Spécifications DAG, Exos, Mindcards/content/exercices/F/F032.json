@@ -1,0 +1,194 @@
+[
+  {
+    "id": "EX-F032-D-01",
+    "skill_id": "F032",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Dans ce tableau de signes de $(x + 2)(x - 5)$, une case de la dernière ligne est cachée par « ? ».\n\nQuel signe y a-t-il dans cette case ?",
+    "image": "figures/EX-F032-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$+$",
+        "misconception": "L'élève recopie le signe des cases voisines de la dernière ligne, sans regarder les facteurs de cette colonne."
+      },
+      {
+        "key": "b",
+        "text": "$-$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$0$",
+        "misconception": "L'élève confond une case d'intervalle avec une valeur qui annule : 0 ne s'écrit que sous $-2$ et sous 5."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Entre $-2$ et 5, $x + 2$ est positif et $x - 5$ est négatif (lignes des facteurs).",
+      "Le produit d'un nombre positif par un nombre négatif est négatif : on écrit $-$.",
+      "Contrôle : pour $x = 0$, $(0 + 2)(0 - 5) = -10$, négatif. La bonne réponse est b."
+    ],
+    "hint": "Lis les signes des deux facteurs dans la même colonne et applique la règle des signes.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Tableau de signes pour une fonction produit ou quotient. »"
+  },
+  {
+    "id": "EX-F032-D-02",
+    "skill_id": "F032",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Résous $(x - 2)(x + 5) \\leqslant 0$ à l'aide d'un tableau de signes.\n\nDonne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+    "image": null,
+    "answer": {
+      "value": "[-5 ; 2]",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "Zéros des facteurs : $x - 2 = 0$ pour $x = 2$, $x + 5 = 0$ pour $x = -5$. On les range : $-5$ puis 2.",
+      "$x + 5$ est négatif avant $-5$, positif après ; $x - 2$ est négatif avant 2, positif après.",
+      "Le produit est positif avant $-5$, négatif entre $-5$ et 2, positif après 2.",
+      "$\\leqslant 0$ : négatif ou nul. Les zéros $-5$ et 2 sont solutions, l'inégalité est large : $S = [-5 ; 2]$."
+    ],
+    "hint": "Une ligne par facteur, puis la règle des signes sur la dernière ligne.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient. »"
+  },
+  {
+    "id": "EX-F032-E-01",
+    "skill_id": "F032",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On résout $(x + 4)(3 - x) < 0$. Quels sont les réels solutions ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Les $x$ tels que $-4 < x < 3$",
+        "misconception": "L'élève traite $3 - x$ comme $x - 3$ (positif à droite de 3) : il trouve où $(x + 4)(x - 3)$ est négatif."
+      },
+      {
+        "key": "b",
+        "text": "Les $x$ tels que $x \\leqslant -4$ ou $x \\geqslant 3$",
+        "misconception": "L'élève ferme les crochets aux zéros, alors que l'inégalité est stricte : en $-4$ et en 3, le produit vaut 0, qui n'est pas strictement négatif."
+      },
+      {
+        "key": "c",
+        "text": "Les $x$ tels que $x > 3$",
+        "misconception": "L'élève n'étudie qu'un facteur : il résout $3 - x < 0$ et oublie $x + 4$."
+      },
+      {
+        "key": "d",
+        "text": "Les $x$ tels que $x < -4$ ou $x > 3$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Zéros : $-4$ pour $x + 4$, et 3 pour $3 - x$.",
+      "$x + 4$ est négatif avant $-4$, positif après. $3 - x$ est positif avant 3, négatif après ($m = -1 < 0$).",
+      "Le produit est négatif avant $-4$, positif entre $-4$ et 3, négatif après 3.",
+      "Strict : $-4$ et 3 sont exclus. Les solutions sont les $x$ tels que $x < -4$ ou $x > 3$ : la bonne réponse est d."
+    ],
+    "hint": "Attention au signe de $3 - x$ : son coefficient de $x$ est négatif.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient. »"
+  },
+  {
+    "id": "EX-F032-E-02",
+    "skill_id": "F032",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Résous $4x^2 - 9 \\leqslant 0$ en factorisant d'abord $4x^2 - 9$.\n\nDonne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+    "image": null,
+    "answer": {
+      "value": "[-1,5 ; 1,5]",
+      "forme": "intervalle",
+      "accepted": [
+        "[-3/2 ; 3/2]"
+      ]
+    },
+    "solution_steps": [
+      "$4x^2 - 9 = (2x)^2 - 3^2 = (2x - 3)(2x + 3)$.",
+      "Zéros : $2x - 3 = 0$ pour $x = 1{,}5$ ; $2x + 3 = 0$ pour $x = -1{,}5$.",
+      "Le produit est positif avant $-1{,}5$, négatif entre $-1{,}5$ et 1,5, positif après 1,5.",
+      "Large : les zéros sont solutions. $S = [-1{,}5 ; 1{,}5]$."
+    ],
+    "hint": "Reconnais une différence de deux carrés.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient. »"
+  },
+  {
+    "id": "EX-F032-M-01",
+    "skill_id": "F032",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Résous $(x + 2)(x - 1) < 3(x + 2)$.\n\nDonne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+    "image": null,
+    "answer": {
+      "value": "]-2 ; 4[",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "On ne divise pas par $x + 2$ : son signe dépend de $x$. On ramène tout dans le membre de gauche : $(x + 2)(x - 1) - 3(x + 2) < 0$.",
+      "On factorise par $x + 2$ : $(x + 2)(x - 1 - 3) = (x + 2)(x - 4)$. On résout $(x + 2)(x - 4) < 0$.",
+      "Zéros $-2$ et 4 : le produit est négatif entre eux, positif à l'extérieur.",
+      "Strict : $-2$ et 4 exclus. $S = ]-2 ; 4[$. Contrôle : pour $x = -3$, $(-1) \\times (-4) = 4$ et $3 \\times (-1) = -3$ ; $4 < -3$ est faux, $-3$ n'est pas solution."
+    ],
+    "hint": "Passe tout dans le membre de gauche et cherche un facteur commun.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient. »"
+  },
+  {
+    "id": "EX-F032-M-02",
+    "skill_id": "F032",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "On résout $x(x - 3)(x + 2) \\geqslant 0$ à l'aide d'un tableau de signes à trois facteurs. Quels sont les réels solutions ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Les $x$ tels que $-2 \\leqslant x \\leqslant 0$ ou $x \\geqslant 3$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Les $x$ tels que $-2 < x < 0$ ou $x > 3$",
+        "misconception": "L'élève ouvre les crochets aux zéros, alors que l'inégalité est large : en $-2$, 0 et 3, le produit vaut 0, et $0 \\geqslant 0$ est vrai."
+      },
+      {
+        "key": "c",
+        "text": "Les $x$ tels que $x \\leqslant -2$ ou $0 \\leqslant x \\leqslant 3$",
+        "misconception": "L'élève met $+$ à gauche par habitude des produits de deux facteurs. Avec trois facteurs négatifs, le produit est négatif avant $-2$."
+      },
+      {
+        "key": "d",
+        "text": "Les $x$ tels que $x \\geqslant 3$",
+        "misconception": "L'élève ne garde que les $x$ où les trois facteurs sont positifs ; il oublie qu'un produit de deux négatifs et d'un positif est positif."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Zéros rangés : $-2$, 0 et 3.",
+      "Avant $-2$, les trois facteurs sont négatifs : produit négatif. Entre $-2$ et 0 : deux négatifs ($x$ et $x - 3$), un positif : produit positif.",
+      "Entre 0 et 3 : un seul négatif ($x - 3$) : produit négatif. Après 3 : produit positif.",
+      "$\\geqslant 0$ : on garde les zéros. Solutions : $-2 \\leqslant x \\leqslant 0$ ou $x \\geqslant 3$. La bonne réponse est a."
+    ],
+    "hint": "Avec trois facteurs, compte dans chaque colonne le nombre de facteurs négatifs.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient. »"
+  }
+]

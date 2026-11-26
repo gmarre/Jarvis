@@ -1,0 +1,149 @@
+[
+  {
+    "id": "EX-F058-D-01",
+    "skill_id": "F058",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Écris sous la forme d'un intervalle l'ensemble des réels $x$ tels que $|x - 4| \\leqslant 1{,}5$.",
+    "image": null,
+    "answer": {
+      "value": "[2,5 ; 5,5]",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "$|x - 4| \\leqslant 1{,}5$ : la distance de $x$ à 4 est au plus 1,5.",
+      "On va de $4 - 1{,}5 = 2{,}5$ à $4 + 1{,}5 = 5{,}5$, bornes comprises (l'inégalité est large).",
+      "L'ensemble est $\\left[2{,}5 ; 5{,}5\\right]$."
+    ],
+    "hint": "Lis $|x - 4|$ comme la distance de $x$ à 4.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Contenus : « Inéquation du type |𝑥 – a| ⩽ r. Représentation graphique des solutions, intervalle [a – r, a + r]. »"
+  },
+  {
+    "id": "EX-F058-D-02",
+    "skill_id": "F058",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "L'intervalle représenté sur la droite graduée est l'ensemble des réels $x$ tels que $|x - c| \\leqslant r$. Que vaut $c$ ?",
+    "image": "figures/EX-F058-D-02",
+    "answer": {
+      "value": -2
+    },
+    "solution_steps": [
+      "$c$ est le centre de l'intervalle, le milieu de ses bornes $-5$ et 1 : $\\frac{-5 + 1}{2} = \\frac{-4}{2} = -2$.",
+      "Contrôle : de $-2$, on atteint $-5$ en reculant de 3 et 1 en avançant de 3.",
+      "$c = -2$ (et $r = 3$)."
+    ],
+    "hint": "Le centre est à égale distance des deux bornes.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, présentation : « caractériser les intervalles de centre donné. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-F058-E-01",
+    "skill_id": "F058",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "L'intervalle $\\left[-0{,}5 ; 6{,}5\\right]$ est l'ensemble des réels $x$ tels que $|x - 3| \\leqslant r$. Que vaut $r$ ?",
+    "image": null,
+    "answer": {
+      "value": 3.5
+    },
+    "solution_steps": [
+      "Le rayon est la moitié de la longueur de l'intervalle.",
+      "Longueur : $6{,}5 - (-0{,}5) = 7$ ; rayon : $7 \\div 2 = 3{,}5$.",
+      "Contrôle : $3 - 3{,}5 = -0{,}5$ et $3 + 3{,}5 = 6{,}5$. Donc $r = 3{,}5$."
+    ],
+    "hint": "Le rayon va du centre à une borne.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, présentation : « caractériser les intervalles de centre donné. »"
+  },
+  {
+    "id": "EX-F058-E-02",
+    "skill_id": "F058",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "La température $T$ d'un congélateur, en °C, vérifie $|T + 18| < 1{,}5$. Écris l'ensemble des températures possibles sous la forme d'un intervalle.",
+    "image": null,
+    "answer": {
+      "value": "]-19,5 ; -16,5[",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "$T + 18 = T - (-18)$ : $|T + 18|$ est la distance de $T$ à $-18$.",
+      "Distance strictement inférieure à 1,5 : de $-18 - 1{,}5 = -19{,}5$ à $-18 + 1{,}5 = -16{,}5$, bornes exclues (l'inégalité est stricte).",
+      "L'ensemble est $\\left]-19{,}5 ; -16{,}5\\right[$."
+    ],
+    "hint": "Écris $T + 18$ comme une différence $T - \\ldots $ pour trouver le centre.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Contenus : « Inéquation du type |𝑥 – a| ⩽ r. Représentation graphique des solutions, intervalle [a – r, a + r]. »",
+    "methode": "concret"
+  },
+  {
+    "id": "EX-F058-M-01",
+    "skill_id": "F058",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Quelle inégalité décrit l'intervalle $\\left]-7 ; 1\\right[$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$|x - 3| < 4$",
+        "misconception": "L'élève se trompe de signe sur le centre : le centre est $-3$, et $|x - (-3)| = |x + 3|$."
+      },
+      {
+        "key": "b",
+        "text": "$|x + 3| \\leqslant 4$",
+        "misconception": "Inégalité large : elle donne $\\left[-7 ; 1\\right]$, bornes comprises. Les crochets ouverts demandent <."
+      },
+      {
+        "key": "c",
+        "text": "$|x + 3| < 8$",
+        "misconception": "L'élève prend la longueur 8 pour le rayon ; le rayon en est la moitié, 4."
+      },
+      {
+        "key": "d",
+        "text": "$|x + 3| < 4$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Centre : le milieu de $-7$ et 1, $\\frac{-7 + 1}{2} = -3$. Rayon : la moitié de la longueur, $\\frac{1 - (-7)}{2} = 4$.",
+      "Les crochets ouverts excluent $-7$ et 1 : l'inégalité est stricte.",
+      "$|x - (-3)| < 4$, soit $|x + 3| < 4$ : la bonne réponse est d."
+    ],
+    "hint": "Cherche le centre et le rayon de l'intervalle.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, présentation : « caractériser les intervalles de centre donné. »"
+  },
+  {
+    "id": "EX-F058-M-02",
+    "skill_id": "F058",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : l'intervalle $\\left[-2 ; 10\\right]$ est l'ensemble des réels $x$ tels que $|x - 6| \\leqslant 4$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Contrôle sur une borne : pour $x = -2$, $|-2 - 6| = 8$, et $8 > 4$ : $-2$ ne vérifie pas l'inégalité.",
+      "$|x - 6| \\leqslant 4$ donne $\\left[2 ; 10\\right]$. L'intervalle $\\left[-2 ; 10\\right]$ a pour centre 4 et pour rayon 6 : il correspond à $|x - 4| \\leqslant 6$.",
+      "Le centre et le rayon ont été échangés : Faux."
+    ],
+    "hint": "Teste une borne de l'intervalle dans l'inégalité.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, présentation : « caractériser les intervalles de centre donné. »",
+    "methode": "autocontrole"
+  }
+]

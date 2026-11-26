@@ -1,0 +1,151 @@
+[
+  {
+    "id": "EX-F035-D-01",
+    "skill_id": "F035",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Les intervalles I et J sont représentés sur la droite graduée. Écris $I \\cap J$ sous la forme d'un seul intervalle.",
+    "image": "figures/EX-F035-D-01",
+    "answer": {
+      "value": "]0 ; 2]",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "$I \\cap J$ contient les réels qui sont à la fois dans I et dans J : là où les deux traits se superposent, de 0 à 2.",
+      "En 0, J a un crochet ouvert : 0 n'est pas dans J, donc pas dans $I \\cap J$. En 2, I a un crochet fermé et 2 est dans J : 2 est compris.",
+      "$I \\cap J = \\left]0 ; 2\\right]$."
+    ],
+    "hint": "Repère la partie de la droite couverte par les deux traits à la fois.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « d’inclusion, de réunion, d’intersection et de complémentaire »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-F035-D-02",
+    "skill_id": "F035",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Écris l'ensemble des réels $x$ tels que $x \\leqslant -6$ ou $x > -1$ sous la forme d'une réunion d'intervalles disjoints.",
+    "image": null,
+    "answer": {
+      "value": "]-∞ ; -6] ∪ ]-1 ; +∞[",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "$x \\leqslant -6$ donne $\\left]-\\infty ; -6\\right]$ et $x > -1$ donne $\\left]-1 ; +\\infty\\right[$.",
+      "« ou » : $x$ est dans l'un au moins des deux intervalles, c'est leur réunion $\\cup$.",
+      "L'ensemble est $\\left]-\\infty ; -6\\right] \\cup \\left]-1 ; +\\infty\\right[$."
+    ],
+    "hint": "Traduis chaque inégalité par un intervalle, puis demande-toi ce que veut dire « ou ».",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « lire et écrire des propositions contenant les connecteurs « et », « ou » ; »",
+    "methode": "mots"
+  },
+  {
+    "id": "EX-F035-E-01",
+    "skill_id": "F035",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Écris $\\left[-1 ; 6\\right[ \\cup \\left]2 ; 9\\right]$ sous la forme d'un seul intervalle.",
+    "image": null,
+    "answer": {
+      "value": "[-1 ; 9]",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "Les deux intervalles se chevauchent de 2 à 6 : leur réunion n'a pas de trou.",
+      "Elle va de la plus petite borne, $-1$ (comprise dans le premier), à la plus grande, 9 (comprise dans le second). 6 est dans le second, même s'il est exclu du premier.",
+      "La réunion est $\\left[-1 ; 9\\right]$."
+    ],
+    "hint": "Dessine les deux intervalles l'un au-dessus de l'autre sur une droite.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « d’inclusion, de réunion, d’intersection et de complémentaire »"
+  },
+  {
+    "id": "EX-F035-E-02",
+    "skill_id": "F035",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Que vaut $\\left]-\\infty ; -2\\right[ \\cap \\left[-2 ; 3\\right]$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\{-2\\}$",
+        "misconception": "L'élève garde la borne commune ; mais $-2$ est exclu du premier intervalle (crochet ouvert)."
+      },
+      {
+        "key": "b",
+        "text": "$\\emptyset$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$\\left]-\\infty ; 3\\right]$",
+        "misconception": "L'élève fait la réunion au lieu de l'intersection."
+      },
+      {
+        "key": "d",
+        "text": "$\\left[-2 ; 3\\right]$",
+        "misconception": "L'élève garde le second intervalle en entier, sans vérifier que ses réels sont aussi dans le premier."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Un réel de l'intersection doit être strictement inférieur à $-2$ et au moins égal à $-2$.",
+      "Aucun réel ne vérifie les deux. Le seul candidat, $-2$, est exclu du premier intervalle (crochet ouvert).",
+      "L'intersection est vide, $\\emptyset$ : la bonne réponse est b."
+    ],
+    "hint": "Un réel peut-il être à la fois strictement inférieur à $-2$ et au moins égal à $-2$ ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « d’inclusion, de réunion, d’intersection et de complémentaire »"
+  },
+  {
+    "id": "EX-F035-M-01",
+    "skill_id": "F035",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Un club de voile accepte les enfants dont l'âge exact, en années, appartient à $\\left[7 ; 16\\right[$. Une régate accepte ceux dont l'âge appartient à $\\left[12 ; 17\\right]$. Quels âges permettent de faire les deux ? Réponds par un intervalle.",
+    "image": null,
+    "answer": {
+      "value": "[12 ; 16[",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "Faire les deux, c'est avoir un âge dans les deux intervalles : on cherche $\\left[7 ; 16\\right[ \\cap \\left[12 ; 17\\right]$.",
+      "Les âges communs vont de 12 (compris dans les deux) à 16 (exclu du premier).",
+      "Réponse : $\\left[12 ; 16\\right[$."
+    ],
+    "hint": "« Les deux » : faut-il une réunion ou une intersection ?",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « lire et écrire des propositions contenant les connecteurs « et », « ou » ; »",
+    "methode": "concret"
+  },
+  {
+    "id": "EX-F035-M-02",
+    "skill_id": "F035",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : les réels qui appartiennent à $\\left[-3 ; 1\\right]$ mais pas à $\\left]-1 ; 4\\right[$ forment l'intervalle $\\left[-3 ; -1\\right]$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "On retire de $\\left[-3 ; 1\\right]$ les réels de $\\left]-1 ; 4\\right[$, c'est-à-dire ceux de $\\left[-3 ; 1\\right]$ qui sont strictement supérieurs à $-1$.",
+      "Il reste les réels de $-3$ à $-1$. Le nombre $-1$ reste : il n'appartient pas à $\\left]-1 ; 4\\right[$ (crochet ouvert).",
+      "On obtient bien $\\left[-3 ; -1\\right]$ : Vrai."
+    ],
+    "hint": "Dessine les deux intervalles sur une droite, puis efface ce qui est dans le second.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « d’inclusion, de réunion, d’intersection et de complémentaire »"
+  }
+]

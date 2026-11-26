@@ -1,0 +1,194 @@
+[
+  {
+    "id": "EX-A045-D-01",
+    "skill_id": "A045",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Lequel de ces nombres a exactement trois chiffres significatifs ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$0{,}07$",
+        "misconception": "L'élève compte les zéros de tête : 0, 0 et 7. Seul 7 est significatif."
+      },
+      {
+        "key": "b",
+        "text": "$4{,}050$",
+        "misconception": "L'élève ne compte pas le zéro final. Écrit après la virgule, il est significatif : 4, 0, 5, 0."
+      },
+      {
+        "key": "c",
+        "text": "$0{,}000\\,709$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$8{,}016$",
+        "misconception": "L'élève saute le zéro placé entre deux chiffres non nuls et en trouve trois (8, 1, 6). Il compte : 8, 0, 1, 6 font quatre chiffres."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Les chiffres significatifs commencent au premier chiffre non nul. Les zéros de tête ne comptent pas ; les zéros placés après ce premier chiffre comptent.",
+      "$0{,}07$ en a un (7). $4{,}050$ en a quatre (4, 0, 5, 0). $8{,}016$ en a quatre (8, 0, 1, 6).",
+      "$0{,}000\\,709$ en a trois (7, 0, 9) : la bonne réponse est c."
+    ],
+    "hint": "Repère le premier chiffre non nul, puis compte tous les chiffres à partir de lui.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Dans le cadre de la résolution de problèmes, arrondir en donnant le nombre de chiffres significatifs adapté à la situation étudiée. »"
+  },
+  {
+    "id": "EX-A045-D-02",
+    "skill_id": "A045",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Arrondis $0{,}086\\,47$ à deux chiffres significatifs.",
+    "image": null,
+    "answer": {
+      "value": 0.086,
+      "tolerance": 5e-05
+    },
+    "solution_steps": [
+      "Les deux premiers chiffres significatifs sont 8 et 6 : on arrondit au millième.",
+      "Le chiffre suivant est 4, plus petit que 5 : on arrondit vers le bas.",
+      "$0{,}086\\,47 \\approx 0{,}086$."
+    ],
+    "hint": "Repère les deux premiers chiffres significatifs, puis regarde le chiffre qui les suit.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Dans le cadre de la résolution de problèmes, arrondir en donnant le nombre de chiffres significatifs adapté à la situation étudiée. »"
+  },
+  {
+    "id": "EX-A045-E-01",
+    "skill_id": "A045",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Un cercle a un rayon de 4,6 cm. Donne son périmètre en cm, arrondi à deux chiffres significatifs.",
+    "image": null,
+    "answer": {
+      "value": 29,
+      "unit": "cm",
+      "tolerance": 0.05
+    },
+    "solution_steps": [
+      "Périmètre : $2 \\times \\pi \\times 4{,}6 = 9{,}2 \\pi \\approx 28{,}90$ cm.",
+      "Deux chiffres significatifs : 2 et 8. Le chiffre suivant est 9 : on arrondit vers le haut, 28 devient 29.",
+      "Le périmètre vaut environ 29 cm."
+    ],
+    "hint": "Calcule avec la touche $\\pi$, puis garde les deux premiers chiffres significatifs.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Dans le cadre de la résolution de problèmes, arrondir en donnant le nombre de chiffres significatifs adapté à la situation étudiée. »"
+  },
+  {
+    "id": "EX-A045-E-02",
+    "skill_id": "A045",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Une balance précise au centième de kilogramme pèse un colis de 3 kg tout rond. Quelle écriture de cette masse rend compte de la précision de la balance ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "3 kg",
+        "misconception": "Un seul chiffre significatif : l'écriture annonce une précision au kilogramme près."
+      },
+      {
+        "key": "b",
+        "text": "3,0 kg",
+        "misconception": "Deux chiffres significatifs : l'écriture annonce une précision au dixième de kilogramme seulement."
+      },
+      {
+        "key": "c",
+        "text": "3,000 kg",
+        "misconception": "Quatre chiffres significatifs : l'écriture annonce une précision au millième, plus fine que celle de la balance."
+      },
+      {
+        "key": "d",
+        "text": "3,00 kg",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Au centième de kilogramme près, la mesure a deux chiffres après la virgule.",
+      "3,00 kg a trois chiffres significatifs : ses zéros finals disent que les dixièmes et les centièmes ont été mesurés, et valent 0.",
+      "La bonne réponse est d."
+    ],
+    "hint": "Combien de chiffres après la virgule la balance mesure-t-elle ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Dans le cadre de la résolution de problèmes, arrondir en donnant le nombre de chiffres significatifs adapté à la situation étudiée. »"
+  },
+  {
+    "id": "EX-A045-M-01",
+    "skill_id": "A045",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Calculatrice permise. Une plaque carrée a une aire de 0,85 m². Donne la longueur de son côté, en m, avec autant de chiffres significatifs que l'aire.",
+    "image": null,
+    "answer": {
+      "value": 0.92,
+      "unit": "m",
+      "tolerance": 0.0005
+    },
+    "solution_steps": [
+      "Le côté $c$ vérifie $c^2 = 0{,}85$, donc $c = \\sqrt{0{,}85} \\approx 0{,}92195$ m.",
+      "0,85 a deux chiffres significatifs (8 et 5) : le zéro de tête ne compte pas.",
+      "On arrondit à deux chiffres significatifs : le chiffre suivant est 1, on arrondit vers le bas. Le côté mesure environ 0,92 m."
+    ],
+    "hint": "Compte d'abord les chiffres significatifs de 0,85.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Dans le cadre de la résolution de problèmes, arrondir en donnant le nombre de chiffres significatifs adapté à la situation étudiée. »",
+    "methode": "concret"
+  },
+  {
+    "id": "EX-A045-M-02",
+    "skill_id": "A045",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Quelle écriture de $0{,}000\\,399\\,6$ arrondi à trois chiffres significatifs est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$0{,}000\\,399$",
+        "misconception": "L'élève tronque au lieu d'arrondir : le chiffre suivant, 6, impose d'arrondir vers le haut."
+      },
+      {
+        "key": "b",
+        "text": "$0{,}000\\,400$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$0{,}0004$",
+        "misconception": "Le nombre est juste, mais l'écriture n'a qu'un chiffre significatif : les zéros finals font partie de l'arrondi demandé."
+      },
+      {
+        "key": "d",
+        "text": "$0{,}000\\,40$",
+        "misconception": "L'écriture n'a que deux chiffres significatifs (4 et 0) : il en faut trois."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Les trois premiers chiffres significatifs sont 3, 9 et 9 ; le chiffre suivant est 6 : on arrondit vers le haut.",
+      "399 devient 400 : $0{,}000\\,399\\,6 \\approx 0{,}000\\,400$.",
+      "Les deux zéros finals sont significatifs : l'écriture garde trois chiffres significatifs (4, 0, 0). La bonne réponse est b."
+    ],
+    "hint": "Arrondis, puis compte les chiffres significatifs de l'écriture obtenue.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Dans le cadre de la résolution de problèmes, arrondir en donnant le nombre de chiffres significatifs adapté à la situation étudiée. »"
+  }
+]

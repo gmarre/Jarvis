@@ -1,0 +1,145 @@
+[
+  {
+    "id": "EX-A044-D-01",
+    "skill_id": "A044",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On encadre $\\sqrt{6}$ par deux décimaux à un chiffre après la virgule, d'amplitude 0,1 : $a < \\sqrt{6} < b$. Que vaut $a$ ?",
+    "image": null,
+    "answer": {
+      "value": 2.4
+    },
+    "solution_steps": [
+      "Les bornes ont un chiffre après la virgule et $b = a + 0{,}1$.",
+      "$2{,}4^2 = 5{,}76$ et $2{,}5^2 = 6{,}25$. Comme $5{,}76 < 6 < 6{,}25$, on a $2{,}4 < \\sqrt{6} < 2{,}5$.",
+      "Donc $a = 2{,}4$."
+    ],
+    "hint": "Cherche entre quels entiers est $\\sqrt{6}$, puis compare 6 aux carrés des décimaux à un chiffre après la virgule.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Donner un encadrement, d’amplitude donnée, d’un nombre réel par des décimaux. »"
+  },
+  {
+    "id": "EX-A044-D-02",
+    "skill_id": "A044",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Calculatrice permise. On encadre $\\frac{11}{7}$ par deux décimaux à deux chiffres après la virgule, d'amplitude 0,01. Quelle est la borne supérieure de cet encadrement ?",
+    "image": null,
+    "answer": {
+      "value": 1.58
+    },
+    "solution_steps": [
+      "La calculatrice donne $11 \\div 7 = 1{,}5714\\ldots $",
+      "Les deux décimaux à deux chiffres après la virgule qui l'entourent sont 1,57 et 1,58 : $1{,}57 < \\frac{11}{7} < 1{,}58$, d'amplitude $1{,}58 - 1{,}57 = 0{,}01$.",
+      "La borne supérieure est 1,58."
+    ],
+    "hint": "Écris le quotient avec quelques décimales, puis garde deux chiffres après la virgule.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Donner un encadrement, d’amplitude donnée, d’un nombre réel par des décimaux. »"
+  },
+  {
+    "id": "EX-A044-E-01",
+    "skill_id": "A044",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "On encadre $-\\frac{17}{6}$ par deux décimaux à deux chiffres après la virgule, d'amplitude 0,01. Quelle est la borne inférieure de cet encadrement ?",
+    "image": null,
+    "answer": {
+      "value": -2.84
+    },
+    "solution_steps": [
+      "$17 \\div 6 = 2{,}8333\\ldots $, donc $2{,}83 < \\frac{17}{6} < 2{,}84$.",
+      "Les opposés sont rangés dans l'ordre inverse : $-2{,}84 < -\\frac{17}{6} < -2{,}83$.",
+      "La borne inférieure est $-2{,}84$, et non $-2{,}83$, qui est plus grand que $-\\frac{17}{6}$."
+    ],
+    "hint": "Encadre d'abord $\\frac{17}{6}$, puis pense à ce que change le signe moins.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Donner un encadrement, d’amplitude donnée, d’un nombre réel par des décimaux. »"
+  },
+  {
+    "id": "EX-A044-E-02",
+    "skill_id": "A044",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Sans calculatrice, quel encadrement de $\\sqrt{19}$ est juste et d'amplitude 0,1 ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$4 < \\sqrt{19} < 5$",
+        "misconception": "Encadrement juste, mais d'amplitude 1 et non 0,1."
+      },
+      {
+        "key": "b",
+        "text": "$4{,}35 < \\sqrt{19} < 4{,}36$",
+        "misconception": "Encadrement juste, mais d'amplitude 0,01 et non 0,1."
+      },
+      {
+        "key": "c",
+        "text": "$4{,}4 < \\sqrt{19} < 4{,}5$",
+        "misconception": "L'élève part de 4,4, valeur approchée de $\\sqrt{19}$ au dixième, au lieu d'encadrer : $4{,}4^2 = 19{,}36 > 19$, donc $\\sqrt{19} < 4{,}4$."
+      },
+      {
+        "key": "d",
+        "text": "$4{,}3 < \\sqrt{19} < 4{,}4$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Amplitude 0,1 : les deux bornes ont un chiffre après la virgule et diffèrent de 0,1. Cela écarte $4 < \\sqrt{19} < 5$ (amplitude 1) et $4{,}35 < \\sqrt{19} < 4{,}36$ (amplitude 0,01).",
+      "$4{,}4^2 = 19{,}36$ et $19{,}36 > 19$, donc $\\sqrt{19} < 4{,}4$ : l'encadrement par 4,4 et 4,5 est faux.",
+      "$4{,}3^2 = 18{,}49 < 19$ : on a bien $4{,}3 < \\sqrt{19} < 4{,}4$. La bonne réponse est d."
+    ],
+    "hint": "Vérifie d'abord l'amplitude de chaque encadrement, puis compare 19 aux carrés des bornes.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Donner un encadrement, d’amplitude donnée, d’un nombre réel par des décimaux. »"
+  },
+  {
+    "id": "EX-A044-M-01",
+    "skill_id": "A044",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Inès affirme : « $4{,}12 < \\sqrt{17} < 4{,}13$ ». Sans calculatrice, dis si elle a raison.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Pour des nombres positifs, comparer deux nombres revient à comparer leurs carrés.",
+      "$4{,}12^2 = 16{,}9744$ et $16{,}9744 < 17$ ; $4{,}13^2 = 17{,}0569$ et $17{,}0569 > 17$.",
+      "Donc $4{,}12 < \\sqrt{17} < 4{,}13$ : Inès a raison. Vrai."
+    ],
+    "hint": "Contrôle l'encadrement avec les carrés des bornes.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Donner un encadrement, d’amplitude donnée, d’un nombre réel par des décimaux. »",
+    "methode": "autocontrole"
+  },
+  {
+    "id": "EX-A044-M-02",
+    "skill_id": "A044",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "On encadre $-\\sqrt{20}$ par deux décimaux à un chiffre après la virgule, d'amplitude 0,1. Quelle est la borne supérieure de cet encadrement ?",
+    "image": null,
+    "answer": {
+      "value": -4.4
+    },
+    "solution_steps": [
+      "$4{,}4^2 = 19{,}36$ et $4{,}5^2 = 20{,}25$. Comme $19{,}36 < 20 < 20{,}25$, on a $4{,}4 < \\sqrt{20} < 4{,}5$.",
+      "Les opposés sont rangés dans l'ordre inverse : $-4{,}5 < -\\sqrt{20} < -4{,}4$.",
+      "La borne supérieure est $-4{,}4$."
+    ],
+    "hint": "Encadre d'abord $\\sqrt{20}$ avec les carrés, puis pense au signe moins.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Contenus : « Encadrement décimal d’un nombre réel à 10–𝑛 près. »"
+  }
+]

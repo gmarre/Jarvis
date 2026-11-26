@@ -1,0 +1,173 @@
+[
+  {
+    "id": "EX-F034-D-01",
+    "skill_id": "F034",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Écris sous la forme d'un intervalle l'ensemble des réels $x$ tels que $-3 \\leqslant x < 6$.",
+    "image": null,
+    "answer": {
+      "value": "[-3 ; 6[",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "$-3 \\leqslant x$ : $-3$ est atteint, le crochet est fermé (tourné vers l'intervalle).",
+      "$x < 6$ : 6 n'est pas atteint, le crochet est ouvert (tourné vers l'extérieur).",
+      "L'ensemble est $\\left[-3 ; 6\\right[$."
+    ],
+    "hint": "Pour chaque borne, demande-toi si elle fait partie de l'ensemble.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, présentation : « La notion d’intervalle, présentée comme ensemble de nombres vérifiant des inégalités, est nouvelle. »"
+  },
+  {
+    "id": "EX-F034-D-02",
+    "skill_id": "F034",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quel intervalle I est représenté sur la droite graduée ?",
+    "image": "figures/EX-F034-D-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\left]-\\infty ; -1\\right]$",
+        "misconception": "L'élève ferme le crochet en $-1$ ; or le crochet dessiné est tourné vers l'extérieur : $-1$ n'est pas dans l'intervalle."
+      },
+      {
+        "key": "b",
+        "text": "$\\left]-1 ; +\\infty\\right[$",
+        "misconception": "L'élève se trompe de côté : le trait part de $-1$ vers la gauche, vers $-\\infty$."
+      },
+      {
+        "key": "c",
+        "text": "$\\left[-\\infty ; -1\\right[$",
+        "misconception": "L'élève ferme le crochet du côté de l'infini : $-\\infty$ n'est pas un nombre, le crochet y est toujours ouvert."
+      },
+      {
+        "key": "d",
+        "text": "$\\left]-\\infty ; -1\\right[$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le trait part de $-1$ et file vers la gauche sans fin : l'intervalle contient des réels aussi petits qu'on veut.",
+      "En $-1$, le crochet est tourné vers l'extérieur : $-1$ est exclu. Du côté de $-\\infty$, le crochet est toujours ouvert.",
+      "I = $\\left]-\\infty ; -1\\right[$ : la bonne réponse est d."
+    ],
+    "hint": "Regarde dans quel sens part le trait, puis dans quel sens est tourné le crochet en $-1$.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Représenter un intervalle de la droite numérique. Déterminer si un nombre réel appartient à un intervalle donné. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-F034-E-01",
+    "skill_id": "F034",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : l'intervalle $\\left[1 ; 4\\right]$ contient exactement quatre nombres.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$\\left[1 ; 4\\right]$ contient tous les réels $x$ tels que $1 \\leqslant x \\leqslant 4$, pas seulement les entiers.",
+      "Par exemple, $1{,}5 \\in$ $\\left[1 ; 4\\right]$, $2{,}01 \\in$ $\\left[1 ; 4\\right]$ et $\\sqrt{10} \\in$ $\\left[1 ; 4\\right]$ (car $9 < 10 < 16$).",
+      "Il en contient une infinité, pas seulement 1, 2, 3 et 4 : Faux."
+    ],
+    "hint": "Cherche un nombre de l'intervalle qui n'est pas un entier.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, présentation : « La notion d’intervalle, présentée comme ensemble de nombres vérifiant des inégalités, est nouvelle. »"
+  },
+  {
+    "id": "EX-F034-E-02",
+    "skill_id": "F034",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Le réel $x$ est au plus égal à $-4$. Écris l'ensemble des valeurs possibles de $x$ sous la forme d'un intervalle.",
+    "image": null,
+    "answer": {
+      "value": "]-∞ ; -4]",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "« Au plus égal à $-4$ » signifie $x \\leqslant -4$ : $-4$ est permis.",
+      "Tous les réels plus petits que $-4$ conviennent, sans limite vers la gauche.",
+      "L'ensemble est $\\left]-\\infty ; -4\\right]$ : crochet fermé en $-4$, ouvert du côté de $-\\infty$."
+    ],
+    "hint": "Traduis « au plus égal à » par un symbole d'inégalité.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, présentation : « La notion d’intervalle, présentée comme ensemble de nombres vérifiant des inégalités, est nouvelle. »",
+    "methode": "mots"
+  },
+  {
+    "id": "EX-F034-M-01",
+    "skill_id": "F034",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Sans calculatrice, quel intervalle contient $-\\sqrt{15}$ mais ne contient pas $-3$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\left[-4 ; -3\\right]$",
+        "misconception": "$-\\sqrt{15}$ y est, mais $-3$ aussi : le crochet est fermé en $-3$."
+      },
+      {
+        "key": "b",
+        "text": "$\\left]-3 ; -2\\right[$",
+        "misconception": "L'élève range $-\\sqrt{15}$ après $-3$, comme pour des nombres positifs. Or $\\sqrt{15} > 3$, donc $-\\sqrt{15} < -3$."
+      },
+      {
+        "key": "c",
+        "text": "$\\left]-4 ; -3\\right[$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$\\left]-3{,}8 ; -3\\right[$",
+        "misconception": "L'élève prend 3,8 pour une valeur trop grande de $\\sqrt{15}$. Or $3{,}8^2 = 14{,}44 < 15$ : $-\\sqrt{15}$ est à gauche de $-3{,}8$."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "$3^2 = 9 < 15 < 16 = 4^2$, donc $3 < \\sqrt{15} < 4$, et en prenant les opposés $-4 < -\\sqrt{15} < -3$.",
+      "$3{,}8^2 = 14{,}44 < 15$, donc $\\sqrt{15} > 3{,}8$ et $-\\sqrt{15} < -3{,}8$ : $\\left]-3{,}8 ; -3\\right[$ ne contient pas $-\\sqrt{15}$.",
+      "$\\left[-4 ; -3\\right]$ contient $-3$. $\\left]-4 ; -3\\right[$ contient $-\\sqrt{15}$ et son crochet ouvert exclut $-3$ : la bonne réponse est c."
+    ],
+    "hint": "Encadre $\\sqrt{15}$ entre deux entiers, puis pense à ce que change le signe moins.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Représenter un intervalle de la droite numérique. Déterminer si un nombre réel appartient à un intervalle donné. »"
+  },
+  {
+    "id": "EX-F034-M-02",
+    "skill_id": "F034",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Combien de nombres entiers relatifs appartiennent à l'intervalle $\\left]-2{,}5 ; 4\\right]$ ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "sept"
+      ]
+    },
+    "solution_steps": [
+      "Ce sont les entiers strictement plus grands que $-2{,}5$ et au plus égaux à 4.",
+      "Ce sont $-2$, $-1$, 0, 1, 2, 3 et 4 : 4 est compris (crochet fermé) ; $-2{,}5$ n'est pas entier, et $-3 < -2{,}5$.",
+      "Il y en a 7."
+    ],
+    "hint": "Écris la liste des entiers, en commençant par le plus petit.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Représenter un intervalle de la droite numérique. Déterminer si un nombre réel appartient à un intervalle donné. »"
+  }
+]

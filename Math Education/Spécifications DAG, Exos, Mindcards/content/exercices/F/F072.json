@@ -1,0 +1,168 @@
+[
+  {
+    "id": "EX-F072-D-01",
+    "skill_id": "F072",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "On sait que $u < v$. En multipliant les deux membres par 4, on obtient $4u < 4v$.\n\nVrai ou faux : en les multipliant par $-4$, on obtient $-4u < -4v$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Multiplier les deux membres d'une inégalité par un nombre strictement positif, comme 4, conserve le sens : $4u < 4v$ est juste.",
+      "Multiplier par un nombre strictement négatif, comme $-4$, change le sens : on obtient $-4u > -4v$.",
+      "Exemple : $1 < 2$, mais $-4 \\times 1 = -4$ et $-4 \\times 2 = -8$, et $-4 > -8$. L'affirmation est fausse."
+    ],
+    "hint": "Choisis deux nombres rangés, multiplie-les tous les deux par $-4$ et compare les résultats.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Somme d’inégalités. Produit d’une inégalité par un réel positif, négatif, en liaison avec le sens de variation d’une fonction affine. »",
+    "methode": "variation"
+  },
+  {
+    "id": "EX-F072-D-02",
+    "skill_id": "F072",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "On sait que $x \\leqslant 7$. On multiplie les deux membres par 3, puis on leur ajoute 2.\n\nComplète : $3x + 2 \\leqslant \\ldots$",
+    "image": null,
+    "answer": {
+      "value": 23
+    },
+    "solution_steps": [
+      "3 est positif : multiplier par 3 conserve le sens. $x \\leqslant 7$ donne $3x \\leqslant 21$.",
+      "Ajouter un même nombre aux deux membres conserve toujours le sens : $3x + 2 \\leqslant 21 + 2$, soit $3x + 2 \\leqslant 23$."
+    ],
+    "hint": "Fais sur 7 les mêmes opérations que sur $x$, et demande-toi si le sens change.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Somme d’inégalités. Produit d’une inégalité par un réel positif, négatif, en liaison avec le sens de variation d’une fonction affine. »"
+  },
+  {
+    "id": "EX-F072-E-01",
+    "skill_id": "F072",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "On sait que $-3 \\leqslant x \\leqslant 2$.\n\nComplète avec le plus grand nombre possible : $\\ldots \\leqslant 4 - 5x \\leqslant 19$",
+    "image": null,
+    "answer": {
+      "value": -6
+    },
+    "solution_steps": [
+      "On multiplie par $-5$, nombre négatif : le sens des deux inégalités change.",
+      "$-3 \\leqslant x$ donne $15 \\geqslant -5x$, et $x \\leqslant 2$ donne $-5x \\geqslant -10$. Donc $-10 \\leqslant -5x \\leqslant 15$.",
+      "On ajoute 4 aux trois membres : $-6 \\leqslant 4 - 5x \\leqslant 19$. On ne peut pas mettre plus que $-6$ : pour $x = 2$, $4 - 5x$ vaut exactement $-6$."
+    ],
+    "hint": "Encadre d'abord $-5x$ en faisant attention au sens, puis ajoute 4.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Somme d’inégalités. Produit d’une inégalité par un réel positif, négatif, en liaison avec le sens de variation d’une fonction affine. »"
+  },
+  {
+    "id": "EX-F072-E-02",
+    "skill_id": "F072",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On sait que $1 < u < 2$ et $7 < v < 10$. Quel encadrement de $v - u$ est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$6 < v - u < 8$",
+        "misconception": "L'élève soustrait les encadrements membre à membre ($7 - 1$ et $10 - 2$). C'est faux : avec $u = 1{,}1$ et $v = 9{,}9$, $v - u = 8{,}8$, qui dépasse 8."
+      },
+      {
+        "key": "b",
+        "text": "$8 < v - u < 12$",
+        "misconception": "L'élève additionne les deux encadrements : il encadre $u + v$, pas $v - u$."
+      },
+      {
+        "key": "c",
+        "text": "$-9 < v - u < -5$",
+        "misconception": "L'élève encadre $u - v$ au lieu de $v - u$ : ces deux nombres sont opposés."
+      },
+      {
+        "key": "d",
+        "text": "$5 < v - u < 9$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "On écrit $v - u = v + (-u)$. On multiplie $1 < u < 2$ par $-1$ : le sens change, $-2 < -u < -1$.",
+      "On additionne membre à membre deux inégalités de même sens : $7 + (-2) < v + (-u) < 10 + (-1)$.",
+      "Donc $5 < v - u < 9$ : la bonne réponse est d. On ne soustrait jamais deux encadrements membre à membre."
+    ],
+    "hint": "Encadre d'abord $-u$, puis additionne avec l'encadrement de $v$.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Somme d’inégalités. Produit d’une inégalité par un réel positif, négatif, en liaison avec le sens de variation d’une fonction affine. »"
+  },
+  {
+    "id": "EX-F072-M-01",
+    "skill_id": "F072",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "On sait que $-4 < x < 1$ et $2 < y < 5$.\n\nComplète avec le plus grand nombre possible : $\\ldots < 2x - y < 0$",
+    "image": null,
+    "answer": {
+      "value": -13
+    },
+    "solution_steps": [
+      "2 est positif : $-4 < x < 1$ donne $-8 < 2x < 2$.",
+      "$-1$ est négatif : $2 < y < 5$ donne $-5 < -y < -2$, le sens a changé.",
+      "On additionne membre à membre ces deux inégalités de même sens : $-8 + (-5) < 2x - y < 2 + (-2)$, soit $-13 < 2x - y < 0$. On ne peut pas mettre plus que $-13$ : avec $x$ proche de $-4$ et $y$ proche de 5, $2x - y$ est aussi proche de $-13$ qu'on veut."
+    ],
+    "hint": "Encadre $2x$, puis $-y$, puis additionne.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Somme d’inégalités. Produit d’une inégalité par un réel positif, négatif, en liaison avec le sens de variation d’une fonction affine. »"
+  },
+  {
+    "id": "EX-F072-M-02",
+    "skill_id": "F072",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "On sait que $-2 \\leqslant x \\leqslant 1$. Sami encadre $7 - 3x$.\n\nÉtape 1 : $-6 \\leqslant 3x \\leqslant 3$.\n\nÉtape 2 : $6 \\leqslant -3x \\leqslant -3$.\n\nÉtape 3 : $13 \\leqslant 7 - 3x \\leqslant 4$.\n\nÀ quelle étape Sami se trompe-t-il ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "À l'étape 1",
+        "misconception": "L'élève croit qu'il faut changer le sens dès qu'un nombre négatif apparaît. Or on multiplie par 3, qui est positif : le sens est conservé."
+      },
+      {
+        "key": "b",
+        "text": "À l'étape 2",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "À l'étape 3",
+        "misconception": "L'élève voit que le résultat est absurde (13 n'est pas inférieur à 4), mais ajouter 7 aux trois membres est juste : l'erreur vient d'avant."
+      },
+      {
+        "key": "d",
+        "text": "Nulle part, tout est juste",
+        "misconception": "L'élève ne contrôle pas le résultat : $13 \\leqslant \\ldots \\leqslant 4$ est impossible, puisque 13 est plus grand que 4."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "Étape 1 : on multiplie par 3, positif, le sens est conservé. $-6 \\leqslant 3x \\leqslant 3$ est juste.",
+      "Étape 2 : multiplier par $-1$ change le sens. On obtient $6 \\geqslant -3x \\geqslant -3$, soit $-3 \\leqslant -3x \\leqslant 6$. Sami a gardé le sens : l'erreur est à l'étape 2.",
+      "Contrôle : écrire $6 \\leqslant \\ldots \\leqslant -3$ est impossible, car 6 est plus grand que $-3$.",
+      "L'encadrement juste est $4 \\leqslant 7 - 3x \\leqslant 13$."
+    ],
+    "hint": "À chaque étape, demande-toi par quel nombre on a multiplié, et s'il est positif ou négatif.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Somme d’inégalités. Produit d’une inégalité par un réel positif, négatif, en liaison avec le sens de variation d’une fonction affine. »",
+    "methode": "exemple_resolu"
+  }
+]

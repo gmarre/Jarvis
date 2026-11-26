@@ -104,9 +104,12 @@ describe('test d entree d un eleve de lycee', () => {
     expect(etat.current).toBe('N902')
   })
 
-  it('en 2nde, interroge les Fonctions de sa classe, jamais la 1re', () => {
+  it('en 2nde, interroge des notions de sa classe, jamais la 1re', () => {
+    // Depuis le pilote L1 (26 novembre 2026), la 2nde a ses vraies notions :
+    // le test les interroge, la notion fictive J901 n'est plus la seule.
     const etat = passer('2nde', true)
-    expect(etat.asked).toContain('J901')
+    const deLaClasse = (id: string) => (skills.find((s) => s.id === id)?.school_level ?? (id === 'J901' ? '2nde' : null)) === '2nde'
+    expect(etat.asked.some(deLaClasse)).toBe(true)
     expect(etat.asked.some((id) => id.startsWith('M') || id.startsWith('N'))).toBe(false)
   })
 

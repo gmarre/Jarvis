@@ -1,0 +1,171 @@
+[
+  {
+    "id": "EX-J050-D-01",
+    "skill_id": "J050",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "La fonction affine $f$ est définie par $f(x) = 3 - 5x$. On l'écrit $f(x) = mx + p$ (au collège, $ax + b$).\n\nQuel est son taux d'accroissement $m$ ?",
+    "image": null,
+    "answer": {
+      "value": -5
+    },
+    "solution_steps": [
+      "On range l'expression : $3 - 5x = -5x + 3$.",
+      "Le nombre qui multiplie $x$ est $-5$ : $m = -5$ et $p = 3$.",
+      "Le taux d'accroissement est le coefficient de $x$, pas le premier nombre écrit."
+    ],
+    "hint": "Écris l'expression sous la forme « nombre fois $x$, plus nombre ».",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Contenus : « Pour une fonction affine donnée par ƒ (𝑥) = m𝑥 + p, interprétation de m comme taux d’accroissement et de p comme ordonnée à l’origine. »"
+  },
+  {
+    "id": "EX-J050-D-02",
+    "skill_id": "J050",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "La droite $d$ représente une fonction affine $f(x) = mx + p$. Quelle phrase est juste ?",
+    "image": "figures/EX-J050-D-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$m < 0$, car la droite coupe l'axe des ordonnées sous l'origine",
+        "misconception": "L'élève lit le signe de $p$, l'ordonnée à l'origine, au lieu du sens de la droite."
+      },
+      {
+        "key": "b",
+        "text": "$m = -3$, car la droite coupe l'axe des ordonnées en $-3$",
+        "misconception": "L'élève confond le taux d'accroissement $m$ et l'ordonnée à l'origine : $-3$ est $p$. Quand $x$ augmente de 1, la droite monte de 2 : $m = 2$."
+      },
+      {
+        "key": "c",
+        "text": "$m > 0$, car la droite monte de gauche à droite",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$m < 0$, car la droite coupe l'axe des abscisses à droite de l'origine",
+        "misconception": "L'élève lit un point de la droite au lieu de son sens : $d$ coupe l'axe des abscisses à droite de l'origine, en 1,5, et pourtant elle monte."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Le signe de $m$ donne le sens de variation : la droite monte si $m > 0$, descend si $m < 0$.",
+      "La droite $d$ monte de gauche à droite : $f$ est croissante, donc $m > 0$.",
+      "Le point où la droite coupe l'axe des ordonnées donne $p$, pas le signe de $m$. La bonne réponse est c."
+    ],
+    "hint": "Quand $x$ augmente de 1, de combien varie l'ordonnée d'un point de $d$ ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Contenus : « Variations d’une fonction affine selon le signe du coefficient directeur. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-J050-E-01",
+    "skill_id": "J050",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "La fonction $f$ est affine, avec $f(-3) = 1$ et $f(1) = 11$. Calcule son taux d'accroissement $m$.",
+    "image": null,
+    "answer": {
+      "value": 2.5,
+      "accepted": [
+        "5/2"
+      ]
+    },
+    "solution_steps": [
+      "Le taux d'accroissement est $m = \\frac{f(1) - f(-3)}{1 - (-3)}$.",
+      "$m = \\frac{11 - 1}{1 + 3} = \\frac{10}{4} = 2{,}5$.",
+      "On divise la variation des images par la variation des $x$, dans le même ordre, et pas l'inverse."
+    ],
+    "hint": "Divise la différence des images par la différence des valeurs de $x$.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Contenus : « Pour une fonction affine donnée par ƒ (𝑥) = m𝑥 + p, interprétation de m comme taux d’accroissement et de p comme ordonnée à l’origine. »"
+  },
+  {
+    "id": "EX-J050-E-02",
+    "skill_id": "J050",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "La fonction $f$ est affine, de taux d'accroissement $-2$.\n\nVrai ou faux : $f(7) - f(3) = -8$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Pour une fonction affine $f(x) = mx + p$, $f(b) - f(a) = m(b - a)$ : la variation des images vaut $m$ fois la variation des $x$.",
+      "$f(7) - f(3) = -2 \\times (7 - 3) = -2 \\times 4 = -8$.",
+      "C'est vrai, et cela ne dépend pas de $p$."
+    ],
+    "hint": "Pense à ce que mesure le taux d'accroissement entre deux valeurs de $x$.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Contenus : « Pour une fonction affine donnée par ƒ (𝑥) = m𝑥 + p, interprétation de m comme taux d’accroissement et de p comme ordonnée à l’origine. »"
+  },
+  {
+    "id": "EX-J050-M-01",
+    "skill_id": "J050",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "On veut démontrer : si $m < 0$, la fonction affine $f(x) = mx + p$ est décroissante sur $\\mathbb{R}$.\n\nRemets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Or $v - u > 0$ et $m < 0$ : ce produit est strictement négatif.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Soit $u$ et $v$ deux réels quelconques tels que $u < v$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Donc $f(v) < f(u)$ : $f$ est décroissante sur $\\mathbb{R}$.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$f(v) - f(u) = (mv + p) - (mu + p) = m(v - u)$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "b,d,a,c"
+    },
+    "solution_steps": [
+      "On part de deux réels quelconques rangés : $u < v$ (étape b).",
+      "On calcule la différence de leurs images : $f(v) - f(u) = m(v - u)$ (étape d).",
+      "On étudie le signe de ce produit : $v - u > 0$ et $m < 0$, donc il est négatif (étape a).",
+      "On conclut : $f(v) < f(u)$, les images sont rangées dans l'ordre contraire, $f$ est décroissante (étape c). L'ordre est b, d, a, c."
+    ],
+    "hint": "Une démonstration de sens de variation commence toujours par deux réels rangés.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Démonstrations : « Variations des fonctions affines. »"
+  },
+  {
+    "id": "EX-J050-M-02",
+    "skill_id": "J050",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "La fonction $f$ est affine, avec $f(-2) = 5$ et $f(4) = 2$. Que vaut $f(10)$ ?",
+    "image": null,
+    "answer": {
+      "value": -1
+    },
+    "solution_steps": [
+      "Taux d'accroissement : $m = \\frac{2 - 5}{4 - (-2)} = \\frac{-3}{6} = -0{,}5$.",
+      "De 4 à 10, $x$ augmente de 6 : $f(10) - f(4) = -0{,}5 \\times 6 = -3$.",
+      "$f(10) = f(4) - 3 = 2 - 3 = -1$."
+    ],
+    "hint": "Calcule d'abord le taux d'accroissement, puis utilise-le entre 4 et 10.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Contenus : « Pour une fonction affine donnée par ƒ (𝑥) = m𝑥 + p, interprétation de m comme taux d’accroissement et de p comme ordonnée à l’origine. »"
+  }
+]
