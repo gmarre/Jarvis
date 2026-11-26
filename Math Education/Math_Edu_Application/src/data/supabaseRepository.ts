@@ -65,6 +65,9 @@ import type {
   ReponseSeance,
   SeanceDirect,
   PlanRevision,
+  AncienEleve,
+  AncienProf,
+  AvisCours,
 } from '@/types/domain'
 
 // =============================================================================
@@ -974,6 +977,8 @@ export const supabaseRepository: DataRepository = {
           // Le trigger de 0018 reprend duree, places et prix de l'offre.
           ...(slot.offer_id ? { offer_id: slot.offer_id } : {}),
           ...(slot.reserve_suivi ? { reserve_suivi: true } : {}),
+          // « anciens » n'existe qu'avec 0053 ; « mentores » passe par reserve_suivi (trigger de 0053).
+          ...(slot.ouvert_a === 'anciens' ? { ouvert_a: 'anciens' } : {}),
         })),
         // Republier un horaire deja ouvert ne doit pas etre une erreur.
         { onConflict: 'prof_id,start_at', ignoreDuplicates: true },
@@ -1602,6 +1607,73 @@ export const supabaseRepository: DataRepository = {
       .order('cree_le', { ascending: true })
     if (error) throw erreur('Lecture des messages', error)
     return (data ?? []) as MessageSuivi[]
+  },
+
+  async marquerFilLu(suiviId) {
+    const db = requireSupabase()
+    const { error } = await db.rpc('marquer_fil_lu', { suivi: suiviId })
+    if (error) throw erreur('Lecture du fil', error)
+  },
+
+  async getNonLus() {
+    const db = requireSupabase()
+    const { data, error } = await db.rpc('mes_non_lus')
+    // Avant 0053 : aucune pastille.
+    if (error && ['42883', 'PGRST202'].includes(error.code ?? '')) return []
+    if (error) throw erreur('Lecture des messages non lus', error)
+    return ((data ?? []) as { suivi_id: string; non_lus: number }[]).map((x) => ({ ...x, non_lus: Number(x.non_lus) }))
+  },
+
+  async getAnciensEleves() {
+    const db = requireSupabase()
+    const { data, error } = await db.rpc('mes_anciens_eleves')
+    if (error && ['42883', 'PGRST202'].includes(error.code ?? '')) return []
+    if (error) throw erreur('Lecture des anciens élèves', error)
+    return ((data ?? []) as AncienEleve[]).map((x) => ({ ...x, nb_cours: Number(x.nb_cours) }))
+  },
+
+  async getAnciensProfs() {
+    const db = requireSupabase()
+    const { data, error } = await db.rpc('mes_anciens_profs')
+    if (error && ['42883', 'PGRST202'].includes(error.code ?? '')) return []
+    if (error) throw erreur('Lecture des anciens professeurs', error)
+    return ((data ?? []) as AncienProf[]).map((x) => ({ ...x, nb_cours: Number(x.nb_cours) }))
+  },
+
+  async getAvisCours() {
+    const db = requireSupabase()
+    const { data, error } = await db.from('avis_cours').select('*').order('cree_le', { ascending: false })
+    if (error && ['42P01', 'PGRST205'].includes(error.code ?? '')) return []
+    if (error) throw erreur('Lecture des avis', error)
+    return (data ?? []) as AvisCours[]
+  },
+
+  async noterCours(creneauId, note, commentaire) {
+    const db = requireSupabase()
+    const { error } = await db.rpc('noter_cours', { creneau: creneauId, note, commentaire })
+    if (error) {
+      if (['42883', 'PGRST202'].includes(error.code ?? '')) {
+        throw new RepositoryError('La note des cours n’est pas encore ouverte sur le serveur.', error, true)
+      }
+      if (error.code === '23505') throw new RepositoryError('Tu as déjà noté ce cours.', error, true)
+      if (/Avis :/.test(error.message)) throw new RepositoryError(error.message.replace(/^.*Avis : /, ''), error, true)
+      throw erreur('Note du cours', error)
+    }
+  },
+
+  async getCoursANoter() {
+    const db = requireSupabase()
+    const { data, error } = await db.rpc('mes_cours_a_noter')
+    if (error) return []
+    return (data ?? []) as { creneau_id: string; prof_id: string; nom_court: string; start_at: string }[]
+  },
+
+  async getNoteMoyenneProf(profId) {
+    const db = requireSupabase()
+    const { data, error } = await db.rpc('note_moyenne_prof', { prof: profId })
+    if (error) return null
+    const ligne = (data as { moyenne: number; nombre: number }[] | null)?.[0]
+    return ligne ? { moyenne: Number(ligne.moyenne), nombre: Number(ligne.nombre) } : null
   },
 
   async envoyerMessage(suiviId, texte) {

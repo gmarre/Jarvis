@@ -1,3 +1,5 @@
+import { CarteMessages } from '@/components/accueil/CarteMessages'
+import { NoterMonCours } from '@/components/accueil/NoterMonCours'
 import { marchesDeRevision } from '@/lib/cheminRevision'
 import { AppShell, PageBody } from '@/components/layout/AppShell'
 import { Badge } from '@/components/ui/Badge'
@@ -49,7 +51,15 @@ export default function WorkspacePage() {
   // reste apres la reponse, pour la note facultative.
   const [lendemainId] = useState(() => controleSansRessenti(session.controles, jourLocal(), jourLocal(addDays(new Date(), -7)))?.id ?? null)
   const lendemain = lendemainId ? (session.controles.find((c) => c.id === lendemainId) ?? null) : null
-  const question = lendemain && <QuestionLendemain controle={lendemain} nom={nomDuControle(lendemain.chapitres[0])} />
+  // Apres un cours fini, sa note sur 5 etoiles (retours du 25 novembre, C4), avant la question du lendemain.
+  const question = (
+    <>
+      {/* Retours du 25 novembre (E1) : le message du mentor en tete, bien visible. */}
+      <CarteMessages />
+      <NoterMonCours />
+      {lendemain && <QuestionLendemain controle={lendemain} nom={nomDuControle(lendemain.chapitres[0])} />}
+    </>
+  )
   const bandeauVisible = !(lendemain && !lendemain.ressenti)
   const primaire = palierDe(session.profile) === 'primaire'
   const ligne = plan.priority ? session.progress[plan.priority.id] : undefined

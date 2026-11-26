@@ -502,7 +502,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   )
 
   const openSlots = useCallback<SessionValue['openSlots']>(
-    async (dayIso, starts, domaines, offre, reserve) => {
+    async (dayIso, starts, domaines, offre, ouvertA = 'tous') => {
       const profId = session?.profile.id
       if (!profId) return 0
 
@@ -515,7 +515,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           prix_eur: offre?.prix_eur ?? 20,
           domaines: offre ? [...new Set(offre.skill_ids.map((id) => id.slice(0, 1)))].sort() : domaines,
           offer_id: offre?.id ?? null,
-          reserve_suivi: reserve ?? false,
+          reserve_suivi: ouvertA === 'mentores',
+          ouvert_a: ouvertA,
         }
       })
 

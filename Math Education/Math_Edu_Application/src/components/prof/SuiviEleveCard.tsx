@@ -22,8 +22,10 @@ interface Props {
   eleveId: string
   prenom: string
   niveau: SchoolLevel | null
-  /** Le suivi est actif : le prof peut ecrire. */
+  /** Le suivi est actif et porte un mentorat actif (0053) : le prof peut ecrire. */
   actif: boolean
+  /** Suivi actif sans mentorat : la phrase dit pourquoi rien ne s'ecrit. */
+  sansMentorat?: boolean
   /** Progression partagee par l'eleve, ou null : sert a dire si un devoir est fait. */
   progress: ProgressMap | null
 }
@@ -35,7 +37,7 @@ const dansUneSemaine = () => {
 }
 const dateDe = (jour: string) => formatDateLong(`${jour}T12:00:00`)
 
-export function SuiviEleveCard({ eleveId, prenom, niveau, actif, progress }: Props) {
+export function SuiviEleveCard({ eleveId, prenom, niveau, actif, sansMentorat = false, progress }: Props) {
   const [devoirs, setDevoirs] = useState<Devoir[]>([])
   const [objectif, setObjectif] = useState<ObjectifPeriode | null>(null)
   const [note, setNote] = useState<NoteProf | null>(null)
@@ -98,7 +100,9 @@ export function SuiviEleveCard({ eleveId, prenom, niveau, actif, progress }: Pro
       <CardTitle>Suivi de {prenom}</CardTitle>
       {!actif && (
         <p className="mb-3 text-[14px] text-ink-subtle">
-          Le suivi est terminé : tu relis ce que tu avais donné, sans pouvoir le modifier.
+          {sansMentorat
+            ? `Devoirs, objectifs et note privée s’ouvrent avec un mentorat : propose-le à ${prenom} plus bas. Tu relis ce que tu avais donné.`
+            : 'Le suivi est terminé : tu relis ce que tu avais donné, sans pouvoir le modifier.'}
         </p>
       )}
 

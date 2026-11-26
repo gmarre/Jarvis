@@ -542,3 +542,39 @@ export interface PlanRevision {
   accepte_le: string
   termine_le: string | null
 }
+
+// --- Mentorat et cours ponctuels (0053, R13) -----------------------------------------------
+
+/** Un ancien eleve du professeur (au moins un cours fini), sans nom de famille ni photo. */
+export interface AncienEleve {
+  eleve_id: string
+  prenom: string
+  niveau_scolaire: string | null
+  nb_cours: number
+  dernier_cours: string
+  /** Etat du dernier mentorat avec lui, ou null. */
+  mentorat: Mentorat['etat'] | null
+}
+
+/** Un ancien professeur de l'eleve. */
+export interface AncienProf {
+  prof_id: string
+  nom_court: string
+  nb_cours: number
+  dernier_cours: string
+  mentorat: Mentorat['etat'] | null
+}
+
+/** Note d'un cours fini, sur 5 etoiles, par un eleve inscrit (une fois, dans les 14 jours). */
+export interface AvisCours {
+  id: string
+  creneau_id: string
+  eleve_id: string
+  prof_id: string
+  note: number
+  commentaire: string | null
+  cree_le: string
+}
+
+/** A qui un creneau est ouvert (0053). */
+export type OuvertA = 'tous' | 'anciens' | 'mentores'

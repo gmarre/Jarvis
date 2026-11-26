@@ -65,6 +65,9 @@ import type {
   DevoirSujet,
   Mentorat,
   PlanRevision,
+  AncienEleve,
+  AncienProf,
+  AvisCours,
 } from '@/types/domain'
 import type { SchoolLevel } from '@/types/content'
 
@@ -133,6 +136,8 @@ export interface Catalog {
 export type NewSlot = Omit<AvailabilitySlot, 'id' | 'places_prises' | 'offer_id' | 'reserve_suivi'> & {
   offer_id?: string | null
   reserve_suivi?: boolean
+  /** A qui le creneau est ouvert (0053) ; « mentores » passe aussi par reserve_suivi. */
+  ouvert_a?: 'tous' | 'anciens' | 'mentores'
 }
 
 /**
@@ -454,6 +459,21 @@ export interface DataRepository {
   getNoteProf(eleveId: string): Promise<NoteProf | null>
   enregistrerNoteProf(eleveId: string, texte: string): Promise<NoteProf>
   envoyerMessage(suiviId: string, texte: string): Promise<MessageSuivi>
+
+  // --- Mentorat et cours ponctuels (0053, R13 et R14) --------------------------------------
+  /** Le fil est lu : sa pastille de non-lus s'eteint. */
+  marquerFilLu(suiviId: string): Promise<void>
+  /** Messages des autres arrives apres la derniere lecture, par fil. */
+  getNonLus(): Promise<{ suivi_id: string; non_lus: number }[]>
+  getAnciensEleves(): Promise<AncienEleve[]>
+  getAnciensProfs(): Promise<AncienProf[]>
+  /** Les avis lisibles : les siens pour un eleve, ceux qu'il a recus pour un professeur. */
+  getAvisCours(): Promise<AvisCours[]>
+  noterCours(creneauId: string, note: number, commentaire: string | null): Promise<void>
+  /** Cours finis depuis moins de 14 jours, pas encore notes. */
+  getCoursANoter(): Promise<{ creneau_id: string; prof_id: string; nom_court: string; start_at: string }[]>
+  /** Moyenne publique d'un professeur, null sous 3 avis. */
+  getNoteMoyenneProf(profId: string): Promise<{ moyenne: number; nombre: number } | null>
   signalerMessage(messageId: string): Promise<void>
 
   // --- Espace parent (migration 0019) --------------------------------------

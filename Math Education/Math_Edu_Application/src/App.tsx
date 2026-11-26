@@ -50,6 +50,7 @@ const StudentGraphPage = lazy(() => import('@/pages/StudentGraphPage'))
 const TeacherPublicPage = lazy(() => import('@/pages/TeacherPublicPage'))
 const ParentRevisionPage = lazy(() => import('@/pages/ParentRevisionPage'))
 const RapportPage = lazy(() => import('@/pages/RapportPage'))
+const MessagesPage = lazy(() => import('@/pages/MessagesPage'))
 const SuiviPage = lazy(() => import('@/pages/SuiviPage'))
 const MentoratPage = lazy(() => import('@/pages/MentoratPage'))
 const MesProfsPage = lazy(() => import('@/pages/MesProfsPage'))
@@ -455,6 +456,14 @@ export default function App() {
           element={
             <RequireAuth roles={ELEVE_OU_PROF}>
               <MentoratPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/messages"
+          element={
+            <RequireAuth>
+              <MessagesPage />
             </RequireAuth>
           }
         />

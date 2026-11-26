@@ -5,6 +5,7 @@ import { repository, RepositoryError } from '@/data'
 import { formatDateShort } from '@/lib/format'
 import { cn } from '@/lib/cn'
 import { messagesTypes, trousRestants } from '@/lib/messagesTypes'
+import { mentoratActifDuSuivi, PHRASE_SANS_MENTORAT } from '@/lib/mentoratActif'
 import { AppShell, BoutonRetour, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -28,6 +29,9 @@ export default function SuiviPage() {
   const [texte, setTexte] = useState('')
   const [erreur, setErreur] = useState<string | null>(null)
   const [envoi, setEnvoi] = useState(false)
+  // Messages seulement dans un mentorat actif (0053) ; avant la migration, la
+  // lecture des mentorats peut echouer : le fil reste alors lisible seulement.
+  const [mentore, setMentore] = useState(false)
 
   useEffect(() => {
     let annule = false
@@ -38,11 +42,14 @@ export default function SuiviPage() {
             .then((l) => l.find((s) => s.suivi_id === suiviId))
             .then((s) => (s ? { ...s, id: s.suivi_id, prof_id: moi.id } : null))
         : repository.getMesSuivis().then((l) => l.find((s) => s.id === suiviId) ?? null)
-    Promise.all([lireSuivi, repository.getMessages(suiviId)])
-      .then(([s, m]) => {
+    Promise.all([lireSuivi, repository.getMessages(suiviId), repository.getMentorats().catch(() => [])])
+      .then(([s, m, mentorats]) => {
         if (annule) return
         setSuivi(s as Suivi | null)
         setMessages(m)
+        setMentore(mentoratActifDuSuivi(mentorats, suiviId))
+        // Le fil ouvert est lu (pastille des non-lus, R14) ; sans 0053, rien.
+        void repository.marquerFilLu(suiviId).catch(() => undefined)
       })
       .catch((cause) => {
         if (annule) return
@@ -64,6 +71,7 @@ export default function SuiviPage() {
     return 'Parent'
   }
   const actif = suivi?.etat === 'actif'
+  const peutEcrire = actif && mentore
   // Messages types (R9, P7) : seulement pour le professeur, a completer avant l'envoi.
   const modeles = moi.role === 'prof' && suivi && 'prenom' in suivi ? messagesTypes(suivi.prenom) : []
   const trous = modeles.length > 0 ? trousRestants(texte) : []
@@ -112,11 +120,13 @@ export default function SuiviPage() {
           </Card>
         ) : (
           <>
-            {!actif && (
+            {!peutEcrire && (
               <Notice tone="progress" className="mb-4">
                 {suivi.etat === 'demande'
                   ? 'Le fil s’ouvrira quand le professeur aura accepté le suivi.'
-                  : 'Ce suivi est terminé : le fil reste lisible, en archive.'}
+                  : actif
+                    ? PHRASE_SANS_MENTORAT
+                    : 'Ce suivi est terminé : le fil reste lisible, en archive.'}
               </Notice>
             )}
             <Card>
@@ -153,7 +163,7 @@ export default function SuiviPage() {
                 </ul>
               )}
 
-              {actif && (
+              {peutEcrire && (
                 <form onSubmit={(e) => void envoyer(e)} className="mt-4 flex flex-col gap-2 border-t border-divider pt-4">
                   <label htmlFor="message" className="text-[14px] font-semibold text-ink-soft">
                     Ton message

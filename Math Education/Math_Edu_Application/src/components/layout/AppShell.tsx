@@ -1,3 +1,4 @@
+import { BoutonMessages } from '@/components/layout/BoutonMessages'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import type { ComponentType, ReactNode, SVGProps } from 'react'
 
@@ -171,6 +172,8 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
   const nav =
     relecteur && profile?.role === 'eleve' ? [...navFor('eleve', palier), RECETTE_NAV] : navFor(profile?.role, palier)
   const current = nav.find((item) => location.pathname.startsWith(item.to))
+  // Eleve (hors primaire), professeur et parent ont des fils ; pas le visiteur.
+  const aDesMessages = Boolean(profile) && !(profile?.role === 'eleve' && palier === 'primaire')
 
   return (
     <div className="flex min-h-full flex-col bg-canvas">
@@ -182,6 +185,7 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
       <header className="hidden border-b border-nav-line bg-nav md:block">
         <div className="mx-auto flex min-h-16 w-full max-w-[1360px] flex-wrap items-center justify-between gap-3 px-6">
           <Wordmark surNav className="text-[22px]" />
+          <div className="flex flex-wrap items-center gap-1">
           <nav aria-label="Navigation principale" className="flex flex-wrap gap-1">
             {nav.map((item) => (
               <NavLink
@@ -201,6 +205,9 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
               </NavLink>
             ))}
           </nav>
+          {/* Retours du 25 novembre 2026 (E2) : l'icone Messages et sa pastille. */}
+          {aDesMessages && <BoutonMessages />}
+          </div>
         </div>
       </header>
 
@@ -208,8 +215,9 @@ export function AppShell({ children, railTop, pleinEcranMobile = false }: AppShe
         {/* En-tete mobile, reduit au logo (audit UX, sprint C12) : l'ambiance
             est dans Profil, la recherche en tete du Cartable, le profil a son
             onglet ; la palette, le badge de classe et l'avatar sont retires. */}
-        <header className={cn('flex items-center border-b border-nav-line bg-nav px-5 py-3 md:hidden', pleinEcranMobile && 'hidden')}>
+        <header className={cn('flex items-center justify-between border-b border-nav-line bg-nav px-5 py-1.5 md:hidden', pleinEcranMobile && 'hidden')}>
           <Wordmark surNav className="text-base" />
+          {aDesMessages && <BoutonMessages />}
         </header>
 
         {/* Les filtres que certains ecrans placaient dans le rail : en tete du contenu, sur ordinateur. */}

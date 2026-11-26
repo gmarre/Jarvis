@@ -283,6 +283,30 @@ $$;
 revoke execute on function noter_cours(uuid, integer, text) from public, anon;
 grant execute on function noter_cours(uuid, integer, text) to authenticated;
 
+-- Les cours finis depuis moins de 14 jours que l'eleve n'a pas encore notes
+-- (la carte « Note ton cours » de l'accueil ; le catalogue ne garde que les
+-- creneaux a venir).
+create or replace function mes_cours_a_noter()
+returns table (creneau_id uuid, prof_id uuid, nom_court text, start_at timestamptz)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select s.id, s.prof_id, t.nom_court, s.start_at
+  from bookings b
+  join availability_slots s on s.id = b.slot_id
+  join teachers t on t.id = s.prof_id
+  where b.eleve_id = auth.uid()
+    and s.start_at + make_interval(mins => s.duree_min) < now()
+    and s.start_at + make_interval(mins => s.duree_min) >= now() - interval '14 days'
+    and not exists (select 1 from avis_cours a where a.creneau_id = s.id and a.eleve_id = auth.uid())
+  order by s.start_at desc;
+$$;
+
+revoke execute on function mes_cours_a_noter() from public, anon;
+grant execute on function mes_cours_a_noter() to authenticated;
+
 -- Moyenne publique, seulement a partir de 3 avis (decision du 25 novembre 2026).
 create or replace function note_moyenne_prof(prof uuid)
 returns table (moyenne numeric, nombre bigint)

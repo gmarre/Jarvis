@@ -215,3 +215,11 @@ export const GoogleMark = ({ size = 18, ...props }: SVGProps<SVGSVGElement> & { 
     />
   </svg>
 )
+
+/** Messages : une bulle de conversation (retours du 25 novembre 2026, E2). */
+export const IconMessage = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5V16.5h0a2 2 0 0 1-1-1.7z" />
+    <path d="M8.5 9.5h7M8.5 12.5h4.5" />
+  </Icon>
+)

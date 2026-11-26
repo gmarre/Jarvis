@@ -17,7 +17,7 @@ import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card, CardTitle, SectionLabel } from '@/components/ui/Card'
-import { Checkbox, Field, Select } from '@/components/ui/Field'
+import { Field, Segmented, Select } from '@/components/ui/Field'
 import { Notice } from '@/components/ui/Misc'
 import { IconCheck, IconClose, IconPlus } from '@/components/ui/icons'
 import { OffresCard } from '@/components/prof/OffresCard'
@@ -55,8 +55,8 @@ export default function TeacherSchedulePage() {
   const [publishing, setPublishing] = useState(false)
   /** Offre choisie pour les creneaux a publier ; vide : cours libre de 1 h 30. */
   const [offreId, setOffreId] = useState('')
-  /** Creneaux reserves aux eleves suivis (sprint 5, migration 0020). */
-  const [reserve, setReserve] = useState(false)
+  /** A qui s'ouvrent les creneaux (retours du 25 novembre, C5 ; 0053). */
+  const [ouvertA, setOuvertA] = useState<'tous' | 'anciens' | 'mentores'>('tous')
 
   const mesOffres = catalog.offers.filter((o) => o.prof_id === profile?.id)
   const offre = mesOffres.find((o) => o.id === offreId)
@@ -115,7 +115,7 @@ export default function TeacherSchedulePage() {
   const publish = async () => {
     if (startsToPublish.length === 0 || publishing) return
     setPublishing(true)
-    const crees = await openSlots(day.toISOString(), startsToPublish, selectedDomains, offre, reserve)
+    const crees = await openSlots(day.toISOString(), startsToPublish, selectedDomains, offre, ouvertA)
     setPublishing(false)
     // Echec : le bandeau d'erreur le dit, et les horaires restent choisis
     // pour reessayer.
@@ -272,9 +272,25 @@ export default function TeacherSchedulePage() {
               </div>
             </div>
 
-            <Checkbox checked={reserve} onChange={setReserve} className="mb-4">
-              Réservés à mes élèves suivis : les autres élèves ne les voient pas.
-            </Checkbox>
+            <p className="mb-2 text-[14px] font-semibold text-ink-soft">Ouvert à</p>
+            <Segmented<'tous' | 'anciens' | 'mentores'>
+              ariaLabel="Ouvert à"
+              value={ouvertA}
+              onChange={setOuvertA}
+              className="mb-1.5"
+              options={[
+                { value: 'tous', label: 'Tous' },
+                { value: 'anciens', label: 'Mes anciens élèves' },
+                { value: 'mentores', label: 'Mes mentorés' },
+              ]}
+            />
+            <p className="mb-4 text-[14px] text-ink-subtle">
+              {ouvertA === 'tous'
+                ? 'Tous les élèves voient ces créneaux.'
+                : ouvertA === 'anciens'
+                  ? 'Seuls les élèves qui ont déjà eu un cours avec toi (et tes mentorés) les voient.'
+                  : 'Seuls tes mentorés les voient.'}
+            </p>
 
             <Button
               variant="dark"

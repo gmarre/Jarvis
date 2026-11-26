@@ -24,12 +24,18 @@ export default function TeacherPublicPage() {
   // Suivi (sprint 5) : l'eleve le demande ici ; le professeur l'accepte.
   const [suivi, setSuivi] = useState<Suivi | null | undefined>(undefined)
   const [message, setMessage] = useState<string | null>(null)
+  // Moyenne publique des notes de ses cours, a partir de 3 avis (0053, C4).
+  const [note, setNote] = useState<{ moyenne: number; nombre: number } | null>(null)
   useEffect(() => {
     let annule = false
     repository
       .getMesSuivis()
       .then((l) => !annule && setSuivi(l.find((s) => s.prof_id === profId && s.etat !== 'termine' && s.etat !== 'refuse') ?? null))
       .catch(() => !annule && setSuivi(null))
+    repository
+      .getNoteMoyenneProf(profId)
+      .then((n) => !annule && setNote(n))
+      .catch(() => undefined)
     return () => {
       annule = true
     }
@@ -43,7 +49,11 @@ export default function TeacherPublicPage() {
       <PageBody className="max-w-[760px]">
         <PageHeader
           title={prof.nom_court}
-          subtitle={prof.titre || 'Professeur'}
+          subtitle={
+            note
+              ? `${prof.titre || 'Professeur'} · ★ ${note.moyenne.toLocaleString('fr-FR')} sur 5 (${note.nombre} avis)`
+              : prof.titre || 'Professeur'
+          }
           actions={
             <ButtonLink to="/cours" variant="secondary" size="sm">
               Voir ses créneaux

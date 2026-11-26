@@ -29,6 +29,8 @@ export default function StudentGraphPage() {
   const [progress, setProgress] = useState<ProgressMap | null | undefined>(undefined)
   const [erreur, setErreur] = useState<string | null>(null)
   const [suivi, setSuivi] = useState<SuiviProf | null>(null)
+  // Devoirs, objectifs, note et messages : seulement dans un mentorat actif (0053).
+  const [mentore, setMentore] = useState(false)
   const [tentatives, setTentatives] = useState<ExerciseAttempt[]>([])
   const [devoirs, setDevoirs] = useState<Devoir[]>([])
 
@@ -38,7 +40,11 @@ export default function StudentGraphPage() {
     // autorise ; sinon, listes vides.
     repository.getTentativesEleve(eleveId).then((t) => !annule && setTentatives(t)).catch(() => undefined)
     repository.getDevoirsEleve(eleveId).then((d) => !annule && setDevoirs(d)).catch(() => undefined)
-    // Devoirs, objectif et note n'existent que dans un suivi (sprint C2).
+    repository
+      .getMentorats()
+      .then((l) => !annule && setMentore(l.some((m) => m.eleve_id === eleveId && m.etat === 'actif')))
+      .catch(() => undefined)
+    // Devoirs, objectif et note n'existent que dans un suivi (sprint C2), et depuis 0053 dans un mentorat.
     repository
       .getSuivisProf()
       .then((s) => !annule && setSuivi(s.find((x) => x.eleve_id === eleveId && (x.etat === 'actif' || x.etat === 'termine')) ?? null))
@@ -109,7 +115,8 @@ export default function StudentGraphPage() {
             eleveId={eleveId}
             prenom={suivi.prenom || prenom}
             niveau={suivi.niveau_scolaire as SchoolLevel | null}
-            actif={suivi.etat === 'actif'}
+            actif={suivi.etat === 'actif' && mentore}
+            sansMentorat={suivi.etat === 'actif' && !mentore}
             progress={progress}
           />
         )}

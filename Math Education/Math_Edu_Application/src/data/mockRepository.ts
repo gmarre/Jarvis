@@ -74,6 +74,7 @@ import type {
   ReponseSeance,
   SeanceDirect,
   PlanRevision,
+  AvisCours,
 } from '@/types/domain'
 
 const STORAGE_KEY = 'racine.session.v2'
@@ -142,6 +143,9 @@ let rappelMock: Rappel | null = null
 /** Suivis et messages simules du mode demonstration. */
 let suivisMock: Suivi[] = []
 let messagesMock: MessageSuivi[] = []
+/** Derniere lecture de chaque fil, par compte (« compte:fil »), et avis des cours (0053). */
+const luesMock = new Map<string, string>()
+let avisMock: AvisCours[] = []
 /** Propositions envoyees par le professeur de demonstration (0038). */
 let propositionsMock: SuiviProf[] = []
 
@@ -1426,6 +1430,92 @@ export const mockRepository: DataRepository = {
     return wait(note)
   },
 
+  // Demonstration de 0053 : lectures par fil, avis des cours.
+  async marquerFilLu(suiviId) {
+    const session = exigerSession()
+    luesMock.set(`${session.profile.id}:${suiviId}`, new Date().toISOString())
+    await wait(undefined)
+  },
+
+  async getNonLus() {
+    const session = exigerSession()
+    const parFil = new Map<string, number>()
+    for (const m of messagesMock) {
+      if (m.auteur_id === session.profile.id) continue
+      const lu = luesMock.get(`${session.profile.id}:${m.suivi_id}`)
+      if (lu && m.cree_le <= lu) continue
+      parFil.set(m.suivi_id, (parFil.get(m.suivi_id) ?? 0) + 1)
+    }
+    return wait([...parFil].map(([suivi_id, non_lus]) => ({ suivi_id, non_lus })))
+  },
+
+  async getAnciensEleves() {
+    exigerSession()
+    return wait([])
+  },
+
+  async getAnciensProfs() {
+    exigerSession()
+    return wait([])
+  },
+
+  async getAvisCours() {
+    const session = exigerSession()
+    return wait(avisMock.filter((a) => a.eleve_id === session.profile.id || a.prof_id === session.profile.id))
+  },
+
+  async noterCours(creneauId, note, commentaire) {
+    const session = exigerSession()
+    if (note < 1 || note > 5) throw new RepositoryError('Une note de 1 à 5 étoiles.', undefined, true)
+    if (avisMock.some((a) => a.creneau_id === creneauId && a.eleve_id === session.profile.id)) {
+      throw new RepositoryError('Tu as déjà noté ce cours.', undefined, true)
+    }
+    const slot = buildCatalog().slots.find((s) => s.id === creneauId)
+    avisMock = [
+      ...avisMock,
+      {
+        id: newId(),
+        creneau_id: creneauId,
+        eleve_id: session.profile.id,
+        prof_id: slot?.prof_id ?? 'prof-marc',
+        note,
+        commentaire: commentaire?.trim() || null,
+        cree_le: new Date().toISOString(),
+      },
+    ]
+    await wait(undefined)
+  },
+
+  async getCoursANoter() {
+    const session = exigerSession()
+    const maintenant = Date.now()
+    const catalogue = buildCatalog()
+    return wait(
+      session.bookings
+        .map((b) => catalogue.slots.find((s) => s.id === b.slot_id))
+        .filter((s): s is NonNullable<typeof s> => Boolean(s))
+        .filter((s) => {
+          const fin = new Date(s.start_at).getTime() + s.duree_min * 60_000
+          return fin < maintenant && fin >= maintenant - 14 * 86_400_000
+        })
+        .filter((s) => !avisMock.some((a) => a.creneau_id === s.id && a.eleve_id === session.profile.id))
+        .map((s) => ({
+          creneau_id: s.id,
+          prof_id: s.prof_id,
+          nom_court: catalogue.teachers.find((t) => t.id === s.prof_id)?.nom_court ?? 'Professeur',
+          start_at: s.start_at,
+        })),
+    )
+  },
+
+  async getNoteMoyenneProf(profId) {
+    exigerSession()
+    const siens = avisMock.filter((a) => a.prof_id === profId)
+    if (siens.length < 3) return wait(null)
+    const moyenne = Math.round((10 * siens.reduce((s, a) => s + a.note, 0)) / siens.length) / 10
+    return wait({ moyenne, nombre: siens.length })
+  },
+
   async getMessages(suiviId) {
     exigerSession()
     return wait(messagesMock.filter((m) => m.suivi_id === suiviId))
@@ -1436,6 +1526,10 @@ export const mockRepository: DataRepository = {
     const suivi = suivisMock.find((s) => s.id === suiviId)
     if (!suivi || suivi.etat !== 'actif') {
       throw new RepositoryError('Le fil s’ouvre quand le professeur accepte le suivi.', undefined, true)
+    }
+    // Comme 0053 : messages seulement dans un mentorat actif.
+    if (!mentoratsMock.some((m) => m.suivi_id === suiviId && m.etat === 'actif')) {
+      throw new RepositoryError('Les messages s’ouvrent avec un mentorat.', undefined, true)
     }
     const message = {
       id: newId(),

@@ -101,6 +101,8 @@ select 'TEST 355 Kim (aucun cours) ne voit ni l un ni l autre' as test,
 -- --- Note du cours sur 5 etoiles ----------------------------------------------------------------
 
 set request.jwt.claim.sub = 'b3000000-0000-0000-0000-000000000040';
+select 'TEST 364 Ines a un cours a noter, Mme Lina' as test,
+       ((select count(*) from mes_cours_a_noter()) = 1 and (select nom_court from mes_cours_a_noter()) = 'Mme Lina') as ok;
 select noter_cours('ba000000-0000-0000-0000-000000000040', 5, 'Tres clair');
 \set ON_ERROR_STOP off
 -- Deux fois le meme cours ; un cours pas encore fait ; une note hors bornes.
@@ -121,6 +123,9 @@ select 'TEST 356 un avis par eleve inscrit et par cours fini, note de 1 a 5' as 
 
 set role authenticated;
 set request.jwt.claim.role = 'authenticated';
+set request.jwt.claim.sub = 'b5000000-0000-0000-0000-000000000040';
+set request.jwt.claim.sub = 'b3000000-0000-0000-0000-000000000040';
+select 'TEST 365 note, le cours sort de la liste a noter' as test, ((select count(*) from mes_cours_a_noter()) = 0) as ok;
 set request.jwt.claim.sub = 'b5000000-0000-0000-0000-000000000040';
 select 'TEST 357 deux avis : pas de moyenne publique (il en faut 3), et Kim ne lit aucun commentaire' as test,
        ((select count(*) from note_moyenne_prof('b1000000-0000-0000-0000-000000000040')) = 0
