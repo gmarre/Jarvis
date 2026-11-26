@@ -1,0 +1,170 @@
+[
+  {
+    "id": "EX-J048-D-01",
+    "skill_id": "J048",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Une photo carrée de côté $x$ cm est collée sur un carton carré, avec une marge de 2 cm tout autour.\n\nQuelle est l'aire du carton, en cm² ?",
+    "image": "figures/EX-J048-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(x + 2)^2$",
+        "misconception": "L'élève compte la marge d'un seul côté : il y a 2 cm à gauche et 2 cm à droite, le côté du carton est $x + 4$."
+      },
+      {
+        "key": "b",
+        "text": "$x^2 + 4$",
+        "misconception": "L'élève ajoute 4 à l'aire de la photo au lieu de l'ajouter à son côté : pour $x = 6$, $x^2 + 4 = 40$, alors que le carton a une aire de 100 cm²."
+      },
+      {
+        "key": "c",
+        "text": "$4(x + 4)$",
+        "misconception": "L'élève calcule le périmètre du carton, pas son aire."
+      },
+      {
+        "key": "d",
+        "text": "$(x + 4)^2$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Le côté du carton est le côté de la photo plus une marge de chaque côté : $x + 2 + 2 = x + 4$.",
+      "L'aire d'un carré est son côté au carré : l'aire du carton est $(x + 4)^2$.",
+      "Contrôle avec $x = 6$ : le carton mesure 10 cm de côté, son aire vaut 100 cm², et $(6 + 4)^2 = 100$."
+    ],
+    "hint": "Commence par écrire le côté du carton en fonction de $x$.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Modéliser par des fonctions des situations issues des mathématiques, des autres disciplines ou de la vie courante ou citoyenne. »"
+  },
+  {
+    "id": "EX-J048-D-02",
+    "skill_id": "J048",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Un rectangle a une largeur de $x$ cm et une longueur trois fois plus grande. On note $A(x)$ son aire, en cm².\n\nCalcule $A(4)$.",
+    "image": null,
+    "answer": {
+      "value": 48,
+      "unit": "cm²"
+    },
+    "solution_steps": [
+      "La longueur vaut $3x$ : l'aire est $A(x) = x \\times 3x = 3x^2$.",
+      "$A(4) = 3 \\times 4^2 = 3 \\times 16 = 48$.",
+      "Pour une largeur de 4 cm, la longueur vaut 12 cm et l'aire 48 cm²."
+    ],
+    "hint": "Écris la longueur en fonction de $x$, puis l'aire.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Modéliser par des fonctions des situations issues des mathématiques, des autres disciplines ou de la vie courante ou citoyenne. »"
+  },
+  {
+    "id": "EX-J048-E-01",
+    "skill_id": "J048",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "ABCD est un carré de côté 8 cm, et AM = DN = $x$ cm.\n\nExprime l'aire du rectangle MBCN, en cm², en fonction de $x$.",
+    "image": "figures/EX-J048-E-01",
+    "answer": {
+      "value": "8(8 - x)",
+      "forme": "expression"
+    },
+    "solution_steps": [
+      "Les côtés du rectangle MBCN sont MB et BC.",
+      "MB = AB − AM = $8 - x$, et BC = 8.",
+      "L'aire de MBCN est $8(8 - x)$, soit $64 - 8x$ cm²."
+    ],
+    "hint": "Exprime d'abord la longueur MB en fonction de $x$.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Modéliser par des fonctions des situations issues des mathématiques, des autres disciplines ou de la vie courante ou citoyenne. »"
+  },
+  {
+    "id": "EX-J048-E-02",
+    "skill_id": "J048",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On ajoute $x$ cm à la longueur d'un rectangle de 6 cm sur 4 cm, et on retire $x$ cm à sa largeur.\n\nQuelle est sa nouvelle aire ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(6 + x)(4 - x)$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$24 - x^2$",
+        "misconception": "L'élève multiplie 6 par 4 et $x$ par $x$ séparément : pour $x = 1$, l'aire vaut $7 \\times 3 = 21$, pas $24 - 1 = 23$."
+      },
+      {
+        "key": "c",
+        "text": "$2(6 + x) + 2(4 - x)$",
+        "misconception": "L'élève calcule le périmètre du nouveau rectangle, pas son aire."
+      },
+      {
+        "key": "d",
+        "text": "$(6 - x)(4 + x)$",
+        "misconception": "L'élève échange les deux changements : c'est la longueur 6 qui augmente et la largeur 4 qui diminue."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Nouvelle longueur : $6 + x$ ; nouvelle largeur : $4 - x$.",
+      "L'aire d'un rectangle est longueur × largeur : $(6 + x)(4 - x)$.",
+      "Contrôle avec $x = 1$ : le rectangle mesure 7 cm sur 3 cm, son aire vaut 21 cm², et $(6 + 1)(4 - 1) = 21$."
+    ],
+    "hint": "Écris la nouvelle longueur et la nouvelle largeur en fonction de $x$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Modéliser par des fonctions des situations issues des mathématiques, des autres disciplines ou de la vie courante ou citoyenne. »"
+  },
+  {
+    "id": "EX-J048-M-01",
+    "skill_id": "J048",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Une piscine de 10 m sur 4 m est bordée tout autour d'une allée de largeur $x$ m ($x > 0$). Le tout tient dans un terrain de 16 m sur 8 m.\n\nDonne l'intervalle des valeurs possibles de $x$.",
+    "image": null,
+    "answer": {
+      "value": "]0 ; 2]",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "Avec l'allée, l'ensemble mesure $10 + 2x$ sur $4 + 2x$ (une allée de chaque côté).",
+      "Il faut $10 + 2x \\leqslant 16$, soit $x \\leqslant 3$, et $4 + 2x \\leqslant 8$, soit $x \\leqslant 2$. Les deux à la fois : $x \\leqslant 2$.",
+      "Avec $x > 0$ : $]0 ; 2]$. 0 est exclu (inégalité stricte), 2 est inclus : l'ensemble touche alors les bords du terrain, 14 m sur 8 m."
+    ],
+    "hint": "Écris une condition pour la longueur et une pour la largeur, puis garde les deux.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Modéliser par des fonctions des situations issues des mathématiques, des autres disciplines ou de la vie courante ou citoyenne. »"
+  },
+  {
+    "id": "EX-J048-M-02",
+    "skill_id": "J048",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Un jeu coûte 25 euros. Avec une remise de $x$ euros, un magasin en vend $40 + 5x$ par semaine.\n\nExprime la recette de la semaine $R(x)$, en euros.",
+    "image": null,
+    "answer": {
+      "value": "(25 - x)(40 + 5x)",
+      "forme": "expression"
+    },
+    "solution_steps": [
+      "Avec la remise, un jeu coûte $25 - x$ euros.",
+      "La recette est le prix d'un jeu multiplié par le nombre de jeux vendus : $R(x) = (25 - x)(40 + 5x)$.",
+      "Contrôle avec $x = 5$ : le jeu coûte 20 euros, il s'en vend 65, la recette vaut 1 300 euros, et $(25 - 5)(40 + 25) = 1\\,300$."
+    ],
+    "hint": "Écris d'abord le prix d'un jeu après la remise.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Objectifs : « consolider la notion de fonction, comme exprimant la dépendance d’une variable par rapport à une autre ; »"
+  }
+]

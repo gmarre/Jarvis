@@ -1,0 +1,178 @@
+[
+  {
+    "id": "EX-J046-D-01",
+    "skill_id": "J046",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "La fonction $h$ est définie par $h(x) = \\frac{x - 3}{4x + 10}$.\n\nQuelle est sa valeur interdite ?",
+    "image": null,
+    "answer": {
+      "value": -2.5,
+      "accepted": [
+        "-5/2",
+        "-10/4"
+      ]
+    },
+    "solution_steps": [
+      "Un quotient n'existe pas quand son dénominateur vaut 0 : on cherche $x$ tel que $4x + 10 = 0$.",
+      "$4x = -10$, donc $x = \\frac{-10}{4} = -2{,}5$.",
+      "Le numérateur peut valoir 0 : en $x = 3$, $h(3) = \\frac{0}{22} = 0$ existe. Seul $-2{,}5$ est interdit."
+    ],
+    "hint": "Cherche la valeur de $x$ qui rend le dénominateur nul.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Recherche de domaine d’étude (ensemble de définition). »"
+  },
+  {
+    "id": "EX-J046-D-02",
+    "skill_id": "J046",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quel est l'ensemble de définition de la fonction $g$ définie par $g(x) = \\sqrt{x + 7}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$]-7 ; +\\infty[$",
+        "misconception": "L'élève exclut $-7$, mais $\\sqrt{0} = 0$ existe : la condition $x + 7 \\geqslant 0$ est large."
+      },
+      {
+        "key": "b",
+        "text": "$[7 ; +\\infty[$",
+        "misconception": "L'élève lit le 7 sans son signe : $x + 7 \\geqslant 0$ donne $x \\geqslant -7$, pas $x \\geqslant 7$."
+      },
+      {
+        "key": "c",
+        "text": "$[-7 ; +\\infty[$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$]-\\infty ; -7]$",
+        "misconception": "L'élève garde les $x$ pour lesquels $x + 7$ est négatif ou nul ; sous la racine, il faut $x + 7 \\geqslant 0$."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "Une racine carrée n'existe que pour un nombre positif ou nul : il faut $x + 7 \\geqslant 0$.",
+      "$x + 7 \\geqslant 0$ donne $x \\geqslant -7$. Le crochet est fermé en $-7$, car $\\sqrt{0} = 0$ existe.",
+      "L'ensemble de définition est $[-7 ; +\\infty[$."
+    ],
+    "hint": "Quels nombres a-t-on le droit d'écrire sous une racine carrée ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Recherche de domaine d’étude (ensemble de définition). »"
+  },
+  {
+    "id": "EX-J046-E-01",
+    "skill_id": "J046",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Donne l'ensemble de définition de $f(x) = \\frac{5x}{2x + 7}$, sous la forme d'une réunion d'intervalles disjoints.",
+    "image": null,
+    "answer": {
+      "value": "]-∞ ; -3,5[ ∪ ]-3,5 ; +∞[",
+      "forme": "intervalle",
+      "accepted": [
+        "]-∞ ; -7/2[ ∪ ]-7/2 ; +∞["
+      ]
+    },
+    "solution_steps": [
+      "Le dénominateur s'annule pour $2x + 7 = 0$, soit $2x = -7$ et $x = -3{,}5$ : c'est la valeur interdite.",
+      "Le numérateur $5x$ s'annule en 0, ce qui est permis : $f(0) = \\frac{0}{7} = 0$.",
+      "Tous les réels sauf $-3{,}5$ : $]-\\infty ; -3{,}5[ \\cup ]-3{,}5 ; +\\infty[$, crochets ouverts en $-3{,}5$, qui est exclu."
+    ],
+    "hint": "Le dénominateur d'un quotient ne doit jamais être nul.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Fonction à valeurs réelles définie sur un intervalle ou une réunion finie d’intervalles de ℝ. »"
+  },
+  {
+    "id": "EX-J046-E-02",
+    "skill_id": "J046",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Donne l'ensemble de définition de $g(x) = \\sqrt{10 - 4x}$, sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+    "image": null,
+    "answer": {
+      "value": "]-∞ ; 2,5]",
+      "forme": "intervalle",
+      "accepted": [
+        "]-∞ ; 5/2]"
+      ]
+    },
+    "solution_steps": [
+      "Sous la racine, il faut $10 - 4x \\geqslant 0$, soit $-4x \\geqslant -10$.",
+      "On divise par $-4$, un nombre négatif : le sens change, $x \\leqslant 2{,}5$.",
+      "$2{,}5$ est permis, car $\\sqrt{0} = 0$ : l'ensemble de définition est $]-\\infty ; 2{,}5]$."
+    ],
+    "hint": "Écris l'inéquation que doit vérifier le nombre sous la racine.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Recherche de domaine d’étude (ensemble de définition). »"
+  },
+  {
+    "id": "EX-J046-M-01",
+    "skill_id": "J046",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Pour quels réels $x$ le nombre $k(x) = \\frac{\\sqrt{x}}{x - 4}$ existe-t-il ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$]-\\infty ; 4[ \\cup ]4 ; +\\infty[$",
+        "misconception": "L'élève ne regarde que le dénominateur : $\\sqrt{x}$ n'existe pas pour $x < 0$, par exemple pour $x = -1$."
+      },
+      {
+        "key": "b",
+        "text": "$[0 ; +\\infty[$",
+        "misconception": "L'élève oublie le dénominateur : en $x = 4$, il vaut 0 et le quotient n'existe pas."
+      },
+      {
+        "key": "c",
+        "text": "$]0 ; 4[ \\cup ]4 ; +\\infty[$",
+        "misconception": "L'élève exclut 0 parce que le numérateur s'y annule ; or $k(0) = 0$ existe."
+      },
+      {
+        "key": "d",
+        "text": "$[0 ; 4[ \\cup ]4 ; +\\infty[$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Deux conditions : $x \\geqslant 0$ pour la racine, et $x - 4 \\neq 0$, soit $x \\neq 4$, pour le dénominateur.",
+      "Les réels positifs ou nuls, sauf 4 : $[0 ; 4[ \\cup ]4 ; +\\infty[$.",
+      "0 est permis : $k(0) = \\frac{0}{-4} = 0$."
+    ],
+    "hint": "Écris une condition pour la racine, puis une pour le dénominateur.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Fonction à valeurs réelles définie sur un intervalle ou une réunion finie d’intervalles de ℝ. »"
+  },
+  {
+    "id": "EX-J046-M-02",
+    "skill_id": "J046",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "On considère la fonction $m$ définie par $m(x) = \\frac{x - 3}{x^2 + 1}$.\n\nVrai ou faux : $m$ est définie sur $\\mathbb{R}$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Pour tout réel $x$, $x^2 \\geqslant 0$, donc $x^2 + 1 \\geqslant 1$ : le dénominateur n'est jamais nul.",
+      "3 annule le numérateur, ce qui est permis : $m(3) = \\frac{0}{10} = 0$.",
+      "$m(x)$ existe pour tout réel $x$ : $m$ est définie sur $\\mathbb{R}$. Vrai."
+    ],
+    "hint": "Le dénominateur peut-il valoir 0 ? Pense au signe d'un carré.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Recherche de domaine d’étude (ensemble de définition). »"
+  }
+]
