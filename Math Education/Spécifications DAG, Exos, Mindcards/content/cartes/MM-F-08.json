@@ -1,0 +1,101 @@
+{
+  "id": "MM-F-08",
+  "title": "Intervalles et inégalités (2nde)",
+  "domain": "F",
+  "skill_ids": [
+    "F034",
+    "F035",
+    "F058",
+    "F072",
+    "F073"
+  ],
+  "school_levels": [
+    "2nde"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Contenus : « Intervalles de ℝ. Représentation graphique, notations du type [a, +∞[, ] –∞, a], [a, b], etc. » ; « Inéquation du type |𝑥 – a| ⩽ r. Représentation graphique des solutions, intervalle [a – r, a + r]. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, Capacités attendues : « Représenter un intervalle de la droite numérique. Déterminer si un nombre réel appartient à un intervalle donné. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, présentation : « La notion d’intervalle, présentée comme ensemble de nombres vérifiant des inégalités, est nouvelle. » ; « caractériser les intervalles de centre donné. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « d’inclusion, de réunion, d’intersection et de complémentaire » ; « savoir utiliser les symboles de base correspondants : Ø, ∈, ⊂, ∩, ∪, {…}, ainsi que la notation des ensembles de nombres et des intervalles. » ; « lire et écrire des propositions contenant les connecteurs « et », « ou » ; ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Contenus : « Somme d’inégalités. Produit d’une inégalité par un réel positif, négatif, en liaison avec le sens de variation d’une fonction affine. » ; « Comparaison additive (par différence), comparaison multiplicative (par rapport, pour deux nombres strictement positifs). ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Objectifs : « de travailler sur les inégalités ; ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Automatismes, Calcul numérique et algébrique : « Comparer deux nombres directement ou par calcul : ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Capacités attendues : « Comparer deux quantités en utilisant leur différence, ou leur rapport (ratio) dans le cas de quantités positives. ».",
+  "markdown": "# Intervalles et inégalités\n## Intervalles (2nde)\n### Définition : un **intervalle** est l'ensemble des réels qui vérifient une ou deux inégalités : les réels $x$ tels que $a \\leqslant x < b$ forment l'intervalle $[a ; b[$\n### Définition : une **borne** est comprise quand le crochet est tourné vers l'intervalle, exclue quand il est tourné vers l'extérieur : $a \\leqslant x$ donne « $[a$ », $x < b$ donne « $b[$ »\n### Propriété : du côté de l'infini, le crochet est toujours ouvert : $x \\geqslant a$ donne $[a ; +\\infty[$ et $x < b$ donne $]-\\infty ; b[$ ; $+\\infty$ n'est pas un nombre, il n'est jamais atteint\n### Méthode : traduire une inégalité en intervalle\n#### 1. Repère la ou les bornes\n#### 2. Inégalité large ($\\leqslant$, $\\geqslant$) : crochet fermé ; stricte ($<$, $>$) : crochet ouvert\n#### 3. Pas de borne d'un côté : $-\\infty$ ou $+\\infty$, avec un crochet ouvert\n#### 4. Un réel appartient à l'intervalle s'il vérifie l'inégalité : contrôle-le surtout aux bornes\n### Exemple résolu : la température $T$ d'une serre, en °C, doit être au moins égale à 12 et strictement inférieure à 26. Écris les valeurs permises avec un intervalle ; $\\sqrt{150}$ en fait-il partie ?\n#### « au moins égale à 12 » : $T \\geqslant 12$, 12 est permis, crochet fermé\n#### « strictement inférieure à 26 » : $T < 26$, 26 est exclu, crochet ouvert\n#### les valeurs permises : $T \\in [12 ; 26[$\n#### $12^2 = 144$ et $144 < 150$ ; $150 < 676$ et $676 = 26^2$\n#### donc $12 < \\sqrt{150} < 26$ : $\\sqrt{150} \\in [12 ; 26[$\n### Erreur à éviter : fermer le crochet du côté de l'infini et écrire $[12 ; +\\infty]$ ; c'est **faux**, $+\\infty$ n'est pas un nombre : on écrit $[12 ; +\\infty[$\n### Erreur à éviter : inverser les crochets et écrire $]12 ; 26]$ pour $12 \\leqslant T < 26$ ; c'est **faux**, 12 est compris et 26 exclu : $[12 ; 26[$\n## Intersection et réunion d'intervalles (2nde)\n### Définition : l'**intersection** $I \\cap J$ est l'ensemble des réels qui sont dans $I$ **et** dans $J$ ; la **réunion** $I \\cup J$ est l'ensemble des réels qui sont dans $I$ **ou** dans $J$, dans l'un au moins\n### Définition : un ensemble qui ne contient aucun réel est l'**ensemble vide**, noté $\\emptyset$\n### Propriété : une borne commune est dans $I \\cap J$ si elle est dans les deux intervalles, et dans $I \\cup J$ si elle est dans l'un au moins\n### Propriété : quand deux intervalles ne se touchent pas, leur réunion ne se simplifie pas : elle reste écrite avec $\\cup$\n### Méthode : sur la droite numérique\n#### 1. Représente $I$ et $J$ sur deux rangées, au-dessus de la même droite\n#### 2. $I \\cap J$ : la partie couverte par les deux traits ; $I \\cup J$ : tout ce qui est couvert\n#### 3. Décide chaque borne : comprise ou exclue\n### Exemple résolu : $I = ]-\\infty ; 6]$ et $J = ]-8 ; +\\infty[$\n#### les réels de $I \\cap J$ sont strictement supérieurs à $-8$ et au plus égaux à 6\n#### $-8$ est exclu de $J$, donc de $I \\cap J$ ; 6 est dans $I$ et dans $J$\n#### $I \\cap J = ]-8 ; 6]$\n#### tout réel est dans $I$ ou dans $J$ : $I \\cup J = ]-\\infty ; +\\infty[$, c'est $\\mathbb{R}$\n### Erreur à éviter : traduire « et » par une réunion ; c'est **faux**, « et » demande d'être dans les deux intervalles : c'est l'intersection $\\cap$ ; « ou » donne la réunion $\\cup$\n### Erreur à éviter : écrire $I \\cap J = [-8 ; 6]$ ; c'est **faux**, $-8$ n'est pas dans $J$ (crochet ouvert), il n'est donc pas dans l'intersection\n## Intervalle de centre $a$ et de rayon $r$ (2nde)\n### Définition : l'intervalle de **centre** $a$ et de **rayon** $r$ ($r > 0$) est $[a - r ; a + r]$ : les réels dont la distance à $a$ est au plus $r$\n### Propriété : $|x - a| \\leqslant r$ équivaut à $x \\in [a - r ; a + r]$, et $|x - a| < r$ équivaut à $x \\in ]a - r ; a + r[$\n### Propriété : pour un intervalle $[c ; d]$, le centre est le milieu $\\frac{c + d}{2}$ et le rayon la moitié de la longueur, $\\frac{d - c}{2}$\n### Méthode : de l'inégalité à l'intervalle\n#### 1. Trouve le centre : $|x + c|$ s'écrit $|x - (-c)|$, son centre est $-c$\n#### 2. Le rayon est le nombre de droite\n#### 3. Bornes : centre moins rayon, centre plus rayon\n#### 4. Crochets fermés pour $\\leqslant$, ouverts pour $<$\n### Exemple résolu : une pièce doit mesurer 40 mm à 0,2 mm près : sa longueur $L$, en mm, vérifie $|L - 40| \\leqslant 0{,}2$\n#### centre 40, rayon 0,2 : $40 - 0{,}2 = 39{,}8$ et $40 + 0{,}2 = 40{,}2$\n#### l'inégalité est large : $L \\in [39{,}8 ; 40{,}2]$\n### Erreur à éviter : lire $|x + 4{,}5|$ avec le centre 4,5 ; c'est **faux**, $|x + 4{,}5| = |x - (-4{,}5)|$ : le centre est $-4{,}5$\n### Erreur à éviter : donner la longueur 0,4 de $[39{,}8 ; 40{,}2]$ pour son rayon ; c'est **faux**, le rayon va du centre à une borne : il vaut 0,2\n## Opérations sur les inégalités (2nde)\n### Définition : encadrer un nombre, c'est donner deux nombres entre lesquels il se trouve, comme $3{,}1 < L < 3{,}2$\n### Propriété : on peut ajouter ou retrancher un même réel aux deux membres d'une inégalité : le sens ne change pas\n### Propriété : multiplier (ou diviser) les deux membres par un réel **strictement positif** conserve le sens ; par un réel **strictement négatif**, le sens change : si $a < b$, alors $-2a > -2b$\n#### $-3 < 1$ ; $2 \\times (-3) = -6$ et $2 \\times 1 = 2$ : $-6 < 2$, le sens est gardé\n#### $(-2) \\times (-3) = 6$ et $(-2) \\times 1 = -2$ : $6 > -2$, le sens change\n### Propriété : on peut additionner membre à membre deux inégalités de même sens : si $a < b$ et $c < d$, alors $a + c < b + d$\n### Méthode : encadrer une expression\n#### 1. Fais sur les bornes les mêmes opérations que sur le nombre, une à la fois\n#### 2. À chaque multiplication, regarde le signe du facteur : s'il est négatif, le sens change\n#### 3. Pour une différence $u - v$, encadre d'abord $-v$, puis additionne\n### Exemple résolu : un rectangle a une longueur $L$ et une largeur $\\ell$ telles que $3{,}1 < L < 3{,}2$ et $1{,}4 < \\ell < 1{,}5$. Encadre son périmètre $P = 2(L + \\ell)$\n#### on additionne membre à membre : $3{,}1 + 1{,}4 < L + \\ell < 3{,}2 + 1{,}5$\n#### soit $4{,}5 < L + \\ell < 4{,}7$\n#### on multiplie par 2, positif : le sens est gardé, $9 < P < 9{,}4$\n### Erreur à éviter : soustraire membre à membre les encadrements de $L$ et de $\\ell$, et écrire $1{,}7 < L - \\ell < 1{,}7$ ; c'est **faux**, on encadre $-\\ell$, puis on additionne\n#### $-1{,}5 < -\\ell < -1{,}4$, donc $3{,}1 - 1{,}5 < L - \\ell < 3{,}2 - 1{,}4$\n#### soit $1{,}6 < L - \\ell < 1{,}8$\n### Erreur à éviter : multiplier les deux membres de $a < b$ par un nombre $c$ dont on ne connaît pas le signe, et conclure $ca < cb$ ; c'est **faux**, le sens dépend du signe de $c$\n## Comparer deux nombres (2nde)\n### Définition : comparer deux nombres $a$ et $b$, c'est dire lequel est le plus grand ; on étudie pour cela leur **différence** $a - b$ ou, s'ils sont strictement positifs, leur **quotient** $\\frac{a}{b}$\n### Propriété : si $a - b > 0$, alors $a > b$ ; si $a - b < 0$, alors $a < b$ ; si $a - b = 0$, les deux nombres sont égaux\n### Propriété : pour deux nombres **strictement positifs**, on compare leur quotient à 1 : si $\\frac{a}{b} > 1$, alors $a > b$ ; si $\\frac{a}{b} < 1$, alors $a < b$\n#### $\\frac{7{,}2}{4{,}8} = 1{,}5$ et $1{,}5 > 1$, donc $7{,}2 > 4{,}8$\n### Méthode : comparer par la différence\n#### 1. Calcule $a - b$ et simplifie : développe, réduis, reconnais une identité remarquable\n#### 2. Étudie son signe ; un carré est toujours positif ou nul\n#### 3. Conclus dans le bon sens : c'est $a - b$, et non $b - a$, que tu as étudié\n### Exemple résolu : pour tout réel $a$, compare $a^2 + 4$ et $4a$\n#### $(a^2 + 4) - 4a = a^2 - 4a + 4 = (a - 2)^2$\n#### un carré est positif ou nul : $(a - 2)^2 \\geqslant 0$\n#### donc $a^2 + 4 \\geqslant 4a$, avec égalité seulement pour $a = 2$\n### Erreur à éviter : calculer $4a - (a^2 + 4)$, trouver un nombre négatif ou nul, puis conclure $4a \\geqslant a^2 + 4$ ; c'est **faux**, on a étudié la différence dans l'autre ordre : la conclusion s'inverse\n### Erreur à éviter : développer $(a - 2)^2$ en $a^2 - 4$ ; c'est **faux**, $(a - 2)^2 = a^2 - 4a + 4$",
+  "autrement": [
+    {
+      "id": "MM-F-08-A01",
+      "idee": "Exemple résolu : la température $T$ d'une serre",
+      "methode": "image",
+      "titre": "Un trait et deux crochets",
+      "texte": "Sur la droite, le trait épais de l'intervalle I part de 12 et s'arrête à 26. En 12, le crochet est tourné vers le trait : 12 fait partie des valeurs permises. En 26, il est tourné vers l'extérieur : 26 est exclu. Le trait couvre tous les réels entre les deux, pas seulement les graduations : $T \\in [12 ; 26[$.",
+      "image": "figures/MM-F-08-A01",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-08-A02",
+      "idee": "Erreur à éviter : fermer le crochet du côté de l'infini",
+      "methode": "mots",
+      "titre": "Jamais atteint",
+      "texte": "Un crochet fermé dit : « ce nombre est atteint ». Or $+\\infty$ n'est pas un nombre : aucun réel ne vaut $+\\infty$, on ne l'atteint jamais. Le crochet y reste donc toujours ouvert. Les réels au moins égaux à 12 s'écrivent $[12 ; +\\infty[$ : fermé en 12, qui est atteint, ouvert vers l'infini.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-08-A03",
+      "idee": "Exemple résolu : $I = ]-\\infty ; 6]$",
+      "methode": "image",
+      "titre": "Deux rangées",
+      "texte": "Les deux rangées montrent I et J. Entre $-8$ et 6, les deux traits se superposent : c'est $I \\cap J = ]-8 ; 6]$, avec le crochet ouvert de J en $-8$. Ailleurs, un trait au moins passe : I à gauche de $-8$, J à droite de 6. La réunion couvre toute la droite : $I \\cup J = \\mathbb{R}$.",
+      "image": "figures/MM-F-08-A03",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-08-A04",
+      "idee": "Erreur à éviter : traduire « et » par une réunion",
+      "methode": "concret",
+      "titre": "Une sortie scolaire",
+      "texte": "Pense à une sortie : on part si l'on a rendu l'autorisation **et** payé. Il faut remplir les deux conditions : c'est la partie commune, l'intersection. Si l'on pouvait partir en ayant rendu l'autorisation **ou** payé, une seule suffirait : c'est la réunion. Avec des intervalles, c'est pareil : « et » donne $\\cap$, « ou » donne $\\cup$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-08-A05",
+      "idee": "Exemple résolu : une pièce doit mesurer 40 mm",
+      "methode": "image",
+      "titre": "40 mm à 0,2 près",
+      "texte": "Le trait épais va de 39,8 à 40,2, crochets fermés. Le point C, au milieu, marque 40 mm, la mesure visée. De C à chaque borne, il y a 0,2 : c'est le rayon. Chaque longueur du trait est à 0,2 mm de 40 au plus : c'est exactement $|L - 40| \\leqslant 0{,}2$.",
+      "image": "figures/MM-F-08-A05",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-08-A06",
+      "idee": "Propriété : multiplier (ou diviser) les deux membres",
+      "methode": "variation",
+      "titre": "Changer le facteur",
+      "texte": "Garde $3 < 8$ et change seulement le facteur. Par 2 : $6 < 16$, le sens tient. Par $-1$ : $-3$ et $-8$, et $-3 > -8$, le sens change. Par $-2$ : $-6 > -16$, il change encore. Multiplier par un nombre négatif envoie les deux nombres de l'autre côté de 0, en miroir : l'ordre s'inverse.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-08-A07",
+      "idee": "Erreur à éviter : soustraire membre à membre",
+      "methode": "autocontrole",
+      "titre": "Tester des valeurs",
+      "texte": "Teste avec des valeurs permises. $L = 3{,}19$ et $\\ell = 1{,}41$ respectent les deux encadrements. Alors $L - \\ell = 1{,}78$ : l'encadrement obtenu en soustrayant les bornes, $1{,}7 < L - \\ell < 1{,}7$, ne contient aucun nombre, pas même 1,78 : il est faux. En encadrant $-\\ell$ puis en additionnant, on trouve $1{,}6 < L - \\ell < 1{,}8$, et 1,78 y est bien.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-08-A08",
+      "idee": "Propriété : pour deux nombres **strictement positifs**",
+      "methode": "mots",
+      "titre": "Une fois et demie",
+      "texte": "Lis $\\frac{7{,}2}{4{,}8} = 1{,}5$ ainsi : « 7,2 vaut une fois et demie 4,8 ». Plus d'une fois : 7,2 est le plus grand. Moins d'une fois, il serait le plus petit ; une fois tout juste, les deux seraient égaux. Cette lecture suppose deux nombres strictement positifs : vérifie-le avant de conclure.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-08-A09",
+      "idee": "Exemple résolu : pour tout réel $a$, compare",
+      "methode": "plusieurs_methodes",
+      "titre": "Essais ou différence",
+      "texte": "Deux chemins pour comparer $a^2 + 4$ et $4a$. Chemin 1, des essais : pour $a = 0$, $4 > 0$ ; pour $a = 2$, $8 = 8$ ; pour $a = 5$, $29 > 20$. Chemin 2, la différence : $a^2 + 4 - 4a = (a - 2)^2$, un carré, positif ou nul. Même conclusion, mais les essais ne voient que quelques nombres : la différence le prouve pour **tous** les réels.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
+}

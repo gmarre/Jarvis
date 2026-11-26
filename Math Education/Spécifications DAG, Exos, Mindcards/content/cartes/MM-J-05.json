@@ -1,0 +1,93 @@
+{
+  "id": "MM-J-05",
+  "title": "Fonctions : définition, courbe, résolutions graphiques (2nde)",
+  "domain": "J",
+  "skill_ids": [
+    "J046",
+    "J047",
+    "J048",
+    "J049",
+    "J030"
+  ],
+  "school_levels": [
+    "2nde"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Fonction à valeurs réelles définie sur un intervalle ou une réunion finie d’intervalles de ℝ. » ; « Recherche de domaine d’étude (ensemble de définition). » ; « Courbe représentative : la courbe d’équation 𝑦 = ƒ (𝑥) est l’ensemble des points du plan dont les coordonnées (𝑥, 𝑦) vérifient 𝑦 = ƒ (𝑥). ». Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Exploiter l’équation 𝑦 = ƒ (𝑥) d’une courbe : appartenance, calcul de coordonnées. » ; « Modéliser par des fonctions des situations issues des mathématiques, des autres disciplines ou de la vie courante ou citoyenne. » ; « Résoudre une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k, en choisissant une méthode adaptée : graphique, algébrique, logicielle. » ; « Résoudre, graphiquement ou à l’aide d’un outil numérique, une équation ou inéquation du type ƒ (𝑥) = g (𝑥), ƒ (𝑥) < g (𝑥). ». Fonctions, Objectifs : « consolider la notion de fonction, comme exprimant la dépendance d’une variable par rapport à une autre ; ». Fonctions, Variations et extrémums d'une fonction, Démonstrations : « Position relative des courbes d’équation 𝑦 = 𝑥, 𝑦 = 𝑥², pour 𝑥 ⩾ 0. ».",
+  "markdown": "# Fonctions : définition, courbe, résolutions graphiques\n\n## Ensemble de définition d'une fonction (2nde)\n### Définition : l'**ensemble de définition** d'une fonction $f$ est l'ensemble des réels $x$ pour lesquels $f(x)$ existe ; c'est un intervalle ou une réunion d'intervalles de $\\mathbb{R}$\n### Propriété : un quotient n'existe que si son dénominateur n'est pas nul ; un réel qui annule le dénominateur est une **valeur interdite**, alors que le numérateur, lui, peut valoir 0\n### Propriété : $\\sqrt{A}$ n'existe que si $A \\geqslant 0$ ; le cas $A = 0$ est permis, car $\\sqrt{0} = 0$\n### Propriété : une expression sans quotient ni racine carrée est définie sur $\\mathbb{R}$ ; une situation concrète peut réduire l'ensemble, une longueur n'étant jamais négative\n### Méthode : trouver l'ensemble de définition\n#### 1. Repère chaque dénominateur et chaque racine carrée de l'expression\n#### 2. Écris une condition pour chacun : dénominateur $\\neq 0$, nombre sous la racine $\\geqslant 0$\n#### 3. Résous chaque condition, puis garde les réels qui les vérifient **toutes**\n#### 4. Écris le résultat en intervalle ou en réunion d'intervalles : crochet ouvert à une valeur interdite et du côté de l'infini\n### Exemple résolu : trouver l'ensemble de définition de $f(x) = \\sqrt{x + 6} + \\frac{2}{x - 1}$\n#### racine : $x + 6 \\geqslant 0$, soit $x \\geqslant -6$ ; $-6$ est permis, car $\\sqrt{0} = 0$\n#### quotient : $x - 1 \\neq 0$, soit $x \\neq 1$ : 1 est la valeur interdite\n#### on garde les réels $x \\geqslant -6$, sauf 1 : $[-6 ; 1[ \\cup ]1 ; +\\infty[$\n### Erreur à éviter : exclure aussi un réel qui annule le numérateur ; c'est **faux**, un quotient de numérateur nul et de dénominateur non nul vaut 0 et existe : seul un dénominateur nul est interdit\n### Erreur à éviter : résoudre $x + 6 > 0$ et ouvrir le crochet en $-6$ ; c'est **faux**, $\\sqrt{0} = 0$ existe : $-6$ est dans l'ensemble de définition\n### Erreur à éviter : écrire $[-6 ; 1] \\cup [1 ; +\\infty[$ ; c'est **faux**, 1 est une valeur interdite : les deux crochets sont ouverts en 1\n\n## Courbe d'une fonction : appartenance d'un point (2nde)\n### Définition : la **courbe** $\\mathcal{C}_f$ d'une fonction $f$ est l'ensemble des points $M(x ; y)$ du plan tels que $y = f(x)$ : chacun a pour ordonnée l'image de son abscisse\n### Propriété : le point $A(a ; b)$ est sur $\\mathcal{C}_f$ si et seulement si $f(a) = b$ ; si $f(a) \\neq b$, il n'y est pas\n### Méthode : décider si un point est sur la courbe\n#### 1. Calcule l'image de l'**abscisse** du point\n#### 2. Compare-la à son **ordonnée**\n#### 3. Égales : le point est sur la courbe ; différentes : il n'y est pas\n### Méthode : trouver le point de la courbe qui a une ordonnée donnée $b$, quand $f$ est du premier degré\n#### 1. Écris l'équation $f(x) = b$, d'inconnue $x$\n#### 2. Résous-la : au premier degré, elle a une seule solution\n#### 3. Le point a pour coordonnées (solution ; $b$) : l'abscisse d'abord\n### Exemple résolu : $f(x) = \\frac{40}{x + 3}$ ; les points $A(7 ; 4)$ et $B(4 ; 7)$ sont-ils sur $\\mathcal{C}_f$ ? Quelle est l'ordonnée du point de $\\mathcal{C}_f$ d'abscisse 1 ?\n#### $f(7) = \\frac{40}{10} = 4$ : c'est l'ordonnée de A, donc A est sur $\\mathcal{C}_f$\n#### $f(4) = \\frac{40}{7}$, et $\\frac{40}{7} \\neq 7$ car $7 \\times 7 = 49$ : B n'est pas sur $\\mathcal{C}_f$\n#### $f(1) = \\frac{40}{4} = 10$ : le point de $\\mathcal{C}_f$ d'abscisse 1 est $(1 ; 10)$\n### Exemple résolu : $g(x) = 2x + 1{,}5$ ; quel point de $\\mathcal{C}_g$ a pour ordonnée 8,5 ?\n#### $2x + 1{,}5 = 8{,}5$ donne $2x = 7$, soit $x = 3{,}5$\n#### le point est $(3{,}5 ; 8{,}5)$ ; contrôle : $g(3{,}5) = 7 + 1{,}5 = 8{,}5$\n### Erreur à éviter : calculer l'image de l'ordonnée, ici $f(4)$ pour le point $A(7 ; 4)$ ; c'est **faux**, on calcule l'image de l'abscisse, $f(7)$, et on la compare à l'ordonnée\n### Erreur à éviter : décider à l'œil qu'un point est sur la courbe ; c'est **faux**, un point très proche de la courbe peut ne pas y être : seul le calcul tranche\n\n## Modéliser une situation par une fonction (2nde)\n### Définition : **modéliser** une situation, c'est choisir une variable, exprimer la grandeur étudiée en fonction de cette variable, puis donner l'intervalle où la variable a du sens\n### Propriété : cet intervalle vient des contraintes de la situation : une longueur ou une durée n'est jamais négative, une quantité ne dépasse pas ce qui existe ; on garde les valeurs qui les vérifient **toutes**\n### Méthode : modéliser une situation\n#### 1. Nomme la variable et son unité\n#### 2. Exprime les quantités utiles en fonction de la variable, puis la grandeur étudiée\n#### 3. Écris chaque contrainte par une inégalité, résous-la, et garde les valeurs qui les vérifient toutes\n### Exemple résolu : un réservoir contient 240 L et se vide de 16 L par minute ; exprimer le volume restant $V(t)$, en litres, après $t$ minutes, et l'intervalle où $t$ a du sens\n#### en $t$ minutes, il sort $16t$ litres : $V(t) = 240 - 16t$\n#### contraintes : $t \\geqslant 0$, et le volume ne peut pas être négatif : $240 - 16t \\geqslant 0$, soit $16t \\leqslant 240$, donc $t \\leqslant 15$\n#### $t$ a du sens sur $[0 ; 15]$ : au bout de 15 minutes, le réservoir est vide\n### Erreur à éviter : oublier une contrainte, et garder tous les $t \\geqslant 0$ ; c'est **faux**, après 15 minutes le calcul donne un volume négatif : $V(25) = 240 - 400 = -160$\n### Erreur à éviter : donner l'intervalle des volumes, $[0 ; 240]$, au lieu de celui des durées ; c'est **faux**, l'intervalle porte sur la variable $t$, pas sur la grandeur $V(t)$\n\n## Résoudre graphiquement $f(x) = k$ et $f(x) < k$ (2nde)\n### Définition : résoudre graphiquement $f(x) = k$, c'est lire les **abscisses** des points communs à $\\mathcal{C}_f$ et à la droite d'équation $y = k$\n### Propriété : les solutions de $f(x) < k$ sont les abscisses des points de $\\mathcal{C}_f$ **strictement au-dessous** de la droite $y = k$ ; celles de $f(x) \\geqslant k$, les abscisses des points situés sur cette droite ou au-dessus\n### Propriété : pour une inégalité stricte, les abscisses des points communs sont exclues, crochets ouverts ; pour une inégalité large, elles sont comprises ; une borne où $f$ est définie (crochet fermé) est comprise si l'inégalité y est vraie\n### Propriété : pour $k = 0$, la droite est l'axe des abscisses : $f(x) > 0$ là où $\\mathcal{C}_f$ est au-dessus de l'axe, $f(x) < 0$ là où elle est au-dessous ; un **tableau de signes** résume ce signe\n### Méthode : résoudre graphiquement $f(x) < k$ (ou avec $\\leqslant$, $>$, $\\geqslant$)\n#### 1. Trace ou repère la droite d'équation $y = k$\n#### 2. Lis les abscisses des points communs à cette droite et à $\\mathcal{C}_f$\n#### 3. Repère les morceaux de $\\mathcal{C}_f$ du bon côté de la droite, et lis leurs abscisses\n#### 4. Écris l'ensemble des solutions crochet par crochet, en réunion d'intervalles s'il y a plusieurs morceaux\n### Exemple résolu : $f$ est définie sur $[-6 ; 7]$ ; résoudre $f(x) = -3$, puis $f(x) \\geqslant -3$, avec la courbe décrite ci-dessous\n#### $\\mathcal{C}_f$ descend de $(-6 ; 4)$ à $(2 ; -5)$ en passant par $(-4 ; 0)$ et $(-2 ; -3)$\n#### puis elle monte jusqu'à $(7 ; 0)$ en passant par $(6 ; -3)$\n#### la droite $y = -3$ coupe $\\mathcal{C}_f$ aux points d'abscisses $-2$ et 6 : $f(x) = -3$ a pour solutions $-2$ et 6\n#### entre $-2$ et 6, la courbe est sous la droite ; avant $-2$ et après 6, elle est au-dessus\n#### $f(x) \\geqslant -3$ : $S = [-6 ; -2] \\cup [6 ; 7]$, crochets fermés en $-2$ et 6 car l'inégalité est large, et en $-6$ et 7 car $f(-6) = 4$ et $f(7) = 0$ sont supérieurs à $-3$\n### Erreur à éviter : répondre $-3$, l'ordonnée commune, pour $f(x) = -3$ ; c'est **faux**, les solutions sont des abscisses : $-2$ et 6\n### Erreur à éviter : fermer le crochet en un point commun pour une inégalité stricte ; c'est **faux**, en ce point $f(x) = k$ : pour $f(x) < -3$, on écrit $\\left]-2 ; 6\\right[$\n### Erreur à éviter : oublier un morceau de la courbe ; c'est **faux**, chaque morceau du bon côté de la droite donne un intervalle de la réunion\n\n## Position de deux courbes : résoudre $f(x) = g(x)$ et $f(x) < g(x)$ (2nde)\n### Définition : $\\mathcal{C}_f$ est **au-dessous** de $\\mathcal{C}_g$ sur un intervalle $I$ quand $f(x) < g(x)$ pour tout $x$ de $I$ ; elle est **au-dessus** quand $f(x) > g(x)$\n### Propriété : les solutions de $f(x) = g(x)$ sont les abscisses des points d'intersection de $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ; celles de $f(x) < g(x)$, les abscisses des points où $\\mathcal{C}_f$ est strictement au-dessous de $\\mathcal{C}_g$\n### Propriété : par le calcul, $\\mathcal{C}_f$ est au-dessus de $\\mathcal{C}_g$ là où la différence $f(x) - g(x)$ est strictement positive, au-dessous là où elle est strictement négative\n### Propriété : pour $x \\geqslant 0$, la parabole $y = x^2$ est au-dessous de la droite $y = x$ sur $]0 ; 1[$ et au-dessus sur $]1 ; +\\infty[$ ; démonstration en multipliant une inégalité par $x$\n#### si $0 < x < 1$ : on multiplie les deux membres de $x < 1$ par $x$, strictement positif, le sens se conserve : $x^2 < x$\n#### si $x > 1$ : on multiplie les deux membres de $x > 1$ par $x$, strictement positif : $x^2 > x$\n#### si $x = 0$ ou $x = 1$ : $x^2 = x$, ce sont les abscisses des deux points communs\n### Méthode : résoudre graphiquement $f(x) < g(x)$\n#### 1. Repère les points d'intersection de $\\mathcal{C}_f$ et $\\mathcal{C}_g$, et lis leurs abscisses\n#### 2. Repère les morceaux où $\\mathcal{C}_f$ est au-dessous de $\\mathcal{C}_g$\n#### 3. Écris l'ensemble : abscisses d'intersection exclues pour $<$, comprises pour $\\leqslant$\n#### 4. Contrôle par le calcul avec une valeur de $x$ prise dans l'ensemble\n### Exemple résolu : les courbes de $f(x) = x^2$ et $g(x) = 5x$ se coupent en $O(0 ; 0)$ et $A(5 ; 25)$ ; résoudre $f(x) \\leqslant g(x)$, puis $f(x) > g(x)$\n#### contrôle des deux points : $5^2 = 25$ et $5 \\times 5 = 25$ ; $0^2 = 0$ et $5 \\times 0 = 0$\n#### entre 0 et 5, la parabole est sous la droite : $f(x) \\leqslant g(x)$ sur $[0 ; 5]$, bornes comprises car l'inégalité est large\n#### contrôle en $x = 0{,}5$, pris dans l'ensemble : $f(0{,}5) = 0{,}25$ et $g(0{,}5) = 2{,}5$, et $0{,}25 \\leqslant 2{,}5$\n#### $f(x) > g(x)$ : $S = \\left]-\\infty ; 0\\right[ \\cup \\left]5 ; +\\infty\\right[$, abscisses d'intersection exclues\n### Erreur à éviter : donner les ordonnées des points d'intersection, 0 et 25 ; c'est **faux**, les solutions de $f(x) = g(x)$ sont leurs abscisses, 0 et 5\n### Erreur à éviter : résoudre $f(x) < g(x)$ avec les morceaux où $\\mathcal{C}_f$ est au-dessus ; c'est **faux**, $f(x) < g(x)$ veut dire que $\\mathcal{C}_f$ est **au-dessous** de $\\mathcal{C}_g$\n### Erreur à éviter : garder les abscisses d'intersection pour une inégalité stricte ; c'est **faux**, en ces points $f(x) = g(x)$ : l'inégalité $f(x) < g(x)$ n'y est pas vraie",
+  "autrement": [
+    {
+      "id": "MM-J-05-A01",
+      "idee": "Propriété : un quotient n'existe que si son dénominateur",
+      "methode": "mots",
+      "titre": "Diviser par zéro",
+      "texte": "Lis $\\frac{2}{x - 1}$ à voix haute : « 2 divisé par $x - 1$ ». Diviser 2 par 0 n'a pas de sens, car aucun nombre multiplié par 0 ne donne 2. Le seul réel qui pose problème est celui qui rend le dénominateur nul : 1, la **valeur interdite**. Un numérateur nul, lui, ne gêne pas : 0 divisé par un nombre non nul vaut 0.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-J-05-A02",
+      "idee": "Erreur à éviter : résoudre $x + 6 > 0$ et ouvrir le crochet",
+      "methode": "autocontrole",
+      "titre": "Calculer l'image de −6",
+      "texte": "Teste le nombre qui fait hésiter en le remplaçant dans $f$. Pour $x = -6$ : $\\sqrt{-6 + 6} = \\sqrt{0} = 0$ et $\\frac{2}{-6 - 1} = -\\frac{2}{7}$, donc $f(-6) = -\\frac{2}{7}$ existe. Un réel dont l'image se calcule est dans l'ensemble de définition : le crochet est **fermé** en $-6$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-J-05-A03",
+      "idee": "Propriété : le point $A(a ; b)$ est sur $\\mathcal{C}_f$",
+      "methode": "mots",
+      "titre": "Ce qui entre, ce qui sort",
+      "texte": "Lis « $A(a ; b)$ est sur $\\mathcal{C}_f$ » comme : « quand on donne $a$ à $f$, elle rend $b$ ». L'abscisse **entre** dans $f$, l'ordonnée doit en **sortir**. Pour $A(7 ; 4)$ : on donne 7, et $f$ rend $\\frac{40}{7 + 3} = 4$, l'ordonnée de A. Pour $B(4 ; 7)$ : on donne 4, $f$ rend $\\frac{40}{7}$, et non 7 : B n'est pas sur la courbe.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-J-05-A04",
+      "idee": "Modéliser une situation par une fonction",
+      "methode": "probleme_ouvert",
+      "titre": "Le réservoir qui se vide",
+      "texte": "Cherche avant de lire la règle. Un réservoir contient 240 L et perd 16 L par minute. Combien reste-t-il après 5 minutes ? Et après 25 minutes, le calcul a-t-il encore un sens ? Coup de pouce : écris le calcul pour 5 minutes, puis remplace 5 par 25.",
+      "reponse": "Après 5 minutes : $240 - 16 \\times 5 = 160$ L. Après 25 minutes, le calcul donne $240 - 400 = -160$ : un volume négatif est impossible, le réservoir est vide dès $240 \\div 16 = 15$ minutes. On écrit $V(t) = 240 - 16t$ pour $t$ dans $[0 ; 15]$ : c'est la règle qui suit.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-J-05-A05",
+      "idee": "Propriété : pour $k = 0$, la droite est l'axe des abscisses",
+      "methode": "image",
+      "titre": "Le signe en un tableau",
+      "texte": "C'est la fonction de l'exemple ci-dessous : $\\mathcal{C}_f$ coupe l'axe des abscisses en $-4$ et en 7. Le tableau range ce que montre la courbe : signe $+$ de $-6$ à $-4$, où elle est au-dessus de l'axe, un 0 sous $-4$, puis signe $-$ jusqu'à 7, où $f(7) = 0$. Il garde le **signe** de $f(x)$, pas sa valeur.",
+      "image": "figures/MM-J-05-A05",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-J-05-A06",
+      "idee": "Exemple résolu : $f$ est définie sur $[-6 ; 7]$ ; résoudre",
+      "methode": "image",
+      "titre": "Sous et sur la droite",
+      "texte": "La droite d, d'équation $y = -3$, coupe $\\mathcal{C}_f$ en deux points ; les pointillés les relient à l'axe des abscisses, en $-2$ et en 6. Entre ces deux abscisses, la courbe passe **sous** d : c'est là que $f(x) < -3$. À gauche de $-2$ et à droite de 6, elle est sur d ou au-dessus : $f(x) \\geqslant -3$ sur $[-6 ; -2] \\cup [6 ; 7]$.",
+      "image": "figures/MM-J-05-A06",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-J-05-A07",
+      "idee": "Propriété : pour $x \\geqslant 0$, la parabole $y = x^2$",
+      "methode": "variation",
+      "titre": "Trois valeurs de x",
+      "texte": "Garde la comparaison de $x^2$ et de $x$, et change seulement $x$. Pour $x = 0{,}5$ : $0{,}5^2 = 0{,}25$, plus petit que 0,5. Pour $x = 1$ : $1^2 = 1$, égalité. Pour $x = 3$ : $3^2 = 9$, plus grand que 3. Entre 0 et 1, élever au carré **diminue** le nombre ; au-delà de 1, cela l'augmente : la parabole passe de sous la droite à au-dessus.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-J-05-A08",
+      "idee": "Exemple résolu : les courbes de $f(x) = x^2$ et $g(x) = 5x$",
+      "methode": "image",
+      "titre": "La parabole sous la droite",
+      "texte": "La parabole $\\mathcal{C}_f$ et la droite $\\mathcal{C}_g$ se coupent en O et en A ; les pointillés lisent l'abscisse de A, 5. Entre 0 et 5, la parabole est **sous** la droite : $f(x) \\leqslant g(x)$ sur $[0 ; 5]$. À gauche de O et à droite de A, elle passe au-dessus : $f(x) > g(x)$ pour $x < 0$ ou $x > 5$.",
+      "image": "figures/MM-J-05-A08",
+      "review_status": "relu_agent"
+    }
+  ]
+}
