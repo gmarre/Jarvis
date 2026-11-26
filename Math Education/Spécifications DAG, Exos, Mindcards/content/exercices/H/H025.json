@@ -1,0 +1,170 @@
+[
+  {
+    "id": "EX-H025-D-01",
+    "skill_id": "H025",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "On donne $\\vec{u}(3 ; -5)$ et $\\vec{v}(-7 ; 2)$.\n\nDonne les coordonnées de $\\vec{u} + \\vec{v}$, sous la forme $(x ; y)$.",
+    "image": null,
+    "answer": {
+      "value": "(−4 ; −3)",
+      "forme": "coordonnees"
+    },
+    "solution_steps": [
+      "Les coordonnées d'une somme s'obtiennent en additionnant les abscisses, puis les ordonnées.",
+      "Abscisse : $3 + (-7) = -4$. Ordonnée : $-5 + 2 = -3$.",
+      "$\\vec{u} + \\vec{v}$ a pour coordonnées $(-4 ; -3)$."
+    ],
+    "hint": "Additionne les abscisses entre elles, puis les ordonnées entre elles.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel. »"
+  },
+  {
+    "id": "EX-H025-D-02",
+    "skill_id": "H025",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "On donne $\\vec{u}(-4 ; 3)$.\n\nQuelles sont les coordonnées de $-3\\vec{u}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(12 ; 3)$",
+        "misconception": "L'élève ne multiplie que l'abscisse par $-3$."
+      },
+      {
+        "key": "b",
+        "text": "$(-12 ; 9)$",
+        "misconception": "L'élève oublie le signe moins de $-3$ : il calcule les coordonnées de $3\\vec{u}$."
+      },
+      {
+        "key": "c",
+        "text": "$(-7 ; 0)$",
+        "misconception": "L'élève ajoute $-3$ à chaque coordonnée au lieu de la multiplier."
+      },
+      {
+        "key": "d",
+        "text": "$(12 ; -9)$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Les coordonnées de $k\\vec{u}$ s'obtiennent en multipliant chacune des deux coordonnées par $k$.",
+      "Abscisse : $-3 \\times (-4) = 12$. Ordonnée : $-3 \\times 3 = -9$.",
+      "$-3\\vec{u}(12 ; -9)$."
+    ],
+    "hint": "Multiplie chaque coordonnée par $-3$, signe compris.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel. »"
+  },
+  {
+    "id": "EX-H025-E-01",
+    "skill_id": "H025",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "On donne $\\vec{u}(-2 ; 4)$ et $\\vec{v}(3 ; 1)$. Lou calcule $2\\vec{u} - 3\\vec{v}$ et trouve $(5 ; 5)$.\n\nVrai ou faux : Lou a raison.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "$2\\vec{u}$ a pour coordonnées $(-4 ; 8)$ et $3\\vec{v}$ $(9 ; 3)$.",
+      "$2\\vec{u} - 3\\vec{v}$ : abscisse $-4 - 9 = -13$, ordonnée $8 - 3 = 5$, soit $(-13 ; 5)$.",
+      "Lou s'est trompé sur l'abscisse : il a calculé $-4 + 9$. Faux."
+    ],
+    "hint": "Calcule d'abord les coordonnées de $2\\vec{u}$ et de $3\\vec{v}$, puis soustrais.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel. »",
+    "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-H025-E-02",
+    "skill_id": "H025",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "On donne $R(-2 ; 1)$, $S(3 ; -1)$ et $T(4 ; 3)$.\n\nDonne les coordonnées du point U tel que RSTU soit un parallélogramme, sous la forme $(x ; y)$.",
+    "image": null,
+    "answer": {
+      "value": "(−1 ; 5)",
+      "forme": "coordonnees"
+    },
+    "solution_steps": [
+      "RSTU est un parallélogramme si et seulement si $\\overrightarrow{RS} = \\overrightarrow{UT}$ (on suit les sommets dans l'ordre : R vers S, puis U vers T).",
+      "$\\overrightarrow{RS}(5 ; -2)$. Comme $\\overrightarrow{UT} = \\overrightarrow{RS}$, on obtient U en partant de T et en faisant le déplacement inverse de $\\overrightarrow{RS}$ : $x_U = 4 - 5 = -1$ et $y_U = 3 - (-2) = 5$.",
+      "$U(-1 ; 5)$. Contrôle : $\\overrightarrow{UT}$ a pour coordonnées $(4 - (-1) ; 3 - 5)$, soit $(5 ; -2)$."
+    ],
+    "hint": "Écris l'égalité de deux vecteurs qui traduit « RSTU est un parallélogramme », en suivant l'ordre des lettres.",
+    "estimated_duration_s": 80,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel. »"
+  },
+  {
+    "id": "EX-H025-M-01",
+    "skill_id": "H025",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "On donne $A(4 ; -3)$ et $B(-5 ; 9)$. Le point M est tel que $\\overrightarrow{AM} = \\frac{2}{3}\\overrightarrow{AB}$.\n\nDonne les coordonnées de M, sous la forme $(x ; y)$.",
+    "image": null,
+    "answer": {
+      "value": "(−2 ; 5)",
+      "forme": "coordonnees"
+    },
+    "solution_steps": [
+      "$\\overrightarrow{AB}(-9 ; 12)$, donc $\\frac{2}{3}\\overrightarrow{AB}$ a pour coordonnées $\\left(\\frac{2}{3} \\times (-9) ; \\frac{2}{3} \\times 12\\right)$, soit $(-6 ; 8)$.",
+      "$\\overrightarrow{AM}(-6 ; 8)$ : M s'obtient en partant de A et en faisant ce déplacement, $x_M = 4 + (-6) = -2$ et $y_M = -3 + 8 = 5$.",
+      "$M(-2 ; 5)$."
+    ],
+    "hint": "Calcule d'abord les coordonnées de $\\overrightarrow{AB}$, puis celles de $\\frac{2}{3}\\overrightarrow{AB}$.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel. »"
+  },
+  {
+    "id": "EX-H025-M-02",
+    "skill_id": "H025",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "On donne $\\vec{v}(-6 ; 1)$ et $\\vec{w}(6 ; -5)$. Le vecteur $\\vec{u}$ vérifie $2\\vec{u} + \\vec{v} = \\vec{w}$.\n\nQuelles sont les coordonnées de $\\vec{u}$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(0 ; -2)$",
+        "misconception": "L'élève ajoute $\\vec{v}$ au lieu de le retrancher : $\\frac{1}{2}(\\vec{w} + \\vec{v})$."
+      },
+      {
+        "key": "b",
+        "text": "$(12 ; -6)$",
+        "misconception": "L'élève trouve $2\\vec{u}$ et oublie de diviser par 2."
+      },
+      {
+        "key": "c",
+        "text": "$(6 ; -3)$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$(6 ; -6)$",
+        "misconception": "L'élève ne divise que l'abscisse de $2\\vec{u}$ par 2."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On retranche $\\vec{v}$ aux deux membres : $2\\vec{u} = \\vec{w} - \\vec{v}$.",
+      "$\\vec{w} - \\vec{v}$ : $6 - (-6) = 12$ et $-5 - 1 = -6$, soit $(12 ; -6)$. Donc $2\\vec{u}(12 ; -6)$.",
+      "On divise chaque coordonnée par 2 : $\\vec{u}(6 ; -3)$. Contrôle : $2 \\times 6 + (-6) = 6$ et $2 \\times (-3) + 1 = -5$."
+    ],
+    "hint": "Commence par exprimer $2\\vec{u}$ à l'aide de $\\vec{w}$ et de $\\vec{v}$.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel. »"
+  }
+]

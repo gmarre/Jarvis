@@ -3,7 +3,7 @@
     "version": "1.0",
     "scope": "Tranche pilote CP a 4e : 69 exercices, 3 par competence (1 decouverte, 1 entrainement, 1 maitrise) sur les 23 competences des domaines A et C. La cible finale de la roadmap est de 5 exercices par niveau, soit 15 par competence.",
     "updated_at": "2026-07-28",
-    "total_exercises": 4404,
+    "total_exercises": 4440,
     "review_status": "relu_agent"
   },
   "exercises": [
@@ -91663,6 +91663,170 @@
       "programme_ref": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage : « Visualiser et réaliser des sections de pavé parallèlement à une face, de cylindre parallèlement ou perpendiculairement à son axe, d'une boule. »"
     },
     {
+      "id": "EX-H004-D-01",
+      "skill_id": "H004",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "On donne $A(-8 ; 5)$ et $B(4 ; -7)$.\n\nDonne les coordonnées du milieu I de [AB], sous la forme $(x ; y)$.",
+      "image": null,
+      "answer": {
+        "value": "(−2 ; −1)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "Le milieu I de [AB] a pour coordonnées $\\left(\\frac{x_A + x_B}{2} ; \\frac{y_A + y_B}{2}\\right)$ : c'est la moyenne des abscisses et celle des ordonnées.",
+        "Abscisse : $\\frac{-8 + 4}{2} = \\frac{-4}{2} = -2$. Ordonnée : $\\frac{5 + (-7)}{2} = \\frac{-2}{2} = -1$.",
+        "$I(-2 ; -1)$."
+      ],
+      "hint": "Fais la moyenne des deux abscisses, puis celle des deux ordonnées.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment. »"
+    },
+    {
+      "id": "EX-H004-D-02",
+      "skill_id": "H004",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "On donne $R(-1 ; -4)$ et $S(6 ; 2)$.\n\nQuelles sont les coordonnées du milieu de [RS] ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$(3{,}5 ; 3)$",
+          "misconception": "L'élève calcule la demi-différence $\\frac{x_S - x_R}{2}$ et $\\frac{y_S - y_R}{2}$ au lieu de la moyenne."
+        },
+        {
+          "key": "b",
+          "text": "$(2{,}5 ; -1)$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$(5 ; -2)$",
+          "misconception": "L'élève additionne les coordonnées et oublie de diviser par 2."
+        },
+        {
+          "key": "d",
+          "text": "$(-3{,}5 ; -3)$",
+          "misconception": "L'élève calcule la demi-différence dans l'autre ordre, $\\frac{x_R - x_S}{2}$ et $\\frac{y_R - y_S}{2}$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "Milieu : $\\left(\\frac{x_R + x_S}{2} ; \\frac{y_R + y_S}{2}\\right)$.",
+        "Abscisse : $\\frac{-1 + 6}{2} = \\frac{5}{2} = 2{,}5$. Ordonnée : $\\frac{-4 + 2}{2} = \\frac{-2}{2} = -1$.",
+        "Le milieu de [RS] a pour coordonnées $(2{,}5 ; -1)$."
+      ],
+      "hint": "Une moyenne se calcule avec une somme, pas avec une différence.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment. »"
+    },
+    {
+      "id": "EX-H004-E-01",
+      "skill_id": "H004",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Le point $I(1{,}5 ; -3)$ est le milieu de [AB], et $A(-2 ; 2)$.\n\nDonne les coordonnées de B, sous la forme $(x ; y)$.",
+      "image": null,
+      "answer": {
+        "value": "(5 ; −8)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "I est le milieu de [AB] : $x_I = \\frac{x_A + x_B}{2}$, donc $x_A + x_B = 2x_I$ et $x_B = 2x_I - x_A$. De même pour l'ordonnée.",
+        "$x_B = 2 \\times 1{,}5 - (-2) = 3 + 2 = 5$ et $y_B = 2 \\times (-3) - 2 = -6 - 2 = -8$.",
+        "$B(5 ; -8)$. Contrôle : $\\frac{-2 + 5}{2} = 1{,}5$ et $\\frac{2 + (-8)}{2} = -3$."
+      ],
+      "hint": "Le milieu est connu : écris la formule du milieu et cherche ce qui manque.",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment. »"
+    },
+    {
+      "id": "EX-H004-E-02",
+      "skill_id": "H004",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "On donne $K(-5 ; 1)$, $L(1 ; -3)$, $M(4 ; 3)$ et $N(-2 ; 7)$.\n\nVrai ou faux : KLMN est un parallélogramme.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Un quadrilatère est un parallélogramme si et seulement si ses diagonales ont le même milieu. Les diagonales de KLMN sont [KM] et [LN].",
+        "Milieu de [KM] : $\\left(\\frac{-5 + 4}{2} ; \\frac{1 + 3}{2}\\right)$, soit $(-0{,}5 ; 2)$. Milieu de [LN] : $\\left(\\frac{1 + (-2)}{2} ; \\frac{-3 + 7}{2}\\right)$, soit $(-0{,}5 ; 2)$.",
+        "Les diagonales ont le même milieu : KLMN est un parallélogramme. Vrai."
+      ],
+      "hint": "Quels sont les deux segments qui joignent des sommets opposés de KLMN ?",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment. »"
+    },
+    {
+      "id": "EX-H004-M-01",
+      "skill_id": "H004",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "On donne $A(-4 ; 9)$. Le milieu de [AB] est un point de l'axe des abscisses.\n\nQuelle est l'ordonnée de B ?",
+      "image": null,
+      "answer": {
+        "value": -9,
+        "accepted": [
+          "y = -9"
+        ]
+      },
+      "solution_steps": [
+        "Un point de l'axe des abscisses a pour ordonnée 0 : l'ordonnée du milieu de [AB] est 0.",
+        "Or cette ordonnée vaut $\\frac{9 + y_B}{2}$ : il faut $9 + y_B = 0$.",
+        "Donc $y_B = -9$, l'opposé de 9. L'abscisse de B n'est pas fixée : seule son ordonnée est imposée."
+      ],
+      "hint": "Quelle est l'ordonnée d'un point de l'axe des abscisses ?",
+      "estimated_duration_s": 70,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment. »"
+    },
+    {
+      "id": "EX-H004-M-02",
+      "skill_id": "H004",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "On donne $K(-4 ; -1)$, $L(2 ; 5)$, $M(3 ; -2)$ et $N(-5 ; 6)$.\n\nLequel de ces quadrilatères est un parallélogramme ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "KLMN",
+          "misconception": "L'élève lit les points dans l'ordre de l'énoncé : dans KLMN, les diagonales sont [KM] et [LN], qui n'ont pas le même milieu."
+        },
+        {
+          "key": "b",
+          "text": "KLNM",
+          "misconception": "L'élève prend [KL] et [MN] pour deux côtés opposés : dans KLNM, les diagonales sont [KN] et [LM], qui n'ont pas le même milieu."
+        },
+        {
+          "key": "c",
+          "text": "KMLN",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Un quadrilatère est un parallélogramme si et seulement si ses diagonales ont le même milieu.",
+        "Milieu de [KL] : $(-1 ; 2)$. Milieu de [MN] : $\\left(\\frac{3 + (-5)}{2} ; \\frac{-2 + 6}{2}\\right)$, soit $(-1 ; 2)$. Les segments [KL] et [MN] ont le même milieu.",
+        "Ils doivent être les diagonales : dans KMLN, K et L sont opposés, M et N aussi, et KMLN est un parallélogramme. Dans KLMN, [KM] et [LN] ont pour milieux $(-0{,}5 ; -1{,}5)$ et $(-1{,}5 ; 5{,}5)$ ; dans KLNM, [KN] et [LM] ont pour milieux $(-4{,}5 ; 2{,}5)$ et $(2{,}5 ; 1{,}5)$ : ce ne sont pas des parallélogrammes."
+      ],
+      "hint": "Cherche deux segments qui ont le même milieu, puis le quadrilatère dont ils sont les diagonales.",
+      "estimated_duration_s": 110,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment. »"
+    },
+    {
       "id": "EX-H005-D-01",
       "skill_id": "H005",
       "level": "decouverte",
@@ -91835,6 +91999,174 @@
       "review_status": "relu_agent",
       "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Égalité de deux vecteurs. Notation 𝑢⃗ . Vecteur nul. »",
       "methode": "image"
+    },
+    {
+      "id": "EX-H006-D-01",
+      "skill_id": "H006",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "Dans un repère orthonormé, on a placé les points A et B. Les tirets forment un triangle rectangle.\n\nDonne la valeur exacte de la distance AB.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 276 204\" width=\"276\" height=\"204\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère avec les points A, B, le segment AB et deux segments en tirets</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"164.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"164.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"164.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"164.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"164.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"164.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"164.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"164.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"242.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"242.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"242.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"242.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"242.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"112.0\" x2=\"255.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M261.0,112.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"138.0\" y1=\"177.0\" x2=\"138.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M138.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"108.0\" x2=\"34.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−4</text><line x1=\"60.0\" y1=\"108.0\" x2=\"60.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"60.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−3</text><line x1=\"86.0\" y1=\"108.0\" x2=\"86.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−2</text><line x1=\"112.0\" y1=\"108.0\" x2=\"112.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"112.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"138.0\" y1=\"108.0\" x2=\"138.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"108.0\" x2=\"164.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"190.0\" y1=\"108.0\" x2=\"190.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"216.0\" y1=\"108.0\" x2=\"216.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"216.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"242.0\" y1=\"108.0\" x2=\"242.0\" y2=\"116.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"242.0\" y=\"131.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"134.0\" y1=\"164.0\" x2=\"142.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"131.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−2</text><line x1=\"134.0\" y1=\"138.0\" x2=\"142.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"131.0\" y=\"143.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"134.0\" y1=\"112.0\" x2=\"142.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"86.0\" x2=\"142.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"131.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"134.0\" y1=\"60.0\" x2=\"142.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"131.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"134.0\" y1=\"34.0\" x2=\"142.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"131.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"60.0\" y1=\"138.0\" x2=\"190.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"138.0\" x2=\"190.0\" y2=\"138.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"190.0\" y1=\"138.0\" x2=\"190.0\" y2=\"86.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><text x=\"132.0\" y=\"106.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"55.0\" y1=\"133.0\" x2=\"65.0\" y2=\"143.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"55.0\" y1=\"143.0\" x2=\"65.0\" y2=\"133.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"52.0\" y=\"156.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#2563eb\" font-weight=\"600\">A</text><line x1=\"185.0\" y1=\"81.0\" x2=\"195.0\" y2=\"91.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"185.0\" y1=\"91.0\" x2=\"195.0\" y2=\"81.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"198.0\" y=\"78.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">B</text></svg>",
+      "answer": {
+        "value": "√29",
+        "forme": "expression",
+        "variables": []
+      },
+      "solution_steps": [
+        "On lit $A(-3 ; -1)$ et $B(2 ; 1)$. Les côtés de l'angle droit mesurent $2 - (-3) = 5$ et $1 - (-1) = 2$.",
+        "Théorème de Pythagore : $AB^2 = 5^2 + 2^2 = 25 + 4 = 29$.",
+        "AB est positif : $AB = \\sqrt{29}$. C'est la formule $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$."
+      ],
+      "hint": "Calcule les longueurs des deux côtés en tirets, puis applique le théorème de Pythagore.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment. »"
+    },
+    {
+      "id": "EX-H006-D-02",
+      "skill_id": "H006",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Dans une base orthonormée, on donne $\\vec{u}(7 ; -2)$.\n\nQuelle est la norme $\\|\\vec{u}\\|$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$53$",
+          "misconception": "L'élève calcule $x^2 + y^2$ et oublie la racine carrée."
+        },
+        {
+          "key": "b",
+          "text": "$\\sqrt{53}$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$9$",
+          "misconception": "L'élève croit que $\\sqrt{x^2 + y^2}$ vaut la somme des déplacements : $7 + 2 = 9$."
+        },
+        {
+          "key": "d",
+          "text": "$\\sqrt{18}$",
+          "misconception": "L'élève double les coordonnées au lieu de les élever au carré : $14 + 4 = 18$."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "$\\|\\vec{u}\\| = \\sqrt{x^2 + y^2}$, d'après le théorème de Pythagore.",
+        "$x^2 + y^2 = 7^2 + (-2)^2 = 49 + 4 = 53$.",
+        "$\\|\\vec{u}\\| = \\sqrt{53}$."
+      ],
+      "hint": "La norme vient du théorème de Pythagore : que faut-il faire de chaque coordonnée ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Base orthonormée. Coordonnées d’un vecteur. Expression de la norme d’un vecteur. »"
+    },
+    {
+      "id": "EX-H006-E-01",
+      "skill_id": "H006",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Dans un repère orthonormé, on donne $M(-5 ; 4)$ et $N(0 ; -3)$.\n\nDonne la valeur exacte de la distance MN.",
+      "image": null,
+      "answer": {
+        "value": "√74",
+        "forme": "expression",
+        "variables": []
+      },
+      "solution_steps": [
+        "$MN = \\sqrt{(x_N - x_M)^2 + (y_N - y_M)^2}$.",
+        "$x_N - x_M = 0 - (-5) = 5$ et $y_N - y_M = -3 - 4 = -7$. Donc $MN^2 = 5^2 + (-7)^2 = 25 + 49 = 74$.",
+        "$MN = \\sqrt{74}$."
+      ],
+      "hint": "Calcule les deux différences de coordonnées, puis leurs carrés.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment. »"
+    },
+    {
+      "id": "EX-H006-E-02",
+      "skill_id": "H006",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Dans un repère orthonormé, on donne $A(-1 ; 2)$, $B(5 ; 4)$ et $C(1 ; 8)$.\n\nVrai ou faux : le triangle ABC est isocèle en A.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Le triangle est isocèle en A si $AB = AC$ ; il suffit de comparer $AB^2$ et $AC^2$, car des longueurs positives qui ont le même carré sont égales.",
+        "$AB^2 = (5 - (-1))^2 + (4 - 2)^2 = 36 + 4 = 40$. $AC^2 = (1 - (-1))^2 + (8 - 2)^2 = 4 + 36 = 40$.",
+        "$AB = AC = \\sqrt{40}$ : le triangle ABC est isocèle en A. Vrai."
+      ],
+      "hint": "Compare les distances de A aux deux autres sommets.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment. »"
+    },
+    {
+      "id": "EX-H006-M-01",
+      "skill_id": "H006",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Calculatrice permise. Dans un repère orthonormé d'unité 1 cm, on donne $P(-2 ; -4)$, $Q(4 ; 0)$ et $R(0 ; 5)$.\n\nCalcule le périmètre du triangle PQR, en cm, arrondi au dixième.",
+      "image": null,
+      "answer": {
+        "value": 22.8,
+        "tolerance": 0.005,
+        "unit": "cm",
+        "accepted": [
+          "22,8 cm"
+        ]
+      },
+      "solution_steps": [
+        "$PQ^2 = (4 - (-2))^2 + (0 - (-4))^2 = 36 + 16 = 52$, donc $PQ = \\sqrt{52}$.",
+        "$QR^2 = (0 - 4)^2 + (5 - 0)^2 = 16 + 25 = 41$ et $RP^2 = (-2 - 0)^2 + (-4 - 5)^2 = 4 + 81 = 85$, donc $QR = \\sqrt{41}$ et $RP = \\sqrt{85}$.",
+        "Périmètre : $\\sqrt{52} + \\sqrt{41} + \\sqrt{85} \\approx 7{,}211 + 6{,}403 + 9{,}220 \\approx 22{,}8$ cm. On arrondit à la fin seulement."
+      ],
+      "hint": "Calcule les trois longueurs une par une, et n'arrondis qu'à la fin.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment. »"
+    },
+    {
+      "id": "EX-H006-M-02",
+      "skill_id": "H006",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Dans un repère orthonormé, on donne $A(-2 ; 4)$, $K(2 ; 8)$, $L(-9 ; 4)$ et $M(-5 ; -1)$.\n\nLequel des points K, L et M est le plus proche de A ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le point K",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Le point L",
+          "misconception": "L'élève additionne les déplacements au lieu d'utiliser Pythagore : 7 pour L, contre 8 pour K et pour M."
+        },
+        {
+          "key": "c",
+          "text": "Le point M",
+          "misconception": "L'élève ne compare que les écarts d'abscisses : 3 pour M, 4 pour K, 7 pour L."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "On compare les carrés des distances : des longueurs positives sont rangées comme leurs carrés.",
+        "$AK^2 = 4^2 + 4^2 = 32$ ; $AL^2 = (-7)^2 + 0^2 = 49$ ; $AM^2 = (-3)^2 + (-5)^2 = 9 + 25 = 34$.",
+        "$32 < 34 < 49$ : K est le plus proche de A, à $\\sqrt{32}$, soit un peu moins de 6."
+      ],
+      "hint": "Calcule les trois distances, ou leurs carrés, avant de comparer.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment. »"
     },
     {
       "id": "EX-H007-D-01",
@@ -92378,6 +92710,683 @@
       "estimated_duration_s": 110,
       "review_status": "relu_agent",
       "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes en utilisant la représentation la plus adaptée des vecteurs. »"
+    },
+    {
+      "id": "EX-H023-D-01",
+      "skill_id": "H023",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "Dans le repère orthonormé $(O ; \\vec{i}, \\vec{j})$, on a tracé le vecteur $\\vec{u}$.\n\nDonne ses coordonnées, sous la forme $(x ; y)$.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 256\" width=\"328\" height=\"256\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère avec la base (i⃗, j⃗) et le vecteur u⃗</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"216.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"216.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"216.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"216.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"216.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"216.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"216.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"216.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"268.0\" y1=\"216.0\" x2=\"268.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"294.0\" y1=\"216.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"294.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"294.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"294.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"294.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"294.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"294.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"294.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"138.0\" x2=\"307.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M313.0,138.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"164.0\" y1=\"229.0\" x2=\"164.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M164.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"134.0\" x2=\"34.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−5</text><line x1=\"60.0\" y1=\"134.0\" x2=\"60.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"60.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−4</text><line x1=\"86.0\" y1=\"134.0\" x2=\"86.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−3</text><line x1=\"112.0\" y1=\"134.0\" x2=\"112.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"112.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−2</text><line x1=\"138.0\" y1=\"134.0\" x2=\"138.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"164.0\" y1=\"134.0\" x2=\"164.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"134.0\" x2=\"190.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"216.0\" y1=\"134.0\" x2=\"216.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"216.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"242.0\" y1=\"134.0\" x2=\"242.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"242.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"268.0\" y1=\"134.0\" x2=\"268.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"268.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"294.0\" y1=\"134.0\" x2=\"294.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"294.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"160.0\" y1=\"216.0\" x2=\"168.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"221.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−3</text><line x1=\"160.0\" y1=\"190.0\" x2=\"168.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"195.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−2</text><line x1=\"160.0\" y1=\"164.0\" x2=\"168.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"160.0\" y1=\"138.0\" x2=\"168.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"112.0\" x2=\"168.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"160.0\" y1=\"86.0\" x2=\"168.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"160.0\" y1=\"60.0\" x2=\"168.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"160.0\" y1=\"34.0\" x2=\"168.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"164.0\" y1=\"138.0\" x2=\"181.0\" y2=\"138.0\" stroke=\"#c2410c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M190.0,138.0 L179.0,143.0 L179.0,133.0 Z\" fill=\"#c2410c\"/><line x1=\"164.0\" y1=\"138.0\" x2=\"164.0\" y2=\"121.0\" stroke=\"#c2410c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M164.0,112.0 L169.0,123.0 L159.0,123.0 Z\" fill=\"#c2410c\"/><line x1=\"86.0\" y1=\"112.0\" x2=\"207.6\" y2=\"63.3\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M216.0,60.0 L207.6,68.7 L203.9,59.4 Z\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"172.8\" y=\"166.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#c2410c\" font-weight=\"600\">i</text><line x1=\"171.8\" y1=\"151.0\" x2=\"182.2\" y2=\"151.0\" stroke=\"#c2410c\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M184.2,151.0 l-5,-3 v6 z\" fill=\"#c2410c\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"175.0\" y=\"126.8\" font-size=\"15\" text-anchor=\"start\" fill=\"#c2410c\" font-weight=\"600\">j</text><line x1=\"174.0\" y1=\"111.8\" x2=\"184.3\" y2=\"111.8\" stroke=\"#c2410c\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M186.3,111.8 l-5,-3 v6 z\" fill=\"#c2410c\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"166.2\" y=\"103.7\" font-size=\"15\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">u</text><line x1=\"165.2\" y1=\"88.7\" x2=\"175.5\" y2=\"88.7\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M177.5,88.7 l-5,-3 v6 z\" fill=\"#2563eb\"/><text x=\"155.0\" y=\"132.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "answer": {
+        "value": "(5 ; 2)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "On lit le déplacement de l'origine de la flèche à son extrémité : d'abord horizontal, puis vertical.",
+        "Horizontalement : 5 unités vers la droite, donc l'abscisse est 5. Verticalement : 2 unités vers le haut, donc l'ordonnée est 2.",
+        "$\\vec{u} = 5\\vec{i} + 2\\vec{j}$ : ses coordonnées sont $(5 ; 2)$. L'abscisse s'écrit toujours en premier."
+      ],
+      "hint": "Compte les unités de l'origine de la flèche à sa pointe : vers la droite ou la gauche d'abord, puis vers le haut ou le bas.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Représenter un vecteur dont on connait les coordonnées. Lire les coordonnées d’un vecteur. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-H023-D-02",
+      "skill_id": "H023",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "Dans le repère orthonormé $(O ; \\vec{i}, \\vec{j})$, on a tracé le vecteur $\\vec{v}$.\n\nQuelle égalité est juste ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 282\" width=\"328\" height=\"282\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère avec la base (i⃗, j⃗) et le vecteur v⃗</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"242.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"242.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"242.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"242.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"242.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"242.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"242.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"242.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"268.0\" y1=\"242.0\" x2=\"268.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"294.0\" y1=\"242.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"294.0\" y2=\"242.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"294.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"294.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"294.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"294.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"294.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"294.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"294.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"164.0\" x2=\"307.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M313.0,164.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"164.0\" y1=\"255.0\" x2=\"164.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M164.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"160.0\" x2=\"34.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−5</text><line x1=\"60.0\" y1=\"160.0\" x2=\"60.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"60.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−4</text><line x1=\"86.0\" y1=\"160.0\" x2=\"86.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−3</text><line x1=\"112.0\" y1=\"160.0\" x2=\"112.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"112.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−2</text><line x1=\"138.0\" y1=\"160.0\" x2=\"138.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"164.0\" y1=\"160.0\" x2=\"164.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"160.0\" x2=\"190.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"216.0\" y1=\"160.0\" x2=\"216.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"216.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"242.0\" y1=\"160.0\" x2=\"242.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"242.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"268.0\" y1=\"160.0\" x2=\"268.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"268.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"294.0\" y1=\"160.0\" x2=\"294.0\" y2=\"168.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"294.0\" y=\"183.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"160.0\" y1=\"242.0\" x2=\"168.0\" y2=\"242.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"247.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−3</text><line x1=\"160.0\" y1=\"216.0\" x2=\"168.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"221.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−2</text><line x1=\"160.0\" y1=\"190.0\" x2=\"168.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"195.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"160.0\" y1=\"164.0\" x2=\"168.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"138.0\" x2=\"168.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"143.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"160.0\" y1=\"112.0\" x2=\"168.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"160.0\" y1=\"86.0\" x2=\"168.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"160.0\" y1=\"60.0\" x2=\"168.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"160.0\" y1=\"34.0\" x2=\"168.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">5</text><line x1=\"164.0\" y1=\"164.0\" x2=\"181.0\" y2=\"164.0\" stroke=\"#c2410c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M190.0,164.0 L179.0,169.0 L179.0,159.0 Z\" fill=\"#c2410c\"/><line x1=\"164.0\" y1=\"164.0\" x2=\"164.0\" y2=\"147.0\" stroke=\"#c2410c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M164.0,138.0 L169.0,149.0 L159.0,149.0 Z\" fill=\"#c2410c\"/><line x1=\"112.0\" y1=\"60.0\" x2=\"208.8\" y2=\"132.6\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M216.0,138.0 L204.2,135.4 L210.2,127.4 Z\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"172.8\" y=\"192.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#c2410c\" font-weight=\"600\">i</text><line x1=\"171.8\" y1=\"177.0\" x2=\"182.2\" y2=\"177.0\" stroke=\"#c2410c\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M184.2,177.0 l-5,-3 v6 z\" fill=\"#c2410c\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"175.0\" y=\"152.8\" font-size=\"15\" text-anchor=\"start\" fill=\"#c2410c\" font-weight=\"600\">j</text><line x1=\"174.0\" y1=\"137.8\" x2=\"184.3\" y2=\"137.8\" stroke=\"#c2410c\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M186.3,137.8 l-5,-3 v6 z\" fill=\"#c2410c\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"170.0\" y=\"92.5\" font-size=\"15\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">v</text><line x1=\"169.0\" y1=\"77.5\" x2=\"179.3\" y2=\"77.5\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M181.3,77.5 l-5,-3 v6 z\" fill=\"#2563eb\"/><text x=\"155.0\" y=\"158.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "$\\vec{v} = -3\\vec{i} + 4\\vec{j}$",
+          "misconception": "L'élève échange abscisse et ordonnée : il met le déplacement vertical devant $\\vec{i}$."
+        },
+        {
+          "key": "b",
+          "text": "$\\vec{v} = 3\\vec{i} + 4\\vec{j}$",
+          "misconception": "L'élève échange les deux déplacements et oublie aussi que descendre donne une ordonnée négative."
+        },
+        {
+          "key": "c",
+          "text": "$\\vec{v} = 2\\vec{i} + \\vec{j}$",
+          "misconception": "L'élève lit les coordonnées de l'extrémité de la flèche, le point $(2 ; 1)$, au lieu du déplacement."
+        },
+        {
+          "key": "d",
+          "text": "$\\vec{v} = 4\\vec{i} - 3\\vec{j}$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "De l'origine à l'extrémité de $\\vec{v}$ : 4 unités vers la droite, puis 3 vers le bas.",
+        "Vers la droite compte en plus, vers le bas compte en moins : l'abscisse est 4, l'ordonnée $-3$.",
+        "Donc $\\vec{v} = 4\\vec{i} - 3\\vec{j}$ : le coefficient de $\\vec{i}$ est l'abscisse, celui de $\\vec{j}$ l'ordonnée."
+      ],
+      "hint": "Le coefficient de $\\vec{i}$ compte le déplacement horizontal, celui de $\\vec{j}$ le déplacement vertical.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, présentation : « Dans tous les cas, la relation 𝑢⃗ = 𝑥𝑖 + 𝑦𝑗 est mise en évidence. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-H023-E-01",
+      "skill_id": "H023",
+      "level": "entrainement",
+      "type": "qcm",
+      "statement": "Dans le repère orthonormé $(O ; \\vec{i}, \\vec{j})$, on donne $\\vec{u}(-2 ; 3)$.\n\nQuel point est l'extrémité du représentant de $\\vec{u}$ d'origine A ?",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 308\" width=\"328\" height=\"308\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère avec la base (i⃗, j⃗) et les points A, E, F, G, H</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"268.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"268.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"268.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"268.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"268.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"268.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"268.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"268.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"268.0\" y1=\"268.0\" x2=\"268.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"294.0\" y1=\"268.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"268.0\" x2=\"294.0\" y2=\"268.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"242.0\" x2=\"294.0\" y2=\"242.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"294.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"294.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"294.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"294.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"294.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"294.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"294.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"138.0\" x2=\"307.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M313.0,138.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"112.0\" y1=\"281.0\" x2=\"112.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M112.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"134.0\" x2=\"34.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−3</text><line x1=\"60.0\" y1=\"134.0\" x2=\"60.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"60.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−2</text><line x1=\"86.0\" y1=\"134.0\" x2=\"86.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"112.0\" y1=\"134.0\" x2=\"112.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"134.0\" x2=\"138.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"164.0\" y1=\"134.0\" x2=\"164.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"190.0\" y1=\"134.0\" x2=\"190.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"216.0\" y1=\"134.0\" x2=\"216.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"216.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"242.0\" y1=\"134.0\" x2=\"242.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"242.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"268.0\" y1=\"134.0\" x2=\"268.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"268.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">6</text><line x1=\"294.0\" y1=\"134.0\" x2=\"294.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"294.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">7</text><line x1=\"108.0\" y1=\"268.0\" x2=\"116.0\" y2=\"268.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"273.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−5</text><line x1=\"108.0\" y1=\"242.0\" x2=\"116.0\" y2=\"242.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"247.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−4</text><line x1=\"108.0\" y1=\"216.0\" x2=\"116.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"221.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−3</text><line x1=\"108.0\" y1=\"190.0\" x2=\"116.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"195.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−2</text><line x1=\"108.0\" y1=\"164.0\" x2=\"116.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"108.0\" y1=\"138.0\" x2=\"116.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"108.0\" y1=\"112.0\" x2=\"116.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"108.0\" y1=\"86.0\" x2=\"116.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"108.0\" y1=\"60.0\" x2=\"116.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"108.0\" y1=\"34.0\" x2=\"116.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"112.0\" y1=\"138.0\" x2=\"129.0\" y2=\"138.0\" stroke=\"#c2410c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M138.0,138.0 L127.0,143.0 L127.0,133.0 Z\" fill=\"#c2410c\"/><line x1=\"112.0\" y1=\"138.0\" x2=\"112.0\" y2=\"121.0\" stroke=\"#c2410c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M112.0,112.0 L117.0,123.0 L107.0,123.0 Z\" fill=\"#c2410c\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"120.8\" y=\"166.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#c2410c\" font-weight=\"600\">i</text><line x1=\"119.8\" y1=\"151.0\" x2=\"130.2\" y2=\"151.0\" stroke=\"#c2410c\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M132.2,151.0 l-5,-3 v6 z\" fill=\"#c2410c\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"123.0\" y=\"126.8\" font-size=\"15\" text-anchor=\"start\" fill=\"#c2410c\" font-weight=\"600\">j</text><line x1=\"122.0\" y1=\"111.8\" x2=\"132.3\" y2=\"111.8\" stroke=\"#c2410c\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M134.3,111.8 l-5,-3 v6 z\" fill=\"#c2410c\"/><text x=\"103.0\" y=\"132.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"185.0\" y1=\"159.0\" x2=\"195.0\" y2=\"169.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"185.0\" y1=\"169.0\" x2=\"195.0\" y2=\"159.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"198.0\" y=\"182.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">A</text><line x1=\"133.0\" y1=\"81.0\" x2=\"143.0\" y2=\"91.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"133.0\" y1=\"91.0\" x2=\"143.0\" y2=\"81.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"130.0\" y=\"78.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#2563eb\" font-weight=\"600\">E</text><line x1=\"55.0\" y1=\"55.0\" x2=\"65.0\" y2=\"65.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"55.0\" y1=\"65.0\" x2=\"65.0\" y2=\"55.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"52.0\" y=\"52.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#2563eb\" font-weight=\"600\">F</text><line x1=\"263.0\" y1=\"211.0\" x2=\"273.0\" y2=\"221.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"263.0\" y1=\"221.0\" x2=\"273.0\" y2=\"211.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"276.0\" y=\"208.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">G</text><line x1=\"237.0\" y1=\"237.0\" x2=\"247.0\" y2=\"247.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"237.0\" y1=\"247.0\" x2=\"247.0\" y2=\"237.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"250.0\" y=\"260.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">H</text></svg>",
+      "choices": [
+        {
+          "key": "a",
+          "text": "Le point E",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Le point F",
+          "misconception": "L'élève place le point de coordonnées $(-2 ; 3)$ : il prend les coordonnées du vecteur pour celles de l'extrémité, sans partir de A."
+        },
+        {
+          "key": "c",
+          "text": "Le point G",
+          "misconception": "L'élève échange les deux déplacements : 3 unités vers la droite, puis 2 vers le bas."
+        },
+        {
+          "key": "d",
+          "text": "Le point H",
+          "misconception": "L'élève prend A pour l'extrémité : il remonte le déplacement à l'envers, 2 unités vers la droite et 3 vers le bas."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "$\\vec{u}(-2 ; 3)$ fait aller de 2 unités vers la gauche et de 3 vers le haut.",
+        "On part de A et on fait ce déplacement : 2 unités vers la gauche, puis 3 vers le haut.",
+        "On arrive au point E. Le point F a pour coordonnées $(-2 ; 3)$ : c'est l'extrémité du représentant d'origine O, pas celui d'origine A."
+      ],
+      "hint": "Traduis d'abord les coordonnées de $\\vec{u}$ en déplacement, puis pars de A.",
+      "estimated_duration_s": 50,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Représenter un vecteur dont on connait les coordonnées. Lire les coordonnées d’un vecteur. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-H023-E-02",
+      "skill_id": "H023",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Dans une base orthonormée $(\\vec{i}, \\vec{j})$, on a $\\vec{w} = 3\\vec{j} - 8\\vec{i}$.\n\nDonne les coordonnées de $\\vec{w}$, sous la forme $(x ; y)$.",
+      "image": null,
+      "answer": {
+        "value": "(−8 ; 3)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "Les coordonnées $(x ; y)$ de $\\vec{w}$ sont les nombres tels que $\\vec{w} = x\\vec{i} + y\\vec{j}$ : l'abscisse est le coefficient de $\\vec{i}$, quelle que soit sa place dans l'écriture.",
+        "On réécrit dans l'ordre : $\\vec{w} = -8\\vec{i} + 3\\vec{j}$.",
+        "Donc l'abscisse est $-8$ et l'ordonnée 3 : $(-8 ; 3)$."
+      ],
+      "hint": "Lequel des deux nombres multiplie $\\vec{i}$ ?",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Base orthonormée. Coordonnées d’un vecteur. Expression de la norme d’un vecteur. »"
+    },
+    {
+      "id": "EX-H023-M-01",
+      "skill_id": "H023",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Dans le repère orthonormé $(O ; \\vec{i}, \\vec{j})$, on a tracé le vecteur $\\vec{v}$ et placé le point B.\n\nLe représentant de $\\vec{v}$ d'extrémité B a pour origine le point A. Donne les coordonnées de A, sous la forme $(x ; y)$.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 256\" width=\"328\" height=\"256\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère avec la base (i⃗, j⃗), le vecteur v⃗ et le point B</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"216.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"216.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"216.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"216.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"216.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"216.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"216.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"216.0\" x2=\"242.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"268.0\" y1=\"216.0\" x2=\"268.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"294.0\" y1=\"216.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"216.0\" x2=\"294.0\" y2=\"216.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"294.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"294.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"294.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"294.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"294.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"294.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"294.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"138.0\" x2=\"307.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M313.0,138.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"164.0\" y1=\"229.0\" x2=\"164.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M164.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"134.0\" x2=\"34.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−5</text><line x1=\"60.0\" y1=\"134.0\" x2=\"60.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"60.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−4</text><line x1=\"86.0\" y1=\"134.0\" x2=\"86.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−3</text><line x1=\"112.0\" y1=\"134.0\" x2=\"112.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"112.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−2</text><line x1=\"138.0\" y1=\"134.0\" x2=\"138.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"164.0\" y1=\"134.0\" x2=\"164.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"134.0\" x2=\"190.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"216.0\" y1=\"134.0\" x2=\"216.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"216.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"242.0\" y1=\"134.0\" x2=\"242.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"242.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"268.0\" y1=\"134.0\" x2=\"268.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"268.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"294.0\" y1=\"134.0\" x2=\"294.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"294.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">5</text><line x1=\"160.0\" y1=\"216.0\" x2=\"168.0\" y2=\"216.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"221.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−3</text><line x1=\"160.0\" y1=\"190.0\" x2=\"168.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"195.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−2</text><line x1=\"160.0\" y1=\"164.0\" x2=\"168.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"160.0\" y1=\"138.0\" x2=\"168.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"112.0\" x2=\"168.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"160.0\" y1=\"86.0\" x2=\"168.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"160.0\" y1=\"60.0\" x2=\"168.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"160.0\" y1=\"34.0\" x2=\"168.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"157.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"164.0\" y1=\"138.0\" x2=\"181.0\" y2=\"138.0\" stroke=\"#c2410c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M190.0,138.0 L179.0,143.0 L179.0,133.0 Z\" fill=\"#c2410c\"/><line x1=\"164.0\" y1=\"138.0\" x2=\"164.0\" y2=\"121.0\" stroke=\"#c2410c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M164.0,112.0 L169.0,123.0 L159.0,123.0 Z\" fill=\"#c2410c\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"103.5\" y2=\"135.2\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M112.0,138.0 L100.0,139.3 L103.1,129.8 Z\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"172.8\" y=\"166.0\" font-size=\"15\" text-anchor=\"start\" fill=\"#c2410c\" font-weight=\"600\">i</text><line x1=\"171.8\" y1=\"151.0\" x2=\"182.2\" y2=\"151.0\" stroke=\"#c2410c\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M184.2,151.0 l-5,-3 v6 z\" fill=\"#c2410c\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"175.0\" y=\"126.8\" font-size=\"15\" text-anchor=\"start\" fill=\"#c2410c\" font-weight=\"600\">j</text><line x1=\"174.0\" y1=\"111.8\" x2=\"184.3\" y2=\"111.8\" stroke=\"#c2410c\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M186.3,111.8 l-5,-3 v6 z\" fill=\"#c2410c\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"74.2\" y=\"115.8\" font-size=\"15\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">v</text><line x1=\"73.2\" y1=\"100.8\" x2=\"83.6\" y2=\"100.8\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M85.6,100.8 l-5,-3 v6 z\" fill=\"#2563eb\"/><text x=\"155.0\" y=\"132.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"263.0\" y1=\"81.0\" x2=\"273.0\" y2=\"91.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"263.0\" y1=\"91.0\" x2=\"273.0\" y2=\"81.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"276.0\" y=\"78.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">B</text></svg>",
+      "answer": {
+        "value": "(1 ; 3)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "On lit $\\vec{v}$ : 3 unités vers la droite, puis 1 vers le bas, donc $\\vec{v}(3 ; -1)$.",
+        "$\\overrightarrow{AB} = \\vec{v}$ : en partant de A, ce déplacement mène en B. Pour trouver A, on part de B et on fait le déplacement inverse : 3 unités vers la gauche, puis 1 vers le haut.",
+        "B a pour coordonnées $(4 ; 2)$ : A a pour abscisse $4 - 3 = 1$ et pour ordonnée $2 + 1 = 3$, soit $A(1 ; 3)$. Contrôle : de $A(1 ; 3)$, 3 vers la droite et 1 vers le bas mènent bien en $B(4 ; 2)$."
+      ],
+      "hint": "B est l'extrémité, pas l'origine : dans quel sens faut-il faire le déplacement ?",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Représenter un vecteur dont on connait les coordonnées. Lire les coordonnées d’un vecteur. »",
+      "methode": "image"
+    },
+    {
+      "id": "EX-H023-M-02",
+      "skill_id": "H023",
+      "level": "maitrise",
+      "type": "vrai_faux",
+      "statement": "Dans un repère orthonormé, vrai ou faux : les coordonnées d'un vecteur sont toujours celles de l'extrémité de n'importe lequel de ses représentants.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Les coordonnées d'un vecteur décrivent un déplacement ; celles d'un point décrivent une position.",
+        "Contre-exemple : le représentant qui va du point $(-2 ; -1)$ au point $(2 ; 2)$ fait aller de 4 unités vers la droite et de 3 vers le haut. Le vecteur a pour coordonnées $(4 ; 3)$, son extrémité $(2 ; 2)$.",
+        "Un contre-exemple suffit : Faux. Seul le représentant d'origine O a pour extrémité le point de mêmes coordonnées que le vecteur."
+      ],
+      "hint": "Essaie un représentant dont l'origine n'est pas O.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Base orthonormée. Coordonnées d’un vecteur. Expression de la norme d’un vecteur. »"
+    },
+    {
+      "id": "EX-H024-D-01",
+      "skill_id": "H024",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "On donne $A(-2 ; -1)$ et $B(3 ; 3)$.\n\nCalcule les coordonnées de $\\overrightarrow{AB}$, sous la forme $(x ; y)$.",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 230\" width=\"250\" height=\"230\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif\" role=\"img\"><title>Repère avec les points A, B et le vecteur AB</title><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"34.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"190.0\" x2=\"60.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"190.0\" x2=\"86.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"112.0\" y1=\"190.0\" x2=\"112.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"190.0\" x2=\"138.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"190.0\" x2=\"164.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"190.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"216.0\" y1=\"190.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"190.0\" x2=\"216.0\" y2=\"190.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"164.0\" x2=\"216.0\" y2=\"164.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"138.0\" x2=\"216.0\" y2=\"138.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"112.0\" x2=\"216.0\" y2=\"112.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"86.0\" x2=\"216.0\" y2=\"86.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"216.0\" y2=\"60.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"34.0\" y1=\"34.0\" x2=\"216.0\" y2=\"34.0\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"21.0\" y1=\"138.0\" x2=\"229.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M235.0,138.0 l-10,-5 v10 z\" fill=\"#334155\"/><line x1=\"112.0\" y1=\"203.0\" x2=\"112.0\" y2=\"21.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M112.0,15.0 l-5,10 h10 z\" fill=\"#334155\"/><line x1=\"34.0\" y1=\"134.0\" x2=\"34.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"34.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−3</text><line x1=\"60.0\" y1=\"134.0\" x2=\"60.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"60.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−2</text><line x1=\"86.0\" y1=\"134.0\" x2=\"86.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"86.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">−1</text><line x1=\"112.0\" y1=\"134.0\" x2=\"112.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"134.0\" x2=\"138.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"138.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">1</text><line x1=\"164.0\" y1=\"134.0\" x2=\"164.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"164.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">2</text><line x1=\"190.0\" y1=\"134.0\" x2=\"190.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"190.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">3</text><line x1=\"216.0\" y1=\"134.0\" x2=\"216.0\" y2=\"142.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"216.0\" y=\"157.0\" font-size=\"14\" text-anchor=\"middle\" fill=\"#334155\">4</text><line x1=\"108.0\" y1=\"190.0\" x2=\"116.0\" y2=\"190.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"195.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−2</text><line x1=\"108.0\" y1=\"164.0\" x2=\"116.0\" y2=\"164.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"169.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">−1</text><line x1=\"108.0\" y1=\"138.0\" x2=\"116.0\" y2=\"138.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"108.0\" y1=\"112.0\" x2=\"116.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"117.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">1</text><line x1=\"108.0\" y1=\"86.0\" x2=\"116.0\" y2=\"86.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"91.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">2</text><line x1=\"108.0\" y1=\"60.0\" x2=\"116.0\" y2=\"60.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"65.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">3</text><line x1=\"108.0\" y1=\"34.0\" x2=\"116.0\" y2=\"34.0\" stroke=\"#334155\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"105.0\" y=\"39.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#334155\">4</text><line x1=\"60.0\" y1=\"164.0\" x2=\"183.0\" y2=\"65.6\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M190.0,60.0 L184.5,70.8 L178.3,63.0 Z\" fill=\"#2563eb\"/><text stroke=\"#ffffff\" stroke-width=\"3.5\" paint-order=\"stroke\" x=\"141.8\" y=\"123.8\" font-size=\"15\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">AB</text><line x1=\"140.8\" y1=\"108.8\" x2=\"159.4\" y2=\"108.8\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M161.4,108.8 l-5,-3 v6 z\" fill=\"#2563eb\"/><text x=\"118.0\" y=\"153.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#334155\" font-weight=\"600\">O</text><line x1=\"55.0\" y1=\"159.0\" x2=\"65.0\" y2=\"169.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"55.0\" y1=\"169.0\" x2=\"65.0\" y2=\"159.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"52.0\" y=\"182.0\" font-size=\"14\" text-anchor=\"end\" fill=\"#2563eb\" font-weight=\"600\">A</text><line x1=\"185.0\" y1=\"55.0\" x2=\"195.0\" y2=\"65.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"185.0\" y1=\"65.0\" x2=\"195.0\" y2=\"55.0\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"198.0\" y=\"52.0\" font-size=\"14\" text-anchor=\"start\" fill=\"#2563eb\" font-weight=\"600\">B</text></svg>",
+      "answer": {
+        "value": "(5 ; 4)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "$\\overrightarrow{AB}$ a pour coordonnées $(x_B - x_A ; y_B - y_A)$ : extrémité moins origine.",
+        "Abscisse : $3 - (-2) = 3 + 2 = 5$. Ordonnée : $3 - (-1) = 3 + 1 = 4$.",
+        "$\\overrightarrow{AB}(5 ; 4)$. Sur la figure, on contrôle : de A à B, 5 unités vers la droite, puis 4 vers le haut."
+      ],
+      "hint": "Retranche les coordonnées de l'origine A à celles de l'extrémité B. Attention aux signes moins.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Expression des coordonnées de AB⃗⃗⃗⃗⃗ en fonction de celles de A et de B. »"
+    },
+    {
+      "id": "EX-H024-D-02",
+      "skill_id": "H024",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "On donne $C(9 ; -3)$ et $D(-1 ; 2)$.\n\nQuelles sont les coordonnées de $\\overrightarrow{CD}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$(10 ; -5)$",
+          "misconception": "L'élève calcule $x_C - x_D$ et $y_C - y_D$ : il obtient les coordonnées de $\\overrightarrow{DC}$."
+        },
+        {
+          "key": "b",
+          "text": "$(-10 ; 5)$",
+          "misconception": null
+        },
+        {
+          "key": "c",
+          "text": "$(8 ; -1)$",
+          "misconception": "L'élève additionne les coordonnées des deux points au lieu de les soustraire."
+        },
+        {
+          "key": "d",
+          "text": "$(-10 ; -1)$",
+          "misconception": "L'élève calcule $2 - (-3)$ comme $2 - 3$ : il se trompe de signe en retranchant un négatif."
+        }
+      ],
+      "answer": {
+        "value": "b"
+      },
+      "solution_steps": [
+        "$\\overrightarrow{CD}$ va de C vers D : $(x_D - x_C ; y_D - y_C)$.",
+        "Abscisse : $-1 - 9 = -10$. Ordonnée : $2 - (-3) = 2 + 3 = 5$.",
+        "$\\overrightarrow{CD}(-10 ; 5)$."
+      ],
+      "hint": "Quel point est l'origine du vecteur, et lequel est l'extrémité ?",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Expression des coordonnées de AB⃗⃗⃗⃗⃗ en fonction de celles de A et de B. »"
+    },
+    {
+      "id": "EX-H024-E-01",
+      "skill_id": "H024",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "On donne $\\overrightarrow{AB}(3 ; -5)$ et $A(-6 ; 1)$.\n\nDonne les coordonnées de B, sous la forme $(x ; y)$.",
+      "image": null,
+      "answer": {
+        "value": "(−3 ; −4)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "$x_B - x_A = 3$, donc $x_B = x_A + 3 = -6 + 3 = -3$.",
+        "$y_B - y_A = -5$, donc $y_B = y_A - 5 = 1 - 5 = -4$.",
+        "$B(-3 ; -4)$. Contrôle : $-3 - (-6) = 3$ et $-4 - 1 = -5$, ce sont bien les coordonnées de $\\overrightarrow{AB}$."
+      ],
+      "hint": "Écris l'égalité $x_B - x_A = 3$ et cherche $x_B$.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Expression des coordonnées de AB⃗⃗⃗⃗⃗ en fonction de celles de A et de B. »"
+    },
+    {
+      "id": "EX-H024-E-02",
+      "skill_id": "H024",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "On donne $M(-1{,}5 ; 2)$ et $N(2 ; -0{,}5)$. Inès écrit que $\\overrightarrow{MN}$ a pour coordonnées $(3{,}5 ; -2{,}5)$.\n\nVrai ou faux : Inès a raison.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "$\\overrightarrow{MN}$ a pour coordonnées $(x_N - x_M ; y_N - y_M)$.",
+        "Abscisse : $2 - (-1{,}5) = 2 + 1{,}5 = 3{,}5$. Ordonnée : $-0{,}5 - 2 = -2{,}5$.",
+        "Inès trouve bien $(3{,}5 ; -2{,}5)$ : Vrai."
+      ],
+      "hint": "Refais le calcul, extrémité moins origine, signe compris.",
+      "estimated_duration_s": 55,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Expression des coordonnées de AB⃗⃗⃗⃗⃗ en fonction de celles de A et de B. »",
+      "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-H024-M-01",
+      "skill_id": "H024",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "Le point A est sur l'axe des abscisses, le point B sur l'axe des ordonnées, et $\\overrightarrow{AB}(5 ; -2)$.\n\nDonne les coordonnées de A, sous la forme $(x ; y)$.",
+      "image": null,
+      "answer": {
+        "value": "(−5 ; 0)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "A est sur l'axe des abscisses : son ordonnée est 0, $A(x_A ; 0)$. B est sur l'axe des ordonnées : son abscisse est 0, $B(0 ; y_B)$.",
+        "Abscisse de $\\overrightarrow{AB}$ : $x_B - x_A = 0 - x_A = 5$, donc $x_A = -5$.",
+        "Donc $A(-5 ; 0)$. Contrôle avec l'ordonnée : $y_B - 0 = -2$ donne $B(0 ; -2)$, et de $A(-5 ; 0)$ à $B(0 ; -2)$ on va bien de 5 vers la droite et de 2 vers le bas."
+      ],
+      "hint": "Quelle coordonnée de A est connue d'avance, et quelle coordonnée de B ?",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Expression des coordonnées de AB⃗⃗⃗⃗⃗ en fonction de celles de A et de B. »"
+    },
+    {
+      "id": "EX-H024-M-02",
+      "skill_id": "H024",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Pour lequel de ces couples de points a-t-on $\\overrightarrow{PQ}(2 ; -7)$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$P(5 ; -4)$ et $Q(3 ; 3)$",
+          "misconception": "L'élève calcule $x_P - x_Q$ et $y_P - y_Q$ : $(2 ; -7)$ est le vecteur $\\overrightarrow{QP}$ pour ce couple."
+        },
+        {
+          "key": "b",
+          "text": "$P(6 ; -2)$ et $Q(-4 ; -5)$",
+          "misconception": "L'élève additionne les coordonnées : $6 + (-4) = 2$ et $-2 + (-5) = -7$."
+        },
+        {
+          "key": "c",
+          "text": "$P(-3 ; 6)$ et $Q(-1 ; -1)$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$P(-5 ; -6)$ et $Q(-3 ; -1)$",
+          "misconception": "L'élève calcule $-1 - (-6)$ comme $-1 - 6 = -7$ : il se trompe de signe en retranchant un négatif."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "Pour chaque couple, on calcule $(x_Q - x_P ; y_Q - y_P)$.",
+        "$P(5 ; -4)$ et $Q(3 ; 3)$ : $(-2 ; 7)$. $P(6 ; -2)$ et $Q(-4 ; -5)$ : $(-10 ; -3)$. $P(-5 ; -6)$ et $Q(-3 ; -1)$ : $-1 - (-6) = 5$, soit $(2 ; 5)$.",
+        "$P(-3 ; 6)$ et $Q(-1 ; -1)$ : $-1 - (-3) = 2$ et $-1 - 6 = -7$, soit $(2 ; -7)$. C'est le seul couple."
+      ],
+      "hint": "Calcule les coordonnées de $\\overrightarrow{PQ}$ pour chaque couple, extrémité moins origine.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Expression des coordonnées de AB⃗⃗⃗⃗⃗ en fonction de celles de A et de B. »"
+    },
+    {
+      "id": "EX-H025-D-01",
+      "skill_id": "H025",
+      "level": "decouverte",
+      "type": "texte",
+      "statement": "On donne $\\vec{u}(3 ; -5)$ et $\\vec{v}(-7 ; 2)$.\n\nDonne les coordonnées de $\\vec{u} + \\vec{v}$, sous la forme $(x ; y)$.",
+      "image": null,
+      "answer": {
+        "value": "(−4 ; −3)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "Les coordonnées d'une somme s'obtiennent en additionnant les abscisses, puis les ordonnées.",
+        "Abscisse : $3 + (-7) = -4$. Ordonnée : $-5 + 2 = -3$.",
+        "$\\vec{u} + \\vec{v}$ a pour coordonnées $(-4 ; -3)$."
+      ],
+      "hint": "Additionne les abscisses entre elles, puis les ordonnées entre elles.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel. »"
+    },
+    {
+      "id": "EX-H025-D-02",
+      "skill_id": "H025",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "On donne $\\vec{u}(-4 ; 3)$.\n\nQuelles sont les coordonnées de $-3\\vec{u}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$(12 ; 3)$",
+          "misconception": "L'élève ne multiplie que l'abscisse par $-3$."
+        },
+        {
+          "key": "b",
+          "text": "$(-12 ; 9)$",
+          "misconception": "L'élève oublie le signe moins de $-3$ : il calcule les coordonnées de $3\\vec{u}$."
+        },
+        {
+          "key": "c",
+          "text": "$(-7 ; 0)$",
+          "misconception": "L'élève ajoute $-3$ à chaque coordonnée au lieu de la multiplier."
+        },
+        {
+          "key": "d",
+          "text": "$(12 ; -9)$",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Les coordonnées de $k\\vec{u}$ s'obtiennent en multipliant chacune des deux coordonnées par $k$.",
+        "Abscisse : $-3 \\times (-4) = 12$. Ordonnée : $-3 \\times 3 = -9$.",
+        "$-3\\vec{u}(12 ; -9)$."
+      ],
+      "hint": "Multiplie chaque coordonnée par $-3$, signe compris.",
+      "estimated_duration_s": 40,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel. »"
+    },
+    {
+      "id": "EX-H025-E-01",
+      "skill_id": "H025",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "On donne $\\vec{u}(-2 ; 4)$ et $\\vec{v}(3 ; 1)$. Lou calcule $2\\vec{u} - 3\\vec{v}$ et trouve $(5 ; 5)$.\n\nVrai ou faux : Lou a raison.",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "$2\\vec{u}$ a pour coordonnées $(-4 ; 8)$ et $3\\vec{v}$ $(9 ; 3)$.",
+        "$2\\vec{u} - 3\\vec{v}$ : abscisse $-4 - 9 = -13$, ordonnée $8 - 3 = 5$, soit $(-13 ; 5)$.",
+        "Lou s'est trompé sur l'abscisse : il a calculé $-4 + 9$. Faux."
+      ],
+      "hint": "Calcule d'abord les coordonnées de $2\\vec{u}$ et de $3\\vec{v}$, puis soustrais.",
+      "estimated_duration_s": 60,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel. »",
+      "methode": "exemple_resolu"
+    },
+    {
+      "id": "EX-H025-E-02",
+      "skill_id": "H025",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "On donne $R(-2 ; 1)$, $S(3 ; -1)$ et $T(4 ; 3)$.\n\nDonne les coordonnées du point U tel que RSTU soit un parallélogramme, sous la forme $(x ; y)$.",
+      "image": null,
+      "answer": {
+        "value": "(−1 ; 5)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "RSTU est un parallélogramme si et seulement si $\\overrightarrow{RS} = \\overrightarrow{UT}$ (on suit les sommets dans l'ordre : R vers S, puis U vers T).",
+        "$\\overrightarrow{RS}(5 ; -2)$. Comme $\\overrightarrow{UT} = \\overrightarrow{RS}$, on obtient U en partant de T et en faisant le déplacement inverse de $\\overrightarrow{RS}$ : $x_U = 4 - 5 = -1$ et $y_U = 3 - (-2) = 5$.",
+        "$U(-1 ; 5)$. Contrôle : $\\overrightarrow{UT}$ a pour coordonnées $(4 - (-1) ; 3 - 5)$, soit $(5 ; -2)$."
+      ],
+      "hint": "Écris l'égalité de deux vecteurs qui traduit « RSTU est un parallélogramme », en suivant l'ordre des lettres.",
+      "estimated_duration_s": 80,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel. »"
+    },
+    {
+      "id": "EX-H025-M-01",
+      "skill_id": "H025",
+      "level": "maitrise",
+      "type": "texte",
+      "statement": "On donne $A(4 ; -3)$ et $B(-5 ; 9)$. Le point M est tel que $\\overrightarrow{AM} = \\frac{2}{3}\\overrightarrow{AB}$.\n\nDonne les coordonnées de M, sous la forme $(x ; y)$.",
+      "image": null,
+      "answer": {
+        "value": "(−2 ; 5)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "$\\overrightarrow{AB}(-9 ; 12)$, donc $\\frac{2}{3}\\overrightarrow{AB}$ a pour coordonnées $\\left(\\frac{2}{3} \\times (-9) ; \\frac{2}{3} \\times 12\\right)$, soit $(-6 ; 8)$.",
+        "$\\overrightarrow{AM}(-6 ; 8)$ : M s'obtient en partant de A et en faisant ce déplacement, $x_M = 4 + (-6) = -2$ et $y_M = -3 + 8 = 5$.",
+        "$M(-2 ; 5)$."
+      ],
+      "hint": "Calcule d'abord les coordonnées de $\\overrightarrow{AB}$, puis celles de $\\frac{2}{3}\\overrightarrow{AB}$.",
+      "estimated_duration_s": 90,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel. »"
+    },
+    {
+      "id": "EX-H025-M-02",
+      "skill_id": "H025",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "On donne $\\vec{v}(-6 ; 1)$ et $\\vec{w}(6 ; -5)$. Le vecteur $\\vec{u}$ vérifie $2\\vec{u} + \\vec{v} = \\vec{w}$.\n\nQuelles sont les coordonnées de $\\vec{u}$ ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "$(0 ; -2)$",
+          "misconception": "L'élève ajoute $\\vec{v}$ au lieu de le retrancher : $\\frac{1}{2}(\\vec{w} + \\vec{v})$."
+        },
+        {
+          "key": "b",
+          "text": "$(12 ; -6)$",
+          "misconception": "L'élève trouve $2\\vec{u}$ et oublie de diviser par 2."
+        },
+        {
+          "key": "c",
+          "text": "$(6 ; -3)$",
+          "misconception": null
+        },
+        {
+          "key": "d",
+          "text": "$(6 ; -6)$",
+          "misconception": "L'élève ne divise que l'abscisse de $2\\vec{u}$ par 2."
+        }
+      ],
+      "answer": {
+        "value": "c"
+      },
+      "solution_steps": [
+        "On retranche $\\vec{v}$ aux deux membres : $2\\vec{u} = \\vec{w} - \\vec{v}$.",
+        "$\\vec{w} - \\vec{v}$ : $6 - (-6) = 12$ et $-5 - 1 = -6$, soit $(12 ; -6)$. Donc $2\\vec{u}(12 ; -6)$.",
+        "On divise chaque coordonnée par 2 : $\\vec{u}(6 ; -3)$. Contrôle : $2 \\times 6 + (-6) = 6$ et $2 \\times (-3) + 1 = -5$."
+      ],
+      "hint": "Commence par exprimer $2\\vec{u}$ à l'aide de $\\vec{w}$ et de $\\vec{v}$.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel. »"
+    },
+    {
+      "id": "EX-H028-D-01",
+      "skill_id": "H028",
+      "level": "decouverte",
+      "type": "qcm",
+      "statement": "ABCD est un quadrilatère, et l'on sait que son angle en A est droit.\n\nQue reste-t-il à prouver pour conclure que ABCD est un rectangle ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Que ABCD est un parallélogramme.",
+          "misconception": null
+        },
+        {
+          "key": "b",
+          "text": "Que les côtés [AB] et [AD] ont la même longueur.",
+          "misconception": "L'élève pense au carré : deux côtés consécutifs égaux avec un angle droit ne font pas un rectangle si le quadrilatère n'est pas un parallélogramme."
+        },
+        {
+          "key": "c",
+          "text": "Que l'angle en C est lui aussi un angle droit.",
+          "misconception": "L'élève croit que deux angles droits opposés suffisent : un quadrilatère peut avoir deux angles droits opposés sans être un parallélogramme."
+        },
+        {
+          "key": "d",
+          "text": "Que les côtés [AB] et [DC] ont la même longueur.",
+          "misconception": "L'élève croit que deux côtés opposés de même longueur font un parallélogramme : il faut le même sens et la même direction, c'est-à-dire des vecteurs égaux."
+        }
+      ],
+      "answer": {
+        "value": "a"
+      },
+      "solution_steps": [
+        "Un rectangle est un parallélogramme qui a un angle droit.",
+        "L'angle en A est droit : il reste à prouver que ABCD est un parallélogramme, par exemple avec $\\overrightarrow{AB} = \\overrightarrow{DC}$ ou avec des diagonales de même milieu.",
+        "Un second angle droit ne suffit pas : un quadrilatère peut avoir deux angles droits opposés sans être un rectangle. AB = AD ou AB = DC ne suffisent pas non plus sans parallélogramme."
+      ],
+      "hint": "Pour chaque proposition, cherche un quadrilatère qui a un angle droit en A, qui la vérifie et qui n'est pas un rectangle.",
+      "estimated_duration_s": 45,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques). »"
+    },
+    {
+      "id": "EX-H028-D-02",
+      "skill_id": "H028",
+      "level": "decouverte",
+      "type": "vrai_faux",
+      "statement": "Dans un repère orthonormé, on donne $K(-4 ; -2)$, $L(-1 ; -1)$ et $M(-2 ; 2)$.\n\nVrai ou faux : le triangle KLM est rectangle en L.",
+      "image": null,
+      "answer": {
+        "value": true
+      },
+      "solution_steps": [
+        "Si KLM est rectangle en L, son plus long côté est [KM] ; on vérifie l'égalité de Pythagore $KM^2 = KL^2 + LM^2$ (réciproque).",
+        "$KL^2 = 3^2 + 1^2 = 10$, $LM^2 = (-1)^2 + 3^2 = 10$ et $KM^2 = 2^2 + 4^2 = 20$.",
+        "$KL^2 + LM^2 = 10 + 10 = 20 = KM^2$ : d'après la réciproque du théorème de Pythagore, KLM est rectangle en L. Vrai."
+      ],
+      "hint": "Calcule les carrés des trois côtés.",
+      "estimated_duration_s": 75,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques). »"
+    },
+    {
+      "id": "EX-H028-E-01",
+      "skill_id": "H028",
+      "level": "entrainement",
+      "type": "texte",
+      "statement": "Dans un repère orthonormé, le triangle ABC est rectangle en B, avec $A(0 ; -2)$, $B(3 ; -4)$ et $C(7 ; 2)$.\n\nDonne les coordonnées du point D tel que ABCD soit un rectangle, sous la forme $(x ; y)$.",
+      "image": null,
+      "answer": {
+        "value": "(4 ; 4)",
+        "forme": "coordonnees"
+      },
+      "solution_steps": [
+        "Un parallélogramme qui a un angle droit est un rectangle : il suffit de placer D pour que ABCD soit un parallélogramme, puisque l'angle en B est droit.",
+        "ABCD est un parallélogramme si et seulement si $\\overrightarrow{AB} = \\overrightarrow{DC}$, avec $\\overrightarrow{AB}(3 ; -2)$. D s'obtient en partant de C et en faisant le déplacement inverse de $\\overrightarrow{AB}$.",
+        "$x_D = 7 - 3 = 4$ et $y_D = 2 - (-2) = 4$ : $D(4 ; 4)$. Contrôle : $\\overrightarrow{DC}$ a pour coordonnées $(7 - 4 ; 2 - 4)$, soit $(3 ; -2)$."
+      ],
+      "hint": "Quelle sorte de parallélogramme est un rectangle ? Écris l'égalité de vecteurs qui en découle.",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes en utilisant la représentation la plus adaptée des vecteurs. »"
+    },
+    {
+      "id": "EX-H028-E-02",
+      "skill_id": "H028",
+      "level": "entrainement",
+      "type": "vrai_faux",
+      "statement": "Dans un repère orthonormé, on donne $A(-3 ; 1)$, $B(5 ; -3)$ et $C(-2 ; 2)$.\n\nVrai ou faux : le point C est sur le cercle de diamètre [AB].",
+      "image": null,
+      "answer": {
+        "value": false
+      },
+      "solution_steps": [
+        "Le centre du cercle de diamètre [AB] est le milieu I de [AB] : $I(1 ; -1)$. Son rayon est IA.",
+        "$IA^2 = (-3 - 1)^2 + (1 - (-1))^2 = 16 + 4 = 20$ et $IC^2 = (-2 - 1)^2 + (2 - (-1))^2 = 9 + 9 = 18$.",
+        "$IC^2 = 18$ et $IA^2 = 20$ ne sont pas égaux, donc IC et IA non plus : C n'est pas sur ce cercle. Faux."
+      ],
+      "hint": "Où est le centre d'un cercle dont on connaît un diamètre ?",
+      "estimated_duration_s": 100,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques). »"
+    },
+    {
+      "id": "EX-H028-M-01",
+      "skill_id": "H028",
+      "level": "maitrise",
+      "type": "qcm",
+      "statement": "Dans un repère orthonormé, on donne $A(-4 ; -4)$, $B(1 ; -3)$, $C(2 ; 2)$ et $D(-3 ; 1)$.\n\nQuel raisonnement est juste ?",
+      "image": null,
+      "choices": [
+        {
+          "key": "a",
+          "text": "Ses quatre côtés ont la même longueur, donc ABCD est un carré.",
+          "misconception": "L'élève oublie qu'un carré doit aussi avoir un angle droit : ici les diagonales n'ont pas la même longueur, ABCD n'est pas un rectangle."
+        },
+        {
+          "key": "b",
+          "text": "Ses diagonales ont le même milieu, donc ABCD est un rectangle.",
+          "misconception": "L'élève confond parallélogramme et rectangle : des diagonales de même milieu font seulement un parallélogramme."
+        },
+        {
+          "key": "c",
+          "text": "$AB = AD$ suffit, sans autre calcul : ABCD est un losange.",
+          "misconception": "L'élève conclut trop vite : deux côtés consécutifs égaux ne font un losange que dans un parallélogramme (un quadrilatère qui n'est pas un parallélogramme peut avoir AB = AD)."
+        },
+        {
+          "key": "d",
+          "text": "Même milieu des diagonales et $AB = AD$ : ABCD est un losange.",
+          "misconception": null
+        }
+      ],
+      "answer": {
+        "value": "d"
+      },
+      "solution_steps": [
+        "Milieu de [AC] : $(-1 ; -1)$. Milieu de [BD] : $(-1 ; -1)$. Les diagonales ont le même milieu : ABCD est un parallélogramme.",
+        "$AB^2 = 5^2 + 1^2 = 26$ et $AD^2 = 1^2 + 5^2 = 26$ : deux côtés consécutifs égaux, donc ABCD est un losange.",
+        "Ce n'est pas un rectangle : $AC^2 = 6^2 + 6^2 = 72$ et $BD^2 = (-4)^2 + 4^2 = 32$, les diagonales n'ont pas la même longueur. Donc pas un carré non plus."
+      ],
+      "hint": "Pour chaque raisonnement, vérifie la conclusion et la raison.",
+      "estimated_duration_s": 130,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques). »"
+    },
+    {
+      "id": "EX-H028-M-02",
+      "skill_id": "H028",
+      "level": "maitrise",
+      "type": "numerique",
+      "statement": "Dans un repère orthonormé d'unité 1 cm, on donne $A(-3 ; 0)$, $B(3 ; -1)$, $C(4 ; 5)$ et $D(-2 ; 6)$.\n\nQuelle est l'aire du quadrilatère ABCD, en cm² ?",
+      "image": null,
+      "answer": {
+        "value": 37,
+        "unit": "cm²",
+        "accepted": [
+          "37 cm²",
+          "37 cm2"
+        ]
+      },
+      "solution_steps": [
+        "$\\overrightarrow{AB}(6 ; -1)$ et $\\overrightarrow{DC}(6 ; -1)$ : ces vecteurs sont égaux, ABCD est un parallélogramme.",
+        "$AB^2 = 6^2 + (-1)^2 = 37$, $AD^2 = 1^2 + 6^2 = 37$ et $BD^2 = (-5)^2 + 7^2 = 74 = AB^2 + AD^2$ : d'après la réciproque du théorème de Pythagore, l'angle en A est droit. Avec $AB = AD$, ABCD est un carré.",
+        "L'aire d'un carré de côté $\\sqrt{37}$ cm est $\\sqrt{37} \\times \\sqrt{37} = 37$ cm²."
+      ],
+      "hint": "Commence par trouver la nature de ABCD.",
+      "estimated_duration_s": 150,
+      "review_status": "relu_agent",
+      "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques). »"
     },
     {
       "id": "EX-J001-D-01",

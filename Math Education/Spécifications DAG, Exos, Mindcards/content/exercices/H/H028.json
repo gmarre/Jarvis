@@ -1,0 +1,172 @@
+[
+  {
+    "id": "EX-H028-D-01",
+    "skill_id": "H028",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "ABCD est un quadrilatère, et l'on sait que son angle en A est droit.\n\nQue reste-t-il à prouver pour conclure que ABCD est un rectangle ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Que ABCD est un parallélogramme.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Que les côtés [AB] et [AD] ont la même longueur.",
+        "misconception": "L'élève pense au carré : deux côtés consécutifs égaux avec un angle droit ne font pas un rectangle si le quadrilatère n'est pas un parallélogramme."
+      },
+      {
+        "key": "c",
+        "text": "Que l'angle en C est lui aussi un angle droit.",
+        "misconception": "L'élève croit que deux angles droits opposés suffisent : un quadrilatère peut avoir deux angles droits opposés sans être un parallélogramme."
+      },
+      {
+        "key": "d",
+        "text": "Que les côtés [AB] et [DC] ont la même longueur.",
+        "misconception": "L'élève croit que deux côtés opposés de même longueur font un parallélogramme : il faut le même sens et la même direction, c'est-à-dire des vecteurs égaux."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "Un rectangle est un parallélogramme qui a un angle droit.",
+      "L'angle en A est droit : il reste à prouver que ABCD est un parallélogramme, par exemple avec $\\overrightarrow{AB} = \\overrightarrow{DC}$ ou avec des diagonales de même milieu.",
+      "Un second angle droit ne suffit pas : un quadrilatère peut avoir deux angles droits opposés sans être un rectangle. AB = AD ou AB = DC ne suffisent pas non plus sans parallélogramme."
+    ],
+    "hint": "Pour chaque proposition, cherche un quadrilatère qui a un angle droit en A, qui la vérifie et qui n'est pas un rectangle.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques). »"
+  },
+  {
+    "id": "EX-H028-D-02",
+    "skill_id": "H028",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Dans un repère orthonormé, on donne $K(-4 ; -2)$, $L(-1 ; -1)$ et $M(-2 ; 2)$.\n\nVrai ou faux : le triangle KLM est rectangle en L.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Si KLM est rectangle en L, son plus long côté est [KM] ; on vérifie l'égalité de Pythagore $KM^2 = KL^2 + LM^2$ (réciproque).",
+      "$KL^2 = 3^2 + 1^2 = 10$, $LM^2 = (-1)^2 + 3^2 = 10$ et $KM^2 = 2^2 + 4^2 = 20$.",
+      "$KL^2 + LM^2 = 10 + 10 = 20 = KM^2$ : d'après la réciproque du théorème de Pythagore, KLM est rectangle en L. Vrai."
+    ],
+    "hint": "Calcule les carrés des trois côtés.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques). »"
+  },
+  {
+    "id": "EX-H028-E-01",
+    "skill_id": "H028",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Dans un repère orthonormé, le triangle ABC est rectangle en B, avec $A(0 ; -2)$, $B(3 ; -4)$ et $C(7 ; 2)$.\n\nDonne les coordonnées du point D tel que ABCD soit un rectangle, sous la forme $(x ; y)$.",
+    "image": null,
+    "answer": {
+      "value": "(4 ; 4)",
+      "forme": "coordonnees"
+    },
+    "solution_steps": [
+      "Un parallélogramme qui a un angle droit est un rectangle : il suffit de placer D pour que ABCD soit un parallélogramme, puisque l'angle en B est droit.",
+      "ABCD est un parallélogramme si et seulement si $\\overrightarrow{AB} = \\overrightarrow{DC}$, avec $\\overrightarrow{AB}(3 ; -2)$. D s'obtient en partant de C et en faisant le déplacement inverse de $\\overrightarrow{AB}$.",
+      "$x_D = 7 - 3 = 4$ et $y_D = 2 - (-2) = 4$ : $D(4 ; 4)$. Contrôle : $\\overrightarrow{DC}$ a pour coordonnées $(7 - 4 ; 2 - 4)$, soit $(3 ; -2)$."
+    ],
+    "hint": "Quelle sorte de parallélogramme est un rectangle ? Écris l'égalité de vecteurs qui en découle.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes en utilisant la représentation la plus adaptée des vecteurs. »"
+  },
+  {
+    "id": "EX-H028-E-02",
+    "skill_id": "H028",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Dans un repère orthonormé, on donne $A(-3 ; 1)$, $B(5 ; -3)$ et $C(-2 ; 2)$.\n\nVrai ou faux : le point C est sur le cercle de diamètre [AB].",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Le centre du cercle de diamètre [AB] est le milieu I de [AB] : $I(1 ; -1)$. Son rayon est IA.",
+      "$IA^2 = (-3 - 1)^2 + (1 - (-1))^2 = 16 + 4 = 20$ et $IC^2 = (-2 - 1)^2 + (2 - (-1))^2 = 9 + 9 = 18$.",
+      "$IC^2 = 18$ et $IA^2 = 20$ ne sont pas égaux, donc IC et IA non plus : C n'est pas sur ce cercle. Faux."
+    ],
+    "hint": "Où est le centre d'un cercle dont on connaît un diamètre ?",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques). »"
+  },
+  {
+    "id": "EX-H028-M-01",
+    "skill_id": "H028",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Dans un repère orthonormé, on donne $A(-4 ; -4)$, $B(1 ; -3)$, $C(2 ; 2)$ et $D(-3 ; 1)$.\n\nQuel raisonnement est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Ses quatre côtés ont la même longueur, donc ABCD est un carré.",
+        "misconception": "L'élève oublie qu'un carré doit aussi avoir un angle droit : ici les diagonales n'ont pas la même longueur, ABCD n'est pas un rectangle."
+      },
+      {
+        "key": "b",
+        "text": "Ses diagonales ont le même milieu, donc ABCD est un rectangle.",
+        "misconception": "L'élève confond parallélogramme et rectangle : des diagonales de même milieu font seulement un parallélogramme."
+      },
+      {
+        "key": "c",
+        "text": "$AB = AD$ suffit, sans autre calcul : ABCD est un losange.",
+        "misconception": "L'élève conclut trop vite : deux côtés consécutifs égaux ne font un losange que dans un parallélogramme (un quadrilatère qui n'est pas un parallélogramme peut avoir AB = AD)."
+      },
+      {
+        "key": "d",
+        "text": "Même milieu des diagonales et $AB = AD$ : ABCD est un losange.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Milieu de [AC] : $(-1 ; -1)$. Milieu de [BD] : $(-1 ; -1)$. Les diagonales ont le même milieu : ABCD est un parallélogramme.",
+      "$AB^2 = 5^2 + 1^2 = 26$ et $AD^2 = 1^2 + 5^2 = 26$ : deux côtés consécutifs égaux, donc ABCD est un losange.",
+      "Ce n'est pas un rectangle : $AC^2 = 6^2 + 6^2 = 72$ et $BD^2 = (-4)^2 + 4^2 = 32$, les diagonales n'ont pas la même longueur. Donc pas un carré non plus."
+    ],
+    "hint": "Pour chaque raisonnement, vérifie la conclusion et la raison.",
+    "estimated_duration_s": 130,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques). »"
+  },
+  {
+    "id": "EX-H028-M-02",
+    "skill_id": "H028",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Dans un repère orthonormé d'unité 1 cm, on donne $A(-3 ; 0)$, $B(3 ; -1)$, $C(4 ; 5)$ et $D(-2 ; 6)$.\n\nQuelle est l'aire du quadrilatère ABCD, en cm² ?",
+    "image": null,
+    "answer": {
+      "value": 37,
+      "unit": "cm²",
+      "accepted": [
+        "37 cm²",
+        "37 cm2"
+      ]
+    },
+    "solution_steps": [
+      "$\\overrightarrow{AB}(6 ; -1)$ et $\\overrightarrow{DC}(6 ; -1)$ : ces vecteurs sont égaux, ABCD est un parallélogramme.",
+      "$AB^2 = 6^2 + (-1)^2 = 37$, $AD^2 = 1^2 + 6^2 = 37$ et $BD^2 = (-5)^2 + 7^2 = 74 = AB^2 + AD^2$ : d'après la réciproque du théorème de Pythagore, l'angle en A est droit. Avec $AB = AD$, ABCD est un carré.",
+      "L'aire d'un carré de côté $\\sqrt{37}$ cm est $\\sqrt{37} \\times \\sqrt{37} = 37$ cm²."
+    ],
+    "hint": "Commence par trouver la nature de ABCD.",
+    "estimated_duration_s": 150,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques). »"
+  }
+]
