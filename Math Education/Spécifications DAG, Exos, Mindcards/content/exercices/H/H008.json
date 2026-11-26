@@ -1,0 +1,196 @@
+[
+  {
+    "id": "EX-H008-D-01",
+    "skill_id": "H008",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sur la figure, le vecteur $\\vec{u}$ dirige la droite $d$.\n\nLequel de ces vecteurs est un autre vecteur directeur de $d$ ?",
+    "image": "figures/EX-H008-D-01",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(1 ; 3)$",
+        "misconception": "L'élève échange l'abscisse et l'ordonnée de $\\vec{u}(3 ; 1)$, lu sur la figure."
+      },
+      {
+        "key": "b",
+        "text": "$(6 ; -2)$",
+        "misconception": "L'élève multiplie l'abscisse de $\\vec{u}$ par 2 et son ordonnée par $-2$ : il faut le même réel pour les deux coordonnées."
+      },
+      {
+        "key": "c",
+        "text": "$(-6 ; -2)$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$(5 ; 3)$",
+        "misconception": "L'élève ajoute 2 à chaque coordonnée de $\\vec{u}$ : un vecteur directeur s'obtient en multipliant, pas en ajoutant."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On lit $\\vec{u}$ sur la figure : 3 unités vers la droite, 1 vers le haut, donc $\\vec{u}(3 ; 1)$.",
+      "Tous les vecteurs directeurs de $d$ sont colinéaires à $\\vec{u}$. Or $(-6 ; -2)$ s'obtient en multipliant les deux coordonnées de $\\vec{u}$ par $-2$ : il dirige $d$, dans l'autre sens.",
+      "Contrôle par le déterminant : $3 \\times (-2) - (-6) \\times 1 = -6 + 6 = 0$. Les trois autres donnent 8, $-12$ et 4."
+    ],
+    "hint": "Lis d'abord les coordonnées de $\\vec{u}$ : déplacement horizontal, puis vertical.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Droites du plan, Contenus : « Vecteur directeur d’une droite. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-H008-D-02",
+    "skill_id": "H008",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : le point $(-2 ; 5)$ appartient à la droite d'équation $4x + 3y - 7 = 0$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Un point est sur la droite si et seulement si ses coordonnées vérifient l'équation.",
+      "On remplace $x$ par $-2$ et $y$ par 5 : $4 \\times (-2) + 3 \\times 5 - 7 = -8 + 15 - 7 = 0$.",
+      "L'égalité est vraie : le point est sur la droite. Vrai."
+    ],
+    "hint": "Remplace $x$ et $y$ par les coordonnées du point.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Objectifs : « En particulier, introduire la notion d’ensemble de points du plan décrit par une équation, en explicitant le cas des équations de droites. »"
+  },
+  {
+    "id": "EX-H008-E-01",
+    "skill_id": "H008",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Quel vecteur dirige la droite d'équation cartésienne $3x - 7y + 2 = 0$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(7 ; 3)$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$(3 ; -7)$",
+        "misconception": "L'élève prend pour coordonnées les coefficients de $x$ et de $y$ : ce vecteur n'est pas colinéaire à $(7 ; 3)$, qui relie deux points de la droite."
+      },
+      {
+        "key": "c",
+        "text": "$(-7 ; 3)$",
+        "misconception": "L'élève écrit le coefficient de $y$, puis celui de $x$, sans contrôle : $(-7 ; 3)$ n'est pas colinéaire à $(7 ; 3)$, qui relie deux points de la droite."
+      },
+      {
+        "key": "d",
+        "text": "$(3 ; 7)$",
+        "misconception": "L'élève garde les nombres 3 et 7 de l'équation sans leurs signes : $(3 ; 7)$ n'est pas colinéaire à $(7 ; 3)$."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "On cherche deux points de la droite : pour $x = -3$, $-9 - 7y + 2 = 0$ donne $y = -1$ ; pour $x = 4$, $12 - 7y + 2 = 0$ donne $y = 2$.",
+      "Le vecteur qui va de $(-3 ; -1)$ à $(4 ; 2)$ a pour coordonnées $(7 ; 3)$ : il dirige la droite.",
+      "Contrôle : les trois autres vecteurs ne sont pas colinéaires à $(7 ; 3)$, leurs déterminants avec lui valent $-58$, 42 et 40."
+    ],
+    "hint": "Cherche deux points de la droite, puis le vecteur qui va de l'un à l'autre.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Droites du plan, Contenus : « Vecteur directeur d’une droite. »"
+  },
+  {
+    "id": "EX-H008-E-02",
+    "skill_id": "H008",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Les points $A(5 ; 6)$ et $B(1 ; -8)$ sont sur la droite $d$.\n\nDonne le vecteur directeur de $d$ d'abscisse $-2$.",
+    "image": null,
+    "answer": {
+      "value": "(-2 ; -7)",
+      "forme": "coordonnees"
+    },
+    "solution_steps": [
+      "$\\overrightarrow{AB}(1 - 5 ; -8 - 6)$, soit $(-4 ; -14)$, dirige $d$ : il relie deux de ses points.",
+      "Les vecteurs directeurs de $d$ sont colinéaires à $\\overrightarrow{AB}$. Pour obtenir l'abscisse $-2$, on divise les deux coordonnées par 2.",
+      "Le vecteur directeur de $d$ d'abscisse $-2$ est $(-2 ; -7)$."
+    ],
+    "hint": "Un vecteur qui relie deux points de $d$ la dirige.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Droites du plan, Contenus : « Vecteur directeur d’une droite. »"
+  },
+  {
+    "id": "EX-H008-M-01",
+    "skill_id": "H008",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "On veut démontrer : si $q$ n'est pas nul, les points $M(x ; y)$ tels que $px + qy + r = 0$ forment une droite.\n\nRemets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Le déterminant de ce vecteur et de $\\vec{u}$ vaut $x \\times p - (-q) \\times \\left(y + \\frac{r}{q}\\right) = px + qy + r$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "On pose $A\\left(0 ; -\\frac{r}{q}\\right)$ et $\\vec{u}(-q ; p)$, non nul car $q$ n'est pas nul.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Ainsi $px + qy + r = 0$ équivaut à $\\overrightarrow{AM}$ et $\\vec{u}$ colinéaires : $M$ est sur la droite passant par $A$ et dirigée par $\\vec{u}$.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "Pour un point $M(x ; y)$, le vecteur $\\overrightarrow{AM}$ a pour coordonnées $\\left(x ; y + \\frac{r}{q}\\right)$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "b,d,a,c"
+    },
+    "solution_steps": [
+      "On choisit un point et un vecteur : $A\\left(0 ; -\\frac{r}{q}\\right)$ et $\\vec{u}(-q ; p)$ (étape b).",
+      "On écrit les coordonnées de $\\overrightarrow{AM}$ (étape d), puis son déterminant avec $\\vec{u}$ (étape a) : on retrouve $px + qy + r$.",
+      "On conclut (étape c) : ces points forment la droite passant par $A$ et dirigée par $\\vec{u}$. L'ordre est b, d, a, c.",
+      "Si $q$ est nul et $p$ non nul, l'équation donne $x = -\\frac{r}{p}$ : une droite parallèle à l'axe des ordonnées."
+    ],
+    "hint": "Une étape ne peut employer qu'un point, un vecteur ou une égalité déjà introduits.",
+    "estimated_duration_s": 130,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Droites du plan, Démonstration : « En utilisant le déterminant, établir la forme générale d’une équation de droite. »"
+  },
+  {
+    "id": "EX-H008-M-02",
+    "skill_id": "H008",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "La droite $d$ a pour équation $2x + 3y - 12 = 0$. Le point $M(t ; 2t)$ est sur $d$.\n\nQue vaut $t$ ?",
+    "image": null,
+    "answer": {
+      "value": 1.5,
+      "accepted": [
+        "3/2",
+        "t = 1,5",
+        "t = 3/2"
+      ]
+    },
+    "solution_steps": [
+      "$M$ est sur $d$ si et seulement si ses coordonnées vérifient l'équation : $2t + 3 \\times 2t - 12 = 0$.",
+      "$2t + 6t - 12 = 0$, soit $8t = 12$, donc $t = 12 \\div 8 = 1{,}5$.",
+      "Contrôle : $M(1{,}5 ; 3)$ et $2 \\times 1{,}5 + 3 \\times 3 - 12 = 3 + 9 - 12 = 0$."
+    ],
+    "hint": "Remplace $x$ par $t$ et $y$ par $2t$ dans l'équation.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Objectifs : « En particulier, introduire la notion d’ensemble de points du plan décrit par une équation, en explicitant le cas des équations de droites. »"
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "EX-H027-D-01",
+    "skill_id": "H027",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Dans un repère orthonormé, vrai ou faux : les points $A(3 ; -1)$, $B(5 ; 3)$ et $C(9 ; 11)$ sont alignés.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "$A$, $B$, $C$ sont alignés si et seulement si $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont colinéaires, c'est-à-dire si leur déterminant est nul.",
+      "$\\overrightarrow{AB}(5 - 3 ; 3 - (-1))$, soit $(2 ; 4)$, et $\\overrightarrow{AC}(9 - 3 ; 11 - (-1))$, soit $(6 ; 12)$.",
+      "$\\det(\\overrightarrow{AB}, \\overrightarrow{AC}) = 2 \\times 12 - 6 \\times 4 = 24 - 24 = 0$ : les points sont alignés. Vrai."
+    ],
+    "hint": "Calcule les coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Droites du plan, Capacités attendues : « Établir que trois points sont alignés ou non. »"
+  },
+  {
+    "id": "EX-H027-D-02",
+    "skill_id": "H027",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Dans un repère orthonormé, on donne $A(-2 ; 1)$, $B(2 ; 3)$, $C(-1 ; -4)$ et $D(3 ; 0)$.\n\nCalcule $\\det(\\overrightarrow{AB}, \\overrightarrow{CD})$.",
+    "image": null,
+    "answer": {
+      "value": 8
+    },
+    "solution_steps": [
+      "$\\overrightarrow{AB}(2 - (-2) ; 3 - 1)$, soit $(4 ; 2)$ ; $\\overrightarrow{CD}(3 - (-1) ; 0 - (-4))$, soit $(4 ; 4)$.",
+      "$\\det(\\overrightarrow{AB}, \\overrightarrow{CD}) = 4 \\times 4 - 4 \\times 2 = 16 - 8 = 8$.",
+      "Il n'est pas nul : les droites $(AB)$ et $(CD)$ ne sont pas parallèles."
+    ],
+    "hint": "Commence par les coordonnées de chaque vecteur : extrémité moins origine.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l’alignement, au parallélisme. »"
+  },
+  {
+    "id": "EX-H027-E-01",
+    "skill_id": "H027",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Dans un repère orthonormé, on donne $P(-5 ; -4)$, $Q(3 ; -6)$, $R(2 ; -5)$ et $S(-6 ; -3)$.\n\nQue peut-on dire ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Les droites $(PQ)$ et $(RS)$ se coupent en un point unique.",
+        "misconception": "L'élève calcule $xy' + x'y$ au lieu de $xy' - x'y$ : $8 \\times 2 + (-8) \\times (-2) = 32$, non nul, et croit les droites sécantes."
+      },
+      {
+        "key": "b",
+        "text": "Les quatre points $P$, $Q$, $R$ et $S$ sont alignés.",
+        "misconception": "L'élève trouve $\\det(\\overrightarrow{PQ}, \\overrightarrow{RS}) = 0$ et conclut à l'alignement : des droites parallèles ne sont confondues que si elles ont un point commun."
+      },
+      {
+        "key": "c",
+        "text": "Les droites $(PQ)$ et $(RS)$ sont parallèles et distinctes.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "$\\overrightarrow{PQ}(8 ; -2)$ et $\\overrightarrow{RS}(-8 ; 2)$ : $\\det = 8 \\times 2 - (-8) \\times (-2) = 16 - 16 = 0$. Les droites $(PQ)$ et $(RS)$ sont parallèles.",
+      "Sont-elles confondues ? On regarde si $R$ est sur $(PQ)$ : $\\overrightarrow{PR}(7 ; -1)$ et $\\det(\\overrightarrow{PQ}, \\overrightarrow{PR}) = 8 \\times (-1) - 7 \\times (-2) = -8 + 14 = 6$.",
+      "Ce déterminant n'est pas nul : $R$ n'est pas sur $(PQ)$. Les droites sont parallèles et distinctes."
+    ],
+    "hint": "Compare d'abord les directions, puis cherche si les deux droites ont un point commun.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Caractériser alignement et parallélisme par la colinéarité de vecteurs. »"
+  },
+  {
+    "id": "EX-H027-E-02",
+    "skill_id": "H027",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Dans un repère orthonormé, on donne $A(-1 ; 3)$, $B(1 ; 6)$ et $C(x ; 15)$.\n\nPour quelle valeur de $x$ les points $A$, $B$ et $C$ sont-ils alignés ?",
+    "image": null,
+    "answer": {
+      "value": 7,
+      "accepted": [
+        "x = 7"
+      ]
+    },
+    "solution_steps": [
+      "$\\overrightarrow{AB}(2 ; 3)$ et $\\overrightarrow{AC}(x + 1 ; 12)$, car $x - (-1) = x + 1$ et $15 - 3 = 12$.",
+      "$\\det(\\overrightarrow{AB}, \\overrightarrow{AC}) = 2 \\times 12 - (x + 1) \\times 3 = 24 - 3 \\times (x + 1)$.",
+      "Il est nul quand $3 \\times (x + 1) = 24$, soit $x + 1 = 24 \\div 3 = 8$, donc $x = 7$.",
+      "Contrôle : avec $C(7 ; 15)$, $\\overrightarrow{AC}(8 ; 12)$ et $2 \\times 12 - 8 \\times 3 = 0$."
+    ],
+    "hint": "Écris les coordonnées de $\\overrightarrow{AC}$ avec $x$, puis le déterminant.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Droites du plan, Capacités attendues : « Établir que trois points sont alignés ou non. »"
+  },
+  {
+    "id": "EX-H027-M-01",
+    "skill_id": "H027",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Dans un repère orthonormé, on donne $A(-4 ; -2)$, $B(2 ; 0)$, $C(0 ; 3)$ et $D(-3 ; 2)$.\n\nQuelle est la nature du quadrilatère $ABCD$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$ABCD$ est un trapèze.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$ABCD$ est un parallélogramme.",
+        "misconception": "L'élève trouve $(AB)$ et $(DC)$ parallèles et conclut sans étudier $(AD)$ et $(BC)$ : $\\det(\\overrightarrow{AD}, \\overrightarrow{BC}) = 11$, ces côtés ne sont pas parallèles."
+      },
+      {
+        "key": "c",
+        "text": "$ABCD$ ne possède pas de côtés parallèles.",
+        "misconception": "L'élève calcule $xy' + x'y$ : pour $\\overrightarrow{AB}(6 ; 2)$ et $\\overrightarrow{DC}(3 ; 1)$, il trouve $6 \\times 1 + 3 \\times 2 = 12$, non nul."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "$\\overrightarrow{AB}(6 ; 2)$ et $\\overrightarrow{DC}(3 ; 1)$ : $\\det = 6 \\times 1 - 3 \\times 2 = 0$, donc $(AB)$ et $(DC)$ sont parallèles.",
+      "$\\overrightarrow{AD}(1 ; 4)$ et $\\overrightarrow{BC}(-2 ; 3)$ : $\\det = 1 \\times 3 - (-2) \\times 4 = 11$, donc $(AD)$ et $(BC)$ ne sont pas parallèles.",
+      "Deux côtés opposés parallèles, les deux autres non : $ABCD$ est un trapèze, et pas un parallélogramme."
+    ],
+    "hint": "Étudie les deux paires de côtés opposés.",
+    "estimated_duration_s": 100,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Caractériser alignement et parallélisme par la colinéarité de vecteurs. »"
+  },
+  {
+    "id": "EX-H027-M-02",
+    "skill_id": "H027",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Dans un repère orthonormé, on donne $A(-3 ; -2)$, $B(1 ; 0)$ et $C(9 ; 4)$.\n\nQuel raisonnement est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$\\overrightarrow{AB}(4 ; 2)$, $\\overrightarrow{BC}(8 ; 4)$ et $4 \\times 8 - 2 \\times 4 = 24$ : les points ne sont pas alignés.",
+        "misconception": "L'élève calcule $xx' - yy'$ au lieu de $xy' - x'y$ : le vrai déterminant vaut $4 \\times 4 - 8 \\times 2 = 0$."
+      },
+      {
+        "key": "b",
+        "text": "$\\overrightarrow{AB}(4 ; 2)$ et $\\overrightarrow{BC}(8 ; 4)$ ont des coordonnées positives : les points sont alignés.",
+        "misconception": "La conclusion est juste, mais la raison est fausse : $(1 ; 2)$ et $(2 ; 1)$ ont des coordonnées positives et ne sont pas colinéaires."
+      },
+      {
+        "key": "c",
+        "text": "$\\overrightarrow{AB}$ et $\\overrightarrow{BC}$ n'ont pas la même origine : on ne peut rien conclure.",
+        "misconception": "L'élève croit qu'il faut deux vecteurs de même origine : $\\overrightarrow{AB}$ et $\\overrightarrow{BC}$ ont le point $B$ en commun, leur déterminant nul prouve l'alignement."
+      },
+      {
+        "key": "d",
+        "text": "$\\overrightarrow{AB}(4 ; 2)$, $\\overrightarrow{BC}(8 ; 4)$ et $4 \\times 4 - 8 \\times 2 = 0$ : les points sont alignés.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "Trois points sont alignés si et seulement si deux vecteurs formés avec eux et qui ont un point commun sont colinéaires : $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$, ou $\\overrightarrow{AB}$ et $\\overrightarrow{BC}$.",
+      "$\\overrightarrow{AB}(4 ; 2)$ et $\\overrightarrow{BC}(8 ; 4)$ : $4 \\times 4 - 8 \\times 2 = 16 - 16 = 0$. Les vecteurs sont colinéaires et ont le point $B$ en commun : $A$, $B$, $C$ sont alignés.",
+      "Les autres raisonnements emploient une mauvaise formule, une raison fausse, ou oublient que $B$ est commun aux deux vecteurs."
+    ],
+    "hint": "Vérifie la formule et la raison donnée, pas seulement la conclusion.",
+    "estimated_duration_s": 110,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Droites du plan, Capacités attendues : « Établir que trois points sont alignés ou non. »"
+  }
+]

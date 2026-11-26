@@ -1,0 +1,178 @@
+[
+  {
+    "id": "EX-H026-D-01",
+    "skill_id": "H026",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Dans une base orthonormée, on donne $\\vec{u}(6 ; -1)$ et $\\vec{v}(4 ; 3)$. Pour $\\vec{u}(x ; y)$ et $\\vec{v}(x' ; y')$, $\\det(\\vec{u}, \\vec{v}) = xy' - x'y$.\n\nCalcule $\\det(\\vec{u}, \\vec{v})$.",
+    "image": null,
+    "answer": {
+      "value": 22,
+      "accepted": [
+        "det(u, v) = 22",
+        "det(u;v)=22"
+      ]
+    },
+    "solution_steps": [
+      "On repère les coordonnées : $x = 6$, $y = -1$, $x' = 4$ et $y' = 3$.",
+      "$xy' = 6 \\times 3 = 18$ et $x'y = 4 \\times (-1) = -4$.",
+      "$\\det(\\vec{u}, \\vec{v}) = 18 - (-4) = 18 + 4 = 22$. Soustraire $-4$, c'est ajouter 4."
+    ],
+    "hint": "Calcule d'abord $xy'$, puis $x'y$, en gardant les signes.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l’alignement, au parallélisme. »"
+  },
+  {
+    "id": "EX-H026-D-02",
+    "skill_id": "H026",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Dans une base orthonormée, vrai ou faux : les vecteurs $\\vec{u}(10 ; -4)$ et $\\vec{v}(-15 ; 6)$ sont colinéaires.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Deux vecteurs sont colinéaires si et seulement si leur déterminant est nul.",
+      "$\\det(\\vec{u}, \\vec{v}) = 10 \\times 6 - (-15) \\times (-4) = 60 - 60 = 0$.",
+      "Le déterminant est nul : les vecteurs sont colinéaires. Vrai. Contrôle : $2\\vec{v}$ et $-3\\vec{u}$ ont tous deux pour coordonnées $(-30 ; 12)$."
+    ],
+    "hint": "Calcule le déterminant des deux vecteurs.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l’alignement, au parallélisme. »"
+  },
+  {
+    "id": "EX-H026-E-01",
+    "skill_id": "H026",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Dans une base orthonormée, on donne $\\vec{u}(m ; 5)$ et $\\vec{v}(-4 ; 8)$.\n\nPour quelle valeur de $m$ ces vecteurs sont-ils colinéaires ?",
+    "image": null,
+    "answer": {
+      "value": -2.5,
+      "accepted": [
+        "-5/2",
+        "m = -2,5",
+        "m = -5/2"
+      ]
+    },
+    "solution_steps": [
+      "Les vecteurs sont colinéaires si et seulement si $\\det(\\vec{u}, \\vec{v}) = 0$.",
+      "$\\det(\\vec{u}, \\vec{v}) = m \\times 8 - (-4) \\times 5 = 8m + 20$.",
+      "Il est nul quand $8m$ est l'opposé de 20 : $8m = -20$, donc $m = -20 \\div 8 = -2{,}5$.",
+      "Contrôle : avec $\\vec{u}(-2{,}5 ; 5)$, $-2{,}5 \\times 8 - (-4) \\times 5 = -20 + 20 = 0$."
+    ],
+    "hint": "Écris le déterminant en fonction de $m$ : quand est-il nul ?",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l’alignement, au parallélisme. »"
+  },
+  {
+    "id": "EX-H026-E-02",
+    "skill_id": "H026",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "Dans une base orthonormée, lequel de ces vecteurs est colinéaire à $\\vec{u}(6 ; -15)$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(15 ; -6)$",
+        "misconception": "L'élève échange l'abscisse et l'ordonnée de $\\vec{u}$ : le déterminant vaut $6 \\times (-6) - 15 \\times (-15) = 189$, il n'est pas nul."
+      },
+      {
+        "key": "b",
+        "text": "$(-4 ; 10)$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$(-6 ; -15)$",
+        "misconception": "L'élève change le signe d'une seule coordonnée : le déterminant vaut $6 \\times (-15) - (-6) \\times (-15) = -180$."
+      },
+      {
+        "key": "d",
+        "text": "$(8 ; -13)$",
+        "misconception": "L'élève ajoute 2 à chaque coordonnée, comme si colinéaire voulait dire « même écart » : le déterminant vaut $6 \\times (-13) - 8 \\times (-15) = 42$."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "On calcule le déterminant de $\\vec{u}$ et de chaque vecteur proposé : il doit être nul.",
+      "Avec $(-4 ; 10)$ : $6 \\times 10 - (-4) \\times (-15) = 60 - 60 = 0$. Les trois autres donnent 189, $-180$ et 42.",
+      "Seul $(-4 ; 10)$ est colinéaire à $\\vec{u}$. Contrôle : $3 \\times (-4) = -12 = -2 \\times 6$ et $3 \\times 10 = 30 = -2 \\times (-15)$."
+    ],
+    "hint": "Pour chaque proposition, calcule son déterminant avec $\\vec{u}$.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l’alignement, au parallélisme. »"
+  },
+  {
+    "id": "EX-H026-M-01",
+    "skill_id": "H026",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "Dans une base orthonormée, $\\vec{u}(x ; y)$ et $\\vec{v}(x' ; y')$ sont non nuls, avec $x$ non nul. On veut démontrer : si $\\det(\\vec{u}, \\vec{v}) = 0$, alors $\\vec{u}$ et $\\vec{v}$ sont colinéaires.\n\nRemets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Comme $x$ n'est pas nul, on divise cette égalité par $x$ : $y' = \\frac{x'}{x} \\times y$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Ainsi $\\vec{v} = k\\vec{u}$ : les vecteurs $\\vec{u}$ et $\\vec{v}$ sont colinéaires.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Le déterminant est nul : $xy' - x'y = 0$, donc $xy' = x'y$.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "On pose $k = \\frac{x'}{x}$ : alors $x' = kx$, et l'égalité précédente s'écrit $y' = ky$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c,a,d,b"
+    },
+    "solution_steps": [
+      "On traduit l'hypothèse : $xy' - x'y = 0$ donne $xy' = x'y$ (étape c).",
+      "On divise cette égalité par $x$, qui n'est pas nul : $y' = \\frac{x'}{x} \\times y$ (étape a).",
+      "On pose $k = \\frac{x'}{x}$, d'où $x' = kx$ et $y' = ky$ (étape d), puis on conclut $\\vec{v} = k\\vec{u}$ (étape b). L'ordre est c, a, d, b.",
+      "La réciproque est directe : si $\\vec{v} = k\\vec{u}$, le déterminant vaut $x \\times ky - kx \\times y = 0$."
+    ],
+    "hint": "Une étape ne peut employer qu'une égalité ou un nombre déjà introduits.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Démonstration : « Caractérisations de la colinéarité de deux vecteurs non nuls : nullité du déterminant ; proportionnalité des coordonnées. »"
+  },
+  {
+    "id": "EX-H026-M-02",
+    "skill_id": "H026",
+    "level": "maitrise",
+    "type": "vrai_faux",
+    "statement": "Dans une base orthonormée, on donne $\\vec{u}(12 ; -8)$ et $\\vec{v}(-9 ; 6)$. Hugo affirme : « Ces vecteurs ne sont pas colinéaires, car 12 et $-9$ sont de signes contraires. »\n\nHugo a-t-il raison ?",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "On calcule le déterminant : $12 \\times 6 - (-9) \\times (-8) = 72 - 72 = 0$.",
+      "Il est nul : les vecteurs sont colinéaires, Hugo a tort. Faux. Contrôle : $4\\vec{v}$ et $-3\\vec{u}$ ont tous deux pour coordonnées $(-36 ; 24)$.",
+      "Des abscisses de signes contraires montrent seulement que, si $\\vec{v} = k\\vec{u}$, le réel $k$ est négatif : les vecteurs sont de sens contraires."
+    ],
+    "hint": "Ne te fie pas aux signes : calcule le déterminant.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l’alignement, au parallélisme. »",
+    "methode": "exemple_resolu"
+  }
+]
