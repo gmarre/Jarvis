@@ -12,7 +12,7 @@
 //
 // Module pur, teste dans cheminRevision.test.ts.
 
-import { getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSkill } from '@/content'
+import { getExercisesForSkill, getFlashcardsForSkill, getMindmap, getSkill, skills } from '@/content'
 import { byCursus, findPrimaryRootGap, findRootGaps, isCleared, statusOf, type ProgressMap } from './dag'
 import { nomCourt } from './grapheDomaine'
 import type { Skill } from '@/types/content'
@@ -99,6 +99,69 @@ export function cheminVers(progress: ProgressMap, cibleId: string): string[] {
   return chemin
 }
 
+// --- Depuis la racine (retours de Gauthier du 25 novembre 2026, H1 a H5) -----------------
+//
+// « Mon chemin » prenait cinq notions qui se suivaient dans la liste triee
+// d'un domaine : ce n'etait pas une chaine de prerequis (« Pour double
+// distributivite, il faut d'abord Mettre un probleme en equation » etait
+// faux), et « Voir le chemin en grand » visait un autre but, que rien ne
+// bloquait. Desormais, une seule chaine vraie : de la priorite du jour (la
+// racine) jusqu'a un but qu'elle debloque, prerequis direct par prerequis direct.
+
+/** Les competences qui ont `id` pour prerequis direct. */
+function enfantsDe(id: string): string[] {
+  return skills.filter((s) => s.prerequisites.includes(id)).map((s) => s.id)
+}
+
+/** Parcours en largeur vers le haut, depuis la racine ; rend d'ou l'on vient pour chaque competence. */
+function monteeDepuis(progress: ProgressMap, racineId: string): Map<string, string> {
+  const depuis = new Map<string, string>()
+  const file = [racineId]
+  const vus = new Set(file)
+  while (file.length > 0) {
+    const id = file.shift() as string
+    // Ce qui manque encore d'abord : le chemin passe par le travail a faire.
+    const enfants = enfantsDe(id).sort((a, b) => (isCleared(progress, a) ? 1 : 0) - (isCleared(progress, b) ? 1 : 0) || byCursus(a, b))
+    for (const e of enfants) {
+      if (vus.has(e)) continue
+      vus.add(e)
+      depuis.set(e, id)
+      file.push(e)
+    }
+  }
+  return depuis
+}
+
+/**
+ * Le but du chemin : parmi les candidats encore a faire (les objectifs du
+ * chemin choisi, ou les notions de sa classe), le plus proche que la racine
+ * debloque. Null si aucun candidat ne depend de la racine.
+ */
+export function butDeLaRacine(progress: ProgressMap, racineId: string, candidats: string[]): string | null {
+  const depuis = monteeDepuis(progress, racineId)
+  const distance = (id: string) => {
+    let n = 0
+    for (let c = id; c !== racineId; c = depuis.get(c) as string) n++
+    return n
+  }
+  const atteints = candidats.filter((id) => id !== racineId && depuis.has(id) && !isCleared(progress, id))
+  if (atteints.length === 0) return null
+  return atteints.sort((a, b) => distance(a) - distance(b) || byCursus(a, b))[0]
+}
+
+/** La chaine de la racine au but, prerequis direct par prerequis direct ; vide si le but ne depend pas de la racine. */
+export function cheminDepuis(progress: ProgressMap, racineId: string, butId: string): string[] {
+  if (racineId === butId) return [butId]
+  const depuis = monteeDepuis(progress, racineId)
+  if (!depuis.has(butId)) return []
+  const chemin = [butId]
+  for (let c = butId; c !== racineId; ) {
+    c = depuis.get(c) as string
+    chemin.unshift(c)
+  }
+  return chemin
+}
+
 export type EtatMarche = 'racine' | 'cours' | 'acquis' | 'faire'
 
 export const LIBELLE_MARCHE: Record<EtatMarche, string> = {
@@ -139,7 +202,7 @@ function pourquoiDeLaCible(cible: CibleRevision): string {
   if (cible.nature === 'controle' && cible.controle) {
     return `C'est une notion de ton contrôle du ${jourDuControle(cible.controle.date_controle)}.`
   }
-  if (cible.nature === 'objectif') return "C'est l'objectif de ton parcours."
+  if (cible.nature === 'objectif') return "C'est le but : ta racine y mène, marche par marche."
   return "C'est ta priorité du jour."
 }
 
@@ -150,9 +213,14 @@ function etatDe(progress: ProgressMap, id: string, estRacine: boolean): EtatMarc
   return 'faire'
 }
 
-/** Le chemin complet, pret a afficher : de la racine (index 0) a la cible. */
-export function marchesDeRevision(progress: ProgressMap, cible: CibleRevision): Marche[] {
-  const ids = cheminVers(progress, cible.skill.id)
+/**
+ * Le chemin complet, pret a afficher : de la racine (index 0) a la cible.
+ * Avec `racineId` (la priorite du jour), le chemin part d'elle ; sinon de la
+ * premiere lacune racine de la cible.
+ */
+export function marchesDeRevision(progress: ProgressMap, cible: CibleRevision, racineId?: string | null): Marche[] {
+  const depuisLaRacine = racineId ? cheminDepuis(progress, racineId, cible.skill.id) : []
+  const ids = depuisLaRacine.length > 0 ? depuisLaRacine : cheminVers(progress, cible.skill.id)
   const duControle = new Set(cible.controle?.competences ?? [])
   return ids.map((id, i) => {
     const skill = getSkill(id) as Skill

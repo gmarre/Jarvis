@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 
 import { getSkill } from '@/content'
 import { ancestorsOf, emptyProgress, findPrimaryRootGap, type ProgressMap } from './dag'
+import { skills } from '@/content'
 import {
+  butDeLaRacine,
+  cheminDepuis,
   cheminVers,
   cibleDeRevision,
   jourDuControle,
@@ -80,7 +83,7 @@ describe('marchesDeRevision', () => {
     expect(marches[0].estRacine).toBe(true)
     expect(marches[0].etat).toBe('racine')
     expect(marches[marches.length - 1].estCible).toBe(true)
-    expect(marches[marches.length - 1].pourquoi).toBe("C'est l'objectif de ton parcours.")
+    expect(marches[marches.length - 1].pourquoi).toBe("C'est le but : ta racine y mène, marche par marche.")
     for (let i = 0; i + 1 < marches.length; i++) {
       expect(marches[i].pourquoi).toContain(`Pour « ${marches[i + 1].nomCourt} », il faut d'abord celle-ci.`)
     }
@@ -118,5 +121,35 @@ describe('textes', () => {
     expect(resumeDuTravail({ mindmapId: 'MM-1', exercices: 6, defis: 1, ouverte: false })).toBe('la leçon')
     expect(resumeDuTravail({ mindmapId: null, exercices: 1, defis: 1, ouverte: true })).toBe('1 exercice, 1 carte défi')
     expect(resumeDuTravail({ mindmapId: null, exercices: 0, defis: 0, ouverte: true })).toBeNull()
+  })
+})
+
+describe('Mon chemin depuis la racine (retours du 25 novembre, H1 a H5, captures de Gauthier)', () => {
+  // L'eleve de 3e des captures : racine F025 (ax + b = cx + d), tout le reste du college acquis sauf la 3e.
+  const progress = acquises([...skills.filter((x) => ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e'].includes(x.school_level) && x.id !== 'F025' && x.id !== 'F066').map((x) => x.id)])
+  const de3e = skills.filter((x) => x.school_level === '3e').map((x) => x.id)
+
+  it('le but est une notion de 3e que la racine debloque, jamais x² = a qui n en depend pas', () => {
+    const but = butDeLaRacine(progress, 'F025', de3e)
+    expect(but).not.toBeNull()
+    expect(but).not.toBe('F068')
+    expect(ancestorsOf(but as string)).toContain('F025')
+  })
+
+  it('chaque marche est un prerequis direct de la suivante, de la racine au but', () => {
+    const but = butDeLaRacine(progress, 'F025', de3e) as string
+    const chemin = cheminDepuis(progress, 'F025', but)
+    expect(chemin[0]).toBe('F025')
+    expect(chemin[chemin.length - 1]).toBe(but)
+    for (let i = 1; i < chemin.length; i++) expect(getSkill(chemin[i])!.prerequisites).toContain(chemin[i - 1])
+  })
+
+  it('un but qui ne depend pas de la racine ne donne pas de chemin, et la vue en grand part bien de la racine', () => {
+    expect(cheminDepuis(progress, 'F025', 'F068')).toEqual([])
+    const but = butDeLaRacine(progress, 'F025', de3e) as string
+    const marches = marchesDeRevision(progress, objectif(but), 'F025')
+    expect(marches[0].skill.id).toBe('F025')
+    expect(marches[0].estRacine).toBe(true)
+    expect(marches.filter((m) => m.estCible)).toHaveLength(1)
   })
 })

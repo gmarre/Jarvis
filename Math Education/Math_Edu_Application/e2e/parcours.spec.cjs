@@ -38,8 +38,9 @@ test('eleve : connexion, exercice corrige, parcours et cartes', async ({ page })
   // a debloquer ouvre un exercice ; une reponse fausse est corrigee.
   await expect(page.getByRole('link', { name: 'Go', exact: true })).toBeVisible()
   await page.goto(`/exercice/${await competenceADebloquer(page)}`)
-  // La page d'exercice se charge a la demande : attendre son bouton.
-  await expect(page.getByRole('button', { name: 'Valider' })).toBeVisible()
+  // La page d'exercice se charge a la demande, et l'adresse tapee recharge le
+  // contenu de demonstration (plus lourd depuis la seconde, 26 novembre) : attendre son bouton.
+  await expect(page.getByRole('button', { name: 'Valider' })).toBeVisible({ timeout: 30_000 })
   const champ = page.getByPlaceholder(/Ta réponse/)
   if (await champ.count()) {
     await champ.fill('999999')

@@ -122,8 +122,10 @@ test('comprendre : le chemin s allume marche par marche, une marche s ouvre, Go'
   if (telephone) await expect(page.locator('nav[aria-label="Navigation principale"]:visible')).toHaveCount(0)
   await toutAllume(page)
   const n = await page.locator('[data-marche]').count()
-  // Sans controle, la cible est l'objectif du test de depart.
-  await expect(page.getByText(/ton objectif|ta priorité/).first()).toBeVisible()
+  // Sans controle, le chemin part de la racine (la premiere marche) jusqu'au
+  // but qu'elle debloque (retours du 25 novembre, H1 a H5).
+  await expect(page.getByText(/le but|ta priorité/).first()).toBeVisible()
+  if (n > 1) await expect(page.locator('[data-marche="0"]').getByText('ta racine').first()).toBeVisible()
   await capture(page, testInfo, '5-comprendre')
 
   // Rejouer eteint le chemin et le rallume.

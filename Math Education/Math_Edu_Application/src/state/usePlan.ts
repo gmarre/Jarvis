@@ -1,8 +1,9 @@
+import { butDeLaRacine } from '@/lib/cheminRevision'
 import { avanceeDuPlan, type AvanceeDuPlan } from '@/lib/syntheseSujet'
 import type { PlanRevision } from '@/types/domain'
 import { useMemo } from 'react'
 
-import { domains, getExercisesForSkill, getMindmap, getSkill, getSuperForSkill, requireSkill } from '@/content'
+import { domains, getExercisesForSkill, getMindmap, getSkill, getSuperForSkill, requireSkill, skills } from '@/content'
 import {
   buildPathToTarget,
   domainProgress,
@@ -106,6 +107,12 @@ export interface DailyPlan {
    * Il passe avant tout le reste (decision de Gauthier du 2 novembre 2026).
    */
   controle: PlanControle | null
+  /**
+   * Le but que la priorite du jour debloque (retours du 25 novembre 2026,
+   * H1 a H5) : « Mon chemin » et « Comprendre » montrent la meme chaine, de
+   * la priorite a lui. Null avant le test d'entree.
+   */
+  but: Skill | null
   /** Plan de revision accepte apres un sujet (0052, B4), et ou il en est ; null sans plan. */
   planRevision: (AvanceeDuPlan & { plan: PlanRevision }) | null
 }
@@ -227,6 +234,7 @@ export function useDailyPlan(): DailyPlan {
       cheminActif: null,
       devoirs: [],
       controle: null,
+      but: null,
       planRevision: null,
     }
 
@@ -284,6 +292,19 @@ export function useDailyPlan(): DailyPlan {
     const prioritePlan = plan?.priorite ?? null
     const priorityId = prioriteDevoir ?? prioritePlan ?? prioriteChemin ?? findPrimaryRootGap(progress, objectifId)
     const priority = priorityId ? requireSkill(priorityId) : null
+    // Le but du chemin : ce que la priorite debloque, dans l'ordre : le devoir
+    // ou le plan qui l'a choisie, les objectifs du chemin actif, une notion de
+    // sa classe ; a defaut, la priorite elle-meme (rien au-dessus a montrer).
+    const butId = !priorityId
+      ? null
+      : prioriteDevoir && priorityId === prioriteDevoir
+        ? devoirs[0].skill_id
+        : (butDeLaRacine(progress, priorityId, [
+            ...(plan ? plan.plan.etapes : []),
+            ...(cheminActif ? cheminActif.objectifs : []),
+          ]) ??
+          (classe ? butDeLaRacine(progress, priorityId, skills.filter((s) => s.school_level === classe).map((s) => s.id)) : null) ??
+          priorityId)
     const allRootGaps = findRootGaps(progress, objectifId)
     const priorityExercises = priorityId ? getExercisesForSkill(priorityId) : []
     const priorityDurationS = priorityExercises.reduce(
@@ -369,6 +390,7 @@ export function useDailyPlan(): DailyPlan {
       cheminActif,
       devoirs,
       controle,
+      but: butId ? (getSkill(butId) ?? null) : null,
       planRevision: plan,
     }
   }, [session])

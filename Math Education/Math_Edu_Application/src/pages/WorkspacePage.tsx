@@ -1,3 +1,4 @@
+import { marchesDeRevision } from '@/lib/cheminRevision'
 import { AppShell, PageBody } from '@/components/layout/AppShell'
 import { Badge } from '@/components/ui/Badge'
 import { IconMindmap } from '@/components/ui/icons'
@@ -152,16 +153,15 @@ function nomDuControle(chapitre: string | undefined): string {
   return (m && getDomain(m.domain)?.name) ?? 'maths'
 }
 
-const minuscule = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
-
 /** Le chemin en quelques marches : celui du controle s'il y en a un, sinon celui de la priorite. */
 function CheminDuJour({ plan }: { plan: DailyPlan }) {
+  const { session } = useAuthenticatedSession()
   const c = plan.controle
   if (c) {
     const chapitre = getMindmap(c.controle.chapitres[0])
     const nom = (chapitre && getDomain(chapitre.domain)?.name) ?? 'Mon contrôle'
+    // Ce qu'il reste a preparer d'abord, le controle en dernier (retours du 25 novembre, H1).
     const marches: MarcheCompacte[] = [
-      { nom: `Ton contrôle : ${nom}`, etat: 'cible', pourquoi: `Le ${jourDuControle(c.controle.date_controle)}.` },
       ...c.competences
         .filter((x) => x.etat !== 'prete')
         .slice(0, 4)
@@ -172,22 +172,31 @@ function CheminDuJour({ plan }: { plan: DailyPlan }) {
             pourquoi: x.etat === 'a_revoir' ? 'Acquise : une révision suffit.' : 'Demandée par ton contrôle.',
           }),
         ),
+      { nom: `Ton contrôle : ${nom}`, etat: 'cible', pourquoi: `Le ${jourDuControle(c.controle.date_controle)}.` },
     ]
     return <CheminCompact titre="Le chemin de mon contrôle" marches={marches} />
   }
-  const i = plan.priority ? plan.path.findIndex((s) => s.skill.id === plan.priority?.id) : -1
-  if (i < 0) return null
-  const etapes = plan.path.slice(i, i + 5)
-  const marches = etapes
-    .map((s, k): MarcheCompacte => {
-      const suivante = etapes[k + 1]?.skill
-      return {
-        nom: s.skill.label,
-        etat: s.isTarget ? 'cible' : k === 0 ? 'racine' : s.status === 'mastered' ? 'acquis' : 'faire',
-        pourquoi: suivante ? `Pour ${minuscule(suivante.label)}, il faut d’abord celle-ci.` : 'Ce que demande ta classe.',
-      }
-    })
-    .reverse()
+  // Une vraie chaine de prerequis, de la priorite (la racine, en haut) au but
+  // qu'elle debloque, la meme que « Voir le chemin en grand » (retours du
+  // 25 novembre 2026, H1 a H5). Avant, cinq notions voisines dans la liste du
+  // domaine, qui ne se debloquaient pas l'une l'autre.
+  if (!plan.priority || !plan.but) return null
+  const toutes = marchesDeRevision(
+    session.progress,
+    { nature: 'objectif', skill: plan.but, controle: null },
+    plan.priority.id,
+  ).map(
+    (m): MarcheCompacte => ({
+      nom: m.skill.label,
+      etat: m.estCible ? 'cible' : m.estRacine ? 'racine' : m.etat === 'acquis' ? 'acquis' : m.etat === 'cours' ? 'cours' : 'faire',
+      pourquoi: m.estRacine ? `Commence ici. ${m.pourquoi}` : m.estCible ? 'Le but : une notion de ta classe.' : m.pourquoi,
+    }),
+  )
+  // Cinq marches au plus : la racine, les deux suivantes, l'avant-derniere et le but.
+  const marches =
+    toutes.length <= 5
+      ? toutes
+      : [...toutes.slice(0, 3), { nom: `… ${toutes.length - 4} marche${toutes.length - 4 > 1 ? 's' : ''} de plus`, etat: 'faire' as const, pourquoi: 'Le détail est dans « Voir le chemin en grand ».' }, toutes[toutes.length - 1]]
   return <CheminCompact titre="Mon chemin" marches={marches} />
 }
 

@@ -334,12 +334,12 @@ export interface MarcheCompacte {
 const STYLE_MARCHE: Record<MarcheCompacte['etat'], { point: string; pastille: string; texte: string }> = {
   racine: { point: 'border-2 border-flamme bg-flamme', pastille: 'bg-flamme-50 text-ink', texte: 'ta racine' },
   cours: { point: 'border-2 border-progress bg-progress', pastille: 'bg-progress-50 text-progress-700', texte: 'en cours' },
-  faire: { point: 'border-[3px] border-locked bg-surface', pastille: 'bg-muted text-ink-soft', texte: 'à faire' },
+  faire: { point: 'border-[3px] border-locked bg-surface', pastille: 'bg-muted text-ink-soft', texte: 'étape' },
   acquis: { point: 'border-2 border-mastered bg-mastered', pastille: 'bg-mastered-50 text-mastered-700', texte: 'acquis' },
   cible: { point: 'border-2 border-accent bg-accent', pastille: 'bg-accent text-on-accent', texte: 'le but' },
 }
 
-/** De la cible (en haut) a la racine (en bas), en quelques marches. */
+/** De la racine (en haut) au but (en bas), en quelques marches : chacune debloque la suivante (H1, H2). */
 export function CheminCompact({ titre, marches }: { titre: string; marches: MarcheCompacte[] }) {
   return (
     <section aria-label={titre} className={cn(CARTE, 'flex flex-col gap-3 px-5 py-4')}>

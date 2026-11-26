@@ -27,7 +27,9 @@ import { IconCheck, IconClose } from '@/components/ui/icons'
 const ROND: Record<EtatPoint, string> = {
   acquis: 'border-2 border-mastered bg-mastered',
   cours: 'border-2 border-progress bg-progress',
-  debloquer: 'border-[3px] border-racine bg-racine-50',
+  // Retours du 25 novembre 2026 (G1) : ce qui bloque, d'une classe passee, doit
+  // sauter aux yeux. Rond plein de la couleur racine et un halo, plus un anneau pale.
+  debloquer: 'border-[3px] border-racine bg-racine ring-4 ring-racine/30',
   faire: 'border-2 border-locked bg-surface',
 }
 
@@ -44,7 +46,8 @@ const PASTILLE: Record<EtatPoint, string> = {
 const CHIFFRE: Record<EtatPoint, string> = {
   acquis: 'text-surface',
   cours: 'text-surface',
-  debloquer: 'text-ink',
+  // Blanc sur l'orange fonce (ambiances claires), encre sombre sur l'orange clair (sombre) : surface fait les deux.
+  debloquer: 'text-surface',
   faire: 'text-ink-muted',
 }
 
@@ -167,7 +170,8 @@ export function DessinDomaine({ graphe, grille, taillePoint, choix, surbrillance
             onClick={() => onChoisir(id)}
             className={cn(
               'absolute flex flex-col items-center gap-[3px] rounded-xl transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent',
-              allume ? 'opacity-100' : 'opacity-30',
+              // Un point a debloquer reste lisible quand un autre est choisi (G1).
+              allume ? 'opacity-100' : p.etat === 'debloquer' ? 'opacity-70' : 'opacity-30',
             )}
             style={{ left: p.x - grille.cellule / 2, top: p.y - 22, width: grille.cellule, height: hauteurBouton }}
           >

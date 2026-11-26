@@ -67,7 +67,7 @@ const PASTILLE_MARCHE: Record<EtatMarche, string> = {
 /** La pastille de la cible : ce qu'elle est pour l'eleve. */
 function libelleCible(cible: CibleRevision): string {
   if (cible.nature === 'controle' && cible.controle) return `ton contrôle, ${jourDuControle(cible.controle.date_controle)}`
-  if (cible.nature === 'objectif') return 'ton objectif'
+  if (cible.nature === 'objectif') return 'le but'
   return 'ta priorité'
 }
 
@@ -78,7 +78,7 @@ function introduction(cible: CibleRevision, marches: Marche[]): string {
       : 'Rien ne te bloque en dessous : tu peux y aller directement.'
   }
   const but = cible.nature === 'controle' ? 'réussir ton contrôle' : cible.nature === 'objectif' ? 'atteindre ton objectif' : 'avancer'
-  return `Pour ${but}, on part de ta racine (en bas) et on monte marche par marche.`
+  return `Pour ${but}, on part de ta racine (en haut) et on avance marche par marche : chacune débloque la suivante.`
 }
 
 /** Les actions reelles d'une marche : seulement ce qui existe et s'ouvre. */
@@ -156,12 +156,17 @@ export default function ComprendrePage() {
     () =>
       cibleDeRevision(session.progress, {
         controle: plan.controle?.controle ?? null,
-        objectif: plan.objectif,
+        // Le meme but que la carte « Mon chemin » (retours du 25 novembre, H3) :
+        // celui que la priorite debloque, plus un objectif sans lien avec elle.
+        objectif: plan.but ?? plan.objectif,
         priorite: plan.priority,
       }),
-    [session.progress, plan.controle, plan.objectif, plan.priority],
+    [session.progress, plan.controle, plan.but, plan.objectif, plan.priority],
   )
-  const marches = useMemo(() => (cible ? marchesDeRevision(session.progress, cible) : []), [cible, session.progress])
+  const marches = useMemo(
+    () => (cible ? marchesDeRevision(session.progress, cible, cible.nature === 'controle' ? null : plan.priority?.id) : []),
+    [cible, session.progress, plan.priority],
+  )
   const { allume, rejouer } = useAllumage(marches.length)
   const [ouverte, setOuverte] = useState<number | null>(null)
   const go = plan.pas.adresse
@@ -190,8 +195,8 @@ export default function ComprendrePage() {
   }
 
   if (!large) {
-    // La cible en haut, la racine en bas : on lit de bas en haut, comme le graphe.
-    const deHautEnBas = [...marches].map((m, i) => ({ m, i })).reverse()
+    // La racine en haut, puis les marches, puis le but (retours du 25 novembre, H1).
+    const deHautEnBas = [...marches].map((m, i) => ({ m, i }))
     return (
       <AppShell pleinEcranMobile>
         <div className="flex min-h-screen flex-col">
@@ -227,9 +232,9 @@ export default function ComprendrePage() {
                     )}
                   >
                     <div aria-hidden className="flex w-[30px] shrink-0 flex-col items-center">
-                      <span className={cn('h-2 w-[3px]', m.estCible ? 'bg-transparent' : suivanteLit ? 'bg-racine' : 'bg-line')} />
+                      <span className={cn('h-2 w-[3px]', i === 0 ? 'bg-transparent' : lit ? 'bg-racine' : 'bg-line')} />
                       <span className={cn('h-[30px] w-[30px] shrink-0 rounded-full', ROND_MARCHE[m.estCible ? 'cible' : m.etat])} />
-                      <span className={cn('min-h-[10px] w-[3px] flex-1', i === 0 ? 'bg-transparent' : lit ? 'bg-racine' : 'bg-line')} />
+                      <span className={cn('min-h-[10px] w-[3px] flex-1', m.estCible ? 'bg-transparent' : suivanteLit ? 'bg-racine' : 'bg-line')} />
                     </div>
                     <div
                       className={cn(
@@ -301,7 +306,7 @@ export default function ComprendrePage() {
               ? cible.nature === 'controle'
                 ? 'Ton contrôle'
                 : cible.nature === 'objectif'
-                  ? 'Ton objectif'
+                  ? 'Le but'
                   : 'Ta priorité'
               : `Marche ${i + 1}${m.estRacine ? ' · ta racine' : ''}`
             return (
