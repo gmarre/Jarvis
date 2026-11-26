@@ -4,7 +4,7 @@
 >
 > Règles : une case cochée = livré **et** vérifié (tests, ou essai de Gauthier noté dans `TESTS_MANUELS.md`). On coche `[x]` en ajoutant la date et le commit en fin de ligne. Une case commencée reste vide, avec « en cours » en fin de ligne. Le texte d'origine est recopié mot pour mot au §16.
 
-**Avancement : 53 / 70** (à recompter à chaque case cochée)
+**Avancement : 54 / 70** (à recompter à chaque case cochée)
 
 ## 0. Ordre de passage (chef de projet, 25/11/2026)
 
@@ -18,7 +18,7 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 | R14 messages et notifications | E1 à E4 | 0053 | E1 à E3 faits le 26/11 ; reste E4, notifications poussées (Firebase) |
 | R15 Mon chemin et graphe | H1 à H5, G1 | non | **fait** le 26/11, essai n° 70 ; G2 fait en R12 |
 | R16 synthèse des devoirs blancs | B1 à B5, P4, D6 | 0052 | **fait** le 26/11 (`22e7e4c`), 0052 en base, essai n° 68 |
-| R17 paramètres | R1 à R3 | non | R1, R2 faits le 26/11 ; R3 en cours |
+| R17 paramètres | R1 à R3 | non | R1 à R3 faits le 26/11 |
 | R18 professeur | P1, P2, P5 | non | **fait** le 26/11 (P2 avec R13) |
 | **Visuels** (contenu, en parallèle) | V1 à V5 | non | |
 | **Lycée** (contenu, en parallèle) | L1 à L9 | non | L2 fait ; **pilote de seconde publié le 26/11** (34 compétences, 204 exercices, 7 cartes, 163 défis, 34 super exercices) ; bilan du pilote ensuite |
@@ -113,7 +113,7 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 
 - [x] **R1** Refonte : chaque modification dans une fenêtre (pop-up ou feuille du bas), plus dans la colonne étroite des paramètres. (fait le 26/11, R17, essai n° 69)
 - [x] **R2** Rien ne dépasse de la case (email ou nom longs), sur téléphone comme sur ordinateur. (fait le 26/11, R17, essai n° 69)
-- [ ] **R3** Présentation plus visuelle et plus large, inspirée des bons réglages existants. (en cours : fenêtres faites, reste une présentation plus visuelle de la liste)
+- [x] **R3** Présentation plus visuelle et plus large, inspirée des bons réglages existants. (26/11/26, R17 : fenêtres, puis liste en trois groupes titrés « Moi », « Mes proches », « Mon compte et mes données », une pastille d'icône colorée par ligne, comme les réglages d'un téléphone ; essai n° 77)
 
 ## 13. Espace professeur
 

@@ -223,3 +223,57 @@ export const IconMessage = (props: IconProps) => (
     <path d="M8.5 9.5h7M8.5 12.5h4.5" />
   </Icon>
 )
+
+// --- Reglages (retours du 25 novembre 2026, R3) : une pastille par ligne ---------
+
+/** Visible des professeurs : un oeil. */
+export const IconEye = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" />
+    <circle cx="12" cy="12" r="2.8" />
+  </Icon>
+)
+
+/** Partage : trois points relies. */
+export const IconShare = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="6.5" cy="12" r="2.3" />
+    <circle cx="17.5" cy="6.5" r="2.3" />
+    <circle cx="17.5" cy="17.5" r="2.3" />
+    <path d="M8.6 10.9l6.8-3.3M8.6 13.1l6.8 3.3" />
+  </Icon>
+)
+
+/** Mon parent : un grand et un petit. */
+export const IconFamily = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="9" cy="7" r="3" />
+    <path d="M3.5 19.5c0-3.3 2.4-5.8 5.5-5.8s5.5 2.5 5.5 5.8" />
+    <circle cx="17.5" cy="10.5" r="2.2" />
+    <path d="M15.6 19.5c.2-2.4 1.1-4 3-4.3 1.2.3 2 1.6 2 4.3" />
+  </Icon>
+)
+
+/** Connexion : une cle. */
+export const IconKey = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="8" cy="14" r="4" />
+    <path d="M11 11l8.5-8.5M16 6l2.5 2.5M14 8l2 2" />
+  </Icon>
+)
+
+/** Abonnement : une carte. */
+export const IconCard = (props: IconProps) => (
+  <Icon {...props}>
+    <rect x="3" y="5.5" width="18" height="13" rx="2" />
+    <path d="M3 10h18M7 15h3.5" />
+  </Icon>
+)
+
+/** Mes donnees : une fleche qui descend dans un bac. */
+export const IconDownload = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M12 4v10M7.5 9.5L12 14l4.5-4.5" />
+    <path d="M4.5 15.5v2.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5" />
+  </Icon>
+)

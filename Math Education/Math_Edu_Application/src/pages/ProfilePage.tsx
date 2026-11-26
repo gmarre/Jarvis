@@ -23,7 +23,20 @@ import { Button, ButtonLink } from '@/components/ui/Button'
 import { Card, CardTitle } from '@/components/ui/Card'
 import { Field, Select, TextInput, Toggle } from '@/components/ui/Field'
 import { Avatar, Level, Notice } from '@/components/ui/Misc'
-import { IconCheck } from '@/components/ui/icons'
+import {
+  IconCalendar,
+  IconCard,
+  IconCheck,
+  IconDownload,
+  IconEye,
+  IconFamily,
+  IconKey,
+  IconMessage,
+  IconPalette,
+  IconPath,
+  IconShare,
+  IconUser,
+} from '@/components/ui/icons'
 import { VisibiliteProfs } from '@/components/relation/MiseEnRelation'
 import { useAuthenticatedSession } from '@/state/session'
 import { useEcranLarge } from '@/state/useEcran'
@@ -162,8 +175,49 @@ export default function ProfilePage() {
  * Une ligne de la maquette : titre, detail, et une action. L'action ouvre la
  * carte du reglage juste dessous (`panneau`), ou mene a un autre ecran (`lien`).
  */
+// Retours du 25 novembre 2026 (R3) : une liste plus visuelle, comme les
+// reglages d'un telephone. Chaque ligne a sa pastille d'icone coloree, et les
+// lignes vont par groupes titres (moi, mes proches, mon compte).
+type Ton = 'accent' | 'mastered' | 'progress' | 'racine' | 'lien' | 'locked'
+
+const PASTILLE: Record<Ton, string> = {
+  accent: 'bg-accent-50 text-accent-700',
+  mastered: 'bg-mastered-50 text-mastered-700',
+  progress: 'bg-progress-50 text-progress-700',
+  racine: 'bg-racine-50 text-racine',
+  lien: 'bg-lien-50 text-lien',
+  locked: 'bg-locked-50 text-ink-soft',
+}
+
+function Pastille({ ton, children }: { ton: Ton; children: ReactNode }) {
+  return (
+    <span aria-hidden className={cn('grid h-10 w-10 shrink-0 place-items-center rounded-[12px]', PASTILLE[ton])}>
+      {children}
+    </span>
+  )
+}
+
+/** Un groupe de lignes sous un titre ; sur telephone, une seule carte. */
+function Groupe({ titre, compact, children }: { titre: string; compact: boolean; children: ReactNode }) {
+  return (
+    <div role="group" aria-label={titre} className="flex flex-col gap-1.5">
+      <span className="px-1 text-[14px] font-bold text-ink-subtle">{titre}</span>
+      <div
+        className={cn(
+          'flex flex-col divide-y divide-divider',
+          !compact && 'overflow-hidden rounded-card border border-line bg-surface',
+        )}
+      >
+        {children}
+      </div>
+    </div>
+  )
+}
+
 function Ligne({
   titre,
+  icone,
+  ton,
   detail,
   action,
   ouvert,
@@ -173,6 +227,8 @@ function Ligne({
   children,
 }: {
   titre: string
+  icone: ReactNode
+  ton: Ton
   detail?: ReactNode
   action?: string
   ouvert?: boolean
@@ -184,14 +240,9 @@ function Ligne({
   const bouton =
     'min-h-[44px] shrink-0 rounded-[10px] border border-accent-200 bg-surface px-3 text-[14px] font-semibold text-accent-700 hover:bg-accent-50'
   return (
-    <section
-      aria-label={titre}
-      className={cn(
-        'flex flex-col gap-2.5',
-        compact ? 'border-t border-divider pt-2.5' : 'rounded-card border border-line bg-surface px-3 py-2.5',
-      )}
-    >
-      <div className="flex items-center gap-2.5">
+    <section aria-label={titre} className={cn('flex flex-col gap-2.5', compact ? 'py-2.5' : 'px-3 py-3')}>
+      <div className="flex items-center gap-3">
+        <Pastille ton={ton}>{icone}</Pastille>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="text-[14px] font-semibold text-ink">{titre}</span>
           {/* Un email long passe a la ligne au lieu de depasser (R2). */}
@@ -210,7 +261,7 @@ function Ligne({
       </div>
       {/* Retours du 25 novembre 2026 (R1) : un reglage a modifier s'ouvre en
           fenetre ; un reglage sans bouton (interrupteur) reste sur la ligne. */}
-      {!onBasculer && !lien && children}
+      {!onBasculer && !lien && <div className={compact ? '' : 'pl-[52px]'}>{children}</div>}
       {onBasculer && ouvert && (
         <Fenetre titre={titre} onFermer={onBasculer} large={titre === 'Mon compte'}>
           {children}
@@ -264,7 +315,7 @@ function MesReglages({ compact = false }: { compact?: boolean }) {
   const commun = { compact }
 
   return (
-    <div className={cn('flex flex-col', compact ? 'gap-2.5' : 'gap-2')}>
+    <div className="flex flex-col gap-4">
       {/* Une demande en attente du parent se voit sans rien ouvrir. */}
       {enAttente.map((demande) => (
         <Notice key={demande.id} tone="progress" icon="!">
@@ -279,133 +330,153 @@ function MesReglages({ compact = false }: { compact?: boolean }) {
         </Notice>
       ))}
 
-      <Ligne
-        {...commun}
-        titre="Mon compte"
-        detail={
-          <>
-            {profile.prenom} {profile.nom}
-            {isStudent && profile.niveau_scolaire && (
-              <>
-                {' '}· <Level value={profile.niveau_scolaire} />
-                {parcoursEnClair(parcoursPourLaClasse(profile.niveau_scolaire, profile)) &&
-                  `, ${parcoursEnClair(parcoursPourLaClasse(profile.niveau_scolaire, profile))}`}
-              </>
-            )}
-          </>
-        }
-        action="Modifier"
-        ouvert={ouvert === 'compte'}
-        onBasculer={basculer('compte')}
-      >
-        <MonCompte onDemandeEnvoyee={relireEnAttente} />
-      </Ligne>
-
-      {isStudent && (
+      <Groupe titre="Moi" compact={compact}>
         <Ligne
           {...commun}
-          titre="Mon rythme et mes rappels"
-          detail={texteDuRythme(profile.rythme_jours, profile.jours_travail)}
-          action="Changer"
-          ouvert={ouvert === 'rythme'}
-          onBasculer={basculer('rythme')}
-        >
-          <RythmeCard />
-        </Ligne>
-      )}
-
-      {isStudent && !primaire && (
-        <Ligne {...commun} titre="Mes profs" detail="Ceux qui te suivent, et vos messages" action="Voir" lien="/mes-profs" />
-      )}
-
-      {(isStudent || session.profile.role === 'prof') && (
-        <Ligne {...commun} titre="Mentorat" detail="Un mentor pendant un trimestre, le parent dans la boucle" action="Voir" lien="/mentorat" />
-      )}
-
-      {isStudent && (
-        <Ligne
-          {...commun}
-          titre="Mon parent"
-          detail={texteDuParent(profile)}
-          action="Voir"
-          ouvert={ouvert === 'parent'}
-          onBasculer={basculer('parent')}
-        >
-          <MonParent onCorriger={() => setOuvert('compte')} />
-        </Ligne>
-      )}
-
-      {isStudent && !primaire && (
-        <Ligne {...commun} titre="Visible des professeurs">
-          <VisibiliteProfs onDemandeEnvoyee={relireEnAttente} />
-        </Ligne>
-      )}
-
-      <Ligne {...commun} titre="Partage avec mon professeur">
-        <Toggle
-          label="Partager ma progression avec mon professeur"
-          checked={profile.partage_progression_prof}
-          onChange={(value) => updateProfile({ partage_progression_prof: value })}
-        />
-        {/* « Résumé hebdo au parent » reviendra avec son envoi (sprint 4) :
-            un reglage qui n'envoie rien est un texte mensonger (regle 2). */}
-      </Ligne>
-
-      {isTeacher && (
-        <Ligne
-          {...commun}
-          titre="Ma fiche de professeur"
-          detail="Ce que voient les élèves et les parents"
+          titre="Mon compte"
+          icone={<IconUser />}
+          ton="accent"
+          detail={
+            <>
+              {profile.prenom} {profile.nom}
+              {isStudent && profile.niveau_scolaire && (
+                <>
+                  {' '}· <Level value={profile.niveau_scolaire} />
+                  {parcoursEnClair(parcoursPourLaClasse(profile.niveau_scolaire, profile)) &&
+                    `, ${parcoursEnClair(parcoursPourLaClasse(profile.niveau_scolaire, profile))}`}
+                </>
+              )}
+            </>
+          }
           action="Modifier"
-          ouvert={ouvert === 'fiche'}
-          onBasculer={basculer('fiche')}
+          ouvert={ouvert === 'compte'}
+          onBasculer={basculer('compte')}
         >
-          <ProfilPublicCard />
+          <MonCompte onDemandeEnvoyee={relireEnAttente} />
         </Ligne>
-      )}
 
-      <Ligne
-        {...commun}
-        titre="Connexion"
-        detail={profile.email}
-        action="Changer"
-        ouvert={ouvert === 'connexion'}
-        onBasculer={basculer('connexion')}
-      >
-        <ConnexionCard onDemandeEnvoyee={relireEnAttente} />
-      </Ligne>
+        {isStudent && (
+          <Ligne
+            {...commun}
+            titre="Mon rythme et mes rappels"
+            icone={<IconCalendar />}
+            ton="mastered"
+            detail={texteDuRythme(profile.rythme_jours, profile.jours_travail)}
+            action="Changer"
+            ouvert={ouvert === 'rythme'}
+            onBasculer={basculer('rythme')}
+          >
+            <RythmeCard />
+          </Ligne>
+        )}
 
-      {isStudent && !primaire && (
+        <Ambiances compact={compact} />
+      </Groupe>
+
+      <Groupe titre={isTeacher ? 'Mes élèves' : 'Mes proches'} compact={compact}>
+        {isTeacher && (
+          <Ligne
+            {...commun}
+            titre="Ma fiche de professeur"
+            icone={<IconUser />}
+            ton="accent"
+            detail="Ce que voient les élèves et les parents"
+            action="Modifier"
+            ouvert={ouvert === 'fiche'}
+            onBasculer={basculer('fiche')}
+          >
+            <ProfilPublicCard />
+          </Ligne>
+        )}
+
+        {isStudent && !primaire && (
+          <Ligne {...commun} titre="Mes profs" icone={<IconMessage />} ton="lien" detail="Ceux qui te suivent, et vos messages" action="Voir" lien="/mes-profs" />
+        )}
+
+        {(isStudent || session.profile.role === 'prof') && (
+          <Ligne {...commun} titre="Mentorat" icone={<IconPath />} ton="racine" detail="Un mentor pendant un trimestre, le parent dans la boucle" action="Voir" lien="/mentorat" />
+        )}
+
+        {isStudent && (
+          <Ligne
+            {...commun}
+            titre="Mon parent"
+            icone={<IconFamily />}
+            ton="progress"
+            detail={texteDuParent(profile)}
+            action="Voir"
+            ouvert={ouvert === 'parent'}
+            onBasculer={basculer('parent')}
+          >
+            <MonParent onCorriger={() => setOuvert('compte')} />
+          </Ligne>
+        )}
+
+        {isStudent && !primaire && (
+          <Ligne {...commun} titre="Visible des professeurs" icone={<IconEye />} ton="lien">
+            <VisibiliteProfs onDemandeEnvoyee={relireEnAttente} />
+          </Ligne>
+        )}
+
+        <Ligne {...commun} titre="Partage avec mon professeur" icone={<IconShare />} ton="mastered">
+          <Toggle
+            label="Partager ma progression avec mon professeur"
+            checked={profile.partage_progression_prof}
+            onChange={(value) => updateProfile({ partage_progression_prof: value })}
+          />
+          {/* « Résumé hebdo au parent » reviendra avec son envoi (sprint 4) :
+              un reglage qui n'envoie rien est un texte mensonger (regle 2). */}
+        </Ligne>
+      </Groupe>
+
+      <Groupe titre="Mon compte et mes données" compact={compact}>
         <Ligne
           {...commun}
-          titre="Abonnement"
-          detail="Pour ton parent. Rien n’est payé pendant la bêta"
-          action="Voir"
-          ouvert={ouvert === 'abonnement'}
-          onBasculer={basculer('abonnement')}
+          titre="Connexion"
+          icone={<IconKey />}
+          ton="locked"
+          detail={profile.email}
+          action="Changer"
+          ouvert={ouvert === 'connexion'}
+          onBasculer={basculer('connexion')}
         >
-          <SubscriptionCard abonnement={profile.abonnement} />
+          <ConnexionCard onDemandeEnvoyee={relireEnAttente} />
         </Ligne>
-      )}
 
-      <Ligne
-        {...commun}
-        titre="Mes données"
-        detail="Les télécharger ou supprimer ton compte"
-        action="Gérer"
-        ouvert={ouvert === 'donnees'}
-        onBasculer={basculer('donnees')}
-      >
-        <div>
-          <p className="text-[14px] leading-relaxed text-ink-subtle">
-            Données hébergées dans l'Union européenne. Seules les informations nécessaires au suivi pédagogique
-            sont conservées.
-          </p>
-          <DataRights />
-        </div>
-      </Ligne>
+        {isStudent && !primaire && (
+          <Ligne
+            {...commun}
+            titre="Abonnement"
+            icone={<IconCard />}
+            ton="progress"
+            detail="Pour ton parent. Rien n’est payé pendant la bêta"
+            action="Voir"
+            ouvert={ouvert === 'abonnement'}
+            onBasculer={basculer('abonnement')}
+          >
+            <SubscriptionCard abonnement={profile.abonnement} />
+          </Ligne>
+        )}
 
-      <Ambiances compact={compact} />
+        <Ligne
+          {...commun}
+          titre="Mes données"
+          icone={<IconDownload />}
+          ton="locked"
+          detail="Les télécharger ou supprimer ton compte"
+          action="Gérer"
+          ouvert={ouvert === 'donnees'}
+          onBasculer={basculer('donnees')}
+        >
+          <div>
+            <p className="text-[14px] leading-relaxed text-ink-subtle">
+              Données hébergées dans l'Union européenne. Seules les informations nécessaires au suivi pédagogique
+              sont conservées.
+            </p>
+            <DataRights />
+          </div>
+        </Ligne>
+      </Groupe>
 
       <p className="mt-1 text-[14px] text-ink-subtle">Connecté en tant que {profile.email}.</p>
       <Button
@@ -431,12 +502,14 @@ function Ambiances({ compact }: { compact: boolean }) {
   const { session, updateProfile } = useAuthenticatedSession()
   const theme = themeDe(session.profile)
   return (
-    <section
-      aria-label="Ambiance"
-      className={cn('flex flex-col gap-2', compact ? 'border-t border-divider pt-2.5' : 'rounded-card border border-line bg-surface px-3 py-2.5')}
-    >
-      <span className="text-[14px] font-semibold text-ink">Ambiance</span>
-      <ul className={cn('grid gap-1.5', compact ? 'grid-cols-5' : 'grid-cols-5')}>
+    <section aria-label="Ambiance" className={cn('flex flex-col gap-2.5', compact ? 'py-2.5' : 'px-3 py-3')}>
+      <div className="flex items-center gap-3">
+        <Pastille ton="racine">
+          <IconPalette />
+        </Pastille>
+        <span className="text-[14px] font-semibold text-ink">Ambiance</span>
+      </div>
+      <ul className="grid grid-cols-5 gap-1.5">
         {THEMES.map((t) => {
           const actif = t.id === theme
           const court = t.id === 'clair' ? 'Clair' : t.id === 'vif' ? 'Vif' : t.nom
