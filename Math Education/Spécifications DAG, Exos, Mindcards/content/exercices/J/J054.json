@@ -1,0 +1,153 @@
+[
+  {
+    "id": "EX-J054-D-01",
+    "skill_id": "J054",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Voici la courbe de la fonction inverse, $x \\mapsto \\frac{1}{x}$.\n\nPour quels réels $x$ a-t-on $\\frac{1}{x} < 0$ ? Donne la réponse sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+    "image": "figures/EX-J054-D-01",
+    "answer": {
+      "value": "]-∞ ; 0[",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "$\\frac{1}{x} < 0$ quand le point de la courbe est au-dessous de l'axe des abscisses.",
+      "C'est la branche de gauche : elle correspond aux réels $x$ strictement négatifs.",
+      "0 est exclu : la fonction inverse n'est pas définie en 0, c'est une valeur interdite. $S = ]-\\infty ; 0[$."
+    ],
+    "hint": "Repère la partie de la courbe située sous l'axe des abscisses.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Signe d’une fonction affine et des fonctions de référence. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-J054-D-02",
+    "skill_id": "J054",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Voici le tableau de variations de la fonction inverse.\n\nVrai ou faux : la fonction inverse est décroissante sur $\\mathbb{R}$.",
+    "image": "figures/EX-J054-D-02",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "La double barre sous 0 dit que la fonction inverse n'est pas définie en 0 : elle ne peut pas être décroissante sur $\\mathbb{R}$, qui contient 0.",
+      "Elle est décroissante sur $]-\\infty ; 0[$, et décroissante sur $]0 ; +\\infty[$, chacun à part.",
+      "Elle n'est même pas décroissante sur leur réunion : $-3 < 5$, et pourtant $\\frac{1}{-3}$ est négatif, plus petit que $\\frac{1}{5}$, positif."
+    ],
+    "hint": "Que signifie la double barre sous 0 ?",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Capacités attendues : « Relier représentation graphique et tableau de variations. »"
+  },
+  {
+    "id": "EX-J054-E-01",
+    "skill_id": "J054",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "Résous l'équation $\\frac{1}{x} = 0{,}8$.",
+    "image": null,
+    "answer": {
+      "value": 1.25,
+      "accepted": [
+        "5/4"
+      ]
+    },
+    "solution_steps": [
+      "$\\frac{1}{x} = 0{,}8$ veut dire que $x$ est l'inverse de 0,8.",
+      "$0{,}8 = \\frac{4}{5}$, dont l'inverse est $\\frac{5}{4} = 1{,}25$.",
+      "Contrôle : $0{,}8 \\times 1{,}25 = 1$. Une seule solution : la courbe de la fonction inverse ne coupe la droite $y = 0{,}8$ qu'une fois."
+    ],
+    "hint": "Cherche le nombre dont l'inverse vaut 0,8.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »"
+  },
+  {
+    "id": "EX-J054-E-02",
+    "skill_id": "J054",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Voici la courbe de la fonction inverse et la droite d'équation $y = -1$.\n\nRésous graphiquement $\\frac{1}{x} > -1$. Donne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+    "image": "figures/EX-J054-E-02",
+    "answer": {
+      "value": "]-∞ ; -1[ ∪ ]0 ; +∞[",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "La courbe coupe la droite $y = -1$ en un seul point, d'abscisse $-1$.",
+      "Branche de gauche : la courbe est au-dessus de la droite pour $x < -1$. Branche de droite : $\\frac{1}{x} > 0 > -1$, toute la branche est au-dessus.",
+      "$-1$ est exclu (inégalité stricte), 0 aussi (valeur interdite) : $S = ]-\\infty ; -1[ \\cup ]0 ; +\\infty[$."
+    ],
+    "hint": "Regarde les deux branches de la courbe, l'une après l'autre.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-J054-M-01",
+    "skill_id": "J054",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "On veut démontrer : la fonction inverse est décroissante sur $]0 ; +\\infty[$.\n\nRemets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "Donc $\\frac{1}{u} > \\frac{1}{v}$ : la fonction inverse est décroissante sur $]0 ; +\\infty[$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Soit $u$ et $v$ deux réels tels que $0 < u < v$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Or $v - u > 0$ et $uv > 0$ : ce quotient est strictement positif.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$\\frac{1}{u} - \\frac{1}{v} = \\frac{v - u}{uv}$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "b,d,c,a"
+    },
+    "solution_steps": [
+      "On part de deux réels rangés de $]0 ; +\\infty[$ (étape b).",
+      "On calcule la différence de leurs inverses, au même dénominateur : $\\frac{v - u}{uv}$ (étape d).",
+      "Son signe : numérateur et dénominateur sont positifs, le quotient est positif (étape c).",
+      "Donc $\\frac{1}{u} > \\frac{1}{v}$ : les inverses sont rangés dans l'ordre contraire (étape a). Ordre : b, d, c, a."
+    ],
+    "hint": "Pour comparer deux nombres, étudie le signe de leur différence.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Démonstrations : « Variations des fonctions carré, inverse. »"
+  },
+  {
+    "id": "EX-J054-M-02",
+    "skill_id": "J054",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Résous $\\frac{1}{x} < -0{,}2$.\n\nDonne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+    "image": null,
+    "answer": {
+      "value": "]-5 ; 0[",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "Pour $x > 0$, $\\frac{1}{x}$ est positif : aucune solution de ce côté.",
+      "$\\frac{1}{x} = -0{,}2$ pour $x = -5$. Sur $]-\\infty ; 0[$, la fonction inverse est décroissante : $\\frac{1}{x} < \\frac{1}{-5}$ quand $x > -5$.",
+      "$-5$ est exclu (inégalité stricte), 0 aussi (valeur interdite) : $S = ]-5 ; 0[$. Contrôle : pour $x = -1$, $\\frac{1}{x} = -1 < -0{,}2$."
+    ],
+    "hint": "Traite à part les réels positifs et les réels négatifs.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »"
+  }
+]

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "EX-J011-D-01",
+    "skill_id": "J011",
+    "level": "decouverte",
+    "type": "numerique",
+    "statement": "Voici la courbe de la fonction racine carrée, $x \\mapsto \\sqrt{x}$.\n\nRésous graphiquement $\\sqrt{x} = 4$.",
+    "image": "figures/EX-J011-D-01",
+    "answer": {
+      "value": 16
+    },
+    "solution_steps": [
+      "On part de 4 sur l'axe des ordonnées, on va jusqu'à la courbe, puis on descend sur l'axe des abscisses.",
+      "On lit $x = 16$.",
+      "Contrôle : $\\sqrt{16} = 4$, car $4^2 = 16$ et 4 est positif."
+    ],
+    "hint": "Ici, 4 est une ordonnée : cherche l'abscisse qui lui correspond.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-J011-D-02",
+    "skill_id": "J011",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Sur quel ensemble la fonction racine carrée est-elle définie ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$[0 ; +\\infty[$",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$\\mathbb{R}$",
+        "misconception": "L'élève oublie qu'on ne prend la racine carrée que d'un nombre positif ou nul : $\\sqrt{-4}$ n'existe pas."
+      },
+      {
+        "key": "c",
+        "text": "$]0 ; +\\infty[$",
+        "misconception": "L'élève exclut 0. Or $\\sqrt{0} = 0$ existe : 0 est dans l'ensemble de définition."
+      },
+      {
+        "key": "d",
+        "text": "$[1 ; +\\infty[$",
+        "misconception": "L'élève croit que la racine n'existe qu'à partir de 1. Or $\\sqrt{0{,}25} = 0{,}5$ existe."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "$\\sqrt{x}$ n'existe que si $x \\geqslant 0$ : la racine carrée d'un nombre négatif n'existe pas.",
+      "0 est permis : $\\sqrt{0} = 0$.",
+      "L'ensemble de définition est $[0 ; +\\infty[$ : la courbe part de l'origine et va vers la droite."
+    ],
+    "hint": "De quels nombres sait-on prendre la racine carrée ?",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Contenus : « Recherche de domaine d’étude (ensemble de définition). »"
+  },
+  {
+    "id": "EX-J011-E-01",
+    "skill_id": "J011",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Résous $\\sqrt{x} < 2{,}5$.\n\nDonne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+    "image": null,
+    "answer": {
+      "value": "[0 ; 6,25[",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "$\\sqrt{x}$ n'existe que pour $x \\geqslant 0$ : 0 est la plus petite valeur possible, et $\\sqrt{0} = 0 < 2{,}5$.",
+      "$\\sqrt{x} = 2{,}5$ pour $x = 2{,}5^2 = 6{,}25$. La fonction racine carrée est croissante : $\\sqrt{x} < 2{,}5$ quand $x < 6{,}25$.",
+      "6,25 est exclu (inégalité stricte), 0 est compris : $S = [0 ; 6{,}25[$."
+    ],
+    "hint": "N'oublie pas pour quels $x$ la racine carrée existe.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »"
+  },
+  {
+    "id": "EX-J011-E-02",
+    "skill_id": "J011",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : pour tout réel $x \\geqslant 0$, $\\sqrt{x} \\leqslant x$.",
+    "image": null,
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Prenons $x = 0{,}25$ : $\\sqrt{0{,}25} = 0{,}5$, et $0{,}5 > 0{,}25$.",
+      "L'affirmation est fausse : entre 0 et 1, la racine carrée d'un nombre est plus grande que ce nombre.",
+      "Elle n'est vraie que pour $x = 0$ et pour $x \\geqslant 1$."
+    ],
+    "hint": "Teste plusieurs nombres, pas seulement des entiers.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »"
+  },
+  {
+    "id": "EX-J011-M-01",
+    "skill_id": "J011",
+    "level": "maitrise",
+    "type": "numerique",
+    "statement": "Résous l'équation $2\\sqrt{x} - 1 = 6$.",
+    "image": null,
+    "answer": {
+      "value": 12.25,
+      "accepted": [
+        "49/4"
+      ]
+    },
+    "solution_steps": [
+      "On isole la racine : $2\\sqrt{x} = 7$, puis $\\sqrt{x} = 3{,}5$.",
+      "3,5 est positif : l'équation a une solution, $x = 3{,}5^2 = 12{,}25$.",
+      "Contrôle : $\\sqrt{12{,}25} = 3{,}5$ et $2 \\times 3{,}5 - 1 = 6$."
+    ],
+    "hint": "Isole d'abord $\\sqrt{x}$.",
+    "estimated_duration_s": 70,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »"
+  },
+  {
+    "id": "EX-J011-M-02",
+    "skill_id": "J011",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Pour quels réels $x$ a-t-on $5 - 2\\sqrt{x} \\geqslant 2$ ? Donne la réponse sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+    "image": null,
+    "answer": {
+      "value": "[0 ; 2,25]",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "On retire 5 : $-2\\sqrt{x} \\geqslant -3$. On divise par $-2$, négatif, le sens change : $\\sqrt{x} \\leqslant 1{,}5$.",
+      "$\\sqrt{x} = 1{,}5$ pour $x = 2{,}25$, et la fonction racine carrée est croissante : $\\sqrt{x} \\leqslant 1{,}5$ quand $0 \\leqslant x \\leqslant 2{,}25$.",
+      "Les deux bornes sont comprises : 0, car $\\sqrt{0}$ existe, et 2,25, car l'inégalité est large. $S = [0 ; 2{,}25]$."
+    ],
+    "hint": "Isole $\\sqrt{x}$ en faisant attention au sens de l'inégalité.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »"
+  }
+]

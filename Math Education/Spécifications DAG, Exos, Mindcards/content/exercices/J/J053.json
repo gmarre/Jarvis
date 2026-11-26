@@ -1,0 +1,152 @@
+[
+  {
+    "id": "EX-J053-D-01",
+    "skill_id": "J053",
+    "level": "decouverte",
+    "type": "texte",
+    "statement": "Voici la courbe de la fonction carré et la droite d'équation $y = 4$.\n\nRésous graphiquement $x^2 = 4$. Écris les solutions séparées par « ; ».",
+    "image": "figures/EX-J053-D-01",
+    "answer": {
+      "value": "-2 ; 2",
+      "forme": "solutions"
+    },
+    "solution_steps": [
+      "Les solutions sont les abscisses des points où la courbe coupe la droite $y = 4$.",
+      "La droite coupe la courbe en deux points, d'abscisses $-2$ et 2.",
+      "Contrôle : $(-2)^2 = 4$ et $2^2 = 4$. Il y a deux solutions, une négative et une positive."
+    ],
+    "hint": "Cherche tous les points communs à la courbe et à la droite, puis lis leurs abscisses.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-J053-D-02",
+    "skill_id": "J053",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Quel est l'ensemble des solutions de l'inéquation $x^2 < 36$ ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$]-\\infty ; 6[$",
+        "misconception": "L'élève « prend la racine » des deux membres et oublie les négatifs : pour $x = -7$, $x^2 = 49$, qui n'est pas inférieur à 36."
+      },
+      {
+        "key": "b",
+        "text": "$]-6 ; 6[$",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "$]-\\infty ; -6[ \\cup ]6 ; +\\infty[$",
+        "misconception": "L'élève inverse : ces nombres ont un carré plus grand que 36. Pour $x = 0$, $x^2 = 0 < 36$, et 0 n'est pas dans cet ensemble."
+      },
+      {
+        "key": "d",
+        "text": "$[-6 ; 6]$",
+        "misconception": "L'élève oublie que l'inégalité est stricte : pour $x = 6$, $x^2 = 36$, qui n'est pas strictement inférieur à 36."
+      }
+    ],
+    "answer": {
+      "value": "b"
+    },
+    "solution_steps": [
+      "$x^2 = 36$ pour $x = -6$ et pour $x = 6$.",
+      "Sur la courbe de la fonction carré, $x^2 < 36$ quand le point est au-dessous de la droite $y = 36$, c'est-à-dire entre $-6$ et 6.",
+      "$-6$ et 6 sont exclus, car l'inégalité est stricte : $S = ]-6 ; 6[$."
+    ],
+    "hint": "Cherche d'abord les nombres dont le carré vaut exactement 36, puis regarde lesquels ont un carré plus petit.",
+    "estimated_duration_s": 45,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »"
+  },
+  {
+    "id": "EX-J053-E-01",
+    "skill_id": "J053",
+    "level": "entrainement",
+    "type": "texte",
+    "statement": "Résous $x^2 \\geqslant 6$.\n\nDonne l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+    "image": null,
+    "answer": {
+      "value": "]-∞ ; -√6] ∪ [√6 ; +∞[",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "$x^2 = 6$ a deux solutions : $-\\sqrt{6}$ et $\\sqrt{6}$.",
+      "La fonction carré est décroissante sur $]-\\infty ; 0]$ et croissante sur $[0 ; +\\infty[$ : $x^2 \\geqslant 6$ quand $x \\leqslant -\\sqrt{6}$ ou $x \\geqslant \\sqrt{6}$.",
+      "Les bornes sont comprises, car l'inégalité est large : $S = ]-\\infty ; -\\sqrt{6}] \\cup [\\sqrt{6} ; +\\infty[$."
+    ],
+    "hint": "N'oublie pas les nombres négatifs : leur carré peut aussi être grand.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »"
+  },
+  {
+    "id": "EX-J053-E-02",
+    "skill_id": "J053",
+    "level": "entrainement",
+    "type": "vrai_faux",
+    "statement": "Vrai ou faux : tout réel $x$ vérifie $x^2 > -4$.",
+    "image": null,
+    "answer": {
+      "value": true
+    },
+    "solution_steps": [
+      "Un carré est toujours positif ou nul : $x^2 \\geqslant 0$ pour tout réel $x$.",
+      "Or $0 > -4$ : donc $x^2 > -4$ quel que soit $x$. C'est vrai.",
+      "L'ensemble des solutions de $x^2 > -4$ est $\\mathbb{R}$ : inutile de chercher une « racine de $-4$ »."
+    ],
+    "hint": "Quel est le signe d'un carré ?",
+    "estimated_duration_s": 35,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »"
+  },
+  {
+    "id": "EX-J053-M-01",
+    "skill_id": "J053",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Résous l'équation $4x^2 - 1 = 8$. Écris les solutions séparées par « ; ».",
+    "image": null,
+    "answer": {
+      "value": "-1,5 ; 1,5",
+      "forme": "solutions",
+      "accepted": [
+        "-3/2 ; 3/2"
+      ]
+    },
+    "solution_steps": [
+      "On isole $x^2$ : $4x^2 = 9$, puis $x^2 = \\frac{9}{4}$.",
+      "$\\left(\\frac{3}{2}\\right)^2 = \\frac{9}{4}$ : l'équation a deux solutions, $-\\frac{3}{2}$ et $\\frac{3}{2}$.",
+      "Soit $-1{,}5$ et $1{,}5$. Contrôle : $4 \\times 1{,}5^2 - 1 = 4 \\times 2{,}25 - 1 = 8$."
+    ],
+    "hint": "Isole d'abord $x^2$.",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »"
+  },
+  {
+    "id": "EX-J053-M-02",
+    "skill_id": "J053",
+    "level": "maitrise",
+    "type": "texte",
+    "statement": "Pour quels réels $x$ a-t-on $50 - 2x^2 \\geqslant 0$ ? Donne la réponse sous la forme d'un intervalle ou d'une réunion d'intervalles disjoints.",
+    "image": null,
+    "answer": {
+      "value": "[-5 ; 5]",
+      "forme": "intervalle"
+    },
+    "solution_steps": [
+      "On ajoute $2x^2$ aux deux membres : $50 \\geqslant 2x^2$, puis on divise par 2, positif : $x^2 \\leqslant 25$.",
+      "$x^2 = 25$ pour $x = -5$ et pour $x = 5$ ; entre les deux, le carré est plus petit que 25.",
+      "Les bornes sont comprises, l'inégalité est large : $S = [-5 ; 5]$."
+    ],
+    "hint": "Ramène-toi à une inéquation où $x^2$ est seul d'un côté.",
+    "estimated_duration_s": 90,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues : « Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type ƒ (𝑥) = k, ƒ (𝑥) < k. »"
+  }
+]

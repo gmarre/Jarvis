@@ -1,0 +1,219 @@
+[
+  {
+    "id": "EX-J052-D-01",
+    "skill_id": "J052",
+    "level": "decouverte",
+    "type": "vrai_faux",
+    "statement": "Lou a dressé ce tableau de variations de la fonction carré, $x \\mapsto x^2$.\n\nVrai ou faux : son tableau est juste.",
+    "image": "figures/EX-J052-D-01",
+    "answer": {
+      "value": false
+    },
+    "solution_steps": [
+      "Prenons deux nombres négatifs rangés : $-3 < -1$. Leurs carrés : $(-3)^2 = 9$ et $(-1)^2 = 1$, donc $(-3)^2 > (-1)^2$.",
+      "Quand $x$ augmente jusqu'à 0, $x^2$ diminue : la fonction carré est décroissante sur $]-\\infty ; 0]$, la flèche de gauche doit descendre.",
+      "Lou a dessiné une flèche qui monte à gauche de 0 : son tableau est faux. Le bon tableau descend jusqu'à 0, puis monte."
+    ],
+    "hint": "Calcule les carrés de deux nombres négatifs rangés, puis compare-les.",
+    "estimated_duration_s": 50,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Capacités attendues : « Fonctions valeur absolue, carré : signe et variations. »",
+    "methode": "exemple_resolu"
+  },
+  {
+    "id": "EX-J052-D-02",
+    "skill_id": "J052",
+    "level": "decouverte",
+    "type": "qcm",
+    "statement": "Voici la courbe de la fonction carré.\n\nSur lequel de ces intervalles la fonction carré est-elle décroissante ?",
+    "image": "figures/EX-J052-D-02",
+    "choices": [
+      {
+        "key": "a",
+        "text": "$[0 ; +\\infty[$",
+        "misconception": "L'élève regarde la partie droite de la courbe, qui monte : sur $[0 ; +\\infty[$, la fonction carré est croissante."
+      },
+      {
+        "key": "b",
+        "text": "$\\mathbb{R}$",
+        "misconception": "L'élève croit qu'une fonction n'a qu'un sens de variation. Or la courbe descend jusqu'à l'origine, puis remonte."
+      },
+      {
+        "key": "c",
+        "text": "$]-\\infty ; 0]$",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "$[-3 ; 3]$",
+        "misconception": "L'élève prend tout l'intervalle dessiné. Or de 0 à 3, la courbe monte."
+      }
+    ],
+    "answer": {
+      "value": "c"
+    },
+    "solution_steps": [
+      "On lit la courbe de gauche à droite : elle descend jusqu'à l'origine, puis elle monte.",
+      "Elle descend tant que $x \\leqslant 0$ : la fonction carré est décroissante sur $]-\\infty ; 0]$.",
+      "Contrôle : $-2 < -1$ et $(-2)^2 = 4$, $(-1)^2 = 1$ : quand $x$ augmente, le carré diminue."
+    ],
+    "hint": "Parcours la courbe de gauche à droite et repère où elle descend.",
+    "estimated_duration_s": 40,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Capacités attendues : « Fonctions valeur absolue, carré : signe et variations. »",
+    "methode": "image"
+  },
+  {
+    "id": "EX-J052-E-01",
+    "skill_id": "J052",
+    "level": "entrainement",
+    "type": "qcm",
+    "statement": "On sait que $-5 \\leqslant x \\leqslant 2$.\n\nQuel encadrement de $x^2$ est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$4 \\leqslant x^2 \\leqslant 25$",
+        "misconception": "L'élève élève les deux bornes au carré. Or $x$ peut valoir 0, qui est entre $-5$ et 2 : alors $x^2 = 0$, plus petit que 4."
+      },
+      {
+        "key": "b",
+        "text": "$25 \\leqslant x^2 \\leqslant 4$",
+        "misconception": "L'élève élève chaque borne au carré sans changer leur place : 25 est plus grand que 4, l'encadrement est impossible."
+      },
+      {
+        "key": "c",
+        "text": "$0 \\leqslant x^2 \\leqslant 4$",
+        "misconception": "L'élève croit que la plus grande valeur de $x$ donne le plus grand carré. Or pour $x = -5$, $x^2 = 25$, plus grand que 4."
+      },
+      {
+        "key": "d",
+        "text": "$0 \\leqslant x^2 \\leqslant 25$",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "d"
+    },
+    "solution_steps": [
+      "$x$ peut valoir 0, qui est entre $-5$ et 2 : le plus petit carré possible est $0^2 = 0$.",
+      "Sur $[-5 ; 0]$, la fonction carré est décroissante : $x^2$ va de 25 à 0. Sur $[0 ; 2]$, elle est croissante : $x^2$ va de 0 à 4.",
+      "Le plus grand carré est 25, atteint en $-5$ : $0 \\leqslant x^2 \\leqslant 25$."
+    ],
+    "hint": "Coupe l'intervalle en deux en 0, et regarde le sens de variation de la fonction carré sur chaque morceau.",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Capacités attendues : « Fonctions valeur absolue, carré : signe et variations. »"
+  },
+  {
+    "id": "EX-J052-E-02",
+    "skill_id": "J052",
+    "level": "entrainement",
+    "type": "numerique",
+    "statement": "On sait que $-3 \\leqslant x \\leqslant -0{,}5$.\n\nComplète avec le plus grand nombre possible : $\\ldots \\leqslant x^2$.",
+    "image": null,
+    "answer": {
+      "value": 0.25,
+      "accepted": [
+        "1/4"
+      ]
+    },
+    "solution_steps": [
+      "Sur $]-\\infty ; 0]$, la fonction carré est décroissante : elle range les carrés dans l'ordre contraire des nombres.",
+      "De $-3 \\leqslant x \\leqslant -0{,}5$, on tire $(-0{,}5)^2 \\leqslant x^2 \\leqslant (-3)^2$, soit $0{,}25 \\leqslant x^2 \\leqslant 9$.",
+      "On ne peut pas mettre plus que 0,25 : pour $x = -0{,}5$, $x^2$ vaut exactement 0,25."
+    ],
+    "hint": "Sur quel intervalle travailles-tu, et la fonction carré y est-elle croissante ou décroissante ?",
+    "estimated_duration_s": 60,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Capacités attendues : « Fonctions valeur absolue, carré : signe et variations. »"
+  },
+  {
+    "id": "EX-J052-M-01",
+    "skill_id": "J052",
+    "level": "maitrise",
+    "type": "ordre",
+    "statement": "On veut démontrer : la fonction carré est croissante sur $[0 ; +\\infty[$.\n\nRemets les étapes dans l'ordre.",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "On multiplie les deux membres de $u < v$ par $v$, strictement positif : $uv < v^2$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "Donc $u^2 \\leqslant uv < v^2$, d'où $u^2 < v^2$ : la fonction carré est croissante sur $[0 ; +\\infty[$.",
+        "misconception": null
+      },
+      {
+        "key": "c",
+        "text": "Soit $u$ et $v$ deux réels tels que $0 \\leqslant u < v$.",
+        "misconception": null
+      },
+      {
+        "key": "d",
+        "text": "On multiplie les deux membres de $u < v$ par $u$, positif ou nul : $u^2 \\leqslant uv$.",
+        "misconception": null
+      }
+    ],
+    "answer": {
+      "value": "c,d,a,b",
+      "accepted": [
+        "c,a,d,b"
+      ]
+    },
+    "solution_steps": [
+      "On part de deux réels rangés de $[0 ; +\\infty[$ : $0 \\leqslant u < v$ (étape c).",
+      "On multiplie $u < v$ par $u$ (étape d) et par $v$ (étape a) : ces nombres sont positifs, le sens se conserve. Ces deux étapes peuvent venir dans un ordre ou dans l'autre.",
+      "On enchaîne les deux inégalités : $u^2 \\leqslant uv < v^2$ (étape b). Ordre : c, d, a, b, ou c, a, d, b."
+    ],
+    "hint": "Commence par choisir deux réels de l'intervalle, puis compare leurs carrés.",
+    "estimated_duration_s": 120,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Démonstrations : « Variations des fonctions carré, inverse. »"
+  },
+  {
+    "id": "EX-J052-M-02",
+    "skill_id": "J052",
+    "level": "maitrise",
+    "type": "qcm",
+    "statement": "Sans calculer, compare $(-2{,}6)^2$ et $1{,}9^2$.\n\nQuel raisonnement est juste ?",
+    "image": null,
+    "choices": [
+      {
+        "key": "a",
+        "text": "$(-2{,}6)^2 > 1{,}9^2$, car $(-2{,}6)^2 = 2{,}6^2$ et la fonction carré est croissante sur $[0 ; +\\infty[$.",
+        "misconception": null
+      },
+      {
+        "key": "b",
+        "text": "$(-2{,}6)^2 < 1{,}9^2$, car $-2{,}6 < 1{,}9$ et la fonction carré est croissante.",
+        "misconception": "L'élève applique la croissance hors de son intervalle : $-2{,}6$ est négatif, et la fonction carré n'est croissante que sur $[0 ; +\\infty[$."
+      },
+      {
+        "key": "c",
+        "text": "$(-2{,}6)^2 > 1{,}9^2$, car la fonction carré est décroissante sur $]-\\infty ; 0]$.",
+        "misconception": "La conclusion est juste, mais la raison ne vaut pas : 1,9 n'est pas dans $]-\\infty ; 0]$, on ne peut pas comparer ces deux nombres par ce sens de variation."
+      },
+      {
+        "key": "d",
+        "text": "On ne peut pas les comparer sans calculer, car $-2{,}6$ et $1{,}9$ n'ont pas le même signe et la fonction carré change de sens en 0.",
+        "misconception": "L'élève oublie qu'un nombre et son opposé ont le même carré : on se ramène à 2,6 et 1,9, tous deux positifs."
+      }
+    ],
+    "answer": {
+      "value": "a"
+    },
+    "solution_steps": [
+      "$-2{,}6$ et 1,9 ne sont pas dans un même intervalle où la fonction carré est monotone : on ne peut pas utiliser directement son sens de variation.",
+      "Un nombre et son opposé ont le même carré : $(-2{,}6)^2 = 2{,}6^2$.",
+      "Sur $[0 ; +\\infty[$, la fonction carré est croissante, et $1{,}9 < 2{,}6$ : donc $1{,}9^2 < 2{,}6^2$, soit $(-2{,}6)^2 > 1{,}9^2$.",
+      "Contrôle : $(-2{,}6)^2 = 6{,}76$ et $1{,}9^2 = 3{,}61$."
+    ],
+    "hint": "Vérifie chaque raison : s'applique-t-elle bien aux deux nombres comparés ?",
+    "estimated_duration_s": 75,
+    "review_status": "relu_agent",
+    "programme_ref": "Seconde, Fonctions, Variations et extrémums d'une fonction, Capacités attendues : « Fonctions valeur absolue, carré : signe et variations. »"
+  }
+]

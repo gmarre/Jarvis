@@ -28,6 +28,12 @@
 4. `avis_cours` : une note de 1 à 5 et un commentaire facultatif (500 caractères) par élève et par séance finie, écrits une fois, dans les 14 jours ; vue `note_moyenne_prof` (moyenne et nombre, publiques à partir de 3 avis) ; le commentaire n'est lu que par le professeur.
 5. `availability_slots.ouvert_a` : `tous` (par défaut), `anciens`, `mentores` ; `peut_voir_creneau` en tient compte.
 6. `lectures_fil` (utilisateur, fil, `lu_jusqu_au`) et `mes_non_lus()` : le compte de messages non lus par fil, pour l'icône Messages (R14).
+**Points de code relevés le 26/11 (avant d'écrire 0053) :**
+- `suit_activement(eleve)` (0027) garde à elle seule les écritures de `devoirs` et `objectifs_periode`, et la lecture des contrôles prévus (0036) : la redéfinir sur un **mentorat actif** change ces trois règles d'un coup ; vérifier les devoirs d'entraînement de 0049.
+- `messages_suivi_insert` (0020) : remplacer « suivi actif » par « mentorat actif entre le professeur et l'élève du suivi » (le parent écrit aussi aujourd'hui).
+- `est_prof_de` (0020) donne au professeur **et** la progression **et** le profil (prénom) par `peut_lire_eleve` ; sa branche « réservation » vaut pour tout cours, passé compris. La décision 1 (graphe seulement avant un cours à venir) demande de séparer le prénom (comptes rendus après le cours, agenda) de la progression : ne pas restreindre `est_prof_de` sans un chemin dédié pour le prénom, sinon le compte rendu de 0049 perd ses élèves.
+- `peut_voir_creneau_ligne(prof, reserve_suivi)` (0024) : y ajouter `ouvert_a`.
+
 7. Tests SQL sous `set role authenticated` pour chaque règle, dont : un ancien élève non mentoré ne reçoit ni message ni devoir ; un avis s'écrit une fois ; un créneau « mentorés » est invisible des autres.
 
 ## 4. Écrans
