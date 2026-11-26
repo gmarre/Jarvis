@@ -14,6 +14,11 @@ insert into auth.users (id, email, raw_user_meta_data) values
   ('f5000000-0000-0000-0000-000000000005', 'parent.eva@test.fr', '{"role":"parent","prenom":"Ines"}');
 insert into suivis (prof_id, eleve_id, etat, accepte_le) values
   ('f1000000-0000-0000-0000-000000000001', 'f3000000-0000-0000-0000-000000000003', 'actif', now());
+
+-- 0053 : messages, devoirs, objectifs et progression passent par un mentorat actif.
+insert into mentorats (suivi_id, prof_id, eleve_id, etat, debut, accepte_le)
+select id, prof_id, eleve_id, 'actif', current_date, now() from suivis
+where prof_id = 'f1000000-0000-0000-0000-000000000001' and eleve_id = 'f3000000-0000-0000-0000-000000000003';
 insert into parent_links (eleve_id, parent_id, email_parent, token_hash, expire_le, confirme_le) values
   ('f3000000-0000-0000-0000-000000000003', 'f5000000-0000-0000-0000-000000000005', 'parent.eva@test.fr',
    'h-eva-0027', now() + interval '7 days', now());

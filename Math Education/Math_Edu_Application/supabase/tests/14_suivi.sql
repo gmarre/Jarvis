@@ -53,6 +53,14 @@ select 'TEST 161 avant acceptation, le professeur ne lit pas la progression' as 
 select 'TEST 162 le professeur voit la demande nommee' as test,
        ((select prenom from mes_suivis_prof()) = 'Noe' and (select etat from mes_suivis_prof()) = 'demande') as ok;
 select repondre_suivi((select suivi_id from mes_suivis_prof()), true);
+-- 0053 : la progression, les messages et les devoirs passent par un mentorat actif.
+reset role;
+insert into mentorats (suivi_id, prof_id, eleve_id, etat, debut, accepte_le)
+select id, prof_id, eleve_id, 'actif', current_date, now() from suivis
+where prof_id = 'e0000000-0000-0000-0000-000000000001' and eleve_id = 'e0000000-0000-0000-0000-000000000002';
+set role authenticated;
+set request.jwt.claim.role = 'authenticated';
+set request.jwt.claim.sub = 'e0000000-0000-0000-0000-000000000001';
 select 'TEST 163 suivi actif : le professeur lit la progression partagee' as test,
        ((select count(*) from skill_progress where user_id = 'e0000000-0000-0000-0000-000000000002') = 1) as ok;
 

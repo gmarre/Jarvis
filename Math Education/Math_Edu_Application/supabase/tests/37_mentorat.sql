@@ -62,7 +62,8 @@ select proposer_mentorat('5d000000-0000-0000-0000-000000000002', array['Les aire
 reset role;
 select 'TEST 330 un professeur non verifie ne propose pas de mentorat' as test,
        ((select count(*) from mentorats where prof_id = 'd2000000-0000-0000-0000-000000000002') = 0
-        and (select count(*) from mentorats) = 2) as ok;
+        -- D'autres fichiers posent aussi des mentorats depuis 0053 : on ne compte que ceux du mentor d1.
+        and (select count(*) from mentorats where prof_id = 'd1000000-0000-0000-0000-000000000001') = 2) as ok;
 set role authenticated;
 set request.jwt.claim.role = 'authenticated';
 
