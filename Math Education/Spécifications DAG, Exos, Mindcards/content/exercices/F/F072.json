@@ -126,13 +126,13 @@
     "skill_id": "F072",
     "level": "maitrise",
     "type": "qcm",
-    "statement": "On sait que $-2 \\leqslant x \\leqslant 1$. Sami encadre $7 - 3x$.\n\nÉtape 1 : $-6 \\leqslant 3x \\leqslant 3$.\n\nÉtape 2 : $6 \\leqslant -3x \\leqslant -3$.\n\nÉtape 3 : $13 \\leqslant 7 - 3x \\leqslant 4$.\n\nÀ quelle étape Sami se trompe-t-il ?",
+    "statement": "On sait que $-2 \\leqslant r \\leqslant 10$ et $3 \\leqslant s \\leqslant 5$. Inès encadre $r - 2s$.\n\nÉtape 1 : $6 \\leqslant 2s \\leqslant 10$.\n\nÉtape 2 : $-2 - 6 \\leqslant r - 2s \\leqslant 10 - 10$.\n\nÉtape 3 : $-8 \\leqslant r - 2s \\leqslant 0$.\n\nÀ quelle étape Inès se trompe-t-elle ?",
     "image": null,
     "choices": [
       {
         "key": "a",
         "text": "À l'étape 1",
-        "misconception": "L'élève croit qu'il faut changer le sens dès qu'un nombre négatif apparaît. Or on multiplie par 3, qui est positif : le sens est conservé."
+        "misconception": "L'élève croit qu'il faut changer le sens dès qu'on multiplie un encadrement. Or on multiplie par 2, positif : le sens est conservé, $6 \\leqslant 2s \\leqslant 10$ est juste."
       },
       {
         "key": "b",
@@ -142,25 +142,25 @@
       {
         "key": "c",
         "text": "À l'étape 3",
-        "misconception": "L'élève voit que le résultat est absurde (13 n'est pas inférieur à 4), mais ajouter 7 aux trois membres est juste : l'erreur vient d'avant."
+        "misconception": "L'élève accuse le dernier calcul. Or $-2 - 6 = -8$ et $10 - 10 = 0$ sont justes : l'erreur vient d'avant."
       },
       {
         "key": "d",
         "text": "Nulle part, tout est juste",
-        "misconception": "L'élève ne contrôle pas le résultat : $13 \\leqslant \\ldots \\leqslant 4$ est impossible, puisque 13 est plus grand que 4."
+        "misconception": "L'élève croit qu'on peut soustraire deux encadrements membre à membre. Or $r = 10$ et $s = 3$ sont permis, et $r - 2s = 4$ dépasse 0."
       }
     ],
     "answer": {
       "value": "b"
     },
     "solution_steps": [
-      "Étape 1 : on multiplie par 3, positif, le sens est conservé. $-6 \\leqslant 3x \\leqslant 3$ est juste.",
-      "Étape 2 : multiplier par $-1$ change le sens. On obtient $6 \\geqslant -3x \\geqslant -3$, soit $-3 \\leqslant -3x \\leqslant 6$. Sami a gardé le sens : l'erreur est à l'étape 2.",
-      "Contrôle : écrire $6 \\leqslant \\ldots \\leqslant -3$ est impossible, car 6 est plus grand que $-3$.",
-      "L'encadrement juste est $4 \\leqslant 7 - 3x \\leqslant 13$."
+      "Étape 1 : on multiplie par 2, positif : le sens est conservé, $6 \\leqslant 2s \\leqslant 10$ est juste.",
+      "Étape 2 : Inès soustrait les bornes membre à membre, ce qui n'est pas une règle des inégalités. On encadre d'abord $-2s$ : en multipliant par $-1$, négatif, le sens change, $-10 \\leqslant -2s \\leqslant -6$.",
+      "On additionne membre à membre deux inégalités de même sens : $-2 + (-10) \\leqslant r + (-2s) \\leqslant 10 + (-6)$, soit $-12 \\leqslant r - 2s \\leqslant 4$.",
+      "Contrôle : $r = 10$ et $s = 3$ donnent $r - 2s = 4$, hors de l'encadrement d'Inès. L'erreur est à l'étape 2 : la bonne réponse est b."
     ],
-    "hint": "À chaque étape, demande-toi par quel nombre on a multiplié, et s'il est positif ou négatif.",
-    "estimated_duration_s": 75,
+    "hint": "À chaque étape, demande-toi quelle règle des inégalités Inès applique, et si cette règle existe.",
+    "estimated_duration_s": 90,
     "review_status": "relu_agent",
     "programme_ref": "Seconde, Nombres et calculs, algèbre, Algèbre, Contenus : « Somme d’inégalités. Produit d’une inégalité par un réel positif, négatif, en liaison avec le sens de variation d’une fonction affine. »",
     "methode": "exemple_resolu"
