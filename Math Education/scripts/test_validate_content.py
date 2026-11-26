@@ -110,6 +110,8 @@ class MotifsLycee(unittest.TestCase):
         "appartenance": ([r"$x \in I$", "x ∈ ℝ", r"$A \subset B$", r"$3 \notin E$"],
                          [r"$\infty$", r"$\int$", r"$\sin x$", "dans"]),
         "norme": ([r"$\|\vec u\|$", "‖u‖", r"$\lVert u \rVert$"], ["|x|", r"$\vert$"]),
+        "determinant": ([r"$\det(\vec u, \vec v)$", "det(u⃗, v⃗) = 0", "det (AB, AC)"],
+                        ["le déterminant", "en détail", r"$\detokenize$", "codet(x)", "Det"]),
         "proba_cond": ([r"$P_A(B)$", r"$P_{B}(A)$", r"$P_{\overline{A}}(B)$"], ["P(A)", r"$P(A \cap B)$", "$x_A$"]),
         "suite": ([r"$u_n$", r"$u_{n+1}$", r"$v_0 = 3$", "uₙ"], ["$x_1$", "$y_A$", "un nombre"]),
         "derivee": (["$f'(x)$", "$g'(2)$", r"$f^{\prime}$", "$F'(x) = f(x)$", "f′(a)"],
@@ -146,6 +148,66 @@ class MotifsLycee(unittest.TestCase):
                    "valeur_absolue": ("A046",)}
         for cle, sources in attendu.items():
             self.assertEqual(v.NOTATIONS_LYCEE[cle][3], sources, cle)
+
+    def test_competences_de_l_etape_13(self):
+        # Arbitrage 19 du cartographe de l'etape 13 (26 novembre 2026).
+        self.assertEqual(v.NOTATIONS_LYCEE["norme"][3], ("H006",))
+        self.assertEqual(v.NOTATIONS_LYCEE["determinant"][3], ("H026",))
+        self.assertEqual(v.NOTATIONS_LYCEE["determinant"][2], "2nde")
+
+
+class VocabulaireEtape13(unittest.TestCase):
+    """Vocabulaire de l'etape 13 reserve par noeud (rapport du cartographe §9) ;
+    les mots qui servent deja ailleurs restent libres."""
+
+    CAS = {
+        "H007": (["u⃗ et v⃗ sont colinéaires", "la colinéarité", "Colinéaire"], ["les points sont alignés"]),
+        "H008": (["un vecteur directeur de d", "les vecteurs directeurs", "une équation cartésienne"],
+                 ["le vecteur u⃗", "le coefficient directeur", "une équation de droite"]),
+        "H009": (["l'équation réduite de d", "la pente de la droite", "la pente d'une droite",
+                  "la pente d’une droite", "les pentes des droites", "la pente de (AB)", "la pente de $d$",
+                  "la pente de d."],
+                 ["une pente de 12 %", "la pente du toit", "la pente de la route", "pente de deux mètres",
+                  "la pente de la rampe", "la pente de Dax"]),
+        "H023": (["dans une base orthonormée", "Base orthonormée"], ["un repère orthonormé", "la base du triangle"]),
+        "H006": (["la norme d'un vecteur", "la norme du vecteur u⃗", "normes des vecteurs"],
+                 ["la norme", "aux normes", "la norme européenne"]),
+        "H026": (["le déterminant de u⃗ et v⃗", "Déterminants"], ["déterminer", "on détermine"]),
+        "F028": (["une équation quotient", "Équation quotient", "les équations quotients"],
+                 ["une inéquation quotient", "l'inéquation quotient", "une équation produit"]),
+    }
+
+    def test_motifs(self):
+        for cle, (oui, non) in self.CAS.items():
+            motif = v.NOTATIONS[cle][0]
+            for t in oui:
+                self.assertTrue(motif.search(t), f"{cle} devrait reconnaitre {t!r}")
+            for t in non:
+                self.assertFalse(motif.search(t), f"{cle} ne devrait pas reconnaitre {t!r}")
+
+    def test_controle_par_le_dag(self):
+        # H024 descend de H023, pas de H007 ni de H006 : « colinéaires » et
+        # ‖u‖ y sont refuses ; H026 (apres H007) peut dire « colinéaires ».
+        dag = {"skills": [
+            {"id": "H021", "school_level": "2nde", "prerequisites": []},
+            {"id": "H007", "school_level": "2nde", "prerequisites": ["H021"]},
+            {"id": "H023", "school_level": "2nde", "prerequisites": ["H021"]},
+            {"id": "H024", "school_level": "2nde", "prerequisites": ["H023"]},
+            {"id": "H006", "school_level": "2nde", "prerequisites": ["H024"]},
+            {"id": "H026", "school_level": "2nde", "prerequisites": ["H024", "H007"]},
+        ]}
+        exos = {"exercises": [
+            exercice("EX-H024-D-01", "H024", "Les vecteurs AB⃗ et CD⃗ sont-ils colinéaires ?"),
+            exercice("EX-H024-D-02", "H024", r"Calcule $\|\vec{AB}\|$."),
+            exercice("EX-H026-D-01", "H026", r"Les vecteurs sont-ils colinéaires ? Calcule $\det(\vec u, \vec v)$."),
+            exercice("EX-H006-D-01", "H006", r"Calcule $\|\vec u\|$, la norme du vecteur $\vec u$."),
+            exercice("EX-H023-D-01", "H023", "Calcule le déterminant de u⃗ et v⃗."),
+        ]}
+        v.errors.clear()
+        v.check_notations(dag, exos)
+        fautifs = sorted(e.split()[2] for e in v.errors)
+        self.assertEqual(fautifs, ["EX-H023-D-01", "EX-H024-D-01", "EX-H024-D-02"])
+        v.errors.clear()
 
 
 class VocabulaireEtape12(unittest.TestCase):

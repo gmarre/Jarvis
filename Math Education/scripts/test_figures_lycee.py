@@ -548,5 +548,207 @@ class CourbeLisse(unittest.TestCase, LisibleAuTelephone):
             repere([self.lisse(bornes="fermé")])
 
 
+# ---------------------------------------------------------------------------
+#  Repere de seconde (etape 13) : vecteurs, base, droite x = c, textes, codages
+# ---------------------------------------------------------------------------
+
+FLECHE = chr(0x20D7)
+
+
+def rep2(**params):
+    base = {"xmin": -5, "xmax": 5, "ymin": -4, "ymax": 5}
+    base.update(params)
+    return figures.rendre({"type": "repere", "params": base})
+
+
+def alt(svg):
+    return re.search("<title>(.*?)</title>", svg).group(1)
+
+
+U = {"de": [1, -2], "a": [4, 0], "nom": "u"}
+V = {"de": [-3, 3], "a": [-1, -1], "nom": "v"}
+
+
+class Vecteurs(unittest.TestCase, LisibleAuTelephone):
+    def test_vecteurs_nommes_et_base(self):
+        svg = rep2(vecteurs=[U, V], base=True)
+        self.assertLisible(svg)
+        # Quatre pointes (u, v, i, j), quatre noms surmontes d'une fleche.
+        self.assertEqual(svg.count('l-5,-3 v6 z'), 4)
+        for nom in ("u", "v", "i", "j"):
+            self.assertIn(f">{nom}</text>", svg)
+        self.assertIn('fill="#c2410c"', svg)          # base en orange
+
+    def test_jamais_de_coordonnees_dans_le_texte_alternatif(self):
+        svg = rep2(vecteurs=[U, V], base=True)
+        self.assertIn(f"u{FLECHE}", alt(svg))
+        self.assertIn(f"(i{FLECHE}, j{FLECHE})", alt(svg))
+        textes = " ".join(re.findall(">([^<]*)</text>", svg))
+        self.assertNotIn(";", alt(svg) + textes)
+        self.assertNotIn("(3", alt(svg))
+
+    def test_grand_texte_d_office_et_obligatoire(self):
+        svg = rep2(vecteurs=[U])
+        self.assertGreaterEqual(min(tailles(svg)), 14)
+        with self.assertRaisesRegex(FigureInvalide, "grand_texte : obligatoire"):
+            rep2(vecteurs=[U], grand_texte=False)
+
+    def test_coefficient_et_prime(self):
+        svg = rep2(vecteurs=[{"de": [-4, 3], "a": [-2, 4], "nom": "u"},
+                             {"de": [0, 1], "a": [4, 3], "nom": "2u", "couleur": "orange"},
+                             {"de": [2, -1], "a": [0, -2], "nom": "-u", "couleur": "trait"},
+                             {"de": [-4, -3], "a": [-2, -3], "nom": "u'"}], etiquettes="une_sur_deux")
+        self.assertIn(f">{MOINS}u</text>", svg)
+        self.assertIn(">u′</text>", svg)
+        self.assertIn(f"2u{FLECHE}", alt(svg))
+        # La fleche du nom « 2u » couvre la lettre seule : elle commence apres le 2.
+        debut = float(re.search(r'<text[^>]* x="([0-9.]+)"[^>]*>2u</text>', svg).group(1))
+        fleches = [float(x) for x in re.findall(r'<line x1="([0-9.]+)"[^>]*stroke="#c2410c" stroke-width="1.3"', svg)]
+        self.assertTrue(any(x > debut + 5 for x in fleches))
+
+    def test_lecture_du_deplacement(self):
+        svg = rep2(vecteurs=[dict(U, lecture=True)])
+        self.assertIn('stroke-dasharray="4 3"', svg)
+        self.assertNotIn('stroke-dasharray="4 3"', rep2(vecteurs=[U]))
+
+    def test_vecteur_AB_entre_deux_points(self):
+        svg = rep2(xmin=-4, xmax=6, ymin=-3, ymax=5,
+                   points=[{"x": -2, "y": -1, "nom": "A", "position": "so"}, {"x": 3, "y": 2, "nom": "B"}],
+                   vecteurs=[{"de": [-2, -1], "a": [3, 2], "nom": "AB"}])
+        self.assertIn(">AB</text>", svg)
+
+    def test_hors_noeud_ou_hors_cadre_refuse(self):
+        with self.assertRaisesRegex(FigureInvalide, "hors des nœuds"):
+            rep2(vecteurs=[{"de": [0.5, 0], "a": [2, 1], "nom": "u"}])
+        with self.assertRaisesRegex(FigureInvalide, "hors du repère"):
+            rep2(vecteurs=[{"de": [0, 0], "a": [6, 1], "nom": "u"}])
+        # Avec pas_x = 2, l'abscisse 1 n'est pas un noeud.
+        with self.assertRaisesRegex(FigureInvalide, "hors des nœuds"):
+            rep2(pas_x=2, pas_y=2, vecteurs=[{"de": [0, 0], "a": [1, 2], "nom": "u"}])
+
+    def test_refus_de_forme(self):
+        with self.assertRaisesRegex(FigureInvalide, "confondues"):
+            rep2(vecteurs=[{"de": [1, 1], "a": [1, 1], "nom": "u"}])
+        with self.assertRaisesRegex(FigureInvalide, "même nom"):
+            rep2(vecteurs=[U, dict(V, nom="u")])
+        with self.assertRaisesRegex(FigureInvalide, "1 ou 2 lettres"):
+            rep2(vecteurs=[dict(U, nom="uvw")])
+        with self.assertRaisesRegex(FigureInvalide, "au plus 6"):
+            rep2(vecteurs=[{"de": [k - 5, 0], "a": [k - 5, 1]} for k in range(7)])
+        with self.assertRaisesRegex(FigureInvalide, "couleur"):
+            rep2(vecteurs=[dict(U, couleur="rouge")])
+        with self.assertRaisesRegex(FigureInvalide, "superposés"):
+            rep2(vecteurs=[U, {"de": [-2, -4], "a": [4, 0], "nom": "w"}])
+
+    def test_superposes_mais_bout_a_bout_permis(self):
+        # Chasles : AB puis BC sur une meme droite, un seul point commun.
+        rep2(vecteurs=[{"de": [-4, -2], "a": [-1, -1], "nom": "u"}, {"de": [-1, -1], "a": [2, 0], "nom": "v"}])
+
+    def test_base(self):
+        rep2(base=True, pas_x="1/2", pas_y="1/2", etiquettes="une_sur_deux")
+        with self.assertRaisesRegex(FigureInvalide, "pas_x = pas_y"):
+            rep2(base=True, pas_y=2)
+        with self.assertRaisesRegex(FigureInvalide, "nœud des deux axes"):
+            rep2(base=True, pas_x=2, pas_y=2)
+        with self.assertRaisesRegex(FigureInvalide, "pris par la base"):
+            rep2(base=True, vecteurs=[dict(U, nom="i")])
+        with self.assertRaisesRegex(FigureInvalide, "superposés"):
+            rep2(base=True, vecteurs=[{"de": [0, 0], "a": [3, 0], "nom": "u"}])
+
+    def test_nom_sans_place_refuse(self):
+        # Deux longs textes au-dessus et au-dessous du vecteur : aucune place
+        # pour son nom, refus plutot qu'un nom illisible.
+        with self.assertRaisesRegex(FigureInvalide, "pas de place lisible"):
+            rep2(xmin=-3, xmax=3, ymin=-3, ymax=3, vecteurs=[{"de": [-1, 1], "a": [1, 1], "nom": "u"}],
+                 textes=[{"texte": "abcdefghijkl", "x": 0, "y": 1.5}, {"texte": "abcdefghijkl", "x": 0, "y": 0.5}])
+
+
+class DroiteVerticale(unittest.TestCase, LisibleAuTelephone):
+    D = {"sorte": "affine", "a": 2, "b": -1, "nom": "d1"}
+    X3 = {"sorte": "verticale", "x": 3, "nom": "d2"}
+
+    def test_trace_et_nom(self):
+        svg = rep2(ymax=6, courbes=[self.D, self.X3])
+        self.assertLisible(svg)
+        self.assertIn(">d2</text>", svg)
+        self.assertIn("la droite d2", alt(svg))
+        x3 = 34 + (3 + 5) * 26
+        self.assertRegex(svg, f'<path d="M{x3:.1f},[0-9.]+ L{x3:.1f},')
+
+    def test_intersections_controlees(self):
+        rep2(ymax=6, courbes=[self.D, self.X3])                      # (3 ; 5)
+        with self.assertRaisesRegex(FigureInvalide, "se coupent en \\(1 ; 1/3\\)"):
+            rep2(courbes=[{"sorte": "affine", "a": "1/3", "b": 0, "nom": "d"}, dict(self.X3, x=1)])
+        rep2(courbes=[{"sorte": "affine", "a": "1/3", "b": 0, "nom": "d"}, dict(self.X3, x=1)],
+             intersection_libre=True)
+        # Hors du cadre : rien a lire, pas de refus.
+        rep2(courbes=[{"sorte": "affine", "a": 3, "b": 0, "nom": "d"}, dict(self.X3, x=4)], ymax=5)
+        with self.assertRaisesRegex(FigureInvalide, "hors de la demi-graduation"):
+            rep2(courbes=[{"sorte": "racine", "a": 1, "nom": "f"}, dict(self.X3, x=2)])
+
+    def test_refus(self):
+        with self.assertRaisesRegex(FigureInvalide, "nœud de l'axe des abscisses"):
+            rep2(courbes=[dict(self.X3, x=1.5)])
+        with self.assertRaisesRegex(FigureInvalide, "axe des ordonnées"):
+            rep2(courbes=[dict(self.X3, x=0)])
+        with self.assertRaisesRegex(FigureInvalide, "confondues"):
+            rep2(courbes=[self.X3, dict(self.X3, nom="d3")])
+        with self.assertRaisesRegex(FigureInvalide, "ni image ni antécédent"):
+            rep2(courbes=[self.X3], lectures=[{"courbe": "d2", "y": 1}])
+        with self.assertRaisesRegex(FigureInvalide, "grand_texte : obligatoire"):
+            rep2(courbes=[self.X3], grand_texte=False)
+
+    def test_deux_verticales_paralleles(self):
+        rep2(courbes=[self.X3, {"sorte": "verticale", "x": -2, "nom": "d3"}])
+
+
+class TextesEtCodages(unittest.TestCase, LisibleAuTelephone):
+    def test_textes_libres(self):
+        svg = rep2(xmin=-2, xmax=7, ymin=-2, ymax=5, courbes=[{"sorte": "affine", "a": "1/2", "b": 1, "nom": "d"}],
+                   textes=[{"texte": "+4", "x": 3, "y": 1}, {"texte": "-2", "x": 6, "y": 2.5, "couleur": "accent"}])
+        self.assertLisible(svg)
+        self.assertIn(">+4</text>", svg)
+        self.assertIn(f">{MOINS}2</text>", svg)
+
+    def test_textes_refuses(self):
+        with self.assertRaisesRegex(FigureInvalide, "demi-graduation"):
+            rep2(textes=[{"texte": "a", "x": "1/3", "y": 1}])
+        with self.assertRaisesRegex(FigureInvalide, "1 à 12"):
+            rep2(textes=[{"texte": "un texte bien trop long", "x": 1, "y": 1}])
+        with self.assertRaisesRegex(FigureInvalide, "chevauche"):
+            rep2(textes=[{"texte": "+3", "x": 1, "y": -0.5}])         # sur la graduation 1
+        with self.assertRaisesRegex(FigureInvalide, "chevauche"):
+            rep2(textes=[{"texte": "ab", "x": 2, "y": 2}, {"texte": "cd", "x": 2, "y": 2}])
+
+    def test_codages_justes(self):
+        carre = [[2, -1], [6, 0], [5, 4], [1, 3]]
+        cotes = [[carre[k], carre[(k + 1) % 4]] for k in range(4)]
+        svg = rep2(xmin=-1, xmax=7, ymin=-2, ymax=5, codages=[{"egaux": cotes, "marque": 2},
+                                                             {"angle_droit": [carre[3], carre[0], carre[1]]}])
+        self.assertLisible(svg)
+        self.assertIn('fill="none" stroke="#334155" stroke-width="1.4"', svg)
+
+    def test_codages_qui_tromperaient_l_oeil(self):
+        with self.assertRaisesRegex(FigureInvalide, "qui ne le sont pas"):
+            rep2(codages=[{"egaux": [[[0, 0], [3, 0]], [[0, 0], [2, 2]]]}])
+        with self.assertRaisesRegex(FigureInvalide, "qui ne l'est pas"):
+            rep2(codages=[{"angle_droit": [[0, 2], [0, 0], [3, 1]]}])
+        with self.assertRaisesRegex(FigureInvalide, "même pas"):
+            rep2(pas_y=2, codages=[{"angle_droit": [[0, 2], [0, 0], [3, 0]]}])
+        with self.assertRaisesRegex(FigureInvalide, "marque"):
+            rep2(codages=[{"egaux": [[[0, 0], [3, 0]], [[0, 0], [0, 3]]], "marque": 4}])
+
+
+class NomDePointEnSeconde(unittest.TestCase):
+    def test_nom_de_point_sur_un_texte_refuse(self):
+        with self.assertRaisesRegex(FigureInvalide, "point A : son nom chevauche"):
+            # Nom pose sur la graduation 1.
+            rep2(points=[{"x": 0.5, "y": 0, "nom": "A", "position": "se"}], vecteurs=[U])
+
+    def test_college_inchange(self):
+        # Sans les cles de la seconde, un point sur un axe garde son ancien rendu.
+        rep2(points=[{"x": 2, "y": 0, "nom": "B", "position": "so"}])
+
+
 if __name__ == "__main__":
     unittest.main()

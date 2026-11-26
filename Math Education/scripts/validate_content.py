@@ -649,6 +649,26 @@ NOTATIONS = {
     "J031": (re.compile(r"fonctions?\s+valeurs?\s+absolues?", re.I), "« fonction valeur absolue »"),
     "A043": (re.compile(r"irrationnel", re.I), "« irrationnel »"),
     "A045": (re.compile(r"chiffres?\s+significatifs?", re.I), "« chiffres significatifs »"),
+    # Etape 13 (seconde, arithmetique, calcul, vecteurs, droites ; rapport du
+    # cartographe, _travail/L2/rapport_cartographe.md §9, arbitrage 19), meme
+    # regle que l'etape 12. Sonde de la banque (26 novembre 2026) : aucun de ces
+    # mots n'y est employe. Restent libres : « pente » seul (toit, jardin,
+    # sujets du DNB, SX-G040-01), « repère orthonormé » (SX-J053-01), « norme »
+    # seul (sujet du DNB), « inéquation quotient » (F033, MM-F-09), « multiple »,
+    # « diviseur », « pair », « impair », « produit nul » (college).
+    "H007": (re.compile(r"colinéa(?:ire|rité)s?", re.I), "« colinéaire », « colinéarité »"),
+    "H008": (re.compile(r"vecteurs?\s+directeurs?|équations?\s+cartésiennes?", re.I),
+             "« vecteur directeur », « équation cartésienne »"),
+    # « pente de la droite », « d'une droite », « des droites », « de d »,
+    # « de (AB) » ; « la pente de 12 % » d'une route reste libre.
+    "H009": (re.compile(r"équations?\s+réduites?|pentes?\s+(?:de\s+la\s+droite|d.une\s+droite|des\s+droites"
+                        r"|de\s+\$?\(?(?-i:d|[A-Z]{2})\)?(?![A-Za-zÀ-ÿ]))", re.I),
+             "« équation réduite », « pente de la droite »"),
+    "H023": (re.compile(r"bases?\s+orthonormées?", re.I), "« base orthonormée »"),
+    "H006": (re.compile(r"normes?\s+(?:d.un|du|des)\s+vecteurs?", re.I), "« norme d'un vecteur »"),
+    "H026": (re.compile(r"déterminants?", re.I), "« déterminant »"),
+    # « inéquation quotient » (F033) ne compte pas.
+    "F028": (re.compile(r"(?<![A-Za-zÀ-ÿ])équations?\s+quotients?", re.I), "« équation quotient »"),
 }
 
 
@@ -710,8 +730,14 @@ NOTATIONS_LYCEE = {
     "appartenance": (re.compile(r"[∈∉⊂⊄⊆]|\\(?:in|notin|subset|subseteq|not\s*\\in)(?![a-zA-Z])"),
                      "les symboles ∈ et ⊂", "2nde", ("A042",)),
     # 2nde : « Base orthonormée. Coordonnées d'un vecteur. Expression de la
-    # norme d'un vecteur. » En KaTeX : \| ou \lVert ... \rVert.
-    "norme": (re.compile(r"‖|\\\||\\[lr]?Vert(?![a-zA-Z])"), "la norme ‖u‖ d'un vecteur", "2nde", ()),
+    # norme d'un vecteur. » En KaTeX : \| ou \lVert ... \rVert. Introduite
+    # par H006 (cartographe de l'etape 13, arbitrage 19).
+    "norme": (re.compile(r"‖|\\\||\\[lr]?Vert(?![a-zA-Z])"), "la norme ‖u‖ d'un vecteur", "2nde", ("H006",)),
+    # 2nde : « Déterminant de deux vecteurs dans une base orthonormée, critère
+    # de colinéarité. » Notation det(u⃗, v⃗) (arbitrage 12 de l'etape 13), en
+    # KaTeX \det ; introduite par H026.
+    "determinant": (re.compile(r"\\det(?![a-zA-Z])|(?<![A-Za-z\\])det\s*\("),
+                    "la notation det(u, v) du déterminant", "2nde", ("H026",)),
     # 2nde : « on met en évidence les relations P(A) = Card(A)/Card(Ω) et
     # PB(A) = Card(A∩B)/Card(B) » (programme 2026 ; en 2019, c'etait en 1re).
     # 1re : « Distinguer P(A ∩ B), PA (B), PB (A). »

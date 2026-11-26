@@ -3698,6 +3698,34 @@ def _repere(p: dict) -> tuple[str, str]:
       intersection_libre      true : accepte deux courbes qui se coupent hors de
                               la demi-graduation (sinon refus : une resolution
                               graphique y lirait une valeur fausse)
+      Repere de seconde (etape 13, grand texte d'office et obligatoire) :
+      courbes                 {"sorte": "verticale", "x": 3, "nom": "d"} : droite
+                              x = c parallele a l'axe des ordonnees, c sur un noeud
+                              (jamais 0, l'axe lui-meme) ; ses intersections avec
+                              les autres courbes tombent sur la demi-graduation ;
+                              aucune lecture sur elle
+      vecteurs                au plus 6 : {"de": [x, y], "a": [x, y], "nom": "u",
+                              "couleur": "accent", "lecture": false} ; origine et
+                              extremite sur des noeuds ; nom de 1 ou 2 lettres
+                              (« u », « AB »), coefficient devant permis (« 2u »,
+                              « −v »), prime derriere (« u′ ») : la fleche couvre
+                              les lettres seules ; couleur "accent", "orange" ou
+                              "trait" ; "lecture" trace le deplacement horizontal
+                              puis vertical en pointilles (decouverte, corrige) ;
+                              jamais de coordonnees ecrites, ni dans le texte
+                              alternatif
+      base                    true : i et j traces depuis O (repere orthonorme :
+                              pas_x = pas_y, 1 sur un noeud)
+      textes                  au plus 8 : {"texte": "+3", "x": 2.5, "y": 1,
+                              "couleur": "trait"} : texte libre de 1 a 12
+                              caracteres, centre sur la demi-graduation, 14 px,
+                              sans chevaucher un autre texte
+      codages                 {"egaux": [[[x, y], [x, y]], [[x, y], [x, y]]],
+                              "marque": 1} (segments de meme longueur, 1 a 3
+                              traits) ou {"angle_droit": [[x, y], [x, y], [x, y]]}
+                              (sommet au milieu) ; extremites sur la
+                              demi-graduation, egalite et angle droit verifies
+                              en valeurs exactes, pas_x = pas_y
 
     Refus propres aux courbes : une droite doit passer par au moins deux noeuds
     du quadrillage dans le cadre (sinon ni son coefficient ni une image ne se
@@ -3725,9 +3753,14 @@ def _repere(p: dict) -> tuple[str, str]:
 
     brutes = p.get("courbes", [])
     lycee = isinstance(brutes, list) and any(isinstance(cb, dict) and cb.get("sorte") in SORTES_LYCEE for cb in brutes)
-    grand = p.get("grand_texte", lycee)
+    # Vecteurs, base, textes, codages, droite x = c (seconde) : grand texte
+    # d'office, et obligatoire (14 px au telephone). Sans elles, rien ne change.
+    nouveautes = _nouveautes_repere(p)
+    grand = p.get("grand_texte", lycee or bool(nouveautes))
     if not isinstance(grand, bool):
         raise FigureInvalide("grand_texte : true ou false")
+    if nouveautes and not grand:
+        raise FigureInvalide(f"grand_texte : obligatoire avec {', '.join(nouveautes)} (texte de 14 px au téléphone)")
 
     nx, ny = bornes["xmax"] - bornes["xmin"], bornes["ymax"] - bornes["ymin"]
     m = 34
@@ -3786,14 +3819,19 @@ def _repere(p: dict) -> tuple[str, str]:
                     f"graduations de l'axe des abscisses trop serrées pour un texte de 14 px "
                     f"({_relatif(pas_x * i)} et {_relatif(pas_x * j)}) : etiquettes \"une_sur_deux\" "
                     "ou moins de graduations")
+    # Boites des textes ecrits : les noms des vecteurs et les textes libres de
+    # la seconde ne doivent pas les chevaucher (simple releve, sans dessin).
+    boites_txt: list[tuple] = []
     for i in range(bornes["xmin"], bornes["xmax"] + 1):
         corps.append(_ligne(X(i), Y(0) - 4, X(i), Y(0) + 4, epaisseur=1.4))
         if ecrire(i):
             corps.append(ecrire_grad(X(i), Y(0) + dy_grad, _relatif(pas_x * i), t_grad))
+            boites_txt.append(_boite_texte(X(i), Y(0) + dy_grad, _relatif(pas_x * i), t_grad))
     for j in range(bornes["ymin"], bornes["ymax"] + 1):
         corps.append(_ligne(X(0) - 4, Y(j), X(0) + 4, Y(j), epaisseur=1.4))
         if ecrire(j):
             corps.append(ecrire_grad(X(0) - 7, Y(j) + (5 if grand else 4), _relatif(pas_y * j), t_grad, ancre="end"))
+            boites_txt.append(_boite_texte(X(0) - 7, Y(j) + (5 if grand else 4), _relatif(pas_y * j), t_grad, "end"))
     titres = []
     for cle in ("nom_x", "nom_y"):
         t = p.get(cle)
@@ -3803,8 +3841,10 @@ def _repere(p: dict) -> tuple[str, str]:
     if titres[0]:
         # Sous l'axe, au bout de la fleche : la ligne des graduations est a +17.
         corps.append(_texte_detoure(X(bornes["xmax"]) + c / 2 + 6, Y(0) + dy_titre, titres[0], t_titre, ancre="end"))
+        boites_txt.append(_boite_texte(X(bornes["xmax"]) + c / 2 + 6, Y(0) + dy_titre, titres[0], t_titre, "end"))
     if titres[1]:
         corps.append(_texte_detoure(X(0) + 9, Y(bornes["ymax"]) - c / 2 - 2, titres[1], t_titre, ancre="start"))
+        boites_txt.append(_boite_texte(X(0) + 9, Y(bornes["ymax"]) - c / 2 - 2, titres[1], t_titre, "start"))
 
     courbes = _courbes_repere(p, bornes, pas_x, pas_y)
     # Points nommes et leur etiquette (au nord-est par defaut) : le nom d'une
@@ -3848,19 +3888,37 @@ def _repere(p: dict) -> tuple[str, str]:
             # axes et dans le cadre (un nom pose sur l'axe cachait une graduation).
             essais = [cb["position_nom"]] if cb["position_nom"] is not None else [
                 0.85, 0.75, 0.92, 0.65, 0.55, 0.45, 0.35, 0.25, 0.15]
-            for t_ in essais:
-                gx, gy, ux, uy = _le_long(cb["morceaux"], t_)
-                # Normale a la courbe, du cote demande, convertie a l'ecran (y vers le bas).
-                nx_, ny_ = -uy, ux
-                if cb["cote_nom"] == "dessous":
-                    nx_, ny_ = -nx_, -ny_
-                ex, ey = X(gx) + 14 * nx_, Y(gy) - 14 * ny_
-                if (abs(ex - X(0)) >= 18 and abs(ey - Y(0)) >= 16
-                        and all(math.dist((ex, ey), q) >= 22 for q in obstacles)
-                        and X(bornes["xmin"]) + 8 <= ex <= X(bornes["xmax"]) - 8
-                        and Y(bornes["ymax"]) + 8 <= ey <= Y(bornes["ymin"]) - 4):
+            # Une droite x = c proche de l'axe des ordonnees essaie aussi
+            # l'autre cote ; les autres courbes gardent le cote demande.
+            cotes = [cb["cote_nom"]]
+            if cb["sorte"] == "verticale":
+                cotes.append("dessous" if cb["cote_nom"] == "dessus" else "dessus")
+            trouve = False
+            for cote_ in cotes:
+                for t_ in essais:
+                    gx, gy, ux, uy = _le_long(cb["morceaux"], t_)
+                    # Normale a la courbe, du cote demande, convertie a l'ecran (y vers le bas).
+                    nx_, ny_ = -uy, ux
+                    if cote_ == "dessous":
+                        nx_, ny_ = -nx_, -ny_
+                    ex, ey = X(gx) + 14 * nx_, Y(gy) - 14 * ny_
+                    if (abs(ex - X(0)) >= 18 and abs(ey - Y(0)) >= 16
+                            and all(math.dist((ex, ey), q) >= 22 for q in obstacles)
+                            and X(bornes["xmin"]) + 8 <= ex <= X(bornes["xmax"]) - 8
+                            and Y(bornes["ymax"]) + 8 <= ey <= Y(bornes["ymin"]) - 4
+                            # Repere de seconde : un nom ne chevauche jamais un
+                            # texte deja ecrit (graduation, nom d'une autre courbe).
+                            and not (nouveautes and any(_chevauche(_boite_texte(ex, ey + 5, cb["nom"], 14), b)
+                                                        for b in boites_txt))):
+                        trouve = True
+                        break
+                if trouve:
                     break
+            if nouveautes and not trouve:
+                raise FigureInvalide(f"courbe {cb['nom']} : pas de place lisible pour son nom (texte qui en chevauche "
+                                     "un autre) ; choisir position_nom ou cote_nom")
             corps.append(_texte_detoure(ex, ey + 5, cb["nom"], 14, couleur=couleur, gras=True))
+            boites_txt.append(_boite_texte(ex, ey + 5, cb["nom"], 14))
     segs = p.get("segments", [])
     if not isinstance(segs, list):
         raise FigureInvalide("segments : liste attendue")
@@ -3896,7 +3954,18 @@ def _repere(p: dict) -> tuple[str, str]:
     # recouvrirait : il prend le premier coin libre, en bas a gauche en dernier
     # (a cote de « −1 », il se relit « −10 »).
     trace = [(X(gx), Y(gy)) for cb in courbes for m in cb["morceaux"] for gx, gy in _points_de(m)]
+    seconde = _seconde_repere(p, bornes, pas_x, pas_y) if nouveautes else None
+    if seconde is not None:
+        # Les vecteurs et les textes de l'auteur ecartent « O » comme les
+        # courbes ; la base (i, j), posee sur les axes, ne compte pas : « O »
+        # reste en haut a gauche, decale de la pointe de j.
+        for v in seconde["vecteurs"]:
+            if not v["base"]:
+                trace += list(_points_de([(X(v["de"][0]), Y(v["de"][1])), (X(v["a"][0]), Y(v["a"][1]))]))
+        trace += [(X(t["x"]), Y(t["y"])) for t in seconde["textes"]]
     coins = ((-6, -6, "end"), (6, -6, "start"), (6, 15, "start"), (-6, 15, "end"))
+    if seconde is not None and seconde["base"]:
+        coins = ((-9, -6, "end"),) + coins[1:]
     for dx, dy, ancre in coins:
         centre = (X(0) + (dx - 4 if dx < 0 else dx + 4), Y(0) + dy - 4)
         if not any(math.dist(q, centre) < 12 for q in trace):
@@ -3909,6 +3978,9 @@ def _repere(p: dict) -> tuple[str, str]:
                 ce = (X(0) + (ddx - 4 if ddx < 0 else ddx + 4), Y(0) + ddy - 4)
                 return min(math.dist(q, ce) for q in trace)
             dx, dy, ancre = max(coins, key=marge)
+    if seconde is not None:
+        boites_txt.append(_boite_texte(X(0) + dx, Y(0) + dy, "O", t_o, ancre))
+        corps += _dessin_seconde(p, seconde, courbes, bornes, pas_x, pas_y, X, Y, L, H, boites_txt)
     corps.append(_texte(X(0) + dx, Y(0) + dy, "O", t_o, ancre=ancre, gras=True))
 
     noms = []
@@ -3931,6 +4003,14 @@ def _repere(p: dict) -> tuple[str, str]:
             raise FigureInvalide(f"point {nom} : position ne, no, se ou so")
         dx = 8 if pos[1] == "e" else -8
         dy = -8 if pos[0] == "n" else 18
+        if seconde is not None and nom:
+            # Repere de seconde : le nom d'un point ne chevauche aucun texte
+            # (graduation d'un point pose sur un axe, nom de vecteur, texte libre).
+            boite = _boite_texte(px + dx, py + dy, nom, 14, "start" if dx > 0 else "end")
+            if any(_chevauche(boite, b) for b in boites_txt):
+                raise FigureInvalide(f"point {nom} : son nom chevauche un autre texte ; changer sa position "
+                                     "(ne, no, se, so)")
+            boites_txt.append(boite)
         corps.append(_texte(px + dx, py + dy, nom, 14, ancre="start" if dx > 0 else "end", couleur=ACCENT, gras=True))
         noms.append(nom)
 
@@ -3940,14 +4020,385 @@ def _repere(p: dict) -> tuple[str, str]:
     if courbes:
         # Le nom seulement : l'expression donnerait la reponse d'une lecture.
         alt += ", avec " + ", ".join(
-            ("la droite" if cb["sorte"] == "affine" else "la courbe") + (f" {cb['nom']}" if cb["nom"] else "")
+            ("la droite" if cb["sorte"] in ("affine", "verticale") else "la courbe")
+            + (f" {cb['nom']}" if cb["nom"] else "")
             for cb in courbes)
     nommes = [n for n in noms if n]
     if nommes:
         alt += ", avec les points " + ", ".join(nommes)
     if len(nommes) < len(noms):
         alt += f", {'et ' if nommes else 'avec '}{len(noms) - len(nommes)} point(s) sans nom"
+    if seconde is not None:
+        # Les noms seulement, la fleche ecrite en caracteres (u⃗) : jamais les
+        # coordonnees, qui sont souvent la reponse.
+        if seconde["base"]:
+            alt += f", dans la base (i{FLECHE_COMBINANTE}, j{FLECHE_COMBINANTE})"
+        auteur = [v for v in seconde["vecteurs"] if not v["base"]]
+        if auteur:
+            dits = [_nom_vecteur_alt(v) for v in auteur if v["nom"]]
+            alt += ", avec " + (f"le vecteur {dits[0]}" if len(auteur) == 1 and dits else
+                                f"les vecteurs {', '.join(dits)}" if len(dits) == len(auteur) else
+                                f"{len(auteur)} vecteurs" + (f" dont {', '.join(dits)}" if dits else ""))
     return _svg(L, H, corps, alt), alt
+
+
+# ---------------------------------------------------------------------------
+#  Repere de seconde (etape 13) : vecteurs, base (i, j), textes, codages
+# ---------------------------------------------------------------------------
+# Tout passe par des chemins neufs, appeles seulement quand l'une de ces cles
+# (ou une droite x = c) est presente : les figures d'avant ne changent pas
+# d'un octet.
+
+ORANGE = "#c2410c"
+COULEURS_REPERE = {"accent": ACCENT, "orange": ORANGE, "trait": TRAIT}
+# Fleche combinante (U+20D7) : le texte alternatif ecrit u⃗ en caracteres.
+FLECHE_COMBINANTE = chr(0x20D7)
+# Nom d'un vecteur : 1 ou 2 lettres (u, AB), un coefficient devant au besoin
+# (2u, −v, −3u), un prime derriere (u′). La fleche couvre les lettres seules.
+NOM_VECTEUR = re.compile(r"^(?P<k>[−-]?\d{0,2})(?P<l>[A-Za-z]{1,2})(?P<p>[′']?)$")
+CLES_REPERE_SECONDE = ("vecteurs", "base", "textes", "codages")
+VECTEURS_MAX = 6
+TEXTES_MAX = 8
+T_NOM_VECTEUR = 15
+# Un vecteur va d'un noeud a un autre : il mesure au moins une graduation, soit
+# 16,25 px a l'ecran (16 graduations au plus), assez pour sa pointe de 11 px.
+
+
+def _boite_texte(x: float, y: float, t: str, taille: int, ancre: str = "middle") -> tuple:
+    """Boite estimee d'un texte SVG (meme largeur que _placer)."""
+    w = _largeur_texte(t, taille)
+    x0 = x - (w if ancre == "end" else w / 2 if ancre == "middle" else 0)
+    return (x0 - 1, y - 0.78 * taille, x0 + w + 1, y + 2)
+
+
+def _chevauche(a: tuple, b: tuple) -> bool:
+    """Deux boites qui se recouvrent (se toucher par un bord ne compte pas)."""
+    return not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+
+
+def _nouveautes_repere(p: dict) -> list[str]:
+    """Cles du repere de seconde presentes : elles imposent le grand texte."""
+    cles = [k for k in CLES_REPERE_SECONDE if p.get(k) not in (None, False, [])]
+    brutes = p.get("courbes", [])
+    if isinstance(brutes, list) and any(isinstance(cb, dict) and cb.get("sorte") == "verticale" for cb in brutes):
+        cles.append("droite verticale")
+    return cles
+
+
+def _noeud_repere(q, quoi: str, bornes: dict, pas_x: Fraction, pas_y: Fraction, demi: bool = False):
+    """[x, y] en valeurs -> (gx, gy) en graduations, sur un noeud (ou la
+    demi-graduation) et dans le cadre ; sinon refus."""
+    if not isinstance(q, (list, tuple)) or len(q) != 2:
+        raise FigureInvalide(f"{quoi} : s'écrit [x, y]")
+    vx, vy = _nombre(q[0], f"{quoi}.x"), _nombre(q[1], f"{quoi}.y")
+    gx, gy = vx / pas_x, vy / pas_y
+    grain = 2 if demi else 1
+    if (grain * gx).denominator != 1 or (grain * gy).denominator != 1:
+        raise FigureInvalide(f"{quoi} : ({_coord(vx)} ; {_coord(vy)}) hors "
+                             + ("de la demi-graduation" if demi else "des nœuds du quadrillage"))
+    if not (bornes["xmin"] <= gx <= bornes["xmax"] and bornes["ymin"] <= gy <= bornes["ymax"]):
+        raise FigureInvalide(f"{quoi} : ({_coord(vx)} ; {_coord(vy)}) hors du repère")
+    return gx, gy
+
+
+def _superposes(v: dict, w: dict) -> bool:
+    """Deux vecteurs sur une meme droite qui se recouvrent sur plus d'un point."""
+    (ax, ay), (bx, by) = v["de"], v["a"]
+    (cx, cy), (dx, dy) = w["de"], w["a"]
+    ux, uy = bx - ax, by - ay
+    if ux * (dy - cy) - uy * (dx - cx) != 0 or ux * (cy - ay) - uy * (cx - ax) != 0:
+        return False
+
+    def t(x, y):
+        return (x - ax) * ux + (y - ay) * uy
+    lo, hi = sorted((t(cx, cy), t(dx, dy)))
+    return min(ux * ux + uy * uy, hi) > max(0, lo)
+
+
+def _nom_vecteur_alt(v: dict) -> str:
+    k, l, pr = v["parties"]
+    return f"{k}{l}{FLECHE_COMBINANTE}{pr}"
+
+
+def _seconde_repere(p: dict, bornes: dict, pas_x: Fraction, pas_y: Fraction) -> dict:
+    """Lit et controle les vecteurs, la base, les textes et les codages."""
+    brutes = p.get("vecteurs") or []
+    if not isinstance(brutes, list) or len(brutes) > VECTEURS_MAX:
+        raise FigureInvalide(f"vecteurs : liste d'au plus {VECTEURS_MAX} vecteurs")
+    vecteurs, noms = [], set()
+    for k, v in enumerate(brutes):
+        if not isinstance(v, dict):
+            raise FigureInvalide(f"vecteur {k + 1} : objet attendu")
+        nom = v.get("nom") or ""
+        if not isinstance(nom, str):
+            raise FigureInvalide(f"vecteur {k + 1} : nom écrit en texte")
+        quoi = f"vecteur {nom or k + 1}"
+        m = NOM_VECTEUR.match(nom) if nom else None
+        if nom and m is None:
+            raise FigureInvalide(f"{quoi} : nom de 1 ou 2 lettres, avec au besoin un coefficient devant (« 2u », "
+                                 "« −v ») et un prime derrière (« u′ »)")
+        if nom and nom in noms:
+            raise FigureInvalide(f"{quoi} : deux vecteurs portent le même nom")
+        noms.add(nom)
+        de = _noeud_repere(v.get("de"), f"{quoi} (origine)", bornes, pas_x, pas_y)
+        a = _noeud_repere(v.get("a"), f"{quoi} (extrémité)", bornes, pas_x, pas_y)
+        if de == a:
+            raise FigureInvalide(f"{quoi} : origine et extrémité confondues (vecteur nul : rien à dessiner)")
+        couleur = COULEURS_REPERE.get(v.get("couleur", "accent"))
+        if couleur is None:
+            raise FigureInvalide(f"{quoi} : couleur \"accent\", \"orange\" ou \"trait\"")
+        lecture = v.get("lecture", False)
+        if not isinstance(lecture, bool):
+            raise FigureInvalide(f"{quoi} : lecture true ou false")
+        parties = (m.group("k").replace("-", MOINS), m.group("l"), m.group("p").replace("'", "′")) if m else ("", "", "")
+        vecteurs.append({"nom": nom, "parties": parties, "de": de, "a": a, "couleur": couleur,
+                         "lecture": lecture, "base": False})
+    base = p.get("base", False)
+    if not isinstance(base, bool):
+        raise FigureInvalide("base : true ou false")
+    if base:
+        if pas_x != pas_y:
+            raise FigureInvalide("base : (i, j) est une base orthonormée, même pas sur les deux axes (pas_x = pas_y)")
+        u = 1 / pas_x
+        if u.denominator != 1:
+            raise FigureInvalide("base : 1 doit tomber sur un nœud des deux axes (pas de la forme 1/n)")
+        if u > bornes["xmax"] or u > bornes["ymax"]:
+            raise FigureInvalide("base : les points (1 ; 0) et (0 ; 1) doivent être dans le repère")
+        if {"i", "j"} & noms:
+            raise FigureInvalide("base : les noms i et j sont pris par la base")
+        vecteurs = [{"nom": "i", "parties": ("", "i", ""), "de": (Fraction(0), Fraction(0)), "a": (u, Fraction(0)),
+                     "couleur": ORANGE, "lecture": False, "base": True},
+                    {"nom": "j", "parties": ("", "j", ""), "de": (Fraction(0), Fraction(0)), "a": (Fraction(0), u),
+                     "couleur": ORANGE, "lecture": False, "base": True}] + vecteurs
+    for i in range(len(vecteurs)):
+        for j in range(i + 1, len(vecteurs)):
+            if _superposes(vecteurs[i], vecteurs[j]):
+                ni, nj = vecteurs[i]["nom"] or i + 1, vecteurs[j]["nom"] or j + 1
+                raise FigureInvalide(f"vecteurs {ni} et {nj} : superposés sur une même droite, l'un cache l'autre")
+
+    brutes = p.get("textes") or []
+    if not isinstance(brutes, list) or len(brutes) > TEXTES_MAX:
+        raise FigureInvalide(f"textes : liste d'au plus {TEXTES_MAX} textes")
+    textes = []
+    for k, t in enumerate(brutes):
+        if not isinstance(t, dict):
+            raise FigureInvalide(f"texte {k + 1} : objet attendu")
+        ecrit = t.get("texte")
+        if not isinstance(ecrit, str) or not 0 < len(ecrit.strip()) <= 12:
+            raise FigureInvalide(f"texte {k + 1} : de 1 à 12 caractères")
+        gx, gy = _noeud_repere([t.get("x"), t.get("y")], f"texte « {ecrit} »", bornes, pas_x, pas_y, demi=True)
+        couleur = COULEURS_REPERE.get(t.get("couleur", "trait"))
+        if couleur is None:
+            raise FigureInvalide(f"texte « {ecrit} » : couleur \"accent\", \"orange\" ou \"trait\"")
+        textes.append({"texte": ecrit.replace("-", MOINS), "x": gx, "y": gy, "couleur": couleur})
+
+    brutes = p.get("codages") or []
+    if not isinstance(brutes, list):
+        raise FigureInvalide("codages : liste attendue")
+    if brutes and pas_x != pas_y:
+        raise FigureInvalide("codages : même pas sur les deux axes, sinon le dessin ne montre ni les longueurs ni les "
+                             "angles vrais")
+    codages = []
+    for k, cd in enumerate(brutes):
+        quoi = f"codage {k + 1}"
+        if not isinstance(cd, dict) or ("egaux" in cd) == ("angle_droit" in cd):
+            raise FigureInvalide(f"{quoi} : {{\"egaux\": [...]}} ou {{\"angle_droit\": [A, S, B]}}")
+        if "egaux" in cd:
+            segs = cd["egaux"]
+            if not isinstance(segs, list) or not 2 <= len(segs) <= 4:
+                raise FigureInvalide(f"{quoi} : 2 à 4 segments [[x, y], [x, y]]")
+            marque = cd.get("marque", 1)
+            if marque not in (1, 2, 3) or isinstance(marque, bool):
+                raise FigureInvalide(f"{quoi} : marque 1, 2 ou 3 (traits de codage)")
+            lus, longueurs = [], []
+            for s in segs:
+                if not isinstance(s, list) or len(s) != 2:
+                    raise FigureInvalide(f"{quoi} : chaque segment s'écrit [[x, y], [x, y]]")
+                e1 = _noeud_repere(s[0], quoi, bornes, pas_x, pas_y, demi=True)
+                e2 = _noeud_repere(s[1], quoi, bornes, pas_x, pas_y, demi=True)
+                if e1 == e2:
+                    raise FigureInvalide(f"{quoi} : extrémités confondues")
+                lus.append((e1, e2))
+                longueurs.append((e2[0] - e1[0]) ** 2 + (e2[1] - e1[1]) ** 2)
+            if len(set(longueurs)) != 1:
+                raise FigureInvalide(f"{quoi} : segments codés de même longueur qui ne le sont pas "
+                                     "(la figure tromperait l'œil)")
+            codages.append({"egaux": lus, "marque": marque})
+        else:
+            pts = cd["angle_droit"]
+            if not isinstance(pts, list) or len(pts) != 3:
+                raise FigureInvalide(f"{quoi} : angle_droit s'écrit [A, S, B], sommet S au milieu")
+            A, S, B = (_noeud_repere(q, quoi, bornes, pas_x, pas_y, demi=True) for q in pts)
+            if A == S or B == S:
+                raise FigureInvalide(f"{quoi} : un côté de l'angle est nul")
+            if (A[0] - S[0]) * (B[0] - S[0]) + (A[1] - S[1]) * (B[1] - S[1]) != 0:
+                raise FigureInvalide(f"{quoi} : angle codé droit qui ne l'est pas (la figure tromperait l'œil)")
+            codages.append({"angle_droit": (A, S, B)})
+    return {"vecteurs": vecteurs, "base": base, "textes": textes, "codages": codages}
+
+
+def _placer_nom_vecteur(v: dict, ecran: tuple, boites: list, autres: list, traits: list, axes: list,
+                        pts_courbes: list, L: float, H: float) -> tuple:
+    """Place le nom d'un vecteur le long de son trait, du premier cote libre :
+    jamais sur un autre texte ni hors de la figure (refus sinon), en evitant
+    les traits et les courbes. Rend (x de debut du texte, ligne de base)."""
+    (x1, y1), (x2, y2) = ecran
+    n = math.hypot(x2 - x1, y2 - y1)
+    ux, uy = (x2 - x1) / n, (y2 - y1) / n
+    nx, ny = -uy, ux
+    k, l, pr = v["parties"]
+    largeur = sum(_largeur_texte(s, T_NOM_VECTEUR) for s in (k, l, pr) if s)
+    w, h = largeur + 2, 22
+    meilleur = None
+    for rang, t in enumerate((0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8)):
+        for cote, sg in enumerate((1, -1)):
+            for ecart in (5, 10):
+                d = ecart + abs(nx) * w / 2 + abs(ny) * h / 2
+                cx = x1 + (x2 - x1) * t + sg * nx * d
+                cy = y1 + (y2 - y1) * t + sg * ny * d
+                boite = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+                if boite[0] < 1 or boite[1] < 1 or boite[2] > L - 1 or boite[3] > H - 1:
+                    continue
+                if any(_chevauche(boite, b) for b in boites + autres):
+                    continue
+                score = rang + 2 * cote + 3 * (ecart > 5)
+                score += 10 * sum(1 for a, b in traits if _coupe_boite(a, b, boite))
+                score += 3 * sum(1 for a, b in axes if _coupe_boite(a, b, boite))
+                score += 10 * any(boite[0] <= x <= boite[2] and boite[1] <= y <= boite[3] for x, y in pts_courbes)
+                if meilleur is None or score < meilleur[0]:
+                    meilleur = (score, cx, cy, boite)
+    if meilleur is None:
+        raise FigureInvalide(f"vecteur {v['nom']} : pas de place lisible pour son nom (il chevaucherait un autre "
+                             "texte ou sortirait de la figure) ; écarter les vecteurs ou agrandir le repère")
+    _, cx, cy, boite = meilleur
+    boites.append(boite)
+    return cx - largeur / 2, cy + h / 2 - 4
+
+
+def _dessin_seconde(p: dict, seconde: dict, courbes: list, bornes: dict, pas_x: Fraction, pas_y: Fraction,
+                    X, Y, L: float, H: float, boites: list) -> list[str]:
+    """Codages, vecteurs (pointes, lectures, noms) et textes libres."""
+    corps: list[str] = []
+    # Noms et croix des points (dessines plus loin, apres « O ») : a eviter ;
+    # ranges a part, chaque point controle ensuite son nom contre `boites`.
+    autres: list[tuple] = []
+    for pt in p.get("points", []):
+        try:
+            px = X(float(_nombre(pt.get("x"), "points.x") / pas_x))
+            py = Y(float(_nombre(pt.get("y"), "points.y") / pas_y))
+        except (FigureInvalide, AttributeError):
+            continue                     # refuse plus loin, avec son message
+        pos = pt.get("position", "ne") if pt.get("position", "ne") in ("ne", "no", "se", "so") else "ne"
+        dx, dy = (8 if pos[1] == "e" else -8), (-8 if pos[0] == "n" else 18)
+        nom = str(pt.get("nom", ""))[:3]
+        autres.append((px - 6, py - 6, px + 6, py + 6))
+        if nom:
+            autres.append(_boite_texte(px + dx, py + dy, nom, 14, "start" if dx > 0 else "end"))
+    ecran = [((X(v["de"][0]), Y(v["de"][1])), (X(v["a"][0]), Y(v["a"][1]))) for v in seconde["vecteurs"]]
+    traits = []
+    for (x1, y1), (x2, y2) in ecran:
+        n = math.hypot(x2 - x1, y2 - y1)
+        ux, uy = (x2 - x1) / n, (y2 - y1) / n
+        g = (x2 - ux * 11 - uy * 5, y2 - uy * 11 + ux * 5)
+        d = (x2 - ux * 11 + uy * 5, y2 - uy * 11 - ux * 5)
+        traits += [((x1, y1), (x2, y2)), (g, (x2, y2)), (d, (x2, y2)), (g, d)]
+    for sg in p.get("segments", []):
+        try:
+            a = (X(float(_nombre(sg["de"][0], "x") / pas_x)), Y(float(_nombre(sg["de"][1], "y") / pas_y)))
+            b = (X(float(_nombre(sg["a"][0], "x") / pas_x)), Y(float(_nombre(sg["a"][1], "y") / pas_y)))
+            traits.append((a, b))
+        except (FigureInvalide, KeyError, TypeError, IndexError):
+            continue
+    axes = [((X(bornes["xmin"]), Y(0)), (X(bornes["xmax"]), Y(0))), ((X(0), Y(bornes["ymin"])), (X(0), Y(bornes["ymax"])))]
+    pts_courbes = [(X(gx), Y(gy)) for cb in courbes for m in cb["morceaux"] for gx, gy in _points_de(m)]
+
+    # Textes libres : places fixes, controlees avant les noms des vecteurs.
+    for t in seconde["textes"]:
+        tx, ty = X(t["x"]), Y(t["y"]) + 5
+        boite = _boite_texte(tx, ty, t["texte"], 14)
+        if boite[0] < 1 or boite[1] < 1 or boite[2] > L - 1 or boite[3] > H - 1:
+            raise FigureInvalide(f"texte « {t['texte']} » : sort de la figure")
+        if any(_chevauche(boite, b) for b in boites + autres):
+            raise FigureInvalide(f"texte « {t['texte']} » : chevauche un autre texte ou un point "
+                                 "(graduation, nom, « O »)")
+        boites.append(boite)
+
+    for cd in seconde["codages"]:
+        if "egaux" in cd:
+            for e1, e2 in cd["egaux"]:
+                (xa, ya), (xb, yb) = (X(e1[0]), Y(e1[1])), (X(e2[0]), Y(e2[1]))
+                n = math.hypot(xb - xa, yb - ya)
+                ux, uy = (xb - xa) / n, (yb - ya) / n
+                mx, my = (xa + xb) / 2, (ya + yb) / 2
+                for r in range(cd["marque"]):
+                    s = (r - (cd["marque"] - 1) / 2) * 4
+                    cx, cy = mx + ux * s, my + uy * s
+                    corps.append(_ligne(cx - uy * 6, cy + ux * 6, cx + uy * 6, cy - ux * 6, epaisseur=1.6))
+        else:
+            A, S, B = ((X(q[0]), Y(q[1])) for q in cd["angle_droit"])
+            ua = ((A[0] - S[0]) / math.dist(A, S), (A[1] - S[1]) / math.dist(A, S))
+            ub = ((B[0] - S[0]) / math.dist(B, S), (B[1] - S[1]) / math.dist(B, S))
+            q1 = (S[0] + ua[0] * 9, S[1] + ua[1] * 9)
+            q2 = (q1[0] + ub[0] * 9, q1[1] + ub[1] * 9)
+            q3 = (S[0] + ub[0] * 9, S[1] + ub[1] * 9)
+            corps.append(f'<path d="M{q1[0]:.1f},{q1[1]:.1f} L{q2[0]:.1f},{q2[1]:.1f} L{q3[0]:.1f},{q3[1]:.1f}" '
+                         f'fill="none" stroke="{TRAIT}" stroke-width="1.4"/>')
+
+    for v, ((x1, y1), (x2, y2)) in zip(seconde["vecteurs"], ecran):
+        if v["lecture"] and x1 != x2 and y1 != y2:
+            # Deplacement horizontal, puis vertical (lecture des coordonnees).
+            corps.append(f'<path d="M{x1:.1f},{y1:.1f} H{x2:.1f} V{y2:.1f}" fill="none" stroke="{v["couleur"]}" '
+                         f'stroke-width="1.3" stroke-dasharray="4 3"/>')
+    for v, ((x1, y1), (x2, y2)) in zip(seconde["vecteurs"], ecran):
+        n = math.hypot(x2 - x1, y2 - y1)
+        ux, uy = (x2 - x1) / n, (y2 - y1) / n
+        # Le trait s'arrete au pied de la pointe (meme dessin que `geometrie`).
+        corps.append(_ligne(x1, y1, x2 - ux * 9, y2 - uy * 9, couleur=v["couleur"], epaisseur=2.2))
+        corps.append(f'<path d="M{x2:.1f},{y2:.1f} L{x2 - ux * 11 - uy * 5:.1f},{y2 - uy * 11 + ux * 5:.1f} '
+                     f'L{x2 - ux * 11 + uy * 5:.1f},{y2 - uy * 11 - ux * 5:.1f} Z" fill="{v["couleur"]}"/>')
+    for v, seg in zip(seconde["vecteurs"], ecran):
+        if not v["nom"]:
+            continue
+        x0, yb = _placer_nom_vecteur(v, seg, boites, autres, traits, axes, pts_courbes, L, H)
+        k, l, pr = v["parties"]
+        corps.append(_texte_detoure(x0, yb, k + l + pr, T_NOM_VECTEUR, ancre="start", couleur=v["couleur"], gras=True))
+        # Fleche au-dessus des lettres seules (« 2u » : sur le u).
+        xa = x0 + (_largeur_texte(k, T_NOM_VECTEUR) if k else 0)
+        xb = xa + _largeur_texte(l, T_NOM_VECTEUR)
+        yf = yb - 15
+        corps.append(_ligne(xa - 1, yf, xb + 1, yf, couleur=v["couleur"], epaisseur=1.3))
+        corps.append(f'<path d="M{xb + 3:.1f},{yf:.1f} l-5,-3 v6 z" fill="{v["couleur"]}"/>')
+    for t in seconde["textes"]:
+        corps.append(_texte_detoure(X(t["x"]), Y(t["y"]) + 5, t["texte"], 14, couleur=t["couleur"]))
+    return corps
+
+
+def _intersection_verticale(ca: dict, cb: dict, i: int, j: int, bornes: dict, pas_x: Fraction, pas_y: Fraction):
+    """Point commun d'une droite x = c et d'une autre courbe : sur la
+    demi-graduation s'il est dans le cadre (sinon refus, comme les autres)."""
+    nom_a, nom_b = ca["nom"] or i + 1, cb["nom"] or j + 1
+    if ca["sorte"] != "verticale":
+        ca, cb = cb, ca
+    if cb["sorte"] == "verticale":
+        return                           # deux droites x = c distinctes : paralleles
+    g = ca["fonction"][1]
+    sorte, f = cb["fonction"]
+    if sorte in SORTES_LYCEE:
+        if not f.definie(g):
+            return
+        gy = f.valeur(g)
+    elif sorte == "ligne":
+        if not f[0][0] <= g <= f[-1][0]:
+            return
+        gy = _valeur(cb["fonction"], g)
+    else:
+        gy = f(Fraction(g))
+    if bornes["ymin"] <= gy <= bornes["ymax"] and (2 * gy).denominator != 1:
+        lisse = sorte == "lisse"
+        raise FigureInvalide(
+            f"courbes {nom_a} et {nom_b} : elles se coupent en ({_coord(g * pas_x)} ; {_coord(gy * pas_y)}), "
+            + ("hors des points donnés de la courbe lisse " if lisse else "hors de la demi-graduation ")
+            + "(intersection_libre pour l'accepter)")
 
 
 COULEURS_COURBES = (ACCENT, "#c2410c", TRAIT)
@@ -4051,6 +4502,22 @@ def _courbes_repere(p: dict, bornes: dict, pas_x: Fraction, pas_y: Fraction) -> 
             if cb.get("marques"):
                 marques = [(float(gx), float(gy)) for gx, gy in sommets]
             fonction = ("ligne", sommets)
+        elif sorte == "verticale":
+            # Droite x = c (seconde, H009) : pas une courbe de fonction ; sur un
+            # noeud, pour que c se lise surement.
+            if cb.get("asymptotes") is not None:
+                raise FigureInvalide(f"{quoi} : \"asymptotes\" seulement pour la fonction inverse")
+            g = _nombre(cb.get("x"), f"{quoi}.x") / pas_x
+            if g.denominator != 1 or not x0 <= g <= x1:
+                raise FigureInvalide(f"{quoi} : x = {_coord(g * pas_x)} doit être un nœud de l'axe des abscisses, "
+                                     "dans le cadre")
+            if g == 0:
+                raise FigureInvalide(f"{quoi} : x = 0 est l'axe des ordonnées lui-même ; le nommer dans l'énoncé "
+                                     "plutôt que le redessiner")
+            if any(r["sorte"] == "verticale" and r["fonction"][1] == g for r in res):
+                raise FigureInvalide(f"{quoi} : deux droites x = {_coord(g * pas_x)} confondues")
+            morceaux = [[(float(g), float(y0)), (float(g), float(y1))]]
+            fonction = ("verticale", g)
         elif sorte == "lisse":
             if cb.get("asymptotes") is not None:
                 raise FigureInvalide(f"{quoi} : \"asymptotes\" seulement pour la fonction inverse")
@@ -4071,7 +4538,7 @@ def _courbes_repere(p: dict, bornes: dict, pas_x: Fraction, pas_y: Fraction) -> 
                 asymptotes = [("v", float(fl.c)), ("h", float(fl.b))]
         else:
             raise FigureInvalide(f"{quoi} : sorte \"affine\", \"carre\", \"second_degre\", \"ligne\", "
-                                 "\"inverse\", \"racine\", \"cube\" ou \"lisse\"")
+                                 "\"inverse\", \"racine\", \"cube\", \"lisse\" ou \"verticale\"")
         entree = {"sorte": sorte, "nom": nom, "tirets": bool(cb.get("tirets")), "cote_nom": cote,
                   "morceaux": morceaux, "marques": marques, "fonction": fonction,
                   "position_nom": pos}
@@ -4084,6 +4551,9 @@ def _courbes_repere(p: dict, bornes: dict, pas_x: Fraction, pas_y: Fraction) -> 
     if not p.get("intersection_libre"):
         for i in range(len(res)):
             for j in range(i + 1, len(res)):
+                if "verticale" in (res[i]["sorte"], res[j]["sorte"]):
+                    _intersection_verticale(res[i], res[j], i, j, bornes, pas_x, pas_y)
+                    continue
                 for gx in _intersections(res[i]["fonction"], res[j]["fonction"], bornes):
                     # Valeur prise sur la courbe du lycee s'il y en a une : une
                     # racine approchee peut tomber juste hors d'une ligne brisee.
@@ -4702,6 +5172,9 @@ def _lectures_repere(p: dict, courbes: list[dict], bornes: dict, pas_x: Fraction
         cb = par_nom.get(str(le.get("courbe", "")))
         if cb is None:
             raise FigureInvalide(f"lecture : courbe « {le.get('courbe')} » inconnue (nommer la courbe)")
+        if cb["sorte"] == "verticale":
+            raise FigureInvalide(f"lecture sur {cb['nom']} : une droite x = c n'a ni image ni antécédent à lire "
+                                 "(lire son point d'intersection avec une autre droite)")
         if ("x" in le) == ("y" in le):
             raise FigureInvalide("lecture : donner x (image) ou y (antécédents), pas les deux")
         if "x" in le:

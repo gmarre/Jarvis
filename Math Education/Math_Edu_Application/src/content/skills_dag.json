@@ -9,12 +9,12 @@
       "Programme de mathématiques pour le cycle 3 (CM1, CM2, 6e)",
       "Annexe 2 - Programme de mathématiques pour le cycle 4 (5e, 4e, 3e)"
     ],
-    "total_skills": 376,
+    "total_skills": 405,
     "domains": [
       {
         "id": "A",
         "name": "Numération",
-        "count": 46
+        "count": 50
       },
       {
         "id": "B",
@@ -39,12 +39,17 @@
       {
         "id": "F",
         "name": "Algèbre",
-        "count": 35
+        "count": 43
       },
       {
         "id": "G",
         "name": "Espace et géométrie",
         "count": 65
+      },
+      {
+        "id": "H",
+        "name": "Géométrie repérée",
+        "count": 17
       },
       {
         "id": "J",
@@ -2014,6 +2019,130 @@
         {
           "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Nombres réels, présentation",
           "quote": "La notation de la valeur absolue est introduite pour exprimer la distance entre deux nombres réels et caractériser les intervalles de centre donné. Toute autre utilisation est hors programme."
+        }
+      ]
+    },
+    {
+      "id": "A047",
+      "domain": "A",
+      "domain_name": "Numération",
+      "label": "Multiples et diviseurs dans ℤ : a = kb, le prouver ou le réfuter",
+      "description": "Savoir que, pour des entiers relatifs a et b, a est un multiple de b, et b un diviseur de a, s'il existe un entier k tel que a = kb ; le prouver en donnant k (−56 = 8 × (−7) : −56 est un multiple de 8 et de −7) ou le réfuter en montrant qu'aucun entier ne convient (50 = 7 × 7 + 1, donc 50 ÷ 7 n'est pas un entier) ; savoir que 0 est un multiple de tout entier, que 1 et −1 divisent tout entier ; lister les diviseurs positifs d'un entier. L'erreur type est d'échanger « multiple de » et « diviseur de » (dire que 8 est un multiple de 56), ou de croire qu'un entier négatif n'a ni multiple ni diviseur. Réponse : l'entier k (nombre), vrai ou faux, QCM. Figure : aucune.",
+      "prerequisites": [
+        "A042",
+        "A016"
+      ],
+      "difficulty": 6,
+      "school_level": "2nde",
+      "validation_test": "Donne l'entier k tel que −133 = 19k. Vrai ou faux : −9 est un diviseur de 0. Vrai ou faux : 6 est un multiple de 42.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Contenus",
+          "quote": "Définition des notions de multiple, de diviseur, de nombre pair, de nombre impair : a est multiple de b s’il existe un entier k tel que a = kb."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Contenus",
+          "quote": "Notations ℕ et ℤ."
+        }
+      ]
+    },
+    {
+      "id": "A048",
+      "domain": "A",
+      "domain_name": "Numération",
+      "label": "Démontrer qu'une expression est un multiple de a : somme de deux multiples",
+      "description": "Pour une valeur numérique de a, démontrer que la somme de deux multiples de a est un multiple de a (si m = ak et n = ak', alors m + n = a(k + k'), et k + k' est un entier) ; prouver qu'une expression entière est un multiple d'un entier pour tout n en la factorisant (12n + 30 = 6(2n + 5), et 2n + 5 est un entier) ; prouver qu'elle ne l'est pas toujours par un contre-exemple. L'erreur type est de vérifier sur deux exemples et de conclure pour tous les entiers, ou d'écrire m = ak et n = ak avec le même k. Réponse : vrai ou faux, QCM (quelle factorisation prouve), un facteur manquant (nombre) ; la démonstration du programme en type « ordre », « quelle étape justifie », « trouver l'erreur ». Évaluation partielle : la rédaction n'est pas évaluée. Figure : aucune.",
+      "prerequisites": [
+        "A047",
+        "F065"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Vrai ou faux : pour tout entier n, 21n + 35 est un multiple de 7. Complète : 18n − 45 = 9(2n − …). Vrai ou faux : pour tout entier n, 10n + 4 est un multiple de 4.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Démonstrations",
+          "quote": "Pour une valeur numérique de a, la somme de deux multiples de a est multiple de a."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique",
+          "quote": "mobiliser un contre-exemple pour montrer qu'une proposition est fausse ;"
+        }
+      ]
+    },
+    {
+      "id": "A049",
+      "domain": "A",
+      "domain_name": "Numération",
+      "label": "Pair, impair : 2k et 2k + 1 ; le carré d'un nombre impair est impair",
+      "description": "Savoir qu'un entier est pair s'il est un multiple de 2 (n = 2k) et impair s'il s'écrit n = 2k + 1, avec k entier ; démontrer que le carré d'un nombre impair est impair ((2k + 1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1) ; déterminer la parité d'une somme, d'un produit ou d'une expression, au besoin en distinguant deux cas (n pair, n impair) ; écrire deux impairs avec deux lettres différentes. L'erreur type est d'écrire deux impairs 2k + 1 et 2k + 1 avec le même k, ou de croire que 2k + 1 est impair quand k n'est pas entier. Réponse : vrai ou faux, QCM (pair, impair, cela dépend), type « ordre » et « quelle étape justifie » pour la démonstration du programme. Figure : aucune.",
+      "prerequisites": [
+        "A048",
+        "F020"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Vrai ou faux : pour tout entier k, 10k + 7 est impair. L'entier n est impair : n² + 5 est-il pair, impair, ou cela dépend-il de n ?",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Démonstrations",
+          "quote": "Le carré d’un nombre impair est impair."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Contenus",
+          "quote": "Définition des notions de multiple, de diviseur, de nombre pair, de nombre impair : a est multiple de b s’il existe un entier k tel que a = kb."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique",
+          "quote": "Par ailleurs, les élèves produisent des raisonnements par disjonction des cas et par l'absurde."
+        }
+      ]
+    },
+    {
+      "id": "A050",
+      "domain": "A",
+      "domain_name": "Numération",
+      "label": "Multiples, diviseurs, parité : modéliser et résoudre des problèmes",
+      "description": "Traduire une situation par des multiples, des diviseurs ou la parité et la résoudre : rangées et paquets sans reste, carrelage sans découpe, évènements qui reviennent ensemble, nombre de poignées de main pair ; décider si un entier est un multiple d'un autre (reste nul) ; trouver le plus grand multiple de a inférieur ou égal à b par la division euclidienne b = aq + r, avec un reste r positif ou nul et plus petit que a (le multiple est aq). Exemple : le plus grand multiple de 23 inférieur ou égal à 500 est 23 × 21 = 483. L'erreur type est de donner le quotient q au lieu du multiple aq, ou un multiple supérieur à b. Réponse : un nombre, QCM. Figure : aucune (une situation de carrelage peut prendre une figure geometrie existante).",
+      "prerequisites": [
+        "A049",
+        "A017"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Quel est le plus grand multiple de 37 inférieur ou égal à 1 000 ? Un rectangle de 105 cm sur 135 cm doit être pavé sans découpe par des carrés identiques, de côté entier en centimètres, le plus grand possible : quel est ce côté ?",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Capacités attendues",
+          "quote": "Modéliser et résoudre des problèmes mobilisant les notions de multiple, de diviseur, de nombre pair, de nombre impair."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Exemples d'algorithme",
+          "quote": "Pour des entiers a et b donnés, déterminer le plus grand multiple de a inférieur ou égal à b."
         }
       ]
     },
@@ -7477,6 +7606,32 @@
       ]
     },
     {
+      "id": "F028",
+      "domain": "F",
+      "domain_name": "Algèbre",
+      "label": "Équation quotient A(x)/B(x) = k : valeurs interdites, A(x) = kB(x)",
+      "description": "Résoudre A(x)/B(x) = k : chercher d'abord les valeurs interdites (B(x) = 0) ; pour k = 0, résoudre A(x) = 0 puis écarter les valeurs interdites ; pour k non nul, multiplier les deux membres par B(x), non nul, et résoudre A(x) = kB(x). Exemples : (3x − 6)/(x + 1) = 0 a pour solution 2 ; (x² − 9)/(x − 3) = 0 n'a que −3 pour solution, car 3 est interdite ; (2x + 1)/(x − 4) = 3 donne 2x + 1 = 3x − 12, soit x = 13, différente de 4. L'erreur type est de garder une valeur interdite parmi les solutions, ou de ne multiplier qu'un membre. Réponse : les solutions (forme `solutions`, « aucune solution » lue), la valeur interdite (nombre), QCM. Figure : aucune.",
+      "prerequisites": [
+        "F078",
+        "F080"
+      ],
+      "difficulty": 8,
+      "school_level": "2nde",
+      "validation_test": "Résous (x² − 25)/(x + 5) = 0. Résous (4x − 1)/(x + 2) = 3. Quelle est la valeur interdite de l'équation (x + 6)/(2x − 7) = 1 ?",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Contenus",
+          "quote": "B(𝑥) = k (équation quotient) en lien avec l’ensemble de définition d’une expression."
+        }
+      ]
+    },
+    {
       "id": "F031",
       "domain": "F",
       "domain_name": "Algèbre",
@@ -8373,6 +8528,238 @@
         {
           "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Objectifs",
           "quote": "de résoudre des problèmes modélisés par des équations ou inéquations se ramenant au premier degré."
+        }
+      ]
+    },
+    {
+      "id": "F076",
+      "domain": "F",
+      "domain_name": "Algèbre",
+      "label": "Puissances d'exposant entier relatif : règles de calcul, nombres et lettres",
+      "description": "Utiliser aⁿ × aᵐ = aⁿ⁺ᵐ, aⁿ ÷ aᵐ = aⁿ⁻ᵐ, (aⁿ)ᵐ = aⁿᵐ, (ab)ⁿ = aⁿbⁿ et a⁻ⁿ = 1/aⁿ (a non nul, n et m entiers relatifs) pour simplifier un nombre ou une expression littérale : 3⁴ × 3⁻⁶ = 3⁻² = 1/9 ; (x³)⁴ = x¹² ; (2x²)³ = 8x⁶ ; 5⁷ ÷ 5⁹ = 5⁻² ; écrire un produit sous la forme 2ᵖ × 3ᵠ. L'erreur type est de multiplier les exposants d'un produit (2³ × 2⁴ = 2¹²), d'additionner ceux d'une puissance de puissance, ou de croire que a⁻ⁿ est négatif. Réponse : l'exposant d'une écriture aⁿ imposée (nombre), une valeur (fraction), une expression (forme `expression`), QCM. Calculatrice interdite. Figure : aucune.",
+      "prerequisites": [
+        "B023",
+        "F006"
+      ],
+      "difficulty": 6,
+      "school_level": "2nde",
+      "validation_test": "Écris 7⁻³ × 7⁵ sous la forme 7ⁿ : que vaut n ? Écris (x⁴)⁵ sous la forme xⁿ : que vaut n ? Écris 2⁻³ sous la forme d'une fraction.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Contenus",
+          "quote": "Règles de calcul sur les puissances entières relatives, sur les racines carrées. Relation √a2 = |a|."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Capacités attendues",
+          "quote": "Effectuer des calculs numériques ou littéraux mettant en jeu des puissances, des racines carrées, des écritures fractionnaires."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Automatismes, Calcul numérique et algébrique",
+          "quote": "Effectuer des opérations sur les puissances."
+        }
+      ]
+    },
+    {
+      "id": "F077",
+      "domain": "F",
+      "domain_name": "Algèbre",
+      "label": "Racines carrées : √(ab) = √a × √b, simplifier, √(a²) = |a|",
+      "description": "Savoir que, pour a et b positifs, √(ab) = √a × √b et √(a/b) = √a ÷ √b (b non nul), et le démontrer (les deux nombres sont positifs et ont le même carré, ab) ; simplifier une racine en faisant apparaître un carré parfait (√72 = √36 × √2 = 6√2) ; réduire une somme (√12 + √27 = 5√3) ; développer avec une identité ((1 + √5)² = 6 + 2√5) ; savoir que √(a²) = |a| pour tout réel a (√((−4)²) = 4) et que √(a + b) n'est pas √a + √b en général. L'erreur type est d'écrire √(a + b) = √a + √b, ou √((−4)²) = −4. Réponse : l'entier a d'une écriture a√b imposée (nombre : la correction ne lit pas la forme simplifiée), une valeur, vrai ou faux, QCM, type « ordre » pour la démonstration du programme. Calculatrice interdite. Figure : aucune.",
+      "prerequisites": [
+        "A046",
+        "F020"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Écris √98 sous la forme a√2, avec a entier : que vaut a ? Que vaut √((−11)²) ? Vrai ou faux : √(4 + 9) = √4 + √9.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Contenus",
+          "quote": "Règles de calcul sur les puissances entières relatives, sur les racines carrées. Relation √a2 = |a|."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Démonstrations",
+          "quote": "Quels que soient les réels positifs a et b, on a √ab = √a √b."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Capacités attendues",
+          "quote": "Effectuer des calculs numériques ou littéraux mettant en jeu des puissances, des racines carrées, des écritures fractionnaires."
+        }
+      ]
+    },
+    {
+      "id": "F078",
+      "domain": "F",
+      "domain_name": "Algèbre",
+      "label": "Expressions fractionnaires : même dénominateur, simplifier, valeurs interdites",
+      "description": "Calculer avec des écritures fractionnaires numériques et littérales (1/(1/a) = a, (a/b) ÷ (c/d) = ad/(bc), x/a = (1/a)x) et donner un résultat numérique sous forme irréductible ; pour x différent des valeurs interdites, écrire une somme comme un seul quotient (2 + 3/(x − 1) = (2x + 1)/(x − 1)) et simplifier un quotient par un facteur commun, jamais par un terme ; dire pour quelles valeurs une expression est définie. Exemples : 1/x − 1/(x + 2) = 2/(x(x + 2)) pour x différent de 0 et de −2 ; (5/6) ÷ (10/9) = 3/4. L'erreur type est d'additionner numérateurs et dénominateurs (1/x + 1/2 = 2/(x + 2)), de simplifier par un terme, ou d'oublier les valeurs interdites. Réponse : une fraction irréductible (texte), le numérateur ou ses coefficients quand le dénominateur est imposé (nombres, forme `expression`), les valeurs interdites (forme `solutions`), QCM. La mise sous un seul quotient n'est pas lue telle quelle (point d'arbitrage). Figure : aucune.",
+      "prerequisites": [
+        "C036",
+        "F067",
+        "C008",
+        "J046"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Pour x différent de −3, écris 4 − 1/(x + 3) sous la forme (ax + b)/(x + 3) : donne a, puis b. Calcule 7/12 + 5/18 sous forme irréductible. Quelles sont les valeurs interdites de 2/(x² − 4x) ?",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Contenus",
+          "quote": "Exemples simples de calcul sur des expressions algébriques, en particulier sur des expressions fractionnaires."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Capacités attendues",
+          "quote": "Effectuer des calculs numériques ou littéraux mettant en jeu des puissances, des racines carrées, des écritures fractionnaires."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Capacités attendues",
+          "quote": "Présenter les fractions sous forme irréductible."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Objectifs",
+          "quote": "En liaison avec un approfondissement de l’étude des multiples et diviseurs, ils consolident la pratique du calcul sur les fractions."
+        }
+      ]
+    },
+    {
+      "id": "F079",
+      "domain": "F",
+      "domain_name": "Algèbre",
+      "label": "Isoler une variable dans une formule : U = RI, S = πr², ax + by = c",
+      "description": "Dans une relation entre plusieurs variables, exprimer l'une en fonction des autres par des opérations sur les deux membres : R = U/I à partir de U = RI ; t = d/v ; h = V/(πr²) à partir de V = πr²h ; r = √(S/π) pour r positif à partir de S = πr² ; y = (c − ax)/b à partir de ax + by = c quand b n'est pas nul (3x + 2y = 6 donne y = −1,5x + 3) ; puis faire une application numérique. L'erreur type est de ne diviser qu'un terme (2y = 6 − 3x donne y = 3 − 3x) ou d'oublier la racine (r = S/π). Réponse : une expression (forme `expression`, lettres déclarées en minuscules ; une seule lettre sous une racine), un nombre (application numérique), QCM. Figure : aucune.",
+      "prerequisites": [
+        "F068",
+        "P036",
+        "P023"
+      ],
+      "difficulty": 6,
+      "school_level": "2nde",
+      "validation_test": "On a P = UI : exprime I en fonction de P et de U (U non nul). On a 5x − 4y = 8 : exprime y en fonction de x. L'aire totale d'un cube d'arête c est S = 6c², avec c positif : exprime c en fonction de S.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Capacités attendues",
+          "quote": "Sur des cas simples de relations entre variables (par exemple U = RI, d =vt, S = πr², V = abc, V = πr²h, exprimer une variable en fonction des autres. Cas d’une relation du premier degré a𝑥 + b𝑦 = c."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Automatismes, Calcul numérique et algébrique",
+          "quote": "Isoler une variable dans une égalité qui en comporte plusieurs, sur des exemples internes aux mathématiques ou issus des autres disciplines."
+        }
+      ]
+    },
+    {
+      "id": "F080",
+      "domain": "F",
+      "domain_name": "Algèbre",
+      "label": "Équation qui se ramène à un produit nul : tout dans un membre, factoriser",
+      "description": "Résoudre une équation A(x)B(x) = 0 et une équation qui s'y ramène : tout passer dans un membre, factoriser par un facteur commun ou une identité, puis appliquer la règle du produit nul. Exemples : x² = 7x donne x(x − 7) = 0, solutions 0 et 7 ; (x + 2)(3x − 1) = (x + 2)(x + 5) donne (x + 2)(2x − 6) = 0, solutions −2 et 3 ; (2x − 3)² = 81 donne (2x − 12)(2x + 6) = 0, solutions −3 et 6 ; x² + 6x + 9 = 0 donne (x + 3)² = 0, une seule solution. L'erreur type est de diviser les deux membres par x ou par (x + 2) et de perdre une solution, ou de développer au lieu de factoriser. Réponse : les solutions (forme `solutions`), leur nombre, QCM. Figure : aucune.",
+      "prerequisites": [
+        "F027"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Résous x² = −9x. Résous (x − 4)(2x + 1) = (x − 4)(x + 6). Combien de solutions a l'équation x² − 10x + 25 = 0 ?",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Contenus",
+          "quote": "Équation de la forme A(𝑥)B(𝑥) = 0 (équation produit nul)."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Capacités attendues",
+          "quote": "Choisir la forme la plus adaptée (factorisée, développée réduite) d’une expression en vue de la résolution d’un problème."
+        }
+      ]
+    },
+    {
+      "id": "F081",
+      "domain": "F",
+      "domain_name": "Algèbre",
+      "label": "Choisir la forme adaptée d'une expression pour calculer ou résoudre",
+      "description": "Disposer de plusieurs formes égales d'une même expression (l'égalité se vérifie en développant) et choisir la plus commode pour la question : la forme développée pour f(0) ou pour f(x) = f(0), la forme factorisée pour f(x) = 0 ou pour le signe, une troisième forme donnée pour atteindre une valeur particulière. Exemple : f(x) = (x − 1)² − 9 = x² − 2x − 8 = (x − 4)(x + 2) ; f(x) = 0 se résout par la forme factorisée (4 et −2), f(x) = −8 par la forme développée (x(x − 2) = 0), f(x) = −9 par la première ((x − 1)² = 0). L'erreur type est de partir de la forme développée pour f(x) = 0 et de rester bloqué, ou d'employer une forme sans avoir vérifié qu'elle est égale. Réponse : QCM (quelle forme), les solutions (forme `solutions`), un intervalle (forme `intervalle`), une forme imposée (formes `developpee`, `factorisee`). Figure : aucune (tableau_signes existant au corrigé).",
+      "prerequisites": [
+        "F080",
+        "F032"
+      ],
+      "difficulty": 8,
+      "school_level": "2nde",
+      "validation_test": "Soit g(x) = (x + 3)² − 16 ; on admet que g(x) = x² + 6x − 7 = (x + 7)(x − 1). Résous g(x) = −16. Résous g(x) = −7. Résous g(x) < 0 (réponse sous forme d'intervalle).",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Capacités attendues",
+          "quote": "Choisir la forme la plus adaptée (factorisée, développée réduite) d’une expression en vue de la résolution d’un problème."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues",
+          "quote": "Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient."
+        }
+      ]
+    },
+    {
+      "id": "F082",
+      "domain": "F",
+      "domain_name": "Algèbre",
+      "label": "Inéquation quotient comparée à k non nul : se ramener à un quotient et 0",
+      "description": "Résoudre A(x)/B(x) ⩽ k (ou <, ⩾, >) avec k non nul : ne pas multiplier par B(x), dont le signe change ; retrancher k, réduire au même dénominateur, puis dresser le tableau de signes du quotient obtenu, la valeur interdite exclue par un crochet ouvert. Exemple : (x + 5)/(x − 1) ⩾ 2 équivaut à (−x + 7)/(x − 1) ⩾ 0, d'où ]1 ; 7]. L'erreur type est de multiplier par B(x) comme dans une équation (x + 5 ⩾ 2x − 2, d'où x ⩽ 7, sans tenir compte du signe de x − 1), ou de fermer le crochet sur la valeur interdite. Réponse : un intervalle ou une réunion d'intervalles disjoints (forme `intervalle`), vrai ou faux, QCM ; une case du tableau en QCM. Figure : tableau_signes existant (corrigé, case « ? »).",
+      "prerequisites": [
+        "F028",
+        "F033"
+      ],
+      "difficulty": 8,
+      "school_level": "2nde",
+      "validation_test": "Résous (3x + 2)/(x + 4) < 1 (réponse sous forme d'intervalle). Vrai ou faux : (x + 1)/(x − 2) ⩽ 3 équivaut à x + 1 ⩽ 3x − 6.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Fonctions, Représentation algébrique et graphique des fonctions, Capacités attendues",
+          "quote": "Résoudre une équation ou une inéquation de la forme ƒ (𝑥) = 0, ƒ (𝑥) > 0 à l’aide d’un tableau de signes, lorsque ƒ est un produit ou un quotient."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Capacités attendues",
+          "quote": "Choisir la forme la plus adaptée (factorisée, développée réduite) d’une expression en vue de la résolution d’un problème."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Algèbre, Contenus",
+          "quote": "En liaison avec la section « Fonctions », étude du signe des expressions de la forme A(𝑥)B(𝑥) et"
         }
       ]
     },
@@ -11300,6 +11687,525 @@
         {
           "source": "Cycle 4, classe de 3e, Espace et géométrie, Représentation de l'espace, Objectifs d'apprentissage",
           "quote": "Visualiser et réaliser des sections de pavé parallèlement à une face, de cylindre parallèlement ou perpendiculairement à son axe, d'une boule."
+        }
+      ]
+    },
+    {
+      "id": "H004",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Coordonnées du milieu d'un segment ; retrouver une extrémité",
+      "description": "Calculer les coordonnées du milieu I de [AB], ((xA + xB)/2 ; (yA + yB)/2), justifiées par AI⃗ = (1/2)AB⃗ ; retrouver une extrémité connaissant le milieu et l'autre extrémité (xB = 2xI − xA) ; prouver qu'un quadrilatère est un parallélogramme par ses diagonales de même milieu. Exemple : A(−3 ; 5) et B(4 ; 1) donnent I(1/2 ; 3). L'erreur type est de calculer la demi-différence (xB − xA)/2, ou de donner le milieu quand on demande l'extrémité. Réponse : des coordonnées (forme `coordonnees`, fractions et décimaux lus). Figure : repere (points, segment), existante.",
+      "prerequisites": [
+        "H022",
+        "H024"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "On donne C(−7 ; 2) et D(1 ; −6) : donne les coordonnées du milieu de [CD]. Le milieu de [EF] est M(2 ; −3) et E(5 ; 1) : donne les coordonnées de F.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues",
+          "quote": "Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment."
+        }
+      ]
+    },
+    {
+      "id": "H005",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Vecteur u⃗ : représentants, égalité, somme par des représentants",
+      "description": "Savoir qu'un vecteur u⃗ est donné par une direction, un sens et une longueur, qu'il a une infinité de représentants (AB⃗ = u⃗ quand la translation de vecteur u⃗ transforme A en B), que AA⃗ représente le vecteur nul 0⃗ ; tracer sur quadrillage le représentant d'origine donnée d'un vecteur ; construire u⃗ + v⃗ en mettant les représentants bout à bout (Chasles) ou à partir de représentants de même origine (parallélogramme), et u⃗ − v⃗ = u⃗ + (−v⃗) ; AB⃗ se dit aussi vecteur déplacement de A à B. L'erreur type est d'additionner des longueurs, ou de placer le représentant de v⃗ à l'origine de u⃗ quand on enchaîne par Chasles. Réponse : la lettre d'un point (QCM, extrémité d'un représentant), vrai ou faux, un déplacement en carreaux (nombres). Figure : geometrie (vecteur, quadrillage), existante.",
+      "prerequisites": [
+        "G067"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Le vecteur u⃗ fait aller de 3 carreaux vers la droite et de 2 vers le bas, le vecteur v⃗ de 1 carreau vers la gauche et de 4 vers le haut : de combien de carreaux vers la droite, puis vers le haut, fait aller u⃗ + v⃗ ? Vrai ou faux : si AB⃗ = CD⃗, alors AC⃗ = BD⃗.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Contenus",
+          "quote": "Égalité de deux vecteurs. Notation 𝑢⃗ . Vecteur nul."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Contenus",
+          "quote": "Représentants d’un vecteur."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues",
+          "quote": "Représenter la somme de deux vecteurs à partir de représentants de même origine."
+        }
+      ]
+    },
+    {
+      "id": "H006",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Norme d'un vecteur et distance de deux points en repère orthonormé",
+      "description": "Dans un repère orthonormé, calculer la norme de u⃗(x ; y), ‖u⃗‖ = √(x² + y²), justifiée par le théorème de Pythagore, et la distance AB = ‖AB⃗‖ = √((xB − xA)² + (yB − yA)²) ; donner la valeur exacte ou une valeur approchée demandée ; comparer des distances (triangle isocèle, point sur un cercle de centre donné). Exemple : A(1 ; −2) et B(4 ; 2) donnent AB = √(9 + 16) = 5. L'erreur type est d'oublier les carrés, ou d'écrire √(x² + y²) = x + y ; dans un repère qui n'est pas orthonormé, la formule ne vaut pas. Réponse : un nombre (valeur exacte en forme `solutions` ou `expression` sans lettre, ou arrondi avec tolérance), QCM. Figure : repere (points, segments en tirets), existante.",
+      "prerequisites": [
+        "H024",
+        "G040"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Calcule la norme du vecteur de coordonnées (−8 ; 15). On donne K(−2 ; 3) et L(3 ; −9) : calcule KL.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Contenus",
+          "quote": "Base orthonormée. Coordonnées d’un vecteur. Expression de la norme d’un vecteur."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues",
+          "quote": "Calculer la distance entre deux points. Calculer les coordonnées du milieu d’un segment."
+        }
+      ]
+    },
+    {
+      "id": "H007",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Vecteurs colinéaires : v⃗ = k u⃗ ; alignement et parallélisme",
+      "description": "Savoir que deux vecteurs sont colinéaires quand l'un est le produit de l'autre par un réel (le vecteur nul est colinéaire à tout vecteur) ; caractériser : A, B, C sont alignés si et seulement si AB⃗ et AC⃗ sont colinéaires ; (AB) et (CD) sont parallèles si et seulement si AB⃗ et CD⃗ sont colinéaires ; conclure d'une égalité donnée (MN⃗ = −(5/2)PQ⃗ donne (MN) et (PQ) parallèles ou confondues). L'erreur type est de confondre colinéaires et égaux, ou de conclure à l'alignement de quatre points à partir de AB⃗ et CD⃗ colinéaires, sans point commun. Réponse : vrai ou faux, QCM (alignés, parallèles, rien), le réel k (nombre). Figure : aucune indispensable (geometrie existante).",
+      "prerequisites": [
+        "H021"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "On sait que RT⃗ = 4RS⃗ : les points R, S et T sont-ils alignés ? On sait que KL⃗ = −2MN⃗, M n'étant pas sur (KL) : les droites (KL) et (MN) sont-elles parallèles ? Donne le réel k tel que PQ⃗ = k QP⃗.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Contenus",
+          "quote": "Produit d’un vecteur par un nombre réel. Colinéarité de deux vecteurs."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues",
+          "quote": "Caractériser alignement et parallélisme par la colinéarité de vecteurs."
+        }
+      ]
+    },
+    {
+      "id": "H008",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Vecteur directeur et équation cartésienne ax + by + c = 0 d'une droite",
+      "description": "Savoir qu'un vecteur directeur de la droite d est un vecteur non nul AB⃗, où A et B sont deux points de d (tous ses vecteurs directeurs sont colinéaires) ; savoir que toute droite a une équation ax + by + c = 0 avec (a ; b) différent de (0 ; 0), que le vecteur (−b ; a) la dirige, et qu'une telle équation n'est pas unique (on peut la multiplier par un réel non nul) ; dire si un point appartient à une droite en remplaçant ses coordonnées ; démonstration du programme en type « ordre » : M(x ; y) est sur la droite passant par A et dirigée par u⃗ si et seulement si det(AM⃗, u⃗) = 0. Exemple : 3x − 2y + 4 = 0 est dirigée par (2 ; 3) et passe par (0 ; 2). L'erreur type est de prendre (a ; b) pour vecteur directeur, ou de croire que deux équations différentes donnent deux droites différentes. Réponse : un vecteur directeur dont une coordonnée est imposée (forme `coordonnees`), vrai ou faux, QCM, type « ordre ». Figure : aucune ; repere avec vecteur directeur fléché, à créer, pour la découverte.",
+      "prerequisites": [
+        "H027",
+        "J047"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Donne le vecteur directeur d'abscisse 4 de la droite d'équation 5x + 4y − 1 = 0. Le point (3 ; −2) appartient-il à la droite d'équation 2x + 7y + 8 = 0 ? Vrai ou faux : les équations x − 3y + 2 = 0 et −2x + 6y − 4 = 0 définissent la même droite.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Droites du plan, Contenus",
+          "quote": "Vecteur directeur d’une droite."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Droites du plan, Contenus",
+          "quote": "Équation de droite : équation cartésienne, équation réduite."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Droites du plan, Démonstration",
+          "quote": "En utilisant le déterminant, établir la forme générale d’une équation de droite."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Objectifs",
+          "quote": "En particulier, introduire la notion d’ensemble de points du plan décrit par une équation, en explicitant le cas des équations de droites."
+        }
+      ]
+    },
+    {
+      "id": "H009",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Équation réduite y = mx + p ou x = c ; pente ; lire et tracer une droite",
+      "description": "Savoir qu'une droite non parallèle à l'axe des ordonnées a une unique équation réduite y = mx + p (m est la pente, ou coefficient directeur, p l'ordonnée à l'origine) et qu'une droite parallèle à l'axe des ordonnées a une équation x = c ; passer d'une équation cartésienne à l'équation réduite en isolant y (2x + 5y − 10 = 0 donne y = −0,4x + 2) ; savoir que (1 ; m) dirige la droite y = mx + p ; lire sur un graphique la pente ((yB − yA)/(xB − xA)) et un vecteur directeur ; tracer une droite d'équation donnée (deux points, ou un point et la pente). L'erreur type est de lire la pente avant d'avoir isolé y (2 pour 2y = x + 1), d'inverser les deux différences, ou de chercher une équation réduite à une droite x = c. Réponse : un nombre (pente, ordonnée à l'origine), « y = … » (forme `expression` en x), la lettre d'une droite (QCM, figure à plusieurs droites nommées dans l'énoncé). Figure : repere (droites affines nommées), existante ; droite x = c nommée, à créer.",
+      "prerequisites": [
+        "H008",
+        "J050",
+        "F079"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Donne l'équation réduite de la droite d'équation 6x − 3y + 9 = 0. Quelle est la pente de la droite qui passe par (−1 ; 4) et (3 ; −2) ? La droite qui passe par (5 ; 1) et (5 ; −3) a-t-elle une équation de la forme y = mx + p ?",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Droites du plan, Contenus",
+          "quote": "Équation de droite : équation cartésienne, équation réduite."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Droites du plan, Contenus",
+          "quote": "Pente (ou coefficient directeur) d’une droite non parallèle à l’axe des ordonnées."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Droites du plan, Capacités attendues",
+          "quote": "Déterminer la pente ou un vecteur directeur d’une droite donnée par une équation ou une représentation graphique."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Droites du plan, Capacités attendues",
+          "quote": "Tracer une droite connaissant son équation cartésienne ou réduite."
+        }
+      ]
+    },
+    {
+      "id": "H010",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Point d'intersection de deux droites sécantes données par leur équation réduite",
+      "description": "Déterminer les coordonnées du point d'intersection de deux droites sécantes d'équations y = mx + p et y = m'x + p' (m différent de m') : résoudre mx + p = m'x + p', calculer y dans l'une des équations et contrôler dans l'autre (c'est la résolution du système des deux équations dans ce cas) ; relier au graphique (abscisse du point où les deux droites se coupent). Exemple : y = 2x − 3 et y = −x + 6 se coupent en (3 ; 3). L'erreur type est de ne donner que l'abscisse, ou de calculer y dans une équation mal recopiée. Réponse : des coordonnées (forme `coordonnees`, fractions lues). Figure : repere à deux droites avec `intersection_libre`, existante (la figure ne permet pas une lecture exacte).",
+      "prerequisites": [
+        "H011",
+        "J044"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Donne les coordonnées du point d'intersection des droites d'équations y = 3x − 4 et y = −2x + 11. Donne celles du point d'intersection des droites y = x + 1 et y = −3x + 3.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Droites du plan, Capacités attendues",
+          "quote": "Déterminer le point d’intersection de deux droites sécantes données par leur équation réduite."
+        }
+      ]
+    },
+    {
+      "id": "H011",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Deux droites parallèles ou sécantes : pentes, vecteurs directeurs",
+      "description": "Décider si deux droites sont parallèles (confondues comprises) ou sécantes : deux droites d'équations réduites sont parallèles si et seulement si elles ont la même pente ; deux droites sont parallèles si et seulement si leurs vecteurs directeurs sont colinéaires ; deux droites x = c et x = c' sont parallèles ; déterminer l'équation de la parallèle à une droite passant par un point ; trouver le paramètre qui rend deux droites parallèles. Exemple : y = 3x − 1 et 6x − 2y + 5 = 0, soit y = 3x + 2,5, sont parallèles et distinctes. L'erreur type est de comparer les ordonnées à l'origine au lieu des pentes, ou de comparer terme à terme deux équations cartésiennes non réduites. Réponse : QCM (parallèles distinctes, confondues, sécantes), vrai ou faux, un nombre (paramètre), « y = … » (forme `expression`). Figure : aucune indispensable.",
+      "prerequisites": [
+        "H009"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Les droites d'équations y = −2x + 5 et 4x + 2y − 3 = 0 sont-elles parallèles ou sécantes ? Donne l'équation réduite de la parallèle à la droite y = 0,5x − 4 qui passe par (6 ; 1).",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Droites du plan, Capacités attendues",
+          "quote": "Déterminer si deux droites sont parallèles ou sécantes."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Contenus",
+          "quote": "Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l’alignement, au parallélisme."
+        }
+      ]
+    },
+    {
+      "id": "H021",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Produit d'un vecteur par un réel : construire k u⃗, direction, sens, longueur",
+      "description": "Savoir que, pour un réel k non nul, k u⃗ a la même direction que u⃗, le même sens si k est positif, le sens contraire s'il est négatif, et une longueur multipliée par k, ou par −k si k est négatif ; savoir que 0u⃗ = 0⃗ et (−1)u⃗ = −u⃗ ; construire sur quadrillage 2u⃗, −u⃗, (1/2)u⃗, −(3/2)u⃗ ; reconnaître qu'un vecteur est k fois un autre et donner k (AC⃗ = −2AB⃗ quand C est du côté opposé à B, deux fois plus loin de A) ; calculer avec k(u⃗ + v⃗) = ku⃗ + kv⃗ et (k + k')u⃗ = ku⃗ + k'u⃗. L'erreur type est d'oublier le changement de sens quand k est négatif, ou de lire k = 2 pour un vecteur deux fois plus court. Réponse : le réel k (nombre), la lettre d'un point (QCM), vrai ou faux. Figure : geometrie (vecteur, quadrillage), existante ; nom « 2u » à flèche sur la seule lettre, confortable.",
+      "prerequisites": [
+        "H005",
+        "A041"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Les points E, F et G sont alignés dans cet ordre, avec EF = 2 cm et FG = 6 cm. Donne le réel k tel que GE⃗ = k EF⃗. Vrai ou faux : les vecteurs −3u⃗ et 3u⃗ ont la même longueur.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Contenus",
+          "quote": "Produit d’un vecteur par un nombre réel. Colinéarité de deux vecteurs."
+        }
+      ]
+    },
+    {
+      "id": "H022",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Calcul vectoriel : Chasles, combinaison de deux vecteurs, milieu",
+      "description": "Exprimer un vecteur en fonction de deux vecteurs non colinéaires u⃗ et v⃗ par la relation de Chasles et les règles du produit par un réel, puis réduire (2(u⃗ − v⃗) + 3v⃗ = 2u⃗ + v⃗) ; lire sur un quadrillage la combinaison au⃗ + bv⃗ qui représente un vecteur ; caractériser le milieu : I est le milieu de [AB] si et seulement si AI⃗ = IB⃗, si et seulement si AB⃗ = 2AI⃗, si et seulement si IA⃗ + IB⃗ = 0⃗ ; prouver un alignement ou un parallélisme en obtenant deux vecteurs colinéaires (EF⃗ = u⃗ + 2v⃗ et EG⃗ = 3u⃗ + 6v⃗ : E, F, G alignés). L'erreur type est d'enchaîner des points qui ne se suivent pas (AB⃗ + CB⃗ = AC⃗), ou de réduire u⃗ + v⃗ en un seul vecteur ku⃗. Réponse : les coefficients a et b (nombres), QCM, vrai ou faux, type « ordre » pour une démonstration. Figure : geometrie (vecteurs, quadrillage ou fond pointé), existante.",
+      "prerequisites": [
+        "H007"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "ABCD est un parallélogramme, u⃗ = AB⃗ et v⃗ = AD⃗ ; J est le milieu de [CD]. Écris AJ⃗ = au⃗ + bv⃗ : donne a, puis b. Vrai ou faux : si MA⃗ + MB⃗ = 0⃗, alors M est le milieu de [AB].",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Contenus",
+          "quote": "Représentation d’un vecteur comme combinaison de deux vecteurs non colinéaires."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Contenus",
+          "quote": "Caractérisation vectorielle du milieu d’un segment"
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues",
+          "quote": "Résoudre des problèmes en utilisant la représentation la plus adaptée des vecteurs."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, présentation",
+          "quote": "La caractérisation vectorielle du milieu d’un segment donne l’occasion de travailler le calcul vectoriel"
+        }
+      ]
+    },
+    {
+      "id": "H023",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Coordonnées d'un vecteur dans une base orthonormée : lire, représenter",
+      "description": "Dans un repère orthonormé (O ; i⃗, j⃗), savoir que tout vecteur s'écrit u⃗ = x i⃗ + y j⃗, que (x ; y) sont ses coordonnées, notées u⃗(x ; y), et que deux vecteurs sont égaux si et seulement s'ils ont les mêmes coordonnées (0⃗ a pour coordonnées (0 ; 0)) ; lire les coordonnées d'un vecteur dessiné (déplacement horizontal puis vertical, en unités, signes compris) ; tracer le représentant d'origine donnée d'un vecteur de coordonnées connues. Exemple : le vecteur qui fait aller de 4 unités vers la gauche et de 1 vers le haut a pour coordonnées (−4 ; 1). L'erreur type est d'échanger abscisse et ordonnée, ou de lire les coordonnées de l'extrémité au lieu de celles du vecteur. Réponse : des coordonnées (forme `coordonnees`), la lettre d'un point (QCM). Figure : repere avec vecteurs fléchés et base (i⃗, j⃗), à créer.",
+      "prerequisites": [
+        "H021",
+        "A020"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Le vecteur w⃗ vaut −3i⃗ + 5j⃗ : quelles sont ses coordonnées ? Le représentant de w⃗ d'origine le point (2 ; −1) a pour extrémité quel point ? Vrai ou faux : les vecteurs de coordonnées (2 ; −6) et (−6 ; 2) sont égaux.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Contenus",
+          "quote": "Base orthonormée. Coordonnées d’un vecteur. Expression de la norme d’un vecteur."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues",
+          "quote": "Représenter un vecteur dont on connait les coordonnées. Lire les coordonnées d’un vecteur."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, présentation",
+          "quote": "Dans tous les cas, la relation 𝑢⃗ = 𝑥𝑖 + 𝑦𝑗 est mise en évidence."
+        }
+      ]
+    },
+    {
+      "id": "H024",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Coordonnées de AB⃗ à partir de celles de A et de B",
+      "description": "Calculer les coordonnées de AB⃗, (xB − xA ; yB − yA), avec des relatifs et des fractions (A(−3 ; 2) et B(1 ; −4) donnent AB⃗(4 ; −6)) ; retrouver l'extrémité connaissant l'origine et le vecteur, ou l'origine connaissant l'extrémité ; savoir que BA⃗ a des coordonnées opposées à celles de AB⃗. L'erreur type est de calculer xA − xB (c'est BA⃗), ou de se tromper de signe en soustrayant un négatif. Réponse : des coordonnées (forme `coordonnees`). Figure : aucune indispensable ; repere à vecteurs fléchés, à créer, pour la découverte.",
+      "prerequisites": [
+        "H023",
+        "B045"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "On donne P(−5 ; 3) et Q(2 ; −1) : donne les coordonnées de PQ⃗. Le vecteur RS⃗ a pour coordonnées (−4 ; 7) et S(1 ; 2) : donne les coordonnées de R.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Contenus",
+          "quote": "Expression des coordonnées de AB⃗⃗⃗⃗⃗ en fonction de celles de A et de B."
+        }
+      ]
+    },
+    {
+      "id": "H025",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Coordonnées d'une somme, de k u⃗ ; quatrième sommet d'un parallélogramme",
+      "description": "Calculer les coordonnées de u⃗ + v⃗, de ku⃗ et d'une combinaison (u⃗(2 ; −1) et v⃗(−3 ; 4) : 2u⃗ − v⃗ a pour coordonnées (7 ; −6)) ; utiliser l'égalité de deux vecteurs pour trouver un point : D tel que ABCD soit un parallélogramme (AB⃗ = DC⃗), point M tel que AM⃗ = (1/3)AB⃗. L'erreur type est de n'appliquer k qu'à l'abscisse, ou d'écrire AB⃗ = CD⃗ pour le parallélogramme ABCD (on obtient alors ABDC). Réponse : des coordonnées (forme `coordonnees`). Figure : aucune indispensable.",
+      "prerequisites": [
+        "H024"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "On donne a⃗(−1 ; 3) et b⃗(4 ; −2) : donne les coordonnées de 3a⃗ + b⃗. Avec E(0 ; 1), F(3 ; 2) et G(5 ; −1), donne les coordonnées du point H tel que EFGH soit un parallélogramme.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues",
+          "quote": "Calculer les coordonnées d’une somme de vecteurs, d’un produit d’un vecteur par un nombre réel."
+        }
+      ]
+    },
+    {
+      "id": "H026",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Déterminant de deux vecteurs : critère de colinéarité",
+      "description": "Calculer, dans une base orthonormée, le déterminant de u⃗(x ; y) et v⃗(x' ; y'), det(u⃗, v⃗) = xy' − x'y, et savoir que u⃗ et v⃗ sont colinéaires si et seulement si det(u⃗, v⃗) = 0, ou, pour deux vecteurs non nuls, si et seulement si leurs coordonnées sont proportionnelles ; trouver le réel m qui rend deux vecteurs colinéaires (u⃗(m ; 4) et v⃗(3 ; 6) : 6m − 12 = 0, m = 2). Démonstration du programme en type « ordre » ou « quelle étape justifie » : les deux caractérisations de la colinéarité de deux vecteurs non nuls. L'erreur type est de calculer xx' − yy' ou xy' + x'y. Réponse : un nombre (déterminant, valeur de m), vrai ou faux, QCM, type « ordre ». Figure : aucune.",
+      "prerequisites": [
+        "H025",
+        "H007"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Calcule le déterminant des vecteurs de coordonnées (5 ; −2) et (3 ; 4). Les vecteurs (−6 ; 9) et (4 ; −6) sont-ils colinéaires ? Pour quelle valeur de m les vecteurs (m ; 10) et (−3 ; 5) sont-ils colinéaires ?",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Contenus",
+          "quote": "Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l’alignement, au parallélisme."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Démonstration",
+          "quote": "Caractérisations de la colinéarité de deux vecteurs non nuls : nullité du déterminant ; proportionnalité des coordonnées."
+        }
+      ]
+    },
+    {
+      "id": "H027",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Alignement de trois points, parallélisme de deux droites par le déterminant",
+      "description": "À partir des coordonnées des points, établir que trois points sont alignés ou non (A, B, C alignés si et seulement si det(AB⃗, AC⃗) = 0) et que deux droites (AB) et (CD) sont parallèles ou non (det(AB⃗, CD⃗) = 0) ; trouver une coordonnée inconnue qui rend trois points alignés ; reconnaître un trapèze. Exemple : A(−1 ; 2), B(1 ; 3), C(5 ; 5) : AB⃗(2 ; 1), AC⃗(6 ; 3), déterminant 2 × 3 − 6 × 1 = 0, les points sont alignés. L'erreur type est de conclure sur une figure, ou de mélanger les origines (AB⃗ et CB⃗ pour l'alignement de A, B, C, sans s'en rendre compte). Réponse : vrai ou faux, QCM, un nombre (coordonnée inconnue). Figure : aucune (une figure donnerait la réponse ou tromperait l'œil).",
+      "prerequisites": [
+        "H026"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Les points R(−2 ; −3), S(1 ; 1) et T(7 ; 9) sont-ils alignés ? Avec U(0 ; 2), V(4 ; 0), W(1 ; 5) et Z(7 ; 1), les droites (UV) et (WZ) sont-elles parallèles ? Donne y pour que E(1 ; 2), F(3 ; 6) et G(5 ; y) soient alignés.",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Contenus",
+          "quote": "Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l’alignement, au parallélisme."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues",
+          "quote": "Caractériser alignement et parallélisme par la colinéarité de vecteurs."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Droites du plan, Capacités attendues",
+          "quote": "Établir que trois points sont alignés ou non."
+        }
+      ]
+    },
+    {
+      "id": "H028",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Problèmes de géométrie : choisir entre vecteurs, coordonnées et figures",
+      "description": "Résoudre un problème de géométrie plane en choisissant la représentation la plus adaptée : coordonnées (milieux, distances, déterminant), calcul vectoriel sans repère, propriétés des figures du collège ; démontrer la nature d'un quadrilatère (parallélogramme par les milieux des diagonales ou AB⃗ = DC⃗, losange par deux côtés consécutifs égaux, rectangle par la réciproque du théorème de Pythagore ou par des diagonales de même longueur), qu'un triangle est isocèle ou rectangle, qu'un point est sur un cercle de centre donné. Exemple : A(0 ; 0), B(4 ; 1), C(5 ; 5), D(1 ; 4) ont des diagonales de même milieu (5/2 ; 5/2) et AB = AD = √17 : ABCD est un losange. L'erreur type est de conclure sur la figure, ou de prouver « parallélogramme » quand on demande « rectangle ». Réponse : QCM (nature, méthode), vrai ou faux, type « ordre » ou « quelle étape justifie », un nombre. Figure : repere (points, segments), existante ; codages dans un repère, confortables.",
+      "prerequisites": [
+        "H004",
+        "H006",
+        "H027",
+        "G041",
+        "G056"
+      ],
+      "difficulty": 8,
+      "school_level": "2nde",
+      "validation_test": "On donne E(−1 ; 0), F(2 ; 4), G(6 ; 1) et H(3 ; −3). Quelle est la nature de EFGH : parallélogramme quelconque, rectangle non carré, losange non carré ou carré ? Le point H est-il sur le cercle de centre F passant par E ?",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues",
+          "quote": "Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques)."
+        },
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues",
+          "quote": "Résoudre des problèmes en utilisant la représentation la plus adaptée des vecteurs."
+        }
+      ]
+    },
+    {
+      "id": "H029",
+      "domain": "H",
+      "domain_name": "Géométrie repérée",
+      "label": "Équation de droite : deux points, point et vecteur directeur, point et pente",
+      "description": "Déterminer une équation de la droite passant par A et dirigée par u⃗ (det(AM⃗, u⃗) = 0, puis développer), passant par deux points A et B (u⃗ = AB⃗, ou la pente (yB − yA)/(xB − xA)), ou passant par A de pente m (trouver p en remplaçant les coordonnées de A) ; donner l'équation réduite ou cartésienne demandée ; contrôler en vérifiant que les points donnés la satisfont. Exemple : par A(2 ; −1) de pente 3, −1 = 3 × 2 + p, p = −7, y = 3x − 7. L'erreur type est de remplacer x par l'ordonnée du point, ou de retourner le vecteur (−b ; a) en (b ; −a) sans le savoir colinéaire. Réponse : l'équation réduite (« y = … », forme `expression` en x) ; une équation cartésienne seulement si l'énoncé impose le coefficient de x (la correction ne lit une équation qu'au signe près, point d'arbitrage). Figure : aucune.",
+      "prerequisites": [
+        "H009"
+      ],
+      "difficulty": 7,
+      "school_level": "2nde",
+      "validation_test": "Donne l'équation réduite de la droite qui passe par (1 ; 5) et (4 ; −1). Donne l'équation réduite de la droite qui passe par (−2 ; 3) et qui est dirigée par le vecteur (2 ; 1).",
+      "mastery_threshold": {
+        "required": 3,
+        "out_of": 4
+      },
+      "exercise_ids": [],
+      "mindmap_id": null,
+      "programme_ref": [
+        {
+          "source": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Droites du plan, Capacités attendues",
+          "quote": "Déterminer une équation de droite à partir de deux points, un point et un vecteur directeur ou un point et la pente."
         }
       ]
     },

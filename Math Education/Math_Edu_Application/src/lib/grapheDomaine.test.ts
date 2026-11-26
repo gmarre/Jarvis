@@ -87,10 +87,10 @@ describe('etatPoint', () => {
 })
 
 describe('resumeDesDomaines', () => {
-  it('les douze domaines dans l ordre de la maquette (Q en dernier), comptes jusqu a la classe', () => {
+  it('les treize domaines dans l ordre de la maquette (H apres G depuis la seconde, Q en dernier), comptes jusqu a la classe', () => {
     const lacunes = lacunesRacines({}, QUATRIEME)
     const liste = resumeDesDomaines(avant(QUATRIEME), QUATRIEME, lacunes)
-    expect(liste.map((d) => d.id)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'J', 'G', 'P', 'K', 'L', 'Q'])
+    expect(liste.map((d) => d.id)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'J', 'G', 'H', 'P', 'K', 'L', 'Q'])
     for (const d of liste) {
       const jusqua = skills.filter((s) => s.domain === d.id && levelRank(s.school_level) <= QUATRIEME).length
       expect(d.total).toBe(jusqua)
