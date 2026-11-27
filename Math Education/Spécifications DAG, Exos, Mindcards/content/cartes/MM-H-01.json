@@ -1,0 +1,109 @@
+{
+  "id": "MM-H-01",
+  "title": "Vecteurs : représentants, somme, produit par un réel, colinéarité (2nde)",
+  "domain": "H",
+  "skill_ids": [
+    "H005",
+    "H021",
+    "H007",
+    "H022"
+  ],
+  "school_levels": [
+    "2nde"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Contenus : « Égalité de deux vecteurs. Notation 𝑢⃗ . Vecteur nul. » ; « Représentants d’un vecteur. » ; « Produit d’un vecteur par un nombre réel. Colinéarité de deux vecteurs. » ; « Représentation d’un vecteur comme combinaison de deux vecteurs non colinéaires. » ; « Caractérisation vectorielle du milieu d’un segment ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, Capacités attendues : « Représenter la somme de deux vecteurs à partir de représentants de même origine. » ; « Caractériser alignement et parallélisme par la colinéarité de vecteurs. » ; « Résoudre des problèmes en utilisant la représentation la plus adaptée des vecteurs. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Géométrie, Vecteurs et problèmes de géométrie, présentation : « La caractérisation vectorielle du milieu d’un segment donne l’occasion de travailler le calcul vectoriel ».",
+  "markdown": "# Vecteurs : représentants, somme, produit par un réel, colinéarité\n## Vecteurs, représentants et somme (2nde)\n### Définition : un **vecteur** $\\vec{u}$ est donné par une direction, un sens et une longueur ; deux flèches de même direction, de même sens et de même longueur représentent le même vecteur\n### Définition : si la translation de vecteur $\\vec{u}$ transforme A en B, la flèche de A vers B est un **représentant** de $\\vec{u}$ ; on écrit $\\overrightarrow{AB} = \\vec{u}$, et $\\overrightarrow{AB}$ se dit aussi vecteur déplacement de A à B ; $\\vec{u}$ a un représentant d'origine chaque point du plan\n### Définition : le **vecteur nul** $\\vec{0}$ est représenté par $\\overrightarrow{AA}$, pour tout point A ; l'**opposé** $-\\vec{u}$ de $\\vec{u}$ a la même direction et la même longueur que $\\vec{u}$, et le sens contraire\n### Propriété : **relation de Chasles** : pour tous points A, B et C, $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$ ; l'extrémité du premier vecteur est l'origine du second\n### Propriété : **règle du parallélogramme** : si ABCD est un parallélogramme, $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$ ; la somme de deux vecteurs de même origine A est représentée par la diagonale issue de A\n### Propriété : l'ordre des termes d'une somme de vecteurs ne compte pas ; soustraire un vecteur, c'est ajouter son opposé : $\\vec{u} - \\vec{v} = \\vec{u} + (-\\vec{v})$\n### Méthode : construire un représentant de $\\vec{u} + \\vec{v}$ sur un quadrillage\n#### 1. À partir de l'origine choisie, trace le représentant de $\\vec{u}$ : compte ses carreaux vers la droite ou la gauche, puis vers le haut ou le bas\n#### 2. À partir de l'extrémité de ce représentant, trace celui de $\\vec{v}$\n#### 3. La flèche qui va de l'origine à la dernière extrémité représente $\\vec{u} + \\vec{v}$ : c'est la relation de Chasles\n### Exemple résolu : A, B, C et D sont quatre points. Simplifier $\\overrightarrow{CD} + \\overrightarrow{AC} + \\overrightarrow{DB}$\n#### l'ordre des termes ne compte pas : on les range pour que chaque extrémité soit l'origine du suivant, $\\overrightarrow{AC} + \\overrightarrow{CD} + \\overrightarrow{DB}$\n#### relation de Chasles : $\\overrightarrow{AC} + \\overrightarrow{CD} = \\overrightarrow{AD}$\n#### puis $\\overrightarrow{AD} + \\overrightarrow{DB} = \\overrightarrow{AB}$\n#### donc $\\overrightarrow{CD} + \\overrightarrow{AC} + \\overrightarrow{DB} = \\overrightarrow{AB}$\n### Erreur à éviter : additionner les longueurs, en lisant la relation de Chasles comme AB + BC = AC ; c'est **faux**, elle porte sur des vecteurs : la longueur AC ne vaut AB + BC que si B est sur le segment [AC]\n## Produit d'un vecteur par un réel (2nde)\n### Définition : pour un vecteur $\\vec{u}$ non nul et un réel $k$ non nul, $k\\vec{u}$ est le vecteur de même direction que $\\vec{u}$, de même sens si $k$ est positif, de sens contraire si $k$ est négatif ; sa longueur est celle de $\\vec{u}$ multipliée par $k$ si $k$ est positif, par $-k$ si $k$ est négatif\n### Définition : $0\\vec{u} = \\vec{0}$ et $k\\vec{0} = \\vec{0}$ ; $(-1)\\vec{u} = -\\vec{u}$ est l'opposé de $\\vec{u}$\n### Propriété : pour tous réels $k$ et $k'$ et tous vecteurs $\\vec{u}$ et $\\vec{v}$ : $k(\\vec{u} + \\vec{v}) = k\\vec{u} + k\\vec{v}$, $(k + k')\\vec{u} = k\\vec{u} + k'\\vec{u}$ et $k(k'\\vec{u}) = (kk')\\vec{u}$\n### Méthode : construire $k\\vec{u}$ sur un quadrillage\n#### 1. Compte les déplacements de $\\vec{u}$ en carreaux : l'horizontal, puis le vertical\n#### 2. Multiplie chacun des deux par $k$ sans son signe\n#### 3. Si $k$ est négatif, inverse les deux sens ; trace à partir de l'origine voulue et contrôle la direction\n### Méthode : pour trouver le réel $k$ tel que $\\vec{v} = k\\vec{u}$, quand $\\vec{u}$ et $\\vec{v}$ sont non nuls et de même direction\n#### 1. Compare les sens : même sens, $k$ est positif ; sens contraires, $k$ est négatif\n#### 2. Divise la longueur de $\\vec{v}$ par celle de $\\vec{u}$, ou un déplacement en carreaux de $\\vec{v}$ par celui de $\\vec{u}$ : c'est $k$ sans son signe\n#### 3. Mets le signe, puis contrôle : $k$ fois chaque déplacement de $\\vec{u}$ redonne celui de $\\vec{v}$\n### Exemple résolu : $\\vec{u}$ fait aller de 4 carreaux vers la gauche et de 12 vers le haut. Décrire $\\frac{7}{4}\\vec{u}$ et $-\\frac{1}{4}\\vec{u}$\n#### $\\frac{7}{4}$ est positif : même sens que $\\vec{u}$ ; $\\frac{7}{4} \\times 4 = 7$ et $\\frac{7}{4} \\times 12 = 21$\n#### $\\frac{7}{4}\\vec{u}$ fait aller de 7 carreaux vers la gauche et de 21 vers le haut\n#### $-\\frac{1}{4}$ est négatif : sens contraire ; $\\frac{1}{4} \\times 4 = 1$ et $\\frac{1}{4} \\times 12 = 3$\n#### $-\\frac{1}{4}\\vec{u}$ fait aller de 1 carreau vers la droite et de 3 vers le bas\n### Erreur à éviter : tracer $-\\frac{5}{4}\\vec{u}$ dans le même sens que $\\vec{u}$ ; c'est **faux**, $-\\frac{5}{4}$ est négatif : $-\\frac{5}{4}\\vec{u}$ a le sens contraire de $\\vec{u}$, et sa longueur est celle de $\\vec{u}$ multipliée par $\\frac{5}{4}$\n## Vecteurs colinéaires (2nde)\n### Définition : deux vecteurs $\\vec{u}$ et $\\vec{v}$ sont **colinéaires** si l'un est le produit de l'autre par un réel ; le vecteur nul est colinéaire à tout vecteur\n### Propriété : deux vecteurs non nuls sont colinéaires si et seulement s'ils ont la même direction, qu'ils soient de même sens ou de sens contraires\n### Propriété : trois points A, B et C, avec A et B distincts, sont alignés si et seulement si $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont colinéaires\n### Propriété : pour A et B distincts, C et D distincts, les droites (AB) et (CD) sont parallèles si et seulement si $\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ sont colinéaires ; « parallèles » comprend « confondues »\n### Méthode : pour prouver que trois points A, B et C sont alignés\n#### 1. Forme deux vecteurs qui ont un point commun, par exemple $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$\n#### 2. Cherche un réel $k$ tel que $\\overrightarrow{AC} = k\\overrightarrow{AB}$ ; sur un quadrillage, les deux déplacements sont multipliés par le même $k$\n#### 3. Conclus par la propriété, A et B étant distincts : $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont colinéaires, donc A, B et C sont alignés\n### Exemple résolu : $\\vec{u}$ fait aller de 3 carreaux vers la droite et de 12 vers le bas ; $\\vec{v}$, de 4 vers la gauche et de 16 vers le haut ; $\\vec{w}$, de 3 vers la droite et de 10 vers le bas. Lequel de $\\vec{v}$ et $\\vec{w}$ est colinéaire à $\\vec{u}$ ?\n#### pour $\\vec{v}$ : $4 = \\frac{4}{3} \\times 3$ et $16 = \\frac{4}{3} \\times 12$, et ses deux déplacements sont de sens contraires à ceux de $\\vec{u}$\n#### donc $\\vec{v} = -\\frac{4}{3}\\vec{u}$ : $\\vec{v}$ est colinéaire à $\\vec{u}$\n#### pour $\\vec{w}$ : $3 = 1 \\times 3$, mais $1 \\times 12 = 12$, et $\\vec{w}$ ne descend que de 10 carreaux\n#### aucun réel ne convient pour les deux déplacements : seul $\\vec{v}$ est colinéaire à $\\vec{u}$\n### Erreur à éviter : dire que $\\vec{u}$, qui fait aller de 1 carreau vers la droite et de 3 vers le haut, et $\\vec{w}$, de 3 vers la droite et de 5 vers le haut, sont colinéaires parce qu'on ajoute 2 à chaque déplacement ; c'est **faux**, il faut multiplier les deux par un **même réel** : $3 = 3 \\times 1$, mais $5 \\neq 3 \\times 3$\n## Calcul vectoriel : Chasles, combinaison, milieu (2nde)\n### Définition : écrire un vecteur $\\vec{w}$ comme **combinaison** de deux vecteurs $\\vec{u}$ et $\\vec{v}$, c'est trouver deux réels $a$ et $b$ tels que $\\vec{w} = a\\vec{u} + b\\vec{v}$\n### Propriété : si $\\vec{u}$ et $\\vec{v}$ ne sont pas colinéaires, chaque vecteur s'écrit d'une seule façon $a\\vec{u} + b\\vec{v}$ : si $a\\vec{u} + b\\vec{v} = a'\\vec{u} + b'\\vec{v}$, alors $a = a'$ et $b = b'$\n### Propriété : I est le milieu de [AB] si et seulement si $\\overrightarrow{AI} = \\overrightarrow{IB}$, si et seulement si $\\overrightarrow{AB} = 2\\overrightarrow{AI}$, si et seulement si $\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$\n### Méthode : pour exprimer un vecteur en fonction de $\\vec{u}$ et $\\vec{v}$\n#### 1. Avec la relation de Chasles, passe par des points dont les vecteurs sont connus\n#### 2. Remplace chaque vecteur par son écriture en $\\vec{u}$ et $\\vec{v}$\n#### 3. Développe, puis regroupe les $\\vec{u}$ et les $\\vec{v}$ ; si $\\vec{u}$ et $\\vec{v}$ ne sont pas colinéaires, on ne réduit pas davantage\n### Méthode : pour lire sur un quadrillage l'écriture $a\\vec{u} + b\\vec{v}$ d'un vecteur $\\vec{w}$, avec $\\vec{u}$ et $\\vec{v}$ non colinéaires\n#### 1. Compte en carreaux les déplacements de $\\vec{u}$, de $\\vec{v}$ et de $\\vec{w}$ : l'horizontal, puis le vertical\n#### 2. Cherche combien de fois $\\vec{u}$ et combien de fois $\\vec{v}$ mènent de l'origine à l'extrémité de $\\vec{w}$ : ce sont $a$ et $b$, comptés négativement si l'on va dans le sens contraire\n#### 3. Contrôle : $a$ fois les déplacements de $\\vec{u}$ plus $b$ fois ceux de $\\vec{v}$ redonnent ceux de $\\vec{w}$, à l'horizontale comme à la verticale\n### Méthode : pour prouver un parallélisme ou un alignement\n#### 1. Exprime les deux vecteurs utiles en fonction de $\\vec{u}$ et $\\vec{v}$\n#### 2. Cherche un réel $k$ tel que l'un soit $k$ fois l'autre : les deux vecteurs sont colinéaires\n#### 3. Conclus, les deux vecteurs étant non nuls : les droites sont parallèles (ou confondues) ; si les deux vecteurs ont en plus la même origine, les trois points sont alignés\n### Exemple résolu : ABC est un triangle, $\\vec{u} = \\overrightarrow{AB}$ et $\\vec{v} = \\overrightarrow{BC}$. D et E sont les points tels que $\\overrightarrow{AD} = 2\\vec{u}$ et $\\overrightarrow{DE} = 2\\vec{v}$. Montrer que A, C et E sont alignés\n#### Chasles : $\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{BC} = \\vec{u} + \\vec{v}$\n#### Chasles : $\\overrightarrow{AE} = \\overrightarrow{AD} + \\overrightarrow{DE} = 2\\vec{u} + 2\\vec{v}$\n#### $2\\vec{u} + 2\\vec{v} = 2(\\vec{u} + \\vec{v})$, donc $\\overrightarrow{AE} = 2\\overrightarrow{AC}$\n#### $\\overrightarrow{AE}$ et $\\overrightarrow{AC}$ sont colinéaires et ont la même origine A : A, C et E sont alignés\n### Erreur à éviter : conclure que I est le milieu de [AB] parce que IA = IB ; c'est **faux**, tout point à égale distance de A et de B vérifie cette égalité de longueurs ; le milieu est le seul point qui vérifie aussi $\\overrightarrow{AI} = \\overrightarrow{IB}$",
+  "autrement": [
+    {
+      "id": "MM-H-01-A01",
+      "idee": "Définition : un **vecteur** $\\vec{u}$ est donné",
+      "methode": "concret",
+      "titre": "Les marches d'un escalator",
+      "texte": "Sur un escalator, chaque marche fait le même trajet : même direction, même sens, même longueur. La flèche qui va du départ à l'arrivée d'une marche est la même pour toutes les marches. Ce sont des **représentants** du même vecteur : il y en a un par point de départ, autant qu'on veut.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-01-A02",
+      "idee": "Propriété : **relation de Chasles**",
+      "methode": "image",
+      "titre": "Deux flèches bout à bout",
+      "texte": "Sur le quadrillage, $\\vec{u}$ va de A à B et $\\vec{v}$ de B à C : la seconde flèche part là où la première s'arrête. Suivre $\\vec{u}$ puis $\\vec{v}$, c'est aller de A à C. La flèche noire de A à C fait le même trajet d'un seul coup : $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.",
+      "image": "figures/MM-H-01-A02",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-01-A03",
+      "idee": "Propriété : **règle du parallélogramme**",
+      "methode": "image",
+      "titre": "La diagonale issue de A",
+      "texte": "$\\vec{u}$ et $\\vec{v}$ partent tous deux de A, vers B et vers D. On complète le parallélogramme ABCD en pointillés : de B à C, on fait le même déplacement que $\\vec{v}$. Par Chasles, $\\vec{u} + \\vec{v} = \\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$ : la somme est la **diagonale** issue de A, la flèche noire.",
+      "image": "figures/MM-H-01-A03",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-01-A04",
+      "idee": "Erreur à éviter : additionner les longueurs",
+      "methode": "concret",
+      "titre": "Le chemin et le raccourci",
+      "texte": "Tu marches 300 m vers l'est, puis 400 m vers le nord. Tu as parcouru 700 m, mais tu n'es pas à 700 m de ton point de départ : en ligne droite, le retour est plus court. Les **déplacements** s'enchaînent, comme dans la relation de Chasles ; les distances parcourues ne s'additionnent en distance au départ que si tu marches tout droit dans le même sens.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-01-A05",
+      "idee": "Définition : pour un vecteur $\\vec{u}$ non nul et un réel",
+      "methode": "image",
+      "titre": "Même direction, trois flèches",
+      "texte": "$\\vec{u}$ fait aller de 1 carreau vers la droite et de 3 vers le bas. $\\vec{v}$ fait 3 vers la droite et 9 vers le bas : chaque déplacement est multiplié par 3, même sens, $\\vec{v} = 3\\vec{u}$. $\\vec{w}$ fait 1 vers la gauche et 3 vers le haut : même longueur, sens contraire, $\\vec{w} = -\\vec{u}$. Les trois flèches ont la **même direction**.",
+      "image": "figures/MM-H-01-A05",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-01-A06",
+      "idee": "Erreur à éviter : tracer $-\\frac{5}{4}\\vec{u}$",
+      "methode": "autocontrole",
+      "titre": "Le test de k = −1",
+      "texte": "Contrôle ta règle sur $k = -1$ : $(-1)\\vec{u}$ est l'opposé $-\\vec{u}$, la flèche retournée. Une règle qui garde le sens de $\\vec{u}$ pour $-\\vec{u}$ est fausse. Or $-\\frac{5}{4}\\vec{u} = \\frac{5}{4} \\times (-\\vec{u})$ : c'est $-\\vec{u}$ allongé, donc de **sens contraire** à $\\vec{u}$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-01-A07",
+      "idee": "Propriété : trois points A, B et C, avec A et B",
+      "methode": "image",
+      "titre": "Sur une même droite",
+      "texte": "Sur la figure, B et C sont sur une même droite qui passe par A : les flèches $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ suivent cette droite, elles ont la même direction, de sens contraires. Elles sont donc **colinéaires**. D n'est pas sur cette droite : $\\overrightarrow{AD}$ n'a pas la direction de $\\overrightarrow{AB}$, ces deux vecteurs ne sont pas colinéaires.",
+      "image": "figures/MM-H-01-A07",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-01-A08",
+      "idee": "Erreur à éviter : dire que $\\vec{u}$, qui fait",
+      "methode": "variation",
+      "titre": "Multiplier, pas ajouter",
+      "texte": "Garde $\\vec{u}$ : 1 carreau vers la droite et 3 vers le haut. Multiplie les deux déplacements par 2 : 2 et 6, c'est $2\\vec{u}$, colinéaire à $\\vec{u}$. Ajoute 2 aux deux : 3 et 5, et la flèche penche autrement, car 3 vaut 3 fois 1, mais 5 ne vaut pas 3 fois 3. Un même **facteur** garde la direction ; un même ajout la change.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-01-A09",
+      "idee": "Méthode : pour lire sur un quadrillage",
+      "methode": "concret",
+      "titre": "Une ville en damier",
+      "texte": "Dans une ville en damier, on ne marche que le long de deux sortes de rues. Appelle $\\vec{u}$ un bloc vers l'est et $\\vec{v}$ un bloc vers le nord. De la gare au port, 4 blocs vers l'est puis 3 vers le nord : le déplacement est $4\\vec{u} + 3\\vec{v}$. Le nord d'abord, puis l'est, donne le même déplacement : les deux nombres 4 et 3 ne dépendent pas du chemin.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-H-01-A10",
+      "idee": "Erreur à éviter : conclure que I est le milieu",
+      "methode": "image",
+      "titre": "Deux points à égale distance",
+      "texte": "Les traits codent IA = IB et KA = KB : I et K sont tous deux à égale distance de A et de B. Pourtant seul I est sur [AB], au milieu : $\\overrightarrow{AI} = \\overrightarrow{IB}$. Pour K, $\\overrightarrow{AK}$ monte et $\\overrightarrow{KB}$ descend : ils n'ont pas la même direction, $\\overrightarrow{AK} \\neq \\overrightarrow{KB}$. Pour le milieu, IA = IB ne suffit pas : il faut aussi l'égalité de **vecteurs** $\\overrightarrow{AI} = \\overrightarrow{IB}$.",
+      "image": "figures/MM-H-01-A10",
+      "review_status": "relu_agent"
+    }
+  ]
+}

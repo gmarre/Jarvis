@@ -58,9 +58,12 @@ function carte(cardId: string, skillId: string, p: Partial<FlashcardProgress>): 
 }
 
 describe('domaines et chapitres', () => {
-  it('donne les douze domaines dans l ordre des maquettes (Q en dernier), avec leurs noms', () => {
+  it('donne les domaines dans l ordre des maquettes (Q en dernier), avec leurs noms', () => {
     const d = domainesDuCartable('4e')
-    expect(d.map((x) => x.id)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'J', 'G', 'P', 'K', 'L', 'Q'])
+    // H (geometrie reperee) arrive avec les cartes de seconde de l'etape 13 :
+    // une 4e le voit, ses chapitres « plus tard » seulement.
+    expect(d.map((x) => x.id)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'J', 'G', 'H', 'P', 'K', 'L', 'Q'])
+    expect(d.find((x) => x.id === 'H')).toMatchObject({ chapitres: 0 })
     expect(d.map((x) => x.nom).slice(0, 3)).toEqual(['Numération', 'Calcul', 'Fractions'])
     expect(nomDuDomaine('G')).toBe('Espace et géométrie')
     expect(nomDuDomaine('P')).toBe('Grandeurs et mesures')

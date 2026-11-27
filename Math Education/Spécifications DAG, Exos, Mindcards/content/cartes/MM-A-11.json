@@ -1,0 +1,109 @@
+{
+  "id": "MM-A-11",
+  "title": "Arithmétique : multiples, diviseurs, parité (2nde)",
+  "domain": "A",
+  "skill_ids": [
+    "A047",
+    "A048",
+    "A049",
+    "A050"
+  ],
+  "school_levels": [
+    "2nde"
+  ],
+  "review_status": "relu_agent",
+  "programme_ref": "Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Contenus : « Définition des notions de multiple, de diviseur, de nombre pair, de nombre impair : a est multiple de b s’il existe un entier k tel que a = kb. » ; « Notations ℕ et ℤ. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Démonstrations : « Pour une valeur numérique de a, la somme de deux multiples de a est multiple de a. » ; « Le carré d’un nombre impair est impair. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Vocabulaire ensembliste et logique : « mobiliser un contre-exemple pour montrer qu'une proposition est fausse ; » ; « Par ailleurs, les élèves produisent des raisonnements par disjonction des cas et par l'absurde. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Capacités attendues : « Modéliser et résoudre des problèmes mobilisant les notions de multiple, de diviseur, de nombre pair, de nombre impair. ». Seconde GT, programme 2026 (BO n° 14 du 2 avril 2026), Nombres et calculs, algèbre, Arithmétique, Exemples d'algorithme : « Pour des entiers a et b donnés, déterminer le plus grand multiple de a inférieur ou égal à b. ».",
+  "markdown": "# Arithmétique : multiples, diviseurs, parité\n## Multiples et diviseurs dans $\\mathbb{Z}$ (2nde)\n### Définition : pour deux entiers relatifs $a$ et $b$, $a$ est un **multiple** de $b$ s'il existe un entier relatif $k$ tel que $a = kb$ ; on dit aussi que $b$ est un **diviseur** de $a$, ou que $b$ divise $a$\n#### $-93 = 3 \\times (-31)$ : $-93$ est un multiple de 3 et de $-31$ ; 3 et $-31$ sont des diviseurs de $-93$\n### Propriété : 0 est un multiple de tout entier $b$, car $0 = 0 \\times b$ ; et 1 et $-1$ divisent tout entier $a$, car $a = a \\times 1$ et $a = (-a) \\times (-1)$\n### Propriété : pour un entier $b$ non nul, $a$ est un multiple de $b$ si et seulement si le quotient $a \\div b$ est un entier ; ce quotient est alors le $k$ de $a = kb$\n### Méthode : pour prouver ou réfuter que $a$ est un multiple de $b$, avec $b$ non nul\n#### 1. Calcule le quotient $a \\div b$, signe compris\n#### 2. S'il est entier, écris $a = kb$ avec cet entier $k$ : c'est prouvé\n#### 3. Sinon, place $a$ entre deux multiples consécutifs de $b$ : aucun entier $k$ ne convient, c'est réfuté\n### Méthode : pour lister les diviseurs positifs d'un entier $n$ strictement positif\n#### 1. Teste les entiers 1, 2, 3… dans l'ordre ; pour chaque $d$ qui divise $n$, écris $n = d \\times d'$\n#### 2. Arrête-toi dès que $d \\times d$ dépasse $n$ : chaque diviseur est alors apparu dans un produit\n#### 3. Range tous les $d$ et tous les $d'$ du plus petit au plus grand\n### Exemple résolu : donner les diviseurs positifs de 88, puis tous ses diviseurs dans $\\mathbb{Z}$\n#### $88 = 1 \\times 88 = 2 \\times 44 = 4 \\times 22 = 8 \\times 11$, et 3, 5, 6, 7 et 9 ne divisent pas 88\n#### $10 \\times 10 = 100$ dépasse 88 : on s'arrête\n#### les diviseurs positifs de 88 sont 1, 2, 4, 8, 11, 22, 44 et 88\n#### dans $\\mathbb{Z}$, leurs opposés en sont aussi, car $88 = (-8) \\times (-11)$ par exemple : $-1$, $-2$, $-4$, $-8$, $-11$, $-22$, $-44$ et $-88$\n### Erreur à éviter : oublier 0 parmi les multiples de 5 ; c'est **faux**, $0 = 5 \\times 0$ : les multiples de 5 sont …, $-10$, $-5$, 0, 5, 10…\n### Erreur à éviter : arrêter la recherche des diviseurs de 88 au premier entier qui ne le divise pas, 3 ; c'est **faux**, 4 et 8 divisent 88 : on teste les entiers jusqu'à ce que $d \\times d$ dépasse 88\n## Démontrer qu'une expression est un multiple (2nde)\n### Définition : démontrer qu'une expression en $n$ est un multiple de $a$ **pour tout entier** $n$, c'est l'écrire $a \\times (\\ldots)$, où la parenthèse est un entier quel que soit l'entier $n$\n### Définition : un **contre-exemple** est une valeur de $n$ pour laquelle l'affirmation est fausse\n### Propriété : pour une valeur numérique de $a$, la somme de deux multiples de $a$ est un multiple de $a$. Démonstration pour $a = 5$ :\n#### soit $b$ et $c$ deux multiples de 5 : il existe deux entiers $k$ et $k'$ tels que $b = 5k$ et $c = 5k'$\n#### on ajoute et on met 5 en facteur : $b + c = 5k + 5k' = 5(k + k')$\n#### $k + k'$ est un entier, comme somme de deux entiers : $b + c$ est un multiple de 5\n### Propriété : une affirmation « pour tout entier $n$ » ne se prouve pas par des exemples, même nombreux ; un seul contre-exemple suffit à la réfuter\n### Méthode : pour prouver qu'une expression en $n$ est un multiple de $a$ pour tout entier $n$\n#### 1. Réduis l'expression sous la forme $pn + q$, puis vérifie que $p$ et $q$ sont des multiples de $a$ ; si l'un des deux ne l'est pas, l'affirmation est fausse : cherche un contre-exemple\n#### 2. Mets $a$ en facteur, puis développe pour contrôler\n#### 3. Justifie que la parenthèse est un entier pour tout entier $n$, et conclus\n### Méthode : pour réfuter une affirmation « pour tout entier $n$ »\n#### 1. Essaie des valeurs simples de $n$ : 0, 1, 2, $-1$…\n#### 2. Dès qu'une valeur donne un nombre qui n'est pas un multiple de $a$, c'est un contre-exemple : l'affirmation est fausse\n### Exemple résolu : la somme de trois entiers consécutifs est-elle toujours un multiple de 3 ?\n#### trois entiers consécutifs s'écrivent $n$, $n + 1$ et $n + 2$, avec $n$ entier\n#### leur somme vaut $n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)$\n#### $n + 1$ est un entier : la somme est toujours un multiple de 3\n#### contrôle : $10 + 11 + 12 = 33 = 3 \\times 11$\n### Erreur à éviter : conclure de $n = 0$, qui donne 1, que $5n + 1$ n'est jamais un multiple de 3 ; c'est **faux**, ce contre-exemple réfute seulement « $5n + 1$ est un multiple de 3 pour tout $n$ » : pour $n = 1$, $5 \\times 1 + 1 = 6 = 3 \\times 2$\n## Pair, impair (2nde)\n### Définition : un entier $n$ est **pair** s'il est un multiple de 2, c'est-à-dire s'il s'écrit $n = 2k$ avec $k$ entier ; il est **impair** s'il s'écrit $n = 2k + 1$ avec $k$ entier\n### Propriété : tout entier est pair ou impair, et jamais les deux ; un raisonnement peut donc distinguer deux cas, $n$ pair et $n$ impair, et couvrir ainsi tous les entiers\n### Propriété : le carré d'un nombre impair est impair. Démonstration :\n#### soit $n$ un entier impair : il existe un entier $k$ tel que $n = 2k + 1$\n#### on développe : $n^2 = (2k + 1)^2 = 4k^2 + 4k + 1$\n#### on met 2 en facteur dans $4k^2 + 4k$ : $n^2 = 2(2k^2 + 2k) + 1$\n#### $2k^2 + 2k$ est un entier : $n^2$ est impair\n### Propriété : le carré d'un nombre pair est pair : si $n = 2k$ avec $k$ entier, alors $n^2 = 4k^2 = 2 \\times 2k^2$\n### Méthode : pour trouver la parité d'une expression en $n$\n#### 1. Si l'énoncé ne dit rien de $n$, distingue deux cas : $n = 2k$, puis $n = 2k + 1$, avec $k$ entier\n#### 2. Dans chaque cas, remplace $n$, développe et écris l'expression sous la forme $2 \\times (\\ldots)$ ou $2 \\times (\\ldots) + 1$, avec un entier dans la parenthèse\n#### 3. Conclus : même parité dans les deux cas, ou bien « cela dépend de $n$ »\n### Exemple résolu : montrer que le carré de tout entier s'écrit $4m$ ou $4m + 1$, avec $m$ entier\n#### si $n$ est pair, $n = 2k$ et $n^2 = 4k^2$ : on prend $m = k^2$\n#### si $n$ est impair, $n = 2k + 1$ et $n^2 = 4k^2 + 4k + 1 = 4(k^2 + k) + 1$ : on prend $m = k^2 + k$\n#### dans les deux cas, $m$ est un entier : c'est démontré ; par exemple $5^2 = 25 = 4 \\times 6 + 1$\n### Erreur à éviter : écrire deux impairs $2k + 1$ et $2k + 1$, avec la même lettre ; c'est **faux**, ce serait deux fois le même nombre : on écrit $2k + 1$ et $2j + 1$, avec $k$ et $j$ entiers\n## Problèmes : multiples, diviseurs, parité (2nde)\n### Définition : pour un entier $b$ positif ou nul et un entier $a$ strictement positif, la **division euclidienne** de $b$ par $a$ s'écrit $b = aq + r$, où le quotient $q$ et le reste $r$ sont des entiers, avec $r$ positif ou nul et $r < a$\n### Propriété : pour un entier $a$ strictement positif et un entier $b$ positif ou nul, $b$ est un multiple de $a$ si et seulement si le reste de la division euclidienne de $b$ par $a$ est nul\n### Propriété : pour un entier $a$ strictement positif et un entier $b$ positif, le plus grand multiple de $a$ inférieur ou égal à $b$ est $aq$, où $q$ est le quotient de la division euclidienne de $b$ par $a$ ; le multiple suivant, $aq + a$, dépasse $b$\n### Méthode : pour résoudre un problème de multiples, de diviseurs ou de parité\n#### 1. Repère ce qui doit tomber juste (rangées sans reste, paquets entiers, carrelage sans découpe, retour au même instant) ou ce qui doit être pair\n#### 2. Traduis-le par un multiple, un diviseur, une division euclidienne ou une écriture $2k$ : le côté d'un carré qui pave sans découpe divise chacune des deux dimensions ; des évènements qui reviennent ensemble tombent sur un multiple commun de leurs durées\n#### 3. Calcule, puis relis la question : on demande parfois le multiple $aq$, parfois le nombre $q$ de paquets\n### Exemple résolu : deux phares s'allument ensemble à minuit. L'un s'allume toutes les 8 secondes, l'autre toutes les 10 secondes. Au bout de combien de secondes s'allument-ils de nouveau ensemble ?\n#### le premier s'allume aux multiples de 8 secondes, le second aux multiples de 10 secondes\n#### on cherche le plus petit multiple commun non nul : 10, 20 et 30 ne sont pas des multiples de 8, mais $40 = 8 \\times 5$ en est un\n#### ils s'allument de nouveau ensemble au bout de 40 secondes\n### Erreur à éviter : répondre le quotient $q$ quand on demande le plus grand multiple de $a$ inférieur ou égal à $b$ ; c'est **faux**, $q$ dit combien de fois $a$ tient dans $b$ : le multiple cherché est $aq$",
+  "autrement": [
+    {
+      "id": "MM-A-11-A01",
+      "idee": "Définition : pour deux entiers relatifs $a$ et $b$",
+      "methode": "mots",
+      "titre": "Lire « k fois »",
+      "texte": "Lis $a = kb$ à voix haute : « $a$ vaut $k$ fois $b$ ». Ainsi, $-93 = 3 \\times (-31)$ se lit « $-93$ vaut $-31$ fois 3 » : $-93$ est un **multiple** de 3, le nombre obtenu en répétant ; 3 en est un **diviseur**, le nombre répété. Un entier $k$ négatif compte aussi : il change le signe.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-11-A02",
+      "idee": "Propriété : 0 est un multiple de tout entier",
+      "methode": "mots",
+      "titre": "Zéro paquet",
+      "texte": "Écris la définition avec $a = 0$ : il faut un entier $k$ tel que $0 = kb$. L'entier $k = 0$ convient toujours, quel que soit $b$ : $0 = 0 \\times 8$, $0 = 0 \\times (-25)$. Zéro paquet de 8, c'est zéro objet : 0 est un **multiple** de 8, de $-25$ et de tout entier.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-11-A03",
+      "idee": "Méthode : pour lister les diviseurs positifs",
+      "methode": "autocontrole",
+      "titre": "Des diviseurs par paires",
+      "texte": "Les diviseurs vont par deux : pour 88, $1 \\times 88$, $2 \\times 44$, $4 \\times 22$, $8 \\times 11$. Un entier strictement positif qui n'est pas un carré a donc un nombre **pair** de diviseurs positifs. Si tu en comptes un nombre impair pour 88, tu t'es trompé : il en manque un, ou un est en trop. Seul un carré, comme $16 = 4 \\times 4$, a un diviseur qui fait la paire avec lui-même : 16 en a cinq, 1, 2, 4, 8 et 16.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-11-A04",
+      "idee": "Propriété : pour une valeur numérique de $a$, la somme",
+      "methode": "concret",
+      "titre": "Des boîtes de 5 œufs",
+      "texte": "Des œufs rangés par boîtes de 5 : 3 boîtes pleines, c'est 15 œufs ; 8 boîtes pleines, c'est 40 œufs. Mets tout ensemble : 11 boîtes pleines, et $15 + 40 = 55 = 5 \\times 11$. Un nombre entier de boîtes plus un nombre entier de boîtes donne encore un nombre **entier** de boîtes : c'est le $k + k'$ de la démonstration.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-11-A05",
+      "idee": "Propriété : une affirmation « pour tout entier",
+      "methode": "concret",
+      "titre": "Un seul cygne noir",
+      "texte": "« Tous les cygnes sont blancs » : mille cygnes blancs ne le prouvent pas, un seul cygne noir le réfute. Avec les entiers, c'est pareil. « Tout multiple de 4 est un multiple de 8 » : 8, 16 et 32 vont dans ce sens, mais $44 = 4 \\times 11$ n'est pas un multiple de 8. Ce seul **contre-exemple** suffit : l'affirmation est fausse.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-11-A06",
+      "idee": "Exemple résolu : la somme de trois entiers consécutifs",
+      "methode": "plusieurs_methodes",
+      "titre": "Le nombre du milieu",
+      "texte": "Deux chemins. Chemin 1 : appelle $n$ le plus petit, la somme vaut $3n + 3 = 3(n + 1)$. Chemin 2 : appelle $m$ celui du milieu ; les deux autres sont $m - 1$ et $m + 1$, et la somme vaut $(m - 1) + m + (m + 1) = 3m$. Même arrivée, car $m = n + 1$ : la somme vaut **trois fois le nombre du milieu**, c'est un multiple de 3.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-11-A07",
+      "idee": "Propriété : le carré d'un nombre impair est impair",
+      "methode": "exemple_resolu",
+      "titre": "D'où vient le + 1",
+      "texte": "L'étape qui compte : pourquoi le « + 1 » reste-t-il ? Dans $(2k + 1)(2k + 1)$, chaque terme multiplie chaque terme : $2k \\times 2k$, $2k \\times 1$ et $1 \\times 2k$ ont tous un facteur 2 ; seul $1 \\times 1 = 1$ n'en a pas. Le carré est donc un nombre pair plus 1 : il est **impair**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-11-A08",
+      "idee": "Erreur à éviter : écrire deux impairs",
+      "methode": "autocontrole",
+      "titre": "Deux impairs, deux lettres",
+      "texte": "Teste l'écriture sur deux impairs connus, 3 et 11. Avec une seule lettre, $2k + 1 = 3$ donne $k = 1$, et l'autre vaudrait aussi 3 : impossible d'obtenir 11. Avec deux lettres, $3 = 2 \\times 1 + 1$ et $11 = 2 \\times 5 + 1$, soit $k = 1$ et $j = 5$. Le réflexe : deux nombres quelconques, **deux lettres**.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-11-A09",
+      "idee": "Définition : pour un entier $b$ positif ou nul",
+      "methode": "concret",
+      "titre": "Des œufs en boîtes",
+      "texte": "Tu ranges 54 œufs dans des boîtes de 8. Tu remplis 6 boîtes et il reste 6 œufs, moins qu'une boîte : $54 = 8 \\times 6 + 6$. Le **quotient** 6 compte les boîtes pleines, le **reste** 6 les œufs en trop. Si le reste valait 8 ou plus, tu pourrais remplir une boîte de plus : c'est pourquoi $r < a$.",
+      "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-11-A10",
+      "idee": "Exemple résolu : deux phares s'allument",
+      "methode": "variation",
+      "titre": "Changer un seul phare",
+      "texte": "Garde le phare de 8 s et change seulement l'autre. Avec 10 s : 10, 20, 30, 40, et 40 est le premier d'entre eux qui est un multiple de 8 ; ils se retrouvent au bout de 40 s. Avec 20 s : 20, 40, et $40 = 8 \\times 5$ ; encore au bout de 40 s. Avec 16 s : 16 est déjà un multiple de 8 ; au bout de 16 s. Chaque fois, on cherche le **premier multiple** non nul de l'un qui est aussi un multiple de l'autre.",
+      "image": null,
+      "review_status": "relu_agent"
+    }
+  ]
+}
