@@ -72,8 +72,8 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 
 ## 7. Visuels : gros chantier, partout
 
-- [ ] **V1** Leçons : plus de schémas, dessins, photos.
-- [ ] **V2** « Voir autrement » : plus visuel encore (schémas, dessins, photos).
+- [ ] **V1** Leçons : plus de schémas, dessins, photos. (en cours : lots VA à VD lancés le 27/11, `_travail/V_visuels/`)
+- [ ] **V2** « Voir autrement » : plus visuel encore (schémas, dessins, photos). (en cours : lots VA à VD lancés le 27/11, `_travail/V_visuels/`)
 - [ ] **V3** Petites vidéos ou animations d'une dizaine de secondes.
 - [ ] **V4** Plus de visuel dans toute l'application (accueil, cartable, graphe, exercices, corrigés).
 - [x] **V5** Mesure : nombre de visuels par leçon et par « Voir autrement », suivi jusqu'à couvrir tout le CP à la 3e. (26/11/26 : `scripts/mesure_visuels.py --ecrire`, tableau et historique dans `pilotage/MESURE_VISUELS.md` ; départ CP à 3e : 151 parties de leçon couvertes sur 357, 42 % ; à relancer après chaque lot de visuels)

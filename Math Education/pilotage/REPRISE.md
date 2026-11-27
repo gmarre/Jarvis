@@ -29,7 +29,7 @@
 | R7 accueil (révision et Go en tête, planning dessous ; lien « dessin complet » retiré) | fait (`3d615d9`) |
 | R8 « Voir autrement » visible et graphique | parties 1 et 2 faites (bouton plein avec pictogramme, bandeau « Tout voir autrement », proposé après deux erreurs) ; partie 3 : figure `modele_barres` à morceaux inégaux (`751809c`) ; **reste : le lot d'explications Singapour (barres)** |
 | R9 espace professeur v2 | **P1 à P8 faits** (24/11) : « Aujourd'hui », fiche élève sur 4 semaines, compte rendu de cours, devoirs d'entraînement, préparer un cours (`b405881`), messages types et « Mon activité » (`d2fd3fb`), entrée du mentorat ; à juger par Gauthier (essais n° 56 à 64). Reste : brancher les problèmes de la banque dans l'écran des devoirs (le schéma les accepte) |
-| R10 visio sans Jitsi | Digital Samba retenu (protection des données) ; **attend le compte et la clé API de Gauthier** |
+| R10 visio | **on reste avec Jitsi pour l'instant** (Gauthier, 27/11) ; Digital Samba en attente |
 | M1 mentorat, formule A | codé (onglet, page élève et mentor, objectifs, point de la semaine, bilans 3, 6, 9, accord du parent) ; 0050 collée ; essai n° 62 ; **reste : charte acceptée et datée dans l'application, vérification du mentor datée en base** |
 | M2, M3 (méthode, Objectif brevet) ; M4 (entre pairs) | après M1 ; M4 plus tard |
 
@@ -57,9 +57,10 @@ Questions encore ouvertes, écrites « sera précisé » sur les pages : statut 
    - **Lycée L1 (pilote 2nde) : contenu complet, relu et commité le 26/11 (`a8c1322`)** : 34 compétences, 204 exercices, 7 cartes (65 « Voir autrement »), 163 cartes défi, 34 super exercices. **Publié et vérifié en base le 26/11** (autorisation de Gauthier). Reste le bilan du pilote (`qualite/12_etape12_…md`, passage à 12 exercices par compétence, √2, A044) ; Ø dans la correction et le clavier fait le 27/11 (`8a61ad1`, à embarquer au prochain déploiement de `corriger`).
    - **Lycée L2 (étape 13, seconde suite) : DAG fusionné le 26/11** (`5916922`, 29 compétences, arithmétique, calcul, vecteurs, droites ; figures et notations prêtes ; consignes `_travail/L2/brief_*_etape13.md`, 4 lots). **Lots R1 et R2 relus et fusionnés** (`7cfc6d3`, 96 exercices, 4,2 % et 12,5 %) ; **Avant la publication** : réécrire les items des tests de A047, H021, H022, H023 (DECISIONS du 26/11). R3 et R4 relus et fusionnés (5,6 % et 7,1 %) : les 174 exercices de l'étape 13 sont fusionnés, non publiés. **Tests de A047, H021, H022, H023, H008, H009 réécrits et fusionnés le 27/11** (`f950352`). **Suite : les 6 cartes mentales de l'étape 13, puis défis, super exercices, publication.**
 1. **Dettes de code : faites le 25/11** : Go sert le « Cherche d'abord » de la partie de la compétence (`27582da`) ; `formatExpected` (`fe1a995`, non déployé, voir §1) ; `figures.py` option `meme_echelle` (`7326647` ; d'office, elle rendait minuscules les solides voisins, et P034-D-04 était déjà juste) ; `check_lot.py` figure du lot d'abord (`b3d91c6`) ; `recette.py` explication citée par son identifiant (`85fb5c6`) ; contrôle KaTeX des caractères de contrôle (`c12b9b7`, 24 251 formules passent). Décidé (CP) : les « Erreurs classiques » restent contrôlées à la plus petite classe de la carte (plus strict, jamais plus large) ; `verif_exemples_C.py` (outil de l'A7, close) abandonné. **Reste** : `validate_content.py` (mots réservés et données décimales dans « Voir autrement »), `figures.py` (face de solide aplatie), puis les problèmes de la banque dans l'écran des devoirs (fin de R9 P4).
-2. **R8 partie 4** : lot d'explications « Voir autrement » méthode de Singapour, avec la figure en barres.
+2. **Visuels V1 et V2 (remplace R8 partie 4)** : une explication visuelle par partie de leçon, CP à 3e, lots VA à VD (`_travail/V_visuels/brief_visuels.md`, DECISIONS du 27/11).
+2 bis. **Redéploiement de `corriger`, `rendre-super`, `rendre-sujet`** (accord de Gauthier du 27/11 ; `formatExpected` et Ø) : l'outil MCP Supabase n'était pas branché dans la session du 27/11, à faire dès qu'il l'est (skill `deployer-fonction`).
 3. **M1 avant Google Play** : charte acceptée et datée dans l'application, vérification du mentor datée en base, signalement envoyé par email, détection des coordonnées dans les messages, politique de confidentialité, règles Familles de Google Play, classification, comptes de test.
-4. **R10** dès que Gauthier a la clé Digital Samba (Edge Function, salle dans l'application).
+4. R10 : en attente, Jitsi conservé (27/11).
 5. **Présentation** : partie parent.
 6. Lycée : le pilote L1 attend la clôture de L0b (essai n° 40) et le test avec cinq enfants.
 7. Bloc D (déploiement, `GUIDE_DEPLOIEMENT.md`) en dernier, puis la bêta fermée (5 à 10 élèves). Séances mélangées de Go : après la bêta.
@@ -77,9 +78,9 @@ Rappels techniques : tests `npx vitest run --maxWorkers=1 --minWorkers=1`, `npm 
 
 ## 5. À faire par Gauthier
 
-0. **Créer le projet Firebase** (prévu le soir du 26/11 ; console.firebase.google.com, gratuit : ajouter une application Android `fr.racine.app`, télécharger `google-services.json`, puis Paramètres du projet, Comptes de service, « Générer une clé privée ») et me dire où sont les deux fichiers, sans les commiter. (0051 et 0052 collées le 26/11, vérifiées.) ; envoyer la capture de « Mon chemin » (H6) ; ranger les PDF de `_travail/lycee/a_ranger/` dans `Programme mathématiques/Lycée/`.
-1. **Valider la charte du mentor v1** (`Management de Projet/mentorat/charte_mentor.md`).
-2. **Ouvrir le compte Digital Samba** et transmettre la clé API sans la coller dans un fichier commité ; **trouver 2 ou 3 mentors** (kit de recrutement).
+0. **Créer le projet Firebase** (prévu le soir du 27/11 ; console.firebase.google.com, gratuit : ajouter une application Android `fr.racine.app`, télécharger `google-services.json`, puis Paramètres du projet, Comptes de service, « Générer une clé privée ») et me dire où sont les deux fichiers, sans les commiter. (0051 et 0052 collées le 26/11, vérifiées.) ; envoyer la capture de « Mon chemin » (H6) ; ranger les PDF de `_travail/lycee/a_ranger/` dans `Programme mathématiques/Lycée/`.
+1. (Charte du mentor : plus à valider, le message du 25/11 fait foi, décision du 27/11.)
+2. **Trouver 2 ou 3 mentors** (kit de recrutement). (Digital Samba en attente, Jitsi conservé.)
 3. **Essais de `TESTS_MANUELS.md`** :
    - n° 40 sur téléphone, puis clôture du sprint L0b avec Claude ;
    - n° 41 à 55 (réinstaller l'application d'abord) ;
