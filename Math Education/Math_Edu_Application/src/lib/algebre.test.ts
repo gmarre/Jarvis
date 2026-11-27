@@ -171,6 +171,8 @@ describe('liste de solutions', () => {
   it('aucune solution', () => {
     const vide = exo('aucune solution', 'solutions')
     tousJustes(vide, ['pas de solution', 'aucune', 'Aucune solution', '∅', 'S = ∅'])
+    // La lettre barree du clavier du telephone (bilan de l'etape 12).
+    tousJustes(vide, ['Ø', 'ø', 'S = Ø', 'S = {}'])
     tousFaux(vide, ['0', '-1'])
   })
 })

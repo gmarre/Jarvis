@@ -42,6 +42,8 @@ const LYCEE: Touche[] = [
   T('[', '[', 'crochet ouvrant'),
   T(']', ']', 'crochet fermant'),
   T('∪', ' ∪ ', 'union'),
+  // Bilan de l'etape 12 : l'ensemble vide se tapait faute de mieux en « Ø ».
+  T('∅', '∅', 'ensemble vide'),
 ]
 
 /**
@@ -116,7 +118,7 @@ export function versLatex(saisie: string): string {
       i += 1
       sortie += c === '²' ? '^{2}' : '^{3}'
     } else {
-      sortie += ({ '∞': '\\infty ', 'π': '\\pi ', '∪': '\\cup ', '*': '\\times ', '×': '\\times ', '{': '\\{', '}': '\\}', '\\': '', '$': '', '%': '\\%', '#': '', '&': '', '_': '\\_', '~': '' } as Record<string, string>)[c] ?? c
+      sortie += ({ '∞': '\\infty ', 'π': '\\pi ', '∪': '\\cup ', '∅': '\\varnothing ', '*': '\\times ', '×': '\\times ', '{': '\\{', '}': '\\}', '\\': '', '$': '', '%': '\\%', '#': '', '&': '', '_': '\\_', '~': '' } as Record<string, string>)[c] ?? c
       i += 1
     }
   }
@@ -125,5 +127,5 @@ export function versLatex(saisie: string): string {
 
 /** L'apercu n'est utile que si la saisie a quelque chose a dessiner. */
 export function apercuUtile(saisie: string): boolean {
-  return /[√^²³∞π∪]|ln|exp|sin|cos|tan/.test(saisie)
+  return /[√^²³∞π∪∅]|ln|exp|sin|cos|tan/.test(saisie)
 }

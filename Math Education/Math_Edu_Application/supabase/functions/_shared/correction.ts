@@ -424,6 +424,9 @@ function factorielle(v: number): number {
 }
 const PLUS_OU_MOINS = car(0xb1)
 const ENSEMBLE_VIDE = car(0x2205)
+// « Ø » ou « ø », la lettre barree du clavier du telephone, pour l'ensemble
+// vide (bilan de l'etape 12) : lue comme ∅ dans les solutions et les intervalles.
+const LETTRE_BARREE = new RegExp(`[${car(0xd8)}${car(0xf8)}]`, 'g')
 const INFERIEUR_OU_EGAL = [car(0x2264), car(0x2a7d)]
 const SUPERIEUR_OU_EGAL = [car(0x2265), car(0x2a7e)]
 const EXPOSANT_PARTOUT = new RegExp(`${MOINS_EXPOSANT}?[${CHIFFRES_EXPOSANTS.join('')}]+`, 'g')
@@ -903,6 +906,7 @@ function lireInegalite(texte: string, variables: string[]): { lettre: string; op
 
 /** « 3 ; -5/2 », « x = 3 ou x = -2,5 », « ±7 », « aucune solution » : les valeurs, triees. */
 function lireSolutions(texte: string): number[] | null {
+  texte = texte.replace(LETTRE_BARREE, ENSEMBLE_VIDE)
   if (/^(aucunesolution|pasdesolution|aucune|s=)?$/.test(texte.replace(ENSEMBLE_VIDE, '').replace(/[{}]/g, ''))) {
     return texte.length > 0 ? [] : null
   }
@@ -1038,7 +1042,7 @@ interface Intervalle {
  * elle-meme (crochet ferme sur l'infini, bornes dans le desordre).
  */
 function lireIntervalles(raw: string): Intervalle[] | null {
-  let texte = texteLycee(raw)
+  let texte = texteLycee(raw.replace(LETTRE_BARREE, ENSEMBLE_VIDE))
     .replace(new RegExp(`^[a-z](?:_?[a-z])?(?:=|${APPARTIENT})`), '')
     .replace(/^s=/, '')
   if (texte === ENSEMBLE_VIDE || texte === '{}' || texte === 'ensemblevide') return []

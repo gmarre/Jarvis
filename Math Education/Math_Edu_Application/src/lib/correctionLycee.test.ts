@@ -125,6 +125,9 @@ describe('intervalles', () => {
     expect(juste({ value: ']-∞ ; +∞[', forme: 'intervalle' }, 'ℝ')).toBe(true)
     expect(juste({ value: '∅', forme: 'intervalle' }, 'S = ∅')).toBe(true)
     expect(juste({ value: '∅', forme: 'intervalle' }, '[0 ; 1]')).toBe(false)
+    // La lettre barree du clavier du telephone (bilan de l'etape 12).
+    for (const s of ['Ø', 'ø', 'S = Ø', 'x ∈ Ø']) expect(juste({ value: '∅', forme: 'intervalle' }, s)).toBe(true)
+    expect(juste({ value: ']0 ; 1[', forme: 'intervalle' }, 'Ø')).toBe(false)
   })
 })
 

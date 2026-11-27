@@ -14,7 +14,7 @@ describe('clavier de maths', () => {
     const college = touchesPour('texte', '4e').map((t) => t.libelle)
     expect(college).toEqual(['x', 'x²', '√', '^', '(', ')'])
     const lycee = touchesPour('texte', '1ere').map((t) => t.libelle)
-    for (const l of ['π', 'e', 'ln', '∞', ';', '[', ']', '∪']) expect(lycee).toContain(l)
+    for (const l of ['π', 'e', 'ln', '∞', ';', '[', ']', '∪', '∅']) expect(lycee).toContain(l)
     // Chaque touche a un nom pour le lecteur d écran.
     expect(touchesPour('texte', 'Terminale').every((t) => t.nom.length > 0)).toBe(true)
   })
