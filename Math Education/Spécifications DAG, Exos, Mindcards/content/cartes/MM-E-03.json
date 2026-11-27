@@ -84,10 +84,10 @@
     {
       "id": "MM-E-03-A08",
       "idee": "On arrondit si besoin : 5 sur 7",
-      "methode": "autocontrole",
+      "methode": "barres",
       "titre": "Plus que la moitié",
-      "texte": "Vérifie la taille de ta réponse sans calculer. La moitié de 7, c'est 3,5 : 5 sur 7, c'est plus que la moitié, mais ce n'est pas le tout. La réponse est donc entre 50 % et 100 % : 5 % ou 140 % seraient faux d'office. On arrondit si besoin : $5 \\div 7$ fait environ 0,714, soit environ **71 %**, qui est bien dans l'intervalle.",
-      "image": null,
+      "texte": "Vérifie la taille de ta réponse sans calculer. La barre A, ce sont les 7 : 5 morceaux sur 7 sont coloriés. Sous elle, le même tout, 100 %, coupé en deux moitiés : la couleur de A dépasse la moitié, sans aller jusqu'au bout. La réponse est donc entre 50 % et 100 % : 5 % ou 140 % seraient faux d'office. On arrondit si besoin : $5 \\div 7$ fait environ 0,714, soit environ **71 %**.",
+      "image": "figures/MM-E-03-A08",
       "review_status": "relu_agent"
     },
     {
@@ -102,10 +102,28 @@
     {
       "id": "MM-E-03-A10",
       "idee": "Diviser dans le mauvais sens : pour 6 sur 30",
-      "methode": "autocontrole",
-      "titre": "La moitié pour tester",
-      "texte": "Teste le sens de la division sur un cas que tu connais : 12 sur 24, c'est la moitié, 50 %. $24 \\div 12 = 2$ ne donne pas 50 % ; $12 \\div 24 = 0{,}5$ donne bien 50 %. Le bon sens est donc partie ÷ tout. Pour 6 sur 30 : $6 \\div 30 = 0{,}2$, soit **20 %**.",
-      "image": null,
+      "methode": "barres",
+      "titre": "Cinq morceaux de 6",
+      "texte": "Dessine les 30 comme une barre de 5 morceaux de 6 : la partie, 6, en est un morceau. Sous elle, le même tout, 100 %, a aussi 5 morceaux : un morceau vaut 20 %. Partie ÷ tout : $6 \\div 30 = 0{,}2$, soit **20 %**. Diviser dans le mauvais sens, $30 \\div 6 = 5$, compte les morceaux de la barre : ce n'est pas un pourcentage.",
+      "image": "figures/MM-E-03-A10",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-E-03-A11",
+      "idee": "120 sur 200 : $\\frac{120}{200}",
+      "methode": "barres",
+      "titre": "Le même tout ramené à 100",
+      "texte": "Les barres A et B ont la même longueur : c'est le même tout. Sur A, le tout vaut 200 et la partie coloriée 120. Sur B, le tout ne vaut plus que 100, deux fois moins : la partie coloriée, aussi longue, vaut aussi deux fois moins, 60. Donc $\\frac{120}{200} = \\frac{60}{100}$, soit **60 %** : on écrit la partie sur le tout, puis on la ramène sur 100.",
+      "image": "figures/MM-E-03-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-E-03-A12",
+      "idee": "**10 %** : diviser par 10 ; **1 %**",
+      "methode": "barres",
+      "titre": "Vingt morceaux de 5 %",
+      "texte": "Pour 25 % de 380, coupe 380 en 20 morceaux égaux : chacun vaut 5 %. Deux morceaux font 10 %, $380 \\div 10 = 38$ ; un morceau, 5 %, en est la moitié, 19. Les 25 % coloriés, ce sont 5 morceaux : 2 fois 10 % et encore 5 %, donc $38 \\times 2 + 19 = 76 + 19 = 95$. Les repères : **10 %**, diviser par 10 ; **1 %**, diviser par 100 ; **50 %**, la moitié. Ici, 5 %, c'est la moitié de 10 %.",
+      "image": "figures/MM-E-03-A12",
       "review_status": "relu_agent"
     }
   ]
