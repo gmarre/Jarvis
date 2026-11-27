@@ -87,6 +87,33 @@
       "texte": "Écarte les doigts d'une main : 5 doigts, mais seulement 4 espaces entre eux. Sur une demi-droite où 0 et 600 sont séparés par 4 intervalles, c'est pareil : on voit 5 traits de 0 à 600. Pour aller de 0 à 600, on fait 4 pas, pas 5. On compte les **intervalles** depuis un nombre écrit, pas les traits.",
       "image": null,
       "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-09-A09",
+      "idee": "Ordre **croissant** : du plus petit au plus grand",
+      "methode": "image",
+      "titre": "De gauche à droite",
+      "texte": "Sur la demi-droite, les nombres grandissent de gauche à droite. Lis les points dans ce sens : D, 8 200, puis B, 8 300, puis A, 8 700, puis C, 8 900. C'est l'ordre **croissant** : $8\\,200 < 8\\,300 < 8\\,700 < 8\\,900$. Lus de droite à gauche, ils donnent l'ordre décroissant, du plus grand au plus petit.",
+      "image": "figures/MM-A-09-A09",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-09-A10",
+      "idee": "Erreur à éviter : répondre 4 pour le nombre de centaines",
+      "methode": "image",
+      "titre": "Des rangées de centaines",
+      "texte": "Chaque carreau est une centaine. Les 7 milliers de 7 436 font 70 centaines : ce sont les 7 rangées de 10, en A. Le chiffre 4 des centaines ajoute les 4 carreaux B. En tout, $70 + 4 = 74$ centaines : 4 n'est que le **chiffre** des centaines, il y a **74** centaines.",
+      "image": "figures/MM-A-09-A10",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-09-A11",
+      "idee": "On écrit la valeur de chaque chiffre, puis on les additionne",
+      "methode": "image",
+      "titre": "Billets et pièces",
+      "texte": "Sur le dessin, il y a 251 € : 2 billets de 100 €, 5 billets de 10 € et 1 pièce de 1 €. Le 2 vaut 2 billets de 100 €, soit 200 ; le 5 vaut 50 ; le 1 vaut 1. On additionne : $251 = 200 + 50 + 1$. On écrit la valeur de chaque chiffre, puis on les additionne.",
+      "image": "figures/MM-A-09-A11",
+      "review_status": "relu_agent"
     }
   ]
 }

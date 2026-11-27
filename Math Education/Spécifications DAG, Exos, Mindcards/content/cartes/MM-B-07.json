@@ -97,6 +97,33 @@
       "texte": "Pas à pas pour $10^{-3} \\div 10^{-9}$ : on soustrait l'exposant du diviseur, $-3 - (-9)$. Soustraire −9, c'est ajouter 9 : $-3 + 9 = 6$. Donc $10^{-3} \\div 10^{-9} = 10^{6}$. Le $10^{-12}$ vient de $-3 - 9$ : le signe de −9 s'est perdu en route.",
       "image": null,
       "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-B-07-A10",
+      "idee": "Erreur à éviter : multiplier les exposants, et écrire $13^4",
+      "methode": "image",
+      "titre": "Six cases, pas huit",
+      "texte": "La rangée du haut met bout à bout les 4 facteurs 13 de $13^4$, puis les 2 de $13^2$ : 6 cases, soit $13^6$. La rangée du bas, $13^8$, en a 8 : ses 2 dernières cases, blanches, sont de trop. Multiplier les exposants, $4 \\times 2 = 8$, ne compte pas les facteurs ; on les met bout à bout, donc on **ajoute** les exposants : $13^4 \\times 13^2 = 13^6$.",
+      "image": "figures/MM-B-07-A10",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-B-07-A11",
+      "idee": "Erreur à éviter : ajouter les exposants, et écrire $6^3",
+      "methode": "image",
+      "titre": "Trois colonnes, pas six",
+      "texte": "Range les facteurs de $7^3 \\times 8^3$ : en haut les trois 7, en bas les trois 8. Chaque colonne coloriée est une paire, $7 \\times 8 = 56$, et il y a 3 colonnes : $7^3 \\times 8^3 = 56^3$. $56^6$ voudrait dire 6 colonnes, soit 12 cases : la figure n'en a que 6. L'exposant ne change pas : $56^3$.",
+      "image": "figures/MM-B-07-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-B-07-A12",
+      "idee": "L'ordre compte : exposant du nombre divisé **moins**",
+      "methode": "image",
+      "titre": "Ce qui reste en bas",
+      "texte": "Écris $6^2 \\div 6^4$ en fraction : en haut, les 2 facteurs 6 du nombre divisé ; en bas, les 4 du diviseur. Chaque facteur du haut se simplifie avec un du bas : ce sont les cases coloriées. Il reste 2 cases blanches, en bas : $6^2 \\div 6^4 = \\frac{1}{6^2} = 6^{-2}$, et $2 - 4 = -2$. L'ordre compte : exposant du nombre divisé **moins** exposant du diviseur.",
+      "image": "figures/MM-B-07-A12",
+      "review_status": "relu_agent"
     }
   ]
 }

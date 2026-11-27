@@ -101,10 +101,28 @@
     {
       "id": "MM-A-06-A10",
       "idee": "Erreur à éviter : multiplier le nombre de choix par le nombre d'étapes",
-      "methode": "autocontrole",
-      "titre": "Compter les codes à la main",
-      "texte": "Teste la règle sur un cas que tu peux compter : un code de 2 lettres, chacune A, B ou C. Liste-les : AA, AB, AC, BA, BB, BC, CA, CB, CC, soit 9 codes. La règle fausse donne $3 \\times 2 = 6$ : elle en oublie trois. Le bon calcul : $3 \\times 3 = 3^2 = 9$, le nombre de choix multiplié **par lui-même**, autant de fois qu'il y a d'étapes.",
-      "image": null,
+      "methode": "image",
+      "titre": "Un tableau de codes",
+      "texte": "Teste la règle sur un code de 2 lettres, chacune A, B ou C. Dans la figure, chaque rangée donne la première lettre, chaque colonne la deuxième : chaque case coloriée est un code, de AA à CC. 3 rangées de 3 cases : $3 \\times 3 = 3^2 = 9$ codes, alors que la règle fausse donne $3 \\times 2 = 6$. On multiplie le nombre de choix **par lui-même**, autant de fois qu'il y a d'étapes.",
+      "image": "figures/MM-A-06-A10",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-06-A11",
+      "idee": "Une **puissance** est un produit de facteurs **tous égaux**",
+      "methode": "image",
+      "titre": "Une case par facteur",
+      "texte": "La rangée coloriée met côte à côte 4 facteurs, tous égaux à 1,3 : leur produit s'écrit $1{,}3^4$, et l'exposant 4 compte les cases. En dessous, $1{,}3 \\times 4$ multiplie deux nombres différents, 1,3 et 4 : ce n'est pas une puissance. $1{,}3^4 = 2{,}8561$, alors que $1{,}3 \\times 4 = 5{,}2$. Une **puissance** est un produit de facteurs **tous égaux** : l'exposant compte les facteurs.",
+      "image": "figures/MM-A-06-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-06-A12",
+      "idee": "Une **puissance de 10** s'écrit avec un **1 suivi d'autant de zéros**",
+      "methode": "image",
+      "titre": "Un zéro par facteur 10",
+      "texte": "Chaque rangée écrit une puissance de 10, un chiffre par case, et ses zéros sont coloriés. En A, $10^1 = 10$ : un facteur 10, un zéro. En B, $10^6$, un million : six facteurs 10, six zéros. Pour $10^{14}$, il y en aurait quatorze. Une **puissance de 10** s'écrit avec un 1 suivi d'autant de zéros que l'exposant.",
+      "image": "figures/MM-A-06-A12",
       "review_status": "relu_agent"
     }
   ]

@@ -45,10 +45,10 @@
     {
       "id": "MM-A-08-A04",
       "idee": "Multiplier par une puissance de 10 d'exposant négatif : la virgule **recule**",
-      "methode": "variation",
-      "titre": "La virgule recule d'un rang",
-      "texte": "Garde 4,6 et change seulement l'exposant. $4{,}6 \\times 10^{-1} = 0{,}46$ : la virgule recule d'un rang. $4{,}6 \\times 10^{-2} = 0{,}046$ : de deux rangs. $4{,}6 \\times 10^{-3} = 0{,}0046$ : de trois rangs, en complétant par des zéros. Chaque cran de plus divise encore par 10 : multiplier par $10^{-n}$, c'est faire **reculer** la virgule de n rangs vers la gauche.",
-      "image": null,
+      "methode": "image",
+      "titre": "Les chiffres glissent",
+      "texte": "Chaque rangée de la figure est celle du dessus multipliée par $10^{-1}$, donc divisée par 10. La virgule reste dans sa colonne : les chiffres 4 et 6 glissent d'un rang vers la droite, un zéro remplit la case vide, comme si la virgule reculait d'un rang. En D, trois rangs : $4{,}6 \\times 10^{-3} = 0{,}0046$. Multiplier par $10^{-n}$, c'est faire **reculer** la virgule de n rangs vers la gauche.",
+      "image": "figures/MM-A-08-A04",
       "review_status": "relu_agent"
     },
     {
@@ -73,10 +73,10 @@
     {
       "id": "MM-A-08-A07",
       "idee": "Un nombre supérieur ou égal à dix a un exposant **positif**",
-      "methode": "variation",
-      "titre": "Mêmes chiffres, trois tailles",
-      "texte": "Garde les chiffres 3 et 4, et change seulement la taille du nombre. $340 = 3{,}4 \\times 10^2$ : plus que dix, exposant positif. $3{,}4 = 3{,}4 \\times 10^0$ : entre un et dix, exposant zéro. $0{,}034 = 3{,}4 \\times 10^{-2}$ : entre zéro et un, exposant négatif. Le signe de l'exposant suit la taille : **positif** à partir de dix, zéro entre un et dix, **négatif** entre zéro et un.",
-      "image": null,
+      "methode": "image",
+      "titre": "Loin des unités, ou près",
+      "texte": "La colonne coloriée est celle des unités. En A, 340 : le 3 est 2 rangs à gauche des unités, et $340 = 3{,}4 \\times 10^2$. En B, 3,4 : le 3 est aux unités, exposant zéro. En C, 0,034 : le 3 est aux centièmes, 2 rangs à droite des unités, la case de la virgule ne compte pas ; $0{,}034 = 3{,}4 \\times 10^{-2}$. Le signe de l'exposant suit la taille : **positif** à partir de dix, zéro entre un et dix, **négatif** entre zéro et un.",
+      "image": "figures/MM-A-08-A07",
       "review_status": "relu_agent"
     },
     {
@@ -104,6 +104,24 @@
       "titre": "Compter les zéros",
       "texte": "Dis-le en zéros. $10^{6}$, c'est un 1 suivi de six zéros ; le multiplier par $10^{4}$ ajoute quatre zéros de plus. Six zéros et quatre zéros font dix zéros : $10^{6} \\times 10^{4} = 10^{10}$. Multiplier les exposants donnerait vingt-quatre zéros, bien trop : on **ajoute** les exposants.",
       "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-08-A11",
+      "idee": "Tout nombre non nul avec l'**exposant zéro** vaut **un**",
+      "methode": "barres",
+      "titre": "La moitié à chaque marche",
+      "texte": "Chaque barre est la moitié de celle du dessus : quand l'exposant baisse de un, on divise par 2. $2^3 = 8$, $2^2 = 4$, $2^1 = 2$, et la dernière barre, $2^0$, vaut $2 \\div 2 = 1$. Avec un autre nombre non nul, c'est pareil : l'avant-dernière marche est le nombre lui-même, et la dernière, ce nombre divisé par lui-même, vaut 1. Tout nombre non nul avec l'**exposant zéro** vaut **un**.",
+      "image": "figures/MM-A-08-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-A-08-A12",
+      "idee": "Comparer deux tailles : on divise la plus grande par la plus petite",
+      "methode": "barres",
+      "titre": "Dix grains pour un ongle",
+      "texte": "Un ongle mesure environ $10^{-2}$ m de large, un grain de sable environ $10^{-3}$ m. La barre de l'ongle se coupe en 10 morceaux pareils à celle du grain : $10^{-2} \\div 10^{-3} = 10^{1} = 10$. L'ongle est dix fois plus large. Pour comparer deux tailles, on divise la plus grande par la plus petite.",
+      "image": "figures/MM-A-08-A12",
       "review_status": "relu_agent"
     }
   ]

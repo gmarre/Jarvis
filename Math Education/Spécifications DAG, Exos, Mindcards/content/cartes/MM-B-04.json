@@ -31,10 +31,10 @@
     {
       "id": "MM-B-04-A02",
       "idee": "24 livres : 7 albums, 6 bandes dessinées",
-      "methode": "plusieurs_methodes",
+      "methode": "barres",
       "titre": "Enlever en deux fois",
-      "texte": "Deux chemins pour les documentaires. Chemin 1 : $7 + 6 = 13$ livres qui n'en sont pas, puis $24 - 13 = 11$. Chemin 2 : on enlève les bandes dessinées, $24 - 6 = 18$, puis les albums, $18 - 7 = 11$. Même arrivée, parce qu'enlever 6 puis 7, c'est enlever 13 d'un coup : il y a **11 documentaires**.",
-      "image": null,
+      "texte": "La barre, ce sont les 24 livres : le morceau 7, les albums ; le morceau 6, les bandes dessinées ; le morceau « ? », les documentaires. Chemin 1 : on ôte les deux morceaux coloriés d'un coup, $7 + 6 = 13$, puis $24 - 13 = 11$. Chemin 2 : un par un, $24 - 6 = 18$, puis $18 - 7 = 11$. Même morceau « ? » : il y a **11 documentaires**.",
+      "image": "figures/MM-B-04-A02",
       "review_status": "relu_agent"
     },
     {
@@ -94,10 +94,10 @@
     {
       "id": "MM-B-04-A09",
       "idee": "Choisir l'opération d'après un mot",
-      "methode": "autocontrole",
-      "titre": "La réponse dans l'histoire",
-      "texte": "Remets ta réponse dans l'histoire. Si Tom avait 33 billes, Léa, avec 25, en aurait moins que lui, pas 8 de plus : 33 est faux. Avec 17 : $17 + 8 = 25$, Léa a bien 8 billes de plus. Le mot « de plus » ne dit pas l'opération : ici, c'est une **soustraction**, $25 - 8 = 17$.",
-      "image": null,
+      "methode": "barres",
+      "titre": "Le mot qui trompe",
+      "texte": "La barre de Léa, 25 billes, est la plus longue. Celle de Tom s'arrête avant : le morceau colorié, 8, c'est ce que Léa a **de plus**. Pour trouver Tom, on ôte ce morceau : $25 - 8 = 17$, et on vérifie : $17 + 8 = 25$. Ajouter, $25 + 8 = 33$, donnerait à Tom une barre plus longue que celle de Léa. « De plus », mais une **soustraction** : le mot ne dit pas l'opération.",
+      "image": "figures/MM-B-04-A09",
       "review_status": "relu_agent"
     },
     {
@@ -107,6 +107,24 @@
       "titre": "La question cachée",
       "texte": "Sami répond « 17 enfants » au problème du bus. Son calcul $29 - 12 = 17$ est juste, mais il répond à la question cachée : combien après le premier arrêt. Il reste une étape, ceux qui montent : $17 + 7 = 24$. Relis la question avant de répondre : à la fin, il y a **24 enfants**, pas 17.",
       "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-B-04-A11",
+      "idee": "**Modéliser** : choisir les opérations, faire un schéma",
+      "methode": "barres",
+      "titre": "Le schéma de la trousse",
+      "texte": "Dans une trousse, il y a 16 crayons : 9 rouges, les autres bleus. Le schéma raconte l'histoire : la barre entière, ce sont les 16 crayons ; le morceau colorié, les 9 rouges ; le morceau « ? », les bleus. On cherche une partie du tout : on enlève, $16 - 9 = 7$. **Modéliser**, c'est choisir l'opération, et le schéma aide à la voir.",
+      "image": "figures/MM-B-04-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-B-04-A12",
+      "idee": "On calcule **d'abord ce qui est entre parenthèses**",
+      "methode": "image",
+      "titre": "Une rangée, puis quatre",
+      "texte": "Dans $(5 + 6) \\times 3$, les parenthèses forment d'abord une rangée de la figure : 5 carreaux A et 6 carreaux B, $5 + 6 = 11$. Puis on répète cette rangée 3 fois : $11 \\times 3 = 33$ carreaux. On calcule **d'abord ce qui est entre parenthèses**, ici une rangée, puis on multiplie.",
+      "image": "figures/MM-B-04-A12",
       "review_status": "relu_agent"
     }
   ]
