@@ -137,7 +137,7 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 
 ## 15. Hygiène de la liste
 
-- [ ] **Z1** Chaque livraison de cette liste a sa ligne d'essai dans `TESTS_MANUELS.md`.
+- [ ] **Z1** Chaque livraison de cette liste a sa ligne d'essai dans `TESTS_MANUELS.md`. (règle permanente ; audit du 26/11/26 : toutes les cases d'écran cochées ont leur essai, V5, L1 et L2 n'en demandent pas)
 - [ ] **Z2** Point d'avancement de cette liste à chaque fin de session (compteur en tête).
 
 ---
