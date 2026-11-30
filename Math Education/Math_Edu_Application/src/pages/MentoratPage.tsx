@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { repository } from '@/data'
+import { activerNotificationsPoussees } from '@/lib/notificationsPoussees'
 import { mentoratOuvert, pointsSansReponse } from '@/lib/mentorat'
 import { AppShell, PageBody, PageHeader } from '@/components/layout/AppShell'
 import { CarteMentorat } from '@/components/mentorat/Mentorat'
@@ -32,6 +33,12 @@ export default function MentoratPage() {
   const [suivis, setSuivis] = useState<SuiviProf[]>([])
   const [erreur, setErreur] = useState(false)
   const [version, setVersion] = useState(0)
+
+  // La question du systeme (« Autoriser les notifications ? ») se pose ici,
+  // la ou elle a un sens : le telephone sonnera pour un message ou un devoir.
+  useEffect(() => {
+    void activerNotificationsPoussees(true)
+  }, [])
 
   useEffect(() => {
     let annule = false

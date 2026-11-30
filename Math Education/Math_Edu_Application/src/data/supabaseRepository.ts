@@ -69,6 +69,7 @@ import type {
   AncienProf,
   AvisCours,
 } from '@/types/domain'
+import { jetonAppareilMemorise } from '@/lib/notificationsPoussees'
 
 // =============================================================================
 // Conversion base -> types applicatifs
@@ -301,6 +302,19 @@ async function appelerCorrection<T>(nom: string, corps: Record<string, unknown>)
       cause instanceof Error ? cause : undefined,
     )
   }
+}
+
+/**
+ * Fait sonner le telephone du destinataire (fonction « notifier », E4). Le
+ * message ou le devoir est deja ecrit et se lit dans Racine : un envoi rate
+ * ne doit ni bloquer ni faire echouer l'ecriture, il se note seulement.
+ */
+function notifierTelephone(type: 'message' | 'devoir', id: string): void {
+  void requireSupabase()
+    .functions.invoke('notifier', { body: { type, id } })
+    .then(({ error }) => {
+      if (error) console.warn('Notification du téléphone non envoyée', error.message)
+    })
 }
 
 async function appelerFonction<T>(nom: string, corps: Record<string, unknown>): Promise<T> {
@@ -574,6 +588,9 @@ export const supabaseRepository: DataRepository = {
 
   async signOut() {
     const db = requireSupabase()
+    // Telephone partage : le compte qui part ne recoit plus les notifications ici.
+    const jeton = jetonAppareilMemorise()
+    if (jeton) await db.rpc('oublier_appareil', { jeton }).then(() => undefined, () => undefined)
     const { error } = await db.auth.signOut()
     if (error) throw erreur('Deconnexion', error)
   },
@@ -1494,6 +1511,7 @@ export const supabaseRepository: DataRepository = {
       : db.from('devoirs').insert({ prof_id: prof, eleve_id: eleveId, sujet_id: sujetId, echeance })
     const { data, error } = await requete.select('id, prof_id, eleve_id, sujet_id, exercice, echeance, cree_le').single()
     if (error) throw erreurSuivi('Le devoir', error)
+    notifierTelephone('devoir', (data as DevoirSujet).id)
     return data as DevoirSujet
   },
 
@@ -1538,6 +1556,7 @@ export const supabaseRepository: DataRepository = {
       .select('*')
       .single()
     if (error) throw erreurSuivi('Le devoir', error)
+    notifierTelephone('devoir', (data as Devoir).id)
     return data as Devoir
   },
 
@@ -1717,7 +1736,14 @@ export const supabaseRepository: DataRepository = {
       .select('*')
       .single()
     if (error) throw erreur('Envoi du message', error)
+    notifierTelephone('message', (data as MessageSuivi).id)
     return data as MessageSuivi
+  },
+
+  async enregistrerAppareil(jeton) {
+    const db = requireSupabase()
+    const { error } = await db.rpc('enregistrer_appareil', { jeton, plateforme: 'android' })
+    if (error) throw erreur('Inscription du téléphone', error)
   },
 
   async signalerMessage(messageId) {

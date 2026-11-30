@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/Card'
 import { EmptyState, LoadingScreen } from '@/components/ui/Misc'
 import { IconChevronRight, IconMessage } from '@/components/ui/icons'
 import { repository } from '@/data'
+import { activerNotificationsPoussees } from '@/lib/notificationsPoussees'
 import { cn } from '@/lib/cn'
 import { useAuthenticatedSession } from '@/state/session'
 import { useNonLus } from '@/state/useNonLus'
@@ -25,6 +26,12 @@ export default function MessagesPage() {
   const moi = session.profile
   const { parFil } = useNonLus()
   const [fils, setFils] = useState<Fil[] | null>(null)
+
+  // La question du systeme (« Autoriser les notifications ? ») se pose ici,
+  // la ou elle a un sens : le telephone sonnera pour un message ou un devoir.
+  useEffect(() => {
+    void activerNotificationsPoussees(true)
+  }, [])
 
   useEffect(() => {
     let actif = true

@@ -463,6 +463,8 @@ export interface DataRepository {
   getNoteProf(eleveId: string): Promise<NoteProf | null>
   enregistrerNoteProf(eleveId: string, texte: string): Promise<NoteProf>
   envoyerMessage(suiviId: string, texte: string): Promise<MessageSuivi>
+  /** Relie le jeton de ce telephone au compte connecte (notifications poussees, E4). */
+  enregistrerAppareil(jeton: string): Promise<void>
 
   // --- Mentorat et cours ponctuels (0053, R13 et R14) --------------------------------------
   /** Le fil est lu : sa pastille de non-lus s'eteint. */

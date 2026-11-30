@@ -1538,6 +1538,10 @@ export const mockRepository: DataRepository = {
     return wait(messagesMock.filter((m) => m.suivi_id === suiviId))
   },
 
+  async enregistrerAppareil() {
+    // Demonstration : pas de telephone a inscrire.
+  },
+
   async envoyerMessage(suiviId, texte) {
     const session = exigerSession()
     const suivi = suivisMock.find((s) => s.id === suiviId)

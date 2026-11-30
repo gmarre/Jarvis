@@ -15,7 +15,7 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 | **R11 rapides** | A1, A2 (écran), K1, K2, S1, S2 | non | **fait** le 25/11 (essai n° 66) |
 | R12 comptes et parent | A2 (invitation), A3, A4, A5, D1 à D7, G2 | 0051 | **fait** le 26/11 (`7f43cfb`), 0051 en base, essai n° 67 ; D6 avec R16 |
 | R13 mentorat et cours ponctuels | E5, C1 à C5, M1 à M7, P3 | 0053 | base et premiers écrans faits le 26/11 (`fb90352`) ; **R13 fait**, 0053 en base le 26/11 |
-| R14 messages et notifications | E1 à E4 | 0053 | E1 à E3 faits le 26/11 ; reste E4, notifications poussées (Firebase) |
+| R14 messages et notifications | E1 à E4 | 0053 | E1 à E3 faits le 26/11 ; E4 codé le 30/11, essai n° 79 |
 | R15 Mon chemin et graphe | H1 à H5, G1 | non | **fait** le 26/11, essai n° 70 ; G2 fait en R12 |
 | R16 synthèse des devoirs blancs | B1 à B5, P4, D6 | 0052 | **fait** le 26/11 (`22e7e4c`), 0052 en base, essai n° 68 |
 | R17 paramètres | R1 à R3 | non | R1 à R3 faits le 26/11 |
@@ -30,7 +30,7 @@ Décisions de Gauthier du jour dans `DECISIONS.md` (voies du lycée, visuels par
 - [x] **E1** Accueil : les messages du professeur mentor ressortent beaucoup plus (carte en tête, couleur forte, icône message). (fait le 26/11, R13 et R14 `fb90352`, 0053 en base, essai n° 71)
 - [x] **E2** Une icône « Messages » dans l'application, avec une belle pastille de notification (nombre de non lus). (fait le 26/11, R13 et R14 `fb90352`, 0053 en base, essai n° 71)
 - [x] **E3** Notifications Racine beaucoup plus visuelles et marquantes dans l'application (bannière, animation, son ou vibration au choix). (fait le 26/11, R14, 0053 en base, essai n° 75)
-- [ ] **E4** Notifications sur le téléphone (Android) pour un message du mentor, un devoir, un rappel.
+- [ ] **E4** Notifications sur le téléphone (Android) pour un message du mentor, un devoir, un rappel. (codé et en ligne le 30/11 : Firebase, fonction `notifier` v1 ; reste l'essai n° 79 sur le téléphone ; les rappels de travail sonnaient déjà par les notifications programmées du sprint B1)
 - [x] **E5** Messages seulement entre un mentor et son mentoré, dans les deux sens (l'élève peut poser une question). (fait le 26/11, R13 et R14 `fb90352`, 0053 en base, essai n° 71)
 
 ## 2. Mentorat : un vrai espace partagé

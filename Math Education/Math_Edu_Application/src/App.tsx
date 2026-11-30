@@ -6,8 +6,9 @@ import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-
 import { LoadingScreen } from '@/components/ui/Misc'
 import { ConsentementRefuse } from '@/components/compte/ConsentementRefuse'
 import { SyncErrorBanner } from '@/components/layout/SyncErrorBanner'
-import { isProfileComplete } from '@/data'
+import { isProfileComplete, repository } from '@/data'
 import { travailBloque } from '@/lib/consentement'
+import { activerNotificationsPoussees, ecouterNotificationsPoussees } from '@/lib/notificationsPoussees'
 import { actionRetour } from '@/lib/retourAndroid'
 import { appliquerTheme, themeDe } from '@/lib/themes'
 import { useProgrammationNotifications } from '@/state/notifications'
@@ -125,6 +126,33 @@ function ProgrammationNotifications() {
 }
 
 /**
+ * Notifications poussees (E4) : une fois connecte, le telephone s'inscrit si
+ * l'autorisation est deja donnee (la question elle-meme se pose aux ecrans
+ * Messages et Mentorat) ; toucher une notification ouvre l'ecran prevu.
+ */
+function NotificationsPoussees() {
+  const navigate = useNavigate()
+  const { session } = useSession()
+  const compte = session?.profile.id
+  useEffect(() => {
+    if (!compte) return
+    const arret = ecouterNotificationsPoussees(
+      (jeton) => {
+        repository.enregistrerAppareil(jeton).catch((e: unknown) => {
+          // Sans inscription, seule la sonnerie du telephone manque : messages et
+          // devoirs restent dans Racine, avec leur banniere et leur pastille.
+          console.warn('Inscription du téléphone impossible', e)
+        })
+      },
+      (route) => navigate(route),
+    )
+    void activerNotificationsPoussees(false)
+    return arret
+  }, [compte, navigate])
+  return null
+}
+
+/**
  * Chaque changement d'ecran repart du haut (audit UX, AUDIT_UX.md §2.3) :
  * sans cela, l'eleve qui sortait du test arrivait au milieu de /travail, sur
  * « Mon mois » et ses zeros. Un changement de requete seule (?onglet=) garde
@@ -183,6 +211,7 @@ export default function App() {
       <RemonteeEnHaut />
       <RetourAndroid />
       <ProgrammationNotifications />
+      <NotificationsPoussees />
       <AmbianceDuCompte />
       <Routes>
         <Route path="/" element={<HomeRedirect />} />
