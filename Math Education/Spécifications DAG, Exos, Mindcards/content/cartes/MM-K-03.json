@@ -28,10 +28,10 @@
     {
       "id": "MM-K-03-A02",
       "idee": "Erreur à éviter : confondre une valeur et son effectif",
-      "methode": "exemple_resolu",
+      "methode": "image",
       "titre": "La valeur, pas son effectif",
-      "texte": "On cherche la valeur qui revient le plus souvent dans 46 ; 43 ; 46 ; 47 ; 43 ; 46. Le tableau d'effectifs donne : 43 a pour effectif 2, 46 a pour effectif 3, 47 a pour effectif 1. Le plus grand effectif est 3, et il se lit en face de la valeur 46. La réponse est donc la **valeur** 46 : 3 n'est que son effectif.",
-      "image": null,
+      "texte": "Le diagramme montre la série 46 ; 43 ; 46 ; 47 ; 43 ; 46 : sous l'axe, les valeurs 43, 46 et 47 ; en hauteur, leurs effectifs. La plus haute barre monte à 3, au-dessus de la valeur 46. On cherche la valeur qui revient le plus souvent : c'est la **valeur** 46, lue sous la barre, et non 3, sa hauteur, qui n'est que son effectif.",
+      "image": "figures/MM-K-03-A02",
       "review_status": "relu_agent"
     },
     {
@@ -104,6 +104,24 @@
       "titre": "Les effectifs font pencher",
       "texte": "Garde les valeurs 1 et 5, et change seulement leurs effectifs. Une fois chacune : $(1 + 5) \\div 2 = 3$. Trois fois 1 et une fois 5 : $(3 + 5) \\div 4 = 2$. Une fois 1 et trois fois 5 : $(1 + 15) \\div 4 = 4$. La moyenne penche vers la valeur la plus nombreuse : chaque valeur compte **autant de fois que son effectif**.",
       "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-K-03-A11",
+      "idee": "Erreur à éviter : conclure que la part est plus grande dans le sondage A",
+      "methode": "barres",
+      "titre": "Deux sondages, même longueur",
+      "texte": "Chaque barre est un sondage entier, dessiné à la même longueur ; le morceau colorié est la part des personnes satisfaites. Sondage A : 57 sur 76, soit 0,75. Sondage B : 41 sur 50, soit 0,82. Le morceau colorié de B est le plus long, même si 41 est plus petit que 57 : on compare les fréquences, $0{,}75 < 0{,}82$, pas les effectifs.",
+      "image": "figures/MM-K-03-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-K-03-A12",
+      "idee": "On multiplie chaque valeur par son effectif",
+      "methode": "barres",
+      "titre": "Seize morceaux, seize élèves",
+      "texte": "Chaque morceau de la barre est un élève, long comme le nombre de pages qu'il a lues : 7 morceaux de 38, puis 9 morceaux de 53. Les accolades donnent $38 \\times 7 = 266$ et $53 \\times 9 = 477$, soit 743 pages. On partage entre les 16 morceaux : $743 \\div 16$ vaut environ 46,4 pages au dixième. On multiplie chaque valeur par son effectif, on additionne, puis on divise par l'effectif total.",
+      "image": "figures/MM-K-03-A12",
       "review_status": "relu_agent"
     }
   ]

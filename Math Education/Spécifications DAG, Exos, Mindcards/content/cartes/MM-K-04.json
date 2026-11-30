@@ -22,10 +22,10 @@
     {
       "id": "MM-K-04-A01",
       "idee": "Nombre de valeurs impair : la médiane est la valeur du milieu",
-      "methode": "concret",
+      "methode": "image",
       "titre": "Cinq élèves en rang",
-      "texte": "Aligne les cinq élèves du plus léger au plus lourd : 47, 48, 52, 55 et 61 kg. L'élève du milieu, à 52 kg, a deux camarades de chaque côté : deux plus légers, deux plus lourds. Avec un nombre impair de valeurs rangées, la médiane est la valeur du milieu, ici 52 kg : elle a autant de valeurs avant elle qu'après elle.",
-      "image": null,
+      "texte": "Sur la demi-droite, les cinq masses rangées, 47, 48, 52, 55 et 61 kg, sont les points A, B, C, D et E, de gauche à droite. Le point C, à 52 kg, a deux points à sa gauche et deux à sa droite : deux élèves plus légers, deux plus lourds. Avec un nombre impair de valeurs rangées, la médiane est la valeur du milieu, ici 52 kg : elle a autant de valeurs avant elle qu'après elle.",
+      "image": "figures/MM-K-04-A01",
       "review_status": "relu_agent"
     },
     {
@@ -86,10 +86,10 @@
     {
       "id": "MM-K-04-A08",
       "idee": "« Au moins » une valeur : l'effectif total moins",
-      "methode": "mots",
+      "methode": "barres",
       "titre": "Au moins 2 voitures",
-      "texte": "Dis-le autrement : « au moins 2 voitures », c'est « pas au plus 1 voiture ». Les familles qui ont au plus 1 voiture, c'est l'effectif cumulé de la valeur 1 : 82. Il reste toutes les autres : $155 - 82 = 73$ familles ont au moins 2 voitures. « Au moins » une valeur, c'est l'effectif total moins l'effectif cumulé de la valeur précédente.",
-      "image": null,
+      "texte": "Dis-le autrement : « au moins 2 voitures », c'est « pas au plus 1 voiture ». La barre range les 155 familles selon leur nombre de voitures, 0, 1, 2 puis 3 : les morceaux coloriés sont celles qui en ont au plus 1, l'effectif cumulé de la valeur 1, 82. Il reste le bout « ? » : $155 - 82 = 73$ familles. « Au moins » une valeur, c'est l'effectif total moins l'effectif cumulé de la valeur précédente.",
+      "image": "figures/MM-K-04-A08",
       "review_status": "relu_agent"
     },
     {
@@ -108,6 +108,24 @@
       "titre": "La plus longue moustache",
       "texte": "Sur cette boîte, la moustache de droite va de 57 à 74 kg, celle de gauche de 39 à 46 kg : celle de droite est bien plus longue. Pourtant, chacune regroupe environ un quart des élèves. Une moustache plus longue montre des données plus **étalées**, pas plus nombreuses.",
       "image": "figures/MM-K-04-A10",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-K-04-A11",
+      "idee": "Nouvelle moyenne : on ajoute la valeur à la somme",
+      "methode": "barres",
+      "titre": "La même somme en cinq",
+      "texte": "La barre A met bout à bout les cinq tailles, le basketteur compris : 152, 158, 158, 164 et 213, soit 845 cm. La barre B partage la même somme en 5 morceaux égaux : $845 \\div 5 = 169$. On divise par 5, le **nouveau** nombre de valeurs, et non par 4. Nouvelle moyenne : on ajoute la valeur à la somme, puis on divise par le nouveau nombre de valeurs.",
+      "image": "figures/MM-K-04-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-K-04-A12",
+      "idee": "Erreur à éviter : arrondir le rang 10,5 au-dessous",
+      "methode": "image",
+      "titre": "Le rang juste au-dessus",
+      "texte": "Sur cette demi-droite des rangs, le point B marque 10,5, le quart de 42. Le point A, rang 10, est avant B : 10 données sur 42, c'est moins du quart. Le premier rang entier après B est 11, au point C : Q1 est la valeur de rang 11. Arrondir 10,5 au-dessous est **faux** : on prend le rang entier juste au-dessus.",
+      "image": "figures/MM-K-04-A12",
       "review_status": "relu_agent"
     }
   ]

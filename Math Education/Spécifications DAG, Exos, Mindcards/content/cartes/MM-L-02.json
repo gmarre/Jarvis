@@ -56,10 +56,10 @@
     {
       "id": "MM-L-02-A05",
       "idee": "Erreur à éviter : diviser par le nombre de fois où une autre issue",
-      "methode": "exemple_resolu",
+      "methode": "barres",
       "titre": "Sur 25 lancers, pas sur 14",
-      "texte": "Sur 25 lancers d'une pièce, face sort 11 fois et pile 14 fois. Inès écrit la fréquence de face $\\frac{11}{14}$ : c'est **faux**, elle a divisé par le nombre de piles. Une fréquence compare les sorties de face à **tous** les lancers : $\\frac{11}{25} = 0{,}44$. On divise par le nombre total de répétitions.",
-      "image": null,
+      "texte": "Sur 25 lancers d'une pièce, face sort 11 fois et pile 14 fois : la barre met bout à bout les 11 faces et les 14 piles. Inès écrit la fréquence de face $\\frac{11}{14}$ : c'est **faux**, elle divise par le morceau des piles au lieu de la barre entière. Une fréquence compare les sorties de face à **tous** les lancers : $\\frac{11}{25} = 0{,}44$. On divise par le nombre total de répétitions.",
+      "image": "figures/MM-L-02-A05",
       "review_status": "relu_agent"
     },
     {
@@ -105,6 +105,24 @@
       "titre": "Pour cent, sur cent",
       "texte": "« Pour cent » veut dire « sur cent ». 0,08, c'est 8 centièmes, donc 8 sur 100 : 8 %, et non 80 %. Multiplier par 100, c'est compter combien de centièmes contient le nombre. Du nombre décimal au pourcentage, on multiplie par 100 : $0{,}08 \\times 100 = 8$.",
       "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-02-A11",
+      "idee": "Quand toutes les issues ont la même chance",
+      "methode": "barres",
+      "titre": "Six jetons sur dix-neuf",
+      "texte": "Chaque morceau de la barre est un jeton du sac : 19 jetons, tous avec la même chance d'être tirés. Les 6 morceaux coloriés sont les jetons jaunes, les issues qui réalisent « tirer un jaune ». La probabilité de cet évènement est le nombre d'issues qui le réalisent divisé par le nombre total d'issues : $\\frac{6}{19}$.",
+      "image": "figures/MM-L-02-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-02-A12",
+      "idee": "Erreur à éviter : confondre une issue et un évènement",
+      "methode": "image",
+      "titre": "Une case ou deux",
+      "texte": "On choisit au hasard un jour de la semaine : chaque case est une issue, et il y en a 7. Rangée du haut : l'évènement « tomber un week-end », réalisé par deux cases coloriées, samedi et dimanche. Rangée du bas : l'issue « samedi », une seule case. « Tomber un week-end » n'est donc pas une issue : c'est un évènement, réalisé ici par **deux issues**.",
+      "image": "figures/MM-L-02-A12",
       "review_status": "relu_agent"
     }
   ]

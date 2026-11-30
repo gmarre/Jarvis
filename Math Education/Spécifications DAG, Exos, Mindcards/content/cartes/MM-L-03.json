@@ -39,10 +39,10 @@
     {
       "id": "MM-L-03-A03",
       "idee": "Erreur à éviter : prendre « au plus 5 » pour le contraire",
-      "methode": "exemple_resolu",
+      "methode": "image",
       "titre": "Le 5 est déjà pris",
-      "texte": "Une roue a 8 secteurs égaux numérotés de 1 à 8 ; A « au moins 5 » est réalisé par 5, 6, 7 et 8. Tom propose « au plus 5 » comme contraire : c'est **faux**, car 5 réaliserait alors A et son contraire à la fois. On prend toutes les issues qui ne réalisent pas A : 1, 2, 3 et 4. Le contraire de « au moins 5 » est « au plus 4 ».",
-      "image": null,
+      "texte": "On tire au hasard une boule parmi sept, numérotées de 1 à 7. Rangée du haut : A « au moins 5 », réalisé par 5, 6 et 7. Rangée du bas : « au plus 5 », que Tom propose comme contraire. La colonne du 5 est coloriée deux fois : 5 réaliserait A et son contraire à la fois, c'est **faux**. Le contraire prend les issues qui ne réalisent pas A, de 1 à 4 : c'est « au plus 4 ».",
+      "image": "figures/MM-L-03-A03",
       "review_status": "relu_agent"
     },
     {
@@ -106,6 +106,24 @@
       "titre": "La courbe qui se calme",
       "texte": "Ce graphique suit la fréquence de face au fil des lancers d'une pièce. Au début, elle bouge beaucoup : 0,3 après 20 lancers, puis 0,55 après 100 lancers. Ensuite, les écarts se resserrent et la courbe devient presque **horizontale**, tout près de 0,5. Quand on répète beaucoup, on voit de grandes variations au début, puis une courbe presque horizontale.",
       "image": "figures/MM-L-03-A10",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-03-A11",
+      "idee": "« Au moins une fois » : souvent plus simple",
+      "methode": "image",
+      "titre": "Vingt-cinq cases sans 6",
+      "texte": "Le tableau donne les 36 issues de deux lancers d'un dé : le premier lancer en ligne, le second en colonne. Les 25 cases coloriées n'ont aucun 6, car $5 \\times 5 = 25$ ; les cases blanches, dans la dernière ligne et la dernière colonne, ont au moins un 6. On passe par le contraire : $1 - \\frac{25}{36} = \\frac{11}{36}$. « Au moins une fois » se calcule souvent plus simplement par « jamais ».",
+      "image": "figures/MM-L-03-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-L-03-A12",
+      "idee": "Erreur à éviter : additionner P(A) et P(B)",
+      "methode": "barres",
+      "titre": "L'intersection deux fois",
+      "texte": "La barre du haut met bout à bout P(A) et P(B) : $0{,}53 + 0{,}24 = 0{,}77$. Mais les issues de $A \\cap B$, de probabilité 0,09, sont dans A et dans B : leur morceau colorié y est deux fois. La barre du bas garde chaque issue de $A \\cup B$ une seule fois : $0{,}77 - 0{,}09 = 0{,}68$. Additionner P(A) et P(B) quand A et B ne sont pas incompatibles compte l'intersection deux fois.",
+      "image": "figures/MM-L-03-A12",
       "review_status": "relu_agent"
     }
   ]
