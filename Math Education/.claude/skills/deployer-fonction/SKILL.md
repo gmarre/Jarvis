@@ -5,7 +5,17 @@ description: Redéployer une Edge Function Supabase de MATH EDUCATION (corriger,
 
 # Déployer une Edge Function
 
-Projet Supabase : `crazwnfjyzaxirbmwnkn`. Outil MCP `deploy_edge_function` (accepté par Gauthier).
+Projet Supabase : `crazwnfjyzaxirbmwnkn`.
+
+**Méthode par défaut (depuis le 30 novembre 2026) : la ligne de commande**, qui envoie les fichiers du dépôt tels quels (aucune recopie). Le jeton de Gauthier est dans la variable d'environnement `SUPABASE_ACCESS_TOKEN` (jamais dans un fichier ; vérifier sa présence sans l'afficher). Depuis `Math_Edu_Application` :
+
+```
+npx --yes supabase@3.4.0 functions deploy <nom> --remote=crazwnfjyzaxirbmwnkn --use-api --yes
+```
+
+`--yes` seulement avec l'accord de Gauthier pour ce déploiement. Pas de `config.toml` : `verify_jwt` reste vrai ; pour une fonction à `verify_jwt` faux, ajouter `--no-verify-jwt`. La sortie liste les fichiers envoyés : vérifier qu'ils sont ceux du tableau.
+
+Repli : l'outil MCP `deploy_edge_function` (accepté par Gauthier), qui oblige à recopier chaque fichier dans l'appel.
 
 | Fonction | Point d'entrée | Fichiers | `verify_jwt` |
 |---|---|---|---|
