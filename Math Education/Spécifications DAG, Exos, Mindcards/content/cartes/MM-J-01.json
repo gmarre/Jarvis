@@ -97,6 +97,33 @@
       "texte": "De A à B, la ligne est horizontale : une heure passe, mais la distance parcourue reste 6 km. Le marcheur ne s'éloigne plus : il est **arrêté**, même si sa route monte ou descend à cet endroit. Le graphique ne dessine pas le trajet : un **palier** veut dire que la distance ne change pas.",
       "image": "figures/MM-J-01-A09",
       "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-J-01-A10",
+      "idee": "Pour lire, on cherche la valeur connue parmi celles de **sa** grandeur",
+      "methode": "image",
+      "titre": "Chercher, puis lire en face",
+      "texte": "Pour le nombre de visiteurs de mardi, cherche mardi parmi les **jours**, « ma » sur la ligne du haut, puis lis la case **en face**, juste dessous : 94. Dans l'autre sens, 128 visiteurs se cherche parmi les nombres de visiteurs ; la case en face est « je » : c'est jeudi. On cherche toujours la valeur connue dans **sa** grandeur.",
+      "image": "figures/MM-J-01-A10",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-J-01-A11",
+      "idee": "Pour remplir une case, on remplace la lettre",
+      "methode": "barres",
+      "titre": "Les rangées, puis le balcon",
+      "texte": "Pour $n = 8$, la barre met bout à bout 8 rangées de 9 fauteuils, puis les 17 places du balcon. On **remplace** $n$ par 8 dans $P = 9 \\times n + 17$, et on fait d'abord la multiplication, les rangées : $9 \\times 8 = 72$. Puis on ajoute le balcon : $72 + 17 = 89$. La case du tableau sous $n = 8$ vaut 89 places.",
+      "image": "figures/MM-J-01-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-J-01-A12",
+      "idee": "On calcule **deux ou trois cas**",
+      "methode": "barres",
+      "titre": "Le morceau qui se répète",
+      "texte": "Chaque barre est le prix d'une location de kayak : le morceau 21, le matériel, puis un morceau 19 par heure. Pour 1 h, $21 + 19 \\times 1$ ; pour 2 h, $21 + 19 \\times 2$ ; pour 3 h, $21 + 19 \\times 3$. Seul le nombre d'heures change : on écrit une **lettre** à sa place, $p = 21 + 19 \\times t$.",
+      "image": "figures/MM-J-01-A12",
+      "review_status": "relu_agent"
     }
   ]
 }

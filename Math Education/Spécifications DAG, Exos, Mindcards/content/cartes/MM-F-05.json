@@ -104,6 +104,24 @@
       "texte": "Teste avec $x = 0$. $x^2 + 36$ vaut alors 36, mais $(x - 6)(x + 6)$ vaut $(-6) \\times 6 = -36$ : le test échoue. D'ailleurs, $x^2 + 36$ est toujours positif, alors que ce produit est négatif pour $x = 0$. Le produit $(x - 6)(x + 6)$ factorise une **différence** de deux carrés, $x^2 - 36$.",
       "image": null,
       "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-05-A11",
+      "idee": "Avec un signe −, on met le second facteur",
+      "methode": "image",
+      "titre": "Retirer toute la bande",
+      "texte": "Le grand rectangle, de hauteur $x + 19$ et de largeur $37x + 41$, bande B comprise, a pour aire $(x + 19)(37x + 41)$. On lui retire la bande B, $(x + 19)(x - 26)$ : toute sa largeur $x - 26$ s'en va. Il reste la hauteur $x + 19$ et la largeur $(37x + 41) - (x - 26) = 36x + 67$. Le second facteur s'enlève **en entier** : on le met entre parenthèses, et $-(x - 26) = -x + 26$.",
+      "image": "figures/MM-F-05-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-05-A12",
+      "idee": "Erreur à éviter : ne pas vérifier le double produit",
+      "methode": "image",
+      "titre": "Un rectangle manque",
+      "texte": "Pour être $(x + 23)^2$, il faut remplir le carré de côté $x + 23$ : $x^2$ (A), $23^2 = 529$ (D) et **deux** rectangles $x$ sur 23, B et C. Or $x^2 + 23x + 529$ n'a qu'un terme $23x$ : un seul rectangle, et C reste vide. Le carré complet demande $2 \\times 23x = 46x$. Repérer deux carrés ne suffit pas : on **vérifie le double produit**.",
+      "image": "figures/MM-F-05-A12",
+      "review_status": "relu_agent"
     }
   ]
 }

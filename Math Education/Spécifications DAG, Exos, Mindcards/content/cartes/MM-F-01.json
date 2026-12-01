@@ -104,6 +104,24 @@
       "texte": "Remplace $x$ par ta réponse dans $x + 14 = 39$. Avec 53 : $53 + 14 = 67$, pas 39 ; la réponse est fausse. D'ailleurs, Max a **reçu** 14 timbres : il en avait moins que 39 au départ, et 53 est plus grand. Avec 25 : $25 + 14 = 39$, juste. Pour défaire une addition, on soustrait.",
       "image": null,
       "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-01-A11",
+      "idee": "On **remplace** la lettre par le nombre",
+      "methode": "barres",
+      "titre": "Trois morceaux x et 19",
+      "texte": "Dans $3x + 19$, le signe × est sous-entendu : $3x$, c'est $3 \\times x$, trois morceaux $x$ bout à bout, puis le morceau 19. Pour $x = 14$, chaque morceau $x$ vaut 14 : la barre vaut $3 \\times 14 + 19 = 61$. On **remplace** la lettre par le nombre, après avoir remis le signe ×.",
+      "image": "figures/MM-F-01-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-01-A12",
+      "idee": "Erreur à éviter : croire qu'une affirmation reste vraie",
+      "methode": "barres",
+      "titre": "Vraie pour 29, fausse pour 14",
+      "texte": "Pour $n = 29$, la barre A, $n + 57 = 86$, est plus courte que B, $4n = 116$ : « $n + 57 < 4n$ » est vraie. Pour $n = 14$, la barre C, $14 + 57 = 71$, dépasse D, $4 \\times 14 = 56$ : elle est fausse. Qu'elle marche pour 29 ne dit rien de 14 : un seul **contre-exemple** suffit, l'affirmation n'est pas toujours vraie.",
+      "image": "figures/MM-F-01-A12",
+      "review_status": "relu_agent"
     }
   ]
 }

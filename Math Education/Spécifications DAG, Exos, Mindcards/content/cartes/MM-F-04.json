@@ -54,10 +54,10 @@
     {
       "id": "MM-F-04-A05",
       "idee": "Erreur à éviter : se tromper de signe",
-      "methode": "autocontrole",
+      "methode": "image",
       "titre": "Remplacer pour vérifier",
-      "texte": "Vérifie la réponse 37 dans $-4x = 148$ : $-4 \\times 37 = -148$, pas 148. Le signe est faux. Avec $-37$ : $-4 \\times (-37) = 148$, juste. Diviser par $-4$ change le signe : $x = -37$. Un remplacement rapide montre l'erreur.",
-      "image": null,
+      "texte": "Vérifie la réponse 37 dans $-4x = 148$ : $-4 \\times 37 = -148$, pas 148. Sur la droite, ce produit tombe en A, à gauche de 0, loin de B, à 148 : le signe est faux. Avec $-37$ : $-4 \\times (-37) = 148$, on arrive en B, juste. Diviser par $-4$ change le signe : $x = -37$. Un remplacement rapide montre l'erreur.",
+      "image": "figures/MM-F-04-A05",
       "review_status": "relu_agent"
     },
     {
@@ -95,6 +95,33 @@
       "titre": "Relire la question",
       "texte": "Avant de répondre, relis la question. Si $x$ est la largeur et qu'on demande la longueur, $x = 26$ n'est pas encore la réponse : la longueur est $x + 37$, soit $26 + 37 = 63$. Demande-toi si ton nombre est bien la grandeur demandée, avec son unité.",
       "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-04-A10",
+      "idee": "Pour tester une égalité, on calcule les deux membres",
+      "methode": "image",
+      "titre": "Deux flèches, une arrivée",
+      "texte": "Pour $x = -6$, calcule à part chaque membre de $2x + 10 = x + 4$. À gauche, $2x = -12$ : la longue flèche part de $-12$ et avance de 10, elle arrive à $-2$. À droite, la courte flèche part de $x = -6$ et avance de 4 : elle arrive aussi à $-2$. Les deux membres, calculés **séparément**, sont égaux : $-6$ vérifie l'égalité.",
+      "image": "figures/MM-F-04-A10",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-04-A11",
+      "idee": "Avec des parenthèses, on **développe** d'abord",
+      "methode": "barres",
+      "titre": "Deux fois x + 22",
+      "texte": "La barre A, c'est $2(x + 22)$ : deux fois le morceau $x + 22$. Développer, c'est compter ce qu'elle contient : 2 morceaux $x$ et 2 morceaux 22, soit $2x + 44$. L'équation $2(x + 22) = x + 67$ devient $2x + 44 = x + 67$. On retire un $x$ de chaque barre : $x + 44 = 67$, donc $x = 23$. Avec des parenthèses, on **développe** d'abord.",
+      "image": "figures/MM-F-04-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-04-A12",
+      "idee": "2. Traduire l'énoncé par une équation",
+      "methode": "barres",
+      "titre": "Une ficelle en deux morceaux",
+      "texte": "Une ficelle de 63 cm est coupée en deux ; le grand morceau a 15 cm de plus que le petit. Choisis $x$, la longueur du petit : la barre montre $x$, puis le grand, $x$ et 15. Elle se traduit par $x + x + 15 = 63$, soit $2x + 15 = 63$. On résout cette **équation** : $2x = 48$ et $x = 24$ ; le petit morceau mesure 24 cm, le grand 39 cm.",
+      "image": "figures/MM-F-04-A12",
       "review_status": "relu_agent"
     }
   ]

@@ -86,6 +86,24 @@
       "texte": "Teste le nombre de la frontière, 17 : $4 \\times 17 = 68$, et $68 \\geqslant 68$ est vrai, donc 17 est solution. La réponse $x > 17$ l'exclut : elle est fausse ; $x \\geqslant 17$ le garde. Pour choisir entre ⩾ et >, essaie toujours la frontière.",
       "image": null,
       "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-06-A09",
+      "idee": "Erreur à éviter : se tromper de signe",
+      "methode": "image",
+      "titre": "Reculer de 17",
+      "texte": "$x - 17$, c'est partir de $x$ et reculer de 17. Parti de A, à 17, on recule de 17 et on arrive à 0 : $17 - 17 = 0$. Parti de B, à $-17$, on arrive à $-34$, loin de 0. Donc $x - 17 = 0$ donne $x = 17$, pas $-17$ : la solution est le nombre qui, diminué de 17, donne **0**.",
+      "image": "figures/MM-F-06-A09",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-F-06-A10",
+      "idee": "Erreur à éviter : garder le sens en divisant",
+      "methode": "image",
+      "titre": "Les solutions à gauche",
+      "texte": "Pour $-3x \\geqslant 87$, on divise par $-3$, un nombre négatif : le sens change, $x \\leqslant -29$. Les solutions sont $-29$ et tous les nombres à sa gauche, sous l'accolade et au-delà. Contrôle : A, à $-31$, en est une, $-3 \\times (-31) = 93$ et $93 \\geqslant 87$. B, à $-22$, non : $-3 \\times (-22) = 66$, plus petit que 87. Garder le sens ⩾ donnerait les nombres de droite, comme B.",
+      "image": "figures/MM-F-06-A10",
+      "review_status": "relu_agent"
     }
   ]
 }

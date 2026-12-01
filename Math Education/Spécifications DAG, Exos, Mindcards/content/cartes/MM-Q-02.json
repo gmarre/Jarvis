@@ -105,6 +105,24 @@
       "texte": "Sur la figure, le lutin a exécuté « répéter (16) fois : avancer de (8) pas ; tourner ↻ de (15) degrés », parti de D vers le haut. Compte ses côtés : 16. Il a tourné de $16 \\times 15 = 240$ degrés : il s'arrête en F, loin de D. Il faudrait 24 virages, 360 degrés, pour revenir en D : avec moins d'un tour complet, le dessin reste **ouvert**.",
       "image": "figures/MM-Q-02-A10",
       "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-02-A11",
+      "idee": "La question posée par « demander » n'est pas une sortie",
+      "methode": "image",
+      "titre": "La question fait entrer",
+      "texte": "La ligne 2 affiche la question « Ton prénom ? » : elle invite à taper l'entrée, rangée dans « réponse ». Ce n'est pas une **sortie**, même si le lutin l'affiche. La sortie vient après, à partir de l'entrée : ce que dit le lutin à la ligne 3. Si tu tapes Léa, il dit Léa : la question a seulement fait entrer la donnée.",
+      "image": "figures/MM-Q-02-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-02-A12",
+      "idee": "Traduire un bloc en ligne",
+      "methode": "image",
+      "titre": "Le bloc intérieur d'abord",
+      "texte": "Dans le bloc « dire », le bloc extérieur multiplie par 7 ce que donne le bloc intérieur, réponse − 6, calculé **en premier**. En ligne, avec $x$ le nombre tapé, $x - 6 \\times 7$ ferait d'abord la multiplication : il faut écrire $(x - 6) \\times 7$. Pour 19 : $19 - 6 = 13$, puis $13 \\times 7 = 91$. Un bloc intérieur que les priorités ne feraient pas passer en premier s'écrit **entre parenthèses**.",
+      "image": "figures/MM-Q-02-A12",
+      "review_status": "relu_agent"
     }
   ]
 }

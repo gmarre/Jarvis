@@ -30,10 +30,10 @@
     {
       "id": "MM-Q-03-A02",
       "idee": "Erreur à éviter : comparer deux nombres négatifs sans leur signe",
-      "methode": "concret",
+      "methode": "image",
       "titre": "Plus bas sur le thermomètre",
-      "texte": "Pense au thermomètre. À −9 °C, il fait plus froid qu'à −4 °C : le liquide descend plus bas. Plus bas sur le thermomètre, c'est plus petit : $-9 < -4$, même si 9 est plus grand que 4. Une condition comme « réponse < −4 » est donc **vraie** pour −9.",
-      "image": null,
+      "texte": "Pense au thermomètre de la figure. À −9 °C, le point A, il fait plus froid qu'à −4 °C, le point B : le liquide descend plus bas. Plus bas sur le thermomètre, c'est plus petit : $-9 < -4$, même si 9 est plus grand que 4. Une condition comme « réponse < −4 » est donc **vraie** pour −9.",
+      "image": "figures/MM-Q-03-A02",
       "review_status": "relu_agent"
     },
     {
@@ -75,10 +75,10 @@
     {
       "id": "MM-Q-03-A07",
       "idee": "La définition ne s'exécute **jamais d'elle-même**",
-      "methode": "concret",
+      "methode": "image",
       "titre": "Une recette dans un cahier",
-      "texte": "Une recette de crêpes écrite dans un cahier ne fait aucune crêpe toute seule. Il faut que quelqu'un dise « fais la recette pour 4 personnes », puis « pour 6 » : à chaque fois, on la suit avec le nombre demandé. Le bloc « définir marche (c) » est cette recette : il ne bouge pas au drapeau vert, il **attend un appel** comme « marche (9) » ou « marche (17) ».",
-      "image": null,
+      "texte": "Une recette de crêpes écrite dans un cahier ne fait aucune crêpe toute seule. Il faut que quelqu'un dise « fais la recette pour 4 personnes », puis « pour 6 » : à chaque fois, on la suit avec le nombre demandé. Le bloc « définir marche (c) », en haut de la figure, est cette recette : il ne bouge pas au drapeau vert, il **attend un appel**, comme « marche (9) » et « marche (17) » dans le script du dessous.",
+      "image": "figures/MM-Q-03-A07",
       "review_status": "relu_agent"
     },
     {
@@ -106,6 +106,24 @@
       "titre": "Réduire ou compter des billes",
       "texte": "Deux chemins pour voir que « dire (((réponse) + (8)) × (6)) » et « dire (((réponse) × (6)) + (48)) » disent toujours le même nombre. Chemin 1 : pour un nombre $x$, on réduit $(x + 8) \\times 6 = 6x + 48$. Chemin 2 : 6 sacs contenant chacun $x$ billes et 8 billes, soit 6 fois $x$ billes et $6 \\times 8 = 48$ billes. Même arrivée pour tout $x$, car on multiplie chaque terme de la somme par 6 : les deux scripts disent **toujours** le même nombre.",
       "image": null,
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-03-A11",
+      "idee": "Une condition qui ne devient jamais vraie",
+      "methode": "image",
+      "titre": "Par-dessus le 10",
+      "texte": "« mettre n à (0) » ; « répéter jusqu'à ce que n = 10 : ajouter (3) à n ». Les flèches montrent n : 0, 3, 6, 9, 12… de 3 en 3. Elles sautent par-dessus le point A, 10 : n ne vaut jamais 10. La condition « n = 10 » ne devient jamais vraie, et la boucle tourne **sans fin**.",
+      "image": "figures/MM-Q-03-A11",
+      "review_status": "relu_agent"
+    },
+    {
+      "id": "MM-Q-03-A12",
+      "idee": "Un test raté prouve que le script est faux",
+      "methode": "image",
+      "titre": "Réussi pour 2, raté pour 5",
+      "texte": "Problème : le lutin doit dire le double du nombre tapé. Le script de la figure dit réponse + 2. Test avec 2 : il dit 4, le double de 2, le test est réussi. Test avec 5 : il dit 7 au lieu de 10, le test est raté, donc le script est **faux**. Le premier test réussi ne prouvait pas qu'il était juste.",
+      "image": "figures/MM-Q-03-A12",
       "review_status": "relu_agent"
     }
   ]
